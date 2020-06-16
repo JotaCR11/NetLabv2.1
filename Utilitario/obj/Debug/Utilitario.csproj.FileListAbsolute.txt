@@ -1,0 +1,5 @@
+J:\Proyectos\INS\NetLab\principal\NetLabs\Utilitario\bin\Debug\Utilitario.dll
+J:\Proyectos\INS\NetLab\principal\NetLabs\Utilitario\bin\Debug\Utilitario.pdb
+J:\Proyectos\INS\NetLab\principal\NetLabs\Utilitario\obj\Debug\Utilitario.dll
+J:\Proyectos\INS\NetLab\principal\NetLabs\Utilitario\obj\Debug\Utilitario.pdb
+J:\Proyectos\INS\NetLab\principal\NetLabs\Utilitario\obj\Debug\Utilitario.csprojAssemblyReference.cache

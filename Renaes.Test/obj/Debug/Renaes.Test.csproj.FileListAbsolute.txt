@@ -1,0 +1,11 @@
+J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes.Test\bin\Debug\Renaes.Test.dll.config
+J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes.Test\bin\Debug\Renaes.Test.dll
+J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes.Test\bin\Debug\Renaes.Test.pdb
+J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes.Test\bin\Debug\Microsoft.VisualStudio.QualityTools.UnitTestFramework.dll
+J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes.Test\bin\Debug\Renaes.dll
+J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes.Test\bin\Debug\Renaes.pdb
+J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes.Test\bin\Debug\Renaes.dll.config
+J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes.Test\obj\Debug\Renaes.Test.csprojAssemblyReference.cache
+J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes.Test\obj\Debug\Renaes.Test.csproj.CopyComplete
+J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes.Test\obj\Debug\Renaes.Test.dll
+J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes.Test\obj\Debug\Renaes.Test.pdb

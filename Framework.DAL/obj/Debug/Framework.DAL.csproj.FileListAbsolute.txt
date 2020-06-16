@@ -1,0 +1,5 @@
+J:\Proyectos\INS\NetLab\principal\NetLabs\Framework.DAL\bin\Debug\Framework.DAL.dll
+J:\Proyectos\INS\NetLab\principal\NetLabs\Framework.DAL\bin\Debug\Framework.DAL.pdb
+J:\Proyectos\INS\NetLab\principal\NetLabs\Framework.DAL\obj\Debug\Framework.DAL.dll
+J:\Proyectos\INS\NetLab\principal\NetLabs\Framework.DAL\obj\Debug\Framework.DAL.pdb
+J:\Proyectos\INS\NetLab\principal\NetLabs\Framework.DAL\obj\Debug\Framework.DAL.csprojAssemblyReference.cache
