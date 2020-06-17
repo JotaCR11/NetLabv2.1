@@ -328,12 +328,9 @@ ASALocalRun/
 
 # MFractors (Xamarin productivity tool) working folder 
 .mfractor/
-1.B4/B4/App.FrontEnd/wwwroot
-1.B4/B4/App.FrontEnd/Settings/machine.*.txt
 
-# Widget
-2.Widget/Widget/wwwroot
-2.Widget/Widget/Settings/machine.*.txt
-
-# P.O.S.
-3.POSI/POSI/Settings/machine.*.txt
+*.dll
+*.ide-shm
+*.pdb
+*.ide-wal
+*.cache
