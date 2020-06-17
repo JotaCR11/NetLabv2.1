@@ -5,6 +5,12 @@
 
 bin/
 obj/
+.vs/
+*.dll
+*.ide-shm
+*.pdb
+*.ide-wal
+*.cache
 # User-specific files
 *.suo
 *.user
@@ -331,8 +337,3 @@ ASALocalRun/
 # MFractors (Xamarin productivity tool) working folder 
 .mfractor/
 
-*.dll
-*.ide-shm
-*.pdb
-*.ide-wal
-*.cache
