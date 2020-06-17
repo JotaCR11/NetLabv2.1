@@ -3,8 +3,8 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
-bin/
-obj/
+**/[Bb]in/*
+**/[Oo]bj/*
 .vs/
 *.dll
 *.ide-shm
