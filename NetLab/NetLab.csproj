@@ -63,7 +63,7 @@
     </Reference>
     <Reference Include="idautomation.aztecservercontrol, Version=2009.0.0.0, Culture=neutral, PublicKeyToken=73d52f3f4f2e98a9">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>References\idautomation.aztecservercontrol.dll</HintPath>
+      <HintPath>..\ReferenciasGlobales\idautomation.aztecservercontrol.dll</HintPath>
     </Reference>
     <Reference Include="LumenWorks.Framework.IO, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5ad3ea2f85776344, processorArchitecture=MSIL">
       <HintPath>..\packages\LumenWorksCsvReader.4.0.0\lib\net45\LumenWorks.Framework.IO.dll</HintPath>
@@ -1375,6 +1375,7 @@
     <Content Include="Views\Paciente\PacienteTbc.cshtml" />
     <Content Include="Views\Paciente\PacienteVIH.cshtml" />
     <Content Include="Views\ReporteResultados\ReporteKobos.cshtml" />
+    <Content Include="Views\ConsultaResultados\DatosNominalesCovid.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
