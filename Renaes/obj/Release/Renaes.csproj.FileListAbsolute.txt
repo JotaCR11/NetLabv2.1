@@ -1,5 +1,0 @@
-J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes\bin\Release\Renaes.dll.config
-J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes\bin\Release\Renaes.dll
-J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes\bin\Release\Renaes.pdb
-J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes\obj\Release\Renaes.dll
-J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes\obj\Release\Renaes.pdb

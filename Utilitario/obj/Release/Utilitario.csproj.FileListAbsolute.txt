@@ -1,4 +1,0 @@
-J:\Proyectos\INS\NetLab\principal\NetLabs\Utilitario\bin\Release\Utilitario.dll
-J:\Proyectos\INS\NetLab\principal\NetLabs\Utilitario\bin\Release\Utilitario.pdb
-J:\Proyectos\INS\NetLab\principal\NetLabs\Utilitario\obj\Release\Utilitario.dll
-J:\Proyectos\INS\NetLab\principal\NetLabs\Utilitario\obj\Release\Utilitario.pdb

@@ -1,6 +1,0 @@
-J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes\bin\Debug\Renaes.dll.config
-J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes\bin\Debug\Renaes.dll
-J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes\bin\Debug\Renaes.pdb
-J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes\obj\Debug\Renaes.dll
-J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes\obj\Debug\Renaes.pdb
-J:\Proyectos\INS\NetLab\principal\NetLabs\Renaes\obj\Debug\Renaes.csprojAssemblyReference.cache

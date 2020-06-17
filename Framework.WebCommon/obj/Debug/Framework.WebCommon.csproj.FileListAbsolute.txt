@@ -1,5 +1,0 @@
-J:\Proyectos\INS\NetLab\principal\NetLabs\Framework.WebCommon\bin\Debug\Framework.WebCommon.dll
-J:\Proyectos\INS\NetLab\principal\NetLabs\Framework.WebCommon\bin\Debug\Framework.WebCommon.pdb
-J:\Proyectos\INS\NetLab\principal\NetLabs\Framework.WebCommon\obj\Debug\Framework.WebCommon.dll
-J:\Proyectos\INS\NetLab\principal\NetLabs\Framework.WebCommon\obj\Debug\Framework.WebCommon.pdb
-J:\Proyectos\INS\NetLab\principal\NetLabs\Framework.WebCommon\obj\Debug\Framework.WebCommon.csprojAssemblyReference.cache
