@@ -1274,7 +1274,7 @@ namespace NetLab.Controllers
         }
 
         public ActionResult ConsultaEnfermedadResultados()
-        {           
+        {
             return View();
         }
         public ActionResult ConsultaResultadosCovid()
@@ -1496,8 +1496,6 @@ namespace NetLab.Controllers
                     ordenes = (List<OrdenIngresarResultadoVd>)this.Session["CER_OrdenesDatosNominales"];
                 }
 
-                int tipoUsuario = (Logueado.tipo == 6 || Logueado.tipo == 7) ? 67 : Logueado.tipo;
-
                 DataTable dtExportData = new DataTable("dtExportData");
                 dtExportData = ConvertToDataTable(ordenes);
 
@@ -1569,204 +1567,48 @@ namespace NetLab.Controllers
                 dtExportData.Columns.Remove("ConEstablecimientoLongitud");
                 dtExportData.Columns.Remove("ConDocIdentidad");
                 dtExportData.Columns.Remove("ConnombrePaciente");
+                dtExportData.Columns.Remove("ConfechaNacimiento");
 
                 dtExportData.TableName = "Registros";
-                switch (tipoUsuario)
-                {
-                    case 1:
-
-                        dtExportData.Columns.Remove("ConFechaSolicitud");
-                        //dtExportData.Columns.Remove("ConnroOficio");
-                        //dtExportData.Columns.Remove("ConDepartamentoOrigen");
-                        //dtExportData.Columns.Remove("ConProvinciaOrigen");
-                        //dtExportData.Columns.Remove("ConDistritoOrigen");
-                        //dtExportData.Columns.Remove("ConDisaOrigen");
-                        //dtExportData.Columns.Remove("ConRedOrigen");
-                        //dtExportData.Columns.Remove("ConMicroRedOrigen");
-                        //dtExportData.Columns.Remove("ConEstablecimientoLatitud");
-                        //dtExportData.Columns.Remove("ConEstablecimientoLongitud");
-                        dtExportData.Columns.Remove("ConDepartamentoDestino");
-                        dtExportData.Columns.Remove("ConProvinciaDestino");
-                        dtExportData.Columns.Remove("ConDistritoDestino");
-                        dtExportData.Columns.Remove("ConDisaDestino");
-                        dtExportData.Columns.Remove("ConRedDestino");
-                        dtExportData.Columns.Remove("ConMicroRedDestino");
-                        dtExportData.Columns.Remove("ConFechaNacimiento");
-                        dtExportData.Columns.Remove("ConEnfermedad");
-                        dtExportData.Columns.Remove("ConComponente");
-                        dtExportData.Columns.Remove("ConMuestraConforme");
-                        dtExportData.Columns.Remove("criteriosRechazo");
-                        //dtExportData.Columns.Remove("ConFechaHoraRecepcionRom");
-                        dtExportData.Columns.Remove("ConFechaHoraRecepcionLAB");
-                        //dtExportData.Columns.Remove("ConFechaHoraValidado");
-                        dtExportData.Columns.Remove("ConSexo");
-                        dtExportData.Columns.Remove("ObservacionRechazo");
-                        //dtExportData.Columns.Remove("Catalogo");
-                        
-
-                        dtExportData.Columns[0].ColumnName = "Codigo De Orden";
-                        dtExportData.Columns[1].ColumnName = "Departamento EE.SS Origen";
-                        dtExportData.Columns[2].ColumnName = "Provincia EE.SS Origen";
-                        dtExportData.Columns[3].ColumnName = "Distrito EE.SS Origen";
-                        dtExportData.Columns[4].ColumnName = "Disa EE.SS Origen";
-                        dtExportData.Columns[5].ColumnName = "Red EE.SS Origen";
-                        dtExportData.Columns[6].ColumnName = "Micro Red EE.SS Origen";
-                        dtExportData.Columns[7].ColumnName = "Establecimiento de Origen";
-                        dtExportData.Columns[8].ColumnName = "Laboratorio Destino";
-                        //dtExportData.Columns[9].ColumnName = "Documento de Indentidad";
-                        //dtExportData.Columns[10].ColumnName = "Nombre Paciente";
-                        dtExportData.Columns[9].ColumnName = "Codigo de Muestra";
-                        dtExportData.Columns[10].ColumnName = "Tipo de Muestra";
-                        dtExportData.Columns[11].ColumnName = "Nombre de Examen";
-                        dtExportData.Columns[12].ColumnName = "Resultado";
-                        dtExportData.Columns[13].ColumnName = "Fecha Hora Muestra";
-                        dtExportData.Columns[14].ColumnName = "Fecha Recepción ROM";
-                        dtExportData.Columns[15].ColumnName = "Fecha Verificación";
-                        dtExportData.Columns[16].ColumnName = "Estatus Resultado";
-                        //dtExportData.Columns[17].ColumnName = "Motivo";
-                        //dtExportData.Columns[18].ColumnName = "Edad";
-                        //dtExportData.Columns[21].ColumnName = "Direccion de Paciente";
-                        //dtExportData.Columns[22].ColumnName = "Telefono";
-                        break;
-
-                    case 5:
-                        dtExportData.Columns[0].ColumnName = "Fecha Solicitud";
-                        dtExportData.Columns[1].ColumnName = "Codigo Orden";
-                        //dtExportData.Columns[2].ColumnName = "Documento Referencia";
-                        dtExportData.Columns[3].ColumnName = "Departamento EE.SS Origen";
-                        dtExportData.Columns[4].ColumnName = "Provincia EE.SS Origen";
-                        dtExportData.Columns[5].ColumnName = "Distrito EE.SS Origen";
-                        dtExportData.Columns[6].ColumnName = "Disa EE.SS Origen";
-                        dtExportData.Columns[7].ColumnName = "Red EE.SS Origen";
-                        dtExportData.Columns[8].ColumnName = "Micro Red EE.SS Origen";
-                        dtExportData.Columns[9].ColumnName = "EE.SS Origen";
-                        dtExportData.Columns[10].ColumnName = "Latitud";
-                        dtExportData.Columns[11].ColumnName = "Longitud";
-                        dtExportData.Columns[12].ColumnName = "Departamento EE.SS Destino";
-                        dtExportData.Columns[13].ColumnName = "Provincia EE.SS Destino";
-                        dtExportData.Columns[14].ColumnName = "Distrito EE.SS Destino";
-                        dtExportData.Columns[15].ColumnName = "Disa EE.SS Destino";
-                        dtExportData.Columns[16].ColumnName = "Red EE.SS Destino";
-                        dtExportData.Columns[17].ColumnName = "Micro Red EE.SS Destino";
-                        dtExportData.Columns[18].ColumnName = "EE.SS Destino";
-                        //dtExportData.Columns[19].ColumnName = "Documento Identidad";
-                        //dtExportData.Columns[20].ColumnName = "Fecha Nacimiento";
-                        //dtExportData.Columns[21].ColumnName = "Paciente";
-                        dtExportData.Columns[19].ColumnName = "Codigo Muestra";
-                        dtExportData.Columns[20].ColumnName = "Tipo Muestra";
-                        dtExportData.Columns[21].ColumnName = "Enfermedad";
-                        dtExportData.Columns[22].ColumnName = "Nombre de Examen";
-                        dtExportData.Columns[23].ColumnName = "Componente";
-                        dtExportData.Columns[24].ColumnName = "Resultado";
-                        dtExportData.Columns[25].ColumnName = "Muestra Conforme";
-                        dtExportData.Columns[26].ColumnName = "Criterios de Rechazo";
-                        dtExportData.Columns[27].ColumnName = "Observaciones de Rechazo";
-                        dtExportData.Columns[28].ColumnName = "Fecha Colección";
-                        dtExportData.Columns[29].ColumnName = "Fecha Recepción ROM";
-                        dtExportData.Columns[30].ColumnName = "Fecha Recepción LAB";
-                        dtExportData.Columns[31].ColumnName = "Fecha Verificación";
-                        dtExportData.Columns[32].ColumnName = "Estatus Resultados";
-                        dtExportData.Columns[33].ColumnName = "Motivo";
-                        dtExportData.Columns[34].ColumnName = "Edad";
-                        dtExportData.Columns[35].ColumnName = "Genero";
-                        //dtExportData.Columns[39].ColumnName = "Direccion de Paciente";
-                        //dtExportData.Columns[40].ColumnName = "Telefono";
-                        break;
-                    case 67:
-
-                        dtExportData.Columns.Remove("ConFechaSolicitud");
-                        //dtExportData.Columns.Remove("ConnroOficio");
-                        //dtExportData.Columns.Remove("ConDepartamentoOrigen");
-                        //dtExportData.Columns.Remove("ConProvinciaOrigen");
-                        //dtExportData.Columns.Remove("ConDistritoOrigen");
-                        //dtExportData.Columns.Remove("ConDisaOrigen");
-                        //dtExportData.Columns.Remove("ConRedOrigen");
-                        //dtExportData.Columns.Remove("ConMicroRedOrigen");
-                        //dtExportData.Columns.Remove("ConEstablecimientoLatitud");
-                        //dtExportData.Columns.Remove("ConEstablecimientoLongitud");
-                        //dtExportData.Columns.Remove("ConEstablecimientoSolicitante"); 
-                        dtExportData.Columns.Remove("ConDepartamentoDestino");
-                        dtExportData.Columns.Remove("ConProvinciaDestino");
-                        dtExportData.Columns.Remove("ConDistritoDestino");
-                        dtExportData.Columns.Remove("ConDisaDestino");
-                        dtExportData.Columns.Remove("ConRedDestino");
-                        dtExportData.Columns.Remove("ConMicroRedDestino");
-                        dtExportData.Columns.Remove("ConFechaNacimiento");
-                        dtExportData.Columns.Remove("ConEnfermedad");
-                        dtExportData.Columns.Remove("ConComponente");
-                        dtExportData.Columns.Remove("ConMuestraConforme");
-                        dtExportData.Columns.Remove("criteriosRechazo");
-                        //dtExportData.Columns.Remove("ConFechaHoraRecepcionRom");
-                        dtExportData.Columns.Remove("ConFechaHoraRecepcionLAB");
-                        //dtExportData.Columns.Remove("ConFechaHoraValidado");
-                        dtExportData.Columns.Remove("ObservacionRechazo");
-                        dtExportData.Columns.Remove("ConnombrePaciente");
-                        dtExportData.Columns.Remove("ConID_Muestra");
-                        dtExportData.Columns.Remove("ConcodigoOrden");
-                        dtExportData.Columns.Remove("ConTipoMuestra");
-                        dtExportData.Columns.Remove("ConDireccionPaciente");
-
-                        dtExportData.Columns[0].ColumnName = "Departamento EE.SS Origen";
-                        dtExportData.Columns[1].ColumnName = "Provincia EE.SS Origen";
-                        dtExportData.Columns[2].ColumnName = "Distrito EE.SS Origen";
-                        dtExportData.Columns[3].ColumnName = "Disa EE.SS Origen";
-                        dtExportData.Columns[4].ColumnName = "Red EE.SS Origen";
-                        dtExportData.Columns[5].ColumnName = "Micro Red EE.SS Origen";
-                        dtExportData.Columns[6].ColumnName = "Establecimiento de Origen";
-                        dtExportData.Columns[7].ColumnName = "Laboratorio Destino";
-                        //dtExportData.Columns[8].ColumnName = "Documento de Indentidad";
-                        dtExportData.Columns[8].ColumnName = "Nombre de Examen";
-                        dtExportData.Columns[9].ColumnName = "Resultado";
-                        dtExportData.Columns[10].ColumnName = "Fecha Hora Muestra";
-                        dtExportData.Columns[11].ColumnName = "Fecha Recepción ROM";
-                        dtExportData.Columns[12].ColumnName = "Fecha Verificación";
-                        dtExportData.Columns[13].ColumnName = "Estatus Resultado";
-                        dtExportData.Columns[14].ColumnName = "Motivo";
-                        dtExportData.Columns[15].ColumnName = "Edad";
-                        dtExportData.Columns[16].ColumnName = "Sexo";
-                        //dtExportData.Columns[18].ColumnName = "Telefono";
-                        break;
-                    default:
-                        dtExportData.Columns[0].ColumnName = "Fecha Solicitud";
-                        dtExportData.Columns[1].ColumnName = "Codigo Orden";
-                        //dtExportData.Columns[2].ColumnName = "Documento Referencia";
-                        dtExportData.Columns[3].ColumnName = "Departamento EE.SS Origen";
-                        dtExportData.Columns[4].ColumnName = "Provincia EE.SS Origen";
-                        dtExportData.Columns[5].ColumnName = "Distrito EE.SS Origen";
-                        dtExportData.Columns[6].ColumnName = "Disa EE.SS Origen";
-                        dtExportData.Columns[7].ColumnName = "Red EE.SS Origen";
-                        dtExportData.Columns[8].ColumnName = "Micro Red EE.SS Origen";
-                        dtExportData.Columns[9].ColumnName = "EE.SS Origen";
-                        //dtExportData.Columns[10].ColumnName = "Latitud";
-                        //dtExportData.Columns[11].ColumnName = "Longitud";
-                        dtExportData.Columns[10].ColumnName = "Departamento EE.SS Destino";
-                        dtExportData.Columns[11].ColumnName = "Provincia EE.SS Destino";
-                        dtExportData.Columns[12].ColumnName = "Distrito EE.SS Destino";
-                        dtExportData.Columns[13].ColumnName = "Disa EE.SS Destino";
-                        dtExportData.Columns[14].ColumnName = "Red EE.SS Destino";
-                        dtExportData.Columns[15].ColumnName = "Micro Red EE.SS Destino";
-                        dtExportData.Columns[16].ColumnName = "EE.SS Destino";
-                        //dtExportData.Columns[19].ColumnName = "Documento Identidad";
-                        //dtExportData.Columns[20].ColumnName = "Fecha Nacimiento";
-                        dtExportData.Columns[17].ColumnName = "Codigo Muestra";
-                        dtExportData.Columns[18].ColumnName = "Tipo Muestra";
-                        dtExportData.Columns[19].ColumnName = "Enfermedad";
-                        dtExportData.Columns[20].ColumnName = "Nombre de Examen";
-                        dtExportData.Columns[21].ColumnName = "Componente";
-                        dtExportData.Columns[22].ColumnName = "Resultado";
-                        dtExportData.Columns[23].ColumnName = "Muestra Conforme";
-                        dtExportData.Columns[24].ColumnName = "Criterios de Rechazo";
-                        dtExportData.Columns[25].ColumnName = "Observaciones de Rechazo";
-                        dtExportData.Columns[26].ColumnName = "Fecha Colección";
-                        dtExportData.Columns[27].ColumnName = "Fecha Recepción ROM";
-                        dtExportData.Columns[28].ColumnName = "Fecha Recepción LAB";
-                        dtExportData.Columns[29].ColumnName = "Fecha Verificación";
-                        dtExportData.Columns[30].ColumnName = "Estatus Resultados";
-                        dtExportData.Columns[31].ColumnName = "Motivo";
-                        dtExportData.Columns[32].ColumnName = "edad";
-                        break;
-                }
-
+                dtExportData.Columns[0].ColumnName = "Fecha Solicitud";
+                dtExportData.Columns[1].ColumnName = "Codigo Orden";
+                //dtExportData.Columns[2].ColumnName = "Documento Referencia";
+                dtExportData.Columns[2].ColumnName = "Departamento EE.SS Origen";
+                dtExportData.Columns[3].ColumnName = "Provincia EE.SS Origen";
+                dtExportData.Columns[4].ColumnName = "Distrito EE.SS Origen";
+                dtExportData.Columns[5].ColumnName = "Disa EE.SS Origen";
+                dtExportData.Columns[6].ColumnName = "Red EE.SS Origen";
+                dtExportData.Columns[7].ColumnName = "Micro Red EE.SS Origen";
+                dtExportData.Columns[8].ColumnName = "EE.SS Origen";
+                dtExportData.Columns[9].ColumnName = "Departamento EE.SS Destino";
+                dtExportData.Columns[10].ColumnName = "Provincia EE.SS Destino";
+                dtExportData.Columns[11].ColumnName = "Distrito EE.SS Destino";
+                dtExportData.Columns[12].ColumnName = "Disa EE.SS Destino";
+                dtExportData.Columns[13].ColumnName = "Red EE.SS Destino";
+                dtExportData.Columns[14].ColumnName = "Micro Red EE.SS Destino";
+                dtExportData.Columns[15].ColumnName = "EE.SS Destino";
+                //dtExportData.Columns[19].ColumnName = "Documento Identidad";
+                //dtExportData.Columns[20].ColumnName = "Fecha Nacimiento";
+                //dtExportData.Columns[21].ColumnName = "Paciente";
+                dtExportData.Columns[16].ColumnName = "Codigo Muestra";
+                dtExportData.Columns[17].ColumnName = "Tipo Muestra";
+                dtExportData.Columns[18].ColumnName = "Enfermedad";
+                dtExportData.Columns[19].ColumnName = "Nombre de Examen";
+                dtExportData.Columns[20].ColumnName = "Componente";
+                dtExportData.Columns[21].ColumnName = "Resultado";
+                dtExportData.Columns[22].ColumnName = "Muestra Conforme";
+                dtExportData.Columns[23].ColumnName = "Criterios de Rechazo";
+                dtExportData.Columns[24].ColumnName = "Observaciones de Rechazo";
+                dtExportData.Columns[25].ColumnName = "Fecha Colección";
+                dtExportData.Columns[26].ColumnName = "Fecha Recepción ROM";
+                dtExportData.Columns[27].ColumnName = "Fecha Recepción LAB";
+                dtExportData.Columns[28].ColumnName = "Fecha Verificación";
+                dtExportData.Columns[29].ColumnName = "Estatus Resultados";
+                dtExportData.Columns[30].ColumnName = "Motivo";
+                dtExportData.Columns[31].ColumnName = "Edad";
+                dtExportData.Columns[32].ColumnName = "Genero";
+                //dtExportData.Columns[39].ColumnName = "Direccion de Paciente";
+                //dtExportData.Columns[40].ColumnName = "Telefono";
 
                 using (XLWorkbook wb = new XLWorkbook())
                 {

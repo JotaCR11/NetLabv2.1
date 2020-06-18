@@ -14,16 +14,6 @@
     var microredes = ViewBag.microredes as List<MicroRed>;
     var establecimientos = ViewBag.establecimientos as List<Establecimiento>;
     var localModel = ViewBag.Locales as Local;
-    string tipoUsuario = ViewBag.tipoUsuario;
-    if (tipoUsuario == "6" || tipoUsuario == "7")
-    {
-        tipoUsuario = "6-7";
-    }
-    if (tipoUsuario == "2" || tipoUsuario == "5")
-    {
-        tipoUsuario = "2-5";
-    }
-
 
     string checkedReg = "checked";
     string checkedCol = "";
@@ -195,71 +185,10 @@
                 <br />
 
                 <table id="dtConsultaExterna" border="1">
-                    @switch (tipoUsuario)
-                    {
-                        case "1":
-                            <thead>
-                                <tr>
-                                    <th>Edad</th>
-                                    <th>
-                                        Examen
-                                    </th>
-                                    <th>
-                                        Tipo Muestra
-                                    </th>
-                                    <th>
-                                        Fecha Colección
-                                    </th>
-                                    <th>
-                                        Código Orden
-                                    </th>
-                                    <th>
-                                        Codigo Muestra
-                                    </th>
-                                    <th> EE.SS Origen</th>
-                                    <th>
-                                        EESS / LAB Destino
-                                    </th>
-                                    <th>
-                                        Estado Resultado
-                                    </th>
-                                    <th>
-                                        Resultado
-                                    </th>
-                                    <th>
-                                        Criterio de Rechazo
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (OrdenIngresarResultadoVd item in Model)
-                                {
-                                    <tr style="vertical-align:middle; text-align:center">
-                                        <td>@Html.DisplayFor(modelItem => item.ConEdad)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConnombreExamen) </td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConTipoMuestra) </td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConcodigoOrden)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConID_Muestra)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConEESS_LAB_Destino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConEstatusResultado)</td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConnResultado) </td>
-                                        <td> @Html.DisplayFor(modelItem => item.criteriosRechazo) </td>
-                                    </tr>
-                                }
-                            </tbody>
-                            break;
-                        case "2-5":
                             <thead>
                                 <tr>
                                     <th>Fecha Solicitud</th>
-                                    <th>
-                                        Código Orden
-                                    </th>
-                                    <th>
-                                        Documento Referencia
-                                    </th>
+                                    <th>Código Orden</th>
                                     <th> Departamento Origen</th>
                                     <th> Provincia Origen</th>
                                     <th> Distrito Origen</th>
@@ -273,148 +202,72 @@
                                     <th> Disa Destino</th>
                                     <th> Red Destino</th>
                                     <th> Micro Red Destino</th>
-                                    <th>
-                                        EESS / LAB Destino
-                                    </th>
-                                    @*YRCA*@
+                                    <th>EESS / LAB Destino</th>
+                                    <th>Codigo Muestra</th>
+                                    <th>Tipo Muestra</th>
+                                    <th>Enfermedad</th>
+                                    <th>Examen</th>
+                                    <th>Componente</th>
+                                    <th>Resultado</th>
+                                    <th>Muestra Conforme</th>
+                                    <th>Criterio de Rechazo</th>
+                                    <th>Motivo de Rechazo</th>
+                                    <th>Fecha Colección</th>
+                                    <th>Fecha Recepción ROM</th>
+                                    <th>Fecha Recepción LAB</th>
+                                    <th>Fecha Verificación</th>
+                                    <th>Estado Resultado</th>
+                                    <th>Motivo</th>
                                     <th>Edad</th>
                                     <th>Sexo</th>
-                                    <th>
-                                        Codigo Muestra
-                                    </th>
-                                    <th>
-                                        Tipo Muestra
-                                    </th>
-                                    <th>
-                                        Enfermedad
-                                    </th>
-                                    <th>
-                                        Examen
-                                    </th>
-                                    <th>
-                                        Componente
-                                    </th>
-                                    <th>
-                                        Resultado
-                                    </th>
-                                    @*<th>
-                                            Muestra Conforme
-                                        </th>*@
-                                    <th>
-                                        Criterio de Rechazo
-                                    </th>
-                                    <th>
-                                        Motivo de Rechazo
-                                    </th>
-                                    <th>
-                                        Fecha Colección
-                                    </th>
-                                    <th>
-                                        Fecha Recepción ROM
-                                    </th>
-                                    <th>
-                                        Fecha Recepción LAB
-                                    </th>
-
-                                    <th>
-                                        Fecha Verificación
-                                    </th>
-
-                                    <th>
-                                        Fecha Agregar Exámen
-                                    </th>
-
-                                    <th>
-                                        Estado Resultado
-                                    </th>
-                                    @*<th>
-
-                                        </th>*@
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach (OrdenIngresarResultadoVd item in Model)
                                 {
-                                    <tr style="vertical-align:middle; text-align:center;">
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.ConFechaSolicitud)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.ConcodigoOrden)
-                                        </td>
-                                        @*<td> @Html.DisplayFor(modelItem => item.ConnroOficio)</td>*@
-                                        <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDisaOrigen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConRedOrigen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConMicroRedOrigen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDepartamentoDestino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConProvinciaDestino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDistritoDestino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDisaDestino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConRedDestino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConMicroRedDestino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConEESS_LAB_Destino)</td>
+                                <tr style="vertical-align:middle; text-align:center;">
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ConFechaSolicitud)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ConcodigoOrden)
+                                    </td>
+                                    @*<td> @Html.DisplayFor(modelItem => item.ConnroOficio)</td>*@
+                                    <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDisaOrigen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConRedOrigen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConMicroRedOrigen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDepartamentoDestino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConProvinciaDestino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDistritoDestino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDisaDestino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConRedDestino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConMicroRedDestino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConEESS_LAB_Destino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConID_Muestra)</td>
+                                    <td> @Html.DisplayFor(modelItem => item.ConTipoMuestra) </td>
+                                    <td> @Html.DisplayFor(modelItem => item.ConEnfermedad) </td>
+                                    <td> @Html.DisplayFor(modelItem => item.ConnombreExamen) </td>
+                                    <td> @Html.DisplayFor(modelItem => item.ConComponente) </td>
+                                    <td> @Html.DisplayFor(modelItem => item.ConnResultado) </td>
+                                    <td> @Html.DisplayFor(modelItem => item.ConMuestraConforme) </td>
+                                    <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ObservacionRechazo)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConEstatusResultado)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConMotivo)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConEdad)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConSexo)</td>
 
-                                        @*YRCA*@
-
-                                        <td>@Html.DisplayFor(modelItem => item.ConEdad)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConSexo)</td>
-
-                                        <td>@Html.DisplayFor(modelItem => item.ConID_Muestra)</td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConTipoMuestra) </td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConEnfermedad) </td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConnombreExamen) </td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConComponente) </td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConnResultado) </td>
-                                        <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ObservacionRechazo)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechAddExamen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConEstatusResultado)</td>
-
-                                    </tr>
-                                }
-                            </tbody>
-                            break;
-                        case "6-7":
-                            <thead>
-                                <tr>
-                                    <th> EE.SS Origen</th>
-                                    <th> Edad</th>
-                                    <th> Sexo</th>
-                                    <th> EESS / LAB Destino </th>
-                                    <th> Examen </th>
-                                    <th> Fecha Obtención de Muestra </th>
-                                    <th>  Estado Resultado </th>
-                                    <th> Resultado </th>
-                                    <th> Criterio de Rechazo </th>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (OrdenIngresarResultadoVd item in Model)
-                                {
-                                    <tr style="vertical-align:middle; text-align:center;">
-                                        <td>@Html.DisplayFor(modelItem => item.ConcodigoOrden)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConEdad)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConSexo) </td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConEESS_LAB_Destino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConnombreExamen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConEstatusResultado)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConnResultado) </td>
-                                        <td> @Html.DisplayFor(modelItem => item.criteriosRechazo) </td>
-
-                                    </tr>
                                 }
                             </tbody>
-                            break;
-                    }
                 </table>
             }
             else
@@ -422,7 +275,6 @@
                 @Html.EmptyTable()
             }
         }
-
     }
 @*}*@
 
