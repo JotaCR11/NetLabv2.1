@@ -1567,6 +1567,8 @@ namespace NetLab.Controllers
                 dtExportData.Columns.Remove("ConnroOficio");
                 dtExportData.Columns.Remove("ConEstablecimientoLatitud");
                 dtExportData.Columns.Remove("ConEstablecimientoLongitud");
+                dtExportData.Columns.Remove("ConDocIdentidad");
+                dtExportData.Columns.Remove("ConnombrePaciente");
 
                 dtExportData.TableName = "Registros";
                 switch (tipoUsuario)
@@ -1600,6 +1602,7 @@ namespace NetLab.Controllers
                         dtExportData.Columns.Remove("ConSexo");
                         dtExportData.Columns.Remove("ObservacionRechazo");
                         //dtExportData.Columns.Remove("Catalogo");
+                        
 
                         dtExportData.Columns[0].ColumnName = "Codigo De Orden";
                         dtExportData.Columns[1].ColumnName = "Departamento EE.SS Origen";
