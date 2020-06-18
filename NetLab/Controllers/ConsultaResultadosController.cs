@@ -1574,15 +1574,15 @@ namespace NetLab.Controllers
                     case 1:
 
                         dtExportData.Columns.Remove("ConFechaSolicitud");
-                        dtExportData.Columns.Remove("ConnroOficio");
+                        //dtExportData.Columns.Remove("ConnroOficio");
                         //dtExportData.Columns.Remove("ConDepartamentoOrigen");
                         //dtExportData.Columns.Remove("ConProvinciaOrigen");
                         //dtExportData.Columns.Remove("ConDistritoOrigen");
                         //dtExportData.Columns.Remove("ConDisaOrigen");
                         //dtExportData.Columns.Remove("ConRedOrigen");
                         //dtExportData.Columns.Remove("ConMicroRedOrigen");
-                        dtExportData.Columns.Remove("ConEstablecimientoLatitud");
-                        dtExportData.Columns.Remove("ConEstablecimientoLongitud");
+                        //dtExportData.Columns.Remove("ConEstablecimientoLatitud");
+                        //dtExportData.Columns.Remove("ConEstablecimientoLongitud");
                         dtExportData.Columns.Remove("ConDepartamentoDestino");
                         dtExportData.Columns.Remove("ConProvinciaDestino");
                         dtExportData.Columns.Remove("ConDistritoDestino");
@@ -1672,15 +1672,15 @@ namespace NetLab.Controllers
                     case 67:
 
                         dtExportData.Columns.Remove("ConFechaSolicitud");
-                        dtExportData.Columns.Remove("ConnroOficio");
+                        //dtExportData.Columns.Remove("ConnroOficio");
                         //dtExportData.Columns.Remove("ConDepartamentoOrigen");
                         //dtExportData.Columns.Remove("ConProvinciaOrigen");
                         //dtExportData.Columns.Remove("ConDistritoOrigen");
                         //dtExportData.Columns.Remove("ConDisaOrigen");
                         //dtExportData.Columns.Remove("ConRedOrigen");
                         //dtExportData.Columns.Remove("ConMicroRedOrigen");
-                        dtExportData.Columns.Remove("ConEstablecimientoLatitud");
-                        dtExportData.Columns.Remove("ConEstablecimientoLongitud");
+                        //dtExportData.Columns.Remove("ConEstablecimientoLatitud");
+                        //dtExportData.Columns.Remove("ConEstablecimientoLongitud");
                         //dtExportData.Columns.Remove("ConEstablecimientoSolicitante"); 
                         dtExportData.Columns.Remove("ConDepartamentoDestino");
                         dtExportData.Columns.Remove("ConProvinciaDestino");
