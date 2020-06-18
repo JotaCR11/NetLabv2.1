@@ -1562,6 +1562,8 @@ namespace NetLab.Controllers
                 //dtExportData.Columns.Remove("ConMotivo");
                 dtExportData.Columns.Remove("tipoExamen");
                 dtExportData.Columns.Remove("FechaSiembraCultivo");
+                dtExportData.Columns.Remove("ConDireccionPaciente");
+                dtExportData.Columns.Remove("Telefono");
 
                 dtExportData.TableName = "Registros";
                 switch (tipoUsuario)
@@ -1615,8 +1617,8 @@ namespace NetLab.Controllers
                         dtExportData.Columns[14].ColumnName = "Fecha Recepción ROM";
                         dtExportData.Columns[15].ColumnName = "Fecha Verificación";
                         dtExportData.Columns[16].ColumnName = "Estatus Resultado";
-                        dtExportData.Columns[17].ColumnName = "Motivo";
-                        dtExportData.Columns[18].ColumnName = "Edad";
+                        //dtExportData.Columns[17].ColumnName = "Motivo";
+                        //dtExportData.Columns[18].ColumnName = "Edad";
                         //dtExportData.Columns[21].ColumnName = "Direccion de Paciente";
                         //dtExportData.Columns[22].ColumnName = "Telefono";
                         break;
