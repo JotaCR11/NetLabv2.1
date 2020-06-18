@@ -143,10 +143,16 @@ $(document).ready(function (e) {
     $.fn.setDefaultDatePicker = function () {
         //$("input.datepickerTelerik:text").kendoDatePicker({ culture: "es-PE" });
         var today = (new Date);
+        //var dateparts = today.toLocaleDateString().split('/');
+        //$(this).kendoDatePicker({
+        //    culture: "es-PE"
+        //});
         var dateparts = today.toLocaleDateString().split('/');
         $(this).kendoDatePicker({
-            culture: "es-PE"
+            culture: "es-PE",
+            max: new Date(dateparts[2], dateparts[1] - 1, dateparts[0])
         });
+        $(this).attr("readonly", "readonly");
     };
 
     //$(".datepickerMaxValue").setDatePickerWithMaxValue();
@@ -157,6 +163,7 @@ $(document).ready(function (e) {
             culture: "es-PE",
             max: new Date(dateparts[2], dateparts[1] - 1, dateparts[0])
         });
+        $(this).attr("readonly", "readonly");
     };
     $("#ExamenFiltro").autocomplete({
         source: function (request, response) {
