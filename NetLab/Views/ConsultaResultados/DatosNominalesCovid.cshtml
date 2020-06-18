@@ -161,10 +161,10 @@
                     <div class="col-md-2">
                         @Html.TextBox("codigoMuestra", (string)ViewBag.codigoMuestra, new { @class = "form-control" })
                     </div>
-                    <label class="control-label col-md-1">Doc. Referencia</label>
+                    @*<label class="control-label col-md-1">Doc. Referencia</label>
                     <div class="col-md-2">
                         @Html.TextBox("nroOficio", (string)ViewBag.nroOficio, new { @class = "form-control" })
-                    </div>
+                    </div>*@
 
                 </div>
             </div>
@@ -342,7 +342,7 @@
                                         <td>
                                             @Html.DisplayFor(modelItem => item.ConcodigoOrden)
                                         </td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConnroOficio)</td>
+                                        @*<td> @Html.DisplayFor(modelItem => item.ConnroOficio)</td>*@
                                         <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
                                         <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
                                         <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
@@ -517,14 +517,14 @@
         text-align: center;
     }
 
-    #dtConsultaExterna {
+    /*#dtConsultaExterna {
         width: 100% !important;
     }
 
     .dataTables_scroll .dataTables_scrollHead .dataTables_scrollHeadInner{
         width: 100% !important;
         padding-right: 0px !important;
-    }
+    }*/
         /*#dtConsultaExterna th, #dtConsultaExterna td {
             border: 1px solid black;
             padding: 3px;
