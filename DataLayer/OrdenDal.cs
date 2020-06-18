@@ -3125,10 +3125,10 @@ namespace DataLayer
                                 var obj = new OrdenIngresarResultadoVd();
                                 obj.ConFechaSolicitud = reader["FechaSolicitud"].ToString();
                                 obj.ConcodigoOrden = reader["codigoOrden"].ToString();
-                                obj.ConnroOficio = reader["nroOficio"].ToString();
+                                //obj.ConnroOficio = reader["nroOficio"].ToString();
                                 obj.ConEstablecimientoSolicitante = reader["EstablecimientoSolicitante"].ToString();
-                                obj.ConEstablecimientoLatitud = reader["Latitud"].ToString();
-                                obj.ConEstablecimientoLongitud = reader["Longitud"].ToString();
+                                //obj.ConEstablecimientoLatitud = reader["Latitud"].ToString();
+                                //obj.ConEstablecimientoLongitud = reader["Longitud"].ToString();
                                 obj.ConEESS_LAB_Destino = reader["EESS_LAB_Destino"].ToString();
                                 obj.tipoDocumento = reader["tipoDocumento"].ToString();
                                 //obj.ConDocIdentidad = reader["DocIdentidad"].ToString();
