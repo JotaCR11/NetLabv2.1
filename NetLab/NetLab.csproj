@@ -381,10 +381,6 @@
     <Content Include="bin\Newtonsoft.Json.dll" />
     <Content Include="bin\PagedList.dll" />
     <Content Include="bin\PagedList.Mvc.dll" />
-    <Content Include="bin\Renaes.dll" />
-    <Content Include="bin\Renaes.pdb" />
-    <Content Include="bin\Renaes.Test.dll" />
-    <Content Include="bin\Renaes.Test.pdb" />
     <Content Include="bin\Reniec.dll" />
     <Content Include="bin\Reniec.pdb" />
     <Content Include="bin\Reniec.Test.dll" />
