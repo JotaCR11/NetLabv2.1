@@ -3124,6 +3124,7 @@ namespace DataLayer
                             {
                                 var obj = new OrdenIngresarResultadoVd();
                                 obj.ConFechaSolicitud = reader["FechaSolicitud"].ToString();
+                                obj.fechaRegistroOrden = reader["fechaRegistroOrden"].ToString();
                                 obj.ConcodigoOrden = reader["codigoOrden"].ToString();
                                 //obj.ConnroOficio = reader["nroOficio"].ToString();
                                 obj.ConEstablecimientoSolicitante = reader["EstablecimientoSolicitante"].ToString();
