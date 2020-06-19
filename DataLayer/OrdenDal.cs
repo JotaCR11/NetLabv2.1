@@ -1723,6 +1723,7 @@ namespace DataLayer
                                 obj.ConEnfermedad = reader["Enfermedad"].ToString();
                                 obj.ConnombreExamen = reader["nombreExamen"].ToString();
                                 obj.ConnResultado = reader["convResultado"] == DBNull.Value ? "" : reader["convResultado"].ToString();
+                                //obj.fechaColeccion = reader["FechaColeccion"];
                                 obj.ConFechaHoraColeccion = reader["FechaHoraColeccion"] == DBNull.Value ? "" : reader["FechaHoraColeccion"].ToString();
                                 obj.ConFechaHoraRecepcionROM = reader["FechaHoraRecepcionROM"] == DBNull.Value ? "" : reader["FechaHoraRecepcionROM"].ToString();
                                 obj.ConFechaHoraRecepcionLAB = reader["FechaHoraRecepcionLAB"] == DBNull.Value ? "" : reader["FechaHoraRecepcionLAB"].ToString();
