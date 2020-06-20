@@ -408,15 +408,26 @@ namespace NetLab.Controllers
                         dtExportData.Columns[29].ColumnName = "Criterios de Rechazo";
                         dtExportData.Columns[30].ColumnName = "Observaciones de Rechazo";
                         dtExportData.Columns[31].ColumnName = "Fecha Colección";
-                        dtExportData.Columns[32].ColumnName = "Fecha Recepción ROM";
-                        dtExportData.Columns[33].ColumnName = "Fecha Recepción LAB";
-                        dtExportData.Columns[34].ColumnName = "Fecha Verificación";
-                        dtExportData.Columns[35].ColumnName = "Estatus Resultados";
-                        dtExportData.Columns[36].ColumnName = "Motivo";
-                        dtExportData.Columns[37].ColumnName = "Edad";
-                        dtExportData.Columns[38].ColumnName = "Genero";
-                        dtExportData.Columns[39].ColumnName = "Direccion de Paciente";
-                        dtExportData.Columns[40].ColumnName = "Telefono";
+                        dtExportData.Columns[32].ColumnName = "Hora Colección";
+                        dtExportData.Columns[33].ColumnName = "Fecha Recepción INS ROM";
+                        dtExportData.Columns[34].ColumnName = "Fecha Recepción ROM";
+                        dtExportData.Columns[35].ColumnName = "Hora Recepción ROM";
+                        dtExportData.Columns[36].ColumnName = "Fecha Recepción LAB";
+                        dtExportData.Columns[37].ColumnName = "Hora Recepción LAB";
+                        dtExportData.Columns[38].ColumnName = "Fecha Verificación";
+                        dtExportData.Columns[39].ColumnName = "Hora Verificación";
+
+                        dtExportData.Columns[40].ColumnName = "Fecha Registro Orden";
+                        dtExportData.Columns[41].ColumnName = "Hora Registro Orden";
+                        dtExportData.Columns[42].ColumnName = "Fecha Registro Recepcion Muestra";
+                        dtExportData.Columns[43].ColumnName = "Hora Registro Recepcion Muestra";
+
+                        dtExportData.Columns[44].ColumnName = "Estatus Resultados";
+                        dtExportData.Columns[45].ColumnName = "Motivo";
+                        dtExportData.Columns[46].ColumnName = "Edad";
+                        dtExportData.Columns[47].ColumnName = "Genero";
+                        dtExportData.Columns[48].ColumnName = "Direccion de Paciente";
+                        dtExportData.Columns[49].ColumnName = "Telefono";
                         break;
                     case 67:
 

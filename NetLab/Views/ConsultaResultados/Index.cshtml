@@ -797,54 +797,58 @@
                             <tbody>
                                 @foreach (OrdenIngresarResultadoVd item in Model)
                                 {
-                                    <tr style="vertical-align:middle; text-align:center">
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.ConFechaSolicitud)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.ConcodigoOrden)
-                                        </td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConnroOficio)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDisaOrigen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConRedOrigen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConMicroRedOrigen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDepartamentoDestino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConProvinciaDestino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDistritoDestino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDisaDestino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConRedDestino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConMicroRedDestino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConEESS_LAB_Destino)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDocIdentidad)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConfechaNacimiento)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConnombrePaciente)</td>
+                                <tr style="vertical-align:middle; text-align:center">
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ConFechaSolicitud)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ConcodigoOrden)
+                                    </td>
+                                    <td> @Html.DisplayFor(modelItem => item.ConnroOficio)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDisaOrigen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConRedOrigen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConMicroRedOrigen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDepartamentoDestino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConProvinciaDestino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDistritoDestino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDisaDestino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConRedDestino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConMicroRedDestino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConEESS_LAB_Destino)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDocIdentidad)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConfechaNacimiento)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConnombrePaciente)</td>
 
-                                        @*YRCA*@
+                                    @*YRCA*@
 
-                                        <td>@Html.DisplayFor(modelItem => item.ConEdad)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConDireccionPaciente)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConSexo)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConEdad)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConDireccionPaciente)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConSexo)</td>
 
-                                        <td>@Html.DisplayFor(modelItem => item.ConID_Muestra)</td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConTipoMuestra) </td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConEnfermedad) </td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConnombreExamen) </td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConComponente) </td>
-                                        <td> @Html.DisplayFor(modelItem => item.ConnResultado) </td>
-                                        <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ObservacionRechazo)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechAddExamen)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConEstatusResultado)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConID_Muestra)</td>
+                                    <td> @Html.DisplayFor(modelItem => item.ConTipoMuestra) </td>
+                                    <td> @Html.DisplayFor(modelItem => item.ConEnfermedad) </td>
+                                    <td> @Html.DisplayFor(modelItem => item.ConnombreExamen) </td>
+                                    <td> @Html.DisplayFor(modelItem => item.ConComponente) </td>
+                                    <td> @Html.DisplayFor(modelItem => item.ConnResultado) </td>
+                                    <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ObservacionRechazo)</td>
+                                    @*<td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>*@
+                                    <td>@item.ConFechaHoraColeccion.Substring(0, 10)</td>
+                                    <td>@item.ConFechaHoraRecepcionROM.Substring(0, 10)</td>
+                                    <td>@item.ConFechaHoraRecepcionLAB</td>
+                                    <td>@item.ConFechaHoravalidado</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConFechAddExamen)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConEstatusResultado)</td>
 
-                                    </tr>
+                                </tr>
                                 }
                             </tbody>
                             break;

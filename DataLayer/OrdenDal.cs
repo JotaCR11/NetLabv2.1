@@ -1723,10 +1723,13 @@ namespace DataLayer
                                 obj.ConEnfermedad = reader["Enfermedad"].ToString();
                                 obj.ConnombreExamen = reader["nombreExamen"].ToString();
                                 obj.ConnResultado = reader["convResultado"] == DBNull.Value ? "" : reader["convResultado"].ToString();
-                                //obj.fechaColeccion = reader["FechaColeccion"];
-                                obj.ConFechaHoraColeccion = reader["FechaHoraColeccion"] == DBNull.Value ? "" : reader["FechaHoraColeccion"].ToString();
-                                obj.ConFechaHoraRecepcionROM = reader["FechaHoraRecepcionROM"] == DBNull.Value ? "" : reader["FechaHoraRecepcionROM"].ToString();
-                                obj.ConFechaHoraRecepcionLAB = reader["FechaHoraRecepcionLAB"] == DBNull.Value ? "" : reader["FechaHoraRecepcionLAB"].ToString();
+                                obj.ConFechaHoraColeccion = reader["FechaColeccion"] == DBNull.Value ? "" : reader["FechaColeccion"].ToString();
+                                obj.ConHoraColeccion = reader["HoraColeccion"] == DBNull.Value ? "" : reader["HoraColeccion"].ToString();
+                                obj.ConFechaHoraRecepcionInsROM = reader["FechaRecepcionInsRom"] == DBNull.Value ? "" : reader["FechaRecepcionInsRom"].ToString();
+                                obj.ConFechaHoraRecepcionROM = reader["FechaRecepcionROM"] == DBNull.Value ? "" : reader["FechaRecepcionROM"].ToString();
+                                obj.ConHoraRecepcionROM = reader["HoraRecepcionROM"] == DBNull.Value ? "" : reader["HoraRecepcionROM"].ToString();
+                                obj.ConFechaHoraRecepcionLAB = reader["FechaRecepcionLAB"] == DBNull.Value ? "" : reader["FechaRecepcionLAB"].ToString();
+                                obj.ConHoraRecepcionLAB = reader["HoraRecepcionLAB"] == DBNull.Value ? "" : reader["HoraRecepcionLAB"].ToString();
                                 obj.ConMuestraConforme = reader["MuestraConforme"] == DBNull.Value ? "" : reader["MuestraConforme"].ToString();
                                 obj.criteriosRechazo = reader["CriteriosRechazo"].ToString();
                                 obj.ObservacionRechazo = reader["ObservacionRechazo"].ToString();
@@ -1743,8 +1746,12 @@ namespace DataLayer
                                 //    obj.criteriosRechazo = "";
                                 //}
 
-
-                                obj.ConFechaHoravalidado = reader["FechaHoraValidado"] == DBNull.Value ? "" : reader["FechaHoraValidado"].ToString();
+                                obj.ConFechaHoravalidado = reader["FechaValidado"] == DBNull.Value ? "" : reader["FechaValidado"].ToString();
+                                obj.ConHoravalidado = reader["HoraValidado"] == DBNull.Value ? "" : reader["HoraValidado"].ToString();
+                                obj.fechaRegistroOrden = reader["fechaRegistroOrden"] == DBNull.Value ? "" : reader["fechaRegistroOrden"].ToString();
+                                obj.HoraRegistroOrden = reader["HoraRegistroOrden"] == DBNull.Value ? "" : reader["HoraRegistroOrden"].ToString();
+                                obj.fechaRegistroRecepcionMuestra = reader["fechaRegistroRecepcionMuestra"] == DBNull.Value ? "" : reader["fechaRegistroRecepcionMuestra"].ToString();
+                                obj.HoraRegistroRecepcionMuestra = reader["HoraRegistroRecepcionMuestra"] == DBNull.Value ? "" : reader["HoraRegistroRecepcionMuestra"].ToString();
                                 obj.ConEstatusResultado = reader["EstatusResultado"] == DBNull.Value ? "" : reader["EstatusResultado"].ToString();
                                 obj.ConEstatusE = reader["EstatusE"].ToString();
                                 obj.idOrden = (Guid)reader["idorden"];
