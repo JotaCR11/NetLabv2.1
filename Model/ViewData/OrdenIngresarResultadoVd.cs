@@ -78,6 +78,7 @@ namespace Model.ViewData
 
 
         public string ConFechaSolicitud { get; set; }
+        public string fechaRegistroOrden { get; set; }
         public string ConcodigoOrden { get; set; }
         public string ConnroOficio { get; set; }
         public string ConDepartamentoOrigen { get; set; }
@@ -131,7 +132,6 @@ namespace Model.ViewData
 
         public Guid idOrdenExamen { get; set; }
         public string Telefono { get; set; }
-
     }
 
     [Serializable]
