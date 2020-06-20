@@ -1733,7 +1733,7 @@ namespace DataLayer
                                 obj.ConMuestraConforme = reader["MuestraConforme"] == DBNull.Value ? "" : reader["MuestraConforme"].ToString();
                                 obj.criteriosRechazo = reader["CriteriosRechazo"].ToString();
                                 obj.ObservacionRechazo = reader["ObservacionRechazo"].ToString();
-
+                                 
                                 //if (reader["CriteriosRechazo"] != DBNull.Value && reader["CriteriosRechazoRom"] == DBNull.Value)
                                 //{
                                 //    obj.criteriosRechazo = reader["CriteriosRechazo"].ToString();
