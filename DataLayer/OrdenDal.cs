@@ -1733,7 +1733,6 @@ namespace DataLayer
                                 obj.ConMuestraConforme = reader["MuestraConforme"] == DBNull.Value ? "" : reader["MuestraConforme"].ToString();
                                 obj.criteriosRechazo = reader["CriteriosRechazo"].ToString();
                                 obj.ObservacionRechazo = reader["ObservacionRechazo"].ToString();
-                                 
                                 //if (reader["CriteriosRechazo"] != DBNull.Value && reader["CriteriosRechazoRom"] == DBNull.Value)
                                 //{
                                 //    obj.criteriosRechazo = reader["CriteriosRechazo"].ToString();
@@ -1745,7 +1744,6 @@ namespace DataLayer
                                 //{
                                 //    obj.criteriosRechazo = "";
                                 //}
-
                                 obj.ConFechaHoravalidado = reader["FechaValidado"] == DBNull.Value ? "" : reader["FechaValidado"].ToString().Substring(0, 10);
                                 obj.ConHoravalidado = reader["HoraValidado"] == DBNull.Value ? "" : reader["HoraValidado"].ToString().Substring(0, 5);
                                 obj.fechaRegistroOrden = reader["fechaRegistroOrden"] == DBNull.Value ? "" : reader["fechaRegistroOrden"].ToString().Substring(0, 10);
