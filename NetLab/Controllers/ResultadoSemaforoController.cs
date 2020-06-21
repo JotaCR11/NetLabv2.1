@@ -4,6 +4,7 @@ using ClosedXML.Excel;
 using DataLayer;
 using Model;
 using Model.ViewData;
+using NetLab.Extensions.ActionResults;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -138,6 +139,15 @@ namespace NetLab.Controllers
             dtExportData.Columns.Remove("ConnResultado");
             dtExportData.Columns.Remove("ConMuestraConforme");
             dtExportData.Columns.Remove("criteriosRechazo");
+            dtExportData.Columns.Remove("ConHoraColeccion");
+            dtExportData.Columns.Remove("ConFechaHoraRecepcionInsRom");
+            dtExportData.Columns.Remove("ConHoraRecepcionROM");
+            dtExportData.Columns.Remove("ConHoraRecepcionLab");
+            dtExportData.Columns.Remove("ConHoraValidado");
+            dtExportData.Columns.Remove("fechaRegistroOrden");
+            dtExportData.Columns.Remove("horaRegistroOrden");
+            dtExportData.Columns.Remove("fechaRegistroRecepcionMuestra");
+            dtExportData.Columns.Remove("horaRegistroRecepcionMuestra");
             dtExportData.Columns.Remove("ConEstatusResultado");
             dtExportData.Columns.Remove("ConEstatusE");
             dtExportData.Columns.Remove("ConFechAddExamen");
@@ -152,6 +162,7 @@ namespace NetLab.Controllers
             dtExportData.Columns.Remove("ConMotivo");
             dtExportData.Columns.Remove("tipoExamen");
             dtExportData.Columns.Remove("FechaSiembraCultivo");
+            dtExportData.Columns.Remove("Telefono");
 
             dtExportData.TableName = "Registros";
 
@@ -172,7 +183,7 @@ namespace NetLab.Controllers
             dtExportData.Columns[14].ColumnName = "Color";
             dtExportData.Columns[15].ColumnName = "Días";
             dtExportData.Columns[16].ColumnName = "Catálogo";
-            
+
 
             using (XLWorkbook wb = new XLWorkbook())
             {
@@ -180,22 +191,8 @@ namespace NetLab.Controllers
                 wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
                 wb.Style.Font.Bold = true;
 
-                Response.Clear();
-                Response.Buffer = true;
-                Response.Charset = "";
-                Response.ContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-                Response.AddHeader("content-disposition", "attachment;filename= ResultadoBusqueda.xlsx");
-
-                using (MemoryStream MyMemoryStream = new MemoryStream())
-                {
-                    wb.SaveAs(MyMemoryStream);
-                    MyMemoryStream.WriteTo(Response.OutputStream);
-                    Response.Flush();
-                    Response.End();
-                }
+                return new ExcelResult(wb, "SemaforoResultados");
             }
-
-            return View();
         }
 
         /// <summary>

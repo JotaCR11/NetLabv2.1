@@ -1049,6 +1049,7 @@ namespace DataLayer
                     InputParameterAdd.Int(objCommandr, "idLaboratorioOrigen", item.idLaboratorioOrigen);
                     InputParameterAdd.Int(objCommandr, "idUsuarioEdicion", idUsuarioEdicion);
                     InputParameterAdd.Int(objCommandr, "derivar", item.derivar);//juan muga
+                    InputParameterAdd.DateTime(objCommandr, "fechaRecepcion", item.fechaRecepcion);
 
                     DataTable dataMuestrasReferenciar = Execute(objCommandr);
                 }

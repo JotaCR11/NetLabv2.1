@@ -29,6 +29,10 @@
     {
         tipoUsuario = "2-5";
     }
+    if (tipoUsuario == "1" || tipoUsuario == "4")
+    {
+        tipoUsuario = "1-4";
+    }
 
 
     string checkedReg = "checked";
@@ -641,7 +645,7 @@
                 <table id="dtConsultaExterna" border="1">
                     @switch (tipoUsuario)
                     {
-                        case "1":
+                        case "1-4":
                             <thead>
                                 <tr>
                                     <th>Paciente</th>
@@ -690,7 +694,7 @@
                                         <td>@Html.DisplayFor(modelItem => item.ConEdad)</td>
                                         <td>@Html.DisplayFor(modelItem => item.ConnombreExamen) </td>
                                         <td>@Html.DisplayFor(modelItem => item.ConTipoMuestra) </td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion) - @Html.DisplayFor(modelItem => item.ConHoraColeccion)</td>
                                         <td>@Html.DisplayFor(modelItem => item.ConcodigoOrden)</td>
                                         <td>@Html.DisplayFor(modelItem => item.ConID_Muestra)</td>
                                         <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
@@ -837,14 +841,10 @@
                                     <td> @Html.DisplayFor(modelItem => item.ConnResultado) </td>
                                     <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
                                     <td>@Html.DisplayFor(modelItem => item.ObservacionRechazo)</td>
-                                    @*<td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>*@
-                                    <td>@item.ConFechaHoraColeccion.Substring(0, 10)</td>
-                                    <td>@item.ConFechaHoraRecepcionROM.Substring(0, 10)</td>
-                                    <td>@item.ConFechaHoraRecepcionLAB</td>
-                                    <td>@item.ConFechaHoravalidado</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion) - @Html.DisplayFor(modelItem => item.ConHoraColeccion)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM) - @Html.DisplayFor(modelItem => item.ConHoraRecepcionROM)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB) - @Html.DisplayFor(modelItem => item.ConHoraRecepcionLAB)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado) - @Html.DisplayFor(modelItem => item.ConHoravalidado)</td>
                                     <td>@Html.DisplayFor(modelItem => item.ConFechAddExamen)</td>
                                     <td>@Html.DisplayFor(modelItem => item.ConEstatusResultado)</td>
 
@@ -880,7 +880,7 @@
                                         <td>@Html.DisplayFor(modelItem => item.ConEESS_LAB_Destino)</td>
                                         <td>@Html.DisplayFor(modelItem => item.ConnombreExamen)</td>  
                                         <td>@Html.DisplayFor(modelItem => item.ConEstatusResultado)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion) - @Html.DisplayFor(modelItem => item.ConHoraColeccion)</td>
                                         <td> @Html.DisplayFor(modelItem => item.ConnResultado) </td>
                                         <td> @Html.DisplayFor(modelItem => item.criteriosRechazo) </td>
                                       

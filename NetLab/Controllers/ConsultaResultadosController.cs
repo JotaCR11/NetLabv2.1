@@ -321,6 +321,7 @@ namespace NetLab.Controllers
                 switch (tipoUsuario)
                 {
                     case 1:
+                    case 4:
 
                         dtExportData.Columns.Remove("ConFechaSolicitud");
                         dtExportData.Columns.Remove("ConnroOficio");
@@ -343,9 +344,14 @@ namespace NetLab.Controllers
                         dtExportData.Columns.Remove("ConComponente");
                         dtExportData.Columns.Remove("ConMuestraConforme");
                         dtExportData.Columns.Remove("criteriosRechazo");
-                        //dtExportData.Columns.Remove("ConFechaHoraRecepcionRom");
+                        dtExportData.Columns.Remove("ConFechaHoraRecepcionInsRom");
                         dtExportData.Columns.Remove("ConFechaHoraRecepcionLAB");
+                        dtExportData.Columns.Remove("ConHoraRecepcionLAB");
                         //dtExportData.Columns.Remove("ConFechaHoraValidado");
+                        dtExportData.Columns.Remove("fechaRegistroOrden");
+                        dtExportData.Columns.Remove("horaRegistroOrden");
+                        dtExportData.Columns.Remove("fechaRegistroRecepcionMuestra");
+                        dtExportData.Columns.Remove("horaRegistroRecepcionMuestra");
                         dtExportData.Columns.Remove("ConSexo");
                         dtExportData.Columns.Remove("ObservacionRechazo");
                         //dtExportData.Columns.Remove("Catalogo");
@@ -365,14 +371,17 @@ namespace NetLab.Controllers
                         dtExportData.Columns[12].ColumnName = "Tipo de Muestra";
                         dtExportData.Columns[13].ColumnName = "Nombre de Examen";
                         dtExportData.Columns[14].ColumnName = "Resultado";
-                        dtExportData.Columns[15].ColumnName = "Fecha Hora Muestra";
-                        dtExportData.Columns[16].ColumnName = "Fecha Recepción ROM";
-                        dtExportData.Columns[17].ColumnName = "Fecha Verificación";
-                        dtExportData.Columns[18].ColumnName = "Estatus Resultado";
-                        dtExportData.Columns[19].ColumnName = "Motivo";
-                        dtExportData.Columns[20].ColumnName = "Edad";
-                        dtExportData.Columns[21].ColumnName = "Direccion de Paciente";
-                        dtExportData.Columns[22].ColumnName = "Telefono";
+                        dtExportData.Columns[15].ColumnName = "Fecha Colección";
+                        dtExportData.Columns[16].ColumnName = "Hora Colección";
+                        dtExportData.Columns[17].ColumnName = "Fecha Recepción ROM";
+                        dtExportData.Columns[18].ColumnName = "Hora Recepción ROM";
+                        dtExportData.Columns[19].ColumnName = "Fecha Verificación";
+                        dtExportData.Columns[20].ColumnName = "Hora Verificación";
+                        dtExportData.Columns[21].ColumnName = "Estatus Resultado";
+                        dtExportData.Columns[22].ColumnName = "Motivo";
+                        dtExportData.Columns[23].ColumnName = "Edad";
+                        dtExportData.Columns[24].ColumnName = "Direccion de Paciente";
+                        dtExportData.Columns[25].ColumnName = "Telefono";
                         break;
 
                     case 5:
@@ -453,9 +462,14 @@ namespace NetLab.Controllers
                         dtExportData.Columns.Remove("ConComponente");
                         dtExportData.Columns.Remove("ConMuestraConforme");
                         dtExportData.Columns.Remove("criteriosRechazo");
-                        //dtExportData.Columns.Remove("ConFechaHoraRecepcionRom");
+                        dtExportData.Columns.Remove("ConFechaHoraRecepcionInsRom");
                         dtExportData.Columns.Remove("ConFechaHoraRecepcionLAB");
+                        dtExportData.Columns.Remove("ConHoraRecepcionLAB");
                         //dtExportData.Columns.Remove("ConFechaHoraValidado");
+                        dtExportData.Columns.Remove("fechaRegistroOrden");
+                        dtExportData.Columns.Remove("horaRegistroOrden");
+                        dtExportData.Columns.Remove("fechaRegistroRecepcionMuestra");
+                        dtExportData.Columns.Remove("horaRegistroRecepcionMuestra");
                         dtExportData.Columns.Remove("ObservacionRechazo");
                         dtExportData.Columns.Remove("ConnombrePaciente");
                         dtExportData.Columns.Remove("ConID_Muestra");
@@ -474,14 +488,17 @@ namespace NetLab.Controllers
                         dtExportData.Columns[8].ColumnName = "Documento de Indentidad";
                         dtExportData.Columns[9].ColumnName = "Nombre de Examen";
                         dtExportData.Columns[10].ColumnName = "Resultado";
-                        dtExportData.Columns[11].ColumnName = "Fecha Hora Muestra";
-                        dtExportData.Columns[12].ColumnName = "Fecha Recepción ROM";
-                        dtExportData.Columns[13].ColumnName = "Fecha Verificación";
-                        dtExportData.Columns[14].ColumnName = "Estatus Resultado";
-                        dtExportData.Columns[15].ColumnName = "Motivo";
-                        dtExportData.Columns[16].ColumnName = "Edad";
-                        dtExportData.Columns[17].ColumnName = "Sexo";
-                        dtExportData.Columns[18].ColumnName = "Telefono";
+                        dtExportData.Columns[11].ColumnName = "Fecha Colección";
+                        dtExportData.Columns[12].ColumnName = "Hora Colección";
+                        dtExportData.Columns[13].ColumnName = "Fecha Recepción ROM";
+                        dtExportData.Columns[14].ColumnName = "Hora Recepción ROM";
+                        dtExportData.Columns[15].ColumnName = "Fecha Verificación";
+                        dtExportData.Columns[16].ColumnName = "Hora Verificación";
+                        dtExportData.Columns[17].ColumnName = "Estatus Resultado";
+                        dtExportData.Columns[18].ColumnName = "Motivo";
+                        dtExportData.Columns[19].ColumnName = "Edad";
+                        dtExportData.Columns[20].ColumnName = "Sexo";
+                        dtExportData.Columns[21].ColumnName = "Telefono";
                         break;
                     default:
                         dtExportData.Columns[0].ColumnName = "Fecha Solicitud";
@@ -535,7 +552,7 @@ namespace NetLab.Controllers
                     wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
                     wb.Style.Font.Bold = true;
 
-                    return new ExcelResult(wb, "CodigosGenerados");
+                    return new ExcelResult(wb, "Resultados");
 
                     //Response.Clear();
                     //Response.Buffer = true;
