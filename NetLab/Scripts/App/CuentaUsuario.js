@@ -53,6 +53,21 @@ function ValidarSolicitud(idSolicitudUsuario) {
 }
 
 $(document).ready(function () {
+
+    $("#btnBuscarValidar").click(function () {
+        var dni = $('#dniPr').val();
+        $.ajax({
+            url: URL_BASE + "CuentaUsuario/ValidarPersona",
+            cache: false,
+            method: "POST",
+            data: { nroDocumento: dni },
+            success: function (response) {
+                $("#ejecutor").val(response);
+            },
+        });
+    });
+
+
     var myDate = new Date();
     var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
     var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);

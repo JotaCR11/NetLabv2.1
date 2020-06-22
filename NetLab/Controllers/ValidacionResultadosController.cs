@@ -193,7 +193,7 @@ namespace NetLab.Controllers
 
                     if (datos.Envio == 1 && datos.CelularPaciente != null)
                     {
-                        m.message = "Estimado(a), se le comunica que su resultado de laboratorio al momento de toma de muestra, para COVID-19 es " + datos.Resultado;
+                        m.message = datos.Resultado;
                         m.phone = datos.CelularPaciente;
                         string send = SendAlertaPaciente(m);
                         corte = "despues de SendAlertaPaciente - resultado: " + send;
@@ -633,6 +633,21 @@ namespace NetLab.Controllers
             {
                 sIdOrden = resultadoBl.UpdateResultadoPruebaRapida(Guid.Parse(element), "Registro prueba rápida.", 1, Logueado.idUsuario);
             }
+
+            var datos = resultadoBl.GetDatosCorreo(idOrdenExamen.ToString());
+            if (datos.CorreoSolicitante != "")
+            {
+                EnviarCorreo(datos);
+            }
+            Mensaje m = new Mensaje();
+
+            if (datos.Envio == 1 && datos.CelularPaciente != null)
+            {
+                m.message = datos.Resultado;
+                m.phone = datos.CelularPaciente;
+                string send = SendAlertaPaciente(m);
+            }
+
             int idLaboratorio = Convert.ToInt32(sIdOrden);
             return idLaboratorio;
             /////////

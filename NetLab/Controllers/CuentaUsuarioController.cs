@@ -54,6 +54,18 @@ namespace NetLab.Controllers
             return View(usuario);
         }
 
+        public string ValidarPersona(string nroDocumento)
+        {
+            //Session["ejecutor"] = null;
+            Usuario usuario = new Usuario();
+            UsuarioBl usuarioBl = new UsuarioBl();
+            usuario = usuarioBl.ValidarDatosUsuario(usuario, nroDocumento);
+            string ejecutor = usuario.nombres + " " + usuario.apellidoPaterno + " " + usuario.apellidoMaterno;
+            ViewBag.MensajeServicio = usuarioBl.ErrorMessage;
+            //Session["ejecutor"] = usuario;
+            return ejecutor;
+        }
+
         public JsonResult GetEstablecimientos(string Prefix)
         {
             var establecimientoBl = new EstablecimientoDal();
