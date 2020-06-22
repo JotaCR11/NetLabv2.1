@@ -167,8 +167,8 @@
                                 <th>Fecha - Hora Obtención</th>
                                 <th>Examen</th>
                                 @*@*<th>Tipo</th>*@ <!--muestra primaria: 1 / alicuota: 2-->
-                                <th>Fecha Recibido</th>
-                                <th>Hora Recibido</th>
+                                <th>Fecha Recepción Muestra</th>
+                                <th>Hora Recepción</th>
                                 <th>Muestra Conforme</th>
                                 <th width="340">Motivos de Rechazo</th>
                                 </thead>
@@ -200,7 +200,7 @@
                                                     }
                                                 </td>*@
                                             @*Juan Muga - permitir ingreso manual de fechas*@
-                                            <td>@Html.TextBox("fechaRecepcion", "", new { @id = "fechaRecepcion" + nombre, @class = "inFechaRec2 datePickerWidth datepickerRecepcion dateOnly", name = "fechaRecepcion[]", autocomplete = "off" })</td>
+                                            <td>@Html.TextBox("fechaRecepcion", "", new { @id = "fechaRecepcion" + nombre, @class = "form-control input-sm datepickerMaxValue dateOnly", name = "fechaRecepcion[]", Style = "width: 105px;", autocomplete = "off", placeholder = "dd/mm/yyyy"})</td>
                                             <td>@Html.TextBox("horaRecepcion", "", new { @id = "horaRecepcion" + nombre, @class = "inHoraRec2 hourPickerWidth", name = "horaRecepcion[]" })</td>
                                             <td align="center">
 
@@ -237,7 +237,7 @@
         //    columns: 2,
         //    placeholder: 'Select options'
         //});
-
+        
         $(".datepickerMaxValue").setDatePickerWithMaxValue();
         $('.selMotivoRechazo').change(function () {
         }).multipleSelect({
