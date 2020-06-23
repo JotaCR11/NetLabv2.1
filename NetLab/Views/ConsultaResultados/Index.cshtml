@@ -13,7 +13,7 @@
 @*@model Model.OrdenIngresarResultadoVd*@
 
 @{
-
+    int totalOrdenes = ViewBag.TotalOrdenes == null ? 0 : (int)ViewBag.TotalOrdenes;
     var instituciones = ViewBag.instituciones as List<Institucion>;
     var disas = ViewBag.disas as List<DISA>;
     var redes = ViewBag.redes as List<Red>;
@@ -639,6 +639,10 @@
         {
             if (Model.Count() > 0)
             {
+                if(totalOrdenes > 100)
+                {
+                    <span>*Su búsqueda tiene @totalOrdenes resultados. Para visualizar todos los resultados descargue el archivo excel en el siguiente enlace.</span><br />
+                }
                 <a href="@(Url.Action("ExportExcel", "ConsultaResultados", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>
                 <br />
 
@@ -922,11 +926,16 @@
                 "scrollY": "600px",
                 "scrollX": "200px",
                 "scrollCollapse": true,
-                "searching": true
+                "searching": true,
+                //"info": "Mostrando _START_ - _END_ de un total de @totalOrdenes entradas"
             });
             $('.dataTables_length').addClass('bs-select');
  
-
+            @*var oldhtml = $('#dtConsultaExterna_info').html();
+            if (oldhtml) {
+                var newhtml = oldhtml.replace(/50/g, @totalOrdenes);
+                $('#dtConsultaExterna_info').html(newhtml);
+            }*@
         })
 
     </script>
