@@ -53,17 +53,28 @@ namespace NetLab.Controllers
 
             return View(usuario);
         }
-
+        [AllowAnonymous]
         public string ValidarPersona(string nroDocumento)
         {
-            //Session["ejecutor"] = null;
             Usuario usuario = new Usuario();
             UsuarioBl usuarioBl = new UsuarioBl();
-            usuario = usuarioBl.ValidarDatosUsuario(usuario, nroDocumento);
-            string ejecutor = usuario.nombres + " " + usuario.apellidoPaterno + " " + usuario.apellidoMaterno;
-            ViewBag.MensajeServicio = usuarioBl.ErrorMessage;
-            //Session["ejecutor"] = usuario;
-            return ejecutor;
+            string userSol = "";
+            var usuarios = usuarioBl.GetUsuarios("", "", "", "", nroDocumento, 0);
+            if (usuarios == null)
+            {
+                usuario = usuarioBl.ValidarDatosUsuario(usuario, nroDocumento);
+                userSol = "1" + "|" + usuario.nombres + "|" + usuario.apellidoPaterno + "|" + usuario.apellidoMaterno + "|" + "1";
+            }
+            else
+            {
+                userSol = "0" + "|" + usuarios[0].nombres + "|" + usuarios[0].apellidoPaterno + "|" + usuarios[0].apellidoMaterno + "|" +
+                    usuarios[0].codigoColegio + "|"+ usuarios[0].correo + "|"+ usuarios[0].cargo + "|"+ usuarios[0].profesion+ "|"+
+                    usuarios[0].login + "|" + "2";
+            }
+
+            
+
+            return userSol;
         }
 
         public JsonResult GetEstablecimientos(string Prefix)

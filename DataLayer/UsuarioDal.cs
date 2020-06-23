@@ -371,7 +371,9 @@ namespace DataLayer
                     usuario.tipo = int.Parse(row["idTipoUsuario"].ToString()); //1:tipo admin | 2:tipo region
                 usuario.estatus = int.Parse(row["estatus"].ToString()); //0: no validado | 1: validado
                 usuario.estado = int.Parse(row["estado"].ToString());
-
+                usuario.cargo = row["cargo"].ToString();
+                usuario.profesion = int.Parse(row["idprofesion"].ToString());
+                usuario.componente = int.Parse(row["idcomponente"].ToString());
                 listaUsuarios.Add(usuario);
             }
 
