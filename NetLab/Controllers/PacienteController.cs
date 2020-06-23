@@ -999,38 +999,42 @@ namespace NetLab.Controllers
         public List<SelectListItem> ObtenerListaTipoDocumento()
         {
             List<SelectListItem> resultado = new List<SelectListItem>();
+            List<ListaDetalle> opciones = new List<ListaDetalle>();
             if (Session["ListaTipoDocumento"] != null)
             {
                 if (!((List<SelectListItem>)Session["ListaTipoDocumento"]).Any())
                 {
-                    resultado = CargarListaTipoDocumento();
+                    opciones = CargarListaTipoDocumento();
                 }
                 else
                 {
-                    resultado = (List<SelectListItem>)Session["ListaTipoDocumento"];
+                    opciones = (List<ListaDetalle>)Session["ListaTipoDocumento"];
                 }
             }
             else
             {
-                resultado = CargarListaTipoDocumento();
+                opciones = CargarListaTipoDocumento();
             }
 
-            Session["ListaTipoDocumento"] = resultado;
-            return resultado;
-        }
-
-        public List<SelectListItem> CargarListaTipoDocumento()
-        {
-            var listaBl = new ListaBl();
             var tipoDocumentoList = new List<SelectListItem>();
-            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
+            foreach (var itemDetalle in opciones)
+            {
                 tipoDocumentoList.Add(new SelectListItem
                 {
                     Text = itemDetalle.Glosa,
                     Value = Convert.ToString(itemDetalle.IdDetalleLista)
                 });
+            }
 
+            Session["ListaTipoDocumento"] = opciones;
             return tipoDocumentoList;
+        }
+
+        public List<ListaDetalle> CargarListaTipoDocumento()
+        {
+            var listaBl = new ListaBl();
+            var resultado = listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle;
+            return resultado;
         }
     }
 }
