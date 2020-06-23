@@ -998,11 +998,10 @@ namespace NetLab.Controllers
 
         public List<SelectListItem> ObtenerListaTipoDocumento()
         {
-            List<SelectListItem> resultado = new List<SelectListItem>();
             List<ListaDetalle> opciones = new List<ListaDetalle>();
             if (Session["ListaTipoDocumento"] != null)
             {
-                if (!((List<SelectListItem>)Session["ListaTipoDocumento"]).Any())
+                if (!((List<ListaDetalle>)Session["ListaTipoDocumento"]).Any())
                 {
                     opciones = CargarListaTipoDocumento();
                 }
