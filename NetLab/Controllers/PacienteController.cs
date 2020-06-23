@@ -762,27 +762,21 @@ namespace NetLab.Controllers
         }
         public ActionResult PacienteCoronavirus(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
-            var listaBl = new ListaBl();
             var tipoDocumentoList = new List<SelectListItem>();
-            var tipoDocumentoCriteria = tipoDocumento ?? -1;
-            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
-                tipoDocumentoList.Add(new SelectListItem
-                {
-                    Text = itemDetalle.Glosa,
-                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
-                });
-
+            tipoDocumentoList = ObtenerListaTipoDocumento();
             ViewBag.tipoDocumentoList = tipoDocumentoList;
+            if (string.IsNullOrWhiteSpace(NroDocumento) && string.IsNullOrWhiteSpace(nombre) && string.IsNullOrWhiteSpace(apellidoPaterno) && string.IsNullOrWhiteSpace(apellidoMaterno))
+            {
+                return View("PacienteCoronavirus");
+            }
+
             ViewBag.nombre = nombre;
             ViewBag.NroDocumento = NroDocumento;
             ViewBag.apellidoPaterno = apellidoPaterno;
             ViewBag.apellidoMaterno = apellidoMaterno;
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
-            //if (string.IsNullOrEmpty(NroDocumento) || string.IsNullOrEmpty(nombre) || string.IsNullOrEmpty(apellidoPaterno))
-            //{
-            //    return View("PacienteCoronavirus");
-            //}
+            
             pacienteList = pacienteBL.GetDatosPacienteByNroDocumentoCoronavirus(NroDocumento, nombre, apellidoPaterno, apellidoMaterno, Logueado.idUsuario.ToString());
             var pageNumber = page ?? 1;
             var tipoPage = 1;
@@ -796,27 +790,21 @@ namespace NetLab.Controllers
         //Paciente/PacienteTbc - seguimiento de pacientes solo para enfermedad TBC
         public ActionResult PacienteTbc(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
-            var listaBl = new ListaBl();
             var tipoDocumentoList = new List<SelectListItem>();
-            var tipoDocumentoCriteria = tipoDocumento ?? -1;
-            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
-                tipoDocumentoList.Add(new SelectListItem
-                {
-                    Text = itemDetalle.Glosa,
-                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
-                });
-
+            tipoDocumentoList = ObtenerListaTipoDocumento();
             ViewBag.tipoDocumentoList = tipoDocumentoList;
+            if (string.IsNullOrWhiteSpace(NroDocumento) && string.IsNullOrWhiteSpace(nombre) && string.IsNullOrWhiteSpace(apellidoPaterno) && string.IsNullOrWhiteSpace(apellidoMaterno))
+            {
+                return View("PacienteTbc");
+            }
+
             ViewBag.nombre = nombre;
             ViewBag.NroDocumento = NroDocumento;
             ViewBag.apellidoPaterno = apellidoPaterno;
             ViewBag.apellidoMaterno = apellidoMaterno;
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
-            //if (string.IsNullOrEmpty(NroDocumento) || string.IsNullOrEmpty(nombre) || string.IsNullOrEmpty(apellidoPaterno))
-            //{
-            //    return View("PacienteCoronavirus");
-            //}
+
             pacienteList = pacienteBL.GetDatosPacienteByNroDocumentoTbc(NroDocumento, nombre, apellidoPaterno, apellidoMaterno, Logueado.idUsuario.ToString());
             var pageNumber = page ?? 1;
             var tipoPage = 1;
@@ -830,27 +818,21 @@ namespace NetLab.Controllers
         //Paciente/PacienteVIH - seguimiento de pacientes solo para enfermedad VIH
         public ActionResult PacienteVIH(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
-            var listaBl = new ListaBl();
             var tipoDocumentoList = new List<SelectListItem>();
-            var tipoDocumentoCriteria = tipoDocumento ?? -1;
-            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
-                tipoDocumentoList.Add(new SelectListItem
-                {
-                    Text = itemDetalle.Glosa,
-                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
-                });
-
+            tipoDocumentoList = ObtenerListaTipoDocumento();
             ViewBag.tipoDocumentoList = tipoDocumentoList;
+            if (string.IsNullOrWhiteSpace(NroDocumento) && string.IsNullOrWhiteSpace(nombre) && string.IsNullOrWhiteSpace(apellidoPaterno) && string.IsNullOrWhiteSpace(apellidoMaterno))
+            {
+                return View("PacienteVIH");
+            }
+
             ViewBag.nombre = nombre;
             ViewBag.NroDocumento = NroDocumento;
             ViewBag.apellidoPaterno = apellidoPaterno;
             ViewBag.apellidoMaterno = apellidoMaterno;
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
-            //if (string.IsNullOrEmpty(NroDocumento) || string.IsNullOrEmpty(nombre) || string.IsNullOrEmpty(apellidoPaterno))
-            //{
-            //    return View("PacienteCoronavirus");
-            //}
+
             pacienteList = pacienteBL.GetDatosPacienteByNroDocumentoVIH(NroDocumento, nombre, apellidoPaterno, apellidoMaterno, Logueado.idUsuario.ToString());
             var pageNumber = page ?? 1;
             var tipoPage = 1;
@@ -944,6 +926,10 @@ namespace NetLab.Controllers
 
         public ActionResult PacienteCoronavirusExterno(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
+            if (string.IsNullOrWhiteSpace(NroDocumento) && string.IsNullOrWhiteSpace(nombre) && string.IsNullOrWhiteSpace(apellidoPaterno) && string.IsNullOrWhiteSpace(apellidoMaterno))
+            {
+                return View("PacienteCoronavirusExterno");
+            }
             var listaBl = new ListaBl();
             var tipoDocumentoList = new List<SelectListItem>();
             var tipoDocumentoCriteria = tipoDocumento ?? -1;
@@ -961,10 +947,7 @@ namespace NetLab.Controllers
             ViewBag.apellidoMaterno = apellidoMaterno;
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
-            //if (string.IsNullOrEmpty(NroDocumento) || string.IsNullOrEmpty(nombre) || string.IsNullOrEmpty(apellidoPaterno))
-            //{
-            //    return View("PacienteCoronavirus");
-            //}
+            
             pacienteList = pacienteBL.GetDatosPacienteByNroDocumentoCoronavirusExterno(NroDocumento, nombre, apellidoPaterno, apellidoMaterno, Logueado.idUsuario.ToString());
             var pageNumber = page ?? 1;
             var tipoPage = 1;
@@ -1010,6 +993,46 @@ namespace NetLab.Controllers
             PacienteDal dal = new PacienteDal();
             string resultado = "";
             resultado = dal.ResultadosConsultaExternaPaciente(idPaciente);
+            return resultado;
+        }
+
+        public List<SelectListItem> ObtenerListaTipoDocumento()
+        {
+            List<ListaDetalle> opciones = new List<ListaDetalle>();
+            if (Session["ListaTipoDocumento"] != null)
+            {
+                if (!((List<ListaDetalle>)Session["ListaTipoDocumento"]).Any())
+                {
+                    opciones = CargarListaTipoDocumento();
+                }
+                else
+                {
+                    opciones = (List<ListaDetalle>)Session["ListaTipoDocumento"];
+                }
+            }
+            else
+            {
+                opciones = CargarListaTipoDocumento();
+            }
+
+            var tipoDocumentoList = new List<SelectListItem>();
+            foreach (var itemDetalle in opciones)
+            {
+                tipoDocumentoList.Add(new SelectListItem
+                {
+                    Text = itemDetalle.Glosa,
+                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
+                });
+            }
+
+            Session["ListaTipoDocumento"] = opciones;
+            return tipoDocumentoList;
+        }
+
+        public List<ListaDetalle> CargarListaTipoDocumento()
+        {
+            var listaBl = new ListaBl();
+            var resultado = listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle;
             return resultado;
         }
     }

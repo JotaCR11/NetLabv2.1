@@ -13,6 +13,7 @@ using PagedList;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
 using System.Data.OleDb;
 using System.Globalization;
@@ -857,7 +858,7 @@ namespace NetLab.Controllers
                 }
 
 
-                ViewBag.OrdenesList = ordenes;
+                //ViewBag.OrdenesList = ordenes;
                 //if (hdnEnfermedad != " ") //!String.IsNullOrEmpty(hdnEnfermedad)
                 //{
                 //    DataTable dtDatosClinicos = ordenBl.dtDatosClinicos(Logueado.idUsuario, esFechaRegistro, fechaDesde, fechaHasta, nroDocumento, nombrePaciente, apellidoPaciente, apellidoPaciente2,
@@ -912,7 +913,9 @@ namespace NetLab.Controllers
                 Session["CER_Ordenes"] = ordenes;
 
                 ViewBag.tipoUsuario = Convert.ToString(Logueado.tipo);
-                return View("Index", ordenes);
+                ViewBag.TotalOrdenes = ordenes.Count;
+                int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]) ? ordenes.Count : int.Parse(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]);
+                return View("Index", ordenes.Take(maximaCantidadFilas));
             }
             catch (Exception ex)
             {
