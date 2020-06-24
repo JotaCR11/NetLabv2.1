@@ -451,7 +451,7 @@ namespace NetLab.Controllers
         {
             IngresoResultadosBl ordenBl = new IngresoResultadosBl();
             //var xorden = new List<OrdenIngresarResultadoVd>();
-            int idUsuario = (pr != "") ? 1 : Logueado.idUsuario;
+            int idUsuario = (pr != "" || pr != null) ? 1 : Logueado.idUsuario;
             OrdenIngresarResultadoVd orden = ordenBl.GetAreaProcesamientoOrdenUsuario(idOrdenExamen, idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
             var view = "";
             if (orden != null)// && orden.areas.Count() > 1)
