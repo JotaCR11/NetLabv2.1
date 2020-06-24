@@ -163,6 +163,7 @@ namespace NetLab.Controllers
             dtExportData.Columns.Remove("tipoExamen");
             dtExportData.Columns.Remove("FechaSiembraCultivo");
             dtExportData.Columns.Remove("Telefono");
+            dtExportData.Columns.Remove("ConInstitucionOrigen");
 
             dtExportData.TableName = "Registros";
 

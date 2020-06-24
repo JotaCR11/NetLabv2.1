@@ -1747,9 +1747,9 @@ namespace DataLayer
                                 obj.ConFechaHoravalidado = reader["FechaValidado"] == DBNull.Value ? "" : reader["FechaValidado"].ToString().Substring(0, 10);
                                 obj.ConHoravalidado = reader["HoraValidado"] == DBNull.Value ? "" : reader["HoraValidado"].ToString().Substring(0, 5);
                                 obj.fechaRegistroOrden = reader["fechaRegistroOrden"] == DBNull.Value ? "" : reader["fechaRegistroOrden"].ToString().Substring(0, 10);
-                                obj.HoraRegistroOrden = reader["HoraRegistroOrden"] == DBNull.Value ? "" : reader["HoraRegistroOrden"].ToString().Substring(0, 6);
+                                obj.HoraRegistroOrden = reader["HoraRegistroOrden"] == DBNull.Value ? "" : reader["HoraRegistroOrden"].ToString().Substring(0,5);
                                 obj.fechaRegistroRecepcionMuestra = reader["fechaRegistroRecepcionMuestra"] == DBNull.Value ? "" : reader["fechaRegistroRecepcionMuestra"].ToString().Substring(0, 10);
-                                obj.HoraRegistroRecepcionMuestra = reader["HoraRegistroRecepcionMuestra"] == DBNull.Value ? "" : reader["HoraRegistroRecepcionMuestra"].ToString().Substring(0, 6);
+                                obj.HoraRegistroRecepcionMuestra = reader["HoraRegistroRecepcionMuestra"] == DBNull.Value ? "" : reader["HoraRegistroRecepcionMuestra"].ToString().Substring(0, 5);
                                 obj.ConEstatusResultado = reader["EstatusResultado"] == DBNull.Value ? "" : reader["EstatusResultado"].ToString();
                                 obj.ConEstatusE = reader["EstatusE"].ToString();
                                 obj.idOrden = (Guid)reader["idorden"];

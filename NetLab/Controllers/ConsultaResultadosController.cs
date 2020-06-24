@@ -317,6 +317,7 @@ namespace NetLab.Controllers
                 //dtExportData.Columns.Remove("ConMotivo");
                 dtExportData.Columns.Remove("tipoExamen");
                 dtExportData.Columns.Remove("FechaSiembraCultivo");
+                dtExportData.Columns.Remove("ConInstitucionOrigen");
 
                 dtExportData.TableName = "Registros";
                 switch (tipoUsuario)
