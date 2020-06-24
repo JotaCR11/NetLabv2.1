@@ -86,6 +86,7 @@ namespace Model.ViewData
         public string ConDisaOrigen { get; set; }
         public string ConRedOrigen { get; set; }
         public string ConMicroRedOrigen { get; set; }
+        public string ConInstitucionOrigen { get; set; }
         public string ConEstablecimientoSolicitante { get; set; }
         public string ConEstablecimientoLatitud { get; set; }
         public string ConEstablecimientoLongitud { get; set; }

@@ -1506,7 +1506,9 @@ namespace NetLab.Controllers
                 Session["CER_OrdenesDatosNominales"] = ordenes;
 
                 ViewBag.tipoUsuario = Convert.ToString(Logueado.tipo);
-                return View("DatosNominalesCovid", ordenes);
+                ViewBag.TotalOrdenes = ordenes.Count;
+                int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]) ? ordenes.Count : int.Parse(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]);
+                return View("DatosNominalesCovid", ordenes.Take(maximaCantidadFilas));
             }
             catch (Exception ex)
             {
@@ -1618,34 +1620,35 @@ namespace NetLab.Controllers
                 dtExportData.Columns[3].ColumnName = "Provincia EE.SS Origen";
                 dtExportData.Columns[4].ColumnName = "Distrito EE.SS Origen";
                 dtExportData.Columns[5].ColumnName = "Disa EE.SS Origen";
+                dtExportData.Columns[6].ColumnName = "Institucion Origen";
                 //dtExportData.Columns[6].ColumnName = "Red EE.SS Origen";
                 //dtExportData.Columns[7].ColumnName = "Micro Red EE.SS Origen";
-                dtExportData.Columns[6].ColumnName = "EE.SS Origen";
-                dtExportData.Columns[7].ColumnName = "Departamento EE.SS Destino";
-                dtExportData.Columns[8].ColumnName = "Provincia EE.SS Destino";
-                dtExportData.Columns[9].ColumnName = "Distrito EE.SS Destino";
+                dtExportData.Columns[7].ColumnName = "EE.SS Origen";
+                dtExportData.Columns[8].ColumnName = "Departamento EE.SS Destino";
+                dtExportData.Columns[9].ColumnName = "Provincia EE.SS Destino";
+                dtExportData.Columns[10].ColumnName = "Distrito EE.SS Destino";
                 //dtExportData.Columns[12].ColumnName = "Disa EE.SS Destino";
                 //dtExportData.Columns[13].ColumnName = "Red EE.SS Destino";
                 //dtExportData.Columns[14].ColumnName = "Micro Red EE.SS Destino";
-                dtExportData.Columns[10].ColumnName = "EE.SS Destino";
-                dtExportData.Columns[11].ColumnName = "Codigo Muestra";
-                dtExportData.Columns[12].ColumnName = "Tipo Muestra";
-                dtExportData.Columns[13].ColumnName = "Enfermedad";
-                dtExportData.Columns[14].ColumnName = "Nombre de Examen";
+                dtExportData.Columns[11].ColumnName = "EE.SS Destino";
+                dtExportData.Columns[12].ColumnName = "Codigo Muestra";
+                dtExportData.Columns[13].ColumnName = "Tipo Muestra";
+                dtExportData.Columns[14].ColumnName = "Enfermedad";
+                dtExportData.Columns[15].ColumnName = "Nombre de Examen";
                 //dtExportData.Columns[20].ColumnName = "Componente";
-                dtExportData.Columns[15].ColumnName = "Resultado";
-                dtExportData.Columns[16].ColumnName = "Muestra Conforme";
-                dtExportData.Columns[17].ColumnName = "Criterios de Rechazo";
-                dtExportData.Columns[18].ColumnName = "Observaciones de Rechazo";
-                dtExportData.Columns[19].ColumnName = "Fecha Colección";
-                dtExportData.Columns[20].ColumnName = "Fecha de Recepción";
-                dtExportData.Columns[21].ColumnName = "Fecha Recepción LAB";
-                dtExportData.Columns[22].ColumnName = "Fecha Verificación";
-                dtExportData.Columns[23].ColumnName = "Fecha Registro de Orden";
-                dtExportData.Columns[24].ColumnName = "Estatus Resultados";
-                dtExportData.Columns[25].ColumnName = "Motivo";
-                dtExportData.Columns[26].ColumnName = "Edad";
-                dtExportData.Columns[27].ColumnName = "Genero";
+                dtExportData.Columns[16].ColumnName = "Resultado";
+                dtExportData.Columns[17].ColumnName = "Muestra Conforme";
+                dtExportData.Columns[18].ColumnName = "Criterios de Rechazo";
+                dtExportData.Columns[19].ColumnName = "Observaciones de Rechazo";
+                dtExportData.Columns[20].ColumnName = "Fecha Colección";
+                dtExportData.Columns[21].ColumnName = "Fecha de Recepción";
+                dtExportData.Columns[22].ColumnName = "Fecha Recepción LAB";
+                dtExportData.Columns[23].ColumnName = "Fecha Verificación";
+                dtExportData.Columns[24].ColumnName = "Fecha Registro de Orden";
+                dtExportData.Columns[25].ColumnName = "Estatus Resultados";
+                dtExportData.Columns[26].ColumnName = "Motivo";
+                dtExportData.Columns[27].ColumnName = "Edad";
+                dtExportData.Columns[28].ColumnName = "Genero";
 
                 using (XLWorkbook wb = new XLWorkbook())
                 {
