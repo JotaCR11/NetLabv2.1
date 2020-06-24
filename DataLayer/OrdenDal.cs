@@ -3164,6 +3164,7 @@ namespace DataLayer
                                 obj.ConDisaOrigen = reader["EESSDisaOrigen"].ToString();
                                 obj.ConRedOrigen = reader["EESSRedOrigen"].ToString();
                                 obj.ConMicroRedOrigen = reader["EESSMicroRedOrigen"].ToString();
+                                obj.ConInstitucionOrigen = reader["nombreInstitucion"].ToString();
                                 obj.ConDepartamentoDestino = reader["EESSDepDestino"].ToString();
                                 obj.ConProvinciaDestino = reader["EESSProvDestino"].ToString();
                                 obj.ConDistritoDestino = reader["EESSDistDestino"].ToString();
