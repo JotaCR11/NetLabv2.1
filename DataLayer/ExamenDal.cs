@@ -264,5 +264,13 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
             return TipoMuestraConvertTo.TipoMuestras(Execute(objCommand));
         }
+
+        public List<Examen> GetExamenesPorEnfermedad(int idEnfermedad)
+        {
+            var objCommand = GetSqlCommand("pNLS_ExamenesPorEnfermedad");
+            InputParameterAdd.Int(objCommand, "idEnfermedad", idEnfermedad);
+            //return new List<Examen>();
+            return ExamenConvertTo.Examenes(Execute(objCommand));
+        }
     }
 }

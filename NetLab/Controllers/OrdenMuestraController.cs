@@ -17,6 +17,7 @@ using System.Data;
 using NetLab.Extensions.ActionResults;
 using ClosedXML.Excel;
 using System.Net.Http;
+using NetLab.App_Code;
 
 namespace NetLab.Controllers
 {
@@ -770,8 +771,11 @@ namespace NetLab.Controllers
         public string GetAllLaboratorios()
         {
             var data = Request.Params["data[q]"];
-            ILaboratorioBl laboratorioBl = new LaboratorioBl();
-            var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(data, ((Usuario)Session["UsuarioLogin"]).idUsuario);
+            //ILaboratorioBl laboratorioBl = new LaboratorioBl();
+            //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(data, ((Usuario)Session["UsuarioLogin"]).idUsuario);
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            laboratorioList = string.IsNullOrWhiteSpace(data) ? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(data.Trim().ToLower())).ToList();
+
             var resultado = "{\"q\":\"" + data + "\",\"results\":[";
             var existeLaboratorio = false;
 
@@ -784,7 +788,7 @@ namespace NetLab.Controllers
                 {
                     var nombre = laboratorio.Nombre.Replace("\"", "");
 
-                    resultado += "{\"id\":\"" + laboratorio.IdLaboratorio + "\",\"text\":\"" + nombre + "\"},";
+                    resultado += "{\"id\":\"" + laboratorio.IdEstablecimiento + "\",\"text\":\"" + nombre + "\"},";
                     existeLaboratorio = true;
                 }
             }
@@ -802,7 +806,7 @@ namespace NetLab.Controllers
                     {
                         var nombre = laboratorio.Nombre.Replace("\"", "");
 
-                        resultado += "{\"id\":\"" + laboratorio.IdLaboratorio + "\",\"text\":\"" + nombre + "\"},";
+                        resultado += "{\"id\":\"" + laboratorio.IdEstablecimiento + "\",\"text\":\"" + nombre + "\"},";
                         existeLaboratorio = true;
                     }
                 }
@@ -814,7 +818,7 @@ namespace NetLab.Controllers
                     {
                         var nombre = laboratorio.Nombre.Replace("\"", "");
 
-                        resultado += "{\"id\":\"" + laboratorio.IdLaboratorio + "\",\"text\":\"" + nombre + "\"},";
+                        resultado += "{\"id\":\"" + laboratorio.IdEstablecimiento + "\",\"text\":\"" + nombre + "\"},";
                         existeLaboratorio = true;
                     }
                 }

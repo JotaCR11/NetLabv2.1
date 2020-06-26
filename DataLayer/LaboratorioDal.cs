@@ -29,7 +29,7 @@ namespace DataLayer
         /// <param name="idUsuario"></param>
         /// <param name="idExamen"></param>
         /// <returns></returns>
-        public List<Laboratorio> GetLaboratoriosByTextoBusqueda(string textoBusqueda, int idUsuario, Guid? idExamen)
+        public List<LaboratorioVMSelect> GetLaboratoriosByTextoBusqueda(string textoBusqueda, int idUsuario, Guid? idExamen)
         {
 
             String storedProcedured = "pNLS_LaboratorioByTextoBusqueda";
@@ -48,9 +48,9 @@ namespace DataLayer
             var dataTable = Execute(objCommand);
 
             return (from DataRow row in dataTable.Rows
-                select new Laboratorio
+                select new LaboratorioVMSelect
                 {
-                    IdLaboratorio = Converter.GetInt(row, "idLaboratorio"),
+                    IdEstablecimiento = Converter.GetInt(row, "idLaboratorio"),
                     CodigoUnico = Converter.GetString(row, "codigoUnico"),
                     Nombre = Converter.GetString(row, "nombre"),
                     Ubigeo = Converter.GetString(row, "ubigeo"),
@@ -323,6 +323,25 @@ namespace DataLayer
             return listaUsuLaboratorio;
         }
 
+        public List<LaboratorioVMSelect> GetLaboratoriossStaticCache()
+        {
+            string storedProcedured = "pNLS_Laboratorios";
+            var objCommand = GetSqlCommand(storedProcedured);
+            var dataTable = Execute(objCommand);
+
+            return (from DataRow row in dataTable.Rows
+                    select new LaboratorioVMSelect
+                    {
+                        IdEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
+                        CodigoUnico = Converter.GetString(row, "codigoUnico"),
+                        Nombre = Converter.GetString(row, "nombre"),
+                        NombreEstablecimiento = Converter.GetString(row, "NombreEstablecimiento"),
+                        Ubigeo = Converter.GetString(row, "ubigeo"),
+                        Direccion = Converter.GetString(row, "direccion"),
+                        clasificacion = Converter.GetString(row, "clasificacion"),
+                        IdLabIns = Converter.GetIntNullable(row, "idLabIns")
+                    }).ToList();
+        }
     }
 }
 

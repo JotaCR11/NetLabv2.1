@@ -20,5 +20,6 @@ namespace BusinessLayer.Interfaces
 
         List<Examen> GetExamenesByIdEnfermedadOrden(int idEnfermedad, String data);
         List<Examen> GetExamenesByIdLaboratorioRecepcion(int idLab, int genero, string data);
+        List<Examen> GetExamenesPorEnfermedad(int idEnfermedad);
     }
 }

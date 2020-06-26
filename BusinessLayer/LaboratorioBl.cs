@@ -19,7 +19,7 @@ namespace BusinessLayer
         /// <param name="textoBusqueda"></param>
         /// <param name="idUsuario"></param>
         /// <returns></returns>
-        public List<Laboratorio> GetLaboratoriosByTextoBusqueda(string textoBusqueda, int idUsuario)
+        public List<LaboratorioVMSelect> GetLaboratoriosByTextoBusqueda(string textoBusqueda, int idUsuario)
         {
             using (var laboratorioDal = new LaboratorioDal())
             {
@@ -37,7 +37,7 @@ namespace BusinessLayer
         /// <param name="idUsuario"></param>
         /// <param name="idExamen"></param>
         /// <returns></returns>
-        public List<Laboratorio> GetLaboratoriosByTextoBusqueda(string textoBusqueda, int idUsuario, Guid idExamen)
+        public List<LaboratorioVMSelect> GetLaboratoriosByTextoBusqueda(string textoBusqueda, int idUsuario, Guid idExamen)
         {
             using (var laboratorioDal = new LaboratorioDal())
             {
@@ -249,6 +249,14 @@ namespace BusinessLayer
             using (var laboratorioDal = new LaboratorioDal())
             {
                 return laboratorioDal.GetUsuarioLaboratorioByUser(idUsuario);
+            }
+        }
+
+        public List<LaboratorioVMSelect> GetLaboratoriossStaticCache()
+        {
+            using (var laboratorioDal = new LaboratorioDal())
+            {
+                return laboratorioDal.GetLaboratoriossStaticCache();
             }
         }
     }

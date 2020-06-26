@@ -189,11 +189,35 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public JsonResult GetEstablecimientosNew(string Prefix, string tipo, string Departamento = null, string Provincia = null, string Distrito = null)
         {
-            var establecimientoBl = new EstablecimientoBl();
+            //var establecimientoBl = new EstablecimientoBl();
             var ubigeo = Departamento + Provincia + Distrito;
             //var listaEstablecimientos = Session["loginEstablecimientoList"] as List<Establecimiento>;
             //var establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario, listaEstablecimientos).FindAll(p => p.IdLabIns != 1 && p.Ubigeo.Contains(ubigeo) ).ToList();
-            var establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, Convert.ToInt16(tipo)).FindAll(p => p.IdLabIns != 1 && p.Ubigeo.Contains(ubigeo)).ToList();
+            //var establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, Convert.ToInt16(tipo)).FindAll(p => p.IdLabIns != 1 && p.Ubigeo.Contains(ubigeo)).ToList();
+
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns != 1 && x.Ubigeo.Contains(ubigeo));
+            if (!string.IsNullOrWhiteSpace(Prefix))
+            {
+                laboratorioEnumerable = laboratorioEnumerable.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()));
+            }
+
+            if (!string.IsNullOrWhiteSpace(tipo))
+            {
+                laboratorioEnumerable = tipo.Trim() == "1" ? laboratorioEnumerable.Where(x => x.IdLabIns == 0 || x.IdLabIns == 2).ToList() : laboratorioEnumerable.Where(x => x.IdLabIns.HasValue);
+            }
+
+            laboratorioList = laboratorioEnumerable.ToList();
+            var establecimientoList = new List<Establecimiento>();
+            laboratorioList.ForEach(l =>
+            {
+                establecimientoList.Add(new Establecimiento
+                {
+                    IdEstablecimiento = l.IdEstablecimiento,
+                    Nombre = l.Nombre
+                });
+            });
+
             return Json(establecimientoList, JsonRequestBehavior.AllowGet);
         }
         public JsonResult GetEstablecimientosNew2(string Prefix, string tipo)
@@ -268,7 +292,9 @@ namespace NetLab.Controllers
            var listaEstablecimientos = new List<Establecimiento>();
 
             var laboratorioBl = new LaboratorioBl();
-            var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario);
+            //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario);
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            laboratorioList = string.IsNullOrWhiteSpace(Prefix)? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, 1);
 
             if (ExamenVA.ToUpper() == "VALIDADOR" || ExamenVA.ToUpper() == "RomINS")
@@ -343,7 +369,7 @@ namespace NetLab.Controllers
             var data = Request.Params["data[q]"];
             ILaboratorioBl laboratorioBl = new LaboratorioBl();
             var resultado = "{\"q\":\"" + data + "\",\"results\":[";
-            List<Laboratorio> laboratorioList;
+            List<LaboratorioVMSelect> laboratorioList = new List<LaboratorioVMSelect>();
             try
             {
                 if (idEnfermedadExamen != null)
@@ -355,7 +381,9 @@ namespace NetLab.Controllers
                 }
                 else
                 {
-                    laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(data, ((Usuario)Session["UsuarioLogin"]).idUsuario);
+                    //laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(data, ((Usuario)Session["UsuarioLogin"]).idUsuario);
+                    laboratorioList = StaticCache.ObtenerLaboratorios();
+                    laboratorioList = string.IsNullOrWhiteSpace(data)? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(data.Trim().ToLower())).ToList();
                 }
 
                 if (ExamenVA.ToUpper() == "VALIDADOR")
@@ -397,7 +425,7 @@ namespace NetLab.Controllers
                 foreach (var laboratorio in laboratorioList)
                 {
                     var nombre = laboratorio.Direccion.Replace("\"", "");//laboratorio.Nombre.Replace("\"", "") + laboratorio.Ubigeo.Replace("\"", "") + laboratorio.Direccion.Replace("\"", "");
-                    resultado += "{\"id\":\"" + laboratorio.IdLaboratorio + "\",\"text\":\"" + nombre + "\"},";
+                    resultado += "{\"id\":\"" + laboratorio.IdEstablecimiento + "\",\"text\":\"" + nombre + "\"},";
                     existeLaboratorio = true;
                 }
 
@@ -1559,6 +1587,39 @@ namespace NetLab.Controllers
             return PartialView("_Material", materialList);
         }
 
+        public List<Examen> ObtenerExamenes(int genero, int idenfermedad)
+        {
+            List<Examen> resultados = new List<Examen>();
+            string nombreSession = string.Format("ListaExamenesEnf{0}", idenfermedad);
+            if(Session[nombreSession] != null)
+            {
+                if (((List<Examen>)Session[nombreSession]).Any())
+                {
+                    resultados = (List<Examen>)Session[nombreSession];
+                }
+                else
+                {
+                    resultados = CargarExamenes(idenfermedad);
+                }
+            }
+            else
+            {
+                resultados = CargarExamenes(idenfermedad);
+            }
+
+            Session[nombreSession] = resultados;
+            return resultados;
+        }
+
+        public List<Examen> CargarExamenes(int idenfermedad)
+        {
+            List<Examen> resultados = new List<Examen>();
+            IExamenBl examenBl = new ExamenBl();
+            resultados = examenBl.GetExamenesPorEnfermedad(idenfermedad);
+
+            return resultados;
+        }
+
         /// <summary>
         /// Descripción: Metodo que retorna examenes concatenado con el codigo y la descripcion.
         /// Author: Terceros.
@@ -1573,9 +1634,10 @@ namespace NetLab.Controllers
         {
             String data = this.Request.Params["data[q]"];
 
-            IExamenBl examenBl = new ExamenBl();
-
-            List<Examen> examenList = examenBl.GetExamenesByIdLaboratorio(idenfermedad, genero, data);
+            //IExamenBl examenBl = new ExamenBl();
+            //List<Examen> examenList = examenBl.GetExamenesByIdLaboratorio(idenfermedad, genero, data);
+            var examenList = ObtenerExamenes(genero, idenfermedad);
+            examenList = string.IsNullOrWhiteSpace(data)? examenList : examenList.Where(x => x.nombre.ToLower().Contains(data.Trim().ToLower())).ToList();
 
             string resultado = "{\"q\":\"" + data + "\",\"results\":[";
 

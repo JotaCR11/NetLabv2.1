@@ -236,5 +236,13 @@ namespace BusinessLayer
                 return examenDal.GetExamenAgrupado(idExamenAgrupado);
             }
         }
+
+        public List<Examen> GetExamenesPorEnfermedad(int idEnfermedad)
+        {
+            using (var examenDal = new ExamenDal())
+            {
+                return examenDal.GetExamenesPorEnfermedad(idEnfermedad);
+            }
+        }
     }
 }

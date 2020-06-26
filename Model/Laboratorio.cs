@@ -4,6 +4,19 @@ using System.ComponentModel.DataAnnotations;
 namespace Model
 {
     [Serializable]
+    public class LaboratorioVMSelect 
+    {
+        public int IdEstablecimiento { get; set; }
+        public string CodigoUnico { get; set; }
+        public string Nombre { get; set; }//nombre + departamnto + provincia + distrito
+        public string NombreEstablecimiento { get; set; }
+        public string Ubigeo { get; set; }
+        public string Direccion { get; set; }
+        public string clasificacion { get; set; }
+        public int? IdLabIns { get; set; }
+    }
+
+    [Serializable]
     public class Laboratorio : General
     {
         public int IdLaboratorio { get; set; }

@@ -405,7 +405,7 @@ function agregarEventosRecepcionarOrden() {
 }
 
 function btnLevatnarObservacion() {
-    debugger;
+    //debugger;
     //las fechas las mandan unidefined
     var hddRECHAZODATOSFICHA = $("#hddRECHAZODATOSFICHA").val();
     var hddRECHAZOPACIENTE = $("#hddRECHAZOPACIENTE").val();
@@ -442,7 +442,7 @@ function btnLevatnarObservacion() {
 
 $(document).ready(function () {
     $.ajaxSetup({ cache: false });
-    debugger;
+    //debugger;
 
 
 
@@ -494,9 +494,9 @@ $(document).ready(function () {
                                 success: function (data) {
                                     response($.map(data, function (item) {
                                         return { label: item.Nombre, value: item.IdEstablecimiento };
-                                    }))
+                                    }));
                                 }
-                            })
+                            });
                         },
                         select: function (e, i) {
                             e.preventDefault();
@@ -522,7 +522,7 @@ $(document).ready(function () {
 
     $('body').on('submit', '#formRecepcionarMuestra', function (e) {
         e.preventDefault();
-        debugger;
+        //debugger;
         var criterioRechazo = "";
         var ok = true;
         var sms = false;
