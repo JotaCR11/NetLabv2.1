@@ -10,7 +10,7 @@
 // Modificación: Se agregaron comentarios.
 
 function agregarEventosPopupEnfermedadExamen(x) {
-    debugger;
+    //debugger;
 
     var paciente_genero = $("#Paciente_Genero").val();
     var idEnfermedad = '';
@@ -28,7 +28,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
         loadingImg: URL_BASE + "Content/images/loading.gif"
     }, { placeholder_text_single: "Seleccione la Enfermedad", no_results_text: "No existen coincidencias con el texto" }).
         change(function () {
-            idEnfermedad = $("#idEnfermedad").val()
+            idEnfermedad = $("#idEnfermedad").val();
             if (idEnfermedad.length > 0) {
                 $("#idExamen").ajaxChosen({
                     dataType: "json",
@@ -46,7 +46,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
 
         });
     if (idEnfermedad == '') {
-        idEnfermedad = $("#idEnfermedad").val()
+        idEnfermedad = $("#idEnfermedad").val();
     }
 
     var idvalidador = $("#idPage").val();
@@ -88,9 +88,9 @@ function agregarEventosPopupEnfermedadExamen(x) {
                 success: function (data) {
                     response($.map(data, function (item) {
                         return { label: item.Direccion, value: item.IdLaboratorio };
-                    }))
+                    }));
                 }
-            })
+            });
         },
         select: function (e, i) {
             e.preventDefault();
@@ -239,7 +239,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
     $("#idEstablecimientoMuestra").val("1").trigger("liszt:updated");
     //Agregar Examen a la Orden 
     $("#btnAgregarExamen").on("click", function () {
-        debugger;
+        //debugger;
         //var idLaboratorio = $("#idLaboratorio").val();
         var idLaboratorio = $("#idEstablecimientoDestino").val();
         var idEnfermedad = $("#idEnfermedad").val();

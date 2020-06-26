@@ -15,6 +15,7 @@ namespace NetLab.App_Code
         private static List<Establecimiento> _establecimientos = null;
         private static List<SelectListItem> _tiposSeguroSalud = null;
         private static List<Proyecto> _listaProyectos = null;
+        private static List<LaboratorioVMSelect> _listaLaboratorios = null;
         /// <summary>
         /// Descripción: Obtiene establecimientos de la base de datos : EstablecimientoCache
         /// Author: Terceros.
@@ -28,6 +29,7 @@ namespace NetLab.App_Code
             _establecimientos = establecimientoBl.GetEstablecimientosCache();
             _tiposSeguroSalud = CargarTipoSeguroSalud();
             _listaProyectos = CargarListaProyectos();
+            _listaLaboratorios = CargarLaboratorios();
         }
         /// <summary>
         /// Descripción: Obtiene establecimientos de la base de datos : EstablecimientoCache
@@ -65,6 +67,13 @@ namespace NetLab.App_Code
             return proyectos;
         }
 
+        private static List<LaboratorioVMSelect> CargarLaboratorios()
+        {
+            var laboratorioBl = new LaboratorioBl();
+            var laboratorioList = laboratorioBl.GetLaboratoriossStaticCache();
+            return laboratorioList;
+        }
+
         public static List<SelectListItem> ObtenerTipoSeguroSalud()
         {
             return _tiposSeguroSalud;
@@ -73,6 +82,11 @@ namespace NetLab.App_Code
         public static List<Proyecto> ObtenerListaProyectos()
         {
             return _listaProyectos;
+        }
+
+        public static List<LaboratorioVMSelect> ObtenerLaboratorios()
+        {
+            return _listaLaboratorios;
         }
     }
 }

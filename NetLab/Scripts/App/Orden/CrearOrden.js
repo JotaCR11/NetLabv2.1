@@ -143,9 +143,9 @@ $(document).ready(function () {
                 success: function (data) {
                     response($.map(data, function (item) {
                         return { label: item.Nombre, value: item.IdEstablecimiento };
-                    }))
+                    }));
                 }
-            })
+            });
         },
         select: function (e, i) {
             e.preventDefault();
