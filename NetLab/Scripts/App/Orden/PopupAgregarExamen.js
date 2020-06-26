@@ -87,7 +87,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                 contentType: "application/json; charset=utf-8",
                 success: function (data) {
                     response($.map(data, function (item) {
-                        return { label: item.Direccion, value: item.IdLaboratorio };
+                        return { label: item.Nombre, value: item.IdLaboratorio };
                     }));
                 }
             });
