@@ -136,6 +136,9 @@ namespace NetLab.Controllers
 
             var pacienteBl = new PacienteBl();
             var paciente = new Paciente();
+            var pacienteDal = new PacienteDal();
+            Boolean reniec = pacienteDal.EstadoReniec();
+            paciente.EstadoReniec = reniec;
 
             //Juan Muga
             //var pacienteList = pacienteBl.getPacientes(pageNumber, numRegPorPagima, tipoDocumentoCriteria, nroDocumentoCriteria);
@@ -147,39 +150,42 @@ namespace NetLab.Controllers
             //if (pacienteList.Count == 0 && !nroDocumentoCriteria.Equals(string.Empty) )
             if (pacienteList.Count == 0)
             {
-                var seguroList = new List<SelectListItem>();
-
-                foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoSeguroSalud).ListaDetalle)
-                    seguroList.Add(new SelectListItem
-                    {
-                        Text = itemDetalle.Glosa,
-                        Value = Convert.ToString(itemDetalle.IdDetalleLista)
-                    });
-
-                ViewBag.seguroList = seguroList;
-
-                //Si no se obtienen pacientes se busca en Reniec siempre y cuando sea DNI
-                if (tipoDocumentoCriteria == 1 && nroDocumentoCriteria.Trim().Length == 8)
+                if (reniec)
                 {
-                    paciente.NroDocumento = nroDocumentoCriteria;
-                    paciente.IdUsuarioRegistro = Logueado.idUsuario;
-                    paciente = pacienteBl.getReniec(paciente);
+                    var seguroList = new List<SelectListItem>();
 
-                    if (paciente != null)
+                    foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoSeguroSalud).ListaDetalle)
+                        seguroList.Add(new SelectListItem
+                        {
+                            Text = itemDetalle.Glosa,
+                            Value = Convert.ToString(itemDetalle.IdDetalleLista)
+                        });
+
+                    ViewBag.seguroList = seguroList;
+
+                    //Si no se obtienen pacientes se busca en Reniec siempre y cuando sea DNI
+                    if (tipoDocumentoCriteria == 1 && nroDocumentoCriteria.Trim().Length == 8)
                     {
-                        //Si paciente es distinto de null entonces se encontro en RENIEC
-                        //Si se encontro en RENIEC le ponemos estatus 1 y no se pueden editar los datos de RENIEC
-                        ViewBag.TipoDocumento = listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle.Where(x => x.IdDetalleLista == tipoDocumentoCriteria).First().Glosa;
-                        ViewBag.Genero = listaBl.GetListaByOpcion(OpcionLista.GeneroPersona).ListaDetalle.Where(x => x.IdDetalleLista == paciente.Genero).First().Glosa;
+                        paciente.NroDocumento = nroDocumentoCriteria;
+                        paciente.IdUsuarioRegistro = Logueado.idUsuario;
+                        paciente = pacienteBl.getReniec(paciente);
 
-                        paciente.UbigeoActual = new Ubigeo { Id = "      " };
-                        paciente.estatus = 1;
-                        paciente.TipoDocumento = Convert.ToInt32(tipoDocumentoCriteria);
-                        paciente.Estado = 0;
-                        bReniec = true;
-                        return View("New", paciente);
+                        if (paciente != null)
+                        {
+                            //Si paciente es distinto de null entonces se encontro en RENIEC
+                            //Si se encontro en RENIEC le ponemos estatus 1 y no se pueden editar los datos de RENIEC
+                            ViewBag.TipoDocumento = listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle.Where(x => x.IdDetalleLista == tipoDocumentoCriteria).First().Glosa;
+                            ViewBag.Genero = listaBl.GetListaByOpcion(OpcionLista.GeneroPersona).ListaDetalle.Where(x => x.IdDetalleLista == paciente.Genero).First().Glosa;
+
+                            paciente.UbigeoActual = new Ubigeo { Id = "      " };
+                            paciente.estatus = 1;
+                            paciente.TipoDocumento = Convert.ToInt32(tipoDocumentoCriteria);
+                            paciente.Estado = 0;
+                            bReniec = true;
+                            return View("New", paciente);
+                        }
                     }
-                }
+                }   
             }
 
             //Verifica si no es validado con reniec                
@@ -202,6 +208,7 @@ namespace NetLab.Controllers
                 ViewBag.notFound =
                     "No se encontraron resultados y el servicio de RENIEC no responde en estos momentos, por favor revise el número de documento, si es válido puede crear un nuevo Paciente haciendo clic en el botón Nuevo.";
 
+            ViewBag.reniec = paciente.EstadoReniec;
             return View("Index", pageOfPacientes);
         }
 
@@ -289,7 +296,7 @@ namespace NetLab.Controllers
         /// <param name="RegistroOrdenRecepcion"></param>
         /// <returns></returns>
         [HttpGet]
-        public ActionResult New(int RegistroOrdenRecepcion)
+        public ActionResult New(int RegistroOrdenRecepcion,Boolean reniec)
         {
             ListaBl listaBl = new ListaBl();
             //Obtiene lista de documentos
@@ -312,7 +319,7 @@ namespace NetLab.Controllers
             paciente.UbigeoActual = new Ubigeo();
             paciente.UbigeoActual.Id = "      ";
             paciente.tipoSeguroSalud = null;
-
+            paciente.EstadoReniec = reniec;
             ViewBag.RegistroOrdenRecepcion = RegistroOrdenRecepcion;
 
             ViewBag.notFound = "";
@@ -443,11 +450,11 @@ namespace NetLab.Controllers
             paciente.UbigeoActual = ubigeoActual;
             paciente.IdUsuarioRegistro = ((Usuario)Session["UsuarioLogin"]).idUsuario;
 
-            if (paciente.TipoDocumento == 1)
+            if (paciente.TipoDocumento == 1 && paciente.EstadoReniec)
             {
                 paciente = pacienteBl.getReniec(paciente);
             }
-            
+
             
             paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
 
