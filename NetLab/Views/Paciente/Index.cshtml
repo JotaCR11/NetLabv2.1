@@ -12,6 +12,7 @@
 @{
     ViewBag.Title = "Mantenimiento de Pacientes";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    var reniec = ViewBag.reniec;
 }
 <style>
     #CodigoUnicoOrigen.ui-autocomplete-loading {
@@ -79,7 +80,7 @@
                 @*<input type="submit" id="btnBuscar" value="Buscar" class="btn btn-primary" />
                     @Html.ActionLink(" Nuevo", "New", "Paciente", new { ViewBag.RegistroOrdenRecepcion }, new { @class = "btn btn btn-primary btn-lg fa fa-user-plus " })*@
                 <button class="btn btn-primary" id="btnBuscar" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
-                <a href="@Url.Action("New", "Paciente", new { ViewBag.RegistroOrdenRecepcion})" class="btn btn-primary">
+                <a href="@Url.Action("New", "Paciente", new { ViewBag.RegistroOrdenRecepcion,reniec})" class="btn btn-primary">
                     <span class="fa fa-user-plus" aria-hidden="true"></span>
                     Nuevo
                 </a>
@@ -206,6 +207,10 @@ else
     <br />
     <br />
 
+    if (!reniec)
+    {
+        ViewBag.notFound = "Servicio de Reniec no operativo, por favor ingrese a la opción NUEVO para registrar a su paciente";
+    }
     <div class="alert alert-danger">@ViewBag.notFound</div>
 }
 
