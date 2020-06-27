@@ -710,8 +710,9 @@ namespace NetLab.Controllers
             PacienteBl paciente = new PacienteBl();
             LisPaciente = paciente.ObtenerHistorialPacientePorUsuario(tipoDocumentoCriteria, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
             //LisPaciente = paciente.ObtenerHistorialPaciente(tipoDocumentoCriteria, nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
-
-            if(!string.IsNullOrWhiteSpace(nroDocumento) && !LisPaciente.Any())
+            var pacienteDal = new PacienteDal();
+            var reniec = pacienteDal.EstadoReniec();
+            if (!string.IsNullOrWhiteSpace(nroDocumento) && !LisPaciente.Any() && reniec)
             {
                 //Buscar si existe en tabla kobos
                 if (paciente.BuscarPacientePorNroDocumentoEnPRK(nroDocumento))
