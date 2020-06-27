@@ -189,36 +189,47 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public JsonResult GetEstablecimientosNew(string Prefix, string tipo, string Departamento = null, string Provincia = null, string Distrito = null)
         {
-            //var establecimientoBl = new EstablecimientoBl();
-            var ubigeo = Departamento + Provincia + Distrito;
-            //var listaEstablecimientos = Session["loginEstablecimientoList"] as List<Establecimiento>;
-            //var establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario, listaEstablecimientos).FindAll(p => p.IdLabIns != 1 && p.Ubigeo.Contains(ubigeo) ).ToList();
-            //var establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, Convert.ToInt16(tipo)).FindAll(p => p.IdLabIns != 1 && p.Ubigeo.Contains(ubigeo)).ToList();
-
-            var laboratorioList = StaticCache.ObtenerLaboratorios();
-            var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns != 1 && x.Ubigeo.Contains(ubigeo));
-            if (!string.IsNullOrWhiteSpace(Prefix))
+            try
             {
-                laboratorioEnumerable = laboratorioEnumerable.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()));
-            }
+                var establecimientoList = new List<Establecimiento>();
+                //var establecimientoBl = new EstablecimientoBl();
+                var ubigeo = Departamento + Provincia + Distrito;
+                //var listaEstablecimientos = Session["loginEstablecimientoList"] as List<Establecimiento>;
+                //var establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario, listaEstablecimientos).FindAll(p => p.IdLabIns != 1 && p.Ubigeo.Contains(ubigeo) ).ToList();
+                //var establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, Convert.ToInt16(tipo)).FindAll(p => p.IdLabIns != 1 && p.Ubigeo.Contains(ubigeo)).ToList();
 
-            if (!string.IsNullOrWhiteSpace(tipo))
-            {
-                laboratorioEnumerable = tipo.Trim() == "1" ? laboratorioEnumerable.Where(x => x.IdLabIns == 0 || x.IdLabIns == 2).ToList() : laboratorioEnumerable.Where(x => x.IdLabIns.HasValue);
-            }
-
-            laboratorioList = laboratorioEnumerable.ToList();
-            var establecimientoList = new List<Establecimiento>();
-            laboratorioList.ForEach(l =>
-            {
-                establecimientoList.Add(new Establecimiento
+                var laboratorioList = StaticCache.ObtenerLaboratorios();
+                if (laboratorioList.Any())
                 {
-                    IdEstablecimiento = l.IdEstablecimiento,
-                    Nombre = l.Nombre
-                });
-            });
+                    var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns != 1 && x.Ubigeo.Contains(ubigeo));
+                    if (!string.IsNullOrWhiteSpace(Prefix))
+                    {
+                        laboratorioEnumerable = laboratorioEnumerable.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()));
+                    }
 
-            return Json(establecimientoList, JsonRequestBehavior.AllowGet);
+                    if (!string.IsNullOrWhiteSpace(tipo))
+                    {
+                        laboratorioEnumerable = tipo.Trim() == "1" ? laboratorioEnumerable.Where(x => x.IdLabIns == 0 || x.IdLabIns == 2).ToList() : laboratorioEnumerable.Where(x => x.IdLabIns.HasValue);
+                    }
+
+                    laboratorioList = laboratorioEnumerable.ToList();
+                    laboratorioList.ForEach(l =>
+                    {
+                        establecimientoList.Add(new Establecimiento
+                        {
+                            IdEstablecimiento = l.IdEstablecimiento,
+                            Nombre = l.Nombre
+                        });
+                    });
+                }
+
+                return Json(establecimientoList, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                new bsPage().LogError(ex, "LogNetLab", "Orden GetEstablecimientosNew", "");
+                return Json(new List<Establecimiento>(), JsonRequestBehavior.AllowGet);
+            }
         }
         public JsonResult GetEstablecimientosNew2(string Prefix, string tipo)
         {

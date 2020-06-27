@@ -25,11 +25,11 @@ namespace NetLab.App_Code
         /// </summary>
         public static void LoadCache()
         {
+            _listaLaboratorios = CargarLaboratorios();
             var establecimientoBl = new EstablecimientoBl();
             _establecimientos = establecimientoBl.GetEstablecimientosCache();
             _tiposSeguroSalud = CargarTipoSeguroSalud();
             _listaProyectos = CargarListaProyectos();
-            _listaLaboratorios = CargarLaboratorios();
         }
         /// <summary>
         /// Descripción: Obtiene establecimientos de la base de datos : EstablecimientoCache
