@@ -28,7 +28,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
         loadingImg: URL_BASE + "Content/images/loading.gif"
     }, { placeholder_text_single: "Seleccione la Enfermedad", no_results_text: "No existen coincidencias con el texto" }).
         change(function () {
-            idEnfermedad = $("#idEnfermedad").val();
+            idEnfermedad = $("#idEnfermedad").val()
             if (idEnfermedad.length > 0) {
                 $("#idExamen").ajaxChosen({
                     dataType: "json",
@@ -46,7 +46,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
 
         });
     if (idEnfermedad == '') {
-        idEnfermedad = $("#idEnfermedad").val();
+        idEnfermedad = $("#idEnfermedad").val()
     }
 
     var idvalidador = $("#idPage").val();
@@ -87,10 +87,10 @@ function agregarEventosPopupEnfermedadExamen(x) {
                 contentType: "application/json; charset=utf-8",
                 success: function (data) {
                     response($.map(data, function (item) {
-                        return { label: item.Nombre, value: item.IdLaboratorio };
-                    }));
+                        return { label: item.Nombre, value: item.IdEstablecimiento };
+                    }))
                 }
-            });
+            })
         },
         select: function (e, i) {
             e.preventDefault();
@@ -343,7 +343,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
         //}
         //sotero cambio 11/2017
         var idPage = "";
-        debugger;
+        //debugger;
         if ($("#idPage").val() == undefined) {
             idPage = "";
         }
@@ -578,9 +578,9 @@ function agregarEventosPopupEnfermedadExamen(x) {
                     }
 
                 }
-                ).fail(function () {
+                ).fail(function (ef) {
                     jAlert("Se produjo un error de Conexión.", "Error");
-                    console.log(e);
+                    console.log(ef);
                 }).success(function () {
                     dpUI.loading.stop();
                 });
