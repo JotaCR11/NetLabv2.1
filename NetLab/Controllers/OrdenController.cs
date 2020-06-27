@@ -620,9 +620,18 @@ namespace NetLab.Controllers
                 ordenMuestraListAgregados = (List<OrdenMuestra>)Session["ordenMuestraListAgregados"];
 
             //LABORATORIO
-            var laboratorioList = (List<Laboratorio>)Session["laboratorioList"];
-            var laboratorio = laboratorioList.FirstOrDefault(x => x.IdLaboratorio == Convert.ToInt32(idLaboratorio));
-            Session["laboratorioSeleccionado"] = laboratorio;
+            var laboratorioList = (List<LaboratorioVMSelect>)Session["laboratorioList"];
+            var laboratoriovm = laboratorioList.FirstOrDefault(x => x.IdEstablecimiento == Convert.ToInt32(idLaboratorio));
+            Laboratorio laboratorio = new Laboratorio
+            {
+                IdLaboratorio = laboratoriovm.IdLabIns.Value,
+                clasificacion = laboratoriovm.clasificacion,
+                CodigoUnico = laboratoriovm.CodigoUnico,
+                Direccion = laboratoriovm.Direccion,
+                Nombre = laboratoriovm.NombreEstablecimiento,
+                Ubigeo = laboratoriovm.Ubigeo
+            };
+            //Session["laboratorioSeleccionado"] = laboratorio;
 
             //ENFERMEDAD
             var enfermedadList = (List<Enfermedad>)Session["enfermedadList"];
@@ -924,8 +933,18 @@ namespace NetLab.Controllers
             if (Session["ordenMuestraListAgregados"] != null)
                 ordenMuestraListAgregados = (List<OrdenMuestra>)Session["ordenMuestraListAgregados"];
 
-            var laboratorioList = (List<Laboratorio>)Session["laboratorioList"];
-            var laboratorio = laboratorioList.FirstOrDefault(x => x.IdLaboratorio == Convert.ToInt32(idLaboratorio));
+            var laboratorioList = (List<LaboratorioVMSelect>)Session["laboratorioList"];
+            var laboratoriovm = laboratorioList.FirstOrDefault(x => x.IdEstablecimiento == Convert.ToInt32(idLaboratorio));
+            Laboratorio laboratorio = new Laboratorio
+            {
+                IdLaboratorio = laboratoriovm.IdLabIns.Value,
+                clasificacion = laboratoriovm.clasificacion,
+                CodigoUnico = laboratoriovm.CodigoUnico,
+                Direccion= laboratoriovm.Direccion,
+                Nombre = laboratoriovm.NombreEstablecimiento,
+                Ubigeo= laboratoriovm.Ubigeo
+            };
+
             Session["laboratorioSeleccionado"] = laboratorio;
 
             var ordenMuestra = ordenMuestraListAgregados.FirstOrDefault(x => x.TipoMuestra.idTipoMuestra == Convert.ToInt32(idTipoMuestra));
