@@ -624,7 +624,8 @@ namespace NetLab.Controllers
             var laboratoriovm = laboratorioList.FirstOrDefault(x => x.IdEstablecimiento == Convert.ToInt32(idLaboratorio));
             Laboratorio laboratorio = new Laboratorio
             {
-                IdLaboratorio = laboratoriovm.IdLabIns.Value,
+                IdLaboratorio = laboratoriovm.IdEstablecimiento,
+                IdLabIns = laboratoriovm.IdLabIns.Value,
                 clasificacion = laboratoriovm.clasificacion,
                 CodigoUnico = laboratoriovm.CodigoUnico,
                 Direccion = laboratoriovm.Direccion,
@@ -2269,8 +2270,9 @@ namespace NetLab.Controllers
 
                         /*if (ordenMaterial.Laboratorio.Nombre == null || ordenMaterial.Laboratorio.Nombre.Equals(""))
                     {*/
-                        LaboratorioBl laboratorioBl = new LaboratorioBl();
-                        ordenMaterial.Laboratorio.Nombre = laboratorioBl.GetLaboratorioById(ordenMaterial.Laboratorio.IdLaboratorio).Nombre;
+                        //LaboratorioBl laboratorioBl = new LaboratorioBl();
+                        //ordenMaterial.Laboratorio.Nombre = laboratorioBl.GetLaboratorioById(ordenMaterial.Laboratorio.IdLaboratorio).Nombre;
+                        ordenMaterial.Laboratorio.Nombre = StaticCache.ObtenerLaboratorios().FirstOrDefault(x => x.IdEstablecimiento == ordenMaterial.Laboratorio.IdLaboratorio).NombreEstablecimiento;
                         //}
 
                         //ordenMaterial.Laboratorio.Nombre = Request.Params["laboratorioNombre" + idRow];
