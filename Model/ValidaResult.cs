@@ -64,6 +64,7 @@ namespace Model
         public string codigoMuestra { get; set; }
         public string celular { get; set; }
         public string ExamenComun { get; set; }
+        public DateTime fechaColeccion { get; set; }
     }
     [Serializable]
     public class ValidaResultadoMasivo
