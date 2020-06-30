@@ -84,7 +84,8 @@ namespace DataLayer
                     Comentarios = row["motivoNoConforme"].ToString(),
                     codigoMuestra = row["codigoMuestra"].ToString(),
                     NomLab = row["codigoExamen"].ToString(),
-                    ExamenComun = row["descripcion"].ToString()
+                    ExamenComun = row["descripcion"].ToString(),
+                    fechaColeccion = DateTime.Parse(row["fechaColeccion"].ToString())
                 };
 
                 listaValidaciones.Add(vr);

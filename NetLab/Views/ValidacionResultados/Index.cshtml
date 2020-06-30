@@ -188,7 +188,7 @@ if (ViewBag.esFechaRegistro == 2)
                             Comentario Validación
                         </th>
                         <th>
-                            Fecha de Solicitud
+                            @*Fecha de Solicitud*@Fecha Obtención de Muestra
                         </th>
                         <th>
                             Código de Orden
@@ -277,7 +277,8 @@ if (ViewBag.esFechaRegistro == 2)
 
                         </td>
                         <td>
-                            @item.fechaSolicitud.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)
+                            @*@item.fechaSolicitud.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)*@
+                            @item.fechaColeccion.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)
                         </td>
                         <td>
                             @Html.DisplayFor(modelItem => item.CodigoOrden)

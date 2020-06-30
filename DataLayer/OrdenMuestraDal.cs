@@ -490,7 +490,8 @@ namespace DataLayer
                     idOrdenExamen = Converter.GetGuid(row, "idOrdenExamen"),
                     codigoMuestra = row["codificacion"].ToString(),
                     ConnombreExamen = row["codigoExamen"].ToString(),
-                    ConComponente = row["Usuario"].ToString()
+                    ConComponente = row["Usuario"].ToString(),
+                    fechaColeccion = Converter.GetDateTime(row, "fechaColeccion")
                 };
 
                 var muestras = int.Parse(row["muestras"].ToString());
