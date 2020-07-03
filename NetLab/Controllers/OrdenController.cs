@@ -201,15 +201,20 @@ namespace NetLab.Controllers
                 var laboratorioList = StaticCache.ObtenerLaboratorios();
                 if (laboratorioList.Any())
                 {
-                    var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns != 1 && x.Ubigeo.Contains(ubigeo));
+                    var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns != 1);
+                    if (!string.IsNullOrWhiteSpace(ubigeo))
+                    {
+                        laboratorioEnumerable = laboratorioList.Where(x => x.Ubigeo.Contains(ubigeo));
+                    }
+                    
                     if (!string.IsNullOrWhiteSpace(Prefix))
                     {
-                        laboratorioEnumerable = laboratorioEnumerable.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()));
+                        laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower()));
                     }
 
                     if (!string.IsNullOrWhiteSpace(tipo))
                     {
-                        laboratorioEnumerable = tipo.Trim() == "1" ? laboratorioEnumerable.Where(x => x.IdLabIns == 0 || x.IdLabIns == 2).ToList() : laboratorioEnumerable.Where(x => x.IdLabIns.HasValue);
+                        laboratorioEnumerable = tipo.Trim() == "1" ? laboratorioEnumerable.Where(x => x.IdLabIns == 0 || x.IdLabIns == 2) : laboratorioEnumerable.Where(x => x.IdLabIns.HasValue);
                     }
 
                     laboratorioList = laboratorioEnumerable.ToList();
@@ -305,7 +310,7 @@ namespace NetLab.Controllers
             var laboratorioBl = new LaboratorioBl();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario);
             var laboratorioList = StaticCache.ObtenerLaboratorios();
-            laboratorioList = string.IsNullOrWhiteSpace(Prefix)? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
+            laboratorioList = string.IsNullOrWhiteSpace(Prefix)? laboratorioList : laboratorioList.Where(x => x.NombreEstablecimiento.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, 1);
 
             if (ExamenVA.ToUpper() == "VALIDADOR" || ExamenVA.ToUpper() == "RomINS")
@@ -394,7 +399,7 @@ namespace NetLab.Controllers
                 {
                     //laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(data, ((Usuario)Session["UsuarioLogin"]).idUsuario);
                     laboratorioList = StaticCache.ObtenerLaboratorios();
-                    laboratorioList = string.IsNullOrWhiteSpace(data)? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(data.Trim().ToLower())).ToList();
+                    laboratorioList = string.IsNullOrWhiteSpace(data)? laboratorioList : laboratorioList.Where(x => x.NombreEstablecimiento.ToLower().Contains(data.Trim().ToLower())).ToList();
                 }
 
                 if (ExamenVA.ToUpper() == "VALIDADOR")
@@ -629,7 +634,8 @@ namespace NetLab.Controllers
                 clasificacion = laboratoriovm.clasificacion,
                 CodigoUnico = laboratoriovm.CodigoUnico,
                 Direccion = laboratoriovm.Direccion,
-                Nombre = laboratoriovm.NombreEstablecimiento,
+                //Nombre = laboratoriovm.NombreEstablecimiento,
+                Nombre = laboratoriovm.Nombre,
                 Ubigeo = laboratoriovm.Ubigeo
             };
             //Session["laboratorioSeleccionado"] = laboratorio;
