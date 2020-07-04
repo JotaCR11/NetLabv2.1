@@ -774,14 +774,14 @@ namespace NetLab.Controllers
             //ILaboratorioBl laboratorioBl = new LaboratorioBl();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(data, ((Usuario)Session["UsuarioLogin"]).idUsuario);
             var laboratorioList = StaticCache.ObtenerLaboratorios();
-            laboratorioList = string.IsNullOrWhiteSpace(data) ? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(data.Trim().ToLower())).ToList();
+            laboratorioList = string.IsNullOrWhiteSpace(data) ? laboratorioList : laboratorioList.Where(x => x.NombreEstablecimiento.ToLower().Contains(data.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(data.Trim().ToLower())).ToList();
 
             var resultado = "{\"q\":\"" + data + "\",\"results\":[";
             var existeLaboratorio = false;
 
             if (Request.Params["derivar"] == "on")
             {
-                var laboratorioList2 = (from x in laboratorioList where x.clasificacion == "LAB INS" select x).ToList();
+                var laboratorioList2 = (from x in laboratorioList where x.clasificacion.Contains("LAB INS") select x).ToList();
                 Session["laboratorioList"] = laboratorioList2;
 
                 foreach (var laboratorio in laboratorioList2)
@@ -800,7 +800,7 @@ namespace NetLab.Controllers
                 var tipoRegistro = String.IsNullOrEmpty(dato) ? Enums.TipoRegistroOrden.ORDEN_RECEPCION : (Enums.TipoRegistroOrden)Session["tipoRegistro"];
                 if ((tipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION || tipoRegistro == Enums.TipoRegistroOrden.EDITAR_ORDEN_DATOCLINICO) && EstablecimientoSeleccionado.IdEstablecimiento == 991)
                 {
-                    var laboratorioList2 = (from x in laboratorioList where x.clasificacion == "LAB INS" select x).ToList();
+                    var laboratorioList2 = (from x in laboratorioList where x.clasificacion.Contains("LAB INS") select x).ToList();
                     Session["laboratorioList"] = laboratorioList2;
                     foreach (var laboratorio in laboratorioList2)
                     {
@@ -812,7 +812,7 @@ namespace NetLab.Controllers
                 }
                 else
                 {
-                    var laboratorioList3 = (from x in laboratorioList where x.clasificacion != "LAB INS" select x).ToList();
+                    var laboratorioList3 = (from x in laboratorioList where !x.clasificacion.Contains("LAB INS") select x).ToList();
                     Session["laboratorioList"] = laboratorioList3;
                     foreach (var laboratorio in laboratorioList3)
                     {
