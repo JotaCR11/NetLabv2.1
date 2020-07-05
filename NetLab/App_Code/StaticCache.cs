@@ -74,11 +74,11 @@ namespace NetLab.App_Code
             return proyectos;
         }
 
-        private static List<LaboratorioVMSelect> CargarLaboratorios()
+        private static void CargarLaboratorios()
         {
             var laboratorioBl = new LaboratorioBl();
             var laboratorioList = laboratorioBl.GetLaboratoriossStaticCache();
-            return laboratorioList;
+            _listaLaboratorios = laboratorioList;
         }
 
         public static List<SelectListItem> ObtenerTipoSeguroSalud()
