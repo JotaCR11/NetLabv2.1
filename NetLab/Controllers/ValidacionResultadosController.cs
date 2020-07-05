@@ -694,6 +694,7 @@ namespace NetLab.Controllers
             dtlista.Columns.Remove("idUsuarioIngreso");
             dtlista.Columns.Remove("idLaboratorio");
             dtlista.Columns.Remove("NomLab");
+            dtlista.Columns.Remove("fechaSolicitud");
             dtlista.Columns.Remove("genero");
             dtlista.Columns.Remove("validado");
             dtlista.Columns.Remove("EXISTE_PENDIENTE");
@@ -704,6 +705,8 @@ namespace NetLab.Controllers
             dtlista.Columns.Remove("idProyecto");
             dtlista.Columns.Remove("idExamen");
             dtlista.Columns.Remove("idOrdenExamen");
+            dtlista.Columns.Remove("celular");
+            dtlista.Columns.Remove("ExamenComun");
             dtlista.TableName = "Verificacion de Resultados";
             dtlista.Columns[0].ColumnName = "Establecimiento Origen";
             dtlista.Columns[1].ColumnName = "Codigo Orden";
@@ -711,14 +714,14 @@ namespace NetLab.Controllers
             dtlista.Columns[3].ColumnName = "Fecha Registro";
             dtlista.Columns[4].ColumnName = "Oficio";
             dtlista.Columns[5].ColumnName = "Paciente";
-            dtlista.Columns[6].ColumnName = "Fecha Solicitud";
-            dtlista.Columns[7].ColumnName = "Fecha Nacimiento";
-            dtlista.Columns[8].ColumnName = "Tipo Documento";
-            dtlista.Columns[9].ColumnName = "Examen";
-            dtlista.Columns[10].ColumnName = "Resultado";
-            dtlista.Columns[11].ColumnName = "Estado";
-            dtlista.Columns[12].ColumnName = "Comentario";
-            dtlista.Columns[13].ColumnName = "Codigo Muestra";
+            dtlista.Columns[6].ColumnName = "Fecha Nacimiento";
+            dtlista.Columns[7].ColumnName = "Tipo Documento";
+            dtlista.Columns[8].ColumnName = "Examen";
+            dtlista.Columns[9].ColumnName = "Resultado";
+            dtlista.Columns[10].ColumnName = "Estado";
+            dtlista.Columns[11].ColumnName = "Comentario";
+            dtlista.Columns[12].ColumnName = "Codigo Muestra";
+            dtlista.Columns[13].ColumnName = "Fecha Obtención de Muestra";
 
             using (XLWorkbook wb = new XLWorkbook())
             {
