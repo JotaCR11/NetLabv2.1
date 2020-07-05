@@ -986,9 +986,9 @@ namespace NetLab.Controllers
         /// <param name="establecimientos"></param>
         private void SetEstablecimientoView(IList<Establecimiento> establecimientos)
         {
-            var loginEstablecimientoList = LoginEstablecimientoList(establecimientos);
+            //var loginEstablecimientoList = LoginEstablecimientoList(establecimientos);
 
-            Session["loginEstablecimientoList"] = loginEstablecimientoList;
+            //Session["loginEstablecimientoList"] = loginEstablecimientoList;
             Session["EstablecimientosLogin"] = establecimientos;
             establecimientos.Insert(0,
                 new Establecimiento { IdEstablecimiento = 0, Nombre = "Seleccione un Establecimiento", CodigoUnico = "00000" });
