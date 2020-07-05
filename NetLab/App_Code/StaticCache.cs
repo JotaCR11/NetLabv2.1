@@ -25,9 +25,8 @@ namespace NetLab.App_Code
         /// </summary>
         public static void LoadCache()
         {
-            _listaLaboratorios = CargarLaboratorios();
-            var establecimientoBl = new EstablecimientoBl();
-            _establecimientos = establecimientoBl.GetEstablecimientosCache();
+            //_listaLaboratorios = CargarLaboratorios();
+            
             _tiposSeguroSalud = CargarTipoSeguroSalud();
             _listaProyectos = CargarListaProyectos();
         }
@@ -41,10 +40,18 @@ namespace NetLab.App_Code
         /// <returns></returns>
         public static List<Establecimiento> GetEstablecimientoCache()
         {
-            //while(_establecimientos == null)
-            //{ }
+            if(_establecimientos == null)
+            {
+                CargarEstablecimientosCache();
+            }
 
             return _establecimientos;
+        }
+
+        private static void CargarEstablecimientosCache()
+        {
+            var establecimientoBl = new EstablecimientoBl();
+            _establecimientos = establecimientoBl.GetEstablecimientosCache();
         }
 
         private static List<SelectListItem> CargarTipoSeguroSalud()
@@ -86,6 +93,11 @@ namespace NetLab.App_Code
 
         public static List<LaboratorioVMSelect> ObtenerLaboratorios()
         {
+            if(_listaLaboratorios == null)
+            {
+                CargarLaboratorios();
+            }
+
             return _listaLaboratorios;
         }
     }
