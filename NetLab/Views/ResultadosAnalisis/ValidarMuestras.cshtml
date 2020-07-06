@@ -96,6 +96,7 @@
                     <th>Exámen</th>
                     <th width="60px">Conforme</th>
                     <th width="370px">Motivos de Rechazo</th>
+                    @*<th width="370px">Metodo/Kit</th>*@
                     <th>Observaciones</th>
                 </tr>
             </thead>
@@ -137,10 +138,13 @@
                         </div>
                     </td>
                     <td>
+                        @Html.Partial("_MetodoResultadoInterfazMASED")
+                    </td>
+                    @*<td>
                         <div class="selMotivoRechazoDiv" style="display: none;">
                             <input type="text" name="observacionrechazo_@item.idOrdenMuestraRecepcion" value="@item.observacionrechazo" />
                         </div>
-                    </td>
+                    </td>*@
                 </tr>
                 }
             </tbody>

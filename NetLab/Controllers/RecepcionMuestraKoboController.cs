@@ -365,7 +365,7 @@ namespace NetLab.Controllers
         }
         public void DeleteDatosPaciente(string idOrden)
         {
-            new TempOrdenBl().DeleteOrden(Guid.Parse(idOrden), Logueado.idUsuario);
+            //new TempOrdenBl().DeleteOrden(Guid.Parse(idOrden), Logueado.idUsuario);
         }
         public string PreRegistro(string TipoDocumento, string nroDocumento, string EstablecimientoOrigen, string EstablecimientoEnvio, string FechaObtencion, string solicitante, string fechaIngresoINS, string nroOficio, string idOrdenPadreExportado)
         {

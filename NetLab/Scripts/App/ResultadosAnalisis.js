@@ -2090,7 +2090,7 @@ function ProcesoMasivoLabCodigoMuestra(TipoProcesoMasivo) {
         $.ajax({
             type: "POST",
             cache: false,
-            url: URL_BASE + "ResultadosAnalisis/ProcesoMasivoLabCodigoMuestra?TipoProcesoMasivo=" + TipoProcesoMasivo + "&codigoMuestra=" + $("#CodigoMuestra").val() + "&UsuarioRom=" + $("#UsuarioRom").val(),
+            url: URL_BASE + "ResultadosAnalisis/ProcesoMasivoLabCodigoMuestra?TipoProcesoMasivo=" + TipoProcesoMasivo + "&codigoMuestra=" + $("#CodigoMuestra").val() + "&UsuarioRom=" + $("#UsuarioRom").val() + "&metodoKit=" + $("#ddMetodoInterfazMASED").val(),
             success: function (result) {
                 
                 var data = result;

@@ -1,12 +1,12 @@
 ﻿function btnBorrarClick(idOrden) {
-    $.ajax({
-        url: URL_BASE + "RecepcionMuestraKobo/DeleteDatosPaciente?idOrden=" + idOrden,
-        type: "POST",
-        contentType: "application/json; charset=utf-8",
-        success: function (response) {
-            console.log(response);
-        }
-    })
+    //$.ajax({
+    //    url: URL_BASE + "RecepcionMuestraKobo/DeleteDatosPaciente?idOrden=" + idOrden,
+    //    type: "POST",
+    //    contentType: "application/json; charset=utf-8",
+    //    success: function (response) {
+    //        console.log(response);
+    //    }
+    //})
 }
 function VerSolicitanteClick() {
     $.ajax({

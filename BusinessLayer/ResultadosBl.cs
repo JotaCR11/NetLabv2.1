@@ -92,7 +92,7 @@ namespace BusinessLayer
             }
         }
 
-        public string ProcesoMasivoLabCodigoMuestra(int tipoProcesoMasivo,string muestraCodificacion, int idestablecimiento, int idUsuario, string UsuarioRom)
+        public string ProcesoMasivoLabCodigoMuestra(int tipoProcesoMasivo,string muestraCodificacion, int idestablecimiento, int idUsuario, string UsuarioRom, string metodoKit)
         {
             using (var resultadosDal = new ResultadosDal())
             {
@@ -102,11 +102,11 @@ namespace BusinessLayer
                 }
                 if (tipoProcesoMasivo == 2)
                 {
-                    return resultadosDal.ValidarCodigoMuestra(muestraCodificacion, idestablecimiento, idUsuario);
+                    return resultadosDal.ValidarCodigoMuestra(muestraCodificacion, idestablecimiento, idUsuario, metodoKit);
                 }
                 if (tipoProcesoMasivo == 3)
                 {
-                    return resultadosDal.RecepcionarValidarCodigoMuestra(muestraCodificacion, idestablecimiento, idUsuario);
+                    return resultadosDal.RecepcionarValidarCodigoMuestra(muestraCodificacion, idestablecimiento, idUsuario, metodoKit);
                 }
                 else
                 {
