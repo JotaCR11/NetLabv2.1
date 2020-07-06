@@ -1019,7 +1019,12 @@ namespace NetLab.Controllers
         }
 
 
+        //[Route("NetlabAdmin")]
+        public ActionResult RecargarEstablecimientos()
+        {
+            StaticCache.RecargarLaboratorios();
 
-
+            return new EmptyResult();
+        }
     }
 }
