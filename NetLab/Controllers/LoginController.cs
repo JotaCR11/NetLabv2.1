@@ -8,11 +8,18 @@ using Model.Enums;
 using NetLab.App_Code;
 using System;
 using NetLab.Extensions.Request;
+using NetLab.CacheManager;
+using StackExchange.Redis;
 
 namespace NetLab.Controllers
 {
     public class LoginController : Controller
     {
+        private readonly RedisCacheStack _redisCacheStack;
+        public LoginController()
+        {
+            _redisCacheStack = new RedisCacheStack();
+        }
         /// <summary>
         /// Descripción: Controlador para inicializar el login.
         /// Author: Terceros.
@@ -344,6 +351,8 @@ namespace NetLab.Controllers
         [AllowAnonymous]
         public ActionResult Login()
         {
+            //ConnectionMultiplexer test = CacheManager.CacheManager.RedisConnectionHelper;
+            _redisCacheStack.SetObj<bool>("loginkey", true, TimeSpan.FromMinutes(2));
             var usuario = Request["txtUser"];
             var clave = Request["txtClave"];
 

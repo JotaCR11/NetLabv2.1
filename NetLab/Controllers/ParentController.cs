@@ -5,12 +5,18 @@ using System.Web.Routing;
 using System.Web.Mvc;
 using Framework.WebCommon;
 using Model;
+using NetLab.CacheManager;
 
 namespace NetLab.Controllers
 {
     [Serializable()]
     public class ParentController : Controller
     {
+        protected readonly RedisCacheStack _redisCacheStack;
+        public ParentController()
+        {
+            _redisCacheStack = new RedisCacheStack();
+        }
         public Usuario Logueado;
         protected Establecimiento EstablecimientoSeleccionado;
         protected Laboratorio LaboratorioSeleccionado;

@@ -1,5 +1,6 @@
 ﻿using BusinessLayer;
 using Model;
+using NetLab.CacheManager;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -8,6 +9,11 @@ namespace NetLab.Controllers
 {
     public class HomeController : ParentController
     {
+        //private readonly RedisCacheStack _redisCacheStack;
+        //public HomeController()
+        //{
+        //    _redisCacheStack = new RedisCacheStack();
+        //}
         /// <summary>
         /// Descripción: Controlador para la presentacion del sistema.
         /// Author: Terceros.
@@ -24,9 +30,16 @@ namespace NetLab.Controllers
         /// </summary>
         /// <returns></returns>
         public ActionResult Index()
-        {            
-            ViewBag.Message = "Pagina Principal";
+        {
+            Session["testsessionredis1"] = new List<Institucion>() { new Institucion { codigoInstitucion = 1, descripcion = "testdesc", nombreInstitucion = "Nombre Institucion from Redis Cache" } };
+            if (_redisCacheStack.IsKeyExists("loginkey"))
+            {
+                var testsession = _redisCacheStack.GetObj<bool>("loginkey");
+            }
 
+            var testsession2 = _redisCacheStack.GetObj<bool>("loginkey");
+            ViewBag.Message = "Pagina Principal";
+            var test3 = _redisCacheStack.GetObj<List<Institucion>>("testsessionredis1");
             return View();
         }
         /// <summary>
