@@ -1016,6 +1016,7 @@
     <Content Include="Scripts\telerik\kendo.all.min.js" />
     <Content Include="Scripts\telerik\messages\kendo.messages.es-ES.min.js" />
     <Content Include="Scripts\_references.js" />
+    <Content Include="Views\CuentaUsuario\SeguimientoEstadoSolicitud.cshtml" />
     <Content Include="Views\MuestrasOdkCollect\Index.cshtml" />
     <Content Include="Views\ProcesoDesatendido\RegistroPacientes.cshtml" />
     <Content Include="Views\ProtocoloLaboratorio\Protocolo.cshtml" />

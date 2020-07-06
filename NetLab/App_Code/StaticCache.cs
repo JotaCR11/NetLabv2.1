@@ -15,6 +15,7 @@ namespace NetLab.App_Code
         private static List<Establecimiento> _establecimientos = null;
         private static List<SelectListItem> _tiposSeguroSalud = null;
         private static List<Proyecto> _listaProyectos = null;
+        private static List<LaboratorioVMSelect> _listaLaboratorios = null;
         /// <summary>
         /// Descripción: Obtiene establecimientos de la base de datos : EstablecimientoCache
         /// Author: Terceros.
@@ -24,8 +25,8 @@ namespace NetLab.App_Code
         /// </summary>
         public static void LoadCache()
         {
-            var establecimientoBl = new EstablecimientoBl();
-            _establecimientos = establecimientoBl.GetEstablecimientosCache();
+            //_listaLaboratorios = CargarLaboratorios();
+            
             _tiposSeguroSalud = CargarTipoSeguroSalud();
             _listaProyectos = CargarListaProyectos();
         }
@@ -39,10 +40,18 @@ namespace NetLab.App_Code
         /// <returns></returns>
         public static List<Establecimiento> GetEstablecimientoCache()
         {
-            //while(_establecimientos == null)
-            //{ }
+            if(_establecimientos == null)
+            {
+                CargarEstablecimientosCache();
+            }
 
             return _establecimientos;
+        }
+
+        private static void CargarEstablecimientosCache()
+        {
+            var establecimientoBl = new EstablecimientoBl();
+            _establecimientos = establecimientoBl.GetEstablecimientosCache();
         }
 
         private static List<SelectListItem> CargarTipoSeguroSalud()
@@ -65,6 +74,13 @@ namespace NetLab.App_Code
             return proyectos;
         }
 
+        private static void CargarLaboratorios()
+        {
+            var laboratorioBl = new LaboratorioBl();
+            var laboratorioList = laboratorioBl.GetLaboratoriossStaticCache();
+            _listaLaboratorios = laboratorioList;
+        }
+
         public static List<SelectListItem> ObtenerTipoSeguroSalud()
         {
             return _tiposSeguroSalud;
@@ -73,6 +89,21 @@ namespace NetLab.App_Code
         public static List<Proyecto> ObtenerListaProyectos()
         {
             return _listaProyectos;
+        }
+
+        public static List<LaboratorioVMSelect> ObtenerLaboratorios()
+        {
+            if(_listaLaboratorios == null)
+            {
+                CargarLaboratorios();
+            }
+
+            return _listaLaboratorios;
+        }
+
+        public static void RecargarLaboratorios()
+        {
+            CargarLaboratorios();
         }
     }
 }

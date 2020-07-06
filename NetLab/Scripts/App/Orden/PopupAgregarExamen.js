@@ -10,7 +10,7 @@
 // Modificación: Se agregaron comentarios.
 
 function agregarEventosPopupEnfermedadExamen(x) {
-    debugger;
+    //debugger;
 
     var paciente_genero = $("#Paciente_Genero").val();
     var idEnfermedad = '';
@@ -87,7 +87,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                 contentType: "application/json; charset=utf-8",
                 success: function (data) {
                     response($.map(data, function (item) {
-                        return { label: item.Direccion, value: item.IdLaboratorio };
+                        return { label: item.Nombre, value: item.IdEstablecimiento };
                     }))
                 }
             })
@@ -239,7 +239,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
     $("#idEstablecimientoMuestra").val("1").trigger("liszt:updated");
     //Agregar Examen a la Orden 
     $("#btnAgregarExamen").on("click", function () {
-        debugger;
+        //debugger;
         //var idLaboratorio = $("#idLaboratorio").val();
         var idLaboratorio = $("#idEstablecimientoDestino").val();
         var idEnfermedad = $("#idEnfermedad").val();
@@ -343,7 +343,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
         //}
         //sotero cambio 11/2017
         var idPage = "";
-        debugger;
+        //debugger;
         if ($("#idPage").val() == undefined) {
             idPage = "";
         }
@@ -578,9 +578,9 @@ function agregarEventosPopupEnfermedadExamen(x) {
                     }
 
                 }
-                ).fail(function () {
+                ).fail(function (ef) {
                     jAlert("Se produjo un error de Conexión.", "Error");
-                    console.log(e);
+                    console.log(ef);
                 }).success(function () {
                     dpUI.loading.stop();
                 });

@@ -8,6 +8,7 @@
 
 @{
 
+    int totalOrdenes = ViewBag.TotalOrdenes == null ? 0 : (int)ViewBag.TotalOrdenes;
     var instituciones = ViewBag.instituciones as List<Institucion>;
     var disas = ViewBag.disas as List<DISA>;
     var redes = ViewBag.redes as List<Red>;
@@ -152,9 +153,9 @@
                         @Html.TextBox("codigoMuestra", (string)ViewBag.codigoMuestra, new { @class = "form-control" })
                     </div>
                     @*<label class="control-label col-md-1">Doc. Referencia</label>
-                    <div class="col-md-2">
-                        @Html.TextBox("nroOficio", (string)ViewBag.nroOficio, new { @class = "form-control" })
-                    </div>*@
+                        <div class="col-md-2">
+                            @Html.TextBox("nroOficio", (string)ViewBag.nroOficio, new { @class = "form-control" })
+                        </div>*@
 
                 </div>
             </div>
@@ -169,110 +170,117 @@
 }
 
 @*@using (Html.BeginForm("ImprimirResultado", "ReporteResultados", FormMethod.Post, new { id = "frmImprimirResultado", target = "_blank" }))
-{*@
+    {*@
 
-    @if (ViewBag.IsSearch)
+@if (ViewBag.IsSearch)
+{
+    if (Model == null)
     {
-        if (Model == null)
-        {
 
+    }
+    else
+    {
+        if (Model.Count() > 0)
+        {
+            if (totalOrdenes > 100)
+            {
+                <span>*Su búsqueda tiene @totalOrdenes resultados. Para visualizar todos los resultados descargue el archivo excel en el siguiente enlace.</span>
+                <br />
+            }
+            <a href="@(Url.Action("ExportExcelNominalesCovid", "ConsultaResultados", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>
+            <br />
+
+            <table id="dtConsultaExterna" border="1">
+                <thead>
+                    <tr>
+                        <th>Fecha Solicitud</th>
+                        <th>Fecha Registro de Orden</th>
+                        <th>Código Orden</th>
+                        <th> Departamento Origen</th>
+                        <th> Provincia Origen</th>
+                        <th> Distrito Origen</th>
+                        <th> Disa Origen</th>
+                        <th> Institución Origen</th>
+                        @*<th> Red Origen</th>
+                            <th> Micro Red Origen</th>*@
+                        <th> EE.SS Origen</th>
+                        <th> Departamento Destino</th>
+                        <th> Provincia Destino</th>
+                        <th> Distrito Destino</th>
+                        @*<th> Disa Destino</th>
+                            <th> Red Destino</th>
+                            <th> Micro Red Destino</th>*@
+                        <th>EESS / LAB Destino</th>
+                        <th>Codigo Muestra</th>
+                        <th>Tipo Muestra</th>
+                        <th>Enfermedad</th>
+                        <th>Examen</th>
+                        @*<th>Componente</th>*@
+                        <th>Resultado</th>
+                        <th>Muestra Conforme</th>
+                        <th>Criterio de Rechazo</th>
+                        <th>Motivo de Rechazo</th>
+                        <th>Fecha Colección</th>
+                        <th>Fecha de Recepción</th>
+                        <th>Fecha Recepción LAB</th>
+                        <th>Fecha Verificación</th>
+                        <th>Estado Resultado</th>
+                        <th>Motivo</th>
+                        <th>Edad</th>
+                        <th>Sexo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (OrdenIngresarResultadoVd item in Model)
+                    {
+                        <tr style="vertical-align:middle; text-align:center;">
+                            <td>@Html.DisplayFor(modelItem => item.ConFechaSolicitud)</td>
+                            <td> @Html.DisplayFor(modelItem => item.fechaRegistroOrden)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConcodigoOrden)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConDisaOrigen)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConInstitucionOrigen)</td>
+                            @*<td>@Html.DisplayFor(modelItem => item.ConRedOrigen)</td>
+                                <td>@Html.DisplayFor(modelItem => item.ConMicroRedOrigen)</td>*@
+                            <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConDepartamentoDestino)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConProvinciaDestino)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConDistritoDestino)</td>
+                            @*<td>@Html.DisplayFor(modelItem => item.ConDisaDestino)</td>
+                                <td>@Html.DisplayFor(modelItem => item.ConRedDestino)</td>
+                                <td>@Html.DisplayFor(modelItem => item.ConMicroRedDestino)</td>*@
+                            <td>@Html.DisplayFor(modelItem => item.ConEESS_LAB_Destino)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConID_Muestra)</td>
+                            <td> @Html.DisplayFor(modelItem => item.ConTipoMuestra) </td>
+                            <td> @Html.DisplayFor(modelItem => item.ConEnfermedad) </td>
+                            <td> @Html.DisplayFor(modelItem => item.ConnombreExamen) </td>
+                            @*<td> @Html.DisplayFor(modelItem => item.ConComponente) </td>*@
+                            <td> @Html.DisplayFor(modelItem => item.ConnResultado) </td>
+                            <td> @Html.DisplayFor(modelItem => item.ConMuestraConforme) </td>
+                            <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ObservacionRechazo)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConEstatusResultado)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConMotivo)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConEdad)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ConSexo)</td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
         }
         else
         {
-            if (Model.Count() > 0)
-            {
-                <a href="@(Url.Action("ExportExcelNominalesCovid", "ConsultaResultados", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>
-                <br />
-
-                <table id="dtConsultaExterna" border="1">
-                            <thead>
-                                <tr>
-                                    <th>Fecha Solicitud</th>
-                                    <th>Fecha Registro de Orden</th>
-                                    <th>Código Orden</th>
-                                    <th> Departamento Origen</th>
-                                    <th> Provincia Origen</th>
-                                    <th> Distrito Origen</th>
-                                    <th> Disa Origen</th>
-                                    @*<th> Red Origen</th>
-        <th> Micro Red Origen</th>*@
-                                    <th> EE.SS Origen</th>
-                                    <th> Departamento Destino</th>
-                                    <th> Provincia Destino</th>
-                                    <th> Distrito Destino</th>
-                                    @*<th> Disa Destino</th>
-        <th> Red Destino</th>
-        <th> Micro Red Destino</th>*@
-                                    <th>EESS / LAB Destino</th>
-                                    <th>Codigo Muestra</th>
-                                    <th>Tipo Muestra</th>
-                                    <th>Enfermedad</th>
-                                    <th>Examen</th>
-                                    @*<th>Componente</th>*@
-                                    <th>Resultado</th>
-                                    <th>Muestra Conforme</th>
-                                    <th>Criterio de Rechazo</th>
-                                    <th>Motivo de Rechazo</th>
-                                    <th>Fecha Colección</th>
-                                    <th>Fecha de Recepción</th>
-                                    <th>Fecha Recepción LAB</th>
-                                    <th>Fecha Verificación</th>
-                                    <th>Estado Resultado</th>
-                                    <th>Motivo</th>
-                                    <th>Edad</th>
-                                    <th>Sexo</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (OrdenIngresarResultadoVd item in Model)
-                                {
-                                <tr style="vertical-align:middle; text-align:center;">
-                                    <td>@Html.DisplayFor(modelItem => item.ConFechaSolicitud)</td>
-                                    <td> @Html.DisplayFor(modelItem => item.fechaRegistroOrden)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConcodigoOrden)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConDisaOrigen)</td>
-                                    @*<td>@Html.DisplayFor(modelItem => item.ConRedOrigen)</td>
-        <td>@Html.DisplayFor(modelItem => item.ConMicroRedOrigen)</td>*@
-                                    <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConDepartamentoDestino)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConProvinciaDestino)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConDistritoDestino)</td>
-                                    @*<td>@Html.DisplayFor(modelItem => item.ConDisaDestino)</td>
-        <td>@Html.DisplayFor(modelItem => item.ConRedDestino)</td>
-        <td>@Html.DisplayFor(modelItem => item.ConMicroRedDestino)</td>*@
-                                    <td>@Html.DisplayFor(modelItem => item.ConEESS_LAB_Destino)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConID_Muestra)</td>
-                                    <td> @Html.DisplayFor(modelItem => item.ConTipoMuestra) </td>
-                                    <td> @Html.DisplayFor(modelItem => item.ConEnfermedad) </td>
-                                    <td> @Html.DisplayFor(modelItem => item.ConnombreExamen) </td>
-                                    @*<td> @Html.DisplayFor(modelItem => item.ConComponente) </td>*@
-                                    <td> @Html.DisplayFor(modelItem => item.ConnResultado) </td>
-                                    <td> @Html.DisplayFor(modelItem => item.ConMuestraConforme) </td>
-                                    <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ObservacionRechazo)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConEstatusResultado)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConMotivo)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConEdad)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ConSexo)</td>
-
-                                </tr>
-                                }
-                            </tbody>
-                </table>
-            }
-            else
-            {
-                @Html.EmptyTable()
-            }
+            @Html.EmptyTable()
         }
     }
+}
 @*}*@
 
 <div id="dialog-edit" style="display: none;">
@@ -374,7 +382,7 @@
         width: 100% !important;
         padding-right: 0px !important;
     }*/
-        /*#dtConsultaExterna th, #dtConsultaExterna td {
+    /*#dtConsultaExterna th, #dtConsultaExterna td {
             border: 1px solid black;
             padding: 3px;
         }*/

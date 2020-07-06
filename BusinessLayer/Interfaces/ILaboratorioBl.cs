@@ -6,8 +6,8 @@ namespace BusinessLayer.Interfaces
 {
     public interface ILaboratorioBl
     {
-        List<Laboratorio> GetLaboratoriosByTextoBusqueda(string textoBusqueda, int idUsuario);
-        List<Laboratorio> GetLaboratoriosByTextoBusqueda(string textoBusqueda, int idUsuario, Guid idExamen);
+        List<LaboratorioVMSelect> GetLaboratoriosByTextoBusqueda(string textoBusqueda, int idUsuario);
+        List<LaboratorioVMSelect> GetLaboratoriosByTextoBusqueda(string textoBusqueda, int idUsuario, Guid idExamen);
         List<Laboratorio> GetLaboratoriosByNombre(string nombre);
         Laboratorio GetLaboratorioById(int id);
         List<Laboratorio> GetLaboratoriosAllByTextoBusqueda(string textoBusqueda);
@@ -19,5 +19,7 @@ namespace BusinessLayer.Interfaces
         Laboratorio GetLaboratorioByUserId(int idUsuario);
         List<Laboratorio> GetListaLaboratorioByUserId(int idUsuario);
         List<UsuarioLaboratorio> GetUsuarioLaboratorioByUser(int idUsuario);
+
+        List<LaboratorioVMSelect> GetLaboratoriossStaticCache();
     }
 }

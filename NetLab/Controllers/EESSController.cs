@@ -262,6 +262,9 @@ namespace NetLab.Controllers
                 //model.Logo = laboratorio.Logo;
                 //model.LogoRegional = laboratorio.LogoRegional;
                 //return View("_EditarLaboratorio", model);
+
+                //Actualizar lista estatica de establecimientos
+                StaticCache.RecargarLaboratorios();
                 return RedirectToAction("EditarLaboratorio", new { id = id, page = page, search = search });
             }
             catch (Exception)
@@ -635,6 +638,8 @@ namespace NetLab.Controllers
                 int page = 1;
                 string search = "";
                 ViewBag.verboton = 1;
+                //Actualizar lista estatica de establecimientos
+                StaticCache.RecargarLaboratorios();
                 return RedirectToAction("NuevoEESS", new { page, search });
             }
             catch (Exception ex)
@@ -986,9 +991,9 @@ namespace NetLab.Controllers
         /// <param name="establecimientos"></param>
         private void SetEstablecimientoView(IList<Establecimiento> establecimientos)
         {
-            var loginEstablecimientoList = LoginEstablecimientoList(establecimientos);
+            //var loginEstablecimientoList = LoginEstablecimientoList(establecimientos);
 
-            Session["loginEstablecimientoList"] = loginEstablecimientoList;
+            //Session["loginEstablecimientoList"] = loginEstablecimientoList;
             Session["EstablecimientosLogin"] = establecimientos;
             establecimientos.Insert(0,
                 new Establecimiento { IdEstablecimiento = 0, Nombre = "Seleccione un Establecimiento", CodigoUnico = "00000" });
@@ -1014,7 +1019,12 @@ namespace NetLab.Controllers
         }
 
 
+        //[Route("NetlabAdmin")]
+        public ActionResult RecargarEstablecimientos()
+        {
+            StaticCache.RecargarLaboratorios();
 
-
+            return new EmptyResult();
+        }
     }
 }

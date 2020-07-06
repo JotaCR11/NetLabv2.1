@@ -184,7 +184,7 @@ if (!ViewBag.IsSearch)
             <thead>
                 <tr>
                     <th>
-                        Fecha de Solicitud
+                        @*Fecha de Solicitud*@ Fecha Obtención de Muestra
                     </th>
                     <th>
                         Código de Orden
@@ -255,7 +255,8 @@ if (!ViewBag.IsSearch)
                 <tr>
 
                     <td>
-                        @item.fechaSolicitud.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)
+                        @*@item.fechaSolicitud.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)*@
+                        @item.fechaColeccion.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)
                     </td>
                     <td>
                         <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','Index','ResultadosAnalisis','@item.codigoOrden')" data-toggle="modal"
@@ -302,7 +303,7 @@ if (!ViewBag.IsSearch)
                                         hiddenValidarMuestra = "";
                                         <button type="button" class="btn btn-warning" onclick="ValidarMuestrasClick('@item.idOrden', '@item.idExamen')" data-toggle="modal"
                                                 data-target="#ValidarMuestra" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                            Rechazar Exámen
+                                            Rechazar Examen
                                         </button>
                                     }
 

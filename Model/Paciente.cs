@@ -177,6 +177,7 @@ namespace Model
 
         [NotMapped]
         public int TienePruebaRapidaSiscovid { get; set; }
+        public Boolean EstadoReniec { get; set; }
     }
 
     [Serializable]

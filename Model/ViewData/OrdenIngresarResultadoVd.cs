@@ -78,7 +78,6 @@ namespace Model.ViewData
 
 
         public string ConFechaSolicitud { get; set; }
-        public string fechaRegistroOrden { get; set; }
         public string ConcodigoOrden { get; set; }
         public string ConnroOficio { get; set; }
         public string ConDepartamentoOrigen { get; set; }
@@ -87,6 +86,7 @@ namespace Model.ViewData
         public string ConDisaOrigen { get; set; }
         public string ConRedOrigen { get; set; }
         public string ConMicroRedOrigen { get; set; }
+        public string ConInstitucionOrigen { get; set; }
         public string ConEstablecimientoSolicitante { get; set; }
         public string ConEstablecimientoLatitud { get; set; }
         public string ConEstablecimientoLongitud { get; set; }
@@ -110,9 +110,18 @@ namespace Model.ViewData
         public string criteriosRechazo { get; set; }
         public string ObservacionRechazo { get; set; }
         public string ConFechaHoraColeccion { get; set; }
+        public string ConHoraColeccion { get; set; }
+        public string ConFechaHoraRecepcionInsROM { get; set; }
         public string ConFechaHoraRecepcionROM { get; set; }
+        public string ConHoraRecepcionROM { get; set; }
         public string ConFechaHoraRecepcionLAB { get; set; }
+        public string ConHoraRecepcionLAB { get; set; }
         public string ConFechaHoravalidado { get; set; }
+        public string ConHoravalidado { get; set; }
+        public string fechaRegistroOrden { get; set; }
+        public string HoraRegistroOrden { get; set; }
+        public string fechaRegistroRecepcionMuestra { get; set; }
+        public string HoraRegistroRecepcionMuestra { get; set; }
         public string ConEstatusResultado { get; set; }
         public string ConEstatusE { get; set; }
         public string ConFechAddExamen { get; set; }

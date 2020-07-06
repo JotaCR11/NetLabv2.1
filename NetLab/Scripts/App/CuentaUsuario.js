@@ -53,6 +53,45 @@ function ValidarSolicitud(idSolicitudUsuario) {
 }
 
 $(document).ready(function () {
+
+    $("#btnBuscarValidar").click(function () {
+        debugger;
+        var tipoDoc = $('#tipoDocumento').val();
+        var nroDocumento = $('#nroDocumento').val();
+        if (tipoDoc == 1 && nroDocumento.length != 8) {
+            jAlert('Ingrese el DNI correcto', 'Alerta');
+            return false;
+        }
+        $.ajax({
+            url: URL_BASE + "CuentaUsuario/ValidarPersona",
+            cache: false,
+            method: "POST",
+            data: { nroDocumento: nroDocumento },
+            success: function (response) {
+                if (response.length > 0) {
+                    var data = [];
+                    data = response.split('|');
+                    $("#nombre").val(data[1]);
+                    $("#apellidoPaterno").val(data[2]);
+                    $("#apellidoMaterno").val(data[3]);
+                    $("#idtipoSolicitud").val(data[4]);
+                    if (data[0] == "0") {
+                        $("#tipoSol").css("display", "block");
+                        $("#colegiatura").val(data[4]);
+                        $("#correo").val(data[5]);
+                        $("#cargo").val(data[6]);
+                        $("#profesion").val(data[7]);
+                        $("#login").val(data[8]);
+                        $("#idtipoSolicitud").val(data[9]);
+                    }
+                } else {
+                    jAlert('Comuniquese con el Administrador', 'Alerta');
+                }
+            },
+        });
+    });
+
+
     var myDate = new Date();
     var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
     var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);

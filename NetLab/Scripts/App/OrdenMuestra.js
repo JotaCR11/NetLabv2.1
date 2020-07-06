@@ -403,45 +403,9 @@ function agregarEventosRecepcionarOrden() {
     });
 
 }
-//Autor : Marcos Mejia 
-//Descricpion : Método para envío de sms.
-//Fecha: 25/09/2018
-function enviarSms(FonoContacto, msj) {
-    if (FonoContacto != "51") {
-        var url = 'https://www.smsgateway.pe:9911/rest/ws/json-sms';
-        var body = {
-            grant_type: 'password',
-            username: 'INS-SMS',
-            password: 'i3n8s3n4s',
-            phone: FonoContacto,
-            message: msj
-        };
-        $.ajax({
-            url: url,
-            method: 'POST',
-            contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
-            data: body,
-            success: function (result) {
-                alert(result);
-            },
-            error: function (jqXHR) {
-                //alert(jqXHR.responseText);
-            },
-        });
 
-        var datos = "?phone=" + FonoContacto + "&" +
-                    "message=" + msj + "&" +
-                    "tipo=3"
-        $.ajax(
-              {
-                  url: URL_BASE + "ValidacionResultados/EnvioSMS" + datos,
-                  cache: false,
-                  method: "GET"
-              });
-    }
-}
 function btnLevatnarObservacion() {
-    debugger;
+    //debugger;
     //las fechas las mandan unidefined
     var hddRECHAZODATOSFICHA = $("#hddRECHAZODATOSFICHA").val();
     var hddRECHAZOPACIENTE = $("#hddRECHAZOPACIENTE").val();
@@ -478,7 +442,7 @@ function btnLevatnarObservacion() {
 
 $(document).ready(function () {
     $.ajaxSetup({ cache: false });
-    debugger;
+    //debugger;
 
 
 
@@ -530,9 +494,9 @@ $(document).ready(function () {
                                 success: function (data) {
                                     response($.map(data, function (item) {
                                         return { label: item.Nombre, value: item.IdEstablecimiento };
-                                    }))
+                                    }));
                                 }
-                            })
+                            });
                         },
                         select: function (e, i) {
                             e.preventDefault();
@@ -558,10 +522,22 @@ $(document).ready(function () {
 
     $('body').on('submit', '#formRecepcionarMuestra', function (e) {
         e.preventDefault();
-        debugger;
+        //debugger;
         var criterioRechazo = "";
         var ok = true;
         var sms = false;
+        var cfechas = document.getElementsByName("fechaRecepcion").length;
+        var fechaRecepcion = null;
+        for (var i = 0; i < cfechas; i++) {
+            fechaRecepcion = document.getElementsByName("fechaRecepcion")[i].value;
+            if (fechaRecepcion = undefined || fechaRecepcion == '' || fechaRecepcion == null) {
+                jAlert('Ingrese todas las fechas de recepción de la muestra', 'Alerta');
+                return false;
+            }
+        }
+
+        
+
         $(".checkboxNoPrecisa2").each(function (index, item) {
             if (!$(item).is(':checked')) {
                 //sms = true;
@@ -1038,7 +1014,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                 contentType: "application/json; charset=utf-8",
                 success: function (data) {
                     response($.map(data, function (item) {
-                        return { label: item.Direccion, value: item.IdLaboratorio };
+                        return { label: item.Nombre, value: item.IdEstablecimiento };
                     }))
                 }
             })

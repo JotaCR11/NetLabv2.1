@@ -21,7 +21,7 @@
                     @Html.Label("Documento:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-3" })
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
-                    @Html.TextBox("nroDocumento", (string)ViewBag.nroDocumento, new { @class = "form-control", autocomplete = "off" })
+                    @Html.TextBox("nroDocumento", (string)ViewBag.nroDocumento, new { @class = "form-control keypresssearch", autocomplete = "off" })
                 </div>
             </div>
             <br /><br /><br />
@@ -30,25 +30,29 @@
                     @Html.Label("Apellido Paterno:", new { @class = "-label col-xs-6 col-sm-3  col-md-2 col-lg-1" })
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
-                    @Html.TextBox("apellidoPaterno", (string)ViewBag.apellidoPaterno, new { @class = "form-control input-sm", autocomplete = "off" })
+                    @Html.TextBox("apellidoPaterno", (string)ViewBag.apellidoPaterno, new { @class = "form-control input-sm keypresssearch", autocomplete = "off" })
                 </div>
                 <div>
                     @Html.Label("Apellido Materno:", new { @class = "-label col-xs-6 col-sm-3  col-md-3 col-lg-1" })
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
-                    @Html.TextBox("apellidoMaterno", (string)ViewBag.apellidoMaterno, new { @class = "form-control", autocomplete = "off" })
+                    @Html.TextBox("apellidoMaterno", (string)ViewBag.apellidoMaterno, new { @class = "form-control keypresssearch", autocomplete = "off" })
                 </div>
                 <div>
                     @Html.Label("Nombre:", new { @class = "-label col-xs-6 col-sm-3  col-md-3 col-lg-1" })
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
-                    @Html.TextBox("nombre", (string)ViewBag.nombre, new { @class = "form-control", autocomplete = "off" })
+                    @Html.TextBox("nombre", (string)ViewBag.nombre, new { @class = "form-control keypresssearch", autocomplete = "off" })
                 </div>
             </div>
             <br />
             <div class="form-group">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-5">
                     <button class="btn btn-primary" id="btnBuscar" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                    <span>
+                        <img src="~/img/001_76.png" title="Debe ingresar mínimo 8 caracteres para búsqueda por Nro. Documento.
+Debe ingresar mínimo 3 caracteres para realizar búsqueda por nombres y apellidos." />
+                    </span>
                 </div>
             </div>
         </div>
@@ -198,6 +202,23 @@
                     "scrollCollapse": true
                 });
                 $('.dataTables_length').addClass('bs-select');
+                validarfiltrosbusqueda();
+                $(".keypresssearch").keyup(function () {
+                    validarfiltrosbusqueda();
+                });
             });
+
+            function validarfiltrosbusqueda() {
+                var nd = $("#nroDocumento").val();
+                var ap = $("#apellidoPaterno").val();
+                var am = $("#apellidoMaterno").val();
+                var nm = $("#nombre").val();
+                var disabled = true;
+                if (nd.trim().length > 7 || ap.trim().length > 2 || am.trim().length > 2 || nm.trim().length > 2) {
+                    disabled = false;
+                }
+
+                $('#btnBuscar').prop('disabled', disabled);
+            }
         </script>
         }

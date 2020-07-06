@@ -7,6 +7,7 @@ using Model;
 using System.Linq;
 using System.Data.SqlClient;
 using System.Configuration;
+using System.ComponentModel;
 
 namespace DataLayer
 {
@@ -1217,6 +1218,15 @@ namespace DataLayer
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
             string resultado = objCommand.ExecuteScalar().ToString();
             return resultado;
+        }
+
+        public Boolean EstadoReniec()
+        {
+            Boolean estado = true;
+            var objCommand = GetSqlCommand("pNLS_ConsultaEstadoReniec");
+            var reniec = objCommand.ExecuteScalar();
+            estado = (Boolean)reniec;
+            return estado;
         }
     }
 }
