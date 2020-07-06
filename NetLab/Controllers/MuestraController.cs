@@ -346,7 +346,7 @@ namespace NetLab.Controllers
         {
             var establecimientoBl = new EstablecimientoBl();
             var establecimientoList = new List<Establecimiento>();
-            var listaEstablecimientos = Session["loginEstablecimientoList"] as List<Establecimiento>;
+            //var listaEstablecimientos = Session["loginEstablecimientoList"] as List<Establecimiento>;
             //establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario, listaEstablecimientos);
             establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, 1);
             Session["establecimientoList"] = establecimientoList;
