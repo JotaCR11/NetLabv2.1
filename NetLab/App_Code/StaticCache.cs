@@ -100,5 +100,10 @@ namespace NetLab.App_Code
 
             return _listaLaboratorios;
         }
+
+        public static void RecargarLaboratorios()
+        {
+            CargarLaboratorios();
+        }
     }
 }

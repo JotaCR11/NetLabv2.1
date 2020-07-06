@@ -262,6 +262,9 @@ namespace NetLab.Controllers
                 //model.Logo = laboratorio.Logo;
                 //model.LogoRegional = laboratorio.LogoRegional;
                 //return View("_EditarLaboratorio", model);
+
+                //Actualizar lista estatica de establecimientos
+                StaticCache.RecargarLaboratorios();
                 return RedirectToAction("EditarLaboratorio", new { id = id, page = page, search = search });
             }
             catch (Exception)
@@ -635,6 +638,8 @@ namespace NetLab.Controllers
                 int page = 1;
                 string search = "";
                 ViewBag.verboton = 1;
+                //Actualizar lista estatica de establecimientos
+                StaticCache.RecargarLaboratorios();
                 return RedirectToAction("NuevoEESS", new { page, search });
             }
             catch (Exception ex)
