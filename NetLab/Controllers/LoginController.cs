@@ -8,6 +8,7 @@ using Model.Enums;
 using NetLab.App_Code;
 using System;
 using NetLab.Extensions.Request;
+using Utilitario;
 
 namespace NetLab.Controllers
 {
@@ -349,7 +350,12 @@ namespace NetLab.Controllers
 
             using (var dal = new UsuarioDal())
             {
-                var user = dal.LoginUsuario(usuario, clave);
+                var remoteAddr = Request.ServerVariables["REMOTE_ADDR"];
+                var userHostAddress = Request.UserHostAddress;
+                var forwardedfor = Request.ServerVariables["HTTP_X_FORWARDED_FOR"];
+                new bsPage().LogInfoLogin(usuario, remoteAddr, userHostAddress, forwardedfor);
+                //uno de estos 3 valores va a pasar como nuevo parametro para el metodo LoginUsuario(usuario, clave, [nuevo])
+                var user = dal.LoginUsuario(usuario, clave, remoteAddr);
                 if (user != null)
                 {
 

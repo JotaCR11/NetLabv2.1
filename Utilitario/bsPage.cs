@@ -37,7 +37,7 @@ namespace Utilitario
         {
             try
             {
-                StreamWriter oStream = new StreamWriter(HttpContext.Current.Server.MapPath(sPathFile) + "LogInfo_" + sFechaTxt+"-" + ".netlab", true);
+                StreamWriter oStream = new StreamWriter(HttpContext.Current.Server.MapPath(sPathFile) + "LogInfo_" + sFechaTxt+"-" + datosLog+ ".netlab", true);
                 oStream.WriteLine(sFechaLog + strUsuario + " - LineaInfo: " + lineaInfo + " - InfoDatos : " + datosLog);
                 oStream.Flush();
                 oStream.Close();
@@ -89,12 +89,12 @@ namespace Utilitario
             }
         }
 
-        public void LogInfoPruebaHangfireActivo()
+        public void LogInfoLogin(string strUsuario, string remoteaddress, string userHostAddress, string forwardedfor)
         {
             try
             {
-                StreamWriter oStream = new StreamWriter(HttpContext.Current.Server.MapPath(sPathFile) + "HangfireStatusLogInfo_" + sFechaTxt + ".netlab", true);
-                oStream.WriteLine(sFechaLog + " - Probando conexion con hangfire... ");
+                StreamWriter oStream = new StreamWriter(HttpContext.Current.Server.MapPath(sPathFile) + "LoginLogInfo_" + sFechaTxt + ".netlab", true);
+                oStream.WriteLine(string.Format("{0} Login - user login: {1} - Request.ServerVariables[REMOTE_ADDR]: {2} - Request.UserHostAddress : {3} - Request.ServerVariables[HTTP_X_FORWARDED_FOR] - {4}", sFechaLog, strUsuario, remoteaddress, userHostAddress, forwardedfor));
                 oStream.Flush();
                 oStream.Close();
             }
