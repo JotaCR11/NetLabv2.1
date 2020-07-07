@@ -256,25 +256,26 @@ namespace DataLayer
             ExecuteNonQuery(objCommand);
             return (string)objCommand.Parameters["@Resultado"].Value;
         }
-        public string ValidarCodigoMuestra(string muestraCodificacion, int idestablecimiento, int idUsuario)
+        public string ValidarCodigoMuestra(string muestraCodificacion, int idestablecimiento, int idUsuario, string metodoKit)
         {
             string result = string.Empty;
             var objCommand = GetSqlCommand("pNLU_OrdenMuestraRecepcionValidarMasivo");
             InputParameterAdd.Varchar(objCommand, "codificacion", muestraCodificacion);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idestablecimiento);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            InputParameterAdd.Char(objCommand, "metodoKit", metodoKit);
             OutputParameterAdd.Varchar(objCommand, "Resultado", 1250);
             ExecuteNonQuery(objCommand);
             return (string)objCommand.Parameters["@Resultado"].Value;
         }
-        public string RecepcionarValidarCodigoMuestra(string muestraCodificacion, int idestablecimiento, int idUsuario)
+        public string RecepcionarValidarCodigoMuestra(string muestraCodificacion, int idestablecimiento, int idUsuario, string metodoKit)
         {
             string result = string.Empty;
             var objCommand = GetSqlCommand("pNLU_OrdenMuestraRecepcionyValidacionMasivo");
             InputParameterAdd.Varchar(objCommand, "codificacion", muestraCodificacion);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idestablecimiento);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
-            //InputParameterAdd.Varchar(objCommand, "UsuarioRom", UsuarioRom);
+            InputParameterAdd.Char(objCommand, "metodoKit", metodoKit);
             OutputParameterAdd.Varchar(objCommand, "Resultado", 250);
             ExecuteNonQuery(objCommand);
             return (string)objCommand.Parameters["@Resultado"].Value;

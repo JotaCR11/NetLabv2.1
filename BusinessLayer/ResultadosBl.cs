@@ -17,13 +17,13 @@ namespace BusinessLayer
         /// <param name="idOrden"></param>
         /// <param name="idLaboratorioUsuario"></param>
         /// <returns></returns>
-        public Orden GetOrdenById(Guid idOrden, string idOrdenExamen, int idLaboratorioUsuario, int idusuario)
+        public Orden GetOrdenById(Guid idOrden, string idOrdenExamen,int idLaboratorioUsuario, int idusuario)
         {
             Orden orden;
 
             using (var resultadoDal = new ResultadosDal())
             {
-                orden = resultadoDal.GetOrdenById(idOrden, idOrdenExamen, idLaboratorioUsuario, idusuario);
+                orden = resultadoDal.GetOrdenById(idOrden, idOrdenExamen,idLaboratorioUsuario, idusuario);
             }
 
             return orden;
@@ -92,7 +92,7 @@ namespace BusinessLayer
             }
         }
 
-        public string ProcesoMasivoLabCodigoMuestra(int tipoProcesoMasivo, string muestraCodificacion, int idestablecimiento, int idUsuario, string UsuarioRom)
+        public string ProcesoMasivoLabCodigoMuestra(int tipoProcesoMasivo,string muestraCodificacion, int idestablecimiento, int idUsuario, string UsuarioRom, string metodoKit)
         {
             using (var resultadosDal = new ResultadosDal())
             {
@@ -102,11 +102,11 @@ namespace BusinessLayer
                 }
                 if (tipoProcesoMasivo == 2)
                 {
-                    return resultadosDal.ValidarCodigoMuestra(muestraCodificacion, idestablecimiento, idUsuario);
+                    return resultadosDal.ValidarCodigoMuestra(muestraCodificacion, idestablecimiento, idUsuario, metodoKit);
                 }
                 if (tipoProcesoMasivo == 3)
                 {
-                    return resultadosDal.RecepcionarValidarCodigoMuestra(muestraCodificacion, idestablecimiento, idUsuario);
+                    return resultadosDal.RecepcionarValidarCodigoMuestra(muestraCodificacion, idestablecimiento, idUsuario, metodoKit);
                 }
                 else
                 {
@@ -143,41 +143,6 @@ namespace BusinessLayer
             using (var resultadosDal = new ResultadosDal())
             {
                 return resultadosDal.ObtenerResultadoCovidPorOrdenExamen(idOrdenExamen);
-            }
-        }
-
-        public void RegistrarResultadoCovidPorOrdenExamen(Guid idOrdenExamen)
-        {
-            using (var resultadosDal = new ResultadosDal())
-            {
-                resultadosDal.RegistrarResultadoCovidPorOrdenExamen(idOrdenExamen);
-            }
-        }
-
-        public void RegistrarResultadoCovidPorOrden(Guid idOrden)
-        {
-            using (var resultadosDal = new ResultadosDal())
-            {
-                resultadosDal.RegistrarResultadoCovidPorOrden(idOrden);
-            }
-        }
-
-        public List<ResultadoCovidPacientePendientes> ObtenerResultadosValidadosNoEnviados()
-        {
-            List<ResultadoCovidPacientePendientes> resultados = new List<ResultadoCovidPacientePendientes>();
-            using (var resultadosDal = new ResultadosDal())
-            {
-                resultados = resultadosDal.ObtenerResultadoCovidPendientes();
-            }
-
-            return resultados;
-        }
-
-        public void ActualizarRegistroResultadoCovidEnviado(int id)
-        {
-            using (var resultadosDal = new ResultadosDal())
-            {
-                resultadosDal.ActualizarRegistroResultadoCovidEnviado(id);
             }
         }
     }

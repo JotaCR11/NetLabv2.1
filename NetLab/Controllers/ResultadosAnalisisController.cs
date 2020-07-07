@@ -1150,19 +1150,19 @@ namespace NetLab.Controllers
         {
             Session["TipoProcesoMasivo"] = TipoProcesoMasivo;
             ViewBag.UsuarioLogin = Logueado.nombres + ' ' + Logueado.apellidoPaterno + ' ' + Logueado.apellidoMaterno;
+            ViewBag.idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento.ToString();
             return PartialView("_RecepcionarMuestra");
         }
-        public string ProcesoMasivoLabCodigoMuestra(string tipoProcesoMasivo, string codigoMuestra, string UsuarioRom)
+        public string ProcesoMasivoLabCodigoMuestra(string tipoProcesoMasivo, string codigoMuestra, string UsuarioRom, string metodoKit)
         {
             try
             {
-                return new ResultadosBl().ProcesoMasivoLabCodigoMuestra(int.Parse(tipoProcesoMasivo), codigoMuestra, EstablecimientoSeleccionado.IdEstablecimiento, Logueado.idUsuario, UsuarioRom);
+                return new ResultadosBl().ProcesoMasivoLabCodigoMuestra(int.Parse(tipoProcesoMasivo), codigoMuestra, EstablecimientoSeleccionado.IdEstablecimiento, Logueado.idUsuario, UsuarioRom, metodoKit);
             }
             catch (Exception ex)
             {
                 return EstadoRecepcionMuestra.ERROR + ":" + ex.Message;
             }
-
         }
         public ActionResult ImprimirRecepcionLab()
         {
@@ -1593,7 +1593,7 @@ namespace NetLab.Controllers
             dtlista.Columns.Remove("idLaboratorioProcesamiento");
             dtlista.Columns.Remove("codigoMuestra");
             dtlista.Columns.Remove("fechaRecepcion");
-            dtlista.Columns.Remove("fechaColeccion");
+            //dtlista.Columns.Remove("fechaColeccion");
             dtlista.Columns.Remove("metodoExamen");
             //dtlista.Columns.Remove("status");
             dtlista.Columns.Remove("muestrasValidar");
@@ -1641,7 +1641,7 @@ namespace NetLab.Controllers
             dtlista.Columns.Remove("ConMuestraConforme");
             dtlista.Columns.Remove("criteriosRechazo");
             dtlista.Columns.Remove("ObservacionRechazo");
-            dtlista.Columns.Remove("ConFechaHoraColeccion");
+            //dtlista.Columns.Remove("ConFechaHoraColeccion");
             dtlista.Columns.Remove("ConFechaHoraRecepcionROM");
             dtlista.Columns.Remove("ConFechaHoraRecepcionLAB");
             dtlista.Columns.Remove("ConFechaHoravalidado");
@@ -1661,16 +1661,29 @@ namespace NetLab.Controllers
             dtlista.Columns.Remove("liberado");
             dtlista.Columns.Remove("ordenInfoListnew");
             dtlista.Columns.Remove("resultadosList");
+            dtlista.Columns.Remove("fechaSolicitud");
+            dtlista.Columns.Remove("ConFechaHoraColeccion");
+            dtlista.Columns.Remove("ConHoraColeccion");
+            dtlista.Columns.Remove("ConFechaHoraRecepcionInsROM");
+            dtlista.Columns.Remove("ConHoraRecepcionROM");
+            dtlista.Columns.Remove("ConHoraRecepcionLAB");
+            dtlista.Columns.Remove("ConHoravalidado");
+            dtlista.Columns.Remove("fechaRegistroOrden");
+            dtlista.Columns.Remove("HoraRegistroOrden");
+            dtlista.Columns.Remove("fechaRegistroRecepcionMuestra");
+            dtlista.Columns.Remove("HoraRegistroRecepcionMuestra");
+            dtlista.Columns.Remove("Telefono");
+            dtlista.Columns.Remove("ConInstitucionOrigen");
             dtlista.TableName = "Procesamiento de Resultados";
             dtlista.Columns[0].ColumnName = "Establecimiento Origen";
             dtlista.Columns[1].ColumnName = "Documento Referencia";
             dtlista.Columns[2].ColumnName = "Codigo Orden";
             dtlista.Columns[3].ColumnName = "Nro.Documento";
-            dtlista.Columns[4].ColumnName = "Fecha Solicitud";
-            dtlista.Columns[5].ColumnName = "Paciente";
-            dtlista.Columns[6].ColumnName = "Tipo Documento";
-            dtlista.Columns[7].ColumnName = "Examen";
-            dtlista.Columns[8].ColumnName = "Fecha Siembra";
+            dtlista.Columns[4].ColumnName = "Paciente";
+            dtlista.Columns[5].ColumnName = "Tipo Documento";
+            dtlista.Columns[6].ColumnName = "Examen";
+            dtlista.Columns[7].ColumnName = "Fecha Siembra";
+            dtlista.Columns[8].ColumnName = "Fecha Obtención de Muestra";
             dtlista.Columns[9].ColumnName = "Estado Resultado";
             dtlista.Columns[10].ColumnName = "Analista";
 

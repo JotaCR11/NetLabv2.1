@@ -214,12 +214,12 @@ $(document).ready(function () {
         var ApellidoPaterno = $("#ApellidoPaterno").val();
         var ApellidoMaterno = $("#ApellidoMaterno").val();
 
-        if (tipoDocumento == 1) {
-            if (ApellidoMaterno == "" && $("#ApeMatHdd").val() == "") {
-                jAlert("El apellido Materno es obligatorio.");
-                return false;
-            }
-        }
+        //if (tipoDocumento == 1) {
+        //    if (ApellidoMaterno == "" && $("#ApeMatHdd").val() == "") {
+        //        jAlert("El apellido Materno es obligatorio.");
+        //        return false;
+        //    }
+        //}
         if (ApellidoPaterno == "" && ApellidoMaterno == "") {
             ApellidoPaterno = $("#ApePatHdd").val();
             ApellidoMaterno = $("#ApeMatHdd").val();

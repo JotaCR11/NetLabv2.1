@@ -310,14 +310,15 @@ namespace NetLab.Controllers
             var laboratorioBl = new LaboratorioBl();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario);
             var laboratorioList = StaticCache.ObtenerLaboratorios();
-            laboratorioList = string.IsNullOrWhiteSpace(Prefix)? laboratorioList : laboratorioList.Where(x => x.NombreEstablecimiento.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
+            //var test = laboratorioList.Where(x => x.CodigoUnico.Contains("0005617")).ToList();
+            laboratorioList = string.IsNullOrWhiteSpace(Prefix)? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, 1);
 
             if (ExamenVA.ToUpper() == "VALIDADOR" || ExamenVA.ToUpper() == "RomINS")
             {
                 Session["tipoRegistro"] = TipoRegistroOrden.SOLO_ORDEN;
                 var ClasificacionEESS = EstablecimientoSeleccionado.clasificacion.ToString();
-                if (ClasificacionEESS.TrimEnd().ToString() == "LAB INS")
+                if (ClasificacionEESS.TrimEnd().ToString().Contains("LAB INS"))
                 {
                     Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns == 1).ToList();
                     laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1).ToList();
@@ -340,7 +341,7 @@ namespace NetLab.Controllers
                 if (ExamenVA.ToUpper() == "VALIDADOR")
                 {
                     var ClasificacionEESS = EstablecimientoSeleccionado.clasificacion.ToString();
-                    if (ClasificacionEESS.TrimEnd().ToString() == "LAB INS")
+                    if (ClasificacionEESS.TrimEnd().ToString().Contains("LAB INS"))
                     {
                         Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns == 1).ToList();
                         laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1).ToList();
@@ -416,7 +417,7 @@ namespace NetLab.Controllers
                     if (ExamenVA.ToUpper() == "VALIDADOR")
                     {
                         var ClasificacionEESS = EstablecimientoSeleccionado.clasificacion.ToString();
-                        if (ClasificacionEESS.TrimEnd().ToString() == "LAB INS")
+                        if (ClasificacionEESS.TrimEnd().ToString().Contains("LAB INS"))
                         {
                             Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns == 1).ToList();
                             laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1).ToList();
