@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.25420.1
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29709.97
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetLab", "NetLab\NetLab.csproj", "{7E2B6F4D-A613-4976-A0BA-C0ECE6C1B7EC}"
 EndProject
@@ -43,6 +43,8 @@ EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "EnvioAlertas.Installer", "EnvioAlertas.Installer\EnvioAlertas.Installer.vdproj", "{12FE76B4-E8BB-4834-A4B9-E7FBD75BCA31}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utilitario", "Utilitario\Utilitario.csproj", "{663DF441-4F38-44F3-865C-CD9BC296C7A4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hangfire", "Hangfire\Hangfire.csproj", "{9CD450A0-CB2B-4A70-AC34-54AB47378BC2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -106,6 +108,10 @@ Global
 		{663DF441-4F38-44F3-865C-CD9BC296C7A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{663DF441-4F38-44F3-865C-CD9BC296C7A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{663DF441-4F38-44F3-865C-CD9BC296C7A4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9CD450A0-CB2B-4A70-AC34-54AB47378BC2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9CD450A0-CB2B-4A70-AC34-54AB47378BC2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9CD450A0-CB2B-4A70-AC34-54AB47378BC2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9CD450A0-CB2B-4A70-AC34-54AB47378BC2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -116,56 +122,7 @@ Global
 		{E58FD391-32B5-4B63-8905-725DD2ED4645} = {D8D5A81E-178B-4AD5-8543-76BF452911E3}
 		{6CE0C489-8CBA-473E-B29F-D03B55FCFCDE} = {F7F9F305-BA50-4501-995A-555CE411D247}
 	EndGlobalSection
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 15
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = https://tfsnetlab.visualstudio.com/
-		SccLocalPath0 = .
-		SccProjectUniqueName1 = BusinessLayer\\BusinessLayer.csproj
-		SccProjectName1 = BusinessLayer
-		SccLocalPath1 = BusinessLayer
-		SccProjectUniqueName2 = DataLayer\\DataLayer.csproj
-		SccProjectName2 = DataLayer
-		SccLocalPath2 = DataLayer
-		SccProjectUniqueName3 = Framework.DAL.Settings\\Framework.DAL.Settings.csproj
-		SccProjectName3 = Framework.DAL.Settings
-		SccLocalPath3 = Framework.DAL.Settings
-		SccProjectUniqueName4 = Framework.DAL\\Framework.DAL.csproj
-		SccProjectName4 = Framework.DAL
-		SccLocalPath4 = Framework.DAL
-		SccProjectUniqueName5 = Framework.WebCommon\\Framework.WebCommon.csproj
-		SccProjectName5 = Framework.WebCommon
-		SccLocalPath5 = Framework.WebCommon
-		SccProjectUniqueName6 = Model\\Model.csproj
-		SccProjectName6 = Model
-		SccLocalPath6 = Model
-		SccProjectUniqueName7 = NetLab\\NetLab.csproj
-		SccProjectName7 = NetLab
-		SccLocalPath7 = NetLab
-		SccProjectUniqueName8 = Renaes.Test\\Renaes.Test.csproj
-		SccProjectTopLevelParentUniqueName8 = NetLab.sln
-		SccProjectName8 = Renaes.Test
-		SccLocalPath8 = Renaes.Test
-		SccProjectUniqueName9 = Renaes\\Renaes.csproj
-		SccProjectTopLevelParentUniqueName9 = NetLab.sln
-		SccProjectName9 = Renaes
-		SccLocalPath9 = Renaes
-		SccProjectUniqueName10 = Reniec.Test\\Reniec.Test.csproj
-		SccProjectTopLevelParentUniqueName10 = NetLab.sln
-		SccProjectName10 = Reniec.Test
-		SccLocalPath10 = Reniec.Test
-		SccProjectUniqueName11 = Reniec\\Reniec.csproj
-		SccProjectTopLevelParentUniqueName11 = NetLab.sln
-		SccProjectName11 = Reniec
-		SccLocalPath11 = Reniec
-		SccProjectUniqueName12 = ServicioWindows\\ServicioWindows.csproj
-		SccProjectName12 = ServicioWindows
-		SccLocalPath12 = ServicioWindows
-		SccProjectUniqueName13 = EnvioAlertas.Installer\\EnvioAlertas.Installer.vdproj
-		SccProjectName13 = EnvioAlertas.Installer
-		SccLocalPath13 = EnvioAlertas.Installer
-		SccProjectUniqueName14 = Utilitario\\Utilitario.csproj
-		SccProjectName14 = Utilitario
-		SccLocalPath14 = Utilitario
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A0158171-1D1C-45CB-9B9E-5BDA03103A6D}
 	EndGlobalSection
 EndGlobal

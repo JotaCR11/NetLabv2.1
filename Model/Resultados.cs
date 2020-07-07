@@ -180,4 +180,28 @@ namespace Model
         public string rest_prueba { get; set; }
         public string tip_prueba { get; set; }
     }
+
+    [Serializable]
+    public class ResultadoCovidPacientePendientes
+    {
+        public int id { get; set; }
+        public string tip_documento { get; set; }
+        public string nro_documento { get; set; }
+        public string nombres { get; set; }
+        public string ape_paterno { get; set; }
+        public string ape_materno { get; set; }
+        public string nro_celular { get; set; }
+        public string email { get; set; }
+        public string ubigeo { get; set; }
+        //public string idUbigeoActual { get; set; }
+        public string des_departamento { get; set; }
+        public string des_provincia { get; set; }
+        public string des_distrito { get; set; }
+        public string direccion { get; set; }
+        public string fec_coleccion { get; set; }
+        public string hor_coleccion { get; set; }
+        public string fec_validacion { get; set; }
+        public string rest_prueba { get; set; }
+        public string tip_prueba { get; set; }
+    }
 }

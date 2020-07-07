@@ -86,6 +86,7 @@
     <Compile Include="DetalleAnalitoDal.cs" />
     <Compile Include="DetalleCatalogoDal.cs" />
     <Compile Include="DisaMantDal.cs" />
+    <Compile Include="Hangfire\HangfireDal.cs" />
     <Compile Include="IndicadorDal.cs" />
     <Compile Include="MenuDal.cs" />
     <Compile Include="DalConverter\AnalitoConvertTo.cs" />

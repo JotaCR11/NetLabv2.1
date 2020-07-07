@@ -37,7 +37,7 @@ namespace Utilitario
         {
             try
             {
-                StreamWriter oStream = new StreamWriter(HttpContext.Current.Server.MapPath(sPathFile) + "LogInfo_" + sFechaTxt+"-" + datosLog+ ".netlab", true);
+                StreamWriter oStream = new StreamWriter(HttpContext.Current.Server.MapPath(sPathFile) + "LogInfo_" + sFechaTxt+"-" + ".netlab", true);
                 oStream.WriteLine(sFechaLog + strUsuario + " - LineaInfo: " + lineaInfo + " - InfoDatos : " + datosLog);
                 oStream.Flush();
                 oStream.Close();
@@ -81,6 +81,20 @@ namespace Utilitario
             {
                 StreamWriter oStream = new StreamWriter(HttpContext.Current.Server.MapPath(sPathFile) + "ValidacionResultadosLogError_" + sFechaTxt + ".netlab", true);
                 oStream.WriteLine(sFechaLog + strUsuario + " - zona de exception aprox: " + lineaDeCorte + " - Datos de Objeto : " + objeto + " - fin de Datos --- Error : " + expException);
+                oStream.Flush();
+                oStream.Close();
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+
+        public void LogInfoPruebaHangfireActivo()
+        {
+            try
+            {
+                StreamWriter oStream = new StreamWriter(HttpContext.Current.Server.MapPath(sPathFile) + "HangfireStatusLogInfo_" + sFechaTxt + ".netlab", true);
+                oStream.WriteLine(sFechaLog + " - Probando conexion con hangfire... ");
                 oStream.Flush();
                 oStream.Close();
             }

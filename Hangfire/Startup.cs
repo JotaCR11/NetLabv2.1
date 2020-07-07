@@ -1,0 +1,35 @@
+﻿using BusinessLayer.Hangfire;
+using Owin;
+using System;
+using System.Configuration;
+
+namespace Hangfire
+{
+    public class Startup
+    {
+        public void Configuration(IAppBuilder app)
+        {
+            var isprod = (bool)Convert.ChangeType(ConfigurationManager.AppSettings["useConnectionProd"], typeof(bool));
+            string connectionstring = isprod ? "DefaultConnectionProd" : "DefaultConnectionQA";
+            GlobalConfiguration.Configuration.UseSqlServerStorage(connectionstring);
+            GlobalJobFilters.Filters.Add(new AutomaticRetryAttribute { Attempts = 0 });
+            Encolador enq = new Encolador();
+            app.UseHangfireDashboard("/nltareas");
+
+            int workercount = 5;
+            //Int32.TryParse(ConfigurationManager.AppSettings["workercount"], out workercount);
+            var options = new BackgroundJobServerOptions
+            {
+                WorkerCount = workercount,
+                Queues = new[] { "default", "validacionresultados" }
+            };
+
+            //var server = new BackgroundJobServer(options);
+            app.UseHangfireServer(options);
+
+            RecurringJob.AddOrUpdate(() => enq.EnviarResultadosaMINSA(), Cron.Daily(5), queue: "validacionresultados");
+            RecurringJob.AddOrUpdate(() => enq.ActivarValidacionReniec(), Cron.Never);
+            RecurringJob.AddOrUpdate(() => enq.DesactivarValidacionReniec(), Cron.Never);
+        }
+    }
+}

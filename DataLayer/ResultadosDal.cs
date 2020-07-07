@@ -412,6 +412,65 @@ namespace DataLayer
 
             return resultado;
         }
-    }
 
+        //registra resultado covid por OrdenExamen en tabla temp para luego enviar a WS MINSA
+        public void RegistrarResultadoCovidPorOrdenExamen(Guid idOrdenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLI_CovidResultadobyCodigoOrdenExamen");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            ExecuteNonQuery(objCommand);
+        }
+
+        //registra resultado covid por Orden en tabla temp para luego enviar a WS MINSA
+        public void RegistrarResultadoCovidPorOrden(Guid idOrden)
+        {
+            var objCommand = GetSqlCommand("pNLI_CovidResultadobyCodigoOrden");
+            InputParameterAdd.Guid(objCommand, "idOrden", idOrden);
+            ExecuteNonQuery(objCommand);
+        }
+
+        public List<ResultadoCovidPacientePendientes> ObtenerResultadoCovidPendientes()
+        {
+            var objCommand = GetSqlCommand("pNLS_CovidResultadoPendientes");
+            DataTable dataTable = Execute(objCommand);
+            var resultados = new List<ResultadoCovidPacientePendientes>();
+            if (dataTable != null)
+            {
+                foreach (DataRow row in dataTable.Rows)
+                {
+                    resultados.Add(new ResultadoCovidPacientePendientes
+                    {
+                        id = Converter.GetInt(row, "id"),
+                        ape_materno = this.ObtenerDatosSinEspacios(row, "ape_materno"),
+                        ape_paterno = this.ObtenerDatosSinEspacios(row, "ape_paterno"),
+                        des_departamento = this.ObtenerDatosSinEspacios(row, "des_departamento"),
+                        des_distrito = this.ObtenerDatosSinEspacios(row, "des_distrito"),
+                        des_provincia = this.ObtenerDatosSinEspacios(row, "des_provincia"),
+                        direccion = this.ObtenerDatosSinEspacios(row, "direccion"),
+                        email = this.ObtenerDatosSinEspacios(row, "email"),
+                        fec_coleccion = this.ObtenerDatosSinEspacios(row, "fec_colecciOn"),
+                        fec_validacion = this.ObtenerDatosSinEspacios(row, "fec_validacion"),
+                        hor_coleccion = this.ObtenerDatosSinEspacios(row, "hor_coleccion"),
+                        //idUbigeoActual = this.ObtenerDatosSinEspacios(row, "idUbigeoActual"),
+                        nombres = this.ObtenerDatosSinEspacios(row, "nombres"),
+                        nro_celular = this.ObtenerDatosSinEspacios(row, "nro_celular"),
+                        nro_documento = this.ObtenerDatosSinEspacios(row, "nro_documento"),
+                        rest_prueba = this.ObtenerDatosSinEspacios(row, "rest_prueba"),
+                        tip_documento = this.ObtenerDatosSinEspacios(row, "tip_documento"),
+                        ubigeo = this.ObtenerDatosSinEspacios(row, "ubigeo"),
+                        tip_prueba = this.ObtenerDatosSinEspacios(row, "tip_prueba")
+                    });
+                }
+            }
+
+            return resultados;
+        }
+
+        public void ActualizarRegistroResultadoCovidEnviado(int id)
+        {
+            var objCommand = GetSqlCommand("pNLU_CovidResultadoEnviado");
+            InputParameterAdd.Int(objCommand, "id", id);
+            ExecuteNonQuery(objCommand);
+        }
+    }
 }
