@@ -137,9 +137,9 @@
                             @Html.DropDownList("criterioRechazo_" + @item.idOrdenMuestraRecepcion, (List<SelectListItem>)ViewBag.listaCriterios[item.idTipoMuestra], new { @id = "selMotivoRechazo" + nombre, @multiple = "multiple", @class = "selMotivoRechazo" })
                         </div>
                     </td>
-                    <td>
+                    @*<td>
                         @Html.Partial("_MetodoResultadoInterfazMASED")
-                    </td>
+                    </td>*@
                     @*<td>
                         <div class="selMotivoRechazoDiv" style="display: none;">
                             <input type="text" name="observacionrechazo_@item.idOrdenMuestraRecepcion" value="@item.observacionrechazo" />
