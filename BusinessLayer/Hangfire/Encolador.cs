@@ -51,16 +51,25 @@ namespace BusinessLayer.Hangfire
                     }
                 }
             });
+
+            BackgroundJob.Enqueue(() => EliminarRegistrosEnviados());
         }
 
-        [Queue("default")]
+        [Queue("validacionresultados")]
+        public void EliminarRegistrosEnviados()
+        {
+            ResultadosBl bl = new ResultadosBl();
+            bl.EliminarResultadosValidadosEnviados();
+        }
+
+        [Queue("reniec")]
         public void ActivarValidacionReniec()
         {
             HangfireBl bl = new HangfireBl();
             bl.ActivarValidacionReniec();
         }
 
-        [Queue("default")]
+        [Queue("reniec")]
         public void DesactivarValidacionReniec()
         {
             HangfireBl bl = new HangfireBl();

@@ -145,5 +145,48 @@ namespace BusinessLayer
                 return resultadosDal.ObtenerResultadoCovidPorOrdenExamen(idOrdenExamen);
             }
         }
+
+        public void RegistrarResultadoCovidPorOrdenExamen(Guid idOrdenExamen)
+        {
+            using (var resultadosDal = new ResultadosDal())
+            {
+                resultadosDal.RegistrarResultadoCovidPorOrdenExamen(idOrdenExamen);
+            }
+        }
+
+        public void RegistrarResultadoCovidPorOrden(Guid idOrden)
+        {
+            using (var resultadosDal = new ResultadosDal())
+            {
+                resultadosDal.RegistrarResultadoCovidPorOrden(idOrden);
+            }
+        }
+
+        public List<ResultadoCovidPacientePendientes> ObtenerResultadosValidadosNoEnviados()
+        {
+            List<ResultadoCovidPacientePendientes> resultados = new List<ResultadoCovidPacientePendientes>();
+            using (var resultadosDal = new ResultadosDal())
+            {
+                resultados = resultadosDal.ObtenerResultadoCovidPendientes();
+            }
+
+            return resultados;
+        }
+
+        public void ActualizarRegistroResultadoCovidEnviado(int id)
+        {
+            using (var resultadosDal = new ResultadosDal())
+            {
+                resultadosDal.ActualizarRegistroResultadoCovidEnviado(id);
+            }
+        }
+
+        public void EliminarResultadosValidadosEnviados()
+        {
+            using (var resultadosDal = new ResultadosDal())
+            {
+                resultadosDal.EliminarResultadosValidadosEnviados();
+            }
+        }
     }
 }

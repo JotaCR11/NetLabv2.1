@@ -473,5 +473,11 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "id", id);
             ExecuteNonQuery(objCommand);
         }
+
+        public void EliminarResultadosValidadosEnviados()
+        {
+            var objCommand = GetSqlCommand("pNLD_CovidResultadoEnviado");
+            ExecuteNonQuery(objCommand);
+        }
     }
 }
