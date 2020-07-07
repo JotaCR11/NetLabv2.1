@@ -51,11 +51,12 @@ namespace DataLayer
         /// <param name="usuario"></param>
         /// <param name="clave"></param>
         /// <returns></returns>
-        public Usuario LoginUsuario(string usuario, string clave)
+        public Usuario LoginUsuario(string usuario, string clave, string ipaddress = "")
         {
             var objCommand = GetSqlCommand("pNLS_LoginUsuario");
             InputParameterAdd.Varchar(objCommand, "login", usuario);
             InputParameterAdd.Varchar(objCommand, "pass", clave);
+            InputParameterAdd.Varchar(objCommand, "ipaddress", ipaddress);
 
             return UsuarioConvertTo.Usuario(Execute(objCommand));
         }
