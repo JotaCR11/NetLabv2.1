@@ -14,7 +14,7 @@
 {
     if (ViewBag.notFound)
     {
-        <h3 class="msg-error">No se encontraron el códigos.</h3>
+        <h3 class="msg-error">No se encontraron los códigos.</h3>
     }
     else
     {
@@ -40,7 +40,6 @@
 @if (!ViewBag.isPost || ViewBag.notFound)
 {
     <h2>@ViewBag.Title.</h2>
-    <form id="frmMostrar" method="post">
         <div class="form-group">
             <label for="selTipo" class="col-md-1 control-label">EESS/LAB</label>
             @*<div class="col-md-4">
@@ -86,11 +85,13 @@
         </div>
         <br />
 
-        @if (ViewBag.idExtablecimientoUsuario == 991)
+        if (ViewBag.idExtablecimientoUsuario == 991)
         {
             <div class="control-text text-info">
-                ¿Codigo Lineal?
-                <input type="checkbox" name="chkCodigoLineal" />
+                <p style="display:inline;">¿Código Lineal?</p>
+            <form action="/Muestra/ImprimirCodigosGenerados" id="newimprimirgeneradosfrm" method="post" style="display:inline;">
+                <input type="checkbox" id="chkCodigoLineal" name="chkCodigoLineal" />
+            </form>
             </div>
             <br />
         }
@@ -100,7 +101,7 @@
                 <a id="btnValidar" Class="btn btn-primary"><span class="fa fa-print"></span> Validar </a>
             </div>
         </div>
-    </form>
+    
     <br /><br /><br />
     <div id="dtEtiqueta">
         
@@ -304,7 +305,7 @@
             }
 
             if (ok) {
-                $('#frmMostrar').submit();
+                $("#newimprimirgeneradosfrm").submit();
             }
 
         });

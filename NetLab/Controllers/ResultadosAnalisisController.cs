@@ -1150,19 +1150,19 @@ namespace NetLab.Controllers
         {
             Session["TipoProcesoMasivo"] = TipoProcesoMasivo;
             ViewBag.UsuarioLogin = Logueado.nombres + ' ' + Logueado.apellidoPaterno + ' ' + Logueado.apellidoMaterno;
+            ViewBag.idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento.ToString();
             return PartialView("_RecepcionarMuestra");
         }
-        public string ProcesoMasivoLabCodigoMuestra(string tipoProcesoMasivo, string codigoMuestra, string UsuarioRom)
+        public string ProcesoMasivoLabCodigoMuestra(string tipoProcesoMasivo, string codigoMuestra, string UsuarioRom, string metodoKit)
         {
             try
             {
-                return new ResultadosBl().ProcesoMasivoLabCodigoMuestra(int.Parse(tipoProcesoMasivo), codigoMuestra, EstablecimientoSeleccionado.IdEstablecimiento, Logueado.idUsuario, UsuarioRom);
+                return new ResultadosBl().ProcesoMasivoLabCodigoMuestra(int.Parse(tipoProcesoMasivo), codigoMuestra, EstablecimientoSeleccionado.IdEstablecimiento, Logueado.idUsuario, UsuarioRom, metodoKit);
             }
             catch (Exception ex)
             {
                 return EstadoRecepcionMuestra.ERROR + ":" + ex.Message;
             }
-
         }
         public ActionResult ImprimirRecepcionLab()
         {
