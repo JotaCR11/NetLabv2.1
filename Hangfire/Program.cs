@@ -6,7 +6,7 @@ namespace Hangfire
 {
     class Program
     {
-        private const string Endpoint = "localhost";//"http://localhost:58529";
+        private const string Endpoint = "http://localhost:58529";
         static void Main(string[] args)
         {
             HostFactory.Run(x =>

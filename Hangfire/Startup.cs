@@ -27,7 +27,7 @@ namespace Hangfire
             //var server = new BackgroundJobServer(options);
             app.UseHangfireServer(options);
 
-            RecurringJob.AddOrUpdate(() => enq.EnviarResultadosaMINSA(), Cron.Daily(5), queue: "validacionresultados");
+            RecurringJob.AddOrUpdate(() => enq.EnviarResultadosaMINSA(), cronExpression: "0 0,12 * * *", queue: "validacionresultados");
             //BackgroundJob.ContinueJobWith("validarresultadosId", () => enq.EliminarRegistrosEnviados());
             RecurringJob.AddOrUpdate(() => enq.ActivarValidacionReniec(), Cron.Never);
             RecurringJob.AddOrUpdate(() => enq.DesactivarValidacionReniec(), Cron.Never);
