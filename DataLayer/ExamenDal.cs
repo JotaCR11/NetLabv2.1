@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using DataLayer.DalConverter;
 using System;
 using Model;
+using System.Globalization;
 
 namespace DataLayer
 {
@@ -278,6 +279,10 @@ namespace DataLayer
             var objCommand = GetSqlCommand("pNLS_ConsultarPlataforma");
             string plataforma = objCommand.ExecuteScalar().ToString();
             return plataforma;
+        }
+        public string RegistrarExamenPlataforma() 
+        {
+
         }
     }
 }

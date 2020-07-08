@@ -165,10 +165,9 @@ $(document).ready(function () {
     editExistingHandler();
 
     confirmDeleteHandler();
-
-    $('#dtPlataforma').DataTable();
 });
 
+/***************************PLATAFORMA DE EXAMEN ************************************ */
 function VerListaPlataforma() {
     $.ajax({
         url: URL_BASE + "Examen/VerListaPlataforma",
@@ -183,12 +182,33 @@ function VerListaPlataforma() {
                 contenido += "<table id='dtPlataforma' class='table - responsive'><thead><tr><th></th><th>Plataforma</th></tr></thead>";
                 for (var i = 0; i < lista.length; i++) {
                     plataforma = lista[i].split(',');
-                    contenido += "<tr><td><input class='form - check - input' type='checkbox' value="+ plataforma[0] + " id='defaultCheck1'></td><td>" + plataforma[1] + "</td></tr>";
+                    contenido += "<tr><td><input class='form - check - input' type='checkbox' value=" + plataforma[0] + " id=" + plataforma[0] + "></td><td>" + plataforma[1] + "</td></tr>";
                 }
                 contenido += "</table>";
             }
             $("#dvPlataforma").html(contenido);
         },
+    });
+}
+
+function RegistrarExamenPlataforma(idExamen) {
+    debugger;
+    var id = [];
+    $('#dtPlataforma input:checked').each(function () {
+        id.push($(this).attr('id'));
+    });
+    var examen = idExamen;
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "Examen/RegistrarExamenPlataforma",
+        data: { idPlataforma: id, idExamen: idExamen },
+        success: function (result) {
+            jAlert("Plataforma(s) registradas correctamente", "Alerta");
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.log(XMLHttpRequest);
+        }
     });
 }
 
