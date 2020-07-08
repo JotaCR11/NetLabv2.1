@@ -1362,6 +1362,7 @@
     <Content Include="Views\ReporteResultados\ReporteKobos.cshtml" />
     <Content Include="Views\ConsultaResultados\DatosNominalesCovid.cshtml" />
     <Content Include="Views\ResultadosAnalisis\_MetodoResultadoInterfazMASED.cshtml" />
+    <Content Include="Views\Examen\ExamenPlataforma.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

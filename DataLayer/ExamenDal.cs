@@ -272,5 +272,12 @@ namespace DataLayer
             //return new List<Examen>();
             return ExamenConvertTo.Examenes(Execute(objCommand));
         }
+
+        public string VerListaPlataforma()
+        {
+            var objCommand = GetSqlCommand("pNLS_ConsultarPlataforma");
+            string plataforma = objCommand.ExecuteScalar().ToString();
+            return plataforma;
+        }
     }
 }

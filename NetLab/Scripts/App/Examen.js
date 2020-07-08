@@ -165,5 +165,30 @@ $(document).ready(function () {
     editExistingHandler();
 
     confirmDeleteHandler();
+
+    $('#dtPlataforma').DataTable();
 });
+
+function VerListaPlataforma() {
+    $.ajax({
+        url: URL_BASE + "Examen/VerListaPlataforma",
+        cache: false,
+        method: "POST",
+        success: function (result) {
+            var lista = [];
+            var plataforma = [];
+            var contenido = "";
+            if (result.length > 0) {
+                lista = result.split('|');
+                contenido += "<table id='dtPlataforma' class='table - responsive'><thead><tr><th></th><th>Plataforma</th></tr></thead>";
+                for (var i = 0; i < lista.length; i++) {
+                    plataforma = lista[i].split(',');
+                    contenido += "<tr><td><input class='form - check - input' type='checkbox' value="+ plataforma[0] + " id='defaultCheck1'></td><td>" + plataforma[1] + "</td></tr>";
+                }
+                contenido += "</table>";
+            }
+            $("#dvPlataforma").html(contenido);
+        },
+    });
+}
 

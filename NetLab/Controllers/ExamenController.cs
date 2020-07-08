@@ -11,6 +11,7 @@ using NetLab.Models;
 using NetLab.Models.Shared;
 using System.Collections;
 using Newtonsoft.Json;
+using DataLayer;
 
 namespace NetLab.Controllers
 {
@@ -540,6 +541,20 @@ namespace NetLab.Controllers
             _examenBl.InsertMetodoByExamen(model);
 
             return RedirectToAction("AgregarMetodos", new { id = model.IdExamen });
+        }
+
+        public ActionResult ExamenPlataforma(Guid id, string examen)
+        {
+            ExamenPlataforma exP = new ExamenPlataforma();
+            exP.idExamen = id;
+            exP.Examen = examen;
+            return View(exP);
+        }
+        public string VerListaPlataforma()
+        {
+            ExamenDal dal = new ExamenDal();
+            string plataforma = dal.VerListaPlataforma();
+            return plataforma;
         }
     }
 }
