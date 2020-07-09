@@ -548,6 +548,8 @@ namespace NetLab.Controllers
             ExamenPlataforma exP = new ExamenPlataforma();
             exP.idExamen = id;
             exP.Examen = examen;
+            ExamenDal dal = new ExamenDal();
+            string plataformaExamen = dal.VerListaPlataformaExamen(id);
             return View(exP);
         }
         public string VerListaPlataforma()
@@ -558,11 +560,7 @@ namespace NetLab.Controllers
         }
         public string RegistrarExamenPlataforma(string[] idPlataforma, Guid idExamen)
         {
-            string plataforma = "";
-            for (int i = 0; i < idPlataforma.Length; i++)
-            {
-                plataforma += idPlataforma[i] + ",";
-            }
+            string plataforma = string.Join(",", idPlataforma);
             ExamenDal dal = new ExamenDal();
             string listPlatfms = dal.RegistrarExamenPlataforma(plataforma, idExamen, Logueado.idUsuario);
             return listPlatfms;

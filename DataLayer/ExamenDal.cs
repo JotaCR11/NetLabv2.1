@@ -274,6 +274,13 @@ namespace DataLayer
             return ExamenConvertTo.Examenes(Execute(objCommand));
         }
 
+        public string VerListaPlataformaExamen(Guid idExamen)
+        {
+            var objCommand = GetSqlCommand("pNLS_ListaPlataformaExamen");
+            InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
+            string plataforma = objCommand.ExecuteScalar().ToString();
+            return plataforma;
+        }
         public string VerListaPlataforma()
         {
             var objCommand = GetSqlCommand("pNLS_ConsultarPlataforma");
@@ -284,7 +291,7 @@ namespace DataLayer
         {
             var objCommand = GetSqlCommand("pNLI_RegistrarExamenPlataforma");
             InputParameterAdd.Varchar(objCommand, "idPlataforma", plataforma);
-            InputParameterAdd.Guid(objCommand, "idPlataforma", idExamen);
+            InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             string listPlafms = objCommand.ExecuteScalar().ToString();
             return listPlafms;

@@ -148,22 +148,30 @@ namespace BusinessLayer
         /// <returns></returns>
         public Usuario ValidarDatosUsuario(Usuario usuario, string dni)
         {
-            IReniecConsumer reniecConsumer = new ReniecConsumer();
-            var persona = reniecConsumer.getReniec(dni);
-            this.ErrorMessage = reniecConsumer.ErrorMessage;
-
-            /*Si Persona es distina de Null quiere decir que se encontro el Paciente*/
-            if (persona != null)
+            var pacienteDal = new PacienteDal();
+            Boolean reniec = pacienteDal.EstadoReniec();
+            if (reniec)
             {
-                usuario.apellidoPaterno = persona.ApellidoPaterno;
-                usuario.apellidoMaterno = persona.ApellidoMaterno;
-                usuario.nombres = persona.Nombres;
-                usuario.estatus = 1;
+                IReniecConsumer reniecConsumer = new ReniecConsumer();
+                var persona = reniecConsumer.getReniec(dni);
+                this.ErrorMessage = reniecConsumer.ErrorMessage;
+
+                /*Si Persona es distina de Null quiere decir que se encontro el Paciente*/
+                if (persona != null)
+                {
+                    usuario.apellidoPaterno = persona.ApellidoPaterno;
+                    usuario.apellidoMaterno = persona.ApellidoMaterno;
+                    usuario.nombres = persona.Nombres;
+                    usuario.estatus = 1;
+                }
+
+                if (string.IsNullOrEmpty(ErrorMessage) && persona == null)
+                    ErrorMessage = "No se encontraron coincidencias.";
             }
-
-            if (string.IsNullOrEmpty(ErrorMessage) && persona == null)
-                ErrorMessage = "No se encontraron coincidencias.";
-
+            else
+            {
+                usuario.nombres = "Servicio de Reniec Inactivo";
+            }
             return usuario;
         }
         /// <summary>
