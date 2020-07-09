@@ -561,7 +561,7 @@ namespace NetLab.Controllers
             string plataforma = "";
             for (int i = 0; i < idPlataforma.Length; i++)
             {
-                plataforma += idPlataforma + ",";
+                plataforma += idPlataforma[i] + ",";
             }
             ExamenDal dal = new ExamenDal();
             string listPlatfms = dal.RegistrarExamenPlataforma(plataforma, idExamen, Logueado.idUsuario);
