@@ -556,9 +556,16 @@ namespace NetLab.Controllers
             string plataforma = dal.VerListaPlataforma();
             return plataforma;
         }
-        public void RegistrarExamenPlataforma(string[] idPlataforma, Guid idExamen)
+        public string RegistrarExamenPlataforma(string[] idPlataforma, Guid idExamen)
         {
-
+            string plataforma = "";
+            for (int i = 0; i < idPlataforma.Length; i++)
+            {
+                plataforma += idPlataforma + ",";
+            }
+            ExamenDal dal = new ExamenDal();
+            string listPlatfms = dal.RegistrarExamenPlataforma(plataforma, idExamen, Logueado.idUsuario);
+            return listPlatfms;
         }
     }
 }

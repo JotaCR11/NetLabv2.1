@@ -280,9 +280,14 @@ namespace DataLayer
             string plataforma = objCommand.ExecuteScalar().ToString();
             return plataforma;
         }
-        public string RegistrarExamenPlataforma() 
+        public string RegistrarExamenPlataforma(string plataforma, Guid idExamen, int idUsuario) 
         {
-
+            var objCommand = GetSqlCommand("pNLI_RegistrarExamenPlataforma");
+            InputParameterAdd.Varchar(objCommand, "idPlataforma", plataforma);
+            InputParameterAdd.Guid(objCommand, "idPlataforma", idExamen);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            string listPlafms = objCommand.ExecuteScalar().ToString();
+            return listPlafms;
         }
     }
 }

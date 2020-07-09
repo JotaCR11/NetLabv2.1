@@ -205,6 +205,19 @@ function RegistrarExamenPlataforma(idExamen) {
         data: { idPlataforma: id, idExamen: idExamen },
         success: function (result) {
             jAlert("Plataforma(s) registradas correctamente", "Alerta");
+            var lista = [];
+            var plataforma = [];
+            var contenido = "";
+            if (result.length > 0) {
+                lista = result.split('|');
+                contenido += "<table id='dtPlataforma' class='table - responsive'><thead><tr><th>Plataforma</th><th>Eliminar</th></tr></thead>";
+                for (var i = 0; i < lista.length; i++) {
+                    plataforma = lista[i].split(',');
+                    contenido += "<tr><td>" + plataforma[1] + "</td><td><input type='button' class='borrar' value='Quitar' /></td></tr>";
+                }
+                contenido += "</table>";
+            }
+            $("#dvTotalPlataformas").html(contenido);
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.log(XMLHttpRequest);
