@@ -168,30 +168,6 @@ $(document).ready(function () {
 });
 
 /***************************PLATAFORMA DE EXAMEN ************************************ */
-function VerExamenPlataforma(idExamen, examen) {
-    $.ajax({
-        url: URL_BASE + "Examen/ExamenPlataforma",
-        cache: false,
-        method: "POST",
-        data: { id: idExamen, examen: examen },
-        success: function (result) {
-            var lista = [];
-            var plataforma = [];
-            var contenido = "";
-            if (result.length > 0) {
-                lista = result.split('|');
-                contenido += "<table id='dtPlataforma' class='table - responsive'><thead><tr><th>Plataforma</th><th>Eliminar</th></tr></thead>";
-                for (var i = 0; i < lista.length; i++) {
-                    plataforma = lista[i].split(',');
-                    contenido += "<tr><td>" + plataforma[1] + "</td><td><input type='button' class='borrar' value='Quitar' /></td></tr>";
-                }
-                contenido += "</table>";
-            }
-            $("#dvTotalPlataformas").html(contenido);
-        },
-    });
-}
-
 function VerListaPlataforma() {
     $.ajax({
         url: URL_BASE + "Examen/VerListaPlataforma",
@@ -228,21 +204,13 @@ function RegistrarExamenPlataforma(idExamen) {
         url: URL_BASE + "Examen/RegistrarExamenPlataforma",
         data: { idPlataforma: id, idExamen: idExamen },
         success: function (result) {
-            jAlert("Plataforma(s) registradas correctamente", "Alerta", function () {
-                var lista = [];
-                var plataforma = [];
-                var contenido = "";
-                if (result.length > 0) {
-                    lista = result.split('|');
-                    contenido += "<table id='dtPlataforma' class='table - responsive'><thead><tr><th>Plataforma</th><th>Eliminar</th></tr></thead>";
-                    for (var i = 0; i < lista.length; i++) {
-                        plataforma = lista[i].split(',');
-                        contenido += "<tr><td>" + plataforma[1] + "</td><td><input type='button' class='borrar' value='Quitar' /></td></tr>";
-                    }
-                    contenido += "</table>";
-                }
-                $("#dvTotalPlataformas").html(contenido);
-            });    
+            if (result = '1') {
+                $('#exampleModalCenter').modal('hide');
+                jAlert("Plataforma(s) registradas correctamente", "Alerta", function () {
+                    location.reload(true);
+                });    
+            }
+            
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.log(XMLHttpRequest);
@@ -250,3 +218,21 @@ function RegistrarExamenPlataforma(idExamen) {
     });
 }
 
+function EliminarExamenPlataforma(idExamen,idPlataforma) {
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "Examen/EliminarExamenPlataforma",
+        data: { idPlataforma: idPlataforma, idExamen: idExamen },
+        success: function (result) {
+            if (result = '1') {
+                jAlert("Plataforma(s) eliminada(s) correctamente", "Alerta", function () {
+                    location.reload(true);
+                });
+            }
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.log(XMLHttpRequest);
+        }
+    });
+}

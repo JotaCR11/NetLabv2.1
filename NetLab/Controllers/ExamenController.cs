@@ -12,6 +12,7 @@ using NetLab.Models.Shared;
 using System.Collections;
 using Newtonsoft.Json;
 using DataLayer;
+using System.Collections.Generic;
 
 namespace NetLab.Controllers
 {
@@ -545,12 +546,25 @@ namespace NetLab.Controllers
 
         public ActionResult ExamenPlataforma(Guid id, string examen)
         {
-            ExamenPlataforma exP = new ExamenPlataforma();
-            exP.idExamen = id;
-            exP.Examen = examen;
+            List<ExamenPlataforma> ListexP = new List<ExamenPlataforma>();
             ExamenDal dal = new ExamenDal();
             string plataformaExamen = dal.VerListaPlataformaExamen(id);
-            return View(exP);
+            if (plataformaExamen.Length > 0)
+            {
+                string[] lista = plataformaExamen.Split('|');
+                string[] campo;
+                for (int i = 0; i < lista.Length; i++)
+                {
+                    ExamenPlataforma exP = new ExamenPlataforma();
+                    campo = lista[i].Split(',');
+                    exP.idExamen = id;
+                    exP.Examen = examen;
+                    exP.idPlataforma = Convert.ToInt32(campo[0]);
+                    exP.Plataforma = campo[1].ToString();
+                    ListexP.Add(exP);
+                }
+            }
+            return View(ListexP);
         }
         public string VerListaPlataforma()
         {
@@ -562,8 +576,17 @@ namespace NetLab.Controllers
         {
             string plataforma = string.Join(",", idPlataforma);
             ExamenDal dal = new ExamenDal();
-            string listPlatfms = dal.RegistrarExamenPlataforma(plataforma, idExamen, Logueado.idUsuario);
-            return listPlatfms;
+            string estado = dal.RegistrarExamenPlataforma(plataforma, idExamen, Logueado.idUsuario);
+            return estado;
         }
+
+        public string EliminarExamenPlataforma(int idPlataforma, Guid idExamen)
+        {
+            ExamenDal dal = new ExamenDal();
+            string estado = dal.EliminarExamenPlataforma(idPlataforma, idExamen, Logueado.idUsuario);
+            return estado;
+        }
+
+
     }
 }

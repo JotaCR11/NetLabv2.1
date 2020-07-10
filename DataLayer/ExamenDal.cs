@@ -293,8 +293,18 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "idPlataforma", plataforma);
             InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
-            string listPlafms = objCommand.ExecuteScalar().ToString();
-            return listPlafms;
+            string estado = objCommand.ExecuteScalar().ToString();
+            return estado;
+        }
+
+        public string EliminarExamenPlataforma(int plataforma, Guid idExamen, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLU_EliminarExamenPlataforma");
+            InputParameterAdd.Int(objCommand, "idPlataforma", plataforma);
+            InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            string estado = objCommand.ExecuteScalar().ToString();
+            return estado;
         }
     }
 }
