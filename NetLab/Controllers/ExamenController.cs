@@ -544,6 +544,7 @@ namespace NetLab.Controllers
             return RedirectToAction("AgregarMetodos", new { id = model.IdExamen });
         }
 
+        #region ExamenPlataforma
         public ActionResult ExamenPlataforma(Guid id, string examen)
         {
             List<ExamenPlataforma> ListexP = new List<ExamenPlataforma>();
@@ -586,7 +587,6 @@ namespace NetLab.Controllers
             string estado = dal.EliminarExamenPlataforma(idPlataforma, idExamen, Logueado.idUsuario);
             return estado;
         }
-
-
+        #endregion
     }
 }

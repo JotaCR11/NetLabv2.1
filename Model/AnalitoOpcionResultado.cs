@@ -23,5 +23,6 @@ namespace Model
         public string GlosaParent { get; set; }
         public Guid? IdOrdenExamen { get; set; }
         public int idAnalitoCabeceraVariable { get; set; }
+        public int idPlataforma { get; set; }
     }
 }
