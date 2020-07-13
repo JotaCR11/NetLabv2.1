@@ -256,7 +256,7 @@ namespace DataLayer
         /// <param name="inicio"></param>
         /// <param name="fin"></param>
         /// <returns></returns>
-        public List<string> GetGeneradosByEstablecimiento(int idEstablecimiento, string inicio, string fin)
+        public List<string> GetGeneradosByEstablecimiento(int idEstablecimiento, string inicio, string fin, string columna = "codificacion")
         {
             var objCommand = GetSqlCommand("pNLS_GetMuestraCodificacionGeneradas");
             //InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
@@ -264,7 +264,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "inicio", inicio);
             InputParameterAdd.Varchar(objCommand, "fin", fin);
 
-            return MuestraConvertTo.GetListaCadenas(Execute(objCommand), "codificacion");
+            return MuestraConvertTo.GetListaCadenas(Execute(objCommand), columna);
         }
 
         /// Descripción: Consulta los códigos de muestra generados pero no utilizados.

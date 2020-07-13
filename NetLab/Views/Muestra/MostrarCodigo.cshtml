@@ -40,6 +40,7 @@
 @if (!ViewBag.isPost || ViewBag.notFound)
 {
     <h2>@ViewBag.Title.</h2>
+    <form action="/Muestra/ImprimirCodigosGenerados" id="newimprimirgeneradosfrm" method="post" style="display:inline;">
         <div class="form-group">
             <label for="selTipo" class="col-md-1 control-label">EESS/LAB</label>
             @*<div class="col-md-4">
@@ -85,26 +86,29 @@
         </div>
         <br />
 
-        if (ViewBag.idExtablecimientoUsuario == 991)
+        @if (ViewBag.idExtablecimientoUsuario == 991)
         {
-            <div class="control-text text-info">
-                <p style="display:inline;">¿Código Lineal?</p>
-            <form action="/Muestra/ImprimirCodigosGenerados" id="newimprimirgeneradosfrm" method="post" style="display:inline;">
-                <input type="checkbox" id="chkCodigoLineal" name="chkCodigoLineal" />
-            </form>
-            </div>
-            <br />
-        }
-        <div class="form-group">
-            <div class="col-md-offset-1 col-md-5">
-                <a id="btnImprimir" href="#" class="btn btn-primary"><span class="fa fa-print"></span> Imprimir</a>
-                <a id="btnValidar" Class="btn btn-primary"><span class="fa fa-print"></span> Validar </a>
-            </div>
+        <div class="control-text text-info">
+            <p style="display:inline;">¿Código Lineal?</p>
+
+            <input type="checkbox" id="chkCodigoLineal" name="chkCodigoLineal" />
+
         </div>
-    
-    <br /><br /><br />
+        <br />
+        }
+    </form>
+    <div class="form-group">
+        <div class="col-md-offset-1 col-md-5">
+            <a id="btnImprimir" href="#" class="btn btn-primary"><span class="fa fa-print"></span> Imprimir</a>
+            <a id="btnValidar" Class="btn btn-primary"><span class="fa fa-print"></span> Validar </a>
+        </div>
+    </div>
+
+    <br />
+    <br />
+    <br />
     <div id="dtEtiqueta">
-        
+
     </div>
 
 }
@@ -194,9 +198,9 @@
                     $.each(data, function (key, val) {
                         var fila =
                             "<tr>" +
-                                "<td>" + val.codificacion + "</td>" +
-                                "<td>" + val.codificacionLineal + "</td>" +
-                                "<td>" + val.estado + "</td>"
+                            "<td>" + val.codificacion + "</td>" +
+                            "<td>" + val.codificacionLineal + "</td>" +
+                            "<td>" + val.estado + "</td>"
                         "</tr>";
                         $(fila).appendTo($("#filaMuestra"));
                     });
@@ -225,7 +229,7 @@
             //    });
         }
     })
-    
+
     window.onload = function () {
 
 
@@ -242,7 +246,7 @@
         //        loadingImg: URL_BASE + "Content/images/loading.gif"
         //    });
 
-        
+
         $("#CodigoUnico").autocomplete({
             source: function (request, response) {
                 $.ajax({
