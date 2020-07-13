@@ -367,6 +367,15 @@ namespace NetLab.Controllers
                 {
                     tipo = "B";
                 }
+
+                idEstablecimiento = int.Parse(Request["idEstablecimiento"].ToString());
+                string desde = Request["txtDesde"].ToString();
+                string hasta = Request["txtHasta"].ToString();
+                if (!codigos.Any() && Session["GCM_ListaCodigos"] == null && !string.IsNullOrWhiteSpace(desde) && !string.IsNullOrWhiteSpace(hasta))
+                {
+                    string columna = varCodigoBarra2 != null && varCodigoBarra2 == "on" ? "codigoLineal" : "codificacion";
+                    codigos = dal.GetGeneradosByEstablecimiento(idEstablecimiento, desde, hasta, columna);
+                }
             }
             //List<PDFCodigoMuestraModel> lista = new List<PDFCodigoMuestraModel>();
             //Pendiente = Calibrar los margenes
