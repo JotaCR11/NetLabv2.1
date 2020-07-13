@@ -1362,6 +1362,17 @@
     <Content Include="Views\ReporteResultados\ReporteKobos.cshtml" />
     <Content Include="Views\ConsultaResultados\DatosNominalesCovid.cshtml" />
     <Content Include="Views\ResultadosAnalisis\_MetodoResultadoInterfazMASED.cshtml" />
+    <Content Include="Views\OrdenMuestra\BusquedaMuestrasIngresadas.cshtml" />
+    <Content Include="Views\Orden\ImprimirOrden.cshtml" />
+    <Content Include="Views\Orden\_TabDatoClinicoNoEditIMP.cshtml" />
+    <Content Include="Views\Orden\_TblDatoClinicoNoEditIMP.cshtml" />
+    <Content Include="Views\Orden\_TblExamenNoEditIMP.cshtml" />
+    <Content Include="Views\Orden\_TblOrdenMuestraNoEditIMP.cshtml" />
+    <Content Include="Views\Orden\_TblOrdenMuestraNoEditRecepcionarIMP.cshtml" />
+    <Content Include="Views\Shared\_TabDatoClinico.cshtml" />
+    <Content Include="Views\Shared\_TblDatoClinico.cshtml" />
+    <Content Include="Views\Shared\_TblMaterialEdit.cshtml" />
+    <Content Include="Views\Shared\_TblOrdenMuestraManualEdit.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
