@@ -1,0 +1,303 @@
+﻿@using Model;
+@using Enums;
+@model Model.ViewModels.CrearOrdenVM
+@{
+    ViewBag.Title = "Crear Orden";
+    var labModel = (Laboratorio)ViewBag.LabUbigeo;
+}
+
+@Html.Hidden("hdntiporegistro", Model.TipoRegistro)
+@using (Html.BeginForm("Guardar", "Orden", FormMethod.Post, new { id = "frmCrearOrden" }))
+{
+    @Html.HiddenFor(model => model.TipoRegistro)
+    <div>
+        @if (string.IsNullOrWhiteSpace(Model.Orden.CodigoOrden))
+        {
+            switch (Model.TipoRegistro)
+            {
+                case Enums.TipoRegistroOrden.SOLO_ORDEN:
+                case Enums.TipoRegistroOrden.SOLO_ORDEN_MUESTRA:
+                    <h3 style="text-align:center" class="text-primary">Registro de Orden</h3>
+                    break;
+                default:
+                    <h3 style="text-align:center" class="text-primary">Registro de Orden y Recepción</h3>
+                    break;
+            }
+        }
+
+        <fieldset class="default">
+            <legend class="default">Datos del Paciente</legend>
+            <div class="div-row">
+                @Html.Label("Nro. Documento:", new { @class = "  col-md-12 " })
+                <div class="col-md-12 ">
+                    @*<span>@Html.Raw(Model.Paciente.NroDocumento)</span>*@
+                </div>
+                @Html.Label("Nombre:", new { @class = "  col-md-12 " })
+                <div class="col-md-12 ">
+                    @*<span>@Html.Raw(Model.Paciente.NombreCompleto)</span>*@
+                </div>
+                @Html.Label("Direccion", new { @class = "  col-md-12 " })
+                <div class="col-md-12 ">
+                    @*<span>@Html.Raw(Model.Paciente.Direccion)</span>*@
+                </div>
+                @Html.Label("Edad:", new { @class = "  col-md-12 " })
+                <div class="col-md-12 ">
+                    @*<span>@Html.Raw(Model.Paciente.Edad)</span>*@
+                </div>
+                <input type="hidden" value="@Model.Paciente.Genero" id="idSexo" />
+            </div>
+            <br /><br />
+
+            @if (string.IsNullOrWhiteSpace(Model.Orden.CodigoOrden))
+            {
+                <div><br /><br /></div>
+                <div class="div-row">
+                    <div class="well well-sm" @*style="padding-top: 0px; vertical-align: central; align-items:center "*@>
+
+                        <div class="control-text text-info">
+                            Actualizar datos del Paciente
+                            <input type="checkbox" name="chkActualizarUbicacion" id="chkActualizarUbicacion" />
+                        </div>
+
+                    </div>
+                </div>
+                <br />
+            }
+
+            <div id="_ubigeoActualNoEditable">
+                <!--primera fila-->
+                <div class="div-row">
+                    @Html.Label("Departamento", new { @class = " col-md-12  " })
+                    <div class="col-md-12 ">
+                        <span>@Html.Raw(Model.Paciente.Departamento)</span>
+                    </div>
+                    @Html.Label("Provincia", new { @class = " col-md-12  " })
+                    <div class="col-md-12 ">
+                        <span>@Html.Raw(Model.Paciente.Provincia)</span>
+                    </div>
+                    @Html.Label("Distrito", new { @class = " col-md-12  " })
+                    <div class="col-md-12 ">
+                        <span>
+                            @Html.Raw(Model.Paciente.Distrito)
+                        </span>
+                    </div>
+                </div>
+                <br /> <br />
+                <!--Segunda fila-->
+                <div class="div-row">
+                    @Html.Label("TelefonoFijo", new { @class = " col-md-12 " })
+                    <div class="col-md-12 ">
+                        <span>@Html.Raw((String)Model.Paciente.TelefonoFijo)</span>
+                    </div>
+                    @Html.Label("Celular1", new { @class = " col-md-12 " })
+                    <div class="col-md-12 ">
+                        <span>@Html.Raw((String)Model.Paciente.Celular1)</span>
+                    </div>
+                    @Html.Label("Celular2", new { @class = " col-md-12 " })
+                    <div class="col-md-12 ">
+                        <span> @Html.Raw((String)Model.Paciente.Celular2)</span>
+                    </div>
+                </div>
+                <br /> <br />
+                <!--tercera linea-->
+                <div class="div-row">
+                    @Html.Label("Email", new { @class = " col-md-12 " })
+                    <div class="col-md-12 ">
+                        <span>@Html.Raw((String)Model.Paciente.Email)</span>
+                    </div>
+                    @Html.Label("Ocupacion", new { @class = " col-md-12 " })
+                    <div class="col-md-12 ">
+                        <span>@Html.Raw((String)Model.Paciente.Ocupacion)</span>
+                    </div>
+                    @Html.Label("TipoSeguroSalud", new { @class = " col-md-12 " })
+                    <div class="col-md-12 ">
+                        <span>@Html.Raw((String)Model.Paciente.TipoSeguroSalud)</span>
+                    </div>
+                    <div class="col-md-12 ">
+                        <span>@Html.Raw((String)Model.Paciente.OtroSeguroSalud)</span>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="default">
+            <legend class="default">EESS/LAB</legend>
+            @if (string.IsNullOrWhiteSpace(Model.Orden.CodigoOrden))
+            {
+                <div class="div-row">
+                    @Html.LabelFor(model => labModel.UbigeoLaboratorio.Departamento, new { @class = " col-md-1 " })
+                    <div class="col-md-3 ">
+                        @Html.Action("GetDepartamentos", "Ubigeo",
+                        new
+                        {
+                            departamentoSelectId = "ActualDepartamentoEESS",
+                            provinciaSelectId = "ActualProvinciaEESS",
+                            distritoSelectId = "ActualDistritoEESS",
+                            provinciaDivId = "dvProvinciasEESS",
+                            distritoDivId = "dvDistritosEESS",
+                            selectedValue = labModel.UbigeoLaboratorio.Id.Substring(0, 2)
+                        })
+                    </div>
+                    @Html.LabelFor(model => labModel.UbigeoLaboratorio.Provincia, new { @class = " col-md-1 " })
+                    <div id="dvProvinciasEESS" class="col-md-3 ">
+                        @Html.Action("GetProvinciasPorDepartamento", "Ubigeo",
+                        new
+                        {
+                            departamentoSelectId = "ActualDepartamentoEESS",
+                            provinciaSelectId = "ActualProvinciaEESS",
+                            distritoSelectId = "ActualDistritoEESS",
+                            distritoDivId = "dvDistritosEESS",
+                            codigoDepartamento = labModel.UbigeoLaboratorio.Id.Substring(0, 2),
+                            selectedValue = labModel.UbigeoLaboratorio.Id.Substring(2, 2)
+                        })
+                    </div>
+                    @Html.LabelFor(model => labModel.UbigeoLaboratorio.Distrito, new { @class = " col-md-1 " })
+                    <div id="dvDistritosEESS" class="col-md-3">
+                        @Html.Action("GetDistritosPorProvincia", "Ubigeo", new
+                        {
+                            distritoSelectId = "ActualDistritoEESS",
+                            codigoDepartamento = labModel.UbigeoLaboratorio.Id.Substring(0, 2),
+                            codigoProvincia = labModel.UbigeoLaboratorio.Id.Substring(2, 2),
+                            selectedValue = labModel.UbigeoLaboratorio.Id.Substring(4, 2)
+                        })
+                    </div>
+                </div>
+                <br /><br />
+                <div class="div-row">
+                    @Html.Label("EESS/LAB Origen:", new { @class = " col-md-1 " })
+                    @if (Model.TipoRegistro == Enums.TipoRegistroOrden.EDITAR_ORDEN_DATOCLINICO)
+                    {
+                        <div class="ui-autocomplete1 col-md-11">
+                            @Html.TextBox("CodigoUnicoOrigen", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control" })
+                        </div>
+                    }
+                </div>
+                if (Model.TipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)
+                {
+                    <br /><br /><br />
+                    <div class="div-row">
+                        @Html.Label("EESS/LAB Envío:", new { @class = " col-md-1 " })
+
+                        <div class="ui-autocomplete1 col-md-11">
+                            @Html.TextBox("CodigoUnicoEnvio", (string)ViewBag.nombreEstablecimientoEnvio, new { @class = "form-control col-md-10" })
+                            @Html.Hidden("hddDatoEESSEnvio", (string)ViewBag.idEstablecimientoEnvio)
+                        </div>
+                    </div>
+                    <br /><br /><br />
+                    <div class="div-row">
+                        @Html.Label("Fecha Ingreso ROM-INS:", new { @class = " col-md-1 " })
+                        <div class="col-md-5" style="display:flex;">
+                            @Html.TextBoxFor(model => model.FechaIngresoROM, "{0:dd/MM/yyyy}", new { @class = "form-control  input-sm datepickerMaxValue dateOnly col-md-1", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                        </div>
+                        @Html.Label("Fecha Evaluación de la Ficha:", new { @class = " col-md-1" })
+                        <div class="col-md-5" style="display:flex;">
+                            @Html.TextBoxFor(model => model.FechaEvaluacionFicha, "{0:dd/MM/yyyy}", new { @class = "form-control  input-sm datepickerMaxValue dateOnly col-md-1", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                        </div>
+                    </div>
+                }
+
+                <br /><br /><br />
+                <div class="div-row">
+                    @Html.Label("Motivo", new { @class = " col-md-1 " })
+                    @*@Html.LabelFor(model => model.Proyecto, new { @class = "label-proyecto-width" })*@
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(model => model.ProyectoId, new SelectList(ViewBag.proyectoList, "idProyecto", "nombre"), new { @id = "Proyectoval", @class = "form-control input-sm" })
+                    </div>
+                </div>
+                <br /><br />
+                <div class="div-row">
+                    @if (ViewBag.tipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)
+                    {
+
+                        @Html.LabelFor(model => model.NroOficio, new { @class = " col-md-1 " })
+                        <div class="control-nrooficio-width col-md-7">
+                            @Html.TextBoxFor(model => model.NroOficio, new { @class = "form-control input-sm" })
+                        </div>
+                    }
+                </div>
+                <br /><br />
+
+            }
+            else
+            {
+                <div class="div-row">
+                    @Html.LabelFor(model => model.ProyectoId, new { @class = " col-md-3 " })
+                    @if (ViewBag.tipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)
+                    {
+                        @Html.LabelFor(model => model.NroOficio, new { @class = " col-md-3" })
+                        if (string.IsNullOrWhiteSpace(Model.NroOficio))
+                        {
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.NroOficio, new { @class = "form-control input-sm" })
+                            </div>
+
+                        }
+                        else
+                        {
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.NroOficio, new { @class = "form-control input-sm" }) @*, disabled = "disabled"*@
+                            </div>
+                        }
+                    }
+                </div>
+            }
+        </fieldset>
+    </div>
+
+    <fieldset class="default">
+        <legend class="default">
+            Exámenes
+            <span>
+                <button class="btn btn-default btn-sm" href="@Url.Action("ShowPopupEnfermedadExamen", "Orden")" id="btnShowPopupEnfermedadExamen" title="Agregar Examen">
+                    <span class="glyphicon glyphicon-plus "></span> Agregar
+                </button>
+            </span>
+            <span>&nbsp;&nbsp;&nbsp;&nbsp;</span>
+            <span>
+            </span>
+        </legend>
+        <div id="dvTblExamen" class="table-responsive div-row-width">
+            @*@Html.Partial("_TblExamen", (List<Model.OrdenExamen>)Model.ordenExamenList)*@
+        </div>
+    </fieldset>
+}
+<div class="modal fade" id="modal-agregarexamen" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Agregar Examen</h4>
+            </div>
+            <div id="modalagregarexamenbody" class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
+    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/CrearOrden.js?updated={0}", new Random().Next(0, 999))))*@
+
+    <script type="text/javascript">
+        $(function () {
+            //SetDateOnly();
+            $(".datepickerMaxValue").setDatePickerWithMaxValue();
+            $("#btnShowPopupEnfermedadExamen").click(function (e) {
+                e.preventDefault();
+                var url = $(this).attr("href") + "?_=" + (new Date()).getTime();
+                $("#modalagregarexamenbody").html("");
+                $.ajax({
+                    url: url,//URL_BASE + url,
+                    type: "GET",
+                    cache: false,
+                    data: { tipoRegistro: $("#hdntiporegistro").val() },
+                    success: function (response) {
+                        $("#modalagregarexamenbody").html(response);
+                        $("#modal-agregarexamen").modal('toggle');
+                        SetDateOnly();
+                    }
+                });
+            });
+        });
+    </script>
+
+}

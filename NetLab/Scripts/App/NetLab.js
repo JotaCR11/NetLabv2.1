@@ -162,6 +162,7 @@ function OnlyLettersEvaluation(name) {
 
 //Juan Muga - crear funcion y llamarlo en el document ready
 function SetDateOnly() {
+    console.log(123);
     $(".dateOnly").bind('keypress', function (e) {
         var value = e.key;
 

@@ -187,6 +187,7 @@
     <Compile Include="Controllers\DetalleCatalogoController.cs" />
     <Compile Include="Controllers\MicroRedController.cs" />
     <Compile Include="Controllers\MuestrasOdkCollectController.cs" />
+    <Compile Include="Controllers\OrdenNuevoController.cs" />
     <Compile Include="Controllers\ProcesoDesatendidoController.cs" />
     <Compile Include="Controllers\ReactivoController.cs" />
     <Compile Include="Controllers\RecepcionMuestraKoboController.cs" />
@@ -1373,6 +1374,7 @@
     <Content Include="Views\Shared\_TblDatoClinico.cshtml" />
     <Content Include="Views\Shared\_TblMaterialEdit.cshtml" />
     <Content Include="Views\Shared\_TblOrdenMuestraManualEdit.cshtml" />
+    <Content Include="Views\Orden\Crear.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
@@ -1380,6 +1382,7 @@
     <Folder Include="App_Data\" />
     <Folder Include="Extensions\ClientIp\" />
     <Folder Include="Views\ActualizaEstado\" />
+    <Folder Include="Views\OrdenNuevo\" />
     <Folder Include="Views\UbigeoPaciente\" />
   </ItemGroup>
   <ItemGroup>

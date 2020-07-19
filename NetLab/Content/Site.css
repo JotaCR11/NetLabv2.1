@@ -274,3 +274,22 @@ input[type="checkbox"].form-control {
     background: url(/img/carga.gif) 50% 50% no-repeat rgb(249,249,249);
     opacity: 1;
 }
+.field-validation-error {
+    color: Red;
+}
+
+.obligatorio {
+    color: Red;
+}
+
+.ui-autocomplete1 {
+    max-height: 100px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#CodigoUnicoOrigen.ui-autocomplete-loading {
+    background-image: url('../../img/loading.gif');
+    background-position: right center;
+    background-repeat: no-repeat;
+}
