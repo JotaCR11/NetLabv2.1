@@ -65,6 +65,7 @@
                                     @Html.DisplayNameFor(model => model.Opciones.First().Glosa)
                                 </th>
                                 <th>Tipo</th>
+                                <th>Plataforma</th>
                                 <th>
                                     Estado
                                 </th>
@@ -93,6 +94,7 @@
                             </td>
                             <td>@i.Glosa</td>
                             <td>@i.TipoRespuesta.Glosa</td>
+                            <td>@i.Plataforma</td>
                             <td>@estado</td>
                             <td>
                                 @Html.ActionLink(" ", "NuevaOpcion", new { Model.Analito.IdAnalito, IdOpcionParent = i.IdAnalitoOpcionResultado }, new { id = "openDialog", @class = "btn btn-default btn-block fa fa-book fa-lg" })

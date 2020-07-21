@@ -75,7 +75,7 @@ function TipoDocumentoChange()
         //    var nroDocumento = (new Date()).getTime();
         //   jAlert("Se agregará el siguiente código como Nro de Documento: " + nroDocumento +", por favor tomar nota.");
         $("#NroDocumento").val(output);
-    } else if ($("#TipoDocumento").val() == 8 || $("#TipoDocumento").val() == 9) {
+    } else if ($("#TipoDocumento").val() > 7) {
         $('#NroDocumento').attr('readonly', false);
         $("#NroDocumento").val("");
         $("#divSinDocumento").hide();

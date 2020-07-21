@@ -81,6 +81,7 @@
                     <th width="70px">Fecha-Hora Recepción ROM</th>
                     <th width="70px">Fecha-Hora Recepción LAB</th>
                     <th>Método</th>
+                    <th>Plataforma</th>
                     <th>Motivo No conforme</th>
                 </tr>
             </thead>
@@ -143,6 +144,25 @@
                         {
                         @Html.Raw("No especificado")
                         }
+                </td>
+                <td>
+                    @if (examen.Plataformas.Count > 0)
+                    {
+                    <select class="form-control" @disable>
+                        <option value="-1">Seleccione</option>
+                        @foreach (var plataforma in examen.Plataformas)
+                        {
+                            var selectedPlataforma = "";
+                            if (examen.Plataformas.Count == 1)
+                            {
+                                selectedPlataforma = "selected";
+                            }
+                            <option value="@plataforma.idPlataforma" @selectedPlataforma>
+                                @plataforma.Plataforma
+                            </option>
+                        }
+                    </select>
+                    }
                 </td>
                 <td>
                     @examen.Muestra.MotivoNoConforme

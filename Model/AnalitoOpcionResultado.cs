@@ -1,6 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-
+using System.Web.Mvc;
 
 namespace Model
 {
@@ -23,6 +24,7 @@ namespace Model
         public string GlosaParent { get; set; }
         public Guid? IdOrdenExamen { get; set; }
         public int idAnalitoCabeceraVariable { get; set; }
-        public int idPlataforma { get; set; }
+        public List<SelectListItem> listPlataformas { get; set; }
+        public string Plataforma { get; set; }
     }
 }

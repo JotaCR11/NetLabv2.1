@@ -77,6 +77,7 @@ namespace DataLayer
                     Estado = Converter.GetInt(row, "estado"),
                     IdAnalitoOpcionParent = Converter.GetString(row, "idOpcionParent"),
                     Tipo = Converter.GetInt(row,"tipo"),
+                    Plataforma = Converter.GetString(row, "Platafroma")
                 };
                 analito.TipoRespuesta = new ListaDetalle();
                 analito.TipoRespuesta.IdDetalleLista = analito.Tipo;

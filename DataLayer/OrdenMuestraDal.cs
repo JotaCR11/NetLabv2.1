@@ -1801,6 +1801,22 @@ namespace DataLayer
                         examen.Metodos.Add(metodo);
                     }
 
+                    examen.Plataformas = new List<ExamenPlataforma>();
+                    var objCommandPlataforma = GetSqlCommand("pNLS_ListaPlataformaExamen");
+                    InputParameterAdd.Guid(objCommandPlataforma, "idExamen", examen.Item.idExamen);
+                    string plataforma = objCommandPlataforma.ExecuteScalar().ToString();
+                    if (plataforma.Length > 0)
+                    {
+                        var filas = plataforma.Split('|');
+                        for (int k = 0; k < filas.Length; k++)
+                        {
+                            var exp = new ExamenPlataforma();
+                            var campo = filas[k].Split(',');
+                            exp.idPlataforma = Convert.ToInt32(campo[0]);
+                            exp.Plataforma = campo[1].ToString();
+                            examen.Plataformas.Add(exp);
+                        }
+                    }
                     examen.AnalitosValidar = new List<OrdenResultadoAnalitoVd>();
                 }
 
@@ -2697,6 +2713,7 @@ namespace DataLayer
                 usuario.Celular = row["telefonoContacto"].ToString();
                 usuario.codigoMuestra = row["CodigoMuestra"].ToString();
                 usuario.Establecimiento = row["nombreExamen"].ToString();
+                usuario.mensaje = row["Mensaje"].ToString();
             }
             return usuario;
         }

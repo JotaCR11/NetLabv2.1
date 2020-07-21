@@ -18,10 +18,6 @@ using System.Data;
 using ClosedXML.Excel;
 using NetLab.Extensions.ActionResults;
 using System.Net.Http;
-using System.Threading.Tasks;
-using System.Net;
-using System.Net.Http.Headers;
-using System.Text;
 using Utilitario;
 
 namespace NetLab.Controllers
@@ -189,13 +185,12 @@ namespace NetLab.Controllers
                         EnviarCorreo(datos);
                         corte = "despues de enviarCorreo()";
                     }
-                    Mensaje m = new Mensaje();
-
+                    
                     if (datos.Envio == 1 && datos.CelularPaciente != null)
                     {
-                        m.message = datos.Resultado;
-                        m.phone = datos.CelularPaciente;
-                        string send = SendAlertaPaciente(m);
+                        var sendSms = new EnvioCorreo();
+                        string message = "Estimado(a), se le comunica que su resultado de laboratorio al momento de toma de muestra, para COVID-19 es " + datos.Resultado;
+                        string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente,message);
                         corte = "despues de SendAlertaPaciente - resultado: " + send;
                     }
 
@@ -230,26 +225,25 @@ namespace NetLab.Controllers
 
             return View();
         }
-        public string SendAlertaPaciente(Mensaje m)
-        {
-                string resul = string.Empty;            
-                using (var client = new HttpClient())
-                {
-                    //client.BaseAddress = new Uri("https://netlabv2pru.ins.gob.pe/WSnetlabv2prusms/api/send/result");
-                    //HTTP POST
-                    var postTask = client.PostAsJsonAsync<Mensaje>("https://netlabv2pru.ins.gob.pe/WSnetlabv2prusms/api/send/result", m);
-                    postTask.Wait();
+        //public string SendAlertaPaciente(Mensaje m)
+        //{
+        //        string resul = string.Empty;            
+        //        using (var client = new HttpClient())
+        //        {
+        //            //client.BaseAddress = new Uri("https://netlabv2pru.ins.gob.pe/WSnetlabv2prusms/api/send/result");
+        //            //HTTP POST
+        //            var postTask = client.PostAsJsonAsync<Mensaje>("https://netlabv2pru.ins.gob.pe/WSnetlabv2prusms/api/send/result", m);
+        //            postTask.Wait();
 
-                    var result = postTask.Result;
-                    if (result.IsSuccessStatusCode)
-                    {
-                        resul="ok";
-                    }
-                }
-                //ModelState.AddModelError(string.Empty, "Server Error. Please contact administrator.");
-            return resul;
-        }
-
+        //            var result = postTask.Result;
+        //            if (result.IsSuccessStatusCode)
+        //            {
+        //                resul="ok";
+        //            }
+        //        }
+        //        //ModelState.AddModelError(string.Empty, "Server Error. Please contact administrator.");
+        //    return resul;
+        //}
         //public static async Task<string> SendSMS(string phone, string msg)
         //{
         //    string user = "INS-SMS";
@@ -536,6 +530,12 @@ namespace NetLab.Controllers
             {
                 IngresoResultadosBl ordenBl = new IngresoResultadosBl();
                 ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol);
+                var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
+                if (liberador.Celular != null)
+                {
+                    var sendSms = new EnvioCorreo();
+                    string send = sendSms.NewSendAlertaPaciente(liberador.Celular, liberador.mensaje);
+                }
             }
             catch (Exception ex)
             {
@@ -575,13 +575,12 @@ namespace NetLab.Controllers
                             {
                                 EnviarCorreo(datos);
                             }
-                            Mensaje m = new Mensaje();
 
                             if (datos.Envio == 1 && datos.CelularPaciente != null)
                             {
-                                m.message = "Estimado(a), se le comunica que su resultado de laboratorio al momento de toma de muestra, para COVID-19 es " + datos.Resultado;
-                                m.phone = datos.CelularPaciente;
-                                string send = SendAlertaPaciente(m);
+                                var sendSms = new EnvioCorreo();
+                                string message = "Estimado(a), se le comunica que su resultado de laboratorio al momento de toma de muestra, para COVID-19 es " + datos.Resultado;
+                                string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente, message);
                             }
 
                             var data = resultadoBl.ObtenerResultadoCovidPorOrdenExamen(Guid.Parse(comentarioList[i].idOrdenExamen));
@@ -639,13 +638,12 @@ namespace NetLab.Controllers
             {
                 EnviarCorreo(datos);
             }
-            Mensaje m = new Mensaje();
 
             if (datos.Envio == 1 && datos.CelularPaciente != null)
             {
-                m.message = datos.Resultado;
-                m.phone = datos.CelularPaciente;
-                string send = SendAlertaPaciente(m);
+                var sendSms = new EnvioCorreo();
+                string message = "Estimado(a), se le comunica que su resultado de laboratorio al momento de toma de muestra, para COVID-19 es " + datos.Resultado;
+                string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente, message);
             }
 
             int idLaboratorio = Convert.ToInt32(sIdOrden);
@@ -653,13 +651,12 @@ namespace NetLab.Controllers
             /////////
         }
 
-        public JsonResult ObtenerDatosUsuarioLiberador(string id)
+        public UsuarioEnvioSms ObtenerDatosUsuarioLiberador(string id)
         {
             var liberadorDal = new OrdenMuestraDal();
             UsuarioEnvioSms liberador = new UsuarioEnvioSms();
             liberador = liberadorDal.ObtenerDatosUsuarioLiberador(id);
-            //string celular = "51" + liberador.Celular + "|" + liberador.Nombre;
-            return Json(liberador, JsonRequestBehavior.AllowGet);
+            return liberador;
         }
 
         public DataTable ConvertToDataTable<T>(IList<T> data)
@@ -732,23 +729,6 @@ namespace NetLab.Controllers
                 return new ExcelResult(wb, "Resultados Verificados");
             }
         }
-        //public class Constans
-        //{
-        //    public static readonly string USER = "INS-SMS";
-        //    public static readonly string PASS = "f6k934y9r";
-        //    public static readonly string PHON = "51";
-        //    public static readonly string INS = "NETLAB - ";
-        //    public static readonly string MESAGGE = "Su resultados es: ";
-        //}
-        public class Mensaje
-        {
-            public string username { get; set; }
-            public string password { get; set; }
-            public string phone { get; set; }
-            public string message { get; set; }
-        }
-
-
     }
 
 }

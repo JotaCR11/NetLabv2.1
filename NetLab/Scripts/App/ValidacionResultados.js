@@ -1390,44 +1390,6 @@ function SolicitarLiberacionResultado(idOrdenExamen) {
     jConfirm('¿Desea enviar una solicitud para corregir el informe de resultado?', 'Confirmar Solicitud', function (r) {
         if (r) {
             $.ajax({
-                url: URL_BASE + "ValidacionResultados/ObtenerDatosUsuarioLiberador?id=" + idOrdenExamen,
-                type: "POST",
-                dataType: "json",
-                contentType: "application/json; charset=utf-8",
-                success: function (data) {
-                    var dato = [];
-                    dato = Object.values(data);
-                    dato[3] = '51' + dato[3];
-                    var msj = 'Estimado(a) usuario, se envio una solicitud para liberar el reporte de resultado del examen ' + dato[6] + ' con codigo de muestra ' + dato[5]; 
-                    if (dato[3] != '51') {
-                        var url = 'https://www.smsgateway.pe:9911/rest/ws/json-sms';
-                        var body = {
-                            grant_type: 'password',
-                            username: 'INS-SMS',
-                            password: 'f6k934y9r',
-                            phone: dato[3],
-                            message: msj
-                        };
-                        $.ajax({
-                            url: url,
-                            method: 'POST',
-                            contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
-                            data: body,
-                            success: function (result) {
-                                alert(result);
-                            },
-                            error: function (jqXHR) {
-                                //alert(jqXHR.responseText);
-                            },
-                        });
-                    }
-                },
-                error: function (XMLHttpRequest, textStatus, errorThrown) {
-                    console.log(XMLHttpRequest);
-                }
-            });
-
-            $.ajax({
                 url: URL_BASE + "ValidacionResultados/SolicitaAUVerificador?id=" + idOrdenExamen + "&estatusSol=1",
                 type: "POST",
                 dataType: "json",
