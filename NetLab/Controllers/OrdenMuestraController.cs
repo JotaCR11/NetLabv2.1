@@ -1228,7 +1228,7 @@ namespace NetLab.Controllers
             ViewBag.TipoRechazoAlta = ordenCriterioRechazo;
             ViewBag.tipoDocumentoList = tipoDocumentoList;
             Session["ordenCriterioRechazo"] = ordenCriterioRechazo;
-            Session["tipoDocumentoList"] = tipoDocumentoList;
+            //Session["tipoDocumentoList"] = tipoDocumentoList;
             orden.ordenMuestraList = orden.ordenMuestraList.Where(p => p.TipoMuestra.nombre == tipoMuestra).ToList();
 
             var x = new OrdenMuestraRecepcion();

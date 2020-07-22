@@ -1102,8 +1102,15 @@ function actualizarCabecera() {
 
 function verDetalle() {
     //alert('verDetalle');
+    debugger;
     document.getElementById("divDetalle").innerHTML = "";
     var selectedElements = [];
+    var idPlataforma = $('#ListaPlataforma').val();
+    if (idPlataforma == -1) {
+        jAlert('Seleccione Plataforma de procesamiento', 'Alerta!');
+        $("#resultados").attr('checked', false);
+        return false;
+    }
 
     $.each($("input[name='resultados']:checked"), function () {
         selectedElements.push($(this).val());
@@ -1113,7 +1120,7 @@ function verDetalle() {
         type: "POST",
         cache: false,
         url: URL_BASE + "ResultadosAnalisis/ListarDetalle",
-        data: JSON.stringify(selectedElements),
+        data: JSON.stringify({ idOrdenExamen: selectedElements, idPlataforma: idPlataforma }),
         contentType: "application/json; charset=utf-8",
         success: function (data) {
 
@@ -1438,6 +1445,7 @@ function crearDetalles(padres, hijos) {
 //Fecha Creacion: 21/08/2018
 //Descripcion: Carga y muestra todas las opciones configurados para un componente
 function mostrarOpciones() {
+    debugger;
     var controles = document.getElementsByName("resultado");
     var nControles = controles.length;
     var control = 0;

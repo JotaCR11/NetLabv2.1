@@ -667,12 +667,12 @@ namespace NetLab.Controllers
         /// <param name="idOrdenExamen"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult ListarDetalle(string[] idOrdenExamen)
+        public ActionResult ListarDetalle(string[] idOrdenExamen, int idPlataforma)
         {
             var genero = int.Parse(Session["idGenero"].ToString());
 
             var detalleanalitoBl = new DetalleAnalitoBl();
-            var detalle = detalleanalitoBl.GetAnalitoByOrdenExamenAndGenero(idOrdenExamen, genero);
+            var detalle = detalleanalitoBl.GetAnalitoByOrdenExamenAndGenero(idOrdenExamen, genero,idPlataforma);
             Session["ListaDetalles"] = detalle;
             //return PartialView("DetalleResultadoAnalisis", detalle);
             return Json(JsonConvert.SerializeObject(detalle));

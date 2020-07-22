@@ -100,7 +100,7 @@
                     x = x + 1;
                 }
             <tr class="@examen.IdOrdenExamen">
-                <td><input type="checkbox" name="resultados" value="@examen.IdOrdenExamen" onclick="verDetalle();" /></td>
+                <td><input type="checkbox" id="resultados" name="resultados" value="@examen.IdOrdenExamen" onclick="verDetalle();" /></td>
                 <td>@examen.NombreEnfermedad</td>
                 <td>@examen.Item.nombre</td>
                 <td>@examen.Item.descripcion</td>
@@ -148,20 +148,26 @@
                 <td>
                     @if (examen.Plataformas.Count > 0)
                     {
-                    <select class="form-control" @disable>
-                        <option value="-1">Seleccione</option>
-                        @foreach (var plataforma in examen.Plataformas)
-                        {
-                            var selectedPlataforma = "";
-                            if (examen.Plataformas.Count == 1)
+                        <select id="ListaPlataforma" class="form-control" @disable>
+                            <option value="-1">Seleccione</option>
+                            @foreach (var plataforma in examen.Plataformas)
                             {
-                                selectedPlataforma = "selected";
+                                var selectedPlataforma = "";
+                                if (examen.Plataformas.Count == 1)
+                                {
+                                    selectedPlataforma = "selected";
+                                }
+                                <option value="@plataforma.idPlataforma" @selectedPlataforma>
+                                    @plataforma.Plataforma
+                                </option>
                             }
-                            <option value="@plataforma.idPlataforma" @selectedPlataforma>
-                                @plataforma.Plataforma
-                            </option>
-                        }
-                    </select>
+                        </select>
+                    }
+                    else
+                    {
+                        <select class="form-control" @disable>
+                            <option value="0">Ninguno</option>
+                        </select>
                     }
                 </td>
                 <td>
