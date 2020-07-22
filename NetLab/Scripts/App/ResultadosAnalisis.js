@@ -1126,6 +1126,8 @@ function verDetalle() {
 
             crearVista(data);
             mostrarOpciones();
+            document.getElementById("ListaPlataforma").disabled = true;
+
             if ($("input[name='metodo[]']").attr("disabled") == false) {
                 $("#lnkRegistrarResultados").show();
             }
