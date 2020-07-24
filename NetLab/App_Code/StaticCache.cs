@@ -7,6 +7,7 @@ using System.Web.Mvc;
 using BusinessLayer.Compartido;
 using BusinessLayer.Compartido.Enums;
 using System;
+using System.Linq;
 
 namespace NetLab.App_Code
 {
@@ -16,15 +17,31 @@ namespace NetLab.App_Code
         private static List<SelectListItem> _tiposSeguroSalud = null;
         private static List<Proyecto> _listaProyectos = null;
         private static List<LaboratorioVMSelect> _listaLaboratorios = null;
-        private static DatosOrdenExamenSesison _cargaDatosOrdenExamen = null;
+        private static List<DatosOrdenExamenSesison> _listacargaDatosOrdenExamen = null;
 
         public static void CargarDatosOrdenExamen(DatosOrdenExamenSesison cargaDatosOrdenExamen)
         {
-            _cargaDatosOrdenExamen = cargaDatosOrdenExamen;
+            var x = new List<DatosOrdenExamenSesison>();
+            x.Add(cargaDatosOrdenExamen);
+            _listacargaDatosOrdenExamen = x;          
         }
-        public static DatosOrdenExamenSesison DevuelveDatosOrdenExamen()
+        public static List<DatosOrdenExamenSesison> DevuelveDatosOrdenExamen(int idUsuario)
         {
-            return _cargaDatosOrdenExamen;            
+            if (_listacargaDatosOrdenExamen != null)
+            {
+                if (_listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin == idUsuario).Count() > 0)
+                {
+                    return _listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin == idUsuario).ToList();
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            else
+            {
+                return null;
+            }
         }
         /// <summary>
         /// Descripción: Obtiene establecimientos de la base de datos : EstablecimientoCache
