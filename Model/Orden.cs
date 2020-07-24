@@ -169,5 +169,6 @@ namespace Model
         public OrdenMuestra ordenMuestra { get; set; }
         public OrdenExamen ordenExamen { get; set; }
         public OrdenMaterial ordenMaterial { get; set; }
+        public int idUsuarioLogin { get; set; }
     }
 }

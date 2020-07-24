@@ -856,7 +856,8 @@ namespace NetLab.Controllers
             var xDatosOrdenExamenSesison = new DatosOrdenExamenSesison {
                 ordenMuestra = ordenMuestraListAgregados.Last(),
                 ordenMaterial = ordenMaterialListAgregados.Last(),
-                ordenExamen = ordenExamenListAgregados.Last()
+                ordenExamen = ordenExamenListAgregados.Last(),
+                idUsuarioLogin = Logueado.idUsuario
             };         
 
             StaticCache.CargarDatosOrdenExamen(xDatosOrdenExamenSesison);
@@ -1458,8 +1459,11 @@ namespace NetLab.Controllers
             var datos = StaticCache.DevuelveDatosOrdenExamen();
             if (datos != null)
             {
-                ordenExamenListAgregados.Add(datos.ordenExamen);
-                ordenMaterialListAgregados.Add(datos.ordenMaterial);
+                if (datos.idUsuarioLogin == Logueado.idUsuario)
+                {
+                    ordenExamenListAgregados.Add(datos.ordenExamen);
+                    ordenMaterialListAgregados.Add(datos.ordenMaterial);
+                }                
             }
             if (ordenExamenListAgregados.Count > 0)
             {
