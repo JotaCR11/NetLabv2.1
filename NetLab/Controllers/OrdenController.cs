@@ -1456,14 +1456,11 @@ namespace NetLab.Controllers
         {
             var ordenExamenListAgregados = new List<OrdenExamen>();
             var ordenMaterialListAgregados = new List<OrdenMaterial>();
-            var datos = StaticCache.DevuelveDatosOrdenExamen();
-            if (datos != null)
+            var lstdatos = StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
+            if (lstdatos != null)
             {
-                if (datos.idUsuarioLogin == Logueado.idUsuario)
-                {
-                    ordenExamenListAgregados.Add(datos.ordenExamen);
-                    ordenMaterialListAgregados.Add(datos.ordenMaterial);
-                }                
+                ordenExamenListAgregados.Add(lstdatos.Last().ordenExamen);
+                ordenMaterialListAgregados.Add(lstdatos.Last().ordenMaterial);
             }
             if (ordenExamenListAgregados.Count > 0)
             {
