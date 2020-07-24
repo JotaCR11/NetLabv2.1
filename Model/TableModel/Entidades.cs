@@ -143,6 +143,19 @@ namespace Model.Entidades
         public string OtroSeguroSalud { get; set; }
     }
 
+    public class Examen : EntidadBase
+    {
+        public Guid IdExamen { get; set; }
+        public string Nombre { get; set; }
+        public int IPruebarapida { get; set; }
+    }
+
+    public class TipoMuestra
+    {
+        public int idTipoMuestra { get; set; }
+        public string nombre { get; set; }
+    }
+
     public class EntidadBase
     {
         public int IdUsuarioRegistro { get; set; }

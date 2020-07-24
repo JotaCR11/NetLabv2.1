@@ -1,0 +1,133 @@
+﻿using BusinessLayer;
+using BusinessLayer.Interfaces;
+using Enums;
+using Model.Entidades;
+using NetLab.App_Code;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace NetLab.Controllers
+{
+    public class ComunController : ParentController
+    {
+        // GET: Comun
+        public JsonResult ObtenerEnfermedadesPorNombre(string nombre)
+        {
+            IEnfermedadBl enfermedadBl = new EnfermedadBl();
+            var enfermedadList = enfermedadBl.GetEnfermedadesByNombre(nombre);
+
+            foreach (var enfermedad in enfermedadList)
+            {
+                string text = string.Format("{0} - {1}", enfermedad.Snomed, enfermedad.nombre);
+            }
+
+            var resultado = enfermedadList.Select(enf => new { id = enf.idEnfermedad, name = string.Format("{0} - {1}", enf.Snomed, enf.nombre) }).ToList();
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult ObtenerEstablecimientosPorNombre(string nombre, string ExamenVA, TipoRegistroOrden tipoRegistro)
+        {
+            var laboratorioBl = new LaboratorioBl();
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            laboratorioList = string.IsNullOrWhiteSpace(nombre) ? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower())).ToList();
+
+            if (!string.IsNullOrWhiteSpace(ExamenVA) && (ExamenVA.ToUpper() == "VALIDADOR" || ExamenVA.ToUpper() == "ROMINS"))
+            {
+                var ClasificacionEESS = EstablecimientoSeleccionado.clasificacion.ToString();
+                if (ClasificacionEESS.TrimEnd().ToString().Contains("LAB INS"))
+                {
+                    laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1).ToList();
+                }
+                else
+                {
+                    laboratorioList = laboratorioList.FindAll(p => p.IdLabIns != 1).ToList();
+                }
+                return Json(laboratorioList, JsonRequestBehavior.AllowGet);
+            }
+
+            if (tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && (EstablecimientoSeleccionado.IdEstablecimiento == 991 || EstablecimientoSeleccionado.IdEstablecimiento == 23638))
+            {
+                laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1).ToList();
+                return Json(laboratorioList, JsonRequestBehavior.AllowGet);
+            }
+            if (tipoRegistro == TipoRegistroOrden.SOLO_ORDEN_MUESTRA)
+            {
+                if (ExamenVA.ToUpper() == "VALIDADOR")
+                {
+                    var ClasificacionEESS = EstablecimientoSeleccionado.clasificacion.ToString();
+                    if (ClasificacionEESS.TrimEnd().ToString().Contains("LAB INS"))
+                    {
+                        laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1).ToList();
+                    }
+                    else
+                    {
+                        laboratorioList = laboratorioList.FindAll(p => p.IdLabIns != 1).ToList();
+                    }
+                }
+                else
+                {
+                    laboratorioList = laboratorioList.FindAll(p => p.IdLabIns != 1).ToList();
+                }
+
+            }
+            else
+            {
+                laboratorioList = laboratorioList.FindAll(p => p.IdLabIns != 1).ToList();
+            }
+
+            return Json(laboratorioList, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult ObtenerExamenesPorNombre(int genero, int idenfermedad, string nombre)
+        {
+            var examenList = ObtenerExamenes(genero, idenfermedad);
+            examenList = string.IsNullOrWhiteSpace(nombre) ? examenList : examenList.Where(x => x.Nombre.ToLower().Contains(nombre.Trim().ToLower())).ToList();
+
+            var resultado = examenList.Select(x => new { id = x.IdExamen, name = x.Nombre }).ToList();
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+
+        public List<Examen> ObtenerExamenes(int genero, int idenfermedad)
+        {
+            List<Examen> resultados = new List<Examen>();
+            string nombreSession = string.Format("ListaExamenesEnf{0}", idenfermedad);
+            if (Session[nombreSession] != null)
+            {
+                if (((List<Examen>)Session[nombreSession]).Any())
+                {
+                    resultados = (List<Examen>)Session[nombreSession];
+                }
+                else
+                {
+                    resultados = CargarExamenes(idenfermedad);
+                }
+            }
+            else
+            {
+                resultados = CargarExamenes(idenfermedad);
+            }
+
+            Session[nombreSession] = resultados;
+            return resultados;
+        }
+
+        public List<Examen> CargarExamenes(int idenfermedad)
+        {
+            List<Examen> resultados = new List<Examen>();
+            var bl = new CoreBl();
+            resultados = bl.GetExamenesPorEnfermedad(idenfermedad);
+
+            return resultados;
+        }
+
+        public ActionResult ObtenerTipoMuestraPorExamen(Guid idExamen)
+        {
+            var bl = new CoreBl();
+            var tipoMuestras = bl.ObtenerTipoMuestraPorExamen(idExamen);
+            return PartialView("_Crear_TipoMuestra", tipoMuestras);
+        }
+    }
+}

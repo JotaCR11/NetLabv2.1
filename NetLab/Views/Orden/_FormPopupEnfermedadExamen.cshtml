@@ -18,25 +18,13 @@
         <!--Material-->
         @Html.Hidden("idMaterial", 0)
         <!--Enfermedad-->
-        @*autocomplete*@
+        @Html.Hidden("EnfermedadId")
         <div class="row">
             <div class="col-xs-12 col-md-3">
                 @Html.LabelFor(model => model.enfermedad, htmlAttributes: new { })
             </div>
             <div class="col-xs-10 col-md-8">
-                <select id="idEnfermedad" name="idEnfermedad" class=" form-control">
-                    <option value=""></option>
-                    @if (ViewBag.valueEnfermedadPreSeleccionada != null)
-                    {
-                        <option value=@ViewBag.valueEnfermedadPreSeleccionada>@ViewBag.textoEnfermedadPreSeleccionada</option>
-                    }
-                </select>
-                @if (ViewBag.valueEnfermedadPreSeleccionada != null)
-                {
-                    <script type="text/javascript">
-                        $("#idEnfermedad").val(@ViewBag.valueEnfermedadPreSeleccionada).trigger("liszt:updated");
-                    </script>
-                }
+                <input class="form-control autocomplete" id="enfermedad-au" name="enfermedad-au" placeholder="Seleccione la enfermedad" />
             </div>
             <div class="col-xs-2 col-md-1">
                 <div class="obligatorio">
@@ -50,8 +38,8 @@
                 @Html.Label("Laboratorio destino:", "EESS/LAB destino:", new { })
             </div>
             <div class="col-xs-10 col-md-8">
-                @Html.TextBox("CodigoUnicoDestino", (string)ViewBag.textoLaboratorioPreSeleccionada, new { @class = "form-control" })
-                @Html.Hidden("idEstablecimientoDestino", (string)ViewBag.valueLaboratorioPreSeleccionada)
+                @Html.TextBox("establecimientodestino-au", new { @class = "form-control" })
+                @Html.Hidden("EstablecimientoDestinoId", (string)ViewBag.valueLaboratorioPreSeleccionada)
             </div>
             <div class="col-xs-2 col-md-1">
                 <div class="obligatorio">
@@ -66,63 +54,14 @@
             </div>
         </div>
         <div style="clear:both; margin-bottom:5px;"></div>
-        <!--Laboratorio-->
-        <div class="row" style="display:none;">
-            <div class="col-xs-12 col-md-3">
-                @Html.Label("Laboratorio destino:", "EESS/LAB destino:", new { })
-            </div>
-            <div class="col-xs-10 col-md-8">
-                <select class="sizeChosen form-control input-sm" id="idLaboratorio" name="idLaboratorio">
-                    <option value=""></option>
-                    @if (ViewBag.valueLaboratorioPreSeleccionada != null)
-                    {
-                        <option value=@ViewBag.valueLaboratorioPreSeleccionada>@ViewBag.textoLaboratorioPreSeleccionada</option>
-                    }
-                </select>
-                @if (ViewBag.valueLaboratorioPreSeleccionada != null)
-                {
-                    <script type="text/javascript">
-                        $("#idLaboratorio").val(@ViewBag.valueLaboratorioPreSeleccionada).trigger("liszt:updated");
-                    </script>
-                }
-            </div>
-            <div class="col-xs-2 col-md-1">
-                <div class="obligatorio">
-                    <span>*</span>
-                </div>
-            </div>
-        </div>
         <!--Examen-->
         <div class="row">
             <div style="clear: both; float: left;" class="col-xs-12 col-md-3">
                 @Html.Label("Examen:", htmlAttributes: new { })
             </div>
             <div id="dvPopupExamen" class="col-xs-10 col-md-8">
-                <select id="idExamen" name="idExamen" class="sizeChosen form-control input-sm">
-                    <option value=""></option>
-
-                    @if (ViewBag.valueExamenPreSeleccionada != null)
-                    {
-                        <option value=@ViewBag.valueExamenPreSeleccionada>@ViewBag.textoExamenPreSeleccionada</option>
-                    }
-                </select>
-                @if (ViewBag.valueExamenPreSeleccionada != null)
-                {
-                    <script type="text/javascript">
-                        $("#idExamen").val('@ViewBag.valueExamenPreSeleccionada').trigger("chosen:updated");
-
-                        $.ajax(
-                          {
-                              url: URL_BASE + "Orden/GetTiposMuestraByIdExamen?idExamen=@ViewBag.valueExamenPreSeleccionada",
-                              cache: false,
-                              method: "GET"
-                          }).done(function (msg) {
-                              $("#dvPopupTipoMuestra").html(msg);
-                              $("#idTipoMuestra").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias" });
-                          }
-                          );
-                    </script>
-                }
+                @Html.TextBox("examen-au", new { @class = "form-control" })
+                @Html.Hidden("ExamenId", (string)ViewBag.examenId)
             </div>
             <div class="col-xs-2 col-md-1">
                 <div class="obligatorio">
@@ -166,14 +105,14 @@
         <div class="row" style="padding-top:5px;">
             @*<div class="col-xs-12 col-md-10">
                 <div class="row">*@
-                    <div class="col-xs-6 col-md-5">
-                        <label id="btnAgregarExamen" class="btn btn-default btn-sm" text-center"><span class="glyphicon glyphicon-ok "></span> Agregar</label>
-                    </div>
-                    <div class="col-xs-6 col-md-5">
-                        <label onclick="$('#dialog-open').dialog('close');" class="btn btn-default btn-sm" text-center"><span class="glyphicon glyphicon-remove"></span> Cancelar</label>
-                    </div>
-                @*</div>
-            </div>*@
+            <div class="col-xs-6 col-md-5">
+                <label id="btnAgregarExamen" class="btn btn-default btn-sm" text-center"><span class="glyphicon glyphicon-ok "></span> Agregar</label>
+            </div>
+            <div class="col-xs-6 col-md-5">
+                <label onclick="$('#dialog-open').dialog('close');" class="btn btn-default btn-sm" text-center"><span class="glyphicon glyphicon-remove"></span> Cancelar</label>
+            </div>
+            @*</div>
+                </div>*@
         </div>
     </div>
 
@@ -237,5 +176,32 @@
 <script type="text/javascript">
     $(function () {
         SetDateOnly();
+        @*$("#idEnfermedad").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '@Url.Content("Orden/GetEnfermedades")',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    dataType: "json",
+                    //data: JSON.stringify({
+                    //    employerId: 1,
+                    //    searchStr: me.val()
+                    //}),
+                    success: function (data) {
+                        console.log("data: ", data);
+                        if (data.success) {
+                            response($.map(data.data, function (item) {
+                                return {
+                                    text: item.text,
+                                    id: item.id
+                                }
+                            }));
+                        }
+                    }
+                });
+            },
+            minLength: 3
+        });*@
+        CargarAutocomplete();
     });
 </script>

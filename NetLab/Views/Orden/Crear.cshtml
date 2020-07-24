@@ -4,274 +4,437 @@
 @{
     ViewBag.Title = "Crear Orden";
     var labModel = (Laboratorio)ViewBag.LabUbigeo;
+    var paciente = (Paciente)ViewBag.DatosPaciente;
 }
+<style type="text/css">
+    .clearboth {
+        clear: both;
+        padding-top: 5px;
+    }
 
-@Html.Hidden("hdntiporegistro", Model.TipoRegistro)
+    .ui-autocomplete-input {
+        /*border: none;*/
+        /*font-size: 14px;*/
+        /*width: 300px;
+    height: 24px;*/
+        /*margin-bottom: 5px;
+    padding-top: 2px;*/
+        border: 1px solid #DDD !important;
+        padding-top: 0px !important;
+        z-index: 1511;
+        position: absolute;
+    }
+
+    .ui-menu .ui-menu-item a {
+        font-size: 12px;
+    }
+
+    .ui-autocomplete {
+        position: absolute;
+        cursor: default;
+        z-index: 2000 !important;
+        top: 0;
+        left: 0;
+        float: left;
+        display: none;
+        /*min-width: 160px;*/
+        /*width: 160px;*/
+        padding: 4px 0;
+        margin: 2px 0 0 0;
+        list-style: none;
+        background-color: #ffffff;
+        border-color: #ccc;
+        border-color: rgba(0, 0, 0, 0.2);
+        border-style: solid;
+        /*border-width: 1px;
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+    border-radius: 2px;*/
+        -webkit-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -moz-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -webkit-background-clip: padding-box;
+        -moz-background-clip: padding;
+        background-clip: padding-box;
+        /**border-right-width: 2px;
+    *border-bottom-width: 2px;*/
+    }
+
+    .ui-menu-item > a.ui-corner-all {
+        display: block;
+        padding: 3px 15px;
+        clear: both;
+        font-weight: normal;
+        line-height: 18px;
+        color: #555555;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .ui-state-hover, .ui-state-active {
+        color: #ffffff;
+        text-decoration: none;
+        background-color: #0088cc;
+        border-radius: 0px;
+        -webkit-border-radius: 0px;
+        -moz-border-radius: 0px;
+        background-image: none;
+    }
+</style>
 @using (Html.BeginForm("Guardar", "Orden", FormMethod.Post, new { id = "frmCrearOrden" }))
 {
     @Html.HiddenFor(model => model.TipoRegistro)
-    <div>
+    @Html.HiddenFor(model => model.Orden.IdOrden)
+<div>
+    @if (string.IsNullOrWhiteSpace(Model.Orden.CodigoOrden))
+    {
+        switch (Model.TipoRegistro)
+        {
+            case Enums.TipoRegistroOrden.SOLO_ORDEN:
+            case Enums.TipoRegistroOrden.SOLO_ORDEN_MUESTRA:
+                <h3 style="text-align:center" class="text-primary">Registro de Orden</h3>
+                break;
+            default:
+                <h3 style="text-align:center" class="text-primary">Registro de Orden y Recepción</h3>
+                break;
+        }
+    }
+
+    <fieldset class="default">
+        <legend class="default">Datos del Paciente</legend>
+        <div class="div-row">
+            @Html.Label("Nro. Documento:", new { @class = " col-md-1 col-xs-12 " })
+            <div class="col-md-1 col-xs-12 ">
+                <span>@Html.Raw(Model.Paciente.NroDocumento)</span>
+            </div>
+            @Html.Label("Nombre:", new { @class = "col-md-1 col-xs-12 " })
+            <div class="col-md-2 col-xs-12 ">
+                <span>@Html.Raw(Model.Paciente.NombreCompleto)</span>
+            </div>
+            @Html.Label("Dirección:", new { @class = "col-md-1 col-xs-12 " })
+            <div class="col-md-2 col-xs-12 ">
+                <span>@Html.Raw(Model.Paciente.Direccion)</span>
+            </div>
+            @Html.Label("Edad:", new { @class = "col-md-1 col-xs-12 " })
+            <div class="col-md-1 col-xs-12 ">
+                <span>@Html.Raw(Model.Paciente.Edad)</span>
+            </div>
+            <input type="hidden" value="@Model.Paciente.Genero" id="idSexo" />
+        </div>
+        <div id="_ubigeoActualNoEditable">
+            <!--primera fila-->
+            <div class="div-row">
+                @Html.Label("Departamento:", new { @class = "col-md-2 col-xs-12  " })
+                <div class="col-md-2 col-xs-12 ">
+                    <span>@Html.Raw(Model.Paciente.Departamento)</span>
+                </div>
+                @Html.Label("Provincia:", new { @class = "col-md-2 col-xs-12  " })
+                <div class="col-md-2 col-xs-12 ">
+                    <span>@Html.Raw(Model.Paciente.Provincia)</span>
+                </div>
+                @Html.Label("Distrito:", new { @class = "col-md-2 col-xs-12  " })
+                <div class="col-md-2 col-xs-12 ">
+                    <span>
+                        @Html.Raw(Model.Paciente.Distrito)
+                    </span>
+                </div>
+            </div>
+            <!--Segunda fila-->
+            <div class="div-row">
+                @Html.Label("Teléfono Fijo:", new { @class = "col-md-2 col-xs-12 " })
+                <div class="col-md-2 col-xs-12 ">
+                    <span>@Html.Raw((String)Model.Paciente.TelefonoFijo)</span>
+                </div>
+                @Html.Label("Celular 1:", new { @class = "col-md-2 col-xs-12 " })
+                <div class="col-md-2 col-xs-12 ">
+                    <span>@Html.Raw((String)Model.Paciente.Celular1)</span>
+                </div>
+                @Html.Label("Celular 2:", new { @class = "col-md-2 col-xs-12 " })
+                <div class="col-md-2 col-xs-12 ">
+                    <span> @Html.Raw((String)Model.Paciente.Celular2)</span>
+                </div>
+            </div>
+            <!--tercera linea-->
+            <div class="div-row">
+                @Html.Label("Email:", new { @class = "col-md-2 col-xs-12 " })
+                <div class="col-md-2 col-xs-12 ">
+                    <span>@Html.Raw((String)Model.Paciente.Email)</span>
+                </div>
+                @Html.Label("Ocupación:", new { @class = "col-md-2 col-xs-12 " })
+                <div class="col-md-2 col-xs-12 ">
+                    <span>@Html.Raw((String)Model.Paciente.Ocupacion)</span>
+                </div>
+                @Html.Label("Tipo de Seguro de Salud:", new { @class = "col-md-2 col-xs-12 " })
+                <div class="col-md-2 col-xs-12 ">
+                    <span>@Html.Raw((String)Model.Paciente.TipoSeguroSalud)</span>
+                </div>
+                <div class="col-md-2 col-xs-12 ">
+                    <span>@Html.Raw((String)Model.Paciente.OtroSeguroSalud)</span>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <fieldset class="default">
+        <legend class="default">EESS/LAB</legend>
         @if (string.IsNullOrWhiteSpace(Model.Orden.CodigoOrden))
         {
-            switch (Model.TipoRegistro)
-            {
-                case Enums.TipoRegistroOrden.SOLO_ORDEN:
-                case Enums.TipoRegistroOrden.SOLO_ORDEN_MUESTRA:
-                    <h3 style="text-align:center" class="text-primary">Registro de Orden</h3>
-                    break;
-                default:
-                    <h3 style="text-align:center" class="text-primary">Registro de Orden y Recepción</h3>
-                    break;
-            }
-        }
-
-        <fieldset class="default">
-            <legend class="default">Datos del Paciente</legend>
-            <div class="div-row">
-                @Html.Label("Nro. Documento:", new { @class = "  col-md-12 " })
-                <div class="col-md-12 ">
-                    @*<span>@Html.Raw(Model.Paciente.NroDocumento)</span>*@
-                </div>
-                @Html.Label("Nombre:", new { @class = "  col-md-12 " })
-                <div class="col-md-12 ">
-                    @*<span>@Html.Raw(Model.Paciente.NombreCompleto)</span>*@
-                </div>
-                @Html.Label("Direccion", new { @class = "  col-md-12 " })
-                <div class="col-md-12 ">
-                    @*<span>@Html.Raw(Model.Paciente.Direccion)</span>*@
-                </div>
-                @Html.Label("Edad:", new { @class = "  col-md-12 " })
-                <div class="col-md-12 ">
-                    @*<span>@Html.Raw(Model.Paciente.Edad)</span>*@
-                </div>
-                <input type="hidden" value="@Model.Paciente.Genero" id="idSexo" />
-            </div>
-            <br /><br />
-
-            @if (string.IsNullOrWhiteSpace(Model.Orden.CodigoOrden))
-            {
-                <div><br /><br /></div>
-                <div class="div-row">
-                    <div class="well well-sm" @*style="padding-top: 0px; vertical-align: central; align-items:center "*@>
-
-                        <div class="control-text text-info">
-                            Actualizar datos del Paciente
-                            <input type="checkbox" name="chkActualizarUbicacion" id="chkActualizarUbicacion" />
-                        </div>
-
-                    </div>
-                </div>
-                <br />
-            }
-
-            <div id="_ubigeoActualNoEditable">
-                <!--primera fila-->
-                <div class="div-row">
-                    @Html.Label("Departamento", new { @class = " col-md-12  " })
-                    <div class="col-md-12 ">
-                        <span>@Html.Raw(Model.Paciente.Departamento)</span>
-                    </div>
-                    @Html.Label("Provincia", new { @class = " col-md-12  " })
-                    <div class="col-md-12 ">
-                        <span>@Html.Raw(Model.Paciente.Provincia)</span>
-                    </div>
-                    @Html.Label("Distrito", new { @class = " col-md-12  " })
-                    <div class="col-md-12 ">
-                        <span>
-                            @Html.Raw(Model.Paciente.Distrito)
-                        </span>
-                    </div>
-                </div>
-                <br /> <br />
-                <!--Segunda fila-->
-                <div class="div-row">
-                    @Html.Label("TelefonoFijo", new { @class = " col-md-12 " })
-                    <div class="col-md-12 ">
-                        <span>@Html.Raw((String)Model.Paciente.TelefonoFijo)</span>
-                    </div>
-                    @Html.Label("Celular1", new { @class = " col-md-12 " })
-                    <div class="col-md-12 ">
-                        <span>@Html.Raw((String)Model.Paciente.Celular1)</span>
-                    </div>
-                    @Html.Label("Celular2", new { @class = " col-md-12 " })
-                    <div class="col-md-12 ">
-                        <span> @Html.Raw((String)Model.Paciente.Celular2)</span>
-                    </div>
-                </div>
-                <br /> <br />
-                <!--tercera linea-->
-                <div class="div-row">
-                    @Html.Label("Email", new { @class = " col-md-12 " })
-                    <div class="col-md-12 ">
-                        <span>@Html.Raw((String)Model.Paciente.Email)</span>
-                    </div>
-                    @Html.Label("Ocupacion", new { @class = " col-md-12 " })
-                    <div class="col-md-12 ">
-                        <span>@Html.Raw((String)Model.Paciente.Ocupacion)</span>
-                    </div>
-                    @Html.Label("TipoSeguroSalud", new { @class = " col-md-12 " })
-                    <div class="col-md-12 ">
-                        <span>@Html.Raw((String)Model.Paciente.TipoSeguroSalud)</span>
-                    </div>
-                    <div class="col-md-12 ">
-                        <span>@Html.Raw((String)Model.Paciente.OtroSeguroSalud)</span>
-                    </div>
-                </div>
-            </div>
-        </fieldset>
-        <fieldset class="default">
-            <legend class="default">EESS/LAB</legend>
-            @if (string.IsNullOrWhiteSpace(Model.Orden.CodigoOrden))
-            {
-                <div class="div-row">
-                    @Html.LabelFor(model => labModel.UbigeoLaboratorio.Departamento, new { @class = " col-md-1 " })
-                    <div class="col-md-3 ">
-                        @Html.Action("GetDepartamentos", "Ubigeo",
-                        new
-                        {
-                            departamentoSelectId = "ActualDepartamentoEESS",
-                            provinciaSelectId = "ActualProvinciaEESS",
-                            distritoSelectId = "ActualDistritoEESS",
-                            provinciaDivId = "dvProvinciasEESS",
-                            distritoDivId = "dvDistritosEESS",
-                            selectedValue = labModel.UbigeoLaboratorio.Id.Substring(0, 2)
-                        })
-                    </div>
-                    @Html.LabelFor(model => labModel.UbigeoLaboratorio.Provincia, new { @class = " col-md-1 " })
-                    <div id="dvProvinciasEESS" class="col-md-3 ">
-                        @Html.Action("GetProvinciasPorDepartamento", "Ubigeo",
-                        new
-                        {
-                            departamentoSelectId = "ActualDepartamentoEESS",
-                            provinciaSelectId = "ActualProvinciaEESS",
-                            distritoSelectId = "ActualDistritoEESS",
-                            distritoDivId = "dvDistritosEESS",
-                            codigoDepartamento = labModel.UbigeoLaboratorio.Id.Substring(0, 2),
-                            selectedValue = labModel.UbigeoLaboratorio.Id.Substring(2, 2)
-                        })
-                    </div>
-                    @Html.LabelFor(model => labModel.UbigeoLaboratorio.Distrito, new { @class = " col-md-1 " })
-                    <div id="dvDistritosEESS" class="col-md-3">
-                        @Html.Action("GetDistritosPorProvincia", "Ubigeo", new
-                        {
-                            distritoSelectId = "ActualDistritoEESS",
-                            codigoDepartamento = labModel.UbigeoLaboratorio.Id.Substring(0, 2),
-                            codigoProvincia = labModel.UbigeoLaboratorio.Id.Substring(2, 2),
-                            selectedValue = labModel.UbigeoLaboratorio.Id.Substring(4, 2)
-                        })
-                    </div>
-                </div>
-                <br /><br />
-                <div class="div-row">
-                    @Html.Label("EESS/LAB Origen:", new { @class = " col-md-1 " })
-                    @if (Model.TipoRegistro == Enums.TipoRegistroOrden.EDITAR_ORDEN_DATOCLINICO)
+            <div class="div-row clearboth">
+                @Html.Label("Departamento", new { @class = "col-md-2 col-xs-12" })
+                <div class="col-md-2 col-xs-12">
+                    @Html.Action("GetDepartamentos", "Ubigeo",
+                    new
                     {
-                        <div class="ui-autocomplete1 col-md-11">
-                            @Html.TextBox("CodigoUnicoOrigen", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control" })
-                        </div>
-                    }
+                        departamentoSelectId = "ActualDepartamentoEESS",
+                        provinciaSelectId = "ActualProvinciaEESS",
+                        distritoSelectId = "ActualDistritoEESS",
+                        provinciaDivId = "dvProvinciasEESS",
+                        distritoDivId = "dvDistritosEESS",
+                        selectedValue = labModel.UbigeoLaboratorio.Id.Substring(0, 2)
+                    })
                 </div>
-                if (Model.TipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)
-                {
-                    <br /><br /><br />
-                    <div class="div-row">
-                        @Html.Label("EESS/LAB Envío:", new { @class = " col-md-1 " })
-
-                        <div class="ui-autocomplete1 col-md-11">
-                            @Html.TextBox("CodigoUnicoEnvio", (string)ViewBag.nombreEstablecimientoEnvio, new { @class = "form-control col-md-10" })
-                            @Html.Hidden("hddDatoEESSEnvio", (string)ViewBag.idEstablecimientoEnvio)
-                        </div>
+                @Html.Label("Provincia", new { @class = "col-md-2 col-xs-12" })
+                <div id="dvProvinciasEESS" class="col-md-2 col-xs-12">
+                    @Html.Action("GetProvinciasPorDepartamento", "Ubigeo",
+                    new
+                    {
+                        departamentoSelectId = "ActualDepartamentoEESS",
+                        provinciaSelectId = "ActualProvinciaEESS",
+                        distritoSelectId = "ActualDistritoEESS",
+                        distritoDivId = "dvDistritosEESS",
+                        codigoDepartamento = labModel.UbigeoLaboratorio.Id.Substring(0, 2),
+                        selectedValue = labModel.UbigeoLaboratorio.Id.Substring(2, 2)
+                    })
+                </div>
+                @Html.Label("Distrito", new { @class = "col-md-2 col-xs-12" })
+                <div id="dvDistritosEESS" class="col-md-2 col-xs-12">
+                    @Html.Action("GetDistritosPorProvincia", "Ubigeo", new
+                    {
+                        distritoSelectId = "ActualDistritoEESS",
+                        codigoDepartamento = labModel.UbigeoLaboratorio.Id.Substring(0, 2),
+                        codigoProvincia = labModel.UbigeoLaboratorio.Id.Substring(2, 2),
+                        selectedValue = labModel.UbigeoLaboratorio.Id.Substring(4, 2)
+                    })
+                </div>
+            </div>
+            <div class="div-row clearboth">
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("EESS/LAB Origen:")
+                </div>
+                <div class="col-xs-12 col-md-10">
+                    <input class="form-control autocomplete" id="establecimientoorigenid-au" name="establecimientoorigenid-au" placeholder="Seleccione el Establecimiento de origen" />
+                    @Html.HiddenFor(m => m.EstablecimientoOrigenId)
+                </div>
+            </div>
+            if (Model.TipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)
+            {
+                <div class="div-row clearboth">
+                    <div class="col-xs-12 col-md-1">
+                        @Html.Label("EESS/LAB Envío:")
                     </div>
-                    <br /><br /><br />
-                    <div class="div-row">
-                        @Html.Label("Fecha Ingreso ROM-INS:", new { @class = " col-md-1 " })
-                        <div class="col-md-5" style="display:flex;">
-                            @Html.TextBoxFor(model => model.FechaIngresoROM, "{0:dd/MM/yyyy}", new { @class = "form-control  input-sm datepickerMaxValue dateOnly col-md-1", autocomplete = "off", placeholder = "dd/mm/yyyy" })
-                        </div>
-                        @Html.Label("Fecha Evaluación de la Ficha:", new { @class = " col-md-1" })
-                        <div class="col-md-5" style="display:flex;">
-                            @Html.TextBoxFor(model => model.FechaEvaluacionFicha, "{0:dd/MM/yyyy}", new { @class = "form-control  input-sm datepickerMaxValue dateOnly col-md-1", autocomplete = "off", placeholder = "dd/mm/yyyy" })
-                        </div>
+
+                    <div class="col-xs-12 col-md-10">
+                        <input class="form-control autocomplete" id="establecimientoenvioid-au" name="establecimientoenvioid-au" placeholder="Seleccione el Establecimiento de destino" />
+                        @Html.HiddenFor(m => m.EstablecimientoEnvioId)
+                    </div>
+                </div>
+                <div class="div-row clearboth">
+                    <div class="col-xs-12 col-md-1">
+                        @Html.Label("Fecha Ingreso ROM-INS:")
+                    </div>
+                    <div class="col-xs-12 col-md-2" style="display:flex;">
+                        @Html.TextBoxFor(model => model.FechaIngresoROM, "{0:dd/MM/yyyy}", new { @class = "form-control  input-sm datepickerMaxValue dateOnly col-md-1", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                    </div>
+                    <div class="col-xs-12 col-md-1">
+                        @Html.Label("Fecha Evaluación de la Ficha:")
+                    </div>
+                    <div class="col-xs-12 col-md-2" style="display:flex;">
+                        @Html.TextBoxFor(model => model.FechaEvaluacionFicha, "{0:dd/MM/yyyy}", new { @class = "form-control  input-sm datepickerMaxValue dateOnly col-md-1", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                    </div>
+                </div>
+            }
+            <div class="div-row clearboth">
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("Motivo:")
+                </div>
+                @*@Html.LabelFor(model => model.Proyecto, new { @class = "label-proyecto-width" })*@
+                <div class="col-xs-12 col-md-2">
+                    @Html.DropDownListFor(model => model.ProyectoId, new SelectList(ViewBag.proyectoList, "idProyecto", "nombre"), new { @id = "Proyectoval", @class = "form-control input-sm" })
+                </div>
+            </div>
+            <div class="div-row clearboth">
+                @if (Model.TipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)
+                {
+                    <div class="col-xs-12 col-md-1">
+                        @Html.Label("Nro. Oficio:")
+                    </div>
+                    <div class="control-nrooficio-width col-xs-12 col-md-6">
+                        @Html.TextBoxFor(model => model.NroOficio, new { @class = "form-control input-sm" })
                     </div>
                 }
-
-                <br /><br /><br />
-                <div class="div-row">
-                    @Html.Label("Motivo", new { @class = " col-md-1 " })
-                    @*@Html.LabelFor(model => model.Proyecto, new { @class = "label-proyecto-width" })*@
-                    <div class="col-md-3">
-                        @Html.DropDownListFor(model => model.ProyectoId, new SelectList(ViewBag.proyectoList, "idProyecto", "nombre"), new { @id = "Proyectoval", @class = "form-control input-sm" })
-                    </div>
-                </div>
-                <br /><br />
-                <div class="div-row">
-                    @if (ViewBag.tipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)
+            </div>
+        }
+        else
+        {
+            <div class="div-row clearboth">
+                @Html.Label("Motivo:")
+                @if (Model.TipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)
+                {
+                    @Html.Label("Nro. Oficio:")
+                    if (string.IsNullOrWhiteSpace(Model.NroOficio))
                     {
-
-                        @Html.LabelFor(model => model.NroOficio, new { @class = " col-md-1 " })
-                        <div class="control-nrooficio-width col-md-7">
+                        <div class="col-md-6 col-xs-12">
                             @Html.TextBoxFor(model => model.NroOficio, new { @class = "form-control input-sm" })
                         </div>
                     }
-                </div>
-                <br /><br />
-
-            }
-            else
-            {
-                <div class="div-row">
-                    @Html.LabelFor(model => model.ProyectoId, new { @class = " col-md-3 " })
-                    @if (ViewBag.tipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)
+                    else
                     {
-                        @Html.LabelFor(model => model.NroOficio, new { @class = " col-md-3" })
-                        if (string.IsNullOrWhiteSpace(Model.NroOficio))
-                        {
-                            <div class="col-md-9">
-                                @Html.TextBoxFor(model => model.NroOficio, new { @class = "form-control input-sm" })
-                            </div>
-
-                        }
-                        else
-                        {
-                            <div class="col-md-9">
-                                @Html.TextBoxFor(model => model.NroOficio, new { @class = "form-control input-sm" }) @*, disabled = "disabled"*@
-                            </div>
-                        }
+                        <div class="col-md-6 col-xs-12">
+                            @Html.TextBoxFor(model => model.NroOficio, new { @class = "form-control input-sm" }) @*, disabled = "disabled"*@
+                        </div>
                     }
-                </div>
-            }
-        </fieldset>
-    </div>
+                }
+            </div>
+        }
+    </fieldset>
 
     <fieldset class="default">
         <legend class="default">
             Exámenes
-            <span>
-                <button class="btn btn-default btn-sm" href="@Url.Action("ShowPopupEnfermedadExamen", "Orden")" id="btnShowPopupEnfermedadExamen" title="Agregar Examen">
-                    <span class="glyphicon glyphicon-plus "></span> Agregar
-                </button>
-            </span>
-            <span>&nbsp;&nbsp;&nbsp;&nbsp;</span>
-            <span>
-            </span>
         </legend>
         <div id="dvTblExamen" class="table-responsive div-row-width">
             @*@Html.Partial("_TblExamen", (List<Model.OrdenExamen>)Model.ordenExamenList)*@
+            <div id="divNuevoExamen">
+                @Html.Partial("_Crear_AgregarExamen", (Model.ViewModels.CrearOrdenExamenVM)Model.NuevoOrdenExamen)
+            </div>
+            <div id="divExamenes" style="padding-top:10px; display:none;"></div>
         </div>
     </fieldset>
-}
-<div class="modal fade" id="modal-agregarexamen" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title" id="exampleModalLabel">Agregar Examen</h4>
+    <fieldset class="default">
+        <legend class="default">Datos del personal que realiza la prueba rápida</legend>
+        <div class="div-row clearboth">
+            <div class="col-xs-12 col-md-1">
+                @Html.Label("DNI:")
             </div>
-            <div id="modalagregarexamenbody" class="modal-body">
+            <div class="col-xs-12 col-md-2">
+                <div class="div-row">
+                    <div class="col-xs-7 col-md-7">
+                        @Html.TextBox("dniPR", null, new { @class = "form-control", placeholder = "DNI", maxlength = 8, type = "search" })
+                    </div>
+                    <div class="col-xs-5 col-md-5">
+                        <button type="button" class="btn btn-default" id="btnBuscarEjecutorPR">
+                            <span class="glyphicon glyphicon-plus-sign">Buscar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-1">
+                @Html.Label("Nombre:")
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <input class="form-control" type="text" id="ejecutor" placeholder="Nombre y apellidos" />
             </div>
         </div>
+    </fieldset>
+
+    <fieldset class="default">
+        <legend class="default">Observaciones</legend>
+        <div class="div-row">
+            @if (Model.TipoRegistro == Enums.TipoRegistroOrden.EDITAR_ORDEN_DATOCLINICO)
+            {
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("Fecha de Solicitud:")
+                </div>
+                <div class="col-xs-12 col-md-2">
+                    <span>@Html.Raw(String.Format("{0:dd/MM/yyyy}", Model.FechaSolicitud))</span>
+                </div>
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("Solicitante:")
+                </div>
+                <div class="col-xs-12 col-md-2">
+                    @Html.Partial("_Solicitante")
+                </div>
+                <div class="col-xs-12 col-md-2">
+                    <div class="div-row">
+                        <div class="col-xs-12 col-md-5">
+                            <a href="@Url.Action("ShowPopupSolicitante", "Orden")" id="btnShowPopupSolicitante" title="Agregar Solicitante" class="btn btn-default">
+                                <span class="fa fa-user-plus" aria-hidden="true"></span>
+                                Agregar
+                            </a>
+                        </div>
+                        <div class="col-xs-12 col-md-1">
+                            <span>*</span>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("Fecha de Solicitud:")
+                </div>
+                <div class="col-xs-12 col-md-2">
+                    @Html.TextBoxFor(model => model.FechaSolicitud, "{0:dd/MM/yyyy}", new { @class = "form-control input-sm datepickerMaxValue dateOnly col-md-1", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                </div>
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("Solicitante:")
+                </div>
+                if (string.IsNullOrWhiteSpace(Model.CodigoOrden))
+                {
+                    <div class="col-xs-12 col-md-2">
+                        @Html.Partial("_Solicitante")
+                    </div>
+                    <div class="col-xs-12 col-md-2">
+                        <div class="div-row">
+                            <div class="col-xs-12 col-md-5">
+                                <a href="@Url.Action("ShowPopupSolicitante", "Orden")" id="btnShowPopupSolicitante" title="Agregar Solicitante" class="btn btn-default">
+                                    <span class="fa fa-user-plus" aria-hidden="true"></span>
+                                    Agregar
+                                </a>
+                            </div>
+                            <div class="col-xs-12 col-md-1">
+                                <div class="obligatorio">
+                                    <span>*</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="col-xs-12 col-md-2">
+                        <span>@Html.Raw(ViewBag.SolicitanteNombre)</span>
+                    </div>
+                }
+            }
+        </div>
+        <div class="div-row clearboth">
+            <div class="col-xs-12 col-md-1">
+                @Html.Label("Observacion")
+            </div>
+            <div class="col-xs-12 col-md-4">
+                @Html.TextAreaFor(model => model.Observacion, 2, 100, new { htmlAttributes = new { @class = "form-control  input-sm" } })
+            </div>
+        </div>
+    </fieldset>
+    <div class="div-row clearboth">
+        @if (string.IsNullOrWhiteSpace(Model.CodigoOrden))
+        {
+            <button class="btn btn-primary btn-lg col-xs-offset-10" id="btnGuardar" value="Guardar"> <span class="fa fa-floppy-o "></span> Guardar</button>
+        }
+        else
+        {
+            if (Model.TipoRegistro == Enums.TipoRegistroOrden.EDITAR_ORDEN_DATOCLINICO)
+            {
+                <button class="btn btn-danger  btn-lg col-xs-offset-10" id="btnEditar" value="Editar"> <span class="fa fa-exclamation "></span> Editar</button>
+            }
+            else
+            {
+                <button class="btn btn-primary  btn-lg col-xs-offset-10" id="btnFinalizar" value="Finalizar"> <span class="fa fa-exclamation "></span> Finalizar</button>
+            }
+        }
     </div>
 </div>
+}
 
 @section Scripts {
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
@@ -279,25 +442,287 @@
 
     <script type="text/javascript">
         $(function () {
-            //SetDateOnly();
-            $(".datepickerMaxValue").setDatePickerWithMaxValue();
+            SetDatePickerMaxValue();
+            SetFechaObtencionMaxValue();
+            ObtenerOrdenExamenListPartial();
+
+            $("#establecimientoorigenid-au").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Content("/Orden/GetEstablecimientosNew")',
+                        type: 'GET',
+                        contentType: 'application/json',
+                        dataType: "json",
+                        //data: JSON.stringify({
+                        //    nombre: request.term
+                        //}),
+                        data: { Prefix: request.term },
+                        success: function (respdatos) {
+                            response($.map(respdatos, function (item) {
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#EstablecimientoOrigenId").val(i.item.value);
+                    $("#establecimientoorigenid-au").val(i.item.label);
+                },
+                minLength: 3
+            });
+
+            $("#establecimientoenvioid-au").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Content("/Orden/GetEstablecimientosNew")',
+                        type: 'GET',
+                        contentType: 'application/json',
+                        dataType: "json",
+                        //data: JSON.stringify({
+                        //    nombre: request.term
+                        //}),
+                        data: { Prefix: request.term },
+                        success: function (respdatos) {
+                            response($.map(respdatos, function (item) {
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#EstablecimientoEnvioId").val(i.item.value);
+                    $("#establecimientoenvioid-au").val(i.item.label);
+                },
+                minLength: 3
+            });
+
             $("#btnShowPopupEnfermedadExamen").click(function (e) {
                 e.preventDefault();
-                var url = $(this).attr("href") + "?_=" + (new Date()).getTime();
-                $("#modalagregarexamenbody").html("");
+                CargarNuevoAgregarExamen();
+            });
+
+            ClickAgregarExamen();
+
+            $("#btnBuscarEjecutorPR").click(function () {
+                var dni = $('#dniPr').val();
                 $.ajax({
-                    url: url,//URL_BASE + url,
-                    type: "GET",
+                    url: URL_BASE + "Orden/ValidarPersona",
                     cache: false,
-                    data: { tipoRegistro: $("#hdntiporegistro").val() },
+                    method: "POST",
+                    data: { nroDocumento: dni },
                     success: function (response) {
-                        $("#modalagregarexamenbody").html(response);
-                        $("#modal-agregarexamen").modal('toggle');
-                        SetDateOnly();
-                    }
+                        $("#ejecutor").val(response);
+                    },
                 });
             });
         });
-    </script>
 
+        function ClickAgregarExamen() {
+            $("#btnAgregarExamen").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/Orden/CrearOrdenExamen",
+                    type: "POST",
+                    cache: false,
+                    //data: JSON.stringify({}),
+                    data: {
+                        OrdenId: $("#Orden_IdOrden").val(),
+                        TipoRegistro: $("#TipoRegistro").val(),
+                        EnfermedadId: $("#EnfermedadId").val(),
+                        EstablecimientoDestinoId: $("#EstablecimientoDestinoId").val(),
+                        ExamenId: $("#ExamenId").val(),
+                        TipoMuestraId: $("#TipoMuestraId").val(),
+                        FechaObtencion: $("#FechaObtencion").val(),
+                        HoraObtencion: $("#HoraObtencion").val(),
+                        //EnfermedadNombre: $("#EnfermedadNombre").val(),
+                        //EstablecimientoDestinoNombre: $("#EstablecimientoDestinoNombre").val(),
+                        //ExamenNombre: $("#ExamenNombre").val(),
+                        //TipoMuestraNombre: $("#TipoMuestraNombre").val(),
+                    },
+                    success: function (response) {
+                        $("#divExamenes").html(response);
+                        $("#divExamenes").show();
+                        CargarNuevoAgregarExamen();
+                    }
+                });
+            });
+        }
+
+        function SetDatePickerMaxValue() {
+            $(".datepickerMaxValue").setDatePickerWithMaxValue();
+        }
+
+        function SetFechaObtencionMaxValue() {
+            $(".fechaObtencionMaxValue").setDatePickerWithMaxValue();
+        }
+
+        function CargarNuevoAgregarExamen() {
+            $.ajax({
+                url: "/Orden/CargarNuevoExamen",
+                type: "GET",
+                cache: false,
+                data: { ordenId: $("#Orden_IdOrden").val() },
+                success: function (response) {
+                    $("#divNuevoExamen").html(response);
+                    SetFechaObtencionMaxValue();
+                    ClickAgregarExamen();
+                }
+            });
+        }
+
+        function CargarAutocomplete() {
+            $("#enfermedad-au").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Content("/Comun/ObtenerEnfermedadesPorNombre")',
+                        type: 'GET',
+                        contentType: 'application/json',
+                        dataType: "json",
+                        //data: JSON.stringify({
+                        //    nombre: request.term
+                        //}),
+                        data: { nombre: request.term },
+                        success: function (respdatos) {
+                            //if (respdatos.length == 0) {
+                            //    $("#EnfermedadId").val("");
+                            //    $("#enfermedad-au").val("No existen coincidencias con su búsqueda.");
+                            //}
+                            response($.map(respdatos, function (item) {
+                                return { label: item.name, value: item.id };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#EnfermedadId").val(i.item.value);
+                    $("#enfermedad-au").val(i.item.label);
+                },
+                minLength: 3
+            });
+
+            $("#establecimientodestino-au").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Content("/Comun/ObtenerEstablecimientosPorNombre")',
+                        type: 'GET',
+                        contentType: 'application/json',
+                        dataType: "json",
+                        //data: JSON.stringify({
+                        //    nombre: request.term
+                        //}),
+                        data: { nombre: request.term, ExamenVA: "", tipoRegistro: $("#TipoRegistro").val() },
+                        success: function (respdatos) {
+                            response($.map(respdatos, function (item) {
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#EstablecimientoDestinoId").val(i.item.value);
+                    $("#establecimientodestino-au").val(i.item.label);
+                },
+                minLength: 3
+            });
+
+            $("#examen-au").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Content("/Comun/ObtenerExamenesPorNombre")',
+                        type: 'GET',
+                        contentType: 'application/json',
+                        dataType: "json",
+                        data: { genero:0, idenfermedad: $("#EnfermedadId").val(), nombre: request.term },
+                        success: function (respdatos) {
+                            response($.map(respdatos, function (item) {
+                                return { label: item.name, value: item.id };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#ExamenId").val(i.item.value);
+                    $("#examen-au").val(i.item.label);
+                    CargarTipoMuestraPartial(i.item.value);
+                },
+                minLength: 3
+            });
+        }
+
+        function CancelarAgregarExamen() {
+            CargarNuevoAgregarExamen();
+        }
+
+        function CargarEESSDestinoAutocomplete(id){
+            $(id).autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Content("/Comun/ObtenerEstablecimientosPorNombre")',
+                        type: 'GET',
+                        contentType: 'application/json',
+                        dataType: "json",
+                        //data: JSON.stringify({
+                        //    nombre: request.term
+                        //}),
+                        data: { nombre: request.term, ExamenVA: "", tipoRegistro: $("#hdnTipoRegistro-tabla").val() },
+                        success: function (respdatos) {
+                            response($.map(respdatos, function (item) {
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#tabla-eessdestino-id-"+id).val(i.item.value);
+                    $(id).val(i.item.label);
+                    //$("#NombreEESSDestino").val(i.item.label);
+                },
+                minLength: 3
+            });
+        }
+
+        function ObtenerOrdenExamenListPartial() {
+            $.ajax({
+                url: "/Orden/ObtenerOrdenExamenList",
+                type: "GET",
+                cache: false,
+                data: { idOrden: $("#Orden_IdOrden").val(), tipoRegistro: $("#TipoRegistro").val() },
+                success: function (response) {
+                    $("#divExamenes").html(response);
+                    $("#divExamenes").show();
+                }
+            });
+        }
+
+        function CargarTipoMuestraPartial(idExamen) {
+            $.ajax({
+                url: "/Comun/ObtenerTipoMuestraPorExamen?idExamen=" + idExamen,
+                cache: false,
+                method: "GET"
+            }).done(function (msg) {
+                $("#divTipoMuestra").html(msg);
+                $("#TipoMuestraId").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias con el texto" });
+            });
+            @*$.ajax({
+                url: '@Url.Content("/Comun/ObtenerTipoMuestraPorExamen")',
+                type: 'GET',
+                contentType: 'application/json',
+                dataType: "json",
+                data: { idExamen: idExamen },
+                success: function (respdatos) {
+                    //response($.map(respdatos, function (item) {
+                    //    return { label: item.name, value: item.id };
+                    //}));
+                    $("#divTipoMuestra").html(msg);
+                    $("#TipoMuestraId").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias con el texto" });
+                }
+            });*@
+        }
+    </script>
 }

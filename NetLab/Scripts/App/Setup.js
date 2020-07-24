@@ -157,7 +157,6 @@ $(document).ready(function (e) {
 
     //$(".datepickerMaxValue").setDatePickerWithMaxValue();
     $.fn.setDatePickerWithMaxValue = function () {
-        console.log(124);
         var today = (new Date);
         var dateparts = today.toLocaleDateString().split('/');
         $(this).kendoDatePicker({

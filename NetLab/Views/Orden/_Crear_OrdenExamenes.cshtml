@@ -1,0 +1,92 @@
+﻿@using Model.ViewModels
+@model List<CrearOrdenExamenTabla>
+
+<input type="hidden" id="hdnTipoRegistro-tabla" name="hdnTipoRegistro-tabla" value="@ViewBag.TipoRegistro" />
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Código de Muestra</th>
+                    <th>Enfermedad</th>
+                    <th>Examen</th>
+                    <th>Tipo Muestra</th>
+                    <th>Fecha Obtención</th>
+                    <th>Hora Obtención</th>
+                    <th>Lab. Destino</th>
+                    <th>Conformidad</th>
+                    <th>Motivos de Rechazo</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                <tr>
+                    <td><input type="text" id="codigoMuestra-@item.OrdenExamenId" name="codigoMuestra-@item.OrdenExamenId" /></td>
+                    <td>@item.Enfermedad</td>
+                    <td>@item.Examen</td>
+                    <td>@item.TipoMuestra</td>
+                    <td>@item.FechaObtencion</td>
+                    <td>@item.HoraObtencion</td>
+                    <td>
+                        <input style="position:relative;" class="form-control autocomplete tabla-eessdestino-au" data-id="@item.OrdenExamenId" id="tabla-eessdestino-au-@item.OrdenExamenId" name="tabla-eessdestino-au-@item.OrdenExamenId" />
+                        <input type="hidden" id="tabla-eessdestino-id-@item.OrdenExamenId" name="tabla-eessdestino-id-@item.OrdenExamenId" />
+                    </td>
+                    <td>
+                        <input type="checkbox" class="chckconforme" data-id="@item.OrdenExamenId" id="@("Conforme"+item.OrdenExamenId)" name="@("Conforme"+item.OrdenExamenId)" />
+                    </td>
+                    <td>
+                        <input type="text" id="@("MotivoRechazo"+item.OrdenExamenId)" name="@("MotivoRechazo"+item.OrdenExamenId)" />
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <script type="text/javascript">
+        $(function () {
+            for (var i = 0, len = $('[id^=tabla-eessdestino-au-]').length; i < len; i++) {
+                var item = $('[id^=tabla-eessdestino-au-]')[i];
+                CargarEESSDestinoAutocomplete("#tabla-eessdestino-au-"+$(item).data("id"), "#tabla-eessdestino-id-"+$(item).data("id"));
+            }
+
+            $('.chckconforme').change(function () {
+                console.log("conforme id: ", $(this).data("id"));
+                $(this).val(this.checked);
+                if (this.checked) {
+                    $("#MotivoRechazo" + $(this).data("id")).attr("disabled", "disabled");
+                    $("#MotivoRechazo" + $(this).data("id")).val("");
+                } else {
+                    $("#MotivoRechazo" + $(this).data("id")).removeAttr("disabled");
+                }
+            });
+        });
+
+        function CargarEESSDestinoAutocomplete(id, value) {
+            $(id).autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Content("/Comun/ObtenerEstablecimientosPorNombre")',
+                        type: 'GET',
+                        contentType: 'application/json',
+                        dataType: "json",
+                        //data: JSON.stringify({
+                        //    nombre: request.term
+                        //}),
+                        data: { nombre: request.term, ExamenVA: "", tipoRegistro: $("#hdnTipoRegistro-tabla").val() },
+                        success: function (respdatos) {
+                            response($.map(respdatos, function (item) {
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $(value).val(i.item.value);
+                    $(id).val(i.item.label);
+                },
+                minLength: 3
+            });
+        }
+    </script>

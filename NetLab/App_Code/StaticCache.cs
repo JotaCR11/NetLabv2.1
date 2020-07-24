@@ -16,6 +16,11 @@ namespace NetLab.App_Code
         private static List<SelectListItem> _tiposSeguroSalud = null;
         private static List<Proyecto> _listaProyectos = null;
         private static List<LaboratorioVMSelect> _listaLaboratorios = null;
+        //variables que se mantendran en creacion de orden
+        private static int _establecimientoDestinoId = 0;
+        private static int _solicitanteId = 0;
+
+
         /// <summary>
         /// Descripción: Obtiene establecimientos de la base de datos : EstablecimientoCache
         /// Author: Terceros.
@@ -105,5 +110,27 @@ namespace NetLab.App_Code
         {
             CargarLaboratorios();
         }
+
+        #region Creacion de Orden
+        public static void RecargarEstablecimientoDestino(int establecimientoDestinoId)
+        {
+            _establecimientoDestinoId = establecimientoDestinoId;
+        }
+
+        public static void RecargarSolicitante(int solicitanteId)
+        {
+            _solicitanteId = solicitanteId;
+        }
+
+        public static int ObtenerEstablecimientoDestinoId()
+        {
+            return _establecimientoDestinoId;
+        }
+
+        public static int ObtenerSolicitanteId()
+        {
+            return _solicitanteId;
+        }
+        #endregion
     }
 }

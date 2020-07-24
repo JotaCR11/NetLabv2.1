@@ -16,6 +16,7 @@ namespace Enums
         SOLO_ORDEN,
         ORDEN_RECEPCION,
         SOLO_ORDEN_MUESTRA,//Juan Muga
-        EDITAR_ORDEN_DATOCLINICO
+        EDITAR_ORDEN_DATOCLINICO,
+        VACIO = -1
     }
 }
