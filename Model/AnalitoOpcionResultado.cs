@@ -26,5 +26,6 @@ namespace Model
         public int idAnalitoCabeceraVariable { get; set; }
         public List<SelectListItem> listPlataformas { get; set; }
         public string Plataforma { get; set; }
+        public string[] idPlataforma { get; set; }
     }
 }

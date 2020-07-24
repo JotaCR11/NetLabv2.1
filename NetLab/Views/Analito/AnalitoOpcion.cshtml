@@ -25,7 +25,8 @@
 
 <h2 class="text-primary">Opciones para el Componente :</h2>
 <h2>"@Model.Analito.Nombre"</h2>
-<br /><br />
+<br />
+<br />
 <p>
     @Html.ActionLink("+ Agregar Opciones", "NuevaOpcion", new { Model.Analito.IdAnalito }, new { id = "openDialog", @class = "btn btn-primary" })
 </p>
@@ -140,6 +141,7 @@
 <div id="dialog-edit" style="display: none">
 </div>
 @section Scripts {
+    @Scripts.Render("~/Scripts/App/NetLab.js")
     @Scripts.Render("~/Scripts/App/AnalitoOpcion.js")
     <script type="text/javascript">
             $(function () {
