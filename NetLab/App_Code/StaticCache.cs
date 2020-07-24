@@ -16,6 +16,16 @@ namespace NetLab.App_Code
         private static List<SelectListItem> _tiposSeguroSalud = null;
         private static List<Proyecto> _listaProyectos = null;
         private static List<LaboratorioVMSelect> _listaLaboratorios = null;
+        private static DatosOrdenExamenSesison _cargaDatosOrdenExamen = null;
+
+        public static void CargarDatosOrdenExamen(DatosOrdenExamenSesison cargaDatosOrdenExamen)
+        {
+            _cargaDatosOrdenExamen = cargaDatosOrdenExamen;
+        }
+        public static DatosOrdenExamenSesison DevuelveDatosOrdenExamen()
+        {
+            return _cargaDatosOrdenExamen;            
+        }
         /// <summary>
         /// Descripción: Obtiene establecimientos de la base de datos : EstablecimientoCache
         /// Author: Terceros.
