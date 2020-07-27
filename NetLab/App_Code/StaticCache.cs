@@ -21,9 +21,15 @@ namespace NetLab.App_Code
 
         public static void CargarDatosOrdenExamen(DatosOrdenExamenSesison cargaDatosOrdenExamen)
         {
-            var x = new List<DatosOrdenExamenSesison>();
-            x.Add(cargaDatosOrdenExamen);
-            _listacargaDatosOrdenExamen = x;          
+            if (cargaDatosOrdenExamen != null)
+            {
+                var oldList = DevuelveDatosOrdenExamen(cargaDatosOrdenExamen.idUsuarioLogin);
+                oldList.Add(cargaDatosOrdenExamen);
+                if (oldList != null)
+                {
+                    _listacargaDatosOrdenExamen = oldList;
+                }
+            }
         }
         public static List<DatosOrdenExamenSesison> DevuelveDatosOrdenExamen(int idUsuario)
         {
@@ -53,7 +59,7 @@ namespace NetLab.App_Code
         public static void LoadCache()
         {
             //_listaLaboratorios = CargarLaboratorios();
-            
+
             _tiposSeguroSalud = CargarTipoSeguroSalud();
             _listaProyectos = CargarListaProyectos();
         }
@@ -67,7 +73,7 @@ namespace NetLab.App_Code
         /// <returns></returns>
         public static List<Establecimiento> GetEstablecimientoCache()
         {
-            if(_establecimientos == null)
+            if (_establecimientos == null)
             {
                 CargarEstablecimientosCache();
             }
@@ -120,7 +126,7 @@ namespace NetLab.App_Code
 
         public static List<LaboratorioVMSelect> ObtenerLaboratorios()
         {
-            if(_listaLaboratorios == null)
+            if (_listaLaboratorios == null)
             {
                 CargarLaboratorios();
             }
