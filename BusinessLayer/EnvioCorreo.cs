@@ -46,9 +46,12 @@ namespace BusinessLayer
 
         public string NewSendAlertaPaciente(string phone, string message)
         {
+            string api, codapi;
+            api = ConfigurationManager.AppSettings["ApiSMS"];
+            codapi = ConfigurationManager.AppSettings["codapi"];
             string resul = string.Empty;
             var json = "{\r\n" +
-                       "\"codapi\": \"eweuhzhb1h4wl49qtmgxhn28\",\r\n" +
+                       "\"codapi\": \"" + codapi + "\",\r\n" +
                        "\"mensajes\": {\r\n" +
                             "\"mensaje\": [\r\n" +
                                 "{\r\n" +
@@ -58,7 +61,7 @@ namespace BusinessLayer
                                 "]\r\n" +
                             "}\r\n" +
                        "}";
-            var client = new RestClient("http://api.tuloenvias.com/sms/dev.php");
+            var client = new RestClient(api);
             client.Timeout = -1;
             var request = new RestRequest(Method.POST);
             request.AddHeader("Content-Type", "application/json");
