@@ -1457,7 +1457,7 @@ namespace NetLab.Controllers
             var ordenExamenListAgregados = new List<OrdenExamen>();
             var ordenMaterialListAgregados = new List<OrdenMaterial>();
             var lstdatos = StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
-            if (lstdatos != null)
+            if (lstdatos != null && lstdatos.Any())
             {
                 ordenExamenListAgregados.Add(lstdatos.Last().ordenExamen);
                 ordenMaterialListAgregados.Add(lstdatos.Last().ordenMaterial);
