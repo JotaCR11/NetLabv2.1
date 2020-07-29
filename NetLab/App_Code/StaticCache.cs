@@ -8,6 +8,7 @@ using BusinessLayer.Compartido;
 using BusinessLayer.Compartido.Enums;
 using System;
 using System.Linq;
+using DocumentFormat.OpenXml.Drawing;
 
 namespace NetLab.App_Code
 {
@@ -23,12 +24,11 @@ namespace NetLab.App_Code
         {
             if (cargaDatosOrdenExamen != null)
             {
-                var oldList = DevuelveDatosOrdenExamen(cargaDatosOrdenExamen.idUsuarioLogin);
+                var oldList = new List<DatosOrdenExamenSesison>();
+                oldList = _listacargaDatosOrdenExamen != null ? _listacargaDatosOrdenExamen : new List<DatosOrdenExamenSesison>();
+                 
                 oldList.Add(cargaDatosOrdenExamen);
-                if (oldList != null)
-                {
-                    _listacargaDatosOrdenExamen = oldList;
-                }
+                _listacargaDatosOrdenExamen = oldList;
             }
         }
         public static List<DatosOrdenExamenSesison> DevuelveDatosOrdenExamen(int idUsuario)
@@ -41,12 +41,12 @@ namespace NetLab.App_Code
                 }
                 else
                 {
-                    return null;
+                    return new List<DatosOrdenExamenSesison>();
                 }
             }
             else
             {
-                return null;
+                return new List<DatosOrdenExamenSesison>();
             }
         }
         /// <summary>
