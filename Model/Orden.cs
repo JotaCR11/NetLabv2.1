@@ -162,4 +162,13 @@ namespace Model
         public string apemat { get; set; }
         public string nombre { get; set; }
     }
+
+    [Serializable]
+    public class DatosOrdenExamenSesison
+    {
+        public OrdenMuestra ordenMuestra { get; set; }
+        public OrdenExamen ordenExamen { get; set; }
+        public OrdenMaterial ordenMaterial { get; set; }
+        public int idUsuarioLogin { get; set; }
+    }
 }

@@ -94,9 +94,6 @@
       <HintPath>..\packages\PagedList.Mvc.4.5.0.0\lib\net40\PagedList.Mvc.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="RestSharp, Version=103.1.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\RestSharp.103.1\lib\net4\RestSharp.dll</HintPath>
-    </Reference>
     <Reference Include="Rotativa, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Rotativa.1.6.4\lib\net40\Rotativa.dll</HintPath>
       <Private>True</Private>
@@ -1365,8 +1362,27 @@
     <Content Include="Views\ReporteResultados\ReporteKobos.cshtml" />
     <Content Include="Views\ConsultaResultados\DatosNominalesCovid.cshtml" />
     <Content Include="Views\ResultadosAnalisis\_MetodoResultadoInterfazMASED.cshtml" />
-    <Content Include="Views\Examen\ExamenPlataforma.cshtml" />
     <Content Include="Views\OrdenMuestra\BusquedaMuestrasIngresadas.cshtml" />
+    <Content Include="Views\Orden\ImprimirOrden.cshtml" />
+    <Content Include="Views\Orden\_TabDatoClinicoNoEditIMP.cshtml" />
+    <Content Include="Views\Orden\_TblDatoClinicoNoEditIMP.cshtml" />
+    <Content Include="Views\Orden\_TblExamenNoEditIMP.cshtml" />
+    <Content Include="Views\Orden\_TblOrdenMuestraNoEditIMP.cshtml" />
+    <Content Include="Views\Orden\_TblOrdenMuestraNoEditRecepcionarIMP.cshtml" />
+    <Content Include="Views\Shared\_TabDatoClinico.cshtml" />
+    <Content Include="Views\Shared\_TblDatoClinico.cshtml" />
+    <Content Include="Views\Shared\_TblMaterialEdit.cshtml" />
+    <Content Include="Views\Shared\_TblOrdenMuestraManualEdit.cshtml" />
+    <Content Include="Views\RecepcionMuestraKobo\_AddVariables.cshtml" />
+    <Content Include="Views\RecepcionMuestraKobo\_FormPopupSolicitante.cshtml" />
+    <Content Include="Views\PreRecepcion\Index.cshtml" />
+    <Content Include="Views\Reporte\GetReporteProductividad.cshtml" />
+    <Content Include="Views\Reporte\ProductividadRomPdf.cshtml" />
+    <Content Include="Views\Reporte\ReporteOportunidadLaboratorio.cshtml" />
+    <Content Include="Views\Reporte\ReporteOportunidadRom.cshtml" />
+    <Content Include="Views\Reporte\ReportePacienteExamen.cshtml" />
+    <Content Include="Views\Reporte\_CantidadResultadosInformados.cshtml" />
+    <Content Include="Views\Reporte\_CoronavirusJefatura.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

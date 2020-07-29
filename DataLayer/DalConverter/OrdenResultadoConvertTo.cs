@@ -118,7 +118,7 @@ namespace DataLayer.DalConverter
                 fechaObtencion = GetString(row, "fechaObtencion"),
                 FechaResultado = GetString(row, "FechaResultado"),
                 Resultado = GetString(row, "Resultado"),
-                nroInforme = GetInt(row, "nroInforme")
+                nroInforme = GetString(row, "nroInforme")
             };
         }
     }

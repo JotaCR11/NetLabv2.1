@@ -7,6 +7,8 @@ using System.Web.Mvc;
 using BusinessLayer.Compartido;
 using BusinessLayer.Compartido.Enums;
 using System;
+using System.Linq;
+using DocumentFormat.OpenXml.Drawing;
 
 namespace NetLab.App_Code
 {
@@ -16,6 +18,37 @@ namespace NetLab.App_Code
         private static List<SelectListItem> _tiposSeguroSalud = null;
         private static List<Proyecto> _listaProyectos = null;
         private static List<LaboratorioVMSelect> _listaLaboratorios = null;
+        private static List<DatosOrdenExamenSesison> _listacargaDatosOrdenExamen = null;
+
+        public static void CargarDatosOrdenExamen(DatosOrdenExamenSesison cargaDatosOrdenExamen)
+        {
+            if (cargaDatosOrdenExamen != null)
+            {
+                var oldList = new List<DatosOrdenExamenSesison>();
+                oldList = _listacargaDatosOrdenExamen != null ? _listacargaDatosOrdenExamen : new List<DatosOrdenExamenSesison>();
+                 
+                oldList.Add(cargaDatosOrdenExamen);
+                _listacargaDatosOrdenExamen = oldList;
+            }
+        }
+        public static List<DatosOrdenExamenSesison> DevuelveDatosOrdenExamen(int idUsuario)
+        {
+            if (_listacargaDatosOrdenExamen != null)
+            {
+                if (_listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin == idUsuario).Count() > 0)
+                {
+                    return _listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin == idUsuario).ToList();
+                }
+                else
+                {
+                    return new List<DatosOrdenExamenSesison>();
+                }
+            }
+            else
+            {
+                return new List<DatosOrdenExamenSesison>();
+            }
+        }
         /// <summary>
         /// Descripción: Obtiene establecimientos de la base de datos : EstablecimientoCache
         /// Author: Terceros.
@@ -26,7 +59,7 @@ namespace NetLab.App_Code
         public static void LoadCache()
         {
             //_listaLaboratorios = CargarLaboratorios();
-            
+
             _tiposSeguroSalud = CargarTipoSeguroSalud();
             _listaProyectos = CargarListaProyectos();
         }
@@ -40,7 +73,7 @@ namespace NetLab.App_Code
         /// <returns></returns>
         public static List<Establecimiento> GetEstablecimientoCache()
         {
-            if(_establecimientos == null)
+            if (_establecimientos == null)
             {
                 CargarEstablecimientosCache();
             }
@@ -93,7 +126,7 @@ namespace NetLab.App_Code
 
         public static List<LaboratorioVMSelect> ObtenerLaboratorios()
         {
-            if(_listaLaboratorios == null)
+            if (_listaLaboratorios == null)
             {
                 CargarLaboratorios();
             }
