@@ -26,8 +26,7 @@ namespace NetLab.App_Code
             {
                 var oldList = new List<DatosOrdenExamenSesison>();
                 oldList = _listacargaDatosOrdenExamen != null ? _listacargaDatosOrdenExamen : new List<DatosOrdenExamenSesison>();
-
-                //_listacargaDatosOrdenExamen.Any()  ?? oldList = new List<DatosOrdenExamenSesison>();
+                 
                 oldList.Add(cargaDatosOrdenExamen);
                 _listacargaDatosOrdenExamen = oldList;
             }
