@@ -189,7 +189,7 @@ namespace NetLab.Controllers
                     if (datos.Envio == 1 && datos.CelularPaciente != null)
                     {
                         var sendSms = new EnvioCorreo();
-                        string message = "Estimado(a), se le comunica que su resultado de laboratorio al momento de toma de muestra, para COVID-19 es " + datos.Resultado;
+                        string message = datos.Resultado;
                         string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente,message);
                         corte = "despues de SendAlertaPaciente - resultado: " + send;
                     }
@@ -579,7 +579,7 @@ namespace NetLab.Controllers
                             if (datos.Envio == 1 && datos.CelularPaciente != null)
                             {
                                 var sendSms = new EnvioCorreo();
-                                string message = "Estimado(a), se le comunica que su resultado de laboratorio al momento de toma de muestra, para COVID-19 es " + datos.Resultado;
+                                string message = datos.Resultado;
                                 string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente, message);
                             }
 

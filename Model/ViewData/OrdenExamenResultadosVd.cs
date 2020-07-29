@@ -19,5 +19,6 @@ namespace Model.ViewData
         public string CodigoBarra { get; set; }//Sotero 03/07/2019 Generacion Codigo de Barra.
         public string Examen { get; set; }
         public List<ExamenPlataforma> Plataformas { get; set; }
+        public int idPlataforma { get; set; }
     }
 }

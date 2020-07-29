@@ -1769,7 +1769,8 @@ namespace DataLayer
                         CodigoMuestra = row["codificacion"].ToString(),
                         IdExamenMetodo = -1,
                         NombreEnfermedad = row["nombreEnfermedad"].ToString(),
-                        estatusE = Converter.GetInt(row, "estatusE")
+                        estatusE = Converter.GetInt(row, "estatusE"),
+                        idPlataforma = Converter.GetInt(row, "idPlataforma")
                     };
 
                     if (row["idExamenMetodo"].ToString() != "")
@@ -1908,6 +1909,7 @@ namespace DataLayer
                     InputParameterAdd.Varchar(objCommand, "convResultado", item.convResultado);
                     InputParameterAdd.Varchar(objCommand, "interpretacion", item.interpretacion);
                     InputParameterAdd.Int(objCommand, "RegistraryFinalizar", item.RegistroyFinalizacion);
+                    InputParameterAdd.Int(objCommand, "idPlataforma", item.Plataforma);
                     ExecuteNonQuery(objCommand);
                 }
             }
