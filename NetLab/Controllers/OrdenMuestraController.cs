@@ -471,8 +471,6 @@ namespace NetLab.Controllers
                     {
 
                     }
-                    //
-                    Mensaje m = new Mensaje();
                     var usuario = ordenMuestraBl.ConsultaDatosUsuario(idOrdenR);
                     var usuarioReceptor = usuario.idUsuarioReceptor;
                     if (usuario.idUsuario != Convert.ToInt16(usuarioReceptor) || Convert.ToInt16(usuario.idUsuarioReceptor) != 0)
@@ -488,9 +486,8 @@ namespace NetLab.Controllers
 
                         if (usuario.Celular != null || usuario.Celular != "")
                         {
-                            m.message = "Estimado(a) usuario, se rechazo un examen con Codigo de Orden " +  usuario.codigoOrden + " revise su bandeja de Muestras Rechazadas en el sistema Netlab v2.";
-                            m.phone = usuario.Celular;
-                            string send = SendAlertaPaciente(m);
+                            string message = "Estimado(a) usuario, se rechazo un examen con Codigo de Orden " +  usuario.codigoOrden + " revise su bandeja de Muestras Rechazadas en el sistema Netlab v2.";
+                            string send = correo.NewSendAlertaPaciente(usuario.Celular,message);
                         }
                     }
                 }
@@ -1231,7 +1228,7 @@ namespace NetLab.Controllers
             ViewBag.TipoRechazoAlta = ordenCriterioRechazo;
             ViewBag.tipoDocumentoList = tipoDocumentoList;
             Session["ordenCriterioRechazo"] = ordenCriterioRechazo;
-            Session["tipoDocumentoList"] = tipoDocumentoList;
+            //Session["tipoDocumentoList"] = tipoDocumentoList;
             orden.ordenMuestraList = orden.ordenMuestraList.Where(p => p.TipoMuestra.nombre == tipoMuestra).ToList();
 
             var x = new OrdenMuestraRecepcion();
@@ -1674,34 +1671,6 @@ namespace NetLab.Controllers
                 table.Rows.Add(row);
             }
             return table;
-
-        }
-
-        public string SendAlertaPaciente(Mensaje m)
-        {
-            string resul = string.Empty;
-            using (var client = new HttpClient())
-            {
-                //client.BaseAddress = new Uri("https://netlabv2pru.ins.gob.pe/WSnetlabv2prusms/api/send/result");
-                //HTTP POST
-                var postTask = client.PostAsJsonAsync<Mensaje>("https://netlabv2pru.ins.gob.pe/WSnetlabv2prusms/api/send/result", m);
-                postTask.Wait();
-
-                var result = postTask.Result;
-                if (result.IsSuccessStatusCode)
-                {
-                    resul = "ok";
-                }
-            }
-            //ModelState.AddModelError(string.Empty, "Server Error. Please contact administrator.");
-            return resul;
-        }
-        public class Mensaje
-        {
-            public string username { get; set; }
-            public string password { get; set; }
-            public string phone { get; set; }
-            public string message { get; set; }
         }
     }
 }

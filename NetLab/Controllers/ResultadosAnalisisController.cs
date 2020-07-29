@@ -570,7 +570,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         [HttpPost]
         public ActionResult RegistroResultados(Guid idOrden, Guid[] resultados, Guid[] idOrdenResultadoAnalito, Guid[] idAnalito,
-            string[] resultado, string[] observacion, int[] metodo, Guid[] ordenExamen, int[] estatusOrdenExamen)
+            string[] resultado, string[] observacion, int[] metodo, Guid[] ordenExamen, int[] estatusOrdenExamen, int ListaPlataforma)
         {
             // List<Models.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Models.AnalitoValues>>(Request.Form["jsonvalues"]);
             List<Model.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(Request.Form["jsonvalues"]);
@@ -623,7 +623,8 @@ namespace NetLab.Controllers
                             idExamenMetodo = idExamenMetodo,
                             observacion = deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent : string.Empty,
                             convResultado = convResultado,
-                            interpretacion = interpretacion
+                            interpretacion = interpretacion,
+                            Plataforma = ListaPlataforma
                         };
 
                         if (deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key))
@@ -667,12 +668,12 @@ namespace NetLab.Controllers
         /// <param name="idOrdenExamen"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult ListarDetalle(string[] idOrdenExamen)
+        public ActionResult ListarDetalle(string[] idOrdenExamen, int idPlataforma)
         {
             var genero = int.Parse(Session["idGenero"].ToString());
 
             var detalleanalitoBl = new DetalleAnalitoBl();
-            var detalle = detalleanalitoBl.GetAnalitoByOrdenExamenAndGenero(idOrdenExamen, genero);
+            var detalle = detalleanalitoBl.GetAnalitoByOrdenExamenAndGenero(idOrdenExamen, genero,idPlataforma);
             Session["ListaDetalles"] = detalle;
             //return PartialView("DetalleResultadoAnalisis", detalle);
             return Json(JsonConvert.SerializeObject(detalle));

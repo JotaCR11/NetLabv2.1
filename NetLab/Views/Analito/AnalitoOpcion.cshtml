@@ -25,7 +25,8 @@
 
 <h2 class="text-primary">Opciones para el Componente :</h2>
 <h2>"@Model.Analito.Nombre"</h2>
-<br /><br />
+<br />
+<br />
 <p>
     @Html.ActionLink("+ Agregar Opciones", "NuevaOpcion", new { Model.Analito.IdAnalito }, new { id = "openDialog", @class = "btn btn-primary" })
 </p>
@@ -65,6 +66,7 @@
                                     @Html.DisplayNameFor(model => model.Opciones.First().Glosa)
                                 </th>
                                 <th>Tipo</th>
+                                <th>Plataforma</th>
                                 <th>
                                     Estado
                                 </th>
@@ -93,6 +95,7 @@
                             </td>
                             <td>@i.Glosa</td>
                             <td>@i.TipoRespuesta.Glosa</td>
+                            <td>@i.Plataforma</td>
                             <td>@estado</td>
                             <td>
                                 @Html.ActionLink(" ", "NuevaOpcion", new { Model.Analito.IdAnalito, IdOpcionParent = i.IdAnalitoOpcionResultado }, new { id = "openDialog", @class = "btn btn-default btn-block fa fa-book fa-lg" })
@@ -138,6 +141,7 @@
 <div id="dialog-edit" style="display: none">
 </div>
 @section Scripts {
+    @Scripts.Render("~/Scripts/App/NetLab.js")
     @Scripts.Render("~/Scripts/App/AnalitoOpcion.js")
     <script type="text/javascript">
             $(function () {
