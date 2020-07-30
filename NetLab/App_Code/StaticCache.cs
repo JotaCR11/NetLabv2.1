@@ -24,11 +24,9 @@ namespace NetLab.App_Code
         {
             if (cargaDatosOrdenExamen != null)
             {
-                var oldList = new List<DatosOrdenExamenSesison>();
-                oldList = _listacargaDatosOrdenExamen != null ? _listacargaDatosOrdenExamen : new List<DatosOrdenExamenSesison>();
-                 
-                oldList.Add(cargaDatosOrdenExamen);
-                _listacargaDatosOrdenExamen = oldList;
+                if (_listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin == cargaDatosOrdenExamen.idUsuarioLogin).Count() > 0)
+                    _listacargaDatosOrdenExamen.RemoveAll(x => x.idUsuarioLogin == cargaDatosOrdenExamen.idUsuarioLogin);
+                _listacargaDatosOrdenExamen.Add(cargaDatosOrdenExamen);
             }
         }
         public static List<DatosOrdenExamenSesison> DevuelveDatosOrdenExamen(int idUsuario)
@@ -41,12 +39,14 @@ namespace NetLab.App_Code
                 }
                 else
                 {
-                    return new List<DatosOrdenExamenSesison>();
+                    _listacargaDatosOrdenExamen = new List<DatosOrdenExamenSesison>();
+                    return _listacargaDatosOrdenExamen;
                 }
             }
             else
             {
-                return new List<DatosOrdenExamenSesison>();
+                _listacargaDatosOrdenExamen = new List<DatosOrdenExamenSesison>();
+                return _listacargaDatosOrdenExamen;
             }
         }
         /// <summary>
