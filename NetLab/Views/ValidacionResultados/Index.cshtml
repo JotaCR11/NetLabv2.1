@@ -179,6 +179,9 @@ if (ViewBag.esFechaRegistro == 2)
                 <thead>
                     <tr>
                         <th>
+                            Ficha
+                        </th>
+                        <th>
                             @*<input type='checkbox' name="chkAll" id="chkAll" />*@
                         </th>
                         <th>
@@ -233,6 +236,11 @@ if (ViewBag.esFechaRegistro == 2)
                     var genero = item.genero == 1 ? "Masculino" : "Femenino";
 
                     <tr>
+                        <td>
+                        <a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = item.codigoMuestra }))" class="lnkForm" target="_blank">
+                            <img src="~/img/imgPdf.gif" />
+                        </a>
+                    </td>
                         <td>
                             @if (item.EXISTE_PENDIENTE == 1)
                                     {

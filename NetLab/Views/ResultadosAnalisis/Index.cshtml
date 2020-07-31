@@ -184,6 +184,9 @@ if (!ViewBag.IsSearch)
             <thead>
                 <tr>
                     <th>
+                        Ficha
+                    </th>
+                    <th>
                         @*Fecha de Solicitud*@ Fecha Obtención de Muestra
                     </th>
                     <th>
@@ -253,6 +256,11 @@ if (!ViewBag.IsSearch)
                     hiddenValidar = "";
                 }
                 <tr>
+                    <td>
+                        <a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = item.codigoMuestra }))" class="lnkForm" target="_blank">
+                            <img src="~/img/imgPdf.gif" />
+                        </a>
+                    </td>
 
                     <td>
                         @*@item.fechaSolicitud.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)*@
