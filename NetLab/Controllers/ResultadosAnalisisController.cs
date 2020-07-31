@@ -1697,6 +1697,24 @@ namespace NetLab.Controllers
                 return new ExcelResult(wb, "Resultados");
             }
         }
+        public ActionResult VerArchivo(string file)
+        {
+            //string ruta = @"E:\APP\" + file + ".pdf";
+            string ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + file.Trim() + ".pdf";
+            //string[] files = Directory.GetFiles(@"E:\APP", "*pdf*");
+            //var IsExistsQS = (from num in files
+            //                  select num).Contains(ruta);
+            byte[] fileBytes = System.IO.File.ReadAllBytes(ruta);
+            string fileName = file.Trim() + ".pdf";
+            return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, fileName);
+        }
+
+        public bool ValidaFicha(string ficha)
+        {
+            string ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + ficha.Trim() + ".pdf";
+            bool x = System.IO.File.Exists(ruta);
+            return x;
+        }
     }
 
 }

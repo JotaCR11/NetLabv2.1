@@ -1406,3 +1406,33 @@ function SolicitarLiberacionResultado(idOrdenExamen) {
     });
 
 }
+
+
+$(".ficha").click(function (e) {
+    e.preventDefault();
+    var ficha = $(this).data('file');
+    var clase = '.DescargarFicha' + ficha;
+    debugger;
+    $.ajax(
+        {
+            type: "GET",
+            cache: false,
+            url: URL_BASE + "ResultadosAnalisis/ValidaFicha",
+            data: { ficha: ficha },
+            success: function (x) {
+                debugger;
+                if (x == 'True') {
+                    //$("#DescargarFicha").click();
+                    var href = $(clase).attr('href');
+                    console.log(href);
+                    window.location.href = href;
+                } else {
+                    jAlert("La ficha no se encuentra escaneada.", "¡Alerta!");
+                    return false;
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                console.log(XMLHttpRequest);
+            }
+        });
+});
