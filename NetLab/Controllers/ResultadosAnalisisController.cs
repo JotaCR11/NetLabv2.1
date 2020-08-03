@@ -1713,13 +1713,13 @@ namespace NetLab.Controllers
 
         public bool ValidaFicha(string ficha)
         {
+            bool x = false;
             if (impersonateValidUser("jmuga","INSTITUTO","jm2015.3"))
             {
                 string ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + ficha.Trim() + ".pdf";
-                bool x = System.IO.File.Exists(ruta);
-                return x;
+                x = System.IO.File.Exists(ruta);
             }
-            return true;
+            return x;
         }
 
         public const int LOGON32_LOGON_INTERACTIVE = 2;
