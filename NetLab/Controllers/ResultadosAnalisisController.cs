@@ -22,6 +22,7 @@ using ClosedXML.Excel;
 using NetLab.Extensions.ActionResults;
 using System.Security.Principal;
 using System.Runtime.InteropServices;
+using System.Configuration;
 
 namespace NetLab.Controllers
 {
@@ -30,6 +31,10 @@ namespace NetLab.Controllers
     {
         protected int itemsPorPag = 20;
         protected int idRechazoFechasRom = 89;
+
+        string userName = ConfigurationManager.AppSettings["usuario"];
+        string password = ConfigurationManager.AppSettings["password"];
+        string dominio = ConfigurationManager.AppSettings["dominio"];
         // GET: ResultadosAnalisis
         /// <summary>
         /// Descripción: Action del controlador para ejecutar la busqueda de los ordenes listas para:
@@ -1701,8 +1706,12 @@ namespace NetLab.Controllers
         }
         public ActionResult VerArchivo(string file)
         {
+            string ruta = "";
+            if (impersonateValidUser(userName, dominio, password))
+            {
+                ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + file.Trim() + ".pdf";
+            }
             //string ruta = @"E:\APP\" + file + ".pdf";
-            string ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + file.Trim() + ".pdf";
             //string[] files = Directory.GetFiles(@"E:\APP", "*pdf*");
             //var IsExistsQS = (from num in files
             //                  select num).Contains(ruta);
@@ -1714,7 +1723,7 @@ namespace NetLab.Controllers
         public bool ValidaFicha(string ficha)
         {
             bool x = false;
-            if (impersonateValidUser("jmuga","INSTITUTO","jm2015.3"))
+            if (impersonateValidUser(userName, dominio, password))
             {
                 string ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + ficha.Trim() + ".pdf";
                 x = System.IO.File.Exists(ruta);
@@ -1722,6 +1731,7 @@ namespace NetLab.Controllers
             return x;
         }
 
+        #region Impersonate
         public const int LOGON32_LOGON_INTERACTIVE = 2;
         public const int LOGON32_PROVIDER_DEFAULT = 0;
         WindowsImpersonationContext impersonationContext;
@@ -1773,6 +1783,7 @@ namespace NetLab.Controllers
                 CloseHandle(tokenDuplicate);
             return false;
         }
+        #endregion
     }
 
 }
