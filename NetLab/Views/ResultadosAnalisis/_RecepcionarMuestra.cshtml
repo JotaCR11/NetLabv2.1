@@ -5,15 +5,15 @@
 {
     case Enums.TipoProcesoMasivo.RECEPCION_MASIVA_LABORATORIO:
         <h3 style="text-align:center" class="text-primary">Recepción Masiva en Lab.</h3>
-        <input type="hidden" id="tipoRegistro" value="1" />
+        @*<input type="hidden" id="tipoRegistro" value="1" />*@
         break;
     case Enums.TipoProcesoMasivo.VALIDACION_MASIVA_LABORATORIO:
         <h3 style="text-align:center" class="text-primary">Validación Masiva en Lab.</h3>
-        <input type="hidden" id="tipoRegistro" value="2" />
+        @*<input type="hidden" id="tipoRegistro" value="2" />*@
         break;
     case Enums.TipoProcesoMasivo.RECEPCION_VALIDACION_MASIVA_LABORATORIO:
         <h3 style="text-align:center" class="text-primary">Recepción y Validación Masiva en Lab.</h3>
-        <input type="hidden" id="tipoRegistro" value="3" />
+        @*<input type="hidden" id="tipoRegistro" value="3" />*@
         break;
 }
 <div>
@@ -39,8 +39,7 @@
                     }
                     break;
                 case Enums.TipoProcesoMasivo.RECEPCION_VALIDACION_MASIVA_LABORATORIO:
-                    <input type="button" id="btnRecValMuestra
-                           " onclick="ProcesoMasivoLabCodigoMuestra(3);" value="Recibir y Validar Muestra" class="btn btn-group-xs" />
+                    <input type="button" id="btnRecValMuestra" onclick="ProcesoMasivoLabCodigoMuestra(3);" value="Recibir y Validar Muestra" class="btn btn-group-xs" />
                     if (@ViewBag.idEstablecimiento == "995")
                     {
                         <div>
@@ -105,11 +104,12 @@
     </div>
 </div>
 
-<script type="text/javascript">
+@*<script type="text/javascript">
     $(document).on('keypress', function (e) {
         if (e.which == 13) {
             var tr = $('#tipoRegistro').val();
+            console.log('123');
             ProcesoMasivoLabCodigoMuestra(tr);
         }
     });
-</script>
+</script>*@
