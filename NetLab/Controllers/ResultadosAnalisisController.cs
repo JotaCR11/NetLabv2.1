@@ -20,6 +20,9 @@ using System.Data;
 using System.ComponentModel;
 using ClosedXML.Excel;
 using NetLab.Extensions.ActionResults;
+using System.Security.Principal;
+using System.Runtime.InteropServices;
+using System.Configuration;
 
 namespace NetLab.Controllers
 {
@@ -28,6 +31,10 @@ namespace NetLab.Controllers
     {
         protected int itemsPorPag = 20;
         protected int idRechazoFechasRom = 89;
+
+        string userName = ConfigurationManager.AppSettings["usuario"];
+        string password = ConfigurationManager.AppSettings["password"];
+        string dominio = ConfigurationManager.AppSettings["dominio"];
         // GET: ResultadosAnalisis
         /// <summary>
         /// Descripción: Action del controlador para ejecutar la busqueda de los ordenes listas para:
@@ -1699,8 +1706,12 @@ namespace NetLab.Controllers
         }
         public ActionResult VerArchivo(string file)
         {
+            string ruta = "";
+            if (impersonateValidUser(userName, dominio, password))
+            {
+                ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + file.Trim() + ".pdf";
+            }
             //string ruta = @"E:\APP\" + file + ".pdf";
-            string ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + file.Trim() + ".pdf";
             //string[] files = Directory.GetFiles(@"E:\APP", "*pdf*");
             //var IsExistsQS = (from num in files
             //                  select num).Contains(ruta);
@@ -1711,10 +1722,68 @@ namespace NetLab.Controllers
 
         public bool ValidaFicha(string ficha)
         {
-            string ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + ficha.Trim() + ".pdf";
-            bool x = System.IO.File.Exists(ruta);
+            bool x = false;
+            if (impersonateValidUser(userName, dominio, password))
+            {
+                string ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + ficha.Trim() + ".pdf";
+                x = System.IO.File.Exists(ruta);
+            }
             return x;
         }
+
+        #region Impersonate
+        public const int LOGON32_LOGON_INTERACTIVE = 2;
+        public const int LOGON32_PROVIDER_DEFAULT = 0;
+        WindowsImpersonationContext impersonationContext;
+
+        [DllImport("advapi32.dll")]
+        public static extern int LogonUserA(String lpszUserName,
+            String lpszDomain,
+            String lpszPassword,
+            int dwLogonType,
+            int dwLogonProvider,
+            ref IntPtr phToken);
+        [DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        public static extern int DuplicateToken(IntPtr hToken,
+            int impersonationLevel,
+            ref IntPtr hNewToken);
+
+        [DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        public static extern bool RevertToSelf();
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Auto)]
+        public static extern bool CloseHandle(IntPtr handle);
+        public bool impersonateValidUser(String userName, String domain, String password)
+        {
+            WindowsIdentity tempWindowsIdentity;
+            IntPtr token = IntPtr.Zero;
+            IntPtr tokenDuplicate = IntPtr.Zero;
+
+            if (RevertToSelf())
+            {
+                if (LogonUserA(userName, domain, password, LOGON32_LOGON_INTERACTIVE,
+                    LOGON32_PROVIDER_DEFAULT, ref token) != 0)
+                {
+                    if (DuplicateToken(token, 2, ref tokenDuplicate) != 0)
+                    {
+                        tempWindowsIdentity = new WindowsIdentity(tokenDuplicate);
+                        impersonationContext = tempWindowsIdentity.Impersonate();
+                        if (impersonationContext != null)
+                        {
+                            CloseHandle(token);
+                            CloseHandle(tokenDuplicate);
+                            return true;
+                        }
+                    }
+                }
+            }
+            if (token != IntPtr.Zero)
+                CloseHandle(token);
+            if (tokenDuplicate != IntPtr.Zero)
+                CloseHandle(tokenDuplicate);
+            return false;
+        }
+        #endregion
     }
 
 }

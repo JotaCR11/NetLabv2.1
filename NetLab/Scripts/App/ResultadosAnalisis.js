@@ -2095,7 +2095,6 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
 }
 
 function ProcesoMasivoLabCodigoMuestra(TipoProcesoMasivo) {
-    debugger;
     if ($("#CodigoMuestra").val().length > 0) {
         $.ajax({
             type: "POST",
@@ -2131,8 +2130,10 @@ function RecepcionMasiva(TipoProcesoMasivo) {
 
             $("#CodigoMuestra").keyup(function (event) {
                 if (event.keyCode == 13) {
+                    console.log('x');
                     $("#btnAddMuestra").click();
                     $("#btnValMuestra").click();
+                    $("#btnRecValMuestra").click();
                 }
             });
         },
