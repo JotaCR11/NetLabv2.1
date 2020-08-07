@@ -1920,6 +1920,13 @@ namespace DataLayer
                                         {
                                             ResultadoFinal = ResultadoFinal + " " + ValOpcion4.Glosa + " - ";
                                         }
+                                        foreach (var ValOpcion5 in ListaResultadoJson.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion4.IdAnalitoOpcionResultado.ToString()).ToList())
+                                        {
+                                            if (!String.IsNullOrEmpty(ValOpcion5.Glosa))
+                                            {
+                                                ResultadoFinal = ResultadoFinal + " " + ValOpcion5.Glosa + " - ";
+                                            }
+                                        }
                                     }
                                 }
                             }

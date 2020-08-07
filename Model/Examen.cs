@@ -41,4 +41,12 @@ namespace Model
         public string nombreEnfermedad { get; set; }
         public int idExamenAgrupado { get; set; }
     }
+
+    public class ExamenPlataforma:General
+    {
+        public Guid idExamen { get; set; }
+        public int idPlataforma { get; set; }
+        public string Examen { get; set; }
+        public string Plataforma { get; set; }
+    }
 }

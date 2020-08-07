@@ -20,6 +20,9 @@ using System.Data;
 using System.ComponentModel;
 using ClosedXML.Excel;
 using NetLab.Extensions.ActionResults;
+using System.Security.Principal;
+using System.Runtime.InteropServices;
+using System.Configuration;
 
 namespace NetLab.Controllers
 {
@@ -28,6 +31,10 @@ namespace NetLab.Controllers
     {
         protected int itemsPorPag = 20;
         protected int idRechazoFechasRom = 89;
+
+        string userName = ConfigurationManager.AppSettings["usuario"];
+        string password = ConfigurationManager.AppSettings["password"];
+        string dominio = ConfigurationManager.AppSettings["dominio"];
         // GET: ResultadosAnalisis
         /// <summary>
         /// Descripción: Action del controlador para ejecutar la busqueda de los ordenes listas para:
@@ -570,7 +577,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         [HttpPost]
         public ActionResult RegistroResultados(Guid idOrden, Guid[] resultados, Guid[] idOrdenResultadoAnalito, Guid[] idAnalito,
-            string[] resultado, string[] observacion, int[] metodo, Guid[] ordenExamen, int[] estatusOrdenExamen)
+            string[] resultado, string[] observacion, int[] metodo, Guid[] ordenExamen, int[] estatusOrdenExamen, int ListaPlataforma)
         {
             // List<Models.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Models.AnalitoValues>>(Request.Form["jsonvalues"]);
             List<Model.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(Request.Form["jsonvalues"]);
@@ -623,7 +630,8 @@ namespace NetLab.Controllers
                             idExamenMetodo = idExamenMetodo,
                             observacion = deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent : string.Empty,
                             convResultado = convResultado,
-                            interpretacion = interpretacion
+                            interpretacion = interpretacion,
+                            Plataforma = ListaPlataforma
                         };
 
                         if (deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key))
@@ -667,12 +675,12 @@ namespace NetLab.Controllers
         /// <param name="idOrdenExamen"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult ListarDetalle(string[] idOrdenExamen)
+        public ActionResult ListarDetalle(string[] idOrdenExamen, int idPlataforma)
         {
             var genero = int.Parse(Session["idGenero"].ToString());
 
             var detalleanalitoBl = new DetalleAnalitoBl();
-            var detalle = detalleanalitoBl.GetAnalitoByOrdenExamenAndGenero(idOrdenExamen, genero);
+            var detalle = detalleanalitoBl.GetAnalitoByOrdenExamenAndGenero(idOrdenExamen, genero,idPlataforma);
             Session["ListaDetalles"] = detalle;
             //return PartialView("DetalleResultadoAnalisis", detalle);
             return Json(JsonConvert.SerializeObject(detalle));
@@ -1696,6 +1704,86 @@ namespace NetLab.Controllers
                 return new ExcelResult(wb, "Resultados");
             }
         }
+        public ActionResult VerArchivo(string file)
+        {
+            string ruta = "";
+            if (impersonateValidUser(userName, dominio, password))
+            {
+                ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + file.Trim() + ".pdf";
+            }
+            //string ruta = @"E:\APP\" + file + ".pdf";
+            //string[] files = Directory.GetFiles(@"E:\APP", "*pdf*");
+            //var IsExistsQS = (from num in files
+            //                  select num).Contains(ruta);
+            byte[] fileBytes = System.IO.File.ReadAllBytes(ruta);
+            string fileName = file.Trim() + ".pdf";
+            return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, fileName);
+        }
+
+        public bool ValidaFicha(string ficha)
+        {
+            bool x = false;
+            if (impersonateValidUser(userName, dominio, password))
+            {
+                string ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + ficha.Trim() + ".pdf";
+                x = System.IO.File.Exists(ruta);
+            }
+            return x;
+        }
+
+        #region Impersonate
+        public const int LOGON32_LOGON_INTERACTIVE = 2;
+        public const int LOGON32_PROVIDER_DEFAULT = 0;
+        WindowsImpersonationContext impersonationContext;
+
+        [DllImport("advapi32.dll")]
+        public static extern int LogonUserA(String lpszUserName,
+            String lpszDomain,
+            String lpszPassword,
+            int dwLogonType,
+            int dwLogonProvider,
+            ref IntPtr phToken);
+        [DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        public static extern int DuplicateToken(IntPtr hToken,
+            int impersonationLevel,
+            ref IntPtr hNewToken);
+
+        [DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        public static extern bool RevertToSelf();
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Auto)]
+        public static extern bool CloseHandle(IntPtr handle);
+        public bool impersonateValidUser(String userName, String domain, String password)
+        {
+            WindowsIdentity tempWindowsIdentity;
+            IntPtr token = IntPtr.Zero;
+            IntPtr tokenDuplicate = IntPtr.Zero;
+
+            if (RevertToSelf())
+            {
+                if (LogonUserA(userName, domain, password, LOGON32_LOGON_INTERACTIVE,
+                    LOGON32_PROVIDER_DEFAULT, ref token) != 0)
+                {
+                    if (DuplicateToken(token, 2, ref tokenDuplicate) != 0)
+                    {
+                        tempWindowsIdentity = new WindowsIdentity(tokenDuplicate);
+                        impersonationContext = tempWindowsIdentity.Impersonate();
+                        if (impersonationContext != null)
+                        {
+                            CloseHandle(token);
+                            CloseHandle(tokenDuplicate);
+                            return true;
+                        }
+                    }
+                }
+            }
+            if (token != IntPtr.Zero)
+                CloseHandle(token);
+            if (tokenDuplicate != IntPtr.Zero)
+                CloseHandle(tokenDuplicate);
+            return false;
+        }
+        #endregion
     }
 
 }

@@ -116,10 +116,8 @@
                 </select>
                 @if (ViewBag.valueExamenPreSeleccionada != null)
             {
-                    <script type="text/javascript">
-                    @*$("#idExamen").val('@ViewBag.valueExamenPreSeleccionada').trigger("liszt:updated");*@
+            <script type="text/javascript">
                         $("#idExamen").val('@ViewBag.valueExamenPreSeleccionada').trigger("chosen:updated");
-
                         $.ajax(
                           {
                               url: URL_BASE + "Orden/GetTiposMuestraByIdExamen?idExamen=@ViewBag.valueExamenPreSeleccionada",
@@ -127,10 +125,11 @@
                               method: "GET"
                           }).done(function (msg) {
                               $("#dvPopupTipoMuestra").html(msg);
-                              $("#idTipoMuestra").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias" });
+                              // $("#idTipoMuestra").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias" });
+                              $("#idTipoMuestra").val(@ViewBag.idTipoMuestra).trigger("chosen:updated");
                           }
                           );
-                    </script>
+            </script>
                 }
             </div>
             <div class="obligatorio">
@@ -256,13 +255,13 @@
         </div>
 
     </div>
-    <div style="float: right">
+    @*<div style="float: right">
         <a class="btn btn-default btn-sm text-center" href="@Url.Action("Index", "Catalogo")"
            type="submit"
            id="showCatalogo"
            style="color: blue"
            target="_blank"><span class="glyphicon glyphicon-book"> Ver Catálogo</span></a>
-    </div>
+    </div>*@
 </div>
 
 

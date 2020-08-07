@@ -472,7 +472,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
 
 
                         if (tbodyOrdenMuestra.length > 20) {
-                            //Orden Muestra
+                            //Orden Muestrawd
                             $('#tableOrdenMuestra').append(tbodyOrdenMuestra);
                             //Juan Muga
                             var idMuestra = $(msg).find("#idMuestra").val();

@@ -155,7 +155,7 @@ namespace Model
         public string FechaResultado { get; set; }
         public string Resultado { get; set; }
         public int edad { get; set; }
-        public int nroInforme { get; set; }
+        public string nroInforme { get; set; }
     }
 
     [Serializable]

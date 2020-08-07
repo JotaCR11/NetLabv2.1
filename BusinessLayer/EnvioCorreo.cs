@@ -1,4 +1,5 @@
-﻿using System;
+﻿using RestSharp;
+using System;
 using System.Configuration;
 using System.Net.Mail;
 
@@ -41,6 +42,33 @@ namespace BusinessLayer
             {
                 Console.WriteLine("{0} Exception caught.", e);
             }
+        }
+
+        public string NewSendAlertaPaciente(string phone, string message)
+        {
+            string api, codapi;
+            api = ConfigurationManager.AppSettings["ApiSMS"];
+            codapi = ConfigurationManager.AppSettings["codapi"];
+            string resul = string.Empty;
+            var json = "{\r\n" +
+                       "\"codapi\": \"" + codapi + "\",\r\n" +
+                       "\"mensajes\": {\r\n" +
+                            "\"mensaje\": [\r\n" +
+                                "{\r\n" +
+                                    "\"destinatario\": \""+ phone + "\",\r\n" +
+                                    "\"texto\": \"" + message + "\"\r\n" +
+                                "}" +
+                                "]\r\n" +
+                            "}\r\n" +
+                       "}";
+            var client = new RestClient(api);
+            client.Timeout = -1;
+            var request = new RestRequest(Method.POST);
+            request.AddHeader("Content-Type", "application/json");
+            request.AddParameter("application/json", json, ParameterType.RequestBody);
+            var response = client.Execute(request);
+            resul = response.ToString();
+            return resul;
         }
     }
 }

@@ -37,14 +37,14 @@ namespace BusinessLayer
         /// <param name="idOrdenExamen"></param>
         /// <param name="genero"></param>
         /// <returns></returns>
-        public List<ResultAnalito> GetAnalitoByOrdenExamenAndGenero(string[] idOrdenExamen,int genero)
+        public List<ResultAnalito> GetAnalitoByOrdenExamenAndGenero(string[] idOrdenExamen,int genero, int? idPlataforma = null)
         {
             if (idOrdenExamen == null || !idOrdenExamen.Any())
                 return new List<ResultAnalito>();
 
             using (var detalleanalitoDal = new DetalleAnalitoDal())
             {
-                return detalleanalitoDal.GetAnalitoByOrdenExamenAndGenero(string.Join(",", idOrdenExamen),genero);
+                return detalleanalitoDal.GetAnalitoByOrdenExamenAndGenero(string.Join(",", idOrdenExamen),genero,idPlataforma);
             }
         }
         /// <summary>
