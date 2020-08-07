@@ -19,11 +19,6 @@ namespace NetLab.Controllers
             IEnfermedadBl enfermedadBl = new EnfermedadBl();
             var enfermedadList = enfermedadBl.GetEnfermedadesByNombre(nombre);
 
-            foreach (var enfermedad in enfermedadList)
-            {
-                string text = string.Format("{0} - {1}", enfermedad.Snomed, enfermedad.nombre);
-            }
-
             var resultado = enfermedadList.Select(enf => new { id = enf.idEnfermedad, name = string.Format("{0} - {1}", enf.Snomed, enf.nombre) }).ToList();
             return Json(resultado, JsonRequestBehavior.AllowGet);
         }
@@ -128,6 +123,14 @@ namespace NetLab.Controllers
             var bl = new CoreBl();
             var tipoMuestras = bl.ObtenerTipoMuestraPorExamen(idExamen);
             return PartialView("_Crear_TipoMuestra", tipoMuestras);
+        }
+
+        public ActionResult ObtenerSolicitantes(string nombre)
+        {
+            SolicitanteBl solicitanteBL = new SolicitanteBl();
+            var solicitantes = solicitanteBL.GetListaSolicitante(nombre);
+            var resultado = solicitantes.Select(x => new { id = x.idSolicitante, name = string.Format("{0} - {1} {2} {3}", x.codigoColegio, x.apellidoPaterno, x.apellidoMaterno, x.Nombres) }).ToList();
+            return Json(resultado, JsonRequestBehavior.AllowGet);
         }
     }
 }

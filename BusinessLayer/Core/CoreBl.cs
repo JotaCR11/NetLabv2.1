@@ -14,6 +14,7 @@ namespace BusinessLayer
         Guid CrearOrdenInicial(Guid pacienteId, int idUsuario);
         void CrearOrdenExamenCore(CrearOrdenExamenVM model);
         Paciente ObtenerPacientePorId(Guid idpaciente);
+        void CrearOrdenDatosClinicos(List<OrdenDatoClinicoCore> datosclinicos, List<CrearOrdenExamenTabla> ordenexamenes);
     }
 
     public class CoreBl : ICoreBl
@@ -73,6 +74,38 @@ namespace BusinessLayer
             using (var dal = new CoreDal())
             {
                 return dal.ObtenerOrdenExamenesActivos(idOrden);
+            }
+        }
+
+        public List<EnfermedadDatos> ObtenerDatosClinicosPorEnfermedad(Guid idOrden)
+        {
+            using (var dal = new CoreDal())
+            {
+                return dal.ObtenerDatosClinicosPorEnfermedad(idOrden);
+            }
+        }
+
+        public void EliminarOrdenExamen(Guid ordenExamenId)
+        {
+            using (var dal = new CoreDal())
+            {
+                dal.EliminarOrdenExamen(ordenExamenId);
+            }
+        }
+
+        public void CrearOrdenDatosClinicos(List<OrdenDatoClinicoCore> datosclinicos, List<CrearOrdenExamenTabla> ordenexamenes)
+        {
+            using (var dal = new CoreDal())
+            {
+                dal.CrearOrdenDatosClinicos(datosclinicos, ordenexamenes);
+            }
+        }
+
+        public void FinalizarCreacionOrden(CrearOrdenVM orden)
+        {
+            using (var dal = new CoreDal())
+            {
+                dal.FinalizarCreacionOrden(orden);
             }
         }
     }

@@ -1379,6 +1379,7 @@
     <Content Include="Views\Orden\_Crear_AgregarExamen.cshtml" />
     <Content Include="Views\Orden\_Crear_OrdenExamenes.cshtml" />
     <Content Include="Views\Comun\_Crear_TipoMuestra.cshtml" />
+    <Content Include="Views\Orden\_Crear_DatosClinicos.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

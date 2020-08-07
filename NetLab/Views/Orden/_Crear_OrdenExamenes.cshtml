@@ -6,22 +6,33 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>Código de Muestra</th>
-                    <th>Enfermedad</th>
-                    <th>Examen</th>
-                    <th>Tipo Muestra</th>
-                    <th>Fecha Obtención</th>
-                    <th>Hora Obtención</th>
-                    <th>Lab. Destino</th>
-                    <th>Conformidad</th>
-                    <th>Motivos de Rechazo</th>
+                    <th class="col-md-2">Código de Muestra</th>
+                    <th class="col-md-1">Enfermedad</th>
+                    <th class="col-md-2">Examen</th>
+                    <th class="col-md-1">Tipo Muestra</th>
+                    <th class="col-md-1">Fecha Obtención</th>
+                    <th class="col-md-1">Hora Obtención</th>
+                    <th class="col-md-1">Lab. Destino</th>
+                    <th class="col-md-1">Conformidad</th>
+                    <th class="col-md-2">Motivos de Rechazo</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach (var item in Model)
+                @for (int i = 0; i < Model.GroupBy(x=> x.OrdenExamenId).Count(); i++)
                 {
+                    var items = Model.GroupBy(x => x.OrdenExamenId).ToList()[i];
+                    var item = items.First();
                 <tr>
-                    <td><input type="text" id="codigoMuestra-@item.OrdenExamenId" name="codigoMuestra-@item.OrdenExamenId" /></td>
+                    <td>
+                        <a class="btn fa fa-trash eliminarordenexamen" href="" title="Eliminar Examen" data-ordenexamenid="@items.Key" data-ordenid="@item.OrdenId"></a>
+                        @Html.TextBox(string.Format("OrdenExamenes[{0}].CodigoMuestra", i), null, new { @class = "codmuestra" })
+                        @Html.Hidden(string.Format("OrdenExamenes[{0}].OrdenId", i), item.OrdenId)
+                        @Html.Hidden(string.Format("OrdenExamenes[{0}].OrdenMuestraId", i), item.OrdenMuestraId)
+                        @Html.Hidden(string.Format("OrdenExamenes[{0}].OrdenExamenId", i), item.OrdenExamenId)
+                        @Html.Hidden(string.Format("OrdenExamenes[{0}].FechaObtencionDB", i), item.FechaObtencion)
+                        @Html.Hidden(string.Format("OrdenExamenes[{0}].HoraObtencionDB", i), item.HoraObtencion)
+                        @*<input type="text" id="codigoMuestra-@item.OrdenExamenId" name="codigoMuestra-@item.OrdenExamenId" />*@
+                    </td>
                     <td>@item.Enfermedad</td>
                     <td>@item.Examen</td>
                     <td>@item.TipoMuestra</td>
@@ -29,13 +40,14 @@
                     <td>@item.HoraObtencion</td>
                     <td>
                         <input style="position:relative;" class="form-control autocomplete tabla-eessdestino-au" data-id="@item.OrdenExamenId" id="tabla-eessdestino-au-@item.OrdenExamenId" name="tabla-eessdestino-au-@item.OrdenExamenId" />
-                        <input type="hidden" id="tabla-eessdestino-id-@item.OrdenExamenId" name="tabla-eessdestino-id-@item.OrdenExamenId" />
+                        @Html.Hidden(string.Format("OrdenExamenes[{0}].EstablecimientoDestinoId", i), item.EstablecimientoDestinoId)
                     </td>
                     <td>
-                        <input type="checkbox" class="chckconforme" data-id="@item.OrdenExamenId" id="@("Conforme"+item.OrdenExamenId)" name="@("Conforme"+item.OrdenExamenId)" />
+                        @*<input type="checkbox" class="chckconforme" data-id="@item.OrdenExamenId" id="@("Conforme"+item.OrdenExamenId)" name="@("Conforme"+item.OrdenExamenId)" checked="@item.Conforme" />*@
+                        @Html.CheckBox(string.Format("OrdenExamenes[{0}].Conforme", i), item.Conforme, new { @class = "chckconforme", data_id=item.OrdenExamenId, data_indx=i })
                     </td>
                     <td>
-                        <input type="text" id="@("MotivoRechazo"+item.OrdenExamenId)" name="@("MotivoRechazo"+item.OrdenExamenId)" />
+                        @Html.DropDownList(string.Format("OrdenExamenes[{0}].MotivoRechazo", i), items.Select(x=> new SelectListItem { Value = x.IdCriterioRechazo.ToString(), Text = x.CriterioRechazoGlosa }), new { @disabled = "disabled", @class="motivorechazoddl motivorechazoddl"+item.OrdenExamenId, @multiple="multiple" })
                     </td>
                 </tr>
                 }
@@ -47,18 +59,45 @@
         $(function () {
             for (var i = 0, len = $('[id^=tabla-eessdestino-au-]').length; i < len; i++) {
                 var item = $('[id^=tabla-eessdestino-au-]')[i];
-                CargarEESSDestinoAutocomplete("#tabla-eessdestino-au-"+$(item).data("id"), "#tabla-eessdestino-id-"+$(item).data("id"));
+                CargarEESSDestinoAutocomplete("#tabla-eessdestino-au-"+$(item).data("id"), "'OrdenExamenes[" + i +"].EstablecimientoDestinoId'");
             }
 
-            $('.chckconforme').change(function () {
-                console.log("conforme id: ", $(this).data("id"));
+            $('.motivorechazoddl').each(function (i, elm) {
+                $(this).multipleSelect({
+                    width: '100%',
+                    multiple: true,
+                    multipleWidth: 300
+                });
+            });
+
+            $('.chckconforme').change(function (e) {
+                e.preventDefault();
                 $(this).val(this.checked);
                 if (this.checked) {
-                    $("#MotivoRechazo" + $(this).data("id")).attr("disabled", "disabled");
-                    $("#MotivoRechazo" + $(this).data("id")).val("");
+                    //$("input[name='OrdenExamenes[" + $(this).data("indx")+"].MotivoRechazo']").prop('disabled', true);//.attr("disabled", "disabled");
+                    //$("input[name='OrdenExamenes[" + $(this).data("indx")+"].MotivoRechazo']").val("");
+                    var selector = ".motivorechazoddl" + $(this).data("id");
+                    $(selector).attr("disabled", "disabled");
+                    var selectorbtn = selector + " > button.ms-choice";
+                    $(selectorbtn).addClass("disabled");
+                    //$(selector).val("");
                 } else {
-                    $("#MotivoRechazo" + $(this).data("id")).removeAttr("disabled");
+                    var selector = ".motivorechazoddl" + $(this).data("id");
+                    $(selector).removeAttr("disabled");
+                    var selectorbtn = selector + " > button.ms-choice";
+                    $(selectorbtn).removeClass("disabled");
                 }
+            });
+
+            $(".codmuestra").keyup(function () {
+                RevisarDatosObligatorios();
+            });
+
+            $(".eliminarordenexamen").click(function (e) {
+                e.preventDefault();
+                var ordenexamenid = $(this).data("ordenexamenid");
+                var ordenid = $(this).data("ordenid");
+                EliminarOrdenExamen(ordenexamenid, ordenid);
             });
         });
 
@@ -83,7 +122,7 @@
                 },
                 select: function (e, i) {
                     e.preventDefault();
-                    $(value).val(i.item.value);
+                    $("input[name="+value+"]").val(i.item.value);
                     $(id).val(i.item.label);
                 },
                 minLength: 3

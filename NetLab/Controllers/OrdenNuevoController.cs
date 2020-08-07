@@ -40,25 +40,8 @@ namespace NetLab.Controllers
             using (var coreBl = new CoreBl())
             {
                 ordenId = coreBl.CrearOrdenInicial(idPaciente, Logueado.idUsuario);
-                //paciente = coreBl.ObtenerPacientePorId(idPaciente);
             }
 
-            //var orden = new CrearOrdenVM
-            //{
-            //    Orden = new Orden
-            //    {
-            //        IdOrden = ordenId,
-            //        IdPaciente = idPaciente,
-            //        CodigoOrden = codigoOrden,
-            //    },
-            //    Paciente = paciente,
-            //    TipoRegistro = tipoRegistro
-            //};
-
-            //CargarProyectos();
-            //CargarSeguroList();
-            //CargaUbigeoEstablecimiento();
-            //return View(orden);
             return RedirectToAction("Procesar", new { ordenId = ordenId, idPaciente = idPaciente, tipoRegistro = tipoRegistro });
         }
 
@@ -124,6 +107,47 @@ namespace NetLab.Controllers
 
             ViewBag.TipoRegistro = tipoRegistro;
             return PartialView("_Crear_OrdenExamenes", model);
+        }
+
+        public ActionResult CargarDatosClinicos(Guid idOrden)
+        {
+            var datos = new List<EnfermedadDatos>();
+            using (var bl = new CoreBl())
+            {
+                //enfermedadIds.Distinct().ToList().ForEach(enfermedadId =>
+                //{
+                //    datos.AddRange(bl.ObtenerDatosClinicosPorEnfermedad(enfermedadId, idExamen));
+                //});
+                datos.AddRange(bl.ObtenerDatosClinicosPorEnfermedad(idOrden));
+            }
+
+            return PartialView("_Crear_DatosClinicos", datos);
+        }
+
+        [HttpPost]
+        public ActionResult EliminarOrdenExamen(Guid ordenId, Guid ordenExamenId, TipoRegistroOrden tipoRegistro)
+        {
+            using (var bl = new CoreBl())
+            {
+                bl.EliminarOrdenExamen(ordenExamenId);
+            }
+
+            return RedirectToAction("ObtenerOrdenExamenList", new { idOrden = ordenId, tipoRegistro = tipoRegistro });
+        }
+
+        public ActionResult Guardar(CrearOrdenVM model)
+        {
+            var datosclinicos = model.OrdenDatosClinicos.Where(x => !string.IsNullOrWhiteSpace(x.Valor)).ToList();
+            datosclinicos.ForEach(dc => { dc.IdUsuarioRegistro = Logueado.idUsuario; });
+
+            model.OrdenExamenes.ForEach(oe => { oe.ProyectoId = model.ProyectoId; });
+            using (var bl = new CoreBl())
+            {
+                bl.CrearOrdenDatosClinicos(datosclinicos, model.OrdenExamenes);
+                bl.FinalizarCreacionOrden(model);
+            }
+
+            return RedirectToAction("SearchRecepcion", "Paciente");
         }
     }
 }
