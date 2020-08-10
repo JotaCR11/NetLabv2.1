@@ -138,6 +138,7 @@ namespace DataLayer
                     HoraObtencionDB = Converter.GetDateTime(row, "HoraObtencionDB"),
                     Conforme = Converter.GetInt(row, "conforme") == 1,
                     EstablecimientoDestinoId = Converter.GetInt(row, "EstablecimientoDestinoId"),
+                    EstablecimientoDestinoNombre = Converter.GetString(row, "EstablecimientoNombre"),
                     IdTipoMuestra = Converter.GetInt(row, "idTipoMuestra"),
                     IdCriterioRechazo = Converter.GetInt(row, "idCriterioRechazo"),
                     CriterioRechazoGlosa = Converter.GetString(row, "Glosa")

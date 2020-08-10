@@ -39,7 +39,7 @@
                     <td>@item.FechaObtencion</td>
                     <td>@item.HoraObtencion</td>
                     <td>
-                        <input style="position:relative;" class="form-control autocomplete tabla-eessdestino-au" data-id="@item.OrdenExamenId" id="tabla-eessdestino-au-@item.OrdenExamenId" name="tabla-eessdestino-au-@item.OrdenExamenId" />
+                        <input style="position:relative;" class="form-control autocomplete tabla-eessdestino-au" data-id="@item.OrdenExamenId" id="tabla-eessdestino-au-@item.OrdenExamenId" name="tabla-eessdestino-au-@item.OrdenExamenId" data-eessnombre="@item.EstablecimientoDestinoNombre" />
                         @Html.Hidden(string.Format("OrdenExamenes[{0}].EstablecimientoDestinoId", i), item.EstablecimientoDestinoId)
                     </td>
                     <td>
@@ -59,7 +59,10 @@
         $(function () {
             for (var i = 0, len = $('[id^=tabla-eessdestino-au-]').length; i < len; i++) {
                 var item = $('[id^=tabla-eessdestino-au-]')[i];
-                CargarEESSDestinoAutocomplete("#tabla-eessdestino-au-"+$(item).data("id"), "'OrdenExamenes[" + i +"].EstablecimientoDestinoId'");
+                var selectorid = "#tabla-eessdestino-au-" + $(item).data("id");
+                CargarEESSDestinoAutocomplete("#tabla-eessdestino-au-" + $(item).data("id"), "'OrdenExamenes[" + i + "].EstablecimientoDestinoId'");
+
+                CargarEESSDestinoSeleccionado(selectorid, $(item).data("eessnombre"));
             }
 
             $('.motivorechazoddl').each(function (i, elm) {

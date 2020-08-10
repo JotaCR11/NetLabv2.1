@@ -91,6 +91,7 @@ namespace Model.ViewModels
         public Guid OrdenMuestraId { get; set; }
         public int EnfermedadId { get; set; }
         public int EstablecimientoDestinoId { get; set; }
+        public string EstablecimientoDestinoNombre { get; set; }
         public TipoRegistroOrden TipoRegistro { get; set; }
         public string CodigoMuestra { get; set; }
         public string Enfermedad { get; set; }

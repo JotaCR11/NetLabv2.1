@@ -733,6 +733,12 @@
             });
         }
 
+        function CargarEESSDestinoSeleccionado(id, nombre) {
+            setTimeout(function() { 
+                $(id).val(nombre);
+            }, 100);
+        }
+
         function ObtenerOrdenExamenListPartial() {
             $.ajax({
                 url: "/Orden/ObtenerOrdenExamenList",
