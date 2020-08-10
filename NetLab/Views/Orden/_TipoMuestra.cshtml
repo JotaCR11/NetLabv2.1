@@ -6,5 +6,5 @@
 @model IEnumerable<Model.TipoMuestra>
 
 @Html.DropDownList("idTipoMuestra",
-new MultiSelectList(Model, "idTipoMuestra", "nombre"), 
+new MultiSelectList(Model, "idTipoMuestra", "nombre"),
 new { value = "0", @class = "form-control sizeChosen" })

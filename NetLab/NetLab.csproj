@@ -1380,6 +1380,16 @@
     <Content Include="Views\Orden\_Crear_OrdenExamenes.cshtml" />
     <Content Include="Views\Comun\_Crear_TipoMuestra.cshtml" />
     <Content Include="Views\Orden\_Crear_DatosClinicos.cshtml" />
+    <Content Include="Views\RecepcionMuestraKobo\_AddVariables.cshtml" />
+    <Content Include="Views\RecepcionMuestraKobo\_FormPopupSolicitante.cshtml" />
+    <Content Include="Views\PreRecepcion\Index.cshtml" />
+    <Content Include="Views\Reporte\GetReporteProductividad.cshtml" />
+    <Content Include="Views\Reporte\ProductividadRomPdf.cshtml" />
+    <Content Include="Views\Reporte\ReporteOportunidadLaboratorio.cshtml" />
+    <Content Include="Views\Reporte\ReporteOportunidadRom.cshtml" />
+    <Content Include="Views\Reporte\ReportePacienteExamen.cshtml" />
+    <Content Include="Views\Reporte\_CantidadResultadosInformados.cshtml" />
+    <Content Include="Views\Reporte\_CoronavirusJefatura.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

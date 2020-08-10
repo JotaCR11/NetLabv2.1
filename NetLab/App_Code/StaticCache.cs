@@ -7,6 +7,8 @@ using System.Web.Mvc;
 using BusinessLayer.Compartido;
 using BusinessLayer.Compartido.Enums;
 using System;
+using System.Linq;
+using DocumentFormat.OpenXml.Drawing;
 
 namespace NetLab.App_Code
 {
@@ -16,11 +18,37 @@ namespace NetLab.App_Code
         private static List<SelectListItem> _tiposSeguroSalud = null;
         private static List<Proyecto> _listaProyectos = null;
         private static List<LaboratorioVMSelect> _listaLaboratorios = null;
-        //variables que se mantendran en creacion de orden
-        private static int _establecimientoDestinoId = 0;
-        private static int _solicitanteId = 0;
+        private static List<DatosOrdenExamenSesison> _listacargaDatosOrdenExamen = null;
 
-
+        public static void CargarDatosOrdenExamen(DatosOrdenExamenSesison cargaDatosOrdenExamen)
+        {
+            if (cargaDatosOrdenExamen != null)
+            {
+                if (_listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin == cargaDatosOrdenExamen.idUsuarioLogin).Count() > 0)
+                    _listacargaDatosOrdenExamen.RemoveAll(x => x.idUsuarioLogin == cargaDatosOrdenExamen.idUsuarioLogin);
+                _listacargaDatosOrdenExamen.Add(cargaDatosOrdenExamen);
+            }
+        }
+        public static List<DatosOrdenExamenSesison> DevuelveDatosOrdenExamen(int idUsuario)
+        {
+            if (_listacargaDatosOrdenExamen != null)
+            {
+                if (_listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin == idUsuario).Count() > 0)
+                {
+                    return _listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin == idUsuario).ToList();
+                }
+                else
+                {
+                    _listacargaDatosOrdenExamen = new List<DatosOrdenExamenSesison>();
+                    return _listacargaDatosOrdenExamen;
+                }
+            }
+            else
+            {
+                _listacargaDatosOrdenExamen = new List<DatosOrdenExamenSesison>();
+                return _listacargaDatosOrdenExamen;
+            }
+        }
         /// <summary>
         /// Descripción: Obtiene establecimientos de la base de datos : EstablecimientoCache
         /// Author: Terceros.
@@ -31,7 +59,7 @@ namespace NetLab.App_Code
         public static void LoadCache()
         {
             //_listaLaboratorios = CargarLaboratorios();
-            
+
             _tiposSeguroSalud = CargarTipoSeguroSalud();
             _listaProyectos = CargarListaProyectos();
         }
@@ -45,7 +73,7 @@ namespace NetLab.App_Code
         /// <returns></returns>
         public static List<Establecimiento> GetEstablecimientoCache()
         {
-            if(_establecimientos == null)
+            if (_establecimientos == null)
             {
                 CargarEstablecimientosCache();
             }
@@ -98,7 +126,7 @@ namespace NetLab.App_Code
 
         public static List<LaboratorioVMSelect> ObtenerLaboratorios()
         {
-            if(_listaLaboratorios == null)
+            if (_listaLaboratorios == null)
             {
                 CargarLaboratorios();
             }
@@ -110,27 +138,5 @@ namespace NetLab.App_Code
         {
             CargarLaboratorios();
         }
-
-        #region Creacion de Orden
-        public static void RecargarEstablecimientoDestino(int establecimientoDestinoId)
-        {
-            _establecimientoDestinoId = establecimientoDestinoId;
-        }
-
-        public static void RecargarSolicitante(int solicitanteId)
-        {
-            _solicitanteId = solicitanteId;
-        }
-
-        public static int ObtenerEstablecimientoDestinoId()
-        {
-            return _establecimientoDestinoId;
-        }
-
-        public static int ObtenerSolicitanteId()
-        {
-            return _solicitanteId;
-        }
-        #endregion
     }
 }

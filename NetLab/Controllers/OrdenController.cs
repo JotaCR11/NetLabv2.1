@@ -625,8 +625,20 @@ namespace NetLab.Controllers
             if (Session["ordenMuestraListAgregados"] != null)
                 ordenMuestraListAgregados = (List<OrdenMuestra>)Session["ordenMuestraListAgregados"];
 
+            var laboratorioBl = new LaboratorioBl();
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            
+
+
             //LABORATORIO
-            var laboratorioList = (List<LaboratorioVMSelect>)Session["laboratorioList"];
+            if ((List<LaboratorioVMSelect>)Session["laboratorioList"] == null)
+            {
+                laboratorioList = laboratorioList.Where(x => x.IdEstablecimiento == idLaboratorio).ToList();
+            }
+            else
+            {
+                laboratorioList = (List<LaboratorioVMSelect>)Session["laboratorioList"];
+            }
             var laboratoriovm = laboratorioList.FirstOrDefault(x => x.IdEstablecimiento == Convert.ToInt32(idLaboratorio));
             Laboratorio laboratorio = new Laboratorio
             {
@@ -841,6 +853,16 @@ namespace NetLab.Controllers
                 default:
                     break;
             }
+            var xDatosOrdenExamenSesison = new DatosOrdenExamenSesison {
+                ordenMuestra = ordenMuestraListAgregados.Last(),
+                ordenMaterial = ordenMaterialListAgregados.Last(),
+                ordenExamen = ordenExamenListAgregados.Last(),
+                idUsuarioLogin = Logueado.idUsuario
+            };         
+
+            StaticCache.CargarDatosOrdenExamen(xDatosOrdenExamenSesison);
+
+
             return PartialView(partialview, ordenTmp);
         }
         /// <summary>
@@ -1434,17 +1456,19 @@ namespace NetLab.Controllers
         {
             var ordenExamenListAgregados = new List<OrdenExamen>();
             var ordenMaterialListAgregados = new List<OrdenMaterial>();
-
-            if (Session["ordenExamenListAgregados"] != null)
-                ordenExamenListAgregados = (List<OrdenExamen>)Session["ordenExamenListAgregados"];
-            if (Session["ordenMaterialListAgregados"] != null)
-                ordenMaterialListAgregados = (List<OrdenMaterial>)Session["ordenMaterialListAgregados"];
+            var lstdatos = StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
+            if (lstdatos != null && lstdatos.Any())
+            {
+                ordenExamenListAgregados.Add(lstdatos.Last().ordenExamen);
+                ordenMaterialListAgregados.Add(lstdatos.Last().ordenMaterial);
+            }
             if (ordenExamenListAgregados.Count > 0)
             {
                 var ordenExamen = ordenExamenListAgregados.Last();
                 ViewBag.valueEnfermedadPreSeleccionada = ordenExamen.Enfermedad.idEnfermedad;
                 ViewBag.textoEnfermedadPreSeleccionada = ordenExamen.Enfermedad.Snomed + " - " + ordenExamen.Enfermedad.nombre;
-                //ViewBag.idEstablecimiento = OrdenExamen
+                ViewBag.valueExamenPreSeleccionada = ordenExamen.Examen.idExamen;
+                ViewBag.textoExamenPreSeleccionada = ordenExamen.Examen.nombre;
             }
             if (ordenMaterialListAgregados.Count > 0)
             {
@@ -1452,12 +1476,16 @@ namespace NetLab.Controllers
                 ViewBag.valueLaboratorioPreSeleccionada = ordenMaterial.Laboratorio.IdLaboratorio.ToString();
                 ViewBag.textoLaboratorioPreSeleccionada = ordenMaterial.Laboratorio.Nombre;
                 ViewBag.direccionLaboratorio = ordenMaterial.Laboratorio.Direccion;
+                ViewBag.idTipoMuestra = ordenMaterial.idTipoMuestra;
             }
             //var tipoRegistro = (TipoRegistroOrden)Session["tipoRegistro"];
+
+            var tipoRegistro = (TipoRegistroOrden)Session["tipoRegistro"];
 
             ViewBag.tipoRegistro = tipoRegistro;
 
             ViewBag.examenList = new List<Examen>();
+
             ViewBag.tipoMuestraList = new List<TipoMuestra>();
 
             return PartialView("_FormPopupEnfermedadExamen");
@@ -2638,8 +2666,7 @@ namespace NetLab.Controllers
                         ordenSession.observacion = orden.observacion;
                         ordenSession.nroOficio = orden.nroOficio;
                         ordenSession.IdUsuarioRegistro = orden.IdUsuarioRegistro;
-
-
+                        
                         //Juan Muga - Inicio - 01/10/2018
                         if (!string.IsNullOrEmpty(ValidacionDatoClinico))
                         {
@@ -2756,7 +2783,10 @@ namespace NetLab.Controllers
                 return View("New", orden);
             }
         }
-
+        public void CargarOrdenExamen(DatosOrdenExamenSesison datos)
+        {
+            StaticCache.CargarDatosOrdenExamen(datos);
+        }
         public void CargarSeguroList()
         {
             var seguroList = StaticCache.ObtenerTipoSeguroSalud();

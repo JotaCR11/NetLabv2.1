@@ -1769,7 +1769,8 @@ namespace DataLayer
                         CodigoMuestra = row["codificacion"].ToString(),
                         IdExamenMetodo = -1,
                         NombreEnfermedad = row["nombreEnfermedad"].ToString(),
-                        estatusE = Converter.GetInt(row, "estatusE")
+                        estatusE = Converter.GetInt(row, "estatusE"),
+                        idPlataforma = Converter.GetInt(row, "idPlataforma")
                     };
 
                     if (row["idExamenMetodo"].ToString() != "")
@@ -1801,6 +1802,22 @@ namespace DataLayer
                         examen.Metodos.Add(metodo);
                     }
 
+                    examen.Plataformas = new List<ExamenPlataforma>();
+                    var objCommandPlataforma = GetSqlCommand("pNLS_ListaPlataformaExamen");
+                    InputParameterAdd.Guid(objCommandPlataforma, "idExamen", examen.Item.idExamen);
+                    string plataforma = objCommandPlataforma.ExecuteScalar().ToString();
+                    if (plataforma.Length > 0)
+                    {
+                        var filas = plataforma.Split('|');
+                        for (int k = 0; k < filas.Length; k++)
+                        {
+                            var exp = new ExamenPlataforma();
+                            var campo = filas[k].Split(',');
+                            exp.idPlataforma = Convert.ToInt32(campo[0]);
+                            exp.Plataforma = campo[1].ToString();
+                            examen.Plataformas.Add(exp);
+                        }
+                    }
                     examen.AnalitosValidar = new List<OrdenResultadoAnalitoVd>();
                 }
 
@@ -1892,6 +1909,7 @@ namespace DataLayer
                     InputParameterAdd.Varchar(objCommand, "convResultado", item.convResultado);
                     InputParameterAdd.Varchar(objCommand, "interpretacion", item.interpretacion);
                     InputParameterAdd.Int(objCommand, "RegistraryFinalizar", item.RegistroyFinalizacion);
+                    InputParameterAdd.Int(objCommand, "idPlataforma", item.Plataforma);
                     ExecuteNonQuery(objCommand);
                 }
             }
@@ -2697,6 +2715,7 @@ namespace DataLayer
                 usuario.Celular = row["telefonoContacto"].ToString();
                 usuario.codigoMuestra = row["CodigoMuestra"].ToString();
                 usuario.Establecimiento = row["nombreExamen"].ToString();
+                usuario.mensaje = row["Mensaje"].ToString();
             }
             return usuario;
         }

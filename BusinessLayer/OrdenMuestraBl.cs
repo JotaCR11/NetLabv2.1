@@ -688,7 +688,7 @@ namespace BusinessLayer
         }
 
         /// Descripción: Muestra el detalle de la Orden referenciada.
-        /// Author: Marcos Mejia.
+        /// Author: Marcos Mejia. 
         /// Fecha Creacion: 27/06/2019
         public List<OrdenRecepcionDetalleVd> DetalleOrdenReferencia(int TipoFecha, string codigoOrden, DateTime FechaDesde, DateTime Fechahasta,
                                                                     string NroOficio, string idMuestra, int idLaboratorio)

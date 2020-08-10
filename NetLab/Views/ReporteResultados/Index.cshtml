@@ -96,11 +96,11 @@
                         }
                     </div>
                     <div>
-                        @*@if (Model.Laboratorio.CodigoInstitucion != 20)
+                        <span style="font-size:small">@Model.Laboratorio.Nombre</span>
+                        @if (Model.Laboratorio.CodigoUnico == "00018522")
                         {
-                        <span style="font-size:small">@Model.Laboratorio.Nombre</span>
-                        }*@
-                        <span style="font-size:small">@Model.Laboratorio.Nombre</span>
+                            <br /><span style="font-size:small">RAZON SOCIAL: UNILABS PATHOLOGY DIAGNOSTICS SERVICES S.A.C.</span>
+                        }
                     </div>
                 </div>
                 <div class="column-right" style="width:30%">
