@@ -223,7 +223,7 @@ namespace NetLab.Controllers
                 table.Columns.Add(prop.Name, Nullable.GetUnderlyingType(prop.PropertyType) ?? prop.PropertyType);
             foreach (T item in data)
             {
-                DataRow row = table.NewRow();
+                System.Data.DataRow row = table.NewRow();
                 foreach (PropertyDescriptor prop in properties)
                     row[prop.Name] = prop.GetValue(item) ?? DBNull.Value;
                 table.Rows.Add(row);
@@ -1315,10 +1315,32 @@ namespace NetLab.Controllers
             //List<string> resultado = new List<string>();
             string resultado = "";
             resultado = dal.GetOrdenesConsultaResultados();
-            DataTable dt = ConvertStringToDatatable(resultado);
+            //DataTable dt = ConvertStringToDatatable(resultado);
+            string[] fila = resultado.Split('$');
 
-            return ExportarExcelResultados(dt);
+            return Export(fila);
         }
+
+        public FileResult Export(string[] fila)
+        {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < fila.Length; i++)
+            {
+                string[] customer = fila[i].Split('!');
+                for (int j = 0; j < customer.Length; j++)
+                {
+                    //Append data with separator.
+                    sb.Append(customer[j] + ",");
+                }
+
+                //Append new line character.
+                sb.Append("\r\n");
+
+            }
+
+            return File(Encoding.UTF8.GetBytes(sb.ToString()), "text/csv", "Grid.csv");
+        }
+
 
         public DataTable ConvertStringToDatatable(string datos)
         {
@@ -1368,7 +1390,7 @@ namespace NetLab.Controllers
 
             for (int i = 0; i < fila.Length; i++)
             {
-                DataRow row = dtExportData.NewRow();
+                System.Data.DataRow row = dtExportData.NewRow();
                 columna = fila[i].Split('!');
                 for (int j = 0; j < columna.Length; j++)
                 {
