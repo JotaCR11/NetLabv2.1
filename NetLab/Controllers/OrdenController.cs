@@ -1478,9 +1478,8 @@ namespace NetLab.Controllers
                 ViewBag.direccionLaboratorio = ordenMaterial.Laboratorio.Direccion;
                 ViewBag.idTipoMuestra = ordenMaterial.idTipoMuestra;
             }
-            //var tipoRegistro = (TipoRegistroOrden)Session["tipoRegistro"];
 
-            var tipoRegistro = (TipoRegistroOrden)Session["tipoRegistro"];
+            //var tipoRegistro = (TipoRegistroOrden)Session["tipoRegistro"];
 
             ViewBag.tipoRegistro = tipoRegistro;
 

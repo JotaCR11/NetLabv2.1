@@ -37,6 +37,11 @@ namespace NetLab.Controllers
             {
                 ViewBag.textoRegistro = TempData["shortMessage"].ToString();
             }
+
+            //PRUEBAS - Mostrar nueva creacion orden
+            List<int> crearNuevaOrden = new List<int>(new int[] { 72, 190, 1143 });
+            ViewBag.CrearNuevaOrden = crearNuevaOrden.Any(x => x == Logueado.idUsuario);
+
             return actionResult;
         }
         /// <summary>
