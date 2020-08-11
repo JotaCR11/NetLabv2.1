@@ -1337,7 +1337,6 @@ namespace NetLab.Controllers
                 sb.Append("\r\n");
 
             }
-
             return File(Encoding.UTF8.GetBytes(sb.ToString()), "text/csv", "Grid.csv");
         }
 
