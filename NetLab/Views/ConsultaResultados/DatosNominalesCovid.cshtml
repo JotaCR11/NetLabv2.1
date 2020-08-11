@@ -89,7 +89,7 @@
         <legend class="default">Búsqueda de Datos Nominales Covid-19:</legend>
         <div class="form-group">
             <div class="row">
-                <div class="col-sm-2 divWidth">
+                <div class="col-xs-12 col-md-2">
                     <div class="input-group radioButtonWidthReg">
                         <span class="input-group-addon">
                             <input type="radio" id="rbnFechaRegistro" name="esFechaRegistro" value="1" @checkedReg>
@@ -97,7 +97,8 @@
                         <label type="text" for="rbnFechaRegistro" class="form-control radioButtonWidth">Fecha Solicitud</label>
                     </div>
                 </div>
-                <div class="col-sm-2">
+
+                <div class="col-xs-12 col-md-2">
                     <div class="input-group radioButtonWidthColec">
                         <span class="input-group-addon">
                             <input type="radio" id="rbnFechaColeccion" name="esFechaRegistro" value="2" @checkedCol>
@@ -105,7 +106,8 @@
                         <label type="text" for="rbnFechaColeccion" class="form-control radioButtonWidth">Fecha Obtención</label>
                     </div>
                 </div>
-                <div class="col-sm-2" style="margin-left: 10px;">
+
+                <div class="col-xs-12 col-md-2">
                     <div class="input-group radioButtonWidthColec">
                         <span class="input-group-addon">
                             <input type="radio" id="rbnFechaResultado" name="esFechaRegistro" value="3" @checkedRes>
@@ -114,12 +116,21 @@
                     </div>
                 </div>
 
-                <div class="col-sm-3" style="margin-left: 10px;">
+                <div class="col-xs-12 col-md-2">
                     <div class="input-group radioButtonWidthColec">
                         <span class="input-group-addon">
                             <input type="radio" id="rbnFechaResultadoROM" name="esFechaRegistro" value="4" @checkedReRom>
                         </span>
                         <label type="text" for="rbnFechaResultadoROM" class="form-control radioButtonWidth">Fecha Recepción ROM</label>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-md-2">
+                    <div class="input-group radioButtonWidthColec">
+                        <span class="input-group-addon">
+                            <input type="radio" id="rbnFechaResultadoROMINS" name="esFechaRegistro" value="5" @checkedReRom>
+                        </span>
+                        <label type="text" for="rbnFechaResultadoROMINS" class="form-control radioButtonWidth">Fecha Recepción ROM INS</label>
                     </div>
                 </div>
                 <div class="col-sm-1">
