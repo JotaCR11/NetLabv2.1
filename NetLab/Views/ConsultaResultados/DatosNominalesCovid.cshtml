@@ -89,7 +89,7 @@
         <legend class="default">Búsqueda de Datos Nominales Covid-19:</legend>
         <div class="form-group">
             <div class="row">
-                <div class="col-sm-2 divWidth">
+                <div class="col-xs-12 col-md-2">
                     <div class="input-group radioButtonWidthReg">
                         <span class="input-group-addon">
                             <input type="radio" id="rbnFechaRegistro" name="esFechaRegistro" value="1" @checkedReg>
@@ -97,7 +97,8 @@
                         <label type="text" for="rbnFechaRegistro" class="form-control radioButtonWidth">Fecha Solicitud</label>
                     </div>
                 </div>
-                <div class="col-sm-2">
+
+                <div class="col-xs-12 col-md-2">
                     <div class="input-group radioButtonWidthColec">
                         <span class="input-group-addon">
                             <input type="radio" id="rbnFechaColeccion" name="esFechaRegistro" value="2" @checkedCol>
@@ -105,7 +106,8 @@
                         <label type="text" for="rbnFechaColeccion" class="form-control radioButtonWidth">Fecha Obtención</label>
                     </div>
                 </div>
-                <div class="col-sm-2" style="margin-left: 10px;">
+
+                <div class="col-xs-12 col-md-2">
                     <div class="input-group radioButtonWidthColec">
                         <span class="input-group-addon">
                             <input type="radio" id="rbnFechaResultado" name="esFechaRegistro" value="3" @checkedRes>
@@ -114,12 +116,21 @@
                     </div>
                 </div>
 
-                <div class="col-sm-3" style="margin-left: 10px;">
+                <div class="col-xs-12 col-md-2">
                     <div class="input-group radioButtonWidthColec">
                         <span class="input-group-addon">
                             <input type="radio" id="rbnFechaResultadoROM" name="esFechaRegistro" value="4" @checkedReRom>
                         </span>
                         <label type="text" for="rbnFechaResultadoROM" class="form-control radioButtonWidth">Fecha Recepción ROM</label>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-md-2">
+                    <div class="input-group radioButtonWidthColec">
+                        <span class="input-group-addon">
+                            <input type="radio" id="rbnFechaResultadoROMINS" name="esFechaRegistro" value="5" @checkedReRom>
+                        </span>
+                        <label type="text" for="rbnFechaResultadoROMINS" class="form-control radioButtonWidth">Fecha Recepción ROM INS</label>
                     </div>
                 </div>
                 <div class="col-sm-1">
@@ -202,14 +213,14 @@
                         <th> Disa Origen</th>
                         <th> Institución Origen</th>
                         @*<th> Red Origen</th>
-                            <th> Micro Red Origen</th>*@
+        <th> Micro Red Origen</th>*@
                         <th> EE.SS Origen</th>
                         <th> Departamento Destino</th>
                         <th> Provincia Destino</th>
                         <th> Distrito Destino</th>
                         @*<th> Disa Destino</th>
-                            <th> Red Destino</th>
-                            <th> Micro Red Destino</th>*@
+        <th> Red Destino</th>
+        <th> Micro Red Destino</th>*@
                         <th>EESS / LAB Destino</th>
                         <th>Codigo Muestra</th>
                         <th>Tipo Muestra</th>
@@ -221,6 +232,7 @@
                         <th>Criterio de Rechazo</th>
                         <th>Motivo de Rechazo</th>
                         <th>Fecha Colección</th>
+                        <th>Fecha de Recepción ROM INS</th>
                         <th>Fecha de Recepción</th>
                         <th>Fecha Recepción LAB</th>
                         <th>Fecha Verificación</th>
@@ -233,44 +245,45 @@
                 <tbody>
                     @foreach (OrdenIngresarResultadoVd item in Model)
                     {
-                        <tr style="vertical-align:middle; text-align:center;">
-                            <td>@Html.DisplayFor(modelItem => item.ConFechaSolicitud)</td>
-                            <td> @Html.DisplayFor(modelItem => item.fechaRegistroOrden)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConcodigoOrden)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConDisaOrigen)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConInstitucionOrigen)</td>
-                            @*<td>@Html.DisplayFor(modelItem => item.ConRedOrigen)</td>
-                                <td>@Html.DisplayFor(modelItem => item.ConMicroRedOrigen)</td>*@
-                            <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConDepartamentoDestino)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConProvinciaDestino)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConDistritoDestino)</td>
-                            @*<td>@Html.DisplayFor(modelItem => item.ConDisaDestino)</td>
-                                <td>@Html.DisplayFor(modelItem => item.ConRedDestino)</td>
-                                <td>@Html.DisplayFor(modelItem => item.ConMicroRedDestino)</td>*@
-                            <td>@Html.DisplayFor(modelItem => item.ConEESS_LAB_Destino)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConID_Muestra)</td>
-                            <td> @Html.DisplayFor(modelItem => item.ConTipoMuestra) </td>
-                            <td> @Html.DisplayFor(modelItem => item.ConEnfermedad) </td>
-                            <td> @Html.DisplayFor(modelItem => item.ConnombreExamen) </td>
-                            @*<td> @Html.DisplayFor(modelItem => item.ConComponente) </td>*@
-                            <td> @Html.DisplayFor(modelItem => item.ConnResultado) </td>
-                            <td> @Html.DisplayFor(modelItem => item.ConMuestraConforme) </td>
-                            <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ObservacionRechazo)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConEstatusResultado)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConMotivo)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConEdad)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ConSexo)</td>
+                    <tr style="vertical-align:middle; text-align:center;">
+                        <td>@Html.DisplayFor(modelItem => item.ConFechaSolicitud)</td>
+                        <td> @Html.DisplayFor(modelItem => item.fechaRegistroOrden)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConcodigoOrden)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConDisaOrigen)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConInstitucionOrigen)</td>
+                        @*<td>@Html.DisplayFor(modelItem => item.ConRedOrigen)</td>
+        <td>@Html.DisplayFor(modelItem => item.ConMicroRedOrigen)</td>*@
+                        <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConDepartamentoDestino)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConProvinciaDestino)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConDistritoDestino)</td>
+                        @*<td>@Html.DisplayFor(modelItem => item.ConDisaDestino)</td>
+        <td>@Html.DisplayFor(modelItem => item.ConRedDestino)</td>
+        <td>@Html.DisplayFor(modelItem => item.ConMicroRedDestino)</td>*@
+                        <td>@Html.DisplayFor(modelItem => item.ConEESS_LAB_Destino)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConID_Muestra)</td>
+                        <td> @Html.DisplayFor(modelItem => item.ConTipoMuestra) </td>
+                        <td> @Html.DisplayFor(modelItem => item.ConEnfermedad) </td>
+                        <td> @Html.DisplayFor(modelItem => item.ConnombreExamen) </td>
+                        @*<td> @Html.DisplayFor(modelItem => item.ConComponente) </td>*@
+                        <td> @Html.DisplayFor(modelItem => item.ConnResultado) </td>
+                        <td> @Html.DisplayFor(modelItem => item.ConMuestraConforme) </td>
+                        <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ObservacionRechazo)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionInsROM)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConEstatusResultado)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConMotivo)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConEdad)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConSexo)</td>
 
-                        </tr>
+                    </tr>
                     }
                 </tbody>
             </table>
