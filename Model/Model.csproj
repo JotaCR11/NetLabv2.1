@@ -134,6 +134,8 @@
     <Compile Include="Resultados.cs" />
     <Compile Include="ResultAnalito.cs" />
     <Compile Include="SolicitudExamen.cs" />
+    <Compile Include="TableModel\Entidades.cs" />
+    <Compile Include="TableModel\ViewModels.cs" />
     <Compile Include="Temp\TempModel.cs" />
     <Compile Include="TipoDato.cs" />
     <Compile Include="Examen.cs" />

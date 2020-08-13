@@ -37,6 +37,11 @@ namespace NetLab.Controllers
             {
                 ViewBag.textoRegistro = TempData["shortMessage"].ToString();
             }
+
+            //PRUEBAS - Mostrar nueva creacion orden
+            List<int> crearNuevaOrden = new List<int>(new int[] { 72, 190, 1143 });
+            ViewBag.CrearNuevaOrden = crearNuevaOrden.Any(x => x == Logueado.idUsuario);
+
             return actionResult;
         }
         /// <summary>
@@ -63,6 +68,11 @@ namespace NetLab.Controllers
             {
                 ViewBag.RegistroOrdenRecepcion = 0;
             }
+
+            //PRUEBAS - Mostrar nueva creacion orden
+            List<int> crearNuevaOrden = new List<int>(new int[] { 72, 190, 1143 });
+            ViewBag.CrearNuevaOrden = crearNuevaOrden.Any(x => x == Logueado.idUsuario);
+
             Session.Remove("RegistroOrdenRecepcion");
             var actionResult = Busqueda(page, tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno);
 
