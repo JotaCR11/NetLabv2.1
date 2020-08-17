@@ -130,6 +130,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "estado", opcion.Estado);
             InputParameterAdd.Varchar(objCommand, "idopcionParent", opcion.IdAnalitoOpcionParent);
             InputParameterAdd.Int(objCommand, "idTipo", opcion.Tipo);
+            InputParameterAdd.Varchar(objCommand, "plataforma", opcion.Plataforma);
             ExecuteNonQuery(objCommand);
         }
 

@@ -80,50 +80,76 @@
             <th width="70px">Fecha-Hora Recepción ROM</th>
             <th width="70px">Fecha-Hora Recepción LAB</th>
             <th>Método</th>
+            <th>Plataforma</th>
             <th>Motivo No conforme</th>
         </tr>
         </thead>
         <tbody>
             @foreach (Model.ViewData.OrdenExamenResultadosVd examen in ViewBag.examenes)
             {
-                <tr class="@examen.IdOrdenExamen">
-                    <td><input type="checkbox" name="resultados" value="@examen.IdOrdenExamen" onclick="verDetalleVerificador();" /></td>
-                    <td>@examen.NombreEnfermedad</td>
-                    <td>@examen.Item.nombre</td>
-                    <td>@examen.CodigoMuestra</td>
-                    <td>@examen.Muestra.tipoMuestra </td>
-                    <td>@examen.Muestra.fechaColeccion.ToString("dd/MM/yy HH:mm")</td>
-                    <td>@examen.Muestra.fechaRecepcion.ToString("dd/MM/yy HH:mm")</td>
-                    <td>@examen.Muestra.fechaRecepcionP.ToString("dd/MM/yy HH:mm")</td>
-                    <td>
-                        <input type="hidden" name="ordenExamen[]" value="@examen.IdOrdenExamen" />
-                        <input type="hidden" name="estatusOrdenExamen[]" value="@examen.estatusE" />
-                        @if (examen.Metodos.Count > 0)
-                        {
-                            <select id="@examen.IdOrdenExamen" name="metodo[]" class="form-control">
-                                <option value="-1">Seleccione</option>
-                                @foreach (var metodo in examen.Metodos)
+            <tr class="@examen.IdOrdenExamen">
+                <td><input type="checkbox" name="resultados" value="@examen.IdOrdenExamen" onclick="verDetalleVerificador();" /></td>
+                <td>@examen.NombreEnfermedad</td>
+                <td>@examen.Item.nombre</td>
+                <td>@examen.CodigoMuestra</td>
+                <td>@examen.Muestra.tipoMuestra </td>
+                <td>@examen.Muestra.fechaColeccion.ToString("dd/MM/yy HH:mm")</td>
+                <td>@examen.Muestra.fechaRecepcion.ToString("dd/MM/yy HH:mm")</td>
+                <td>@examen.Muestra.fechaRecepcionP.ToString("dd/MM/yy HH:mm")</td>
+                <td>
+                    <input type="hidden" name="ordenExamen[]" value="@examen.IdOrdenExamen" />
+                    <input type="hidden" name="estatusOrdenExamen[]" value="@examen.estatusE" />
+                    @if (examen.Metodos.Count > 0)
+                    {
+                        <select id="@examen.IdOrdenExamen" name="metodo[]" class="form-control">
+                            <option value="-1">Seleccione</option>
+                            @foreach (var metodo in examen.Metodos)
+                            {
+                                var selectedMetodo = "";
+                                if (examen.IdExamenMetodo == metodo.IdExamenMetodo || examen.Metodos.Count == 1)
                                 {
-                                    var selectedMetodo = "";
-                                    if (examen.IdExamenMetodo == metodo.IdExamenMetodo || examen.Metodos.Count == 1)
-                                    {
-                                        selectedMetodo = "selected";
-                                    }
-                                    <option value="@metodo.IdExamenMetodo" @selectedMetodo>
-                                        @metodo.Glosa
-                                    </option>
+                                    selectedMetodo = "selected";
                                 }
-                            </select>
-                        }
-                        else
-                        {
-                            @Html.Raw("No especificado")
-                        }
-                    </td>
-                    <td>
-                        @examen.Muestra.MotivoNoConforme
-                    </td>
-                </tr>
+                                <option value="@metodo.IdExamenMetodo" @selectedMetodo>
+                                    @metodo.Glosa
+                                </option>
+                            }
+                        </select>
+                    }
+                    else
+                    {
+                        @Html.Raw("No especificado")
+                    }
+                </td>
+                <td>
+                    @if (examen.Plataformas.Count > 0)
+                    {
+                        <select id="ListaPlataforma" name="ListaPlataforma" class="form-control">
+                            <option value="-1">Seleccione</option>
+                            @foreach (var plataforma in examen.Plataformas)
+                            {
+                                var selectedPlataforma = "";
+                                if (examen.idPlataforma == plataforma.idPlataforma || examen.Plataformas.Count == 1)
+                                {
+                                    selectedPlataforma = "selected";
+                                }
+                                <option value="@plataforma.idPlataforma" @selectedPlataforma>
+                                    @plataforma.Plataforma
+                                </option>
+                            }
+                        </select>
+                    }
+                    else
+                    {
+                        <select id="ListaPlataforma" name="ListaPlataforma" class="form-control">
+                            <option value="0">Ninguno</option>
+                        </select>
+                    }
+                </td>
+                <td>
+                    @examen.Muestra.MotivoNoConforme
+                </td>
+            </tr>
             }
         </tbody>
     </table>
