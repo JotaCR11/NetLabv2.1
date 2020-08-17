@@ -179,6 +179,7 @@ $(document).ready(function () {
 
     $("#btnConsultarPaciente").on("click", function () {
         $("#dvResultado").html('');
+        $('#InfoPruebaRapida').html('');
         var nroDocumento = $("#nroDocumento").val();
         var apellidoPaterno = $("#apellidoPaterno").val();
         var apellidoMaterno = $("#apellidoMaterno").val();
@@ -200,11 +201,16 @@ $(document).ready(function () {
                 if (result.length > 0) {
                     lista = result.split('|');
                     contenido += "<table id='dtPacienteExterno' class='table - responsive'><thead><tr><th>Tipo de Documento</th><th>Número de Documento</th><th>Apellido Paterno</th><th>Apellido Materno</th><th>Nombres</th>";
-                    contenido += "<th>Historial de Exámenes del Paciente</th></tr></thead>";
+                    contenido += "<th>Historial de Exámenes del Paciente</th><th>Información de Prueba Rápida</th></tr></thead>";
                     for (var i = 0; i < lista.length; i++) {
                         paciente = lista[i].split(',');
                         contenido += "<tr><td style='display:none'>" + paciente[0] + "</td><td>" + paciente[4] + "</td><td>" + paciente[5] + "</td><td>" + paciente[1] + "</td><td>" + paciente[2] + "</td><td>" + paciente[3] + "</td>";
-                        contenido += "<td><button type='button' class='btn btn-default btn-block fa fa-user-md' onclick=verResultadoPacienteExterno(" + "'" + paciente[0] + "')></button></td></tr>";
+                        contenido += "<td><button type='button' class='btn btn-default btn-block fa fa-user-md' onclick=verResultadoPacienteExterno(" + "'" + paciente[0] + "')></button></td>";
+                        if (paciente[6] != '0') {
+                            contenido += "<td><button type='button' class='btn btn-default btn-block fa fa-medkit' onclick=verResultadoPruebaRapidaCovid(" + "'" + paciente[5] + "')></button></td></tr>";
+                        } else {
+                            contenido += "<td>No registra Prueba Rápida SISCOVID</td></tr>";
+                        }
                     }
                     contenido += "</table>";
                 }
@@ -301,6 +307,28 @@ function verResultadoPacienteExterno(idPaciente) {
 
         }
     });
+}
+
+function verResultadoPruebaRapidaCovid(NroDocumento) {
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "Paciente/MostrarPruebaRapidaSiscovidPaciente",
+        data: { nroDocumento: NroDocumento },
+        success: function (result) {
+            /*Cambio el valor del scroll X Y a 100% para que no se mueva el header*/
+            $('#InfoPruebaRapida').html(result);
+            //$('#dtPRSiscovidPacienteResultados').DataTable({
+            //    "scrollY": "500px",
+            //    "scrollX": "100%",
+            //    "scrollCollapse": true
+            //});
+            $('.dataTables_length').addClass('bs-select');
+        }
+    });
+    console.log("entro");
+
+    return false;
 }
 
 // Descripción: Ejecuta la busqueda y realiza postback.
