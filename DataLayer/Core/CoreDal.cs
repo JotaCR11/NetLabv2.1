@@ -22,12 +22,13 @@ namespace DataLayer
         {
         }
 
-        public void CrearOrdenInicial(Guid ordenId, Guid pacienteId, int idUsuario)
+        public void CrearOrdenInicial(Guid ordenId, Guid pacienteId, int idUsuario, TipoRegistroOrden tipoRegistro)
         {
             var objCommand = GetSqlCommand("pNLI_CrearNuevaOrdenInicialCore");
             InputParameterAdd.Guid(objCommand, "ordenId", ordenId);
             InputParameterAdd.Guid(objCommand, "pacienteId", pacienteId);
             InputParameterAdd.Int(objCommand, "usuarioId", idUsuario);
+            InputParameterAdd.Bit(objCommand, "tipoRegistro", tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION);
             objCommand.ExecuteNonQuery();
         }
 
@@ -45,6 +46,29 @@ namespace DataLayer
             InputParameterAdd.DateTime(objCommand, "horaColeccion", model.HoraObtencionDT);
             InputParameterAdd.Int(objCommand, "establecimientoId", model.EstablecimientoDestinoId);
             objCommand.ExecuteNonQuery();
+        }
+
+        public Orden ObtenerOrdenPorId(Guid idorden)
+        {
+            Orden resultado = new Orden();
+            var objCommand = GetSqlCommand("pNLS_ObtenerOrdenCorePorId");
+            InputParameterAdd.Guid(objCommand, "ordenId", idorden);
+            DataTable dataTable = Execute(objCommand);
+            foreach (DataRow row in dataTable.Rows)
+            {
+                resultado = new Orden()
+                {
+                    IdOrden = idorden,
+                    CodigoOrden= Converter.GetString(row, "CodigoOrden"),
+                    TipoRegistro = Converter.GetBool(row, "TipoRegistro") ? TipoRegistroOrden.ORDEN_RECEPCION : TipoRegistroOrden.VACIO,
+                    Estatus = Converter.GetInt(row, "estatus"),
+                    Estado = Converter.GetInt(row, "Estado"),
+                    FechaRegistro = Converter.GetDateTime(row, "FechaRegistro"),
+                    IdPaciente = Converter.GetGuid(row, "IdPaciente"),
+                };
+            }
+
+            return resultado;
         }
 
         public Paciente ObtenerPacientePorId(Guid idpaciente)

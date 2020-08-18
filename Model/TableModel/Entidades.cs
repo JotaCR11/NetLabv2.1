@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Enums;
+using System;
 using System.Collections.Generic;
 
 namespace Model.Entidades
@@ -19,11 +20,14 @@ namespace Model.Entidades
         public DateTime FechaReevaluacionFicha { get; set; }
         public List<OrdenExamen> OrdenExamenList { get; set; }
         public List<OrdenMuestra> OrdenMuestraList { get; set; }
+        public TipoRegistroOrden TipoRegistro { get; set; }
+        public int Estado { get; set; }
         public Orden()
         {
             IdOrden = Guid.NewGuid();
             OrdenExamenList = new List<OrdenExamen>();
             OrdenMuestraList = new List<OrdenMuestra>();
+            TipoRegistro = TipoRegistroOrden.VACIO;
         }
     }
 

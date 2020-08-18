@@ -39,38 +39,34 @@ namespace NetLab.Controllers
             var paciente = new Paciente();
             using (var coreBl = new CoreBl())
             {
-                ordenId = coreBl.CrearOrdenInicial(idPaciente, Logueado.idUsuario);
+                ordenId = coreBl.CrearOrdenInicial(idPaciente, Logueado.idUsuario, tipoRegistro);
             }
 
-            return RedirectToAction("Procesar", new { ordenId = ordenId, idPaciente = idPaciente, tipoRegistro = tipoRegistro });
+            return RedirectToAction("Procesar", new { ordenId, idPaciente });
         }
 
-        public ActionResult Procesar(Guid ordenId, Guid idPaciente, TipoRegistroOrden tipoRegistro)
+        public ActionResult Procesar(Guid ordenId, Guid idPaciente)
         {
             //Guid ordenId = Guid.Empty;
             var paciente = new Paciente();
+            var orden = new Orden();
             using (var coreBl = new CoreBl())
             {
-                //ordenId = coreBl.CrearOrdenInicial(idPaciente, Logueado.idUsuario);
                 paciente = coreBl.ObtenerPacientePorId(idPaciente);
+                orden = coreBl.ObtenerOrdenPorId(ordenId);
             }
 
-            var orden = new CrearOrdenVM
+            var ordenvm = new CrearOrdenVM
             {
-                Orden = new Orden
-                {
-                    IdOrden = ordenId,
-                    IdPaciente = idPaciente,
-                    //CodigoOrden = codigoOrden,
-                },
+                Orden = orden,
                 Paciente = paciente,
-                TipoRegistro = tipoRegistro
+                TipoRegistro = orden.TipoRegistro
             };
 
             CargarProyectos();
             CargarSeguroList();
             CargaUbigeoEstablecimiento();
-            return View("Crear", orden);
+            return View("Crear", ordenvm);
         }
 
         [HttpPost]
