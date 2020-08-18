@@ -81,7 +81,7 @@ function crearVista(rpta) {
             estatusObj.push({ "Id": lista[i]["IdOrdenExamen"], "status": lista[i]["estatusE"] });
             if (iMetodos) {
                 $.each(iMetodos, function (key, value) {
-                    var itemCampos = campos.filter(v=> v.IdAnalitoOpcionResultado == value.IdAnalitoOpcionResultado && v.IdOrdenExamen == value.IdOrdenExamen && v.IdOrdenResultadoAnalito == value.IdOrdenResultadoAnalito);
+                    var itemCampos = campos.filter(v => v.IdAnalitoOpcionResultado == value.IdAnalitoOpcionResultado && v.IdOrdenExamen == value.IdOrdenExamen && v.IdOrdenResultadoAnalito == value.IdOrdenResultadoAnalito);
                     if (itemCampos && itemCampos.length == 0) {
                         campos.push(value);
                     }
@@ -103,7 +103,7 @@ function crearVista(rpta) {
             if (tipo == 1 || tipo == 4) {
 
                 var inputType = tipo == 1 ? "text" : "number";
-                var valueInput = todosResultados.filter(v=> v.Id == lista[i]["IdOrdenResultadoAnalito"]);
+                var valueInput = todosResultados.filter(v => v.Id == lista[i]["IdOrdenResultadoAnalito"]);
                 contenido += "<input type='text'  class='form-control resultadoAnalito classInput" + inputType + "' data-idordenexamen='";
                 contenido += lista[i]["IdOrdenExamen"] + "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + " data-optid='";
                 contenido += lista[i]["IdOrdenResultadoAnalito"];
@@ -115,7 +115,7 @@ function crearVista(rpta) {
             }
             if (tipo == 2) {
                 triggerDatepicker = true;
-                var dateValueInput = todosResultados.filter(v=> v.Id == lista[i]["IdOrdenResultadoAnalito"]);
+                var dateValueInput = todosResultados.filter(v => v.Id == lista[i]["IdOrdenResultadoAnalito"]);
                 contenido += "<input type='text' class='form-control resultadoAnalito classInputdate' data-idordenexamen='";
                 contenido += lista[i]["IdOrdenExamen"] + "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + "' data-optid='";
                 contenido += lista[i]["IdOrdenResultadoAnalito"];
@@ -131,10 +131,10 @@ function crearVista(rpta) {
                 //console.log(lista[i]["IdOrdenResultadoAnalito"]);
             }
             if (tipo == 3) {
-                var checkboxItems = campos.filter(v=> v.IdAnalitoOpcionParent.toString().trim() == lista[i]["IdAnalito"].trim().toUpperCase() && v.IdOrdenExamen == lista[i]["IdOrdenExamen"]);
+                var checkboxItems = campos.filter(v => v.IdAnalitoOpcionParent.toString().trim() == lista[i]["IdAnalito"].trim().toUpperCase() && v.IdOrdenExamen == lista[i]["IdOrdenExamen"]);
 
                 checkboxItems.forEach(function (item) {
-                    if (todosResultados.filter(v=> v.Id == item["IdAnalitoOpcionResultado"]) && todosResultados.filter(v=> v.Id == item["IdAnalitoOpcionResultado"]).length > 0) {
+                    if (todosResultados.filter(v => v.Id == item["IdAnalitoOpcionResultado"]) && todosResultados.filter(v => v.Id == item["IdAnalitoOpcionResultado"]).length > 0) {
                         fireCheckEvent = true;
                         objId = lista[i]["IdAnalito"].trim().toUpperCase();
                         objValue = item["IdAnalitoOpcionResultado"];
@@ -153,7 +153,7 @@ function crearVista(rpta) {
                 });
             }
             if (tipo == 5) {
-                var valueInput = todosResultados.filter(v=> v.Id == lista[i]["IdOrdenResultadoAnalito"]);
+                var valueInput = todosResultados.filter(v => v.Id == lista[i]["IdOrdenResultadoAnalito"]);
                 contenido += "<textarea cols='10' rows='5' class='form-control resultadoAnalito classTextarea' data-idordenexamen='";
                 contenido += lista[i]["IdOrdenExamen"] + "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + " data-optid='";
                 contenido += lista[i]["IdOrdenResultadoAnalito"];
@@ -168,7 +168,7 @@ function crearVista(rpta) {
                 contenido += lista[i]["IdAnalito"].trim().toUpperCase();
                 contenido += "' data-analitoid='";
                 var comboidanalito = '';
-                var camposPorExamen = campos.filter(v=> v.IdOrdenExamen == lista[i]["IdOrdenExamen"]);
+                var camposPorExamen = campos.filter(v => v.IdOrdenExamen == lista[i]["IdOrdenExamen"]);
                 camposPorExamen.forEach(function (item) {
                     if (item["IdAnalitoOpcionParent"].trim().toUpperCase() == lista[i]["IdAnalito"].trim().toUpperCase() && item.IdOrdenExamen == lista[i]["IdOrdenExamen"] && item.IdOrdenResultadoAnalito == lista[i]["IdOrdenResultadoAnalito"]) {
                         comboidanalito = item.IdAnalito;
@@ -185,7 +185,7 @@ function crearVista(rpta) {
                 camposPorExamen.forEach(function (item) {
                     if (item["IdAnalitoOpcionParent"].trim().toUpperCase() == lista[i]["IdAnalito"].trim().toUpperCase() && item.IdOrdenExamen == lista[i]["IdOrdenExamen"] && item.IdOrdenResultadoAnalito == lista[i]["IdOrdenResultadoAnalito"]) {
                         var selectedItemOpcion = "";
-                        if (todosResultados.filter(v=> v.Value == item["IdAnalitoOpcionResultado"]) && todosResultados.filter(v=> v.Value == item["IdAnalitoOpcionResultado"]).length > 0) {
+                        if (todosResultados.filter(v => v.Value == item["IdAnalitoOpcionResultado"]) && todosResultados.filter(v => v.Value == item["IdAnalitoOpcionResultado"]).length > 0) {
                             fireChangeEvent = true;
                             objId = lista[i]["IdAnalito"].trim().toUpperCase();
                             objValue = item["IdAnalitoOpcionResultado"];
@@ -259,8 +259,8 @@ function crearVista(rpta) {
     var showdatepicker = false;
     $.each($("tr.rowResultados"), function (key, item) {
         var trIdOrdenExamen = item.dataset.idordenexamen;
-        if (estatusObj.filter(v=> v.Id == trIdOrdenExamen) && estatusObj.filter(v=> v.Id == trIdOrdenExamen).length > 0) {
-            var trToDisable = estatusObj.filter(v=> v.Id == trIdOrdenExamen && (v.status == 10 || v.status == 11));
+        if (estatusObj.filter(v => v.Id == trIdOrdenExamen) && estatusObj.filter(v => v.Id == trIdOrdenExamen).length > 0) {
+            var trToDisable = estatusObj.filter(v => v.Id == trIdOrdenExamen && (v.status == 10 || v.status == 11));
             if (trToDisable && trToDisable.length > 0) {
                 //$(item).find('.classInputtext, .classInputnumber, .classInputdate, .classCheckbox, .classTextarea, .classSelect, .observacion').prop('disabled', "disabled");
             }
@@ -339,13 +339,13 @@ $("#dialog-edit").on("change", ".classSelect", function (test) {
     $(this).find("option[value!=" + $(this).val() + "]").removeAttr('selected');
     $(this).find("option[value=" + $(this).val() + "]").attr('selected', true);
     var idOrdenResultadoAnalito = $(this).data("idordenresultadoanalito");
-    var campoSeleccionado = campos.filter(v=> v.IdAnalitoOpcionResultado.toString().trim() == $(this).val().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
+    var campoSeleccionado = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == $(this).val().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
     //console.log(campoSeleccionado);
     //debugger;
     //var campoSeleccionado = campos.filter(v=> v.IdAnalitoOpcionResultado.toString().trim() == $(this).val().trim() && v. == $(this).data("idordenexamen"))[0];
-    var campoPadre = campos.filter(v=> v.IdAnalitoOpcionResultado.toString().trim() == campoSeleccionado.IdAnalitoOpcionResultado.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
+    var campoPadre = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == campoSeleccionado.IdAnalitoOpcionResultado.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
 
-    var todosloshijos = campos.filter(v=> v.IdAnalitoOpcionParent.toString().trim() == campoPadre.IdAnalitoOpcionParent.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
+    var todosloshijos = campos.filter(v => v.IdAnalitoOpcionParent.toString().trim() == campoPadre.IdAnalitoOpcionParent.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
 
     $.each(todosloshijos, function (i, item) {
         if (item.IdAnalitoOpcionResultado.toString().trim() != campoSeleccionado.IdAnalitoOpcionResultado.toString().trim()) {
@@ -358,16 +358,16 @@ $("#dialog-edit").on("change", ".classSelect", function (test) {
     });
 
     CargarHijos(IdOrdenExamen, campoSeleccionado.IdAnalitoOpcionParent.trim(), campoSeleccionado.IdAnalitoOpcionResultado.toString().trim(),
-                campoSeleccionado.Tipo, campoPadre.Glosa, campoPadre.Tipo,
-                idOrdenResultadoAnalito);
+        campoSeleccionado.Tipo, campoPadre.Glosa, campoPadre.Tipo,
+        idOrdenResultadoAnalito);
     //}
 });
 
 $("#dialog-edit").on("click", ".classCheckbox", function () {
     var IdOrdenExamen = $(this).closest('.rowResultados').data("idordenexamen");
     var idOrdenResultadoAnalito = $(this).data("idordenresultadoanalito");
-    var campoSeleccionado = campos.filter(v=> v.IdAnalitoOpcionResultado.toString().trim() == $(this).data('optid') && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
-    var campoPadre = campos.filter(v=> v.IdAnalitoOpcionResultado.toString().trim() == campoSeleccionado.IdAnalitoOpcionResultado.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
+    var campoSeleccionado = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == $(this).data('optid') && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
+    var campoPadre = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == campoSeleccionado.IdAnalitoOpcionResultado.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
 
     if ($(this).is(':checked')) {
         $(this).attr("checked", "checked");
@@ -385,7 +385,7 @@ $("#dialog-edit").on("click", ".classCheckbox", function () {
 //Fecha Creacion: 21/08/2018
 //Descripcion: Carga y muestra todas las opciones tipo hijo configurados
 function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, idOrdenResultadoAnalito) {
-    var seleccionadoHijos = campos.filter(v=> v.IdAnalitoOpcionParent.toString().trim() == id && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
+    var seleccionadoHijos = campos.filter(v => v.IdAnalitoOpcionParent.toString().trim() == id && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
 
     var nRegistros = lista.length;
     var dato = [];
@@ -419,7 +419,7 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
         if (tipo == 1 || tipo == 4) {
             var inputType = tipo == 1 ? "text" : "number";
             seleccionadoHijos.forEach(function (item) {
-                var filteredItem = dato.filter(v=> v.Id == item.IdAnalitoOpcionResultado && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
+                var filteredItem = dato.filter(v => v.Id == item.IdAnalitoOpcionResultado && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
                 if (filteredItem && filteredItem.length > 0) {
                     selectedValues.push({ "Id": filteredItem[0].Id, "Value": filteredItem[0].Value });
                 }
@@ -442,7 +442,7 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
         else if (tipo == 2) {
             triggerDatepicker = true;
             seleccionadoHijos.forEach(function (item) {
-                var filteredItem = dato.filter(v=> v.Id == item.IdAnalitoOpcionResultado.toString());
+                var filteredItem = dato.filter(v => v.Id == item.IdAnalitoOpcionResultado.toString());
                 if (filteredItem && filteredItem.length > 0) {
                     selectedValues.push({ "Id": filteredItem[0].Id, "Value": filteredItem[0].Value });
                 }
@@ -466,7 +466,7 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
             fireChangeEvent = true;
             seleccionadoHijos.forEach(function (item) {
                 //var x = item.IdAnalitoOpcionResultado;
-                if (dato.filter(v=> v.Id == item.IdAnalitoOpcionResultado && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito) && dato.filter(v=> v.Id == item.IdAnalitoOpcionResultado && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito).length > 0) {
+                if (dato.filter(v => v.Id == item.IdAnalitoOpcionResultado && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito) && dato.filter(v => v.Id == item.IdAnalitoOpcionResultado && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito).length > 0) {
                     fireChangeEvent = true;
                     selectedValues.push(item.IdAnalitoOpcionResultado);
                     //selectedValues.push({ "objId": id, "objValue": item.IdAnalitoOpcionResultado, "idordenresultadoanalito": idOrdenResultadoAnalito });
@@ -491,7 +491,7 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
         }
         else if (tipo == 5) {
             seleccionadoHijos.forEach(function (item) {
-                var filteredItem = dato.filter(v=> v.Id == item.IdAnalitoOpcionResultado);
+                var filteredItem = dato.filter(v => v.Id == item.IdAnalitoOpcionResultado);
                 if (filteredItem && filteredItem.length > 0) {
                     selectedValues.push({ "Id": filteredItem[0].Id, "Value": filteredItem[0].Value });
                 }
@@ -535,7 +535,7 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
                 //} else {
             }
             seleccionadoHijos.forEach(function (item) {
-                if (dato.filter(v=> v.Value == item.IdAnalitoOpcionResultado) && dato.filter(v=> v.Value == item.IdAnalitoOpcionResultado).length > 0) {
+                if (dato.filter(v => v.Value == item.IdAnalitoOpcionResultado) && dato.filter(v => v.Value == item.IdAnalitoOpcionResultado).length > 0) {
                     fireChangeEvent = true;
                     selectedIds.push(id);
                     selectedValues.push({ "objId": id, "objValue": item.IdAnalitoOpcionResultado, "idordenresultadoanalito": idOrdenResultadoAnalito });
@@ -562,7 +562,7 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
         contenidoHtml += "</div>";
     } else {
         if ($("#" + idPadre).hasClass("divPadre")) {
-            var childElementsPrincipal = campos.filter(v=> v.IdAnalitoOpcionParent.toString().trim() == idPadre && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
+            var childElementsPrincipal = campos.filter(v => v.IdAnalitoOpcionParent.toString().trim() == idPadre && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
 
             $.each(childElementsPrincipal, function (i, item) {
                 $("#" + IdOrdenExamen + "hijosde" + item.IdAnalitoOpcionResultado)[0].innerHTML = "";
@@ -596,7 +596,7 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
         if (tipo == 1 || tipo == 4) {
             var classname = tipo == 1 ? "classInputtext" : "classInputnumber";
             $.each(document.getElementsByClassName(classname), function (i, item) {
-                var itemFiltered = selectedValues.filter(v=> v.Id == item.dataset.optid);
+                var itemFiltered = selectedValues.filter(v => v.Id == item.dataset.optid);
                 if (itemFiltered && itemFiltered.length > 0) {
                     $(this).val(itemFiltered[0].Value);
                 }
@@ -605,7 +605,7 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
         else if (tipo == 3) {
             var itemsParaClick = [];
             $.each(document.getElementsByClassName("classCheckbox " + idOrdenResultadoAnalito), function (i, item) {
-                var itemFiltered = selectedValues.filter(v=> v == item.dataset.optid && item.dataset.idordenresultadoanalito == idOrdenResultadoAnalito && item.dataset.idordenexamen == IdOrdenExamen);
+                var itemFiltered = selectedValues.filter(v => v == item.dataset.optid && item.dataset.idordenresultadoanalito == idOrdenResultadoAnalito && item.dataset.idordenexamen == IdOrdenExamen);
                 if (itemFiltered && itemFiltered.length > 0) {
                     itemsParaClick.push(item);
                     //$(item).trigger("click");
@@ -910,9 +910,9 @@ function iBuscarClick() {
 
 function EsCombinacionEspecial(event) {
     return event.charCode === 0 ||  //Esto es para firefox: delete,supr,arrow keys.
-           (event.ctrlKey && event.key === "x") ||
-           (event.ctrlKey && event.key === "c") ||
-           (event.ctrlKey && event.key === "v");
+        (event.ctrlKey && event.key === "x") ||
+        (event.ctrlKey && event.key === "c") ||
+        (event.ctrlKey && event.key === "v");
 }
 
 function ValidateTextboxLength(event, newvalue) {
@@ -1030,6 +1030,12 @@ function closeAPForm() {
 function verDetalleVerificador() {
     debugger;
     var selectedElements = [];
+    var idPlataforma = $('#ListaPlataforma').val();
+    if (idPlataforma == -1) {
+        jAlert('Seleccione Plataforma de procesamiento', 'Alerta!');
+        $("#resultados").attr('checked', false);
+        return false;
+    }
 
     $.each($("input[name='resultados']:checked"), function () {
         selectedElements.push($(this).val());
@@ -1039,7 +1045,7 @@ function verDetalleVerificador() {
         type: "POST",
         cache: false,
         url: URL_BASE + "ResultadosAnalisis/ListarDetalle",
-        data: JSON.stringify(selectedElements),
+        data: JSON.stringify({ idOrdenExamen: selectedElements, idPlataforma: idPlataforma }),
         contentType: "application/json; charset=utf-8",
         success: function (data) {
             //$("#divDetalle").html(data);
@@ -1378,8 +1384,8 @@ function SolicitaAUVerificador(idOrdenExamen) {
         data: { id: idOrdenExamen, estatusSol: 1 },
         contentType: "application/json; charset=utf-8",
         success: function (data) {
-           
-           
+
+
         }
     });
 }

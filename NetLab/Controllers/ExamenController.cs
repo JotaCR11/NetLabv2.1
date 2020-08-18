@@ -565,6 +565,13 @@ namespace NetLab.Controllers
                     ListexP.Add(exP);
                 }
             }
+            else
+            {
+                ExamenPlataforma exP = new ExamenPlataforma();
+                exP.idExamen = id;
+                exP.Examen = examen;
+                ListexP.Add(exP);
+            }
             return View(ListexP);
         }
         public string VerListaPlataforma()
