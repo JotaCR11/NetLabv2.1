@@ -26,7 +26,7 @@ using NetLab.App_Code;
 
 namespace NetLab.Controllers
 {
-    public class OrdenController : ParentController
+    public partial class OrdenController : ParentController
     {
         #region busqueda
         /// <summary>
@@ -1452,7 +1452,7 @@ namespace NetLab.Controllers
         /// Modificación: Se agregaron comentarios.
         /// </summary>
         /// <returns></returns>
-        public ActionResult ShowPopupEnfermedadExamen()
+        public ActionResult ShowPopupEnfermedadExamen(TipoRegistroOrden tipoRegistro)
         {
             var ordenExamenListAgregados = new List<OrdenExamen>();
             var ordenMaterialListAgregados = new List<OrdenMaterial>();
@@ -1479,7 +1479,7 @@ namespace NetLab.Controllers
                 ViewBag.idTipoMuestra = ordenMaterial.idTipoMuestra;
             }
 
-            var tipoRegistro = (TipoRegistroOrden)Session["tipoRegistro"];
+            //var tipoRegistro = (TipoRegistroOrden)Session["tipoRegistro"];
 
             ViewBag.tipoRegistro = tipoRegistro;
 

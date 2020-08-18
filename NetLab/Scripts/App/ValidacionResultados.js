@@ -930,7 +930,6 @@ function ValidateTextboxLength(event, newvalue) {
         case "codigoOrden":
             lengthToCompare = 20;
             break;
-
         default:
             lengthToCompare = 11;
     }
