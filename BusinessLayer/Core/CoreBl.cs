@@ -1,4 +1,5 @@
 ﻿using DataLayer;
+using Enums;
 using Model.Entidades;
 using Model.ViewModels;
 using System;
@@ -11,7 +12,7 @@ namespace BusinessLayer
 {
     public interface ICoreBl : IDisposable //Hay que ver bien esto como funciona
     {
-        Guid CrearOrdenInicial(Guid pacienteId, int idUsuario);
+        Guid CrearOrdenInicial(Guid pacienteId, int idUsuario, TipoRegistroOrden tipoRegistro);
         void CrearOrdenExamenCore(CrearOrdenExamenVM model);
         Paciente ObtenerPacientePorId(Guid idpaciente);
         void CrearOrdenDatosClinicos(List<OrdenDatoClinicoCore> datosclinicos, List<CrearOrdenExamenTabla> ordenexamenes);
@@ -26,12 +27,12 @@ namespace BusinessLayer
             instancia = null;
         }
 
-        public Guid CrearOrdenInicial(Guid pacienteId, int idUsuario)
+        public Guid CrearOrdenInicial(Guid pacienteId, int idUsuario, TipoRegistroOrden tipoRegistro)
         {
             var ordenId = Guid.NewGuid();
             using (var dal = new CoreDal())
             {
-                dal.CrearOrdenInicial(ordenId, pacienteId, idUsuario);
+                dal.CrearOrdenInicial(ordenId, pacienteId, idUsuario, tipoRegistro);
             }
 
             return ordenId;
@@ -42,6 +43,14 @@ namespace BusinessLayer
             using (var dal = new CoreDal())
             {
                 dal.CrearOrdenExamenCore(model);
+            }
+        }
+
+        public Orden ObtenerOrdenPorId(Guid idorden)
+        {
+            using (var d = new CoreDal())
+            {
+                return d.ObtenerOrdenPorId(idorden);
             }
         }
 

@@ -181,9 +181,9 @@ if (ViewBag.esFechaRegistro == 2)
                         <th>
                             Ficha
                         </th>
-                        <th>
+                        @*<th>*@
                             @*<input type='checkbox' name="chkAll" id="chkAll" />*@
-                        </th>
+                        @*</th>*@
                         <th>
                             Conforme/No Conforme
                         </th>
@@ -242,12 +242,12 @@ if (ViewBag.esFechaRegistro == 2)
                             </a>
                             <a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>
                         </td>
-                        <td>
+                        @*<td>
                             @if (item.EXISTE_PENDIENTE == 1)
                                     {
                                 <input type='checkbox' name='id' id="chkSelect" value='@item.idOrden' />
                                     }
-                        </td>
+                        </td>*@
                         <td>
                             @if (item.EXISTE_PENDIENTE == 1)
                             {

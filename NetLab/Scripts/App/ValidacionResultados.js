@@ -12,7 +12,7 @@ var closeToChargeResultados = false;
 var htmlToCharge = "";
 var activeEdit;
 
-var idOrdenSel = "";
+//var idOrdenSel = "";
 
 var lista = [];
 var campos = [];
@@ -233,13 +233,13 @@ function crearVista(rpta) {
         }
         contenido += "</tbody>";
         contenido += "</table>";
-        contenido += "</br>"
+        contenido += "</br>";
     }
 
     document.getElementById("divDetalle").innerHTML = contenido;
 
     if (camposHijos.length > 0) {
-        crearDetalles(camposPadre, camposHijos)
+        crearDetalles(camposPadre, camposHijos);
     }
 
     if (fireChangeEvent) {
@@ -292,7 +292,7 @@ function crearDetalles(padres, hijos) {
             var hijo = hijos[j].IdAnalitoOpcionParent.trim();
             var tipo = hijos[j].Tipo;
             if (parent == hijo) {
-                parents.push(hijos[j])
+                parents.push(hijos[j]);
             }
         }
     }
@@ -930,7 +930,6 @@ function ValidateTextboxLength(event, newvalue) {
         case "codigoOrden":
             lengthToCompare = 20;
             break;
-            break;
         default:
             lengthToCompare = 11;
     }
@@ -1198,7 +1197,7 @@ function NuevoExamenMuestra() {
 
         }
 
-    })
+    });
 
 
 
@@ -1279,7 +1278,7 @@ $("#btnValidacionMasiva").click(function (e) {
         jConfirm("Desea validar los resultados de las Muestras seleccionadas?", "Validacion masiva", function (rpta) {
             if (rpta) {
                 ValidacionMasivaMuestras(comentarioList);
-                iBuscarClick();
+                //iBuscarClick();
             }
         })
     }
@@ -1313,9 +1312,9 @@ $("#btnValidacionMasiva").click(function (e) {
 
 });
 
-function iBuscarClick() {
-    document.getElementById("btnBuscar").click();
-}
+//function iBuscarClick() {
+//    document.getElementById("btnBuscar").click();
+//}
 
 function ValidacionMasivaMuestras(comentarioList) {
     $.ajax({
@@ -1326,6 +1325,7 @@ function ValidacionMasivaMuestras(comentarioList) {
         contentType: "application/json; charset=utf-8",
         success: function () {
             jAlert("Los resultados fueron validados correctamente", "Aviso");
+            iBuscarClick();
         }
     });
 
