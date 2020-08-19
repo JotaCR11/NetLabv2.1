@@ -1574,3 +1574,57 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
         }
     });
 }
+
+function EnvioMuestraROM() {
+    if ($("#CodigoMuestra").val().length > 0) {
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: URL_BASE + "OrdenMuestra/EnvioMuestraRom?codigoMuestra=" + $("#CodigoMuestra").val(),
+            success: function (result) {
+                var data = result;
+                if (data.length > 0) {
+                    console.log(data);
+                    var recepcion = [];
+                    recepcion = data.split(",");
+                    var fila = "";
+                    fila += "<tr>";
+                    fila += "<td class='id' style=display:none>" + recepcion[0] + "</td>" + "<td>" + recepcion[1] + "</td>" + "<td>" + recepcion[2] + "</td>" + "<td>" + recepcion[3] + "</td>" + "<td>" + recepcion[4] + "</td>" + "<td>" + recepcion[5] + "</td>" + "<td>" + recepcion[6] + "</td>" + "<td>" + recepcion[7] + "</td>";
+                    fila += "</tr>";
+                    $(fila).appendTo($("#filasMuestra"));
+                    $("#CodigoMuestra").val("");
+                    $("#CodigoMuestra").focus();
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                console.log(XMLHttpRequest);
+            }
+        });
+    }
+}
+
+
+function GenerarSolicitudSalidaMuestra() {
+    debugger;
+    var idOrdenMuestra = [];
+    $(".id").parent("tr").find(".id").each(function () {
+        idOrdenMuestra += $(this).html() + '|';
+    }); 
+
+    if (idOrdenMuestra.length > 0) {
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: URL_BASE + "OrdenMuestra/GeneraSolicitudSalidaMuestrasRom?idOrdenMuestra=" + idOrdenMuestra,
+            success: function (result) {
+                var data = result;
+                if (data.length > 0) {
+                    jAlert('Se generó la Solicitud de Salida de Muestra con el Número ' + data, 'Alerta', function () {
+                        $('#filasMuestra').html('');
+                        $("#CodigoMuestra").val("");
+                    });                    
+                }
+            },
+        });
+    }
+}

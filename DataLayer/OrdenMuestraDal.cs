@@ -2860,5 +2860,23 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "tipoRechazoAlta", idTipoRechazo);
             ExecuteNonQuery(objCommand);
         }
+
+        public string EnvioMuestraRom(string codigoMuestra, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLI_RegistroSolicitudSalidaMuestra");
+            InputParameterAdd.Varchar(objCommand, "codigo", codigoMuestra);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            string muestra = objCommand.ExecuteScalar().ToString();
+            return muestra;
+        }
+
+        public string GeneraSolicitudSalidaMuestrasRom(string idOrdenMuestra, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLU_GenerarSolicitudSalidaMuestra");
+            InputParameterAdd.Varchar(objCommand, "idOrdenMuestra", idOrdenMuestra);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            string solicitud = objCommand.ExecuteScalar().ToString();
+            return solicitud;
+        }
     }
 }
