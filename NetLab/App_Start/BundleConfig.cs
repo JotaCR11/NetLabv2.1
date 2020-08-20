@@ -56,7 +56,7 @@ namespace NetLab
                       "~/Content/site.css",
                       "~/Content/chosen.css",
                       "~/Content/jquery.timeentry.css",
-                      
+                      "~/Scripts/jquery.alerts/jquery.alerts.css",
                       "~/Content/multiple-select.css"));
 
             bundles.Add(new StyleBundle("~/Content/cssHeader").Include(

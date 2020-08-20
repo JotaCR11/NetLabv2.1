@@ -28,7 +28,7 @@ namespace DataLayer
         /// <param name="idOrdenExamen"></param>
         /// <param name="genero"></param>
         /// <returns></returns>
-        public List<ResultAnalito> GetAnalitoByOrdenExamenAndGenero(string idOrdenExamen, int genero)
+        public List<ResultAnalito> GetAnalitoByOrdenExamenAndGenero(string idOrdenExamen, int genero, int? idPlataforma = null)
         {
             var objCommand = GetSqlCommand("pNLS_MostrarAnalitosPorExamen");
             InputParameterAdd.Varchar(objCommand, "idOrdenExamen", idOrdenExamen);
@@ -53,7 +53,7 @@ namespace DataLayer
                         estatusE = int.Parse(row["estatusE"].ToString()),
                         IdAnalito = Converter.GetGuid(row, "IdAnalito"),
                         codigoOpcion = Converter.GetString(row, "codigoOpcion"),
-                        Metodos = GetAnalitosbyIdAnalito(Converter.GetGuid(row, "IdAnalito"), Converter.GetGuid(row, "idOrdenResultadoAnalito"), Converter.GetGuid(row, "idOrdenExamen")),
+                        Metodos = GetAnalitosbyIdAnalito(Converter.GetGuid(row, "IdAnalito"), Converter.GetGuid(row, "idOrdenResultadoAnalito"), Converter.GetGuid(row, "idOrdenExamen"), idPlataforma),
                         IdOrdenExamen = Converter.GetGuid(row, "idOrdenExamen"),
                         idSecuencia = Converter.GetInt(row,"idSecuen")
                     }).ToList();
@@ -115,10 +115,11 @@ namespace DataLayer
         /// </summary>
         /// <param name="idAnalito"></param>
         /// <returns></returns>
-        public List<AnalitoOpcionResultado> GetAnalitosbyIdAnalito(Guid idAnalito, Guid? _IdOrdenResultadoAnalito, Guid? idOrdenExamen = null)
+        public List<AnalitoOpcionResultado> GetAnalitosbyIdAnalito(Guid idAnalito, Guid? _IdOrdenResultadoAnalito, Guid? idOrdenExamen = null, int? idPlataforma=null)
         {
             var objCommand = GetSqlCommand("pNLS_OpcionesByAnalito");
             InputParameterAdd.Guid(objCommand, "idAnalito", idAnalito);
+            InputParameterAdd.Int(objCommand, "idPlataforma", idPlataforma);
             var dataTable = Execute(objCommand);
 
             return (from DataRow row in dataTable.Rows

@@ -38,6 +38,9 @@
       <HintPath>..\ReferenciasGlobales\ExcelDataReader.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL" />
+    <Reference Include="RestSharp">
+      <HintPath>..\ReferenciasGlobales\RestSharp.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
@@ -119,6 +122,7 @@
     <Compile Include="MicroRedBl.cs" />
     <Compile Include="MuestraBl.cs" />
     <Compile Include="OrdenExamenBl.cs" />
+    <Compile Include="Core\CoreBl.cs" />
     <Compile Include="PEED\ConfiguracionEvalControlCalidadBl.cs" />
     <Compile Include="PEED\ConfiguracionMaterialControlCalidadBl.cs" />
     <Compile Include="PEED\ConfiguracionPanelControlCalidadBl.cs" />

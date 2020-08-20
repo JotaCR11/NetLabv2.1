@@ -124,6 +124,8 @@
    };
 
     function MultipleSelect($el, options) {
+        console.log("$el", $el);
+        console.log("options", options);
         var that = this,
             name = $el.attr('name') || options.name || '';
 

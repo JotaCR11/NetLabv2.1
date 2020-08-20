@@ -77,6 +77,7 @@ namespace DataLayer
                     Estado = Converter.GetInt(row, "estado"),
                     IdAnalitoOpcionParent = Converter.GetString(row, "idOpcionParent"),
                     Tipo = Converter.GetInt(row,"tipo"),
+                    Plataforma = Converter.GetString(row, "Platafroma")
                 };
                 analito.TipoRespuesta = new ListaDetalle();
                 analito.TipoRespuesta.IdDetalleLista = analito.Tipo;
@@ -103,8 +104,8 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "orden", opcion.Orden);
             InputParameterAdd.Varchar(objCommand, "idopcionParent", opcion.IdAnalitoOpcionParent);
             InputParameterAdd.Int(objCommand, "idTipo", opcion.Tipo);
-
             InputParameterAdd.Int(objCommand, "idUsuarioRegistro", opcion.IdUsuarioRegistro);
+            InputParameterAdd.Varchar(objCommand, "plataforma", opcion.Plataforma);
 
             ExecuteNonQuery(objCommand);
         }
@@ -129,6 +130,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "estado", opcion.Estado);
             InputParameterAdd.Varchar(objCommand, "idopcionParent", opcion.IdAnalitoOpcionParent);
             InputParameterAdd.Int(objCommand, "idTipo", opcion.Tipo);
+            InputParameterAdd.Varchar(objCommand, "plataforma", opcion.Plataforma);
             ExecuteNonQuery(objCommand);
         }
 

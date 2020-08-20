@@ -69,6 +69,7 @@
     <Compile Include="Compartido\ListaDal.cs" />
     <Compile Include="Compartido\ListaDetalleDal.cs" />
     <Compile Include="ContactarDal.cs" />
+    <Compile Include="Core\CoreDal.cs" />
     <Compile Include="DalConverter\CatalogoConvertTo.cs" />
     <Compile Include="DalConverter\DetalleCatalogoConvertTo.cs" />
     <Compile Include="DalConverter\DisaMantConverterTo.cs" />

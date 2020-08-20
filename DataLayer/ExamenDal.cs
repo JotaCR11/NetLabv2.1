@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using DataLayer.DalConverter;
 using System;
 using Model;
+using System.Globalization;
 
 namespace DataLayer
 {
@@ -271,6 +272,39 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idEnfermedad", idEnfermedad);
             //return new List<Examen>();
             return ExamenConvertTo.Examenes(Execute(objCommand));
+        }
+
+        public string VerListaPlataformaExamen(Guid idExamen)
+        {
+            var objCommand = GetSqlCommand("pNLS_ListaPlataformaExamen");
+            InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
+            string plataforma = objCommand.ExecuteScalar().ToString();
+            return plataforma;
+        }
+        public string VerListaPlataforma()
+        {
+            var objCommand = GetSqlCommand("pNLS_ConsultarPlataforma");
+            string plataforma = objCommand.ExecuteScalar().ToString();
+            return plataforma;
+        }
+        public string RegistrarExamenPlataforma(string plataforma, Guid idExamen, int idUsuario) 
+        {
+            var objCommand = GetSqlCommand("pNLI_RegistrarExamenPlataforma");
+            InputParameterAdd.Varchar(objCommand, "idPlataforma", plataforma);
+            InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            string estado = objCommand.ExecuteScalar().ToString();
+            return estado;
+        }
+
+        public string EliminarExamenPlataforma(int plataforma, Guid idExamen, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLU_EliminarExamenPlataforma");
+            InputParameterAdd.Int(objCommand, "idPlataforma", plataforma);
+            InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            string estado = objCommand.ExecuteScalar().ToString();
+            return estado;
         }
     }
 }

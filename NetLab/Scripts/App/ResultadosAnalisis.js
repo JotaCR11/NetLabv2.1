@@ -1102,8 +1102,15 @@ function actualizarCabecera() {
 
 function verDetalle() {
     //alert('verDetalle');
+    debugger;
     document.getElementById("divDetalle").innerHTML = "";
     var selectedElements = [];
+    var idPlataforma = $('#ListaPlataforma').val();
+    if (idPlataforma == -1) {
+        jAlert('Seleccione Plataforma de procesamiento', 'Alerta!');
+        $("#resultados").attr('checked', false);
+        return false;
+    }
 
     $.each($("input[name='resultados']:checked"), function () {
         selectedElements.push($(this).val());
@@ -1113,12 +1120,14 @@ function verDetalle() {
         type: "POST",
         cache: false,
         url: URL_BASE + "ResultadosAnalisis/ListarDetalle",
-        data: JSON.stringify(selectedElements),
+        data: JSON.stringify({ idOrdenExamen: selectedElements, idPlataforma: idPlataforma }),
         contentType: "application/json; charset=utf-8",
         success: function (data) {
 
             crearVista(data);
             mostrarOpciones();
+            //document.getElementById("ListaPlataforma").disabled = true;
+
             if ($("input[name='metodo[]']").attr("disabled") == false) {
                 $("#lnkRegistrarResultados").show();
             }
@@ -1438,6 +1447,7 @@ function crearDetalles(padres, hijos) {
 //Fecha Creacion: 21/08/2018
 //Descripcion: Carga y muestra todas las opciones configurados para un componente
 function mostrarOpciones() {
+    debugger;
     var controles = document.getElementsByName("resultado");
     var nControles = controles.length;
     var control = 0;
@@ -2085,7 +2095,6 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
 }
 
 function ProcesoMasivoLabCodigoMuestra(TipoProcesoMasivo) {
-    debugger;
     if ($("#CodigoMuestra").val().length > 0) {
         $.ajax({
             type: "POST",
@@ -2121,6 +2130,7 @@ function RecepcionMasiva(TipoProcesoMasivo) {
 
             $("#CodigoMuestra").keyup(function (event) {
                 if (event.keyCode == 13) {
+                    console.log('x');
                     $("#btnAddMuestra").click();
                     $("#btnValMuestra").click();
                     $("#btnRecValMuestra").click();
@@ -2227,3 +2237,31 @@ function IngresarCodigos() {
         }
     });
 }
+$(".ficha").click(function (e) {
+    e.preventDefault();
+    var ficha = $(this).data('file');
+    var clase = '.DescargarFicha' + ficha;
+    debugger;
+    $.ajax(
+        {
+            type: "GET",
+            cache: false,
+            url: URL_BASE + "ResultadosAnalisis/ValidaFicha",
+            data: { ficha: ficha },
+            success: function (x) {
+                debugger;
+                if (x == 'True') {
+                    //$("#DescargarFicha").click();
+                    var href = $(clase).attr('href');
+                    console.log(href);
+                    window.location.href = href;
+                } else {
+                    jAlert("La ficha no se encuentra escaneada.", "¡Alerta!");
+                    return false;
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                console.log(XMLHttpRequest);
+            }
+        });
+});

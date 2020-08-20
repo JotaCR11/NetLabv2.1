@@ -36,6 +36,7 @@ namespace Model
         public string interpretacion { get; set; }
         public int idSecuencia { get; set; }
         public int RegistroyFinalizacion { get; set; }
+        public int Plataforma { get; set; }
 
     }
 }
