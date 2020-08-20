@@ -27,23 +27,23 @@
                     break;
                 case Enums.TipoProcesoMasivo.VALIDACION_MASIVA_LABORATORIO:
                     <input type="button" id="btnValMuestra" onclick="ProcesoMasivoLabCodigoMuestra(2);" value="Validar Muestra" class="btn btn-group-xs" />
-                    if (@ViewBag.idEstablecimiento == "995")
+                    @*if (@ViewBag.idEstablecimiento == "995")
                     {
                         <div>
                             @Html.Label("Metodo/Kit: ", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
                             @Html.Partial("_MetodoResultadoInterfazMASED")
                         </div>
-                    }
+                    }*@
                     break;
                 case Enums.TipoProcesoMasivo.RECEPCION_VALIDACION_MASIVA_LABORATORIO:
                     <input type="button" id="btnRecValMuestra" onclick="ProcesoMasivoLabCodigoMuestra(3);" value="Recibir y Validar Muestra" class="btn btn-group-xs" />
-                    if (@ViewBag.idEstablecimiento == "995")
+                    @*if (@ViewBag.idEstablecimiento == "995")
                     {
                         <div>
                             @Html.Label("Metodo/Kit: ", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
                             @Html.Partial("_MetodoResultadoInterfazMASED")
                         </div>
-                    }
+                    }*@
                     break;
             }
         </div>

@@ -1395,8 +1395,7 @@ namespace NetLab.Controllers
 
             return ListaReturn;
         }
-
-        #endregion
+                
         public List<CitometriaResultadoMasivo> convertDataTableString(DataTable dataTable)
         {
             int codUsuario = Logueado.idUsuario;
@@ -1484,6 +1483,8 @@ namespace NetLab.Controllers
             //data = data.substring(0, data.length - 1);
             return ListaCitometria;
         }
+        
+        #endregion
         private string GetUserIP()
         {
             string ipList = Request.ServerVariables["HTTP_X_FORWARDED_FOR"];
@@ -1540,7 +1541,6 @@ namespace NetLab.Controllers
             return table;
 
         }
-
         public ActionResult ExportarExcel()
         {
             List<OrdenIngresarResultadoVd> lista = new List<OrdenIngresarResultadoVd>();
@@ -1695,6 +1695,36 @@ namespace NetLab.Controllers
 
                 return new ExcelResult(wb, "Resultados");
             }
+        }
+        public JsonResult ProcesarResultadosExcelJson2(string ExcelValuesJson)
+        {
+            var Lstprotocolo = new List<Protocolo>();
+            if (!ExcelValuesJson.Any())
+            {
+                return null;//"Error: Por favor verificar el contenido del excel.";// PartialView("Blank");
+            }
+            else
+            {
+                Lstprotocolo = new ResultadosBl().ValidaCodigoLinealProtocolo(ExcelValuesJson);
+            }
+            return Json(Lstprotocolo, JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult AsignarMetodoProtocolo()
+        {
+            return PartialView("_FormAsignarMetodoProtocolo");
+        }
+        public string ProcesarProtocolo(List<Protocolo> lstProtocolo)
+        {
+            string result = "";
+            try
+            {
+                new ResultadosBl().RegistraCodigoLinealProtocoloMASED(lstProtocolo, Logueado.idUsuario);
+            }
+            catch (Exception ex)
+            {
+                result = ex.Message;
+            }
+            return result;
         }
     }
 

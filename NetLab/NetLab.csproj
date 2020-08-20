@@ -1383,6 +1383,7 @@
     <Content Include="Views\Reporte\ReportePacienteExamen.cshtml" />
     <Content Include="Views\Reporte\_CantidadResultadosInformados.cshtml" />
     <Content Include="Views\Reporte\_CoronavirusJefatura.cshtml" />
+    <Content Include="Views\ResultadosAnalisis\_FormAsignarMetodoProtocolo.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

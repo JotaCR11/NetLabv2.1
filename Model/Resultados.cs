@@ -123,21 +123,30 @@ namespace Model
     }
 
     [Serializable]
-    public class PreAnalisisLaboratorio
+    public class Protocolo
     {
+        public int nroSecuencia { get; set; }
+        public string nroProtocolo { get; set; }
+        public string codigoMuestra { get; set; }
+        public string kit { get; set; }
+        public string muestra_sin_recepcionar { get; set; }
+        public string muestra_con_resultado { get; set; }
+        public string observacion { get; set; }
+    }
+    [Serializable]
+    public class ProtocoloEvaluado
+    {
+        public int nroSecuencia { get; set; }
         public int nroProtocolo { get; set; }
         public string codigoMuestra { get; set; }
         public DateTime fechaExtraccion { get; set; }
         public string equipo { get; set; }
         public string loteMarca { get; set; }
-        public int limpieza { get; set; }
         public DateTime fechaRegistro { get; set; }
         public int idUsuario { get; set; }
-        public int idEstablecimiento { get; set; }
-        public int nroSecuencia { get; set; }
         public string estadoMuestra { get; set; }
+        public string Kit { get; set; }
     }
-
     [Serializable]
     public class ResultadoKobos
     {
