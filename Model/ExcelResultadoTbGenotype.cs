@@ -21,7 +21,8 @@ namespace Model
         public string GenINHaAltaResistencia_GenKatGBajaResistencia { get; set; }
     }
     [Serializable]
-    public class CitometriaResultadoMasivo {
+    public class CitometriaResultadoMasivo
+    {
         public string codigoMuestra { get; set; }
         public string CD4 { get; set; }
         public string CD8 { get; set; }
@@ -37,5 +38,10 @@ namespace Model
         public string CodigoMuestra { get; set; }
         public string Observacion { get; set; }
         public string Estado { get; set; }
+    }
+    [Serializable]
+    public class CodigoLineal
+    {
+        public string CodigoMuestraLineal { get; set; }
     }
 }
