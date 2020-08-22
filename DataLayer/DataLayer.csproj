@@ -145,6 +145,7 @@
     <Compile Include="OrdenMuestraDal.cs" />
     <Compile Include="PresentacionTipoMuestraDal.cs" />
     <Compile Include="ReactivoDal.cs" />
+    <Compile Include="RecepcionDal.cs" />
     <Compile Include="RedMantDal.cs" />
     <Compile Include="ReporteDal.cs" />
     <Compile Include="Reportes\ReporteResultadoDal.cs" />

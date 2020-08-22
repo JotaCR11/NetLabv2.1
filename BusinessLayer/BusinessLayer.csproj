@@ -141,6 +141,7 @@
     <Compile Include="Interfaces\IReporteResultadosBl.cs" />
     <Compile Include="ReactivoBl.cs" />
     <Compile Include="ReactivoPresentacionBl.cs" />
+    <Compile Include="RecepcionBl.cs" />
     <Compile Include="RedMantBl.cs" />
     <Compile Include="ReporteBl.cs" />
     <Compile Include="Reportes\ReporteResultadosBl.cs" />

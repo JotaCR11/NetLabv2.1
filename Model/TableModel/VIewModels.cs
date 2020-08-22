@@ -188,4 +188,45 @@ namespace Model.ViewModels
         public string Valor { get; set; }
         public int IdUsuarioRegistro { get; set; }
     }
+
+    public class OrdenMuestraVM
+    {
+        public string NroOficio { get; set; }
+        public DateTime FechaRecepcion { get; set; }
+        public int EstablecimientoDestinoId { get; set; }
+        public int EstablecimientoEnvioId { get; set; }
+        public string CodigoMuestra { get; set; }
+        public int IdUsuario { get; set; }
+    }
+
+    public class OrdenMuestraRecepcionado
+    {
+        public Guid IdOrdenMuestra { get; set; }
+        public Guid IdOrdenMuestraRecepcion { get; set; }
+        public string CodigoMuestra { get; set; }
+        public string CodigoLineal { get; set; }
+        public string Paciente { get; set; }
+        public List<int> RechazoIds { get; set; }
+        public int IdTipoMuestra { get; set; }
+        public int IdCriterioRechazo { get; set; }
+        public string CriterioRechazoGlosa { get; set; }
+    }
+
+    public class OrdenMuestraRecepcionados
+    {
+        public Guid IdOrdenMuestra { get; set; }
+        public Guid IdOrdenMuestraRecepcion { get; set; }
+        public string CodigoMuestra { get; set; }
+        public string CodigoLineal { get; set; }
+        public string Paciente { get; set; }
+        public string[] MotivoRechazo { get; set; }
+        public int IdUsuario { get; set; }
+    }
+
+    public class OrdenMuestraRecepcionadosExcel
+    {
+        public string CodigoMuestra { get; set; }
+        public string CodigoLineal { get; set; }
+        public string Paciente { get; set; }
+    }
 }
