@@ -73,7 +73,7 @@ namespace NetLab.Controllers
                 listadoExcel.Add(new OrdenMuestraRecepcionadosExcel
                 {
                     CodigoMuestra = item.CodigoMuestra,
-                    CodigoLineal = string.IsNullOrWhiteSpace(item.CodigoLineal) ? "No generado": item.CodigoLineal,
+                    CodigoLineal = item.CodigoLineal, //string.IsNullOrWhiteSpace(item.CodigoLineal) ? "No generado": item.CodigoLineal,
                     Paciente = item.Paciente
                 });
             }
