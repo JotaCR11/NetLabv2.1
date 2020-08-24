@@ -18,6 +18,7 @@ using NetLab.Extensions.ActionResults;
 using ClosedXML.Excel;
 using System.Net.Http;
 using NetLab.App_Code;
+using Rotativa.Options;
 
 namespace NetLab.Controllers
 {
@@ -1676,7 +1677,7 @@ namespace NetLab.Controllers
         public string EnvioMuestraRom(string codigoMuestra)
         {
             DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
-            string muestra = dal.EnvioMuestraRom(codigoMuestra, Logueado.idUsuario);
+            string muestra = dal.EnvioMuestraRom(codigoMuestra, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
             return muestra;
         }
 
@@ -1684,18 +1685,33 @@ namespace NetLab.Controllers
         {
             DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
             string solicitud = dal.GeneraSolicitudSalidaMuestrasRom(idOrdenMuestra, Logueado.idUsuario);
-            //DataTable mx = ConvertStringToDatatable(solicitud);
-            //return ExportSolicitudSalidaMuestra(mx);
             return solicitud;
         }
+
+        public ActionResult SolicitudSalidaMuestraRom()
+        {
+            return View();
+        }
+
+        public string ListarSolicitudSalidaMuestraRom(string fechaDesde, string fechaHasta, string codigoMuestra, string formulario)
+        {
+            DateTime _fechaDesde = Convert.ToDateTime(fechaDesde);
+            DateTime _fechaHasta = Convert.ToDateTime(fechaHasta);
+            DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
+            string LisMx = dal.ListarSolicitudSalidaMuestraRom(_fechaDesde, _fechaHasta, codigoMuestra, formulario, EstablecimientoSeleccionado.IdEstablecimiento);
+            return LisMx;
+        }
+
 
         public DataTable ConvertStringToDatatable(string datos)
         {
             DataTable dtExportData = new DataTable("dtExportData");
             dtExportData.TableName = "Solicitud Salida Muestras";
+            dtExportData.Columns.Add("NroFormulario");
             dtExportData.Columns.Add("NroOficio");
             dtExportData.Columns.Add("CodigoLineal");
             dtExportData.Columns.Add("CodigoMuestra");
+            dtExportData.Columns.Add("FechaGeneracion");
             dtExportData.Columns.Add("EstablecimientoOrigen");
             dtExportData.Columns.Add("Paciente");
             dtExportData.Columns.Add("DocumentoIdentidad");
@@ -1716,23 +1732,70 @@ namespace NetLab.Controllers
             return dtExportData;
         }
 
-        public ActionResult ExportSolicitudSalidaMuestra(DataTable dtExportData)
+        public ActionResult ExportarSolicitudExcel(string formato)
         {
-            DataTable DTexcelDatosClinicos = dtExportData;
+            DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
+            string _formato = dal.ListarSolicitudSalidaMuestraRomPorFormato(formato);
 
-            if (DTexcelDatosClinicos.Rows.Count > 0)
+            DataTable DTexcelDatos = ConvertStringToDatatable(_formato);
+
+            if (DTexcelDatos.Rows.Count > 0)
             {
                 //DTexcelDatosClinicos.TableName = "Datos Clínicos";
-                
+
                 using (XLWorkbook wb = new XLWorkbook())
                 {
-                    wb.Worksheets.Add(DTexcelDatosClinicos);
+                    wb.Worksheets.Add(DTexcelDatos);
                     wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
                     wb.Style.Font.Bold = true;
-                    return new ExcelResult(wb, "FormatoSalidaMuestras");
+                    return new ExcelResult(wb, formato);
                 }
             }
             return null;
+        }
+
+        public ActionResult ExportarSolicitudPDF(string formato)
+        {
+            DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
+            string _formato = dal.ListarSolicitudSalidaMuestraRomPorFormato(formato);
+            List<OrdenSolicitudSalidaMuestra> ListOrden = new List<OrdenSolicitudSalidaMuestra>();
+
+            if (_formato.Length > 0)
+            {
+                string[] lista = _formato.Split('|');
+                string[] campo;
+                for (int i = 0; i < lista.Length; i++)
+                {
+                    OrdenSolicitudSalidaMuestra orden = new OrdenSolicitudSalidaMuestra();
+                    campo = lista[i].Split(',');
+                    orden.formato = campo[0].ToString();
+                    orden.nroOficio = campo[1].ToString();
+                    orden.codigoLineal = campo[2].ToString();
+                    orden.codigoMuestra = campo[3].ToString();
+                    orden.fechaEnvioMuestra = campo[4].ToString();
+                    orden.Establecimiento = campo[5].ToString();
+                    orden.Paciente = campo[6].ToString();
+                    orden.DocumentoIdentidad = campo[7].ToString();
+                    ListOrden.Add(orden);
+                }
+            }
+
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+
+            string customSwitches = string.Format("--print-media-type " +
+                                                       "--header-spacing \"0\" " +
+                                                       "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+            return new Rotativa.ViewAsPdf("ExportarSolicitudPDF", ListOrden)
+            {
+                FileName = formato + ".pdf",
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Landscape,
+                PageMargins = { Top = 15, Bottom = 25 },
+                CustomSwitches = customSwitches
+            };
         }
 
     }

@@ -1390,6 +1390,8 @@
     <Content Include="Views\Reporte\ReportePacienteExamen.cshtml" />
     <Content Include="Views\Reporte\_CantidadResultadosInformados.cshtml" />
     <Content Include="Views\Reporte\_CoronavirusJefatura.cshtml" />
+    <Content Include="Views\OrdenMuestra\SolicitudSalidaMuestraRom.cshtml" />
+    <Content Include="Views\OrdenMuestra\ExportarSolicitudPDF.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
