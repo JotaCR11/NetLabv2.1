@@ -940,6 +940,7 @@
     <Content Include="Scripts\dataTables.semanticui.min.js" />
     <Content Include="Scripts\datepicker-es.js" />
     <Content Include="Scripts\dpLoading-2.x-min.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-2.1.3.js" />
     <Content Include="Scripts\jquery-ui-1.11.4.js" />
@@ -952,6 +953,7 @@
     <Content Include="Scripts\jquery.alerts\images\title.gif" />
     <Content Include="Scripts\jquery.alerts\jquery.alerts.css" />
     <Content Include="Scripts\jquery.alerts\jquery.alerts.js" />
+    <Content Include="Scripts\jquery.autocomplete.multiselect.js" />
     <Content Include="Scripts\jquery.dialogOptions.js" />
     <Content Include="Scripts\jquery.plugin.min.js" />
     <Content Include="Scripts\jquery.sumoselect.min.js" />
@@ -1394,6 +1396,7 @@
     <Content Include="Views\OrdenMuestra\RegistroRecepcionMasivaROM.cshtml" />
     <Content Include="Views\OrdenMuestra\_MuestrasRecepcionadasROM.cshtml" />
     <Content Include="Views\OrdenMuestra\_MuestrasRecepcionadas_NuevaFila.cshtml" />
+    <Content Include="Views\ResultadosAnalisis\_FormAsignarMetodoProtocolo.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

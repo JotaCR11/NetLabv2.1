@@ -413,6 +413,50 @@ namespace DataLayer
 
             return resultado;
         }
+        public List<Protocolo> ValidaCodigoLinealProtocolo(string codigoMuestra)
+        {
+            var objCommand = GetSqlCommand("pNLS_ValidaCodigoLinealProtocolo");
+            InputParameterAdd.Varchar(objCommand, "codigoLineal", codigoMuestra);
+            DataTable dataTable = Execute(objCommand);
+            var lstresultado = new List<Protocolo>();
+            if (dataTable != null)
+            {
+                foreach (DataRow row in dataTable.Rows)
+                {
+                    var protocolo = new Protocolo
+                    {
+                        nroSecuencia = Converter.GetInt(row, "nroSecuencia"),
+                        codigoMuestra = Converter.GetString(row, "CodigoLineal"),
+                        muestra_sin_recepcionar = Converter.GetString(row, "muestra_sin_recepcionar"),
+                        muestra_con_resultado = Converter.GetString(row, "muestra_con_resultado")
+                    };
+                    lstresultado.Add(protocolo);
+                }
+            }
+
+            return lstresultado;
+        }
+        public string RegistraCodigoLinealProtocoloMASED(Protocolo oProtocolo, int idUsuario)
+        {
+            string result = "";
+            var objCommand = GetSqlCommand("pNLI_CodigoLinealProtocoloMASED");
+            InputParameterAdd.Varchar(objCommand, "codigoLineal", oProtocolo.codigoMuestra);
+            InputParameterAdd.Varchar(objCommand, "nroProtocolo",oProtocolo.nroProtocolo);
+            InputParameterAdd.Int(objCommand, "tipoMetodo", int.Parse(oProtocolo.kit));
+            InputParameterAdd.Int(objCommand, "idUsuarioRegistro", idUsuario);
+            InputParameterAdd.Varchar(objCommand, "observacion", oProtocolo.observacion);
+            try
+            {
+                ExecuteNonQuery(objCommand);
+                result = "ok";
+            }
+            catch (Exception ex)
+            {
+                result = ex.Message;
+            }
+            return result;
+
+        }
     }
 
 }

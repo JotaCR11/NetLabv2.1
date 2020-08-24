@@ -1452,7 +1452,7 @@ namespace NetLab.Controllers
         /// Modificación: Se agregaron comentarios.
         /// </summary>
         /// <returns></returns>
-        public ActionResult ShowPopupEnfermedadExamen(TipoRegistroOrden tipoRegistro)
+        public ActionResult ShowPopupEnfermedadExamen()//TipoRegistroOrden tipoRegistro
         {
             var ordenExamenListAgregados = new List<OrdenExamen>();
             var ordenMaterialListAgregados = new List<OrdenMaterial>();
@@ -1479,7 +1479,7 @@ namespace NetLab.Controllers
                 ViewBag.idTipoMuestra = ordenMaterial.idTipoMuestra;
             }
 
-            //var tipoRegistro = (TipoRegistroOrden)Session["tipoRegistro"];
+            var tipoRegistro = (TipoRegistroOrden)Session["tipoRegistro"];
 
             ViewBag.tipoRegistro = tipoRegistro;
 

@@ -57,11 +57,15 @@
 
     </div>
 
-    @section Scripts {
-        @Scripts.Render("~/Scripts/App/Paciente.js")
-        @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    <div id="InfoPruebaRapida" class="table-responsive">
+        @Html.Hidden("tipoPage")
+    </div>
 
-        
+    @section Scripts {
+    @Scripts.Render("~/Scripts/App/Paciente.js")
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+
+
     }
 
     <style type="text/css" media="all">

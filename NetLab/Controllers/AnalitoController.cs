@@ -659,7 +659,23 @@ namespace NetLab.Controllers
         public ActionResult EditarOpcion(Guid idAnalito, int idAnalitoOpcion)
         {
             ListaBl listaBL = new ListaBl();
+
+            ExamenDal dal = new ExamenDal();
+            List<SelectListItem> ListexP = new List<SelectListItem>();
+            string listPf = dal.VerListaPlataforma();
+            if (listPf.Length > 0)
+            {
+                string[] lista = listPf.Split('|');
+                string[] campo;
+                for (int i = 0; i < lista.Length; i++)
+                {
+                    campo = lista[i].Split(',');
+                    ListexP.Add(new SelectListItem() { Text = campo[1].ToString(), Value = campo[0].ToString() });
+                }
+            }
+
             var Opcion = _analitoBl.GetOpcionById(idAnalito, idAnalitoOpcion);
+            Opcion.listPlataformas = ListexP;
 
             var tipos = listaBL.GetListaByOpcion(OpcionLista.OpcionesDeRespuesta);
             var model = new AnalitoOpcionViewModels
@@ -704,6 +720,7 @@ namespace NetLab.Controllers
                     IdUsuarioEdicion = Logueado.idUsuario,
                     IdAnalitoOpcionParent = IdOpcionParent,
                     Tipo = model.Opcion.Tipo,
+                    Plataforma = (model.Opcion.idPlataforma == null) ? "0" : string.Join(",", model.Opcion.idPlataforma)
                 };
 
                 _analitoBl.ActualizarOpcion(Opcion);

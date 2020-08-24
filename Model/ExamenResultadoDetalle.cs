@@ -36,6 +36,7 @@ namespace Model
         public string metodo { get; set; }
         public int iPruebaRapida { get; set; }
         public string EjecutorPr { get; set; }
+        public string Plataforma { get; set; }
     }
 
     [Serializable]

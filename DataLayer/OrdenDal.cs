@@ -2359,9 +2359,8 @@ namespace DataLayer
 
         public string GetOrdenesConsultaResultados()
         {
-            string resultado = "";
             var objCommand = GetSqlCommand("pNLS_OrdenConsultaResultado");
-            resultado = objCommand.ExecuteScalar().ToString();
+            string resultado = objCommand.ExecuteScalar().ToString();
             return resultado;
         }
 

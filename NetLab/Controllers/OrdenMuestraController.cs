@@ -1672,6 +1672,69 @@ namespace NetLab.Controllers
             }
             return table;
         }
+
+        public string EnvioMuestraRom(string codigoMuestra)
+        {
+            DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
+            string muestra = dal.EnvioMuestraRom(codigoMuestra, Logueado.idUsuario);
+            return muestra;
+        }
+
+        public string GeneraSolicitudSalidaMuestrasRom(string idOrdenMuestra)
+        {
+            DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
+            string solicitud = dal.GeneraSolicitudSalidaMuestrasRom(idOrdenMuestra, Logueado.idUsuario);
+            //DataTable mx = ConvertStringToDatatable(solicitud);
+            //return ExportSolicitudSalidaMuestra(mx);
+            return solicitud;
+        }
+
+        public DataTable ConvertStringToDatatable(string datos)
+        {
+            DataTable dtExportData = new DataTable("dtExportData");
+            dtExportData.TableName = "Solicitud Salida Muestras";
+            dtExportData.Columns.Add("NroOficio");
+            dtExportData.Columns.Add("CodigoLineal");
+            dtExportData.Columns.Add("CodigoMuestra");
+            dtExportData.Columns.Add("EstablecimientoOrigen");
+            dtExportData.Columns.Add("Paciente");
+            dtExportData.Columns.Add("DocumentoIdentidad");
+
+            string[] fila = datos.Split('|');
+            string[] columna;
+
+            for (int i = 0; i < fila.Length; i++)
+            {
+                System.Data.DataRow row = dtExportData.NewRow();
+                columna = fila[i].Split(',');
+                for (int j = 0; j < columna.Length; j++)
+                {
+                    row[j] = columna[j].ToString();
+                }
+                dtExportData.Rows.Add(row);
+            }
+            return dtExportData;
+        }
+
+        public ActionResult ExportSolicitudSalidaMuestra(DataTable dtExportData)
+        {
+            DataTable DTexcelDatosClinicos = dtExportData;
+
+            if (DTexcelDatosClinicos.Rows.Count > 0)
+            {
+                //DTexcelDatosClinicos.TableName = "Datos Clínicos";
+                
+                using (XLWorkbook wb = new XLWorkbook())
+                {
+                    wb.Worksheets.Add(DTexcelDatosClinicos);
+                    wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    wb.Style.Font.Bold = true;
+                    return new ExcelResult(wb, "FormatoSalidaMuestras");
+                }
+            }
+            return null;
+        }
+
     }
 }
 

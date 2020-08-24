@@ -61,7 +61,8 @@ namespace DataLayer.DalConverter
                 interpretacion = GetString(row, "interpretacion"),
                 metodo = GetString(row, "Metodo"),
                 iPruebaRapida = GetInt(row, "iPruebaRapida"),
-                EjecutorPr = GetString(row, "nombreEjecutor")
+                EjecutorPr = GetString(row, "nombreEjecutor"),
+                Plataforma = GetString(row, "Plataforma")
             };
         }
 
