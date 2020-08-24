@@ -12,6 +12,7 @@
         <div>
             @Html.AntiForgeryToken()
             @Html.HiddenFor(model => model.OrdenId)
+            @Html.HiddenFor(model => model.TipoRegistro)
             @Html.Hidden("EnfermedadId")
             @Html.Hidden("ExamenId")
             @Html.Hidden("EstablecimientoDestinoId")

@@ -191,6 +191,7 @@
     <Compile Include="Controllers\OrdenNuevoController.cs" />
     <Compile Include="Controllers\ProcesoDesatendidoController.cs" />
     <Compile Include="Controllers\ReactivoController.cs" />
+    <Compile Include="Controllers\RecepcionController.cs" />
     <Compile Include="Controllers\RecepcionMuestraKoboController.cs" />
     <Compile Include="Controllers\RedController.cs" />
     <Compile Include="Controllers\ReporteController.cs" />
@@ -1392,6 +1393,9 @@
     <Content Include="Views\Reporte\ReportePacienteExamen.cshtml" />
     <Content Include="Views\Reporte\_CantidadResultadosInformados.cshtml" />
     <Content Include="Views\Reporte\_CoronavirusJefatura.cshtml" />
+    <Content Include="Views\OrdenMuestra\RegistroRecepcionMasivaROM.cshtml" />
+    <Content Include="Views\OrdenMuestra\_MuestrasRecepcionadasROM.cshtml" />
+    <Content Include="Views\OrdenMuestra\_MuestrasRecepcionadas_NuevaFila.cshtml" />
     <Content Include="Views\ResultadosAnalisis\_FormAsignarMetodoProtocolo.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
@@ -1401,6 +1405,7 @@
     <Folder Include="Extensions\ClientIp\" />
     <Folder Include="Views\ActualizaEstado\" />
     <Folder Include="Views\OrdenNuevo\" />
+    <Folder Include="Views\Recepcion\" />
     <Folder Include="Views\UbigeoPaciente\" />
   </ItemGroup>
   <ItemGroup>
