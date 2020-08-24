@@ -143,6 +143,18 @@ namespace NetLab.Controllers
                 bl.FinalizarCreacionOrden(model);
             }
 
+            var recepcionbl = new RecepcionBl();
+            //rechazar
+            foreach (var item in model.OrdenExamenes.Where(x => x.MotivoRechazo.Any()))
+            {
+                item.IdUsuario = Logueado.idUsuario;
+                recepcionbl.RechazarMuestra(new OrdenMuestraRecepcionados { 
+                    IdOrdenMuestraRecepcion = item.IdOrdenMuestraRecepcion,
+                    IdUsuario = item.IdUsuario,
+                    MotivoRechazo = item.MotivoRechazo
+                });
+            }
+
             return RedirectToAction("SearchRecepcion", "Paciente");
         }
     }

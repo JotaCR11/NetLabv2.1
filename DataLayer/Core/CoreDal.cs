@@ -45,6 +45,7 @@ namespace DataLayer
             InputParameterAdd.DateTime(objCommand, "fechaColeccion", model.FechaObtencionDT);
             InputParameterAdd.DateTime(objCommand, "horaColeccion", model.HoraObtencionDT);
             InputParameterAdd.Int(objCommand, "establecimientoId", model.EstablecimientoDestinoId);
+            InputParameterAdd.Bit(objCommand, "tipoRegistro", model.TipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION);
             objCommand.ExecuteNonQuery();
         }
 
@@ -165,7 +166,8 @@ namespace DataLayer
                     EstablecimientoDestinoNombre = Converter.GetString(row, "EstablecimientoNombre"),
                     IdTipoMuestra = Converter.GetInt(row, "idTipoMuestra"),
                     IdCriterioRechazo = Converter.GetInt(row, "idCriterioRechazo"),
-                    CriterioRechazoGlosa = Converter.GetString(row, "Glosa")
+                    CriterioRechazoGlosa = Converter.GetString(row, "Glosa"),
+                    IdOrdenMuestraRecepcion = Converter.GetGuid(row, "idOrdenMuestraRecepcion")
                 });
             }
 

@@ -38,7 +38,8 @@ namespace Model.ViewModels
             FechaSolicitud = DateTime.Today;
             NuevoOrdenExamen = new CrearOrdenExamenVM
             {
-                OrdenId = Orden.IdOrden
+                OrdenId = Orden.IdOrden,
+                TipoRegistro = Orden.TipoRegistro
             };
             OrdenExamenes = new List<CrearOrdenExamenTabla>();
             OrdenDatosClinicos = new List<OrdenDatoClinicoCore>();
@@ -143,6 +144,10 @@ namespace Model.ViewModels
         public int IdCriterioRechazo { get; set; }
         public string CriterioRechazoGlosa { get; set; }
         public int ProyectoId { get; set; }
+        public CrearOrdenExamenTabla()
+        {
+            MotivoRechazo = new string[] { };
+        }
     }
 
     public class EnfermedadDatos
