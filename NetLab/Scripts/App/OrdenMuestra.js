@@ -1641,7 +1641,7 @@ function EnvioMuestraROM() {
                     recepcion = data.split(",");
                     var fila = "";
                     fila += "<tr>";
-                    fila += "<td class='id' style=display:none>" + recepcion[0] + "</td>" + "<td>" + recepcion[1] + "</td>" + "<td>" + recepcion[2] + "</td>" + "<td>" + recepcion[3] + "</td>" + "<td>" + recepcion[4] + "</td>" + "<td>" + recepcion[5] + "</td>" + "<td>" + recepcion[6] + "</td>";
+                    fila += "<td>" + recepcion[1] + "</td>" + "<td>" + recepcion[2] + "</td>" + "<td class='id'>" + recepcion[3] + "</td>" + "<td>" + recepcion[4] + "</td>" + "<td>" + recepcion[5] + "</td>" + "<td>" + recepcion[6] + "</td>";
                     fila += "</tr>";
                     $(fila).appendTo($("#filasMuestra"));
                     $("#CodigoMuestra").val("");
@@ -1657,22 +1657,24 @@ function EnvioMuestraROM() {
 
 
 function GenerarSolicitudSalidaMuestra() {
-    var idOrdenMuestra = [];
+    debugger;
+    var codigoMuestra = '';
     $(".id").parent("tr").find(".id").each(function () {
-        idOrdenMuestra += $(this).html() + '|';
+        codigoMuestra += $(this).html() + '|';
     }); 
 
-    if (idOrdenMuestra.length > 0) {
+    if (codigoMuestra.length > 0) {
         $.ajax({
             type: "POST",
             cache: false,
-            url: URL_BASE + "OrdenMuestra/GeneraSolicitudSalidaMuestrasRom?idOrdenMuestra=" + idOrdenMuestra,
+            url: URL_BASE + "OrdenMuestra/GeneraSolicitudSalidaMuestrasRom?codigoMuestra=" + codigoMuestra,
             success: function (result) {
                 var data = result;
                 if (data.length > 0) {
                     jAlert('Se generó la Solicitud de Salida de Muestra con el Número ' + data, 'Alerta', function () {
-                        ExportPDF(data);
+                        debugger;
                         fnExcelReport(data);
+                        ExportPDF(data);
                         $('#filasMuestra').html('');
                         $("#CodigoMuestra").val("");
                     });                    
@@ -1688,17 +1690,9 @@ function fnExcelReport(formato) {
     var tab = document.getElementById('ForMx'); // id of table
 
     for (var j = 0; j < tab.rows.length; j++) {
-        var NoText = tab.rows[j].innerHTML;
-        if (j > 0) {
-            NoText = tab.rows[j].innerHTML.substring(77, tab.rows[j].innerHTML.length);
-        }
-        tab_text = tab_text + NoText + "</tr>";
+        tab_text = tab_text + tab.rows[j].innerHTML + "</tr>";
     }
     tab_text = tab_text + "</table>";
-    //tab_text = tab_text.replace(/<A[^>]*>|<\/A>/g, "");//remove if u want links in your table
-    //tab_text = tab_text.replace(/<img[^>]*>/gi, ""); // remove if u want images in your table
-    //tab_text = tab_text.replace(/<input[^>]*>|<\/input>/gi, ""); // reomves input params
-
     var ua = window.navigator.userAgent;
     var msie = ua.indexOf("MSIE ");
 
@@ -1718,17 +1712,81 @@ function fnExcelReport(formato) {
 
 function ExportPDF(formato) {
     debugger;
-    html2canvas($('#ForMx')[0], {
-        onrendered: function (canvas) {
-            var data = canvas.toDataURL();
-            var docDefinition = {
-                content: [{
-                    image: data,
-                    width: 500
-                }]
-            };
-            pdfMake.createPdf(docDefinition).download(formato + ".pdf");
-        }
-    });
-    
+    //var pdf = new jsPDF('p', 'pt', 'letter');
+    //// source can be HTML-formatted string, or a reference
+    //// to an actual DOM element from which the text will be scraped.
+    //source = $('#ForMx')[0];
+
+    //// we support special element handlers. Register them with jQuery-style 
+    //// ID selector for either ID or node name. ("#iAmID", "div", "span" etc.)
+    //// There is no support for any other type of selectors 
+    //// (class, of compound) at this time.
+    //specialElementHandlers = {
+    //    // element with id of "bypass" - jQuery style selector
+    //    '#bypassme': function (element, renderer) {
+    //        // true = "handled elsewhere, bypass text extraction"
+    //        return true
+    //    }
+    //};
+    //margins = {
+    //    top: 80,
+    //    bottom: 60,
+    //    left: 40,
+    //    width: 522
+    //};
+    //// all coords and widths are in jsPDF instance's declared units
+    //// 'inches' in this case
+    //pdf.fromHTML(
+    //    source, // HTML string or DOM elem ref.
+    //    margins.left, // x coord
+    //    margins.top, {// y coord
+    //    'width': margins.width, // max width of content on PDF
+    //    'elementHandlers': specialElementHandlers
+    //},
+    //    function (dispose) {
+    //        // dispose: object with X, Y of the last line add to the PDF 
+    //        //          this allow the insertion of new lines after html
+    //        pdf.save(formato + '.pdf');
+    //    }
+    //    , margins);
+
+
+
+    //var pdf = new jsPDF('p', 'pt', 'letter');
+
+    //pdf.cellInitialize();
+    //pdf.setFontSize(10);
+    //$.each($('#ForMx tr'), function (i, row) {
+    //    $.each($(row).find("td, th"), function (j, cell) {
+    //        var txt = $(cell).text().trim() || " ";
+    //        var width = (j == 4) ? 40 : 70; //make 4th column smaller
+    //        pdf.cell(10, 50, width, 30, txt, i);
+    //    });
+    //});
+
+    //pdf.save('sample-file.pdf');
+
+
+    var sTable = document.getElementById('#ForMx').innerHTML;
+
+    var style = "<style>";
+    style = style + "table {width: 100%;font: 17px Calibri;}";
+    style = style + "table, th, td {border: solid 1px #DDD; border-collapse: collapse;";
+    style = style + "padding: 2px 3px;text-align: center;}";
+    style = style + "</style>";
+
+    // CREATE A WINDOW OBJECT.
+    var win = window.open('', '', 'height=700,width=700');
+
+    win.document.write('<html><head>');
+    win.document.write('<title>Profile</title>');   // <title> FOR PDF HEADER.
+    win.document.write(style);          // ADD STYLE INSIDE THE HEAD TAG.
+    win.document.write('</head>');
+    win.document.write('<body>');
+    win.document.write(sTable);         // THE TABLE CONTENTS INSIDE THE BODY TAG.
+    win.document.write('</body></html>');
+
+    win.document.close(); 	// CLOSE THE CURRENT WINDOW.
+
+    win.print();    // PRINT THE CONTENTS.
 }

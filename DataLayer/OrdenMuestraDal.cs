@@ -2891,10 +2891,10 @@ namespace DataLayer
             return muestra;
         }
 
-        public string GeneraSolicitudSalidaMuestrasRom(string idOrdenMuestra, int idUsuario)
+        public string GeneraSolicitudSalidaMuestrasRom(string codigoMuestra, int idUsuario)
         {
             var objCommand = GetSqlCommand("pNLU_GenerarSolicitudSalidaMuestra");
-            InputParameterAdd.Varchar(objCommand, "idOrdenMuestra", idOrdenMuestra);
+            InputParameterAdd.Varchar(objCommand, "codigoMuestra", codigoMuestra);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             string solicitud = objCommand.ExecuteScalar().ToString();
             return solicitud;

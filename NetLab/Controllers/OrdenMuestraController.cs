@@ -1681,10 +1681,10 @@ namespace NetLab.Controllers
             return muestra;
         }
 
-        public string GeneraSolicitudSalidaMuestrasRom(string idOrdenMuestra)
+        public string GeneraSolicitudSalidaMuestrasRom(string codigoMuestra)
         {
             DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
-            string solicitud = dal.GeneraSolicitudSalidaMuestrasRom(idOrdenMuestra, Logueado.idUsuario);
+            string solicitud = dal.GeneraSolicitudSalidaMuestrasRom(codigoMuestra, Logueado.idUsuario);
             return solicitud;
         }
 
