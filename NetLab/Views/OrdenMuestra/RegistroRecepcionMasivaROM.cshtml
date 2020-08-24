@@ -9,97 +9,114 @@
         padding-top: 5px;
     }
 </style>
-<input type="hidden" id="labvirusrespid" name="labvirusrespid" value="@ViewBag.LabVirusRespId" />
-<input type="hidden" id="labvirusrespnombre" name="labvirusrespnombre" value="@ViewBag.LabVirusRespNombre" />
-<div>
-    <fieldset class="default">
-        <legend class="default">Recepción Masiva</legend>
-        <div class="div-row clearboth">
-            @Html.Label("Número de Oficio:", new { @class = "col-xs-12 col-md-1" })
-            <div class="col-xs-12 col-md-4">
-                @Html.TextBox("NroOficio", null, new { @class = "form-control" })
-            </div>
-            @*<div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
-                </div>*@
-            @Html.Label("Fecha Recepción:", new { @class = "col-xs-12 col-md-1" })
-            <div class="col-xs-12 col-md-4">
-                @Html.TextBox("FechaRecepcion", null, new { @class = "form-control  input-sm datepickerMaxValue dateOnly col-md-1 obligatorio-fecha", autocomplete = "off", placeholder = "dd/mm/yyyy" })
-            </div>
-        </div>
-        <div class="div-row clearboth">
-            <div class="col-xs-12 col-md-1">
-                @Html.Label("EESS/LAB Destino:")
-            </div>
-            <div class="col-xs-12 col-md-4">
-                <input class="form-control autocomplete obligatorio-select" id="establecimientodestinoid-au" name="establecimientodestinoid-au" placeholder="Seleccione el Establecimiento de destino" />
-                @Html.Hidden("EstablecimientoDestinoId")
-            </div>
-            <div class="col-xs-12 col-md-1">
-                @Html.Label("EESS/LAB Envio:")
-            </div>
-            <div class="col-xs-12 col-md-4">
-                <input class="form-control autocomplete obligatorio-select" id="establecimientoenvioid-au" name="establecimientoenvioid-au" placeholder="Seleccione el Establecimiento de envio" />
-                @Html.Hidden("EstablecimientoEnvioId")
-            </div>
-        </div>
-        <div class="row clearboth">
-            @Html.Label("Código de Muestra:", new { @class = "col-xs-12 col-md-1" })
-            <div class="col-xs-12 col-md-4">
-                @Html.TextBox("CodigoMuestra", null, new { @class = "form-control" })
-            </div>
-            <div class="col-xs-12 col-md-3">
-                <div class="row clearboth">
-                    <div class="col-xs-12 col-md-4">
-                        <button class="btn btn-primary" id="btnRecepcionar" value="Recepcionar">Recepcionar</button>
-                    </div>
-                    <div class="col-xs-12 col-md-8">
-                        <span id="msjeErrorCodigo" style="display:none; color:red;">Esta muestra ya ha sido recepcionada.</span>
-                        <span id="msjeErrorVacio" style="display:none; color:red;">Datos incompletos.</span>
-                        <span id="msjeErrorInvalido" style="display:none; color:red;">No se ha podido recepcionar esta muestra.</span>
-                    </div>
+@using (Html.BeginForm("FinalizarProceso", "OrdenMuestra", FormMethod.Post, new { id = "frmFinalizarProceso" }))
+{
+    <input type="hidden" id="labvirusrespid" name="labvirusrespid" value="@ViewBag.LabVirusRespId" />
+    <input type="hidden" id="labvirusrespnombre" name="labvirusrespnombre" value="@ViewBag.LabVirusRespNombre" />
+    <div>
+        <fieldset class="default">
+            <legend class="default">Recepción Masiva</legend>
+            <div class="div-row clearboth">
+                @Html.Label("Número de Oficio:", new { @class = "col-xs-12 col-md-1" })
+                <div class="col-xs-12 col-md-4">
+                    @Html.TextBox("NroOficio", null, new { @class = "form-control" })
                 </div>
-            </div>
-        </div>
-    </fieldset>
-
-    <fieldset class="default">
-        <legend class="default">
-            Listado
-        </legend>
-        <div class="table-responsive div-row-width">
-            @*<div id="divListaMuestras" style="padding-top:10px; display:none;"></div>*@
-            <div>
-                <div class="table-responsive">
-                    <table class="table" id="tableidrecepcion">
-                        <thead>
-                            <tr>
-                                <th class="col-md-2">Código de Muestra</th>
-                                <th class="col-md-2">Código Lineal</th>
-                                <th class="col-md-1">Paciente</th>
-                                <th class="col-md-2">Motivos de Rechazo</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="col-xs-12 col-md-3">
+                @*<div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+        </div>*@
+                <div class="col-xs-12 col-md-7">
                     <div class="row clearboth">
-                        <div class="col-xs-12 col-md-4">
-                            <button class="btn btn-primary" id="btnExportar" value="Exportar">Exportar</button>
+                        @Html.Label("Fecha Recepción:", new { @class = "col-xs-12 col-md-2", @style = "padding-left: 0px !important;" })
+                        <div class="col-xs-12 col-md-3">
+                            @Html.TextBox("FechaRecepcion", null, new { @class = "form-control  input-sm datepickerMaxValue dateOnly col-md-1 obligatorio-fecha", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                        </div>
+                        @Html.Label("Fecha Recepción ROM INS:", new { @class = "col-xs-12 col-md-3" })
+                        <div class="col-xs-12 col-md-3">
+                            @Html.TextBox("FechaRecepcionROMINS", null, new { @class = "form-control  input-sm datepickerMaxValue dateOnly col-md-1 obligatorio-fecha", autocomplete = "off", placeholder = "dd/mm/yyyy" })
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </fieldset>
-</div>
+            <div class="div-row clearboth">
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("EESS/LAB Destino:")
+                </div>
+                <div class="col-xs-12 col-md-4">
+                    <input class="form-control autocomplete obligatorio-select" id="establecimientodestinoid-au" name="establecimientodestinoid-au" placeholder="Seleccione el Establecimiento de destino" />
+                    @Html.Hidden("EstablecimientoDestinoId")
+                </div>
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("EESS/LAB Envío:")
+                </div>
+                <div class="col-xs-12 col-md-5">
+                    <input class="form-control autocomplete obligatorio-select" id="establecimientoenvioid-au" name="establecimientoenvioid-au" placeholder="Seleccione el Establecimiento de envio" />
+                    @Html.Hidden("EstablecimientoEnvioId")
+                </div>
+            </div>
+            <div class="row clearboth">
+                @Html.Label("Código de Muestra:", new { @class = "col-xs-12 col-md-1" })
+                <div class="col-xs-12 col-md-4">
+                    @Html.TextBox("CodigoMuestra", null, new { @class = "form-control", @id = "CodigoMuestra" })
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="row clearboth">
+                        <div class="col-xs-12 col-md-4">
+                            <button class="btn btn-primary" id="btnRecepcionar" value="Recepcionar">Recepcionar</button>
+                        </div>
+                        <div class="col-xs-12 col-md-8">
+                            <span id="msjeErrorCodigo" style="display:none; color:red;">Esta muestra ya ha sido recepcionada.</span>
+                            <span id="msjeErrorVacio" style="display:none; color:red;">Datos incompletos.</span>
+                            <span id="msjeErrorInvalido" style="display:none; color:red;">No se ha podido recepcionar esta muestra.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
 
-@section Scripts {
-    <script type="text/javascript">
+        <fieldset class="default">
+            <legend class="default">
+                Listado
+            </legend>
+            <div class="table-responsive div-row-width">
+                @*<div id="divListaMuestras" style="padding-top:10px; display:none;"></div>*@
+                <div>
+                    <div class="table-responsive">
+                        <table class="table" id="tableidrecepcion">
+                            <thead>
+                                <tr>
+                                    <th class="col-md-2">Código de Muestra</th>
+                                    <th class="col-md-2">Código Lineal</th>
+                                    <th class="col-md-1">Paciente</th>
+                                    <th class="col-md-2">Motivos de Rechazo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-xs-12 col-md-3">
+                        <div class="row clearboth">
+                            <div class="col-xs-12 col-md-4">
+                                <button class="btn btn-primary" id="btnExportar" value="Exportar">Exportar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+}
+    @section Scripts {
+        <script type="text/javascript">
         $(function () {
             SetDatePickerMaxValue();
             ClickAgregarRecepcion();
+
+            $("#CodigoMuestra").keyup(function (event) {
+                if (event.keyCode == 13) {
+                    $("#btnRecepcionar").click();
+                }
+            });
+
             $("#establecimientodestinoid-au").autocomplete({
                 source: function (request, response) {
                     $.ajax({
@@ -154,6 +171,8 @@
                 },
                 minLength: 3
             });
+
+
         });
 
         function SetDatePickerMaxValue() {
@@ -208,6 +227,7 @@
                 data: {
                     nroOficio: $("#nroOficio").val(),
                     fechaRecepcion: $("#FechaRecepcion").val(),
+                    fechaRecepcionRomINS: $("#FechaRecepcionROMINS").val(),
                     EstablecimientoDestinoId: $("#EstablecimientoDestinoId").val(),
                     EstablecimientoEnvioId: $("#EstablecimientoEnvioId").val(),
                     CodigoMuestra: $("#CodigoMuestra").val()
@@ -225,5 +245,5 @@
                 }
             });
         }
-    </script>
-}
+        </script>
+    }

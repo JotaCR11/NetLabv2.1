@@ -26,6 +26,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "establecimientoDestinoId", model.EstablecimientoDestinoId);
             InputParameterAdd.Int(objCommand, "establecimientoEnvioId", model.EstablecimientoEnvioId);
             InputParameterAdd.DateTime(objCommand, "fechaRecepcion", model.FechaRecepcion);
+            InputParameterAdd.DateTime(objCommand, "fechaRecepcionRomINS", model.fechaRecepcionRomINS);
             InputParameterAdd.Int(objCommand, "idUsuario", model.IdUsuario);
             InputParameterAdd.Varchar(objCommand, "nroOficio", model.NroOficio);
 

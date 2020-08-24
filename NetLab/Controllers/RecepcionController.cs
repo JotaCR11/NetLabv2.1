@@ -73,17 +73,18 @@ namespace NetLab.Controllers
                 listadoExcel.Add(new OrdenMuestraRecepcionadosExcel
                 {
                     CodigoMuestra = item.CodigoMuestra,
-                    CodigoLineal = item.CodigoLineal,
+                    CodigoLineal = string.IsNullOrWhiteSpace(item.CodigoLineal) ? "No generado": item.CodigoLineal,
                     Paciente = item.Paciente
                 });
             }
 
-            DataTable dtlista = new DataTable("MuestrasRecepcionadas");
-            dtlista = ConvertToDataTable(listadoExcel);
+            DataTable dt = new DataTable("muestrasrecepcionadas");
+            dt = ConvertToDataTable(listadoExcel);
+            dt.TableName = "listado";
 
             using (XLWorkbook wb = new XLWorkbook())
             {
-                wb.Worksheets.Add(dtlista);
+                wb.Worksheets.Add(dt);
                 wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
                 wb.Style.Font.Bold = true;
 

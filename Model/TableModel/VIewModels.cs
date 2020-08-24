@@ -193,6 +193,7 @@ namespace Model.ViewModels
     {
         public string NroOficio { get; set; }
         public DateTime FechaRecepcion { get; set; }
+        public DateTime fechaRecepcionRomINS { get; set; }
         public int EstablecimientoDestinoId { get; set; }
         public int EstablecimientoEnvioId { get; set; }
         public string CodigoMuestra { get; set; }
@@ -221,6 +222,10 @@ namespace Model.ViewModels
         public string Paciente { get; set; }
         public string[] MotivoRechazo { get; set; }
         public int IdUsuario { get; set; }
+        public OrdenMuestraRecepcionados()
+        {
+            MotivoRechazo = new string[] { };
+        }
     }
 
     public class OrdenMuestraRecepcionadosExcel
