@@ -17,13 +17,13 @@ namespace BusinessLayer
         /// <param name="idOrden"></param>
         /// <param name="idLaboratorioUsuario"></param>
         /// <returns></returns>
-        public Orden GetOrdenById(Guid idOrden, string idOrdenExamen,int idLaboratorioUsuario, int idusuario)
+        public Orden GetOrdenById(Guid idOrden, string idOrdenExamen, int idLaboratorioUsuario, int idusuario)
         {
             Orden orden;
 
             using (var resultadoDal = new ResultadosDal())
             {
-                orden = resultadoDal.GetOrdenById(idOrden, idOrdenExamen,idLaboratorioUsuario, idusuario);
+                orden = resultadoDal.GetOrdenById(idOrden, idOrdenExamen, idLaboratorioUsuario, idusuario);
             }
 
             return orden;
@@ -92,7 +92,7 @@ namespace BusinessLayer
             }
         }
 
-        public string ProcesoMasivoLabCodigoMuestra(int tipoProcesoMasivo,string muestraCodificacion, int idestablecimiento, int idUsuario, string UsuarioRom, string metodoKit)
+        public string ProcesoMasivoLabCodigoMuestra(int tipoProcesoMasivo, string muestraCodificacion, int idestablecimiento, int idUsuario, string UsuarioRom, string metodoKit)
         {
             using (var resultadosDal = new ResultadosDal())
             {
@@ -143,6 +143,35 @@ namespace BusinessLayer
             using (var resultadosDal = new ResultadosDal())
             {
                 return resultadosDal.ObtenerResultadoCovidPorOrdenExamen(idOrdenExamen);
+            }
+        }
+        public List<Protocolo> ValidaCodigoLinealProtocolo(string codigoMuestra)
+        {
+            using (var resultadosDal = new ResultadosDal())
+            {
+                return resultadosDal.ValidaCodigoLinealProtocolo(codigoMuestra);
+            }
+        }
+        public void RegistraCodigoLinealProtocoloMASED(List<Protocolo> lstProtocolo, int idUsuario)
+        {
+            using (var resultadosDal = new ResultadosDal())
+            {
+                foreach (var item in lstProtocolo)
+                {
+                    if (item.muestra_con_resultado == "SI" )
+                    {
+                        item.observacion = "muestra_con_resultado";
+                    }
+                    else
+                    {
+                        if (item.muestra_sin_recepcionar == "SI")
+                        {
+                            item.observacion = "muestra_sin_recepcionar";
+                        }
+                    }
+                    resultadosDal.RegistraCodigoLinealProtocoloMASED(item, idUsuario);
+                }
+                
             }
         }
     }

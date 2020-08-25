@@ -22,7 +22,7 @@ using Rotativa.Options;
 
 namespace NetLab.Controllers
 {
-    public class OrdenMuestraController : ParentController
+    public partial class OrdenMuestraController : ParentController
     {
         /// <summary>
         /// Juan Muga

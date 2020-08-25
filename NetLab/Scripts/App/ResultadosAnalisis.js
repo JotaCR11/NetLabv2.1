@@ -2101,7 +2101,7 @@ function ProcesoMasivoLabCodigoMuestra(TipoProcesoMasivo) {
             cache: false,
             url: URL_BASE + "ResultadosAnalisis/ProcesoMasivoLabCodigoMuestra?TipoProcesoMasivo=" + TipoProcesoMasivo + "&codigoMuestra=" + $("#CodigoMuestra").val() + "&UsuarioRom=" + $("#UsuarioRom").val() + "&metodoKit=" + $("#ddMetodoInterfazMASED").val(),
             success: function (result) {
-                
+                debugger;
                 var data = result;
                 console.log(data);
                 var recepcion = [];
@@ -2224,6 +2224,19 @@ $("#btnGrabar").click(function () {
                });
 });
 
+function IngresarCodigos() {
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "ResultadosAnalisis/AsignarMetodoProtocolo",
+        success: function (result) {
+            $('#DatoMuestra2').html(result);
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.log(XMLHttpRequest);
+        }
+    });
+}
 $(".ficha").click(function (e) {
     e.preventDefault();
     var ficha = $(this).data('file');
