@@ -1393,6 +1393,8 @@
     <Content Include="Views\Reporte\ReportePacienteExamen.cshtml" />
     <Content Include="Views\Reporte\_CantidadResultadosInformados.cshtml" />
     <Content Include="Views\Reporte\_CoronavirusJefatura.cshtml" />
+    <Content Include="Views\OrdenMuestra\SolicitudSalidaMuestraRom.cshtml" />
+    <Content Include="Views\OrdenMuestra\ExportarSolicitudPDF.cshtml" />
     <Content Include="Views\OrdenMuestra\RegistroRecepcionMasivaROM.cshtml" />
     <Content Include="Views\OrdenMuestra\_MuestrasRecepcionadasROM.cshtml" />
     <Content Include="Views\OrdenMuestra\_MuestrasRecepcionadas_NuevaFila.cshtml" />
