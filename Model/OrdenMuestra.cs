@@ -51,4 +51,18 @@ namespace Model
         }
         //Juan Muga - fin
     }
+
+    public class OrdenSolicitudSalidaMuestra
+    {
+        public Guid idOrdenMuestra { get; set; }
+        public string formato { get; set; }
+        public string nroOficio { get; set; }
+        public string codigoLineal { get; set; }
+        public string codigoMuestra { get; set; }
+        public string fechaEnvioMuestra { get; set; }
+        public string Establecimiento { get; set; }
+        public string Paciente { get; set; }
+        public string DocumentoIdentidad { get; set; }
+
+    }
 }

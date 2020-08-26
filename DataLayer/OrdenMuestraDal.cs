@@ -2861,19 +2861,40 @@ namespace DataLayer
             ExecuteNonQuery(objCommand);
         }
 
-        public string EnvioMuestraRom(string codigoMuestra, int idUsuario)
+        public string ListarSolicitudSalidaMuestraRom(DateTime fechaDesde, DateTime fechaHasta, string codigoMuestra, string formulario, int idEstablecimiento)
+        {
+            var objCommand = GetSqlCommand("pNLS_ListarSolicitudSalidaMuestra");
+            InputParameterAdd.DateTime(objCommand, "fechaDesde", fechaDesde);
+            InputParameterAdd.DateTime(objCommand, "fechaHasta", fechaHasta);
+            InputParameterAdd.Varchar(objCommand, "formato", formulario);
+            InputParameterAdd.Varchar(objCommand, "codigoMuestra", codigoMuestra);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            string solicitud = objCommand.ExecuteScalar().ToString();
+            return solicitud;
+        }
+
+        public string ListarSolicitudSalidaMuestraRomPorFormato(string formulario)
+        {
+            var objCommand = GetSqlCommand("pNLS_ListarSolicitudSalidaMuestraPorFormato");
+            InputParameterAdd.Varchar(objCommand, "formato", formulario);
+            string solicitud = objCommand.ExecuteScalar().ToString();
+            return solicitud;
+        }
+
+        public string EnvioMuestraRom(string codigoMuestra, int idUsuario, int idEstablecimiento)
         {
             var objCommand = GetSqlCommand("pNLI_RegistroSolicitudSalidaMuestra");
             InputParameterAdd.Varchar(objCommand, "codigo", codigoMuestra);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             string muestra = objCommand.ExecuteScalar().ToString();
             return muestra;
         }
 
-        public string GeneraSolicitudSalidaMuestrasRom(string idOrdenMuestra, int idUsuario)
+        public string GeneraSolicitudSalidaMuestrasRom(string codigoMuestra, int idUsuario)
         {
             var objCommand = GetSqlCommand("pNLU_GenerarSolicitudSalidaMuestra");
-            InputParameterAdd.Varchar(objCommand, "idOrdenMuestra", idOrdenMuestra);
+            InputParameterAdd.Varchar(objCommand, "codigoMuestra", codigoMuestra);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             string solicitud = objCommand.ExecuteScalar().ToString();
             return solicitud;
