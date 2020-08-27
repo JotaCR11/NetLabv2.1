@@ -479,7 +479,7 @@
             $("#establecimientoorigenid-au").autocomplete({
                 source: function (request, response) {
                     $.ajax({
-                        url: '@Url.Content("/Orden/GetEstablecimientosNew")',
+                        url: URL_BASE + "Orden/GetEstablecimientosNew",
                         type: 'GET',
                         contentType: 'application/json',
                         dataType: "json",
@@ -506,7 +506,7 @@
             $("#establecimientoenvioid-au").autocomplete({
                 source: function (request, response) {
                     $.ajax({
-                        url: '@Url.Content("/Orden/GetEstablecimientosNew")',
+                        url: URL_BASE + "Orden/GetEstablecimientosNew",
                         type: 'GET',
                         contentType: 'application/json',
                         dataType: "json",
@@ -533,7 +533,7 @@
             $("#solicitante-au").autocomplete({
                 source: function (request, response) {
                     $.ajax({
-                        url: '@Url.Content("/Comun/ObtenerSolicitantes")',
+                        url: URL_BASE + "Comun/ObtenerSolicitantes",
                         type: 'GET',
                         contentType: 'application/json',
                         dataType: "json",
@@ -645,7 +645,7 @@
             $("#enfermedad-au").autocomplete({
                 source: function (request, response) {
                     $.ajax({
-                        url: '@Url.Content("/Comun/ObtenerEnfermedadesPorNombre")',
+                        url: URL_BASE + "Comun/ObtenerEnfermedadesPorNombre",
                         type: 'GET',
                         contentType: 'application/json',
                         dataType: "json",
@@ -675,7 +675,7 @@
             $("#establecimientodestino-au").autocomplete({
                 source: function (request, response) {
                     $.ajax({
-                        url: '@Url.Content("/Comun/ObtenerEstablecimientosPorNombre")',
+                        url: URL_BASE + "Comun/ObtenerEstablecimientosPorNombre",
                         type: 'GET',
                         contentType: 'application/json',
                         dataType: "json",
@@ -701,7 +701,7 @@
             $("#examen-au").autocomplete({
                 source: function (request, response) {
                     $.ajax({
-                        url: '@Url.Content("/Comun/ObtenerExamenesPorNombre")',
+                        url: URL_BASE + "Comun/ObtenerExamenesPorNombre",
                         type: 'GET',
                         contentType: 'application/json',
                         dataType: "json",
@@ -731,7 +731,7 @@
             $(id).autocomplete({
                 source: function (request, response) {
                     $.ajax({
-                        url: '@Url.Content("/Comun/ObtenerEstablecimientosPorNombre")',
+                        url: URL_BASE + "Comun/ObtenerEstablecimientosPorNombre",
                         type: 'GET',
                         contentType: 'application/json',
                         dataType: "json",
