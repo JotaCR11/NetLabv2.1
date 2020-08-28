@@ -644,6 +644,7 @@
         function CargarAutocomplete() {
             $("#enfermedad-au").autocomplete({
                 source: function (request, response) {
+                    console.log("enfermedad-au inicio");
                     $.ajax({
                         url: URL_BASE + "Comun/ObtenerEnfermedadesPorNombre",
                         type: 'GET',
@@ -700,6 +701,7 @@
 
             $("#examen-au").autocomplete({
                 source: function (request, response) {
+                    console.log("examen-au inicio");
                     $.ajax({
                         url: URL_BASE + "Comun/ObtenerExamenesPorNombre",
                         type: 'GET',
