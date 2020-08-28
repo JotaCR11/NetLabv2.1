@@ -640,6 +640,8 @@
     <Content Include="img\chess.png" />
     <Content Include="img\construccion.jpg" />
     <Content Include="img\curriculum.png" />
+    <Content Include="img\Dashboard_COVID.jpg" />
+    <Content Include="img\Dashboard_Genoma.jpg" />
     <Content Include="img\de.gif" />
     <Content Include="img\degrade_head.png" />
     <Content Include="img\diskette.png" />
