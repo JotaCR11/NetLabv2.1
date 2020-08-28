@@ -11,6 +11,7 @@ using System.Web.WebPages;
 using BusinessLayer.Compartido.Enums;
 using Ubigeo = Model.Ubigeo;
 using DataLayer;
+using System.Configuration;
 
 namespace NetLab.Controllers
 {
@@ -39,7 +40,10 @@ namespace NetLab.Controllers
             }
 
             //PRUEBAS - Mostrar nueva creacion orden
-            List<int> crearNuevaOrden = new List<int>(new int[] { 72, 190, 1143 });
+            var prod = GetSetting<bool>("useConnectionProd");
+            var ids = prod ? GetSetting<string>("usuariosProd") : GetSetting<string>("usuariosDev");
+            //List<int> crearNuevaOrden = new List<int>(new int[] { 72, 190, 1143 });
+            List<int> crearNuevaOrden = ids.Split(',').Select(Int32.Parse).ToList();
             ViewBag.CrearNuevaOrden = crearNuevaOrden.Any(x => x == Logueado.idUsuario);
 
             return actionResult;
@@ -70,7 +74,10 @@ namespace NetLab.Controllers
             }
 
             //PRUEBAS - Mostrar nueva creacion orden
-            List<int> crearNuevaOrden = new List<int>(new int[] { 72, 190, 1143 });
+            var prod = GetSetting<bool>("useConnectionProd");
+            var ids = prod ? GetSetting<string>("usuariosProd") : GetSetting<string>("usuariosDev");
+            //List<int> crearNuevaOrden = new List<int>(new int[] { 72, 190, 1143 });
+            List<int> crearNuevaOrden = ids.Split(',').Select(Int32.Parse).ToList();
             ViewBag.CrearNuevaOrden = crearNuevaOrden.Any(x => x == Logueado.idUsuario);
 
             Session.Remove("RegistroOrdenRecepcion");

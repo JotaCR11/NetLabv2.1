@@ -144,6 +144,8 @@ namespace Model.ViewModels
         public int IdCriterioRechazo { get; set; }
         public string CriterioRechazoGlosa { get; set; }
         public int ProyectoId { get; set; }
+        public Guid IdOrdenMuestraRecepcion { get; set; }
+        public int IdUsuario { get; set; }
         public CrearOrdenExamenTabla()
         {
             MotivoRechazo = new string[] { };

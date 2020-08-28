@@ -81,7 +81,7 @@ namespace NetLab.Controllers
             var examenList = ObtenerExamenes(genero, idenfermedad);
             examenList = string.IsNullOrWhiteSpace(nombre) ? examenList : examenList.Where(x => x.Nombre.ToLower().Contains(nombre.Trim().ToLower())).ToList();
 
-            var resultado = examenList.Select(x => new { id = x.IdExamen, name = x.Nombre }).ToList();
+            var resultado = examenList.Select(x => new { id = x.IdExamen.ToString(), name = x.Nombre }).ToList();
             return Json(resultado, JsonRequestBehavior.AllowGet);
         }
 

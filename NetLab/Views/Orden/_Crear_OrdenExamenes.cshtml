@@ -108,7 +108,7 @@
             $(id).autocomplete({
                 source: function (request, response) {
                     $.ajax({
-                        url: '@Url.Content("/Comun/ObtenerEstablecimientosPorNombre")',
+                        url: URL_BASE + "Comun/ObtenerEstablecimientosPorNombre",
                         type: 'GET',
                         contentType: 'application/json',
                         dataType: "json",

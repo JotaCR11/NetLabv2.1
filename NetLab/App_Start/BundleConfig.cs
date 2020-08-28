@@ -47,6 +47,11 @@ namespace NetLab
                 "~/Scripts/telerik/kendo.all.min.js", 
                 "~/Scripts/telerik/cultures/kendo.culture.es-PE.min.js"));
 
+            bundles.Add(new ScriptBundle("~/bundles/jquery-local").Include(
+                "~/Scripts/jquery-1.12.4.js",
+                "~/Scripts/jquery-ui-1.12.1.js"
+            ));
+
             bundles.Add(new ScriptBundle("~/bundles/setup").Include(
                 "~/Scripts/App/Setup.js"));
 
