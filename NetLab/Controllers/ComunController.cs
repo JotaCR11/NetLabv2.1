@@ -1,13 +1,16 @@
 ﻿using BusinessLayer;
 using BusinessLayer.Interfaces;
+using DataLayer;
 using Enums;
 using Model.Entidades;
+using Model.ViewModels;
 using NetLab.App_Code;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Utilitario;
 
 namespace NetLab.Controllers
 {
@@ -78,11 +81,20 @@ namespace NetLab.Controllers
 
         public JsonResult ObtenerExamenesPorNombre(int genero, int idenfermedad, string nombre)
         {
-            var examenList = ObtenerExamenes(genero, idenfermedad);
-            examenList = string.IsNullOrWhiteSpace(nombre) ? examenList : examenList.Where(x => x.Nombre.ToLower().Contains(nombre.Trim().ToLower())).ToList();
-
-            var resultado = examenList.Select(x => new { id = x.IdExamen.ToString(), name = x.Nombre }).ToList();
-            return Json(resultado, JsonRequestBehavior.AllowGet);
+            try
+            {
+                var examenList = ObtenerExamenes(genero, idenfermedad);
+                examenList = string.IsNullOrWhiteSpace(nombre) ? examenList : examenList.Where(x => x.Nombre.ToLower().Contains(nombre.Trim().ToLower())).ToList();
+                //List<ExamenesVM> examenes = new List<ExamenesVM>();
+                //examenList.ForEach(x => examenes.Add(new ExamenesVM { IdExamen = x.IdExamen, NombreExamen = x.Nombre }));
+                var resultado = examenList.Select(x => new { id = x.IdExamen.ToString(), name = x.Nombre }).ToList();
+                return Json(resultado, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                new bsPage().LogError(ex, "LogNetLab", "", " ObtenerExamenesPorNombre ");
+                throw ex;
+            }
         }
 
         public List<Examen> ObtenerExamenes(int genero, int idenfermedad)
@@ -131,6 +143,29 @@ namespace NetLab.Controllers
             var solicitantes = solicitanteBL.GetListaSolicitante(nombre);
             var resultado = solicitantes.Select(x => new { id = x.idSolicitante, name = string.Format("{0} - {1} {2} {3}", x.codigoColegio, x.apellidoPaterno, x.apellidoMaterno, x.Nombres) }).ToList();
             return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+
+        //[AllowAnonymous]
+        public JsonResult ObtenerEstadoReniec()
+        {
+            var pacienteDal = new PacienteDal();
+            return Json(pacienteDal.EstadoReniec(), JsonRequestBehavior.AllowGet);
+        }
+
+        //[AllowAnonymous]
+        public ActionResult DesactivarReniec()
+        {
+            var bl = new CoreBl();
+            bl.DesactivarReniec();
+            return new EmptyResult();
+        }
+
+        //[AllowAnonymous]
+        public ActionResult ActivarReniec()
+        {
+            var bl = new CoreBl();
+            bl.ActivarReniec();
+            return new EmptyResult();
         }
     }
 }

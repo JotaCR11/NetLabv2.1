@@ -117,5 +117,21 @@ namespace BusinessLayer
                 dal.FinalizarCreacionOrden(orden);
             }
         }
+
+        public void DesactivarReniec()
+        {
+            using (var dal = new CoreDal())
+            {
+                dal.DesactivarReniec();
+            }
+        }
+
+        public void ActivarReniec()
+        {
+            using (var dal = new CoreDal())
+            {
+                dal.ActivarReniec();
+            }
+        }
     }
 }

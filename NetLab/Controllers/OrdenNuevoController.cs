@@ -4,9 +4,10 @@ using Model.Entidades;
 using Model.ViewModels;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
+using Utilitario;
 
 namespace NetLab.Controllers
 {
@@ -72,15 +73,27 @@ namespace NetLab.Controllers
         [HttpPost]
         public ActionResult CrearOrdenExamen(CrearOrdenExamenVM model)
         {
-            using (var bl = new CoreBl())
+            var watch = Stopwatch.StartNew();
+            try
             {
-                model.UsuarioId = Logueado.idUsuario;
-                bl.CrearOrdenExamenCore(model);
-            }
+                using (var bl = new CoreBl())
+                {
+                    model.UsuarioId = Logueado.idUsuario;
+                    bl.CrearOrdenExamenCore(model);
+                }
 
-            //return PartialView();
-            //return new EmptyResult();
-            return RedirectToAction("ObtenerOrdenExamenList", new { idOrden = model.OrdenId, tipoRegistro = model.TipoRegistro });
+                //return PartialView();
+                //return new EmptyResult();
+                watch.Stop();
+                new bsPage().LogInfo("LogNetLab", "OrdenNuevo - CrearOrdenExamen - Info ", $" Info OrdenNuevo - CrearOrdenExamen - Tiempo transcurrido: {watch.ElapsedMilliseconds} ms");
+                return RedirectToAction("ObtenerOrdenExamenList", new { idOrden = model.OrdenId, tipoRegistro = model.TipoRegistro });
+            }
+            catch (Exception ex)
+            {
+                watch.Stop();
+                new bsPage().LogError(ex, "LogNetLab", "", $" OrdenNuevo - CrearOrdenExamen - Tiempo transcurrido: {watch.ElapsedMilliseconds} ms");
+                throw ex;
+            }
         }
 
         public ActionResult CargarNuevoExamen(Guid ordenId)
@@ -123,39 +136,60 @@ namespace NetLab.Controllers
         [HttpPost]
         public ActionResult EliminarOrdenExamen(Guid ordenId, Guid ordenExamenId, TipoRegistroOrden tipoRegistro)
         {
-            using (var bl = new CoreBl())
+            try
             {
-                bl.EliminarOrdenExamen(ordenExamenId);
-            }
+                using (var bl = new CoreBl())
+                {
+                    bl.EliminarOrdenExamen(ordenExamenId);
+                }
 
-            return RedirectToAction("ObtenerOrdenExamenList", new { idOrden = ordenId, tipoRegistro = tipoRegistro });
+                return RedirectToAction("ObtenerOrdenExamenList", new { idOrden = ordenId, tipoRegistro = tipoRegistro });
+            }
+            catch (Exception ex)
+            {
+                new bsPage().LogError(ex, "LogNetLab", "", " OrdenNuevoController - EliminarOrdenExamen ");
+                throw ex;
+            }
         }
 
         public ActionResult Guardar(CrearOrdenVM model)
         {
-            var datosclinicos = model.OrdenDatosClinicos.Where(x => !string.IsNullOrWhiteSpace(x.Valor)).ToList();
-            datosclinicos.ForEach(dc => { dc.IdUsuarioRegistro = Logueado.idUsuario; });
-
-            model.OrdenExamenes.ForEach(oe => { oe.ProyectoId = model.ProyectoId; });
-            using (var bl = new CoreBl())
+            var watch = Stopwatch.StartNew();
+            try
             {
-                bl.CrearOrdenDatosClinicos(datosclinicos, model.OrdenExamenes);
-                bl.FinalizarCreacionOrden(model);
-            }
+                var datosclinicos = model.OrdenDatosClinicos.Where(x => !string.IsNullOrWhiteSpace(x.Valor)).ToList();
+                datosclinicos.ForEach(dc => { dc.IdUsuarioRegistro = Logueado.idUsuario; });
 
-            var recepcionbl = new RecepcionBl();
-            //rechazar
-            foreach (var item in model.OrdenExamenes.Where(x => x.MotivoRechazo.Any()))
+                model.OrdenExamenes.ForEach(oe => { oe.ProyectoId = model.ProyectoId; });
+                using (var bl = new CoreBl())
+                {
+                    bl.CrearOrdenDatosClinicos(datosclinicos, model.OrdenExamenes);
+                    bl.FinalizarCreacionOrden(model);
+                }
+
+                var recepcionbl = new RecepcionBl();
+                //rechazar
+                foreach (var item in model.OrdenExamenes.Where(x => x.MotivoRechazo.Any()))
+                {
+                    item.IdUsuario = Logueado.idUsuario;
+                    recepcionbl.RechazarMuestra(new OrdenMuestraRecepcionados
+                    {
+                        IdOrdenMuestraRecepcion = item.IdOrdenMuestraRecepcion,
+                        IdUsuario = item.IdUsuario,
+                        MotivoRechazo = item.MotivoRechazo
+                    });
+                }
+
+                watch.Stop();
+                new bsPage().LogInfo("LogNetLab", "OrdenNuevo - Guardar - Info ", $" Info OrdenNuevo - Guardar - Tiempo transcurrido: {watch.ElapsedMilliseconds} ms");
+                return RedirectToAction("SearchRecepcion", "Paciente");
+            }
+            catch (Exception ex)
             {
-                item.IdUsuario = Logueado.idUsuario;
-                recepcionbl.RechazarMuestra(new OrdenMuestraRecepcionados { 
-                    IdOrdenMuestraRecepcion = item.IdOrdenMuestraRecepcion,
-                    IdUsuario = item.IdUsuario,
-                    MotivoRechazo = item.MotivoRechazo
-                });
+                watch.Stop();
+                new bsPage().LogError(ex, "LogNetLab", "", $" OrdenNuevo - Guardar - Tiempo transcurrido: {watch.ElapsedMilliseconds} ms");
+                throw ex;
             }
-
-            return RedirectToAction("SearchRecepcion", "Paciente");
         }
     }
 }

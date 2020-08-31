@@ -709,9 +709,30 @@
                         dataType: "json",
                         data: { genero:0, idenfermedad: $("#EnfermedadId").val(), nombre: request.term },
                         success: function (respdatos) {
+                            console.log("examen-au success: ", respdatos);
                             response($.map(respdatos, function (item) {
+                                //return { label: item.NombreExamen, value: item.IdExamen };
                                 return { label: item.name, value: item.id };
                             }));
+                        },
+                        error: function (jqXHR, textStatus, exception) {
+                            console.log(textStatus, exception);
+                            //var msg = '';
+                            //if (jqXHR.status === 0) {
+                            //    msg = 'Not connect.\n Verify Network.';
+                            //} else if (jqXHR.status == 404) {
+                            //    msg = 'Requested page not found. [404]';
+                            //} else if (jqXHR.status == 500) {
+                            //    msg = 'Internal Server Error [500].';
+                            //} else if (exception === 'parsererror') {
+                            //    msg = 'Requested JSON parse failed.';
+                            //} else if (exception === 'timeout') {
+                            //    msg = 'Time out error.';
+                            //} else if (exception === 'abort') {
+                            //    msg = 'Ajax request aborted.';
+                            //} else {
+                            //    msg = 'Uncaught Error.\n' + jqXHR.responseText;
+                            //}
                         }
                     });
                 },

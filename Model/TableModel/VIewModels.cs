@@ -241,4 +241,10 @@ namespace Model.ViewModels
         public string CodigoLineal { get; set; }
         public string Paciente { get; set; }
     }
+
+    public class ExamenesVM
+    {
+        public Guid IdExamen { get; set; }
+        public string NombreExamen { get; set; }
+    }
 }
