@@ -1,5 +1,6 @@
 ﻿using BusinessLayer;
 using BusinessLayer.Interfaces;
+using DataLayer;
 using Enums;
 using Model.Entidades;
 using Model.ViewModels;
@@ -142,6 +143,29 @@ namespace NetLab.Controllers
             var solicitantes = solicitanteBL.GetListaSolicitante(nombre);
             var resultado = solicitantes.Select(x => new { id = x.idSolicitante, name = string.Format("{0} - {1} {2} {3}", x.codigoColegio, x.apellidoPaterno, x.apellidoMaterno, x.Nombres) }).ToList();
             return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+
+        //[AllowAnonymous]
+        public JsonResult ObtenerEstadoReniec()
+        {
+            var pacienteDal = new PacienteDal();
+            return Json(pacienteDal.EstadoReniec(), JsonRequestBehavior.AllowGet);
+        }
+
+        //[AllowAnonymous]
+        public ActionResult DesactivarReniec()
+        {
+            var bl = new CoreBl();
+            bl.DesactivarReniec();
+            return new EmptyResult();
+        }
+
+        //[AllowAnonymous]
+        public ActionResult ActivarReniec()
+        {
+            var bl = new CoreBl();
+            bl.ActivarReniec();
+            return new EmptyResult();
         }
     }
 }

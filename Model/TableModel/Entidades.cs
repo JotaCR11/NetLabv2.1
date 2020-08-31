@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 namespace Model.Entidades
 {
+    [Serializable]
     public class Orden : EntidadBase
     {
         public Guid IdOrden { get; set; }
@@ -30,7 +31,7 @@ namespace Model.Entidades
             TipoRegistro = TipoRegistroOrden.VACIO;
         }
     }
-
+    [Serializable]
     public class OrdenExamen : EntidadBase
     {
         public Guid IdOrdenExamen { get; set; }
@@ -45,7 +46,7 @@ namespace Model.Entidades
             OrdenMuestraList = new List<OrdenMuestra>();
         }
     }
-
+    [Serializable]
     public class OrdenMuestra : EntidadBase
     {
         public Guid IdOrdenMuestra { get; set; }
@@ -67,13 +68,13 @@ namespace Model.Entidades
             Estado = 1;
         }
     }
-
+    [Serializable]
     public class OrdenExamenOrdenMuestra : EntidadBase
     {
         public Guid IdOrdenExamen { get; set; }
         public Guid IdOrdenMuestra { get; set; }
     }
-
+    [Serializable]
     public class OrdenMaterial : EntidadBase
     {
         public Guid IdOrdenMaterial { get; set; }
@@ -93,7 +94,7 @@ namespace Model.Entidades
             IdOrdenMaterial = Guid.NewGuid();
         }
     }
-
+    [Serializable]
     public class OrdenResultadoAnalito
     {
         public Guid IdOrdenResultadoAnalito { get; set; }
@@ -110,7 +111,7 @@ namespace Model.Entidades
             FechaRegistro = DateTime.Now;
         }
     }
-
+    [Serializable]
     public class OrdenDatoClinico : EntidadBase
     {
         public Guid IdOrdenDatoClinico { get; set; }
@@ -126,7 +127,7 @@ namespace Model.Entidades
             IdOrdenDatoClinico = Guid.NewGuid();
         }
     }
-
+    [Serializable]
     public class Paciente :EntidadBase
     {
         public Guid IdPaciente { get; set; }
@@ -146,20 +147,20 @@ namespace Model.Entidades
         public string TipoSeguroSalud { get; set; }
         public string OtroSeguroSalud { get; set; }
     }
-
+    [Serializable]
     public class Examen : EntidadBase
     {
         public Guid IdExamen { get; set; }
         public string Nombre { get; set; }
         public int IPruebarapida { get; set; }
     }
-
+    [Serializable]
     public class TipoMuestra
     {
         public int idTipoMuestra { get; set; }
         public string nombre { get; set; }
     }
-
+    [Serializable]
     public class EntidadBase
     {
         public int IdUsuarioRegistro { get; set; }

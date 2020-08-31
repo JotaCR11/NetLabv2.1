@@ -299,5 +299,17 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idEstablecimientoEnvio", orden.EstablecimientoEnvioId);
             objCommand.ExecuteNonQuery();
         }
+
+        public void DesactivarReniec()
+        {
+            var objCommand = GetSqlCommand("pNLU_DesactivarReniec");
+            objCommand.ExecuteNonQuery();
+        }
+
+        public void ActivarReniec()
+        {
+            var objCommand = GetSqlCommand("pNLU_ActivarReniec");
+            objCommand.ExecuteNonQuery();
+        }
     }
 }
