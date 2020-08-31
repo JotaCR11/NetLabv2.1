@@ -2,12 +2,14 @@
 using BusinessLayer.Interfaces;
 using Enums;
 using Model.Entidades;
+using Model.ViewModels;
 using NetLab.App_Code;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Utilitario;
 
 namespace NetLab.Controllers
 {
@@ -78,11 +80,20 @@ namespace NetLab.Controllers
 
         public JsonResult ObtenerExamenesPorNombre(int genero, int idenfermedad, string nombre)
         {
-            var examenList = ObtenerExamenes(genero, idenfermedad);
-            examenList = string.IsNullOrWhiteSpace(nombre) ? examenList : examenList.Where(x => x.Nombre.ToLower().Contains(nombre.Trim().ToLower())).ToList();
-
-            var resultado = examenList.Select(x => new { id = x.IdExamen.ToString(), name = x.Nombre }).ToList();
-            return Json(resultado, JsonRequestBehavior.AllowGet);
+            try
+            {
+                var examenList = ObtenerExamenes(genero, idenfermedad);
+                examenList = string.IsNullOrWhiteSpace(nombre) ? examenList : examenList.Where(x => x.Nombre.ToLower().Contains(nombre.Trim().ToLower())).ToList();
+                //List<ExamenesVM> examenes = new List<ExamenesVM>();
+                //examenList.ForEach(x => examenes.Add(new ExamenesVM { IdExamen = x.IdExamen, NombreExamen = x.Nombre }));
+                var resultado = examenList.Select(x => new { id = x.IdExamen.ToString(), name = x.Nombre }).ToList();
+                return Json(resultado, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                new bsPage().LogError(ex, "LogNetLab", "", " ObtenerExamenesPorNombre ");
+                throw ex;
+            }
         }
 
         public List<Examen> ObtenerExamenes(int genero, int idenfermedad)
