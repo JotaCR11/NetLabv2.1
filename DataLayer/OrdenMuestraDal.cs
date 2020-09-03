@@ -2873,10 +2873,12 @@ namespace DataLayer
             return solicitud;
         }
 
-        public string ListarSolicitudSalidaMuestraRomPorFormato(string formulario)
+        public string ListarSolicitudSalidaMuestraRomPorFormato(string formulario, int tipo, int idUsuario)
         {
             var objCommand = GetSqlCommand("pNLS_ListarSolicitudSalidaMuestraPorFormato");
             InputParameterAdd.Varchar(objCommand, "formato", formulario);
+            InputParameterAdd.Int(objCommand, "tipo", tipo);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             string solicitud = objCommand.ExecuteScalar().ToString();
             return solicitud;
         }
