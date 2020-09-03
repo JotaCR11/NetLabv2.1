@@ -1735,7 +1735,7 @@ namespace NetLab.Controllers
         public ActionResult ExportarSolicitudExcel(string formato)
         {
             DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
-            string _formato = dal.ListarSolicitudSalidaMuestraRomPorFormato(formato);
+            string _formato = dal.ListarSolicitudSalidaMuestraRomPorFormato(formato,1,Logueado.idUsuario);
 
             DataTable DTexcelDatos = ConvertStringToDatatable(_formato);
 
@@ -1757,7 +1757,7 @@ namespace NetLab.Controllers
         public ActionResult ExportarSolicitudPDF(string formato)
         {
             DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
-            string _formato = dal.ListarSolicitudSalidaMuestraRomPorFormato(formato);
+            string _formato = dal.ListarSolicitudSalidaMuestraRomPorFormato(formato,2,Logueado.idUsuario);
             List<OrdenSolicitudSalidaMuestra> ListOrden = new List<OrdenSolicitudSalidaMuestra>();
 
             if (_formato.Length > 0)
