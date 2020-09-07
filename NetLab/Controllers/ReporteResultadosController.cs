@@ -11,6 +11,7 @@ using System.IO;
 using Model;
 using Utilitario;
 using System.Configuration;
+using System.Linq;
 /*****************************/
 //using iTextSharp.text;
 //using iTextSharp.text.pdf;
@@ -69,7 +70,7 @@ namespace NetLab.Controllers
                 var examenes = _reporteResultadosBl.GetDetalleExamenes(idOrden, idLaboratorio, resultados);
                 lineacorte = string.Format(" - examenes is null: {0} - ", examenes == null);
                 //var interpretacion = _reporteResultadosBl.GetInterpretacionExamen(resultados);
-
+                var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(idLaboratorio, examenes.First().FechaHoraEmision);
                 if (laboratorioUsuario.LogoRegional != null)
                 {
                     lineacorte = " - antes de GetClientLogoReg - ";
@@ -173,6 +174,7 @@ namespace NetLab.Controllers
 
                 //var interpretacion = _reporteResultadosBl.GetInterpretacionExamen(resultados);
 
+                var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(idLaboratorio, examenes.First().FechaHoraEmision);
                 string imageBase64Data = string.Empty;
                 string imageDataURL = string.Empty;
 
@@ -206,8 +208,9 @@ namespace NetLab.Controllers
                     Orden = ordenResultado,
                     Laboratorio = laboratorioUsuario,
                     Muestras = muestras,
-                    Examenes = examenes//,
+                    Examenes = examenes,//,
                                        //Interpretacion = interpretacion
+                    CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
                 };
                 var PrintCabeceraEESS = "";
                 var PrintCabeceraPaciente = "";
