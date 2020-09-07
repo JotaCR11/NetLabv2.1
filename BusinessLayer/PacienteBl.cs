@@ -637,5 +637,13 @@ namespace BusinessLayer
                 return pacienteDal.BuscarPacientePorNroDocumentoEnPRK(nroDocumento);
             }
         }
+
+        public List<Paciente> ConsultaPacienteSolicitudVIH(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.ConsultaPacienteSolicitudVIH(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
+            }
+        }
     }
 }

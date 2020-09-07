@@ -691,16 +691,7 @@ namespace DataLayer
                     Nombres = Converter.GetString(row, PacienteDal.NOMBRES),
                     Genero = Converter.GetInt(row, PacienteDal.GENERO),
                     FechaNacimiento = Converter.GetDateTime(row, PacienteDal.FECHA_NACIMIENTO),
-                    TipoDocumento = Converter.GetInt(row, PacienteDal.TIPO_DOCUMENTO),
                     NroDocumento = Converter.GetString(row, PacienteDal.NRO_DOCUMENTO),
-                    UbigeoReniec = new Ubigeo
-                    {
-                        Id = Converter.GetString(row, PacienteDal.ID_UBIGEO_RENIEC),
-                        Departamento = Converter.GetString(row, "departamentoReniec"),
-                        Provincia = Converter.GetString(row, "provinciaReniec"),
-                        Distrito = Converter.GetString(row, "distritoReniec"),
-                    },
-                    DireccionReniec = Converter.GetString(row, PacienteDal.DIRECCION_RENIEC),
                     UbigeoActual = new Ubigeo
                     {
                         Id = Converter.GetString(row, PacienteDal.ID_UBIGEO_ACTUAL),
@@ -709,25 +700,15 @@ namespace DataLayer
                         Distrito = Converter.GetString(row, "distritoActual")
                     },
                     DireccionActual = Converter.GetString(row, PacienteDal.DIRECCION_ACTUAL),
-                    TelefonoFijo = Converter.GetString(row, PacienteDal.TELEFONO_FIJO),
                     Celular1 = Converter.GetString(row, PacienteDal.CELULAR_1),
-                    Celular2 = Converter.GetString(row, PacienteDal.CELULAR_2),
-                    correoElectronico = Converter.GetString(row, PacienteDal.CORREO_ELECTRONICO),
-                    ocupacion = Converter.GetString(row, PacienteDal.OCUPACION),
-                    tipoSeguroSalud = Converter.GetInt(row, PacienteDal.TIPO_SEGURO_SALUD),
-                    otroSeguroSalud = Converter.GetString(row, PacienteDal.OTRO_SEGURO_SALUD),
-                    tipoSeguro = Converter.GetString(row, "tipoSeguro"),
-                    estatus = Converter.GetInt(row, PacienteDal.ESTATUS),
-                    //edadAnios = Converter.GetInt(row,PacienteDal.EDAD_ANIOS),
                     edadAnios = Converter.GetInt(row, "Edad"),
-                    edadMeses = Converter.GetInt(row, PacienteDal.EDAD_MESES)
                 };
             }
 
             if (DataCV.Rows.Count > 0)
             {
                 var cv = DataCV.Rows[0];
-                paciente.Resultado.Resultado = RetornaResultado(new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(new DalConverter.SerializarResultado().DeserializarResultados(cv["resultado"].ToString())));
+                paciente.Resultado.Resultado = Converter.GetString(cv, "convResultado");
                 paciente.Resultado.FechaHoraEmision = Converter.GetString(cv, "fechaColeccion");
                 paciente.CodigoOrden = Converter.GetString(cv, "codigoOrden");
             }
@@ -742,7 +723,7 @@ namespace DataLayer
             if (DataCD.Rows.Count > 0)
             {
                 var cd = DataCD.Rows[0];
-                paciente.ResultadoCD4 = RetornaResultado(new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(new DalConverter.SerializarResultado().DeserializarResultados(cd["resultado"].ToString())));
+                paciente.ResultadoCD4 = Converter.GetString(cd, "convResultado");
                 paciente.FechaResultadoCD4 = Converter.GetString(cd, "fechaColeccion");
                 paciente.CodigoCD4 = Converter.GetString(cd, "codigoOrden");
             }
@@ -1227,6 +1208,81 @@ namespace DataLayer
             var reniec = objCommand.ExecuteScalar();
             estado = (Boolean)reniec;
             return estado;
+        }
+
+        public List<Paciente> ConsultaPacienteSolicitudVIH(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombres)
+        {
+            var ListaPaciente = new List<Paciente>();
+            var cnn = "";
+            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
+            {
+                if (c.Name.StartsWith("DefaultConnection"))
+                {
+                    cnn = c.Name;
+                }
+
+            }
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_ConsultaPacienteSolicitudVIH", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    //comando.BeginExecuteNonQuery();
+                    comando.Parameters.Add(new SqlParameter("@tipoDocumento", System.Data.SqlDbType.Int)).Value = tipoDocumento;
+                    comando.Parameters.Add(new SqlParameter("@nroDocumento", System.Data.SqlDbType.VarChar)).Value = nroDocumento;
+                    comando.Parameters.Add(new SqlParameter("@apellidoPaterno", System.Data.SqlDbType.VarChar)).Value = apellidoPaterno;
+                    comando.Parameters.Add(new SqlParameter("@apellidoMaterno", System.Data.SqlDbType.VarChar)).Value = apellidoMaterno;
+                    comando.Parameters.Add(new SqlParameter("@nombres", System.Data.SqlDbType.VarChar)).Value = nombres;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Paciente();
+                                obj.IdPaciente = (Guid)reader["idPaciente"];
+                                obj.ApellidoPaterno = reader["apellidoPaterno"].ToString();
+                                obj.ApellidoMaterno = reader["apellidoMaterno"].ToString();
+                                obj.Nombres = reader["nombres"].ToString();
+                                //obj.generoNombre = reader["genero"].ToString();
+                                //obj.FechaNacimiento = (DateTime)reader["fechaNacimiento"];
+                                //obj.edadAnios = (int)reader["Edad"];
+                                obj.tipoDocumentoNombre = reader["tipoDocumento"].ToString();
+                                obj.NroDocumento = reader["nroDocumento"].ToString();
+                                //obj.Celular1 = reader["celular1"].ToString();
+                                //obj.UbigeoActual = new Ubigeo();
+                                //obj.UbigeoActual.Departamento = reader["departamentoActual"].ToString();
+                                //obj.UbigeoActual.Provincia = reader["provinciaActual"].ToString();
+                                //obj.UbigeoActual.Distrito = reader["distritoActual"].ToString();
+                                ListaPaciente.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return ListaPaciente;
+        }
+
+        public string ConsultaHistorialPacienteVIH(Guid idPaciente)
+        {
+            var objCommand = GetSqlCommand("pNLS_ConsultaHistorialResultadosPacienteVIH");
+            InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
+            string resultado = objCommand.ExecuteScalar().ToString();
+            return resultado;
         }
     }
 }

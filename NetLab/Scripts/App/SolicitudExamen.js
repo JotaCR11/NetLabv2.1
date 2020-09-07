@@ -130,3 +130,47 @@
         //    });
     });
 });
+
+function SolicitudExamenVih(idPaciente, tipo) {
+    debugger;
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "SolicitudExamen/SolicitudExamenVih",
+        data: {
+            idPaciente: idPaciente,
+            tipoSolicitud: tipo
+        }
+    });
+}
+
+function HistorialPacienteVIH(idPaciente) {
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "SolicitudExamen/ConsultaHistorialPacienteVIH",
+        data: {
+            idPaciente: idPaciente
+        },
+        success: function (result) {
+            var lista = [];
+            var resultado = [];
+
+            if (result.length > 0) {
+                lista = result.split('$');
+                var contenido = "";
+                contenido += "<table id='dtResultado' class='table - responsive'><thead><tr><th>Nro Oficio</th><th>Código Orden</th><th>Fecha Obtención</th><th>Examen</th>";
+                contenido += "<th>Componente</th><th>Resultado</th><th>Fecha Publicacion Resultado</th><th>EESS-Origen</th><th>EESS-Destino</th></tr></thead>";
+                for (var i = 0; i < lista.length; i++) {
+                    resultado = lista[i].split('|');
+                    contenido += "<tr><td>" + resultado[0] + "</td><td>" + resultado[1] + "</td><td>" + resultado[2] + "</td><td>" + resultado[3] + "</td><td>" + resultado[4] + "</td>";
+                    contenido += "<td>" + resultado[5] + "</td><td>" + resultado[6] + "</td><td>" + resultado[7] + "</td><td>" + resultado[8] + "</td></tr>";
+                }
+                contenido += "</table>";
+            }
+
+            $("#HistorialVIH").html(contenido);
+
+        }
+    });
+}

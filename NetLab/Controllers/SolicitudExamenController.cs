@@ -7,6 +7,7 @@ using BusinessLayer;
 using System.Web.Mvc;
 using BusinessLayer.Compartido;
 using BusinessLayer.Compartido.Enums;
+using DataLayer;
 
 namespace NetLab.Controllers
 {
@@ -28,7 +29,7 @@ namespace NetLab.Controllers
             ViewBag.tipoDocumentoList = tipoDocumentoList;
             PacienteBl paciente = new PacienteBl();
             List<Paciente> listPaciente = new List<Paciente>();
-            listPaciente = paciente.ObtenerHistorialPaciente(tipoDocumentoCriteria, nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
+            listPaciente = paciente.ConsultaPacienteSolicitudVIH(tipoDocumentoCriteria, nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
             return View(listPaciente);
         }
 
@@ -97,6 +98,13 @@ namespace NetLab.Controllers
                 throw ex;
             }
             return View(solicitud);
+        }
+
+        public string ConsultaHistorialPacienteVIH(Guid idPaciente)
+        {
+            var dal = new PacienteDal();
+            string histPaciente = dal.ConsultaHistorialPacienteVIH(idPaciente);
+            return histPaciente;
         }
     }
 }
