@@ -253,5 +253,12 @@ namespace DataLayer.Reportes
             return OrdenResultadoConvertTo.Kobos(Execute(objCommand));
 
         }
+        public CargoUsuarioEstablecimiento CargoUsuarioEstablecimiento(int idEstablecimiento, string fechaVerificacion )
+        {
+            var objCommand = GetSqlCommand("pNLS_CargoUsuarioEstablecimientoId");
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Varchar(objCommand, "fechaVerificacion", fechaVerificacion);
+            return OrdenResultadoConvertTo.CargoUsuarioEstablecimiento(Execute(objCommand));
+        }
     }
 }

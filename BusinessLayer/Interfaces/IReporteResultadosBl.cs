@@ -13,6 +13,7 @@ namespace BusinessLayer.Interfaces
         List<ExamenResultado> GetExamenes(Guid idOrden);
         List<ExamenResultadoDetalle> GetDetalleExamenes(Guid idOrden, Guid idExamen);
         List<ExamenResultadoDetalle> GetDetalleExamenes(Guid idOrden, int idLaboratorioDestino, string[] idOrdenExamen);
-        //List<ExamenResultadoInterpretacion> GetInterpretacionExamen(Guid[] idOrdenExamen);
+        //List<ExamenResultadoInterpretacion> GetInterpretacionExamen(Guid[] idOrdenExamen 
+        CargoUsuarioEstablecimiento CargoUsuarioEstablecimiento(int idEstablecimiento, string fechaVerificacion);
     }
 }

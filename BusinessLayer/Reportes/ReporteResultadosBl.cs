@@ -204,7 +204,12 @@ namespace BusinessLayer.Reportes
             }
         }
 
-
-
+        public CargoUsuarioEstablecimiento CargoUsuarioEstablecimiento(int idEstablecimiento, string fechaVerificacion)
+        {
+            using (var reporteResultadoDal = new ReporteResultadoDal())
+            {
+                return reporteResultadoDal.CargoUsuarioEstablecimiento(idEstablecimiento, fechaVerificacion.Substring(0,10));
+            }
+        }
     }
 }
