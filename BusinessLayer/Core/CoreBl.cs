@@ -110,11 +110,11 @@ namespace BusinessLayer
             }
         }
 
-        public void FinalizarCreacionOrden(CrearOrdenVM orden)
+        public string FinalizarCreacionOrden(CrearOrdenVM orden)
         {
             using (var dal = new CoreDal())
             {
-                dal.FinalizarCreacionOrden(orden);
+                return dal.FinalizarCreacionOrden(orden);
             }
         }
 

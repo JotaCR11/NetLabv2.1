@@ -155,6 +155,7 @@ namespace NetLab.Controllers
         public ActionResult Guardar(CrearOrdenVM model)
         {
             var watch = Stopwatch.StartNew();
+            string mensajeResultado = string.Empty;
             try
             {
                 var datosclinicos = model.OrdenDatosClinicos.Where(x => !string.IsNullOrWhiteSpace(x.Valor)).ToList();
@@ -164,7 +165,7 @@ namespace NetLab.Controllers
                 using (var bl = new CoreBl())
                 {
                     bl.CrearOrdenDatosClinicos(datosclinicos, model.OrdenExamenes);
-                    bl.FinalizarCreacionOrden(model);
+                    mensajeResultado = bl.FinalizarCreacionOrden(model);
                 }
 
                 var recepcionbl = new RecepcionBl();
@@ -182,7 +183,10 @@ namespace NetLab.Controllers
 
                 watch.Stop();
                 new bsPage().LogInfo("LogNetLab", "OrdenNuevo - Guardar - Info ", $" Info OrdenNuevo - Guardar - Tiempo transcurrido: {watch.ElapsedMilliseconds} ms");
-                return RedirectToAction("SearchRecepcion", "Paciente");
+
+                if(!string.IsNullOrWhiteSpace(mensajeResultado)) ViewBag.textoRegistro = mensajeResultado;
+
+                return RedirectToAction("SearchRecepcion", "Paciente", new { mensajeregistro = mensajeResultado });
             }
             catch (Exception ex)
             {
