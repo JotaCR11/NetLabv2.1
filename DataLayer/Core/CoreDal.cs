@@ -61,7 +61,7 @@ namespace DataLayer
                 {
                     IdOrden = idorden,
                     CodigoOrden= Converter.GetString(row, "CodigoOrden"),
-                    TipoRegistro = Converter.GetBool(row, "TipoRegistro") ? TipoRegistroOrden.ORDEN_RECEPCION : TipoRegistroOrden.VACIO,
+                    TipoRegistro = Converter.GetBool(row, "TipoRegistro") ? TipoRegistroOrden.ORDEN_RECEPCION : TipoRegistroOrden.SOLO_ORDEN,
                     Estatus = Converter.GetInt(row, "estatus"),
                     Estado = Converter.GetInt(row, "Estado"),
                     FechaRegistro = Converter.GetDateTime(row, "FechaRegistro"),
@@ -283,7 +283,7 @@ namespace DataLayer
             return table;
         }
 
-        public void FinalizarCreacionOrden(CrearOrdenVM orden)
+        public string FinalizarCreacionOrden(CrearOrdenVM orden)
         {
             var objCommand = GetSqlCommand("pNLU_FinalizarOrdenCore");
             InputParameterAdd.Guid(objCommand, "idOrden", orden.Orden.IdOrden);
@@ -297,7 +297,11 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "observaciones", orden.Observacion);
             InputParameterAdd.Int(objCommand, "idEstablecimientoOrigen", orden.EstablecimientoOrigenId);
             InputParameterAdd.Int(objCommand, "idEstablecimientoEnvio", orden.EstablecimientoEnvioId);
+            OutputParameterAdd.Varchar(objCommand, "mensajeresultado", 200);
             objCommand.ExecuteNonQuery();
+            //ExecuteNonQuery(objCommand);
+            return (string)objCommand.Parameters["@mensajeresultado"].Value;
+
         }
 
         public void DesactivarReniec()
