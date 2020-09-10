@@ -167,5 +167,10 @@ namespace NetLab.Controllers
             bl.ActivarReniec();
             return new EmptyResult();
         }
+
+        public ActionResult DescargaResultados(Guid id)
+        {
+            return new EmptyResult();
+        }
     }
 }
