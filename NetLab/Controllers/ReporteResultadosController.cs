@@ -113,7 +113,8 @@ namespace NetLab.Controllers
                     PageMargins = new Margins(10, 10, 30, 10),
                     CustomSwitches = customSwitches
                 };
-                //return View("Index", model);
+
+                ///return View("Index", model);
                 //return new ViewAsPdf("Index", model);}
             }
             catch (Exception ex)

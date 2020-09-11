@@ -28,6 +28,21 @@
 <body>
 
     <div id="reporte" style="text-align: center">
+
+        @if (inacal == 1)
+        {
+            <div id="header" class="block">
+                <div class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
+                    <div class="column-inacal" style="padding-left:30px;padding-top:20px;float:left;">
+                        <h2><b>LABORATORIO ACREDITADO POR EL ORGANISMO DE ACREDITACIÓN</b></h2>
+                        <h2><b>INACAL - DA CON REGISTRO N° LClin - 003</b></h2>
+                    </div>
+                    <div class="column-right" style="padding-top:15px;float:right;">
+                        <img src="~/img/LogoInacal.jpg"/>
+                    </div>
+                </div>
+            </div>
+        }
         <div id="header" class="block">
             <div class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
                 <div class="column-left" style="width:30%">
@@ -41,7 +56,7 @@
                         <img src="~/img/logo regional.png" alt="" width="75" height="75" />
                     }
                 </div>
-                <div class="column-center" style="margin-top: 15px !important;width:36%">
+                <div class="column-center" style="margin-top: 15px !important;width:38%">
                     <div>
                         @if (Model.Laboratorio.UbigeoLaboratorio != null && Model.Laboratorio.CodigoInstitucion == 12)
                         {
@@ -62,22 +77,14 @@
                     </div>
                     <div>
                         @*@if (Model.Laboratorio.IdDisa != "0 ")
-                        {
-                        <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
-                        }*@
+                            {
+                            <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
+                            }*@
                         @if (Model.Laboratorio.CodigoInstitucion == 12)
                         {
                             if (Model.Laboratorio.IdDisa != "6 ")
                             {
-                                if (Model.Laboratorio.CodigoUnico == "00011875")
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                                }
-                                else
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                                }
-
+                                <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
                             }
                             else
                             {
@@ -117,49 +124,16 @@
                         }
                     </div>
                 </div>
-                @*<div class="column-right" style="width:30%">
-                    @if (Model.Laboratorio.Logo != null && inacal == 0)
+                <div class="column-right" style="width:30%">
+                    @if (Model.Laboratorio.Logo != null)
                     {
-                        <img src="@ViewBag.ImageData" class="LogoInstitucional" />
-                    }
-                    else if (Model.Laboratorio.Logo != null && inacal == 1)
-                    {
-                        <img src="~/img/LogoInacal.jpg" alt="" width="120" height="75" />
                         <img src="@ViewBag.ImageData" class="LogoInstitucional" />
                     }
                     else
                     {
                         <img src="~/img/logo institucional.png" alt="" width="75" height="75" />
                     }
-                </div>*@
-
-                @if (Model.Laboratorio.Logo != null)
-                {
-                    if (inacal == 0)
-                    {
-                        <div class="column-right" style="width:30%">
-                            <img src="@ViewBag.ImageData" class="LogoInstitucional" />
-                        </div>
-                    }
-                    else
-                    {
-                        <div class="column-right" style="padding-right:30px;padding-top:1%;">
-                            <img src="~/img/LogoInacal.jpg" class="Logo50" style="position:relative;" />
-                            <img src="@ViewBag.ImageData" class="Logo50" style="position:fixed;" />
-                        </div>
-                    }
-
-                }
-                else
-                {
-                    <div class="column-right" style="width:30%">
-                        <img src="~/img/logo institucional.png" alt="" width="75" height="75" />
-                    </div>
-
-                }
-
-
-
+                </div>
             </div>
             <div>
                 <span style="font-size:small">INFORME DE RESULTADO N° @Model.Orden.NumeroInforme</span>
@@ -641,12 +615,12 @@
 
 
                 @*<div style="text-align:left; padding-left:10px;padding-right:10px;">
-                    INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
-                    <br />
-                    FECHA DE PRUEBA RÁPIDA: 30/03/2020
-                    <br />
-                    RESULTADO: IgG REACTIVO
-                </div>*@
+                        INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
+                        <br />
+                        FECHA DE PRUEBA RÁPIDA: 30/03/2020
+                        <br />
+                        RESULTADO: IgG REACTIVO
+                    </div>*@
             </div><br /><br /><br />
             if (!string.IsNullOrWhiteSpace(mensajeobservacion))
             {
@@ -654,25 +628,19 @@
                     <p style="font-weight:bold;">@mensajeobservacion</p>
                 </div><br />
             }
-            if (inacal == 1)
-            {
-                <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
-                    <p style="font-weight:bold;">LABORATORIO ACREDITADO POR EL ORGANISMO DE ACREDITACIÓN INACAL - DA CON REGISTRO N° LClin - 003</p>
-                </div><br />
-            }
         }
 
         @*<br />
-        <br />*@
+            <br />*@
         @*<div class="block">
-        <div class="column2-right">
-        <div class="column2-right">
-        <div>
-        <span style="font-size:small">Lab. Verificador: </span>@Model.Orden.EstablecimientoDestino
-        </div>
-        </div>
-        </div>
-        </div>*@
+            <div class="column2-right">
+            <div class="column2-right">
+            <div>
+            <span style="font-size:small">Lab. Verificador: </span>@Model.Orden.EstablecimientoDestino
+            </div>
+            </div>
+            </div>
+            </div>*@
         <div style="height: 70px"></div>
         <div class="block">
             <div class="column2-left" style="margin-top: 25px !important;">
@@ -717,37 +685,37 @@
             </div>
             <div class="column2-left" style="margin-top: 25px !important;"></div>
             @*<div class="block" style="border-radius: 10px 10px 10px 10px;">
-                <div class="row">
-                    <div class="column2-left">
-                        <div class="row">
-                            <span><b>VERIFICADO POR: </b></span><label>@Model.Orden.Validador.Nombre</label>
-                            <br />
-                            <span><b>AUTORIZADO POR: </b></span><label>@Model.Orden.Validador.Nombre</label>
-                        </div>
-                        <div style="display: inline-block">
-                            @if (@ViewBag.ImageSello != null)
-                            {
-                                <img src="@ViewBag.ImageSello" alt="" width="100" height="100" />
-                            }
+                    <div class="row">
+                        <div class="column2-left">
+                            <div class="row">
+                                <span><b>VERIFICADO POR: </b></span><label>@Model.Orden.Validador.Nombre</label>
+                                <br />
+                                <span><b>AUTORIZADO POR: </b></span><label>@Model.Orden.Validador.Nombre</label>
+                            </div>
+                            <div style="display: inline-block">
+                                @if (@ViewBag.ImageSello != null)
+                                {
+                                    <img src="@ViewBag.ImageSello" alt="" width="100" height="100" />
+                                }
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>*@
+                </div>*@
 
         </div>
         <div style="height: 40px"></div>
         @* <div class="block">
-        <div id="fechaReporte" class="column2-left" style="text-align: left">
-        <span>Fecha de consulta del reporte: </span><span>@DateTime.Now.ToShortDateString()</span> - <span>@DateTime.Now.ToString("HH:mm:ss")</span>
-        </div>
-        <div class="column2-right">
-        </div>
-        </div>*@
-    </div>
-        @*<div class="footer" style="height:100px;">
-            Página <span id="page"></span> de <span id="topage"></span>
+            <div id="fechaReporte" class="column2-left" style="text-align: left">
+            <span>Fecha de consulta del reporte: </span><span>@DateTime.Now.ToShortDateString()</span> - <span>@DateTime.Now.ToString("HH:mm:ss")</span>
+            </div>
+            <div class="column2-right">
+            </div>
             </div>*@
-    </body>
+    </div>
+    @*<div class="footer" style="height:100px;">
+        Página <span id="page"></span> de <span id="topage"></span>
+        </div>*@
+</body>
 </html>
 
 <style type="text/css">
@@ -766,6 +734,13 @@
     .column-right {
         height: 100px;
         line-height: 100px;
+    }
+
+    .column-inacal {
+        margin-left: 0px;
+/*        display: flex;*/
+        align-items: center;
+/*        width:70%;*/
     }
 
     .LogoInstitucional {
@@ -799,10 +774,5 @@
         display: block;
         clear: both;
         page-break-after: always;
-    }
-
-    .Logo50 {
-        vertical-align: middle;
-        
     }
 </style>
