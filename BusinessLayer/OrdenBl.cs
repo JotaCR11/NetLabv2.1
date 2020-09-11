@@ -1136,5 +1136,13 @@ namespace BusinessLayer
                 return ordendal.ListOrdenMuestraLinealkobo(dato);
             }
         }
+
+        public bool VerificarExisteExamenPorPaciente(Guid idPaciente, int idLaboratorio, Guid idExamen, DateTime fechaColeccion)
+        {
+            using (var dal = new OrdenDal())
+            {
+                return dal.VerificarExisteExamenPorPaciente(idPaciente, idLaboratorio, idExamen, fechaColeccion);
+            }
+        }
     }
 }

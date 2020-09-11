@@ -48,7 +48,7 @@
                     }
                 </select>
                 @if (ViewBag.valueEnfermedadPreSeleccionada != null)
-            {
+                {
                     <script type="text/javascript">
                         $("#idEnfermedad").val(@ViewBag.valueEnfermedadPreSeleccionada).trigger("liszt:updated");
                     </script>
@@ -88,7 +88,7 @@
                     }
                 </select>
                 @if (ViewBag.valueLaboratorioPreSeleccionada != null)
-            {
+                {
                     <script type="text/javascript">
                         $("#idLaboratorio").val(@ViewBag.valueLaboratorioPreSeleccionada).trigger("liszt:updated");
                     </script>
@@ -115,8 +115,8 @@
                     }
                 </select>
                 @if (ViewBag.valueExamenPreSeleccionada != null)
-            {
-            <script type="text/javascript">
+                {
+                    <script type="text/javascript">
                         $("#idExamen").val('@ViewBag.valueExamenPreSeleccionada').trigger("chosen:updated");
                         $.ajax(
                           {
@@ -129,7 +129,7 @@
                               $("#idTipoMuestra").val(@ViewBag.idTipoMuestra).trigger("chosen:updated");
                           }
                           );
-            </script>
+                    </script>
                 }
             </div>
             <div class="obligatorio">
@@ -242,7 +242,9 @@
             </div>
         </div>*@
     @*Alexander Buchelli - inicio - fecha 24/08/17 - se cambiaron los enlaces por botones*@
-
+    <div id="validacionexamenpacientedivid" class="alert alert-danger" role="alert" style="display:none;">
+        <strong>Inválido!</strong> El paciente ya cuenta con este examen.
+    </div>
     <div class="divRow">
         <div style="clear: both; float: left" class="labelPopup">&nbsp;</div>
         <div class="controlPopup" style="float: left">
@@ -256,12 +258,12 @@
 
     </div>
     @*<div style="float: right">
-        <a class="btn btn-default btn-sm text-center" href="@Url.Action("Index", "Catalogo")"
-           type="submit"
-           id="showCatalogo"
-           style="color: blue"
-           target="_blank"><span class="glyphicon glyphicon-book"> Ver Catálogo</span></a>
-    </div>*@
+            <a class="btn btn-default btn-sm text-center" href="@Url.Action("Index", "Catalogo")"
+               type="submit"
+               id="showCatalogo"
+               style="color: blue"
+               target="_blank"><span class="glyphicon glyphicon-book"> Ver Catálogo</span></a>
+        </div>*@
 </div>
 
 
