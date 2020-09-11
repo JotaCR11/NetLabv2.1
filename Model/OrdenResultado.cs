@@ -46,5 +46,6 @@ namespace Model
         public string FechaIngresoInsRom { get; set; }
 
         public string TipoDocumento { get; set; }
+        public int Inacal { get; set; }
     }
 }
