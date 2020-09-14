@@ -53,7 +53,8 @@ namespace DataLayer.DalConverter
                 EstablecimientoDestino = GetString(row, "EESS_LAB_Destino"),
                 NumeroInforme = GetInt(row, "numeroInforme"),
                 FechaIngresoInsRom = GetString(row, "fechaRecepcionRomINS"),
-                TipoDocumento = GetString(row, "TipoDocumento")           
+                TipoDocumento = GetString(row, "TipoDocumento"),
+                Inacal = GetInt(row,"Inacal")
             };
         }
         /// <summary>

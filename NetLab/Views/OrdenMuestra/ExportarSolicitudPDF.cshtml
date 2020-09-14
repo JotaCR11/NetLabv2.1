@@ -10,7 +10,7 @@
 <head>
     <link rel="stylesheet" href="~/Content/chosen.css">
     <title>Exportar Solicitud PDF</title>
-    @Styles.Render("~/Content/css")
+    @*@Styles.Render("~/Content/css")
     @Styles.Render("~/Content/cssHeader")
     @Styles.Render("~/Content/telerik/css")
     @Scripts.Render("~/bundles/modernizr")
@@ -19,7 +19,7 @@
     @Styles.Render("~/Content/TablaCSS.css")
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
-    @Scripts.Render("~/bundles/jquery-ui")
+    @Scripts.Render("~/bundles/jquery-ui")*@
 </head>
 <body>
     <center><h3>FORMATO SOLICITUD SALIDA DE MUESTRA N° @Model[0].formato</h3></center>
@@ -89,7 +89,27 @@
 </html>
 <style type="text/css">
 
-    tr {
+/*    tr {
         page-break-inside: avoid;
+    }*/
+
+    table, td, th {
+        border: 1px solid black;
+        font: 90% Arial;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    thead {
+        background-color: #337ab7;
+    }
+
+    th {
+        font-weight: bold;
+        height: 50px;
+        color: white;
     }
 </style>
