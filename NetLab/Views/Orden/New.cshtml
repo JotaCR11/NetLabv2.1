@@ -127,6 +127,7 @@
             @Html.HiddenFor(model => Model.Paciente.IdPaciente)
             @Html.HiddenFor(model => Model.Paciente.Genero)
 
+            <input type="hidden" value="@Model.Paciente.IdPaciente" id="idPaciente" />
             <input type="hidden" value="@Model.Paciente.Genero" id="idSexo" />
         </div>
         <br /><br />
