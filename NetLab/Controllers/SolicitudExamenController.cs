@@ -8,6 +8,8 @@ using System.Web.Mvc;
 using BusinessLayer.Compartido;
 using BusinessLayer.Compartido.Enums;
 using DataLayer;
+using Rotativa;
+using Rotativa.Options;
 
 namespace NetLab.Controllers
 {
@@ -46,7 +48,7 @@ namespace NetLab.Controllers
             solicitud.Solicitante.Nombres = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
             solicitud.Solicitante.correo = Logueado.correo;
             solicitud.Solicitante.telefonoContacto = Logueado.telefono;
-            ViewBag.TipoSolicitud = tipoSolicitud;
+            solicitud.tipoSolicitud = tipoSolicitud;
             Session["solicitud"] = solicitud;
             return View(solicitud);
         }
@@ -55,6 +57,7 @@ namespace NetLab.Controllers
         {
             SolicitudExamen solicitud = (SolicitudExamen)Session["solicitud"];
             Session["solicitud"] = null;
+            solicitud.fechaSolicitud = DateTime.Now.ToString();
             try
             {
                 if(solicitud != null)
@@ -76,20 +79,30 @@ namespace NetLab.Controllers
             {
                 throw ex;
             }
-            return View(solicitud);
+            //return View(solicitud);
+            return new ViewAsPdf("RegistroSolicitudGenotipificacion", solicitud)
+            {
+                FileName = "Solicitud N-" + solicitud.numeroSolicitud + '-' + solicitud.Paciente.NroDocumento + ".pdf",
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(10, 10, 30, 10)//,
+                //CustomSwitches = customSwitches
+            };
         }
 
-        public ActionResult RegistroSolicitudTropismo(string rbCriterio, string resultado)
+        public ActionResult RegistroSolicitudTropismo(string criterio, string CodigoOrden, string tipoSolicitud)
         {
             SolicitudExamen solicitud = (SolicitudExamen)Session["solicitud"];
             Session["solicitud"] = null;
+            solicitud.fechaSolicitud = DateTime.Now.ToString();
             try
             {
                 if (solicitud != null)
                 {
                     PacienteBl paciente = new PacienteBl();
-                    solicitud.Criterio = Convert.ToInt16(rbCriterio);
-                    solicitud.pResultado = resultado;
+                    solicitud.Criterio = Convert.ToInt16(criterio);
+                    solicitud.CodigoOrden = CodigoOrden;
+                    solicitud.tipoSolicitud = Convert.ToInt16(tipoSolicitud);
                     paciente.RegistroSolicitudTropismo(solicitud);
                 }
             }
@@ -97,7 +110,15 @@ namespace NetLab.Controllers
             {
                 throw ex;
             }
-            return View(solicitud);
+            //return View(solicitud);
+            return new ViewAsPdf("RegistroSolicitudTropismo", solicitud)
+            {
+                FileName = "Solicitud N-" + solicitud.numeroSolicitud + '-' + solicitud.Paciente.NroDocumento + ".pdf",
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(10, 10, 30, 10)//,
+                //CustomSwitches = customSwitches
+            };
         }
 
         public string ConsultaHistorialPacienteVIH(Guid idPaciente)

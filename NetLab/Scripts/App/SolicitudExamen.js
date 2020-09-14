@@ -26,15 +26,15 @@
         }
     });
 
-    function imprSelec(nombre) {
-        debugger;
-        var ficha = document.getElementById(nombre);
-        var ventimp = window.open(' ', 'popimpr');
-        ventimp.document.write(ficha.innerHTML);
-        ventimp.document.close();
-        ventimp.print();
-        ventimp.close();
-    }
+    //function imprSelec(nombre) {
+    //    debugger;
+    //    var ficha = document.getElementById(nombre);
+    //    var ventimp = window.open(' ', 'popimpr');
+    //    ventimp.document.write(ficha.innerHTML);
+    //    ventimp.document.close();
+    //    ventimp.print();
+    //    ventimp.close();
+    //}
 
     restaFechas = function (f1, f2) {
         var aFecha1 = f1.split('/');
@@ -48,101 +48,166 @@
 
     $("#btnEnviarGeno").on("click", function () {
         debugger;
-        //var criterio = $(':radio[name=rbCriterio]:checked').val();
-        var resultado = $('#resultado').val();
-        //var resulCv = resultado.replace(/[<,>.' 'A-Z/-]/gi, '');
-        //if (resulCv < 1000) {
-        //    jAlert("La carga viral debe ser mayor a 1000 copias para solicitar el examen de Genotipificación", "Alerta");
-        //}
+        var criterio = $(':radio[name=criterio]:checked').val();
+
+        var myDate = new Date();
+        var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+        var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+        var anio = myDate.getFullYear();
+        var fechaHoy = dia + '/' + mes + '/' + anio;
+
+        if (criterio == 0 || criterio == undefined || criterio == '') {
+            jAlert("Seleccione algún criterio para uso de la prueba de genotipificación", "Alerta");
+            return false;
+        }
+
+        if (criterio == 2) {
+            var resulCv = $('#resultadoCV').val();
+            var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
+            //var resulCv = resultado.replace(/[<,>.' 'A-Z/-]/gi, '');
+            if (resulCv < 1000) {
+                jAlert("La CV debe ser ≥1000 para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
+                return false;
+            }
+            var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
+            //if (dFechas < 30) {
+            //    jAlert("La fecha de la ultima Carga Viral es menor a 30", "Alerta");
+            //    return false;
+            //} else if (dFechas > 90) {
+            //    jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
+            //    return false;
+            //}
+        }
+        else if (criterio == 3) {
+            var ResultadoCD4 = $('#ResultadoCD4').val();
+            var FechaResultadoCD4 = $('#FechaResultadoCD4').val();
+            if (ResultadoCD4 < 100) {
+                jAlert("El CD4 debe ser ≥100 para solicitar la genotipificación a partir de ADN", "Alerta");
+                return false;
+            }
+            var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
+            if (dFechas < 30) {
+                jAlert("La fecha del ultimo CD4 es menor a 30", "Alerta");
+                return false;
+            } else if (dFechas > 90) {
+                jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
+                return false;
+            }
+        }
+
+        jAlert("La solicitud para el examen de Genotipificación se realizó satisfactoriamente", "Alerta");
+        $("#btnEnviarGeno").css("display", "none");
     });
 
     $("#btnEnviarTropismo").on("click", function () {
         debugger;
-        var codigoOrden = $("#CodigoOrden").val();
-        var idEstablecimiento = $("#idEstablecimiento").val();
-        var idCriterio = $(':radio[name=rbCriterio]:checked').val();
-        var idResultado = $(':input[name=resultado]:checked').val();
+        //var codigoOrden = $("#CodigoOrden").val();
+        //var idEstablecimiento = $("#idEstablecimiento").val();
+        //var idCriterio = $(':radio[name=rbCriterio]:checked').val();
+        var idCriterio = $(':radio[name=criterio]:checked').val();
+        //var idResultado = $(':input[name=resultado]:checked').val();
 
         if (idCriterio == "" || idCriterio == undefined) {
             jAlert("Debe elegir un criterio de uso para la solicitud de Tropismo", "¡Alerta!");
             return false;
         }
 
-        var fechaTropismo = $("#datepickerfechaTropismo").val();
-        if (fechaTropismo == "" || fechaTropismo == undefined) {
-            jAlert("Debe ingresar fecha de solicitud de Tropismo", "¡Alerta!");
-            return false;
-        }
-        var fechaObtencion = $("#datepickerfechaObtencion").val();
-        if (fechaObtencion == "" || fechaObtencion == undefined) {
-            jAlert("Debe ingresar fecha de obtención de Muestra", "¡Alerta!");
-            return false;
-        }
+        //var fechaTropismo = $("#datepickerfechaTropismo").val();
+        //if (fechaTropismo == "" || fechaTropismo == undefined) {
+        //    jAlert("Debe ingresar fecha de solicitud de Tropismo", "¡Alerta!");
+        //    return false;
+        //}
+        //var fechaObtencion = $("#datepickerfechaObtencion").val();
+        //if (fechaObtencion == "" || fechaObtencion == undefined) {
+        //    jAlert("Debe ingresar fecha de obtención de Muestra", "¡Alerta!");
+        //    return false;
+        //}
 
-        if (idResultado == 'arn') {
-            var fechacv = $("#FechaHoraEmisionCV").val();
-            if (fechacv == "" || fechacv == undefined || fechacv == "No presenta") {
-                jAlert("Solicitud no presenta fecha de resultado de la Carga Viral", "¡Alerta!");
-                return false;
-            }
-            var resultadoCv = $("#resultadoCV").val().replace(/[<,>.' 'A-Z/-]/gi, '');
-            if (resultadoCv < 1000) {
-                jAlert("La CV debe ser ≥1000 para solicitar la prueba de Tropismo a partir de plasma.  Si el paciente presenta menos de 1000 copias, deberá solicitar la prueba a partir de ADN proviral", "¡Alerta!");
-                return false;
-            }
-            var diascv = restaFechas(fechacv, fechaTropismo);
-            if (diascv < 30) {
-                jAlert("La fecha de solicitud de Tropismo debe ser mayor a 30 días con respecto a la fecha de la Carga Viral", "¡Alerta!");
-                return false;
-            } else if (diascv > 90) {
-                alert("El tiempo entre la última CV y la solicitud de Tropismo debe ser menor a 3 meses. Se debe solicitar nueva CV si el paciente tiene buena adherencia", "¡Alerta!");
-                return false;
-            }
-        }
-        else if (idResultado == "adn") {
-            var fechaCd4 = $("#FechaResultadoCD4").val();
-            if (fechaCd4 == "" || fechaCd4 == undefined || fechaCd4 == "No presenta") {
-                jAlert("Solicitud no presenta fecha de resultado de CD4", "¡Alerta!");
-                return false;
-            }
+        //if (idResultado == 'arn') {
+        //    var fechacv = $("#FechaHoraEmisionCV").val();
+        //    if (fechacv == "" || fechacv == undefined || fechacv == "No presenta") {
+        //        jAlert("Solicitud no presenta fecha de resultado de la Carga Viral", "¡Alerta!");
+        //        return false;
+        //    }
+        //    var resultadoCv = $("#resultadoCV").val().replace(/[<,>.' 'A-Z/-]/gi, '');
+        //    if (resultadoCv < 1000) {
+        //        jAlert("La CV debe ser ≥1000 para solicitar la prueba de Tropismo a partir de plasma.  Si el paciente presenta menos de 1000 copias, deberá solicitar la prueba a partir de ADN proviral", "¡Alerta!");
+        //        return false;
+        //    }
+        //    var diascv = restaFechas(fechacv, fechaTropismo);
+        //    if (diascv < 30) {
+        //        jAlert("La fecha de solicitud de Tropismo debe ser mayor a 30 días con respecto a la fecha de la Carga Viral", "¡Alerta!");
+        //        return false;
+        //    } else if (diascv > 90) {
+        //        alert("El tiempo entre la última CV y la solicitud de Tropismo debe ser menor a 3 meses. Se debe solicitar nueva CV si el paciente tiene buena adherencia", "¡Alerta!");
+        //        return false;
+        //    }
+        //}
+        //else if (idResultado == "adn") {
+        //    var fechaCd4 = $("#FechaResultadoCD4").val();
+        //    if (fechaCd4 == "" || fechaCd4 == undefined || fechaCd4 == "No presenta") {
+        //        jAlert("Solicitud no presenta fecha de resultado de CD4", "¡Alerta!");
+        //        return false;
+        //    }
 
-            var resultadoCD4 = $("#ResultadoCD4").val().replace(/[<,>.' 'A-Z/-]/gi, '');
-            if (resultadoCv < 50) {
-                jAlert("El CD4 debe ser ≥50 para solicitar la prueba de Tropismo a partir de sangre total.  Si el paciente presenta menos de 50 células deberá solicitar la prueba a partir de carga viral.", "¡Alerta!");
-                return false;
-            }
+        //    var resultadoCD4 = $("#ResultadoCD4").val().replace(/[<,>.' 'A-Z/-]/gi, '');
+        //    if (resultadoCv < 50) {
+        //        jAlert("El CD4 debe ser ≥50 para solicitar la prueba de Tropismo a partir de sangre total.  Si el paciente presenta menos de 50 células deberá solicitar la prueba a partir de carga viral.", "¡Alerta!");
+        //        return false;
+        //    }
+        //}
+        var myDate = new Date();
+        var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+        var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+        var anio = myDate.getFullYear();
+        var fechaHoy = dia + '/' + mes + '/' + anio;
+
+        if (idCriterio == '3') {
+            var ResultadoCD4 = $('#ResultadoCD4').val();
+            var FechaResultadoCD4 = $('#FechaResultadoCD4').val();
+            //if (ResultadoCD4 < 50) {
+            //    jAlert("El CD4 debe ser ≥50 para solicitar la prueba de Tropismo a partir de sangre total. Si el paciente presenta menos de 50 células deberá solicitar la prueba a partir de carga viral.", "Alerta");
+            //    return false;
+            //}
+            //var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
+            //if (dFechas < 30) {
+            //    jAlert("La fecha del ultimo CD4 es menor a 30", "Alerta");
+            //    return false;
+            //}
+            //else if (dFechas > 90) {
+            //    jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
+            //    return false;
+            //}
+        }
+        //else {
+        //    jAlert("Debe indicar el tipo de modalidad", "¡Alerta!");
+        //    return false;
+        //}
+
+        var tipoSolicitud = $('#tipoSolicitud').val();
+        if (tipoSolicitud == 2) {
+            jAlert("La solicitud para el examen de Tropismo se realizó satisfactoriamente", "Alerta");
         }
         else {
-            jAlert("Debe indicar el tipo de modalidad", "¡Alerta!");
-            return false;
+            jAlert("La solicitud para el examen de HLA B*5701 se realizó satisfactoriamente", "Alerta");
         }
-        var datos = "?codigoOrden=" + codigoOrden + "&idEstablecimiento=" + idEstablecimiento + "&idCriterio=" + idCriterio + "&resultado=" + idResultado + "&fechaTropismo=" + fechaTropismo + "&fechaObtencion=" + fechaObtencion
-        //$.ajax(
-        //    {
-        //        url: URL_BASE + "SolicitudExamen/InsertarDatosTropismo" + datos,
-        //        cache: false,
-        //        method: "GET"
-        //    }).success(function (response) {
-        //        if (response == 1) {
-        //            jAlert("Solicitud para el Exámen de Tropismo fue enviada al Laboratorio de Micobacterias del INS", "Alerta!");
-        //            //imprimirSolicitud();
-        //        }
-        //    });
+        $("#btnEnviarTropismo").css("display", "none");
+
     });
 });
 
-function SolicitudExamenVih(idPaciente, tipo) {
-    debugger;
-    $.ajax({
-        type: "POST",
-        cache: false,
-        url: URL_BASE + "SolicitudExamen/SolicitudExamenVih",
-        data: {
-            idPaciente: idPaciente,
-            tipoSolicitud: tipo
-        }
-    });
-}
+//function SolicitudExamenVih(idPaciente, tipo) {
+//    debugger;
+//    $.ajax({
+//        type: "POST",
+//        cache: false,
+//        url: URL_BASE + "SolicitudExamen/SolicitudExamenVih",
+//        data: {
+//            idPaciente: idPaciente,
+//            tipoSolicitud: tipo
+//        }
+//    });
+//}
 
 function HistorialPacienteVIH(idPaciente) {
     $.ajax({

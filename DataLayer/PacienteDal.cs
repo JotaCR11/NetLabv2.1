@@ -708,8 +708,8 @@ namespace DataLayer
             if (DataCV.Rows.Count > 0)
             {
                 var cv = DataCV.Rows[0];
-                paciente.Resultado.Resultado = Converter.GetString(cv, "convResultado");
-                paciente.Resultado.FechaHoraEmision = Converter.GetString(cv, "fechaColeccion");
+                paciente.Resultado.Resultado = Converter.GetString(cv, "Cv");
+                paciente.Resultado.FechaHoraEmision = Converter.GetString(cv, "fechaResultado");
                 paciente.CodigoOrden = Converter.GetString(cv, "codigoOrden");
             }
             else
@@ -723,8 +723,8 @@ namespace DataLayer
             if (DataCD.Rows.Count > 0)
             {
                 var cd = DataCD.Rows[0];
-                paciente.ResultadoCD4 = Converter.GetString(cd, "convResultado");
-                paciente.FechaResultadoCD4 = Converter.GetString(cd, "fechaColeccion");
+                paciente.ResultadoCD4 = Converter.GetString(cd, "CD4");
+                paciente.FechaResultadoCD4 = Converter.GetString(cd, "fechaResultado");
                 paciente.CodigoCD4 = Converter.GetString(cd, "codigoOrden");
             }
             else
@@ -778,7 +778,7 @@ namespace DataLayer
                 var objCommand = GetSqlCommand("pNLI_RegistrarDatosTropismo");
                 InputParameterAdd.Int(objCommand, "numeroSolicitud", solicitud.numeroSolicitud);
                 InputParameterAdd.Guid(objCommand, "idPaciente", solicitud.Paciente.IdPaciente);
-                InputParameterAdd.Varchar(objCommand, "modalidad", solicitud.pResultado);
+                InputParameterAdd.Int(objCommand, "tipoSolicitud", solicitud.tipoSolicitud);
                 InputParameterAdd.Int(objCommand, "idCriterio", solicitud.Criterio);
                 InputParameterAdd.Varchar(objCommand, "CodigoOrden", solicitud.CodigoOrden);
                 InputParameterAdd.Int(objCommand, "idUsuario", solicitud.Solicitante.idSolicitante);
