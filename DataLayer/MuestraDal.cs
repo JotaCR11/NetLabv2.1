@@ -256,13 +256,14 @@ namespace DataLayer
         /// <param name="inicio"></param>
         /// <param name="fin"></param>
         /// <returns></returns>
-        public List<string> GetGeneradosByEstablecimiento(int idEstablecimiento, string inicio, string fin, string columna = "codificacion")
+        public List<string> GetGeneradosByEstablecimiento(int idEstablecimiento, string inicio, string fin, string solicitud=null, string columna = "codificacion")
         {
             var objCommand = GetSqlCommand("pNLS_GetMuestraCodificacionGeneradas");
             //InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
             InputParameterAdd.Varchar(objCommand, "inicio", inicio);
             InputParameterAdd.Varchar(objCommand, "fin", fin);
+            InputParameterAdd.Varchar(objCommand, "solicitud", solicitud);
 
             return MuestraConvertTo.GetListaCadenas(Execute(objCommand), columna);
         }

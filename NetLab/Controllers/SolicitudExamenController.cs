@@ -60,7 +60,7 @@ namespace NetLab.Controllers
             solicitud.fechaSolicitud = DateTime.Now.ToString();
             try
             {
-                if(solicitud != null)
+                if (solicitud != null)
                 {
                     var ListaDrogas = solicitud.ListaDrogas;
                     solicitud.drogas = new DrogaGeno();
@@ -75,7 +75,7 @@ namespace NetLab.Controllers
                     }
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 throw ex;
             }
@@ -85,7 +85,7 @@ namespace NetLab.Controllers
                 FileName = "Solicitud N-" + solicitud.numeroSolicitud + '-' + solicitud.Paciente.NroDocumento + ".pdf",
                 PageSize = Size.A4,
                 PageOrientation = Orientation.Portrait,
-                PageMargins = new Margins(10, 10, 30, 10)//,
+                PageMargins = new Margins(20, 20, 20, 20)//,
                 //CustomSwitches = customSwitches
             };
         }
@@ -116,7 +116,7 @@ namespace NetLab.Controllers
                 FileName = "Solicitud N-" + solicitud.numeroSolicitud + '-' + solicitud.Paciente.NroDocumento + ".pdf",
                 PageSize = Size.A4,
                 PageOrientation = Orientation.Portrait,
-                PageMargins = new Margins(10, 10, 30, 10)//,
+                PageMargins = new Margins(20, 20, 20, 20)//,
                 //CustomSwitches = customSwitches
             };
         }

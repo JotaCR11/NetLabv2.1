@@ -689,7 +689,7 @@ namespace DataLayer
                     ApellidoPaterno = Converter.GetString(row, PacienteDal.APELLIDO_PATERNO),
                     ApellidoMaterno = Converter.GetString(row, PacienteDal.APELLIDO_MATERNO),
                     Nombres = Converter.GetString(row, PacienteDal.NOMBRES),
-                    Genero = Converter.GetInt(row, PacienteDal.GENERO),
+                    generoNombre = Converter.GetString(row, PacienteDal.GENERO),
                     FechaNacimiento = Converter.GetDateTime(row, PacienteDal.FECHA_NACIMIENTO),
                     NroDocumento = Converter.GetString(row, PacienteDal.NRO_DOCUMENTO),
                     UbigeoActual = new Ubigeo

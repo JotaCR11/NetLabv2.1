@@ -70,13 +70,13 @@
                 return false;
             }
             var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
-            //if (dFechas < 30) {
-            //    jAlert("La fecha de la ultima Carga Viral es menor a 30", "Alerta");
-            //    return false;
-            //} else if (dFechas > 90) {
-            //    jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
-            //    return false;
-            //}
+            if (dFechas < 30) {
+                jAlert("La fecha de la ultima Carga Viral es menor a 30", "Alerta");
+                return false;
+            } else if (dFechas > 90) {
+                jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
+                return false;
+            }
         }
         else if (criterio == 3) {
             var ResultadoCD4 = $('#ResultadoCD4').val();
@@ -165,15 +165,15 @@
         if (idCriterio == '3') {
             var ResultadoCD4 = $('#ResultadoCD4').val();
             var FechaResultadoCD4 = $('#FechaResultadoCD4').val();
-            //if (ResultadoCD4 < 50) {
-            //    jAlert("El CD4 debe ser ≥50 para solicitar la prueba de Tropismo a partir de sangre total. Si el paciente presenta menos de 50 células deberá solicitar la prueba a partir de carga viral.", "Alerta");
-            //    return false;
-            //}
-            //var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
-            //if (dFechas < 30) {
-            //    jAlert("La fecha del ultimo CD4 es menor a 30", "Alerta");
-            //    return false;
-            //}
+            if (ResultadoCD4 < 50) {
+                jAlert("El CD4 debe ser ≥50 para solicitar la prueba de Tropismo a partir de sangre total. Si el paciente presenta menos de 50 células deberá solicitar la prueba a partir de carga viral.", "Alerta");
+                return false;
+            }
+            var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
+            if (dFechas < 30) {
+                jAlert("La fecha del ultimo CD4 es menor a 30", "Alerta");
+                return false;
+            }
             //else if (dFechas > 90) {
             //    jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
             //    return false;
