@@ -29,7 +29,7 @@ namespace NetLab.Controllers
         /// <param name="nroDocumento"></param>
         /// <returns></returns>
         [HttpGet]
-        public ActionResult SearchRecepcion(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno)
+        public ActionResult SearchRecepcion(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string mensajeregistro = "")
         {
             ViewBag.RegistroOrdenRecepcion = 1;
             var actionResult = Busqueda(page, tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno);
@@ -38,6 +38,8 @@ namespace NetLab.Controllers
             {
                 ViewBag.textoRegistro = TempData["shortMessage"].ToString();
             }
+
+            if (!string.IsNullOrWhiteSpace(mensajeregistro)) ViewBag.textoRegistro = mensajeregistro;
 
             //PRUEBAS - Mostrar nueva creacion orden
             var prod = GetSetting<bool>("useConnectionProd");
@@ -225,7 +227,7 @@ namespace NetLab.Controllers
                 ViewBag.notFound =
                     "No se encontraron resultados y el servicio de RENIEC no responde en estos momentos, por favor revise el número de documento, si es válido puede crear un nuevo Paciente haciendo clic en el botón Nuevo.";
 
-            ViewBag.reniec = paciente.EstadoReniec;
+            ViewBag.reniec = reniec;
             return View("Index", pageOfPacientes);
         }
 

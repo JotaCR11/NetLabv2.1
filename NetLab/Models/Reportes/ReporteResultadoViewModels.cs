@@ -16,5 +16,7 @@ namespace NetLab.Models.Reportes
         public List<ExamenResultadoDetalle> Examenes { get; set; } 
 
         public List<ExamenResultadoInterpretacion> Interpretacion { get; set; }
+
+        public CargoUsuarioEstablecimiento CargoUsuarioEstablecimiento { get; set; }
     }
 }

@@ -645,7 +645,12 @@
         <div class="block">
             <div class="column2-left" style="margin-top: 25px !important;">
                 <div class="row">
-                    @if (Model.Laboratorio.CodigoUnico == "INSMICOB")
+                    @if (Model.CargoUsuarioEstablecimiento != null)
+                    {
+                        <span><b>@Model.CargoUsuarioEstablecimiento.cargo </b></span><label>@Model.CargoUsuarioEstablecimiento.nombresUsuario</label>
+                    }
+
+                    @*@if (Model.Laboratorio.CodigoUnico == "INSMICOB")
                     {
                         <span><b>Responsable de Laboratorio: </b></span><label>Dra. ZULLY PUYÉN GUERRA  - CBP 6669</label>
                     }
@@ -656,7 +661,7 @@
                     @if (Model.Laboratorio.CodigoUnico == "INSITVIH")
                     {
                         <span><b>Responsable de Laboratorio: </b></span><label>Blgo(a). FANY CARDENAS BUSTAMANTE - CBP 3400</label>
-                    }
+                    }*@
                     <br /><br />
 
                     @if (Model.Examenes.FirstOrDefault().iPruebaRapida == 1)

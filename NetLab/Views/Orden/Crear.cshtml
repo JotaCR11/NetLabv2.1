@@ -81,7 +81,7 @@
         background-image: none;
     }
 
-    .padding-left-cero{
+    .padding-left-cero {
         padding-left: 0px;
     }
 </style>
@@ -107,7 +107,7 @@
 
         <fieldset class="default">
             <legend class="default">Datos del Paciente</legend>
-            <div class="div-row">
+            <div class="div-row clearboth">
                 @Html.Label("Nro. Documento:", new { @class = " col-md-1 col-xs-12 " })
                 <div class="col-md-1 col-xs-12 ">
                     <span>@Html.Raw(Model.Paciente.NroDocumento)</span>
@@ -128,7 +128,7 @@
             </div>
             <div id="_ubigeoActualNoEditable">
                 <!--primera fila-->
-                <div class="div-row">
+                <div class="div-row clearboth">
                     @Html.Label("Departamento:", new { @class = "col-md-2 col-xs-12  " })
                     <div class="col-md-2 col-xs-12 ">
                         <span>@Html.Raw(Model.Paciente.Departamento)</span>
@@ -145,7 +145,7 @@
                     </div>
                 </div>
                 <!--Segunda fila-->
-                <div class="div-row">
+                <div class="div-row clearboth">
                     @Html.Label("Teléfono Fijo:", new { @class = "col-md-2 col-xs-12 " })
                     <div class="col-md-2 col-xs-12 ">
                         <span>@Html.Raw((String)Model.Paciente.TelefonoFijo)</span>
@@ -160,7 +160,7 @@
                     </div>
                 </div>
                 <!--tercera linea-->
-                <div class="div-row">
+                <div class="div-row clearboth">
                     @Html.Label("Email:", new { @class = "col-md-2 col-xs-12 " })
                     <div class="col-md-2 col-xs-12 ">
                         <span>@Html.Raw((String)Model.Paciente.Email)</span>
@@ -307,7 +307,7 @@
             <legend class="default">
                 Exámenes
             </legend>
-            <div id="dvTblExamen" class="table-responsive div-row-width">
+            <div id="dvTblExamen" class="table-responsive div-row-width" style="overflow-x:unset;">
                 @*@Html.Partial("_TblExamen", (List<Model.OrdenExamen>)Model.ordenExamenList)*@
                 <div id="divNuevoExamen">
                     @Html.Partial("_Crear_AgregarExamen", Model.NuevoOrdenExamen)
@@ -377,14 +377,14 @@
                     <div class="col-xs-12 col-md-2">
                         <div class="div-row">
                             <div class="col-xs-12 col-md-5 padding-left-cero">
-                                <a href="@Url.Action("ShowPopupSolicitante", "Orden")" id="btnShowPopupSolicitante" title="Agregar Solicitante" class="btn btn-sm btn-default">
+                                <a data-href="@Url.Action("ShowPopupSolicitante", "Orden")" id="btnPopupSolicitante" title="Agregar Solicitante" class="btn btn-sm btn-default">
                                     <span class="fa fa-user-plus" aria-hidden="true"></span>
                                     Agregar
                                 </a>
                             </div>
                             @*<div class="col-xs-2 col-md-1">
-                                <span>*</span>
-                            </div>*@
+                                    <span>*</span>
+                                </div>*@
                         </div>
                     </div>
                 }
@@ -401,31 +401,31 @@
                     </div>
                     if (string.IsNullOrWhiteSpace(Model.CodigoOrden))
                     {
-            <div class="col-xs-12 col-md-4">
-                <div class="div-row">
-                    <div class="col-xs-10 col-md-9 padding-left-cero">
-                        <input class="form-control autocomplete obligatorio-select" id="solicitante-au" name="solicitante-au" placeholder="Seleccione el solicitante" />
-                    </div>
-                    <div class="col-xs-1 col-md-1">
-                        <div class="obligatorio">
-                            <span>*</span>
+                        <div class="col-xs-12 col-md-4">
+                            <div class="div-row">
+                                <div class="col-xs-10 col-md-9 padding-left-cero">
+                                    <input class="form-control autocomplete obligatorio-select" id="solicitante-au" name="solicitante-au" placeholder="Seleccione el solicitante" />
+                                </div>
+                                <div class="col-xs-1 col-md-1">
+                                    <div class="obligatorio">
+                                        <span>*</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
                         <div class="col-xs-12 col-md-2">
                             <div class="div-row">
                                 <div class="col-xs-12 col-md-5 padding-left-cero">
-                                    <a href="@Url.Action("ShowPopupSolicitante", "Orden")" id="btnShowPopupSolicitante" title="Agregar Solicitante" class="btn btn-sm btn-default">
+                                    <a data-href="@Url.Action("ShowPopupSolicitante", "Orden")" id="btnPopupSolicitante" title="Agregar Solicitante" class="btn btn-sm btn-default">
                                         <span class="fa fa-user-plus" aria-hidden="true"></span>
                                         Agregar
                                     </a>
                                 </div>
                                 @*<div class="col-xs-2 col-md-1">
-                                    <div class="obligatorio">
-                                        <span>*</span>
-                                    </div>
-                                </div>*@
+                                        <div class="obligatorio">
+                                            <span>*</span>
+                                        </div>
+                                    </div>*@
                             </div>
                         </div>
                     }
@@ -449,7 +449,7 @@
         <div class="div-row clearboth">
             @if (string.IsNullOrWhiteSpace(Model.CodigoOrden))
             {
-                <button class="btn btn-primary" id="btnGuardar" value="Guardar" > <span class="fa fa-floppy-o "></span> Guardar</button>
+                <button class="btn btn-primary" id="btnGuardar" value="Guardar"> <span class="fa fa-floppy-o "></span> Guardar</button>
             }
             else
             {
@@ -466,8 +466,13 @@
     </div>
 }
 
+<div id="dialog-openSolicitante" style="display: none;">
+</div>
+
 @section Scripts {
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
+    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/Solicitante.js?updated={0}", new Random().Next(0, 999))))*@
     @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/CrearOrden.js?updated={0}", new Random().Next(0, 999))))*@
 
     <script type="text/javascript">
@@ -530,29 +535,7 @@
                 minLength: 3
             });
 
-            $("#solicitante-au").autocomplete({
-                source: function (request, response) {
-                    $.ajax({
-                        url: URL_BASE + "Comun/ObtenerSolicitantes",
-                        type: 'GET',
-                        contentType: 'application/json',
-                        dataType: "json",
-                        data: { nombre: request.term },
-                        success: function (respdatos) {
-                            response($.map(respdatos, function (item) {
-                                return { label: item.name, value: item.id };
-                            }));
-                        }
-                    });
-                },
-                select: function (e, i) {
-                    e.preventDefault();
-                    $("#SolicitanteId").val(i.item.value);
-                    $("#solicitante-au").val(i.item.label);
-                    RevisarDatosObligatorios();
-                },
-                minLength: 3
-            });
+            CargarSolicitantes();
 
             $("#btnShowPopupEnfermedadExamen").click(function (e) {
                 e.preventDefault();
@@ -577,41 +560,104 @@
             $("#btnGuardar").click(function () {
                 var habilitarBtn = RevisarDatosObligatorios();
                 if (!habilitarBtn) {
-                    //alert("Don vivo, completa los datos obligatorios!");
                     return false;
                 }
             });
+
+            $("#btnPopupSolicitante").on("click", function (e) {
+                e.preventDefault();
+                var url = $(this).data("href");
+                $("#dialog-openSolicitante").dialog({
+                    title: "Nuevo Solicitante",
+                    autoOpen: false,
+                    resizable: true,
+                    height: 430,
+                    width: 500,
+                    show: { effect: "drop", direction: "up" },
+                    modal: true,
+                    draggable: true,
+                    open: function () {
+                        $(this).load(url, function () {
+                            //agregarEventosPopupSolicitante();
+                            CargarCodigoUnicoSolicitante();
+                            GrabarSolicitante();
+                        });
+                    },
+                    close: function (event, ui) {
+                        $(this).dialog('close');
+                    }
+                });
+                $("#dialog-openSolicitante").dialog("open");
+                return false;
+            });
+
+            GrabarSolicitante();
+
+            $('.ui-layout-toggler-north').click(function () {
+                $('#chosen_select').toggleClass('hide');
+            });
         });
+
+        function CargarSolicitantes() {
+            $("#solicitante-au").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "Comun/ObtenerSolicitantes",
+                        type: 'GET',
+                        contentType: 'application/json',
+                        dataType: "json",
+                        data: { nombre: request.term },
+                        success: function (respdatos) {
+                            response($.map(respdatos, function (item) {
+                                return { label: item.name, value: item.id };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#SolicitanteId").val(i.item.value);
+                    $("#solicitante-au").val(i.item.label);
+                    RevisarDatosObligatorios();
+                },
+                minLength: 3
+            });
+        }
 
         function ClickAgregarExamen() {
             $("#btnAgregarExamen").click(function (e) {
                 e.preventDefault();
-                $.ajax({
-                    url: "/Orden/CrearOrdenExamen",
-                    type: "POST",
-                    cache: false,
-                    //data: JSON.stringify({}),
-                    data: {
-                        OrdenId: $("#Orden_IdOrden").val(),
-                        TipoRegistro: $("#TipoRegistro").val(),
-                        EnfermedadId: $("#EnfermedadId").val(),
-                        EstablecimientoDestinoId: $("#EstablecimientoDestinoId").val(),
-                        ExamenId: $("#ExamenId").val(),
-                        TipoMuestraId: $("#TipoMuestraId").val(),
-                        FechaObtencion: $("#FechaObtencion").val(),
-                        HoraObtencion: $("#HoraObtencion").val(),
-                        //EnfermedadNombre: $("#EnfermedadNombre").val(),
-                        //EstablecimientoDestinoNombre: $("#EstablecimientoDestinoNombre").val(),
-                        //ExamenNombre: $("#ExamenNombre").val(),
-                        //TipoMuestraNombre: $("#TipoMuestraNombre").val(),
-                    },
-                    success: function (response) {
-                        $("#divExamenes").html(response);
-                        $("#divExamenes").show();
-                        CargarNuevoAgregarExamen();
-                        ObtenerDatosClinicosPartial();
-                    }
-                });
+                var datoscompletos = RevisarDatosObligatoriosAgregarExamen();
+                if (datoscompletos == true) {
+                    $.ajax({
+                        url: "/Orden/CrearOrdenExamen",
+                        type: "POST",
+                        cache: false,
+                        //data: JSON.stringify({}),
+                        data: {
+                            OrdenId: $("#Orden_IdOrden").val(),
+                            TipoRegistro: $("#TipoRegistro").val(),
+                            EnfermedadId: $("#EnfermedadId").val(),
+                            EstablecimientoDestinoId: $("#EstablecimientoDestinoId").val(),
+                            ExamenId: $("#ExamenId").val(),
+                            TipoMuestraId: $("#TipoMuestraId").val(),
+                            FechaObtencion: $("#FechaObtencion").val(),
+                            HoraObtencion: $("#HoraObtencion").val(),
+                            //EnfermedadNombre: $("#EnfermedadNombre").val(),
+                            //EstablecimientoDestinoNombre: $("#EstablecimientoDestinoNombre").val(),
+                            //ExamenNombre: $("#ExamenNombre").val(),
+                            //TipoMuestraNombre: $("#TipoMuestraNombre").val(),
+                        },
+                        success: function (response) {
+                            $("#divExamenes").html(response);
+                            $("#divExamenes").show();
+                            CargarNuevoAgregarExamen();
+                            ObtenerDatosClinicosPartial();
+                        }
+                    });
+                } else {
+                    $("#btnAgregarExamen").prop("disabled", "disabled");
+                }
             });
         }
 
@@ -669,6 +715,14 @@
                     e.preventDefault();
                     $("#EnfermedadId").val(i.item.value);
                     $("#enfermedad-au").val(i.item.label);
+                    console.log("test enfermedad");
+                    RevisarDatosObligatoriosAgregarExamen();
+                },
+                change: function (event, ui) {
+                    if (ui.item == null) {
+                        $("#EnfermedadId").val("");
+                    }
+                    RevisarDatosObligatoriosAgregarExamen();
                 },
                 minLength: 3
             });
@@ -695,6 +749,13 @@
                     e.preventDefault();
                     $("#EstablecimientoDestinoId").val(i.item.value);
                     $("#establecimientodestino-au").val(i.item.label);
+                    RevisarDatosObligatoriosAgregarExamen();
+                },
+                change: function (event, ui) {
+                    if (ui.item == null) {
+                        $("#EstablecimientoDestinoId").val("");
+                    }
+                    RevisarDatosObligatoriosAgregarExamen();
                 },
                 minLength: 3
             });
@@ -709,9 +770,30 @@
                         dataType: "json",
                         data: { genero:0, idenfermedad: $("#EnfermedadId").val(), nombre: request.term },
                         success: function (respdatos) {
+                            console.log("examen-au success: ", respdatos);
                             response($.map(respdatos, function (item) {
+                                //return { label: item.NombreExamen, value: item.IdExamen };
                                 return { label: item.name, value: item.id };
                             }));
+                        },
+                        error: function (jqXHR, textStatus, exception) {
+                            console.log(textStatus, exception);
+                            //var msg = '';
+                            //if (jqXHR.status === 0) {
+                            //    msg = 'Not connect.\n Verify Network.';
+                            //} else if (jqXHR.status == 404) {
+                            //    msg = 'Requested page not found. [404]';
+                            //} else if (jqXHR.status == 500) {
+                            //    msg = 'Internal Server Error [500].';
+                            //} else if (exception === 'parsererror') {
+                            //    msg = 'Requested JSON parse failed.';
+                            //} else if (exception === 'timeout') {
+                            //    msg = 'Time out error.';
+                            //} else if (exception === 'abort') {
+                            //    msg = 'Ajax request aborted.';
+                            //} else {
+                            //    msg = 'Uncaught Error.\n' + jqXHR.responseText;
+                            //}
                         }
                     });
                 },
@@ -720,6 +802,13 @@
                     $("#ExamenId").val(i.item.value);
                     $("#examen-au").val(i.item.label);
                     CargarTipoMuestraPartial(i.item.value);
+                    RevisarDatosObligatoriosAgregarExamen();
+                },
+                change: function (event, ui) {
+                    if (ui.item == null) {
+                        $("#ExamenId").val("");
+                    }
+                    RevisarDatosObligatoriosAgregarExamen();
                 },
                 minLength: 3
             });
@@ -759,7 +848,7 @@
         }
 
         function CargarEESSDestinoSeleccionado(id, nombre) {
-            setTimeout(function() { 
+            setTimeout(function() {
                 $(id).val(nombre);
             }, 100);
         }
@@ -819,7 +908,6 @@
             var habilitarBoton = true;
 
             if ($(".codmuestra").length == 0) {
-                alert("papito lindo agrega un examen");
                 habilitarBoton = false;
             }
 
@@ -890,6 +978,100 @@
                     CargarNuevoAgregarExamen();
                     ObtenerDatosClinicosPartial();
                 }
+            });
+        }
+
+        function CargarCodigoUnicoSolicitante() {
+            $("#CodigoUnico").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: "/Catalogo/GetEESS",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        data: "{ 'prefix': '" + request.term + "'}",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                //
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }))
+                        }
+                    })
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#hddDato").val(i.item.value);
+                    $("#CodigoUnico").val(i.item.label);
+                },
+                minLength: 1
+            });
+        }
+
+        function GrabarSolicitante() {
+            $("#btnAgregarSolicitante").on("click", function () {
+                //debugger;
+                var Dni = $("#Dni").val();
+                var codigoColegio = $("#codigoColegio").val();
+                var ApePat = $("#apellidoPaterno").val();
+                var ApeMat = $("#apellidoMaterno").val();
+                var Nombre = $("#Nombres").val();
+                var Correo = $("#correo").val();
+                var profesion = $("#cmbProfesion").val();
+                var telefono = $("#telefono").val();
+                var laboratorio = $("#hddDato").val();
+
+                //if (codigoColegio == undefined || codigoColegio == "" || codigoColegio == 0) {
+                //    jAlert("Ingrese el Código del Colegio Profesional.", "Alerta!");
+                //    return null;
+                //}
+                if (ApePat == undefined || ApePat == "" || ApePat == 0) {
+                    jAlert("Ingrese el Apellido Paterno.", "Alerta!");
+                    return null;
+                }
+                if (Nombre == undefined || Nombre == "" || Nombre == 0) {
+                    jAlert("Ingrese el Nombres.", "Alerta!");
+                    return null;
+                }
+                if (laboratorio == undefined || laboratorio == "" || laboratorio == 0) {
+                    jAlert("Seleccione Centro de Trabajo", "Alerta!");
+                    return null;
+                }
+
+                $.get(URL_BASE + "Orden/ValidarCodigoColegio?codigoColegio=" + codigoColegio, function (data) {
+                    if (data == "True") {
+                        jAlert("Código Colegio ya está registrado", "Alerta!");
+                        return null;
+                    }
+                    else {
+                        var datos = "?Dni=" + Dni + "&" +
+                            "codigoColegio=" + codigoColegio + "&" +
+                            "ApePat=" + ApePat + "&" +
+                            "ApeMat=" + ApeMat + "&" +
+                            "Nombre=" + Nombre + "&" +
+                            "Correo=" + Correo + "&" +
+                            "profesion=" + profesion + "&" +
+                            "laboratorio=" + laboratorio + "&" +
+                            "telefono=" + telefono;
+
+                        dpUI.loading.start("Creando ...");
+                        $("#dialog-open").dialog("close");
+                        $.ajax({
+                            url: URL_BASE + "Orden/AddSolicitante" + datos,
+                            cache: false,
+                            method: "GET"
+                        }).done(function (msg) {
+                            //LoadSolicitantes();
+                            CargarSolicitantes();
+                        }).fail(function () {
+                            console.log("fail");
+                            jAlert("Error, por favor comunicarse con el Administrador.", "Error");
+                            dpUI.loading.stop();
+                        }).success(function () {
+                            dpUI.loading.stop();
+                            $("#dialog-openSolicitante").dialog("close");
+                        });
+                    }
+                });
             });
         }
     </script>

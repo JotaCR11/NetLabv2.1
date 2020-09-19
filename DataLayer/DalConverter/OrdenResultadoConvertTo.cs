@@ -122,5 +122,18 @@ namespace DataLayer.DalConverter
                 nroInforme = GetString(row, "nroInforme")
             };
         }
+        public static CargoUsuarioEstablecimiento CargoUsuarioEstablecimiento(DataTable dataTable)
+        {
+            if (dataTable.Rows.Count == 0)
+                return null;
+
+            var row = dataTable.Rows[0];
+
+            return new CargoUsuarioEstablecimiento
+            {
+                cargo = GetString(row, "cargo"),
+                nombresUsuario = GetString(row, "nombreUsuario")
+            };
+        }
     }
 }

@@ -11,6 +11,7 @@ using System.IO;
 using Model;
 using Utilitario;
 using System.Configuration;
+using System.Linq;
 /*****************************/
 //using iTextSharp.text;
 //using iTextSharp.text.pdf;
@@ -69,7 +70,7 @@ namespace NetLab.Controllers
                 var examenes = _reporteResultadosBl.GetDetalleExamenes(idOrden, idLaboratorio, resultados);
                 lineacorte = string.Format(" - examenes is null: {0} - ", examenes == null);
                 //var interpretacion = _reporteResultadosBl.GetInterpretacionExamen(resultados);
-
+                var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(idLaboratorio, examenes.First().FechaHoraEmision);
                 if (laboratorioUsuario.LogoRegional != null)
                 {
                     lineacorte = " - antes de GetClientLogoReg - ";
@@ -99,8 +100,8 @@ namespace NetLab.Controllers
                     Orden = ordenResultado,
                     Laboratorio = laboratorioUsuario,
                     Muestras = muestras,
-                    Examenes = examenes//,
-                                       //Interpretacion = interpretacion
+                    Examenes = examenes,
+                    CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
                 };
 
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
@@ -136,13 +137,15 @@ namespace NetLab.Controllers
             var muestras = _reporteResultadosBl.GetMuestrasbyIdOrden(idOrden, idLaboratorio, resultados);
 
             var examenes = _reporteResultadosBl.GetDetalleExamenes(idOrden, idLaboratorio, resultados);
+            var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(idLaboratorio, examenes.First().FechaHoraEmision);
 
             var model = new ReporteResultadoViewModels
             {
                 Orden = ordenResultado,
                 Laboratorio = laboratorioUsuario,
                 Muestras = muestras,
-                Examenes = examenes
+                Examenes = examenes,
+                CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
             };
 
             return Json(JsonConvert.SerializeObject(model));
@@ -176,6 +179,7 @@ namespace NetLab.Controllers
 
                 //var interpretacion = _reporteResultadosBl.GetInterpretacionExamen(resultados);
 
+                var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(idLaboratorio, examenes.First().FechaHoraEmision);
                 string imageBase64Data = string.Empty;
                 string imageDataURL = string.Empty;
 
@@ -209,8 +213,8 @@ namespace NetLab.Controllers
                     Orden = ordenResultado,
                     Laboratorio = laboratorioUsuario,
                     Muestras = muestras,
-                    Examenes = examenes//,
-                                       //Interpretacion = interpretacion
+                    Examenes = examenes,
+                    CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
                 };
                 var PrintCabeceraEESS = "";
                 var PrintCabeceraPaciente = "";
@@ -328,13 +332,15 @@ namespace NetLab.Controllers
             var ordenResultado = _reporteResultadosBl.GetOrdenResultado(idOrden);
             var muestras = _reporteResultadosBl.GetMuestras(idOrden, idExamen, laboratorio.IdLaboratorio);
             var examenes = _reporteResultadosBl.GetDetalleExamenes(idOrden, idExamen);
+            var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(laboratorio.IdLaboratorio, examenes.First().FechaHoraEmision);
 
             var model = new ReporteResultadoViewModels
             {
                 Orden = ordenResultado,
                 Laboratorio = laboratorio,
                 Muestras = muestras,
-                Examenes = examenes
+                Examenes = examenes,
+                CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
             };
 
             return View(model);
@@ -427,6 +433,7 @@ namespace NetLab.Controllers
                 var examenes = _reporteResultadosBl.GetDetalleExamenes(idOrden, idLaboratorio, idexamen);
 
                 //var interpretacion = _reporteResultadosBl.GetInterpretacionExamen(idexamen);
+                var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(idLaboratorio, examenes.First().FechaHoraEmision);
 
                 string imageBase64Data = string.Empty;
                 string imageDataURL = string.Empty;
@@ -460,8 +467,8 @@ namespace NetLab.Controllers
                     Orden = ordenResultado,
                     Laboratorio = laboratorioUsuario,
                     Muestras = muestras,
-                    Examenes = examenes
-                    //Interpretacion = interpretacion
+                    Examenes = examenes,
+                    CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
                 };
                 string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
                 string customSwitches = string.Format("--footer-html \"{0}\" " +
@@ -520,5 +527,68 @@ namespace NetLab.Controllers
                 throw ex;
             }
         }
+        //public byte[] DescargaResultados(string idOrdenexamen , string codigoPruebaRapida)
+        //{
+        //    try
+        //     {
+        //        var resultados = new[] { idOrdenexamen };
+
+        //        var ordenResultado = _reporteResultadosBl.GetOrdenResultadoWS(Guid.Parse(idOrdenexamen));
+        //        var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(ordenResultado.idLaboratorioDestino);
+        //        var muestras = _reporteResultadosBl.GetMuestrasbyIdOrden(ordenResultado.idOrden, ordenResultado.idLaboratorioDestino, resultados);
+        //        var examenes = _reporteResultadosBl.GetDetalleExamenes(ordenResultado.idOrden, ordenResultado.idLaboratorioDestino, resultados);
+        //        var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(ordenResultado.idLaboratorioDestino, examenes.First().FechaHoraEmision);
+        //        if (laboratorioUsuario.LogoRegional != null)
+        //        {
+        //            GetClientLogoReg(laboratorioUsuario.IdLaboratorio);
+        //        }
+        //        if (laboratorioUsuario.Logo != null)
+        //        {
+        //            GetClientLogo(laboratorioUsuario.IdLaboratorio);
+        //        }
+        //        if (laboratorioUsuario.Sello != null)
+        //        {
+        //            GetClientSello(laboratorioUsuario.IdLaboratorio);
+        //        }
+
+        //        string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+        //        string customSwitches = string.Format("--print-media-type " +
+        //                                              "--header-spacing \"0\" " +
+        //                                              "--footer-html \"{0}\" " +
+        //                                              "--footer-spacing \"10\" " +
+        //                                              "--footer-line  " +
+        //                                              "--footer-font-size \"10\" ", footer);
+        //        var model = new ReporteResultadoViewModels
+        //        {
+        //            Orden = ordenResultado,
+        //            Laboratorio = laboratorioUsuario,
+        //            Muestras = muestras,
+        //            Examenes = examenes,
+        //            CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
+        //        };
+
+        //        var pdf =  new ViewAsPdf("Index", model)
+        //        {
+        //            FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
+        //            PageSize = Size.A4,
+        //            PageOrientation = Orientation.Portrait,
+        //            PageMargins = new Margins(10, 10, 30, 10),
+        //            CustomSwitches = customSwitches
+        //        };
+        //        byte[] applicationPDFData = pdf.BuildPdf(ControllerContext);
+        //        //string fullPath = @"\\server\network\path\pdfs\" + pdf.FileName;
+        //        //using (var fileStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write))
+        //        //{
+        //        //    fileStream.Write(pdf, 0, pdfData.Length);
+        //        //}
+        //        return applicationPDFData;
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        //lineacorte = string.Format("idorden: {0} - idLaboratorio: {1} - idexamen: {2} - idUsuario: {3} - corte: {4}", idOrden, idLaboratorio, idexamen, Logueado.idUsuario, lineacorte);
+        //        //new bsPage().LogError(ex, "LogNetLab", lineacorte, " ImprimirResultadosBusqueda - Post ");
+        //        throw ex;
+        //    }
+        //}
     }
 }

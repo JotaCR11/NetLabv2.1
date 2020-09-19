@@ -3204,5 +3204,18 @@ namespace DataLayer
             }
             return listaOrdenes;
         }
+
+        public bool VerificarExisteExamenPorPaciente(Guid idPaciente, int idLaboratorio, Guid idExamen, DateTime fechaColeccion)
+        {
+            var objCommand = GetSqlCommand("pNLS_VerificarExisteExamenPorPaciente");
+            InputParameterAdd.Guid(objCommand, "idpaciente", idPaciente);
+            InputParameterAdd.Guid(objCommand, "idexamen", idExamen);
+            InputParameterAdd.Int(objCommand, "idestablecimiento", idLaboratorio);
+            InputParameterAdd.DateTime(objCommand, "fechacoleccion", fechaColeccion);
+            DataTable dataTable = Execute(objCommand);
+            
+            //true = si existe examen para paciente.
+            return dataTable.Rows.Count != 0;
+        }
     }
 }
