@@ -60,7 +60,7 @@ namespace NetLab.Controllers
 
                 var ordenResultado = _reporteResultadosBl.GetOrdenResultado(idOrden, idLaboratorio, resultados, Logueado.idUsuario);
                 lineacorte = string.Format(" - ordenResultado is null: {0} - ", ordenResultado == null);
-                if(ordenResultado == null)
+                if (ordenResultado == null)
                 {
                     ordenResultado = new OrdenResultado();
                 }
@@ -132,7 +132,7 @@ namespace NetLab.Controllers
 
             if (laboratorioUsuario == null) return null;
 
-            var ordenResultado = _reporteResultadosBl.GetOrdenResultado(idOrden, idLaboratorio, resultados,Logueado.idUsuario);
+            var ordenResultado = _reporteResultadosBl.GetOrdenResultado(idOrden, idLaboratorio, resultados, Logueado.idUsuario);
 
             var muestras = _reporteResultadosBl.GetMuestrasbyIdOrden(idOrden, idLaboratorio, resultados);
 
@@ -527,68 +527,108 @@ namespace NetLab.Controllers
                 throw ex;
             }
         }
-        //public byte[] DescargaResultados(string idOrdenexamen , string codigoPruebaRapida)
-        //{
-        //    try
-        //     {
-        //        var resultados = new[] { idOrdenexamen };
+        public byte[] ImprimirResultadosKobo(int id)
+        {
+            try
+            {
+                ResultadoKobos kobos = new ResultadoKobos();
+                ReporteResultadosBl bl = new ReporteResultadosBl();
+                kobos = bl.GetResultadoKobosId(id, Logueado.idUsuario);
+                string paciente = kobos.apellidoPaterno + " " + kobos.apellidoMaterno + " " + kobos.Nombres;
+                string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+                string customSwitches = string.Format("--print-media-type " +
+                                                      "--header-spacing \"0\" " +
+                                                      "--footer-html \"{0}\" " +
+                                                      "--footer-spacing \"10\" " +
+                                                      "--footer-line  " +
+                                                      "--footer-font-size \"10\" ", footer);
 
-        //        var ordenResultado = _reporteResultadosBl.GetOrdenResultadoWS(Guid.Parse(idOrdenexamen));
-        //        var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(ordenResultado.idLaboratorioDestino);
-        //        var muestras = _reporteResultadosBl.GetMuestrasbyIdOrden(ordenResultado.idOrden, ordenResultado.idLaboratorioDestino, resultados);
-        //        var examenes = _reporteResultadosBl.GetDetalleExamenes(ordenResultado.idOrden, ordenResultado.idLaboratorioDestino, resultados);
-        //        var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(ordenResultado.idLaboratorioDestino, examenes.First().FechaHoraEmision);
-        //        if (laboratorioUsuario.LogoRegional != null)
-        //        {
-        //            GetClientLogoReg(laboratorioUsuario.IdLaboratorio);
-        //        }
-        //        if (laboratorioUsuario.Logo != null)
-        //        {
-        //            GetClientLogo(laboratorioUsuario.IdLaboratorio);
-        //        }
-        //        if (laboratorioUsuario.Sello != null)
-        //        {
-        //            GetClientSello(laboratorioUsuario.IdLaboratorio);
-        //        }
+                ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
+                var pdf = new ViewAsPdf("ReporteKobos", kobos)
+                {
+                    FileName = "ReporteKobos-" + paciente + ".pdf",
+                    PageSize = Size.A4,
+                    PageOrientation = Orientation.Portrait,
+                    PageMargins = new Margins(10, 10, 30, 10),
+                    CustomSwitches = customSwitches
+                };
+                return pdf.BuildPdf(ControllerContext);
+            }
+            catch (Exception ex)
+            {
+                new bsPage().LogError(ex, "LogNetLab", "", "ImprimirResultadosKobos");
+                throw ex;
+            }
+        }
+        public byte[] DescargaResultados(string idOrdenexamen, string codigoPruebaRapida)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(codigoPruebaRapida))
+                {
+                    return ImprimirResultadosKobo(int.Parse(codigoPruebaRapida));
+                }
+                else
+                {
+                    var resultados = new[] { idOrdenexamen };
+                    var ordenResultado = _reporteResultadosBl.GetOrdenResultadoWS(Guid.Parse(idOrdenexamen));
+                    var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(ordenResultado.idLaboratorioDestino);
+                    var muestras = _reporteResultadosBl.GetMuestrasbyIdOrden(ordenResultado.idOrden, ordenResultado.idLaboratorioDestino, resultados);
+                    var examenes = _reporteResultadosBl.GetDetalleExamenes(ordenResultado.idOrden, ordenResultado.idLaboratorioDestino, resultados);
+                    var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(ordenResultado.idLaboratorioDestino, examenes.First().FechaHoraEmision);
+                    if (laboratorioUsuario.LogoRegional != null)
+                    {
+                        GetClientLogoReg(laboratorioUsuario.IdLaboratorio);
+                    }
+                    if (laboratorioUsuario.Logo != null)
+                    {
+                        GetClientLogo(laboratorioUsuario.IdLaboratorio);
+                    }
+                    if (laboratorioUsuario.Sello != null)
+                    {
+                        GetClientSello(laboratorioUsuario.IdLaboratorio);
+                    }
 
-        //        string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
-        //        string customSwitches = string.Format("--print-media-type " +
-        //                                              "--header-spacing \"0\" " +
-        //                                              "--footer-html \"{0}\" " +
-        //                                              "--footer-spacing \"10\" " +
-        //                                              "--footer-line  " +
-        //                                              "--footer-font-size \"10\" ", footer);
-        //        var model = new ReporteResultadoViewModels
-        //        {
-        //            Orden = ordenResultado,
-        //            Laboratorio = laboratorioUsuario,
-        //            Muestras = muestras,
-        //            Examenes = examenes,
-        //            CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
-        //        };
+                    string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+                    string customSwitches = string.Format("--print-media-type " +
+                                                          "--header-spacing \"0\" " +
+                                                          "--footer-html \"{0}\" " +
+                                                          "--footer-spacing \"10\" " +
+                                                          "--footer-line  " +
+                                                          "--footer-font-size \"10\" ", footer);
+                    var model = new ReporteResultadoViewModels
+                    {
+                        Orden = ordenResultado,
+                        Laboratorio = laboratorioUsuario,
+                        Muestras = muestras,
+                        Examenes = examenes,
+                        CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
+                    };
 
-        //        var pdf =  new ViewAsPdf("Index", model)
-        //        {
-        //            FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
-        //            PageSize = Size.A4,
-        //            PageOrientation = Orientation.Portrait,
-        //            PageMargins = new Margins(10, 10, 30, 10),
-        //            CustomSwitches = customSwitches
-        //        };
-        //        byte[] applicationPDFData = pdf.BuildPdf(ControllerContext);
-        //        //string fullPath = @"\\server\network\path\pdfs\" + pdf.FileName;
-        //        //using (var fileStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write))
-        //        //{
-        //        //    fileStream.Write(pdf, 0, pdfData.Length);
-        //        //}
-        //        return applicationPDFData;
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        //lineacorte = string.Format("idorden: {0} - idLaboratorio: {1} - idexamen: {2} - idUsuario: {3} - corte: {4}", idOrden, idLaboratorio, idexamen, Logueado.idUsuario, lineacorte);
-        //        //new bsPage().LogError(ex, "LogNetLab", lineacorte, " ImprimirResultadosBusqueda - Post ");
-        //        throw ex;
-        //    }
-        //}
+                    var pdf = new ViewAsPdf("Index", model)
+                    {
+                        FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
+                        PageSize = Size.A4,
+                        PageOrientation = Orientation.Portrait,
+                        PageMargins = new Margins(10, 10, 30, 10),
+                        CustomSwitches = customSwitches
+                    };
+                    //byte[] applicationPDFData = pdf.BuildPdf(ControllerContext);
+                    //string fullPath = @"\\server\network\path\pdfs\" + pdf.FileName;
+                    //using (var fileStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write))
+                    //{
+                    //    fileStream.Write(pdf, 0, pdfData.Length);
+                    //}
+                    return pdf.BuildPdf(ControllerContext);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                //lineacorte = string.Format("idorden: {0} - idLaboratorio: {1} - idexamen: {2} - idUsuario: {3} - corte: {4}", idOrden, idLaboratorio, idexamen, Logueado.idUsuario, lineacorte);
+                //new bsPage().LogError(ex, "LogNetLab", lineacorte, " ImprimirResultadosBusqueda - Post ");
+                throw ex;
+            }
+        }
     }
 }

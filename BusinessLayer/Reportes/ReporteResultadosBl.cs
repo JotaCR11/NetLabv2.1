@@ -211,5 +211,12 @@ namespace BusinessLayer.Reportes
                 return reporteResultadoDal.CargoUsuarioEstablecimiento(idEstablecimiento, fechaVerificacion.Substring(0,10));
             }
         }
+        public OrdenResultado GetOrdenResultadoWS(Guid idOrdenExamen)
+        {
+            using (var reporteResultadoDal = new ReporteResultadoDal())
+            {
+                return reporteResultadoDal.GetOrdenResultadoWS(idOrdenExamen);
+            }
+        }
     }
 }

@@ -7,6 +7,7 @@ namespace BusinessLayer.Interfaces
     public interface IReporteResultadosBl
     {
         OrdenResultado GetOrdenResultado(Guid idOrden);
+        OrdenResultado GetOrdenResultadoWS(Guid idOrdenExamen);
         OrdenResultado GetOrdenResultado(Guid idOrden, int idLaboratorioDestino, string[] idOrdenExamen, int idUsuario);
         List<MuestraResultado> GetMuestras(Guid idOrden, Guid idExamen, int idLaboratorio);
         List<MuestraResultado> GetMuestrasbyIdOrden(Guid idOrden, int idLaboratorioDestino, string[] idOrdenExamen);
