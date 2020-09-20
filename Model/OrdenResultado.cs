@@ -48,5 +48,6 @@ namespace Model
         public string TipoDocumento { get; set; }
         public int idLaboratorioDestino { get; set; }
         public Guid idOrden { get; set; }
+        public int Inacal { get; set; }
     }
 }
