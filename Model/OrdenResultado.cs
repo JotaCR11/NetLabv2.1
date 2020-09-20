@@ -46,5 +46,7 @@ namespace Model
         public string FechaIngresoInsRom { get; set; }
 
         public string TipoDocumento { get; set; }
+        public int idLaboratorioDestino { get; set; }
+        public Guid idOrden { get; set; }
     }
 }

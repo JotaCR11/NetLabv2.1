@@ -260,5 +260,13 @@ namespace DataLayer.Reportes
             InputParameterAdd.Varchar(objCommand, "fechaVerificacion", fechaVerificacion);
             return OrdenResultadoConvertTo.CargoUsuarioEstablecimiento(Execute(objCommand));
         }
+        public OrdenResultado GetOrdenResultadoWS(Guid idOrdenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLS_ReportexOrden_DatosOrden_WS");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            InputParameterAdd.Int(objCommand, "idUsuario", 72);
+
+            return OrdenResultadoConvertTo.Orden(Execute(objCommand));
+        }
     }
 }

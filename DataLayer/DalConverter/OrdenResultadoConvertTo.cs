@@ -25,6 +25,7 @@ namespace DataLayer.DalConverter
 
             return new OrdenResultado
             {
+                idOrden = GetGuid(row, "idOrden"),
                 NroSolicitud = GetString(row, "nroSolicitud"),
                 NroOficio = GetString(row, "nroOficio"),
                 FechaSolicitud = GetDateTime(row, "fechaRegistro"),
@@ -53,7 +54,8 @@ namespace DataLayer.DalConverter
                 EstablecimientoDestino = GetString(row, "EESS_LAB_Destino"),
                 NumeroInforme = GetInt(row, "numeroInforme"),
                 FechaIngresoInsRom = GetString(row, "fechaRecepcionRomINS"),
-                TipoDocumento = GetString(row, "TipoDocumento")           
+                TipoDocumento = GetString(row, "TipoDocumento"),
+                idLaboratorioDestino = GetInt(row, "idLaboratorioDestino")
             };
         }
         /// <summary>

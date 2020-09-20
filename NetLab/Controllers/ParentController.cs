@@ -33,13 +33,21 @@ namespace NetLab.Controllers
         {
             base.Initialize(requestContext);
 
-            if (requestContext.RouteData.Values["controller"].ToString().ToLower() != "comun"
+            if (
+                (
+                    requestContext.RouteData.Values["controller"].ToString().ToLower() != "comun"
+                    &&
+                    (requestContext.RouteData.Values["action"].ToString().ToLower() != "obtenerestadoreniec"
+                    || requestContext.RouteData.Values["action"].ToString().ToLower() != "desactivarreniec"
+                    || requestContext.RouteData.Values["action"].ToString().ToLower() != "activarreniec")
+                )
                 &&
-                (requestContext.RouteData.Values["action"].ToString().ToLower() != "descargaresultados"
-                || requestContext.RouteData.Values["action"].ToString().ToLower() != "obtenerestadoreniec"
-                || requestContext.RouteData.Values["action"].ToString().ToLower() != "desactivarreniec"
-                || requestContext.RouteData.Values["action"].ToString().ToLower() != "activarreniec"
-                ))
+                (
+                    requestContext.RouteData.Values["controller"].ToString().ToLower() != "reporteresultados"
+                    &&
+                    requestContext.RouteData.Values["action"].ToString().ToLower() != "descargaresultados"
+                )
+                )
             {
 
                 var isLogin = false;
@@ -127,13 +135,16 @@ namespace NetLab.Controllers
             var absolutePath = request.Url.AbsolutePath;
             var path = absolutePath.EndsWith("/") ? absolutePath : absolutePath + "/";
 
-            if (filterContext.Controller.ValueProvider.GetValue("controller").AttemptedValue.ToLower() != "comun"
+            if ((filterContext.Controller.ValueProvider.GetValue("controller").AttemptedValue.ToLower() != "comun"
                 &&
-                (filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "descargaresultados"
-                || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "obtenerestadoreniec"
+                (filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "obtenerestadoreniec"
                 || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "desactivarreniec"
-                || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "activarreniec"
-                ))
+                || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "activarreniec")
+                )
+                &&
+                (filterContext.Controller.ValueProvider.GetValue("controller").AttemptedValue.ToLower() != "reporteresultados")
+                && (filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "descargaresultados")
+                )
             {
                 if (Session["UsuarioLogin"] == null)
                 {

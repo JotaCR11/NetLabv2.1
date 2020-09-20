@@ -10,9 +10,10 @@ namespace NetLab
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
             routes.MapRoute(
-                "ochis",                                 // Route name
-                "ogis/{id}",                           // URL with parameters
-                new { controller = "Comun", action = "DescargaResultados", id = "id" });
+                "descargaPDF",                                 // Route name
+                "ReporteResultados/{idOrdenExamen}/{codigoPruebaRapida}",                               // URL with parameters
+                new { controller = "ReporteResultados", action = "DescargaResultados", idOrdenExamen = "{0}", codigoPruebaRapida = "{1}"      });
+                //new { controller = "ReporteResultados", action = "DescargaResultados", idOrden = "idOrden", idLaboratorio = "idLaboratorio", idexamen = "idexamen" });
 
             routes.MapRoute(
                 name: "Default",
