@@ -70,6 +70,13 @@ function verDetalle() {
     document.getElementById("divDetalle").innerHTML = "";
     var selectedElements = [];
 
+    var idPlataforma = $('#ListaPlataforma').val();
+    if (idPlataforma == -1) {
+        jAlert('Seleccione Plataforma de procesamiento', 'Alerta!');
+        $("#resultados").attr('checked', false);
+        return false;
+    }
+
     $.each($("input[name='resultados']:checked"), function () {
         selectedElements.push($(this).val());
     });
@@ -78,7 +85,7 @@ function verDetalle() {
         type: "POST",
         cache: false,
         url: URL_BASE + "ResultadosAnalisis/ListarDetalle",
-        data: JSON.stringify(selectedElements),
+        data: JSON.stringify({ idOrdenExamen: selectedElements, idPlataforma: idPlataforma }),
         contentType: "application/json; charset=utf-8",
         success: function (data) {
             crearVista(data);
