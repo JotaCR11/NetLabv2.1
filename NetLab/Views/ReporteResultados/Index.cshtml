@@ -77,12 +77,16 @@
                     </div>
                     <div>
                         @*@if (Model.Laboratorio.IdDisa != "0 ")
-                            {
-                            <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
-                            }*@
+        {
+        <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
+        }*@
                         @if (Model.Laboratorio.CodigoInstitucion == 12)
                         {
-                            if (Model.Laboratorio.IdDisa != "6 ")
+                            if (Model.Laboratorio.CodigoUnico == "00011875")
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                            }
+                            else if (Model.Laboratorio.IdDisa != "6 ")
                             {
                                 <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
                             }
@@ -90,6 +94,19 @@
                             {
                                 <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
                             }
+
+                            @*if (Model.Laboratorio.IdDisa != "6 ")
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                            }
+                            else if (Model.Laboratorio.CodigoUnico == "00011875")
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                            }
+                            else
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
+                            }*@
                         }
                         else if (Model.Laboratorio.CodigoInstitucion == 17)
                         {
