@@ -239,3 +239,10 @@ function HistorialPacienteVIH(idPaciente) {
         }
     });
 }
+
+//$(".historial").click(function (e) {
+//    e.preventDefault();
+//    debugger;
+//    var ficha = $(this).data('file');
+    
+//});
