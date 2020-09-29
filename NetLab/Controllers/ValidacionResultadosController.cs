@@ -186,7 +186,7 @@ namespace NetLab.Controllers
                         corte = "despues de enviarCorreo()";
                     }
                     
-                    if (datos.Envio == 1 && datos.CelularPaciente != null)
+                    if (datos.Envio == 1 && datos.CelularPaciente != "")
                     {
                         var sendSms = new EnvioCorreo();
                         string message = datos.Resultado;
@@ -531,7 +531,7 @@ namespace NetLab.Controllers
                 IngresoResultadosBl ordenBl = new IngresoResultadosBl();
                 ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol);
                 var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
-                if (liberador.Celular != null)
+                if (liberador.Celular != "")
                 {
                     var sendSms = new EnvioCorreo();
                     string send = sendSms.NewSendAlertaPaciente(liberador.Celular, liberador.mensaje);
@@ -576,7 +576,7 @@ namespace NetLab.Controllers
                                 EnviarCorreo(datos);
                             }
 
-                            if (datos.Envio == 1 && datos.CelularPaciente != null)
+                            if (datos.Envio == 1 && datos.CelularPaciente != "")
                             {
                                 var sendSms = new EnvioCorreo();
                                 string message = datos.Resultado;
@@ -632,17 +632,16 @@ namespace NetLab.Controllers
             {
                 sIdOrden = resultadoBl.UpdateResultadoPruebaRapida(Guid.Parse(element), "Registro prueba rápida.", 1, Logueado.idUsuario);
             }
-
-            var datos = resultadoBl.GetDatosCorreo(idOrdenExamen.ToString());
+            var datos = resultadoBl.GetDatosCorreo(idOrdenExamen[0].ToString());
             if (datos.CorreoSolicitante != "")
             {
                 EnviarCorreo(datos);
             }
 
-            if (datos.Envio == 1 && datos.CelularPaciente != null)
+            if (datos.Envio == 1 && datos.CelularPaciente != "")
             {
                 var sendSms = new EnvioCorreo();
-                string message = "Estimado(a), se le comunica que su resultado de laboratorio al momento de toma de muestra, para COVID-19 es " + datos.Resultado;
+                string message = datos.Resultado;
                 string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente, message);
             }
 

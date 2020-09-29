@@ -55,7 +55,7 @@ namespace DataLayer.DalConverter
                 NumeroInforme = GetInt(row, "numeroInforme"),
                 FechaIngresoInsRom = GetString(row, "fechaRecepcionRomINS"),
                 TipoDocumento = GetString(row, "TipoDocumento"),
-                idLaboratorioDestino = GetInt(row, "idLaboratorioDestino")
+                idLaboratorioDestino = GetInt(row, "idLaboratorioDestino"),
                 Inacal = GetInt(row,"Inacal")
             };
         }
