@@ -558,9 +558,9 @@ namespace NetLab.Controllers
             {
                 ModelState.AddModelError(String.Empty, "DNI debe ser de 8 dígitos");
             }
-            else if (paciente.TipoDocumento == 2 && paciente.NroDocumento.Length != 12)
+            else if ((paciente.TipoDocumento == 2 || paciente.TipoDocumento == 3) && paciente.NroDocumento.Length > 12)
             {
-                ModelState.AddModelError(String.Empty, "Nro de documento debe ser de 12 dígitos");
+                ModelState.AddModelError(String.Empty, "Nro de documento debe ser menor o igual a 12 dígitos");
             }
             else if (string.IsNullOrEmpty(paciente.mcaDatoTutor.ToString()))
             {

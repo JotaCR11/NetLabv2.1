@@ -164,16 +164,16 @@ namespace NetLab.Controllers
 
             ViewBag.recepcionado = estadoOrdenF;
             ViewBag.estadoOrden = string.IsNullOrEmpty(estadoOrden) ? "1" : "0";
-            var ordenMuestraBL = new OrdenMuestraBl();
+            //var ordenMuestraBL = new OrdenMuestraBl();
 
-            List<OrdenRecepcionDetalleVd> OrdenDetalle = null;
+            //List<OrdenRecepcionDetalleVd> OrdenDetalle = null;
 
-            if (ordenesRecepcion.Count() > 0)
-            {
-                OrdenDetalle = ordenMuestraBL.MuestrasByOrdenDetalle(idLaboratorio);
-            }
+            //if (ordenesRecepcion.Count() > 0)
+            //{
+            //    OrdenDetalle = ordenMuestraBL.MuestrasByOrdenDetalle(idLaboratorio);
+            //}
            
-            this.Session["OrdenDetalle"] = OrdenDetalle;
+            //this.Session["OrdenDetalle"] = OrdenDetalle;
             Session["ordenesRecepcion"] = null;
             Session["ordenesRecepcion"] = ordenesRecepcion;
             return View(pageOfOrdenMuestra);

@@ -247,6 +247,10 @@ namespace DataLayer
                 else
                     ordenRecepcion.fechaNacimiento = null;
 
+                if (!row.IsNull("codificacion"))
+                    ordenRecepcion.codigoMuestra = row["codificacion"].ToString();
+                else
+                    ordenRecepcion.codigoMuestra = "";
 
                 listaOrdenes.Add(ordenRecepcion);
             }
