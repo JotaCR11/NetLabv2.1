@@ -1144,5 +1144,13 @@ namespace BusinessLayer
                 return dal.VerificarExisteExamenPorPaciente(idPaciente, idLaboratorio, idExamen, fechaColeccion);
             }
         }
+
+        public string ValidaRegistroExamenPaciente(Guid idPaciente, int idLaboratorio, Guid idExamen, DateTime fechaColeccion)
+        {
+            using (var dal = new OrdenDal())
+            {
+                return dal.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, fechaColeccion);
+            }
+        }
     }
 }

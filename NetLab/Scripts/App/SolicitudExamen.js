@@ -240,9 +240,15 @@ function HistorialPacienteVIH(idPaciente) {
     });
 }
 
-//$(".historial").click(function (e) {
-//    e.preventDefault();
-//    debugger;
-//    var ficha = $(this).data('file');
-    
-//});
+$(".historial").click(function (e) {
+    e.preventDefault();
+    debugger;
+    var idPaciente = $('#idPaciente').val();
+    var _idPaciente = $('#id').val();
+    window.location.href = "/SolicitudExamen/SolicitudExamenVih";
+});
+
+
+function ValidaDatosExamen(idPaciente, tipo) {
+
+}

@@ -106,13 +106,14 @@
                     <button type='button' class='btn btn-default btn-block fa fa-user-md' onclick=HistorialPacienteVIH('@item.IdPaciente')></button>
                 </td>
                 <td>
-                    @Html.ActionLink(" ", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
+                    @*@Html.ActionLink(" ", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })*@
+                    <button class="btn btn-default btn-block fa fa-file-text-o" onclick="ValidaDatosExamen('@item.IdPaciente','1')" ></button>
                 </td>
                 <td>
-                    @Html.ActionLink(" ", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "2" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
+                    @Html.ActionLink(" ", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "2" }, new { @class = "historial btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
                 </td>
                 <td>
-                    @Html.ActionLink(" ", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "3" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
+                    @Html.ActionLink(" ", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "3" }, new { @class = "historial btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
                 </td>
                 
             </tr>

@@ -442,9 +442,12 @@ function agregarEventosPopupEnfermedadExamen(x) {
                 data: { idPaciente: $("#idPaciente").val(), idLaboratorio: idLaboratorio, idExamen: idExamen, fechaColeccion: fechaColeccion },
                 success: function (respdatos) {
                     console.log("existe mismo examen de paciente: ", respdatos);
-                    if (respdatos) {
+                    if (respdatos== '1') {
                         // alert
                         $("#validacionexamenpacientedivid").show();
+                    }
+                    else if (respdatos == '2') {
+                        $("#validacionexamenpacientevih").show();
                     }
                     else {
                         //////

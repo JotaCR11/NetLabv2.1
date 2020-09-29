@@ -198,11 +198,13 @@ namespace NetLab.Controllers
 
         public JsonResult ValidarExamen(Guid idPaciente, int idLaboratorio, Guid idExamen, string fechaColeccion)
         {
-            bool existeExamen = false;
+            //bool existeExamen = false;
+            string existeExamen = "";
             var ordenBL = new OrdenBl();
             var fecha = fechaColeccion.Split('/');
             var dt = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
-            existeExamen = ordenBL.VerificarExisteExamenPorPaciente(idPaciente, idLaboratorio, idExamen, dt);
+            //existeExamen = ordenBL.VerificarExisteExamenPorPaciente(idPaciente, idLaboratorio, idExamen, dt);
+            existeExamen = ordenBL.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, dt);
             return Json(existeExamen, JsonRequestBehavior.AllowGet);
         }
     }
