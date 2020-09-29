@@ -483,7 +483,9 @@ else
     <script type="text/javascript">
         $(document).ready(function () {
             $('#dtResultadosVerificar').DataTable({
-                "scrollY": "500px",
+                "lengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
+                "iDisplayLength": 100,
+                "scrollY": false,
                 "scrollX": true
             });
 

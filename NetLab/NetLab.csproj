@@ -1405,6 +1405,11 @@
     <Content Include="Views\OrdenMuestra\_MuestrasRecepcionadasROM.cshtml" />
     <Content Include="Views\OrdenMuestra\_MuestrasRecepcionadas_NuevaFila.cshtml" />
     <Content Include="Views\ResultadosAnalisis\_FormAsignarMetodoProtocolo.cshtml" />
+    <Content Include="Views\Paciente\_ResultadosPRSiscovidPorNrodocumento.cshtml" />
+    <Content Include="Views\Paciente\ConsultaExternaResultadoPaciente.cshtml" />
+    <Content Include="Views\Paciente\ConsultaOrdenResultadoPaciente.cshtml" />
+    <Content Include="Views\Paciente\PacienteCoronavirusExterno.cshtml" />
+    <Content Include="Views\Muestra\_EstadoCodigoMuestra.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

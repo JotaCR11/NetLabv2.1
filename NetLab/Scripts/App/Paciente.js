@@ -407,7 +407,7 @@ function isNumberKey(evt) {
         return false;
     }
 
-    if ((tipoDocumento == 2 || tipoDocumento == 3) && nroDocumento.length == 12) {
+    if ((tipoDocumento == 2 || tipoDocumento == 3) && nroDocumento.length > 12) {
         return false;
     }
     return true;
@@ -461,7 +461,7 @@ function NewInputIsValid(value) {
         return false;
     }
 
-    if ((tipoDocumento == 2 || tipoDocumento == 3) && (nroDocumento.length == 12 || newValue.length > 12)) {
+    if ((tipoDocumento == 2 || tipoDocumento == 3) && (newValue.length > 12)) {
         return false;
     }
 

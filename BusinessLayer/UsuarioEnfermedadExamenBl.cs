@@ -50,10 +50,10 @@ namespace BusinessLayer
 
                 var examenesByUsuario = GetExamenByUsuarioId(usuario.idUsuario);
 
-                if (examenesByUsuario != null)
-                {
-                    examenes = examenes.Where(x => examenesByUsuario.All(y => !string.Equals(y.idExamen.ToString(), x, StringComparison.CurrentCultureIgnoreCase))).ToArray();
-                }
+                //if (examenesByUsuario != null)
+                //{
+                //    examenes = examenes.Where(x => examenesByUsuario.All(y => !string.Equals(y.idExamen.ToString(), x, StringComparison.CurrentCultureIgnoreCase))).ToArray();
+                //}
                 var ListExamenes = examenes.Select(examen => GetUsuarioExamen(usuario.idUsuario, examen, idUsuario)).ToList();
 
                 InsertExamenesByUsuario(ListExamenes, TipoUsuarioExamen);

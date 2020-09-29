@@ -161,124 +161,132 @@
     <br />
     @*agregada clase para hacer la tabla responsive*@
     <div class="table-responsive">
-        <table class="table" id="orden">
-            <tr>
-                <th>
-                    <input type='checkbox' name="chkAll" id="chkAll" />
-                </th>
-                <th></th>
-                <th>
-                    Fecha de Solicitud
-                </th>
-                <th>
-                    Código de Orden
-                </th>
-                <th>
-                    Tipo Orden
-                </th>
-                <th>
-                    EESS/LAB Origen
-                </th>
-                <th>
-                    Documento Referencia
-                </th>
-
-                <th>
-                    Documento Identidad
-                </th>
-                <th>
-                    Género
-                </th>
-                <th>
-                    Fecha Nacimiento
-                </th>
-                <th>
-                    Estado
-                </th>
-                @*<th>
-                    Levantar Observaciones
-                </th>*@
-            </tr>
+        <table class="table" id="dtorden">
+            <thead>
+                <tr>
+                    <th>
+                        <input type='checkbox' name="chkAll" id="chkAll" />
+                    </th>
+                    @*<th></th>*@
+                    <th>
+                        Fecha de Solicitud
+                    </th>
+                    <th>
+                        Código de Orden
+                    </th>
+                    <th>
+                        Código de Muestra
+                    </th>
+                    <th>
+                        Tipo Orden
+                    </th>
+                    <th>
+                        EESS/LAB Origen
+                    </th>
+                    <th>
+                        Documento Referencia
+                    </th>
+                    <th>
+                        Documento Identidad
+                    </th>
+                    <th>
+                        Género
+                    </th>
+                    <th>
+                        Fecha Nacimiento
+                    </th>
+                    <th>
+                        Estado
+                    </th>
+                    @*<th>
+            Levantar Observaciones
+        </th>*@
+                </tr>
+            </thead>
+            
 
             @foreach (var item in Model)
             {
-                <tr>
-                    <td>
-                        @if (item.EXISTE_PENDIENTE == 1)
-                        {
-                            <input type='checkbox' name='id' id="chkSelect" value='@item.idOrden' />
-                        }
-                    </td>
-                    <td style="text-align:center"> <img src="~/img/001_31.png" style="cursor:pointer" CodigoOrden="@item.idOrden" /></td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.fechaSolicitudStr)
-                    </td>
-                    <td>
-                        <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','BusquedaMuestraRecepcionar','OrdenMuestra','@item.codigo')" data-toggle="modal"
-                                data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="BusquedaMuestraRecepcionar" data-Controlador="OrdenMuestra" data-Codigo="@item.codigo">
-                            @Html.DisplayFor(modelItem => item.codigo)
-                        </button>
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.tipoOrden)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.nombreEstablecimiento)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.nroOficio)
-                    </td>
-                    <td>
-                        @Html.Raw(item.tipoDocumento) @Html.DisplayFor(modelItem => item.nroDocumento)
-                    </td>
-                    <td>
-                        @Html.Raw(item.nombreGenero)
-                    </td>
-                    <td>
-                        @if (item.fechaNacimiento != null)
-                        {
-                            @Html.Raw(item.fechaNacimiento.Value.ToShortDateString())
-                        }
-                    </td>
-                    <td>
-                        @*En Proceso*@
-                        @if (item.EXISTE_RECHAZOLAB == 1)
-                        {
-                            @Html.ActionLink("Rechazo en Lab.", "VerRechazo", new { id = item.idOrden, codigo = item.codigo }, new { @class = "recepcionadoDialog btn btn-danger btn-block", id = item.idOrden, codigo = item.codigo })
-                        }
-                        @*@if (item.EXISTE_ORDENRECHAZO == 1)
-                            {
-                                @Html.ActionLink("Levantar Observaciones", "ShowLevantarObservacion", new { id = item.idOrden, codigo = item.codigo }, new { @class = "recepcionadoDialog btn btn-danger btn-block", id = item.idOrden, codigo = item.codigo })
-                            }*@
-                        @if (item.EXISTE_RECIBIDO == 1)
-                        {
-                            @Html.ActionLink("Muestras Enviadas por ROM", "OrdenMuestraRecepcionada", new { id = item.idOrden, codigo = item.codigo }, new { @class = "recepcionadoDialog btn btn-success btn-block", id = item.idOrden, codigo = item.codigo })
-                            @*@Html.ActionLink("Agregar Examen", " ", new { id = item.idOrden, codigo = item.codigo, genero = item.genero }, new { @class = "editDialog btn btn-warning btn-block", id = item.idOrden, codigo = item.codigo, genero = item.genero })*@
-                        }
-                        else
-                        {
-                            if (item.EXISTE_PENDIENTE == 1)
-                            {
-                                @Html.ActionLink("Muestras Enviadas por UTM", "RecepcionarMuestra", new { id = item.idOrden, codigo = item.codigo, genero = item.genero }, new { @class = "editDialog btn btn-warning btn-block", id = item.idOrden, codigo = item.codigo, genero = item.genero })
-                            }
-                        }
-                    </td>
-                    @*@if (item.EXISTE_RECHAZOLAB == 1)
+        <tr>
+            <td>
+                @if (item.EXISTE_PENDIENTE == 1)
+                {
+                    <input type='checkbox' name='id' id="chkSelect" value='@item.idOrden' />
+                }
+            </td>
+            @*<td style="text-align:center"> <img src="~/img/001_31.png" style="cursor:pointer" CodigoOrden="@item.idOrden" /></td>*@
+            <td>
+                @Html.DisplayFor(modelItem => item.fechaSolicitudStr)
+            </td>
+            <td>
+                <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','BusquedaMuestraRecepcionar','OrdenMuestra','@item.codigo')" data-toggle="modal"
+                        data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="BusquedaMuestraRecepcionar" data-Controlador="OrdenMuestra" data-Codigo="@item.codigo">
+                    @Html.DisplayFor(modelItem => item.codigo)
+                </button>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.codigoMuestra)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.tipoOrden)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.nombreEstablecimiento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.nroOficio)
+            </td>
+            <td>
+                @Html.Raw(item.tipoDocumento) @Html.DisplayFor(modelItem => item.nroDocumento)
+            </td>
+            <td>
+                @Html.Raw(item.nombreGenero)
+            </td>
+            <td>
+                @if (item.fechaNacimiento != null)
+                {
+                    @Html.Raw(item.fechaNacimiento.Value.ToShortDateString())
+                }
+            </td>
+            <td>
+                @*En Proceso*@
+                @if (item.EXISTE_RECHAZOLAB == 1)
+                {
+                    @Html.ActionLink("Rechazo en Lab.", "VerRechazo", new { id = item.idOrden, codigo = item.codigo }, new { @class = "recepcionadoDialog btn btn-danger btn-block", id = item.idOrden, codigo = item.codigo })
+                }
+                @*@if (item.EXISTE_ORDENRECHAZO == 1)
+            {
+                @Html.ActionLink("Levantar Observaciones", "ShowLevantarObservacion", new { id = item.idOrden, codigo = item.codigo }, new { @class = "recepcionadoDialog btn btn-danger btn-block", id = item.idOrden, codigo = item.codigo })
+            }*@
+                @if (item.EXISTE_RECIBIDO == 1)
+                {
+                    @Html.ActionLink("Muestras Enviadas por ROM", "OrdenMuestraRecepcionada", new { id = item.idOrden, codigo = item.codigo }, new { @class = "recepcionadoDialog btn btn-success btn-block", id = item.idOrden, codigo = item.codigo })
+                    @*@Html.ActionLink("Agregar Examen", " ", new { id = item.idOrden, codigo = item.codigo, genero = item.genero }, new { @class = "editDialog btn btn-warning btn-block", id = item.idOrden, codigo = item.codigo, genero = item.genero })*@
+                }
+                else
+                {
+                    if (item.EXISTE_PENDIENTE == 1)
                     {
-                        <td>
-                            <button type="button" class="btn btn-warning" onclick="LevantarObservacionClick('@item.idOrden')" data-toggle="modal"
-                                    data-target="#LevantarObservacion" data-idOrden="@item.idOrden">
-                                Levantar Observaciones
-                            </button>                            
-                        </td>
-                    }*@
-                </tr>
-                <tr id="fila-@item.idOrden" style="display:none">
+                        @Html.ActionLink("Muestras Enviadas por UTM", "RecepcionarMuestra", new { id = item.idOrden, codigo = item.codigo, genero = item.genero }, new { @class = "editDialog btn btn-warning btn-block", id = item.idOrden, codigo = item.codigo, genero = item.genero })
+                    }
+                }
+            </td>
+            @*@if (item.EXISTE_RECHAZOLAB == 1)
+        {
+            <td>
+                <button type="button" class="btn btn-warning" onclick="LevantarObservacionClick('@item.idOrden')" data-toggle="modal"
+                        data-target="#LevantarObservacion" data-idOrden="@item.idOrden">
+                    Levantar Observaciones
+                </button>
+            </td>
+        }*@
+        </tr>
+                @*<tr id="fila-@item.idOrden" style="display:none">
                     <td></td>
                     <td colspan="11">
                         @Html.Action("DetalleOrden", new { IdOrden = item.idOrden, CodigoOrden = item.codigo })
                     </td>
-                </tr>
+                </tr>*@
             }
 
         </table>
@@ -355,19 +363,12 @@ else
     <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
     <script src='~/Scripts/dpLoading-2.x-min.js'></script>
     <script type="text/javascript">
-        $(function () {
-            $("#orden tbody img").click(function () {
-                var CodigoOrden = $(this).attr("CodigoOrden");
-                var fila = $("#fila-" + CodigoOrden);
-                if (fila.css("display") == "none") {
-                    fila.css("display", "table-row");
-                    $(this).attr("src", "@Url.Content("~/img/remove.png")");
-                } else {
-                    fila.css("display", "none");
-                    $(this).attr("src", "@Url.Content("~/img/001_31.png")");
-                }
-            });
+        $('#dtorden').DataTable({
+            "lengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
+            "iDisplayLength": 100
+            //"paging": false,
         });
+        $('.dataTables_length').addClass('bs-select');
     </script>
 }
 
