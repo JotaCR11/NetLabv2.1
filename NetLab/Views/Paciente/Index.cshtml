@@ -121,7 +121,7 @@
                 <th>Nueva Orden</th>
                 @if (ViewBag.CrearNuevaOrden)
                 {
-                <th>Nueva Orden - Prueba</th>
+                <th>Nueva Orden </th>
                 }
                 @*<th>Nueva Orden (PLANTILLA)</th>*@
                 <th>Referencia y Contrareferencia</th>
@@ -162,7 +162,7 @@
             if (ViewBag.CrearNuevaOrden)
             {
             <td>
-                @Html.ActionLink(" Recepción 2", "Crear", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
+                @Html.ActionLink(" Nueva Recepción ", "Crear", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
             </td>
             }
             @*<td>
@@ -177,7 +177,7 @@
             if (ViewBag.CrearNuevaOrden)
             {
             <td>
-                @Html.ActionLink(" Crear 2", "Crear", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "-1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
+                @Html.ActionLink(" Nuevo", "Crear", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "-1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
             </td>
             }
             @*<td>
