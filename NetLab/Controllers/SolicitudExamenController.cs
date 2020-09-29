@@ -188,5 +188,12 @@ namespace NetLab.Controllers
                 //CustomSwitches = customSwitches
             };
         }
+
+        public string ValidaResultadoVih(Guid idPaciente)
+        {
+            var bl = new PacienteBl();
+            string valor = bl.ValidaResultadoVih(idPaciente);
+            return valor;
+        }
     }
 }

@@ -19,6 +19,7 @@
     }
     string nombreCompletoPaciente = Model.Paciente.Nombres + " " + Model.Paciente.ApellidoPaterno + " " + Model.Paciente.ApellidoMaterno;
     string ubicacion = Model.Paciente.UbigeoActual.Departamento + " - " + Model.Paciente.UbigeoActual.Provincia + " - " + Model.Paciente.UbigeoActual.Distrito;
+    string fechaNacimiento = Convert.ToString(Model.Paciente.FechaNacimiento);
 }
 @*<link rel="stylesheet" href="~/Content/chosen.css">
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">*@
@@ -60,7 +61,7 @@
                         </div>
                         <div class="column2-left">
                             <div class="row">
-                                <span><b>FECHA NACIMIENTO: </b></span><label>@Model.Paciente.FechaNacimiento</label>
+                                <span><b>FECHA NACIMIENTO: </b></span><label>@fechaNacimiento.Substring(0,10)</label>
                             </div>
                         </div>
                         <div class="column2-left">
@@ -151,7 +152,7 @@
                                     <span><b>RESULTADO: </b></span><span>@Model.Resultado.Resultado</span>
                                 </div>
                                 <div class="div-row">
-                                    <span><b>FECHA: </b></span><span>@Model.Resultado.FechaEmision</span>
+                                    <span><b>FECHA: </b></span><span>@Model.Resultado.FechaHoraEmision</span>
                                 </div>
                             }
                             else if (Model.Criterio == 3)

@@ -1295,6 +1295,14 @@ namespace DataLayer
             string resultado = objCommand.ExecuteScalar().ToString();
             return resultado;
         }
+
+        public string ValidaResultadoVih(Guid idPaciente)
+        {
+            var objCommand = GetSqlCommand("pNLS_ValidarDatoResultadoVih");
+            InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
+            string valor = objCommand.ExecuteScalar().ToString();
+            return valor;
+        }
     }
 }
 
