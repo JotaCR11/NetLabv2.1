@@ -43,10 +43,11 @@ namespace NetLab.Controllers
 
             //PRUEBAS - Mostrar nueva creacion orden
             var prod = GetSetting<bool>("useConnectionProd");
+            var permitirTodos = GetSetting<bool>("permitirTodos");
             var ids = prod ? GetSetting<string>("usuariosProd") : GetSetting<string>("usuariosDev");
             //List<int> crearNuevaOrden = new List<int>(new int[] { 72, 190, 1143 });
             List<int> crearNuevaOrden = ids.Split(',').Select(Int32.Parse).ToList();
-            ViewBag.CrearNuevaOrden = crearNuevaOrden.Any(x => x == Logueado.idUsuario);
+            ViewBag.CrearNuevaOrden = permitirTodos || (!permitirTodos && crearNuevaOrden.Any(x => x == Logueado.idUsuario));
 
             return actionResult;
         }
@@ -77,10 +78,11 @@ namespace NetLab.Controllers
 
             //PRUEBAS - Mostrar nueva creacion orden
             var prod = GetSetting<bool>("useConnectionProd");
+            var permitirTodos = GetSetting<bool>("permitirTodos");
             var ids = prod ? GetSetting<string>("usuariosProd") : GetSetting<string>("usuariosDev");
             //List<int> crearNuevaOrden = new List<int>(new int[] { 72, 190, 1143 });
             List<int> crearNuevaOrden = ids.Split(',').Select(Int32.Parse).ToList();
-            ViewBag.CrearNuevaOrden = crearNuevaOrden.Any(x => x == Logueado.idUsuario);
+            ViewBag.CrearNuevaOrden = permitirTodos || (!permitirTodos && crearNuevaOrden.Any(x => x == Logueado.idUsuario));
 
             Session.Remove("RegistroOrdenRecepcion");
             var actionResult = Busqueda(page, tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno);
