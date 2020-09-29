@@ -20,6 +20,8 @@ namespace Model
         public List<DrogaGeno> ListaDrogas { get; set; }
         public DrogaGeno drogas { get; set; }
         public int numeroSolicitud { get; set; }
+        public int tipoSolicitud { get; set; }
+        public string fechaSolicitud { get; set; }
     }
 
     [Serializable]

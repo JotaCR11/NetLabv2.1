@@ -178,6 +178,7 @@ $(document).ready(function () {
 
 
     $("#btnConsultarPaciente").on("click", function () {
+        debugger;
         $("#dvResultado").html('');
         $('#InfoPruebaRapida').html('');
         var nroDocumento = $("#nroDocumento").val();
@@ -269,6 +270,7 @@ function verResultado(idPaciente) {
 
 
 function verResultadoPacienteExterno(idPaciente) {
+    debugger;
     $.ajax({
         type: "POST",
         cache: false,

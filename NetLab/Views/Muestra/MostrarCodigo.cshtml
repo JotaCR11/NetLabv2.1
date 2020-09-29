@@ -44,21 +44,21 @@
         <div class="form-group">
             <label for="selTipo" class="col-md-1 control-label">EESS/LAB</label>
             @*<div class="col-md-4">
-                    <select id="selEstablecimiento" name="selEstablecimiento" class="form-control">
-                        @foreach (Establecimiento item in ViewBag.establecimientosUsuario)
-                        {
-                            <option value="@item.IdEstablecimiento">@item.CodigoUnico.Substring(3) - @item.Nombre</option>
-                        }
-                    </select>
-                </div>*@
+                <select id="selEstablecimiento" name="selEstablecimiento" class="form-control">
+                    @foreach (Establecimiento item in ViewBag.establecimientosUsuario)
+                    {
+                        <option value="@item.IdEstablecimiento">@item.CodigoUnico.Substring(3) - @item.Nombre</option>
+                    }
+                </select>
+            </div>*@
 
 
             <div class="col-md-4">
                 @Html.TextBox("CodigoUnico", (string)ViewBag.textoLaboratorioPreSeleccionada, new { @class = "form-control" })
                 @Html.Hidden("idEstablecimiento", (string)ViewBag.valueLaboratorioPreSeleccionada)
                 @*<select class="form-control input-sm" id="idEstablecimiento" name="idEstablecimiento">
-                        <option value=""></option>
-                    </select>*@
+                    <option value=""></option>
+                </select>*@
             </div>
 
 
@@ -78,6 +78,16 @@
             </div>
         </div>
         <br />
+        @if (ViewBag.idExtablecimientoUsuario == 991)
+        {
+            <div class="form-group">
+                <label for="txtNumSolicitud" class="col-md-1 control-label">Número de Solicitud</label>
+                <div class="col-md-2">
+                    <input id="txtNumSolicitud" type="text" name="txtNumSolicitud" class="form-control" />
+                </div>
+            </div>
+            <br />
+        }
         <div class="form-group">
             <label for="txtCantidad" class="col-md-1 control-label">N° de Copias</label>
             <div class="col-md-2">
@@ -88,13 +98,13 @@
 
         @if (ViewBag.idExtablecimientoUsuario == 991 || ViewBag.idExtablecimientoUsuario == 995)
         {
-        <div class="control-text text-info">
-            <p style="display:inline;">¿Código Lineal?</p>
+            <div class="control-text text-info">
+                <p style="display:inline;">¿Código Lineal?</p>
 
-            <input type="checkbox" id="chkCodigoLineal" name="chkCodigoLineal" />
+                <input type="checkbox" id="chkCodigoLineal" name="chkCodigoLineal" />
 
-        </div>
-        <br />
+            </div>
+            <br />
         }
     </form>
     <div class="form-group">
@@ -282,21 +292,26 @@
             var desde = $("#txtDesde").val();
             var hasta = $("#txtHasta").val();
             var cantidad = $("#txtCantidad").val();
+            var solicitud = $("#txtNumSolicitud").val();
 
             if (establecimiento == "0") {
                 jAlert("Seleccione EESS/LAB.", "Alerta!");
                 return false;
             }
 
-            if (desde == undefined || desde == "") {
-                jAlert("Ingrese la serie de inicio.", "Alerta!");
-                ok = false;
-            }
+            if (solicitud == undefined || solicitud == "") {
 
-            if (hasta == undefined || hasta == "") {
-                jAlert("Ingrese la serie final.", "Alerta!");
-                ok = false;
+                if (desde == undefined || desde == "") {
+                    Alert("Ingrese la serie de inicio.", "Alerta!");
+                    ok = false;
+                }
+
+                if (hasta == undefined || hasta == "") {
+                    jAlert("Ingrese la serie final.", "Alerta!");
+                    ok = false;
+                }
             }
+            
 
             if (ok && (cantidad == undefined || cantidad == "")) {
                 jAlert("Ingrese una cantidad.", "Alerta!");

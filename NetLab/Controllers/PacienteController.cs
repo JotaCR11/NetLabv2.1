@@ -227,7 +227,7 @@ namespace NetLab.Controllers
                 ViewBag.notFound =
                     "No se encontraron resultados y el servicio de RENIEC no responde en estos momentos, por favor revise el número de documento, si es válido puede crear un nuevo Paciente haciendo clic en el botón Nuevo.";
 
-            ViewBag.reniec = paciente.EstadoReniec;
+            ViewBag.reniec = reniec;
             return View("Index", pageOfPacientes);
         }
 

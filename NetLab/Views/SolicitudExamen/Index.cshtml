@@ -78,8 +78,10 @@
                 <th>
                     Nombres
                 </th>
-                <th>Solicitud Genotipificacion</th>
+                <th>Solicitud Genotipificación</th>
                 <th>Solicitud Tropismo</th>
+                <th>HLA B*5701</th>
+                <th>Ver Historial</th>
             </tr>
         </thead>
         @foreach (var item in Model)
@@ -106,6 +108,12 @@
                 <td>
                     @Html.ActionLink(" ", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "2" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
                 </td>
+                <td>
+                    @Html.ActionLink(" ", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "3" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
+                </td>
+                <td>
+                    <button type='button' class='btn btn-default btn-block fa fa-user-md' onclick=HistorialPacienteVIH('@item.IdPaciente')></button>
+                </td>
             </tr>
         }
     </table>
@@ -114,9 +122,13 @@ else
 {
     <div class="alert alert-danger">No se encontraron resultados</div>
 }
+<br />
+<div id="HistorialVIH">
+
+</div>
 
 @section Scripts {
-    @Scripts.Render("~/Scripts/App/Paciente.js")
+    @Scripts.Render("~/Scripts/App/SolicitudExamen.js")
     @Scripts.Render("~/Scripts/App/NetLab.js")
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
     <script type="text/javascript">
