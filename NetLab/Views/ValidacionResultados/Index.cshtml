@@ -15,20 +15,20 @@
 
 
 
-ViewBag.Title = "Validacion de Resultados";
-Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Validacion de Resultados";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 
-var checkedFRegistro = true;
-var checkedFColeccion = false;
+    var checkedFRegistro = true;
+    var checkedFColeccion = false;
 
-if (ViewBag.esFechaRegistro == 1)
-{
-    checkedFRegistro = true;
-}
-if (ViewBag.esFechaRegistro == 2)
-{
-    checkedFColeccion = true;
-}
+    if (ViewBag.esFechaRegistro == 1)
+    {
+        checkedFRegistro = true;
+    }
+    if (ViewBag.esFechaRegistro == 2)
+    {
+        checkedFColeccion = true;
+    }
 
 }
 
@@ -181,8 +181,9 @@ if (ViewBag.esFechaRegistro == 2)
                         <th>
                             Ficha
                         </th>
+                        <th>Estado</th>
                         @*<th>*@
-                            @*<input type='checkbox' name="chkAll" id="chkAll" />*@
+                        @*<input type='checkbox' name="chkAll" id="chkAll" />*@
                         @*</th>*@
                         <th>
                             Conforme/No Conforme
@@ -224,7 +225,6 @@ if (ViewBag.esFechaRegistro == 2)
                         <th>
                             Historial Paciente
                         </th>
-                        <th>Estado</th>
                         <th>solicitud de cambio</th>
                         <th>Nuevo Exámen</th>
                     </tr>
@@ -242,12 +242,24 @@ if (ViewBag.esFechaRegistro == 2)
                             </a>
                             <a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>
                         </td>
-                        @*<td>
+                        @*Sotero Bustamante - inicio - fecha 21/10/17 - se cambio el orden de los botones, el de ResultadoInformado ira antes de Nuevo/EditarResultado*@
+                        <td>
                             @if (item.EXISTE_PENDIENTE == 1)
-                                    {
-                                <input type='checkbox' name='id' id="chkSelect" value='@item.idOrden' />
-                                    }
-                        </td>*@
+                            {
+                                <input type="hidden" name="PorValidar" value="0" id="PorValidar" />
+                                <button type="button" class="btn btn-danger"
+                                        onclick="ValidarResultadosClick('@item.idOrden','@item.idOrdenExamen','@TipoValidacionResultado.PorValidar')"
+                                        data-toggle="modal" data-target="#ValidarResultados" data-id="@item.idOrden" data-tipoValidacion="0">
+                                    Resultado por Verificar
+                                </button>
+                            }
+                            @if (item.EXISTE_VALIDADO == 1)
+                            {
+                                <button type="button" class="btn btn-info" onclick="ImprimirResultadosClick('@item.idOrden','@item.idOrdenExamen','@TipoValidacionResultado.Validado')" data-toggle="modal" data-target="#ImprimirResultados" data-id="@item.idOrden" data-tipoValidacion="0">
+                                    Resultado informado
+                                </button>
+                            }
+                        </td>
                         <td>
                             @if (item.EXISTE_PENDIENTE == 1)
                             {
@@ -268,21 +280,21 @@ if (ViewBag.esFechaRegistro == 2)
                                         <label type="text" class="form-control radioButtonWidth">No es Conforme</label>
                                     </div>
                                 </div>
-                                }
-                                else
-                                {
+                            }
+                            else
+                            {
                                 @Html.DisplayFor(modelItem => item.Conforme)
-                                }
+                            }
                         </td>
                         <td>
                             @if (item.EXISTE_PENDIENTE == 1)
                             {
                                 <textarea class="comentario" id="txtComentario @item.idOrdenExamen" style="width: 223px; height: 76px;" rows="4" cols="24"></textarea>
-                                }
-                                else
-                                {
+                            }
+                            else
+                            {
                                 @Html.DisplayFor(modelItem => item.Comentarios)
-                                }
+                            }
 
                         </td>
                         <td>
@@ -322,24 +334,7 @@ if (ViewBag.esFechaRegistro == 2)
                                 Hist. Paciente
                             </button>
                         </td>
-                        @*Sotero Bustamante - inicio - fecha 21/10/17 - se cambio el orden de los botones, el de ResultadoInformado ira antes de Nuevo/EditarResultado*@
-                        <td>
-                            @if (item.EXISTE_PENDIENTE == 1)
-                            {
-                                <input type="hidden" name="PorValidar" value="0" id="PorValidar" />
-                                    <button type="button" class="btn btn-danger"
-                                            onclick="ValidarResultadosClick('@item.idOrden','@item.idOrdenExamen','@TipoValidacionResultado.PorValidar')"
-                                            data-toggle="modal" data-target="#ValidarResultados" data-id="@item.idOrden" data-tipoValidacion="0">
-                                        Resultado por Verificar
-                                    </button>
-                            }
-                            @if (item.EXISTE_VALIDADO == 1)
-                            {
-                                <button type="button" class="btn btn-info" onclick="ImprimirResultadosClick('@item.idOrden','@item.idOrdenExamen','@TipoValidacionResultado.Validado')" data-toggle="modal" data-target="#ImprimirResultados" data-id="@item.idOrden" data-tipoValidacion="0">
-                                    Resultado informado
-                                </button>
-                            }
-                        </td>
+
                         <td>
                             @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 0)
                             {
@@ -366,7 +361,7 @@ if (ViewBag.esFechaRegistro == 2)
                                 @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
 
                                 <input type="hidden" id="idPage" value="Validador" />
-                                    <input type="hidden" id="idProyecto" value="@item.idProyecto" />
+                                <input type="hidden" id="idProyecto" value="@item.idProyecto" />
                             }
                         </td>
                     </tr>
@@ -566,7 +561,7 @@ else
     }
 
     .lnkForm img {
-         height: 26px;
+        height: 26px;
     }
     /*.form-group {
          margin-bottom: 6px;
