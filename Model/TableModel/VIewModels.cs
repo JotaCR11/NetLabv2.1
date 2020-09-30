@@ -34,7 +34,7 @@ namespace Model.ViewModels
             };
             Paciente = new Entidades.Paciente();
             FechaIngresoROM = DateTime.Today;
-            FechaEvaluacionFicha = DateTime.Today;
+            //FechaEvaluacionFicha = DateTime.Today;
             FechaSolicitud = DateTime.Today;
             NuevoOrdenExamen = new CrearOrdenExamenVM
             {

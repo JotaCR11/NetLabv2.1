@@ -86,7 +86,8 @@
                 </div>
                 <div class="col-xs-0 col-md-1"></div>
                 <div class="col-xs-10 col-md-1">
-                    <input type="time" id="HoraObtencion" name="HoraObtencion" placeholder="hh:mm" class="timepicker form-control" />
+                    <input type="time" id="HoraObtencion" name="HoraObtencion" placeholder="hh:mm" class="timepicker form-control" value="@string.Format("{0:HH:mm}",
+                    DateTime.Now)" />
                 </div>
                 <div class="col-xs-2 col-md-1">
                     <div class="obligatorio">
