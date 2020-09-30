@@ -41,12 +41,12 @@ namespace NetLab.Controllers
                     || requestContext.RouteData.Values["action"].ToString().ToLower() != "desactivarreniec"
                     || requestContext.RouteData.Values["action"].ToString().ToLower() != "activarreniec")
                 )
-                &&
-                (
-                    requestContext.RouteData.Values["controller"].ToString().ToLower() != "reporteresultados"
-                    &&
-                    requestContext.RouteData.Values["action"].ToString().ToLower() != "descargaresultados"
-                )
+                //&&
+                //(
+                //    requestContext.RouteData.Values["controller"].ToString().ToLower() != "reporteresultados"
+                //    &&
+                //    requestContext.RouteData.Values["action"].ToString().ToLower() != "descargaresultados"
+                //)
                 )
             {
 
@@ -141,10 +141,10 @@ namespace NetLab.Controllers
                 || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "desactivarreniec"
                 || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "activarreniec")
                 )
-                &&
-                (filterContext.Controller.ValueProvider.GetValue("controller").AttemptedValue.ToLower() != "reporteresultados")
-                && (filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "descargaresultados")
-                )
+                //&&
+                //(filterContext.Controller.ValueProvider.GetValue("controller").AttemptedValue.ToLower() != "reporteresultados")
+                //&& (filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "descargaresultados")
+                //)
             {
                 if (Session["UsuarioLogin"] == null)
                 {
