@@ -35,11 +35,18 @@ namespace NetLab.Controllers
 
             if (
                 (
-                    requestContext.RouteData.Values["controller"].ToString().ToLower() != "comun"
-                    &&
-                    (requestContext.RouteData.Values["action"].ToString().ToLower() != "obtenerestadoreniec"
-                    || requestContext.RouteData.Values["action"].ToString().ToLower() != "desactivarreniec"
-                    || requestContext.RouteData.Values["action"].ToString().ToLower() != "activarreniec")
+                requestContext.RouteData.Values["controller"].ToString().ToLower() != "comun"
+                &&
+                (requestContext.RouteData.Values["action"].ToString().ToLower() != "obtenerestadoreniec"
+                || requestContext.RouteData.Values["action"].ToString().ToLower() != "desactivarreniec"
+                || requestContext.RouteData.Values["action"].ToString().ToLower() != "activarreniec")
+                )
+                ||
+                (
+                requestContext.RouteData.Values["controller"].ToString().ToLower() == "comun"
+                && requestContext.RouteData.Values["action"].ToString().ToLower() != "obtenerestadoreniec"
+                && requestContext.RouteData.Values["action"].ToString().ToLower() != "desactivarreniec"
+                && requestContext.RouteData.Values["action"].ToString().ToLower() != "activarreniec"
                 )
                 //&&
                 //(
@@ -140,7 +147,7 @@ namespace NetLab.Controllers
                 (filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "obtenerestadoreniec"
                 || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "desactivarreniec"
                 || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "activarreniec")
-                )
+                ))
                 //&&
                 //(filterContext.Controller.ValueProvider.GetValue("controller").AttemptedValue.ToLower() != "reporteresultados")
                 //&& (filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "descargaresultados")
