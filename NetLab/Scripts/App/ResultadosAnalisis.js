@@ -1183,13 +1183,13 @@ function crearVista(rpta) {
         pos = 0;
         var nRegistros = lista.length;
         contenido += "<table class='table'><thead><tr>";
-        contenido += "<th class='rowExamen2'>";
+        contenido += "<th class='rowExamen2' style='width:30%;'>";
         contenido += "Examen</th>";
-        contenido += "<th class='rowExamen2'>Componente</th>";
-        contenido += "<th class='rowExamen2'>Resultado</th>";
-        contenido += "<th class='rowExamen2'>Observaciones</th>";
-        contenido += "<th class='rowExamen2'>Unidad</th>";
-        contenido += "<th class='rowExamen2'>Valor Normal / Referencia</th>";
+        contenido += "<th class='rowExamen2' style='width:15%;'>Componente</th>";
+        contenido += "<th class='rowExamen2' style='width:20%;'>Resultado</th>";
+        contenido += "<th class='rowExamen2' style='width:15%;'>Observaciones</th>";
+        contenido += "<th class='rowExamen2' style='width:10%;'>Unidad</th>";
+        contenido += "<th class='rowExamen2' style='width:10%;'>Valor Normal / Referencia</th>";
         contenido += "</tr></thead>";
         contenido += "<tbody>";
         for (var i = 0; i < nRegistros; i++) {

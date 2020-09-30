@@ -3217,5 +3217,16 @@ namespace DataLayer
             //true = si existe examen para paciente.
             return dataTable.Rows.Count != 0;
         }
+
+        public string ValidaRegistroExamenPaciente(Guid idPaciente, int idLaboratorio, Guid idExamen, DateTime fechaColeccion)
+        {
+            var objCommand = GetSqlCommand("pNLS_VerificarExisteExamenPorPaciente");
+            InputParameterAdd.Guid(objCommand, "idpaciente", idPaciente);
+            InputParameterAdd.Guid(objCommand, "idexamen", idExamen);
+            InputParameterAdd.Int(objCommand, "idestablecimiento", idLaboratorio);
+            InputParameterAdd.DateTime(objCommand, "fechacoleccion", fechaColeccion);
+            string respuesta = objCommand.ExecuteScalar().ToString();
+            return respuesta;
+        }
     }
 }

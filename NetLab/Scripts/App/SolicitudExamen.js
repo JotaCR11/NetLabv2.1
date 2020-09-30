@@ -239,3 +239,35 @@ function HistorialPacienteVIH(idPaciente) {
         }
     });
 }
+
+function ValidaDatosExamen(idPaciente, tipo) {
+    var examen = '';
+    switch (tipo) {
+        case '1':
+            examen = 'Genotipificación';
+            break;
+        case '2':
+            examen = 'Tropismo';
+            break;
+        default:
+            examen = 'HLA B*5701';
+    }
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "SolicitudExamen/ValidaResultadoVih",
+        data: {
+            idPaciente: idPaciente
+        },
+        success: function (valor) {
+            debugger;
+            if (valor == '1') {
+                window.location.href = 'SolicitudExamen/SolicitudExamenVih?idPaciente=' + idPaciente + '&tipoSolicitud=' + tipo;
+                return false;
+            }
+            else {
+                jAlert('Los resultados de Carga Viral o CD4 no cumplen los requisitos para generar una solicitud de '+ examen + '. Revise el historial del paciente');
+            }
+        }
+    });
+}

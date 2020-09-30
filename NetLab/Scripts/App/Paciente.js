@@ -286,7 +286,7 @@ function verResultadoPacienteExterno(idPaciente) {
                 lista = result.split('$');
                 var contenido = "";
                 contenido += "<table id='dtResultadoExterno' class='table - responsive'><thead><tr><th></th><th>Nro Oficio</th><th>Código Orden</th><th>Fecha Obtención</th><th>Enfermedad</th><th>Examen</th>";
-                contenido += "<th>Componente</th><th>Fecha Publicacion Resultado</th><th>EESS-Origen</th><th>EESS-Destino</th><th>Estado</th><th>Criterio de Rechazo</th></tr></thead>";
+                contenido += "<th>Componente</th><th>Resultado</th><th>Fecha Publicacion Resultado</th><th>EESS-Origen</th><th>EESS-Destino</th><th>Estado</th><th>Criterio de Rechazo</th></tr></thead>";
                 for (var i = 0; i < lista.length; i++) {
                     resultado = lista[i].split('|');
 
@@ -296,7 +296,7 @@ function verResultadoPacienteExterno(idPaciente) {
                         contenido += '<a href="/ReporteResultados/ImprimirResultadosBusqueda?idOrden=' + resultado[13] + '&idLaboratorio=' + resultado[14] + '&idExamen=' + resultado[15] + '" target="_blank" class="lnkForm"><img src="/img/imgPdf.gif" /></a>';
                     }
                     contenido += "</td><td>" + resultado[0] + "</td><td>" + resultado[1] + "</td><td>" + resultado[2] + "</td><td>" + resultado[3] + "</td><td>" + resultado[4] + "</td>";
-                    contenido += "<td>" + resultado[5] + "</td><td>" + resultado[7] + "</td><td>" + resultado[8] + "</td><td>" + resultado[9] + "</td>";
+                    contenido += "<td>" + resultado[5] + "</td><td>" + resultado[6] + "</td><td>" + resultado[7] + "</td><td>" + resultado[8] + "</td><td>" + resultado[9] + "</td>";
                     contenido += "<td>" + resultado[10] + "</td><td>" + resultado[11] + "</td></tr>";
                 }
                 contenido += "</table>";

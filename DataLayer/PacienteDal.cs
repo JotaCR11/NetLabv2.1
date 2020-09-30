@@ -762,6 +762,7 @@ namespace DataLayer
                 InputParameterAdd.Int(objCommand, "idDroga", solicitud.drogas.idDroga);
                 InputParameterAdd.Varchar(objCommand, "valor", solicitud.drogas.valor);
                 InputParameterAdd.Int(objCommand, "idUsuario", solicitud.Solicitante.idSolicitante);
+                InputParameterAdd.Int(objCommand, "idEstablecimiento", solicitud.Establecimiento.IdEstablecimiento);
                 ExecuteNonQuery(objCommand);
 
             }
@@ -782,6 +783,7 @@ namespace DataLayer
                 InputParameterAdd.Int(objCommand, "idCriterio", solicitud.Criterio);
                 InputParameterAdd.Varchar(objCommand, "CodigoOrden", solicitud.CodigoOrden);
                 InputParameterAdd.Int(objCommand, "idUsuario", solicitud.Solicitante.idSolicitante);
+                InputParameterAdd.Int(objCommand, "idEstablecimiento", solicitud.Establecimiento.IdEstablecimiento);
                 ExecuteNonQuery(objCommand);
 
             }
@@ -1283,6 +1285,23 @@ namespace DataLayer
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
             string resultado = objCommand.ExecuteScalar().ToString();
             return resultado;
+        }
+
+        public string GetDatoSolicitudExamenVIH(Guid idPaciente, Guid idExamen)
+        {
+            var objCommand = GetSqlCommand("pNLS_GetDatoSolicitudExamenVIH");
+            InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
+            InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
+            string resultado = objCommand.ExecuteScalar().ToString();
+            return resultado;
+        }
+
+        public string ValidaResultadoVih(Guid idPaciente)
+        {
+            var objCommand = GetSqlCommand("pNLS_ValidarDatoResultadoVih");
+            InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
+            string valor = objCommand.ExecuteScalar().ToString();
+            return valor;
         }
     }
 }
