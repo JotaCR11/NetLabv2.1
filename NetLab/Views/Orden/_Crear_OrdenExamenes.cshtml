@@ -1,6 +1,8 @@
 ﻿@using Model.ViewModels
 @model List<CrearOrdenExamenTabla>
-
+@{ 
+    int indice = -1;
+}
 <input type="hidden" id="hdnTipoRegistro-tabla" name="hdnTipoRegistro-tabla" value="@ViewBag.TipoRegistro" />
     <div class="table-responsive">
         <table class="table">
@@ -18,38 +20,54 @@
                 </tr>
             </thead>
             <tbody>
-                @for (int i = 0; i < Model.GroupBy(x=> x.OrdenExamenId).Count(); i++)
+                @for (int i = 0; i < Model.GroupBy(x => x.IdTipoMuestra).Count(); i++)
                 {
-                    var items = Model.GroupBy(x => x.OrdenExamenId).ToList()[i];
-                    var item = items.First();
-                <tr>
-                    <td>
-                        <a class="btn fa fa-trash eliminarordenexamen" href="" title="Eliminar Examen" data-ordenexamenid="@items.Key" data-ordenid="@item.OrdenId"></a>
-                        @Html.TextBox(string.Format("OrdenExamenes[{0}].CodigoMuestra", i), null, new { @class = "codmuestra" })
-                        @Html.Hidden(string.Format("OrdenExamenes[{0}].OrdenId", i), item.OrdenId)
-                        @Html.Hidden(string.Format("OrdenExamenes[{0}].OrdenMuestraId", i), item.OrdenMuestraId)
-                        @Html.Hidden(string.Format("OrdenExamenes[{0}].OrdenExamenId", i), item.OrdenExamenId)
-                        @Html.Hidden(string.Format("OrdenExamenes[{0}].FechaObtencionDB", i), item.FechaObtencion)
-                        @Html.Hidden(string.Format("OrdenExamenes[{0}].HoraObtencionDB", i), item.HoraObtencion)
-                        @*<input type="text" id="codigoMuestra-@item.OrdenExamenId" name="codigoMuestra-@item.OrdenExamenId" />*@
-                    </td>
-                    <td>@item.Enfermedad</td>
-                    <td>@item.Examen</td>
-                    <td>@item.TipoMuestra</td>
-                    <td>@item.FechaObtencion</td>
-                    <td>@item.HoraObtencion</td>
-                    <td>
-                        <input style="position:relative;" class="form-control autocomplete tabla-eessdestino-au" data-id="@item.OrdenExamenId" id="tabla-eessdestino-au-@item.OrdenExamenId" name="tabla-eessdestino-au-@item.OrdenExamenId" data-eessnombre="@item.EstablecimientoDestinoNombre" />
-                        @Html.Hidden(string.Format("OrdenExamenes[{0}].EstablecimientoDestinoId", i), item.EstablecimientoDestinoId)
-                    </td>
-                    <td>
-                        @*<input type="checkbox" class="chckconforme" data-id="@item.OrdenExamenId" id="@("Conforme"+item.OrdenExamenId)" name="@("Conforme"+item.OrdenExamenId)" checked="@item.Conforme" />*@
-                        @Html.CheckBox(string.Format("OrdenExamenes[{0}].Conforme", i), item.Conforme, new { @class = "chckconforme", data_id=item.OrdenExamenId, data_indx=i })
-                    </td>
-                    <td>
-                        @Html.DropDownList(string.Format("OrdenExamenes[{0}].MotivoRechazo", i), items.Select(x=> new SelectListItem { Value = x.IdCriterioRechazo.ToString(), Text = x.CriterioRechazoGlosa }), new { @disabled = "disabled", @class="motivorechazoddl motivorechazoddl"+item.OrdenExamenId, @multiple="multiple" })
-                    </td>
-                </tr>
+                    var items = Model.GroupBy(x => x.IdTipoMuestra).ToList()[i];
+                    int count = 0;
+                    for (int j = 0; j < items.GroupBy(x => x.OrdenExamenId).Count(); j++)
+                    {
+                        count++;
+                        indice++;
+                        var grouped = items.GroupBy(x => x.OrdenExamenId).ToList()[j];
+                        var item = items.GroupBy(x=> x.OrdenExamenId).ToList()[j].First();
+                        <tr>
+                            <td>
+                                @if (count == 1)
+                                {
+                                    <a class="btn fa fa-trash eliminarordenexamen" href="" title="Eliminar Examen" data-ordenexamenid="@grouped.Key" data-ordenid="@item.OrdenId"></a>
+                                    @Html.TextBox(string.Format("OrdenExamenes[{0}].CodigoMuestra", indice), null, new { @class = "codmuestra" })
+                                }
+                                else
+                                {
+                                    <a class="btn fa fa-trash eliminarordenexamen" href="" title="Eliminar Examen" data-ordenexamenid="@grouped.Key" data-ordenid="@item.OrdenId"></a>
+                                    @*@Html.Hidden(string.Format("OrdenExamenes[{0}].CodigoMuestra", indice))*@
+                                }
+                                @Html.Hidden(string.Format("OrdenExamenes[{0}].OrdenId", indice), item.OrdenId)
+                                @Html.Hidden(string.Format("OrdenExamenes[{0}].OrdenMuestraId", indice), item.OrdenMuestraId)
+                                @Html.Hidden(string.Format("OrdenExamenes[{0}].OrdenExamenId", indice), item.OrdenExamenId)
+                                @Html.Hidden(string.Format("OrdenExamenes[{0}].FechaObtencionDB", indice), item.FechaObtencion)
+                                @Html.Hidden(string.Format("OrdenExamenes[{0}].HoraObtencionDB", indice), item.HoraObtencion)
+                                @Html.Hidden(string.Format("OrdenExamenes[{0}].IdTipoMuestra", indice), item.IdTipoMuestra)
+                                @*<input type="text" id="codigoMuestra-@item.OrdenExamenId" name="codigoMuestra-@item.OrdenExamenId" />*@
+                            </td>
+                            <td>@item.Enfermedad</td>
+                            <td>@item.Examen</td>
+                            <td>@item.TipoMuestra</td>
+                            <td>@item.FechaObtencion</td>
+                            <td>@item.HoraObtencion</td>
+                            <td>
+                                <input style="position:relative;" class="form-control autocomplete tabla-eessdestino-au" data-id="@item.OrdenExamenId" id="tabla-eessdestino-au-@item.OrdenExamenId" name="tabla-eessdestino-au-@item.OrdenExamenId" data-eessnombre="@item.EstablecimientoDestinoNombre" />
+                                @Html.Hidden(string.Format("OrdenExamenes[{0}].EstablecimientoDestinoId", indice), item.EstablecimientoDestinoId)
+                            </td>
+                            <td>
+                                @*<input type="checkbox" class="chckconforme" data-id="@item.OrdenExamenId" id="@("Conforme"+item.OrdenExamenId)" name="@("Conforme"+item.OrdenExamenId)" checked="@item.Conforme" />*@
+                                @Html.CheckBox(string.Format("OrdenExamenes[{0}].Conforme", indice), true, new { @class = "chckconforme", data_id = item.OrdenExamenId, data_indx = i })
+                            </td>
+                            <td>
+                                @Html.DropDownList(string.Format("OrdenExamenes[{0}].MotivoRechazo", indice), grouped.Select(x => new SelectListItem { Value = x.IdCriterioRechazo.ToString(), Text = x.CriterioRechazoGlosa }), new { @disabled = "disabled", @class = "motivorechazoddl motivorechazoddl" + item.OrdenExamenId, @multiple = "multiple" })
+                            </td>
+                        </tr>
+                    }
                 }
             </tbody>
         </table>

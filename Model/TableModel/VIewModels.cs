@@ -149,6 +149,7 @@ namespace Model.ViewModels
         public CrearOrdenExamenTabla()
         {
             MotivoRechazo = new string[] { };
+            Conforme = true;
         }
     }
 
