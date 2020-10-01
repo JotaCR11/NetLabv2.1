@@ -530,6 +530,7 @@ namespace NetLab.Controllers
             if (sourceIsListaValidar == 1)
                 return RedirectToAction("ListaValidar", new { page = 1, fechaDesde = (string)null, fechaHasta = (string)null });
 
+            Session["RegistroOrdenRecepcion"] = RegistroOrdenRecepcion;
             return RedirectToAction("Index", new { nroDocumento = paciente.NroDocumento, tipoDocumento = paciente.TipoDocumento });
         }
 

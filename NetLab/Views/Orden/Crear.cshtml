@@ -690,7 +690,7 @@
         function CargarAutocomplete() {
             $("#enfermedad-au").autocomplete({
                 source: function (request, response) {
-                    console.log("enfermedad-au inicio");
+                    //console.log("enfermedad-au inicio");
                     $.ajax({
                         url: URL_BASE + "Comun/ObtenerEnfermedadesPorNombre",
                         type: 'GET',
@@ -715,7 +715,7 @@
                     e.preventDefault();
                     $("#EnfermedadId").val(i.item.value);
                     $("#enfermedad-au").val(i.item.label);
-                    console.log("test enfermedad");
+                    //console.log("test enfermedad");
                     RevisarDatosObligatoriosAgregarExamen();
                 },
                 change: function (event, ui) {
@@ -762,7 +762,7 @@
 
             $("#examen-au").autocomplete({
                 source: function (request, response) {
-                    console.log("examen-au inicio");
+                    //console.log("examen-au inicio");
                     $.ajax({
                         url: URL_BASE + "Comun/ObtenerExamenesPorNombre",
                         type: 'GET',
@@ -770,14 +770,14 @@
                         dataType: "json",
                         data: { genero:0, idenfermedad: $("#EnfermedadId").val(), nombre: request.term },
                         success: function (respdatos) {
-                            console.log("examen-au success: ", respdatos);
+                            //console.log("examen-au success: ", respdatos);
                             response($.map(respdatos, function (item) {
                                 //return { label: item.NombreExamen, value: item.IdExamen };
                                 return { label: item.name, value: item.id };
                             }));
                         },
                         error: function (jqXHR, textStatus, exception) {
-                            console.log(textStatus, exception);
+                            //console.log(textStatus, exception);
                             //var msg = '';
                             //if (jqXHR.status === 0) {
                             //    msg = 'Not connect.\n Verify Network.';
@@ -913,7 +913,7 @@
 
             $(".codmuestra").each(function () {
                 if ($(this).val() == '' || $(this).val().trim() == '') {
-                    console.log("validacion codmuestra");
+                    //console.log("validacion codmuestra");
                     habilitarBoton = false;
                 }
             });
@@ -922,23 +922,23 @@
 	            //console.log("index: ", index);
              //   console.log("$(value).val(): ", $(value).val());
                 if ($(value).val() == '') {
-                    console.log("validacion fecha obligatorio");
+                    //console.log("validacion fecha obligatorio");
                     habilitarBoton = false;
                 }
             });
 
             if ($("#SolicitanteId").val() == "" || $("#SolicitanteId").val() == "0") {
-                console.log("validacion solicitante");
+                //console.log("validacion solicitante");
                 habilitarBoton = false;
             }
 
             if ($("#EstablecimientoOrigenId").val() == "" || $("#EstablecimientoOrigenId").val() == "0") {
-                console.log("validacion eess origen");
+                //console.log("validacion eess origen");
                 habilitarBoton = false;
             }
 
             if ($("#EstablecimientoEnvioId").val() == "" || $("#EstablecimientoEnvioId").val() == "0") {
-                console.log("validacion eess envio");
+                //console.log("validacion eess envio");
                 habilitarBoton = false;
             }
 
@@ -1063,7 +1063,7 @@
                             //LoadSolicitantes();
                             CargarSolicitantes();
                         }).fail(function () {
-                            console.log("fail");
+                            //console.log("fail");
                             jAlert("Error, por favor comunicarse con el Administrador.", "Error");
                             dpUI.loading.stop();
                         }).success(function () {

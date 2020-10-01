@@ -1,8 +1,9 @@
 ﻿@model Model.ViewModels.CrearOrdenExamenVM
 
-@*<link rel="stylesheet" href="~/Content/chosen.css">*@
-
-
+@{ 
+    string time = string.Format("{0:HH:mm}", DateTime.Now);
+}
+<input type="hidden" id="hdntime" name="hdntime" value="@time" />
 @*<div class="col-sm-offset-1">*@
 <div style="clear:both;">
     <fieldset class="default">
@@ -86,8 +87,7 @@
                 </div>
                 <div class="col-xs-0 col-md-1"></div>
                 <div class="col-xs-10 col-md-1">
-                    <input type="time" id="HoraObtencion" name="HoraObtencion" placeholder="hh:mm" class="timepicker form-control" value="@string.Format("{0:HH:mm}",
-                    DateTime.Now)" />
+                    <input type="time" id="HoraObtencion" name="HoraObtencion" placeholder="hh:mm" class="timepicker form-control" /> @*value="@string.Format("{0:HH:mm}", DateTime.Now)" />*@
                 </div>
                 <div class="col-xs-2 col-md-1">
                     <div class="obligatorio">
@@ -179,13 +179,19 @@
 
         CargarAutocomplete();
         RevisarDatosObligatoriosAgregarExamen();
+        $("#HoraObtencion").val($("#hdntime").val());
         $(".oae-tipomuestra").change(function (e) {
             RevisarDatosObligatoriosAgregarExamen();
         });
 
-        $('input[type=time]').change(function () {
+        $('input[type=time], .oae-fecha').change(function () {
             RevisarDatosObligatoriosAgregarExamen();
         });
+
+        //$(".timepicker").trigger();
+        //var element = document.getElementById('HoraObtencion');
+        //var event = new Event('change');
+        //element.dispatchEvent(event);
     });
 
     function RevisarDatosObligatoriosAgregarExamen() {
@@ -193,34 +199,36 @@
 
         $(".oae-fecha:not(.k-widget)").each( function (index, value) {
 	        //console.log("index: ", index);
-            //   console.log("$(value).val(): ", $(value).val());
+            console.log("$(value).val(): ", $(value).val());
             if ($(value).val() == '') {
-                console.log("validacion fecha obligatorio");
+                //console.log("validacion fecha obligatorio");
                 habilitarBotonAE = false;
             }
         });
 
         if ($("#EnfermedadId").val() == "" || $("#EnfermedadId").val() == "0") {
-            console.log("validacion agregar examen - eess destino");
+            //console.log("validacion agregar examen - eess destino");
             habilitarBotonAE = false;
         }
 
         if ($("#ExamenId").val() == "" || $("#ExamenId").val() == "0") {
-            console.log("validacion agregar examen - examen");
+            //console.log("validacion agregar examen - examen");
             habilitarBotonAE = false;
         }
 
         if ($("#EstablecimientoDestinoId").val() == "" || $("#EstablecimientoDestinoId").val() == "0") {
-            console.log("validacion agregar examen - eess destino");
+            //console.log("validacion agregar examen - eess destino");
             habilitarBotonAE = false;
         }
 
         if ($("#TipoMuestraId").val() == "" || $("#TipoMuestraId").val() == "0") {
-            console.log("validacion tipomuestra");
+            //console.log("validacion tipomuestra");
             habilitarBotonAE = false;
         }
 
+        //console.log("test hora: ", $("#HoraObtencion").val());
         if ($("#HoraObtencion").val() == "") {
+            //console.log("algo esta mal");
             habilitarBotonAE = false;
         }
 

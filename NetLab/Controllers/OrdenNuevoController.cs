@@ -162,6 +162,15 @@ namespace NetLab.Controllers
                 datosclinicos.ForEach(dc => { dc.IdUsuarioRegistro = Logueado.idUsuario; });
 
                 model.OrdenExamenes.ForEach(oe => { oe.ProyectoId = model.ProyectoId; });
+                foreach(var items in model.OrdenExamenes.GroupBy(x=> x.IdTipoMuestra))
+                {
+                   var item= items.FirstOrDefault(x => !string.IsNullOrWhiteSpace(x.CodigoMuestra));
+                    items.ToList().ForEach(i =>
+                    {
+                        i.CodigoMuestra = item.CodigoMuestra;
+                    });
+                }
+
                 using (var bl = new CoreBl())
                 {
                     bl.CrearOrdenDatosClinicos(datosclinicos, model.OrdenExamenes);
