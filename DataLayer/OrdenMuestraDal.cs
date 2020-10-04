@@ -2905,5 +2905,33 @@ namespace DataLayer
             string solicitud = objCommand.ExecuteScalar().ToString();
             return solicitud;
         }
+
+        public string VerificarMuestrasMasivo(List<ValidaResultadoMasivo> comentarioList, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLU_ValidacionResultadosMasiva2");
+            objCommand.Parameters.AddWithValue("@resultados", CreateDataTableVerificacionMasiva(comentarioList));
+            objCommand.Parameters.AddWithValue("@idUsuario", idUsuario);
+            return objCommand.ExecuteScalar().ToString();
+        }
+
+        private static DataTable CreateDataTableVerificacionMasiva(List<ValidaResultadoMasivo> tabla)
+        {
+            DataTable table = new DataTable();
+            table.Columns.Add("idOrdenExamen", typeof(Guid));
+            table.Columns.Add("conforme", typeof(int));
+            table.Columns.Add("motivo", typeof(string));
+            table.Columns.Add("estatusE", typeof(int));
+            foreach (ValidaResultadoMasivo item in tabla)
+            {
+                var row = table.NewRow();
+                row["idOrdenExamen"] = item.idOrdenExamen;
+                row["conforme"] = item.Conforme;
+                row["motivo"] = item.Comentarios;
+                row["estatusE"] = (item.Conforme == "1") ? 11:9;
+                table.Rows.Add(row);
+            }
+
+            return table;
+        }
     }
 }

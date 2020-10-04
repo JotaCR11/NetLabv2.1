@@ -420,7 +420,6 @@ namespace NetLab.Controllers
                 EnvioCorreo ec = new EnvioCorreo();
                 ec.EnviarCorreo(usuario.correo, asunto, contenido);
             }
-
             return RedirectToAction("Index", new { page, search = "" });
         }
 
