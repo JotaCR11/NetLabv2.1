@@ -733,7 +733,6 @@ namespace NetLab.Controllers
         public string ValidarMuestrasMasivo(List<ValidaResultadoMasivo> comentarioList)
         {
             string rpta = "";
-            var ordenMuestraBl = new OrdenMuestraBl();
             int idUsuario = Logueado.idUsuario;
             string corte = string.Empty;
             string infoData = "ValidarMuestrasMasivo - ";
@@ -743,6 +742,42 @@ namespace NetLab.Controllers
                 {
                     var bl = new OrdenMuestraBl();
                     rpta = bl.VerificarMuestrasMasivo(comentarioList, idUsuario);
+                    if (rpta.Length > 0)
+                    {
+                        var sendSms = new EnvioCorreo();
+                        var filas = rpta.Split('$');
+                        for (int i = 0; i < filas.Length; i++)
+                        {
+                            var col = filas[i].Split('|');
+                            var x = new UsuarioEnvioSms();
+                            x.Celular = col[0].ToString();
+                            x.mensaje = col[1].ToString();
+                            string send = sendSms.NewSendAlertaPaciente(x.Celular, x.mensaje);
+                        }
+                    }
+
+                    for (int i = 0; i < comentarioList.Count(); i++)
+                    {
+                        var resultadoBl = new ResultadosBl();
+                        var data = resultadoBl.ObtenerResultadoCovidPorOrdenExamen(Guid.Parse(comentarioList[i].idOrdenExamen));
+                        if (!string.IsNullOrWhiteSpace(data.tip_prueba))
+                        {
+                            corte = " Masivo - despues de ObtenerResultadoCovidPorOrden";
+                            var enviocorrecto = new SendRquest().EnviarResultadosCovid(data);
+                            corte = " Masivo - resultado de envio webservice: " + enviocorrecto;
+                            if (!string.IsNullOrWhiteSpace(enviocorrecto))
+                            {
+                                corte = " Masivo - antes de InsertarResultadoCovidFallido";
+                                resultadoBl.InsertarResultadoCovidFallido(data, Logueado.idUsuario, enviocorrecto);
+                                corte = " Masivo - despues de InsertarResultadoCovidFallido";
+                            }
+                            else
+                            {
+                                infoData = string.Format("{0} -  Masivo - EnvioCorrecto a WebService MINSA", infoData);
+                                new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivo", " - Masivo - envio correcto SendRquest().EnviarResultadosCovid", infoData);
+                            }
+                        }    
+                    }
                 }
             }
             catch (Exception ex)
