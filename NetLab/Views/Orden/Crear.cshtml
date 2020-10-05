@@ -248,7 +248,7 @@
                             @Html.Label("Fecha Ingreso ROM-INS:")
                         </div>
                         <div class="col-xs-12 col-md-2" style="display:flex;">
-                            @Html.TextBoxFor(model => model.FechaIngresoROM, "{0:dd/MM/yyyy}", new { @class = "form-control  input-sm datepickerMaxValue dateOnly col-md-1 obligatorio-fecha", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                            @Html.TextBoxFor(model => model.FechaIngresoROM, "{0:dd/MM/yyyy}", new { @class = "form-control  input-sm datepickerMaxValue dateOnly col-md-1 obligatorio-fecha-fir", autocomplete = "off", placeholder = "dd/mm/yyyy" })
                         </div>
                         <div class="col-xs-12 col-md-1">
                             @Html.Label("Fecha Evaluación de la Ficha:")
@@ -301,6 +301,8 @@
                     }
                 </div>
             }
+            <div class="alert alert-danger alerta-todos clearboth" role="alert" id="alert-eesslab" style="display:none;">
+            </div>
         </fieldset>
 
         <fieldset class="default">
@@ -313,6 +315,9 @@
                     @Html.Partial("_Crear_AgregarExamen", Model.NuevoOrdenExamen)
                 </div>
                 <div id="divExamenes" style="padding-top:10px; display:none;"></div>
+                <div class="alert alert-danger alerta-todos" role="alert" id="alert-codigomuestra" style="display:none;">
+                    Ingrese código de muestra
+                </div>
             </div>
         </fieldset>
         <fieldset class="default" id="fieldset-dce">
@@ -445,6 +450,8 @@
                     @Html.TextAreaFor(model => model.Observacion, 2, 100, new { @class = "form-control input-sm" })
                 </div>
             </div>
+            <div class="alert alert-danger alerta-todos clearboth" role="alert" id="alert-observaciones" style="display:none;">
+            </div>
         </fieldset>
         <div class="div-row clearboth">
             @if (string.IsNullOrWhiteSpace(Model.CodigoOrden))
@@ -558,6 +565,35 @@
             });
 
             $("#btnGuardar").click(function () {
+                $(".alerta-todos").hide();
+                $("#alert-eesslab").html('');
+                $("#alert-observaciones").html('');
+
+                //fecha validacion >= fecha obtencion
+                //fecha obtencion <= fecha actual
+                var validacionfechas = true;
+                var d = new Date();
+                var fechaValidacion;
+                $(".obligatorio-fecha-fir:not(.k-widget)").each(function (index, value) {
+                    var splt = $(value).val().split('/');
+                    var joined = splt[1] + '/' + splt[0] + '/' + splt[2] + ' ' + d.getHours() + ':' + d.getMinutes();
+                    fechaValidacion = new Date(joined);
+                });
+
+                //$(".obligatorio-fecha-fir:not(.k-widget)")
+                $(".fechahoraobtencion").each(function () {
+                    var fosplt = $(this).val().split('/');
+                    var fechaobtencion = new Date(fosplt[1] + '/' + fosplt[0] + '/' + fosplt[2]);
+
+                    if (fechaValidacion < fechaobtencion) {
+                        validacionfechas = false;
+                    }
+                });
+
+                //setTimeout(function () {
+                //console.log("validacion fechas: ", validacionfechas);
+                //}, 1000);
+                
                 var habilitarBtn = RevisarDatosObligatorios();
                 if (!habilitarBtn) {
                     return false;
@@ -651,7 +687,7 @@
                         success: function (response) {
                             $("#divExamenes").html(response);
                             $("#divExamenes").show();
-                            CargarNuevoAgregarExamen();
+                            //CargarNuevoAgregarExamen();
                             ObtenerDatosClinicosPartial();
                         }
                     });
@@ -905,41 +941,65 @@
         }
 
         function RevisarDatosObligatorios() {
+            $(".alerta-todos").hide();
+            $("#alert-eesslab").html('');
+            $("#alert-observaciones").html('');
             var habilitarBoton = true;
 
             if ($(".codmuestra").length == 0) {
                 habilitarBoton = false;
+                $("#alert-codigomuestra").show();
             }
 
             $(".codmuestra").each(function () {
                 if ($(this).val() == '' || $(this).val().trim() == '') {
                     //console.log("validacion codmuestra");
                     habilitarBoton = false;
+                    $("#alert-codigomuestra").show();
                 }
             });
 
             $(".obligatorio-fecha:not(.k-widget)").each( function (index, value) {
 	            //console.log("index: ", index);
-             //   console.log("$(value).val(): ", $(value).val());
+                //console.log("fecha solicitud $(value).val(): ", $(value).val());
                 if ($(value).val() == '') {
                     //console.log("validacion fecha obligatorio");
                     habilitarBoton = false;
+                    $("#alert-observaciones").append("<span>Ingrese Fecha de Solicitud</span><br/>");
+                    $("#alert-observaciones").show();
                 }
             });
 
             if ($("#SolicitanteId").val() == "" || $("#SolicitanteId").val() == "0") {
                 //console.log("validacion solicitante");
                 habilitarBoton = false;
+                $("#alert-observaciones").append("<span>Ingrese Solicitante</span><br/>");
+                $("#alert-observaciones").show();
             }
+
+            $(".obligatorio-fecha-fir:not(.k-widget)").each( function (index, value) {
+	            //console.log("index: ", index);
+                //console.log("fecha ingreso rom $(value).val(): ", $(value).val());
+                if ($(value).val() == '') {
+                    //console.log("validacion fecha obligatorio");
+                    habilitarBoton = false;
+                    $("#alert-eesslab").append("<span>Ingrese Fecha Ingreso al ROM</span><br/>");
+                    $("#alert-eesslab").show();
+                }
+            });
 
             if ($("#EstablecimientoOrigenId").val() == "" || $("#EstablecimientoOrigenId").val() == "0") {
                 //console.log("validacion eess origen");
                 habilitarBoton = false;
+                $("#alert-eesslab").append("<span>Ingrese EESS/LAB Origen</span><br/>");
+                $("#alert-eesslab").show();
             }
 
             if ($("#EstablecimientoEnvioId").val() == "" || $("#EstablecimientoEnvioId").val() == "0") {
                 //console.log("validacion eess envio");
                 habilitarBoton = false;
+                $("#alert-eesslab").append("<span>Ingrese EESS/LAB Envío</span><br/>");
+                $("#alert-eesslab").show();
             }
 
             //if (habilitarBoton == true) {
