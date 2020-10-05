@@ -2,6 +2,7 @@
 using System;
 using System.Configuration;
 using System.Net.Mail;
+using System.Threading.Tasks;
 
 namespace BusinessLayer
 {
@@ -44,6 +45,38 @@ namespace BusinessLayer
             }
         }
 
+        public async Task SendEmail(string toEmailAddress, string emailSubject, string emailMessage)
+        {
+            try
+            {
+                var message = new MailMessage();
+                string correo, contraseña, server;
+                correo = ConfigurationManager.AppSettings["Correo"];
+                contraseña = ConfigurationManager.AppSettings["Cclave"];
+                server = ConfigurationManager.AppSettings["ServidorCorreo"];
+                message.From = new System.Net.Mail.MailAddress(correo);
+                message.To.Add(toEmailAddress);
+                message.Bcc.Add(correo);
+                message.Subject = emailSubject;
+                message.Body = emailMessage;
+                message.IsBodyHtml = true;
+
+                using (var smtpClient = new SmtpClient())
+                {
+                    smtpClient.Host = server;
+                    smtpClient.Credentials = new System.Net.NetworkCredential(correo, contraseña);
+                    smtpClient.Port = 587;
+                    smtpClient.EnableSsl = true;
+                    await smtpClient.SendMailAsync(message);
+                }
+            }
+            catch (Exception e)
+            {
+                
+            }
+            
+        }
+
         public string NewSendAlertaPaciente(string phone, string message)
         {
             string api, codapi;
@@ -70,5 +103,8 @@ namespace BusinessLayer
             resul = response.ToString();
             return resul;
         }
+
+
+        
     }
 }
