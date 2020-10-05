@@ -48,6 +48,8 @@
                                 @Html.Hidden(string.Format("OrdenExamenes[{0}].FechaObtencionDB", indice), item.FechaObtencion)
                                 @Html.Hidden(string.Format("OrdenExamenes[{0}].HoraObtencionDB", indice), item.HoraObtencion)
                                 @Html.Hidden(string.Format("OrdenExamenes[{0}].IdTipoMuestra", indice), item.IdTipoMuestra)
+                                @Html.Hidden("fecobtdatetime", string.Format("{0} {1}", item.FechaObtencion, item.HoraObtencion))
+                                @Html.Hidden(string.Format("fechahoraobtencion[{0}]", indice), item.HoraObtencionDB, new { @class = "fechahoraobtencion"})
                                 @*<input type="text" id="codigoMuestra-@item.OrdenExamenId" name="codigoMuestra-@item.OrdenExamenId" />*@
                             </td>
                             <td>@item.Enfermedad</td>

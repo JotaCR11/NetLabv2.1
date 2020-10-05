@@ -96,6 +96,8 @@
                 </div>
                 <div class="col-xs-0 col-md-1"></div>
             </div>
+            <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
+            </div>
             <!--Botones-->
             <div class="row" style="padding-top:5px;">
                 @*<div class="col-xs-12 col-md-10">
@@ -195,14 +197,18 @@
     });
 
     function RevisarDatosObligatoriosAgregarExamen() {
+        $("#divErrores").hide();
+        $("#divErrores").html("");
         var habilitarBotonAE = true;
-
+        var nuevafecobt;
         $(".oae-fecha:not(.k-widget)").each( function (index, value) {
 	        //console.log("index: ", index);
-            console.log("$(value).val(): ", $(value).val());
+            //console.log("$(value).val(): ", $(value).val());
             if ($(value).val() == '') {
                 //console.log("validacion fecha obligatorio");
                 habilitarBotonAE = false;
+            } else {
+                nuevafecobt = $(value).val();
             }
         });
 
@@ -230,6 +236,20 @@
         if ($("#HoraObtencion").val() == "") {
             //console.log("algo esta mal");
             habilitarBotonAE = false;
+        }
+
+        console.log("nuevafecobt: ", nuevafecobt);
+        if (nuevafecobt != "" && $("#HoraObtencion").val() != "") {
+            var splt = nuevafecobt.split('/');
+            var joined = splt[1] + '/' + splt[0] + '/' + splt[2];
+            var nuevafechaobt = new Date(joined + ' ' + $("#HoraObtencion").val());
+            //console.log("nuevafechaobt: ", nuevafechaobt);
+            //console.log("new Date(): ", new Date());
+            if (nuevafechaobt > new Date()) {
+                habilitarBotonAE = false;
+                $("#divErrores").append("<span>Fecha Obtención no puede ser mayor a Fecha Actual</span><br/>");
+                $("#divErrores").show();
+            }
         }
 
         if (habilitarBotonAE == true) {
