@@ -211,7 +211,7 @@ namespace BusinessLayer
         /// </summary>
         /// <param name="datos"></param>
 
-        public bool VerificarMuestrasMasivo2(List<ValidaResultadoMasivo> comentarioList, int idUsuario)
+        public bool VerificarMuestrasMasivo(List<ValidaResultadoMasivo> comentarioList, int idUsuario)
         {
             bool strOk = false;
             using (var ordenMuestraDal = new OrdenMuestraDal())
@@ -804,7 +804,7 @@ namespace BusinessLayer
             }
         }
 
-        public string VerificarMuestrasMasivo(List<ValidaResultadoMasivo> comentarioList, int idUsuario)
+        public string VerificarMuestrasMasivo2(List<ValidaResultadoMasivo> comentarioList, int idUsuario)
         {
             using (var ordenMuestraDal = new OrdenMuestraDal())
             {
