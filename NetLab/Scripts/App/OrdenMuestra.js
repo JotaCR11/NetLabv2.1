@@ -1580,7 +1580,7 @@ $("#btnBuscarSolicitud").on("click", function () {
     var fechaHasta = $('#datepickerHasta').val();
     var codigoMuestra = $('#codigoMuestra').val();
     var formulario = $('#formulario').val();
-    debugger;
+    //debugger;
     $.ajax({
         type: "POST",
         cache: false,
@@ -1619,11 +1619,11 @@ $("#btnBuscarSolicitud").on("click", function () {
 
 function EnvioMuestraROM() {
     debugger;
-    if ($("#CodigoMuestra").val().length > 0) {
+    if ($("#CodigoMuestra").val().length > 0 || $("#Oficio").val().length > 0) {
         $.ajax({
             type: "POST",
             cache: false,
-            url: URL_BASE + "OrdenMuestra/EnvioMuestraRom?codigoMuestra=" + $("#CodigoMuestra").val(),
+            url: URL_BASE + "OrdenMuestra/EnvioMuestraRom?codigoMuestra=" + $("#CodigoMuestra").val() + "&nroOficio=" + $("#Oficio").val(),
             success: function (result) {
                 var data = result;
                 if (data == '0') {
@@ -1637,14 +1637,20 @@ function EnvioMuestraROM() {
                 else
                 {
                     console.log(data);
-                    var recepcion = [];
-                    recepcion = data.split(",");
-                    var fila = "";
-                    fila += "<tr>";
-                    fila += "<td>" + recepcion[1] + "</td>" + "<td>" + recepcion[2] + "</td>" + "<td class='id'>" + recepcion[3] + "</td>" + "<td>" + recepcion[4] + "</td>" + "<td>" + recepcion[5] + "</td>" + "<td>" + recepcion[6] + "</td>";
-                    fila += "</tr>";
-                    $(fila).appendTo($("#filasMuestra"));
+                    var rows = [];
+                    rows = data.split("|");
+                    for (var i = 0; i < rows.length; i++) {
+                        var recepcion = [];
+                        recepcion = rows[i].split(",");
+                        var fila = "";
+                        fila += "<tr>";
+                        fila += "<td>" + recepcion[1] + "</td>" + "<td>" + recepcion[2] + "</td>" + "<td class='id'>" + recepcion[3] + "</td>" + "<td>" + recepcion[4] + "</td>" + "<td>" + recepcion[5] + "</td>" + "<td>" + recepcion[6] + "</td>";
+                        fila += "</tr>";
+                        $(fila).appendTo($("#filasMuestra"));
+                    }
+                    
                     $("#CodigoMuestra").val("");
+                    $("#Oficio").val("");
                     $("#CodigoMuestra").focus();
                 }
             },

@@ -1674,10 +1674,10 @@ namespace NetLab.Controllers
             return table;
         }
 
-        public string EnvioMuestraRom(string codigoMuestra)
+        public string EnvioMuestraRom(string codigoMuestra, string nroOficio)
         {
             DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
-            string muestra = dal.EnvioMuestraRom(codigoMuestra, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
+            string muestra = dal.EnvioMuestraRom(codigoMuestra, nroOficio, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
             return muestra;
         }
 

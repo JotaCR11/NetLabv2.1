@@ -2887,10 +2887,11 @@ namespace DataLayer
             return solicitud;
         }
 
-        public string EnvioMuestraRom(string codigoMuestra, int idUsuario, int idEstablecimiento)
+        public string EnvioMuestraRom(string codigoMuestra,string nroOficio, int idUsuario, int idEstablecimiento)
         {
             var objCommand = GetSqlCommand("pNLI_RegistroSolicitudSalidaMuestra");
             InputParameterAdd.Varchar(objCommand, "codigo", codigoMuestra);
+            InputParameterAdd.Varchar(objCommand, "nroOficio", nroOficio);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             string muestra = objCommand.ExecuteScalar().ToString();

@@ -244,17 +244,16 @@ namespace DataLayer
 
             return result;
         }
-        public string RecepcionarCodigoMuestra(string muestraCodificacion, int idestablecimiento, int idUsuario, string UsuarioRom)
+        public string RecepcionarCodigoMuestra(string muestraCodificacion, int idestablecimiento, int idUsuario, string UsuarioRom, string nroSolicitud)
         {
             string result = string.Empty;
             var objCommand = GetSqlCommand("pNLU_OrdenMuestraRecepcionResultadoMasivo");
             InputParameterAdd.Varchar(objCommand, "codificacion", muestraCodificacion);
+            InputParameterAdd.Varchar(objCommand, "solicitud", nroSolicitud);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idestablecimiento);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             InputParameterAdd.Varchar(objCommand, "UsuarioRom", UsuarioRom);
-            OutputParameterAdd.Varchar(objCommand, "Resultado", 250);
-            ExecuteNonQuery(objCommand);
-            return (string)objCommand.Parameters["@Resultado"].Value;
+            return objCommand.ExecuteScalar().ToString();
         }
         public string ValidarCodigoMuestra(string muestraCodificacion, int idestablecimiento, int idUsuario, string metodoKit)
         {
