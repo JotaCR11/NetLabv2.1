@@ -368,7 +368,7 @@ namespace NetLab.Controllers
                     tipo = "B";
                 }
 
-                idEstablecimiento = Request["idEstablecimiento"]==null?int.Parse(Request["idEstablecimiento"].ToString()):0;
+                idEstablecimiento = Request["idEstablecimiento"]!=""?int.Parse(Request["idEstablecimiento"].ToString()):0;
                 string solicitud = Request["txtNumSolicitud"] == null ? "": Request["txtNumSolicitud"].ToString();
                 string desde = Request["txtDesde"].ToString();
                 string hasta = Request["txtHasta"].ToString();
