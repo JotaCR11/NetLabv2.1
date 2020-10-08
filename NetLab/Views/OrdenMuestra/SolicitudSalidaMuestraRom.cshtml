@@ -68,6 +68,10 @@
                     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                         @Html.Label("Muestra: ", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
                         <input type="text" id="CodigoMuestra" name="CodigoMuestra" />
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                        @Html.Label("Nro Oficio: ", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
+                        <input type="text" id="Oficio" name="Oficio" />
                         <input type="button" id="btnAddMuestra" onclick="EnvioMuestraROM();" value="Agregar Muestra" class="btn btn-group-xs" />
                     </div>
                 </fieldset>
@@ -75,8 +79,6 @@
                 <fieldset class="default">
                     <legend class="default"></legend>
                     <div id="DivPrintRecepcion">
-                        <br />
-                        <br />
                         <table id="ForMx" class="table table-striped">
                             @*class="table table-striped"*@
                             <thead>
@@ -113,7 +115,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.2/jspdf.min.js"></script>
 @section Scripts {
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
-    @*@Scripts.Render("~/Scripts/jspdf.js")*@
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/OrdenMuestra.js?updated={0}", new Random().Next(0, 999))))
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
     <script type="text/javascript">

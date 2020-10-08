@@ -1161,11 +1161,11 @@ namespace NetLab.Controllers
             ViewBag.idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento.ToString();
             return PartialView("_RecepcionarMuestra");
         }
-        public string ProcesoMasivoLabCodigoMuestra(string tipoProcesoMasivo, string codigoMuestra, string UsuarioRom, string metodoKit)
+        public string ProcesoMasivoLabCodigoMuestra(string tipoProcesoMasivo, string codigoMuestra, string UsuarioRom, string metodoKit, string nroSolicitud)
         {
             try
             {
-                return new ResultadosBl().ProcesoMasivoLabCodigoMuestra(int.Parse(tipoProcesoMasivo), codigoMuestra, EstablecimientoSeleccionado.IdEstablecimiento, Logueado.idUsuario, UsuarioRom, metodoKit);
+                return new ResultadosBl().ProcesoMasivoLabCodigoMuestra(int.Parse(tipoProcesoMasivo), codigoMuestra, EstablecimientoSeleccionado.IdEstablecimiento, Logueado.idUsuario, UsuarioRom, metodoKit, nroSolicitud);
             }
             catch (Exception ex)
             {

@@ -95,7 +95,7 @@ namespace BusinessLayer
                             "}\r\n" +
                        "}";
             var client = new RestClient(api);
-            client.Timeout = -1;
+            client.Timeout = 10;
             var request = new RestRequest(Method.POST);
             request.AddHeader("Content-Type", "application/json");
             request.AddParameter("application/json", json, ParameterType.RequestBody);

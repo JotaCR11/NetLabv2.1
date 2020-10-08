@@ -280,7 +280,7 @@ namespace DataLayer
             return MuestraConvertTo.ConsultaCodigosMuestra(Execute(objCommand));
         }
 
-        public List<MuestraCodificacion> ConsultaCodigosGenerados(string fechaDesde, string fechaHasta, string idEstablecimiento, string codigo, string estado)
+        public List<MuestraCodificacion> ConsultaCodigosGenerados(string fechaDesde, string fechaHasta, string idEstablecimiento, string codigo, string estado, int laboratorio)
         {
             var objCommand = GetSqlCommand("pNLS_ConsultaCodigosGenerados");
             InputParameterAdd.Varchar(objCommand, "fechaDesde", fechaDesde);
@@ -288,6 +288,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "idEstablecimiento", idEstablecimiento);
             InputParameterAdd.Varchar(objCommand, "codificacion", codigo);
             InputParameterAdd.Varchar(objCommand, "estado", estado);
+            InputParameterAdd.Int(objCommand, "Laboratorio", laboratorio);
             return MuestraConvertTo.ConsultaCodigosGenerados(Execute(objCommand));
         }
         public List<MuestraCodificacion> ConsultaCodigosMuestraEstado(string inicio, string fin, int idEstablecimiento)

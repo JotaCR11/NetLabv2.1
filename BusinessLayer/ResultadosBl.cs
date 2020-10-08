@@ -92,13 +92,13 @@ namespace BusinessLayer
             }
         }
 
-        public string ProcesoMasivoLabCodigoMuestra(int tipoProcesoMasivo, string muestraCodificacion, int idestablecimiento, int idUsuario, string UsuarioRom, string metodoKit)
+        public string ProcesoMasivoLabCodigoMuestra(int tipoProcesoMasivo, string muestraCodificacion, int idestablecimiento, int idUsuario, string UsuarioRom, string metodoKit, string nroSolicitud)
         {
             using (var resultadosDal = new ResultadosDal())
             {
                 if (tipoProcesoMasivo == 1)
                 {
-                    return resultadosDal.RecepcionarCodigoMuestra(muestraCodificacion, idestablecimiento, idUsuario, UsuarioRom);
+                    return resultadosDal.RecepcionarCodigoMuestra(muestraCodificacion, idestablecimiento, idUsuario, UsuarioRom, nroSolicitud);
                 }
                 if (tipoProcesoMasivo == 2)
                 {

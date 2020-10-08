@@ -368,7 +368,7 @@ namespace NetLab.Controllers
                     tipo = "B";
                 }
 
-                idEstablecimiento = Request["idEstablecimiento"]==null?int.Parse(Request["idEstablecimiento"].ToString()):0;
+                idEstablecimiento = Request["idEstablecimiento"]!=""?int.Parse(Request["idEstablecimiento"].ToString()):0;
                 string solicitud = Request["txtNumSolicitud"] == null ? "": Request["txtNumSolicitud"].ToString();
                 string desde = Request["txtDesde"].ToString();
                 string hasta = Request["txtHasta"].ToString();
@@ -517,7 +517,7 @@ namespace NetLab.Controllers
             if (idEstablecimiento == null) return View();
             List<MuestraCodificacion> lista = new List<MuestraCodificacion>();
             var muestraBl = new MuestraBl();
-            lista = muestraBl.ConsultaCodigosGenerados(fechaDesde, fechaHasta, idEstablecimiento, idMuestra, estado);
+            lista = muestraBl.ConsultaCodigosGenerados(fechaDesde, fechaHasta, idEstablecimiento, idMuestra, estado, EstablecimientoSeleccionado.IdEstablecimiento);
             Session["lista_Codigos"] = lista;
             return View(lista);
         }
