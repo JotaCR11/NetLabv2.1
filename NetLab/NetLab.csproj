@@ -1410,6 +1410,8 @@
     <Content Include="Views\Paciente\ConsultaOrdenResultadoPaciente.cshtml" />
     <Content Include="Views\Paciente\PacienteCoronavirusExterno.cshtml" />
     <Content Include="Views\Muestra\_EstadoCodigoMuestra.cshtml" />
+    <Content Include="Views\ConsultaResultados\ConsultaResultadosRecepcionINS.cshtml" />
+    <Content Include="Views\ConsultaResultados\ConsultaEnfermedadResultados.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
