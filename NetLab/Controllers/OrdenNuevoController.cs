@@ -85,7 +85,7 @@ namespace NetLab.Controllers
                 //return PartialView();
                 //return new EmptyResult();
                 watch.Stop();
-                new bsPage().LogInfo("LogNetLab", "OrdenNuevo - CrearOrdenExamen - Info ", $" Info OrdenNuevo - CrearOrdenExamen - Tiempo transcurrido: {watch.ElapsedMilliseconds} ms");
+                new bsPage().LogCrearOrdenInfo("LogNetLab", "OrdenNuevo - CrearOrdenExamen - Info ", $" Info OrdenNuevo - CrearOrdenExamen - Tiempo transcurrido: {watch.ElapsedMilliseconds} ms");
                 return RedirectToAction("ObtenerOrdenExamenList", new { idOrden = model.OrdenId, tipoRegistro = model.TipoRegistro });
             }
             catch (Exception ex)
@@ -173,7 +173,10 @@ namespace NetLab.Controllers
 
                 using (var bl = new CoreBl())
                 {
+                    var watch2 = Stopwatch.StartNew();
                     bl.CrearOrdenDatosClinicos(datosclinicos, model.OrdenExamenes);
+                    watch2.Stop();
+                    new bsPage().LogCrearOrdenInfo("LogNetLab", "Guardar - CrearOrdenDatosClinicos ", $" Info Guardar {datosclinicos.Count} datos clinicos - Tiempo transcurrido: {watch2.ElapsedMilliseconds} ms");
                     mensajeResultado = bl.FinalizarCreacionOrden(model);
                 }
 
@@ -191,7 +194,7 @@ namespace NetLab.Controllers
                 }
 
                 watch.Stop();
-                new bsPage().LogInfo("LogNetLab", "OrdenNuevo - Guardar - Info ", $" Info OrdenNuevo - Guardar - Tiempo transcurrido: {watch.ElapsedMilliseconds} ms");
+                new bsPage().LogCrearOrdenInfo("LogNetLab", "OrdenNuevo - Guardar - Info ", $" Info OrdenNuevo - Guardar - Tiempo transcurrido: {watch.ElapsedMilliseconds} ms");
 
                 if(!string.IsNullOrWhiteSpace(mensajeResultado)) ViewBag.textoRegistro = mensajeResultado;
 

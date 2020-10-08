@@ -102,5 +102,19 @@ namespace Utilitario
             {
             }
         }
+
+        public void LogCrearOrdenInfo(string strUsuario, string lineaInfo, string datosLog = "")
+        {
+            try
+            {
+                StreamWriter oStream = new StreamWriter(HttpContext.Current.Server.MapPath(sPathFile) + "LogCrearOrdenInfo_" + sFechaTxt + "-" + datosLog + ".netlab", true);
+                oStream.WriteLine(sFechaLog + strUsuario + " - LineaInfo: " + lineaInfo + " - InfoDatos : " + datosLog);
+                oStream.Flush();
+                oStream.Close();
+            }
+            catch (Exception ex)
+            {
+            }
+        }
     }
 }

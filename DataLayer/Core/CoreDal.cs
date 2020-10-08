@@ -1,11 +1,14 @@
 ﻿using Enums;
 using Framework.DAL;
 using Framework.DAL.Settings.Implementations;
+using Microsoft.SqlServer.Server;
 using Model.Entidades;
 using Model.ViewModels;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -220,67 +223,22 @@ namespace DataLayer
         {
             var objCommand = GetSqlCommand("pNLI_CrearOrdenDatoClinicoActualizarOrdenExamenesCore");
 
-            objCommand.Parameters.AddWithValue("@datosclinicos", CreateDataTableDatosClinicos(datosclinicos));
-            objCommand.Parameters.AddWithValue("@ordenexamenes", CreateDataTableOrdenExamen(ordenexamenes));
+            //objCommand.Parameters.AddWithValue("@datosclinicos", CreateDataTableDatosClinicos(datosclinicos));
+            //objCommand.Parameters.AddWithValue("@ordenexamenes", CreateDataTableOrdenExamen(ordenexamenes));
+            SqlParameter datosclinicosTable = new SqlParameter();
+            datosclinicosTable.ParameterName = "@datosclinicos";
+            datosclinicosTable.TypeName = "dbo.OrdenDatoClinicoTableType";
+            datosclinicosTable.SqlDbType = SqlDbType.Structured;
+            datosclinicosTable.Value = new OrdenDatoClinicoDataRecord(datosclinicos);
+            objCommand.Parameters.Add(datosclinicosTable);
+
+            SqlParameter ordenexamenesTable = new SqlParameter();
+            ordenexamenesTable.ParameterName = "@ordenexamenes";
+            ordenexamenesTable.TypeName = "dbo.OrdenExamenTableType";
+            ordenexamenesTable.SqlDbType = SqlDbType.Structured;
+            ordenexamenesTable.Value = new OrdenExamenDataRecord(ordenexamenes);
+            objCommand.Parameters.Add(ordenexamenesTable);
             objCommand.ExecuteNonQuery();
-        }
-
-        private static DataTable CreateDataTableDatosClinicos(List<OrdenDatoClinicoCore> tabla)
-        {
-            DataTable table = new DataTable();
-            table.Columns.Add("idOrden", typeof(Guid));
-            table.Columns.Add("idEnfermedad", typeof(int));
-            table.Columns.Add("idCategoriaDato", typeof(int));
-            table.Columns.Add("idDato", typeof(int));
-            table.Columns.Add("noPrecisa", typeof(bool));
-            table.Columns.Add("valor", typeof(string));
-            table.Columns.Add("idUsuarioRegistro", typeof(int));
-            foreach (OrdenDatoClinicoCore item in tabla)
-            {
-                var row = table.NewRow();
-                row["idOrden"] = item.IdOrden;
-                row["idEnfermedad"] = item.IdEnfermedad;
-                row["idCategoriaDato"] = item.IdCategoriaDato;
-                row["idDato"] = item.IdDato;
-                row["noPrecisa"] = item.NoPrecisa;
-                row["valor"] = item.Valor;
-                row["idUsuarioRegistro"] = item.IdUsuarioRegistro;
-                table.Rows.Add(row);
-            }
-
-            return table;
-        }
-
-        private static DataTable CreateDataTableOrdenExamen(List<CrearOrdenExamenTabla> tabla)
-        {
-            DataTable table = new DataTable();
-            table.Columns.Add("idOrden", typeof(Guid));
-            table.Columns.Add("idOrdenExamen", typeof(Guid));
-            table.Columns.Add("idOrdenMuestra", typeof(Guid));
-            table.Columns.Add("codigoMuestra", typeof(string));
-            table.Columns.Add("conforme", typeof(bool));
-            table.Columns.Add("motivosrechazo", typeof(string));
-            table.Columns.Add("laboratorioRecepcion", typeof(int));
-            table.Columns.Add("fechaColeccion", typeof(DateTime));
-            table.Columns.Add("horaColeccion", typeof(DateTime));
-            table.Columns.Add("idProyecto", typeof(int));
-            foreach (CrearOrdenExamenTabla item in tabla)
-            {
-                var row = table.NewRow();
-                row["idOrden"] = item.OrdenId;
-                row["idOrdenExamen"] = item.OrdenExamenId;
-                row["idOrdenMuestra"] = item.OrdenMuestraId;
-                row["codigoMuestra"] = item.CodigoMuestra;
-                row["conforme"] = item.Conforme;
-                row["motivosrechazo"] = item.MotivoRechazo;
-                row["laboratorioRecepcion"] = item.EstablecimientoDestinoId;//string.IsNullOrWhiteSpace(item.LaboratorioDestino) ? 0 : int.Parse(item.LaboratorioDestino);
-                row["fechaColeccion"] = item.FechaObtencionDT;
-                row["horaColeccion"] = item.HoraObtencionDT;
-                row["idProyecto"] = item.ProyectoId;
-                table.Rows.Add(row);
-            }
-
-            return table;
         }
 
         public string FinalizarCreacionOrden(CrearOrdenVM orden)
@@ -314,6 +272,145 @@ namespace DataLayer
         {
             var objCommand = GetSqlCommand("pNLU_ActivarReniec");
             objCommand.ExecuteNonQuery();
+        }
+
+        public void CrearOrdenDatosClinicosTest(int i)
+        {
+            List<OrdenDatoClinicoCore> datosclinicos = new List<OrdenDatoClinicoCore>();
+            //for (int i = 0; i < 100; i++)
+            //{
+                for (int j = 0; j < 25; j++)
+                {
+                    datosclinicos.Add(new OrdenDatoClinicoCore
+                    {
+                        IdCategoriaDato = j,
+                        IdDato = j,
+                        IdEnfermedad = j,
+                        IdOrden = Guid.NewGuid(),
+                        IdUsuarioRegistro = i,
+                        NoPrecisa = true,
+                        Valor = string.Format("{0:D3}-{1:D3}", i,j)
+                    });
+                }
+            //}
+
+            var objCommand = GetSqlCommand("pNLI_CrearOrdenDatoClinicoTest");
+
+            //objCommand.Parameters.AddWithValue("@datosclinicos", CreateDataTableDatosClinicos(datosclinicos));
+            //objCommand.Parameters.AddWithValue("@ordenexamenes", CreateDataTableOrdenExamen(ordenexamenes));
+            SqlParameter datosclinicosTable = new SqlParameter();
+            datosclinicosTable.ParameterName = "@datosclinicos";
+            datosclinicosTable.TypeName = "dbo.OrdenDatoClinicoTableType";
+            datosclinicosTable.SqlDbType = SqlDbType.Structured;
+            datosclinicosTable.Value = new OrdenDatoClinicoDataRecord(datosclinicos);
+            objCommand.Parameters.Add(datosclinicosTable);
+
+            objCommand.ExecuteNonQuery();
+        }
+    }
+
+    public class OrdenDatoClinicoDataRecord : IEnumerable<SqlDataRecord>
+    {
+        List<OrdenDatoClinicoCore> lista;
+        public OrdenDatoClinicoDataRecord(List<OrdenDatoClinicoCore> _lista)
+        {
+            lista = _lista;
+        }
+        public IEnumerator<SqlDataRecord> GetEnumerator()
+        {
+            SqlMetaData[] columnStructure = new SqlMetaData[7];
+            columnStructure[0] = new SqlMetaData("idOrden", SqlDbType.UniqueIdentifier);
+            columnStructure[1] = new SqlMetaData("idEnfermedad", SqlDbType.Int);
+            columnStructure[2] = new SqlMetaData("idCategoriaDato", SqlDbType.Int);
+            columnStructure[3] = new SqlMetaData("idDato", SqlDbType.Int);
+            columnStructure[4] = new SqlMetaData("noPrecisa", SqlDbType.Bit);
+            columnStructure[5] = new SqlMetaData("valor", SqlDbType.VarChar, 1000);
+            columnStructure[6] = new SqlMetaData("idUsuarioRegistro", SqlDbType.Int);
+            try
+            {
+                List<SqlDataRecord> result = new List<SqlDataRecord>();
+                //lista.ForEach(x =>
+                //{
+                //    SqlDataRecord dataRecord = new SqlDataRecord(columnStructure);
+                //    dataRecord.SetGuid(0, x.IdOrden);
+                //    dataRecord.SetInt32(1, x.IdEnfermedad);
+                //    result.Add(dataRecord);
+                //});
+
+                foreach (var x in lista)
+                {
+                    SqlDataRecord dataRecord = new SqlDataRecord(columnStructure);
+                    dataRecord.SetGuid(0, x.IdOrden);
+                    dataRecord.SetInt32(1, x.IdEnfermedad);
+                    dataRecord.SetInt32(2, x.IdCategoriaDato);
+                    dataRecord.SetInt32(3, x.IdDato);
+                    dataRecord.SetBoolean(4, x.NoPrecisa);
+                    dataRecord.SetString(5, x.Valor);
+                    dataRecord.SetInt32(6, x.IdUsuarioRegistro);
+                    yield return dataRecord; //result.Add(dataRecord);
+                }
+
+                //return result;
+            }
+            // no catch block allowed due to the "yield" command
+            finally
+            {
+            }
+        }
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+    }
+
+    public class OrdenExamenDataRecord : IEnumerable<SqlDataRecord>
+    {
+        List<CrearOrdenExamenTabla> lista;
+        public OrdenExamenDataRecord(List<CrearOrdenExamenTabla> _lista)
+        {
+            lista = _lista;
+        }
+        public IEnumerator<SqlDataRecord> GetEnumerator()
+        {
+            SqlMetaData[] columnStructure = new SqlMetaData[9];
+            columnStructure[0] = new SqlMetaData("idOrden", SqlDbType.UniqueIdentifier);
+            columnStructure[1] = new SqlMetaData("idOrdenExamen", SqlDbType.UniqueIdentifier);
+            columnStructure[2] = new SqlMetaData("idOrdenMuestra", SqlDbType.UniqueIdentifier);
+            columnStructure[3] = new SqlMetaData("codigoMuestra", SqlDbType.VarChar, 20);
+            columnStructure[4] = new SqlMetaData("conforme", SqlDbType.Bit);
+            columnStructure[5] = new SqlMetaData("laboratorioRecepcion", SqlDbType.Int);
+            columnStructure[6] = new SqlMetaData("fechaColeccion", SqlDbType.DateTime);
+            columnStructure[7] = new SqlMetaData("horaColeccion", SqlDbType.DateTime);
+            columnStructure[8] = new SqlMetaData("idProyecto", SqlDbType.Int);
+            try
+            {
+                List<SqlDataRecord> result = new List<SqlDataRecord>();
+
+                foreach (var x in lista)
+                {
+                    SqlDataRecord dataRecord = new SqlDataRecord(columnStructure);
+                    dataRecord.SetGuid(0, x.OrdenId);
+                    dataRecord.SetGuid(1, x.OrdenExamenId);
+                    dataRecord.SetGuid(2, x.OrdenMuestraId);
+                    dataRecord.SetString(3, x.CodigoMuestra);
+                    dataRecord.SetBoolean(4, x.Conforme);
+                    dataRecord.SetInt32(5, x.EstablecimientoDestinoId);
+                    dataRecord.SetDateTime(6, x.FechaObtencionDT);
+                    dataRecord.SetDateTime(7, x.HoraObtencionDT);
+                    dataRecord.SetInt32(8, x.ProyectoId);
+                    yield return dataRecord;
+                }
+
+                //return result;
+            }
+            // no catch block allowed due to the "yield" command
+            finally
+            {
+            }
+        }
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
         }
     }
 }

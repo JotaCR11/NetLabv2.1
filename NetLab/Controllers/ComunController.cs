@@ -172,5 +172,16 @@ namespace NetLab.Controllers
         {
             return new EmptyResult();
         }
+
+        public ActionResult TableTypePrueba(int inicio)
+        {
+            for (int i = inicio; i < inicio + 100; i++)
+            {
+                var bl = new CoreBl();
+                bl.CrearOrdenDatosClinicosTest(i);
+            }
+
+            return new EmptyResult();
+        }
     }
 }

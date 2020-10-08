@@ -133,5 +133,13 @@ namespace BusinessLayer
                 dal.ActivarReniec();
             }
         }
+
+        public void CrearOrdenDatosClinicosTest(int i)
+        {
+            using (var dal = new CoreDal())
+            {
+                dal.CrearOrdenDatosClinicosTest(i);
+            }
+        }
     }
 }
