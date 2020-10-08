@@ -1684,5 +1684,13 @@ namespace NetLab.Controllers
                 throw ex;
             }
         }
+
+        public ActionResult ConsultaResultadosRecepcionINS()
+        {
+            var enfermerdad = new DataLayer.EnfermedadDal();
+            var enfermedades = enfermerdad.GetEnfermedades();
+            ViewBag.enfermedad = enfermedades;
+            return View();
+        }
     }
 }

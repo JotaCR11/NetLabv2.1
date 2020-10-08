@@ -40,11 +40,11 @@ namespace BusinessLayer
 
             return dal.ConsultaCodigosMuestra(cantidad, idEstablecimiento, idUsuario);
         }
-        public System.Collections.Generic.List<Model.MuestraCodificacion> ConsultaCodigosGenerados(string fechaDesde, string fechaHasta, string idEstablecimiento, string codigo, string estado)
+        public System.Collections.Generic.List<Model.MuestraCodificacion> ConsultaCodigosGenerados(string fechaDesde, string fechaHasta, string idEstablecimiento, string codigo, string estado, int laboratorio)
         {
             var dal = new MuestraDal();
 
-            return dal.ConsultaCodigosGenerados(fechaDesde, fechaHasta, idEstablecimiento, codigo, estado);
+            return dal.ConsultaCodigosGenerados(fechaDesde, fechaHasta, idEstablecimiento, codigo, estado,laboratorio);
         }
         public System.Collections.Generic.List<Model.MuestraCodificacion> ConsultaCodigosMuestraEstado(string inicio, string fin, int idEstablecimiento)
         {

@@ -517,7 +517,7 @@ namespace NetLab.Controllers
             if (idEstablecimiento == null) return View();
             List<MuestraCodificacion> lista = new List<MuestraCodificacion>();
             var muestraBl = new MuestraBl();
-            lista = muestraBl.ConsultaCodigosGenerados(fechaDesde, fechaHasta, idEstablecimiento, idMuestra, estado);
+            lista = muestraBl.ConsultaCodigosGenerados(fechaDesde, fechaHasta, idEstablecimiento, idMuestra, estado, EstablecimientoSeleccionado.IdEstablecimiento);
             Session["lista_Codigos"] = lista;
             return View(lista);
         }
