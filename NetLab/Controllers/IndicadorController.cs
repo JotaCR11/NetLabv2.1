@@ -38,6 +38,9 @@ namespace NetLab.Controllers
                 case 17:
                     ViewBag.Examen = "RT-PCR";
                     break;
+                case 19:
+                    ViewBag.Examen = "SARS COV19";
+                    break;
                 default:
                     break;
             }
@@ -65,7 +68,16 @@ namespace NetLab.Controllers
             Session["tipoIndicador"] = tipoIndicador;
 
             var indicadorBl = new IndicadorBl();
-            var resultado = indicadorBl.GetOportunidadResultado("1", fechaDesdeA, fechaHastaA, idExamenAgrupado, EstablecimientoSeleccionado.IdEstablecimiento);
+            var resultado = new List<Model.ViewData.OportunidadResultado>();
+            if (idExamenAgrupado == 19)
+            {
+                resultado = indicadorBl.GetOportunidadResultadoCovid("1", fechaDesdeA, fechaHastaA, idExamenAgrupado, EstablecimientoSeleccionado.IdEstablecimiento);
+            }
+            else
+            {
+                resultado = indicadorBl.GetOportunidadResultado("1", fechaDesdeA, fechaHastaA, idExamenAgrupado, EstablecimientoSeleccionado.IdEstablecimiento);
+            }
+            
             Session["resultado"] = resultado;
             ViewBag.Examen = (string)Session["nombreExamen"];
             return View(resultado);
