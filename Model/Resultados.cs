@@ -189,4 +189,22 @@ namespace Model
         public string rest_prueba { get; set; }
         public string tip_prueba { get; set; }
     }
+
+    [Serializable]
+    public class ResultadosINS
+    {
+        public string FechaObtencionMuestra { get; set; }
+        public string FechaRecepcionINS { get; set; }
+        public string CodigoOrden { get; set; }
+        public string CodigoMuestra { get; set; }
+        public string DepartamentoOrigen { get; set; }
+        public string DisaOrigen { get; set; }
+        public string EstablecimientoOrigen { get; set; }
+        public int EdadPaciente { get; set; }
+        public string SexoPaciente { get; set; }
+        public string Enfermedad { get; set; }
+        public string Examen { get; set; }
+        public string Resultado { get; set; }
+        public string Estado { get; set; }
+    }
 }

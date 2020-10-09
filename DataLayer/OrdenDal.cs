@@ -3228,5 +3228,84 @@ namespace DataLayer
             string respuesta = objCommand.ExecuteScalar().ToString();
             return respuesta;
         }
+
+        //public List<ResultadosINS> GetConsultaResultadosRecepcionINS(string idEnfermedad, string fechaDesde, string fechaHasta)
+        //{
+        //    var listaOrdenes = new List<ResultadosINS>();
+        //    var cnn = "";
+        //    foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
+        //    {
+        //        if (c.Name.StartsWith("DefaultConnection"))
+        //        {
+        //            cnn = c.Name;
+        //        }
+
+        //    }
+        //    using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+        //    {
+        //        using (SqlCommand comando = new SqlCommand("pNLS_ConsultaResultadosRecepionINS", conexion))
+        //        {
+        //            conexion.Open();
+        //            comando.CommandType = System.Data.CommandType.StoredProcedure;
+        //            //comando.BeginExecuteNonQuery();
+        //            comando.Parameters.Add(new SqlParameter("@idEnfermedad", System.Data.SqlDbType.VarChar)).Value = idEnfermedad;
+        //            comando.Parameters.Add(new SqlParameter("@FechaDesde", System.Data.SqlDbType.VarChar)).Value = fechaDesde;
+        //            comando.Parameters.Add(new SqlParameter("@FechaHasta", System.Data.SqlDbType.VarChar)).Value = fechaHasta;
+        //            comando.CommandTimeout = 0;
+        //            try
+        //            {
+        //                var reader = comando.ExecuteReader();
+        //                if (reader.HasRows)
+        //                {
+        //                    while (reader.Read())
+        //                    {
+        //                        var obj = new ResultadosINS();
+        //                        obj.FechaObtencionMuestra = reader["FechaHoraColeccion"].ToString();
+        //                        obj.FechaRecepcionINS = reader["FechaRecepcionROM"].ToString();
+        //                        obj.CodigoOrden = reader["codigoOrden"].ToString();
+        //                        obj.CodigoMuestra = reader["codificacion"].ToString();
+        //                        obj.DepartamentoOrigen = reader["Departamento"].ToString();
+        //                        obj.DisaOrigen = reader["EESSDisaOrigen"].ToString();
+        //                        obj.EstablecimientoOrigen = reader["EESS_LAB_Origen"].ToString();
+        //                        obj.EdadPaciente = (int)reader["edad"];
+        //                        obj.SexoPaciente = reader["SexoPaciente"].ToString();
+        //                        obj.Enfermedad = reader["Enfermedad"].ToString();
+        //                        obj.Examen = reader["nombreExamen"].ToString();
+        //                        obj.Resultado = reader["convResultado"].ToString();
+        //                        obj.Estado = reader["EstatusResultado"].ToString();
+        //                        listaOrdenes.Add(obj);
+        //                    }
+        //                }
+        //            }
+        //            catch (Exception ex)
+        //            {
+        //                conexion.Close();
+        //                conexion.Dispose();
+        //                throw ex;
+        //            }
+        //            finally
+        //            {
+        //                conexion.Close();
+        //                conexion.Dispose();
+        //            }
+        //        }
+        //    }
+        //    return listaOrdenes;
+        //}
+
+        public DataTable GetConsultaResultadosRecepcionINS(string idEnfermedad, string fechaDesde, string fechaHasta)
+        {
+            var resultado = new List<OrdenIngresarResultadoVd>();
+            var objCommand = GetSqlCommand("pNLS_ConsultaResultadosRecepionINS");
+            InputParameterAdd.Varchar(objCommand, "idEnfermedad", idEnfermedad);
+            InputParameterAdd.Varchar(objCommand, "fechaDesde", fechaDesde);
+            InputParameterAdd.Varchar(objCommand, "fechaHasta", fechaHasta);
+            DataTable dataTable = Execute(objCommand);
+            if (dataTable.Rows.Count == 0)
+            {
+                return null;
+            }
+            return dataTable;
+        }
     }
 }

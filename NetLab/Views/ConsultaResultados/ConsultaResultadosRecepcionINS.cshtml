@@ -38,7 +38,7 @@
                         @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { @id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
                     </div>
                     <div class="col-md-2">
-                        <button type="button" class="btn btn-primary" onclick="BuscarResultados()"><span class="glyphicon glyphicon-search"></span> Buscar</button>
+                        <button class="btn btn-primary" onclick="BuscarResultados()"><span class="glyphicon glyphicon-search"></span> Buscar</button>
                     </div>
                 </div>
             </div>
@@ -49,10 +49,8 @@
 </html>
 
 @section Scripts {
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
     @Scripts.Render("~/Scripts/App/ConsultaResultados.js")
-    <link rel='stylesheet' href='~/Content/dpLoading-2.x-min.css' />
-    <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
-    <script src='~/Scripts/dpLoading-2.x-min.js'></script>
 
     <style type="text/css" media="all">
         .datePickerWidth {
