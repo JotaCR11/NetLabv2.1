@@ -1696,11 +1696,11 @@ namespace NetLab.Controllers
         public ActionResult GetConsultaResultadosRecepcionINS(string idEnfermedad, string fechaDesde, string fechaHasta)
         {
             //List<ResultadosINS> ordenes = new List<ResultadosINS>();
-            DataTable dt = new DataTable();
             var bl = new ConsultaResultadosBl();
-            dt = bl.GetConsultaResultadosRecepcionINS(idEnfermedad, fechaDesde, fechaHasta);   
+            DataTable dt = bl.GetConsultaResultadosRecepcionINS(idEnfermedad, fechaDesde, fechaHasta);
             //DataTable dtExportData = new DataTable("dtExportData");
             //dtExportData = ConvertToDataTable(ordenes);
+            dt.TableName = "Datos Nominales Recepcion INS";
             using (XLWorkbook wb = new XLWorkbook())
             {
                 wb.Worksheets.Add(dt);
