@@ -21,11 +21,18 @@ function BuscarResultados() {
     var fechaHasta = $('#datepickerHasta').val();
     var idEnfermedad = $('#idEnfermedad').val();
     var dFechas = restaFechas(fechaDesde, fechaHasta);
+
+    if (idEnfermedad == 0) {
+        jAlert("Debe seleccionar la enfermedad", "Alerta");
+        return false;
+    }
     if (dFechas >= 31) {
         jAlert("La diferencia entre fechas no deben ser mayor a un mes", "Alerta");
         return false;
     }
+    window.location = URL_BASE + "ConsultaResultados/GetConsultaResultadosRecepcionINS?idEnfermedad=" + idEnfermedad + "&fechaDesde=" + fechaDesde + "&fechaHasta=" + fechaHasta;
 }
+
 function BuscarEstablecimiento() {
     $("#CodigoUnico").autocomplete({
         source: function (request, response) {
@@ -55,7 +62,6 @@ function BuscarEstablecimiento() {
 }
 
 $(document).ready(function () {
-
     if ($("#datepickerDesde").val() == "") {
         var modDateYesterday = new Date(myDate - 86400000);
         var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();

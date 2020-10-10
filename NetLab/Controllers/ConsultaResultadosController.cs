@@ -1692,5 +1692,23 @@ namespace NetLab.Controllers
             ViewBag.enfermedad = enfermedades;
             return View();
         }
+
+        public ActionResult GetConsultaResultadosRecepcionINS(string idEnfermedad, string fechaDesde, string fechaHasta)
+        {
+            //List<ResultadosINS> ordenes = new List<ResultadosINS>();
+            var bl = new ConsultaResultadosBl();
+            DataTable dt = bl.GetConsultaResultadosRecepcionINS(idEnfermedad, fechaDesde, fechaHasta);
+            //DataTable dtExportData = new DataTable("dtExportData");
+            //dtExportData = ConvertToDataTable(ordenes);
+            dt.TableName = "Datos Nominales Recepcion INS";
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                wb.Worksheets.Add(dt);
+                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                wb.Style.Font.Bold = true;
+
+                return new ExcelResult(wb, "DatosNominalesINS");
+            }
+        }
     }
 }
