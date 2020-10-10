@@ -19,6 +19,7 @@ using ClosedXML.Excel;
 using NetLab.Extensions.ActionResults;
 using System.Net.Http;
 using Utilitario;
+using System.Diagnostics;
 
 namespace NetLab.Controllers
 {
@@ -561,14 +562,20 @@ namespace NetLab.Controllers
             int idUsuario = Logueado.idUsuario;
             string corte = string.Empty;
             string infoData = "ValidarMuestrasMasivo - ";
+            new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivo", $" - Masivo - comienzo validacion - {comentarioList.Count} registros", infoData);
+            var watch = Stopwatch.StartNew();
             try
             {
                 if (comentarioList != null)
                 {
                     if (ordenMuestraBl.VerificarMuestrasMasivo(comentarioList, idUsuario))
                     {
+                        watch.Stop();
+                        new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivo", $" - Masivo - fin VerificarMuestrasMasivo - {watch.ElapsedMilliseconds} ms", infoData);
                         for (int i = 0; i < comentarioList.Count(); i++)
                         {
+                            var watch2 = Stopwatch.StartNew();
+                            new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivo", $" - Masivo - inicio envio alerta - indice registro: {i} ", infoData);
                             var resultadoBl = new ResultadosBl();
                             var datos = resultadoBl.GetDatosCorreo(comentarioList[i].idOrdenExamen);
                             if (datos.CorreoSolicitante != "")
@@ -580,8 +587,13 @@ namespace NetLab.Controllers
                             {
                                 var sendSms = new EnvioCorreo();
                                 string message = datos.Resultado;
+                                new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivo", $" - Masivo - inicio sms - indice registro: {i} ", infoData);
                                 string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente, message);
                                 corte = " Envio sms " + send;
+                                watch2.Stop();
+                                var ms = watch2.ElapsedMilliseconds;
+                                watch2.Restart();
+                                new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivo", $" - Masivo - fin sms - indice registro: {i} -tiempo transcurrido: {ms} ms ", infoData);
                             }
 
                             var data = resultadoBl.ObtenerResultadoCovidPorOrdenExamen(Guid.Parse(comentarioList[i].idOrdenExamen));
@@ -613,6 +625,8 @@ namespace NetLab.Controllers
                 new bsPage().LogErrorValidacionResultados(ex, "LogNetLab", "ValidacionResultados.ValidarMuestrasMasivo", corte);
             }
 
+            watch.Stop();
+            new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivo", $" - Masivo - fin validacion - {comentarioList.Count} - tiempo transcurrido: {watch.ElapsedMilliseconds} ms ", infoData);
             return rpta;
         }
 
