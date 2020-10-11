@@ -1031,7 +1031,14 @@ function verDetalleVerificador() {
     debugger;
     var selectedElements = [];
     var idPlataforma = $('#ListaPlataforma').val();
-    if (idPlataforma == -1) {
+
+    var nombreLocal = $('#nombreLocal').val();
+    var validaLabo = false;
+    if (nombreLocal == 'INS VIRUS RESPIRATORIO' || nombreLocal == 'HOSPITAL NACIONAL ALBERTO SABOGAL SOLOGUREN DE LA RED ASISTENCIAL SABOGAL') {
+        validaLabo = true;
+    }
+
+    if (idPlataforma == -1 && validaLabo == true) {
         jAlert('Seleccione Plataforma de procesamiento', 'Alerta!');
         $("#resultados").attr('checked', false);
         return false;
