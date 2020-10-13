@@ -575,18 +575,22 @@
                 var d = new Date();
                 var fechaValidacion;
                 $(".obligatorio-fecha-fir:not(.k-widget)").each(function (index, value) {
-                    var splt = $(value).val().split('/');
-                    var joined = splt[1] + '/' + splt[0] + '/' + splt[2] + ' ' + d.getHours() + ':' + d.getMinutes();
-                    fechaValidacion = new Date(joined);
+                    if ($(value).val() != "") {
+                        var splt = $(value).val().split('/');
+                        var joined = splt[1] + '/' + splt[0] + '/' + splt[2] + ' ' + d.getHours() + ':' + d.getMinutes();
+                        fechaValidacion = new Date(joined);
+                    }
                 });
 
                 //$(".obligatorio-fecha-fir:not(.k-widget)")
                 $(".fechahoraobtencion").each(function () {
-                    var fosplt = $(this).val().split('/');
-                    var fechaobtencion = new Date(fosplt[1] + '/' + fosplt[0] + '/' + fosplt[2]);
+                    if ($(this).val() != "") {
+                        var fosplt = $(this).val().split('/');
+                        var fechaobtencion = new Date(fosplt[1] + '/' + fosplt[0] + '/' + fosplt[2]);
 
-                    if (fechaValidacion < fechaobtencion) {
-                        validacionfechas = false;
+                        if (fechaValidacion < fechaobtencion) {
+                            validacionfechas = false;
+                        }
                     }
                 });
 
