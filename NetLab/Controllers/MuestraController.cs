@@ -14,6 +14,7 @@ using NetLab.Extensions.ActionResults;
 using System.Net;
 using System.Threading;
 using PagedList;
+using NetLab.App_Code;
 
 namespace NetLab.Controllers
 {
@@ -503,11 +504,31 @@ namespace NetLab.Controllers
 
         public JsonResult GetEstablecimientos(string Prefix)
         {
-            var establecimientoBl = new EstablecimientoBl();
+            //var establecimientoBl = new EstablecimientoBl();
             var establecimientoList = new List<Establecimiento>();
             //var listaEstablecimientos = Session["loginEstablecimientoList"] as List<Establecimiento>;
             //establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario, listaEstablecimientos);
-            establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, 1);
+            //establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, 1);
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            var filtrados = laboratorioList.Where(x => (x.IdLabIns == 0 || x.IdLabIns == 2) && x.NombreEstablecimiento.ToLower().Contains(Prefix.ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.ToLower()));
+
+            if (filtrados.Any())
+            {
+                filtrados.Take(50).ToList().ForEach(x =>
+                {
+                    establecimientoList.Add(new Establecimiento
+                    {
+                        IdEstablecimiento = x.IdEstablecimiento,
+                        CodigoInstitucion = string.Empty,
+                        CodigoUnico = x.CodigoUnico,
+                        Nombre = x.Nombre,
+                        clasificacion = x.clasificacion,
+                        IdLabIns = x.IdLabIns ?? 0, // x.IdLabIns.Value : 0,
+                        Ubigeo = x.Ubigeo
+                    });
+                });
+            }
+            
             Session["establecimientoList"] = establecimientoList;
 
             return Json(establecimientoList, JsonRequestBehavior.AllowGet);
