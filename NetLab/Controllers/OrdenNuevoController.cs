@@ -115,6 +115,7 @@ namespace NetLab.Controllers
             }
 
             ViewBag.TipoRegistro = tipoRegistro;
+            ViewBag.TienePR = model.Any(x => x.TienePR) ? 1 : 0;
             return PartialView("_Crear_OrdenExamenes", model);
         }
 
