@@ -326,7 +326,7 @@
             </div>
         </fieldset>
 
-        <fieldset class="default">
+        <fieldset class="default" id="tienepr" style="display:none;">
             <legend class="default">Datos del personal que realiza la prueba rápida</legend>
             <div class="div-row clearboth">
                 <div class="col-xs-12 col-md-1">
@@ -691,6 +691,11 @@
                         success: function (response) {
                             $("#divExamenes").html(response);
                             $("#divExamenes").show();
+                            if ($("#hdnTienePR") != undefined && parseInt($("#hdnTienePR").val()) == 1) {
+                                $("#tienepr").show();
+                            } else {
+                                $("#tienepr").hide();
+                            }
                             //CargarNuevoAgregarExamen();
                             ObtenerDatosClinicosPartial();
                         }
@@ -902,6 +907,12 @@
                 success: function (response) {
                     $("#divExamenes").html(response);
                     $("#divExamenes").show();
+                    
+                    if ($("#hdnTienePR") != undefined && parseInt($("#hdnTienePR").val()) == 1) {
+                        $("#tienepr").show();
+                    } else {
+                        $("#tienepr").hide();
+                    }
                 }
             });
         }
@@ -1039,6 +1050,12 @@
                 success: function (response) {
                     $("#divExamenes").html(response);
                     $("#divExamenes").show();
+
+                    if ($("#hdnTienePR") != undefined && parseInt($("#hdnTienePR").val()) == 1) {
+                        $("#tienepr").show();
+                    } else {
+                        $("#tienepr").hide();
+                    }
                     CargarNuevoAgregarExamen();
                     ObtenerDatosClinicosPartial();
                 }
