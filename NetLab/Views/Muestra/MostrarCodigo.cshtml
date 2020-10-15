@@ -112,7 +112,7 @@
         <div class="col-md-offset-1 col-md-5">
             <a id="btnImprimir" href="#" class="btn btn-primary"><span class="fa fa-print"></span> Imprimir</a>
             <a id="btnValidar" Class="btn btn-primary"><span class="fa fa-print"></span> Validar </a>
-            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#EnvioMuestras">
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#PrintCode">
                 Generar Envío de Muestras
             </button>
         </div>
@@ -127,8 +127,8 @@
 
 }
 
-<div class="modal Adapterscreen-modal fade" id="EnvioMuestras" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog" style="width:55%;">
+<div class="modal Adapterscreen-modal fade" id="PrintCode" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
         <div class="modal-content modal-dialog-centered" role="document">
 
             <!-- Modal Header -->
@@ -143,6 +143,7 @@
                     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                         @Html.Label("Muestra: ", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
                         <input type="text" id="CodigoMuestra" name="CodigoMuestra" />
+                        <input type="button" id="btnAddMuestra" onclick="AddCode();" value="Agregar Muestra" class="btn btn-group-xs" />
                     </div>
                 </fieldset>
                 <br />
@@ -156,7 +157,7 @@
                                     <th>Codigo</th>
                                 </tr>
                             </thead>
-                            <tbody id="filasMuestra"></tbody>
+                            <tbody id="code"></tbody>
                         </table>
                         <br />
                         <br />
@@ -164,7 +165,7 @@
                     </div>
                 </fieldset>
                 <div>
-                    <input type="button" id="btnGenerarSolicitud" onclick="GenerarSolicitudSalidaMuestra();" value="Generar Solicitud" class="btn btn-group-xs" />
+                    <input type="button" id="btnPrintCode" onclick="ImprimirCodigoROM();" value="Imprimir" class="btn btn-group-xs" />
                 </div>
             </div>
 
@@ -294,9 +295,20 @@
             //    });
         }
     })
+    $("#CodigoMuestra").keyup(function (event) {
+        if (event.keyCode == 13) {
+            $("#btnAddMuestra").click();
+        }
+    });
+
+    function AddCode() {
+        var CodigoMuestra = $("#CodigoMuestra").val();
+        var contenido = '<tr><td>' + CodigoMuestra + '</td></tr>';
+        $("#code").append(contenido);
+    }
 
     window.onload = function () {
-
+        
 
         //$("#selEstablecimiento").chosen({ placeholder_text_single: "Seleccione un EESS/LAB", no_results_text: "No existen coincidencias" });
         //$("#idEstablecimiento").chosen({ placeholder_text_single: "Seleccione el Establecimiento", no_results_text: "No existen coincidencias" });
