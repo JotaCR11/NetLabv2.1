@@ -37,10 +37,18 @@
                             <!-- Wrapper for slides -->
                             <div class="carousel-inner">
                                 <div class="item active">
-                                    @*<img src="~/img/Ima_1_BZika-04.jpg" alt="Portada">
+                                    <a href="">
+                                        <img src="~/img/Comunicado.PNG" alt="Portada">
+                                    </a>
                                     <div class="carousel-caption">
-                                        <h3>Boletín INS</h3>
-                                        <p>Julio 2017</p>*@
+                                    </div>
+                                </div>
+
+                                <div class="item">
+                                    @*<img src="~/img/Ima_1_BZika-04.jpg" alt="Portada">
+                                        <div class="carousel-caption">
+                                            <h3>Boletín INS</h3>
+                                            <p>Julio 2017</p>*@
                                     <a href="https://app.powerbi.com/view?r=eyJrIjoiMjBjNTM3NmYtNTJmMy00ZmE3LWExOWItZTM0ZTliNTFmZDY2IiwidCI6ImI0NzYxY2VlLTlkYWQtNDc3MS05ZjQ3LTVmYjc4Y2MxYjRhYSIsImMiOjR9" target="_blank"><img src="~/img/Dashboard_Genoma.jpg" alt="Portada"></a>
                                     <div class="carousel-caption">
                                     </div>
@@ -73,7 +81,7 @@
         </div>
         <div class="col-sm-12 col-md-3">
             <div class="signup-form ">
-                <img src="~/img/logo_principal.png" alt=""  class="responsive" />
+                <img src="~/img/logo_principal.png" alt="" class="responsive" />
                 <h2><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fa fa-user-circle-o" aria-hidden="true"></i> LOGIN</strong></h2>
                 <form id="frmLogin" method="post" action="@(Url.Action("Login", "Login",null, Request.Url.Scheme))">
                     <div class="input-group">
@@ -89,32 +97,32 @@
                         <button type="button" class="btn btn-primary" id="btnLogin" href="#"><span class="fa fa-sign-in" aria-hidden="true"></span> Iniciar Sesión</button>
                     </div>
                     @if (ViewBag.loginFault > 0)
-            {
-                string faultMsg = "";
-                switch ((int)ViewBag.loginFault)
-                {
+                    {
+                        string faultMsg = "";
+                        switch ((int)ViewBag.loginFault)
+                        {
 
-                    case 1: faultMsg = "Usuario no existe"; break;
-                    case 2: faultMsg = "Usuario nuevo"; break;
-                    case 3: faultMsg = "Usuario caducado"; break;
-                    case 4: faultMsg = "Usuario desactivado"; break;
-                    case 5: faultMsg = "Contraseña erronea."; break;
-                    case 7: faultMsg = "Ingresar un usuario y contraseña."; break;
-                    case 8: faultMsg = "Ingresar una contraseña para el usuario."; break;
-                }
-                        <br />            <br />
+                            case 1: faultMsg = "Usuario no existe"; break;
+                            case 2: faultMsg = "Usuario nuevo"; break;
+                            case 3: faultMsg = "Usuario caducado"; break;
+                            case 4: faultMsg = "Usuario desactivado"; break;
+                            case 5: faultMsg = "Contraseña erronea."; break;
+                            case 7: faultMsg = "Ingresar un usuario y contraseña."; break;
+                            case 8: faultMsg = "Ingresar una contraseña para el usuario."; break;
+                        }
+                        <br /> <br />
                         <span class="alert alert-danger">@faultMsg</span>
 
                         @*<span class="msj-error">@faultMsg</span>*@
                     }
-                <div class="btn-group">
-                    @Html.ActionLink("¿Olvidaste tu contraseña?", "OlvidoContrasena", "Login", new { @class = "btn btn-default" })
+                    <div class="btn-group">
+                        @Html.ActionLink("¿Olvidaste tu contraseña?", "OlvidoContrasena", "Login", new { @class = "btn btn-default" })
 
-                    @Html.ActionLink("Contactenos", "Contactar", "Login", new { @class = "btn btn-default" })
-                    <br />
-                    @*@Html.ActionLink("Solicitud", "Index", "CuentaUsuario")*@
+                        @Html.ActionLink("Contactenos", "Contactar", "Login", new { @class = "btn btn-default" })
+                        <br />
+                        @*@Html.ActionLink("Solicitud", "Index", "CuentaUsuario")*@
 
-                </div>
+                    </div>
                 </form>
             </div>
         </div>
@@ -139,22 +147,22 @@
                         <div id="collapse2" class="panel-collapse collapse">
                             <div class="panel-body">
                                 @*<button type="button" class="btn btn-primary" href="~/Documentos/RD_ITT_535_CREACIÓN_CORREO_ELECTRÓNICO_PARA_ACCESO_NETLAB.pdf" >
-                                <span class="fa fa-sign-in" aria-hidden="true"></span> Instructivo para crear correo "netlab": ITT-CNSP-535 </button>*@
+                                    <span class="fa fa-sign-in" aria-hidden="true"></span> Instructivo para crear correo "netlab": ITT-CNSP-535 </button>*@
                                 <a href="~/Documentos/ITT_535_CREACIÓN_CORREO_ELECTRÓNICO_PARA_ACCESO_NETLAB.pdf" class="btn btn-primary" target="_blank">
-                                    <span class="fa fa-sign-in" aria-hidden="true"></span> Instructivo para crear correo "netlab": ITT-CNSP-535 
+                                    <span class="fa fa-sign-in" aria-hidden="true"></span> Instructivo para crear correo "netlab": ITT-CNSP-535
                                 </a>
                                 <br /><br />
                                 @*<button type="button" class="btn btn-primary" href="~/Documentos/SOLICITUD_DE_ACCESO_25.10.19_FOR567.pdf">
-                                    <span class="fa fa-sign-in" aria-hidden="true"></span> Formulario para acceso a NetLabv2: ITT-CNSP-567
-                                </button>*@
+                                        <span class="fa fa-sign-in" aria-hidden="true"></span> Formulario para acceso a NetLabv2: ITT-CNSP-567
+                                    </button>*@
                                 <a href="~/Documentos/FORMULARIO_PARA_ACCESO_NETLABV2_FOR567.pdf" class="btn btn-primary" target="_blank">
                                     <span class="fa fa-sign-in" aria-hidden="true"></span> Formulario para acceso a NetLabv2: FOR-CNSP-567
                                 </a>
                                 <br /><br />
                                 @*<button type="button" class="btn btn-primary" href="~/Documentos/RD_ITT_536_CORRECTO_LLENADO_FORMULARIO_ACCESO_NETLAB.pdf">
-                                    <span class="fa fa-sign-in" aria-hidden="true"></span> Instructivo para correcto llenado del formulario de acceso
-                                </button>*@
-                                <a href="~/Documentos/ITT_536_CORRECTO_LLENADO_FORMULARIO_ACCESO_NETLAB.pdf" class="btn btn-primary" target="_blank"> 
+                                        <span class="fa fa-sign-in" aria-hidden="true"></span> Instructivo para correcto llenado del formulario de acceso
+                                    </button>*@
+                                <a href="~/Documentos/ITT_536_CORRECTO_LLENADO_FORMULARIO_ACCESO_NETLAB.pdf" class="btn btn-primary" target="_blank">
                                     <span class="fa fa-sign-in" aria-hidden="true"></span> Instructivo para correcto llenado del formulario de acceso: ITT-CNSP-536
                                 </a>
                             </div>
@@ -166,7 +174,7 @@
                         </div>
                         <div id="collapse3" class="panel-collapse collapse">
                             <div class="panel-body">
-                               
+
                             </div>
                         </div>
                     </div>
@@ -187,15 +195,15 @@
                         <div id="collapse5" class="panel-collapse collapse">
                             <div class="panel-body">
                                 @*<button type="button" class="btn btn-primary" href="~/Documentos/RD_ITT_537_REGISTRO_Y_ACTUALIZACIÓN_DE_USUARIOS_SISTEMA_NETLAB.pdf">
-                                    <span class="fa fa-sign-in" aria-hidden="true"></span> Instructivo Actualización de usuarios: ITT-CNSP-537
-                                </button>*@
+                                        <span class="fa fa-sign-in" aria-hidden="true"></span> Instructivo Actualización de usuarios: ITT-CNSP-537
+                                    </button>*@
                                 <a href="~/Documentos/ITT_537_REGISTRO_Y_ACTUALIZACIÓN_DE_USUARIOS_SISTEMA_NETLAB.pdf" class="btn btn-primary" target="_blank">
                                     <span class="fa fa-sign-in" aria-hidden="true"></span> Instructivo Actualización de usuarios: ITT-CNSP-537
                                 </a>
                                 <br /><br />
                                 @*<button type="button" class="btn btn-primary" href="~/Documentos/FORMULARIO_PARA_ACCESO_25.10.19_FOR568.pdf">
-                                    <span class="fa fa-sign-in" aria-hidden="true"></span> Formulario para actualización de usuarios a NetLabv2
-                                </button>*@
+                                        <span class="fa fa-sign-in" aria-hidden="true"></span> Formulario para actualización de usuarios a NetLabv2
+                                    </button>*@
                                 <a href="~/Documentos/FORMULARIO_PARA_ACTUALIZACION_USUARIOS_NETLABV2_FOR568.pdf" class="btn btn-primary" target="_blank">
                                     <span class="fa fa-sign-in" aria-hidden="true"></span> Formulario para actualización de usuarios a NetLabv2
                                 </a>
@@ -222,6 +230,23 @@
     </div>
 </div>
 <br />
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="width:1080px;" >
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <img src="~/img/Comunicado.PNG" alt="Portada">
+            </div>
+        </div>
+    </div>
+</div>
+
 <style type="text/css">
     .form-group {
         padding-top: 20px;
@@ -262,10 +287,11 @@
         height: auto;
         vertical-align: middle;
     }
+
     .responsive {
-  width: 100%;
-  height: auto;
-}
+        width: 100%;
+        height: auto;
+    }
 </style>
 
 
@@ -295,6 +321,10 @@
             if (e.keyCode == 13) {
                 $('#frmLogin').submit();
             }
+        });
+
+        $(document).ready(function () {
+            $('#exampleModalCenter').modal('toggle')
         });
     };
 
