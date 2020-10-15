@@ -608,5 +608,59 @@ namespace NetLab.Controllers
             return table;
 
         }
+
+        public ActionResult PrintCodigoSeleccionado(string codes, string tipo)
+        {
+            string urlTemp = "";
+            int intMilliseconds = 1000;
+            List<PDFCodigoMuestraModel> lista = new List<PDFCodigoMuestraModel>();
+            var code = codes.Split(',');
+
+            for (int i = 0; i < code.Length; i++)
+            {
+                if (tipo == "B")
+                {
+                    urlTemp = string.Format("{0}://{1}{2}{3}/",
+                           Request.Url.Scheme,
+                           Request.Url.Host,
+                           Request.Url.Port == 80 ? string.Empty : ":" + Request.Url.Port,
+                           Request.ApplicationPath);
+
+                    urlTemp = urlTemp + "QR/WFCodBarra.aspx?barcode=" + code[i].ToString();
+                    HttpWebRequest request = WebRequest.Create(urlTemp) as HttpWebRequest;
+                    HttpWebResponse response = request.GetResponse() as HttpWebResponse;
+                    Stream stream = response.GetResponseStream();
+
+                    Thread.Sleep(intMilliseconds);
+
+                    lista.Add(new PDFCodigoMuestraModel()
+                    {
+                        codigo = code[i].ToString(),
+                        url = Url.Content("~") + "QR/Images/" + code[i].ToString() + ".png",
+                        cantidad = 1,
+                        Tipo = "B"
+                    });
+                }
+                else
+                {
+                    urlTemp = Url.Content("~") + "QR/WFCodBar.aspx?barcode=" + code[i].ToString() +
+                    "&MODE=" + 1 +
+                    "&PFMT=" + 0 +
+                    "&IR=" + 20 +
+                    "&X=" + "0.300" +
+                    "&Left_Margin=" + "0.05" +
+                    "&Top_Margin=" + "0.05" +
+                    "&FORMAT=" + "GIF";
+                    lista.Add(new PDFCodigoMuestraModel()
+                    {
+                        codigo = code[i].ToString(),
+                        url = urlTemp,
+                        cantidad = 1,
+                        Tipo = "Q" 
+                    });
+                }  
+            }
+            return View("ImprimirGenerados", lista);
+        }
     }
 }
