@@ -173,6 +173,11 @@
     {
         if (Model != null && Model.Any())
         {
+            if (ViewBag.MostrarMensaje)
+            {
+                <span>*Su búsqueda tiene @ViewBag.TotalRegistros resultados. Para visualizar todos los resultados descargue el archivo excel en el siguiente enlace.</span>
+                <br />
+            }
             <a href="@(Url.Action("ExportarExcel", "ValidacionResultados", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>
             <br />
             <table class="table table-responsive table-bordered" id="dtResultadosVerificar">
@@ -479,7 +484,7 @@ else
         $(document).ready(function () {
             $('#dtResultadosVerificar').DataTable({
                 "lengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
-                "iDisplayLength": 100,
+                "iDisplayLength": 50,
                 "scrollY": false,
                 "scrollX": true
             });

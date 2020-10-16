@@ -122,6 +122,11 @@ namespace NetLab.Controllers
 
             if (ordenes == null) return View();
 
+            ViewBag.TotalRegistros = ordenes.Count;
+            int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? ordenes.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
+
+            ViewBag.MostrarMensaje = ordenes.Count > maximaCantidadFilas;
+
             ViewBag.page = page;
             ViewBag.esFechaRegistro = esFechaRegistro;
             ViewBag.fechaDesde = fechaDesde;
@@ -136,7 +141,8 @@ namespace NetLab.Controllers
             {
                 ViewBag.estadoResultado = string.IsNullOrEmpty(codigoOrden) ? estadoResultadoF.ToString() : estadoResultado.ToString();
             }
-            return View(ordenes);
+
+            return View(ordenes.Take(maximaCantidadFilas).ToList());
         }
         /// <summary>
         /// Descripción: Action para obtener informacion de las muestras de la orden seleccionada.

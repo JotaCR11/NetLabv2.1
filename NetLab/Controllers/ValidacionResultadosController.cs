@@ -20,6 +20,7 @@ using NetLab.Extensions.ActionResults;
 using System.Net.Http;
 using Utilitario;
 using System.Diagnostics;
+using System.Configuration;
 
 namespace NetLab.Controllers
 {
@@ -92,10 +93,16 @@ namespace NetLab.Controllers
             var validaResultBl = new ValidaResultBl();
             var validaciones = validaResultBl.GetValidaciones(Logueado.idUsuario, fechaRegistro, codigoOrdenF,
                 fechaDesdeA, fechaHastaA, nroOficioA, nroDocumentoA, EstablecimientoSeleccionado.IdEstablecimiento, int.Parse(estadoResultado), int.Parse(sEnfermedad), sExamen);
+
+            ViewBag.TotalRegistros = validaciones.Count;
+            int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? validaciones.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
+
+            ViewBag.MostrarMensaje = validaciones.Count > maximaCantidadFilas;
+
             ViewBag.ExamenFiltro = ExamenFiltro;
             ViewBag.idExamenFiltro = hdnExamen;
             Session["validaciones"] = validaciones;
-            return View(validaciones);
+            return View(validaciones.Take(maximaCantidadFilas).ToList());
         }
 
         /// <summary>

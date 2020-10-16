@@ -187,6 +187,13 @@
     {
         @*<div class="wrapper">
         *@
+
+        if (ViewBag.MostrarMensaje)
+        {
+            <span>*Su búsqueda tiene @ViewBag.TotalRegistros resultados. Para visualizar todos los resultados descargue el archivo excel en el siguiente enlace.</span>
+            <br />
+        }
+
         <a href="@(Url.Action("ExportarExcel", "ResultadosAnalisis", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>
         <br />
         <table class="table table-responsive table-bordered" id="dtResultados">
@@ -266,7 +273,7 @@
                 }
                 <tr>
                     <td>
-                        <a href="#" data-file="@item.codigoMuestra" class="lnkForm ficha" >
+                        <a href="#" data-file="@item.codigoMuestra" class="lnkForm ficha">
                             <img src="~/img/imgPdf.gif" />
                         </a>
                         <a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>
@@ -357,7 +364,7 @@
                         }
                         else if (item.tipoExamen == 2)
                         {
-                            @Html.ActionLink(item.nombreExamen, "ImprimirSolicitudExamen", "SolicitudExamen", new { idPaciente = item.idPaciente, idExamen = item.idExamen, codigo = item.codigoMuestra }, new { @class="btn-link", title="Imprimir Solicitud de Examen" })
+                            @Html.ActionLink(item.nombreExamen, "ImprimirSolicitudExamen", "SolicitudExamen", new { idPaciente = item.idPaciente, idExamen = item.idExamen, codigo = item.codigoMuestra }, new { @class = "btn-link", title = "Imprimir Solicitud de Examen" })
                         }
                         else
                         {
@@ -662,7 +669,7 @@
         $(document).ready(function () {
             $('#dtResultados').DataTable({
                 "lengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
-                "iDisplayLength": 100,
+                "iDisplayLength": 50,
                 "scrollY": false,
                 "scrollX": true
             });
