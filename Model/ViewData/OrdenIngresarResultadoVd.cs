@@ -141,6 +141,7 @@ namespace Model.ViewData
 
         public Guid idOrdenExamen { get; set; }
         public string Telefono { get; set; }
+        public string FormatoSolicitud { get; set; }
     }
 
     [Serializable]
