@@ -19,6 +19,7 @@ using ClosedXML.Excel;
 using System.Net.Http;
 using NetLab.App_Code;
 using Rotativa.Options;
+using System.Configuration;
 
 namespace NetLab.Controllers
 {
@@ -160,7 +161,11 @@ namespace NetLab.Controllers
 
             if (ordenesRecepcion == null) return View();
 
-            var pageOfOrdenMuestra = ordenesRecepcion.ToPagedList(pageNumber, 60);
+            ViewBag.TotalRegistros = ordenesRecepcion.Count;
+            int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? ordenesRecepcion.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
+
+            ViewBag.MostrarMensaje = ordenesRecepcion.Count > maximaCantidadFilas;
+            var pageOfOrdenMuestra = ordenesRecepcion.ToPagedList(pageNumber, maximaCantidadFilas);
 
             ViewBag.recepcionado = estadoOrdenF;
             ViewBag.estadoOrden = string.IsNullOrEmpty(estadoOrden) ? "1" : "0";
