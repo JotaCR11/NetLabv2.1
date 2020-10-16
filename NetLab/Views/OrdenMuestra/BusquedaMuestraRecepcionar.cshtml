@@ -163,6 +163,7 @@
         <br />
     }
     <a href="@(Url.Action("ExportarResultadosExcel", "OrdenMuestra", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>
+    <button class="btn btn-primary" value="Buscar" type="submit" onclick="return ExportRecepcionMuestras();"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
     <br />
     @*agregada clase para hacer la tabla responsive*@
     <div class="table-responsive">

@@ -28,7 +28,7 @@
     {
         classDatePicker = classDatePicker + " inFechaRec1";
     }
-
+    int cantSolicitud = Model.Where(x=>x.FormatoSolicitud != "").ToList().Count();
 }
 
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
@@ -211,6 +211,13 @@
                     <th>
                         Código de Muestra - Código Lineal
                     </th>
+                    @if (cantSolicitud > 0)
+                    {
+                        <th>
+                            Código de Solicitud
+                        </th>
+                    }
+
                     <th>
                         Paciente
                     </th>
@@ -292,6 +299,13 @@
                     <td>
                         @item.codigoMuestra - @item.ConnombreExamen
                     </td>
+                    @if (cantSolicitud > 0)
+                    {
+                        <td>
+                            @item.FormatoSolicitud
+                        </td>
+                    }
+                    
                     <td>
                         @item.nombrePaciente
                     </td>

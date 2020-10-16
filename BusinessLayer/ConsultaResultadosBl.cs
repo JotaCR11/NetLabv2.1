@@ -218,5 +218,20 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
                 return ordenDal.ObtenerDatosNominalesCovidPorUsuario(idUsuario, esFechaRegistro, fechaDesde, fechaHasta, codigoMuestra, codigoOrden, nroOficio);
             }
         }
+
+        //public List<ResultadosINS> GetConsultaResultadosRecepcionINS(string idEnfermedad, string fechaDesde, string fechaHasta)
+        //{
+        //    using (var ordenDal = new OrdenDal())
+        //    {
+        //        return ordenDal.GetConsultaResultadosRecepcionINS(idEnfermedad, fechaDesde, fechaHasta);
+        //    }
+        //}
+        public DataTable GetConsultaResultadosRecepcionINS(string idEnfermedad, string fechaDesde, string fechaHasta)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.GetConsultaResultadosRecepcionINS(idEnfermedad, fechaDesde, fechaHasta);
+            }
+        }
     }
 }
