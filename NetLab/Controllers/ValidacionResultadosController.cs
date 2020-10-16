@@ -94,7 +94,11 @@ namespace NetLab.Controllers
             var validaciones = validaResultBl.GetValidaciones(Logueado.idUsuario, fechaRegistro, codigoOrdenF,
                 fechaDesdeA, fechaHastaA, nroOficioA, nroDocumentoA, EstablecimientoSeleccionado.IdEstablecimiento, int.Parse(estadoResultado), int.Parse(sEnfermedad), sExamen);
 
-            ViewBag.TotalRegistros = validaciones.Count;
+            if(validaciones == null) {
+                validaciones = new List<ValidaResult>();
+            }
+            
+            ViewBag.TotalRegistros = validaciones == null ? 0 : validaciones.Count;
             int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? validaciones.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
 
             ViewBag.MostrarMensaje = validaciones.Count > maximaCantidadFilas;
