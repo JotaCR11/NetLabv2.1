@@ -143,7 +143,7 @@
                         @Html.Label("Muestra: ", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
                         <input type="text" id="CodigoMuestra" name="CodigoMuestra" />
                         <input type="button" id="btnAddMuestra" onclick="AddCode();" value="Agregar Muestra" class="btn btn-group-xs" />
-                        <p style="display:inline;">¿Lineal?</p><input type="checkbox" id="chkCodigoLineal" name="chkCodigoLineal" />
+                        <p style="display:inline;">¿Lineal?</p><input type="checkbox" id="chklineal" value="1" />
                     </div>
                 </fieldset>
                 <br />
@@ -322,9 +322,12 @@
         debugger;
         var code = [];
         var tipo = 'Q';
-        $('.chkCodigoLineal:checked').each(
-            tipo = 'B'
-        );
+        var valorch = $('input:checkbox[id=chklineal]:checked').val();
+
+        if (valorch == 1) {
+            tipo = 'B';
+        }
+
         $(".codes").parent("tr").find(".codes").each(function () {
             code += $(this).html() + ',';
         });
