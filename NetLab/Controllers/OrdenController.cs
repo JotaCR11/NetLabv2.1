@@ -23,6 +23,7 @@ using Utilitario;
 using Newtonsoft.Json;
 using System.Web.UI;
 using NetLab.App_Code;
+using System.Configuration;
 
 namespace NetLab.Controllers
 {
@@ -858,10 +859,11 @@ namespace NetLab.Controllers
                 ordenMaterial = ordenMaterialListAgregados.Last(),
                 ordenExamen = ordenExamenListAgregados.Last(),
                 idUsuarioLogin = Logueado.idUsuario
-            };         
+            };
 
-            StaticCache.CargarDatosOrdenExamen(xDatosOrdenExamenSesison);
-
+            bool usarstaticcache = false;
+            Boolean.TryParse(ConfigurationManager.AppSettings["usarstaticcache"], out usarstaticcache);
+            if(usarstaticcache) StaticCache.CargarDatosOrdenExamen(xDatosOrdenExamenSesison);
 
             return PartialView(partialview, ordenTmp);
         }
@@ -1456,12 +1458,18 @@ namespace NetLab.Controllers
         {
             var ordenExamenListAgregados = new List<OrdenExamen>();
             var ordenMaterialListAgregados = new List<OrdenMaterial>();
-            var lstdatos = StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
-            if (lstdatos != null && lstdatos.Any())
+            bool usarstaticcache = false;
+            Boolean.TryParse(ConfigurationManager.AppSettings["usarstaticcache"], out usarstaticcache);
+            if (usarstaticcache)
             {
-                ordenExamenListAgregados.Add(lstdatos.Last().ordenExamen);
-                ordenMaterialListAgregados.Add(lstdatos.Last().ordenMaterial);
+                var lstdatos = StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
+                if (lstdatos != null && lstdatos.Any())
+                {
+                    ordenExamenListAgregados.Add(lstdatos.Last().ordenExamen);
+                    ordenMaterialListAgregados.Add(lstdatos.Last().ordenMaterial);
+                }
             }
+
             if (ordenExamenListAgregados.Count > 0)
             {
                 var ordenExamen = ordenExamenListAgregados.Last();

@@ -40,7 +40,10 @@ namespace NetLab.Controllers
                 (requestContext.RouteData.Values["action"].ToString().ToLower() != "obtenerestadoreniec"
                 || requestContext.RouteData.Values["action"].ToString().ToLower() != "desactivarreniec"
                 || requestContext.RouteData.Values["action"].ToString().ToLower() != "activarreniec"
-                || requestContext.RouteData.Values["action"].ToString().ToLower() != "tabletypeprueba")
+                || requestContext.RouteData.Values["action"].ToString().ToLower() != "tabletypeprueba"
+                || requestContext.RouteData.Values["action"].ToString().ToLower() != "eliminardatosexamenporusuario"
+                || requestContext.RouteData.Values["action"].ToString().ToLower() != "limpiartodosdatosexamenes"
+                )
                 )
                 ||
                 (
@@ -48,6 +51,8 @@ namespace NetLab.Controllers
                 && requestContext.RouteData.Values["action"].ToString().ToLower() != "obtenerestadoreniec"
                 && requestContext.RouteData.Values["action"].ToString().ToLower() != "desactivarreniec"
                 && requestContext.RouteData.Values["action"].ToString().ToLower() != "activarreniec"
+                && requestContext.RouteData.Values["action"].ToString().ToLower() != "eliminardatosexamenporusuario"
+                && requestContext.RouteData.Values["action"].ToString().ToLower() != "limpiartodosdatosexamenes"
                 || requestContext.RouteData.Values["action"].ToString().ToLower() != "tabletypeprueba"
                 )
                 //&&
@@ -149,6 +154,8 @@ namespace NetLab.Controllers
                 (filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "obtenerestadoreniec"
                 || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "desactivarreniec"
                 || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "activarreniec"
+                || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "eliminardatosexamenporusuario"
+                || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "limpiartodosdatosexamenes"
                 || filterContext.Controller.ValueProvider.GetValue("action").AttemptedValue.ToLower() != "tabletypeprueba")
                 ))
                 //&&
