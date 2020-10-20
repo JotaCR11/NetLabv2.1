@@ -171,7 +171,8 @@ namespace DataLayer
                     IdCriterioRechazo = Converter.GetInt(row, "idCriterioRechazo"),
                     CriterioRechazoGlosa = Converter.GetString(row, "Glosa"),
                     IdOrdenMuestraRecepcion = Converter.GetGuid(row, "idOrdenMuestraRecepcion"),
-                    TienePR = Converter.GetInt(row, "iPruebaRapida") == 1
+                    TienePR = Converter.GetInt(row, "iPruebaRapida") == 1,
+                    IdExamen = Converter.GetGuid(row, "idExamen")
                 });
             }
 
