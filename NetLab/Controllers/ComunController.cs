@@ -195,5 +195,12 @@ namespace NetLab.Controllers
             StaticCache.LimpiarTodosDatosExamenes();
             return new EmptyResult();
         }
+
+        public JsonResult LimpiarCache()
+        {
+            var idUsuario = Logueado.idUsuario;
+            StaticCache.EliminarDatosExamenPorUsuario(idUsuario);
+            return Json(true, JsonRequestBehavior.AllowGet);
+        }
     }
 }

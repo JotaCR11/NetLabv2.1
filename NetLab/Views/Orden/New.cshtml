@@ -560,6 +560,7 @@
                     <button class="btn btn-default btn-sm" href="@Url.Action("ShowPopupEnfermedadExamen", "Orden")" id="btnShowPopupEnfermedadExamen" title="Agregar Examen">
                         <span class="glyphicon glyphicon-plus "></span> Agregar
                     </button>
+                    <span style="cursor:pointer; padding-left:10px;" id="limpiarcache"> Limpiar Historial</span>
                 </span>
                 <span>&nbsp;&nbsp;&nbsp;&nbsp;</span>
                 <span>
@@ -830,6 +831,18 @@
         $(function () {
             $(".datepickerExtension").setDefaultDatePicker();
             SetDateOnly();
+
+            $("#limpiarcache").click(function() {
+                $.ajax({
+                    url: "/Comun/LimpiarCache",
+                    type: "GET",
+                    cache: false,
+                    success: function (response) {
+                        //listo
+                        console.log("limpio");
+                    }
+                });
+            });
         });
     </script>
     <!--String idPaciente, String NroDocumento, String Nombre, String codigoOrden, int? tipoRegistro -->

@@ -318,6 +318,9 @@
                 <div class="alert alert-danger alerta-todos" role="alert" id="alert-codigomuestra" style="display:none;">
                     Ingrese código de muestra
                 </div>
+                <div class="alert alert-danger alerta-todos" role="alert" id="alert-codigomuestrainvalidos" style="display:none;">
+                    Códigos de muestra inválidos
+                </div>
             </div>
         </fieldset>
         <fieldset class="default" id="fieldset-dce">
@@ -564,7 +567,8 @@
                 });
             });
 
-            $("#btnGuardar").click(function () {
+            $("#btnGuardar").click(function (e) {
+                e.preventDefault();
                 $(".alerta-todos").hide();
                 $("#alert-eesslab").html('');
                 $("#alert-observaciones").html('');
@@ -597,7 +601,7 @@
                 //setTimeout(function () {
                 //console.log("validacion fechas: ", validacionfechas);
                 //}, 1000);
-                
+
                 var habilitarBtn = RevisarDatosObligatorios();
                 if (!habilitarBtn) {
                     return false;
@@ -965,14 +969,35 @@
                 habilitarBoton = false;
                 $("#alert-codigomuestra").show();
             }
-
+            
+            var codmuestras = [];
+            var codmuestravacio = false;
             $(".codmuestra").each(function () {
                 if ($(this).val() == '' || $(this).val().trim() == '') {
                     //console.log("validacion codmuestra");
                     habilitarBoton = false;
+                    codmuestravacio = true;
                     $("#alert-codigomuestra").show();
+                } else {
+                    codmuestras.push({ idExamen: $(this).data("idexamen"), codigoMuestra: $(this).val(), idEstablecimiento: parseInt($("#EstablecimientoOrigenId").val()) });
                 }
             });
+
+            if (codmuestravacio == false) {
+                $.ajax({
+                    url: "/Orden/ValidarCodigoMuestra",
+                    dataType: 'json',
+                    type: "POST",
+                    cache: false,
+                    data: {'datos': codmuestras},
+                    success: function (response) {
+                        console.log("test response: ", response);
+                        if (response == false) {
+                            $("#alert-codigomuestrainvalidos").show();
+                        }
+                    }
+                });
+            }
 
             $(".obligatorio-fecha:not(.k-widget)").each( function (index, value) {
 	            //console.log("index: ", index);

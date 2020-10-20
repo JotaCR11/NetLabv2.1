@@ -52,5 +52,11 @@ namespace BusinessLayer
 
             return dal.ConsultaCodigosMuestraEstado(inicio, fin, idEstablecimiento);
         }
+
+        public MuestraCodificacion CodificacionByCodigo(string codigo, int idEstablecimiento)
+        {
+            var dal = new MuestraDal();
+            return dal.CodificacionByCodigo(codigo, idEstablecimiento);
+        }
     }
 }
