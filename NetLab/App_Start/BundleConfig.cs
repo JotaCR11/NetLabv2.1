@@ -74,6 +74,17 @@ namespace NetLab
                 "~/Content/telerik/kendo.default.min.css", 
                 "~/Content/telerik/kendo.silver.min.css"));
 
+            bundles.Add(new StyleBundle("~/Content/login").Include(
+                      "~/Content/jquery-ui.css",
+                      "~/Content/bootstrap.css",
+                      "~/Content/site.css",
+                      "~/Content/Login.css"));
+            bundles.Add(new ScriptBundle("~/bundles/login").Include(
+                "~/Scripts/bootstrap.js",
+                "~/Scripts/jquery-1.12.4.js",
+                "~/Scripts/App/Login.js"
+            ));
+
         }
     }
 }

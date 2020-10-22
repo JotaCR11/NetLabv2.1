@@ -347,13 +347,20 @@ namespace NetLab.Controllers
         {
             var usuario = Request["txtUser"];
             var clave = Request["txtClave"];
+            //var remoteAddr = Request.ServerVariables["REMOTE_ADDR"];
+            //var dal = new UsuarioDal();
+            //string user = dal.LoginUsuarioNEW(usuario, clave, remoteAddr);
+            //string[] datosUser = user.Split(',');
 
+
+
+            //return RedirectToAction("SelectLocal", "Login");
             using (var dal = new UsuarioDal())
             {
                 var remoteAddr = Request.ServerVariables["REMOTE_ADDR"];
                 var userHostAddress = Request.UserHostAddress;
                 var forwardedfor = Request.ServerVariables["HTTP_X_FORWARDED_FOR"];
-                new bsPage().LogInfoLogin(usuario, remoteAddr, userHostAddress, forwardedfor);
+                //new bsPage().LogInfoLogin(usuario, remoteAddr, userHostAddress, forwardedfor);
                 //uno de estos 3 valores va a pasar como nuevo parametro para el metodo LoginUsuario(usuario, clave, [nuevo])
                 var user = dal.LoginUsuario(usuario, clave, remoteAddr);
                 if (user != null)
@@ -412,7 +419,7 @@ namespace NetLab.Controllers
                         Session["LoginUserPassword"] = clave;
                         Session["Instituciones"] = institucion;
 
-                        if(institucion.Count == 1)
+                        if (institucion.Count == 1)
                         {
                             string defaultInstitucion = institucion.First().IdInstitucion;
                             local = new Local
@@ -452,7 +459,7 @@ namespace NetLab.Controllers
                                         var idMicroRed = microredes.First().IdMicroRed;
 
                                         var establecimientos = GetEstablecimientoByMicroRed(defaultInstitucion, idDisa, idRed + idDisa, idMicroRed + idRed + idDisa, user.idUsuario);
-                                        if(establecimientos.Any() && establecimientos.Count == 1)
+                                        if (establecimientos.Any() && establecimientos.Count == 1)
                                         {
                                             Session["EstablecimientosLogin"] = establecimientos;
                                             return SetSelectLocal(defaultInstitucion, idDisa, idRed + idDisa, idMicroRed + idRed + idDisa, establecimientos.First().IdEstablecimiento.ToString(), true, true);
