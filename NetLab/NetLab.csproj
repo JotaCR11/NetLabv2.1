@@ -476,6 +476,7 @@
     <Content Include="Content\jquery.dataTables.css" />
     <Content Include="Content\jquery.timeentry-es.js" />
     <Content Include="Content\jquery.timeentry.css" />
+    <Content Include="Content\Login.css" />
     <Content Include="Content\menubar.css" />
     <Content Include="Content\multiple-select.css" />
     <Content Include="Content\multiple-select.png" />
