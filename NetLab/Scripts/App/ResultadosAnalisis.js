@@ -1852,7 +1852,7 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
     var nRegistros = lista.length;
     var dato = [];
     for (var i = 0; i < nRegistros; i++) {
-        if (lista[i]["Resultado"]) {
+        if (lista[i]["Resultado"]) { 
             var iitem = JSON.parse(lista[i]["Resultado"]);
             iitem.forEach(function (auxitem) {
                 if (auxitem.IdOrdenExamen.toLowerCase() == IdOrdenExamen.toLowerCase()) {
@@ -2101,14 +2101,13 @@ function ProcesoMasivoLabCodigoMuestra(TipoProcesoMasivo) {
             cache: false,
             url: URL_BASE + "ResultadosAnalisis/ProcesoMasivoLabCodigoMuestra?TipoProcesoMasivo=" + TipoProcesoMasivo + "&codigoMuestra=" + $("#CodigoMuestra").val() + "&UsuarioRom=" + $("#UsuarioRom").val() + "&metodoKit=" + $("#ddMetodoInterfazMASED").val() + "&nroSolicitud=" + $("#NroSolicitud").val(),
             success: function (result) {
-                debugger;
                 var data = result;
                 console.log(data);
                 var rows = [];
                 rows = data.split("|");
                 for (var i = 0; i < rows.length; i++) {
                     var recepcion = [];
-                    recepcion = data.split(",");
+                    recepcion = rows[i].split(",");
                     var fila = "";
                     fila += "<tr>";
                     fila += "<td>" + recepcion[0] + "</td>" + "<td>" + recepcion[1] + "</td>" + "<td>" + recepcion[2] + "</td>" + "<td>" + recepcion[3] + "</td>" + "<td>" + recepcion[4] + "</td>" + "<td>" + recepcion[5] + "</td>" + "<td>" + recepcion[6] + "</td>";
