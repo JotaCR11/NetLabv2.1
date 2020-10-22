@@ -176,31 +176,5 @@ namespace Framework.DAL
             }
             _connection.Dispose();
         }
-        public string ExecuteString(SqlCommand pCommand)
-        {
-            string rpta = "";
-
-            try
-            {
-                if (_transaction != null)
-                {
-                    pCommand.Transaction = _transaction;
-                }                
-                object data = pCommand.ExecuteScalar();
-                if (data != null) rpta = data.ToString();
-            }
-            catch (Exception e)
-            {
-                throw e;
-            }
-            finally
-            {
-                //_connection.Close();
-                //_connection.Dispose();
-            }
-            _connection.Close();
-            return rpta;
-            
-        }
     }
 }

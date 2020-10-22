@@ -60,16 +60,6 @@ namespace DataLayer
 
             return UsuarioConvertTo.Usuario(Execute(objCommand));
         }
-
-        public string LoginUsuarioNEW(string usuario, string clave, string ipaddress = "")
-        {
-            string RptaUsuario = "";
-            var objCommand = GetSqlCommand("pNLS_LoginUsuario_NEW");
-            InputParameterAdd.Varchar(objCommand, "login", usuario);
-            InputParameterAdd.Varchar(objCommand, "pass", clave);
-            InputParameterAdd.Varchar(objCommand, "ipaddress", ipaddress);            
-            return RptaUsuario = ExecuteString(objCommand);
-        }
         /// <summary>
         /// Descripcion: Obtiene los establecimientos de un usuario.
         /// Author: Terceros.
