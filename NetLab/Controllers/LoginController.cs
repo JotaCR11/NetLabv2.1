@@ -395,8 +395,8 @@ namespace NetLab.Controllers
                         //    correo.EnviarCorreo(user.correo, asunto, contenido);
                         //}
 
-                        var laboratorios = dal.getLaboratoriosUsuario(user.idUsuario);
-
+                        //var laboratorios = dal.getLaboratoriosUsuario(user.idUsuario);
+                        var laboratorios = new List<Laboratorio>();
                         var local = new Local
                         {
                             IdUsuario = user.idUsuario,
