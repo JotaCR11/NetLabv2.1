@@ -4,6 +4,7 @@ using Model.Entidades;
 using Model.ViewModels;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Diagnostics;
 using System.Linq;
 using System.Web.Mvc;
@@ -116,6 +117,7 @@ namespace NetLab.Controllers
 
             ViewBag.TipoRegistro = tipoRegistro;
             ViewBag.TienePR = model.Any(x => x.TienePR) ? 1 : 0;
+            ViewBag.IdExamenList = string.Join(",", model.Select(x => x.IdExamen));
             return PartialView("_Crear_OrdenExamenes", model);
         }
 
@@ -219,6 +221,55 @@ namespace NetLab.Controllers
             //existeExamen = ordenBL.VerificarExisteExamenPorPaciente(idPaciente, idLaboratorio, idExamen, dt);
             existeExamen = ordenBL.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, dt);
             return Json(existeExamen, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        public ActionResult ValidarCodigoMuestra(List<ExamenCodigoMuestraVM> datos)
+        {
+            bool codigosValidos = true;
+            var cargaviral = Guid.Parse(ConfigurationManager.AppSettings["CargaViral"]);
+            var cd4 = Guid.Parse(ConfigurationManager.AppSettings["Cd4"]);
+            var covid19 = Guid.Parse(ConfigurationManager.AppSettings["Covid19"]);
+            List<string> codigosingresados = new List<string>();
+            if (datos != null && datos.Any())
+            {
+                int idEstablecimiento = datos.First().IdEstablecimiento;
+                foreach (var x in datos)
+                {
+                    var bl = new MuestraBl();
+                    var muestraCodificacion = bl.CodificacionByCodigo(x.CodigoMuestra, idEstablecimiento);
+                    if (muestraCodificacion != null)
+                    {
+                        
+                        if (x.IdExamen == cargaviral ||
+                            x.IdExamen == cd4 ||
+                            x.IdExamen == covid19
+                            )
+                        {
+                            codigosValidos = !string.IsNullOrWhiteSpace(muestraCodificacion.codificacionLineal);
+                            if (codigosValidos)
+                            {
+                                codigosingresados.Add(x.CodigoMuestra);
+                            }
+                            else
+                            {
+                                break;
+                            }
+                        }
+                        else
+                        {
+                            codigosingresados.Add(x.CodigoMuestra);
+                        }
+                    }
+                    else
+                    {
+                        codigosValidos = false;
+                        break;
+                    }
+                }
+            }
+
+            return Json(codigosValidos, JsonRequestBehavior.AllowGet);
         }
     }
 }

@@ -5,6 +5,7 @@
 }
 <input type="hidden" id="hdnTipoRegistro-tabla" name="hdnTipoRegistro-tabla" value="@ViewBag.TipoRegistro" />
 <input type="hidden" id="hdnTienePR" name="hdnTienePR" value="@ViewBag.TienePR" />
+<input type="hidden" id="hdnIdExamenList" name="hdnIdExamenList" value="@ViewBag.IdExamenList" />
 <div class="table-responsive">
     <table class="table">
         <thead>
@@ -36,7 +37,7 @@
                             @if (count == 1)
                             {
                                 <a class="btn fa fa-trash eliminarordenexamen" href="" title="Eliminar Examen" data-ordenexamenid="@grouped.Key" data-ordenid="@item.OrdenId"></a>
-                                @Html.TextBox(string.Format("OrdenExamenes[{0}].CodigoMuestra", indice), null, new { @class = "codmuestra" })
+                                @Html.TextBox(string.Format("OrdenExamenes[{0}].CodigoMuestra", indice), null, new { @class = "codmuestra", data_idexamen = item.IdExamen })
                             }
                             else
                             {
