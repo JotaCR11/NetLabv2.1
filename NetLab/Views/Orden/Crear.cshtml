@@ -568,7 +568,7 @@
             });
 
             $("#btnGuardar").click(function (e) {
-                e.preventDefault();
+                //e.preventDefault();
                 $(".alerta-todos").hide();
                 $("#alert-eesslab").html('');
                 $("#alert-observaciones").html('');
@@ -602,10 +602,15 @@
                 //console.log("validacion fechas: ", validacionfechas);
                 //}, 1000);
 
+                console.log("antes");
                 var habilitarBtn = RevisarDatosObligatorios();
-                if (!habilitarBtn) {
-                    return false;
-                }
+                console.log("despues: ", habilitarBtn);
+                setTimeout(function () {
+                    console.log("despues de timeout: ", habilitarBtn);
+                    if (!habilitarBtn) {
+                        return false;
+                    }
+                }, 500);
             });
 
             $("#btnPopupSolicitante").on("click", function (e) {
@@ -969,38 +974,9 @@
                 habilitarBoton = false;
                 $("#alert-codigomuestra").show();
             }
-            
-            var codmuestras = [];
-            var codmuestravacio = false;
-            $(".codmuestra").each(function () {
-                if ($(this).val() == '' || $(this).val().trim() == '') {
-                    //console.log("validacion codmuestra");
-                    habilitarBoton = false;
-                    codmuestravacio = true;
-                    $("#alert-codigomuestra").show();
-                } else {
-                    codmuestras.push({ idExamen: $(this).data("idexamen"), codigoMuestra: $(this).val(), idEstablecimiento: parseInt($("#EstablecimientoOrigenId").val()) });
-                }
-            });
 
-            if (codmuestravacio == false) {
-                $.ajax({
-                    url: "/Orden/ValidarCodigoMuestra",
-                    dataType: 'json',
-                    type: "POST",
-                    cache: false,
-                    data: {'datos': codmuestras},
-                    success: function (response) {
-                        console.log("test response: ", response);
-                        if (response == false) {
-                            $("#alert-codigomuestrainvalidos").show();
-                        }
-                    }
-                });
-            }
-
-            $(".obligatorio-fecha:not(.k-widget)").each( function (index, value) {
-	            //console.log("index: ", index);
+            $(".obligatorio-fecha:not(.k-widget)").each(function (index, value) {
+                //console.log("index: ", index);
                 //console.log("fecha solicitud $(value).val(): ", $(value).val());
                 if ($(value).val() == '') {
                     //console.log("validacion fecha obligatorio");
@@ -1017,8 +993,8 @@
                 $("#alert-observaciones").show();
             }
 
-            $(".obligatorio-fecha-fir:not(.k-widget)").each( function (index, value) {
-	            //console.log("index: ", index);
+            $(".obligatorio-fecha-fir:not(.k-widget)").each(function (index, value) {
+                //console.log("index: ", index);
                 //console.log("fecha ingreso rom $(value).val(): ", $(value).val());
                 if ($(value).val() == '') {
                     //console.log("validacion fecha obligatorio");
@@ -1048,7 +1024,42 @@
             //    $("#btnGuardar").prop("disabled", "disabled");
             //}
 
-            return habilitarBoton;
+            var codmuestras = [];
+            var codmuestravacio = false;
+            $(".codmuestra").each(function () {
+                if ($(this).val() == '' || $(this).val().trim() == '') {
+                    //console.log("validacion codmuestra");
+                    habilitarBoton = false;
+                    codmuestravacio = true;
+                    $("#alert-codigomuestra").show();
+                } else {
+                    codmuestras.push({ idExamen: $(this).data("idexamen"), codigoMuestra: $(this).val(), idEstablecimiento: parseInt($("#EstablecimientoOrigenId").val()) });
+                }
+            });
+
+            console.log(1);
+            if (codmuestravacio == false) {
+                console.log(2);
+                $.ajax({
+                    url: "/Orden/ValidarCodigoMuestra",
+                    dataType: 'json',
+                    type: "POST",
+                    cache: false,
+                    data: { 'datos': codmuestras },
+                    success: function (response) {
+                        console.log("test response: ", response);
+                        if (response == false) {
+                            $("#alert-codigomuestrainvalidos").show();
+                        }
+                    }
+                });
+            }
+
+            console.log("5: ", habilitarBoton);
+            setTimeout(function () {
+                console.log("4: ", habilitarBoton);
+                return habilitarBoton;
+            }, 250);
         }
 
         function MantenerBtnGuardar() {
