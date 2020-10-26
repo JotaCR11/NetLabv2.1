@@ -683,5 +683,11 @@ namespace NetLab.Controllers
             }
             return View("ImprimirGenerados", lista);
         }
+
+        public string ConsultaGeneraCodigoLineal(string qr)
+        {
+            var bl = new MuestraBl();
+            return bl.ConsultaGeneraCodigoLineal(qr);
+        }
     }
 }
