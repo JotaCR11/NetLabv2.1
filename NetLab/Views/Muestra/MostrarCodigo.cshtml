@@ -154,7 +154,8 @@
                             @*class="table table-striped"*@
                             <thead>
                                 <tr>
-                                    <th>Codigo</th>
+                                    <th>Codigo QR</th>
+                                    <th>Codigo Lineal</th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -310,12 +311,30 @@
     function AddCode() {
         var CodigoMuestra = $("#CodigoMuestra").val();
         if (CodigoMuestra.length == 0) {
-            jAlert('Debe ingresar algún código de muestra o lineal.', 'Alerta');
+            jAlert('Debe ingresar algún código de muestra', 'Alerta');
             return false;
         }
-        var contenido = '<tr><td class="codes">' + CodigoMuestra + '</td><td><input type="button" class="borrar" value="Quitar" /></td></tr>';
-        $("#CodigoMuestra").val("");
-        $("#code").append(contenido);
+
+        $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "Muestra/ConsultaGeneraCodigoLineal",
+        data: {
+            qr: CodigoMuestra
+        },
+            success: function (result) {
+                debugger;
+                var lista = [];
+                if (result.length > 0) {
+                    lista = result.split('-');
+                    var contenido = '<tr><td class="codes">' + lista[0] + '</td><td class="lineal">' + lista[1] + '</td><td><input type="button" class="borrar" value="Quitar" /></td></tr>';
+                    $("#CodigoMuestra").val("");
+                    $("#code").append(contenido);
+                }
+        }
+    });
+
+        
     }
 
     function ImprimirCodigoROM() {
@@ -326,18 +345,21 @@
 
         if (valorch == 1) {
             tipo = 'B';
+            $(".lineal").parent("tr").find(".lineal").each(function () {
+                code += $(this).html() + ',';
+            });
+        } else {
+            $(".codes").parent("tr").find(".codes").each(function () {
+                code += $(this).html() + ',';
+            });
         }
-
-        $(".codes").parent("tr").find(".codes").each(function () {
-            code += $(this).html() + ',';
-        });
 
         if (code.length < 1) {
             jAlert('Debe ingresar algún código de muestra o lineal', 'Alerta');
             return false;
         }
         var code = code.slice(0, -1);
-        window.location = URL_BASE + "Muestra/PrintCodigoSeleccionado?codes=" + code + "&tipo=" + tipo;
+        window.location = URL_BASE + "Muestra/PrintCodigoSeleccionado?codes=" + code + "&tipo=" + tipo + ",_blank";
     }
 
     window.onload = function () {

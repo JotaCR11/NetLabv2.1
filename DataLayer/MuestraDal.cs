@@ -299,5 +299,12 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
             return MuestraConvertTo.ConsultaCodigosGenerados(Execute(objCommand));
         }
+
+        public string ConsultaGeneraCodigoLineal(string qr)
+        {
+            var objCommand = GetSqlCommand("pNLS_ConsultaGeneraCodigoLineal");
+            InputParameterAdd.Varchar(objCommand, "qr", qr);
+            return objCommand.ExecuteScalar().ToString();
+        }
     }
 }

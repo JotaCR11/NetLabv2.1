@@ -53,6 +53,12 @@ namespace BusinessLayer
             return dal.ConsultaCodigosMuestraEstado(inicio, fin, idEstablecimiento);
         }
 
+        public string ConsultaGeneraCodigoLineal(string qr)
+        {
+            var dal = new MuestraDal();
+            return dal.ConsultaGeneraCodigoLineal(qr);
+        }
+
         public MuestraCodificacion CodificacionByCodigo(string codigo, int idEstablecimiento)
         {
             var dal = new MuestraDal();
