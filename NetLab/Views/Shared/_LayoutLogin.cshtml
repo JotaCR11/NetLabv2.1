@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/Content/font-awesome.css">
+    <link rel='stylesheet' href='~/Content/dpLoading-2.x-min.css' />
+    <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
+
+    <title>@ViewBag.Title - NetLab 2.0</title>
+
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/Content/cssHeader")
+    @*@Scripts.Render("~/bundles/jquery-local")*@
+    <script>
+        var URL_BASE = '@Url.Content("~")';
+    </script>
+    <style>
+        body {
+            background: url(/img/Marcadeagua.png);
+            /*version nocturna   background-color:rgba(0, 0, 0, 0.5);*/
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .background {
+            -moz-opacity: 0.6;
+            /* Mozilla */
+            opacity: 0.9;
+        }
+
+        .Adapterscreen-modal .modal-dialog {
+            margin: 0;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .my-custom-scrollbar {
+            position: relative;
+            height: 200px;
+            overflow: auto;
+        }
+
+        .table-wrapper-scroll-x {
+            display: block;
+        }
+
+        @@media only screen and (max-width: 1400px) {
+            /* For mobile phones: */
+            .topmenu img, .toproot img {
+                height: 50px !important;
+            }
+
+            .hidepanels {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body ondragstart="return false;" ondrop="return false;">
+    <nav class="navbar navbar-inverse navbar-fixed-top super_bar" role="navigation">
+        <ul id="menuBar" class="topmenu">
+            <li class="topmenu"><img src="~/img/INS_Web_2.png" alt="" style="height: 60px;"></li>
+            <li class="toproot rigthMenuItem">
+                <img src="~/img/logo2.png" alt="" style="height: 60px;float:left">
+            </li>
+        </ul>
+    </nav>
+    <div class="container body-content">
+        <div id="UserMessage">
+            @if (TempData["UserMessage"] != null)
+            {
+                <h4 class="msj-error">@TempData["UserMessage"]</h4>
+            }
+        </div>
+        @RenderBody()
+    </div>
+
+    <hr />
+    <footer>
+        <p>&copy; @DateTime.Now.Year - NetLab 2.0</p>
+    </footer>
+
+    @*cripts.Render("~/bundles/jquery")*@
+    @Scripts.Render("~/bundles/jquery-local")
+    @Scripts.Render("~/bundles/bootstrap")
+    @*@Scripts.Render("~/bundles/jquery-ui")*@
+    @RenderSection("scripts", false)
+
+</body>
+
+</html>

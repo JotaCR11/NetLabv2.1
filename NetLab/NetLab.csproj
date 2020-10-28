@@ -1413,6 +1413,7 @@
     <Content Include="Views\Muestra\_EstadoCodigoMuestra.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaResultadosRecepcionINS.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaEnfermedadResultados.cshtml" />
+    <Content Include="Views\Shared\_LayoutLogin.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
