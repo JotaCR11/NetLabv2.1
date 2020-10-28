@@ -1,0 +1,32 @@
+﻿@using Core.Modelo;
+@model List<PEED.PEEDEvaluacion>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nombre Evaluación</th>
+                    <th>Lab. Evaluador</th>
+                    <th>Lab. Evaluado</th>
+                    <th>Enfermedad</th>
+                    <th>Estado</th>
+                    <th>Editar</th>
+                    <th>Panel</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                <tr>
+                    <td>@item.Nombre</td>
+                    <td>@item.EstablecimientoEvaluador.Nombre</td>
+                    <td>@item.EstablecimientoEvaluado.Nombre</td>
+                    <td>@item.Enfermedad.Nombre</td>
+                    <td>@(item.Estado == 1 ? "Activo" : "Inactivo")</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>

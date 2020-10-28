@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.25420.1
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29709.97
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetLab", "NetLab\NetLab.csproj", "{7E2B6F4D-A613-4976-A0BA-C0ECE6C1B7EC}"
 EndProject
@@ -43,6 +43,26 @@ EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "EnvioAlertas.Installer", "EnvioAlertas.Installer\EnvioAlertas.Installer.vdproj", "{12FE76B4-E8BB-4834-A4B9-E7FBD75BCA31}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utilitario", "Utilitario\Utilitario.csproj", "{663DF441-4F38-44F3-865C-CD9BC296C7A4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{9FA5B10A-BB36-4791-92FE-D99830BF84F6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Persistencia", "Persistencia", "{6DFBA3B6-97A5-4B0A-A5B6-85622A8FB2DF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Repositorio", "Repositorio", "{CA96E845-7578-4B6B-B9D1-D69A040FB55C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core.Dominio", "Core.Dominio\Core.Dominio.csproj", "{73AED117-D474-4D38-ACDB-E948ED4A6F1F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BL", "BL", "{91219ACD-74CB-462E-AD4E-04787A2F916F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core.Persistencia", "Core.Persistencia\Core.Persistencia.csproj", "{012366C0-2EDB-4AF6-807B-C319A40E20D4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Compartido", "Compartido", "{8F99A212-EEF8-4FA3-9B3E-962C3449A32B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core.Modelo", "Core.Modelo\Core.Modelo.csproj", "{20CE2F9B-71BA-4368-B895-4ECFD41987E4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core.Comun", "Core.Comun\Core.Comun.csproj", "{10830D20-02D7-4B77-8303-8730884BEABB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core.Negocio", "Core.Negocio\Core.Negocio.csproj", "{0C4071D0-0301-4D30-ACF6-8CE1386105C0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -106,6 +126,26 @@ Global
 		{663DF441-4F38-44F3-865C-CD9BC296C7A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{663DF441-4F38-44F3-865C-CD9BC296C7A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{663DF441-4F38-44F3-865C-CD9BC296C7A4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{73AED117-D474-4D38-ACDB-E948ED4A6F1F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{73AED117-D474-4D38-ACDB-E948ED4A6F1F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{73AED117-D474-4D38-ACDB-E948ED4A6F1F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{73AED117-D474-4D38-ACDB-E948ED4A6F1F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{012366C0-2EDB-4AF6-807B-C319A40E20D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{012366C0-2EDB-4AF6-807B-C319A40E20D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{012366C0-2EDB-4AF6-807B-C319A40E20D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{012366C0-2EDB-4AF6-807B-C319A40E20D4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{20CE2F9B-71BA-4368-B895-4ECFD41987E4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{20CE2F9B-71BA-4368-B895-4ECFD41987E4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{20CE2F9B-71BA-4368-B895-4ECFD41987E4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{20CE2F9B-71BA-4368-B895-4ECFD41987E4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{10830D20-02D7-4B77-8303-8730884BEABB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{10830D20-02D7-4B77-8303-8730884BEABB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{10830D20-02D7-4B77-8303-8730884BEABB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{10830D20-02D7-4B77-8303-8730884BEABB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0C4071D0-0301-4D30-ACF6-8CE1386105C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C4071D0-0301-4D30-ACF6-8CE1386105C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C4071D0-0301-4D30-ACF6-8CE1386105C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C4071D0-0301-4D30-ACF6-8CE1386105C0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -115,57 +155,17 @@ Global
 		{784A25B4-110B-4B53-BDAA-28D87F654AC3} = {F7F9F305-BA50-4501-995A-555CE411D247}
 		{E58FD391-32B5-4B63-8905-725DD2ED4645} = {D8D5A81E-178B-4AD5-8543-76BF452911E3}
 		{6CE0C489-8CBA-473E-B29F-D03B55FCFCDE} = {F7F9F305-BA50-4501-995A-555CE411D247}
+		{6DFBA3B6-97A5-4B0A-A5B6-85622A8FB2DF} = {9FA5B10A-BB36-4791-92FE-D99830BF84F6}
+		{CA96E845-7578-4B6B-B9D1-D69A040FB55C} = {9FA5B10A-BB36-4791-92FE-D99830BF84F6}
+		{73AED117-D474-4D38-ACDB-E948ED4A6F1F} = {CA96E845-7578-4B6B-B9D1-D69A040FB55C}
+		{91219ACD-74CB-462E-AD4E-04787A2F916F} = {9FA5B10A-BB36-4791-92FE-D99830BF84F6}
+		{012366C0-2EDB-4AF6-807B-C319A40E20D4} = {6DFBA3B6-97A5-4B0A-A5B6-85622A8FB2DF}
+		{8F99A212-EEF8-4FA3-9B3E-962C3449A32B} = {9FA5B10A-BB36-4791-92FE-D99830BF84F6}
+		{20CE2F9B-71BA-4368-B895-4ECFD41987E4} = {8F99A212-EEF8-4FA3-9B3E-962C3449A32B}
+		{10830D20-02D7-4B77-8303-8730884BEABB} = {8F99A212-EEF8-4FA3-9B3E-962C3449A32B}
+		{0C4071D0-0301-4D30-ACF6-8CE1386105C0} = {91219ACD-74CB-462E-AD4E-04787A2F916F}
 	EndGlobalSection
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 15
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = https://tfsnetlab.visualstudio.com/
-		SccLocalPath0 = .
-		SccProjectUniqueName1 = BusinessLayer\\BusinessLayer.csproj
-		SccProjectName1 = BusinessLayer
-		SccLocalPath1 = BusinessLayer
-		SccProjectUniqueName2 = DataLayer\\DataLayer.csproj
-		SccProjectName2 = DataLayer
-		SccLocalPath2 = DataLayer
-		SccProjectUniqueName3 = Framework.DAL.Settings\\Framework.DAL.Settings.csproj
-		SccProjectName3 = Framework.DAL.Settings
-		SccLocalPath3 = Framework.DAL.Settings
-		SccProjectUniqueName4 = Framework.DAL\\Framework.DAL.csproj
-		SccProjectName4 = Framework.DAL
-		SccLocalPath4 = Framework.DAL
-		SccProjectUniqueName5 = Framework.WebCommon\\Framework.WebCommon.csproj
-		SccProjectName5 = Framework.WebCommon
-		SccLocalPath5 = Framework.WebCommon
-		SccProjectUniqueName6 = Model\\Model.csproj
-		SccProjectName6 = Model
-		SccLocalPath6 = Model
-		SccProjectUniqueName7 = NetLab\\NetLab.csproj
-		SccProjectName7 = NetLab
-		SccLocalPath7 = NetLab
-		SccProjectUniqueName8 = Renaes.Test\\Renaes.Test.csproj
-		SccProjectTopLevelParentUniqueName8 = NetLab.sln
-		SccProjectName8 = Renaes.Test
-		SccLocalPath8 = Renaes.Test
-		SccProjectUniqueName9 = Renaes\\Renaes.csproj
-		SccProjectTopLevelParentUniqueName9 = NetLab.sln
-		SccProjectName9 = Renaes
-		SccLocalPath9 = Renaes
-		SccProjectUniqueName10 = Reniec.Test\\Reniec.Test.csproj
-		SccProjectTopLevelParentUniqueName10 = NetLab.sln
-		SccProjectName10 = Reniec.Test
-		SccLocalPath10 = Reniec.Test
-		SccProjectUniqueName11 = Reniec\\Reniec.csproj
-		SccProjectTopLevelParentUniqueName11 = NetLab.sln
-		SccProjectName11 = Reniec
-		SccLocalPath11 = Reniec
-		SccProjectUniqueName12 = ServicioWindows\\ServicioWindows.csproj
-		SccProjectName12 = ServicioWindows
-		SccLocalPath12 = ServicioWindows
-		SccProjectUniqueName13 = EnvioAlertas.Installer\\EnvioAlertas.Installer.vdproj
-		SccProjectName13 = EnvioAlertas.Installer
-		SccLocalPath13 = EnvioAlertas.Installer
-		SccProjectUniqueName14 = Utilitario\\Utilitario.csproj
-		SccProjectName14 = Utilitario
-		SccLocalPath14 = Utilitario
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0EBED5BE-E070-447A-A29E-E49A1FCD640F}
 	EndGlobalSection
 EndGlobal

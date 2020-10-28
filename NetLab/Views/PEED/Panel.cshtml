@@ -1,0 +1,112 @@
+﻿
+@{
+    ViewBag.Title = "PEED";
+}
+
+<h2 class="text-primary">Configuración de Panel</h2>
+
+<div id="divindex">
+    <fieldset class="default">
+        <legend class="default">
+            <span>Listado de Paneles</span>
+        </legend>
+        <div>
+            <form>
+                <div class="form-group">
+                    <label for="nombreevaluacion">Nro. Código</label>
+                    <input type="text" class="form-control" id="nrocodigofiltro" placeholder="Ingrese nombre" />
+                </div>
+                <button type="button" id="buscarpaneles" class="btn btn-primary">Buscar</button>
+                <button type="button" id="agregarpanel" class="btn btn-primary">Nuevo</button>
+            </form>
+        </div>
+    </fieldset>
+    <div id="divpaneles" style="padding-top:25px;"></div>
+</div>
+
+<div id="divagregarpanel" style="display:none;padding-top:25px;">
+</div>
+@section Scripts{
+    <script type="text/javascript">
+        $(function () {
+            ObtenerPaneles(true);
+
+            $("#buscarpaneles").click(function () {
+                ObtenerPaneles(false);
+            });
+
+            $("#agregarpanel").click(function () {
+                CargarNuevoAgregarPanel();
+                $("#nrocodigofiltro").val("");
+                $("#divagregarpanel").show();
+                $("#divindex").hide();
+            });
+        });
+
+        function ObtenerPaneles(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerPaneles",
+                type: 'GET',
+                contentType: 'application/json',
+                //dataType: "json",
+                //data: JSON.stringify({
+                //    nombre: request.term
+                //}),
+                data: { inicial: inicial, filtro: $("#nrocodigofiltro").val() },
+                success: function (response) {
+                    //console.log("response: ", response);
+                    $("#divpaneles").html(response);
+                    $("#divpaneles").show();
+                }
+            });
+        }
+
+        function AgregarPanel() {
+            $("#btnAgregarPanel").click(function (e) {
+                e.preventDefault();
+                //var datoscompletos = RevisarDatosObligatoriosagregarpanel();
+                //if (datoscompletos == true) {
+                $.ajax({
+                    url: "/PEED/CrearPanel",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        NroCodigo: $("#NroCodigo").val(),
+                        Ordenamiento: $("#Ordenamiento").val()
+                    },
+                    success: function (response) {
+                        $("#divpaneles").html(response);
+                        $("#divindex").show();
+                        $("#divagregarpanel").hide();
+                        CargarNuevoAgregarPanel();
+                        return false;
+                    }
+                });
+                //} else {
+                //    $("#btnAgregarPanel").prop("disabled", "disabled");
+                //}
+            });
+        }
+
+        function CancelarCrearPanel() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                CargarNuevoAgregarPanel();
+            });
+        }
+
+        function CargarNuevoAgregarPanel() {
+            $.ajax({
+                url: "/PEED/CargarNuevoAgregarPanel",
+                type: "GET",
+                cache: false,
+                success: function (response) {
+                    $("#divagregarpanel").html(response);
+                    AgregarPanel();
+                }
+            });
+        }
+    </script>
+}

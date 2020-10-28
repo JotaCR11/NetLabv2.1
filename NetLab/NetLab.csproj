@@ -53,6 +53,9 @@
       <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="AutoMapper, Version=7.0.1.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.7.0.1\lib\net45\AutoMapper.dll</HintPath>
+    </Reference>
     <Reference Include="ClosedXML, Version=0.80.0.0, Culture=neutral, PublicKeyToken=fd1eb21b62ae805b, processorArchitecture=MSIL">
       <HintPath>..\packages\ClosedXML.0.80.1\lib\net40-client\ClosedXML.dll</HintPath>
       <Private>True</Private>
@@ -124,6 +127,10 @@
       <Private>True</Private>
       <Private>True</Private>
     </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
+    </Reference>
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Abstractions" />
     <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -189,6 +196,7 @@
     <Compile Include="Controllers\MicroRedController.cs" />
     <Compile Include="Controllers\MuestrasOdkCollectController.cs" />
     <Compile Include="Controllers\OrdenNuevoController.cs" />
+    <Compile Include="Controllers\PEED\PEEDController.cs" />
     <Compile Include="Controllers\ProcesoDesatendidoController.cs" />
     <Compile Include="Controllers\ReactivoController.cs" />
     <Compile Include="Controllers\RecepcionController.cs" />
@@ -1412,6 +1420,13 @@
     <Content Include="Views\Muestra\_EstadoCodigoMuestra.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaResultadosRecepcionINS.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaEnfermedadResultados.cshtml" />
+    <Content Include="Views\PEED\Index.cshtml" />
+    <Content Include="Views\PEED\_Evaluaciones.cshtml" />
+    <Content Include="Views\PEED\_Crear_Evaluacion.cshtml" />
+    <Content Include="Views\PEED\_Crear_Panel.cshtml" />
+    <Content Include="Views\PEED\Evaluacion.cshtml" />
+    <Content Include="Views\PEED\_Paneles.cshtml" />
+    <Content Include="Views\PEED\Panel.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
@@ -1435,6 +1450,14 @@
     <ProjectReference Include="..\BusinessLayer\BusinessLayer.csproj">
       <Project>{f93c55fa-7ff7-4af4-af0b-7c014b286cde}</Project>
       <Name>BusinessLayer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Dominio\Core.Dominio.csproj">
+      <Project>{73aed117-d474-4d38-acdb-e948ed4a6f1f}</Project>
+      <Name>Core.Dominio</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Modelo\Core.Modelo.csproj">
+      <Project>{20CE2F9B-71BA-4368-B895-4ECFD41987E4}</Project>
+      <Name>Core.Modelo</Name>
     </ProjectReference>
     <ProjectReference Include="..\DataLayer\DataLayer.csproj">
       <Project>{a7c12f64-a37d-468d-a3aa-47bb91d79168}</Project>
