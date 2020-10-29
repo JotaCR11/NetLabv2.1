@@ -223,7 +223,7 @@
 
 <!-- Modal -->
 <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document" style="width:1080px;" >
+    <div class="modal-dialog modal-dialog-centered" role="document" style="width:1080px;">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -287,41 +287,38 @@
 
 
 
+@section Scripts {
+    @Scripts.Render("~/bundles/jquery-local-login")
+    @Scripts.Render("~/bundles/bootstrap")
 
-
-
-<script type="text/javascript">
-    // Descripción: funciones de carga para la validacion de los botones y cajas de texto.
-    // Author: Terceros.
-    // Fecha Creacion: 01/01/2017
-    // Fecha Modificación: 02/02/2017.
-    // Modificación: Se agregaron comentarios.
-    window.onload = function () {
-        $('#btnLogin').click(function () {
-            $('#frmLogin').submit();
-        });
-
-        $('#txtUser').keyup(function (e) {
-            if (e.keyCode == 13) {
+    <script type="text/javascript">
+        // Descripción: funciones de carga para la validacion de los botones y cajas de texto.
+        // Author: Terceros.
+        // Fecha Creacion: 01/01/2017
+        // Fecha Modificación: 02/02/2017.
+        // Modificación: Se agregaron comentarios.
+        window.onload = function () {
+            $('#btnLogin').click(function () {
                 $('#frmLogin').submit();
-            }
-        });
+            });
 
-        $('#txtClave').keyup(function (e) {
-            if (e.keyCode == 13) {
-                $('#frmLogin').submit();
-            }
-        });
+            $('#txtUser').keyup(function (e) {
+                if (e.keyCode == 13) {
+                    $('#frmLogin').submit();
+                }
+            });
 
-        $(document).ready(function () {
-            $('#exampleModalCenter').modal('toggle')
-        });
-    };
+            $('#txtClave').keyup(function (e) {
+                if (e.keyCode == 13) {
+                    $('#frmLogin').submit();
+                }
+            });
 
+            $(document).ready(function () {
+                $('#exampleModalCenter').modal('toggle')
+            });
+        };
 
-
-
-
-
-</script>
+    </script>
+}
 @*Alexander Buchelli - fin*@

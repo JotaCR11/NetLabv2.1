@@ -15,7 +15,7 @@
     var establecimientos = ViewBag.establecimientos as List<Establecimiento>;
     var localModel = ViewBag.Locales as Local;
 }
-
+@Styles.Render("~/Content/loginChosen")
 @*Alexander Buchelli - inicio - fecha 24/08/17 - se quitaron estilos propios para redimensionar columnas con las clases bootstrap*@
 
 
@@ -343,6 +343,8 @@
 </style>
 
 @section Scripts {
+    @Scripts.Render("~/bundles/jquery-local-login")
+    @Scripts.Render("~/bundles/bootstrap")
     @Scripts.Render("~/bundles/jquery-chosen")
     @Scripts.Render("~/Scripts/App/Login.js")
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
