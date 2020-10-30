@@ -10,76 +10,85 @@
 
 @using (Html.BeginForm("Save", "PreRecepcion", FormMethod.Post, new { id = "frmOrdenPreRecepcion" })) 
 {
-    @Html.AntiForgeryToken()
+    @*@Html.AntiForgeryToken()*@
     
-    <div class="form-horizontal">
-        <hr />
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-        <div class="form-group">
-            @Html.LabelFor(model => model.tipoDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-2">
-                @*@Html.EditorFor(model => model.tipoDocumento, new { htmlAttributes = new { @class = "form-control" } })*@
-                @Html.DropDownList("tipoDocumento", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control input-sm" })
-                @Html.ValidationMessageFor(model => model.tipoDocumento, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-2">
-                @Html.EditorFor(model => model.nroDocumento, new { htmlAttributes = new { @class = "form-control input-sm" } })
-                @Html.ValidationMessageFor(model => model.nroDocumento, "", new { @class = "text-danger" })
-                <button type="button" class="btn btn-default" style="display:none" id="btnBuscar">
-                </button>
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.apePaterno, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-2">
-                @Html.EditorFor(model => model.apePaterno, new { htmlAttributes = new { @class = "form-control input-sm" } })
-                @Html.ValidationMessageFor(model => model.apePaterno, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.apeMaterno, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-2">
-                @Html.EditorFor(model => model.apeMaterno, new { htmlAttributes = new { @class = "form-control input-sm" } })
-                @Html.ValidationMessageFor(model => model.apeMaterno, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.nombres, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-2">
-                @Html.EditorFor(model => model.nombres, new { htmlAttributes = new { @class = "form-control input-sm" } })
-                @Html.ValidationMessageFor(model => model.nombres, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.tipoValidacion, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-2">
-                @*@Html.EditorFor(model => model.tipoValidacion, new { htmlAttributes = new { @class = "form-control" } })*@
-                @Html.ValidationMessageFor(model => model.tipoValidacion, "", new { @class = "text-danger" })
-                @Html.DropDownList("tipoValidacion", new List<SelectListItem>
-                            {
-                            new SelectListItem{ Text="--------CONFORME----------", Value = "0", Selected = true },
-                            new SelectListItem{ Text="Datos paciente NO CONFORME", Value = "1" },
-                            new SelectListItem{ Text="Muestra NO CONFORME", Value = "2" }
-                            }, new { @class = "form-control cmbxBusqueda" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
-                <button type="button" class="btn btn-default" id="btnGrabar">
-                    <span class="glyphicon .glyphicon-plus-sign">Grabar</span>
-                </button>
-            </div>
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div class="form-group">
+        @Html.LabelFor(model => model.tipoDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-2">
+            @*@Html.EditorFor(model => model.tipoDocumento, new { htmlAttributes = new { @class = "form-control" } })*@
+            @Html.DropDownList("tipoDocumento", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control input-sm" })
+            @Html.ValidationMessageFor(model => model.tipoDocumento, "", new { @class = "text-danger" })
         </div>
     </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-2">
+            @Html.EditorFor(model => model.nroDocumento, new { htmlAttributes = new { @class = "form-control input-sm" } })
+            @*@Html.ValidationMessageFor(model => model.nroDocumento, "", new { @class = "text-danger" })*@
+            <button type="button" class="btn btn-default" id="btnBuscar">
+            </button>
+            <input class="form-control form-control-sm" type="text" id="idPaciente" style="display:none">
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.apePaterno, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-2">
+            @Html.EditorFor(model => model.apePaterno, new { htmlAttributes = new { @class = "form-control input-sm" } })
+            @*@Html.ValidationMessageFor(model => model.apePaterno, "", new { @class = "text-danger" })*@
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.apeMaterno, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-2">
+            @Html.EditorFor(model => model.apeMaterno, new { htmlAttributes = new { @class = "form-control input-sm" } })
+            @*@Html.ValidationMessageFor(model => model.apeMaterno, "", new { @class = "text-danger" })*@
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.nombres, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-2">
+            @Html.EditorFor(model => model.nombres, new { htmlAttributes = new { @class = "form-control input-sm" } })
+            @*@Html.ValidationMessageFor(model => model.nombres, "", new { @class = "text-danger" })*@
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.codificacion, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-2">
+            @Html.EditorFor(model => model.codificacion, new { htmlAttributes = new { @class = "form-control input-sm" } })
+            @*@Html.ValidationMessageFor(model => model.nombres, "", new { @class = "text-danger" })*@
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.tipoValidacion, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-2">
+            @*@Html.EditorFor(model => model.tipoValidacion, new { htmlAttributes = new { @class = "form-control" } })*@
+            @*@Html.ValidationMessageFor(model => model.tipoValidacion, "", new { @class = "text-danger" })*@
+            @Html.DropDownList("tipoValidacion", new List<SelectListItem>
+                        {
+                        new SelectListItem{ Text="--------CONFORME----------", Value = "0", Selected = true },
+                        new SelectListItem{ Text="Datos paciente NO CONFORME", Value = "1" },
+                        new SelectListItem{ Text="Muestra NO CONFORME", Value = "2" }
+                        }, new { @class = "form-control cmbxBusqueda" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <button type="button" class="btn btn-default" id="btnGrabar">
+                <span class="glyphicon .glyphicon-plus-sign">Grabar</span>
+            </button>
+        </div>
+    </div>
+</div>
 }
 
 @section Scripts {
@@ -99,7 +108,8 @@
                     var Nombre = splitData[0];
                     var Paterno = splitData[1];
                     var Materno = splitData[2];
-
+                    var idPaciente = splitData[3];
+                    $('#idPaciente').val(idPaciente);
                     $('#nombres').val(Nombre);
                     $('#apePaterno').val(Paterno);
                     $('#apeMaterno').val(Materno);
@@ -114,6 +124,7 @@
         var nombre = $('#nombres').val();
         var apePate = $('#apePaterno').val();
         var apeMater = $('#apeMaterno').val();
+        var codificacion = $('#codificacion').val();
         var ok = 0;
         if (dni == "") {
             alert("Nro de documento inválido");
@@ -129,6 +140,10 @@
         }
         if (apeMater == "") {
             alert("Apellido Materno inválido");
+            ok = 1;
+        }
+        if (codificacion == "") {
+            alert("Código de muestra inválido");
             ok = 1;
         }
 

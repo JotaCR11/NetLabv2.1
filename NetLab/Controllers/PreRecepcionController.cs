@@ -54,7 +54,7 @@ namespace NetLab.Controllers
             else
             {
                 paciente = pacienteList.FirstOrDefault();
-                res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno;
+                res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
             }
             return res;
         }

@@ -23,5 +23,6 @@ namespace Model
         public int idUsuarioRegistro { get; set; }
         [Display(Name = "Validación:")]
         public string tipoValidacion { get; set; }
+        public string codificacion { get; set; }
     }
 }

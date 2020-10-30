@@ -189,6 +189,7 @@
     <Compile Include="Controllers\MicroRedController.cs" />
     <Compile Include="Controllers\MuestrasOdkCollectController.cs" />
     <Compile Include="Controllers\OrdenNuevoController.cs" />
+    <Compile Include="Controllers\PreRecepcionController.cs" />
     <Compile Include="Controllers\ProcesoDesatendidoController.cs" />
     <Compile Include="Controllers\ReactivoController.cs" />
     <Compile Include="Controllers\RecepcionController.cs" />
