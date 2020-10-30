@@ -28,28 +28,32 @@ namespace NetLab.Controllers
             ViewBag.tipoDocumentoList = tipoDocumentoList;
             return View();
         }
-        public string ValidarPersona(string nroDocumento)
+        public string ValidarPersona(int tipoDocumento, string nroDocumento, string apellidoPaterno)
         {
             var pacienteBl = new PacienteBl();
             var paciente = new Paciente();
             var res = "";
             paciente.NroDocumento = nroDocumento;
-            List<Paciente> pacienteList = pacienteBl.getPacientes(1, 10, 1, paciente.NroDocumento, "", "");
+            List<Paciente> pacienteList = pacienteBl.getPacientes(1, 10, tipoDocumento, paciente.NroDocumento, "", "");
             if (!pacienteList.Any())
             {
-                if (paciente.TipoDocumento == 1)
+                switch (paciente.TipoDocumento)
                 {
-                    var reniecPaciente = pacienteBl.getReniec(paciente);
-                    if (reniecPaciente != null)//si existe en reniec
-                    {
-                        reniecPaciente.IdUsuarioRegistro = Logueado.idUsuario;
-                        reniecPaciente.TipoDocumento = 1;
-                        reniecPaciente.UbigeoActual = new Model.Ubigeo { Id = reniecPaciente.UbigeoReniec.Id };
-                        reniecPaciente.IdPaciente = pacienteBl.InsertPaciente(reniecPaciente);
-                        paciente = pacienteBl.getPacienteById(reniecPaciente.IdPaciente);
-                        res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno;
-                    }
+                    case 1:
+                        var reniecPaciente = pacienteBl.getReniec(paciente);
+                        if (reniecPaciente != null)//si existe en reniec
+                        {
+                            reniecPaciente.IdUsuarioRegistro = Logueado.idUsuario;
+                            reniecPaciente.TipoDocumento = 1;
+                            reniecPaciente.UbigeoActual = new Model.Ubigeo { Id = reniecPaciente.UbigeoReniec.Id };
+                            reniecPaciente.IdPaciente = pacienteBl.InsertPaciente(reniecPaciente);
+                            paciente = pacienteBl.getPacienteById(reniecPaciente.IdPaciente);
+                            res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
+                        }
+                        break;
+                    
                 }
+                
             }
             else
             {

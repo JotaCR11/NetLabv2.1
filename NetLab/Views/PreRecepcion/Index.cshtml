@@ -21,7 +21,7 @@
 
     <div class="form-group">
         @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-2">
+        <div class="col-md-3">
             @*@Html.EditorFor(model => model.nroDocumento, new { htmlAttributes = new { @class = "form-control input-sm" } })*@
             @*@Html.ValidationMessageFor(model => model.nroDocumento, "", new { @class = "text-danger" })*@
             <input class="form-control" type="text" id="nroDocumento">
@@ -104,7 +104,7 @@
                 url: URL_BASE + "PreRecepcion/ValidarPersona",
                 cache: false,
                 method: "POST",
-                data: { nroDocumento: dni },
+                data: { tipoDocumento:tipoDocumento, nroDocumento: dni },
                 success: function (response) {
                     var splitData = response.split('/');
                     var Nombre = splitData[0];
