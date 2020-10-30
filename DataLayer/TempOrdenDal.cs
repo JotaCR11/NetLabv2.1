@@ -84,18 +84,28 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             ExecuteNonQuery(objCommand);
         }
-        public void InsertPreRecepcion(string tipoValidacion, string Nombres, string apePaterno, string apeMaterno, string nroDocumento, string tipoDocumento, int idusuario)
+        //public void InsertPreRecepcion(string tipoValidacion, string Nombres, string apePaterno, string apeMaterno, string nroDocumento, string tipoDocumento, int idusuario)
+        //{
+        //    var objCommand = GetSqlCommand("pNLI_MuestraPreRecepcion");
+        //    InputParameterAdd.Varchar(objCommand, "tipoValidacion", tipoValidacion);
+        //    InputParameterAdd.Varchar(objCommand, "Nombre", Nombres);
+        //    InputParameterAdd.Varchar(objCommand, "apePaterno", apePaterno);
+        //    InputParameterAdd.Varchar(objCommand, "apeMaterno", apeMaterno);
+        //    InputParameterAdd.Varchar(objCommand, "nroDocumento", nroDocumento);
+        //    InputParameterAdd.Varchar(objCommand, "tipoDocumento", tipoDocumento);
+        //    InputParameterAdd.Int(objCommand, "idUsuarioRegistro", idusuario);
+
+        //    ExecuteNonQuery(objCommand);
+        //}
+
+        public string InsertPreRecepcion(int tipoValidacion, Guid idPaciente, string codificacion, int idusuario)
         {
             var objCommand = GetSqlCommand("pNLI_MuestraPreRecepcion");
-            InputParameterAdd.Varchar(objCommand, "tipoValidacion", tipoValidacion);
-            InputParameterAdd.Varchar(objCommand, "Nombre", Nombres);
-            InputParameterAdd.Varchar(objCommand, "apePaterno", apePaterno);
-            InputParameterAdd.Varchar(objCommand, "apeMaterno", apeMaterno);
-            InputParameterAdd.Varchar(objCommand, "nroDocumento", nroDocumento);
-            InputParameterAdd.Varchar(objCommand, "tipoDocumento", tipoDocumento);
-            InputParameterAdd.Int(objCommand, "idUsuarioRegistro", idusuario);
-
-            ExecuteNonQuery(objCommand);
+            InputParameterAdd.Int(objCommand, "tipoValidacion", tipoValidacion);
+            InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
+            InputParameterAdd.Varchar(objCommand, "codificacion", codificacion);
+            InputParameterAdd.Int(objCommand, "idusuario", idusuario);
+            return objCommand.ExecuteScalar().ToString();
         }
     }
 }
