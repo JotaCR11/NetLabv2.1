@@ -1,0 +1,229 @@
+﻿@using Core.Modelo;
+@model PEED.PEEDMaterial
+<div style="clear:both;">
+    <fieldset class="default">
+        <legend class="default">
+            <span>Agregar Material/Muestra</span>
+        </legend>
+        <div>
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("Nro. Código:")
+                </div>
+                <div class="col-xs-12 col-md-5">
+                    <div class="row">
+                        <div class="col-xs-10 col-md-10">
+                            <input type="text" class="form-control" id="NroCodigo" name="NroCodigo" placeholder="Ingrese Nro. Código" />
+                        </div>
+                        <div class="obligatorio col-xs-1 col-md-1">
+                            <span>*</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-md-4">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>ESPECIE</span>
+                            </legend>
+                            <div>
+                                <div class="row">
+                                    <div class="form-check col-xs-qw col-md-10">
+                                        <input class="form-check-input" type="checkbox" value="" id="EspecieF" name="EspecieF">
+                                        <label class="form-check-label" for="EspecieF">
+                                            Falciparum
+                                        </label>
+                                    </div>
+                                    <div class="form-check col-xs-qw col-md-10">
+                                        <input class="form-check-input" type="checkbox" value="" id="EspecieV" name="EspecieV">
+                                        <label class="form-check-label" for="EspecieV">
+                                            Vivax
+                                        </label>
+                                    </div>
+                                    <div class="form-check col-xs-qw col-md-10">
+                                        <input class="form-check-input" type="checkbox" value="" id="EspecieNegativo" name="EspecieNegativo">
+                                        <label class="form-check-label" for="EspecieNegativo">
+                                            Negativo
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        @*<div style="padding-top:10px;">
+                            <div class="col-xs-6 col-md-4">
+                                @Html.Label("Peso Especie")
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="number" class="form-control" id="EspeciePeso" name="EspeciePeso" />
+                            </div>
+                        </div>*@
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>ESTADIO</span>
+                            </legend>
+                            <div>
+                                <div class="row">
+                                    <div class="form-check col-xs-qw col-md-10">
+                                        <input class="form-check-input" type="checkbox" value="" id="EstadioFS" name="EstadioFS">
+                                        <label class="form-check-label" for="EstadioFS">
+                                            F. Sexuado
+                                        </label>
+                                    </div>
+                                    <div class="form-check col-xs-qw col-md-10">
+                                        <input class="form-check-input" type="checkbox" value="" id="EstadioFA" name="EstadioFA">
+                                        <label class="form-check-label" for="EstadioFA">
+                                            F. Asexuado
+                                        </label>
+                                    </div>
+                                    <div class="form-check col-xs-qw col-md-10">
+                                        <input class="form-check-input" type="checkbox" value="" id="EstadioFS" name="EstadioFS">
+                                        <label class="form-check-label" for="EstadioFS">
+                                            V. Sexuado
+                                        </label>
+                                    </div>
+                                    <div class="form-check col-xs-qw col-md-10">
+                                        <input class="form-check-input" type="checkbox" value="" id="EstadioFA" name="EstadioFA">
+                                        <label class="form-check-label" for="EstadioFA">
+                                            V. Asexuado
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        @*<div style="padding-top:10px;">
+                            <div class="col-xs-6 col-md-4">
+                                @Html.Label("Peso Estadio")
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="number" class="form-control" id="EstadioPeso" name="EstadioPeso" />
+                            </div>
+                        </div>*@
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>DENSIDAD</span>
+                            </legend>
+                            <div>
+                                <div class="row22" style="clear:both;">
+                                    <div class="col-xs-6 col-md-4">
+                                        @Html.Label("F. Asexuado", "F. Asexuado")
+                                    </div>
+                                    <div class="col-xs-6 col-md-8">
+                                        <input type="number" class="form-control" id="DensidadFA" name="DensidadFA" />
+                                    </div>
+                                </div>
+                                <div class="row22" style="clear:both;">
+                                    <div class="col-xs-6 col-md-4">
+                                        @Html.Label("V. Asexuado", "V. Asexuado")
+                                    </div>
+                                    <div class="col-xs-6 col-md-8">
+                                        <input type="number" class="form-control" id="DensidadVA" name="DensidadVA" />
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        @*<div style="padding-top:10px;">
+                            <div class="col-xs-6 col-md-4">
+                                @Html.Label("Peso Densidad")
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="number" class="form-control" id="DensidadPeso" name="DensidadPeso" />
+                            </div>
+                        </div>*@
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-md-4">
+                    <div style="padding-top:10px;">
+                        <div class="col-xs-6 col-md-4">
+                            @Html.Label("Peso Especie")
+                        </div>
+                        <div class="col-xs-6 col-md-8">
+                            <input type="number" class="form-control" id="EspeciePeso" name="EspeciePeso" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-4">
+                    <div style="padding-top:10px;">
+                        <div class="col-xs-6 col-md-4">
+                            @Html.Label("Peso Estadio")
+                        </div>
+                        <div class="col-xs-6 col-md-8">
+                            <input type="number" class="form-control" id="EstadioPeso" name="EstadioPeso" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-4">
+                    <div style="padding-top:10px;">
+                        <div class="col-xs-6 col-md-4">
+                            @Html.Label("Peso Densidad")
+                        </div>
+                        <div class="col-xs-6 col-md-8">
+                            <input type="number" class="form-control" id="DensidadPeso" name="DensidadPeso" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
+            </div>
+            <!--Botones-->
+            <div class="row" style="padding-top:5px;">
+                @*<div class="col-xs-12 col-md-10">
+                    <div class="row">*@
+
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" id="btnAgregarEvaluacion" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Agregar</button>
+
+                </div>
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" value="cancelar" id="btnCancelar" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Cancelar</button>
+                </div>
+                @*</div>
+                    </div>*@
+            </div>
+        </div>
+    </fieldset>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        //$("#btnCancelar").click(function (e) {
+        //    CancelarCrearMaterial();
+        //});
+
+        //$("#NroCodigo").keyup(function (e) {
+        //    RevisarDatosObligatoriosAgregarEvaluacion();
+        //});
+    });
+
+    function RevisarDatosObligatoriosAgregarEvaluacion() {
+        $("#divErrores").hide();
+        $("#divErrores").html("");
+        var habilitarBotonAE = true;
+
+        if ($("#NroCodigo").val() == "" || $.trim($("#NroCodigo").val()) == "") {
+            habilitarBotonAE = false;
+        }
+
+        if (habilitarBotonAE == true) {
+            $("#btnAgregarEvaluacion").removeAttr("disabled");
+        } else {
+            $("#btnAgregarEvaluacion").prop("disabled", "disabled");
+        }
+
+        return habilitarBotonAE;
+    }
+</script>

@@ -56,7 +56,13 @@ namespace Core.Dominio.Repositorios
                         .Where(x => x.Nombre.ToLower().Contains(filtro.ToLower())).ToList();
             }
         }
-
+        public string ObtenerNombreEvaluacion(int idEvaluacion)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.SingleById<PEEDEvaluacion>(idEvaluacion).Nombre;
+            }
+        }
         #endregion
 
         #region Panel
@@ -69,29 +75,68 @@ namespace Core.Dominio.Repositorios
                 db.Insert(panel);
             }
         }
-        public List<PEEDPanel> ObtenerPaneles()
+        public List<PEEDPanel> ObtenerPaneles(int idEvaluacion)
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<PEEDPanel>().ToList();
+                return db.Query<PEEDPanel>().Where(x => x.IdEvaluacion == idEvaluacion).ToList();
             }
         }
-        public List<PEEDPanel> ObtenerPaneles(string filtro)
+        public List<PEEDPanel> ObtenerPaneles(int idEvaluacion, string filtro)
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<PEEDPanel>().Where(x=> x.NroCodigo.ToLower().Contains(filtro.ToLower())).ToList();
+                return db.Query<PEEDPanel>().Where(x => x.IdEvaluacion == idEvaluacion && x.NroCodigo.ToLower().Contains(filtro.ToLower())).ToList();
+            }
+        }
+        public string ObtenerNroCodigoPanel(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.SingleById<PEEDPanel>(idPanel).NroCodigo;
+            }
+        }
+        public PEEDPanel ObtenerPanelPorId(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.SingleById<PEEDPanel>(idPanel);
             }
         }
         #endregion
 
+        #region Material
         public void AgregarMaterial(PEED.PEEDMaterial material)
         {
-            throw new NotImplementedException();
+            using (var db = DBContext.GetInstance())
+            {
+                material.FechaRegistro = DateTime.Now;
+                material.Estado = 1;
+                db.Insert(material);
+            }
         }
-        public List<PEED.PEEDMaterial> ObtenerMateriales()
+        public bool ExisteMaterialPorNroCodigo(int idPanel, string nroCodigo)
         {
-            throw new NotImplementedException();
+            using (var db = DBContext.GetInstance())
+            {
+                var result = db.Single<PEEDMaterial>(" where idPanel = @0 and nroCodigo = @1", idPanel, nroCodigo);
+                return result != null;
+            }
         }
+        public List<PEEDMaterial> ObtenerMateriales(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMaterial>().Where(x => x.IdPanel == idPanel).ToList();
+            }
+        }
+        public List<PEEDMaterial> ObtenerMateriales(int idPanel, string nroCodigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMaterial>().Where(x => x.IdPanel == idPanel && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
+            }
+        }
+        #endregion
     }
 }

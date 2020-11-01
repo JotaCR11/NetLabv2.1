@@ -11,10 +11,17 @@ namespace Core.Dominio.Interfaces
         void AgregarPanel(PEEDPanel panel);
         void AgregarEvaluacion(PEEDEvaluacion evaluacion);
 
-        List<PEEDMaterial> ObtenerMateriales();
-        List<PEEDPanel> ObtenerPaneles();
-        List<PEEDPanel> ObtenerPaneles(string filtro);
         List<PEEDEvaluacion> ObtenerEvaluaciones();
         List<PEEDEvaluacion> ObtenerEvaluaciones(string filtro);
+        List<PEEDPanel> ObtenerPaneles(int idEvaluacion);
+        List<PEEDPanel> ObtenerPaneles(int idEvaluacion, string filtro);
+        List<PEEDMaterial> ObtenerMateriales(int idPanel);
+        List<PEEDMaterial> ObtenerMateriales(int idPanel, string nroCodigo);
+
+        string ObtenerNombreEvaluacion(int idEvaluacion);
+        string ObtenerNroCodigoPanel(int idPanel);
+        PEEDPanel ObtenerPanelPorId(int idPanel);
+
+        bool ExisteMaterialPorNroCodigo(int idPanel, string nroCodigo);
     }
 }

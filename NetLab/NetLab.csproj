@@ -1427,6 +1427,9 @@
     <Content Include="Views\PEED\Evaluacion.cshtml" />
     <Content Include="Views\PEED\_Paneles.cshtml" />
     <Content Include="Views\PEED\Panel.cshtml" />
+    <Content Include="Views\PEED\_Paneles_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\_Crear_Material.cshtml" />
+    <Content Include="Views\PEED\Material.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

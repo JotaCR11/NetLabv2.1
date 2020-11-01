@@ -11,14 +11,14 @@
             <span>Listado de Evaluaciones</span>
         </legend>
         <div>
-            <form>
+            <div class="prtesteval">
                 <div class="form-group">
                     <label for="nombreevaluacion">Nombre Evaluación</label>
                     <input type="text" class="form-control" id="nombrefiltro" placeholder="Ingrese nombre" />
                 </div>
                 <button type="button" id="buscarevaluaciones" class="btn btn-primary">Buscar</button>
                 <button type="button" id="agregarevaluacion" class="btn btn-primary">Nuevo</button>
-            </form>
+            </div>
         </div>
     </fieldset>
     <div id="divevaluaciones" style="padding-top:25px;"></div>
@@ -26,10 +26,20 @@
 
 <div id="divagregarevaluacion" style="display:none;padding-top:25px;">
 </div>
+
+<div id="divpaneles"></div>
 @section Scripts{
     <script type="text/javascript">
         $(function () {
             ObtenerEvaluaciones(true);
+
+            $('#nombrefiltro').keyup(function (e) {
+                if (e.keyCode == 13) {
+                    e.preventDefault();
+                    ObtenerEvaluaciones(false);
+                    //return false;
+                }
+            });
 
             $("#buscarevaluaciones").click(function () {
                 ObtenerEvaluaciones(false);
@@ -41,6 +51,8 @@
                 $("#divagregarevaluacion").show();
                 $("#divindex").hide();
             });
+
+            
         });
 
         function ObtenerEvaluaciones(inicial) {
@@ -57,6 +69,7 @@
                     //console.log("response: ", response);
                     $("#divevaluaciones").html(response);
                     $("#divevaluaciones").show();
+                    CargarObtenerPaneles();
                 }
             });
         }
@@ -110,6 +123,29 @@
                 success: function (response) {
                     $("#divagregarevaluacion").html(response);
                     AgregarEvaluacion();
+                }
+            });
+        }
+
+        function CargarObtenerPaneles() {
+            $(".verpaneles").click(function (e) {
+                e.preventDefault();
+                $("#tblevaluaciones tr").removeClass("active");
+                $(this).closest('tr').addClass("active");
+                ObtenerPaneles($(this).data("evaluacionid"));
+            });
+        }
+
+        function ObtenerPaneles(evaluacionId) {
+            $("#divpaneles").hide();
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerPanelesSoloLectura",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idEvaluacion: evaluacionId, inicial: true },
+                success: function (response) {
+                    $("#divpaneles").html(response);
+                    $("#divpaneles").show();
                 }
             });
         }

@@ -17,22 +17,44 @@ namespace Core.Modelo
             public DateTime? FechaEdicion { get; set; }
             public int UsuarioEdicion { get; set; }
         }
-        public class PEEDMaterial: PEEDBase
+
+        [PrimaryKey("IdMaterial", AutoIncrement = true)]
+        public class PEEDMaterial : PEEDBase
         {
             public int IdMaterial { get; set; }
+
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
+            public PEEDPanel Panel { get; set; }
+            [ForeignKey("IdPanel")]
+            public int IdPanel { get; set; }
+
             public string NroCodigo { get; set; }
-            public int EspecieTipo { get; set; }
+            public int EspecieF { get; set; }//Falciparum
+            public int EspecieV { get; set; }//Vivax
+            public int EspecieNegativo { get; set; }
             public double EspeciePeso { get; set; }
-            public int EstadioTipo { get; set; }
+            public int EstadioFS { get; set; }//Falciparum-Sexuado
+            public int EstadioFA { get; set; }//Falciparum-Asexuado
+            public int EstadioVS { get; set; }//Vivax-Sexuado
+            public int EstadioVA { get; set; }//Vivax-Asexuado
+            public int EstadioNegativo { get; set; }
             public double EstadioPeso { get; set; }
-            public int DensidadTipo { get; set; }
+            public int DensidadFA { get; set; }//Falciparum-Asexuado
+            public int DensidadVA { get; set; }//Vivax-Asexuado
             public double DensidadPeso { get; set; }
             public int Estado { get; set; }
         }
+
         [PrimaryKey("IdPanel", AutoIncrement = true)]
         public class PEEDPanel : PEEDBase
         {
             public int IdPanel { get; set; }
+
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdEvaluacion", ReferenceMemberName = "IdEvaluacion")]
+            public PEEDEvaluacion Evaluacion { get; set; }
+            [ForeignKey("IdEvaluacion")]
+            public int IdEvaluacion { get; set; }
+
             public string NroCodigo { get; set; }
             public int Ordenamiento { get; set; }
             public int Estado { get; set; }
@@ -42,23 +64,22 @@ namespace Core.Modelo
         public class PEEDEvaluacion : PEEDBase
         {
             public int IdEvaluacion { get; set; }
-            public int IdPanel { get; set; }
             public string Nombre { get; set; }
 
             //
             [Reference(ReferenceType.OneToOne, ColumnName = "IdLaboratorioEvaluador", ReferenceMemberName = "IdEstablecimiento")]
             public Establecimiento EstablecimientoEvaluador { get; set; }
-            
+
             [ForeignKey("IdLaboratorioEvaluador")]
             public int IdLaboratorioEvaluador { get; set; }
 
             //
             [Reference(ReferenceType.OneToOne, ColumnName = "IdLaboratorioEvaluado", ReferenceMemberName = "IdEstablecimiento")]
             public Establecimiento EstablecimientoEvaluado { get; set; }
-            
+
             [ForeignKey("IdLaboratorioEvaluado")]
             public int IdLaboratorioEvaluado { get; set; }
-            
+
             public int Ordenamiento { get; set; }
             public int Estado { get; set; }
 

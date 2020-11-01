@@ -9,19 +9,36 @@
                     <th>Ordenamiento</th>
                     <th>Estado</th>
                     <th>Editar</th>
-                    <th>Panel</th>
+                    <th>Ver Materiales</th>
+                    <th>Agregar Material</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach (var item in Model)
+                @if (Model.Any())
+                {
+                foreach (var item in Model)
                 {
                 <tr>
                     <td>@item.NroCodigo</td>
                     <td>@item.Ordenamiento</td>
                     <td>@(item.Estado == 1 ? "Activo" : "Inactivo")</td>
-                    <td></td>
-                    <td></td>
+                    <td>
+                        @Html.ActionLink(" ", "EditarPanel", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-pencil editarevaluacion", @title = "Editar Panel" })
+                    </td>
+                    <td>
+                        <a class="btn fa fa-eye vermateriales" href="" title="Ver Materiales" data-panelid="@item.IdPanel"></a>
+                    </td>
+                    <td>
+                        @Html.ActionLink(" ", "Material", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-plus-circle agregarmateriallink", @title = "Agregar Material" })
+                    </td>
                 </tr>
+                }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6">No existen registros.</td>
+                    </tr>
                 }
             </tbody>
         </table>

@@ -1,0 +1,53 @@
+﻿@{
+    ViewBag.Title = "PEED";
+    int panelId = ViewBag.IdPanel;
+}
+<input type="hidden" id="panelId" name="panelId" value="@panelId" />
+<h2 class="text-primary">Configuración de Material</h2>
+
+<div id="divagregarmaterial" style="padding-top:10px;">
+</div>
+
+<div id="divindex" style="padding-top:25px;">
+    <fieldset class="default">
+        <legend class="default">
+            <span>@ViewBag.NombrePanel - Listado de Materiales</span>
+        </legend>
+        <div>
+            <div>
+                <div class="form-group">
+                    <label for="nombreevaluacion">Nro. Código</label>
+                    <input type="text" class="form-control" id="nrocodigofiltro" placeholder="Ingrese nombre" />
+                </div>
+                <button type="button" id="buscarpaneles" class="btn btn-primary">Buscar</button>
+                <button type="button" id="agregarpanel" class="btn btn-primary">Nuevo</button>
+            </div>
+        </div>
+    </fieldset>
+    <div id="divmateriales" style="padding-top:25px;"></div>
+</div>
+
+<div style="padding-top:20px;">
+    @Html.RouteLink("Volver a Paneles", new { controller = "PEED", action = "Panel", idEvaluacion = ViewBag.IdEvaluacion }, new { @class = "btn btn-primary" })
+</div>
+
+@section Scripts{
+    <script type="text/javascript">
+        $(function () {
+            CargarNuevoAgregarMaterial();
+        });
+
+        function CargarNuevoAgregarMaterial() {
+            $.ajax({
+                url: "/PEED/CargarNuevoAgregarMaterial",
+                type: "GET",
+                cache: false,
+                data: { idPanel: $("#panelId").val() },
+                success: function (response) {
+                    $("#divagregarmaterial").html(response);
+                    AgregarPanel();
+                }
+            });
+        }
+    </script>
+}
