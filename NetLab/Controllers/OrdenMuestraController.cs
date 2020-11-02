@@ -1802,7 +1802,6 @@ namespace NetLab.Controllers
                 CustomSwitches = customSwitches
             };
         }
-
     }
 }
 

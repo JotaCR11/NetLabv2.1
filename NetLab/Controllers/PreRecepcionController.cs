@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using BusinessLayer;
 using BusinessLayer.Compartido;
 using BusinessLayer.Compartido.Enums;
+using DataLayer;
 using Model;
 
 namespace NetLab.Controllers
@@ -25,10 +26,14 @@ namespace NetLab.Controllers
                     Value = Convert.ToString(itemDetalle.IdDetalleLista)
                 });
 
-            ViewBag.tipoDocumentoList = tipoDocumentoList;
-            return View();
+            //ViewBag.tipoDocumentoList = tipoDocumentoList;
+            var prerecepcion = new MuestraPreRecepcion();
+            prerecepcion.tipoDocumentoList = tipoDocumentoList;
+            var pacienteDal = new PacienteDal();
+            prerecepcion.EstadoReniec = pacienteDal.EstadoReniec();
+            return View(prerecepcion);
         }
-        public string ValidarPersona(int tipoDocumento, string nroDocumento, string apellidoPaterno)
+        public string ValidarPersona(int tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombres, int reniec)
         {
             var pacienteBl = new PacienteBl();
             var paciente = new Paciente();
@@ -37,23 +42,39 @@ namespace NetLab.Controllers
             List<Paciente> pacienteList = pacienteBl.getPacientes(1, 10, tipoDocumento, paciente.NroDocumento, "", "");
             if (!pacienteList.Any())
             {
-                switch (paciente.TipoDocumento)
+                paciente.TipoDocumento = tipoDocumento;
+                paciente.ApellidoPaterno = apellidoPaterno;
+                paciente.ApellidoMaterno = apellidoMaterno;
+                paciente.Nombres = nombres;
+
+                if (paciente.TipoDocumento == 1 && reniec == 1)
                 {
-                    case 1:
-                        var reniecPaciente = pacienteBl.getReniec(paciente);
-                        if (reniecPaciente != null)//si existe en reniec
-                        {
-                            reniecPaciente.IdUsuarioRegistro = Logueado.idUsuario;
-                            reniecPaciente.TipoDocumento = 1;
-                            reniecPaciente.UbigeoActual = new Model.Ubigeo { Id = reniecPaciente.UbigeoReniec.Id };
-                            reniecPaciente.IdPaciente = pacienteBl.InsertPaciente(reniecPaciente);
-                            paciente = pacienteBl.getPacienteById(reniecPaciente.IdPaciente);
-                            res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
-                        }
-                        break;
-                    
+                    var reniecPaciente = pacienteBl.getReniec(paciente);
+                    if (reniecPaciente != null)//si existe en reniec
+                    {
+                        reniecPaciente.IdUsuarioRegistro = Logueado.idUsuario;
+                        reniecPaciente.TipoDocumento = 1;
+                        reniecPaciente.UbigeoActual = new Model.Ubigeo { Id = reniecPaciente.UbigeoReniec.Id };
+                        reniecPaciente.IdPaciente = pacienteBl.InsertPaciente(reniecPaciente);
+                        paciente = pacienteBl.getPacienteById(reniecPaciente.IdPaciente);
+                        res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
+                    }
                 }
-                
+                else
+                {
+                    if (paciente != null)
+                    {
+                        paciente.IdUsuarioRegistro = Logueado.idUsuario;
+                        paciente.UbigeoActual = new Model.Ubigeo();
+                        paciente.UbigeoActual.Id = "140134";
+                        paciente.UbigeoReniec = new Model.Ubigeo();
+                        paciente.UbigeoReniec.Id = "140134";
+                        paciente.Genero = 1;
+                        paciente.UbigeoReniec = new Model.Ubigeo();
+                        paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
+                        res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
+                    }   
+                }    
             }
             else
             {

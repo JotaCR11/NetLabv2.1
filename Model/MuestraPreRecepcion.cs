@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Web.Mvc;
 
 namespace Model
 {
@@ -23,6 +21,9 @@ namespace Model
         public int idUsuarioRegistro { get; set; }
         [Display(Name = "Validación:")]
         public string tipoValidacion { get; set; }
+        [Display(Name = "Código de Muestra:")]
         public string codificacion { get; set; }
+        public List<SelectListItem> tipoDocumentoList { get; set; }
+        public bool EstadoReniec { get; set; }
     }
 }

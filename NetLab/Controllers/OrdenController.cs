@@ -3459,5 +3459,21 @@ namespace NetLab.Controllers
 
             return proyectos;
         }
+
+        public ActionResult OrdenPendienteFinalizarROM(string idOrden)
+        {
+            OrdenBl ordenBl = new OrdenBl();
+            Orden orden = ordenBl.GetOrdenById(Guid.Parse(idOrden));
+            LoadNombreSolicitante(orden.solicitante);
+            CargarProyectos();
+            return View(orden);
+        }
+
+        public string FinalizarOrdenROM(Orden orden)
+        {
+            string finalizar = "";
+
+            return finalizar;           
+        }
     }
 }

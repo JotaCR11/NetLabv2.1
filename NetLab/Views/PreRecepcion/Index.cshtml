@@ -3,30 +3,32 @@
 @{
     ViewBag.Title = "Pre Recepción de Muestras";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    int estadoReniec = (Model.EstadoReniec == true) ? 1 : 0;
 }
 
 <h2>Pre Recepción de Muestras</h2>
-  
+
 <div class="form-horizontal">
     <hr />
-    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <input id="reniec" name="reniec" type="hidden" value=@estadoReniec>
+    @*@Html.ValidationSummary(true, "", new { @class = "text-danger" })*@
     <div class="form-group">
         @Html.LabelFor(model => model.tipoDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-2">
             @*@Html.EditorFor(model => model.tipoDocumento, new { htmlAttributes = new { @class = "form-control" } })*@
-            @Html.DropDownList("tipoDocumento", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control input-sm" })
-            @Html.ValidationMessageFor(model => model.tipoDocumento, "", new { @class = "text-danger" })
+            @Html.DropDownList("tipoDocumento", (List<SelectListItem>)Model.tipoDocumentoList, new { @class = "form-control input-sm" })
+            @*@Html.ValidationMessageFor(model => model.tipoDocumento, "", new { @class = "text-danger" })*@
         </div>
     </div>
 
     <div class="form-group">
         @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-3">
+        <div class="col-md-2">
             @*@Html.EditorFor(model => model.nroDocumento, new { htmlAttributes = new { @class = "form-control input-sm" } })*@
             @*@Html.ValidationMessageFor(model => model.nroDocumento, "", new { @class = "text-danger" })*@
             <input class="form-control" type="text" id="nroDocumento">
-            <button type="button" class="btn btn-default" id="btnBuscar">
-                Buscar
+            <button type="button" class="btn btn-default" id="btnValidar">
+                Validar
             </button>
             @Html.Hidden("idPaciente")
         </div>
@@ -91,91 +93,121 @@
     </div>
 </div>
 
+@if (!Model.EstadoReniec)
+{
+<div class="alert alert-danger">Servicio de Reniec no operativo, por favor ingrese todos los datos del paciente.</div>
+}
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
-<script  type="text/javascript">
-    $("#btnBuscar").click(function () {
-        debugger;
-        var dni = $('#nroDocumento').val();
-        var tipoDocumento = $('#tipoDocumento').val();
-        if (tipoDocumento == 1) {
-            $.ajax({
-                url: URL_BASE + "PreRecepcion/ValidarPersona",
-                cache: false,
-                method: "POST",
-                data: { tipoDocumento:tipoDocumento, nroDocumento: dni },
-                success: function (response) {
-                    var splitData = response.split('/');
-                    var Nombre = splitData[0];
-                    var Paterno = splitData[1];
-                    var Materno = splitData[2];
-                    var idPaciente = splitData[3];
-                    $('#idPaciente').val(idPaciente);
-                    $('#nombres').val(Nombre);
-                    $('#apePaterno').val(Paterno);
-                    $('#apeMaterno').val(Materno);
-                },
-            });
-        }        
-    });
- 
-    $("#btnGrabar").click(function () {
-        debugger;
-        //var dni = $('#nroDocumento').val();
-        //var tipoDocumento = $('#tipoDocumento').val();
-        //var nombre = $('#nombres').val();
-        //var apePate = $('#apePaterno').val();
-        //var apeMater = $('#apeMaterno').val();
-        var codificacion = $('#codificacion').val();
-        var tipoValidacion = $('#tipoValidacion').val();
-        var idPaciente = $('#idPaciente').val();
-        var ok = 0;
-        //if (dni == "") {
-        //    alert("Nro de documento inválido");
-        //    ok = 1;
-        //}
-        //if (nombre == "") {
-        //    alert("Nombres inválido");
-        //    ok = 1;
-        //}
-        //if (apePate == "") {
-        //    alert("Apellido Paterno inválido");
-        //    ok = 1;
-        //}
-        //if (apeMater == "") {
-        //    alert("Apellido Materno inválido");
-        //    ok = 1;
-        //}
-        if (codificacion == "") {
-            alert("Código de muestra inválido");
-            ok = 1;
-        }
-        if (idPaciente == "") {
-            alert("Debe ubicar al paciente.");
-            ok = 1;
-        }
+    <script type="text/javascript">
+        $(document).ready(function () {
 
-        if (ok == 0) {
-            //$.ajax({
-            //    url: URL_BASE + "PreRecepcion/save",
-            //    cache: false,
-            //    method: "POST",
-            //    data: { nroDocumento: dni, tipoValidacion: $('#tipoValidacion').val(), nombre: nombre, apePaterno: apePate, apeMaterno: apeMater, tipoDocumento: tipoDocumento },
-            //    success: function (response) {
-            //        alert(response);
-            //    },
-            //});
-            $.ajax({
-                url: URL_BASE + "PreRecepcion/save",
-                cache: false,
-                method: "POST",
-                data: { tipoValidacion: tipoValidacion, idPaciente: idPaciente, codificacion:codificacion  },
-                success: function (response) {
-                    alert(response);
-                },
+            $("#tipoDocumento").change(function () {
+                var tipoDocumento = $('#tipoDocumento').val();
+
+                if (tipoDocumento == '4' || tipoDocumento == '7') {
+                    var d = new Date();
+                    var month = d.getMonth() + 1;
+                    var day = d.getDate();
+                    var hour = d.getHours();
+                    var minute = d.getMinutes();
+                    var second = d.getSeconds();
+
+                    var output = d.getFullYear().toString().substring(2, 4) + '' +
+                        (('' + month).length < 2 ? '0' : '') + month + '' +
+                        (('' + day).length < 2 ? '0' : '') + day + '' +
+                        (('' + hour).length < 2 ? '0' : '') + hour + '' +
+                        (('' + minute).length < 2 ? '0' : '') + minute + '' +
+                        (('' + second).length < 2 ? '0' : '') + second;
+
+                    $('#nroDocumento').attr('readonly', true);
+                    $("#nroDocumento").val(output);
+                }
+                else {
+                    $('#nroDocumento').val('');
+                    $('#nroDocumento').attr('readonly', false);
+                }
             });
-        }
-    });
-</script>
+
+        });
+        
+        $("#btnValidar").click(function () {
+            debugger;
+            var reniec = $('#reniec').val();
+            var dni = $('#nroDocumento').val();
+            var tipoDocumento = $('#tipoDocumento').val();
+            var nombre = $('#nombres').val();
+            var apePate = $('#apePaterno').val();
+            var apeMater = $('#apeMaterno').val();
+            if (tipoDocumento != 1 || reniec == 0) {
+                if (dni == '' || tipoDocumento == '0' || nombre == '' || apePate == '') {
+                    alert("Ingrese todos los datos del paciente");
+                    return false;
+                }
+            } 
+
+            $.ajax({
+                    url: URL_BASE + "PreRecepcion/ValidarPersona",
+                    cache: false,
+                    method: "POST",
+                    data: { tipoDocumento: tipoDocumento, nroDocumento: dni, apellidoPaterno: apePate, apellidoMaterno: apeMater, nombres: nombre, reniec:reniec },
+                    success: function (response) {
+                        var splitData = response.split('/');
+                        var Nombre = splitData[0];
+                        var Paterno = splitData[1];
+                        var Materno = splitData[2];
+                        var idPaciente = splitData[3];
+                        $('#idPaciente').val(idPaciente);
+                        $('#nombres').val(Nombre);
+                        $('#apePaterno').val(Paterno);
+                        $('#apeMaterno').val(Materno);
+
+                        $('#nroDocumento').attr('readonly', true);
+                        $('#nombres').attr('readonly', true);
+                        $('#apePaterno').attr('readonly', true);
+                        $('#apeMaterno').attr('readonly', true);
+                    },
+                });
+        });
+
+        $("#btnGrabar").click(function () {
+            debugger;
+            var codificacion = $('#codificacion').val();
+            var tipoValidacion = $('#tipoValidacion').val();
+            var idPaciente = $('#idPaciente').val();
+            var ok = 0;
+
+            if (codificacion == "") {
+                alert("Código de muestra inválido");
+                ok = 1;
+            }
+            if (idPaciente == "") {
+                alert("Debe validar el registro del paciente.");
+                ok = 1;
+            }
+
+            if (ok == 0) {
+                $.ajax({
+                    url: URL_BASE + "PreRecepcion/save",
+                    cache: false,
+                    method: "POST",
+                    data: { tipoValidacion: tipoValidacion, idPaciente: idPaciente, codificacion: codificacion },
+                    success: function (response) {
+                        alert(response);
+                        $('#idPaciente').val('');
+                        $('#nroDocumento').val('');
+                        $('#nombres').val('');
+                        $('#apePaterno').val('');
+                        $('#apeMaterno').val('');
+                        $('#codificacion').val('');
+                        $('#nroDocumento').attr('readonly', false);
+                        $('#nombres').attr('readonly', false);
+                        $('#apePaterno').attr('readonly', false);
+                        $('#apeMaterno').attr('readonly', false);
+                    },
+                });
+            }
+        });
+    </script>
 }
