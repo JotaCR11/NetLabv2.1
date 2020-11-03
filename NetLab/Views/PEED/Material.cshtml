@@ -11,7 +11,7 @@
 <div id="divindex" style="padding-top:25px;">
     <fieldset class="default">
         <legend class="default">
-            <span>@ViewBag.NombrePanel - Listado de Materiales</span>
+            <span>Listado de Materiales de Panel @ViewBag.NombrePanel</span>
         </legend>
         <div>
             <div>
@@ -19,8 +19,8 @@
                     <label for="nombreevaluacion">Nro. Código</label>
                     <input type="text" class="form-control" id="nrocodigofiltro" placeholder="Ingrese nombre" />
                 </div>
-                <button type="button" id="buscarpaneles" class="btn btn-primary">Buscar</button>
-                <button type="button" id="agregarpanel" class="btn btn-primary">Nuevo</button>
+                <button type="button" id="buscarmateriales" class="btn btn-primary">Buscar</button>
+                <button type="button" id="agregarmaterial" class="btn btn-primary">Nuevo</button>
             </div>
         </div>
     </fieldset>
@@ -35,6 +35,11 @@
     <script type="text/javascript">
         $(function () {
             CargarNuevoAgregarMaterial();
+            ObtenerMateriales(true);
+
+            $("#buscarmateriales").click(function () {
+                ObtenerMateriales(false);
+            });
         });
 
         function CargarNuevoAgregarMaterial() {
@@ -45,7 +50,81 @@
                 data: { idPanel: $("#panelId").val() },
                 success: function (response) {
                     $("#divagregarmaterial").html(response);
-                    AgregarPanel();
+                    AgregarMaterial();
+                }
+            });
+        }
+
+        function CancelarCrearMaterial() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                CargarNuevoAgregarPanel();
+            });
+        }
+
+        function AgregarMaterial() {
+            $("#btnAgregarMaterial").click(function (e) {
+                e.preventDefault();
+                var EspecieF = document.getElementById("EspecieF").checked;
+                var EspecieV= document.getElementById("EspecieV").checked;
+                var EspecieNegativo= document.getElementById("EspecieNegativo").checked;
+                //
+                var EstadioFS= document.getElementById("EstadioFS").checked;
+                var EstadioFA= document.getElementById("EstadioFA").checked;
+                var EstadioVS= document.getElementById("EstadioVS").checked;
+                var EstadioVA= document.getElementById("EstadioVA").checked;
+                //var EstadioNegativo= document.getElementById("EstadioNegativo").checked;
+                //var datoscompletos = RevisarDatosObligatoriosagregarpanel();
+                //if (datoscompletos == true) {
+                $.ajax({
+                    url: "/PEED/CrearMaterial",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        IdPanel: $("#panelId").val(),
+                        NroCodigo: $("#NroCodigo").val(),
+                        //
+                        EspecieF: EspecieF,
+                        EspecieV: EspecieV,
+                        EspecieNegativo: EspecieNegativo,
+                        //
+                        EstadioFS: EstadioFS,
+                        EstadioFA: EstadioFA,
+                        EstadioVS: EstadioVS,
+                        EstadioVA: EstadioVA,
+                        //EstadioNegativo: EstadioNegativo,
+                        //
+                        EspeciePeso: $("#EspeciePeso").val(),
+                        EstadioPeso: $("#EstadioPeso").val(),
+                        DensidadPeso: $("#DensidadPeso").val(),
+                        DensidadFA: $("#DensidadFA").val(),
+                        DensidadVA: $("#DensidadVA").val()
+                    },
+                    success: function (response) {
+                        $("#divmateriales").html(response);
+                        $("#divindex").show();
+                        CargarNuevoAgregarMaterial();
+                        return false;
+                    }
+                });
+                //} else {
+                //    $("#btnAgregarPanel").prop("disabled", "disabled");
+                //}
+            });
+        }
+
+        function ObtenerMateriales(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerMateriales",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
+                success: function (response) {
+                    //console.log("response: ", response);
+                    $("#divmateriales").html(response);
+                    //$("#divpaneles").show();
                 }
             });
         }

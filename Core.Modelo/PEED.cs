@@ -29,15 +29,15 @@ namespace Core.Modelo
             public int IdPanel { get; set; }
 
             public string NroCodigo { get; set; }
-            public int EspecieF { get; set; }//Falciparum
-            public int EspecieV { get; set; }//Vivax
-            public int EspecieNegativo { get; set; }
+            public bool EspecieF { get; set; }//Falciparum
+            public bool EspecieV { get; set; }//Vivax
+            public bool EspecieNegativo { get; set; }
             public double EspeciePeso { get; set; }
-            public int EstadioFS { get; set; }//Falciparum-Sexuado
-            public int EstadioFA { get; set; }//Falciparum-Asexuado
-            public int EstadioVS { get; set; }//Vivax-Sexuado
-            public int EstadioVA { get; set; }//Vivax-Asexuado
-            public int EstadioNegativo { get; set; }
+            public bool EstadioFS { get; set; }//Falciparum-Sexuado
+            public bool EstadioFA { get; set; }//Falciparum-Asexuado
+            public bool EstadioVS { get; set; }//Vivax-Sexuado
+            public bool EstadioVA { get; set; }//Vivax-Asexuado
+            public bool EstadioNegativo { get; set; }
             public double EstadioPeso { get; set; }
             public int DensidadFA { get; set; }//Falciparum-Asexuado
             public int DensidadVA { get; set; }//Vivax-Asexuado

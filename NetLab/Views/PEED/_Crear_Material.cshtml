@@ -84,13 +84,13 @@
                                         </label>
                                     </div>
                                     <div class="form-check col-xs-qw col-md-10">
-                                        <input class="form-check-input" type="checkbox" value="" id="EstadioFS" name="EstadioFS">
+                                        <input class="form-check-input" type="checkbox" value="" id="EstadioVS" name="EstadioVS">
                                         <label class="form-check-label" for="EstadioFS">
                                             V. Sexuado
                                         </label>
                                     </div>
                                     <div class="form-check col-xs-qw col-md-10">
-                                        <input class="form-check-input" type="checkbox" value="" id="EstadioFA" name="EstadioFA">
+                                        <input class="form-check-input" type="checkbox" value="" id="EstadioVA" name="EstadioVA">
                                         <label class="form-check-label" for="EstadioFA">
                                             V. Asexuado
                                         </label>
@@ -185,7 +185,7 @@
                     <div class="row">*@
 
                 <div class="col-sm-offset-2 col-xs-6 col-md-1">
-                    <button type="button" id="btnAgregarEvaluacion" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Agregar</button>
+                    <button type="button" id="btnAgregarMaterial" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Agregar</button>
 
                 </div>
                 <div class="col-sm-offset-2 col-xs-6 col-md-1">
@@ -200,9 +200,9 @@
 
 <script type="text/javascript">
     $(function () {
-        //$("#btnCancelar").click(function (e) {
-        //    CancelarCrearMaterial();
-        //});
+        $("#btnCancelar").click(function (e) {
+            CancelarCrearMaterial();
+        });
 
         //$("#NroCodigo").keyup(function (e) {
         //    RevisarDatosObligatoriosAgregarEvaluacion();
@@ -219,9 +219,9 @@
         }
 
         if (habilitarBotonAE == true) {
-            $("#btnAgregarEvaluacion").removeAttr("disabled");
+            $("#btnAgregarMaterial").removeAttr("disabled");
         } else {
-            $("#btnAgregarEvaluacion").prop("disabled", "disabled");
+            $("#btnAgregarMaterial").prop("disabled", "disabled");
         }
 
         return habilitarBotonAE;

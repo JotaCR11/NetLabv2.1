@@ -1,0 +1,93 @@
+﻿@using Core.Modelo;
+@model List<PEED.PEEDMaterial>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nro. Código</th>
+                <th>Especie</th>
+                <th>Estadio</th>
+                <th>Densidad</th>
+                <th>Peso Especie</th>
+                <th>Peso Estadio</th>
+                <th>Peso Densidad</th>
+                <th>Editar</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.NroCodigo</td>
+                        <td>
+                            @if (item.EspecieF)
+                            {
+                                <span class="text-primary">Falciparum</span><br />
+                            }
+                            @if (item.EspecieV)
+                            {
+                                <span class="text-success">Vivax</span><br />
+                            }
+                            @if (item.EspecieNegativo)
+                            {
+                                <span>Negativo</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item.EspecieF)
+                            {
+                                if (item.EstadioFS)
+                                {
+                                    <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
+                                }
+                                if (item.EstadioFA)
+                                {
+                                    <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
+                                }
+                            }
+                            @if (item.EspecieV)
+                            {
+                                if (item.EstadioVS)
+                                {
+                                    <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
+                                }
+                                if (item.EstadioVA)
+                                {
+                                    <span class="text-success" title="Vivax Asexuado">Asexuado</span>
+                                }
+                            }
+                        </td>
+                        <td>
+                        </td>
+                        @item.EspeciePeso
+                        <td>
+                        </td>
+                        @item.EstadioPeso
+                        <td>
+                        </td>
+                        @item.DensidadPeso
+                        <td>
+                            @Html.ActionLink(" ", "EditarMaterial", "PEED", new { idPanel = item.IdMaterial }, new { @class = "btn fa fa-pencil editarmaterial", @title = "Editar Material" })
+                        </td>
+                        <td>
+                            <a class="btn fa fa-eye vermateriales" href="" title="Ver Materiales" data-panelid="@item.IdPanel"></a>
+                        </td>
+                        <td>
+                            @Html.ActionLink(" ", "Material", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-plus-circle agregarmateriallink", @title = "Agregar Material" })
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

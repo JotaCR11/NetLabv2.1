@@ -1430,6 +1430,7 @@
     <Content Include="Views\PEED\_Paneles_SoloLectura.cshtml" />
     <Content Include="Views\PEED\_Crear_Material.cshtml" />
     <Content Include="Views\PEED\Material.cshtml" />
+    <Content Include="Views\PEED\_Materiales.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
