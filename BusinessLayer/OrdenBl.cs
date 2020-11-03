@@ -1152,5 +1152,13 @@ namespace BusinessLayer
                 return dal.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, fechaColeccion);
             }
         }
+
+        public string FinalizarOrdenROM(Orden orden)
+        {
+            using (var dal = new OrdenDal())
+            {
+                return dal.FinalizarOrdenROM(orden);
+            }
+        }
     }
 }

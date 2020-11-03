@@ -3466,13 +3466,16 @@ namespace NetLab.Controllers
             Orden orden = ordenBl.GetOrdenById(Guid.Parse(idOrden));
             LoadNombreSolicitante(orden.solicitante);
             CargarProyectos();
+            CargaUbigeoEstablecimiento();
             return View(orden);
         }
 
         public string FinalizarOrdenROM(Orden orden)
         {
             string finalizar = "";
-
+            orden.IdUsuarioEdicion = Logueado.idUsuario;
+            var bl = new OrdenBl();
+            finalizar = bl.FinalizarOrdenROM(orden);
             return finalizar;           
         }
     }

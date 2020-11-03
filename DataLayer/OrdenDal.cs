@@ -3314,12 +3314,14 @@ namespace DataLayer
             InputParameterAdd.Guid(objCommand, "idOrden", orden.idOrden);
             InputParameterAdd.Int(objCommand, "idProyecto", orden.idProyecto);
             InputParameterAdd.Varchar(objCommand, "nroOficio", orden.nroOficio);
+            InputParameterAdd.DateTime(objCommand, "fechaSolicitud", orden.fechaSolicitud);
             InputParameterAdd.DateTime(objCommand, "fechaIngresoINS", orden.fechaIngresoINS);
             InputParameterAdd.DateTime(objCommand, "fechaReevaluacionFicha", orden.fechaReevaluacionFicha);
-            InputParameterAdd.Date(objCommand, "FechaObtencion", orden.FechaObtencion);
-            InputParameterAdd.Varchar(objCommand, "hora", orden.observacion);
+            InputParameterAdd.DateTime(objCommand, "FechaObtencion", orden.FechaObtencion);
+            //InputParameterAdd.Varchar(objCommand, "hora", orden.observacion);
             InputParameterAdd.Varchar(objCommand, "solicitante", orden.solicitante);
             InputParameterAdd.Varchar(objCommand, "observacion", orden.observacion);
+            InputParameterAdd.Int(objCommand, "idUsuario", orden.IdUsuarioEdicion);
             return objCommand.ExecuteScalar().ToString();
         }
 

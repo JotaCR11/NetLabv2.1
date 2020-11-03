@@ -1077,6 +1077,7 @@ $("#btnFinalizarOrden").click(function () {
     Orden.hora = $('#horaMuestra').val();
     Orden.solicitante = $('#solicitante').val();
     Orden.observacion = $('#observacion').val();
+    Orden.fechaSolicitud = $('#fechaSolicitud').val();
     var ok = 0;
 
     if (Orden.fechaMuestra == "01/01/0001") {
@@ -1097,7 +1098,11 @@ $("#btnFinalizarOrden").click(function () {
                 orden : Orden
             },
             success: function (response) {
-                
+                if (response == '1') {
+                    jAlert("Orden finalizada correctamente.", "Registro Correcto", function () {
+                        window.location.href = 'OrdenMuestra/BusquedaMuestrasIngresadas';
+                    });
+                }
             },
         });
     }
