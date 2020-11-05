@@ -82,11 +82,11 @@ namespace DataLayer
                 return null;
             
             var row = dataTable.Rows[0];
-            System.Web.HttpContext.Current.Session["respuesta"] = row["respuesta"].ToString();
+            //System.Web.HttpContext.Current.Session["respuesta"] = row["respuesta"].ToString();
 
             return new Usuario
             {
-                
+                RespuestaLogin = GetInt(row, "respuesta"),
                 idUsuario = GetInt(row, "idUsuario"),
                 login = row["login"].ToString(),
                 documentoIdentidad = row["documentoIdentidad"].ToString(),
