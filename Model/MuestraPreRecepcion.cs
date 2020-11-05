@@ -25,5 +25,8 @@ namespace Model
         public string codificacion { get; set; }
         public List<SelectListItem> tipoDocumentoList { get; set; }
         public bool EstadoReniec { get; set; }
+        [Display(Name = "Criterios de Rechazo:")]
+        public List<SelectListItem> ListRechazos { get; set; }
+        public int idCriterioRechazo { get; set; }
     }
 }

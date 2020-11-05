@@ -84,6 +84,13 @@
         </div>
     </div>
 
+    <div id="ListaRechazos" class="form-group">
+        @Html.LabelFor(model => model.ListRechazos, "Rechazos", new { @class = "control-label col-md-3" })
+        <div class="col-md-6">
+            @Html.DropDownListFor(model => model.idCriterioRechazo, Model.ListRechazos, new { @id = "idCriterioRechazo", @multiple = "multiple", @class = "form-control criterioRechazo" })
+        </div>
+    </div>
+
     <div class="form-group">
         <div class="col-md-offset-2 col-md-10">
             <button type="button" class="btn btn-default" id="btnGrabar">
@@ -102,6 +109,17 @@
     @Scripts.Render("~/bundles/jqueryval")
     <script type="text/javascript">
         $(document).ready(function () {
+
+            $('.criterioRechazo').SumoSelect({ placeholder: 'Seleccione Motivo de Rechazo' });
+
+                $('.criterioRechazo').change(function () {
+                }).multipleSelect({
+                    width: '280px',
+                    maxHeight: 250,
+                    dropWidth: undefined,
+                    multiple: true,
+                    multipleWidth: 300
+                });
 
             $("#tipoDocumento").change(function () {
                 var tipoDocumento = $('#tipoDocumento').val();

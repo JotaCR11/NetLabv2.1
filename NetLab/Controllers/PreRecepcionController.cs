@@ -29,6 +29,19 @@ namespace NetLab.Controllers
             //ViewBag.tipoDocumentoList = tipoDocumentoList;
             var prerecepcion = new MuestraPreRecepcion();
             prerecepcion.tipoDocumentoList = tipoDocumentoList;
+
+            var listaCriterios = new List<SelectListItem>();
+            var criteriosBl = new CriterioRechazoBl();
+
+            foreach (var crItem in criteriosBl.GetCriteriosByTipoMuestra(144, 3))
+            {
+                listaCriterios.Add(new SelectListItem
+                {
+                    Text = crItem.Glosa,
+                    Value = crItem.IdCriterioRechazo.ToString()
+                });
+            }
+            prerecepcion.ListRechazos = listaCriterios;
             var pacienteDal = new PacienteDal();
             prerecepcion.EstadoReniec = pacienteDal.EstadoReniec();
             return View(prerecepcion);
