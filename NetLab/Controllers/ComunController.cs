@@ -183,5 +183,24 @@ namespace NetLab.Controllers
 
             return new EmptyResult();
         }
+
+        public ActionResult EliminarDatosExamenPorUsuario(int idUsuario)
+        {
+            StaticCache.EliminarDatosExamenPorUsuario(idUsuario);
+            return new EmptyResult();
+        }
+
+        public ActionResult LimpiarTodosDatosExamenes()
+        {
+            StaticCache.LimpiarTodosDatosExamenes();
+            return new EmptyResult();
+        }
+
+        public JsonResult LimpiarCache()
+        {
+            var idUsuario = Logueado.idUsuario;
+            StaticCache.EliminarDatosExamenPorUsuario(idUsuario);
+            return Json(true, JsonRequestBehavior.AllowGet);
+        }
     }
 }

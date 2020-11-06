@@ -6,6 +6,7 @@
 @using Model;
 @{
     ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
 
     var instituciones = ViewBag.instituciones as List<Institucion>;
     var disas = ViewBag.disas as List<DISA>;
@@ -14,7 +15,7 @@
     var establecimientos = ViewBag.establecimientos as List<Establecimiento>;
     var localModel = ViewBag.Locales as Local;
 }
-
+@Styles.Render("~/Content/loginChosen")
 @*Alexander Buchelli - inicio - fecha 24/08/17 - se quitaron estilos propios para redimensionar columnas con las clases bootstrap*@
 
 
@@ -111,7 +112,7 @@
                     Fecha Modificación: 02/02/2017.
                     Modificación: Se agregaron comentarios.*@
                 @if (disas != null && disas.Count > 0)
-            {
+                {
                     <select id="seldisa" name="seldisa" class="-label- col-xs-12 col-sm-10 col-md-10 col-lg-10">
                         @foreach (var item in disas)
 
@@ -158,16 +159,16 @@
                     Fecha Modificación: 02/02/2017.
                     Modificación: Se agregaron comentarios.*@
                 @if (redes != null && redes.Count > 0)
-            {
+                {
                     <select id="selRed" name="selRed" class="-label- col-xs-12 col-sm-10 col-md-10 col-lg-10">
 
                         @*<select id="selRed" name="selRed" class="form-control">*@
 
 
                         @foreach (var item in redes)
-                {
-                    if ((item.IdRed + item.IdDISA) == localModel.IdRed)
-                    {
+                        {
+                            if ((item.IdRed + item.IdDISA) == localModel.IdRed)
+                            {
                                 <option value="@(item.IdRed+item.IdDISA)" selected="selected"> @item.NombreRed</option>
                             }
                             else
@@ -207,7 +208,7 @@
                     Fecha Modificación: 02/02/2017.
                     Modificación: Se agregaron comentarios.*@
                 @if (microredes != null && microredes.Any())
-            {
+                {
                     <select id="selmicrored" name="selmicrored" class="-label- col-xs-12 col-sm-10 col-md-10 col-lg-10">
 
 
@@ -216,9 +217,9 @@
 
 
                         @foreach (var item in microredes)
-                {
-                    if ((item.IdMicroRed + item.IdRed + item.IdDISA) == localModel.IdMicroRed)
-                    {
+                        {
+                            if ((item.IdMicroRed + item.IdRed + item.IdDISA) == localModel.IdMicroRed)
+                            {
                                 <option value="@(item.IdMicroRed+item.IdRed+item.IdDISA)" selected="selected"> @item.NombreMicroRed</option>
                             }
                             else
@@ -262,14 +263,14 @@
                     Fecha Modificación: 02/02/2017.
                     Modificación: Se agregaron comentarios.*@
                 @if (establecimientos != null && establecimientos.Any())
-            {
+                {
                     <select id="selEstablecimiento" name="selEstablecimiento" class="-label- col-xs-12 col-sm-10 col-md-10 col-lg-10">
                         @*<select id="selEstablecimiento" name="selEstablecimiento" class="form-control">*@
 
                         @foreach (var item in establecimientos)
-                {
-                    if (item.IdEstablecimiento == localModel.IdEstablecimiento)
-                    {
+                        {
+                            if (item.IdEstablecimiento == localModel.IdEstablecimiento)
+                            {
                                 <option value="@item.IdEstablecimiento" selected="selected">@item.CodigoUnico.Substring(3) - @item.Nombre</option>
                             }
                             else
@@ -342,6 +343,9 @@
 </style>
 
 @section Scripts {
+    @Scripts.Render("~/bundles/jquery-local-login")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/jquery-chosen")
     @Scripts.Render("~/Scripts/App/Login.js")
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
 }

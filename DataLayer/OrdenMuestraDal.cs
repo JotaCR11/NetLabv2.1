@@ -495,7 +495,8 @@ namespace DataLayer
                     codigoMuestra = row["codificacion"].ToString(),
                     ConnombreExamen = row["codigoExamen"].ToString(),
                     ConComponente = row["Usuario"].ToString(),
-                    fechaColeccion = Converter.GetDateTime(row, "fechaColeccion")
+                    fechaColeccion = Converter.GetDateTime(row, "fechaColeccion"),
+                    FormatoSolicitud = row["codigoFormato"].ToString()
                 };
 
                 var muestras = int.Parse(row["muestras"].ToString());

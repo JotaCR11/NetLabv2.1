@@ -146,6 +146,8 @@ namespace Model.ViewModels
         public int ProyectoId { get; set; }
         public Guid IdOrdenMuestraRecepcion { get; set; }
         public int IdUsuario { get; set; }
+        public bool TienePR { get; set; }
+        public Guid IdExamen { get; set; }
         public CrearOrdenExamenTabla()
         {
             MotivoRechazo = new string[] { };
@@ -247,5 +249,12 @@ namespace Model.ViewModels
     {
         public Guid IdExamen { get; set; }
         public string NombreExamen { get; set; }
+    }
+
+    public class ExamenCodigoMuestraVM
+    {
+        public Guid IdExamen { get; set; }
+        public string CodigoMuestra { get; set; }
+        public int IdEstablecimiento { get; set; }
     }
 }

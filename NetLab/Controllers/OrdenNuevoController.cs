@@ -2,8 +2,10 @@
 using Enums;
 using Model.Entidades;
 using Model.ViewModels;
+using NetLab.App_Code;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Diagnostics;
 using System.Linq;
 using System.Web.Mvc;
@@ -57,11 +59,30 @@ namespace NetLab.Controllers
                 orden = coreBl.ObtenerOrdenPorId(ordenId);
             }
 
+            var staticEstablecimientos = StaticCache.ObtenerLaboratorios();
+            var ordenEnSesion = new CrearOrdenVM();
+            var existeOrdenEnSesion = false;
+            if(Session["OrdenNuevo_OrdenCreada"] != null)
+            {
+                ordenEnSesion = (CrearOrdenVM)Session["OrdenNuevo_OrdenCreada"];
+                existeOrdenEnSesion = true;
+            }
+
+            ViewBag.ExisteOrdenEnSesion = existeOrdenEnSesion;
+            ViewBag.EstablecimientoEnvioNombre = staticEstablecimientos.Any(x => x.IdEstablecimiento == ordenEnSesion.EstablecimientoEnvioId) ? staticEstablecimientos.First(x => x.IdEstablecimiento == ordenEnSesion.EstablecimientoEnvioId).Nombre : string.Empty;
+            ViewBag.EstablecimientoOrigenNombre = staticEstablecimientos.Any(x => x.IdEstablecimiento == ordenEnSesion.EstablecimientoOrigenId) ? staticEstablecimientos.First(x => x.IdEstablecimiento == ordenEnSesion.EstablecimientoOrigenId).Nombre : string.Empty;
+            var solicitanteBL = new SolicitanteBl();
+            ViewBag.SolicitanteNombre = solicitanteBL.GetSolicitanteById(ordenEnSesion.SolicitanteId.ToString());
+
             var ordenvm = new CrearOrdenVM
             {
                 Orden = orden,
                 Paciente = paciente,
-                TipoRegistro = orden.TipoRegistro
+                TipoRegistro = orden.TipoRegistro,
+                NroOficio = ordenEnSesion.NroOficio,
+                EstablecimientoEnvioId = ordenEnSesion.EstablecimientoEnvioId,
+                EstablecimientoOrigenId = ordenEnSesion.EstablecimientoOrigenId,
+                SolicitanteId = ordenEnSesion.SolicitanteId
             };
 
             CargarProyectos();
@@ -115,6 +136,8 @@ namespace NetLab.Controllers
             }
 
             ViewBag.TipoRegistro = tipoRegistro;
+            ViewBag.TienePR = model.Any(x => x.TienePR) ? 1 : 0;
+            ViewBag.IdExamenList = string.Join(",", model.Select(x => x.IdExamen));
             return PartialView("_Crear_OrdenExamenes", model);
         }
 
@@ -198,6 +221,11 @@ namespace NetLab.Controllers
 
                 if(!string.IsNullOrWhiteSpace(mensajeResultado)) ViewBag.textoRegistro = mensajeResultado;
 
+                //Limpiar listas para guardar datos de orden en sesion
+                model.OrdenDatosClinicos = new List<OrdenDatoClinicoCore>();
+                model.OrdenExamenes = new List<CrearOrdenExamenTabla>();
+                model.NuevoOrdenExamen = new CrearOrdenExamenVM();
+                Session["OrdenNuevo_OrdenCreada"] = model;
                 return RedirectToAction("SearchRecepcion", "Paciente", new { mensajeregistro = mensajeResultado });
             }
             catch (Exception ex)
@@ -218,6 +246,64 @@ namespace NetLab.Controllers
             //existeExamen = ordenBL.VerificarExisteExamenPorPaciente(idPaciente, idLaboratorio, idExamen, dt);
             existeExamen = ordenBL.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, dt);
             return Json(existeExamen, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        public ActionResult ValidarCodigoMuestra(List<ExamenCodigoMuestraVM> datos)
+        {
+            bool codigosValidos = true;
+            var cargaviral = Guid.Parse(ConfigurationManager.AppSettings["CargaViral"]);
+            var cd4 = Guid.Parse(ConfigurationManager.AppSettings["Cd4"]);
+            var covid19 = Guid.Parse(ConfigurationManager.AppSettings["Covid19"]);
+            List<string> codigosingresados = new List<string>();
+            if (datos != null && datos.Any())
+            {
+                int idEstablecimiento = datos.First().IdEstablecimiento;
+                foreach (var x in datos)
+                {
+                    var bl = new MuestraBl();
+                    var muestraCodificacion = bl.CodificacionByCodigo(x.CodigoMuestra, idEstablecimiento);
+                    if (muestraCodificacion != null)
+                    {
+                        if (x.IdExamen == cargaviral ||
+                            x.IdExamen == cd4 ||
+                            x.IdExamen == covid19
+                            )
+                        {
+                            //codigosValidos = !string.IsNullOrWhiteSpace(muestraCodificacion.codificacionLineal);
+                            if (string.IsNullOrWhiteSpace(muestraCodificacion.codificacionLineal))
+                            {
+                                //codigosingresados.Add(x.CodigoMuestra);
+                                codigosValidos = false;
+                                break;
+                            }
+                            else
+                            {
+                                if (muestraCodificacion.Estado == 1)
+                                {
+                                    codigosValidos = false;
+                                    break;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if (muestraCodificacion.Estado == 1)
+                            {
+                                codigosValidos = false;
+                                break;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        codigosValidos = false;
+                        break;
+                    }
+                }
+            }
+
+            return Json(codigosValidos, JsonRequestBehavior.AllowGet);
         }
     }
 }

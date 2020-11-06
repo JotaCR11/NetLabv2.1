@@ -238,8 +238,7 @@
             habilitarBotonAE = false;
         }
 
-        console.log("nuevafecobt: ", nuevafecobt);
-        if (nuevafecobt != "" && $("#HoraObtencion").val() != "") {
+        if (nuevafecobt != undefined && nuevafecobt != "" && $("#HoraObtencion").val() != "") {
             var splt = nuevafecobt.split('/');
             var joined = splt[1] + '/' + splt[0] + '/' + splt[2];
             var nuevafechaobt = new Date(joined + ' ' + $("#HoraObtencion").val());

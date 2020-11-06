@@ -89,7 +89,7 @@
 {
     @Html.HiddenFor(model => model.TipoRegistro)
     @Html.HiddenFor(model => model.Orden.IdOrden)
-    @Html.Hidden("SolicitanteId")
+    @Html.HiddenFor(model => model.SolicitanteId)
     <div>
         @if (string.IsNullOrWhiteSpace(Model.Orden.CodigoOrden))
         {
@@ -227,7 +227,7 @@
                         @Html.Label("EESS/LAB Origen:")
                     </div>
                     <div class="col-xs-12 col-md-10">
-                        <input class="form-control autocomplete obligatorio-select" id="establecimientoorigenid-au" name="establecimientoorigenid-au" placeholder="Seleccione el Establecimiento de origen" />
+                        <input class="form-control autocomplete obligatorio-select" id="establecimientoorigenid-au" name="establecimientoorigenid-au" value="@ViewBag.EstablecimientoOrigenNombre" placeholder="Seleccione el Establecimiento de origen" />
                         @Html.HiddenFor(m => m.EstablecimientoOrigenId)
                     </div>
                 </div>
@@ -239,7 +239,7 @@
                         </div>
 
                         <div class="col-xs-12 col-md-10">
-                            <input class="form-control autocomplete obligatorio-select" id="establecimientoenvioid-au" name="establecimientoenvioid-au" placeholder="Seleccione el Establecimiento de destino" />
+                            <input class="form-control autocomplete obligatorio-select" id="establecimientoenvioid-au" name="establecimientoenvioid-au" value="@ViewBag.EstablecimientoEnvioNombre" placeholder="Seleccione el Establecimiento de destino" />
                             @Html.HiddenFor(m => m.EstablecimientoEnvioId)
                         </div>
                     </div>
@@ -318,6 +318,9 @@
                 <div class="alert alert-danger alerta-todos" role="alert" id="alert-codigomuestra" style="display:none;">
                     Ingrese código de muestra
                 </div>
+                <div class="alert alert-danger alerta-todos" role="alert" id="alert-codigomuestrainvalidos" style="display:none;">
+                    Códigos de muestra inválidos
+                </div>
             </div>
         </fieldset>
         <fieldset class="default" id="fieldset-dce">
@@ -326,7 +329,7 @@
             </div>
         </fieldset>
 
-        <fieldset class="default">
+        <fieldset class="default" id="tienepr" style="display:none;">
             <legend class="default">Datos del personal que realiza la prueba rápida</legend>
             <div class="div-row clearboth">
                 <div class="col-xs-12 col-md-1">
@@ -409,7 +412,7 @@
                         <div class="col-xs-12 col-md-4">
                             <div class="div-row">
                                 <div class="col-xs-10 col-md-9 padding-left-cero">
-                                    <input class="form-control autocomplete obligatorio-select" id="solicitante-au" name="solicitante-au" placeholder="Seleccione el solicitante" />
+                                    <input class="form-control autocomplete obligatorio-select" id="solicitante-au" name="solicitante-au" placeholder="Seleccione el solicitante" value="@ViewBag.SolicitanteNombre" />
                                 </div>
                                 <div class="col-xs-1 col-md-1">
                                     <div class="obligatorio">
@@ -564,7 +567,8 @@
                 });
             });
 
-            $("#btnGuardar").click(function () {
+            $("#btnGuardar").click(function (e) {
+                //e.preventDefault();
                 $(".alerta-todos").hide();
                 $("#alert-eesslab").html('');
                 $("#alert-observaciones").html('');
@@ -575,29 +579,38 @@
                 var d = new Date();
                 var fechaValidacion;
                 $(".obligatorio-fecha-fir:not(.k-widget)").each(function (index, value) {
-                    var splt = $(value).val().split('/');
-                    var joined = splt[1] + '/' + splt[0] + '/' + splt[2] + ' ' + d.getHours() + ':' + d.getMinutes();
-                    fechaValidacion = new Date(joined);
+                    if ($(value).val() != "") {
+                        var splt = $(value).val().split('/');
+                        var joined = splt[1] + '/' + splt[0] + '/' + splt[2] + ' ' + d.getHours() + ':' + d.getMinutes();
+                        fechaValidacion = new Date(joined);
+                    }
                 });
 
                 //$(".obligatorio-fecha-fir:not(.k-widget)")
                 $(".fechahoraobtencion").each(function () {
-                    var fosplt = $(this).val().split('/');
-                    var fechaobtencion = new Date(fosplt[1] + '/' + fosplt[0] + '/' + fosplt[2]);
+                    if ($(this).val() != "") {
+                        var fosplt = $(this).val().split('/');
+                        var fechaobtencion = new Date(fosplt[1] + '/' + fosplt[0] + '/' + fosplt[2]);
 
-                    if (fechaValidacion < fechaobtencion) {
-                        validacionfechas = false;
+                        if (fechaValidacion < fechaobtencion) {
+                            validacionfechas = false;
+                        }
                     }
                 });
 
                 //setTimeout(function () {
                 //console.log("validacion fechas: ", validacionfechas);
                 //}, 1000);
-                
+
+                console.log("antes");
                 var habilitarBtn = RevisarDatosObligatorios();
-                if (!habilitarBtn) {
-                    return false;
-                }
+                console.log("despues: ", habilitarBtn);
+                setTimeout(function () {
+                    console.log("despues de timeout: ", habilitarBtn);
+                    if (!habilitarBtn) {
+                        return false;
+                    }
+                }, 500);
             });
 
             $("#btnPopupSolicitante").on("click", function (e) {
@@ -687,6 +700,11 @@
                         success: function (response) {
                             $("#divExamenes").html(response);
                             $("#divExamenes").show();
+                            if ($("#hdnTienePR") != undefined && parseInt($("#hdnTienePR").val()) == 1) {
+                                $("#tienepr").show();
+                            } else {
+                                $("#tienepr").hide();
+                            }
                             //CargarNuevoAgregarExamen();
                             ObtenerDatosClinicosPartial();
                         }
@@ -898,6 +916,12 @@
                 success: function (response) {
                     $("#divExamenes").html(response);
                     $("#divExamenes").show();
+                    
+                    if ($("#hdnTienePR") != undefined && parseInt($("#hdnTienePR").val()) == 1) {
+                        $("#tienepr").show();
+                    } else {
+                        $("#tienepr").hide();
+                    }
                 }
             });
         }
@@ -951,16 +975,8 @@
                 $("#alert-codigomuestra").show();
             }
 
-            $(".codmuestra").each(function () {
-                if ($(this).val() == '' || $(this).val().trim() == '') {
-                    //console.log("validacion codmuestra");
-                    habilitarBoton = false;
-                    $("#alert-codigomuestra").show();
-                }
-            });
-
-            $(".obligatorio-fecha:not(.k-widget)").each( function (index, value) {
-	            //console.log("index: ", index);
+            $(".obligatorio-fecha:not(.k-widget)").each(function (index, value) {
+                //console.log("index: ", index);
                 //console.log("fecha solicitud $(value).val(): ", $(value).val());
                 if ($(value).val() == '') {
                     //console.log("validacion fecha obligatorio");
@@ -977,8 +993,8 @@
                 $("#alert-observaciones").show();
             }
 
-            $(".obligatorio-fecha-fir:not(.k-widget)").each( function (index, value) {
-	            //console.log("index: ", index);
+            $(".obligatorio-fecha-fir:not(.k-widget)").each(function (index, value) {
+                //console.log("index: ", index);
                 //console.log("fecha ingreso rom $(value).val(): ", $(value).val());
                 if ($(value).val() == '') {
                     //console.log("validacion fecha obligatorio");
@@ -1008,7 +1024,39 @@
             //    $("#btnGuardar").prop("disabled", "disabled");
             //}
 
-            return habilitarBoton;
+            var codmuestras = [];
+            var codmuestravacio = false;
+            $(".codmuestra").each(function () {
+                if ($(this).val() == '' || $(this).val().trim() == '') {
+                    //console.log("validacion codmuestra");
+                    habilitarBoton = false;
+                    codmuestravacio = true;
+                    $("#alert-codigomuestra").show();
+                } else {
+                    codmuestras.push({ idExamen: $(this).data("idexamen"), codigoMuestra: $(this).val(), idEstablecimiento: parseInt($("#EstablecimientoOrigenId").val()) });
+                }
+            });
+
+            if (codmuestravacio == false) {
+                console.log(2);
+                $.ajax({
+                    url: "/Orden/ValidarCodigoMuestra",
+                    dataType: 'json',
+                    type: "POST",
+                    cache: false,
+                    data: { 'datos': codmuestras },
+                    success: function (response) {
+                        console.log("test response: ", response);
+                        if (response == false) {
+                            $("#alert-codigomuestrainvalidos").show();
+                        }
+                    }
+                });
+            }
+
+            setTimeout(function () {
+                return habilitarBoton;
+            }, 250);
         }
 
         function MantenerBtnGuardar() {
@@ -1035,6 +1083,12 @@
                 success: function (response) {
                     $("#divExamenes").html(response);
                     $("#divExamenes").show();
+
+                    if ($("#hdnTienePR") != undefined && parseInt($("#hdnTienePR").val()) == 1) {
+                        $("#tienepr").show();
+                    } else {
+                        $("#tienepr").hide();
+                    }
                     CargarNuevoAgregarExamen();
                     ObtenerDatosClinicosPartial();
                 }

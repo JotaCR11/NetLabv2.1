@@ -112,6 +112,8 @@
         <div class="col-md-offset-1 col-md-5">
             <a id="btnImprimir" href="#" class="btn btn-primary"><span class="fa fa-print"></span> Imprimir</a>
             <a id="btnValidar" Class="btn btn-primary"><span class="fa fa-print"></span> Validar </a>
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#PrintCode">
+                <span class="fa fa-print"></span> Códigos Seleccionados</button>
         </div>
     </div>
 
@@ -123,6 +125,61 @@
     </div>
 
 }
+
+<div class="modal Adapterscreen-modal fade" id="PrintCode" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content modal-dialog-centered" role="document">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+
+            <div id="ImpresionCodigo" class="modal-body">
+                <fieldset class="default">
+                    <legend class="default"></legend>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                        @Html.Label("Muestra: ", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
+                        <input type="text" id="CodigoMuestra" name="CodigoMuestra" />
+                        <input type="button" id="btnAddMuestra" onclick="AddCode();" value="Agregar Muestra" class="btn btn-group-xs" />
+                        <p style="display:inline;">¿Lineal?</p><input type="checkbox" id="chklineal" value="1" />
+                    </div>
+                </fieldset>
+                <br />
+                <fieldset class="default">
+                    <legend class="default"></legend>
+                    <div id="DivPrintRecepcion">
+                        <table id="ForMx" class="table table-striped">
+                            @*class="table table-striped"*@
+                            <thead>
+                                <tr>
+                                    <th>Codigo QR</th>
+                                    <th>Codigo Lineal</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="code"></tbody>
+                        </table>
+                        <br />
+                        <br />
+                        @*<h3 style="text-align:center" class="text-primary">Usuario Recepcion Lab.:      @ViewBag.UsuarioLogin</h3>*@
+                    </div>
+                </fieldset>
+                <div>
+                    <input type="button" id="btnPrintCode" onclick="ImprimirCodigoROM();" value="Imprimir" class="btn btn-group-xs" />
+                </div>
+            </div>
+
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
 
 @section Scripts {
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
@@ -240,9 +297,73 @@
             //    });
         }
     })
+    $("#CodigoMuestra").keyup(function (event) {
+        if (event.keyCode == 13) {
+            $("#btnAddMuestra").click();
+        }
+    });
+
+    $(document).on('click', '.borrar', function (event) {
+        event.preventDefault();
+        $(this).closest('tr').remove();
+    });
+
+    function AddCode() {
+        var CodigoMuestra = $("#CodigoMuestra").val();
+        if (CodigoMuestra.length == 0) {
+            jAlert('Debe ingresar algún código de muestra', 'Alerta');
+            return false;
+        }
+
+        $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "Muestra/ConsultaGeneraCodigoLineal",
+        data: {
+            qr: CodigoMuestra
+        },
+            success: function (result) {
+                debugger;
+                var lista = [];
+                if (result.length > 0) {
+                    lista = result.split('-');
+                    var contenido = '<tr><td class="codes">' + lista[0] + '</td><td class="lineal">' + lista[1] + '</td><td><input type="button" class="borrar" value="Quitar" /></td></tr>';
+                    $("#CodigoMuestra").val("");
+                    $("#code").append(contenido);
+                }
+        }
+    });
+
+        
+    }
+
+    function ImprimirCodigoROM() {
+        debugger;
+        var code = [];
+        var tipo = 'Q';
+        var valorch = $('input:checkbox[id=chklineal]:checked').val();
+
+        if (valorch == 1) {
+            tipo = 'B';
+            $(".lineal").parent("tr").find(".lineal").each(function () {
+                code += $(this).html() + ',';
+            });
+        } else {
+            $(".codes").parent("tr").find(".codes").each(function () {
+                code += $(this).html() + ',';
+            });
+        }
+
+        if (code.length < 1) {
+            jAlert('Debe ingresar algún código de muestra o lineal', 'Alerta');
+            return false;
+        }
+        var code = code.slice(0, -1);
+        window.location = URL_BASE + "Muestra/PrintCodigoSeleccionado?codes=" + code + "&tipo=" + tipo + ",_blank";
+    }
 
     window.onload = function () {
-
+        
 
         //$("#selEstablecimiento").chosen({ placeholder_text_single: "Seleccione un EESS/LAB", no_results_text: "No existen coincidencias" });
         //$("#idEstablecimiento").chosen({ placeholder_text_single: "Seleccione el Establecimiento", no_results_text: "No existen coincidencias" });

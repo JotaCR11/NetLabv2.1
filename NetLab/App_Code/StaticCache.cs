@@ -24,8 +24,8 @@ namespace NetLab.App_Code
         {
             if (cargaDatosOrdenExamen != null)
             {
-                if (_listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin == cargaDatosOrdenExamen.idUsuarioLogin).Count() > 0)
-                    _listacargaDatosOrdenExamen.RemoveAll(x => x.idUsuarioLogin == cargaDatosOrdenExamen.idUsuarioLogin);
+                _listacargaDatosOrdenExamen = _listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin != cargaDatosOrdenExamen.idUsuarioLogin).ToList();
+
                 _listacargaDatosOrdenExamen.Add(cargaDatosOrdenExamen);
             }
         }
@@ -33,7 +33,7 @@ namespace NetLab.App_Code
         {
             if (_listacargaDatosOrdenExamen != null)
             {
-                if (_listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin == idUsuario).Count() > 0)
+                if (_listacargaDatosOrdenExamen.Any(x => x.idUsuarioLogin == idUsuario))
                 {
                     return _listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin == idUsuario).ToList();
                 }
@@ -137,6 +137,19 @@ namespace NetLab.App_Code
         public static void RecargarLaboratorios()
         {
             CargarLaboratorios();
+        }
+
+        public static void EliminarDatosExamenPorUsuario(int idUsuario)
+        {
+            if(_listacargaDatosOrdenExamen != null)
+            {
+                _listacargaDatosOrdenExamen = _listacargaDatosOrdenExamen.Where(x => x.idUsuarioLogin != idUsuario).ToList();
+            }
+        }
+
+        public static void LimpiarTodosDatosExamenes()
+        {
+            _listacargaDatosOrdenExamen = new List<DatosOrdenExamenSesison>();
         }
     }
 }

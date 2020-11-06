@@ -19,6 +19,7 @@ using ClosedXML.Excel;
 using System.Net.Http;
 using NetLab.App_Code;
 using Rotativa.Options;
+using System.Configuration;
 
 namespace NetLab.Controllers
 {
@@ -160,7 +161,11 @@ namespace NetLab.Controllers
 
             if (ordenesRecepcion == null) return View();
 
-            var pageOfOrdenMuestra = ordenesRecepcion.ToPagedList(pageNumber, 60);
+            ViewBag.TotalRegistros = ordenesRecepcion.Count;
+            int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? ordenesRecepcion.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
+
+            ViewBag.MostrarMensaje = ordenesRecepcion.Count > maximaCantidadFilas;
+            var pageOfOrdenMuestra = ordenesRecepcion.ToPagedList(pageNumber, maximaCantidadFilas);
 
             ViewBag.recepcionado = estadoOrdenF;
             ViewBag.estadoOrden = string.IsNullOrEmpty(estadoOrden) ? "1" : "0";
@@ -488,7 +493,7 @@ namespace NetLab.Controllers
                         if (usuario.Celular != null || usuario.Celular != "")
                         {
                             string message = "Estimado(a) usuario, se rechazo un examen con Codigo de Orden " +  usuario.codigoOrden + " revise su bandeja de Muestras Rechazadas en el sistema Netlab v2.";
-                            string send = correo.NewSendAlertaPaciente(usuario.Celular,message);
+                            //string send = correo.NewSendAlertaPaciente(usuario.Celular,message);
                         }
                     }
                 }
