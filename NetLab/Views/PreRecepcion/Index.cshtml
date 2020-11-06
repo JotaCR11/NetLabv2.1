@@ -87,8 +87,15 @@
 
     <div id="ListaRechazos" class="form-group" style="display:none">
         @Html.LabelFor(model => model.ListRechazos, "Rechazos", new { @class = "control-label col-md-3" })
-        <div class="col-md-6">
-            @Html.DropDownListFor(model => model.idCriterioRechazo, Model.ListRechazos, new { @id = "idCriterioRechazo", @multiple = "multiple", @class = "form-control criterioRechazo" })
+        <div id="criterios" class="col-md-3">
+            @*@Html.DropDownListFor(model => model.idCriterioRechazo, Model.ListRechazos, new { @id = "idCriterioRechazo", @multiple = "multiple", @class = "form-control criterioRechazo" })*@
+            <select id="myselect" class="criterioRechazo">
+                @foreach (var item in Model.ListRechazos)
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            </select>
+
         </div>
     </div>
 
@@ -121,13 +128,14 @@
                 }
             });
 
+            
 
             $('.criterioRechazo').change(function () {
             }).multipleSelect({
                 width: '100%',
                 dropWidth: undefined,
                 multiple: true,
-                multipleWidth: 300
+                multipleWidth: 100
             });
 
             $("#tipoDocumento").change(function () {
@@ -204,11 +212,15 @@
             var tipoValidacion = $('#tipoValidacion').val();
             var idPaciente = $('#idPaciente').val();
             var rechazo = [];
+            var rechazo2 = [];
             var ok = 0;
             debugger;
+            var myOpts = document.getElementById('myselect').options;
+            rechazo = $("#myselect").val()
+            
             if (tipoValidacion == 1) {
-                $('#ListaRechazos input:checked').each(function () {
-                    rechazo.push($(this).attr('criterioRechazo'));
+                $('#criterios input:checked').each(function () {
+                    rechazo.push($(this).attr('defaultCheck1'));
                 });
             }
 
@@ -220,10 +232,7 @@
                 alert("Debe validar el registro del paciente.");
                 ok = 1;
             }
-            
-
-            
-
+                   
             if (ok == 0) {
                 $.ajax({
                     url: URL_BASE + "PreRecepcion/save",
