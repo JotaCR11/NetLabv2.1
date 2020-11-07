@@ -367,7 +367,7 @@ namespace NetLab.Controllers
                 {
 
                     var respuesta = user.RespuestaLogin;//int.Parse(Session["respuesta"].ToString());
-
+                    Session["UsuarioCategoriaSeleccionado"] = user.UsuarioCategoriaSeleccionado;
                     if (respuesta == 1)
                     {
                         Session["loginFault"] = 1;
