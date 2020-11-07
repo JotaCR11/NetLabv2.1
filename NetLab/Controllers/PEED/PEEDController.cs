@@ -52,6 +52,20 @@ namespace NetLab.Controllers
         {
             return PartialView("_Crear_Evaluacion", new PEEDEvaluacion());
         }
+
+        public ActionResult EditarEvaluacion(int idEvaluacion)
+        {
+            var lista = _repoPEED.ObtenerEvaluacionPorId(idEvaluacion);
+            return PartialView("_Editar_Evaluacion", lista);
+        }
+
+        [HttpPost]
+        public ActionResult EditarEvaluacion(PEEDEvaluacion model)
+        {
+            _repoPEED.EditarEvaluacion(model);
+            return RedirectToAction("ObtenerEvaluaciones", new { inicial = true });
+        }
+
         #endregion
 
         #region Panel
