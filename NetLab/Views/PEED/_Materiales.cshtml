@@ -9,20 +9,17 @@
                 <th>Especie</th>
                 <th>Estadio</th>
                 <th>Densidad</th>
-                <th>Peso Especie</th>
-                <th>Peso Estadio</th>
-                <th>Peso Densidad</th>
-                <th>Editar</th>
-                <th>Eliminar</th>
             </tr>
         </thead>
         <tbody>
             @if (Model.Any())
             {
+                int contador = 0;
                 foreach (var item in Model)
                 {
+                    contador++;
                     <tr>
-                        <td>@item.NroCodigo</td>
+                        <td>@string.Format("{0:000}", contador)</td>
                         <td>
                             @if (item.EspecieF)
                             {
@@ -62,30 +59,31 @@
                             }
                         </td>
                         <td>
+                            @if (item.DensidadFA > 0)
+                            {
+                                <span class="text-primary" title="DENSIDAD FALCIPARUM">@item.DensidadFA</span><br />
+                            }
+                            @if (item.DensidadVA > 0)
+                            {
+                                <span class="text-success" title="DENSIDAD VIVAX">@item.DensidadVA</span><br />
+                            }
                         </td>
-                        @item.EspeciePeso
-                        <td>
-                        </td>
-                        @item.EstadioPeso
-                        <td>
-                        </td>
-                        @item.DensidadPeso
-                        <td>
-                            @Html.ActionLink(" ", "EditarMaterial", "PEED", new { idPanel = item.IdMaterial }, new { @class = "btn fa fa-pencil editarmaterial", @title = "Editar Material" })
-                        </td>
-                        <td>
+                        @*<td>
+                                @Html.ActionLink(" ", "EditarMaterial", "PEED", new { idPanel = item.IdMaterial }, new { @class = "btn fa fa-pencil editarmaterial", @title = "Editar Material" })
+                            </td>*@
+                        @*<td>
                             <a class="btn fa fa-eye vermateriales" href="" title="Ver Materiales" data-panelid="@item.IdPanel"></a>
                         </td>
                         <td>
                             @Html.ActionLink(" ", "Material", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-plus-circle agregarmateriallink", @title = "Agregar Material" })
-                        </td>
+                        </td>*@
                     </tr>
                 }
             }
             else
             {
                 <tr>
-                    <td colspan="6">No existen registros.</td>
+                    <td colspan="4">No existen registros.</td>
                 </tr>
             }
         </tbody>

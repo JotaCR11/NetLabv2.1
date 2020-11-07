@@ -1,0 +1,87 @@
+﻿@using Core.Modelo;
+@model List<PEED.PEEDMaterial>
+@{
+    string panelCodigo = Model.Any() ? Model.First().Panel.NroCodigo : string.Empty;
+}
+
+<h3>@panelCodigo</h3>
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nro. Código</th>
+                <th>Especie</th>
+                <th>Estadio</th>
+                <th>Densidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                int contador = 0;
+                foreach (var item in Model)
+                {
+                    contador++;
+                    <tr>
+                        <td>@string.Format("{0:000}", contador)</td>
+                        <td>
+                            @if (item.EspecieF)
+                            {
+                                <span class="text-primary">Falciparum</span><br />
+                            }
+                            @if (item.EspecieV)
+                            {
+                                <span class="text-success">Vivax</span><br />
+                            }
+                            @if (item.EspecieNegativo)
+                            {
+                                <span>Negativo</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item.EspecieF)
+                            {
+                                if (item.EstadioFS)
+                                {
+                                    <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
+                                }
+                                if (item.EstadioFA)
+                                {
+                                    <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
+                                }
+                            }
+                            @if (item.EspecieV)
+                            {
+                                if (item.EstadioVS)
+                                {
+                                    <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
+                                }
+                                if (item.EstadioVA)
+                                {
+                                    <span class="text-success" title="Vivax Asexuado">Asexuado</span>
+                                }
+                            }
+                        </td>
+                        <td>
+                            @if (item.DensidadFA > 0)
+                            {
+                                <span class="text-primary" title="DENSIDAD FALCIPARUM">@item.DensidadFA</span><br />
+                            }
+                            @if (item.DensidadVA > 0)
+                            {
+                                <span class="text-success" title="DENSIDAD VIVAX">@item.DensidadVA</span><br />
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

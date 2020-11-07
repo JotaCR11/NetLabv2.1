@@ -30,7 +30,7 @@
                     <td>@item.Nombre</td>
                     <td>@item.EstablecimientoEvaluador.Nombre</td>
                     <td>@item.EstablecimientoEvaluado.Nombre</td>
-                    <td></td>
+                    <td>@item.Enfermedad.Nombre</td>
                     <td>@(item.Estado == 1 ? "Activo" : "Inactivo")</td>
                     @*<td>*@
                         @*@Html.ActionLink(" ", "EditarEvaluacion", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-pencil editarevaluacion", @title = "Editar Evaluación" })*@

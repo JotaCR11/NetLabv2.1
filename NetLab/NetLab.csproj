@@ -1433,6 +1433,9 @@
     <Content Include="Views\PEED\_Materiales.cshtml" />
     <Content Include="Views\Login\SeleccionarCategoria.cshtml" />
     <Content Include="Views\PEED\_Editar_Evaluacion.cshtml" />
+    <Content Include="Views\PEED\RegistroEvaluacion.cshtml" />
+    <Content Include="Views\PEED\_Evaluaciones_Registradas.cshtml" />
+    <Content Include="Views\PEED\_Materiales_SoloLectura.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
@@ -1456,6 +1459,10 @@
     <ProjectReference Include="..\BusinessLayer\BusinessLayer.csproj">
       <Project>{f93c55fa-7ff7-4af4-af0b-7c014b286cde}</Project>
       <Name>BusinessLayer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Comun\Core.Comun.csproj">
+      <Project>{10830D20-02D7-4B77-8303-8730884BEABB}</Project>
+      <Name>Core.Comun</Name>
     </ProjectReference>
     <ProjectReference Include="..\Core.Dominio\Core.Dominio.csproj">
       <Project>{73aed117-d474-4d38-acdb-e948ed4a6f1f}</Project>

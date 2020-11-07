@@ -21,6 +21,7 @@
             </div>
         </div>
     </fieldset>
+    
     <div id="divevaluaciones" style="padding-top:25px;"></div>
 </div>
 
@@ -53,6 +54,7 @@
                 $("#nombrefiltro").val("");
                 $("#divagregarevaluacion").show();
                 $("#divindex").hide();
+                $("#divpaneles").hide();
             });
 
                         
@@ -92,7 +94,7 @@
                             Nombre: $("#Nombre").val(),
                             IdLaboratorioEvaluador: $("#IdLaboratorioEvaluador").val(),
                             IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
-                            Ordenamiento: $("#Ordenamiento").val(),
+                            //Ordenamiento: $("#Ordenamiento").val(),
                             IdEnfermedad: $("#EnfermedadId").val()
                         },
                         success: function (response) {
@@ -127,6 +129,7 @@
                 success: function (response) {
                     $("#divagregarevaluacion").html(response);
                     AgregarEvaluacion();
+                    CancelarCrearEvaluacion();
                 }
             });
         }

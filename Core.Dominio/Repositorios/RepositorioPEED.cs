@@ -98,14 +98,14 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<PEEDPanel>().Where(x => x.IdEvaluacion == idEvaluacion).ToList();
+                return db.Query<PEEDPanel>().Include(x => x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion).ToList();
             }
         }
         public List<PEEDPanel> ObtenerPaneles(int idEvaluacion, string filtro)
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<PEEDPanel>().Where(x => x.IdEvaluacion == idEvaluacion && x.NroCodigo.ToLower().Contains(filtro.ToLower())).ToList();
+                return db.Query<PEEDPanel>().Include(x => x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion && x.NroCodigo.ToLower().Contains(filtro.ToLower())).ToList();
             }
         }
         public string ObtenerNroCodigoPanel(int idPanel)
@@ -146,14 +146,14 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<PEEDMaterial>().Where(x => x.IdPanel == idPanel).ToList();
+                return db.Query<PEEDMaterial>().Include(x=> x.Panel).Where(x => x.IdPanel == idPanel).ToList();
             }
         }
         public List<PEEDMaterial> ObtenerMateriales(int idPanel, string nroCodigo)
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<PEEDMaterial>().Where(x => x.IdPanel == idPanel && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
+                return db.Query<PEEDMaterial>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
             }
         }
         #endregion

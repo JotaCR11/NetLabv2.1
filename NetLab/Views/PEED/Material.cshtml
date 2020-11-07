@@ -9,7 +9,7 @@
 </div>
 
 <div id="divindex" style="padding-top:25px;">
-    <fieldset class="default">
+    @*<fieldset class="default">
         <legend class="default">
             <span>Listado de Materiales de Panel @ViewBag.NombrePanel</span>
         </legend>
@@ -23,7 +23,7 @@
                 <button type="button" id="agregarmaterial" class="btn btn-primary">Nuevo</button>
             </div>
         </div>
-    </fieldset>
+    </fieldset>*@
     <div id="divmateriales" style="padding-top:25px;"></div>
 </div>
 
@@ -117,6 +117,7 @@
                 success: function (response) {
                     $("#divagregarmaterial").html(response);
                     AgregarMaterial();
+                    CancelarCrearMaterial();
                 }
             });
         }
@@ -126,7 +127,7 @@
                 e.preventDefault();
                 $("#divindex").show();
                 $("#divagregarpanel").hide();
-                CargarNuevoAgregarPanel();
+                CargarNuevoAgregarMaterial();
             });
         }
 
