@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static Core.Comun.Enums;
 
 namespace Core.Modelo
 {
@@ -58,6 +59,17 @@ namespace Core.Modelo
             public string NroCodigo { get; set; }
             public int Ordenamiento { get; set; }
             public int Estado { get; set; }
+            [NotMapped, Ignore]
+            public string OrdenamientoString
+            {
+                get
+                {
+                    return ((Ordenamiento)Ordenamiento).ToString();
+                }
+                set { }
+            }
+            [Ignore]
+            public Ordenamiento OrdenamientoEnum { get; set; }
         }
 
         [PrimaryKey("IdEvaluacion", AutoIncrement = true)]

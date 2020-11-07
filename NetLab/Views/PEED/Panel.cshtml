@@ -6,7 +6,7 @@
 <input type="hidden" id="evaluacionId" name="evaluacionId" value="@evaluacionId" />
 <h2 class="text-primary">Configuración de Panel</h2>
 
-<div id="divagregarpanel" style="padding-top:10px;">
+<div id="divagregarpanel" style="padding-top:10px; display:none;">
 </div>
 
 <div id="divindex" style="padding-top:25px;">
@@ -27,7 +27,7 @@
     </fieldset>
     <div id="divpaneles" style="padding-top:25px;"></div>
 </div>
-
+<div id="divmateriales"></div>
 <div style="padding-top:20px;">
     @*<button type="button" id="regresarevaluaciones" class="btn btn-primary">Volver a Evaluaciones</button>*@
     @Html.RouteLink("Volver a Evaluaciones", new { controller="PEED", action="Evaluacion"}, new { @class="btn btn-primary"})
@@ -71,6 +71,7 @@
                     //console.log("response: ", response);
                     $("#divpaneles").html(response);
                     $("#divpaneles").show();
+                    CargarObtenerMateriales();
                 }
             });
         }
@@ -87,12 +88,12 @@
                     data: {
                         IdEvaluacion: $("#evaluacionId").val(),
                         NroCodigo: $("#NroCodigo").val(),
-                        Ordenamiento: $("#Ordenamiento").val()
+                        Ordenamiento: $("#OrdenamientoEnum").val()
                     },
                     success: function (response) {
                         $("#divpaneles").html(response);
                         $("#divindex").show();
-                        //$("#divagregarpanel").hide();
+                        $("#divagregarpanel").hide();
                         //ObtenerPaneles(false);
                         CargarNuevoAgregarPanel();
                         return false;
@@ -122,6 +123,30 @@
                 success: function (response) {
                     $("#divagregarpanel").html(response);
                     AgregarPanel();
+                    CancelarCrearPanel();
+                }
+            });
+        }
+
+        function CargarObtenerMateriales() {
+            $(".vermateriales").click(function (e) {
+                e.preventDefault();
+                $("#tblpaneles tr").removeClass("active");
+                $(this).closest('tr').addClass("active");
+                ObtenerMateriales($(this).data("panelid"));
+            });
+        }
+
+        function ObtenerMateriales(panelId) {
+            $("#divmateriales").hide();
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerMaterialesSoloLectura",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idPanel: panelId, inicial: true },
+                success: function (response) {
+                    $("#divmateriales").html(response);
+                    $("#divmateriales").show();
                 }
             });
         }

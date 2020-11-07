@@ -2,13 +2,13 @@
 @model List<PEED.PEEDPanel>
 
     <div class="table-responsive">
-        <table class="table">
+        <table class="table" id="tblpaneles">
             <thead>
                 <tr>
                     <th>Nro. Código</th>
                     <th>Ordenamiento</th>
                     <th>Estado</th>
-                    <th>Editar</th>
+                    @*<th>Editar</th>*@
                     <th>Ver Materiales</th>
                     <th>Agregar Material</th>
                 </tr>
@@ -20,11 +20,11 @@
                 {
                 <tr>
                     <td>@item.NroCodigo</td>
-                    <td>@item.Ordenamiento</td>
+                    <td>@item.OrdenamientoString</td>
                     <td>@(item.Estado == 1 ? "Activo" : "Inactivo")</td>
-                    <td>
+                    @*<td>
                         @Html.ActionLink(" ", "EditarPanel", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-pencil editarevaluacion", @title = "Editar Panel" })
-                    </td>
+                    </td>*@
                     <td>
                         <a class="btn fa fa-eye vermateriales" href="" title="Ver Materiales" data-panelid="@item.IdPanel"></a>
                     </td>

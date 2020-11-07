@@ -4,6 +4,8 @@ using Core.Dominio.Repositorios;
 using Core.Modelo;
 using System;
 using System.Web.Mvc;
+using System.Web.Mvc.Html;
+using static Core.Comun.Enums;
 using static Core.Modelo.PEED;
 //using static Core.Dominio.Modelos;
 
@@ -64,6 +66,17 @@ namespace NetLab.Controllers
         {
             _repoPEED.EditarEvaluacion(model);
             return RedirectToAction("ObtenerEvaluaciones", new { inicial = true });
+        }
+
+        public ActionResult RegistroEvaluacion()
+        {
+            return View();
+        }
+
+        public ActionResult ObtenerEvaluacionesRegistradas(bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluaciones() : _repoPEED.ObtenerEvaluaciones(filtro);
+            return PartialView("_Evaluaciones_Registradas", lista);
         }
 
         #endregion

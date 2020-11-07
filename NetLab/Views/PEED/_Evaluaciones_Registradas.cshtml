@@ -1,0 +1,42 @@
+﻿@using Core.Modelo;
+@model List<PEED.PEEDEvaluacion>
+
+<div class="table-responsive">
+    <table class="table" id="tblevaluaciones">
+        <thead>
+            <tr>
+                <th>Lab. Evaluador</th>
+                <th>Panel</th>
+                <th>Nombre</th>
+                <th>Evaluación</th>
+                <th>Resultado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+            <tr>
+                <td>@item.EstablecimientoEvaluador.Nombre</td>
+                <td></td>
+                <td>@item.Nombre</td>
+                <td>@item.Enfermedad.Nombre</td>
+                <td>
+                </td>
+                <td>
+                    @*@Html.ActionLink(" ", "Panel", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-plus-circle agregarpanellink", @title = "Agregar Panel" })*@
+                </td>
+            </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
