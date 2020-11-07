@@ -109,7 +109,8 @@ namespace DataLayer
                 componente = GetInt(row,"idComponente"),
                 idTipoUsuario = GetInt(row, "idTipoAcceso"),
                 nAprobacion = GetInt(row,"idNivelAprobacion"),
-                fechaCaducidad = GetDateTime(row, "fechaCaducidad")
+                fechaCaducidad = GetDateTime(row, "fechaCaducidad"),
+                CategoriasUsuario = GetInt(row, "categoriasUsuario")//Randy Gordon
             };
         }
 

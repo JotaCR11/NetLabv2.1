@@ -1,0 +1,12 @@
+﻿
+@{
+    ViewBag.Title = "Seleccionar Categoria";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+
+<h2>Seleccione el Menú al que desea ingresar</h2>
+
+<div class="btn-group-vertical btn-group-lg" role="group">
+    @Html.ActionLink("Diagnóstico", "SeleccionarCategoria", "Login", new { usuariocategoria = 1 }, new { @class = "btn btn-primary", @title = "Diagnostico" })
+    @Html.ActionLink("PEED", "SeleccionarCategoria", "Login", new { usuariocategoria = 2 }, new { @class = "btn btn-primary", @title = "PEED" })
+</div>

@@ -87,7 +87,8 @@ namespace NetLab.Controllers
                     if (Session["menuData"] == null)
                     {
                         var dal = new UsuarioDal();
-                        permisos = dal.getMenuUsuario(Logueado.idUsuario);
+                        int categoriaUsuario = Session["UsuarioCategoriaSeleccionado"] == null ? 1 : (int)Session["UsuarioCategoriaSeleccionado"];
+                        permisos = dal.getMenuUsuario(Logueado.idUsuario, categoriaUsuario);
 
                         Session["menuData"] = permisos;
                     }
