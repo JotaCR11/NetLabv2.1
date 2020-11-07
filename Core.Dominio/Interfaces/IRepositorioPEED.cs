@@ -13,6 +13,8 @@ namespace Core.Dominio.Interfaces
 
         List<PEEDEvaluacion> ObtenerEvaluaciones();
         List<PEEDEvaluacion> ObtenerEvaluaciones(string filtro);
+        PEEDEvaluacion ObtenerEvaluacionPorId(int IdEvaluacion);
+        void EditarEvaluacion(PEEDEvaluacion evaluacion);
         List<PEEDPanel> ObtenerPaneles(int idEvaluacion);
         List<PEEDPanel> ObtenerPaneles(int idEvaluacion, string filtro);
         List<PEEDMaterial> ObtenerMateriales(int idPanel);

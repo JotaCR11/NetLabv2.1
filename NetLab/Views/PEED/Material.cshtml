@@ -42,6 +42,72 @@
             });
         });
 
+        function ValidarExpecieNegativo() {
+            let varFalciparum = document.getElementById("EspecieF").checked;
+            let varVivax = document.getElementById("EspecieV").checked;
+            let varNegativo = document.getElementById("EspecieNegativo").checked;
+            if (varNegativo == true) {
+                if (varFalciparum == true) {
+                    $("#EspecieF").prop('checked', false);
+                    $(".divFalciparum").addClass("hidden");  
+                }
+                if (varVivax == true) {
+                    $("#EspecieV").prop('checked', false);
+                    $(".divVivax").addClass("hidden");
+                }
+                $("#EstadioFS").prop('checked', false);
+                $("#EstadioFA").prop('checked', false);
+                $("#EstadioVS").prop('checked', false);
+                $("#EstadioVA").prop('checked', false);
+                ValidacionEstadio();
+            }
+        }
+
+        function ValidarEspecie()
+        {
+            let varFalciparum = document.getElementById("EspecieF").checked;
+            let varVivax = document.getElementById("EspecieV").checked;
+            let varNegativo = document.getElementById("EspecieNegativo").checked;
+
+            if (varFalciparum == true) {
+                $(".divFalciparum").removeClass("hidden");
+                if (varNegativo == true) {
+                    $("#EspecieNegativo").prop('checked', false);
+                }
+            } else {
+                $(".divFalciparum").addClass("hidden");
+            }
+
+            if (varVivax == true) {
+                $(".divVivax").removeClass("hidden");
+                if (varNegativo == true) {
+                    $("#EspecieNegativo").prop('checked', false);
+                }
+            } else {
+                $(".divVivax").addClass("hidden");
+            }                      
+
+        }
+
+        function ValidacionEstadio()
+        {
+            let varFAsexuado = document.getElementById("EstadioFA").checked;
+            let varVAsexuado = document.getElementById("EstadioVA").checked;
+
+            if (varFAsexuado == true) {
+                $(".densidadfa").removeClass("hidden");
+            } else {
+                $(".densidadfa").addClass("hidden");
+            }
+
+            if (varVAsexuado == true) {
+                $(".densidadva").removeClass("hidden");
+            } else {
+                $(".densidadva").addClass("hidden");
+            }
+
+        }
+
         function CargarNuevoAgregarMaterial() {
             $.ajax({
                 url: "/PEED/CargarNuevoAgregarMaterial",

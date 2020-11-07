@@ -63,6 +63,25 @@ namespace Core.Dominio.Repositorios
                 return db.SingleById<PEEDEvaluacion>(idEvaluacion).Nombre;
             }
         }
+        public PEEDEvaluacion ObtenerEvaluacionPorId(int IdEvaluacion)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDEvaluacion>()
+                        .Include(x => x.EstablecimientoEvaluado)
+                        .Include(x => x.EstablecimientoEvaluador)
+                        .Include(x => x.Enfermedad)
+                        .Where(x => x.IdEvaluacion.Equals(IdEvaluacion)).FirstOrDefault();
+            }
+        }
+
+        public void EditarEvaluacion(PEEDEvaluacion evaluacion)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                db.Update(evaluacion);
+            }
+        }
         #endregion
 
         #region Panel

@@ -27,6 +27,9 @@
 <div id="divagregarevaluacion" style="display:none;padding-top:25px;">
 </div>
 
+<div id="diveditarevaluacion" style="display:none;padding-top:25px;">
+</div>
+
 <div id="divpaneles"></div>
 @section Scripts{
     <script type="text/javascript">
@@ -52,7 +55,7 @@
                 $("#divindex").hide();
             });
 
-            
+                        
         });
 
         function ObtenerEvaluaciones(inicial) {
@@ -70,6 +73,7 @@
                     $("#divevaluaciones").html(response);
                     $("#divevaluaciones").show();
                     CargarObtenerPaneles();
+                    CargarEditarEvaluacion();
                 }
             });
         }
@@ -127,6 +131,19 @@
             });
         }
 
+        //function CargarEditarEvaluacion(id) {
+        //    $.ajax({
+        //        url: "/PEED/CargarEditarEvaluacion",
+        //        type: "GET",
+        //        cache: false,
+        //        data: { idEvaluacion: id},
+        //        success: function (response) {
+        //            $("#diveditarevaluacion").html(response);
+        //            AgregarEvaluacion();
+        //        }
+        //    });
+        //}
+
         function CargarObtenerPaneles() {
             $(".verpaneles").click(function (e) {
                 e.preventDefault();
@@ -147,6 +164,57 @@
                     $("#divpaneles").html(response);
                     $("#divpaneles").show();
                 }
+            });
+        }
+
+        function CargarEditarEvaluacion() {
+            $(".editarevaluacion").click(function (e) {
+                e.preventDefault();
+                ObtenerEditarEvaluacion($(this).data("evaluacionid"));
+            });
+        }
+
+        function ObtenerEditarEvaluacion(evaluacionId) {
+            console.log(123);
+            $("#diveditarevaluacion").hide();
+            $.ajax({
+                url: URL_BASE + "PEED/EditarEvaluacion",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idEvaluacion: evaluacionId },
+                success: function (response) {
+                    $("#diveditarevaluacion").html(response);
+                    $("#diveditarevaluacion").show();
+                    GuardarEditarEvaluacion();
+                }
+            });
+        }
+
+        function GuardarEditarEvaluacion() {
+            $("#btnEditarEvaluacion").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/EditarEvaluacion",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        IdEvaluacion: $("#IdEvaluacion").val(),
+                        Nombre: $("#Nombre").val(),
+                        IdLaboratorioEvaluador: $("#IdLaboratorioEvaluador").val(),
+                        IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
+                        Ordenamiento: $("#Ordenamiento").val(),
+                        IdEnfermedad: $("#EnfermedadId").val()
+                    },
+                    success: function (response) {
+                        $("#divevaluaciones").html(response);//esto es para actualizar el listado de evaluaciones luego del editar, en el controller dbee haber un redirecttoaction
+                        $("#divindex").show();//esto es para mostrar el div del listado de evaluaciones
+
+                        $("#diveditarevaluacion").hide();//esto oculta el div del editar evaluacion
+                        $("#diveditarevaluacion").html('');//revisar si esto funciona, la idea es que el div quede vacio
+                        CargarNuevoAgregarEvaluacion();//esto solo es para referenciar la funcionalidad de que puedan agregar un nuevo examen, como son partial a veces no agarra luego el js
+                        return false;
+                    }
+                });
             });
         }
     </script>
