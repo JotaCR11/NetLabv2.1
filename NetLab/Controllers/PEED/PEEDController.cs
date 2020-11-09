@@ -3,6 +3,7 @@ using Core.Dominio.Interfaces;
 using Core.Dominio.Repositorios;
 using Core.Modelo;
 using System;
+using System.Linq;
 using System.Web.Mvc;
 using System.Web.Mvc.Html;
 using static Core.Comun.Enums;
@@ -68,6 +69,13 @@ namespace NetLab.Controllers
             return RedirectToAction("ObtenerEvaluaciones", new { inicial = true });
         }
 
+        public ActionResult FinalizarEvaluacion(int idEvaluacion)
+        {
+            _repoPEED.FinalizarEvaluacion(idEvaluacion);
+            return RedirectToAction("Evaluacion");
+        }
+
+        //Registrador - Ingreso de Resultados
         public ActionResult RegistroEvaluacion()
         {
             return View();
@@ -75,8 +83,26 @@ namespace NetLab.Controllers
 
         public ActionResult ObtenerEvaluacionesRegistradas(bool inicial, string filtro)
         {
-            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluaciones() : _repoPEED.ObtenerEvaluaciones(filtro);
+            //var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluacionesFinalizadas() : _repoPEED.ObtenerEvaluaciones(filtro);
+            var lista = _repoPEED.ObtenerEvaluacionesFinalizadas();
             return PartialView("_Evaluaciones_Registradas", lista);
+        }
+
+        public ActionResult IngresarResultados(int idEvaluacion)
+        {
+            var evaluacion = _repoPEED.ObtenerEvaluacionPorId(idEvaluacion);
+            var panel = _repoPEED.ObtenerPaneles(idEvaluacion).FirstOrDefault();
+            ViewBag.NombreEvaluacion = evaluacion.Nombre;
+            ViewBag.IdPanel = panel.IdPanel;
+            ViewBag.NombrePanel = panel.NroCodigo;
+            ViewBag.IdEvaluacion = panel.IdEvaluacion;
+            return View();
+        }
+
+        public ActionResult FinalizarEvaluacionEvaluado(int idEvaluacion)
+        {
+            _repoPEED.FinalizarEvaluacionEvaluado(idEvaluacion);
+            return RedirectToAction("RegistroEvaluacion");
         }
 
         #endregion
@@ -152,6 +178,41 @@ namespace NetLab.Controllers
         {
             return PartialView("_Crear_Material", new PEEDMaterial { IdPanel = idPanel });
         }
+
+        public ActionResult CargarEditarMaterial(int idMaterial)
+        {
+            var material =_repoPEED.ObtenerMaterialPorId(idMaterial);
+            return PartialView("_Editar_Material", material);
+        }
+
+        [HttpPost]
+        public ActionResult EditarMaterial(PEEDMaterial model)
+        {
+            _repoPEED.EditarMaterial(model);
+            return RedirectToAction("ObtenerMateriales", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+        }
+
+        public ActionResult CargarEditarMaterialEvaluado(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerMaterialPorId(idMaterial);
+            return PartialView("_Editar_Material_Evaluado", material);
+        }
+
+        [HttpPost]
+        public ActionResult EditarMaterialEvaluado(PEEDMaterial model)
+        {
+            model.UsuarioRegistroEvaluado = Logueado.idUsuario;
+            model.FechaRegistroEvaluado = DateTime.Now;
+            _repoPEED.EditarMaterialEvaluado(model);
+            return RedirectToAction("ObtenerMaterialesEvaluado", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+        }
+
+        public ActionResult ObtenerMaterialesEvaluado(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMateriales(idPanel) : _repoPEED.ObtenerMateriales(idPanel, filtro);
+            return PartialView("_Materiales_Evaluado", lista);
+        }
+
         #endregion
     }
 }

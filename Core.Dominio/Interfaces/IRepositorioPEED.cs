@@ -25,5 +25,11 @@ namespace Core.Dominio.Interfaces
         PEEDPanel ObtenerPanelPorId(int idPanel);
 
         bool ExisteMaterialPorNroCodigo(int idPanel, string nroCodigo);
+        void EditarMaterial(PEEDMaterial material);
+        PEEDMaterial ObtenerMaterialPorId(int idMaterial);
+        void FinalizarEvaluacion(int idEvaluacion);
+        List<PEEDEvaluacion> ObtenerEvaluacionesFinalizadas();
+        void FinalizarEvaluacionEvaluado(int idEvaluacion);
+        void EditarMaterialEvaluado(PEEDMaterial material);
     }
 }

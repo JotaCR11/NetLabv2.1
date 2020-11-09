@@ -4,15 +4,15 @@
     {
         public enum PEEDOrdenamiento
         {
-            Az=0,
-            Za=1
+            Az = 0,
+            Za = 1
         }
 
         public enum Ordenamiento
         {
-            A =1,
-            B=2,
-            C=3,
+            A = 1,
+            B = 2,
+            C = 3,
             D,
             E,
             F,
@@ -36,6 +36,14 @@
             X,
             Y,
             Z
+        }
+
+        public enum EstadoEvaluacion
+        {
+            Inactivo = 0,
+            Activo = 1,
+            Registrado = 2,//Configurador
+            Finalizado = 3//Evaluado respondió la evaluación
         }
     }
 }

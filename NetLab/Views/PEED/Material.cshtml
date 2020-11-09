@@ -5,26 +5,12 @@
 <input type="hidden" id="panelId" name="panelId" value="@panelId" />
 <h2 class="text-primary">Configuración de Material</h2>
 
-<div id="divagregarmaterial" style="padding-top:10px;">
+<div id="diveditarmaterial" style="padding-top:10px;">
 </div>
 
 <div id="divindex" style="padding-top:25px;">
-    @*<fieldset class="default">
-        <legend class="default">
-            <span>Listado de Materiales de Panel @ViewBag.NombrePanel</span>
-        </legend>
-        <div>
-            <div>
-                <div class="form-group">
-                    <label for="nombreevaluacion">Nro. Código</label>
-                    <input type="text" class="form-control" id="nrocodigofiltro" placeholder="Ingrese nombre" />
-                </div>
-                <button type="button" id="buscarmateriales" class="btn btn-primary">Buscar</button>
-                <button type="button" id="agregarmaterial" class="btn btn-primary">Nuevo</button>
-            </div>
-        </div>
-    </fieldset>*@
     <div id="divmateriales" style="padding-top:25px;"></div>
+    @Html.RouteLink("Finalizar Evaluación", new { controller = "PEED", action = "FinalizarEvaluacion", idEvaluacion = ViewBag.IdEvaluacion }, new { @class = "btn btn-primary" })
 </div>
 
 <div style="padding-top:20px;">
@@ -34,7 +20,6 @@
 @section Scripts{
     <script type="text/javascript">
         $(function () {
-            CargarNuevoAgregarMaterial();
             ObtenerMateriales(true);
 
             $("#buscarmateriales").click(function () {
@@ -108,14 +93,22 @@
 
         }
 
-        function CargarNuevoAgregarMaterial() {
+        function CargarEditarMaterial() {
+            $(".editarmaterial").click(function (e) {
+                e.preventDefault();
+                EditarMaterial($(this).data("materialid"));
+            });
+        }
+
+        function EditarMaterial(idmaterial) {
+            console.log("idmaterial: ", idmaterial);
             $.ajax({
-                url: "/PEED/CargarNuevoAgregarMaterial",
+                url: "/PEED/CargarEditarMaterial",
                 type: "GET",
                 cache: false,
-                data: { idPanel: $("#panelId").val() },
+                data: { idMaterial: idmaterial },
                 success: function (response) {
-                    $("#divagregarmaterial").html(response);
+                    $("#diveditarmaterial").html(response);
                     AgregarMaterial();
                     CancelarCrearMaterial();
                 }
@@ -127,12 +120,12 @@
                 e.preventDefault();
                 $("#divindex").show();
                 $("#divagregarpanel").hide();
-                CargarNuevoAgregarMaterial();
+                EditarMaterial($(this).data("materialid"));
             });
         }
 
         function AgregarMaterial() {
-            $("#btnAgregarMaterial").click(function (e) {
+            $("#btnGuardarMaterial").click(function (e) {
                 e.preventDefault();
                 var EspecieF = document.getElementById("EspecieF").checked;
                 var EspecieV= document.getElementById("EspecieV").checked;
@@ -146,12 +139,12 @@
                 //var datoscompletos = RevisarDatosObligatoriosagregarpanel();
                 //if (datoscompletos == true) {
                 $.ajax({
-                    url: "/PEED/CrearMaterial",
+                    url: "/PEED/EditarMaterial",
                     type: "POST",
                     cache: false,
                     data: {
+                        IdMaterial: $("#idmaterialeditar").val(),
                         IdPanel: $("#panelId").val(),
-                        NroCodigo: $("#NroCodigo").val(),
                         //
                         EspecieF: EspecieF,
                         EspecieV: EspecieV,
@@ -172,7 +165,8 @@
                     success: function (response) {
                         $("#divmateriales").html(response);
                         $("#divindex").show();
-                        CargarNuevoAgregarMaterial();
+                        CargarEditarMaterial();
+                        $("#diveditarmaterial").hide();
                         return false;
                     }
                 });
@@ -192,6 +186,7 @@
                     //console.log("response: ", response);
                     $("#divmateriales").html(response);
                     //$("#divpaneles").show();
+                    CargarEditarMaterial();
                 }
             });
         }

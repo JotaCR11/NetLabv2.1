@@ -4,26 +4,24 @@
     string panelCodigo = Model.Any() ? Model.First().Panel.NroCodigo : string.Empty;
 }
 
-<h3>@panelCodigo</h3>
-<div class="table-responsive">
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Nro. Código</th>
-                <th>Especie</th>
-                <th>Estadio</th>
-                <th>Densidad</th>
-            </tr>
-        </thead>
-        <tbody>
-            @if (Model.Any())
-            {
-                int contador = 0;
-                foreach (var item in Model)
+@if (Model.Any())
+{
+    <h3>@panelCodigo</h3>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nro. Código</th>
+                    <th>Especie</th>
+                    <th>Estadio</th>
+                    <th>Densidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
                 {
-                    contador++;
                     <tr>
-                        <td>@string.Format("{0:000}", contador)</td>
+                        <td>@item.NroCodigo</td>
                         <td>
                             @if (item.EspecieF)
                             {
@@ -74,14 +72,11 @@
                         </td>
                     </tr>
                 }
-            }
-            else
-            {
-                <tr>
-                    <td colspan="4">No existen registros.</td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
-
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <h3>No hay registros para este panel</h3>
+}

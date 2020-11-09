@@ -44,6 +44,19 @@ namespace Core.Modelo
             public int DensidadVA { get; set; }//Vivax-Asexuado
             public double DensidadPeso { get; set; }
             public int Estado { get; set; }
+            //EVALUADO
+            public bool EspecieFEvaluado { get; set; }//Falciparum
+            public bool EspecieVEvaluado { get; set; }//Vivax
+            public bool EspecieNegativoEvaluado { get; set; }
+            public bool EstadioFSEvaluado { get; set; }//Falciparum-Sexuado
+            public bool EstadioFAEvaluado { get; set; }//Falciparum-Asexuado
+            public bool EstadioVSEvaluado { get; set; }//Vivax-Sexuado
+            public bool EstadioVAEvaluado { get; set; }//Vivax-Asexuado
+            public bool EstadioNegativoEvaluado { get; set; }
+            public int DensidadFAEvaluado { get; set; }//Falciparum-Asexuado
+            public int DensidadVAEvaluado { get; set; }//Vivax-Asexuado
+            public DateTime? FechaRegistroEvaluado { get; set; }
+            public int UsuarioRegistroEvaluado { get; set; }
         }
 
         [PrimaryKey("IdPanel", AutoIncrement = true)]
@@ -101,8 +114,16 @@ namespace Core.Modelo
 
             [ForeignKey("IdEnfermedad")]
             public int IdEnfermedad { get; set; }
-
-
+            [Ignore]
+            public string EstadoString
+            {
+                get
+                {
+                    return ((EstadoEvaluacion)Estado).ToString();
+                }
+                set { }
+            }
+            public List<PEEDPanel> Paneles { get; set; }
         }
     }
 

@@ -8,8 +8,8 @@
                 <th>Lab. Evaluador</th>
                 <th>Panel</th>
                 <th>Nombre</th>
-                <th>Evaluación</th>
-                <th>Resultado</th>
+                <th>Enfermedad</th>
+                <th>Estado</th>
                 <th>Acciones</th>
             </tr>
         </thead>
@@ -20,13 +20,12 @@
                 {
             <tr>
                 <td>@item.EstablecimientoEvaluador.Nombre</td>
-                <td></td>
+                <td>@string.Join(",", item.Paneles.Select(x=> x.NroCodigo))</td>
                 <td>@item.Nombre</td>
                 <td>@item.Enfermedad.Nombre</td>
+                <td>@(item.Estado == 3 ? "Terminado" : (item.Estado == 2 ? "Pendiente" : ""))</td>
                 <td>
-                </td>
-                <td>
-                    @*@Html.ActionLink(" ", "Panel", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-plus-circle agregarpanellink", @title = "Agregar Panel" })*@
+                    @Html.ActionLink(" ", "IngresarResultados", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-pencil", @title = "Ingresar Resultados" })
                 </td>
             </tr>
                 }
@@ -34,7 +33,7 @@
             else
             {
                 <tr>
-                    <td colspan="8">No existen registros.</td>
+                    <td colspan="6">No existen registros.</td>
                 </tr>
             }
         </tbody>

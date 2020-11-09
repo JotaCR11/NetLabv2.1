@@ -60,6 +60,10 @@
     <Compile Include="Repositorios\RepositorioPEED.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Core.Comun\Core.Comun.csproj">
+      <Project>{10830D20-02D7-4B77-8303-8730884BEABB}</Project>
+      <Name>Core.Comun</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Core.Modelo\Core.Modelo.csproj">
       <Project>{20CE2F9B-71BA-4368-B895-4ECFD41987E4}</Project>
       <Name>Core.Modelo</Name>

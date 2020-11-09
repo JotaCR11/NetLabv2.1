@@ -10,16 +10,15 @@
         <legend class="default">
             <span>Listado de Evaluaciones</span>
         </legend>
-        <div>
+        @*<div>
             <div class="prtesteval">
                 <div class="form-group">
                     <label for="nombreevaluacion">Nombre Evaluación</label>
                     <input type="text" class="form-control" id="nombrefiltro" placeholder="Ingrese nombre" />
                 </div>
                 <button type="button" id="buscarevaluaciones" class="btn btn-primary">Buscar</button>
-                <button type="button" id="agregarevaluacion" class="btn btn-primary">Nuevo</button>
             </div>
-        </div>
+        </div>*@
     </fieldset>
     <div id="divevaluaciones" style="padding-top:25px;"></div>
 </div>
@@ -45,7 +44,7 @@
 
         function ObtenerEvaluaciones(inicial) {
             $.ajax({
-                url: URL_BASE + "PEED/ObtenerEvaluaciones",
+                url: URL_BASE + "PEED/ObtenerEvaluacionesRegistradas",
                 type: 'GET',
                 contentType: 'application/json',
                 //dataType: "json",
