@@ -213,6 +213,10 @@
                 });
             }
             var criterio = rechazo.toString();
+            if (criterio.length == 0) {
+                alert("Debe elegir algun criterio de rechazo.");
+                ok = 1;
+            }
             if (codificacion == "") {
                 alert("Código de muestra inválido");
                 ok = 1;
@@ -231,6 +235,7 @@
                     success: function (response) {
                         alert(response);
                         $('#idPaciente').val('');
+                        $('#tipoDocumento').val('0');
                         $('#nroDocumento').val('');
                         $('#nombres').val('');
                         $('#apePaterno').val('');
@@ -240,6 +245,9 @@
                         $('#nombres').attr('readonly', false);
                         $('#apePaterno').attr('readonly', false);
                         $('#apeMaterno').attr('readonly', false);
+                        res = null;
+                        criterio = null;
+                        $("#ListaRechazos").css("display", "none");
                     },
                 });
             }
