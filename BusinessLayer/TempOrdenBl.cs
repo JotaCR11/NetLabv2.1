@@ -87,11 +87,11 @@ namespace BusinessLayer
 
         //}
 
-        public string InsertPreRecepcion(int tipoValidacion, Guid idPaciente, string codificacion, int idusuario)
+        public string InsertPreRecepcion(int tipoValidacion, Guid idPaciente, string codificacion, int idusuario, string rechazo)
         {
             using (var TempordenDal = new TempOrdenDal())
             {
-                return TempordenDal.InsertPreRecepcion(tipoValidacion, idPaciente, codificacion, idusuario);
+                return TempordenDal.InsertPreRecepcion(tipoValidacion, idPaciente, codificacion, idusuario,rechazo);
             }
         }
     }

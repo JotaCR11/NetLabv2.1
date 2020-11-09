@@ -88,14 +88,7 @@
     <div id="ListaRechazos" class="form-group" style="display:none">
         @Html.LabelFor(model => model.ListRechazos, "Rechazos", new { @class = "control-label col-md-3" })
         <div id="criterios" class="col-md-3">
-            @*@Html.DropDownListFor(model => model.idCriterioRechazo, Model.ListRechazos, new { @id = "idCriterioRechazo", @multiple = "multiple", @class = "form-control criterioRechazo" })*@
-            <select id="myselect" class="criterioRechazo">
-                @foreach (var item in Model.ListRechazos)
-                {
-                    <option value="@item.Value">@item.Text</option>
-                }
-            </select>
-
+            @Html.DropDownListFor(model => model.idCriterioRechazo, Model.ListRechazos, new { @id = "idCriterioRechazo", @multiple = "multiple", @class = "form-control criterioRechazo" })
         </div>
     </div>
 
@@ -212,18 +205,14 @@
             var tipoValidacion = $('#tipoValidacion').val();
             var idPaciente = $('#idPaciente').val();
             var rechazo = [];
-            var rechazo2 = [];
             var ok = 0;
-            debugger;
-            var myOpts = document.getElementById('myselect').options;
-            rechazo = $("#myselect").val()
-            
+            debugger;          
             if (tipoValidacion == 1) {
-                $('#criterios input:checked').each(function () {
-                    rechazo.push($(this).attr('defaultCheck1'));
+                $.each($(".criterioRechazo option:selected"), function(){            
+                    rechazo.push($(this).val());
                 });
             }
-
+            var criterio = rechazo.toString();
             if (codificacion == "") {
                 alert("Código de muestra inválido");
                 ok = 1;
@@ -231,14 +220,14 @@
             if (idPaciente == "") {
                 alert("Debe validar el registro del paciente.");
                 ok = 1;
-            }
+            }    
                    
             if (ok == 0) {
                 $.ajax({
                     url: URL_BASE + "PreRecepcion/save",
                     cache: false,
                     method: "POST",
-                    data: { tipoValidacion: tipoValidacion, idPaciente: idPaciente, codificacion: codificacion },
+                    data: { tipoValidacion: tipoValidacion, idPaciente: idPaciente, codificacion: codificacion, rechazo: criterio },
                     success: function (response) {
                         alert(response);
                         $('#idPaciente').val('');

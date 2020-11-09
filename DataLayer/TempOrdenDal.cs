@@ -98,13 +98,14 @@ namespace DataLayer
         //    ExecuteNonQuery(objCommand);
         //}
 
-        public string InsertPreRecepcion(int tipoValidacion, Guid idPaciente, string codificacion, int idusuario)
+        public string InsertPreRecepcion(int tipoValidacion, Guid idPaciente, string codificacion, int idusuario, string rechazo)
         {
             var objCommand = GetSqlCommand("pNLI_MuestraPreRecepcion");
             InputParameterAdd.Int(objCommand, "tipoValidacion", tipoValidacion);
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
             InputParameterAdd.Varchar(objCommand, "codificacion", codificacion);
             InputParameterAdd.Int(objCommand, "idusuario", idusuario);
+            InputParameterAdd.Varchar(objCommand, "rechazo", rechazo);
             return objCommand.ExecuteScalar().ToString();
         }
     }
