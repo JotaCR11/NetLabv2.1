@@ -3470,13 +3470,29 @@ namespace NetLab.Controllers
             return View(orden);
         }
 
-        public string FinalizarOrdenROM(Orden orden)
+        public ActionResult FinalizarOrdenROM(Orden orden)
         {
-            string finalizar = "";
-            orden.IdUsuarioEdicion = Logueado.idUsuario;
-            var bl = new OrdenBl();
-            finalizar = bl.FinalizarOrdenROM(orden);
-            return finalizar;           
+            try
+            {
+                orden.IdUsuarioEdicion = Logueado.idUsuario;
+                var fechatmp = Request.Form["FechaObtencion"];
+                var fecha = fechatmp.Split('/');
+                var fechaColeccion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]),
+                    Convert.ToInt32(fecha[0]));
+
+                var horatmp = Request.Params["horaMuestra"];
+                var hora = horatmp.Split(':');
+                var horaColeccion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]),
+                    Convert.ToInt32(fecha[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);
+
+                var bl = new OrdenBl();
+                bl.FinalizarOrdenROM(orden);
+                return RedirectToAction("BusquedaMuestrasIngresadas", "OrdenMuestra");
+            }
+            catch (Exception)
+            {
+                throw;
+            }
         }
     }
 }

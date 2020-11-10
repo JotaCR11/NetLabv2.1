@@ -3308,11 +3308,11 @@ namespace DataLayer
             return dataTable;
         }
 
-        public string FinalizarOrdenROM(Orden orden)
+        public void FinalizarOrdenROM(Orden orden)
         {
             var objCommand = GetSqlCommand("pNLU_FinalizarOrdenROM");
             InputParameterAdd.Guid(objCommand, "idOrden", orden.idOrden);
-            InputParameterAdd.Int(objCommand, "idProyecto", orden.idProyecto);
+            InputParameterAdd.Int(objCommand, "idProyecto", orden.Proyecto.IdProyecto);
             InputParameterAdd.Varchar(objCommand, "nroOficio", orden.nroOficio);
             InputParameterAdd.DateTime(objCommand, "fechaSolicitud", orden.fechaSolicitud);
             InputParameterAdd.DateTime(objCommand, "fechaIngresoINS", orden.fechaIngresoINS);
@@ -3322,7 +3322,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "solicitante", orden.solicitante);
             InputParameterAdd.Varchar(objCommand, "observacion", orden.observacion);
             InputParameterAdd.Int(objCommand, "idUsuario", orden.IdUsuarioEdicion);
-            return objCommand.ExecuteScalar().ToString();
+            ExecuteNonQuery(objCommand);
         }
 
     }

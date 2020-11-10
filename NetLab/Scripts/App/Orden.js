@@ -1065,7 +1065,8 @@ $('body').on('click', '#btnImprimir', function (e) {
 });
 
 
-$("#btnFinalizarOrden").click(function () {
+$("#btnFinalizarOrden").click(function (e) {
+    e.preventDefault();
     debugger;
     var Orden = new Object();
     Orden.idOrden = $('#idOrden').val();
@@ -1073,7 +1074,7 @@ $("#btnFinalizarOrden").click(function () {
     Orden.nroOficio = $('#nroOficio').val();
     Orden.fechaIngresoINS = $('#fechaIngresoINS').val();
     Orden.fechaReevaluacionFicha = $('#fechaReevaluacionFicha').val();
-    Orden.FechaObtencion = $('#fechaMuestra').val();
+    var FechaObtencion = $('#fechaMuestra').val();
     Orden.hora = $('#horaMuestra').val();
     Orden.solicitante = $('#solicitante').val();
     Orden.observacion = $('#observacion').val();
@@ -1090,20 +1091,22 @@ $("#btnFinalizarOrden").click(function () {
     }
 
     if (ok == 0) {
-        $.ajax({
-            url: URL_BASE + "Orden/FinalizarOrdenROM",
-            cache: false,
-            method: "POST",
-            data: {
-                orden : Orden
-            },
-            success: function (response) {
-                if (response == '1') {
-                    jAlert("Orden finalizada correctamente.", "Registro Correcto", function () {
-                        window.location.href = 'OrdenMuestra/BusquedaMuestrasIngresadas';
-                    });
-                }
-            },
-        });
+        $("#frmFinalizarOrden").submit();
+        //$.ajax({
+        //    url: URL_BASE + "Orden/FinalizarOrdenROM",
+        //    cache: false,
+        //    method: "POST",
+        //    data: {
+        //        orden : Orden
+        //    },
+        //    success: function (response) {
+        //        if (response == '1') {
+        //            jAlert("Orden finalizada correctamente.", "Registro Correcto", function () {
+        //                window.location.href = 'OrdenMuestra/BusquedaMuestrasIngresadas';
+        //            });
+        //        }
+        //    },
+        //});
     }
+    return ok;
 });
