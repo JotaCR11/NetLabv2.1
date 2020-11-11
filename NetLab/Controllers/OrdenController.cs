@@ -3475,18 +3475,18 @@ namespace NetLab.Controllers
             try
             {
                 orden.IdUsuarioEdicion = Logueado.idUsuario;
-                var fechatmp = Request.Form["FechaObtencion"];
+                var fechatmp = Request.Form["FechaColeccion"];
                 var fecha = fechatmp.Split('/');
-                var fechaColeccion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]),
+                orden.FechaObtencion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]),
                     Convert.ToInt32(fecha[0]));
 
-                var horatmp = Request.Params["horaMuestra"];
+                var horatmp = Request.Params["HoraColeccion"];
                 var hora = horatmp.Split(':');
                 var horaColeccion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]),
                     Convert.ToInt32(fecha[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);
 
                 var bl = new OrdenBl();
-                bl.FinalizarOrdenROM(orden);
+                bl.FinalizarOrdenROM(orden,horaColeccion);
                 return RedirectToAction("BusquedaMuestrasIngresadas", "OrdenMuestra");
             }
             catch (Exception)

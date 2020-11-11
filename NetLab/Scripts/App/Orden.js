@@ -1069,26 +1069,28 @@ $("#btnFinalizarOrden").click(function (e) {
     e.preventDefault();
     debugger;
     var Orden = new Object();
-    Orden.idOrden = $('#idOrden').val();
-    Orden.idProyecto = $('#Proyectoval').val();
-    Orden.nroOficio = $('#nroOficio').val();
-    Orden.fechaIngresoINS = $('#fechaIngresoINS').val();
-    Orden.fechaReevaluacionFicha = $('#fechaReevaluacionFicha').val();
+    //Orden.idOrden = $('#idOrden').val();
+    //Orden.idProyecto = $('#Proyectoval').val();
+    //Orden.nroOficio = $('#nroOficio').val();
+    var fechaIngresoINS = $('#fechaIngresoINS').val();
+    var fechaReevaluacionFicha = $('#fechaReevaluacionFicha').val();
     var FechaObtencion = $('#fechaMuestra').val();
-    Orden.hora = $('#horaMuestra').val();
-    Orden.solicitante = $('#solicitante').val();
-    Orden.observacion = $('#observacion').val();
-    Orden.fechaSolicitud = $('#fechaSolicitud').val();
+    var hora = $('#horaMuestra').val();
+    var solicitante = $('#solicitante').val();
+    //Orden.observacion = $('#observacion').val();
+    //Orden.fechaSolicitud = $('#fechaSolicitud').val();
     var ok = 0;
 
-    if (Orden.fechaMuestra == "01/01/0001") {
+    if (FechaObtencion == "01/01/0001") {
         jAlert("Debe ingresar la fecha de obtención de muestra","Aviso");
         ok = 1;
     }
-    if (Orden.solicitante == "" || Orden.solicitante == undefined) {
+    if (solicitante == "" || solicitante == undefined) {
         jAlert("Debe seleccionar el solicitante", "Aviso");
         ok = 1;
     }
+    $('#FechaColeccion').val(FechaObtencion);
+    $('#HoraColeccion').val(hora);
 
     if (ok == 0) {
         $("#frmFinalizarOrden").submit();

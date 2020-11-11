@@ -1153,11 +1153,11 @@ namespace BusinessLayer
             }
         }
 
-        public void FinalizarOrdenROM(Orden orden)
+        public void FinalizarOrdenROM(Orden orden, DateTime horaColeccion)
         {
             using (var dal = new OrdenDal())
             {
-                dal.FinalizarOrdenROM(orden);
+                dal.FinalizarOrdenROM(orden,horaColeccion);
             }
         }
     }

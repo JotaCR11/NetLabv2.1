@@ -3308,7 +3308,7 @@ namespace DataLayer
             return dataTable;
         }
 
-        public void FinalizarOrdenROM(Orden orden)
+        public void FinalizarOrdenROM(Orden orden, DateTime horaColeccion)
         {
             var objCommand = GetSqlCommand("pNLU_FinalizarOrdenROM");
             InputParameterAdd.Guid(objCommand, "idOrden", orden.idOrden);
@@ -3318,7 +3318,7 @@ namespace DataLayer
             InputParameterAdd.DateTime(objCommand, "fechaIngresoINS", orden.fechaIngresoINS);
             InputParameterAdd.DateTime(objCommand, "fechaReevaluacionFicha", orden.fechaReevaluacionFicha);
             InputParameterAdd.DateTime(objCommand, "FechaObtencion", orden.FechaObtencion);
-            //InputParameterAdd.Varchar(objCommand, "hora", orden.observacion);
+            InputParameterAdd.DateTime(objCommand, "hora",horaColeccion);
             InputParameterAdd.Varchar(objCommand, "solicitante", orden.solicitante);
             InputParameterAdd.Varchar(objCommand, "observacion", orden.observacion);
             InputParameterAdd.Int(objCommand, "idUsuario", orden.IdUsuarioEdicion);
