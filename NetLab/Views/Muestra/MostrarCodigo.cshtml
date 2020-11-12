@@ -348,20 +348,53 @@
             $(".lineal").parent("tr").find(".lineal").each(function () {
                 code += $(this).html() + ',';
             });
+            if (code.length < 1) {
+                jAlert('Debe ingresar algún código de muestra o lineal', 'Alerta');
+                return false;
+            }
+            fnExcelReport();
         } else {
             $(".codes").parent("tr").find(".codes").each(function () {
                 code += $(this).html() + ',';
             });
+
+            if (code.length < 1) {
+                jAlert('Debe ingresar algún código de muestra o lineal', 'Alerta');
+                return false;
+            }
+            var _code = code.slice(0, -1);
+            //window.location = URL_BASE + "Muestra/PrintCodigoSeleccionado?codes=" + code + "&tipo=" + tipo + ",_blank";
+            window.open(URL_BASE + "Muestra/PrintCodigoSeleccionado?codes=" + _code + "&tipo=" + tipo + ",_blank");
         }
 
-        if (code.length < 1) {
-            jAlert('Debe ingresar algún código de muestra o lineal', 'Alerta');
-            return false;
-        }
-        var code = code.slice(0, -1);
-        window.location = URL_BASE + "Muestra/PrintCodigoSeleccionado?codes=" + code + "&tipo=" + tipo + ",_blank";
+        
     }
 
+    function fnExcelReport() {
+        debugger;
+        var tab_text = "<table border='2px'><tr><b>Lista de codigos por imprimir</b></tr><tr bgcolor='#87AFC6'>";
+        var tab = document.getElementById('ForMx'); // id of table
+
+        for (var j = 0; j < tab.rows.length; j++) {
+            tab_text = tab_text + tab.rows[j].innerHTML + "</tr>";
+        }
+        tab_text = tab_text + "</table>";
+        var ua = window.navigator.userAgent;
+        var msie = ua.indexOf("MSIE ");
+
+        if (msie > 0 || !!navigator.userAgent.match(/Trident.*rv\:11\./))      // If Internet Explorer
+        {
+            txtArea1.document.open("txt/html", "replace");
+            txtArea1.document.write(tab_text);
+            txtArea1.document.close();
+            txtArea1.focus();
+            sa = txtArea1.document.execCommand("SaveAs", true, "Say Thanks to Sumit.xls");
+        }
+        else                 //other browser not tested on IE 11
+            sa = window.open('data:application/vnd.ms-excel,' + encodeURIComponent(tab_text));
+
+        return (sa);
+    }
     window.onload = function () {
         
 

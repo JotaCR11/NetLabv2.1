@@ -1965,7 +1965,7 @@ namespace NetLab.Controllers
         /// <param name="codificacion"></param>
         /// <param name="chkActualizarUbicacion"></param>
         /// <returns></returns>
-        public ActionResult Save(Orden orden, String idEstablecimiento, String hddDatoEESSOrigen, String CodigoUnicoOrigen,
+        public ActionResult  Save(Orden orden, String idEstablecimiento, String hddDatoEESSOrigen, String CodigoUnicoOrigen,
             String idEstablecimientoFrecuente, String hddDatoEESSEnvio, String CodigoUnicoEnvio,
             String[] fechaMuestra, String[] horaMuestra, int[] idDato,
             String codigoOrdenTmp, String ActualDepartamento, String ActualProvincia, String ActualDistrito,
@@ -3465,6 +3465,7 @@ namespace NetLab.Controllers
             OrdenBl ordenBl = new OrdenBl();
             Orden orden = ordenBl.GetOrdenById(Guid.Parse(idOrden));
             LoadNombreSolicitante(orden.solicitante);
+            CargarSeguroList();
             CargarProyectos();
             CargaUbigeoEstablecimiento();
             Session["orden"] = orden;
@@ -3475,25 +3476,21 @@ namespace NetLab.Controllers
         {
             try
             {
-                orden.IdUsuarioEdicion = Logueado.idUsuario;
+                var ordenSession = (Orden)Session["orden"];
+                Session["orden"] = null;
+                ordenSession.IdUsuarioEdicion = Logueado.idUsuario;
                 var fechatmp = Request.Form["FechaColeccion"];
                 var fecha = fechatmp.Split('/');
-                orden.FechaObtencion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]),
+                ordenSession.FechaObtencion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]),
                     Convert.ToInt32(fecha[0]));
 
                 var horatmp = Request.Params["HoraColeccion"];
                 var hora = horatmp.Split(':');
                 var horaColeccion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]),
                     Convert.ToInt32(fecha[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);
-
-                var bl = new OrdenBl();
-
-
-                var ordenSession = (Orden)Session["orden"];             
-
-
+                
                 //Edicion Orden Datos Clinicos, Observaciones
-                this.Session["ordenDatoClinicoListAgregados"] = ordenSession.ordenDatoClinicoList;
+                //this.Session["ordenDatoClinicoListAgregados"] = ordenSession.ordenDatoClinicoList;
                 var ordenBl = new OrdenBl();
                 List<Enfermedad> enfermedadListAgregados = new List<Enfermedad>();
                 enfermedadListAgregados = ordenSession.enfermedadList;
@@ -3588,27 +3585,20 @@ namespace NetLab.Controllers
                     }
                 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                bl.FinalizarOrdenROM(orden,horaColeccion);
+                ordenSession.Proyecto.IdProyecto = orden.Proyecto.IdProyecto;
+                ordenSession.fechaIngresoINS = orden.fechaIngresoINS;
+                ordenSession.fechaSolicitud = orden.fechaSolicitud;
+                ordenSession.solicitante = orden.solicitante;
+                ordenSession.nroOficio = orden.nroOficio;
+                ordenSession.observacion = orden.observacion;
+                ordenSession.fechaReevaluacionFicha = orden.fechaReevaluacionFicha;
+                ordenSession.Paciente.IdUsuarioEdicion = Logueado.idUsuario;
+                ordenBl.FinalizarOrdenROM(ordenSession, horaColeccion);
                 return RedirectToAction("BusquedaMuestrasIngresadas", "OrdenMuestra");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                throw;
+                throw ex;
             }
         }
     }
