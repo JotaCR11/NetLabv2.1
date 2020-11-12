@@ -37,7 +37,7 @@
                             <!-- Wrapper for slides -->
                             <div class="carousel-inner">
                                 <div class="item active">
-                                    <a href="">
+                                    <a data-toggle="modal" href="#exampleModalCenter">
                                         <img src="~/img/Comunicado.PNG" alt="Portada">
                                     </a>
                                     <div class="carousel-caption">
@@ -300,7 +300,13 @@
         window.onload = function () {
             $('#btnLogin').click(function () {
                 $('#frmLogin').submit();
-            });
+
+            }
+        });
+
+        //$(document).ready(function () {
+        //    //$('#exampleModalCenter').modal('toggle')
+        //});
 
             $('#txtUser').keyup(function (e) {
                 if (e.keyCode == 13) {
@@ -313,12 +319,6 @@
                     $('#frmLogin').submit();
                 }
             });
-
-            $(document).ready(function () {
-                $('#exampleModalCenter').modal('toggle')
-            });
-        };
-
     </script>
 }
 @*Alexander Buchelli - fin*@

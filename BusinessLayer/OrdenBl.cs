@@ -1152,5 +1152,33 @@ namespace BusinessLayer
                 return dal.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, fechaColeccion);
             }
         }
+
+        public void FinalizarOrdenROM(Orden orden, DateTime horaColeccion)
+        {
+            using (var dal = new OrdenDal())
+            {
+                dal.FinalizarOrdenROM(orden,horaColeccion);
+
+                //Update Dato Clinico
+                if (orden.enfermedadList != null) //orden.enfermedadList puede venir null? en que casos?
+                {
+                    foreach (var enfermedad in orden.enfermedadList)
+                    {
+                        foreach (var ordenDatoClinico in enfermedad.categoriaDatoList.Where(
+                            categoriaDato => categoriaDato.OrdenDatoClinicoList != null &&
+                            categoriaDato.OrdenDatoClinicoList.Count != 0).SelectMany(
+                            categoriaDato => categoriaDato.OrdenDatoClinicoList))
+                        {
+                            ordenDatoClinico.idOrden = orden.idOrden;
+                            ordenDatoClinico.IdUsuarioEdicion = orden.IdUsuarioEdicion;
+                            ordenDatoClinico.estatus = orden.estatus;
+                            ordenDatoClinico.Enfermedad = new Enfermedad { idEnfermedad = enfermedad.idEnfermedad };
+                            dal.InsertOrdenDatoClinicoEdicion(ordenDatoClinico);
+                        }
+
+                    }
+                }
+            }
+        }
     }
 }

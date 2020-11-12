@@ -47,21 +47,23 @@ namespace NetLab.Controllers
 
             var muestraBl = new MuestraBl();
             //Consulta si existen codigos sin utilizar.
-            var listaCodigos = muestraBl.ConsultaCodigosMuestra(cantidad, idEstablecimiento, idUsuario);
-            if (listaCodigos != null)
-            {
-                int mPendiente = listaCodigos.Count();
-                int cantRest = 0;
-                if (cantidad > mPendiente)
-                {
-                    cantRest = cantidad - mPendiente;
-                    muestraBl.GeneraCodigosMuestra(cantRest, idEstablecimiento, idUsuario, string.IsNullOrEmpty(chkcodigoLineal) ? 0 : 1);
-                }
-            }
-            else
-            {
-                muestraBl.GeneraCodigosMuestra(cantidad, idEstablecimiento, idUsuario, string.IsNullOrEmpty(chkcodigoLineal) ? 0 : 1);
-            }
+            //var listaCodigos = muestraBl.ConsultaCodigosMuestra(cantidad, idEstablecimiento, idUsuario);
+            //if (listaCodigos != null)
+            //{
+            //    int mPendiente = listaCodigos.Count();
+            //    int cantRest = 0;
+            //    if (cantidad > mPendiente)
+            //    {
+            //        cantRest = cantidad - mPendiente;
+            //        muestraBl.GeneraCodigosMuestra(cantRest, idEstablecimiento, idUsuario, string.IsNullOrEmpty(chkcodigoLineal) ? 0 : 1);
+            //    }
+            //}
+            //else
+            //{
+            //    muestraBl.GeneraCodigosMuestra(cantidad, idEstablecimiento, idUsuario, string.IsNullOrEmpty(chkcodigoLineal) ? 0 : 1);
+            //}
+
+            muestraBl.GeneraCodigosMuestra(cantidad, idEstablecimiento, idUsuario, string.IsNullOrEmpty(chkcodigoLineal) ? 0 : 1);
 
             Session["GCM_Cantidad"] = cantidad;
             Session["GCM_Establecimiento"] = idEstablecimiento;

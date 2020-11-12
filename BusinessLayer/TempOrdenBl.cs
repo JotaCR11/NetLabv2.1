@@ -78,13 +78,21 @@ namespace BusinessLayer
                 }
             }
         }
-        public void InsertPreRecepcion (string tipoValidacion, string Nombres, string apePaterno, string apeMaterno, string nroDocumento, string tipoDocumento, int idusuario)
+        //public void InsertPreRecepcion (string tipoValidacion, string Nombres, string apePaterno, string apeMaterno, string nroDocumento, string tipoDocumento, int idusuario)
+        //{
+        //    using (var TempordenDal = new TempOrdenDal())
+        //    {
+        //        TempordenDal.InsertPreRecepcion(tipoValidacion, Nombres, apePaterno, apeMaterno, nroDocumento, tipoDocumento,idusuario);
+        //    }
+
+        //}
+
+        public string InsertPreRecepcion(int tipoValidacion, Guid idPaciente, string codificacion, int idusuario, string rechazo)
         {
             using (var TempordenDal = new TempOrdenDal())
             {
-                TempordenDal.InsertPreRecepcion(tipoValidacion, Nombres, apePaterno, apeMaterno, nroDocumento, tipoDocumento,idusuario);
+                return TempordenDal.InsertPreRecepcion(tipoValidacion, idPaciente, codificacion, idusuario,rechazo);
             }
-
         }
     }
 }

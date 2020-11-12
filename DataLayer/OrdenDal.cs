@@ -3307,5 +3307,24 @@ namespace DataLayer
             }
             return dataTable;
         }
+
+        public void FinalizarOrdenROM(Orden orden, DateTime horaColeccion)
+        {
+            var objCommand = GetSqlCommand("pNLU_FinalizarOrdenROM");
+            InputParameterAdd.Guid(objCommand, "idOrden", orden.idOrden);
+            InputParameterAdd.Int(objCommand, "idProyecto", orden.Proyecto.IdProyecto);
+            InputParameterAdd.Varchar(objCommand, "nroOficio", orden.nroOficio);
+            InputParameterAdd.DateTime(objCommand, "fechaSolicitud", orden.fechaSolicitud);
+            InputParameterAdd.DateTime(objCommand, "fechaIngresoINS", orden.fechaIngresoINS);
+            InputParameterAdd.DateTime(objCommand, "fechaReevaluacionFicha", orden.fechaReevaluacionFicha);
+            InputParameterAdd.DateTime(objCommand, "FechaObtencion", orden.FechaObtencion);
+            InputParameterAdd.DateTime(objCommand, "hora",horaColeccion);
+            InputParameterAdd.Varchar(objCommand, "solicitante", orden.solicitante);
+            InputParameterAdd.Varchar(objCommand, "observacion", orden.observacion);
+            InputParameterAdd.Int(objCommand, "idUsuario", orden.IdUsuarioEdicion);
+            InputParameterAdd.Int(objCommand, "idEstablecimientoEnvio", orden.idEstablecimientoEnvio);
+            ExecuteNonQuery(objCommand);
+        }
+
     }
 }
