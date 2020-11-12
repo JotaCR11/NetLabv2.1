@@ -132,8 +132,11 @@ $(document).ready(function () {
     //    jAlert(textoRegistro, "¡Información!")
     //}
     if (isNaN(esPruebaRapida) || esPruebaRapida == undefined) {
-        if (textoRegistro != "")
+        if (textoRegistro != "") {
+            console.log(1);
             jAlert(textoRegistro, "¡Información!");
+        }
+            
     }
     if (textoRegistro != "")
         jAlert(textoRegistro, "¡Información!")

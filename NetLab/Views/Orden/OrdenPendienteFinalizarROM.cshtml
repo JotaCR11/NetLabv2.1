@@ -36,6 +36,8 @@
 {
     @Html.Hidden("FechaColeccion")
     @Html.Hidden("HoraColeccion")
+    @Html.Hidden("esPruebaRapida")
+    @Html.Hidden("textoRegistro")
     <fieldset class="default">
         <legend class="default">Datos del Paciente</legend>
         <div class="div-row">
@@ -348,7 +350,7 @@
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/Solicitante.js?updated={0}", new Random().Next(0, 999))))
-    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))*@
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/CrearOrden.js?updated={0}", new Random().Next(0, 999))))
     @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/Search.js?updated={0}", new Random().Next(0, 999))))*@
     @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/OrdenExamenPruebaRapida.js", new Random().Next(0, 999))))*@
