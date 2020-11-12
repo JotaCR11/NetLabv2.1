@@ -3322,6 +3322,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "solicitante", orden.solicitante);
             InputParameterAdd.Varchar(objCommand, "observacion", orden.observacion);
             InputParameterAdd.Int(objCommand, "idUsuario", orden.IdUsuarioEdicion);
+            InputParameterAdd.Int(objCommand, "idEstablecimientoEnvio", orden.idEstablecimientoEnvio);
             ExecuteNonQuery(objCommand);
         }
 

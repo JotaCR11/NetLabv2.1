@@ -1071,18 +1071,19 @@ $('body').on('click', '#btnImprimir', function (e) {
 $("#btnFinalizarOrden").click(function (e) {
     e.preventDefault();
     debugger;
-    var Orden = new Object();
-    //Orden.idOrden = $('#idOrden').val();
-    //Orden.idProyecto = $('#Proyectoval').val();
-    //Orden.nroOficio = $('#nroOficio').val();
     var fechaIngresoINS = $('#fechaIngresoINS').val();
     var fechaReevaluacionFicha = $('#fechaReevaluacionFicha').val();
     var FechaObtencion = $('#fechaMuestra').val();
     var hora = $('#horaMuestra').val();
     var solicitante = $('#solicitante').val();
-    //Orden.observacion = $('#observacion').val();
-    //Orden.fechaSolicitud = $('#fechaSolicitud').val();
+    var idEstablecimientoEnvio = $('#hddDatoEESSEnvio').val();
+
     var ok = 0;
+
+    if (idEstablecimientoEnvio == "" || solicitante == undefined) {
+        jAlert("Debe ingresar el establecimiento de envío", "Aviso");
+        ok = 1;
+    }
 
     if (FechaObtencion == "01/01/0001") {
         jAlert("Debe ingresar la fecha de obtención de muestra","Aviso");
@@ -1094,24 +1095,11 @@ $("#btnFinalizarOrden").click(function (e) {
     }
     $('#FechaColeccion').val(FechaObtencion);
     $('#HoraColeccion').val(hora);
+    $('#idEstablecimientoEnvio').val(idEstablecimientoEnvio);
 
     if (ok == 0) {
+        jAlert("Orden Finalizada", "Aviso");
         $("#frmFinalizarOrden").submit();
-        //$.ajax({
-        //    url: URL_BASE + "Orden/FinalizarOrdenROM",
-        //    cache: false,
-        //    method: "POST",
-        //    data: {
-        //        orden : Orden
-        //    },
-        //    success: function (response) {
-        //        if (response == '1') {
-        //            jAlert("Orden finalizada correctamente.", "Registro Correcto", function () {
-        //                window.location.href = 'OrdenMuestra/BusquedaMuestrasIngresadas';
-        //            });
-        //        }
-        //    },
-        //});
     }
     return ok;
 });

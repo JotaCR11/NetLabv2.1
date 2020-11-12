@@ -3478,6 +3478,7 @@ namespace NetLab.Controllers
             {
                 var ordenSession = (Orden)Session["orden"];
                 Session["orden"] = null;
+                
                 ordenSession.IdUsuarioEdicion = Logueado.idUsuario;
                 var fechatmp = Request.Form["FechaColeccion"];
                 var fecha = fechatmp.Split('/');
@@ -3584,7 +3585,7 @@ namespace NetLab.Controllers
                         }
                     }
                 }
-
+                ordenSession.idEstablecimientoEnvio = Convert.ToInt32(Request.Form["idEstablecimientoEnvio"]);
                 ordenSession.Proyecto.IdProyecto = orden.Proyecto.IdProyecto;
                 ordenSession.fechaIngresoINS = orden.fechaIngresoINS;
                 ordenSession.fechaSolicitud = orden.fechaSolicitud;
