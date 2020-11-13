@@ -52,27 +52,8 @@ namespace NetLab
                 "~/Scripts/jquery-ui-1.12.1.js"
             ));
 
-            bundles.Add(new ScriptBundle("~/bundles/jquery-local-login").Include(
-                "~/Scripts/jquery-1.12.4.js",
-                "~/Scripts/jquery-ui-1.12.1.min.js"
-            ));
-
             bundles.Add(new ScriptBundle("~/bundles/setup").Include(
                 "~/Scripts/App/Setup.js"));
-
-            bundles.Add(new StyleBundle("~/Content/logincss").Include(
-                      "~/Content/jquery-ui.min.css",
-                      "~/Content/bootstrap.css",
-                      "~/Content/site.css"//,
-                      //"~/Content/chosen.css",
-                      //"~/Content/jquery.timeentry.css",
-                      //"~/Scripts/jquery.alerts/jquery.alerts.css",
-                      //"~/Content/multiple-select.css"
-                      ));
-
-            bundles.Add(new StyleBundle("~/Content/loginChosen").Include(
-                      "~/Content/chosen.css"
-                      ));
 
             bundles.Add(new StyleBundle("~/Content/css").Include(
                       "~/Content/jquery-ui.css",

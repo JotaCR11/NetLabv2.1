@@ -2,7 +2,6 @@
 using Enums;
 using Model.Entidades;
 using Model.ViewModels;
-using NetLab.App_Code;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -59,30 +58,11 @@ namespace NetLab.Controllers
                 orden = coreBl.ObtenerOrdenPorId(ordenId);
             }
 
-            var staticEstablecimientos = StaticCache.ObtenerLaboratorios();
-            var ordenEnSesion = new CrearOrdenVM();
-            var existeOrdenEnSesion = false;
-            if(Session["OrdenNuevo_OrdenCreada"] != null)
-            {
-                ordenEnSesion = (CrearOrdenVM)Session["OrdenNuevo_OrdenCreada"];
-                existeOrdenEnSesion = true;
-            }
-
-            ViewBag.ExisteOrdenEnSesion = existeOrdenEnSesion;
-            ViewBag.EstablecimientoEnvioNombre = staticEstablecimientos.Any(x => x.IdEstablecimiento == ordenEnSesion.EstablecimientoEnvioId) ? staticEstablecimientos.First(x => x.IdEstablecimiento == ordenEnSesion.EstablecimientoEnvioId).Nombre : string.Empty;
-            ViewBag.EstablecimientoOrigenNombre = staticEstablecimientos.Any(x => x.IdEstablecimiento == ordenEnSesion.EstablecimientoOrigenId) ? staticEstablecimientos.First(x => x.IdEstablecimiento == ordenEnSesion.EstablecimientoOrigenId).Nombre : string.Empty;
-            var solicitanteBL = new SolicitanteBl();
-            ViewBag.SolicitanteNombre = solicitanteBL.GetSolicitanteById(ordenEnSesion.SolicitanteId.ToString());
-
             var ordenvm = new CrearOrdenVM
             {
                 Orden = orden,
                 Paciente = paciente,
-                TipoRegistro = orden.TipoRegistro,
-                NroOficio = ordenEnSesion.NroOficio,
-                EstablecimientoEnvioId = ordenEnSesion.EstablecimientoEnvioId,
-                EstablecimientoOrigenId = ordenEnSesion.EstablecimientoOrigenId,
-                SolicitanteId = ordenEnSesion.SolicitanteId
+                TipoRegistro = orden.TipoRegistro
             };
 
             CargarProyectos();
@@ -221,11 +201,6 @@ namespace NetLab.Controllers
 
                 if(!string.IsNullOrWhiteSpace(mensajeResultado)) ViewBag.textoRegistro = mensajeResultado;
 
-                //Limpiar listas para guardar datos de orden en sesion
-                model.OrdenDatosClinicos = new List<OrdenDatoClinicoCore>();
-                model.OrdenExamenes = new List<CrearOrdenExamenTabla>();
-                model.NuevoOrdenExamen = new CrearOrdenExamenVM();
-                Session["OrdenNuevo_OrdenCreada"] = model;
                 return RedirectToAction("SearchRecepcion", "Paciente", new { mensajeregistro = mensajeResultado });
             }
             catch (Exception ex)
@@ -265,34 +240,25 @@ namespace NetLab.Controllers
                     var muestraCodificacion = bl.CodificacionByCodigo(x.CodigoMuestra, idEstablecimiento);
                     if (muestraCodificacion != null)
                     {
+                        
                         if (x.IdExamen == cargaviral ||
                             x.IdExamen == cd4 ||
                             x.IdExamen == covid19
                             )
                         {
-                            //codigosValidos = !string.IsNullOrWhiteSpace(muestraCodificacion.codificacionLineal);
-                            if (string.IsNullOrWhiteSpace(muestraCodificacion.codificacionLineal))
+                            codigosValidos = !string.IsNullOrWhiteSpace(muestraCodificacion.codificacionLineal);
+                            if (codigosValidos)
                             {
-                                //codigosingresados.Add(x.CodigoMuestra);
-                                codigosValidos = false;
-                                break;
+                                codigosingresados.Add(x.CodigoMuestra);
                             }
                             else
                             {
-                                if (muestraCodificacion.Estado == 1)
-                                {
-                                    codigosValidos = false;
-                                    break;
-                                }
+                                break;
                             }
                         }
                         else
                         {
-                            if (muestraCodificacion.Estado == 1)
-                            {
-                                codigosValidos = false;
-                                break;
-                            }
+                            codigosingresados.Add(x.CodigoMuestra);
                         }
                     }
                     else

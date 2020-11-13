@@ -80,7 +80,7 @@
                                     @Html.Hidden(string.Format("OrdenDatosClinicos[{0}].IdEnfermedad", indiceTotal), dato.IdEnfermedad)
                                     @Html.Hidden(string.Format("OrdenDatosClinicos[{0}].IdCategoriaDato", indiceTotal), dato.IdCategoriaDato)
                                     <div class="col-xs-12 col-md-1">
-                                        <label>@dato.DatoNombre</label>
+                                        @Html.Label(dato.DatoNombre)
                                     </div>
 
                                     switch (dato.IdTipoDato)
@@ -150,38 +150,10 @@
                                             </div>
                                             break;
                                         case Enums.TipoCampo.NUMERIC:
-                                            <div class="@clase nopaddingleft">
-                                                <div class="div-row paddingtop10">
-                                                    <div class="col-xs-12 col-md-6">
-                                                        <input type="number" id="@string.Format("OrdenDatosClinicos[{0}].Valor", indiceTotal)" name="@string.Format("OrdenDatosClinicos[{0}].Valor", indiceTotal)" />
-                                                    </div>
-                                                    <div class="col-xs-12 col-md-6">
-                                                        <div class="div-row paddingtop10">
-                                                            <div class="col-xs-8 col-md-8">@Html.Label("No Precisa")</div>
-                                                            <div class="col-xs-4 col-md-4">
-                                                                @Html.CheckBox(string.Format("OrdenDatosClinicos[{0}].NoPrecisa", indiceTotal), new { @class = "chcknoprecisa", data_id = dato.IdDato, data_indx = indiceTotal, data_isdt = false })
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            <span>numeric</span>
                                             break;
                                         case Enums.TipoCampo.TEXTAREA:
-                                            <div class="@clase nopaddingleft">
-                                                <div class="div-row paddingtop10">
-                                                    <div class="col-xs-12 col-md-6">
-                                                        <textarea id="@string.Format("OrdenDatosClinicos[{0}].Valor", indiceTotal)" name="@string.Format("OrdenDatosClinicos[{0}].Valor", indiceTotal)" />
-                                                    </div>
-                                                    <div class="col-xs-12 col-md-6">
-                                                        <div class="div-row paddingtop10">
-                                                            <div class="col-xs-8 col-md-8">@Html.Label("No Precisa")</div>
-                                                            <div class="col-xs-4 col-md-4">
-                                                                @Html.CheckBox(string.Format("OrdenDatosClinicos[{0}].NoPrecisa", indiceTotal), new { @class = "chcknoprecisa", data_id = dato.IdDato, data_indx = indiceTotal, data_isdt = false })
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            <span>textarea</span>
                                             break;
                                         default:
                                             <span>default</span>
