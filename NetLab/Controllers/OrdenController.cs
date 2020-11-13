@@ -752,7 +752,19 @@ namespace NetLab.Controllers
                 //Como es una nueva enfermedad examen se agrega el material
                 //idMaterial = 0 está mal, debe cargar el valor x default
                 //var material = materialList.FirstOrDefault(x => x.idMaterial == Convert.ToInt32(idMaterial));
-                var material = materialList.FirstOrDefault();
+                var material = new Material();
+                if (materialList.Any())
+                {
+                    material = materialList.FirstOrDefault();
+                    if (material.TipoMuestra == null)
+                    {
+                        material.TipoMuestra = new TipoMuestra { idTipoMuestra = idTipoMuestra };
+                    }
+                }
+                else
+                {
+                    material = new Material { TipoMuestra = new TipoMuestra { idTipoMuestra = idTipoMuestra } };
+                }
 
                 ordenMaterialListAgregados = CreateObjectOrdenMaterial(cantidad, noPrecisaVolumen, volumen, tipoMaterial, material,
                     fechaEnvio, horaEnvio, ordenMuestra, laboratorio, ordenExamen, ordenMaterialListAgregados, nroMuestra);
@@ -3472,13 +3484,27 @@ namespace NetLab.Controllers
             return View(orden);
         }
 
-        public ActionResult FinalizarOrdenROM(Orden orden)
+        public ActionResult FinalizarOrdenROM(Orden orden, String ActualDepartamento, String ActualProvincia, String ActualDistrito, string chkActualizarUbicacion)
         {
             try
             {
                 var ordenSession = (Orden)Session["orden"];
                 Session["orden"] = null;
-                
+
+                var pacienteBl = new PacienteBl();
+                if (chkActualizarUbicacion == "true")
+                {
+                    //setear nuevo paciente si orden.Paciente es null
+                    if (orden.Paciente == null) orden.Paciente = new Paciente { UbigeoActual = new Model.Ubigeo() };
+                    orden.Paciente.IdUsuarioEdicion = Logueado.idUsuario;
+                    orden.Paciente.IdPaciente = ordenSession.Paciente.IdPaciente;
+                    orden.Paciente.UbigeoActual = new Model.Ubigeo
+                    {
+                        Id = ActualDepartamento + ActualProvincia + ActualDistrito
+                    };
+                    pacienteBl.UpdateDatosPaciente(orden.Paciente);
+                }
+
                 ordenSession.IdUsuarioEdicion = Logueado.idUsuario;
                 var fechatmp = Request.Form["FechaColeccion"];
                 var fecha = fechatmp.Split('/');
