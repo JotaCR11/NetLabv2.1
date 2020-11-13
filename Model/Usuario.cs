@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Web;
 using System.Web.Mvc;
 
@@ -103,6 +104,8 @@ namespace Model
         public string _profesion { get; set; }
         public string TipoUsuario { get; set; }
         public string componenteUsuario { get; set; }
+        [NotMapped]
+        public int RespuestaLogin { get; set; }
     }
 
     [Serializable]

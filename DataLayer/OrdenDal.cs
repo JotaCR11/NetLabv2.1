@@ -767,7 +767,6 @@ namespace DataLayer
                 orden.codigoOrden = Converter.GetString(row, "codigoOrden");
 
                 orden.Paciente = new Paciente();
-                orden.Paciente.IdPaciente = Converter.GetGuid(row, "idPaciente");
                 orden.Paciente.NroDocumento = Converter.GetString(row, "paciente_nrodocumento");
                 orden.Paciente.Nombres = Converter.GetString(row, "paciente_nombres");
                 orden.Paciente.ApellidoMaterno = Converter.GetString(row, "paciente_apellidoMaterno");

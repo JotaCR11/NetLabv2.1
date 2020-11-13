@@ -3472,26 +3472,13 @@ namespace NetLab.Controllers
             return View(orden);
         }
 
-        public ActionResult FinalizarOrdenROM(Orden orden, String ActualDepartamento, String ActualProvincia, String ActualDistrito, string chkActualizarUbicacion)
+        public ActionResult FinalizarOrdenROM(Orden orden)
         {
             try
             {
                 var ordenSession = (Orden)Session["orden"];
                 Session["orden"] = null;
-                var pacienteBl = new PacienteBl();
-                if (chkActualizarUbicacion=="true")
-                {
-                    //setear nuevo paciente si orden.Paciente es null
-                    if (orden.Paciente == null) orden.Paciente = new Paciente { UbigeoActual = new Model.Ubigeo() };
-                    orden.Paciente.IdUsuarioEdicion = Logueado.idUsuario;
-                    orden.Paciente.IdPaciente = ordenSession.Paciente.IdPaciente;
-                    orden.Paciente.UbigeoActual = new Model.Ubigeo
-                    {
-                        Id = ActualDepartamento + ActualProvincia + ActualDistrito
-                    };
-                    pacienteBl.UpdateDatosPaciente(orden.Paciente);
-                }
-
+                
                 ordenSession.IdUsuarioEdicion = Logueado.idUsuario;
                 var fechatmp = Request.Form["FechaColeccion"];
                 var fecha = fechatmp.Split('/');

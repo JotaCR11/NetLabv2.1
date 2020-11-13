@@ -359,7 +359,7 @@ namespace NetLab.Controllers
                 if (user != null)
                 {
 
-                    var respuesta = int.Parse(Session["respuesta"].ToString());
+                    var respuesta = user.RespuestaLogin;//int.Parse(Session["respuesta"].ToString());
 
                     if (respuesta == 1)
                     {

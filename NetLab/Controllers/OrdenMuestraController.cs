@@ -493,7 +493,7 @@ namespace NetLab.Controllers
                         if (usuario.Celular != null || usuario.Celular != "")
                         {
                             string message = "Estimado(a) usuario, se rechazo un examen con Codigo de Orden " +  usuario.codigoOrden + " revise su bandeja de Muestras Rechazadas en el sistema Netlab v2.";
-                            string send = correo.NewSendAlertaPaciente(usuario.Celular,message);
+                            //string send = correo.NewSendAlertaPaciente(usuario.Celular,message);
                         }
                     }
                 }
