@@ -385,6 +385,15 @@ $(document).ready(function () {
         //}
         // Cambiando mensaje de salida al guardar.
 
+        //
+        var eesstomamuestrachbx = document.getElementById("eesstomamuestrachbx");
+        if (eesstomamuestrachbx.checked != true) {
+            if ($("#eesstomamuestraselect").val() == "0" || $("#eesstomamuestranombre").val() == "") {
+                jAlert("Ingrese el EESS donde se realizó la toma de muestra", "¡Alerta!");
+                ok = false;
+            }
+        }
+
         if (ok) {
             //var xarchivo = $('#Archivo').val();
             if (valcodigoOrden == "") {
@@ -483,6 +492,13 @@ $(document).ready(function () {
             ok = false;
         }
 
+        var eesstomamuestrachbx = document.getElementById("eesstomamuestrachbx");
+        if (eesstomamuestrachbx.checked != true) {
+            if ($("#eesstomamuestraselect").val() == "0" || $("#eesstomamuestranombre").val() == "") {
+                jAlert("Ingrese el EESS donde se realizó la toma de muestra", "¡Alerta!");
+                ok = false;
+            }
+        }
 
         if (ok) {
             dpUI.loading.start("Finalizando Orden ...");

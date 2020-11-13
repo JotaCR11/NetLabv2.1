@@ -752,7 +752,19 @@ namespace NetLab.Controllers
                 //Como es una nueva enfermedad examen se agrega el material
                 //idMaterial = 0 está mal, debe cargar el valor x default
                 //var material = materialList.FirstOrDefault(x => x.idMaterial == Convert.ToInt32(idMaterial));
-                var material = materialList.FirstOrDefault();
+                var material = new Material();
+                if (materialList.Any())
+                {
+                    material = materialList.FirstOrDefault();
+                    if(material.TipoMuestra == null)
+                    {
+                        material.TipoMuestra = new TipoMuestra { idTipoMuestra = idTipoMuestra };
+                    }
+                }
+                else
+                {
+                    material = new Material { TipoMuestra = new TipoMuestra { idTipoMuestra = idTipoMuestra } };
+                }
 
                 ordenMaterialListAgregados = CreateObjectOrdenMaterial(cantidad, noPrecisaVolumen, volumen, tipoMaterial, material,
                     fechaEnvio, horaEnvio, ordenMuestra, laboratorio, ordenExamen, ordenMaterialListAgregados, nroMuestra);
@@ -1969,8 +1981,24 @@ namespace NetLab.Controllers
             String idEstablecimientoFrecuente, String hddDatoEESSEnvio, String CodigoUnicoEnvio,
             String[] fechaMuestra, String[] horaMuestra, int[] idDato,
             String codigoOrdenTmp, String ActualDepartamento, String ActualProvincia, String ActualDistrito,
-            String idOrdenTmp, String[] codificacion, Boolean chkActualizarUbicacion = false)
+            String idOrdenTmp, String[] codificacion,
+            //Boolean eesstomamuestrachbx, int eesstomamuestraselect, String eesstomamuestranombre,
+            Boolean chkActualizarUbicacion = false
+            )
         {
+            bool eesstomamuestraChecked = !string.IsNullOrWhiteSpace(Request.Form["eesstomamuestrachbx"]) && Request.Form["eesstomamuestrachbx"] == "on";
+            if (eesstomamuestraChecked)
+            {
+                orden.TipoEESSTomaMuestra = TipoEstablecimiento.SinSeleccion;
+            }
+            else
+            {
+                int eesstomamuestraTipo = Convert.ToInt32(Request.Form["eesstomamuestraselect"]);
+                string eesstomamuestraNombreTipo = Request.Form["eesstomamuestranombre"];
+                orden.TipoEESSTomaMuestra = (TipoEstablecimiento)eesstomamuestraTipo;
+                orden.NombreEESSTipoMuestra = eesstomamuestraNombreTipo;
+            }
+
             string logInfoData = string.Empty;
             //logInfoData = string.Format(" - FechaHora:{2} - IdUsuario: {0}, EstablecimientoOrigen: {1} ", Logueado.idUsuario, hddDatoEESSOrigen, DateTime.Now);
             //new bsPage().LogInfo(Logueado.idUsuario.ToString(), "Inicio metodo Save", logInfoData);
