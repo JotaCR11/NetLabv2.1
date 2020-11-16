@@ -16,6 +16,8 @@ namespace Enums
         Parque=4,
         EmpresaMinera=5,
         EmpresaVarios=6,
-        Otro=10
+        Domicilio = 7,
+        Colegio = 8,
+        Otro =10
     }
 }

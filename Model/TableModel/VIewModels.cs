@@ -8,6 +8,7 @@ using Model.Entidades;
 
 namespace Model.ViewModels
 {
+    [Serializable]
     public class CrearOrdenVM
     {
         public Entidades.Orden Orden { get; set; }
@@ -46,6 +47,7 @@ namespace Model.ViewModels
         }
     }
 
+    [Serializable]
     public class CrearOrdenExamenVM
     {
         public Guid OrdenId { get; set; }
@@ -85,6 +87,7 @@ namespace Model.ViewModels
         }
     }
 
+    [Serializable]
     public class CrearOrdenExamenTabla
     {
         public Guid OrdenId { get; set; }
@@ -177,6 +180,7 @@ namespace Model.ViewModels
         public int OpcionDatoOrden { get; set; }
     }
 
+    [Serializable]
     public class OrdenDatoClinicoCore
     {
         public Guid IdOrden { get; set; }
