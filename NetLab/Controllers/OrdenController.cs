@@ -756,7 +756,7 @@ namespace NetLab.Controllers
                 if (materialList.Any())
                 {
                     material = materialList.FirstOrDefault();
-                    if(material.TipoMuestra == null)
+                    if (material.TipoMuestra == null)
                     {
                         material.TipoMuestra = new TipoMuestra { idTipoMuestra = idTipoMuestra };
                     }
@@ -1977,7 +1977,7 @@ namespace NetLab.Controllers
         /// <param name="codificacion"></param>
         /// <param name="chkActualizarUbicacion"></param>
         /// <returns></returns>
-        public ActionResult Save(Orden orden, String idEstablecimiento, String hddDatoEESSOrigen, String CodigoUnicoOrigen,
+        public ActionResult  Save(Orden orden, String idEstablecimiento, String hddDatoEESSOrigen, String CodigoUnicoOrigen,
             String idEstablecimientoFrecuente, String hddDatoEESSEnvio, String CodigoUnicoEnvio,
             String[] fechaMuestra, String[] horaMuestra, int[] idDato,
             String codigoOrdenTmp, String ActualDepartamento, String ActualProvincia, String ActualDistrito,
@@ -3486,6 +3486,163 @@ namespace NetLab.Controllers
             Session["OrdenProyectos"] = proyectos;
 
             return proyectos;
+        }
+
+        public ActionResult OrdenPendienteFinalizarROM(string idOrden)
+        {
+            OrdenBl ordenBl = new OrdenBl();
+            Orden orden = ordenBl.GetOrdenById(Guid.Parse(idOrden));
+            LoadNombreSolicitante(orden.solicitante);
+            CargarSeguroList();
+            CargarProyectos();
+            CargaUbigeoEstablecimiento();
+            Session["orden"] = orden;
+            return View(orden);
+        }
+
+        public ActionResult FinalizarOrdenROM(Orden orden, String ActualDepartamento, String ActualProvincia, String ActualDistrito, string chkActualizarUbicacion)
+        {
+            try
+            {
+                var ordenSession = (Orden)Session["orden"];
+                Session["orden"] = null;
+
+                var pacienteBl = new PacienteBl();
+                if (chkActualizarUbicacion == "true")
+                {
+                    //setear nuevo paciente si orden.Paciente es null
+                    if (orden.Paciente == null) orden.Paciente = new Paciente { UbigeoActual = new Model.Ubigeo() };
+                    orden.Paciente.IdUsuarioEdicion = Logueado.idUsuario;
+                    orden.Paciente.IdPaciente = ordenSession.Paciente.IdPaciente;
+                    orden.Paciente.UbigeoActual = new Model.Ubigeo
+                    {
+                        Id = ActualDepartamento + ActualProvincia + ActualDistrito
+                    };
+                    pacienteBl.UpdateDatosPaciente(orden.Paciente);
+                }
+
+                ordenSession.IdUsuarioEdicion = Logueado.idUsuario;
+                var fechatmp = Request.Form["FechaColeccion"];
+                var fecha = fechatmp.Split('/');
+                ordenSession.FechaObtencion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]),
+                    Convert.ToInt32(fecha[0]));
+
+                var horatmp = Request.Params["HoraColeccion"];
+                var hora = horatmp.Split(':');
+                var horaColeccion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]),
+                    Convert.ToInt32(fecha[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);
+                
+                //Edicion Orden Datos Clinicos, Observaciones
+                //this.Session["ordenDatoClinicoListAgregados"] = ordenSession.ordenDatoClinicoList;
+                var ordenBl = new OrdenBl();
+                List<Enfermedad> enfermedadListAgregados = new List<Enfermedad>();
+                enfermedadListAgregados = ordenSession.enfermedadList;
+                List<OrdenDatoClinico> ordenDatoClinicoList = new List<OrdenDatoClinico>();
+                var ValidacionDatoClinico = "";
+                //     if (idDato != null)
+                {
+                    var datosClinicos = enfermedadListAgregados.SelectMany(e => e.categoriaDatoList).SelectMany(c => c.OrdenDatoClinicoList);
+
+                    foreach (var ordenDatoClinico in datosClinicos)
+                    {
+                        var id = ordenDatoClinico.Enfermedad.idEnfermedad.ToString() + ordenDatoClinico.Dato.IdDato.ToString();
+
+                        // if (!idDato.Contains(ordenDatoClinico.Dato.IdDato)) continue;
+
+
+                        OrdenDatoClinico ordenDatoClinicoFormulario =
+                            ordenDatoClinicoList.FirstOrDefault(x => x.Dato.IdDato == ordenDatoClinico.Dato.IdDato);
+
+                        //Si el dato clinico existe previamente en el formulario entonces se copia los valores del existente
+                        if (ordenDatoClinicoFormulario != null)
+                        {
+                            ordenDatoClinico.noPrecisa = ordenDatoClinicoFormulario.noPrecisa;
+                            ordenDatoClinico.ValorString = ordenDatoClinicoFormulario.ValorString;
+                        }
+                        else
+                        {
+                            //Si el dato clinico no existe se crea con los valores obtenidos
+                            ordenDatoClinicoFormulario = new OrdenDatoClinico();
+                            Dato datoClinico = new Dato();
+                            datoClinico.IdDato = ordenDatoClinico.Dato.IdDato;
+                            ordenDatoClinicoFormulario.Dato = datoClinico;
+                            ordenDatoClinicoList.Add(ordenDatoClinicoFormulario);
+
+
+                            var formValue = Request.Form["valueDato" + id];
+                            var checkNoPrecisaBoolean = Convert.ToBoolean(Request.Form["checkNoPrecisa" + id]);
+
+                            if ((int)Enums.TipoCampo.CHECKBOX == ordenDatoClinico.Dato.IdTipo
+                                || (int)Enums.TipoCampo.COMBO == ordenDatoClinico.Dato.IdTipo)
+                            {
+                                ordenDatoClinico.noPrecisa = string.IsNullOrWhiteSpace(formValue) || formValue == "0";
+                                ordenDatoClinico.ValorString = string.IsNullOrWhiteSpace(formValue) || formValue == "0" ? "" : formValue;
+                            }
+                            else
+                            {
+                                ordenDatoClinico.noPrecisa = checkNoPrecisaBoolean;
+                                ordenDatoClinico.ValorString = !checkNoPrecisaBoolean ? formValue : string.Empty;
+                            }
+
+                            int Proyecto = Request.Form["Proyecto.IdProyecto"] == null ? 0 : int.Parse(Request.Form["Proyecto.IdProyecto"]);
+                            if (ordenDatoClinico.Dato.Obligatorio && String.IsNullOrEmpty(formValue) &&
+                                (ordenDatoClinico.Dato.idProyecto == Proyecto || ordenDatoClinico.Dato.idProyecto == 0))
+                            {
+                                switch (ordenDatoClinico.Dato.idProyecto)
+                                {
+                                    case 0:
+                                        if (Proyecto == 1)
+                                        {
+                                            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
+                                            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                        }
+                                        if (Proyecto == 2)
+                                        {
+                                            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
+                                            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                        }
+                                        break;
+                                    case 1:
+                                        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
+                                            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                        break;
+                                    case 2:
+                                        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
+                                            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                        break;
+                                    default:
+                                        break;
+                                }
+                            }
+                            ordenDatoClinicoFormulario.noPrecisa = ordenDatoClinico.noPrecisa;
+                            ordenDatoClinicoFormulario.ValorString = ordenDatoClinico.ValorString;
+                        }
+                    }
+                }
+                ordenSession.idEstablecimientoEnvio = Convert.ToInt32(Request.Form["idEstablecimientoEnvio"]);
+                ordenSession.Proyecto.IdProyecto = orden.Proyecto.IdProyecto;
+                ordenSession.fechaIngresoINS = orden.fechaIngresoINS;
+                ordenSession.fechaSolicitud = orden.fechaSolicitud;
+                ordenSession.solicitante = orden.solicitante;
+                ordenSession.nroOficio = orden.nroOficio;
+                ordenSession.observacion = orden.observacion;
+                ordenSession.fechaReevaluacionFicha = orden.fechaReevaluacionFicha;
+                ordenSession.Paciente.IdUsuarioEdicion = Logueado.idUsuario;
+                ordenBl.FinalizarOrdenROM(ordenSession, horaColeccion);
+                return RedirectToAction("BusquedaMuestrasIngresadas", "OrdenMuestra");
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
     }
 }

@@ -132,8 +132,11 @@ $(document).ready(function () {
     //    jAlert(textoRegistro, "¡Información!")
     //}
     if (isNaN(esPruebaRapida) || esPruebaRapida == undefined) {
-        if (textoRegistro != "")
+        if (textoRegistro != "") {
+            console.log(1);
             jAlert(textoRegistro, "¡Información!");
+        }
+            
     }
     if (textoRegistro != "")
         jAlert(textoRegistro, "¡Información!")
@@ -1078,4 +1081,41 @@ $('body').on('click', '#btnImprimir', function (e) {
         $("#imprimirCodificacion").printArea();
         return false;
     }
+});
+
+
+$("#btnFinalizarOrden").click(function (e) {
+    e.preventDefault();
+    debugger;
+    var fechaIngresoINS = $('#fechaIngresoINS').val();
+    var fechaReevaluacionFicha = $('#fechaReevaluacionFicha').val();
+    var FechaObtencion = $('#fechaMuestra').val();
+    var hora = $('#horaMuestra').val();
+    var solicitante = $('#solicitante').val();
+    var idEstablecimientoEnvio = $('#hddDatoEESSEnvio').val();
+
+    var ok = 0;
+
+    if (idEstablecimientoEnvio == "" || solicitante == undefined) {
+        jAlert("Debe ingresar el establecimiento de envío", "Aviso");
+        ok = 1;
+    }
+
+    if (FechaObtencion == "01/01/0001") {
+        jAlert("Debe ingresar la fecha de obtención de muestra","Aviso");
+        ok = 1;
+    }
+    if (solicitante == "" || solicitante == undefined) {
+        jAlert("Debe seleccionar el solicitante", "Aviso");
+        ok = 1;
+    }
+    $('#FechaColeccion').val(FechaObtencion);
+    $('#HoraColeccion').val(hora);
+    $('#idEstablecimientoEnvio').val(idEstablecimientoEnvio);
+
+    if (ok == 0) {
+        jAlert("Orden Finalizada", "Aviso");
+        $("#frmFinalizarOrden").submit();
+    }
+    return ok;
 });

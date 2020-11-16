@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using BusinessLayer;
 using BusinessLayer.Compartido;
 using BusinessLayer.Compartido.Enums;
+using DataLayer;
 using Model;
 
 namespace NetLab.Controllers
@@ -25,19 +26,41 @@ namespace NetLab.Controllers
                     Value = Convert.ToString(itemDetalle.IdDetalleLista)
                 });
 
-            ViewBag.tipoDocumentoList = tipoDocumentoList;
-            return View();
+            //ViewBag.tipoDocumentoList = tipoDocumentoList;
+            var prerecepcion = new MuestraPreRecepcion();
+            prerecepcion.tipoDocumentoList = tipoDocumentoList;
+
+            var listaCriterios = new List<SelectListItem>();
+            var criteriosBl = new CriterioRechazoBl();
+
+            foreach (var crItem in criteriosBl.GetCriteriosByTipoMuestra(144, 3))
+            {
+                listaCriterios.Add(new SelectListItem
+                {
+                    Text = crItem.Glosa,
+                    Value = crItem.IdCriterioRechazo.ToString()
+                });
+            }
+            prerecepcion.ListRechazos = listaCriterios;
+            var pacienteDal = new PacienteDal();
+            prerecepcion.EstadoReniec = pacienteDal.EstadoReniec();
+            return View(prerecepcion);
         }
-        public string ValidarPersona(string nroDocumento)
+        public string ValidarPersona(int tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombres, int reniec)
         {
             var pacienteBl = new PacienteBl();
             var paciente = new Paciente();
             var res = "";
             paciente.NroDocumento = nroDocumento;
-            List<Paciente> pacienteList = pacienteBl.getPacientes(1, 10, 1, paciente.NroDocumento, "", "");
+            List<Paciente> pacienteList = pacienteBl.getPacientes(1, 10, tipoDocumento, paciente.NroDocumento, "", "");
             if (!pacienteList.Any())
             {
-                if (paciente.TipoDocumento == 1)
+                paciente.TipoDocumento = tipoDocumento;
+                paciente.ApellidoPaterno = apellidoPaterno;
+                paciente.ApellidoMaterno = apellidoMaterno;
+                paciente.Nombres = nombres;
+
+                if (paciente.TipoDocumento == 1 && reniec == 1)
                 {
                     var reniecPaciente = pacienteBl.getReniec(paciente);
                     if (reniecPaciente != null)//si existe en reniec
@@ -47,23 +70,40 @@ namespace NetLab.Controllers
                         reniecPaciente.UbigeoActual = new Model.Ubigeo { Id = reniecPaciente.UbigeoReniec.Id };
                         reniecPaciente.IdPaciente = pacienteBl.InsertPaciente(reniecPaciente);
                         paciente = pacienteBl.getPacienteById(reniecPaciente.IdPaciente);
-                        res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno;
+                        res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
                     }
                 }
+                else
+                {
+                    if (paciente != null)
+                    {
+                        paciente.IdUsuarioRegistro = Logueado.idUsuario;
+                        paciente.UbigeoActual = new Model.Ubigeo();
+                        paciente.UbigeoActual.Id = "140134";
+                        paciente.UbigeoReniec = new Model.Ubigeo();
+                        paciente.UbigeoReniec.Id = "140134";
+                        paciente.Genero = 1;
+                        paciente.UbigeoReniec = new Model.Ubigeo();
+                        paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
+                        res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
+                    }   
+                }    
             }
             else
             {
                 paciente = pacienteList.FirstOrDefault();
-                res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno;
+                res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
             }
             return res;
         }
-        public string save(string tipoValidacion, string Nombres, string apePaterno, string apeMaterno, string nroDocumento,string tipoDocumento)
+        public string save(int tipoValidacion, Guid idPaciente, string codificacion, string rechazo = null )
         {
-            var res = "Registro con Exito";
+            string res = "Registro con Exito";
+            string valor = "";
             try
             {
-                new TempOrdenBl().InsertPreRecepcion(tipoValidacion, Nombres, apePaterno, apeMaterno, nroDocumento, tipoDocumento,Logueado.idUsuario);
+                valor = new TempOrdenBl().InsertPreRecepcion(tipoValidacion, idPaciente, codificacion,Logueado.idUsuario, rechazo);
+                res = (valor == "0") ? "No se pudo recepcionar la muestra, código de muestra ya fue utilizado en una orden." : res;
             }
             catch (Exception ex)
             {
