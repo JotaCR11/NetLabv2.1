@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Web;
+using System.Web.Mvc;
 
 namespace NetLab.Models
 {
@@ -32,5 +33,6 @@ namespace NetLab.Models
         public int cantEstablecimientos { get; set; }
         public int cantLaboratorios { get; set; }
         public int tipoUsuarioLogeado { get; set; }
+        public int idMotivoInactividad { get; set; }
     }
 }

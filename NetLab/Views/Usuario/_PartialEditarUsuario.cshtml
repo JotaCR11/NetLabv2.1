@@ -41,9 +41,10 @@
                 }
 
                 @Html.Label("Activo:", new { @class = "control-label label-width3" })
-                <div class="control-width3" style="display:flex">
-                    @(Model.Usuario.Estado == 1 ? Html.CheckBox("chkActivo", true) : Html.CheckBox("chkActivo", false))
-                </div>
+            <div class="control-width3" style="display:flex">
+                @(Model.Usuario.Estado == 1 ? Html.CheckBox("chkActivo", true) : Html.CheckBox("chkActivo", false))
+                <input type="hidden" id="Estado" name="Estado" value="@Model.Usuario.Estado" />
+            </div>
 
                 @Html.Label("Renovación:", new { @class = "control-label label-width12" })
                 <div class="control-width3" style="display:flex">
@@ -180,17 +181,16 @@
             </div>
         </div>
 
-        <div class="form-group">
+        <div id="ListaInactividad" class="form-group" style="display:none;">
             <div class="div-row">
-                @Html.Label("Componente Usuario:", new { @class = "label-width" })
-                <div class="control-width" style="display:flex">
-                    @*@Html.DropDownList("componente", Model.Componente.SelectList, new { @class = "form-control cmbTipo"})*@
-                    @Html.DropDownListFor(m => m.Usuario.componente, Model.Componente.SelectList, new { @class = "form-control cmbTipo", id = "componente" })
+                @Html.Label("Motivo Inactividad:", new { @class = "label-width" })
+                <div class="col-md-3" style="display:flex">
+                    @Html.DropDownListFor(model => model.idMotivoInactividad, Model.MotivoInactividad.SelectList, new { @id = "idMotivoInactividad", @multiple = "multiple", @class = "form-control motivoInactividad" })
                 </div>
-                @Html.Label("Tipo Acceso:", new { @class = "label-width" })
-                <div class="control-width" style="display:flex">
-                    @*@Html.DropDownList("acceso", Model.Acceso.SelectList, new { @class = "form-control cmbTipo", id = "cmbAcceso", name = "cmbAcceso" })*@
-                    @Html.TextArea("observacion",Model.)
+
+                @Html.Label("Observaciones:", new { @class = "label-width" })
+                <div class="col-md-5" style="display:flex">
+                     @Html.TextAreaFor(model => model.Usuario.observaciones, 2, 100, new { htmlAttributes = new { @class = "form-control  input-sm" } })
                 </div>
             </div>
         </div>
@@ -328,6 +328,25 @@
 </style>
 
 <script type="text/javascript">
+
+    $("#chkActivo").change(function () {
+        debugger;
+        var activo = null;
+        if ($(this).is(':checked')) {
+            $("#ListaInactividad").css("display", "none");
+        } else {
+            $("#ListaInactividad").css("display", "block");
+        }
+    });
+
+    $('.motivoInactividad').change(function () {
+    }).multipleSelect({
+        width: '100%',
+        dropWidth: undefined,
+        multiple: true,
+        multipleWidth: 100
+    });
+
     $(function () {
         $(".lettersOnly").bind('keypress', function (e) {
             if (e.charCode === 32)

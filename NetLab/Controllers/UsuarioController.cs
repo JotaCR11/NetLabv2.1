@@ -326,6 +326,7 @@ namespace NetLab.Controllers
             var componente = listaBl.GetListaByOpcion(OpcionLista.Componente);
             var acceso = listaBl.GetListaByOpcion(OpcionLista.Acceso);
             var nAprobacion = listaBl.GetListaByOpcion(OpcionLista.nAprobacion);
+            var motivoInactividad = listaBl.GetListaByOpcion(OpcionLista.MotivoInactividad);
 
             var usuariovm = new UsuarioViewModels
             {
@@ -335,7 +336,8 @@ namespace NetLab.Controllers
                 Profesion = new ListaDetalleViewModels { Data = profesionesEdit.ListaDetalle },
                 Componente = new ListaDetalleViewModels { Data = componente.ListaDetalle },
                 Acceso = new ListaDetalleViewModels { Data = acceso.ListaDetalle },
-                NivelAprobacion = new ListaDetalleViewModels { Data = nAprobacion.ListaDetalle }
+                NivelAprobacion = new ListaDetalleViewModels { Data = nAprobacion.ListaDetalle },
+                MotivoInactividad = new ListaDetalleViewModels { Data = motivoInactividad.ListaDetalle }
             };
 
             ViewBag.page = page;
