@@ -21,6 +21,7 @@ namespace NetLab.Models
         public ListaDetalleViewModels Componente { get; set; }
         public ListaDetalleViewModels Acceso { get; set; }
         public ListaDetalleViewModels NivelAprobacion { get; set; }
+        public ListaDetalleViewModels MotivoInactividad { get; set; }
 
         public List<UsuarioEstablecimiento> listaEstablecimientos { get; set; }
 
