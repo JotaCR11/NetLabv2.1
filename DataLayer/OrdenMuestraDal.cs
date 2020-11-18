@@ -2813,7 +2813,7 @@ namespace DataLayer
                 item.estadoOrdenResultado = Converter.GetString(itemRow, "EstatusResultado");
                 item.idOrdenMuestraRecepcion = Converter.GetString(itemRow, "idOrdenMuestraRecepcion");
                 item.idOrdenMaterial = Converter.GetString(itemRow, "idOrdenMaterial");
-
+                item.estadoOrden = Converter.GetInt(itemRow, "estado");
                 listaOrdenes.Add(item);
             }
             return listaOrdenes;

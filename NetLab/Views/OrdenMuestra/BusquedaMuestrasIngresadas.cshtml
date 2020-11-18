@@ -153,6 +153,10 @@
                             Levantar Observaciones
                         </button>
                     }
+                    @if (item.estadoOrden == 0)
+                    {
+                        @Html.ActionLink("Orden Pendiente Finalizar", "OrdenPendienteFinalizarROM", "Orden", new { idOrden = item.idOrden }, new { @class = "btn btn-danger"  })
+                    }
                     <br />
                     @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
                     <input type="hidden" id="idPage" value="RomINS" />
@@ -248,7 +252,38 @@ else
                     $("#btnAddMuestra").click();
                 }
             });
+
+            
+            $("input.datepickerTelerik:text").setDefaultDatePicker();
+            var myDate = new Date();
+            myDate.setMinutes(myDate.getMinutes() + 10);
+
+            var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+            var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+            var anio = myDate.getFullYear();
+            var hora = (myDate.getHours() >= 10) ? myDate.getHours() : "0" + myDate.getHours();
+            var minutos = (myDate.getMinutes() >= 10) ? myDate.getMinutes() : "0" + myDate.getMinutes();
+
+            var myDateColecion = new Date();
+            var horaColeccion = (myDateColecion.getHours() >= 10) ? myDateColecion.getHours() : "0" + myDateColecion.getHours();
+            var minColeccion = (myDateColecion.getMinutes() >= 10) ? myDateColecion.getMinutes() : "0" + myDateColecion.getMinutes();
+
+            $("#fechaSolicitud").val(dia + "/" + mes + "/" + anio);
+            $("#horaColeccionPopup").val(horaColeccion + ":" + minColeccion);
+
         });
     </script>
 }
 
+<style type="text/css">
+    
+    .formFecha {
+        width: 120px;
+    }
+
+    .formHora {
+        width: 40px;
+    }
+
+    
+</style>

@@ -36,8 +36,8 @@
                         @Html.DisplayFor(modelItem => item.TipoMuestra.nombre)
                     </td>
                     @*Juan Muga - permitir ingreso manual en datepicker - sacar onkeydown="return false;"*@
-                    <td style="text-align: center; vertical-align: middle">@Html.TextBox("fechaMuestra" + idMuestra, item.fechaColeccionToString, new { @class = "form-control  input-sm datepickerMaxValue dateOnly", style = "max-width:120px", autocomplete = "off" })</td>
-                    <td style="text-align: center; vertical-align: middle">@Html.TextBox("horaMuestra" + idMuestra, item.horaColeccionToString, new { @class = "timepicker form-control input-sm", style = "max-width:80px" })</td>
+                    <td style="text-align: center; vertical-align: middle">@Html.TextBox("fechaMuestra" + idMuestra, item.fechaColeccionToString, new { @class = "form-control  input-sm datepickerMaxValue dateOnly", style = "max-width:120px", autocomplete = "off", @id="fechaMuestra" })</td>
+                    <td style="text-align: center; vertical-align: middle">@Html.TextBox("horaMuestra" + idMuestra, item.horaColeccionToString, new { @class = "timepicker form-control input-sm", style = "max-width:80px", @id = "horaMuestra" })</td>
                 </tr>
             }
         </tbody>
