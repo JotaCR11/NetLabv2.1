@@ -5,8 +5,10 @@ using Core.Persistencia;
 using NPoco;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using static Core.Comun.Enums;
 using static Core.Modelo.PEED;
+using static Core.Modelo.VMPEED;
 
 namespace Core.Dominio.Repositorios
 {
@@ -84,7 +86,6 @@ namespace Core.Dominio.Repositorios
                         .Where(x => x.IdEvaluacion.Equals(IdEvaluacion)).FirstOrDefault();
             }
         }
-
         public void EditarEvaluacion(PEEDEvaluacion evaluacion)
         {
             using (var db = DBContext.GetInstance())
@@ -92,9 +93,8 @@ namespace Core.Dominio.Repositorios
                 db.Update(evaluacion);
             }
         }
-
         //Registrador - Ingreso de Resultados
-        public List<PEEDEvaluacion> ObtenerEvaluacionesFinalizadas()
+        public List<PEEDEvaluacion> ObtenerEvaluacionesParaEvaluado()
         {
             using (var db = DBContext.GetInstance())
             {
@@ -112,7 +112,7 @@ namespace Core.Dominio.Repositorios
                        .Include(x => x.EstablecimientoEvaluador)
                        .Include(x => x.Enfermedad)
                        //.IncludeMany(x=> x.Panels)
-                       .Where(x => x.Estado == (int)EstadoEvaluacion.Registrado)
+                       .Where(x => x.Estado >= (int)EstadoEvaluacion.Registrado)
                        .ToList();
 
                 foreach (var item in resultados)
@@ -136,7 +136,6 @@ namespace Core.Dominio.Repositorios
                 return resultados;
             }
         }
-
         public void FinalizarEvaluacionEvaluado(int idEvaluacion)
         {
             using (var db = DBContext.GetInstance())
@@ -164,7 +163,8 @@ namespace Core.Dominio.Repositorios
                         IdPanel = panel.IdPanel,
                         NroCodigo = $"P-I-{i:00}",
                         FechaRegistro = panel.FechaRegistro,
-                        UsuarioRegistro = panel.UsuarioRegistro
+                        UsuarioRegistro = panel.UsuarioRegistro,
+                        Orden = i
                     });
                 }
 
@@ -233,7 +233,6 @@ namespace Core.Dominio.Repositorios
                 return db.Query<PEEDMaterial>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
             }
         }
-
         public void EditarMaterial(PEEDMaterial material)
         {
             using (var db = DBContext.GetInstance())
@@ -252,12 +251,39 @@ namespace Core.Dominio.Repositorios
                 db.Update(dbmaterial);
             }
         }
-
         public PEEDMaterial ObtenerMaterialPorId(int idMaterial)
         {
             using (var db = DBContext.GetInstance())
             {
                 return db.SingleById<PEEDMaterial>(idMaterial);
+            }
+        }
+        public PEEDMaterial ObtenerSiguienteMaterialPorIdAnterior(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var ultimoMaterial = db.SingleById<PEEDMaterial>(idMaterial);
+                int nuevoOrden = ultimoMaterial.Orden == 20 ? 1 : ultimoMaterial.Orden + 1;
+
+                return db.Single<PEEDMaterial>(" where idPanel = @0 and orden = @1", ultimoMaterial.IdPanel, nuevoOrden);
+            }
+        }
+        //true: si existen materiales pendientes de ingresar resultados - Usuario Evaluador
+        public bool VerificarIngresoResultados(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0 and EspecieF = 0 and EspecieV = 0 and EspecieNegativo = 0", idPanel);
+                return materiales.Any();
+            }
+        }
+        //true: si existen materiales pendientes de ingresar resultados - UsuarioEvaluado
+        public bool VerificarIngresoResultadosEvaluado(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0 and EspecieFEvaluado = 0 and EspecieVEvaluado = 0 and EspecieNegativoEvaluado = 0", idPanel);
+                return materiales.Any();
             }
         }
 
@@ -281,5 +307,25 @@ namespace Core.Dominio.Repositorios
             }
         }
         #endregion
+
+        public void ObtenerResultadosDeEvaluacion(int idEvaluacion)
+        {
+            var materiales = new List<PEEDMaterial>();
+            var resultados = new List<PEEDResultados>();
+            using (var db = DBContext.GetInstance())
+            {
+                var panel = db.Single<PEEDPanel>(" where idEvaluacion = @0", idEvaluacion);
+                materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0", panel.IdPanel);
+            }
+
+            materiales.ForEach(material =>
+            {
+                resultados.Add(new PEEDResultados
+                {
+                    ResultadoMatch = material.EspecieNegativo ? (material.EspecieF == material.EspecieFEvaluado && material.EspecieV == material.EspecieVEvaluado ? "NN":"PN"):(material.EspecieF == material.EspecieFEvaluado && material.EspecieV == material.EspecieVEvaluado ? "PP":(!material.EspecieNegativo && !material.EspecieNegativoEvaluado ? "PP":"NP")),
+                    
+                });
+            });
+        }
     }
 }

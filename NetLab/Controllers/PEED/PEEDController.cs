@@ -84,7 +84,7 @@ namespace NetLab.Controllers
         public ActionResult ObtenerEvaluacionesRegistradas(bool inicial, string filtro)
         {
             //var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluacionesFinalizadas() : _repoPEED.ObtenerEvaluaciones(filtro);
-            var lista = _repoPEED.ObtenerEvaluacionesFinalizadas();
+            var lista = _repoPEED.ObtenerEvaluacionesParaEvaluado();
             return PartialView("_Evaluaciones_Registradas", lista);
         }
 
@@ -96,6 +96,7 @@ namespace NetLab.Controllers
             ViewBag.IdPanel = panel.IdPanel;
             ViewBag.NombrePanel = panel.NroCodigo;
             ViewBag.IdEvaluacion = panel.IdEvaluacion;
+            ViewBag.EstadoEvaluacion = (EstadoEvaluacion)evaluacion.Estado;
             return View();
         }
 
@@ -211,6 +212,26 @@ namespace NetLab.Controllers
         {
             var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMateriales(idPanel) : _repoPEED.ObtenerMateriales(idPanel, filtro);
             return PartialView("_Materiales_Evaluado", lista);
+        }
+
+        public ActionResult CargarSiguienteEditarMaterial(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnterior(idMaterial);
+            return PartialView("_Editar_Material", material);
+        }
+
+        //Usuario Evaluador
+        public JsonResult VerificarExisteMaterialSinResultado(int idPanel)
+        {
+            var resultado = _repoPEED.VerificarIngresoResultados(idPanel);
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+
+        //Usuario Evaluado
+        public JsonResult VerificarExisteMaterialSinResultadoIngresado(int idPanel)
+        {
+            var resultado = _repoPEED.VerificarIngresoResultadosEvaluado(idPanel);
+            return Json(resultado, JsonRequestBehavior.AllowGet);
         }
 
         #endregion

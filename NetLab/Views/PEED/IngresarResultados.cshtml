@@ -1,4 +1,6 @@
-﻿@{
+﻿@using Core.Comun;
+@{
+    bool ingresoResultados = ViewBag.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado;
     ViewBag.Title = "PEED - Ingreso Resultados";
     int panelId = ViewBag.IdPanel;
 }
@@ -10,7 +12,10 @@
 
 <div id="divindex" style="padding-top:25px;">
     <div id="divmateriales" style="padding-top:25px;"></div>
-    @Html.RouteLink("Finalizar Evaluación", new { controller = "PEED", action = "FinalizarEvaluacionEvaluado", idEvaluacion = ViewBag.IdEvaluacion }, new { @class = "btn btn-primary" })
+    @if (ingresoResultados) {
+        @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarEvaluacionEvaluado", idEvaluacion = ViewBag.IdEvaluacion }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+        <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
+    }
 </div>
 
 <div style="padding-top:20px;">
@@ -21,7 +26,33 @@
     <script type="text/javascript">
         $(function () {
             ObtenerMateriales(true);
+            FinalizarEvaluacion();
         });
+
+        function FinalizarEvaluacion() {
+            $("#btnfinalizarevaluacion").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/VerificarExisteMaterialSinResultadoIngresado",
+                    type: "GET",
+                    cache: false,
+                    data: { idPanel: $("#panelId").val() },
+                    success: function (response) {
+                        if (response) {
+                            jAlert('Existen Muestras sin resultados ingresados!', 'Alerta');
+                        } else {
+                            jConfirm('¿Está seguro de finalizar la evaluación?', 'Confirmar Finalización', function (r) {
+                                if (r) {
+                                    //console.log("href: ", $("#btnfinalizarevaluacionhdn").prop("href"));
+                                    window.location = $("#btnfinalizarevaluacionhdn").prop("href");
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+
+        }
 
         function ValidarExpecieNegativo() {
             let varFalciparum = document.getElementById("EspecieFEvaluado").checked;

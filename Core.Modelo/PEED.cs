@@ -57,6 +57,7 @@ namespace Core.Modelo
             public int DensidadVAEvaluado { get; set; }//Vivax-Asexuado
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
+            public int Orden { get; set; }
         }
 
         [PrimaryKey("IdPanel", AutoIncrement = true)]
@@ -140,6 +141,27 @@ namespace Core.Modelo
             public int IdLaboratorioEvaluado { get; set; }
             public int Ordenamiento { get; set; }
             public int Estado { get; set; }
+        }
+
+        public class PEEDResultados
+        {
+            //Seccion Resultado
+            public string ResultadoMatch { get; set; }
+            public bool ResultadoValor { get; set; }
+            //Seccion Concordancia Estadio (CEt)
+            public string CEtVA { get; set; }
+            public string CEtVS { get; set; }
+            public string CEtFA { get; set; }
+            public string CEtFS { get; set; }
+            public decimal CEtValor { get; set; }
+            //Seccion Especie
+            public string EspeciePV { get; set; }
+            public string EspeciePF { get; set; }
+            public decimal EspecieValor { get; set; }
+            //Seccion Concordancia Densidad
+            public string DensidadPV { get; set; }
+            public string DensidadPF { get; set; }
+            public decimal DensidadValor { get; set; }
         }
     }
 }

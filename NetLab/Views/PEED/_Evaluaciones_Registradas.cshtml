@@ -1,4 +1,5 @@
 ﻿@using Core.Modelo;
+@using Core.Comun;
 @model List<PEED.PEEDEvaluacion>
 
 <div class="table-responsive">
@@ -23,9 +24,16 @@
                 <td>@string.Join(",", item.Paneles.Select(x=> x.NroCodigo))</td>
                 <td>@item.Nombre</td>
                 <td>@item.Enfermedad.Nombre</td>
-                <td>@(item.Estado == 3 ? "Terminado" : (item.Estado == 2 ? "Pendiente" : ""))</td>
+                <td>@((Enums.EstadoEvaluacion)item.Estado == Enums.EstadoEvaluacion.Finalizado ? "Terminado" : ((Enums.EstadoEvaluacion)item.Estado == Enums.EstadoEvaluacion.Registrado ? "Pendiente" : ""))</td>
                 <td>
-                    @Html.ActionLink(" ", "IngresarResultados", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-pencil", @title = "Ingresar Resultados" })
+                    @if ((Enums.EstadoEvaluacion)item.Estado == Enums.EstadoEvaluacion.Registrado)
+                    {
+                        @Html.ActionLink(" ", "IngresarResultados", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-pencil", @title = "Ingresar Resultados" })
+                    }
+                    else if ((Enums.EstadoEvaluacion)item.Estado == Enums.EstadoEvaluacion.Finalizado)
+                    {
+                        @Html.ActionLink(" ", "IngresarResultados", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-eye", @title = "Ver Resultado Ingresado" })
+                    }
                 </td>
             </tr>
                 }

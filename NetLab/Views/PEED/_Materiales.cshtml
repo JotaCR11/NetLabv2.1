@@ -15,18 +15,20 @@
         <tbody>
             @if (Model.Any())
             {
+                int indx = 0;
                 foreach (var item in Model)
                 {
+                    indx = indx++;
                     <tr>
                         <td>@item.NroCodigo</td>
                         <td>
                             @if (item.EspecieF)
                             {
-                                <span class="text-primary">Falciparum</span><br />
+                                <span class="text-primary">P. Falciparum</span><br />
                             }
                             @if (item.EspecieV)
                             {
-                                <span class="text-success">Vivax</span><br />
+                                <span class="text-success">P. Vivax</span><br />
                             }
                             @if (item.EspecieNegativo)
                             {
@@ -38,22 +40,22 @@
                             {
                                 if (item.EstadioFS)
                                 {
-                                    <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
+                                    <span class="text-primary" title="Falciparum Sexuado">F. Sexuado</span><br />
                                 }
                                 if (item.EstadioFA)
                                 {
-                                    <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
+                                    <span class="text-primary" title="Falciparum Asexuado">P. F. Asexuado</span><br />
                                 }
                             }
                             @if (item.EspecieV)
                             {
                                 if (item.EstadioVS)
                                 {
-                                    <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
+                                    <span class="text-success" title="Vivax Sexuado">P. V. Sexuado</span><br />
                                 }
                                 if (item.EstadioVA)
                                 {
-                                    <span class="text-success" title="Vivax Asexuado">Asexuado</span>
+                                    <span class="text-success" title="Vivax Asexuado">P. V. Asexuado</span>
                                 }
                             }
                         </td>
@@ -68,7 +70,7 @@
                             }
                         </td>
                         <td>
-                            <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdMaterial"></a>
+                            <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdMaterial" data-orden="@indx"></a>
                         </td>
                     </tr>
                 }

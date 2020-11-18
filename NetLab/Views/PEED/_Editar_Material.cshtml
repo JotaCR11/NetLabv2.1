@@ -1,10 +1,11 @@
 ﻿@using Core.Modelo;
 @model PEED.PEEDMaterial
-    <input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.IdMaterial" />
+<input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.IdMaterial" />
+<input type="hidden" id="indxmaterialeditar" name="indxmaterialeditar" value="@Model.Orden" />
 <div style="clear:both;">
     <fieldset class="default">
         <legend class="default">
-            <span>Configurar Material/Muestra - @Model.NroCodigo</span>
+            <span>Configurar Muestra - @Model.NroCodigo</span>
         </legend>
         <div>
             @Html.AntiForgeryToken()
@@ -231,6 +232,11 @@
 </div>
 
 <script type="text/javascript">
+    $(function () {
+        ValidarEspecie();
+        ValidacionEstadio();
+        ValidarExpecieNegativo();
+    });
 
     function RevisarDatosObligatoriosAgregarEvaluacion() {
         $("#divErrores").hide();

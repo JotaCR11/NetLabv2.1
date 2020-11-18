@@ -28,8 +28,11 @@ namespace Core.Dominio.Interfaces
         void EditarMaterial(PEEDMaterial material);
         PEEDMaterial ObtenerMaterialPorId(int idMaterial);
         void FinalizarEvaluacion(int idEvaluacion);
-        List<PEEDEvaluacion> ObtenerEvaluacionesFinalizadas();
+        List<PEEDEvaluacion> ObtenerEvaluacionesParaEvaluado();
         void FinalizarEvaluacionEvaluado(int idEvaluacion);
         void EditarMaterialEvaluado(PEEDMaterial material);
+        PEEDMaterial ObtenerSiguienteMaterialPorIdAnterior(int idMaterial);
+        bool VerificarIngresoResultados(int idPanel);
+        bool VerificarIngresoResultadosEvaluado(int idPanel);
     }
 }

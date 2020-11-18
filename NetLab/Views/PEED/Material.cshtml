@@ -3,14 +3,15 @@
     int panelId = ViewBag.IdPanel;
 }
 <input type="hidden" id="panelId" name="panelId" value="@panelId" />
-<h2 class="text-primary">Configuración de Material</h2>
+<h2 class="text-primary">Configuración de Resultados</h2>
 
 <div id="diveditarmaterial" style="padding-top:10px;">
 </div>
 
 <div id="divindex" style="padding-top:25px;">
     <div id="divmateriales" style="padding-top:25px;"></div>
-    @Html.RouteLink("Finalizar Evaluación", new { controller = "PEED", action = "FinalizarEvaluacion", idEvaluacion = ViewBag.IdEvaluacion }, new { @class = "btn btn-primary" })
+    @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarEvaluacion", idEvaluacion = ViewBag.IdEvaluacion }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+    <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
 </div>
 
 <div style="padding-top:20px;">
@@ -18,6 +19,7 @@
 </div>
 
 @section Scripts{
+    @Scripts.Render("~/bundles/jqueryalert")
     <script type="text/javascript">
         $(function () {
             ObtenerMateriales(true);
@@ -25,7 +27,39 @@
             $("#buscarmateriales").click(function () {
                 ObtenerMateriales(false);
             });
+
+            FinalizarEvaluacion();
         });
+
+        function FinalizarEvaluacion() {
+            $("#btnfinalizarevaluacion").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/VerificarExisteMaterialSinResultado",
+                    type: "GET",
+                    cache: false,
+                    data: { idPanel: $("#panelId").val() },
+                    success: function (response) {
+                        if (response) {
+                            jAlert('Existen Muestras sin resultados!', 'Alerta');
+                        } else {
+                            jConfirm('¿Está seguro de finalizar la evaluación?', 'Confirmar Finalización', function (r) {
+                                if (r) {
+                                    //console.log("href: ", $("#btnfinalizarevaluacionhdn").prop("href"));
+                                    window.location = $("#btnfinalizarevaluacionhdn").prop("href");
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+            
+        }
+
+        function ScrollearHastaArriba() {
+            document.body.scrollTop = 0; // For Safari
+            document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+        }
 
         function ValidarExpecieNegativo() {
             let varFalciparum = document.getElementById("EspecieF").checked;
@@ -34,7 +68,7 @@
             if (varNegativo == true) {
                 if (varFalciparum == true) {
                     $("#EspecieF").prop('checked', false);
-                    $(".divFalciparum").addClass("hidden");  
+                    $(".divFalciparum").addClass("hidden");
                 }
                 if (varVivax == true) {
                     $("#EspecieV").prop('checked', false);
@@ -48,8 +82,7 @@
             }
         }
 
-        function ValidarEspecie()
-        {
+        function ValidarEspecie() {
             let varFalciparum = document.getElementById("EspecieF").checked;
             let varVivax = document.getElementById("EspecieV").checked;
             let varNegativo = document.getElementById("EspecieNegativo").checked;
@@ -70,12 +103,11 @@
                 }
             } else {
                 $(".divVivax").addClass("hidden");
-            }                      
+            }
 
         }
 
-        function ValidacionEstadio()
-        {
+        function ValidacionEstadio() {
             let varFAsexuado = document.getElementById("EstadioFA").checked;
             let varVAsexuado = document.getElementById("EstadioVA").checked;
 
@@ -101,7 +133,6 @@
         }
 
         function EditarMaterial(idmaterial) {
-            console.log("idmaterial: ", idmaterial);
             $.ajax({
                 url: "/PEED/CargarEditarMaterial",
                 type: "GET",
@@ -109,8 +140,10 @@
                 data: { idMaterial: idmaterial },
                 success: function (response) {
                     $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
                     AgregarMaterial();
                     CancelarCrearMaterial();
+                    ScrollearHastaArriba();
                 }
             });
         }
@@ -120,7 +153,8 @@
                 e.preventDefault();
                 $("#divindex").show();
                 $("#divagregarpanel").hide();
-                EditarMaterial($(this).data("materialid"));
+                EditarMaterial($(this).data("materialid"), 1);
+                ScrollearHastaArriba();
             });
         }
 
@@ -128,13 +162,13 @@
             $("#btnGuardarMaterial").click(function (e) {
                 e.preventDefault();
                 var EspecieF = document.getElementById("EspecieF").checked;
-                var EspecieV= document.getElementById("EspecieV").checked;
-                var EspecieNegativo= document.getElementById("EspecieNegativo").checked;
+                var EspecieV = document.getElementById("EspecieV").checked;
+                var EspecieNegativo = document.getElementById("EspecieNegativo").checked;
                 //
-                var EstadioFS= document.getElementById("EstadioFS").checked;
-                var EstadioFA= document.getElementById("EstadioFA").checked;
-                var EstadioVS= document.getElementById("EstadioVS").checked;
-                var EstadioVA= document.getElementById("EstadioVA").checked;
+                var EstadioFS = document.getElementById("EstadioFS").checked;
+                var EstadioFA = document.getElementById("EstadioFA").checked;
+                var EstadioVS = document.getElementById("EstadioVS").checked;
+                var EstadioVA = document.getElementById("EstadioVA").checked;
                 //var EstadioNegativo= document.getElementById("EstadioNegativo").checked;
                 //var datoscompletos = RevisarDatosObligatoriosagregarpanel();
                 //if (datoscompletos == true) {
@@ -160,19 +194,37 @@
                         EstadioPeso: $("#EstadioPeso").val(),
                         DensidadPeso: $("#DensidadPeso").val(),
                         DensidadFA: $("#DensidadFA").val(),
-                        DensidadVA: $("#DensidadVA").val()
+                        DensidadVA: $("#DensidadVA").val(),
+                        Orden: $("#indxmaterialeditar").val()
                     },
                     success: function (response) {
                         $("#divmateriales").html(response);
                         $("#divindex").show();
                         CargarEditarMaterial();
                         $("#diveditarmaterial").hide();
+                        EditarSiguienteMaterial($("#idmaterialeditar").val());
                         return false;
                     }
                 });
                 //} else {
                 //    $("#btnAgregarPanel").prop("disabled", "disabled");
                 //}
+            });
+        }
+
+        function EditarSiguienteMaterial(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarSiguienteEditarMaterial",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterial();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
+                }
             });
         }
 
