@@ -8,7 +8,6 @@ using System.Collections.Generic;
 using System.Linq;
 using static Core.Comun.Enums;
 using static Core.Modelo.PEED;
-using static Core.Modelo.VMPEED;
 
 namespace Core.Dominio.Repositorios
 {
@@ -311,7 +310,7 @@ namespace Core.Dominio.Repositorios
         public void ObtenerResultadosDeEvaluacion(int idEvaluacion)
         {
             var materiales = new List<PEEDMaterial>();
-            var resultados = new List<PEEDResultados>();
+            var resultados = new List<Core.Modelo.VMPEED.PEEDResultados>();
             using (var db = DBContext.GetInstance())
             {
                 var panel = db.Single<PEEDPanel>(" where idEvaluacion = @0", idEvaluacion);
@@ -320,7 +319,7 @@ namespace Core.Dominio.Repositorios
 
             materiales.ForEach(material =>
             {
-                resultados.Add(new PEEDResultados
+                resultados.Add(new Core.Modelo.VMPEED.PEEDResultados
                 {
                     ResultadoMatch = material.EspecieNegativo ? (material.EspecieF == material.EspecieFEvaluado && material.EspecieV == material.EspecieVEvaluado ? "NN":"PN"):(material.EspecieF == material.EspecieFEvaluado && material.EspecieV == material.EspecieVEvaluado ? "PP":(!material.EspecieNegativo && !material.EspecieNegativoEvaluado ? "PP":"NP")),
                     
