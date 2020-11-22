@@ -1,7 +1,7 @@
-﻿//using Core.DAL;
-using Core.Modelo;
+﻿using Core.Modelo;
 using System.Collections.Generic;
 using static Core.Modelo.PEED;
+using VM = Core.Modelo.VMPEED;
 
 namespace Core.Dominio.Interfaces
 {
@@ -34,5 +34,6 @@ namespace Core.Dominio.Interfaces
         PEEDMaterial ObtenerSiguienteMaterialPorIdAnterior(int idMaterial);
         bool VerificarIngresoResultados(int idPanel);
         bool VerificarIngresoResultadosEvaluado(int idPanel);
+        VM.PEEDConcordancia ObtenerResultadosDePanel(int idPanel);
     }
 }

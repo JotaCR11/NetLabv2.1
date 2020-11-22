@@ -2,6 +2,7 @@
 using Core.Dominio.Interfaces;
 using Core.Dominio.Repositorios;
 using Core.Modelo;
+using Newtonsoft.Json;
 using System;
 using System.Linq;
 using System.Web.Mvc;
@@ -235,5 +236,19 @@ namespace NetLab.Controllers
         }
 
         #endregion
+
+        public ActionResult VerReporteResultado(int idPanel)
+        {
+            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+
+            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Resultado * 100));
+            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Especie * 100));
+            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Estadio * 100));
+            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Densidad * 100));
+
+            var datos = new[] { cr, ce, cet, cd };
+            ViewBag.Datos = JsonConvert.SerializeObject(datos);
+            return View("ReporteResultado", resultado);
+        }
     }
 }

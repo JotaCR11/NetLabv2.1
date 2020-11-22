@@ -1445,6 +1445,7 @@
     <Content Include="Views\PEED\IngresarResultados.cshtml" />
     <Content Include="Views\PEED\_Editar_Material_Evaluado.cshtml" />
     <Content Include="Views\PEED\_Materiales_Evaluado.cshtml" />
+    <Content Include="Views\PEED\ReporteResultado.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

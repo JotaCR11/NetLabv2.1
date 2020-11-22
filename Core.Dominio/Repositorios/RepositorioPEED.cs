@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using static Core.Comun.Enums;
 using static Core.Modelo.PEED;
+using VM = Core.Modelo.VMPEED;
 
 namespace Core.Dominio.Repositorios
 {
@@ -71,7 +72,7 @@ namespace Core.Dominio.Repositorios
             {
                 var item = db.SingleById<PEEDEvaluacion>(idEvaluacion);
                 item.Estado = (int)EstadoEvaluacion.Registrado;
-                db.Update(item, x => new { x.Estado});
+                db.Update(item, x => new { x.Estado });
             }
         }
         public PEEDEvaluacion ObtenerEvaluacionPorId(int IdEvaluacion)
@@ -116,7 +117,7 @@ namespace Core.Dominio.Repositorios
 
                 foreach (var item in resultados)
                 {
-                    item.Paneles = db.Query<PEEDPanel>().Where(x=> x.IdEvaluacion == item.IdEvaluacion).ToList();
+                    item.Paneles = db.Query<PEEDPanel>().Where(x => x.IdEvaluacion == item.IdEvaluacion).ToList();
                 }
 
                 //var resultados = db.FetchOneToMany<PEEDEvaluacion>(x => x.Paneles,
@@ -307,24 +308,225 @@ namespace Core.Dominio.Repositorios
         }
         #endregion
 
-        public void ObtenerResultadosDeEvaluacion(int idEvaluacion)
+        public VM.PEEDConcordancia ObtenerResultadosDePanel(int idPanel)
         {
             var materiales = new List<PEEDMaterial>();
-            var resultados = new List<Core.Modelo.VMPEED.PEEDResultados>();
+            var resultados = new List<VM.PEEDResultados>();
+            string labEvaluado = string.Empty;
             using (var db = DBContext.GetInstance())
             {
-                var panel = db.Single<PEEDPanel>(" where idEvaluacion = @0", idEvaluacion);
+                var panel = db.SingleById<PEEDPanel>(idPanel);
+                var evaluacion = db.Query<PEEDEvaluacion>()
+                        .Include(x => x.EstablecimientoEvaluado)
+                        .Where(x => x.IdEvaluacion.Equals(panel.IdEvaluacion)).FirstOrDefault();
+
+                labEvaluado = evaluacion.EstablecimientoEvaluado.Nombre;
                 materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0", panel.IdPanel);
             }
 
             materiales.ForEach(material =>
             {
-                resultados.Add(new Core.Modelo.VMPEED.PEEDResultados
+                var item = new VM.PEEDResultados
                 {
-                    ResultadoMatch = material.EspecieNegativo ? (material.EspecieF == material.EspecieFEvaluado && material.EspecieV == material.EspecieVEvaluado ? "NN":"PN"):(material.EspecieF == material.EspecieFEvaluado && material.EspecieV == material.EspecieVEvaluado ? "PP":(!material.EspecieNegativo && !material.EspecieNegativoEvaluado ? "PP":"NP")),
-                    
-                });
+                    ResultadoMatch = material.EspecieNegativo ? (material.EspecieF == material.EspecieFEvaluado && material.EspecieV == material.EspecieVEvaluado ? "NN" : "PN") : (material.EspecieF == material.EspecieFEvaluado && material.EspecieV == material.EspecieVEvaluado ? "PP" : (!material.EspecieNegativo && !material.EspecieNegativoEvaluado ? "PP" : "NP")),
+                    CEtVA = material.EstadioVA && material.EstadioVAEvaluado ? "PP" : (material.EstadioVAEvaluado ? "NP" : (material.EstadioVA ? "PN" : "NN")),
+                    CEtVS = material.EstadioVS && material.EstadioVSEvaluado ? "PP" : (material.EstadioVSEvaluado ? "NP" : (material.EstadioVS ? "PN" : "NN")),
+                    CEtFA = material.EstadioFA && material.EstadioFAEvaluado ? "PP" : (material.EstadioFAEvaluado ? "NP" : (material.EstadioFA ? "PN" : "NN")),
+                    CEtFS = material.EstadioFS && material.EstadioFSEvaluado ? "PP" : (material.EstadioFSEvaluado ? "NP" : (material.EstadioFS ? "PN" : "NN")),
+                    EspeciePV = material.EstadioVA || material.EstadioVS ? (material.EstadioVAEvaluado || material.EstadioVSEvaluado ? "PP" : "PN") : (material.EstadioVAEvaluado || material.EstadioVSEvaluado ? "NP" : "NN"),
+                    EspeciePF = material.EstadioFA || material.EstadioFS ? (material.EstadioFAEvaluado || material.EstadioFSEvaluado ? "PP" : "PN") : (material.EstadioFAEvaluado || material.EstadioFSEvaluado ? "NP" : "NN")
+                };
+
+                if (item.ResultadoMatch == "PP")
+                {
+                    if (material.DensidadVA == 0)
+                    {
+                        item.DensidadPV = material.DensidadVAEvaluado == 0 ? 0.5m : 0;
+                    }
+                    else
+                    {
+                        if (material.DensidadVA >= 1 && material.DensidadVA <= 50)
+                        {
+                            item.DensidadPV = material.DensidadVAEvaluado >= 1 && material.DensidadVAEvaluado <= 75 ? 0.5m : 0;
+                        }
+                        else
+                        {
+                            item.DensidadPV = material.DensidadVAEvaluado <= (material.DensidadVA * 1.25) && material.DensidadVAEvaluado >= material.DensidadVA * 0.75 ? 0.5m : 0;
+                        }
+                    }
+
+                    if (material.DensidadFA == 0)
+                    {
+                        item.DensidadPF = material.DensidadFAEvaluado == 0 ? 0.5m : 0;
+                    }
+                    else
+                    {
+                        if (material.DensidadFA >= 1 && material.DensidadFA <= 50)
+                        {
+                            item.DensidadPF = material.DensidadFAEvaluado >= 1 && material.DensidadFAEvaluado <= 75 ? 0.5m : 0;
+                        }
+                        else
+                        {
+                            item.DensidadPF = material.DensidadFAEvaluado <= (material.DensidadFA * 1.25) && material.DensidadFAEvaluado >= material.DensidadFA * 0.75 ? 0.5m : 0;
+                        }
+                    }
+                }
+
+                resultados.Add(item);
             });
+
+            //Concordancia
+            VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
+            concordancia.LaboratorioEvaluado = labEvaluado;
+            concordancia.Resultado = resultados.Sum(x => x.ResultadoValor ? 1 : 0) / 20;
+            concordancia.Estadio = resultados.Sum(x => x.CEtValor.HasValue ? x.CEtValor.Value : 0) / (20 - materiales.Count(x => x.EspecieNegativoEvaluado));
+            concordancia.Especie = resultados.Sum(x => x.EspecieValor.HasValue ? x.EspecieValor.Value : 0) / (20 - materiales.Count(x => x.EspecieNegativoEvaluado));
+            concordancia.Densidad = resultados.Sum(x => x.DensidadValor.HasValue ? x.DensidadValor.Value : 0) / (20 - materiales.Count(x => x.EspecieNegativoEvaluado));
+            //
+
+            //
+            decimal resultadoNN = resultados.Count(x => x.ResultadoMatch == "NN");
+            decimal resultadoNP = resultados.Count(x => x.ResultadoMatch == "NP");
+            decimal resultadoPN = resultados.Count(x => x.ResultadoMatch == "PN");
+            decimal resultadoPP = resultados.Count(x => x.ResultadoMatch == "PP");
+
+            ////Sumatorias Horizontales
+            decimal resultadoSumNNNPH = resultadoNN + resultadoNP;
+            decimal resultadoSumPNPPH = resultadoPN + resultadoPP;
+
+            ////Sumatorias Verticales
+            decimal resultadoSumNNNPV = resultadoNN + resultadoNP;
+            decimal resultadoSumPNPPV = resultadoPN + resultadoPP;
+
+            ////Sumatoria Diagonal
+            decimal resultadoSumPNPPD = resultadoNN + resultadoPP;
+
+            decimal p0 = (resultadoNN + resultadoPP) / resultadoSumPNPPD;
+            decimal p1 = ((resultadoSumNNNPH / resultadoSumPNPPD) * (resultadoSumNNNPV / resultadoSumPNPPD)) + ((resultadoSumPNPPH / resultadoSumPNPPD) * (resultadoSumPNPPV / resultadoSumPNPPD));
+
+            concordancia.ResultadoVPN = resultadoNN / (resultadoNN + resultadoNP);
+            concordancia.ResultadoVPP = resultadoPN / (resultadoPN + resultadoPP);
+            concordancia.ResultadoKappa = (p0 - p1) / (1 - p1);
+
+            //Concordancia P.Vivax
+            decimal resultadoPVNN = resultados.Count(x => x.EspeciePV == "NN");
+            decimal resultadoPVNP = resultados.Count(x => x.EspeciePV == "NP");
+            decimal resultadoPVPN = resultados.Count(x => x.EspeciePV == "PN");
+            decimal resultadoPVPP = resultados.Count(x => x.EspeciePV == "PP");
+
+            ////Sumatorias Horizontales
+            decimal resultadoSumPVNNNPH = resultadoPVNN + resultadoPVNP;
+            decimal resultadoSumPVPNPPH = resultadoPVPN + resultadoPVPP;
+
+            ////Sumatorias Verticales
+            decimal resultadoSumPVNNNPV = resultadoPVNN + resultadoPVNP;
+            decimal resultadoSumPVPNPPV = resultadoPVPN + resultadoPVPP;
+
+            ////Sumatoria Diagonal
+            decimal resultadoSumPVPNPPD = resultadoPVNN + resultadoPVPP;
+
+            decimal pPV0 = (resultadoPVNN + resultadoPVPP) / resultadoSumPVPNPPD;
+            decimal pPV1 = (resultadoSumPVNNNPH / resultadoSumPVPNPPD) * (resultadoSumPVNNNPV / resultadoSumPVPNPPD) + (resultadoSumPVPNPPH / resultadoSumPVPNPPD) * (resultadoSumPVPNPPV / resultadoSumPVPNPPD);
+
+            concordancia.PVVPN = resultadoPVNN / (resultadoPVNN + resultadoPVNP);
+            concordancia.PVVPP = resultadoPVPN / (resultadoPVPN + resultadoPVPP);
+            concordancia.PVKappa = (pPV0 - pPV1) / (1 - pPV1);
+
+            //Concordancia P.Falciparum
+            decimal resultadoPFNN = resultados.Count(x => x.EspeciePF == "NN");
+            decimal resultadoPFNP = resultados.Count(x => x.EspeciePF == "NP");
+            decimal resultadoPFPN = resultados.Count(x => x.EspeciePF == "PN");
+            decimal resultadoPFPP = resultados.Count(x => x.EspeciePF == "PP");
+
+            ////Sumatorias Horizontales
+            decimal resultadoSumPFNNNPH = resultadoPFNN + resultadoPFNP;
+            decimal resultadoSumPFPNPPH = resultadoPFPN + resultadoPFPP;
+
+            ////Sumatorias Verticales
+            decimal resultadoSumPFNNNPV = resultadoPFNN + resultadoPFNP;
+            decimal resultadoSumPFPNPPV = resultadoPFPN + resultadoPFPP;
+
+            ////Sumatoria Diagonal
+            decimal resultadoSumPFPNPPD = resultadoPFNN + resultadoPFPP;
+
+            decimal pPF0 = (resultadoPFNN + resultadoPFPP) / resultadoSumPFPNPPD;
+            decimal pPF1 = (resultadoSumPFNNNPH / resultadoSumPFPNPPD) * (resultadoSumPFNNNPV / resultadoSumPFPNPPD) + (resultadoSumPFPNPPH / resultadoSumPFPNPPD) * (resultadoSumPFPNPPV / resultadoSumPFPNPPD);
+
+            concordancia.PFVPN = resultadoPFNN / (resultadoPFNN + resultadoPFNP);
+            concordancia.PFVPP = resultadoPFPN / (resultadoPFPN + resultadoPFPP);
+            concordancia.PFKappa = (pPF0 - pPF1) / (1 - pPF1);
+
+            //////////////////////////////Estadio
+
+            // Vivax Asexuado
+            decimal vaNN = resultados.Count(x => x.CEtVA == "NN");
+            decimal vaNP = resultados.Count(x => x.CEtVA == "NP");
+            decimal vaPN = resultados.Count(x => x.CEtVA == "PN");
+            decimal vaPP = resultados.Count(x => x.CEtVA == "PP");
+
+            concordancia.EstadioVAsexualVPN = vaNN / (vaNN + vaNP);
+            concordancia.EstadioVAsexualVPP = vaPN / (vaPN + vaPP);
+
+            ////Sumatoria Diagonal
+            decimal vaSumDiagonal = vaNN + vaNP + vaPN + vaPP;
+
+            decimal p0EVA = (vaNN + vaPP) / vaSumDiagonal;
+            decimal p1EVA = ((vaNN + vaNP) / vaSumDiagonal) * ((vaNN + vaNP) / vaSumDiagonal) + ((vaPN + vaPP) / vaSumDiagonal) * ((vaNN + vaPP) / vaSumDiagonal);
+
+            concordancia.EstadioKVAsexual = (p0EVA - p1EVA) / (1 - p1EVA);
+
+            // Vivax Sexuado
+            decimal vsNN = resultados.Count(x => x.CEtVS == "NN");
+            decimal vsNP = resultados.Count(x => x.CEtVS == "NP");
+            decimal vsPN = resultados.Count(x => x.CEtVS == "PN");
+            decimal vsPP = resultados.Count(x => x.CEtVS == "PP");
+
+            concordancia.EstadioVSexualVPN = vsNN / (vsNN + vsNP);
+            concordancia.EstadioVSexualVPP = vsPN / (vsPN + vsPP);
+
+            ////Sumatoria Diagonal
+            decimal vsSumDiagonal = vsNN + vsNP + vsPN + vsPP;
+
+            decimal p0EVS = (vsNN + vsPP) / vsSumDiagonal;
+            decimal p1EVS = ((vsNN + vsNP) / vsSumDiagonal) * ((vsNN + vsNP) / vsSumDiagonal) + ((vsPN + vsPP) / vsSumDiagonal) * ((vsNN + vsPP) / vsSumDiagonal);
+
+            concordancia.EstadioKVSexual = (p0EVS - p1EVS) / (1 - p1EVS);
+
+            // Falciparum Asexuado
+            decimal faNN = resultados.Count(x => x.CEtFA == "NN");
+            decimal faNP = resultados.Count(x => x.CEtFA == "NP");
+            decimal faPN = resultados.Count(x => x.CEtFA == "PN");
+            decimal faPP = resultados.Count(x => x.CEtFA == "PP");
+
+            concordancia.EstadioFAsexualVPN = faNN / (faNN + faNP);
+            concordancia.EstadioFAsexualVPP = faPN / (faPN + faPP);
+
+            ////Sumatoria Diagonal
+            decimal faSumDiagonal = faNN + faNP + faPN + faPP;
+
+            decimal p0EFA = (faNN + faPP) / faSumDiagonal;
+            decimal p1EFA = ((faNN + faNP) / faSumDiagonal) * ((faNN + faNP) / faSumDiagonal) + ((faPN + faPP) / faSumDiagonal) * ((faNN + faPP) / faSumDiagonal);
+
+            concordancia.EstadioKFAsexual = (p0EFA - p1EFA) / (1 - p1EFA);
+
+            // Falciparum Sexuado
+            decimal fsNN = resultados.Count(x => x.CEtFS == "NN");
+            decimal fsNP = resultados.Count(x => x.CEtFS == "NP");
+            decimal fsPN = resultados.Count(x => x.CEtFS == "PN");
+            decimal fsPP = resultados.Count(x => x.CEtFS == "PP");
+
+            concordancia.EstadioFSexualVPN = fsNN / (fsNN + fsNP);
+            concordancia.EstadioFSexualVPP = fsPN / (fsPN + fsPP);
+
+            ////Sumatoria Diagonal
+            decimal fsSumDiagonal = fsNN + fsNP + fsPN + fsPP;
+
+            decimal p0EFS = (fsNN + fsPP) / fsSumDiagonal;
+            decimal p1EFS = ((fsNN + fsNP) / fsSumDiagonal) * ((fsNN + fsNP) / fsSumDiagonal) + ((fsPN + fsPP) / fsSumDiagonal) * ((fsNN + fsPP) / fsSumDiagonal);
+
+            concordancia.EstadioKFSexual = (p0EFS - p1EFS) / (1 - p1EFS);
+
+            return concordancia;
         }
     }
 }

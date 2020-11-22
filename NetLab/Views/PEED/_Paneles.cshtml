@@ -11,6 +11,7 @@
                     @*<th>Editar</th>*@
                     <th>Ver Materiales</th>
                     <th>Agregar Material</th>
+                    <th>Ver Resultados</th>
                 </tr>
             </thead>
             <tbody>
@@ -23,13 +24,16 @@
                     <td>@item.OrdenamientoString</td>
                     <td>@(item.Estado == 1 ? "Activo" : "Inactivo")</td>
                     @*<td>
-                        @Html.ActionLink(" ", "EditarPanel", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-pencil editarevaluacion", @title = "Editar Panel" })
-                    </td>*@
+            @Html.ActionLink(" ", "EditarPanel", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-pencil editarevaluacion", @title = "Editar Panel" })
+        </td>*@
                     <td>
                         <a class="btn fa fa-eye vermateriales" href="" title="Ver Materiales" data-panelid="@item.IdPanel"></a>
                     </td>
                     <td>
                         @Html.ActionLink(" ", "Material", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-plus-circle agregarmateriallink", @title = "Agregar Material" })
+                    </td>
+                    <td>
+                        @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
                     </td>
                 </tr>
                 }

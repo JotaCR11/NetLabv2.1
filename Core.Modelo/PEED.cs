@@ -147,21 +147,98 @@ namespace Core.Modelo
         {
             //Seccion Resultado
             public string ResultadoMatch { get; set; }
-            public bool ResultadoValor { get; set; }
+            public bool ResultadoValor
+            {
+                get
+                {
+                    return ResultadoMatch == "NN" || ResultadoMatch == "PP";
+                }
+                set { }
+            }
             //Seccion Concordancia Estadio (CEt)
             public string CEtVA { get; set; }
             public string CEtVS { get; set; }
             public string CEtFA { get; set; }
             public string CEtFS { get; set; }
-            public decimal CEtValor { get; set; }
+            public decimal? CEtValor
+            {
+                get
+                {
+                    if (ResultadoMatch != "PP") return null;
+
+                    decimal valor = 0;
+                    if (CEtVA == "PP" || CEtVA == "NN") valor++;
+                    if (CEtVS == "PP" || CEtVS == "NN") valor++;
+                    if (CEtFA == "PP" || CEtFA == "NN") valor++;
+                    if (CEtFS == "PP" || CEtFS == "NN") valor++;
+                    if (valor == 0) return null;
+                    
+                    return decimal.Divide(valor, 4);
+                }
+                set { }
+            }
             //Seccion Especie
             public string EspeciePV { get; set; }
             public string EspeciePF { get; set; }
-            public decimal EspecieValor { get; set; }
+            public decimal? EspecieValor
+            {
+                get
+                {
+                    if (ResultadoMatch != "PP") return null;
+
+                    decimal valor = 0;
+                    if (EspeciePV == "PP" || EspeciePV == "NN") valor++;
+                    if (EspeciePF == "PP" || EspeciePF == "NN") valor++;
+                    //return valor == 0 ? null : valor / 2; //Esto no se puede por la version de C#
+                    if (valor == 0) return null;
+
+                    return decimal.Divide(valor, 2);
+                }
+                set { }
+            }
             //Seccion Concordancia Densidad
-            public string DensidadPV { get; set; }
-            public string DensidadPF { get; set; }
-            public decimal DensidadValor { get; set; }
+            public decimal? DensidadPV { get; set; }
+            public decimal? DensidadPF { get; set; }
+            public decimal? DensidadValor
+            {
+                get
+                {
+                    if (ResultadoMatch == "PP") return (DensidadPV.HasValue ? DensidadPV.Value : 0) + (DensidadPF.HasValue ? DensidadPF.Value : 0);
+
+                    return null;
+                }
+                set { }
+            }
+        }
+
+        public class PEEDConcordancia
+        {
+            public string LaboratorioEvaluado { get; set; }
+            public decimal Resultado { get; set; }//Concordancia en Resultado
+            public decimal Especie { get; set; }//Concordancia en Especie
+            public decimal Estadio { get; set; }
+            public decimal Densidad { get; set; }
+            public decimal ResultadoVPN { get; set; }
+            public decimal ResultadoVPP { get; set; }
+            public decimal ResultadoKappa { get; set; }
+            public decimal PVVPN { get; set; }//P. Vivax VPN
+            public decimal PVVPP { get; set; }
+            public decimal PVKappa { get; set; }
+            public decimal PFVPN { get; set; }//P. Falciparum VPN
+            public decimal PFVPP { get; set; }
+            public decimal PFKappa { get; set; }
+            public decimal EstadioVAsexualVPN { get; set; }//Estadio Vivax Sexuado VPN
+            public decimal EstadioVAsexualVPP { get; set; }
+            public decimal EstadioVSexualVPN { get; set; }
+            public decimal EstadioVSexualVPP { get; set; }
+            public decimal EstadioFAsexualVPN { get; set; }//Estadio Falciparum Sexuado VPN
+            public decimal EstadioFAsexualVPP { get; set; }
+            public decimal EstadioFSexualVPN { get; set; }
+            public decimal EstadioFSexualVPP { get; set; }
+            public decimal EstadioKVAsexual { get; set; }//Estadio Kappa P.Vivax Asexual
+            public decimal EstadioKVSexual { get; set; }
+            public decimal EstadioKFAsexual { get; set; }//Estadio Kappa P.Falciparum Asexual
+            public decimal EstadioKFSexual { get; set; }
         }
     }
 }
