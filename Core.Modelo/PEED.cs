@@ -213,6 +213,7 @@ namespace Core.Modelo
 
         public class PEEDConcordancia
         {
+            public string LaboratorioEvaluadoCodigo { get; set; }
             public string LaboratorioEvaluado { get; set; }
             public decimal Resultado { get; set; }//Concordancia en Resultado
             public decimal Especie { get; set; }//Concordancia en Especie

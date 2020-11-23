@@ -10,5 +10,6 @@ namespace Core.Modelo
     {
         public int IdEstablecimiento { get; set; }
         public string Nombre { get; set; }
+        public string CodigoUnico { get; set; }
     }
 }

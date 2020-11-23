@@ -313,6 +313,7 @@ namespace Core.Dominio.Repositorios
             var materiales = new List<PEEDMaterial>();
             var resultados = new List<VM.PEEDResultados>();
             string labEvaluado = string.Empty;
+            string labEvaluadoCodigo = string.Empty;
             using (var db = DBContext.GetInstance())
             {
                 var panel = db.SingleById<PEEDPanel>(idPanel);
@@ -321,6 +322,7 @@ namespace Core.Dominio.Repositorios
                         .Where(x => x.IdEvaluacion.Equals(panel.IdEvaluacion)).FirstOrDefault();
 
                 labEvaluado = evaluacion.EstablecimientoEvaluado.Nombre;
+                labEvaluadoCodigo = evaluacion.EstablecimientoEvaluado.CodigoUnico;
                 materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0", panel.IdPanel);
             }
 
@@ -378,6 +380,7 @@ namespace Core.Dominio.Repositorios
             //Concordancia
             VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
             concordancia.LaboratorioEvaluado = labEvaluado;
+            concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
             concordancia.Resultado = resultados.Sum(x => x.ResultadoValor ? 1 : 0) / 20;
             concordancia.Estadio = resultados.Sum(x => x.CEtValor.HasValue ? x.CEtValor.Value : 0) / (20 - materiales.Count(x => x.EspecieNegativoEvaluado));
             concordancia.Especie = resultados.Sum(x => x.EspecieValor.HasValue ? x.EspecieValor.Value : 0) / (20 - materiales.Count(x => x.EspecieNegativoEvaluado));

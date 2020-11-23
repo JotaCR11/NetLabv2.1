@@ -3,6 +3,9 @@ using Core.Dominio.Interfaces;
 using Core.Dominio.Repositorios;
 using Core.Modelo;
 using Newtonsoft.Json;
+using Rotativa;
+using Rotativa.Options;
+
 using System;
 using System.Linq;
 using System.Web.Mvc;
@@ -249,6 +252,45 @@ namespace NetLab.Controllers
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = JsonConvert.SerializeObject(datos);
             return View("ReporteResultado", resultado);
+        }
+
+        public ActionResult DescargarReporte(int idPanel)
+        {
+            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+
+            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Resultado * 100));
+            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Especie * 100));
+            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Estadio * 100));
+            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Densidad * 100));
+
+            var datos = new[] { cr, ce, cet, cd };
+            ViewBag.Datos = JsonConvert.SerializeObject(datos);
+            //UrlAsPdf()
+            return new ViewAsPdf("_ReporteResultado", resultado)
+            {
+                FileName = string.Format("Reporte-PEEC-Malaria-{0}-{1}.pdf", resultado.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(10, 10, 30, 10)
+            };
+
+            //return new ActionAsPdf("DescargarReporteHtml", new { idPanel = idPanel }) { FileName = "test.pdf" };
+            //return new ActionAsPdf("DescargarPDF") { FileName = "test.pdf" };
+        }
+
+        [AllowAnonymous]
+        public ActionResult DescargarReporteHtml(int idPanel)
+        {
+            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+
+            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Resultado * 100));
+            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Especie * 100));
+            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Estadio * 100));
+            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Densidad * 100));
+
+            var datos = new[] { cr, ce, cet, cd };
+            ViewBag.Datos = JsonConvert.SerializeObject(datos);
+            return View("_ReporteResultado", resultado);
         }
     }
 }

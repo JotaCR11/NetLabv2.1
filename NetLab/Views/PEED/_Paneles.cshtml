@@ -11,7 +11,7 @@
                     @*<th>Editar</th>*@
                     <th>Ver Materiales</th>
                     <th>Agregar Material</th>
-                    <th>Ver Resultados</th>
+                    <th>Resultados</th>
                 </tr>
             </thead>
             <tbody>
@@ -34,6 +34,8 @@
                     </td>
                     <td>
                         @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
+                        @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                        @Html.ActionLink(" ", "DescargarReporteHtml", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-check", @title = "Ver Resultados HTML" })
                     </td>
                 </tr>
                 }
