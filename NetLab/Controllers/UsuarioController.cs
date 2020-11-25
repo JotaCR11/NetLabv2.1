@@ -375,7 +375,7 @@ namespace NetLab.Controllers
         public ActionResult EditarUsuario(int id, int? page, string apellidoPaterno, string apellidoMaterno,
             string nombres, string login, string codigoColegio, string profesion, string rne, string correo, string cargo,
             string tiempoCaducidad, string telefono, string tipo, string componente, string acceso, string nAprobacion,
-            HttpPostedFileBase firmaEdit, string chkActivo, string chkActivoR)
+            HttpPostedFileBase firmaEdit, string chkActivo, string chkActivoR, string rechazo, string observaciones )
         {
             var usuarioEditBl = new UsuarioBl();
             var existeLogin = usuarioEditBl.ExisteLogin(login, 1);
@@ -406,22 +406,24 @@ namespace NetLab.Controllers
                 IdUsuarioEdicion = Logueado.idUsuario,
                 componente = int.Parse(componente),
                 idTipoUsuario = int.Parse(acceso),
-                nAprobacion = int.Parse(nAprobacion)
+                nAprobacion = int.Parse(nAprobacion),
+                motivoInactividad = rechazo,
+                observaciones = observaciones
             };
 
             var usuarioBl = new UsuarioBl();
             usuarioBl.UpdateUsuario(usuario);
 
-            if (usuario.Renovacion == 1)
-            {
-                string asunto = "Datos de acceso - Netlab 2.0";
-                string contenido = "";
-                contenido += "Estimado(a) usuario:\n";
-                contenido += "Se renovó su cuenta de usuario, favor de comprobarlo ingresando al sistema.\n";
-                contenido += "Saludos cordiales";
-                EnvioCorreo ec = new EnvioCorreo();
-                ec.EnviarCorreo(usuario.correo, asunto, contenido);
-            }
+            //if (usuario.Renovacion == 1)
+            //{
+            //    string asunto = "Datos de acceso - Netlab 2.0";
+            //    string contenido = "";
+            //    contenido += "Estimado(a) usuario:\n";
+            //    contenido += "Se renovó su cuenta de usuario, favor de comprobarlo ingresando al sistema.\n";
+            //    contenido += "Saludos cordiales";
+            //    EnvioCorreo ec = new EnvioCorreo();
+            //    ec.EnviarCorreo(usuario.correo, asunto, contenido);
+            //}
             return RedirectToAction("Index", new { page, search = "" });
         }
 
