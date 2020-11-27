@@ -113,6 +113,15 @@
                         @*@Html.ActionLink("Solicitud", "Index", "CuentaUsuario")*@
 
                     </div>
+                    @*<div class="btn-group">
+                        <a href="~/Documentos/Resolucion Ministerial N° 688-2020-MINSA ADJ ANEXO.pdf" class="btn btn-primary" target="_blank">
+                            <span class="fa fa-sign-in" aria-hidden="true"></span> 
+                            Directiva Administrativa que establece el tratamiento de los datos personales
+                            <br />relacionados con la salud o datos personales en salud
+                        </a>
+
+                    </div>*@
+                    
                 </form>
             </div>
         </div>
@@ -223,15 +232,24 @@
 
 <!-- Modal -->
 <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document" style="width:1080px;">
+    <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle"><b>COMUNICADO PARA EL USUARIO NETLAB</b></h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <img src="~/img/Comunicado.PNG" alt="Portada">
+                @*<img src="~/img/Comunicado.PNG" alt="Portada">*@
+                
+                <center>
+                    <span><b>Directiva Administrativa que establece el tratamiento de los datos personales</b></span><br />
+                    <span><b>relacionados con la salud o datos personales en salud</b></span><br /><br />
+                    <a href="~/Documentos/Resolucion Ministerial N° 688-2020-MINSA ADJ ANEXO.pdf" class="lnkForm" target="_blank">
+                        <img src="~/img/imgPdf.gif" /> VER DIRECTIVA ADMINISTRATIVA
+                    </a>
+                </center>
             </div>
         </div>
     </div>
@@ -304,9 +322,9 @@
             });
         };
 
-        //$(document).ready(function () {
-        //    //$('#exampleModalCenter').modal('toggle')
-        //});
+        $(document).ready(function () {
+            $('#exampleModalCenter').modal('toggle')
+        });
 
             $('#txtUser').keyup(function (e) {
                 if (e.keyCode == 13) {

@@ -180,8 +180,9 @@
                 </div>
             </div>
         </div>
-
-        <div id="ListaInactividad" class="form-group" style="display:none;">
+        @if (Model.Usuario.Estado == 0)
+        {
+            <div id="ListaInactividad" class="form-group">
             <div class="div-row">
                 @Html.Label("Motivo Inactividad:", new { @class = "label-width" })
                 <div class="col-md-3" style="display:flex">
@@ -194,6 +195,8 @@
                 </div>
             </div>
         </div>
+        }
+        
 
         <div class="form-group">
             <div class="div-rowBTN">
