@@ -1,0 +1,232 @@
+﻿@using Core.Modelo;
+@model VMPEED.PEEDConcordancia
+@{
+    ViewBag.Title = "Resultados";
+    Layout = null;
+}
+<style type="text/css">
+    .clearboth {
+        clear: both !important;
+    }
+    body{
+        padding-left:20px;
+        padding-right:20px;
+        padding-top:10px;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reporte de Resultados</title>
+    <link href="~/Content/jquery-ui.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/site.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-1.12.4.js"></script>
+    <script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.2.1/Chart.min.js"></script>
+</head>
+<body>
+
+    <div class="page-header">
+        <h1>Programa de Evaluación Externa de la Calidad (PEEC) En el Diagnóstico por gota gruesa y Frotis de Malaria por la Coloración Giensa</h1>
+    </div>
+
+    <div class="row">
+        <div class="clearboth">
+            <div class="page-header">
+                <h1><small>Laboratorio Evaluado: @Model.LaboratorioEvaluado</small></h1>
+            </div>
+            <div class="table-responsive2 col-md-6 col-xs-12">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Concordancia en el Resultado</th>
+                            <th>Concordancia de Especie</th>
+                            <th>Concordancia de Estadío</th>
+                            <th>Concordancia de Densidad</th>
+                        </tr>
+                    </thead>
+                    <tr>
+                        <td>@string.Format("{0:0.##}", Model.Resultado * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Especie * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Estadio * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Densidad * 100) %</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="table-responsive2 col-md-10 col-xs-12" style="padding-top:10px;">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th colspan="3">Resultado</th>
+                            <th colspan="3">P. Vivax</th>
+                            <th colspan="3">P. Falciparum</th>
+                        </tr>
+                        <tr>
+                            <th>VPN %</th>
+                            <th>VPP %</th>
+                            <th>Kappa</th>
+                            <th>VPN %</th>
+                            <th>VPP %</th>
+                            <th>Kappa</th>
+                            <th>VPN %</th>
+                            <th>VPP %</th>
+                            <th>Kappa</th>
+                        </tr>
+                    </thead>
+                    <tr>
+                        <td>@string.Format("{0:0.##}", Model.ResultadoVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.ResultadoVPP * 100) %</td>
+                        <td>@Model.ResultadoKappa</td>
+                        <td>@string.Format("{0:0.##}", Model.PVVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.PVVPP * 100) %</td>
+                        <td>@Model.PVKappa</td>
+                        <td>@string.Format("{0:0.##}", Model.PFVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.PFVPP * 100) %</td>
+                        <td>@Model.PFKappa</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="table-responsive2 col-md-12 col-xs-12" style="padding-top:10px;">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th colspan="12">ESTADIO</th>
+                        </tr>
+                        <tr>
+                            <th colspan="2">asexual</th>
+                            <th colspan="2">sexual</th>
+                            <th colspan="2">asexual</th>
+                            <th colspan="2">sexual</th>
+                            <th colspan="4">Kappa</th>
+                        </tr>
+                        <tr>
+                            <th>VPN</th>
+                            <th>VPP</th>
+                            <th>VPN</th>
+                            <th>VPP</th>
+                            <th>VPN</th>
+                            <th>VPP</th>
+                            <th>VPN</th>
+                            <th>VPP</th>
+                            <th>P.Vivax asexual</th>
+                            <th>P.Vivax sexual</th>
+                            <th>P.Falciparum asexual</th>
+                            <th>P.Falciparum sexual</th>
+                        </tr>
+                    </thead>
+                    <tr>
+                        <td>@string.Format("{0:0.##}", Model.EstadioVAsexualVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.EstadioVAsexualVPP * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.EstadioVSexualVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.EstadioVSexualVPP * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.EstadioFAsexualVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.EstadioFAsexualVPP * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.EstadioFSexualVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.EstadioFSexualVPP * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.EstadioKVAsexual * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.EstadioKVSexual * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.EstadioKFAsexual * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.EstadioKFSexual * 100) %</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="table-responsive2 col-md-6 col-xs-12" style="padding-top:10px;">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th colspan="4">ESTADIO</th>
+                        </tr>
+                        <tr>
+                            <th colspan="4">Kappa</th>
+                        </tr>
+                        <tr>
+                            <th>P.Vivax asexual</th>
+                            <th>P.Vivax sexual</th>
+                            <th>P.Falciparum asexual</th>
+                            <th>P.Falciparum sexual</th>
+                        </tr>
+                    </thead>
+                    <tr>
+                        <td>@Model.EstadioKVAsexual</td>
+                        <td>@string.Format("{0:0.#}", Model.EstadioKVSexual)</td>
+                        <td>@Model.EstadioKFAsexual</td>
+                        <td>@string.Format("{0:0.#}", Model.EstadioKFSexual)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div style="clear:both;">
+                <div class="col-md-6 col-xs-12 col-md-offset-3">
+                    <!--       Chart.js Canvas Tag -->
+                    <canvas id="divbarChart" style="display: block;width: 700px;height: 500px;"></canvas>
+                </div>
+            </div>
+
+            <div class="clearboth" style="padding-top:10px;">
+                <span class="clearboth">Concordancia en el Resultado Aceptable 95 - 100 % No aceptable < 95%</span><br />
+                <span class="clearboth">Concordancia en la Especie Aceptable 95 - 100 % No aceptable < 95%</span><br />
+                <span class="clearboth">Concordancia en el Estadío Aceptable 80 - 100 % No aceptable < 80%</span><br />
+                <span class="clearboth">Concordancia en la Densidad Parasitaria Aceptable 50 - 100 % No aceptable < 50%</span>
+            </div>
+        </div>
+        <div class="clearboth" style="padding-top:10px;padding-right:10px;float:right;clear:both;">
+            <div style="text-align:center;">
+                <span>--------------------------------------------------------------</span><br />
+                <span>Blgo. Carlos Arturo Bartra More</span><br />
+                <span>Responsable</span><br />
+                <span>Laboratorio Supranacional de Malaria</span>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        $(function () {
+            var canvasBar = document.getElementById("divbarChart");
+            var ctxBar = canvasBar.getContext('2d');
+            var barChartData = {
+                //labels: "['0.00 %','10.00 %','20.00 %','30.00 %',40.00 %,50.00 %,60.00 %,70.00 %,80.00 %,90.00 %,100.00 %]",
+                labels: ['Concordancia en el Resultado','Concordancia de Especie','Concordancia de Estadío','Concordancia de Densidad'],
+                datasets: [
+                    {
+                        //barPercentage: 0.5,
+                        //barThickness: 6,
+                        //maxBarThickness: 8,
+                        //minBarLength: 2,
+                        fillColor: "#8DB986",
+                        strokeColor: "#8DB986",
+                        highlightFill: "#ACCE91",
+                        highlightStroke: "#ACCE91",
+                        label: 'Concordancia (%)',
+                        //data: [95.5, 81.3, 90, 50],
+                        data: @Html.Raw(ViewBag.Datos)
+                    }
+                ],
+                scaleGridLineColor: "#000"
+            }
+
+            var options = {
+                responsive: true,
+                //legend: { display: false },
+                title: { display: true, text: 'Concordancia obtenida en el PEEC de Malaria' },
+                rotation: -0.7 * Math.PI,
+                scales: {
+                    yAxes: [{
+                        ticks: {
+                            beginAtZero: true
+                        }
+                    }]
+                }
+            };
+
+            var myBarChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: barChartData,
+                options: options
+            });
+        });
+    </script>
+</body>
+</html>

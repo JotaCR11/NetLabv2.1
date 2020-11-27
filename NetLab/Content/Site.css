@@ -293,3 +293,7 @@ input[type="checkbox"].form-control {
     background-position: right center;
     background-repeat: no-repeat;
 }
+
+tbody > tr > td {
+    vertical-align: middle !important;
+}

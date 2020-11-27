@@ -1,0 +1,242 @@
+﻿@using Core.Modelo;
+@model PEED.PEEDEvaluacion
+<div style="clear:both;">
+    <fieldset class="default">
+        <legend class="default">
+            <span>Agregar Evaluación</span>
+        </legend>
+        <div>
+            @Html.AntiForgeryToken()
+            @Html.Hidden("IdLaboratorioEvaluador")
+            @Html.Hidden("IdLaboratorioEvaluado")
+            @Html.Hidden("EnfermedadId")
+            <div class="row">
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("Nombre:")
+                </div>
+                <div class="col-xs-10 col-md-5">
+                    <div class="row">
+                        <div class="col-xs-10 col-md-10">
+                            <input type="text" class="form-control" id="Nombre" name="Nombre" placeholder="Ingrese nombre" />
+                        </div>
+                        <div class="obligatorio col-xs-1 col-md-1">
+                            <span>*</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("Laboratorio Evaluador:")
+                </div>
+                <div class="col-xs-10 col-md-7">
+                    <div class="row">
+                        <div class="col-xs-12 col-md-12">
+                            <input class="form-control autocomplete" id="labevaluador-au" name="labevaluador-au" placeholder="Seleccione Laboratorio Evaluador" />
+                        </div>
+                        <div class="obligatorio col-xs-1 col-md-1">
+                            <span>*</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="padding-top:5px;">
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("Laboratorio Evaluado:")
+                </div>
+                <div class="col-xs-10 col-md-7">
+                    <div class="row">
+                        <div class="col-xs-12 col-md-12">
+                            <input class="form-control autocomplete" id="labevaluado-au" name="labevaluado-au" placeholder="Seleccione Laboratorio Evaluado" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-2 col-md-1">
+                    <div class="obligatorio">
+                        <span>*</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("Enfermedad:")
+                </div>
+                <div class="col-xs-10 col-md-5">
+                    <div class="row">
+                        <div class="col-xs-10 col-md-10">
+                            <input class="form-control autocomplete" id="enfermedad-au" name="enfermedad-au" placeholder="Seleccione enfermedad" />
+                        </div>
+                        <div class="obligatorio col-xs-1 col-md-1">
+                            <span>*</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
+            </div>
+            <!--Botones-->
+            <div class="row" style="padding-top:5px;">
+                @*<div class="col-xs-12 col-md-10">
+            <div class="row">*@
+
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" id="btnAgregarEvaluacion" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Agregar</button>
+
+                </div>
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" value="cancelar" id="btnCancelar" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Cancelar</button>
+                </div>
+                @*</div>
+            </div>*@
+            </div>
+        </div>
+    </fieldset>
+</div>
+
+<style type="text/css">
+    .ui-autocomplete {
+        max-height: 100px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        float: left;
+        width: 300px;
+    }
+</style>
+
+<script type="text/javascript">
+    $(function () {
+        CargarAutocomplete();
+        //RevisarDatosObligatoriosAgregarEvaluacion();
+        $("#Nombre").keyup(function (e) {
+            RevisarDatosObligatoriosAgregarEvaluacion();
+        });
+
+        //AgregarEvaluacion();
+        //CancelarCrearEvaluacion();
+    });
+
+    function CargarAutocomplete() {
+        $("#labevaluador-au").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Orden/GetEstablecimientosNew",
+                    type: 'GET',
+                    contentType: 'application/json',
+                    dataType: "json",
+                    //data: JSON.stringify({
+                    //    nombre: request.term
+                    //}),
+                    data: { Prefix: request.term },
+                    success: function (respdatos) {
+                        response($.map(respdatos, function (item) {
+                            return { label: item.Nombre, value: item.IdEstablecimiento };
+                        }));
+                    }
+                });
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#IdLaboratorioEvaluador").val(i.item.value);
+                $("#labevaluador-au").val(i.item.label);
+                RevisarDatosObligatoriosAgregarEvaluacion();
+            },
+            minLength: 3
+        });
+
+        $("#labevaluado-au").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Orden/GetEstablecimientosNew",
+                    type: 'GET',
+                    contentType: 'application/json',
+                    dataType: "json",
+                    //data: JSON.stringify({
+                    //    nombre: request.term
+                    //}),
+                    data: { Prefix: request.term },
+                    success: function (respdatos) {
+                        response($.map(respdatos, function (item) {
+                            return { label: item.Nombre, value: item.IdEstablecimiento };
+                        }));
+                    }
+                });
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#IdLaboratorioEvaluado").val(i.item.value);
+                $("#labevaluado-au").val(i.item.label);
+                RevisarDatosObligatoriosAgregarEvaluacion();
+            },
+            minLength: 3
+        });
+
+        $("#enfermedad-au").autocomplete({
+            source: function (request, response) {
+                //console.log("enfermedad-au inicio");
+                $.ajax({
+                    url: URL_BASE + "Comun/ObtenerEnfermedadesPorNombre",
+                    type: 'GET',
+                    contentType: 'application/json',
+                    dataType: "json",
+                    //data: JSON.stringify({
+                    //    nombre: request.term
+                    //}),
+                    data: { nombre: request.term },
+                    success: function (respdatos) {
+                        //if (respdatos.length == 0) {
+                        //    $("#EnfermedadId").val("");
+                        //    $("#enfermedad-au").val("No existen coincidencias con su búsqueda.");
+                        //}
+                        response($.map(respdatos, function (item) {
+                            return { label: item.name, value: item.id };
+                        }));
+                    }
+                });
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#EnfermedadId").val(i.item.value);
+                $("#enfermedad-au").val(i.item.label);
+                //console.log("test enfermedad");
+                RevisarDatosObligatoriosAgregarEvaluacion();
+            },
+            change: function (event, ui) {
+                if (ui.item == null) {
+                    $("#EnfermedadId").val("");
+                }
+                RevisarDatosObligatoriosAgregarEvaluacion();
+            },
+            minLength: 3
+        });
+    }
+
+    function RevisarDatosObligatoriosAgregarEvaluacion() {
+        $("#divErrores").hide();
+        $("#divErrores").html("");
+        var habilitarBotonAE = true;
+
+        if ($("#Nombre").val() == "" || $.trim($("#Nombre").val()) == "") {
+            habilitarBotonAE = false;
+        }
+
+        if ($("#IdLaboratorioEvaluado").val() == "" || $("#IdLaboratorioEvaluado").val() == "0") {
+            habilitarBotonAE = false;
+        }
+
+        if ($("#IdLaboratorioEvaluador").val() == "" || $("#IdLaboratorioEvaluador").val() == "0") {
+            habilitarBotonAE = false;
+        }
+
+        if ($("#EnfermedadId").val() == "" || $("#EnfermedadId").val() == "0") {
+            habilitarBotonAE = false;
+        }
+
+        if (habilitarBotonAE == true) {
+            $("#btnAgregarEvaluacion").removeAttr("disabled");
+        } else {
+            $("#btnAgregarEvaluacion").prop("disabled", "disabled");
+        }
+
+        return habilitarBotonAE;
+    }</script>

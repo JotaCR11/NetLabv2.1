@@ -1,0 +1,34 @@
+﻿@using Core.Modelo;
+@model List<PEED.PEEDPanel>
+@{
+    string evaluacionNombre = Model.Any() ? Model.First().Evaluacion.Nombre : string.Empty;
+}
+@if (Model.Any())
+{
+    <h3>@evaluacionNombre</h3>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nro. Código</th>
+                    <th>Ordenamiento</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.NroCodigo</td>
+                        <td>@item.OrdenamientoString</td>
+                        <td>@(item.Estado == 1 ? "Activo" : "Inactivo")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <h3>No existen registros.</h3>
+}

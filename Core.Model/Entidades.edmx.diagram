@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="14b38105b63c481b9034cb262fdd154e" Name="Diagram1">
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Analito" Width="1.5" PointX="15.75" PointY="37" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AnalitoInterpretacion" Width="1.5" PointX="5.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AnalitoOpcionResultado" Width="1.5" PointX="18" PointY="52.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AnalitoValorNormal" Width="1.5" PointX="18" PointY="56.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Animal" Width="1.5" PointX="22.25" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AnimalEspecie" Width="1.5" PointX="17.75" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AnimalRaza" Width="1.5" PointX="20" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AreaProcesamiento" Width="1.5" PointX="8.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AreaProcesamientoExamen" Width="1.5" PointX="12.75" PointY="13.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AreaProcesamientoUsuario" Width="1.5" PointX="15" PointY="14" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Categoria" Width="1.5" PointX="3" PointY="35.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.CategoriaDato" Width="1.5" PointX="0.75" PointY="6.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.CepaBancoSangre" Width="1.5" PointX="7.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Ciudad" Width="1.5" PointX="5.75" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.CriterioRechazo" Width="1.5" PointX="15.5" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Dato" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.DatoCategoriaDato" Width="1.5" PointX="3" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.DISA" Width="1.5" PointX="0.75" PointY="31" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Enfermedad" Width="1.5" PointX="7.75" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.EnfermedadCategoriaDato" Width="1.5" PointX="3" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.EnfermedadExamen" Width="1.5" PointX="12.75" PointY="57.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.EnvioSms" Width="1.5" PointX="20.75" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.ErrorLog" Width="1.5" PointX="20.75" PointY="19.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Establecimiento" Width="1.5" PointX="5.25" PointY="35" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.EstablecimientoFrecuente" Width="1.5" PointX="0.75" PointY="25.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.EstablecimientoInfoCache" Width="1.5" PointX="22.75" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Examen" Width="1.5" PointX="10.5" PointY="20.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.ExamenAnalito" Width="1.5" PointX="21" PointY="26.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.ExamenEstablecimiento" Width="1.5" PointX="10.5" PointY="37.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.ExamenMetodo" Width="1.5" PointX="12.75" PointY="61.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.ExamenTipoMuestra" Width="1.5" PointX="18.75" PointY="19" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Institucion" Width="1.5" PointX="3" PointY="39.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Lista" Width="1.5" PointX="19.75" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.ListaDato" Width="1.5" PointX="1.5" PointY="15.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.ListaDetalle" Width="1.5" PointX="22" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Material" Width="1.5" PointX="13.5" PointY="42.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Menu" Width="1.5" PointX="14.25" PointY="53.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.MenuRol" Width="1.5" PointX="16.5" PointY="48.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.MicroRed" Width="1.5" PointX="8.25" PointY="37.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.MuestraCodificacion" Width="1.5" PointX="13.5" PointY="23" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OpcionDato" Width="1.5" PointX="3.75" PointY="15.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Orden" Width="1.5" PointX="7.5" PointY="29.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenDatoClinico" Width="1.5" PointX="9.75" PointY="26.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenExamen" Width="1.5" PointX="12.75" PointY="28.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenExamenMASED" Width="1.5" PointX="22.75" PointY="20.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenExamenOrdenMuestra" Width="1.5" PointX="18" PointY="29.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenMaterial" Width="1.5" PointX="15.75" PointY="30.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenMuestra" Width="1.5" PointX="15.75" PointY="24.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenMuestraRecepcion" Width="1.5" PointX="9.75" PointY="53.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenMuestraRecepcionRechazo" Width="1.5" PointX="23.75" PointY="23.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenMuestraResultadoRechazo" Width="1.5" PointX="24.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenResultadoAnalito" Width="1.5" PointX="18" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Paciente" Width="1.5" PointX="5.25" PointY="26.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Pais" Width="1.5" PointX="5.75" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Plantilla" Width="1.5" PointX="3.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.PlantillaCategoriaDato" Width="1.5" PointX="6" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.PlantillaEnfermedadExamen" Width="1.5" PointX="24.75" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.PlantillaEstablecimiento" Width="1.5" PointX="24.75" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.PlantillaMaterial" Width="1.5" PointX="18.75" PointY="23.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Presentacion" Width="1.5" PointX="11.25" PointY="41.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.PresentacionMuestra" Width="1.5" PointX="20.75" PointY="29.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.PresentacionReactivo" Width="1.5" PointX="16.5" PointY="43.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.protocolo" Width="1.5" PointX="24.75" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Proyecto" Width="1.5" PointX="5.25" PointY="43.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.ProyectoEstablecimiento" Width="1.5" PointX="7.5" PointY="41.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Reactivo" Width="1.5" PointX="11.25" PointY="45.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Red" Width="1.5" PointX="3" PointY="43.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Rol" Width="1.5" PointX="14.25" PointY="48.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Solicitante" Width="1.5" PointX="23.75" PointY="27.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.sysdiagrams" Width="1.5" PointX="20.75" PointY="23.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.TipoDato" Width="1.5" PointX="24.75" PointY="19.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.TipoMuestra" Width="1.5" PointX="13.5" PointY="17.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.TipoMuestraCriterioRechazo" Width="1.5" PointX="17.75" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Trama" Width="1.5" PointX="0.75" PointY="20.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.TramaConfiguracion" Width="1.5" PointX="25.75" PointY="23.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.TramaLog" Width="1.5" PointX="3" PointY="21.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Ubigeo" Width="1.5" PointX="25.75" PointY="26.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.UbigeoPaciente" Width="1.5" PointX="3" PointY="28.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Usuario" Width="1.5" PointX="8.25" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.UsuarioAreaProcesamiento" Width="1.5" PointX="11" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.UsuarioEnfermedadExamen" Width="1.5" PointX="10.5" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.UsuarioRol" Width="1.5" PointX="16.5" PointY="20.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AggregatedCounter" Width="1.5" PointX="7.75" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Hash" Width="1.5" PointX="26.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Job" Width="1.5" PointX="10.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.JobParameter" Width="1.5" PointX="13" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.JobQueue" Width="1.5" PointX="26.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.List" Width="1.5" PointX="26.75" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Schema" Width="1.5" PointX="15.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Server" Width="1.5" PointX="17.75" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Set" Width="1.5" PointX="26.75" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.State" Width="1.5" PointX="13" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AnalitoCabeceraVariable" Width="1.5" PointX="26.75" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AnalitoOpcionResultadoPlataforma" Width="1.5" PointX="26.75" PointY="18.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AuditoriaConsultaPaciente" Width="1.5" PointX="27.75" PointY="22.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.AuditoriaSolicitudSalidaMuestra" Width="1.5" PointX="27.75" PointY="27.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.EstablecimientoRanking" Width="1.5" PointX="25.75" PointY="30.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.ExamenAgrupado" Width="1.5" PointX="27.75" PointY="30.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.ExamenPlataforma" Width="1.5" PointX="28.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Feriado" Width="1.5" PointX="28.75" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Ficha100" Width="1.5" PointX="29.75" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.HisOrden" Width="1.5" PointX="22.75" PointY="32.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.HisOrdenDatoClinico" Width="1.5" PointX="29.75" PointY="32.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.HisOrdenMaterial" Width="1.5" PointX="30.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.HisOrdenMuestraRecepcion" Width="1.5" PointX="24.75" PointY="33.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.HisOrdenMuestraResultadoRechazo" Width="1.5" PointX="26.75" PointY="33.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.HisPaciente" Width="1.5" PointX="31.75" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.HistUsuario" Width="1.5" PointX="31.75" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.HistUsuarioAreaProcesamiento" Width="1.5" PointX="31.75" PointY="22.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.HistUsuarioEnfermedadExamen" Width="1.5" PointX="31.75" PointY="25.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.HistUsuarioEstablecimiento" Width="1.5" PointX="31.75" PointY="28.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.HistUsuarioRol" Width="1.5" PointX="31.75" PointY="32.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Informe" Width="1.5" PointX="32.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.LogConsultaOnline" Width="1.5" PointX="31.75" PointY="35.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenEjecutorPruebaRapida" Width="1.5" PointX="33.75" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenExamenCOBAS" Width="1.5" PointX="33.75" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenProcedenciaPaciente" Width="1.5" PointX="33.75" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenResultadoAnalitoDetalle" Width="1.5" PointX="33.75" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.PacienteReferencia" Width="1.5" PointX="33.75" PointY="19.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Plataforma" Width="1.5" PointX="33.75" PointY="23.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.PruebaRapidaKobo" Width="1.5" PointX="33.75" PointY="27.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.PruebaRapidaKobo_bk" Width="1.5" PointX="33.75" PointY="32.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.PruebaRapidaKoboExcel" Width="1.5" PointX="26.75" PointY="37.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Queja" Width="1.5" PointX="34.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.ResultadoValidadoCovid" Width="1.5" PointX="28.75" PointY="37.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.SolicitudSalidaMuestra" Width="1.5" PointX="33.75" PointY="37.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.TempOrden" Width="1.5" PointX="35.75" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.TempOrdenDatoClinico" Width="1.5" PointX="35.75" PointY="14.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.TempOrdenExamen" Width="1.5" PointX="35.75" PointY="19.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.TempOrdenMaterial" Width="1.5" PointX="20.75" PointY="38.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.TempOrdenMuestra" Width="1.5" PointX="35.75" PointY="28.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.TempOrdenMuestraRecepcion" Width="1.5" PointX="35.75" PointY="33.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.TramaDatos" Width="1.5" PointX="30.75" PointY="38.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.UsuarioEstablecimiento" Width="1.5" PointX="10.5" PointY="32.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.Counter" Width="1.5" PointX="12.75" PointY="38.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.EstablecimientoConsultaExternaVw" Width="1.5" PointX="36.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.OrdenConsultaExternaVw" Width="1.5" PointX="17.75" PointY="39.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.vwDatosEstablecimimiento" Width="1.5" PointX="37.75" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.vwDatosEstablecimimiento2" Width="1.5" PointX="37.75" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Netlab_NuevoModel.vwUsuarioEstablecimiento" Width="1.5" PointX="37.75" PointY="15.375" IsExpanded="true" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_AnalitoOpcionResultado_Analito" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_AnalitoValorNormal_Analito" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_ExamenAnalito_Analito" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenResultadoAnalito_Analito" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Animal_AnimalEspecieRaza" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_AnimalEspecieRaza_AnimalEspecie" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_AreaProcesamientoExamen_AreaProcesamiento" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_AreaProcesamientoUsuario_AreaProcesamiento" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_UsuarioAreaProcesamiento_AreaProcesamiento" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_AreaProcesamientoExamen_Examen" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_AreaProcesamientoUsuario_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Establecimiento_Categoria" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_CategoriaDato_CategoriaDato" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_DatoCategoriaDato_CategoriaDato" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_EnfermedadCategoriaDato_CategoriaDato" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_PlantillaCategoriaDato_CategoriaDato" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_TipoMuestraCriterioRechazo_CriterioRechazo" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Dato_ListaDato" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_DatoCategoriaDato_Dato" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Establecimiento_DISA" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_MicroRed_DISA" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Red_DISA" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_EnfermedadExamen_Examen" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Establecimiento_Institucion" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Establecimiento_MicroRed" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Establecimiento_Red" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_ExamenEstablecimiento_Establecimiento" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Orden_Establecimiento" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_ProyectoEstablecimiento_Establecimiento" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_UsuarioEstablecimiento_Establecimiento" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_ExamenAnalito_Examen" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_ExamenEstablecimiento_Examen" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_ExamenMetodo_Examen" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_ExamenTipoMuestra_Examen" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenExamen_Examen" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_ExamenTipoMuestra_TipoMuestra" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_ListaDetalle_Lista" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OpcionDato_ListaDato" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Material_Presentacion" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Material_Reactivo" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Material_TipoMuestra" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenMaterial_Material" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_PlantillaMaterial_Material" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_MenuRol_Menu" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_MenuRol_Rol" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_MicroRed_Red" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenMuestra_MuestraCodificacion" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Orden_Paciente" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenDatoClinico_Orden" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenExamen_Orden" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenMaterial_Orden" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenMuestra_Orden" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenMuestraRecepcion_Orden" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenExamenOrdenMuestra_OrdenExamen" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenResultadoAnalito_OrdenExamen" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenExamenOrdenMuestra_OrdenMuestra" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_OrdenMuestra_TipoMuestra" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Paciente_UbigeoPaciente" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_Paciente_UbigeoPaciente1" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_PlantillaCategoriaDato_Plantilla" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_PlantillaMaterial_Plantilla" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_PresentacionMuestra_Presentacion" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_PresentacionReactivo_Presentacion" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_PresentacionMuestra_TipoMuestra" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_PresentacionReactivo_Reactivo" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_ProyectoEstablecimiento_Proyecto" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_UsuarioRol_Rol" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_TipoMuestraCriterioRechazo_TipoMuestra" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_TramaLog_Trama" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_UsuarioAreaProcesamiento_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_UsuarioEnfermedadExamen_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_UsuarioEstablecimiento_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_UsuarioRol_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_HangFire_JobParameter_Job" ManuallyRouted="false" />
+        <AssociationConnector Association="Netlab_NuevoModel.FK_HangFire_State_Job" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

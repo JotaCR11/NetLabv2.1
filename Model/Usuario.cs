@@ -106,6 +106,10 @@ namespace Model
         public string componenteUsuario { get; set; }
         [NotMapped]
         public int RespuestaLogin { get; set; }
+        [NotMapped]
+        public int CategoriasUsuario { get; set; }
+        [NotMapped]
+        public int UsuarioCategoriaSeleccionado { get; set; }
     }
 
     [Serializable]
