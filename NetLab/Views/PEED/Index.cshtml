@@ -1,0 +1,110 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2 class="text-primary">Configuración de Materiales</h2>
+
+<div id="divindex">
+    <form>
+        <div class="form-group">
+            <label for="nombreevaluacion">Nombre Evaluación</label>
+            <input type="text" class="form-control" id="nombrefiltro" placeholder="Ingrese nombre" />
+        </div>
+        <button type="button" id="buscarevaluaciones" class="btn btn-primary">Buscar</button>
+        <button type="button" id="agregarevaluacion" class="btn btn-primary">Nuevo</button>
+    </form>
+
+    <div id="divevaluaciones"></div>
+</div>
+<div id="divagregarevaluacion" style="display:none;">
+</div>
+@section Scripts{
+    <script type="text/javascript">
+        $(function () {
+            ObtenerEvaluaciones(true);
+
+            $("#buscarevaluaciones").click(function () {
+                ObtenerEvaluaciones(false);
+            });
+
+            $("#agregarevaluacion").click(function () {
+                CargarNuevoAgregarEvaluacion();
+                $("#nombrefiltro").val("");
+                $("#divagregarevaluacion").show();
+                $("#divindex").hide();
+            });
+        });
+
+        function ObtenerEvaluaciones(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerEvaluaciones",
+                type: 'GET',
+                contentType: 'application/json',
+                //dataType: "json",
+                //data: JSON.stringify({
+                //    nombre: request.term
+                //}),
+                data: { inicial: inicial, filtro: $("#nombrefiltro").val() },
+                success: function (response) {
+                    //console.log("response: ", response);
+                    $("#divevaluaciones").html(response);
+                    $("#divevaluaciones").show();
+                }
+            });
+        }
+
+        function AgregarEvaluacion() {
+            $("#btnAgregarEvaluacion").click(function (e) {
+                console.log("1: ", new Date());
+                e.preventDefault();
+                //var datoscompletos = RevisarDatosObligatoriosAgregarEvaluacion();
+                //if (datoscompletos == true) {
+                    $.ajax({
+                        url: "/PEED/CrearEvaluacion",
+                        type: "POST",
+                        cache: false,
+                        data: {
+                            Nombre: $("#Nombre").val(),
+                            IdLaboratorioEvaluador: $("#IdLaboratorioEvaluador").val(),
+                            IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
+                            Ordenamiento: $("#Ordenamiento").val(),
+                            IdEnfermedad: $("#EnfermedadId").val()
+                        },
+                        success: function (response) {
+                            console.log("2: ", new Date());
+                            $("#divevaluaciones").html(response);
+                            $("#divindex").show();
+                            $("#divagregarevaluacion").hide();
+                            CargarNuevoAgregarEvaluacion();
+                            return false;
+                        }
+                    });
+                //} else {
+                //    $("#btnAgregarEvaluacion").prop("disabled", "disabled");
+                //}
+            });
+        }
+
+        function CancelarCrearEvaluacion() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarevaluacion").hide();
+                CargarNuevoAgregarEvaluacion();
+            });
+        }
+
+        function CargarNuevoAgregarEvaluacion() {
+            $.ajax({
+                url: "/PEED/CargarNuevoAgregarEvaluacion",
+                type: "GET",
+                cache: false,
+                success: function (response) {
+                    $("#divagregarevaluacion").html(response);
+                    AgregarEvaluacion();
+                }
+            });
+        }
+    </script>
+}

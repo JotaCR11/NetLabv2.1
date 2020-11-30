@@ -558,10 +558,10 @@ namespace BusinessLayer
         {
             try
             {
-                string strIdExamen = ConfigurationManager.AppSettings["SarsIdExamen"];
-                Guid idExamenDefault = Guid.Parse(strIdExamen);
-                string strIdTipoMuestra = ConfigurationManager.AppSettings["HisopadoIdTipoMuestra"];
-                int idTipoMuestraDefault = int.Parse(strIdTipoMuestra);
+                //string strIdExamen = ConfigurationManager.AppSettings["SarsIdExamen"];
+                //Guid idExamenDefault = Guid.Parse(strIdExamen);
+                //string strIdTipoMuestra = ConfigurationManager.AppSettings["HisopadoIdTipoMuestra"];
+                //int idTipoMuestraDefault = int.Parse(strIdTipoMuestra);
                 var idOrdenExamenOld = Guid.Empty;
                 //Se inserta Orden Examen
                 foreach (var ordenExamen in orden.ordenExamenList)
@@ -582,19 +582,17 @@ namespace BusinessLayer
                     ordenMuestra.estatus = orden.estatus;
 
                     ordenMuestra.MuestraCodificacion = muestrabl.GeneraCodigosMuestraKobo(orden.idEstablecimiento, orden.IdUsuarioRegistro, 1);
-                    //ordenMuestra.MuestraCodificacion.codificacion = x.MuestraCodificacion.codificacion;
-                    //ordenMuestra.MuestraCodificacion.codificacionLineal = x.MuestraCodificacion.codificacionLineal;
 
-                    if (ordenMuestra.TipoMuestra == null)
-                    {
-                        string infoData = string.Format(" - InsertarOrdenCovid - idOrden: {0} - idEstablecimiento: {1} - idExamen: {2} - ", ordenMuestra.idOrden, orden.idEstablecimiento, orden.ordenExamenList.First().idExamen);
-                        new bsPage().LogInfo("ordnmuestraList", "ordenMuestra.TipoMuestra == null", infoData);
-                        if (orden.ordenExamenList.Any(x => x.Examen.idExamen == idExamenDefault))
-                            ordenMuestra.TipoMuestra = new TipoMuestra
-                            {
-                                idTipoMuestra = idTipoMuestraDefault
-                            };
-                    }
+                    //if (ordenMuestra.TipoMuestra == null)
+                    //{
+                    //    string infoData = string.Format(" - InsertarOrdenCovid - idOrden: {0} - idEstablecimiento: {1} - idExamen: {2} - ", ordenMuestra.idOrden, orden.idEstablecimiento, orden.ordenExamenList.First().idExamen);
+                    //    new bsPage().LogInfo("ordnmuestraList", "ordenMuestra.TipoMuestra == null", infoData);
+                    //    if (orden.ordenExamenList.Any(x => x.Examen.idExamen == idExamenDefault))
+                    //        ordenMuestra.TipoMuestra = new TipoMuestra
+                    //        {
+                    //            idTipoMuestra = idTipoMuestraDefault
+                    //        };
+                    //}
 
                     ordenDal.InsertOrdenMuestraKobo(ordenMuestra, orden.idEstablecimiento);
                 }
@@ -611,8 +609,6 @@ namespace BusinessLayer
                         ordenExamenOrdenMuestra.estatus = orden.estatus;
                         ordenExamenOrdenMuestra.IdUsuarioRegistro = orden.IdUsuarioRegistro;
                         ordenDal.InsertOrdenExamenOrdenMuestra(ordenExamenOrdenMuestra);
-
-                        ordenDal.InsertOrdenExamenLineal(ordenExamenOrdenMuestra);
                     }
                 }
 

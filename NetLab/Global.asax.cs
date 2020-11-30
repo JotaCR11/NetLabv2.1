@@ -8,9 +8,11 @@ using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
 using System.Web.Security;
+using AutoMapper;
+//using Core.DAL;
+//using Core.Dominio.Modelos;
 using NetLab.App_Code;
 using Utilitario;
-
 namespace NetLab
 {
     public class MvcApplication : System.Web.HttpApplication
@@ -19,6 +21,12 @@ namespace NetLab
         {
             AreaRegistration.RegisterAllAreas();
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
+
+            //Mapper.Initialize(m =>
+            //{
+            //    m.CreateMap<PEED.PEEDEvaluacion,PEEDEvaluacion>();
+            //});
+
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
 

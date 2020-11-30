@@ -54,8 +54,15 @@ namespace NetLab.Controllers
 
             if (Session["UsuarioLogin"] != null)
             {
-                return RedirectToAction("Index", "Home");
-
+                var usuario = (Usuario)Session["UsuarioLogin"];
+                if (usuario.CategoriasUsuario > 1)
+                {
+                    return View("SeleccionarCategoria");
+                }
+                else
+                {
+                    return RedirectToAction("Index", "Home");
+                }
             }
 
             ViewBag.loginFault = loginFault;
@@ -360,7 +367,7 @@ namespace NetLab.Controllers
                 {
 
                     var respuesta = user.RespuestaLogin;//int.Parse(Session["respuesta"].ToString());
-
+                    Session["UsuarioCategoriaSeleccionado"] = user.UsuarioCategoriaSeleccionado;
                     if (respuesta == 1)
                     {
                         Session["loginFault"] = 1;
@@ -633,6 +640,19 @@ namespace NetLab.Controllers
                     {
                         Session["selLaboratorio"] = lab;
                     }
+                }
+            }
+
+            if (Session["UsuarioLogin"] != null)
+            {
+                var usuario = (Usuario)Session["UsuarioLogin"];
+                if (usuario.CategoriasUsuario > 1)
+                {
+                    return View("SeleccionarCategoria");
+                }
+                else
+                {
+                    return RedirectToAction("Index", "Home");
                 }
             }
 
@@ -1018,6 +1038,12 @@ namespace NetLab.Controllers
                 return ex.Message;
             }
             return "Mensaje Enviado";
+        }
+
+        public ActionResult SeleccionarCategoria(int usuariocategoria)
+        {
+            Session["UsuarioCategoriaSeleccionado"] = usuariocategoria;
+            return RedirectToAction("Index", "Home");
         }
     }
 }

@@ -1,0 +1,296 @@
+﻿using AutoMapper;
+using Core.Dominio.Interfaces;
+using Core.Dominio.Repositorios;
+using Core.Modelo;
+using Newtonsoft.Json;
+using Rotativa;
+using Rotativa.Options;
+
+using System;
+using System.Linq;
+using System.Web.Mvc;
+using System.Web.Mvc.Html;
+using static Core.Comun.Enums;
+using static Core.Modelo.PEED;
+//using static Core.Dominio.Modelos;
+
+namespace NetLab.Controllers
+{
+    public class PEEDController : ParentController
+    {
+        private IRepositorioPEED _repoPEED;
+        public PEEDController(IRepositorioPEED repoPEED)
+        {
+            _repoPEED = repoPEED;
+        }
+
+        public PEEDController()
+        {
+            _repoPEED = new RepositorioPEED();
+        }
+
+        public ActionResult Index()
+        {
+            return RedirectToAction("Evaluacion");
+        }
+
+        #region Evaluacion
+
+        public ActionResult Evaluacion()
+        {
+            return View();
+        }
+
+        public ActionResult ObtenerEvaluaciones(bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluaciones() : _repoPEED.ObtenerEvaluaciones(filtro);
+            return PartialView("_Evaluaciones", lista);
+        }
+
+        [HttpPost]
+        public ActionResult CrearEvaluacion(PEEDEvaluacion model)
+        {
+            model.UsuarioRegistro = Logueado.IdUsuarioRegistro;
+            _repoPEED.AgregarEvaluacion(model);
+            return RedirectToAction("ObtenerEvaluaciones", new { inicial = true, filtro = string.Empty });
+        }
+
+        public ActionResult CargarNuevoAgregarEvaluacion()
+        {
+            return PartialView("_Crear_Evaluacion", new PEEDEvaluacion());
+        }
+
+        public ActionResult EditarEvaluacion(int idEvaluacion)
+        {
+            var lista = _repoPEED.ObtenerEvaluacionPorId(idEvaluacion);
+            return PartialView("_Editar_Evaluacion", lista);
+        }
+
+        [HttpPost]
+        public ActionResult EditarEvaluacion(PEEDEvaluacion model)
+        {
+            _repoPEED.EditarEvaluacion(model);
+            return RedirectToAction("ObtenerEvaluaciones", new { inicial = true });
+        }
+
+        public ActionResult FinalizarEvaluacion(int idEvaluacion)
+        {
+            _repoPEED.FinalizarEvaluacion(idEvaluacion);
+            return RedirectToAction("Evaluacion");
+        }
+
+        //Registrador - Ingreso de Resultados
+        public ActionResult RegistroEvaluacion()
+        {
+            return View();
+        }
+
+        public ActionResult ObtenerEvaluacionesRegistradas(bool inicial, string filtro)
+        {
+            //var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluacionesFinalizadas() : _repoPEED.ObtenerEvaluaciones(filtro);
+            var lista = _repoPEED.ObtenerEvaluacionesParaEvaluado();
+            return PartialView("_Evaluaciones_Registradas", lista);
+        }
+
+        public ActionResult IngresarResultados(int idEvaluacion)
+        {
+            var evaluacion = _repoPEED.ObtenerEvaluacionPorId(idEvaluacion);
+            var panel = _repoPEED.ObtenerPaneles(idEvaluacion).FirstOrDefault();
+            ViewBag.NombreEvaluacion = evaluacion.Nombre;
+            ViewBag.IdPanel = panel.IdPanel;
+            ViewBag.NombrePanel = panel.NroCodigo;
+            ViewBag.IdEvaluacion = panel.IdEvaluacion;
+            ViewBag.EstadoEvaluacion = (EstadoEvaluacion)evaluacion.Estado;
+            return View();
+        }
+
+        public ActionResult FinalizarEvaluacionEvaluado(int idEvaluacion)
+        {
+            _repoPEED.FinalizarEvaluacionEvaluado(idEvaluacion);
+            return RedirectToAction("RegistroEvaluacion");
+        }
+
+        #endregion
+
+        #region Panel
+        [Route("PEED/Panel/{idEvaluacion}")]
+        public ActionResult Panel(int idEvaluacion)
+        {
+            ViewBag.IdEvaluacion = idEvaluacion;
+            ViewBag.NombreEvaluacion = _repoPEED.ObtenerNombreEvaluacion(idEvaluacion);
+            return View();
+        }
+
+        public ActionResult ObtenerPaneles(int idEvaluacion, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerPaneles(idEvaluacion) : _repoPEED.ObtenerPaneles(idEvaluacion, filtro);
+            return PartialView("_Paneles", lista);
+        }
+
+        public ActionResult ObtenerPanelesSoloLectura(int idEvaluacion, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerPaneles(idEvaluacion) : _repoPEED.ObtenerPaneles(idEvaluacion, filtro);
+            return PartialView("_Paneles_SoloLectura", lista);
+        }
+
+        [HttpPost]
+        public ActionResult CrearPanel(PEEDPanel model)
+        {
+            model.UsuarioRegistro = Logueado.idUsuario;
+            _repoPEED.AgregarPanel(model);
+            return RedirectToAction("ObtenerPaneles", new { idEvaluacion = model.IdEvaluacion, inicial = true, filtro = string.Empty });
+        }
+
+        public ActionResult CargarNuevoAgregarPanel(int idEvaluacion)
+        {
+            return PartialView("_Crear_Panel", new PEEDPanel { IdEvaluacion = idEvaluacion });
+        }
+        #endregion
+
+        #region Material
+        public ActionResult Material(int idPanel)
+        {
+            ViewBag.IdPanel = idPanel;
+            var panel = _repoPEED.ObtenerPanelPorId(idPanel);
+            ViewBag.NombrePanel = panel.NroCodigo;
+            ViewBag.IdEvaluacion = panel.IdEvaluacion;
+            return View();
+        }
+
+        public ActionResult ObtenerMateriales(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMateriales(idPanel) : _repoPEED.ObtenerMateriales(idPanel, filtro);
+            return PartialView("_Materiales", lista);
+        }
+
+        public ActionResult ObtenerMaterialesSoloLectura(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMateriales(idPanel) : _repoPEED.ObtenerMateriales(idPanel, filtro);
+            return PartialView("_Materiales_SoloLectura", lista);
+        }
+
+        [HttpPost]
+        public ActionResult CrearMaterial(PEEDMaterial model)
+        {
+            model.UsuarioRegistro = Logueado.idUsuario;
+            model.FechaRegistro = DateTime.Now;
+            _repoPEED.AgregarMaterial(model);
+
+            return RedirectToAction("ObtenerMateriales", new { idPanel = model.IdPanel, inicial = true });
+        }
+
+        public ActionResult CargarNuevoAgregarMaterial(int idPanel)
+        {
+            return PartialView("_Crear_Material", new PEEDMaterial { IdPanel = idPanel });
+        }
+
+        public ActionResult CargarEditarMaterial(int idMaterial)
+        {
+            var material =_repoPEED.ObtenerMaterialPorId(idMaterial);
+            return PartialView("_Editar_Material", material);
+        }
+
+        [HttpPost]
+        public ActionResult EditarMaterial(PEEDMaterial model)
+        {
+            _repoPEED.EditarMaterial(model);
+            return RedirectToAction("ObtenerMateriales", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+        }
+
+        public ActionResult CargarEditarMaterialEvaluado(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerMaterialPorId(idMaterial);
+            return PartialView("_Editar_Material_Evaluado", material);
+        }
+
+        [HttpPost]
+        public ActionResult EditarMaterialEvaluado(PEEDMaterial model)
+        {
+            model.UsuarioRegistroEvaluado = Logueado.idUsuario;
+            model.FechaRegistroEvaluado = DateTime.Now;
+            _repoPEED.EditarMaterialEvaluado(model);
+            return RedirectToAction("ObtenerMaterialesEvaluado", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+        }
+
+        public ActionResult ObtenerMaterialesEvaluado(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMateriales(idPanel) : _repoPEED.ObtenerMateriales(idPanel, filtro);
+            return PartialView("_Materiales_Evaluado", lista);
+        }
+
+        public ActionResult CargarSiguienteEditarMaterial(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnterior(idMaterial);
+            return PartialView("_Editar_Material", material);
+        }
+
+        //Usuario Evaluador
+        public JsonResult VerificarExisteMaterialSinResultado(int idPanel)
+        {
+            var resultado = _repoPEED.VerificarIngresoResultados(idPanel);
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+
+        //Usuario Evaluado
+        public JsonResult VerificarExisteMaterialSinResultadoIngresado(int idPanel)
+        {
+            var resultado = _repoPEED.VerificarIngresoResultadosEvaluado(idPanel);
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+
+        #endregion
+
+        public ActionResult VerReporteResultado(int idPanel)
+        {
+            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+
+            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Resultado * 100));
+            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Especie * 100));
+            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Estadio * 100));
+            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Densidad * 100));
+
+            var datos = new[] { cr, ce, cet, cd };
+            ViewBag.Datos = JsonConvert.SerializeObject(datos);
+            return View("ReporteResultado", resultado);
+        }
+
+        public ActionResult DescargarReporte(int idPanel)
+        {
+            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+
+            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Resultado * 100));
+            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Especie * 100));
+            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Estadio * 100));
+            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Densidad * 100));
+
+            var datos = new[] { cr, ce, cet, cd };
+            ViewBag.Datos = JsonConvert.SerializeObject(datos);
+            //UrlAsPdf()
+            return new ViewAsPdf("_ReporteResultado", resultado)
+            {
+                FileName = string.Format("Reporte-PEEC-Malaria-{0}-{1}.pdf", resultado.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(10, 10, 30, 10)
+            };
+
+            //return new ActionAsPdf("DescargarReporteHtml", new { idPanel = idPanel }) { FileName = "test.pdf" };
+            //return new ActionAsPdf("DescargarPDF") { FileName = "test.pdf" };
+        }
+
+        [AllowAnonymous]
+        public ActionResult DescargarReporteHtml(int idPanel)
+        {
+            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+
+            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Resultado * 100));
+            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Especie * 100));
+            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Estadio * 100));
+            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Densidad * 100));
+
+            var datos = new[] { cr, ce, cet, cd };
+            ViewBag.Datos = JsonConvert.SerializeObject(datos);
+            return View("_ReporteResultado", resultado);
+        }
+    }
+}
