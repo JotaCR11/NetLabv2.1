@@ -44,7 +44,35 @@ namespace Core.Modelo
             public int DensidadVA { get; set; }//Vivax-Asexuado
             public double DensidadPeso { get; set; }
             public int Estado { get; set; }
-            //EVALUADO
+            public int Orden { get; set; }
+        }
+
+        [PrimaryKey("IdLaboratorio", AutoIncrement = true)]
+        public class PEEDLaboratorio : PEEDBase
+        {
+            public int IdLaboratorio { get; set; }
+            public string Nombre { get; set; }
+            public string CodigoUnico { get; set; }
+        }
+
+        [PrimaryKey("IdPanelLaboratorioMaterial", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioMaterial : PEEDBase
+        {
+            public int IdPanelLaboratorioMaterial { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            //Material Evaluador - para obtener la relacion entre evaluador y evaluado
+            [Reference(ReferenceType.OneToOne, ColumnName ="IdMaterial", ReferenceMemberName ="IdMaterial")]
+            public PEEDMaterial MaterialEvaluador { get; set; }
+            [ForeignKey("IdMaterial")]
+            public int IdMaterial { get; set; }
+
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
             public bool EspecieFEvaluado { get; set; }//Falciparum
             public bool EspecieVEvaluado { get; set; }//Vivax
             public bool EspecieNegativoEvaluado { get; set; }
@@ -57,7 +85,38 @@ namespace Core.Modelo
             public int DensidadVAEvaluado { get; set; }//Vivax-Asexuado
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
-            public int Orden { get; set; }
+        }
+
+        [PrimaryKey("IdPanelLaboratorio", AutoIncrement = true)]
+        public class PEEDPanelLaboratorio : PEEDBase
+        {
+            public int IdPanelLaboratorio { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdLaboratorioEvaluado", ReferenceMemberName = "IdLaboratorio")]
+            public PEEDLaboratorio LaboratorioEvaluado { get; set; }
+
+            [ForeignKey("IdLaboratorioEvaluado")]
+            public int IdLaboratorioEvaluado { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
+            public PEEDPanel Panel { get; set; }
+
+            [ForeignKey("IdPanel")]
+            public int IdPanel { get; set; }
+            public int Ordenamiento { get; set; }
+            public EstadoEvaluacion EstadoEvaluacion { get; set; }
+            public int Estado { get; set; }//1 activo - 0 inactivo
+            [Ignore]
+            public string OrdenamientoString
+            {
+                get
+                {
+                    return ((Ordenamiento)Ordenamiento).ToString();
+                }
+                set { }
+            }
+            [Ignore]
+            public Ordenamiento OrdenamientoEnum { get; set; }
         }
 
         [PrimaryKey("IdPanel", AutoIncrement = true)]
@@ -71,19 +130,7 @@ namespace Core.Modelo
             public int IdEvaluacion { get; set; }
 
             public string NroCodigo { get; set; }
-            public int Ordenamiento { get; set; }
             public int Estado { get; set; }
-            [NotMapped, Ignore]
-            public string OrdenamientoString
-            {
-                get
-                {
-                    return ((Ordenamiento)Ordenamiento).ToString();
-                }
-                set { }
-            }
-            [Ignore]
-            public Ordenamiento OrdenamientoEnum { get; set; }
         }
 
         [PrimaryKey("IdEvaluacion", AutoIncrement = true)]
@@ -100,13 +147,6 @@ namespace Core.Modelo
             public int IdLaboratorioEvaluador { get; set; }
 
             //
-            [Reference(ReferenceType.OneToOne, ColumnName = "IdLaboratorioEvaluado", ReferenceMemberName = "IdEstablecimiento")]
-            public Establecimiento EstablecimientoEvaluado { get; set; }
-
-            [ForeignKey("IdLaboratorioEvaluado")]
-            public int IdLaboratorioEvaluado { get; set; }
-
-            public int Ordenamiento { get; set; }
             public int Estado { get; set; }
 
             //
@@ -124,7 +164,7 @@ namespace Core.Modelo
                 }
                 set { }
             }
-            public List<PEEDPanel> Paneles { get; set; }
+            public List<PEEDPanelLaboratorio> Paneles { get; set; }
         }
     }
 
@@ -145,6 +185,7 @@ namespace Core.Modelo
 
         public class PEEDResultados
         {
+            public string NroCodigo { get; set; }
             //Seccion Resultado
             public string ResultadoMatch { get; set; }
             public bool ResultadoValor
@@ -172,7 +213,7 @@ namespace Core.Modelo
                     if (CEtFA == "PP" || CEtFA == "NN") valor++;
                     if (CEtFS == "PP" || CEtFS == "NN") valor++;
                     if (valor == 0) return null;
-                    
+
                     return decimal.Divide(valor, 4);
                 }
                 set { }

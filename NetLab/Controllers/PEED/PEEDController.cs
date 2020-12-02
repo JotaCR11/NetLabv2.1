@@ -98,8 +98,8 @@ namespace NetLab.Controllers
             var panel = _repoPEED.ObtenerPaneles(idEvaluacion).FirstOrDefault();
             ViewBag.NombreEvaluacion = evaluacion.Nombre;
             ViewBag.IdPanel = panel.IdPanel;
-            ViewBag.NombrePanel = panel.NroCodigo;
-            ViewBag.IdEvaluacion = panel.IdEvaluacion;
+            ViewBag.NombrePanel = panel.Panel.NroCodigo;
+            ViewBag.IdEvaluacion = panel.Panel.IdEvaluacion;
             ViewBag.EstadoEvaluacion = (EstadoEvaluacion)evaluacion.Estado;
             return View();
         }
@@ -144,6 +144,18 @@ namespace NetLab.Controllers
         public ActionResult CargarNuevoAgregarPanel(int idEvaluacion)
         {
             return PartialView("_Crear_Panel", new PEEDPanel { IdEvaluacion = idEvaluacion });
+        }
+
+        [HttpPost]
+        public ActionResult AsignarLaboratorioAPanel(PEEDPanelLaboratorio panelLab)
+        {
+            _repoPEED.AsignarLaboratorioAPanel(panelLab);
+            return RedirectToAction("ObtenerLaboratoriosPorPanel", new { idPanel = panelLab.IdPanel });
+        }
+        public ActionResult ObtenerLaboratoriosPorPanel(int idPanel)
+        {
+            var paneles = _repoPEED.ObtenerLaboratoriosEvaluadosPorPanel(idPanel);
+            return PartialView("_Panel_Laboratorios", paneles);
         }
         #endregion
 
@@ -204,12 +216,12 @@ namespace NetLab.Controllers
         }
 
         [HttpPost]
-        public ActionResult EditarMaterialEvaluado(PEEDMaterial model)
+        public ActionResult EditarMaterialEvaluado(PEEDPanelLaboratorioMaterial model)
         {
             model.UsuarioRegistroEvaluado = Logueado.idUsuario;
             model.FechaRegistroEvaluado = DateTime.Now;
             _repoPEED.EditarMaterialEvaluado(model);
-            return RedirectToAction("ObtenerMaterialesEvaluado", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+            return RedirectToAction("ObtenerMaterialesEvaluado", new { idPanel = model.PanelLaboratorio.IdPanel, inicial = true, filtro = string.Empty });
         }
 
         public ActionResult ObtenerMaterialesEvaluado(int idPanel, bool inicial, string filtro)
@@ -244,10 +256,10 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
 
-            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Resultado * 100));
-            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Especie * 100));
-            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Estadio * 100));
-            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Densidad * 100));
+            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Resultado * 100));
+            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Especie * 100));
+            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Estadio * 100));
+            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Densidad * 100));
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = JsonConvert.SerializeObject(datos);
@@ -258,17 +270,17 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
 
-            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Resultado * 100));
-            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Especie * 100));
-            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Estadio * 100));
-            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Densidad * 100));
+            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Resultado * 100));
+            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Especie * 100));
+            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Estadio * 100));
+            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Densidad * 100));
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = JsonConvert.SerializeObject(datos);
             //UrlAsPdf()
             return new ViewAsPdf("_ReporteResultado", resultado)
             {
-                FileName = string.Format("Reporte-PEEC-Malaria-{0}-{1}.pdf", resultado.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+                FileName = string.Format("Reporte-PEEC-Malaria-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
                 PageSize = Size.A4,
                 PageOrientation = Orientation.Portrait,
                 PageMargins = new Margins(10, 10, 30, 10)
@@ -283,10 +295,10 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
 
-            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Resultado * 100));
-            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Especie * 100));
-            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Estadio * 100));
-            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Densidad * 100));
+            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Resultado * 100));
+            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Especie * 100));
+            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Estadio * 100));
+            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Densidad * 100));
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = JsonConvert.SerializeObject(datos);

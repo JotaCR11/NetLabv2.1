@@ -1,5 +1,5 @@
 ﻿@using Core.Modelo;
-@model VMPEED.PEEDConcordancia
+@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>>
 @{
     ViewBag.Title = "Resultados";
 }
@@ -15,7 +15,7 @@
 <div class="row">
     <div class="clearboth">
         <div class="page-header">
-            <h1><small>Laboratorio Evaluado: @Model.LaboratorioEvaluado</small></h1>
+            <h1><small>Laboratorio Evaluado: @Model.Item1.LaboratorioEvaluado</small></h1>
         </div>
         <div class="table-responsive col-md-6 col-xs-12">
             <table class="table table-bordered">
@@ -28,10 +28,10 @@
                     </tr>
                 </thead>
                 <tr>
-                    <td>@string.Format("{0:0.##}", Model.Resultado * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.Especie * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.Estadio * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.Densidad * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.Resultado * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.Especie * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.Estadio * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.Densidad * 100) %</td>
                 </tr>
             </table>
         </div>
@@ -57,15 +57,15 @@
                     </tr>
                 </thead>
                 <tr>
-                    <td>@string.Format("{0:0.##}", Model.ResultadoVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.ResultadoVPP * 100) %</td>
-                    <td>@Model.ResultadoKappa</td>
-                    <td>@string.Format("{0:0.##}", Model.PVVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.PVVPP * 100) %</td>
-                    <td>@Model.PVKappa</td>
-                    <td>@string.Format("{0:0.##}", Model.PFVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.PFVPP * 100) %</td>
-                    <td>@Model.PFKappa</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPP * 100) %</td>
+                    <td>@Model.Item1.ResultadoKappa</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.PVVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.PVVPP * 100) %</td>
+                    <td>@Model.Item1.PVKappa</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.PFVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.PFVPP * 100) %</td>
+                    <td>@Model.Item1.PFKappa</td>
                 </tr>
             </table>
         </div>
@@ -99,18 +99,18 @@
                     </tr>
                 </thead>
                 <tr>
-                    <td>@string.Format("{0:0.##}", Model.EstadioVAsexualVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioVAsexualVPP * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioVSexualVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioVSexualVPP * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioFAsexualVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioFAsexualVPP * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioFSexualVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioFSexualVPP * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioKVAsexual * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioKVSexual * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioKFAsexual * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioKFSexual * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPP * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPP * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPP * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPP * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVSexual * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFAsexual * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFSexual * 100) %</td>
                 </tr>
             </table>
         </div>
@@ -132,10 +132,10 @@
                     </tr>
                 </thead>
                 <tr>
-                    <td>@Model.EstadioKVAsexual</td>
-                    <td>@string.Format("{0:0.#}", Model.EstadioKVSexual)</td>
-                    <td>@Model.EstadioKFAsexual</td>
-                    <td>@string.Format("{0:0.#}", Model.EstadioKFSexual)</td>
+                    <td>@Model.Item1.EstadioKVAsexual</td>
+                    <td>@string.Format("{0:0.#}", Model.Item1.EstadioKVSexual)</td>
+                    <td>@Model.Item1.EstadioKFAsexual</td>
+                    <td>@string.Format("{0:0.#}", Model.Item1.EstadioKFSexual)</td>
                 </tr>
             </table>
         </div>

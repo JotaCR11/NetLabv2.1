@@ -1,4 +1,5 @@
 ﻿using Core.Modelo;
+using System;
 using System.Collections.Generic;
 using static Core.Modelo.PEED;
 using VM = Core.Modelo.VMPEED;
@@ -15,8 +16,8 @@ namespace Core.Dominio.Interfaces
         List<PEEDEvaluacion> ObtenerEvaluaciones(string filtro);
         PEEDEvaluacion ObtenerEvaluacionPorId(int IdEvaluacion);
         void EditarEvaluacion(PEEDEvaluacion evaluacion);
-        List<PEEDPanel> ObtenerPaneles(int idEvaluacion);
-        List<PEEDPanel> ObtenerPaneles(int idEvaluacion, string filtro);
+        List<PEEDPanelLaboratorio> ObtenerPaneles(int idEvaluacion);
+        List<PEEDPanelLaboratorio> ObtenerPaneles(int idEvaluacion, string filtro);
         List<PEEDMaterial> ObtenerMateriales(int idPanel);
         List<PEEDMaterial> ObtenerMateriales(int idPanel, string nroCodigo);
 
@@ -30,10 +31,12 @@ namespace Core.Dominio.Interfaces
         void FinalizarEvaluacion(int idEvaluacion);
         List<PEEDEvaluacion> ObtenerEvaluacionesParaEvaluado();
         void FinalizarEvaluacionEvaluado(int idEvaluacion);
-        void EditarMaterialEvaluado(PEEDMaterial material);
+        void EditarMaterialEvaluado(PEEDPanelLaboratorioMaterial material);
         PEEDMaterial ObtenerSiguienteMaterialPorIdAnterior(int idMaterial);
         bool VerificarIngresoResultados(int idPanel);
         bool VerificarIngresoResultadosEvaluado(int idPanel);
-        VM.PEEDConcordancia ObtenerResultadosDePanel(int idPanel);
+        Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>> ObtenerResultadosDePanel(int idPanelLaboratorio);
+        List<PEEDPanel> ObtenerLaboratoriosEvaluadosPorPanel(int idPanel);
+        void AsignarLaboratorioAPanel(PEEDPanelLaboratorio nuevoPanelLab);
     }
 }
