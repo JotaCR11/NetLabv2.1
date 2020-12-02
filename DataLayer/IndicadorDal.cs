@@ -64,5 +64,51 @@ namespace DataLayer
             }
             return OportunidadResultadoList;
         }
+        public List<Model.ViewData.RechazosINS> GetRechazosRom(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
+        {
+            var objCommand = GetSqlCommand("pNLS_RechazoROMINS");
+            InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
+            InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
+            InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
+            DataTable dataTable = Execute(objCommand);
+            List<Model.ViewData.RechazosINS> LstRechazosINS = new List<Model.ViewData.RechazosINS>();
+
+            foreach (DataRow row in dataTable.Rows)
+            {
+                Model.ViewData.RechazosINS RechazosINS = new Model.ViewData.RechazosINS
+                {
+                    total = Converter.GetInt(row, "total"),
+                    anio = Converter.GetInt(row, "anio"),
+                    mes = Converter.GetString(row, "mes"),
+                    nroRechazo = Converter.GetInt(row, "NroRechazo"),
+                    porcRechazo = Converter.GetString(row, "porcRechazos")
+                };
+                LstRechazosINS.Add(RechazosINS);
+            }
+            return LstRechazosINS;
+        }
+        public List<Model.ViewData.RechazosINS> GetRechazosLab(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
+        {
+            var objCommand = GetSqlCommand("pNLS_RechazoLABINS");
+            InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
+            InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
+            InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
+            DataTable dataTable = Execute(objCommand);
+            List<Model.ViewData.RechazosINS> LstRechazosINS = new List<Model.ViewData.RechazosINS>();
+
+            foreach (DataRow row in dataTable.Rows)
+            {
+                Model.ViewData.RechazosINS RechazosINS = new Model.ViewData.RechazosINS
+                {
+                    total = Converter.GetInt(row, "total"),
+                    anio = Converter.GetInt(row, "anio"),
+                    mes = Converter.GetString(row, "mes"),
+                    nroRechazo = Converter.GetInt(row, "NroRechazo"),
+                    porcRechazo = Converter.GetString(row, "porcRechazosLab")
+                };
+                LstRechazosINS.Add(RechazosINS);
+            }
+            return LstRechazosINS;
+        }
     }
 }
