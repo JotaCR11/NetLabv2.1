@@ -1986,18 +1986,18 @@ namespace NetLab.Controllers
             Boolean chkActualizarUbicacion = false
             )
         {
-            bool eesstomamuestraChecked = !string.IsNullOrWhiteSpace(Request.Form["eesstomamuestrachbx"]) && Request.Form["eesstomamuestrachbx"] == "on";
-            if (eesstomamuestraChecked)
-            {
-                orden.TipoEESSTomaMuestra = TipoEstablecimiento.SinSeleccion;
-            }
-            else
-            {
-                int eesstomamuestraTipo = Convert.ToInt32(Request.Form["eesstomamuestraselect"]);
-                string eesstomamuestraNombreTipo = Request.Form["eesstomamuestranombre"];
-                orden.TipoEESSTomaMuestra = (TipoEstablecimiento)eesstomamuestraTipo;
-                orden.NombreEESSTipoMuestra = eesstomamuestraNombreTipo;
-            }
+            //bool eesstomamuestraChecked = !string.IsNullOrWhiteSpace(Request.Form["eesstomamuestrachbx"]) && Request.Form["eesstomamuestrachbx"] == "on";
+            //if (eesstomamuestraChecked)
+            //{
+            //    orden.TipoEESSTomaMuestra = TipoEstablecimiento.SinSeleccion;
+            //}
+            //else
+            //{
+            //    int eesstomamuestraTipo = Convert.ToInt32(Request.Form["eesstomamuestraselect"]);
+            //    string eesstomamuestraNombreTipo = Request.Form["eesstomamuestranombre"];
+            //    orden.TipoEESSTomaMuestra = (TipoEstablecimiento)eesstomamuestraTipo;
+            //    orden.NombreEESSTipoMuestra = eesstomamuestraNombreTipo;
+            //}
 
             string logInfoData = string.Empty;
             //logInfoData = string.Format(" - FechaHora:{2} - IdUsuario: {0}, EstablecimientoOrigen: {1} ", Logueado.idUsuario, hddDatoEESSOrigen, DateTime.Now);
