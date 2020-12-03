@@ -28,5 +28,9 @@ namespace Model
         public string descripcion => Presentacion.glosa + " " + Reactivo.glosa + " " + volumen + "ml";
 
         public int estado { get; set; }
+        public Material()
+        {
+            TipoMuestra = new TipoMuestra();
+        }
     }
 }

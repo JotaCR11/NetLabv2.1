@@ -64,5 +64,11 @@ namespace BusinessLayer
             var dal = new MuestraDal();
             return dal.CodificacionByCodigo(codigo, idEstablecimiento);
         }
+
+        public void GenerarCodigosMasivo(int cantidad, int idEstablecimiento, int idUsuario, int icodigoLineal)
+        {
+            var dal = new MuestraDal();
+            dal.GenerarCodigosMasivo(cantidad, idEstablecimiento, idUsuario, icodigoLineal);
+        }
     }
 }
