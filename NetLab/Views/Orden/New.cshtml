@@ -367,6 +367,37 @@
                     </div>
                 }
             </div>
+            <div class="div-row" style="clear:both;padding-top:5px;">
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("Lugar Toma de Muestra:")
+                </div>
+
+                <div class="col-xs-12 col-md-10">
+                    <div class="row">
+                        <div class="col-xs-12 col-md-2">
+                            <input type="checkbox" id="eesstomamuestrachbx" name="eesstomamuestrachbx" checked="checked" title="Es igual al EESS Origen?" />
+                            <label>Es igual al EESS Origen?</label>
+                        </div>
+                        <div class="col-xs-12 col-md-4">
+                            <select disabled id="eesstomamuestraselect" name="eesstomamuestraselect" class="form-control">
+                                <option value="0" disabled>Sin Selección</option>
+                                <option value="8">COLEGIO</option>
+                                <option value="7">DOMICILIO</option>
+                                <option value="1">ESTADIO</option>
+                                <option value="2">MERCADO</option>
+                                <option value="3">MUNICIPALIDAD</option>
+                                <option value="4">PARQUE</option>
+                                <option value="5">EMPRESA Minera</option>
+                                <option value="6">EMPRESA Varios</option>
+                                <option value="10">OTRO</option>
+                            </select>
+                        </div>
+                        <div class="col-xs-12 col-md-6">
+                            @Html.TextBox("eesstomamuestranombre", null, new { @class="form-control", id="eesstomamuestranombre", disabled="disabled"})
+                        </div>
+                    </div>
+                </div>
+            </div>
             if ((Enums.TipoRegistroOrden)ViewBag.tipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)
             {
                 <br /><br /><br />
@@ -842,6 +873,18 @@
                         console.log("limpio");
                     }
                 });
+            });
+
+            $("#eesstomamuestrachbx").change(function () {
+                if (this.checked) {
+                    $("#eesstomamuestraselect").val(0);
+                    $("#eesstomamuestraselect").attr('disabled', 'disabled');
+                    $("#eesstomamuestranombre").val("");
+                    $("#eesstomamuestranombre").attr('disabled', 'disabled');
+                } else {
+                    $("#eesstomamuestraselect").attr('disabled', false);
+                    $("#eesstomamuestranombre").attr('disabled', false);
+                }
             });
         });
     </script>
