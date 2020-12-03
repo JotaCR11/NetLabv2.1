@@ -2,9 +2,9 @@
 @{
     bool ingresoResultados = ViewBag.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado;
     ViewBag.Title = "PEED - Ingreso Resultados";
-    int panelId = ViewBag.IdPanel;
+    int IdPanelLaboratorio = ViewBag.IdPanelLaboratorio;
 }
-<input type="hidden" id="panelId" name="panelId" value="@panelId" />
+<input type="hidden" id="IdPanelLaboratorio" name="IdPanelLaboratorio" value="@IdPanelLaboratorio" />
 <h2 class="text-primary">Registro de Resultados para Evaluación: @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
 
 <div id="diveditarmaterial" style="padding-top:10px;">
@@ -36,7 +36,7 @@
                     url: "/PEED/VerificarExisteMaterialSinResultadoIngresado",
                     type: "GET",
                     cache: false,
-                    data: { idPanel: $("#panelId").val() },
+                    data: { idPanel: $("#IdPanelLaboratorio").val() },
                     success: function (response) {
                         if (response) {
                             jAlert('Existen Muestras sin resultados ingresados!', 'Alerta');
@@ -133,7 +133,7 @@
                 url: "/PEED/CargarEditarMaterialEvaluado",
                 type: "GET",
                 cache: false,
-                data: { idMaterial: idmaterial },
+                data: { idPanelLaboratorioMaterial: idmaterial },
                 success: function (response) {
                     $("#diveditarmaterial").html(response);
                     $("#diveditarmaterial").show();
@@ -173,7 +173,7 @@
                     data: {
                         IdPanelLaboratorioMaterial: $("#idpanellaboratoriomaterialeditar").val(),
                         IdMaterial: $("#idmaterialeditar").val(),
-                        IdPanel: $("#panelId").val(),
+                        IdPanelLaboratorio: $("#IdPanelLaboratorio").val(),
                         //
                         EspecieFEvaluado: EspecieF,
                         EspecieVEvaluado: EspecieV,
@@ -207,7 +207,7 @@
                 url: URL_BASE + "PEED/ObtenerMaterialesEvaluado",
                 type: 'GET',
                 contentType: 'application/json',
-                data: { idPanel: $("#panelId").val(), inicial: inicial },
+                data: { IdPanelLaboratorio: $("#IdPanelLaboratorio").val(), inicial: inicial },
                 success: function (response) {
                     $("#divmateriales").html(response);
                     CargarEditarMaterial();

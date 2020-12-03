@@ -91,7 +91,7 @@ namespace Core.Dominio.Repositorios
             }
         }
         //Registrador - Ingreso de Resultados
-        public List<PEEDEvaluacion> ObtenerEvaluacionesParaEvaluado()
+        public List<PEEDEvaluacion> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento)
         {
             using (var db = DBContext.GetInstance())
             {
@@ -115,7 +115,7 @@ namespace Core.Dominio.Repositorios
                 foreach (var item in resultados)
                 {
                     item.Paneles = db.Query<PEEDPanelLaboratorio>().Include(x=>x.Panel)
-                        .Where(x => x.Panel.IdEvaluacion == item.IdEvaluacion).ToList();
+                        .Where(x => x.Estado == 1 && x.Panel.IdEvaluacion == item.IdEvaluacion && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
                 }
 
                 //var resultados = db.FetchOneToMany<PEEDEvaluacion>(x => x.Paneles,
@@ -220,6 +220,23 @@ namespace Core.Dominio.Repositorios
                 nuevoPanelLab.Estado = 1;
                 nuevoPanelLab.EstadoEvaluacion = EstadoEvaluacion.Registrado;
                 db.Insert(nuevoPanelLab);
+                List<PEEDMaterial> materialesEvaluador = new List<PEEDMaterial>();
+                materialesEvaluador = db.Query<PEEDMaterial>().Where(x => x.IdPanel == nuevoPanelLab.IdPanel).ToList();
+                List<PEEDPanelLaboratorioMaterial> materiales = new List<PEEDPanelLaboratorioMaterial>();
+                for (int i = 1; i < 21; i++)
+                {
+                    materiales.Add(new PEEDPanelLaboratorioMaterial
+                    {
+                        IdPanelLaboratorio = nuevoPanelLab.IdPanelLaboratorio,
+                        IdMaterial = materialesEvaluador.Any(x => x.Orden == i) ? materialesEvaluador.First(x => x.Orden == i).IdMaterial : 0,
+                        NroCodigo = $"P-I-{i:00}",
+                        FechaRegistro = nuevoPanelLab.FechaRegistro,
+                        UsuarioRegistro = nuevoPanelLab.UsuarioRegistro,
+                        Orden = i
+                    });
+                }
+
+                db.InsertBatch(materiales);
             }
         }
 
@@ -231,8 +248,20 @@ namespace Core.Dominio.Repositorios
                 if (panelLab != null)
                 {
                     panelLab.Estado = 0;
+                    panelLab.FechaEdicion = DateTime.Now;
                     db.Update(panelLab);
                 }
+            }
+        }
+
+        public List<PEEDPanelLaboratorio> ObtenerPanelesEvaluado(int idEvaluacion, int idEstablecimiento)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                //return db.Query<PEEDPanel>().Include(x => x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion).ToList();
+                return db.Query<PEEDPanelLaboratorio>()
+                .Include(x => x.Panel)
+                .Where(x => x.Panel.IdEvaluacion == idEvaluacion && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
             }
         }
         #endregion
@@ -325,6 +354,20 @@ namespace Core.Dominio.Repositorios
 
         #endregion
         //EVALUADO
+        public List<PEEDPanelLaboratorioMaterial> ObtenerMaterialesEvaluado(int idPanelLaboratorio)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorioMaterial>().Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+            }
+        }
+        public List<PEEDPanelLaboratorioMaterial> ObtenerMaterialesEvaluado(int idPanelLaboratorio, string nroCodigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorioMaterial>().Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
+            }
+        }
         public void AgregarPanelLaboratorioEvaluado(PEEDPanelLaboratorio panelLaboratorio)
         {
             List<PEEDMaterial> materialesEvaluador = new List<PEEDMaterial>();

@@ -1,5 +1,5 @@
 ﻿@using Core.Modelo;
-@model List<PEED.PEEDMaterial>
+@model List<PEED.PEEDPanelLaboratorioMaterial>
 
 <div class="table-responsive">
     <table class="table" id="tblmateriales">
@@ -68,7 +68,7 @@
                             }
                         </td>
                         <td>
-                            <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdMaterial"></a>
+                            <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdPanelLaboratorioMaterial"></a>
                         </td>
                     </tr>
                 }
@@ -76,7 +76,7 @@
             else
             {
                 <tr>
-                    <td colspan="4">No existen registros.</td>
+                    <td colspan="5">No existen registros.</td>
                 </tr>
             }
         </tbody>

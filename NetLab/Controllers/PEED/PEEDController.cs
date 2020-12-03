@@ -88,18 +88,18 @@ namespace NetLab.Controllers
         public ActionResult ObtenerEvaluacionesRegistradas(bool inicial, string filtro)
         {
             //var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluacionesFinalizadas() : _repoPEED.ObtenerEvaluaciones(filtro);
-            var lista = _repoPEED.ObtenerEvaluacionesParaEvaluado();
+            var lista = _repoPEED.ObtenerEvaluacionesParaEvaluado(EstablecimientoSeleccionado.IdEstablecimiento);
             return PartialView("_Evaluaciones_Registradas", lista);
         }
 
         public ActionResult IngresarResultados(int idEvaluacion)
         {
             var evaluacion = _repoPEED.ObtenerEvaluacionPorId(idEvaluacion);
-            var panel = _repoPEED.ObtenerPaneles(idEvaluacion).FirstOrDefault();
+            var panelLab = _repoPEED.ObtenerPanelesEvaluado(idEvaluacion, EstablecimientoSeleccionado.IdEstablecimiento).FirstOrDefault();
             ViewBag.NombreEvaluacion = evaluacion.Nombre;
-            ViewBag.IdPanel = panel.IdPanel;
-            ViewBag.NombrePanel = panel.NroCodigo;
-            ViewBag.IdEvaluacion = panel.IdEvaluacion;
+            ViewBag.IdPanelLaboratorio = panelLab.IdPanelLaboratorio;
+            ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
+            ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
             ViewBag.EstadoEvaluacion = (EstadoEvaluacion)evaluacion.Estado;
             return View();
         }
@@ -220,9 +220,9 @@ namespace NetLab.Controllers
             return RedirectToAction("ObtenerMateriales", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
         }
 
-        public ActionResult CargarEditarMaterialEvaluado(int idMaterial)
+        public ActionResult CargarEditarMaterialEvaluado(int idPanelLaboratorioMaterial)
         {
-            var material = _repoPEED.ObtenerMaterialPorId(idMaterial);
+            var material = _repoPEED.ObtenerMaterialEvaluadoPorId(idPanelLaboratorioMaterial);
             return PartialView("_Editar_Material_Evaluado", material);
         }
 
@@ -235,9 +235,9 @@ namespace NetLab.Controllers
             return RedirectToAction("ObtenerMaterialesEvaluado", new { idPanel = model.PanelLaboratorio.IdPanel, inicial = true, filtro = string.Empty });
         }
 
-        public ActionResult ObtenerMaterialesEvaluado(int idPanel, bool inicial, string filtro)
+        public ActionResult ObtenerMaterialesEvaluado(int IdPanelLaboratorio, bool inicial, string filtro)
         {
-            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMateriales(idPanel) : _repoPEED.ObtenerMateriales(idPanel, filtro);
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesEvaluado(IdPanelLaboratorio) : _repoPEED.ObtenerMaterialesEvaluado(IdPanelLaboratorio, filtro);
             return PartialView("_Materiales_Evaluado", lista);
         }
 
