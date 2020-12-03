@@ -92,8 +92,10 @@ namespace Core.Modelo
         {
             public int IdPanelLaboratorio { get; set; }
             //
-            [Reference(ReferenceType.OneToOne, ColumnName = "IdLaboratorioEvaluado", ReferenceMemberName = "IdLaboratorio")]
-            public PEEDLaboratorio LaboratorioEvaluado { get; set; }
+            //[Reference(ReferenceType.OneToOne, ColumnName = "IdLaboratorioEvaluado", ReferenceMemberName = "IdLaboratorio")]
+            //public PEEDLaboratorio LaboratorioEvaluado { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdLaboratorioEvaluado", ReferenceMemberName = "IdEstablecimiento")]
+            public Establecimiento LaboratorioEvaluado { get; set; }
 
             [ForeignKey("IdLaboratorioEvaluado")]
             public int IdLaboratorioEvaluado { get; set; }

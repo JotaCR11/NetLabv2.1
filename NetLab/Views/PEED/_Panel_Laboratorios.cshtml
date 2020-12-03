@@ -1,1 +1,44 @@
-﻿
+﻿@using Core.Modelo;
+@model List<Establecimiento>
+@{ 
+    int idPanel = ViewBag.IdPanel;
+}
+
+@Html.Hidden("IdPanel", idPanel)
+<div class="table-responsive">
+    <table class="table" id="tbllabsasignados">
+        <thead>
+            <tr>
+                <th>Nro. Código</th>
+                <th>Nombre</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.CodigoUnico</td>
+                        <td>@item.Nombre</td>
+                        <td>
+                            <a class="btn fa fa-trash eliminarasignacion" href="" data-panelid="@ViewBag.IdPanel" data-eess="@item.IdEstablecimiento"></a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<script type="text/javascript">
+    $(function () {
+        EliminarAsignacionPanelLab();
+    });
+</script>

@@ -16,8 +16,8 @@ namespace Core.Dominio.Interfaces
         List<PEEDEvaluacion> ObtenerEvaluaciones(string filtro);
         PEEDEvaluacion ObtenerEvaluacionPorId(int IdEvaluacion);
         void EditarEvaluacion(PEEDEvaluacion evaluacion);
-        List<PEEDPanelLaboratorio> ObtenerPaneles(int idEvaluacion);
-        List<PEEDPanelLaboratorio> ObtenerPaneles(int idEvaluacion, string filtro);
+        List<PEEDPanel> ObtenerPaneles(int idEvaluacion);
+        List<PEEDPanel> ObtenerPaneles(int idEvaluacion, string filtro);
         List<PEEDMaterial> ObtenerMateriales(int idPanel);
         List<PEEDMaterial> ObtenerMateriales(int idPanel, string nroCodigo);
 
@@ -36,7 +36,8 @@ namespace Core.Dominio.Interfaces
         bool VerificarIngresoResultados(int idPanel);
         bool VerificarIngresoResultadosEvaluado(int idPanel);
         Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>> ObtenerResultadosDePanel(int idPanelLaboratorio);
-        List<PEEDPanel> ObtenerLaboratoriosEvaluadosPorPanel(int idPanel);
+        List<Establecimiento> ObtenerLaboratoriosEvaluadosPorPanel(int idPanel);
         void AsignarLaboratorioAPanel(PEEDPanelLaboratorio nuevoPanelLab);
+        void EliminarAsignacionPanelLab(int idPanel, int idLaboratorio);
     }
 }

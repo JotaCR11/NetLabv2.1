@@ -21,7 +21,7 @@
                 {
             <tr>
                 <td>@item.EstablecimientoEvaluador.Nombre</td>
-                <td>@string.Join(",", item.Paneles.Select(x=> x.NroCodigo))</td>
+                <td>@string.Join(",", item.Paneles.Select(x=> x.Panel.NroCodigo))</td>
                 <td>@item.Nombre</td>
                 <td>@item.Enfermedad.Nombre</td>
                 <td>@((Enums.EstadoEvaluacion)item.Estado == Enums.EstadoEvaluacion.Finalizado ? "Terminado" : ((Enums.EstadoEvaluacion)item.Estado == Enums.EstadoEvaluacion.Registrado ? "Pendiente" : ""))</td>

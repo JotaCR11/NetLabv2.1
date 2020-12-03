@@ -170,21 +170,21 @@ namespace Core.Dominio.Repositorios
                 db.InsertBatch(materiales);
             }
         }
-        public List<PEEDPanelLaboratorio> ObtenerPaneles(int idEvaluacion)
+        public List<PEEDPanel> ObtenerPaneles(int idEvaluacion)
         {
             using (var db = DBContext.GetInstance())
             {
-                //return db.Query<PEEDPanel>().Include(x => x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion).ToList();
-                return db.Query<PEEDPanelLaboratorio>()
-                    .Include(x => x.Panel)
-                    .Where(x => x.Panel.IdEvaluacion == idEvaluacion).ToList();
+                return db.Query<PEEDPanel>().Include(x => x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion).ToList();
+                //return db.Query<PEEDPanelLaboratorio>()
+                //.Include(x => x.Panel)
+                //.Where(x => x.Panel.IdEvaluacion == idEvaluacion).ToList();
             }
         }
-        public List<PEEDPanelLaboratorio> ObtenerPaneles(int idEvaluacion, string filtro)
+        public List<PEEDPanel> ObtenerPaneles(int idEvaluacion, string filtro)
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Where(x => x.Panel.IdEvaluacion == idEvaluacion && x.Panel.NroCodigo.ToLower().Contains(filtro.ToLower())).ToList();
+                return db.Query<PEEDPanel>().Where(x => x.IdEvaluacion == idEvaluacion && x.NroCodigo.ToLower().Contains(filtro.ToLower())).ToList();
             }
         }
         public string ObtenerNroCodigoPanel(int idPanel)
@@ -202,13 +202,13 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public List<PEEDPanel> ObtenerLaboratoriosEvaluadosPorPanel(int idPanel)
+        public List<Establecimiento> ObtenerLaboratoriosEvaluadosPorPanel(int idPanel)
         {
             using (var db = DBContext.GetInstance())
             {
-                var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel && x.Estado == 0).ToList();
-                var paneles = items.Select(x => x.Panel).ToList();
-                return paneles;
+                var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanel == idPanel && x.Estado == 1).ToList();
+                var establecimientos = items.Select(x => x.LaboratorioEvaluado).ToList();
+                return establecimientos;
             }
         }
 
@@ -218,7 +218,21 @@ namespace Core.Dominio.Repositorios
             {
                 nuevoPanelLab.FechaRegistro = DateTime.Now;
                 nuevoPanelLab.Estado = 1;
+                nuevoPanelLab.EstadoEvaluacion = EstadoEvaluacion.Registrado;
                 db.Insert(nuevoPanelLab);
+            }
+        }
+
+        public void EliminarAsignacionPanelLab(int idPanel, int idLaboratorio)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var panelLab = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanel == idPanel && x.IdLaboratorioEvaluado == idLaboratorio && x.Estado == 1).FirstOrDefault();
+                if (panelLab != null)
+                {
+                    panelLab.Estado = 0;
+                    db.Update(panelLab);
+                }
             }
         }
         #endregion

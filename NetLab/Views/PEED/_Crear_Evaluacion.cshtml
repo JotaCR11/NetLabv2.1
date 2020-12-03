@@ -8,7 +8,7 @@
         <div>
             @Html.AntiForgeryToken()
             @Html.Hidden("IdLaboratorioEvaluador")
-            @Html.Hidden("IdLaboratorioEvaluado")
+            
             @Html.Hidden("EnfermedadId")
             <div class="row">
                 <div class="col-xs-12 col-md-1">
@@ -37,23 +37,6 @@
                         <div class="obligatorio col-xs-1 col-md-1">
                             <span>*</span>
                         </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row" style="padding-top:5px;">
-                <div class="col-xs-12 col-md-1">
-                    @Html.Label("Laboratorio Evaluado:")
-                </div>
-                <div class="col-xs-10 col-md-7">
-                    <div class="row">
-                        <div class="col-xs-12 col-md-12">
-                            <input class="form-control autocomplete" id="labevaluado-au" name="labevaluado-au" placeholder="Seleccione Laboratorio Evaluado" />
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xs-2 col-md-1">
-                    <div class="obligatorio">
-                        <span>*</span>
                     </div>
                 </div>
             </div>
@@ -144,32 +127,7 @@
             minLength: 3
         });
 
-        $("#labevaluado-au").autocomplete({
-            source: function (request, response) {
-                $.ajax({
-                    url: URL_BASE + "Orden/GetEstablecimientosNew",
-                    type: 'GET',
-                    contentType: 'application/json',
-                    dataType: "json",
-                    //data: JSON.stringify({
-                    //    nombre: request.term
-                    //}),
-                    data: { Prefix: request.term },
-                    success: function (respdatos) {
-                        response($.map(respdatos, function (item) {
-                            return { label: item.Nombre, value: item.IdEstablecimiento };
-                        }));
-                    }
-                });
-            },
-            select: function (e, i) {
-                e.preventDefault();
-                $("#IdLaboratorioEvaluado").val(i.item.value);
-                $("#labevaluado-au").val(i.item.label);
-                RevisarDatosObligatoriosAgregarEvaluacion();
-            },
-            minLength: 3
-        });
+        
 
         $("#enfermedad-au").autocomplete({
             source: function (request, response) {

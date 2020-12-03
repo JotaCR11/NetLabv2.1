@@ -98,8 +98,8 @@ namespace NetLab.Controllers
             var panel = _repoPEED.ObtenerPaneles(idEvaluacion).FirstOrDefault();
             ViewBag.NombreEvaluacion = evaluacion.Nombre;
             ViewBag.IdPanel = panel.IdPanel;
-            ViewBag.NombrePanel = panel.Panel.NroCodigo;
-            ViewBag.IdEvaluacion = panel.Panel.IdEvaluacion;
+            ViewBag.NombrePanel = panel.NroCodigo;
+            ViewBag.IdEvaluacion = panel.IdEvaluacion;
             ViewBag.EstadoEvaluacion = (EstadoEvaluacion)evaluacion.Estado;
             return View();
         }
@@ -146,6 +146,11 @@ namespace NetLab.Controllers
             return PartialView("_Crear_Panel", new PEEDPanel { IdEvaluacion = idEvaluacion });
         }
 
+        public ActionResult CargarNuevoAgregarPanelLaboratorio(int idPanel)
+        {
+            return PartialView("_Crear_PanelLab", new PEEDPanelLaboratorio { IdPanel = idPanel });
+        }
+
         [HttpPost]
         public ActionResult AsignarLaboratorioAPanel(PEEDPanelLaboratorio panelLab)
         {
@@ -154,8 +159,14 @@ namespace NetLab.Controllers
         }
         public ActionResult ObtenerLaboratoriosPorPanel(int idPanel)
         {
-            var paneles = _repoPEED.ObtenerLaboratoriosEvaluadosPorPanel(idPanel);
-            return PartialView("_Panel_Laboratorios", paneles);
+            var establecimientos = _repoPEED.ObtenerLaboratoriosEvaluadosPorPanel(idPanel);
+            ViewBag.IdPanel = idPanel;
+            return PartialView("_Panel_Laboratorios", establecimientos);
+        }
+        public ActionResult EliminarAsignacionPanelLab(int idPanel, int idLaboratorio)
+        {
+            _repoPEED.EliminarAsignacionPanelLab(idPanel, idLaboratorio);
+            return RedirectToAction("ObtenerLaboratoriosPorPanel", new { idPanel = idPanel });
         }
         #endregion
 

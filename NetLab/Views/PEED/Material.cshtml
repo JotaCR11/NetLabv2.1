@@ -3,8 +3,17 @@
     int panelId = ViewBag.IdPanel;
 }
 <input type="hidden" id="panelId" name="panelId" value="@panelId" />
-<h2 class="text-primary">Configuración de Resultados</h2>
 
+<div style="padding-top:10px;padding-bottom:10px;">
+    <h2 class="text-primary">Laboratorios</h2>
+    <a class="btn btn-primary asignarpanel" href="">Asignar Laboratorio</a>
+    <div id="divasignarlab" style="display:none;">
+        
+    </div>
+    <div id="divlaboratorios" style="padding-top:25px;"></div>
+</div>
+
+<h2 class="text-primary">Configuración de Resultados</h2>
 <div id="diveditarmaterial" style="padding-top:10px;">
 </div>
 
@@ -22,6 +31,7 @@
     @Scripts.Render("~/bundles/jqueryalert")
     <script type="text/javascript">
         $(function () {
+            ObtenerLaboratorios();
             ObtenerMateriales(true);
 
             $("#buscarmateriales").click(function () {
@@ -29,6 +39,7 @@
             });
 
             FinalizarEvaluacion();
+            //CargarAsignarLaboratorio();
         });
 
         function FinalizarEvaluacion() {
@@ -240,6 +251,87 @@
                     //$("#divpaneles").show();
                     CargarEditarMaterial();
                 }
+            });
+        }
+
+        function ObtenerLaboratorios() {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerLaboratoriosPorPanel",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idPanel: $("#panelId").val() },
+                success: function (response) {
+                    $("#divlaboratorios").html(response);
+                    CargarAsignarLaboratorio();
+                }
+            });
+        }
+
+        function CargarAsignarLaboratorio() {
+            $(".asignarpanel").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/CargarNuevoAgregarPanelLaboratorio",
+                    type: "GET",
+                    cache: false,
+                    data: { idPanel: $("#panelId").val() },
+                    success: function (response) {
+                        $("#divasignarlab").html(response);
+                        $("#divasignarlab").show();
+                        AsignarLaboratorio();
+                        CancelarAsignarLaboratorio();
+                    }
+                });
+            });
+        }
+
+        function AsignarLaboratorio() {
+            $("#btnAsignarLab").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/AsignarLaboratorioAPanel",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        IdPanel: $("#IdPanel").val(),
+                        IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
+                        Ordenamiento: $("#OrdenamientoEnum").val()
+                    },
+                    success: function (response) {
+                        ObtenerLaboratorios();
+                        $("#divasignarlab").hide();
+                        return false;
+                    }
+                });
+            });
+        }
+
+        function CancelarAsignarLaboratorio() {
+            $("#btnCancelarAsignarLab").click(function (e) {
+                e.preventDefault();
+                $("#divasignarlab").hide();
+                CargarAsignarLaboratorio();
+            });
+        }
+
+
+        function EliminarAsignacionPanelLab() {
+            $(".eliminarasignacion").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/EliminarAsignacionPanelLab",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        idPanel: $("#idPanel").val(),
+                        idLaboratorio: $("#idLaboratorio").val()
+                    },
+                    success: function (response) {
+                        $("#divlaboratorios").html(response);
+                        $("#divlaboratorios").show();
+                        return false;
+                    }
+                });
             });
         }
     </script>

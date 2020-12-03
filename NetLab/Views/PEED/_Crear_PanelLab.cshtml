@@ -1,0 +1,80 @@
+﻿@using Core.Modelo;
+@model PEED.PEEDPanelLaboratorio
+
+<div style="clear:both;">
+    @Html.Hidden("IdLaboratorioEvaluado")
+    @Html.HiddenFor(model=> model.IdPanel)
+    <div class="row" style="padding-top:5px;">
+        <div class="col-xs-12 col-md-1">
+            @Html.Label("Ordenamiento:")
+        </div>
+        <div class="col-xs-10 col-md-7">
+            <div class="row">
+                <div class="col-xs-12 col-md-12">
+                    @Html.EnumDropDownListFor(model => model.OrdenamientoEnum, "Seleccione")
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-2 col-md-1">
+            <div class="obligatorio">
+                <span>*</span>
+            </div>
+        </div>
+    </div>
+    <div class="row" style="padding-top:5px;">
+        <div class="col-xs-12 col-md-1">
+            @Html.Label("Laboratorio Evaluado:")
+        </div>
+        <div class="col-xs-10 col-md-7">
+            <div class="row">
+                <div class="col-xs-12 col-md-12">
+                    <input class="form-control autocomplete" id="labevaluado-au" name="labevaluado-au" placeholder="Seleccione Laboratorio Evaluado" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-2 col-md-1">
+            <div class="obligatorio">
+                <span>*</span>
+            </div>
+        </div>
+    </div>
+    <div class="row" style="padding-top:5px;">
+        <div class="col-sm-offset-2 col-xs-6 col-md-1">
+            <button type="button" id="btnAsignarLab" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Agregar</button>
+        </div>
+        <div class="col-sm-offset-2 col-xs-6 col-md-1">
+            <button type="button" value="cancelar" id="btnCancelar" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        $("#labevaluado-au").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Orden/GetEstablecimientosNew",
+                    type: 'GET',
+                    contentType: 'application/json',
+                    dataType: "json",
+                    //data: JSON.stringify({
+                    //    nombre: request.term
+                    //}),
+                    data: { Prefix: request.term },
+                    success: function (respdatos) {
+                        response($.map(respdatos, function (item) {
+                            return { label: item.Nombre, value: item.IdEstablecimiento };
+                        }));
+                    }
+                });
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#IdLaboratorioEvaluado").val(i.item.value);
+                $("#labevaluado-au").val(i.item.label);
+                //RevisarDatosObligatoriosAgregarEvaluacion();
+            },
+            minLength: 3
+        });
+    });
+</script>
