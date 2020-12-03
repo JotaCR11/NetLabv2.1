@@ -58,8 +58,8 @@ namespace DataLayer
             InputParameterAdd.DateTime(objCommand, "fechaReevaluacionFicha", orden.fechaReevaluacionFicha);
             InputParameterAdd.Int(objCommand, "estatus", orden.estatus);
             InputParameterAdd.Varchar(objCommand, "codigoOrden", orden.codigoOrden);
-            InputParameterAdd.Int(objCommand, "tipoeesstomamuestra", (int)orden.TipoEESSTomaMuestra);
-            InputParameterAdd.Varchar(objCommand, "nombreeesstipomuestra", orden.NombreEESSTipoMuestra);
+            //InputParameterAdd.Int(objCommand, "tipoeesstomamuestra", (int)orden.TipoEESSTomaMuestra);
+            //InputParameterAdd.Varchar(objCommand, "nombreeesstipomuestra", orden.NombreEESSTipoMuestra);
             OutputParameterAdd.Varchar(objCommand, "newCodigoOrden", 11);
             OutputParameterAdd.UniqueIdentifier(objCommand, "newIdOrden");
             OutputParameterAdd.Varchar(objCommand, "nombreEstablecimiento", 255);

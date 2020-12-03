@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using Model.ViewData;
 using System.Globalization;
-using Enums;
+//using Enums;
 
 namespace Model
 {
@@ -153,8 +153,8 @@ namespace Model
         //
         public string editarEstablecimiento { get; set; }
         //EESS Tipo Muestra
-        public TipoEstablecimiento TipoEESSTomaMuestra { get; set; }
-        public string NombreEESSTipoMuestra { get; set; }
+        //public TipoEstablecimiento TipoEESSTomaMuestra { get; set; }
+        //public string NombreEESSTipoMuestra { get; set; }
 
     }
     [Serializable]

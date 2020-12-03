@@ -367,7 +367,7 @@
                     </div>
                 }
             </div>
-            <div class="div-row" style="clear:both;padding-top:5px;">
+            @*<div class="div-row" style="clear:both;padding-top:5px;">
                 <div class="col-xs-12 col-md-1">
                     @Html.Label("Lugar Toma de Muestra:")
                 </div>
@@ -397,7 +397,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div>*@
             if ((Enums.TipoRegistroOrden)ViewBag.tipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)
             {
                 <br /><br /><br />
@@ -875,17 +875,17 @@
                 });
             });
 
-            $("#eesstomamuestrachbx").change(function () {
-                if (this.checked) {
-                    $("#eesstomamuestraselect").val(0);
-                    $("#eesstomamuestraselect").attr('disabled', 'disabled');
-                    $("#eesstomamuestranombre").val("");
-                    $("#eesstomamuestranombre").attr('disabled', 'disabled');
-                } else {
-                    $("#eesstomamuestraselect").attr('disabled', false);
-                    $("#eesstomamuestranombre").attr('disabled', false);
-                }
-            });
+            //$("#eesstomamuestrachbx").change(function () {
+            //    if (this.checked) {
+            //        $("#eesstomamuestraselect").val(0);
+            //        $("#eesstomamuestraselect").attr('disabled', 'disabled');
+            //        $("#eesstomamuestranombre").val("");
+            //        $("#eesstomamuestranombre").attr('disabled', 'disabled');
+            //    } else {
+            //        $("#eesstomamuestraselect").attr('disabled', false);
+            //        $("#eesstomamuestranombre").attr('disabled', false);
+            //    }
+            //});
         });
     </script>
     <!--String idPaciente, String NroDocumento, String Nombre, String codigoOrden, int? tipoRegistro -->
