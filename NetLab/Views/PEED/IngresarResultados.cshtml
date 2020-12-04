@@ -3,8 +3,10 @@
     bool ingresoResultados = ViewBag.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado;
     ViewBag.Title = "PEED - Ingreso Resultados";
     int IdPanelLaboratorio = ViewBag.IdPanelLaboratorio;
+    int IdPanel = ViewBag.IdPanel;
 }
 <input type="hidden" id="IdPanelLaboratorio" name="IdPanelLaboratorio" value="@IdPanelLaboratorio" />
+<input type="hidden" id="IdPanel" name="IdPanel" value="@IdPanel" />
 <h2 class="text-primary">Registro de Resultados para Evaluación: @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
 
 <div id="diveditarmaterial" style="padding-top:10px;">
@@ -12,7 +14,8 @@
 
 <div id="divindex" style="padding-top:25px;">
     <div id="divmateriales" style="padding-top:25px;"></div>
-    @if (ingresoResultados) {
+    @if (ingresoResultados)
+    {
         @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarEvaluacionEvaluado", idEvaluacion = ViewBag.IdEvaluacion }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
         <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
     }
@@ -75,8 +78,7 @@
             }
         }
 
-        function ValidarEspecie()
-        {
+        function ValidarEspecie() {
             let varFalciparum = document.getElementById("EspecieFEvaluado").checked;
             let varVivax = document.getElementById("EspecieVEvaluado").checked;
             let varNegativo = document.getElementById("EspecieNegativoEvaluado").checked;
@@ -101,8 +103,7 @@
 
         }
 
-        function ValidacionEstadio()
-        {
+        function ValidacionEstadio() {
             let varFAsexuado = document.getElementById("EstadioFAEvaluado").checked;
             let varVAsexuado = document.getElementById("EstadioVAEvaluado").checked;
 
@@ -156,13 +157,13 @@
             $("#btnGuardarMaterial").click(function (e) {
                 e.preventDefault();
                 var EspecieF = document.getElementById("EspecieFEvaluado").checked;
-                var EspecieV= document.getElementById("EspecieVEvaluado").checked;
-                var EspecieNegativo= document.getElementById("EspecieNegativoEvaluado").checked;
+                var EspecieV = document.getElementById("EspecieVEvaluado").checked;
+                var EspecieNegativo = document.getElementById("EspecieNegativoEvaluado").checked;
                 //
-                var EstadioFS= document.getElementById("EstadioFSEvaluado").checked;
-                var EstadioFA= document.getElementById("EstadioFAEvaluado").checked;
-                var EstadioVS= document.getElementById("EstadioVSEvaluado").checked;
-                var EstadioVA= document.getElementById("EstadioVAEvaluado").checked;
+                var EstadioFS = document.getElementById("EstadioFSEvaluado").checked;
+                var EstadioFA = document.getElementById("EstadioFAEvaluado").checked;
+                var EstadioVS = document.getElementById("EstadioVSEvaluado").checked;
+                var EstadioVA = document.getElementById("EstadioVAEvaluado").checked;
                 //var EstadioNegativo= document.getElementById("EstadioNegativo").checked;
                 //var datoscompletos = RevisarDatosObligatoriosagregarpanel();
                 //if (datoscompletos == true) {
@@ -171,6 +172,7 @@
                     type: "POST",
                     cache: false,
                     data: {
+                        IdPanel: $("#IdPanel").val(),
                         IdPanelLaboratorioMaterial: $("#idpanellaboratoriomaterialeditar").val(),
                         IdMaterial: $("#idmaterialeditar").val(),
                         IdPanelLaboratorio: $("#IdPanelLaboratorio").val(),

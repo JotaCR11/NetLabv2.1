@@ -98,6 +98,7 @@ namespace NetLab.Controllers
             var panelLab = _repoPEED.ObtenerPanelesEvaluado(idEvaluacion, EstablecimientoSeleccionado.IdEstablecimiento).FirstOrDefault();
             ViewBag.NombreEvaluacion = evaluacion.Nombre;
             ViewBag.IdPanelLaboratorio = panelLab.IdPanelLaboratorio;
+            ViewBag.IdPanel = panelLab.IdPanel;
             ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
             ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
             ViewBag.EstadoEvaluacion = (EstadoEvaluacion)evaluacion.Estado;
@@ -232,7 +233,7 @@ namespace NetLab.Controllers
             model.UsuarioRegistroEvaluado = Logueado.idUsuario;
             model.FechaRegistroEvaluado = DateTime.Now;
             _repoPEED.EditarMaterialEvaluado(model);
-            return RedirectToAction("ObtenerMaterialesEvaluado", new { idPanel = model.PanelLaboratorio.IdPanel, inicial = true, filtro = string.Empty });
+            return RedirectToAction("ObtenerMaterialesEvaluado", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
         }
 
         public ActionResult ObtenerMaterialesEvaluado(int IdPanelLaboratorio, bool inicial, string filtro)

@@ -95,41 +95,25 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                //return db.Query<PEEDEvaluacion>()//(x=> x.Panels, "select u.*, c.* from Users u inner join Cars c on u.UserId = c.UserId order by u.UserId")
-                //       .Include(x => x.EstablecimientoEvaluado)
-                //       .Include(x => x.EstablecimientoEvaluador)
-                //       .Include(x => x.Enfermedad)
-                //       //.IncludeMany(x=> x.Panels)
-                //       .Where(x => x.Estado == (int)EstadoEvaluacion.Registrado)
-                //       .ToList();
-                var resultados = db.Query<PEEDEvaluacion>
-                    ()
-                       //("select e.*, p.* from PEEDEvaluacion e inner join PEEDPanel p on e.IdEvaluacion = p.IdEvaluacion where e.Estado = @0", (int)EstadoEvaluacion.Registrado)
-                       //.Include(x => x.EstablecimientoEvaluado)
-                       .Include(x => x.EstablecimientoEvaluador)
-                       .Include(x => x.Enfermedad)
-                       //.IncludeMany(x=> x.Panels)
-                       .Where(x => x.Estado >= (int)EstadoEvaluacion.Registrado)
-                       .ToList();
+                var resultados = new List<PEEDEvaluacion>();
+                var evaluaciones = db.Query<PEEDEvaluacion>()
+                   .Include(x => x.EstablecimientoEvaluador)
+                   .Include(x => x.Enfermedad)
+                   //.IncludeMany(x=> x.Panels)
+                   .Where(x => x.Estado >= (int)EstadoEvaluacion.Registrado)
+                   .ToList();
 
-                foreach (var item in resultados)
+                foreach (var item in evaluaciones)
                 {
-                    item.Paneles = db.Query<PEEDPanelLaboratorio>().Include(x=>x.Panel)
+                    var paneles = db.Query<PEEDPanelLaboratorio>().Include(x=>x.Panel)
                         .Where(x => x.Estado == 1 && x.Panel.IdEvaluacion == item.IdEvaluacion && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
+
+                    if (paneles.Any())
+                    {
+                        item.Paneles = paneles;
+                        resultados.Add(item);
+                    }
                 }
-
-                //var resultados = db.FetchOneToMany<PEEDEvaluacion>(x => x.Paneles,
-                //    "select e.*, p.* from PEEDEvaluacion e inner join PEEDPanel p on e.IdEvaluacion = p.IdEvaluacion where e.Estado = @0", (int)EstadoEvaluacion.Registrado);
-
-                ////resultados.ForEach(x =>
-                ////{
-                ////    x.EstablecimientoEvaluador = new Establecimiento();
-                ////    x.EstablecimientoEvaluador = db.SingleById<Establecimiento>(x.IdLaboratorioEvaluador);
-                ////    x.EstablecimientoEvaluado = new Establecimiento();
-                ////    x.EstablecimientoEvaluado = db.SingleById<Establecimiento>(x.IdLaboratorioEvaluado);
-                ////    x.Enfermedad = new Enfermedad();
-                ////    x.Enfermedad = db.SingleById<Enfermedad>(x.IdEnfermedad);
-                ////});
 
                 return resultados;
             }

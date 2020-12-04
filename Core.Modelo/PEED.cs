@@ -85,6 +85,8 @@ namespace Core.Modelo
             public int DensidadVAEvaluado { get; set; }//Vivax-Asexuado
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
+            [Ignore]
+            public int IdPanel { get; set; }
         }
 
         [PrimaryKey("IdPanelLaboratorio", AutoIncrement = true)]
