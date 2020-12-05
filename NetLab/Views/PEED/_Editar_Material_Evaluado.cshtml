@@ -20,7 +20,7 @@
                             <div>
                                 <div class="row">
                                     <div class="form-check col-xs-qw col-md-10">
-                                        @if (Model.MaterialEvaluador.EspecieF)
+                                        @if (Model.EspecieFEvaluado)
                                         {
                                             <input class="form-check-input" type="checkbox" value="" id="EspecieFEvaluado" name="EspecieFEvaluado" checked onclick="ValidarEspecie();">
                                         }
@@ -33,7 +33,7 @@
                                         </label>
                                     </div>
                                     <div class="form-check col-xs-qw col-md-10">
-                                        @if (Model.MaterialEvaluador.EspecieV)
+                                        @if (Model.EspecieVEvaluado)
                                         {
                                             <input class="form-check-input" type="checkbox" value="" id="EspecieVEvaluado" name="EspecieVEvaluado" checked onclick="ValidarEspecie();">
                                         }
@@ -47,7 +47,7 @@
                                         </label>
                                     </div>
                                     <div class="form-check col-xs-qw col-md-10">
-                                        @if (Model.MaterialEvaluador.EspecieNegativo)
+                                        @if (Model.EspecieNegativoEvaluado)
                                         {
                                             <input class="form-check-input" type="checkbox" value="" id="EspecieNegativoEvaluado" name="EspecieNegativoEvaluado" checked onclick="ValidarExpecieNegativo();">
                                         }
@@ -82,7 +82,7 @@
                             <div>
                                 <div class="row">
                                     <div class="divFalciparum form-check col-xs-qw col-md-10 hidden">
-                                        @if (Model.MaterialEvaluador.EstadioFS)
+                                        @if (Model.EstadioFSEvaluado)
                                         {
                                             <input class="form-check-input" type="checkbox" value="" id="EstadioFSEvaluado" name="EstadioFSEvaluado" checked>
                                         }
@@ -96,7 +96,7 @@
                                         </label>
                                     </div>
                                     <div class="divFalciparum form-check col-xs-qw col-md-10 hidden">
-                                        @if (Model.MaterialEvaluador.EstadioFA)
+                                        @if (Model.EstadioFAEvaluado)
                                         {
                                             <input class="form-check-input" type="checkbox" value="" id="EstadioFAEvaluado" name="EstadioFAEvaluado" onclick="ValidacionEstadio();" checked>
                                         }
@@ -110,7 +110,7 @@
                                         </label>
                                     </div>
                                     <div class="divVivax form-check col-xs-qw col-md-10 hidden">
-                                        @if (Model.MaterialEvaluador.EstadioVS)
+                                        @if (Model.EstadioVSEvaluado)
                                         {
                                             <input class="form-check-input" type="checkbox" value="" id="EstadioVSEvaluado" name="EstadioVSEvaluado" checked>
                                         }
@@ -155,7 +155,7 @@
                                         @Html.Label("F. Asexuado", "F. Asexuado")
                                     </div>
                                     <div class="col-xs-6 col-md-8">
-                                        <input type="number" class="form-control" id="DensidadFAEvaluado" name="DensidadFAEvaluado" value="@Model.MaterialEvaluador.DensidadFA" />
+                                        <input type="number" class="form-control" id="DensidadFAEvaluado" name="DensidadFAEvaluado" value="@Model.DensidadFAEvaluado" />
                                     </div>
                                 </div>
                                 <div class="densidadva row22 hidden" style="clear:both;">
@@ -163,7 +163,7 @@
                                         @Html.Label("V. Asexuado", "V. Asexuado")
                                     </div>
                                     <div class="col-xs-6 col-md-8">
-                                        <input type="number" class="form-control" id="DensidadVAEvaluado" name="DensidadVAEvaluado" value="@Model.MaterialEvaluador.DensidadVA" />
+                                        <input type="number" class="form-control" id="DensidadVAEvaluado" name="DensidadVAEvaluado" value="@Model.DensidadVAEvaluado" />
                                     </div>
                                 </div>
                             </div>
@@ -191,7 +191,7 @@
 
                 </div>
                 <div class="col-sm-offset-2 col-xs-6 col-md-1">
-                    <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.IdMaterial" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
+                    <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.IdMaterial" data-idpanellaboratoriomaterial="@Model.IdPanelLaboratorioMaterial" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
                 </div>
                 @*</div>
                     </div>*@

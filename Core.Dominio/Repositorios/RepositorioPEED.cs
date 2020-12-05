@@ -154,11 +154,20 @@ namespace Core.Dominio.Repositorios
                 db.InsertBatch(materiales);
             }
         }
+
+        public bool VerificarPanel(int ordenamiento, string nroCodigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var paneles = db.Query<PEEDPanel>().Where(x => x.Ordenamiento == ordenamiento && x.NroCodigo.ToLower() == nroCodigo.ToLower());
+                return paneles.Any();
+            }
+        }
         public List<PEEDPanel> ObtenerPaneles(int idEvaluacion)
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<PEEDPanel>().Include(x => x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion).ToList();
+                return db.Query<PEEDPanel>().Include(x => x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion).OrderBy(x=> x.NroCodigo).ToList();
                 //return db.Query<PEEDPanelLaboratorio>()
                 //.Include(x => x.Panel)
                 //.Where(x => x.Panel.IdEvaluacion == idEvaluacion).ToList();
@@ -168,7 +177,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<PEEDPanel>().Where(x => x.IdEvaluacion == idEvaluacion && x.NroCodigo.ToLower().Contains(filtro.ToLower())).ToList();
+                return db.Query<PEEDPanel>().Where(x => x.IdEvaluacion == idEvaluacion && x.NroCodigo.ToLower().Contains(filtro.ToLower())).OrderBy(x => x.NroCodigo).ToList();
             }
         }
         public string ObtenerNroCodigoPanel(int idPanel)
@@ -396,7 +405,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var dbmaterial = db.SingleById<PEEDPanelLaboratorioMaterial>(material.IdPanelLaboratorio);
+                var dbmaterial = db.SingleById<PEEDPanelLaboratorioMaterial>(material.IdPanelLaboratorioMaterial);
                 dbmaterial.EspecieFEvaluado = material.EspecieFEvaluado;
                 dbmaterial.EspecieVEvaluado = material.EspecieVEvaluado;
                 dbmaterial.EspecieNegativoEvaluado = material.EspecieNegativoEvaluado;

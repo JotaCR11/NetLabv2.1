@@ -12,6 +12,7 @@
                 <th>Nro. Código</th>
                 <th>Nombre</th>
                 <th>Eliminar</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -19,13 +20,18 @@
             {
                 foreach (var item in Model)
                 {
-                    <tr>
-                        <td>@item.CodigoUnico</td>
-                        <td>@item.Nombre</td>
-                        <td>
-                            <a class="btn fa fa-trash eliminarasignacion" href="" data-panelid="@ViewBag.IdPanel" data-eess="@item.IdEstablecimiento"></a>
-                        </td>
-                    </tr>
+            <tr>
+                <td>@item.CodigoUnico</td>
+                <td>@item.Nombre</td>
+                <td>
+                    <a class="btn fa fa-trash eliminarasignacion" href="" data-panelid="@ViewBag.IdPanel" data-eess="@item.IdEstablecimiento"></a>
+                </td>
+                <td>
+                    @*@Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
+                    @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                    @Html.ActionLink(" ", "DescargarReporteHtml", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Resultados HTML" })*@
+                </td>
+            </tr>
                 }
             }
             else

@@ -1450,6 +1450,7 @@
     <Content Include="Views\PEED\_Panel_Laboratorios.cshtml" />
     <Content Include="Views\PEED\_Panel_AgregarLaboratorio.cshtml" />
     <Content Include="Views\PEED\_Crear_PanelLab.cshtml" />
+    <Content Include="Views\PEED\PanelLaboratorio.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

@@ -30,6 +30,9 @@
         $(function () {
             ObtenerMateriales(true);
             FinalizarEvaluacion();
+
+            //ValidarExpecieNegativo();
+            //ValidacionEstadio();
         });
 
         function FinalizarEvaluacion() {
@@ -128,13 +131,13 @@
             });
         }
 
-        function EditarMaterial(idmaterial) {
-            console.log("editarMaerial: idmaterial - ", idmaterial);
+        function EditarMaterial(idPanelLaboratorioMaterial) {
+            console.log("editarMaerial: idPanelLaboratorioMaterial - ", idPanelLaboratorioMaterial);
             $.ajax({
                 url: "/PEED/CargarEditarMaterialEvaluado",
                 type: "GET",
                 cache: false,
-                data: { idPanelLaboratorioMaterial: idmaterial },
+                data: { idPanelLaboratorioMaterial: idPanelLaboratorioMaterial },
                 success: function (response) {
                     $("#diveditarmaterial").html(response);
                     $("#diveditarmaterial").show();
@@ -149,7 +152,7 @@
                 e.preventDefault();
                 $("#divindex").show();
                 $("#divagregarpanel").hide();
-                EditarMaterial($(this).data("materialid"));
+                EditarMaterial($(this).data("idpanellaboratoriomaterial"));
             });
         }
 

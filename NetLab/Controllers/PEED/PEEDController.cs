@@ -134,6 +134,12 @@ namespace NetLab.Controllers
             return PartialView("_Paneles_SoloLectura", lista);
         }
 
+        public JsonResult VerificarExistePanel(int ordenamiento, string nroCodigo)
+        {
+            var existePanel = _repoPEED.VerificarPanel(ordenamiento, nroCodigo);
+            return Json(existePanel, JsonRequestBehavior.AllowGet);
+        }
+
         [HttpPost]
         public ActionResult CrearPanel(PEEDPanel model)
         {
@@ -168,6 +174,11 @@ namespace NetLab.Controllers
         {
             _repoPEED.EliminarAsignacionPanelLab(idPanel, idLaboratorio);
             return RedirectToAction("ObtenerLaboratoriosPorPanel", new { idPanel = idPanel });
+        }
+
+        public ActionResult PanelLaboratorio()
+        {
+            return View();
         }
         #endregion
 
@@ -233,7 +244,7 @@ namespace NetLab.Controllers
             model.UsuarioRegistroEvaluado = Logueado.idUsuario;
             model.FechaRegistroEvaluado = DateTime.Now;
             _repoPEED.EditarMaterialEvaluado(model);
-            return RedirectToAction("ObtenerMaterialesEvaluado", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+            return RedirectToAction("ObtenerMaterialesEvaluado", new { IdPanelLaboratorio = model.IdPanelLaboratorio, inicial = true, filtro = string.Empty });
         }
 
         public ActionResult ObtenerMaterialesEvaluado(int IdPanelLaboratorio, bool inicial, string filtro)

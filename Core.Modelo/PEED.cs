@@ -107,20 +107,10 @@ namespace Core.Modelo
 
             [ForeignKey("IdPanel")]
             public int IdPanel { get; set; }
-            public int Ordenamiento { get; set; }
+            
             public EstadoEvaluacion EstadoEvaluacion { get; set; }
             public int Estado { get; set; }//1 activo - 0 inactivo
-            [Ignore]
-            public string OrdenamientoString
-            {
-                get
-                {
-                    return ((Ordenamiento)Ordenamiento).ToString();
-                }
-                set { }
-            }
-            [Ignore]
-            public Ordenamiento OrdenamientoEnum { get; set; }
+            
         }
 
         [PrimaryKey("IdPanel", AutoIncrement = true)]
@@ -134,6 +124,18 @@ namespace Core.Modelo
             public int IdEvaluacion { get; set; }
 
             public string NroCodigo { get; set; }
+            public int Ordenamiento { get; set; }
+            [Ignore]
+            public string OrdenamientoString
+            {
+                get
+                {
+                    return ((Ordenamiento)Ordenamiento).ToString();
+                }
+                set { }
+            }
+            [Ignore]
+            public Ordenamiento OrdenamientoEnum { get; set; }
             public int Estado { get; set; }
         }
 
