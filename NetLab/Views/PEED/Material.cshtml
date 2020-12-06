@@ -362,13 +362,15 @@
         function EliminarAsignacionPanelLab() {
             $(".eliminarasignacion").click(function (e) {
                 e.preventDefault();
+                var id = $("#idpanellaboratorio").val();
+                var idpanel = $("#idpanel").val();
                 $.ajax({
                     url: "/PEED/EliminarAsignacionPanelLab",
                     type: "POST",
                     cache: false,
                     data: {
-                        idPanel: $("#idPanel").val(),
-                        idLaboratorio: $("#idLaboratorio").val()
+                        IdPanelLaboratorio: id,
+                        idPanel: idpanel
                     },
                     success: function (response) {
                         $("#divlaboratorios").html(response);

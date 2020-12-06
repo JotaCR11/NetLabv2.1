@@ -124,7 +124,7 @@ namespace Core.Dominio.Repositorios
             {
                 var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
                 item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
-                db.Update(item, x => new { x.EstadoEvaluacion });
+                db.Update(item, x => new { x.Estado });
             }
         }
         #endregion
@@ -217,13 +217,14 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public List<Establecimiento> ObtenerLaboratoriosEvaluadosPorPanel(int idPanel)
+        public List<PEEDPanelLaboratorio> ObtenerLaboratoriosEvaluadosPorPanel(int idPanel)
         {
             using (var db = DBContext.GetInstance())
             {
                 var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanel == idPanel && x.Estado == 1).ToList();
-                var establecimientos = items.Select(x => x.LaboratorioEvaluado).ToList();
-                return establecimientos;
+                //var establecimientos = items.Select(x => x.LaboratorioEvaluado).ToList();
+                //return establecimientos;
+                return items;
             }
         }
 
@@ -255,11 +256,11 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public void EliminarAsignacionPanelLab(int idPanel, int idLaboratorio)
+        public void EliminarAsignacionPanelLab(int idPanelLaboratorio)
         {
             using (var db = DBContext.GetInstance())
             {
-                var panelLab = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanel == idPanel && x.IdLaboratorioEvaluado == idLaboratorio && x.Estado == 1).FirstOrDefault();
+                var panelLab = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1).FirstOrDefault();
                 if (panelLab != null)
                 {
                     panelLab.Estado = 0;
@@ -474,13 +475,13 @@ namespace Core.Dominio.Repositorios
             string labEvaluadoCodigo = string.Empty;
             using (var db = DBContext.GetInstance())
             {
-                var panelLaboratorio = db.SingleById<PEEDPanelLaboratorio>(idPanelLaboratorio);
+                var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x=> x.Panel).Include(x=> x.LaboratorioEvaluado).Where(x=> x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
 
                 var evaluacion = db.Query<PEEDEvaluacion>()
-                        .Where(x => x.IdEvaluacion.Equals(panelLaboratorio.Panel.IdEvaluacion)).FirstOrDefault();
+                        .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
                 labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;
                 labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
-                materiales = db.Fetch<PEEDPanelLaboratorioMaterial>(" where IdPanelLaboratorio = @0", idPanelLaboratorio);
+                materiales = db.Query<PEEDPanelLaboratorioMaterial>().Include(x=> x.MaterialEvaluador).Include(x=> x.PanelLaboratorio).Where(x=> x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
             }
 
             materiales.ForEach(material =>
