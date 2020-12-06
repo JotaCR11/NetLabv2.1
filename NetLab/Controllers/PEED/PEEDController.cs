@@ -170,9 +170,9 @@ namespace NetLab.Controllers
             ViewBag.IdPanel = idPanel;
             return PartialView("_Panel_Laboratorios", establecimientos);
         }
-        public ActionResult EliminarAsignacionPanelLab(int idPanel, int idLaboratorio)
+        public ActionResult EliminarAsignacionPanelLab(int idPanelLaboratorio, int idPanel)
         {
-            _repoPEED.EliminarAsignacionPanelLab(idPanel, idLaboratorio);
+            _repoPEED.EliminarAsignacionPanelLab(idPanelLaboratorio);
             return RedirectToAction("ObtenerLaboratoriosPorPanel", new { idPanel = idPanel });
         }
 
