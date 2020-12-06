@@ -123,8 +123,8 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
-                item.Estado = (int)EstadoEvaluacion.Finalizado;
-                db.Update(item, x => new { x.Estado });
+                item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
+                db.Update(item, x => new { x.EstadoEvaluacion });
             }
         }
         #endregion
@@ -385,7 +385,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var materiales = db.Fetch<PEEDPanelLaboratorio>(" where idPanel = @0 and EspecieFEvaluado = 0 and EspecieVEvaluado = 0 and EspecieNegativoEvaluado = 0", idPanel);
+                var materiales = db.Fetch<PEEDPanelLaboratorioMaterial>(" where IdPanelLaboratorio = @0 and EspecieFEvaluado = 0 and EspecieVEvaluado = 0 and EspecieNegativoEvaluado = 0", idPanel);
                 return materiales.Any();
             }
         }

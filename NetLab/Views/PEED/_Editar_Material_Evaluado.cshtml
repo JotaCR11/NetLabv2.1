@@ -124,7 +124,15 @@
                                         </label>
                                     </div>
                                     <div class="divVivax form-check col-xs-qw col-md-10 hidden">
-                                        <input class="form-check-input" type="checkbox" value="" id="EstadioVAEvaluado" name="EstadioVAEvaluado" onclick="ValidacionEstadio();">
+                                        @if (Model.EstadioVAEvaluado)
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVAEvaluado" name="EstadioVAEvaluado" onclick="ValidacionEstadio();" checked>
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVAEvaluado" name="EstadioVAEvaluado" onclick="ValidacionEstadio();">
+                                        }
+                                        
                                         <label class="form-check-label" for="EstadioFAEvaluado">
                                             PV. Asexuado
                                         </label>
