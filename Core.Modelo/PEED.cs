@@ -288,5 +288,9 @@ namespace Core.Modelo
             public decimal EstadioKFAsexual { get; set; }//Estadio Kappa P.Falciparum Asexual
             public decimal EstadioKFSexual { get; set; }
         }
+        public class PEEDPanel : PEED.PEEDPanel
+        {
+            public int LaboratorioEvaluado { get; set; }
+        }
     }
 }
