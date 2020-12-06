@@ -1,5 +1,5 @@
 ﻿@using Core.Modelo;
-@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>>
+@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>, List<PEED.PEEDPanelLaboratorioMaterial>>
 @{
     ViewBag.Title = "Resultados";
     Layout = null;
@@ -11,7 +11,21 @@
     body{
         padding-left:20px;
         padding-right:20px;
-        padding-top:10px;
+        padding-top:0px !important;
+    }
+    .page-breaker {
+        display: block;
+        clear: both;
+        page-break-after: always;
+    }
+    .morado{
+        background-color:mediumpurple;
+    }
+    .celeste{
+        background-color:deepskyblue;
+    }
+    .mostaza {
+        background-color: #FFDB58;
     }
 </style>
 <!DOCTYPE html>
@@ -25,9 +39,106 @@
     <script src="~/Scripts/jquery-ui-1.12.1.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.min.js"></script>
     <meta name="viewport" content="width=device-width" />
+    <script type="text/javascript">
+        $(function () {
+            Function.prototype.bind = Function.prototype.bind || function (thisp) {
+                var fn = this;
+                return function () {
+                    return fn.apply(thisp, arguments);
+                };
+            };
+            var super$setLineDash = CanvasRenderingContext2D.prototype.setLineDash;
+            CanvasRenderingContext2D.prototype.setLineDash = function override$setLineDash(segments) {
+                if (segments.length === 0) {
+                    return;
+                }
+                super$setLineDash.bind(this)(segments);
+            };
+
+            var chartPluginLineaHorizontal = {
+                afterDraw: function (chartobj) {
+                    if (chartobj.options.lines) {
+                        var ctx = chartobj.chart.ctx;
+                        for (var idx = 0; idx < chartobj.options.lines.length; idx++) {
+                            var line = chartobj.options.lines[idx];
+                            line.iniCoord = [0, 0];
+                            line.endCoord = [0, 0];
+                            line.color = line.color ? line.color : "red";
+                            line.label = line.label ? line.label : "";
+                            if (line.type == "horizontal" && line.y) {
+                                line.iniCoord[1] = line.endCoord[1] = chartobj.scales["y-axis-0"].getPixelForValue(line.y);
+                                line.endCoord[0] = chartobj.chart.width;
+                            } else if (line.type == "vertical" && line.x) {
+                                line.iniCoord[0] = line.endCoord[0] = chartobj.scales["x-axis-0"].getPixelForValue(line.x);
+                                line.endCoord[1] = chartobj.chart.height;
+                            }
+                            ctx.beginPath();
+                            ctx.moveTo(line.iniCoord[0], line.iniCoord[1]);
+                            ctx.lineTo(line.endCoord[0], line.endCoord[1]);
+                            ctx.strokeStyle = line.color;
+                            ctx.stroke();
+                            ctx.fillStyle = line.color;
+                            ctx.fillText(line.label, line.iniCoord[0] + 3, line.iniCoord[1] + 3);
+                        }
+                    }
+                }
+            }
+            Chart.pluginService.register(chartPluginLineaHorizontal);
+
+            var ctxBar = document.getElementById("divbarChart").getContext('2d');
+            var barChartData = {
+                //labels: "['0.00 %','10.00 %','20.00 %','30.00 %',40.00 %,50.00 %,60.00 %,70.00 %,80.00 %,90.00 %,100.00 %]",
+                labels: ['Concordancia en el Resultado','Concordancia de Especie','Concordancia de Estadío','Concordancia de Densidad'],
+                datasets: [
+                    {
+                        //barPercentage: 0.5,
+                        //barThickness: 6,
+                        //maxBarThickness: 8,
+                        //minBarLength: 2,
+                        fillColor: "#8DB986",
+                        strokeColor: "#8DB986",
+                        highlightFill: "#ACCE91",
+                        highlightStroke: "#ACCE91",
+                        //data: [95.5, 81.3, 90, 50],
+                        data: @Html.Raw(ViewBag.Datos),
+                        label: 'Concordancia (%)'
+                    }
+                ],
+                //fill: true,
+                scaleGridLineColor: "#000"
+            }
+
+            var options = {
+                responsive: true,
+                //legend: { display: false },
+                title: { display: true, text: 'Concordancia obtenida en el PEEC de Malaria' },
+                rotation: -0.7 * Math.PI,
+                scales: {
+                    yAxes: [{
+                        ticks: {
+                            beginAtZero: true,
+                            max: 100,
+                            min: 0,
+                            stepSize: 20
+                        },
+                        scaleLabel: {
+                            display: true,
+                            labelString: '% de Concordancia'
+                        }
+                    }]
+                }
+            };
+
+            var myBarChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: barChartData,
+                options: options
+            });
+        });
+    </script>
 </head>
 <body>
-
+    
     <div class="page-header">
         <h1>Programa de Evaluación Externa de la Calidad (PEEC) En el Diagnóstico por gota gruesa y Frotis de Malaria por la Coloración Giensa</h1>
     </div>
@@ -40,52 +151,79 @@
         </div>
     </div>
 
-    <div class="row">
+    <div class="row page-breaker">
         <div class="clearboth">
             <div class="table-responsive2 col-md-10 col-xs-12">
-                @*<table class="table table-bordered">
+                <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th></th>
-                            <th colspan="7" class="warning">Laboratorio Evaluado</th>
+                            <th>Material</th>
                             <th colspan="7" class="danger">Resultado del Panel</th>
                             <th colspan="2" class="success">Resultado</th>
+                            <th colspan="5" class="morado">Concordancia de Estado</th>
+                            <th colspan="3" class="celeste">Especie</th>
+                            <th colspan="3" class="mostaza">Concordancia de Densidad</th>
                         </tr>
                         <tr>
                             <th></th>
-                            <th>RESULTADO-LAB</th>
-                            <th>VA-LAB</th>
-                            <th>VS-LAB</th>
-                            <th>Parasitemia P. vivax (EAS+ESS)</th>
-                            <th>FA-LAB</th>
-                            <th>FS-LAB</th>
-                            <th>Parasitemia P. falciparum (EAS)</th>
-                            <th>RESULTADO</th>
-                            <th>VA</th>
-                            <th>VS</th>
-                            <th>Parasitemia P. vivax (EAS+ESS)</th>
-                            <th>FA</th>
-                            <th>FS</th>
-                            <th>Parasitemia P. falciparum (EAS)</th>
-                            <th>Match</th>
-                            <th>Resultado</th>
+                            <th class="danger">RESULTADO-LAB</th>
+                            <th class="danger">VA-LAB</th>
+                            <th class="danger">VS-LAB</th>
+                            <th class="danger">Parasitemia P. vivax (EAS+ESS)</th>
+                            <th class="danger">FA-LAB</th>
+                            <th class="danger">FS-LAB</th>
+                            <th class="danger">Parasitemia P. falciparum (EAS)</th>
+                            <th class="success">Match</th>
+                            <th class="success">Resultado</th>
+                            <th class="morado">VA</th>
+                            <th class="morado">VS</th>
+                            <th class="morado">FA</th>
+                            <th class="morado">FS</th>
+                            <th class="morado">Estadio</th>
+                            <th class="celeste">PV</th>
+                            <th class="celeste">PF</th>
+                            <th class="celeste">Especie</th>
+                            <th class="mostaza">PV</th>
+                            <th class="mostaza">PF</th>
+                            <th class="mostaza">Densidad Total</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (var item in Model.Item2)
+                        @for (int i = 0; i < 20; i++)
                         {
+                            var item3 = Model.Item3[i];
+                            var item2 = Model.Item2[i];
                             <tr>
-                                <td>@item.NroCodigo</td>
-                                <td></td>
+                                <td>@item2.NroCodigo</td>
+                                <td>@(item3.MaterialEvaluador.EspecieV?"V":"")@(item3.MaterialEvaluador.EspecieF?"F":"")</td>
+                                <td>@(item3.MaterialEvaluador.EstadioVA?"X":"0")</td>
+                                <td>@(item3.MaterialEvaluador.EstadioVS?"X":"0")</td>
+                                <td>@item3.MaterialEvaluador.DensidadVA</td>
+                                <td>@(item3.MaterialEvaluador.EstadioFA?"X":"0")</td>
+                                <td>@(item3.MaterialEvaluador.EstadioFS?"X":"0")</td>
+                                <td>@item3.MaterialEvaluador.DensidadFA</td>
+                                <td>@item2.ResultadoMatch</td>
+                                <td>@(item2.ResultadoValor?"1":"0")</td>
+                                <td>@item2.CEtVA</td>
+                                <td>@item2.CEtVS</td>
+                                <td>@item2.CEtFA</td>
+                                <td>@item2.CEtFS</td>
+                                <td>@item2.CEtValor</td>
+                                <td>@item2.EspeciePV</td>
+                                <td>@item2.EspeciePF</td>
+                                <td>@item2.EspecieValor</td>
+                                <td>@item2.DensidadPV</td>
+                                <td>@item2.DensidadPF</td>
+                                <td>@item2.DensidadValor</td>
                             </tr>
                         }
                     </tbody>
-                </table>*@
+                </table>
             </div>
         </div>
     </div>
 
-    <div class="row">
+    <div class="row page-breaker">
         <div class="clearboth">
             <div class="table-responsive2 col-md-6 col-xs-12">
                 <table class="table table-bordered">
@@ -209,7 +347,10 @@
                     </tr>
                 </table>
             </div>
-
+        </div>
+    </div>
+    <div class="row page-breaker">
+        <div class="clearboth">
             <div style="clear:both;">
                 <div class="col-md-6 col-xs-12 col-md-offset-3">
                     <!--       Chart.js Canvas Tag -->
@@ -233,102 +374,5 @@
             </div>
         </div>
     </div>
-    <script type="text/javascript">
-        $(function () {
-            Function.prototype.bind = Function.prototype.bind || function (thisp) {
-                var fn = this;
-                return function () {
-                    return fn.apply(thisp, arguments);
-                };
-            };
-            var super$setLineDash = CanvasRenderingContext2D.prototype.setLineDash;
-            CanvasRenderingContext2D.prototype.setLineDash = function override$setLineDash(segments) {
-                if (segments.length === 0) {
-                    return;
-                }
-                super$setLineDash.bind(this)(segments);
-            };
-
-            var chartPluginLineaHorizontal = {
-                afterDraw: function (chartobj) {
-                    if (chartobj.options.lines) {
-                        var ctx = chartobj.chart.ctx;
-                        for (var idx = 0; idx < chartobj.options.lines.length; idx++) {
-                            var line = chartobj.options.lines[idx];
-                            line.iniCoord = [0, 0];
-                            line.endCoord = [0, 0];
-                            line.color = line.color ? line.color : "red";
-                            line.label = line.label ? line.label : "";
-                            if (line.type == "horizontal" && line.y) {
-                                line.iniCoord[1] = line.endCoord[1] = chartobj.scales["y-axis-0"].getPixelForValue(line.y);
-                                line.endCoord[0] = chartobj.chart.width;
-                            } else if (line.type == "vertical" && line.x) {
-                                line.iniCoord[0] = line.endCoord[0] = chartobj.scales["x-axis-0"].getPixelForValue(line.x);
-                                line.endCoord[1] = chartobj.chart.height;
-                            }
-                            ctx.beginPath();
-                            ctx.moveTo(line.iniCoord[0], line.iniCoord[1]);
-                            ctx.lineTo(line.endCoord[0], line.endCoord[1]);
-                            ctx.strokeStyle = line.color;
-                            ctx.stroke();
-                            ctx.fillStyle = line.color;
-                            ctx.fillText(line.label, line.iniCoord[0] + 3, line.iniCoord[1] + 3);
-                        }
-                    }
-                }
-            }
-            Chart.pluginService.register(chartPluginLineaHorizontal);
-
-            var ctxBar = document.getElementById("divbarChart").getContext('2d');
-            var barChartData = {
-                //labels: "['0.00 %','10.00 %','20.00 %','30.00 %',40.00 %,50.00 %,60.00 %,70.00 %,80.00 %,90.00 %,100.00 %]",
-                labels: ['Concordancia en el Resultado','Concordancia de Especie','Concordancia de Estadío','Concordancia de Densidad'],
-                datasets: [
-                    {
-                        //barPercentage: 0.5,
-                        //barThickness: 6,
-                        //maxBarThickness: 8,
-                        //minBarLength: 2,
-                        fillColor: "#8DB986",
-                        strokeColor: "#8DB986",
-                        highlightFill: "#ACCE91",
-                        highlightStroke: "#ACCE91",
-                        //data: [95.5, 81.3, 90, 50],
-                        data: @Html.Raw(ViewBag.Datos),
-                        label: 'Concordancia (%)'
-                    }
-                ],
-                //fill: true,
-                scaleGridLineColor: "#000"
-            }
-
-            var options = {
-                responsive: true,
-                //legend: { display: false },
-                title: { display: true, text: 'Concordancia obtenida en el PEEC de Malaria' },
-                rotation: -0.7 * Math.PI,
-                scales: {
-                    yAxes: [{
-                        ticks: {
-                            beginAtZero: true,
-                            max: 100,
-                            min: 0,
-                            stepSize: 20
-                        },
-                        scaleLabel: {
-                            display: true,
-                            labelString: '% de Concordancia'
-                        }
-                    }]
-                }
-            };
-
-            var myBarChart = new Chart(ctxBar, {
-                type: 'bar',
-                data: barChartData,
-                options: options
-            });
-        });
-    </script>
 </body>
 </html>

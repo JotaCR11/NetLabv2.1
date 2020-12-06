@@ -466,7 +466,7 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>> ObtenerResultadosDePanel(int idPanelLaboratorio)
+        public Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>> ObtenerResultadosDePanel(int idPanelLaboratorio)
         {
             var materiales = new List<PEEDPanelLaboratorioMaterial>();
             var panelEvaluado = new List<PEEDPanelLaboratorio>();
@@ -688,7 +688,7 @@ namespace Core.Dominio.Repositorios
 
             concordancia.EstadioKFSexual = (p0EFS - p1EFS) / (1 - p1EFS);
 
-            return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>>(concordancia, resultados);
+            return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>>(concordancia, resultados, materiales);
         }
         public List<PEEDPanel> ObtenerTodosPaneles()
         {

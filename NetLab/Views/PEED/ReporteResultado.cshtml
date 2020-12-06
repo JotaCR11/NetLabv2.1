@@ -1,5 +1,5 @@
 ﻿@using Core.Modelo;
-@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>>
+@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>, List<PEED.PEEDPanelLaboratorioMaterial>>
 @{
     ViewBag.Title = "Resultados";
 }
@@ -7,9 +7,97 @@
     .clearboth {
         clear: both !important;
     }
+    .page-breaker {
+        display: block;
+        clear: both;
+        page-break-after: always;
+    }
+    .morado {
+        background-color: mediumpurple !important;
+    }
+
+    .celeste {
+        background-color: deepskyblue !important;
+    }
+
+    .mostaza {
+        background-color: #FFDB58 !important;
+    }
 </style>
 <div class="page-header">
     <h1>Programa de Evaluación Externa de la Calidad (PEEC) En el Diagnóstico por gota gruesa y Frotis de Malaria por la Coloración Giensa</h1>
+</div>
+
+<div class="row page-breaker">
+    <div class="clearboth">
+        <div class="table-responsive2 col-md-10 col-xs-12">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th colspan="7" class="danger">Resultado del Panel</th>
+                        <th colspan="2" class="success">Resultado</th>
+                        <th colspan="5" class="morado">Concordancia de Estado</th>
+                        <th colspan="3" class="celeste">Especie</th>
+                        <th colspan="3" class="mostaza">Concordancia de Densidad</th>
+                    </tr>
+                    <tr>
+                        <th></th>
+                        <th class="danger">RESULTADO-LAB</th>
+                        <th class="danger">VA-LAB</th>
+                        <th class="danger">VS-LAB</th>
+                        <th class="danger">Parasitemia P. vivax (EAS+ESS)</th>
+                        <th class="danger">FA-LAB</th>
+                        <th class="danger">FS-LAB</th>
+                        <th class="danger">Parasitemia P. falciparum (EAS)</th>
+                        <th class="success">Match</th>
+                        <th class="success">Resultado</th>
+                        <th class="morado">VA</th>
+                        <th class="morado">VS</th>
+                        <th class="morado">FA</th>
+                        <th class="morado">FS</th>
+                        <th class="morado">Estadio</th>
+                        <th class="celeste">PV</th>
+                        <th class="celeste">PF</th>
+                        <th class="celeste">Especie</th>
+                        <th class="mostaza">PV</th>
+                        <th class="mostaza">PF</th>
+                        <th class="mostaza">Densidad Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < 20; i++)
+                    {
+                        var item3 = Model.Item3[i];
+                        var item2 = Model.Item2[i];
+                        <tr>
+                            <td>@item2.NroCodigo</td>
+                            <td>@(item3.MaterialEvaluador.EspecieV?"V":"")@(item3.MaterialEvaluador.EspecieF?"F":"")</td>
+                            <td>@(item3.MaterialEvaluador.EstadioVA?"X":"0")</td>
+                            <td>@(item3.MaterialEvaluador.EstadioVS?"X":"0")</td>
+                            <td>@item3.MaterialEvaluador.DensidadVA</td>
+                            <td>@(item3.MaterialEvaluador.EstadioFA?"X":"0")</td>
+                            <td>@(item3.MaterialEvaluador.EstadioFS?"X":"0")</td>
+                            <td>@item3.MaterialEvaluador.DensidadFA</td>
+                            <td>@item2.ResultadoMatch</td>
+                            <td>@(item2.ResultadoValor?"1":"0")</td>
+                            <td>@item2.CEtVA</td>
+                            <td>@item2.CEtVS</td>
+                            <td>@item2.CEtFA</td>
+                            <td>@item2.CEtFS</td>
+                            <td>@item2.CEtValor</td>
+                            <td>@item2.EspeciePV</td>
+                            <td>@item2.EspeciePF</td>
+                            <td>@item2.EspecieValor</td>
+                            <td>@item2.DensidadPV</td>
+                            <td>@item2.DensidadPF</td>
+                            <td>@item2.DensidadValor</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
 
 <div class="row">
