@@ -124,7 +124,7 @@ namespace Core.Dominio.Repositorios
             {
                 var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
                 item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
-                db.Update(item, x => new { x.Estado });
+                db.Update(item, x => new { x.EstadoEvaluacion });
             }
         }
         #endregion
