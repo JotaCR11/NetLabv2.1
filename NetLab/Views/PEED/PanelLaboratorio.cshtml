@@ -27,23 +27,23 @@
             </div>
         </div>
     </div>
-    @*<div class="row" style="padding-top:5px;">
-            <div class="col-xs-12 col-md-1">
-                @Html.Label("Ordenamiento:")
-            </div>
-            <div class="col-xs-10 col-md-7">
-                <div class="row">
-                    <div class="col-xs-12 col-md-12">
-                        @Html.DropDownList("cmbEstablecimiento", new SelectList(ViewBag.Ordenamiento, "Value", "Text"), new { @class = "form-control", placeholder = "Seleccione Proyecto" })
-                    </div>
+    <div class="row" style="padding-top:5px;">
+        <div class="col-xs-12 col-md-1">
+            @Html.Label("Ordenamiento:")
+        </div>
+        <div class="col-xs-10 col-md-7">
+            <div class="row">
+                <div class="col-xs-12 col-md-12">
+                    @Html.DropDownList("cmbTipoOrdenamiento", new SelectList(ViewBag.Ordenamiento, "Value", "Text"), new { @class = "form-control", placeholder = "Seleccione Tipo Ordenamiento", @id = "cmbTipoOrdenamiento" })
                 </div>
             </div>
-            <div class="col-xs-2 col-md-1">
-                <div class="obligatorio">
-                    <span>*</span>
-                </div>
+        </div>
+        <div class="col-xs-2 col-md-1">
+            <div class="obligatorio">
+                <span>*</span>
             </div>
-        </div>*@
+        </div>
+    </div>
     <div class="row" style="padding-top:5px;">
         <div class="col-xs-12 col-md-1">
             @Html.Label("Laboratorio Evaluado:")
@@ -75,6 +75,7 @@
     <div id="divlaboratorios" style="padding-top:25px;"></div>
 </div>
 
+@Scripts.Render("~/bundles/jqueryalert")
 <script type="text/javascript">
     $(function () {
         ObtenerPaneles();
@@ -149,11 +150,12 @@
                 cache: false,
                 data: {
                     IdPanel: $("#IdPanel").val(),
-                    LaboratorioEvaluado: $("#IdLaboratorioEvaluado").val()
+                    LaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
+                    Ordenamiento: $("#cmbTipoOrdenamiento").val()
                 },
                 success: function (response) {
-                    if (response) {
-                        jAlert('Ya existe un panel asignado a ese laboratorio!', 'Alerta');
+                    if (response != "") {
+                        jAlert(response, 'Alerta');
                     } else {
                         $.ajax({
                             url: "/PEED/CrearPanelLaboratorio",
@@ -161,7 +163,8 @@
                             cache: false,
                             data: {
                                 IdPanel: $("#IdPanel").val(),
-                                IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val()
+                                IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
+                                //Ordenamiento: $("#cmbTipoOrdenamiento")
                             },
                             success: function (response) {
                                 ObtenerPaneles();

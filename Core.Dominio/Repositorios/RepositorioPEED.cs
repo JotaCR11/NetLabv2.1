@@ -164,12 +164,24 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public bool VerificarAsignarPanelLab(int idPanel, int laboratorioevaluado)
+        public string VerificarAsignarPanelLab(int idPanel, int laboratorioevaluado, int ordenamiento)
         {
             using (var db = DBContext.GetInstance())
             {
-                var panellab = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanel == idPanel && x.IdLaboratorioEvaluado == laboratorioevaluado && x.Estado == 1);
-                return panellab.Any();
+                string resultado = string.Empty;
+                var paneles = db.Query<PEEDPanel>().Where(x => x.IdPanel == idPanel && x.Ordenamiento == ordenamiento).ToList();
+                if (paneles.Any())
+                {
+                    var idpanel = paneles.First().IdPanel;
+                    var panellab = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanel == idpanel && x.IdLaboratorioEvaluado == laboratorioevaluado && x.Estado == 1);
+                    if (panellab.Any()) resultado = "Ya existe un panel asignado a ese laboratorio.";
+                }
+                else
+                {
+                    resultado = "No existe Panel con tipo de ordenamiento seleccionado.";
+                }
+
+                return resultado;
             }
         }
 
