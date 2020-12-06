@@ -221,7 +221,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanel == idPanel && x.Estado == 1).ToList();
+                var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanel == idPanel && x.Estado == 1).ToList();
                 //var establecimientos = items.Select(x => x.LaboratorioEvaluado).ToList();
                 //return establecimientos;
                 return items;

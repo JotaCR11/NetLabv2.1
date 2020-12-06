@@ -155,6 +155,8 @@ namespace NetLab.Controllers
 
         public ActionResult CargarNuevoAgregarPanelLaboratorio(int idPanel)
         {
+            var panel = _repoPEED.ObtenerPanelPorId(idPanel);
+            ViewBag.Ordenamiento = panel.OrdenamientoString;
             return PartialView("_Crear_PanelLab", new PEEDPanelLaboratorio { IdPanel = idPanel });
         }
 

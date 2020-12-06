@@ -3,7 +3,19 @@
 
 <div style="clear:both;">
     @Html.Hidden("IdLaboratorioEvaluado")
-    @Html.HiddenFor(model=> model.IdPanel)
+    @Html.HiddenFor(model => model.IdPanel)
+    <div class="row" style="padding-top:5px;">
+        <div class="col-xs-12 col-md-1">
+            @Html.Label("Tipo de Ordenamiento:")
+        </div>
+        <div class="col-xs-12 col-md-7">
+            <div class="row">
+                <div class="col-xs-12 col-md-12">
+                    <label>@ViewBag.Ordenamiento</label>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="row" style="padding-top:5px;">
         <div class="col-xs-12 col-md-1">
             @Html.Label("Laboratorio Evaluado:")
