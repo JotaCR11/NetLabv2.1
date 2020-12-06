@@ -9,7 +9,24 @@
 
 <div style="clear:both;">
     @Html.Hidden("IdLaboratorioEvaluado")
-    @Html.HiddenFor(model => model.IdPanel)
+    @Html.Hidden("IdPanel")
+    <div class="row">
+        <div class="col-xs-12 col-md-1">
+            @Html.Label("Código Panel:")
+        </div>
+        <div class="col-xs-10 col-md-7">
+            <div class="row">
+                <div class="col-xs-12 col-md-12">
+                    <input class="form-control autocomplete" id="panel-au" name="panel-au" placeholder="Seleccione Panel" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-2 col-md-1">
+            <div class="obligatorio">
+                <span>*</span>
+            </div>
+        </div>
+    </div>
     @*<div class="row" style="padding-top:5px;">
             <div class="col-xs-12 col-md-1">
                 @Html.Label("Ordenamiento:")
@@ -17,7 +34,7 @@
             <div class="col-xs-10 col-md-7">
                 <div class="row">
                     <div class="col-xs-12 col-md-12">
-                        @Html.EnumDropDownListFor(model => model.OrdenamientoEnum, "Seleccione")
+                        @Html.DropDownList("cmbEstablecimiento", new SelectList(ViewBag.Ordenamiento, "Value", "Text"), new { @class = "form-control", placeholder = "Seleccione Proyecto" })
                     </div>
                 </div>
             </div>
@@ -53,9 +70,14 @@
         </div>
     </div>
 </div>
+<div style="padding-top:10px;padding-bottom:10px;">
+    <h2 class="text-primary">Paneles</h2>
+    <div id="divlaboratorios" style="padding-top:25px;"></div>
+</div>
 
 <script type="text/javascript">
     $(function () {
+        ObtenerPaneles();
         $("#labevaluado-au").autocomplete({
             source: function (request, response) {
                 $.ajax({
@@ -82,5 +104,92 @@
             },
             minLength: 3
         });
+
+        $("#panel-au").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "PEED/ObtenerTodosPaneles",
+                    type: 'GET',
+                    contentType: 'application/json',
+                    dataType: "json",
+                    data: { nrocodigo: request.term },
+                    success: function (respdatos) {
+                        response($.map(respdatos, function (item) {
+                            return { label: item.NroCodigo, value: item.IdPanel };
+                        }));
+                    }
+                });
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#IdPanel").val(i.item.value);
+                $("#panel-au").val(i.item.label);
+            },
+            minLength: 3
+        });
     });
+
+    function ObtenerPaneles() {
+        $.ajax({
+            url: URL_BASE + "PEED/ObtenerTodosPanelLaboratorio",
+            type: 'GET',
+            contentType: 'application/json',
+            success: function (response) {
+                $("#divlaboratorios").html(response);
+                AsignarPanelLaboratorio();
+            }
+        });
+    }
+
+    function AsignarPanelLaboratorio() {
+        $("#btnAsignarLab").click(function () {
+            $.ajax({
+                url: "/PEED/VerificarAsignarPanelLaboratorio",
+                type: "GET",
+                cache: false,
+                data: {
+                    IdPanel: $("#IdPanel").val(),
+                    LaboratorioEvaluado: $("#IdLaboratorioEvaluado").val()
+                },
+                success: function (response) {
+                    if (response) {
+                        jAlert('Ya existe un panel asignado a ese laboratorio!', 'Alerta');
+                    } else {
+                        $.ajax({
+                            url: "/PEED/CrearPanelLaboratorio",
+                            type: "POST",
+                            cache: false,
+                            data: {
+                                IdPanel: $("#IdPanel").val(),
+                                IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val()
+                            },
+                            success: function (response) {
+                                ObtenerPaneles();
+                                return false;
+                            }
+                        });
+                    }
+                }
+            });
+        });
+    }
+
+    function EliminarAsignacionPanelLab() {
+        $(".eliminarasignacion").click(function (e) {
+            e.preventDefault();
+            var id = $(this).data("panellaboratorioid");
+            $.ajax({
+                url: "/PEED/EliminarAsignacionPanelLaboratorio",
+                type: "POST",
+                cache: false,
+                data: {
+                    idPanelLaboratorio: id
+                },
+                success: function (response) {
+                    $("#divlaboratorios").html(response);
+                    return false;
+                }
+            });
+        });
+    }
 </script>

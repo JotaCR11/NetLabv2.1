@@ -27,9 +27,9 @@
                                         {
                                             <input class="form-check-input" type="checkbox" value="" id="EspecieF" name="EspecieF" onclick="ValidarEspecie();">
                                         }
-                                        <label class="form-check-label" for="EspecieF">
-                                            Falciparum
-                                        </label>
+                                    <label class="form-check-label" for="EspecieF">
+                                        P. falciparum
+                                    </label>
                                     </div>
                                     <div class="form-check col-xs-qw col-md-10">
                                         @if (Model.EspecieV)
@@ -41,9 +41,9 @@
                                             <input class="form-check-input" type="checkbox" value="" id="EspecieV" name="EspecieV" onclick="ValidarEspecie();">
                                         }
 
-                                        <label class="form-check-label" for="EspecieV">
-                                            Vivax
-                                        </label>
+                                    <label class="form-check-label" for="EspecieV">
+                                        P. vivax
+                                    </label>
                                     </div>
                                     <div class="form-check col-xs-qw col-md-10">
                                         @if (Model.EspecieNegativo)
@@ -90,9 +90,9 @@
                                             <input class="form-check-input" type="checkbox" value="" id="EstadioFS" name="EstadioFS">
                                         }
 
-                                        <label class="form-check-label" for="EstadioFS">
-                                            F. Sexuado
-                                        </label>
+                                    <label class="form-check-label" for="EstadioFS">
+                                        PF. Sexuado
+                                    </label>
                                     </div>
                                     <div class="divFalciparum form-check col-xs-qw col-md-10 hidden">
                                         @if (Model.EstadioFA)
@@ -104,28 +104,28 @@
                                             <input class="form-check-input" type="checkbox" value="" id="EstadioFA" name="EstadioFA" onclick="ValidacionEstadio();">
                                         }
 
-                                        <label class="form-check-label" for="EstadioFA">
-                                            F. Asexuado
-                                        </label>
+                                    <label class="form-check-label" for="EstadioFA">
+                                        PF. Asexuado
+                                    </label>
                                     </div>
                                     <div class="divVivax form-check col-xs-qw col-md-10 hidden">
                                         @if (Model.EstadioVS)
                                         {
-                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVS" name="EstadioVS" checked>
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVS" name="EstadioVS" checked  onclick="ValidacionEstadio();">
                                         }
                                         else
                                         {
-                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVS" name="EstadioVS">
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVS" name="EstadioVS" onclick="ValidacionEstadio();">
                                         }
 
                                         <label class="form-check-label" for="EstadioFS">
-                                            V. Sexuado
+                                            PV. Sexuado
                                         </label>
                                     </div>
                                     <div class="divVivax form-check col-xs-qw col-md-10 hidden">
                                         <input class="form-check-input" type="checkbox" value="" id="EstadioVA" name="EstadioVA" onclick="ValidacionEstadio();">
                                         <label class="form-check-label" for="EstadioFA">
-                                            V. Asexuado
+                                            PV. Asexuado
                                         </label>
                                     </div>
                                 </div>

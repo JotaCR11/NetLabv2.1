@@ -1,0 +1,48 @@
+﻿@using Core.Modelo;
+@model List<PEED.PEEDPanelLaboratorio>
+
+<div class="table-responsive">
+    <table class="table" id="tbllabsasignados">
+        <thead>
+            <tr>
+                <th>Nro. Código</th>
+                <th>Ordenamiento</th>
+                <th>Laboratorio Evaluado</th>
+                <th>Eliminar</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Panel.NroCodigo</td>
+                        <td>@item.Panel.OrdenamientoString</td>
+                        <td>@item.LaboratorioEvaluado.Nombre</td>
+                        <td>
+                            <a class="btn fa fa-trash eliminarasignacion" href="" data-panellaboratorioid="@item.IdPanelLaboratorio"></a>
+                        </td>
+                        <td>
+                            @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
+                                @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                                @Html.ActionLink(" ", "DescargarReporteHtml", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Resultados HTML" })
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<script type="text/javascript">
+    $(function () {
+        EliminarAsignacionPanelLab();
+    });
+</script>

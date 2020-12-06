@@ -178,7 +178,32 @@ namespace NetLab.Controllers
 
         public ActionResult PanelLaboratorio()
         {
+            var ordenamientoSelectListItem = Enum.GetValues(typeof(Ordenamiento)).Cast<Ordenamiento>().Select(v => new SelectListItem
+            {
+                Text = v.ToString(),
+                Value = ((int)v).ToString()
+            }).ToList();
+
+            ViewBag.Ordenamiento = ordenamientoSelectListItem;
+            
             return View();
+        }
+        [HttpPost]
+        public ActionResult CrearPanelLaboratorio(PEEDPanelLaboratorio panelLab)
+        {
+            _repoPEED.AsignarLaboratorioAPanel(panelLab);
+            return RedirectToAction("ObtenerTodosPanelLaboratorio");
+        }
+        public ActionResult ObtenerTodosPanelLaboratorio()
+        {
+            //EstablecimientoSeleccionado.IdEstablecimiento
+            var items = _repoPEED.ObtenerTodosPanelLaboratorio();
+            return PartialView("_PanelLaboratorio_Todos", items);
+        }
+        public ActionResult EliminarAsignacionPanelLaboratorio(int idPanelLaboratorio)
+        {
+            _repoPEED.EliminarAsignacionPanelLaboratorioPorId(idPanelLaboratorio);
+            return RedirectToAction("ObtenerTodosPanelLaboratorio");
         }
         #endregion
 
@@ -288,7 +313,6 @@ namespace NetLab.Controllers
             ViewBag.Datos = JsonConvert.SerializeObject(datos);
             return View("ReporteResultado", resultado);
         }
-
         public ActionResult DescargarReporte(int idPanel)
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
@@ -312,7 +336,6 @@ namespace NetLab.Controllers
             //return new ActionAsPdf("DescargarReporteHtml", new { idPanel = idPanel }) { FileName = "test.pdf" };
             //return new ActionAsPdf("DescargarPDF") { FileName = "test.pdf" };
         }
-
         [AllowAnonymous]
         public ActionResult DescargarReporteHtml(int idPanel)
         {
@@ -326,6 +349,17 @@ namespace NetLab.Controllers
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = JsonConvert.SerializeObject(datos);
             return View("_ReporteResultado", resultado);
+        }
+        public JsonResult ObtenerTodosPaneles(string nrocodigo)
+        {
+            var paneles = _repoPEED.ObtenerTodosPaneles(nrocodigo);
+            return Json(paneles, JsonRequestBehavior.AllowGet);
+        }
+        public JsonResult VerificarAsignarPanelLaboratorio(VMPEED.PEEDPanel panel)
+        {
+            var existePanel = _repoPEED.VerificarAsignarPanelLab(panel.IdPanel, panel.LaboratorioEvaluado);
+
+            return Json(existePanel, JsonRequestBehavior.AllowGet);
         }
     }
 }

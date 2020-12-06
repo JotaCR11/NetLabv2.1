@@ -45,5 +45,10 @@ namespace Core.Dominio.Interfaces
         List<PEEDPanelLaboratorioMaterial> ObtenerMaterialesEvaluado(int idPanelLaboratorio, string nroCodigo);
         PEEDPanelLaboratorioMaterial ObtenerMaterialEvaluadoPorId(int idPanelLaboratorioMaterial);
         bool VerificarPanel(int ordenamiento, string nroCodigo);
+        List<PEEDPanel> ObtenerTodosPaneles();
+        bool VerificarAsignarPanelLab(int idPanel, int laboratorioevaluado);
+        List<PEEDPanelLaboratorio> ObtenerTodosPanelLaboratorio();
+        void EliminarAsignacionPanelLaboratorioPorId(int idPanelLaboratorio);
+        List<PEEDPanel> ObtenerTodosPaneles(string nroCodigo);
     }
 }
