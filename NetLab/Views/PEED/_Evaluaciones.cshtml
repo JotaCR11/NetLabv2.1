@@ -14,7 +14,6 @@
                     <th>Nombre Evaluación</th>
                     <th>Lab. Evaluador</th>
                     <th>Enfermedad</th>
-                    <th>Estado</th>
                     @* <th>Editar</th>*@
                     <th>Ver Paneles</th>
                     <th>Agregar Panel</th>
@@ -29,7 +28,6 @@
                     <td>@item.Nombre</td>
                     <td>@item.EstablecimientoEvaluador.Nombre</td>
                     <td>@item.Enfermedad.Nombre</td>
-                    <td>@item.EstadoString</td>
                     @*<td>*@
                         @*@Html.ActionLink(" ", "EditarEvaluacion", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-pencil editarevaluacion", @title = "Editar Evaluación" })*@
                        @* <a class="btn fa fa-pencil editarevaluacion" href="" title="Editar Evaluación" data-evaluacionid="@item.IdEvaluacion"></a>*@

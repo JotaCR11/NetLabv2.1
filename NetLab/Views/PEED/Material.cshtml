@@ -292,9 +292,8 @@
                 contentType: 'application/json',
                 data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
                 success: function (response) {
-                    //console.log("response: ", response);
                     $("#divmateriales").html(response);
-                    //$("#divpaneles").show();
+                    EditarPrimerMaterial()
                     CargarEditarMaterial();
                 }
             });
@@ -360,7 +359,6 @@
             });
         }
 
-
         function EliminarAsignacionPanelLab() {
             $(".eliminarasignacion").click(function (e) {
                 e.preventDefault();
@@ -378,6 +376,22 @@
                         return false;
                     }
                 });
+            });
+        }
+
+        function EditarPrimerMaterial() {
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterial",
+                type: "GET",
+                cache: false,
+                data: { idPanel: $("#IdPanel").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterial();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
+                }
             });
         }
     </script>

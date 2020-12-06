@@ -105,9 +105,9 @@ namespace NetLab.Controllers
             return View();
         }
 
-        public ActionResult FinalizarEvaluacionEvaluado(int idEvaluacion)
+        public ActionResult FinalizarEvaluacionEvaluado(int IdPanelLaboratorio)
         {
-            _repoPEED.FinalizarEvaluacionEvaluado(idEvaluacion);
+            _repoPEED.FinalizarEvaluacionEvaluado(IdPanelLaboratorio);
             return RedirectToAction("RegistroEvaluacion");
         }
 
@@ -360,6 +360,21 @@ namespace NetLab.Controllers
             var existePanel = _repoPEED.VerificarAsignarPanelLab(panel.IdPanel, panel.LaboratorioEvaluado);
 
             return Json(existePanel, JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult CargarSiguienteEditarMaterialEvaluado(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnteriorEvaluado(idMaterial);
+            return PartialView("_Editar_Material_Evaluado", material);
+        }
+        public ActionResult CargarPrimerEditarMaterialEvaluado(int idPanelLaboratorio)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialEvaluado(idPanelLaboratorio);
+            return PartialView("_Editar_Material_Evaluado", material);
+        }
+        public ActionResult CargarPrimerEditarMaterial(int idPanel)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterial(idPanel);
+            return PartialView("_Editar_Material", material);
         }
     }
 }

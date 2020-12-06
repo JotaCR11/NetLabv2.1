@@ -118,11 +118,11 @@ namespace Core.Dominio.Repositorios
                 return resultados;
             }
         }
-        public void FinalizarEvaluacionEvaluado(int idEvaluacion)
+        public void FinalizarEvaluacionEvaluado(int IdPanelLaboratorio)
         {
             using (var db = DBContext.GetInstance())
             {
-                var item = db.SingleById<PEEDEvaluacion>(idEvaluacion);
+                var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
                 item.Estado = (int)EstadoEvaluacion.Finalizado;
                 db.Update(item, x => new { x.Estado });
             }
@@ -691,6 +691,30 @@ namespace Core.Dominio.Repositorios
             {
                 var paneles = db.Query<PEEDPanel>().Where(x => x.NroCodigo.ToLower().Contains(nroCodigo.ToLower()) && x.Estado == 1).ToList();
                 return paneles.ToList();
+            }
+        }
+        public PEEDPanelLaboratorioMaterial ObtenerSiguienteMaterialPorIdAnteriorEvaluado(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var ultimoMaterial = db.SingleById<PEEDPanelLaboratorioMaterial>(idMaterial);
+                int nuevoOrden = ultimoMaterial.Orden == 20 ? 1 : ultimoMaterial.Orden + 1;
+
+                return db.Single<PEEDPanelLaboratorioMaterial>(" where IdPanelLaboratorio = @0 and orden = @1", ultimoMaterial.IdPanelLaboratorio, nuevoOrden);
+            }
+        }
+        public PEEDPanelLaboratorioMaterial ObtenerPrimerMaterialEvaluado(int idPanelLaboratorio)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Single<PEEDPanelLaboratorioMaterial>(" where IdPanelLaboratorio = @0 and orden = @1", idPanelLaboratorio, 1);
+            }
+        }
+        public PEEDMaterial ObtenerPrimerMaterial(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Single<PEEDMaterial>(" where IdPanel = @0 and orden = @1", idPanel, 1);
             }
         }
     }

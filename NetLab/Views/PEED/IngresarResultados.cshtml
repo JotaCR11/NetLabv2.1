@@ -16,7 +16,7 @@
     <div id="divmateriales" style="padding-top:25px;"></div>
     @if (ingresoResultados)
     {
-        @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarEvaluacionEvaluado", idEvaluacion = ViewBag.IdEvaluacion }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+        @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarEvaluacionEvaluado", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
         <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
     }
 </div>
@@ -254,9 +254,26 @@
                         $("#divindex").show();
                         $("#diveditarmaterial").hide();
                         CargarEditarMaterial();
+                        EditarSiguienteMaterial($("#idpanellaboratoriomaterialeditar").val());
                         return false;
                     }
                 });
+            });
+        }
+
+        function EditarSiguienteMaterial(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarSiguienteEditarMaterialEvaluado",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterial();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
+                }
             });
         }
 
@@ -268,7 +285,24 @@
                 data: { IdPanelLaboratorio: $("#IdPanelLaboratorio").val(), inicial: inicial, filtro: "" },
                 success: function (response) {
                     $("#divmateriales").html(response);
+                    EditarPrimerMaterial();
                     CargarEditarMaterial();
+                }
+            });
+        }
+
+        function EditarPrimerMaterial() {
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterialEvaluado",
+                type: "GET",
+                cache: false,
+                data: { idPanelLaboratorio: $("#IdPanelLaboratorio").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterial();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
                 }
             });
         }
