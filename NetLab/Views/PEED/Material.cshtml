@@ -121,6 +121,7 @@
         function ValidacionEstadio() {
             let varFAsexuado = document.getElementById("EstadioFA").checked;
             let varVAsexuado = document.getElementById("EstadioVA").checked;
+            let varVSexuado = document.getElementById("EstadioVS").checked;
 
             if (varFAsexuado == true) {
                 $(".densidadfa").removeClass("hidden");
@@ -128,7 +129,7 @@
                 $(".densidadfa").addClass("hidden");
             }
 
-            if (varVAsexuado == true) {
+            if (varVAsexuado == true || varVSexuado == true) {
                 $(".densidadva").removeClass("hidden");
             } else {
                 $(".densidadva").addClass("hidden");
@@ -172,6 +173,8 @@
         function AgregarMaterial() {
             $("#btnGuardarMaterial").click(function (e) {
                 e.preventDefault();
+
+                let contadorvalidador = 0;
                 var EspecieF = document.getElementById("EspecieF").checked;
                 var EspecieV = document.getElementById("EspecieV").checked;
                 var EspecieNegativo = document.getElementById("EspecieNegativo").checked;
@@ -180,6 +183,49 @@
                 var EstadioFA = document.getElementById("EstadioFA").checked;
                 var EstadioVS = document.getElementById("EstadioVS").checked;
                 var EstadioVA = document.getElementById("EstadioVA").checked;
+
+                if (EspecieF == false) {
+                    contadorvalidador++;
+                }
+                if (EspecieV == false) {
+                    contadorvalidador++;
+                }
+                if (EspecieNegativo == 0) {
+                    contadorvalidador++;
+                }
+                
+                if (contadorvalidador == 3) {
+                    jAlert('Seleccione un especie!', 'Alerta');
+                    return;
+                }
+
+                if (EspecieF == true) {
+                    if (EstadioFS == false && EstadioFA ==false) {
+                        jAlert('Seleccione un estadio!', 'Alerta');
+                        return;
+                    }
+                    if (EstadioFA == true) {
+                        
+                        if ($("#DensidadFA").val() < 1) {
+                            jAlert('Ingrese Densidad!', 'Alerta');
+                            return;
+                        }
+                    }                    
+                }
+                if (EspecieV == true) {
+                    if (EstadioVA == false && EstadioVS == false) {
+                        jAlert('Seleccione un estadio!', 'Alerta');
+                        return;
+                    } else {
+                        if ($("#DensidadVA").val() < 1) {
+                            jAlert('Ingrese Densidad!', 'Alerta');
+                            return;
+                        }
+                    }
+                    
+                }
+
+                
                 //var EstadioNegativo= document.getElementById("EstadioNegativo").checked;
                 //var datoscompletos = RevisarDatosObligatoriosagregarpanel();
                 //if (datoscompletos == true) {

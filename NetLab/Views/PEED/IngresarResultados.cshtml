@@ -26,6 +26,7 @@
 </div>
 
 @section Scripts{
+@Scripts.Render("~/bundles/jqueryalert")
     <script type="text/javascript">
         $(function () {
             ObtenerMateriales(true);
@@ -109,6 +110,7 @@
         function ValidacionEstadio() {
             let varFAsexuado = document.getElementById("EstadioFAEvaluado").checked;
             let varVAsexuado = document.getElementById("EstadioVAEvaluado").checked;
+            let varVSexuado = document.getElementById("EstadioVSEvaluado").checked;
 
             if (varFAsexuado == true) {
                 $(".densidadfa").removeClass("hidden");
@@ -116,7 +118,7 @@
                 $(".densidadfa").addClass("hidden");
             }
 
-            if (varVAsexuado == true) {
+            if (varVAsexuado == true || varVSexuado == true) {
                 $(".densidadva").removeClass("hidden");
             } else {
                 $(".densidadva").addClass("hidden");
@@ -156,9 +158,19 @@
             });
         }
 
+        function CancelarCrearMaterial() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                EditarMaterial($(this).data("idpanellaboratoriomaterial"));
+            });
+        }
+
         function AgregarMaterial() {
             $("#btnGuardarMaterial").click(function (e) {
                 e.preventDefault();
+                let contadorvalidador = 0;
                 var EspecieF = document.getElementById("EspecieFEvaluado").checked;
                 var EspecieV = document.getElementById("EspecieVEvaluado").checked;
                 var EspecieNegativo = document.getElementById("EspecieNegativoEvaluado").checked;
@@ -167,6 +179,47 @@
                 var EstadioFA = document.getElementById("EstadioFAEvaluado").checked;
                 var EstadioVS = document.getElementById("EstadioVSEvaluado").checked;
                 var EstadioVA = document.getElementById("EstadioVAEvaluado").checked;
+
+                if (EspecieF == false) {
+                    contadorvalidador++;
+                }
+                if (EspecieV == false) {
+                    contadorvalidador++;
+                }
+                if (EspecieNegativo == 0) {
+                    contadorvalidador++;
+                }
+
+                if (contadorvalidador == 3) {
+                    jAlert('Seleccione un especie!', 'Alerta');
+                    return;
+                }
+
+                if (EspecieF == true) {
+                    if (EstadioFS == false && EstadioFA == false) {
+                        jAlert('Seleccione un estadio!', 'Alerta');
+                        return;
+                    }                    
+                    if (EstadioFA == true) {
+
+                        if ($("#DensidadFAEvaluado").val() < 1) {
+                            jAlert('Ingrese Densidad!', 'Alerta');
+                            return;
+                        }
+                    }
+                }
+                if (EspecieV == true) {
+                    if (EstadioVA == false && EstadioVS == false) {
+                        jAlert('Seleccione un estadio!', 'Alerta');
+                        return;
+                    } else {
+                        if ($("#DensidadVAEvaluado").val() < 1) {
+                            jAlert('Ingrese Densidad!', 'Alerta');
+                            return;
+                        }
+                    }
+
+                }
                 //var EstadioNegativo= document.getElementById("EstadioNegativo").checked;
                 //var datoscompletos = RevisarDatosObligatoriosagregarpanel();
                 //if (datoscompletos == true) {
@@ -212,7 +265,7 @@
                 url: URL_BASE + "PEED/ObtenerMaterialesEvaluado",
                 type: 'GET',
                 contentType: 'application/json',
-                data: { IdPanelLaboratorio: $("#IdPanelLaboratorio").val(), inicial: inicial },
+                data: { IdPanelLaboratorio: $("#IdPanelLaboratorio").val(), inicial: inicial, filtro: "" },
                 success: function (response) {
                     $("#divmateriales").html(response);
                     CargarEditarMaterial();

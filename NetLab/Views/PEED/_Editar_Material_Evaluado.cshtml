@@ -29,7 +29,7 @@
                                             <input class="form-check-input" type="checkbox" value="" id="EspecieFEvaluado" name="EspecieFEvaluado" onclick="ValidarEspecie();">
                                         }
                                         <label class="form-check-label" for="EspecieFEvaluado">
-                                            Falciparum
+                                            P. falciparum
                                         </label>
                                     </div>
                                     <div class="form-check col-xs-qw col-md-10">
@@ -43,7 +43,7 @@
                                         }
 
                                         <label class="form-check-label" for="EspecieVEvaluado">
-                                            Vivax
+                                            P. vivax
                                         </label>
                                     </div>
                                     <div class="form-check col-xs-qw col-md-10">
@@ -92,7 +92,7 @@
                                         }
 
                                         <label class="form-check-label" for="EstadioFSEvaluado">
-                                            F. Sexuado
+                                            PF. Sexuado
                                         </label>
                                     </div>
                                     <div class="divFalciparum form-check col-xs-qw col-md-10 hidden">
@@ -106,27 +106,27 @@
                                         }
 
                                         <label class="form-check-label" for="EstadioFAEvaluado">
-                                            F. Asexuado
+                                            PF. Asexuado
                                         </label>
                                     </div>
                                     <div class="divVivax form-check col-xs-qw col-md-10 hidden">
                                         @if (Model.EstadioVSEvaluado)
                                         {
-                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVSEvaluado" name="EstadioVSEvaluado" checked>
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVSEvaluado" name="EstadioVSEvaluado" onclick="ValidacionEstadio();" checked>
                                         }
                                         else
                                         {
-                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVSEvaluado" name="EstadioVSEvaluado">
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVSEvaluado" name="EstadioVSEvaluado" onclick="ValidacionEstadio();">
                                         }
 
                                         <label class="form-check-label" for="EstadioFSEvaluado">
-                                            V. Sexuado
+                                            PV. Sexuado
                                         </label>
                                     </div>
                                     <div class="divVivax form-check col-xs-qw col-md-10 hidden">
                                         <input class="form-check-input" type="checkbox" value="" id="EstadioVAEvaluado" name="EstadioVAEvaluado" onclick="ValidacionEstadio();">
                                         <label class="form-check-label" for="EstadioFAEvaluado">
-                                            V. Asexuado
+                                            PV. Asexuado
                                         </label>
                                     </div>
                                 </div>
@@ -152,7 +152,7 @@
                             <div>
                                 <div class="densidadfa row22 hidden" style="clear:both;">
                                     <div class="col-xs-6 col-md-4">
-                                        @Html.Label("F. Asexuado", "F. Asexuado")
+                                        @Html.Label("F. Asexuado", "PF. Asexuado")
                                     </div>
                                     <div class="col-xs-6 col-md-8">
                                         <input type="number" class="form-control" id="DensidadFAEvaluado" name="DensidadFAEvaluado" value="@Model.DensidadFAEvaluado" />
@@ -160,7 +160,7 @@
                                 </div>
                                 <div class="densidadva row22 hidden" style="clear:both;">
                                     <div class="col-xs-6 col-md-4">
-                                        @Html.Label("V. Asexuado", "V. Asexuado")
+                                        @Html.Label("V. Asexuado", "PV. Totales")
                                     </div>
                                     <div class="col-xs-6 col-md-8">
                                         <input type="number" class="form-control" id="DensidadVAEvaluado" name="DensidadVAEvaluado" value="@Model.DensidadVAEvaluado" />
