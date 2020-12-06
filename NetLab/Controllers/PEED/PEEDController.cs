@@ -326,13 +326,20 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = JsonConvert.SerializeObject(datos);
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                        "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
             //UrlAsPdf()
             return new ViewAsPdf("_ReporteResultado", resultado)
             {
                 FileName = string.Format("Reporte-PEEC-Malaria-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
                 PageSize = Size.A4,
-                PageOrientation = Orientation.Portrait,
-                PageMargins = new Margins(10, 10, 30, 10)
+                PageOrientation = Orientation.Landscape,
+                PageMargins = new Margins(10, 10, 30, 10),
+                CustomSwitches = customSwitches
             };
 
             //return new ActionAsPdf("DescargarReporteHtml", new { idPanel = idPanel }) { FileName = "test.pdf" };
