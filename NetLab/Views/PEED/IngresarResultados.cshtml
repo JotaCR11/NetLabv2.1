@@ -78,6 +78,8 @@
                 $("#EstadioFAEvaluado").prop('checked', false);
                 $("#EstadioVSEvaluado").prop('checked', false);
                 $("#EstadioVAEvaluado").prop('checked', false);
+                $("#DensidadFAEvaluado").val(" ");
+                $("#DensidadVAEvaluado").val(" ");
                 ValidacionEstadio();
             }
         }
@@ -145,6 +147,8 @@
                     $("#diveditarmaterial").show();
                     AgregarMaterial();
                     CancelarCrearMaterial();
+                    ScrollearHastaArriba();
+                    IniciarValores();
                 }
             });
         }
@@ -261,6 +265,11 @@
             });
         }
 
+        function ScrollearHastaArriba() {
+            document.body.scrollTop = 0; // For Safari
+            document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+        }
+
         function EditarSiguienteMaterial(idmaterial) {
             $.ajax({
                 url: "/PEED/CargarSiguienteEditarMaterialEvaluado",
@@ -272,7 +281,7 @@
                     $("#diveditarmaterial").show();
                     AgregarMaterial();
                     CancelarCrearMaterial();
-                    ScrollearHastaArriba();
+                    ScrollearHastaArriba();                    
                 }
             });
         }
@@ -303,8 +312,24 @@
                     AgregarMaterial();
                     CancelarCrearMaterial();
                     ScrollearHastaArriba();
+                    IniciarValores();
                 }
             });
+        }
+
+        function IniciarValores() {
+            if (document.getElementById("EspecieFEvaluado").checked == true) {
+                $(".divFalciparum").removeClass("hidden");
+            }
+            if (document.getElementById("EspecieVEvaluado").checked == true) {
+                $(".divVivax").removeClass("hidden");
+            }
+            if (document.getElementById("EstadioFAEvaluado").checked == true) {
+                $(".densidadfa").removeClass("hidden");
+            }
+            if (document.getElementById("EstadioVSEvaluado").checked == true || document.getElementById("EstadioVAEvaluado").checked == true) {
+                $(".densidadva").removeClass("hidden");
+            }
         }
     </script>
 }
