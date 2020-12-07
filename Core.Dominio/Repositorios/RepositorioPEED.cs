@@ -96,7 +96,9 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 var paneles = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel)
-                        .Where(x => x.Estado == 1 && x.EstadoEvaluacion == EstadoEvaluacion.Finalizado && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
+                        .Where(x => x.Estado == 1 
+                        //&& x.EstadoEvaluacion == EstadoEvaluacion.Finalizado 
+                        && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
 
                 paneles.ForEach(panelLab =>
                 {
