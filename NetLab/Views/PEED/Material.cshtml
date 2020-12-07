@@ -4,7 +4,7 @@
 }
 <input type="hidden" id="panelId" name="panelId" value="@panelId" />
 
-<div class="hidden" style="padding-top:10px;padding-bottom:10px;">
+<div style="padding-top:10px;padding-bottom:10px;">
     <h2 class="text-primary">Laboratorios</h2>
     <a class="btn btn-primary asignarpanel" href="">Asignar Laboratorio</a>
     <div id="divasignarlab" style="display:none;">
@@ -89,8 +89,6 @@
                 $("#EstadioFA").prop('checked', false);
                 $("#EstadioVS").prop('checked', false);
                 $("#EstadioVA").prop('checked', false);
-                $("#DensidadFA").val(" ");
-                $("#DensidadVA").val(" ");
                 ValidacionEstadio();
             }
         }
