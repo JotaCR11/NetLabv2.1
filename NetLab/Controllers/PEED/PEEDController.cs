@@ -2,11 +2,13 @@
 using Core.Dominio.Interfaces;
 using Core.Dominio.Repositorios;
 using Core.Modelo;
+using NetLab.App_Code;
 using Newtonsoft.Json;
 using Rotativa;
 using Rotativa.Options;
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.Mvc.Html;
@@ -384,6 +386,28 @@ namespace NetLab.Controllers
         {
             var material = _repoPEED.ObtenerPrimerMaterial(idPanel);
             return PartialView("_Editar_Material", material);
+        }
+        public JsonResult GetEstablecimientosMalaria(string nombre)
+        {
+            var establecimientoList = new List<Establecimiento>();
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            if (laboratorioList.Any())
+            {
+                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100);
+                laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
+
+                laboratorioList = laboratorioEnumerable.ToList();
+                laboratorioList.ForEach(l =>
+                {
+                    establecimientoList.Add(new Establecimiento
+                    {
+                        IdEstablecimiento = l.IdEstablecimiento,
+                        Nombre = l.NombreEstablecimiento
+                    });
+                });
+            }
+
+            return Json(establecimientoList, JsonRequestBehavior.AllowGet);
         }
     }
 }
