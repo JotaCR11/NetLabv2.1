@@ -25,11 +25,7 @@
                             <a class="btn fa fa-trash eliminarasignacion" href="" data-panellaboratorioid="@item.IdPanelLaboratorio"></a>
                         </td>
                         <td>
-                            @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Registrado)
-                            {
-                                @Html.ActionLink(" ", "IngresarResultados", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-pencil", @title = "Ingresar Resultados" })
-                            }
-                            else if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
+                            @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
                             {
                                 @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
                                 @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
