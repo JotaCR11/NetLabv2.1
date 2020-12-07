@@ -94,16 +94,18 @@ namespace NetLab.Controllers
             return PartialView("_Evaluaciones_Registradas", lista);
         }
 
-        public ActionResult IngresarResultados(int idEvaluacion)
+        public ActionResult IngresarResultados(int idPanelLaboratorio)
         {
-            var evaluacion = _repoPEED.ObtenerEvaluacionPorId(idEvaluacion);
-            var panelLab = _repoPEED.ObtenerPanelesEvaluado(idEvaluacion, EstablecimientoSeleccionado.IdEstablecimiento).FirstOrDefault();
-            ViewBag.NombreEvaluacion = evaluacion.Nombre;
+            //var evaluacion = _repoPEED.ObtenerEvaluacionPorId(idEvaluacion);
+            //var panelLab = _repoPEED.ObtenerPanelesEvaluado(idEvaluacion, EstablecimientoSeleccionado.IdEstablecimiento).FirstOrDefault();
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            ViewBag.NombreEvaluacion = panelLab.Panel.Evaluacion.Nombre;
             ViewBag.IdPanelLaboratorio = panelLab.IdPanelLaboratorio;
             ViewBag.IdPanel = panelLab.IdPanel;
             ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
             ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
-            ViewBag.EstadoEvaluacion = (EstadoEvaluacion)evaluacion.Estado;
+            ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
+
             return View();
         }
 
