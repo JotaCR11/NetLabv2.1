@@ -65,9 +65,9 @@
         <div class="col-sm-offset-2 col-xs-6 col-md-1">
             <button type="button" id="btnAsignarLab" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Agregar</button>
         </div>
-        <div class="col-sm-offset-2 col-xs-6 col-md-1">
+        @*<div class="col-sm-offset-2 col-xs-6 col-md-1">
             <button type="button" value="cancelar" id="btnCancelar" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Cancelar</button>
-        </div>
+        </div>*@
     </div>
 </div>
 <div style="padding-top:10px;padding-bottom:10px;">
@@ -82,14 +82,14 @@
         $("#labevaluado-au").autocomplete({
             source: function (request, response) {
                 $.ajax({
-                    url: URL_BASE + "Orden/GetEstablecimientosNew",
+                    url: URL_BASE + "PEED/GetEstablecimientosMalaria",
                     type: 'GET',
                     contentType: 'application/json',
                     dataType: "json",
                     //data: JSON.stringify({
                     //    nombre: request.term
                     //}),
-                    data: { Prefix: request.term },
+                    data: { nombre: request.term },
                     success: function (respdatos) {
                         response($.map(respdatos, function (item) {
                             return { label: item.Nombre, value: item.IdEstablecimiento };
@@ -143,7 +143,8 @@
     }
 
     function AsignarPanelLaboratorio() {
-        $("#btnAsignarLab").click(function () {
+        $("#btnAsignarLab").click(function (e) {
+            e.preventDefault();
             $.ajax({
                 url: "/PEED/VerificarAsignarPanelLaboratorio",
                 type: "GET",
