@@ -31,7 +31,7 @@ namespace Core.Dominio.Interfaces
         void EditarMaterial(PEEDMaterial material);
         PEEDMaterial ObtenerMaterialPorId(int idMaterial);
         void FinalizarEvaluacion(int idEvaluacion);
-        List<PEEDEvaluacion> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento);
+        List<PEEDPanelLaboratorio> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento);
         void FinalizarEvaluacionEvaluado(int IdPanelLaboratorio);
         void EditarMaterialEvaluado(PEEDPanelLaboratorioMaterial material);
         PEEDMaterial ObtenerSiguienteMaterialPorIdAnterior(int idMaterial);
@@ -53,5 +53,6 @@ namespace Core.Dominio.Interfaces
         PEEDPanelLaboratorioMaterial ObtenerSiguienteMaterialPorIdAnteriorEvaluado(int idMaterial);
         PEEDPanelLaboratorioMaterial ObtenerPrimerMaterialEvaluado(int idPanelLaboratorio);
         PEEDMaterial ObtenerPrimerMaterial(int idPanel);
+        PEEDPanelLaboratorio ObtenerPanelLaboratorioPorId(int idPanelLaboratorio);
     }
 }

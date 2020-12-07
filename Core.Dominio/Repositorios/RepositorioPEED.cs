@@ -91,31 +91,19 @@ namespace Core.Dominio.Repositorios
             }
         }
         //Registrador - Ingreso de Resultados
-        public List<PEEDEvaluacion> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento)
+        public List<PEEDPanelLaboratorio> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento)
         {
             using (var db = DBContext.GetInstance())
             {
-                var resultados = new List<PEEDEvaluacion>();
-                var evaluaciones = db.Query<PEEDEvaluacion>()
-                   .Include(x => x.EstablecimientoEvaluador)
-                   .Include(x => x.Enfermedad)
-                   //.IncludeMany(x=> x.Panels)
-                   .Where(x => x.Estado >= (int)EstadoEvaluacion.Registrado)
-                   .ToList();
+                var paneles = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel)
+                        .Where(x => x.Estado == 1 && x.EstadoEvaluacion == EstadoEvaluacion.Finalizado && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
 
-                foreach (var item in evaluaciones)
+                paneles.ForEach(panelLab =>
                 {
-                    var paneles = db.Query<PEEDPanelLaboratorio>().Include(x=>x.Panel)
-                        .Where(x => x.Estado == 1 && x.Panel.IdEvaluacion == item.IdEvaluacion && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
+                    panelLab.Panel.Evaluacion = db.Query<PEEDEvaluacion>().Include(x=> x.EstablecimientoEvaluador).Include(x=> x.Enfermedad).Where(x=> x.IdEvaluacion == panelLab.Panel.IdEvaluacion).First();
+                });
 
-                    if (paneles.Any())
-                    {
-                        item.Paneles = paneles;
-                        resultados.Add(item);
-                    }
-                }
-
-                return resultados;
+                return paneles;
             }
         }
         public void FinalizarEvaluacionEvaluado(int IdPanelLaboratorio)
@@ -728,6 +716,17 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 return db.Single<PEEDMaterial>(" where IdPanel = @0 and orden = @1", idPanel, 1);
+            }
+        }
+        public PEEDPanelLaboratorio ObtenerPanelLaboratorioPorId(int idPanelLaboratorio)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var panelLab = db.SingleById<PEEDPanelLaboratorio>(idPanelLaboratorio);
+                panelLab.Panel = db.SingleById<PEEDPanel>(panelLab.IdPanel);
+                panelLab.Panel.Evaluacion = db.SingleById<PEEDEvaluacion>(panelLab.Panel.IdEvaluacion);
+
+                return panelLab;
             }
         }
     }

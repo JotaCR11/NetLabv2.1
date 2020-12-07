@@ -1,14 +1,14 @@
 ﻿@using Core.Modelo;
 @using Core.Comun;
-@model List<PEED.PEEDEvaluacion>
+@model List<PEED.PEEDPanelLaboratorio>
 
 <div class="table-responsive">
     <table class="table" id="tblevaluaciones">
         <thead>
             <tr>
+                <th>Evaluación</th>
                 <th>Lab. Evaluador</th>
                 <th>Panel</th>
-                <th>Nombre</th>
                 <th>Enfermedad</th>
                 <th>Estado</th>
                 <th>Acciones</th>
@@ -20,19 +20,20 @@
                 foreach (var item in Model)
                 {
             <tr>
-                <td>@item.EstablecimientoEvaluador.Nombre</td>
-                <td>@string.Join(",", item.Paneles.Select(x=> x.Panel.NroCodigo))</td>
-                <td>@item.Nombre</td>
-                <td>@item.Enfermedad.Nombre</td>
-                <td>@((Enums.EstadoEvaluacion)item.Estado == Enums.EstadoEvaluacion.Finalizado ? "Terminado" : ((Enums.EstadoEvaluacion)item.Estado == Enums.EstadoEvaluacion.Registrado ? "Pendiente" : ""))</td>
+                <td>@item.Panel.Evaluacion.Nombre</td>
+                <td>@item.Panel.Evaluacion.EstablecimientoEvaluador.Nombre</td>
+                <td>@item.Panel.NroCodigo</td>
+                <td>@item.Panel.Evaluacion.Enfermedad.Nombre</td>
+                <td>@item.EstadoEvaluacion.ToString()</td>
                 <td>
-                    @if ((Enums.EstadoEvaluacion)item.Estado == Enums.EstadoEvaluacion.Registrado)
+                    @if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado)
                     {
-                        @Html.ActionLink(" ", "IngresarResultados", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-pencil", @title = "Ingresar Resultados" })
+                        @Html.ActionLink(" ", "IngresarResultados", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-pencil", @title = "Ingresar Resultados" })
                     }
-                    else if ((Enums.EstadoEvaluacion)item.Estado == Enums.EstadoEvaluacion.Finalizado)
+                    else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Finalizado)
                     {
-                        @Html.ActionLink(" ", "IngresarResultados", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-eye", @title = "Ver Resultado Ingresado" })
+                        @*@Html.ActionLink(" ", "IngresarResultados", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-eye", @title = "Ver Resultado Ingresado" })*@
+                        @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
                     }
                 </td>
             </tr>
