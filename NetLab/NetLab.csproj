@@ -1419,6 +1419,7 @@
     <Content Include="Views\ConsultaResultados\ConsultaEnfermedadResultados.cshtml" />
     <Content Include="Views\Orden\OrdenPendienteFinalizarROM.cshtml" />
     <Content Include="Views\Shared\_LayoutLogin.cshtml" />
+    <Content Include="Views\ReporteResultados\ReporteGenotipificacion.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
