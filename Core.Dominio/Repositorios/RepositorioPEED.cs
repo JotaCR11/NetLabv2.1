@@ -64,13 +64,13 @@ namespace Core.Dominio.Repositorios
                 return db.SingleById<PEEDEvaluacion>(idEvaluacion).Nombre;
             }
         }
-        public void FinalizarEvaluacion(int idEvaluacion)
+        public void FinalizarEvaluacion(int idPanel)
         {
             using (var db = DBContext.GetInstance())
             {
-                var item = db.SingleById<PEEDEvaluacion>(idEvaluacion);
-                item.Estado = (int)EstadoEvaluacion.Registrado;
-                db.Update(item, x => new { x.Estado });
+                var item = db.SingleById<PEEDPanel>(idPanel);
+                item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
+                db.Update(item, x => new { x.EstadoEvaluacion });
             }
         }
         public PEEDEvaluacion ObtenerEvaluacionPorId(int IdEvaluacion)
@@ -125,6 +125,7 @@ namespace Core.Dominio.Repositorios
             {
                 panel.FechaRegistro = DateTime.Now;
                 panel.Estado = 1;
+                panel.EstadoEvaluacion = EstadoEvaluacion.Registrado;
                 db.Insert(panel);
                 List<PEEDMaterial> materiales = new List<PEEDMaterial>();
                 for (int i = 1; i < 21; i++)
@@ -187,7 +188,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<PEEDPanel>().Where(x => x.IdEvaluacion == idEvaluacion && x.NroCodigo.ToLower().Contains(filtro.ToLower())).OrderBy(x => x.NroCodigo).ToList();
+                return db.Query<PEEDPanel>().Include(x=> x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion && x.NroCodigo.ToLower().Contains(filtro.ToLower())).OrderBy(x => x.NroCodigo).ToList();
             }
         }
         public string ObtenerNroCodigoPanel(int idPanel)

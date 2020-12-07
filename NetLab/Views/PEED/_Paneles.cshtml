@@ -21,7 +21,7 @@
                 <tr>
                     <td>@item.NroCodigo</td>
                     <td>@item.OrdenamientoString</td>
-                    <td>@(item.Estado == 1 ? "Activo" : "Inactivo")</td>
+                    <td>@item.EstadoEvaluacion.ToString()</td>
                     @*<td>
             @Html.ActionLink(" ", "EditarPanel", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-pencil editarevaluacion", @title = "Editar Panel" })
         </td>*@

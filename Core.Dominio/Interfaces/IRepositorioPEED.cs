@@ -30,7 +30,7 @@ namespace Core.Dominio.Interfaces
         bool ExisteMaterialPorNroCodigo(int idPanel, string nroCodigo);
         void EditarMaterial(PEEDMaterial material);
         PEEDMaterial ObtenerMaterialPorId(int idMaterial);
-        void FinalizarEvaluacion(int idEvaluacion);
+        void FinalizarEvaluacion(int idPanel);
         List<PEEDPanelLaboratorio> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento);
         void FinalizarEvaluacionEvaluado(int IdPanelLaboratorio);
         void EditarMaterialEvaluado(PEEDPanelLaboratorioMaterial material);

@@ -137,6 +137,7 @@ namespace Core.Modelo
             [Ignore]
             public Ordenamiento OrdenamientoEnum { get; set; }
             public int Estado { get; set; }
+            public EstadoEvaluacion EstadoEvaluacion { get; set; }
         }
 
         [PrimaryKey("IdEvaluacion", AutoIncrement = true)]

@@ -75,9 +75,9 @@ namespace NetLab.Controllers
             return RedirectToAction("ObtenerEvaluaciones", new { inicial = true });
         }
 
-        public ActionResult FinalizarEvaluacion(int idEvaluacion)
+        public ActionResult FinalizarEvaluacion(int idPanel)
         {
-            _repoPEED.FinalizarEvaluacion(idEvaluacion);
+            _repoPEED.FinalizarEvaluacion(idPanel);
             return RedirectToAction("Evaluacion");
         }
 
@@ -216,8 +216,8 @@ namespace NetLab.Controllers
         #region Material
         public ActionResult Material(int idPanel)
         {
-            ViewBag.IdPanel = idPanel;
             var panel = _repoPEED.ObtenerPanelPorId(idPanel);
+            ViewBag.IdPanel = panel.IdPanel;
             ViewBag.NombrePanel = panel.NroCodigo;
             ViewBag.IdEvaluacion = panel.IdEvaluacion;
             return View();

@@ -12,7 +12,6 @@
                 <tr>
                     <th>Nro. Código</th>
                     <th>Tipo Ordenamiento</th>
-                    <th>Ordenamiento</th>
                     <th>Estado</th>
                 </tr>
             </thead>
@@ -22,8 +21,7 @@
                     <tr>
                         <td>@item.NroCodigo</td>
                         <td>@item.OrdenamientoString</td>
-                        <td>@item.OrdenamientoString</td>
-                        <td>@(item.Estado == 1 ? "Activo" : "Inactivo")</td>
+                        <td>@item.EstadoEvaluacion.ToString()</td>
                     </tr>
                 }
             </tbody>
