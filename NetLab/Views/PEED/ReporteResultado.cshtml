@@ -1,5 +1,5 @@
 ﻿@using Core.Modelo;
-@model VMPEED.PEEDConcordancia
+@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>, List<PEED.PEEDPanelLaboratorioMaterial>>
 @{
     ViewBag.Title = "Resultados";
 }
@@ -7,15 +7,98 @@
     .clearboth {
         clear: both !important;
     }
+    .page-breaker {
+        display: block;
+        clear: both;
+        page-break-after: always;
+    }
+    .morado {
+        background-color: mediumpurple !important;
+    }
+
+    .celeste {
+        background-color: deepskyblue !important;
+    }
+
+    .mostaza {
+        background-color: #FFDB58 !important;
+    }
+
+    .cabeceraamarilla{
+        background-color: lightyellow !important;
+        color: black !important;
+    }
+
+    .cabeceraroja {
+        background-color: red !important;
+        color: black !important;
+    }
 </style>
 <div class="page-header">
     <h1>Programa de Evaluación Externa de la Calidad (PEEC) En el Diagnóstico por gota gruesa y Frotis de Malaria por la Coloración Giensa</h1>
 </div>
 
+<div class="row page-breaker">
+    <div class="clearboth">
+        <div class="table-responsive2 col-md-10 col-xs-12">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th colspan="7" class="cabeceraamarilla">Laboratorio Evaluado</th>
+                        <th colspan="7" class="cabeceraroja">Resultado del Panel</th>
+                    </tr>
+                    <tr>
+                        <th></th>
+                        <th class="cabeceraamarilla">RESULTADO-LAB</th>
+                        <th class="cabeceraamarilla">VA-LAB</th>
+                        <th class="cabeceraamarilla">VS-LAB</th>
+                        <th class="cabeceraamarilla">Parasitemia P. vivax (EAS+ESS)</th>
+                        <th class="cabeceraamarilla">FA-LAB</th>
+                        <th class="cabeceraamarilla">FS-LAB</th>
+                        <th class="cabeceraamarilla">Parasitemia P. falciparum (EAS)</th>
+                        <th class="cabeceraroja">RESULTADO</th>
+                        <th class="cabeceraroja">VA</th>
+                        <th class="cabeceraroja">VS</th>
+                        <th class="cabeceraroja">Parasitemia P. vivax (EAS+ESS)</th>
+                        <th class="cabeceraroja">FA</th>
+                        <th class="cabeceraroja">FS</th>
+                        <th class="cabeceraroja">Parasitemia P. falciparum (EAS)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < 20; i++)
+                    {
+                        var item3 = Model.Item3[i];
+                        var item2 = Model.Item2[i];
+                    <tr>
+                        <td>@item2.NroCodigo</td>
+                        <td>@(item3.MaterialEvaluador.EspecieV?"V":"")@(item3.MaterialEvaluador.EspecieF?"F":"")</td>
+                        <td>@(item3.MaterialEvaluador.EstadioVA?"X":"0")</td>
+                        <td>@(item3.MaterialEvaluador.EstadioVS?"X":"0")</td>
+                        <td>@item3.MaterialEvaluador.DensidadVA</td>
+                        <td>@(item3.MaterialEvaluador.EstadioFA?"X":"0")</td>
+                        <td>@(item3.MaterialEvaluador.EstadioFS?"X":"0")</td>
+                        <td>@item3.MaterialEvaluador.DensidadFA</td>
+                        <td>@(item3.EspecieVEvaluado?"V":"")@(item3.EspecieFEvaluado?"F":"")</td>
+                        <td>@(item3.EstadioVAEvaluado?"X":"0")</td>
+                        <td>@(item3.EstadioVSEvaluado?"X":"0")</td>
+                        <td>@item3.DensidadVAEvaluado</td>
+                        <td>@(item3.EstadioFAEvaluado?"X":"0")</td>
+                        <td>@(item3.EstadioFSEvaluado?"X":"0")</td>
+                        <td>@item3.DensidadFAEvaluado</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
 <div class="row">
     <div class="clearboth">
         <div class="page-header">
-            <h1><small>Laboratorio Evaluado: @Model.LaboratorioEvaluado</small></h1>
+            <h1><small>Laboratorio Evaluado: @Model.Item1.LaboratorioEvaluado</small></h1>
         </div>
         <div class="table-responsive col-md-6 col-xs-12">
             <table class="table table-bordered">
@@ -28,10 +111,10 @@
                     </tr>
                 </thead>
                 <tr>
-                    <td>@string.Format("{0:0.##}", Model.Resultado * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.Especie * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.Estadio * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.Densidad * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.Resultado * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.Especie * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.Estadio * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.Densidad * 100) %</td>
                 </tr>
             </table>
         </div>
@@ -57,15 +140,15 @@
                     </tr>
                 </thead>
                 <tr>
-                    <td>@string.Format("{0:0.##}", Model.ResultadoVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.ResultadoVPP * 100) %</td>
-                    <td>@Model.ResultadoKappa</td>
-                    <td>@string.Format("{0:0.##}", Model.PVVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.PVVPP * 100) %</td>
-                    <td>@Model.PVKappa</td>
-                    <td>@string.Format("{0:0.##}", Model.PFVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.PFVPP * 100) %</td>
-                    <td>@Model.PFKappa</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPP * 100) %</td>
+                    <td>@Model.Item1.ResultadoKappa</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.PVVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.PVVPP * 100) %</td>
+                    <td>@Model.Item1.PVKappa</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.PFVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.PFVPP * 100) %</td>
+                    <td>@Model.Item1.PFKappa</td>
                 </tr>
             </table>
         </div>
@@ -99,18 +182,18 @@
                     </tr>
                 </thead>
                 <tr>
-                    <td>@string.Format("{0:0.##}", Model.EstadioVAsexualVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioVAsexualVPP * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioVSexualVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioVSexualVPP * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioFAsexualVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioFAsexualVPP * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioFSexualVPN * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioFSexualVPP * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioKVAsexual * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioKVSexual * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioKFAsexual * 100) %</td>
-                    <td>@string.Format("{0:0.##}", Model.EstadioKFSexual * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPP * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPP * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPP * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPN * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPP * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVSexual * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFAsexual * 100) %</td>
+                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFSexual * 100) %</td>
                 </tr>
             </table>
         </div>
@@ -132,10 +215,10 @@
                     </tr>
                 </thead>
                 <tr>
-                    <td>@Model.EstadioKVAsexual</td>
-                    <td>@string.Format("{0:0.#}", Model.EstadioKVSexual)</td>
-                    <td>@Model.EstadioKFAsexual</td>
-                    <td>@string.Format("{0:0.#}", Model.EstadioKFSexual)</td>
+                    <td>@Model.Item1.EstadioKVAsexual</td>
+                    <td>@string.Format("{0:0.#}", Model.Item1.EstadioKVSexual)</td>
+                    <td>@Model.Item1.EstadioKFAsexual</td>
+                    <td>@string.Format("{0:0.#}", Model.Item1.EstadioKFSexual)</td>
                 </tr>
             </table>
         </div>

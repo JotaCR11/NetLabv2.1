@@ -1,5 +1,5 @@
 ﻿@using Core.Modelo;
-@model VMPEED.PEEDConcordancia
+@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>, List<PEED.PEEDPanelLaboratorioMaterial>>
 @{
     ViewBag.Title = "Resultados";
     Layout = null;
@@ -11,7 +11,31 @@
     body{
         padding-left:20px;
         padding-right:20px;
-        padding-top:10px;
+        padding-top:0px !important;
+    }
+    .page-breaker {
+        display: block;
+        clear: both;
+        page-break-after: always;
+    }
+    .morado{
+        background-color:mediumpurple;
+    }
+    .celeste{
+        background-color:deepskyblue;
+    }
+    .mostaza {
+        background-color: #FFDB58;
+    }
+
+    .cabeceraamarilla {
+        background-color: lightyellow !important;
+        color: black !important;
+    }
+
+    .cabeceraroja {
+        background-color: red !important;
+        color: black !important;
     }
 </style>
 <!DOCTYPE html>
@@ -23,10 +47,108 @@
     <link href="~/Content/site.css" rel="stylesheet" />
     <script src="~/Scripts/jquery-1.12.4.js"></script>
     <script src="~/Scripts/jquery-ui-1.12.1.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.2.1/Chart.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.min.js"></script>
+    <meta name="viewport" content="width=device-width" />
+    <script type="text/javascript">
+        $(function () {
+            Function.prototype.bind = Function.prototype.bind || function (thisp) {
+                var fn = this;
+                return function () {
+                    return fn.apply(thisp, arguments);
+                };
+            };
+            var super$setLineDash = CanvasRenderingContext2D.prototype.setLineDash;
+            CanvasRenderingContext2D.prototype.setLineDash = function override$setLineDash(segments) {
+                if (segments.length === 0) {
+                    return;
+                }
+                super$setLineDash.bind(this)(segments);
+            };
+
+            var chartPluginLineaHorizontal = {
+                afterDraw: function (chartobj) {
+                    if (chartobj.options.lines) {
+                        var ctx = chartobj.chart.ctx;
+                        for (var idx = 0; idx < chartobj.options.lines.length; idx++) {
+                            var line = chartobj.options.lines[idx];
+                            line.iniCoord = [0, 0];
+                            line.endCoord = [0, 0];
+                            line.color = line.color ? line.color : "red";
+                            line.label = line.label ? line.label : "";
+                            if (line.type == "horizontal" && line.y) {
+                                line.iniCoord[1] = line.endCoord[1] = chartobj.scales["y-axis-0"].getPixelForValue(line.y);
+                                line.endCoord[0] = chartobj.chart.width;
+                            } else if (line.type == "vertical" && line.x) {
+                                line.iniCoord[0] = line.endCoord[0] = chartobj.scales["x-axis-0"].getPixelForValue(line.x);
+                                line.endCoord[1] = chartobj.chart.height;
+                            }
+                            ctx.beginPath();
+                            ctx.moveTo(line.iniCoord[0], line.iniCoord[1]);
+                            ctx.lineTo(line.endCoord[0], line.endCoord[1]);
+                            ctx.strokeStyle = line.color;
+                            ctx.stroke();
+                            ctx.fillStyle = line.color;
+                            ctx.fillText(line.label, line.iniCoord[0] + 3, line.iniCoord[1] + 3);
+                        }
+                    }
+                }
+            }
+            Chart.pluginService.register(chartPluginLineaHorizontal);
+
+            var ctxBar = document.getElementById("divbarChart").getContext('2d');
+            var barChartData = {
+                //labels: "['0.00 %','10.00 %','20.00 %','30.00 %',40.00 %,50.00 %,60.00 %,70.00 %,80.00 %,90.00 %,100.00 %]",
+                labels: ['Concordancia en el Resultado','Concordancia de Especie','Concordancia de Estadío','Concordancia de Densidad'],
+                datasets: [
+                    {
+                        //barPercentage: 0.5,
+                        //barThickness: 6,
+                        //maxBarThickness: 8,
+                        //minBarLength: 2,
+                        fillColor: "#8DB986",
+                        strokeColor: "#8DB986",
+                        highlightFill: "#ACCE91",
+                        highlightStroke: "#ACCE91",
+                        //data: [95.5, 81.3, 90, 50],
+                        data: @Html.Raw(ViewBag.Datos),
+                        label: 'Concordancia (%)'
+                    }
+                ],
+                //fill: true,
+                scaleGridLineColor: "#000"
+            }
+
+            var options = {
+                responsive: true,
+                //legend: { display: false },
+                title: { display: true, text: 'Concordancia obtenida en el PEEC de Malaria' },
+                rotation: -0.7 * Math.PI,
+                scales: {
+                    yAxes: [{
+                        ticks: {
+                            beginAtZero: true,
+                            max: 100,
+                            min: 0,
+                            stepSize: 20
+                        },
+                        scaleLabel: {
+                            display: true,
+                            labelString: '% de Concordancia'
+                        }
+                    }]
+                }
+            };
+
+            var myBarChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: barChartData,
+                options: options
+            });
+        });
+    </script>
 </head>
 <body>
-
+    
     <div class="page-header">
         <h1>Programa de Evaluación Externa de la Calidad (PEEC) En el Diagnóstico por gota gruesa y Frotis de Malaria por la Coloración Giensa</h1>
     </div>
@@ -34,8 +156,70 @@
     <div class="row">
         <div class="clearboth">
             <div class="page-header">
-                <h1><small>Laboratorio Evaluado: @Model.LaboratorioEvaluado</small></h1>
+                <h1><small>Laboratorio Evaluado: @Model.Item1.LaboratorioEvaluado</small></h1>
             </div>
+        </div>
+    </div>
+
+    <div class="row page-breaker">
+        <div class="clearboth">
+            <div class="table-responsive2 col-md-10 col-xs-12">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th colspan="7" class="cabeceraamarilla">Laboratorio Evaluado</th>
+                            <th colspan="7" class="cabeceraroja">Resultado del Panel</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+                            <th class="cabeceraamarilla">RESULTADO-LAB</th>
+                            <th class="cabeceraamarilla">VA-LAB</th>
+                            <th class="cabeceraamarilla">VS-LAB</th>
+                            <th class="cabeceraamarilla">Parasitemia P. vivax (EAS+ESS)</th>
+                            <th class="cabeceraamarilla">FA-LAB</th>
+                            <th class="cabeceraamarilla">FS-LAB</th>
+                            <th class="cabeceraamarilla">Parasitemia P. falciparum (EAS)</th>
+                            <th class="cabeceraroja">RESULTADO</th>
+                            <th class="cabeceraroja">VA</th>
+                            <th class="cabeceraroja">VS</th>
+                            <th class="cabeceraroja">Parasitemia P. vivax (EAS+ESS)</th>
+                            <th class="cabeceraroja">FA</th>
+                            <th class="cabeceraroja">FS</th>
+                            <th class="cabeceraroja">Parasitemia P. falciparum (EAS)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < 20; i++)
+                        {
+                            var item3 = Model.Item3[i];
+                            var item2 = Model.Item2[i];
+                            <tr>
+                                <td>@item2.NroCodigo</td>
+                                <td>@(item3.MaterialEvaluador.EspecieV?"V":"")@(item3.MaterialEvaluador.EspecieF?"F":"")</td>
+                                <td>@(item3.MaterialEvaluador.EstadioVA?"X":"0")</td>
+                                <td>@(item3.MaterialEvaluador.EstadioVS?"X":"0")</td>
+                                <td>@item3.MaterialEvaluador.DensidadVA</td>
+                                <td>@(item3.MaterialEvaluador.EstadioFA?"X":"0")</td>
+                                <td>@(item3.MaterialEvaluador.EstadioFS?"X":"0")</td>
+                                <td>@item3.MaterialEvaluador.DensidadFA</td>
+                                <td>@(item3.EspecieVEvaluado?"V":"")@(item3.EspecieFEvaluado?"F":"")</td>
+                                <td>@(item3.EstadioVAEvaluado?"X":"0")</td>
+                                <td>@(item3.EstadioVSEvaluado?"X":"0")</td>
+                                <td>@item3.DensidadVAEvaluado</td>
+                                <td>@(item3.EstadioFAEvaluado?"X":"0")</td>
+                                <td>@(item3.EstadioFSEvaluado?"X":"0")</td>
+                                <td>@item3.DensidadFAEvaluado</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="row page-breaker">
+        <div class="clearboth">
             <div class="table-responsive2 col-md-6 col-xs-12">
                 <table class="table table-bordered">
                     <thead>
@@ -47,10 +231,10 @@
                         </tr>
                     </thead>
                     <tr>
-                        <td>@string.Format("{0:0.##}", Model.Resultado * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Especie * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Estadio * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Densidad * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.Resultado * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.Especie * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.Estadio * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.Densidad * 100) %</td>
                     </tr>
                 </table>
             </div>
@@ -76,15 +260,15 @@
                         </tr>
                     </thead>
                     <tr>
-                        <td>@string.Format("{0:0.##}", Model.ResultadoVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.ResultadoVPP * 100) %</td>
-                        <td>@Model.ResultadoKappa</td>
-                        <td>@string.Format("{0:0.##}", Model.PVVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.PVVPP * 100) %</td>
-                        <td>@Model.PVKappa</td>
-                        <td>@string.Format("{0:0.##}", Model.PFVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.PFVPP * 100) %</td>
-                        <td>@Model.PFKappa</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPP * 100) %</td>
+                        <td>@Model.Item1.ResultadoKappa</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.PVVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.PVVPP * 100) %</td>
+                        <td>@Model.Item1.PVKappa</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.PFVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.PFVPP * 100) %</td>
+                        <td>@Model.Item1.PFKappa</td>
                     </tr>
                 </table>
             </div>
@@ -118,18 +302,18 @@
                         </tr>
                     </thead>
                     <tr>
-                        <td>@string.Format("{0:0.##}", Model.EstadioVAsexualVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.EstadioVAsexualVPP * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.EstadioVSexualVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.EstadioVSexualVPP * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.EstadioFAsexualVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.EstadioFAsexualVPP * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.EstadioFSexualVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.EstadioFSexualVPP * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.EstadioKVAsexual * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.EstadioKVSexual * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.EstadioKFAsexual * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.EstadioKFSexual * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPP * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPP * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPP * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPN * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPP * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVSexual * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFAsexual * 100) %</td>
+                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFSexual * 100) %</td>
                     </tr>
                 </table>
             </div>
@@ -151,14 +335,17 @@
                         </tr>
                     </thead>
                     <tr>
-                        <td>@Model.EstadioKVAsexual</td>
-                        <td>@string.Format("{0:0.#}", Model.EstadioKVSexual)</td>
-                        <td>@Model.EstadioKFAsexual</td>
-                        <td>@string.Format("{0:0.#}", Model.EstadioKFSexual)</td>
+                        <td>@Model.Item1.EstadioKVAsexual</td>
+                        <td>@string.Format("{0:0.#}", Model.Item1.EstadioKVSexual)</td>
+                        <td>@Model.Item1.EstadioKFAsexual</td>
+                        <td>@string.Format("{0:0.#}", Model.Item1.EstadioKFSexual)</td>
                     </tr>
                 </table>
             </div>
-
+        </div>
+    </div>
+    <div class="row page-breaker">
+        <div class="clearboth">
             <div style="clear:both;">
                 <div class="col-md-6 col-xs-12 col-md-offset-3">
                     <!--       Chart.js Canvas Tag -->
@@ -182,51 +369,5 @@
             </div>
         </div>
     </div>
-    <script type="text/javascript">
-        $(function () {
-            var canvasBar = document.getElementById("divbarChart");
-            var ctxBar = canvasBar.getContext('2d');
-            var barChartData = {
-                //labels: "['0.00 %','10.00 %','20.00 %','30.00 %',40.00 %,50.00 %,60.00 %,70.00 %,80.00 %,90.00 %,100.00 %]",
-                labels: ['Concordancia en el Resultado','Concordancia de Especie','Concordancia de Estadío','Concordancia de Densidad'],
-                datasets: [
-                    {
-                        //barPercentage: 0.5,
-                        //barThickness: 6,
-                        //maxBarThickness: 8,
-                        //minBarLength: 2,
-                        fillColor: "#8DB986",
-                        strokeColor: "#8DB986",
-                        highlightFill: "#ACCE91",
-                        highlightStroke: "#ACCE91",
-                        label: 'Concordancia (%)',
-                        //data: [95.5, 81.3, 90, 50],
-                        data: @Html.Raw(ViewBag.Datos)
-                    }
-                ],
-                scaleGridLineColor: "#000"
-            }
-
-            var options = {
-                responsive: true,
-                //legend: { display: false },
-                title: { display: true, text: 'Concordancia obtenida en el PEEC de Malaria' },
-                rotation: -0.7 * Math.PI,
-                scales: {
-                    yAxes: [{
-                        ticks: {
-                            beginAtZero: true
-                        }
-                    }]
-                }
-            };
-
-            var myBarChart = new Chart(ctxBar, {
-                type: 'bar',
-                data: barChartData,
-                options: options
-            });
-        });
-    </script>
 </body>
 </html>

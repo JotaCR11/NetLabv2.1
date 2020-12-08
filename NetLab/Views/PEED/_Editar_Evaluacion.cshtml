@@ -149,7 +149,7 @@
         $("#labevaluador-au").autocomplete({
             source: function (request, response) {
                 $.ajax({
-                    url: URL_BASE + "Orden/GetEstablecimientosNew",
+                    url: URL_BASE + "PEED/GetEstablecimientosMalaria",
                     type: 'GET',
                     contentType: 'application/json',
                     dataType: "json",
@@ -176,14 +176,14 @@
         $("#labevaluado-au").autocomplete({
             source: function (request, response) {
                 $.ajax({
-                    url: URL_BASE + "Orden/GetEstablecimientosNew",
+                    url: URL_BASE + "PEED/GetEstablecimientosMalaria",
                     type: 'GET',
                     contentType: 'application/json',
                     dataType: "json",
                     //data: JSON.stringify({
                     //    nombre: request.term
                     //}),
-                    data: { Prefix: request.term },
+                    data: { nombre: request.term },
                     success: function (respdatos) {
                         response($.map(respdatos, function (item) {
                             return { label: item.Nombre, value: item.IdEstablecimiento };

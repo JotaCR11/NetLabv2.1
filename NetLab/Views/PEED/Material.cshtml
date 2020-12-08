@@ -3,14 +3,23 @@
     int panelId = ViewBag.IdPanel;
 }
 <input type="hidden" id="panelId" name="panelId" value="@panelId" />
-<h2 class="text-primary">Configuración de Resultados</h2>
 
+<div style="padding-top:10px;padding-bottom:10px;">
+    <h2 class="text-primary">Laboratorios</h2>
+    <a class="btn btn-primary asignarpanel" href="">Asignar Laboratorio</a>
+    <div id="divasignarlab" style="display:none;">
+        
+    </div>
+    <div id="divlaboratorios" style="padding-top:25px;"></div>
+</div>
+
+<h2 class="text-primary">Configuración de Resultados</h2>
 <div id="diveditarmaterial" style="padding-top:10px;">
 </div>
 
 <div id="divindex" style="padding-top:25px;">
     <div id="divmateriales" style="padding-top:25px;"></div>
-    @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarEvaluacion", idEvaluacion = ViewBag.IdEvaluacion }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+    @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanel", idPanel = ViewBag.IdPanel }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
     <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
 </div>
 
@@ -22,6 +31,7 @@
     @Scripts.Render("~/bundles/jqueryalert")
     <script type="text/javascript">
         $(function () {
+            ObtenerLaboratorios();
             ObtenerMateriales(true);
 
             $("#buscarmateriales").click(function () {
@@ -29,6 +39,7 @@
             });
 
             FinalizarEvaluacion();
+            //CargarAsignarLaboratorio();
         });
 
         function FinalizarEvaluacion() {
@@ -110,6 +121,7 @@
         function ValidacionEstadio() {
             let varFAsexuado = document.getElementById("EstadioFA").checked;
             let varVAsexuado = document.getElementById("EstadioVA").checked;
+            let varVSexuado = document.getElementById("EstadioVS").checked;
 
             if (varFAsexuado == true) {
                 $(".densidadfa").removeClass("hidden");
@@ -117,7 +129,7 @@
                 $(".densidadfa").addClass("hidden");
             }
 
-            if (varVAsexuado == true) {
+            if (varVAsexuado == true || varVSexuado == true) {
                 $(".densidadva").removeClass("hidden");
             } else {
                 $(".densidadva").addClass("hidden");
@@ -161,6 +173,8 @@
         function AgregarMaterial() {
             $("#btnGuardarMaterial").click(function (e) {
                 e.preventDefault();
+
+                let contadorvalidador = 0;
                 var EspecieF = document.getElementById("EspecieF").checked;
                 var EspecieV = document.getElementById("EspecieV").checked;
                 var EspecieNegativo = document.getElementById("EspecieNegativo").checked;
@@ -169,6 +183,49 @@
                 var EstadioFA = document.getElementById("EstadioFA").checked;
                 var EstadioVS = document.getElementById("EstadioVS").checked;
                 var EstadioVA = document.getElementById("EstadioVA").checked;
+
+                if (EspecieF == false) {
+                    contadorvalidador++;
+                }
+                if (EspecieV == false) {
+                    contadorvalidador++;
+                }
+                if (EspecieNegativo == 0) {
+                    contadorvalidador++;
+                }
+                
+                if (contadorvalidador == 3) {
+                    jAlert('Seleccione un especie!', 'Alerta');
+                    return;
+                }
+
+                if (EspecieF == true) {
+                    if (EstadioFS == false && EstadioFA ==false) {
+                        jAlert('Seleccione un estadio!', 'Alerta');
+                        return;
+                    }
+                    if (EstadioFA == true) {
+                        
+                        if ($("#DensidadFA").val() < 1) {
+                            jAlert('Ingrese Densidad!', 'Alerta');
+                            return;
+                        }
+                    }                    
+                }
+                if (EspecieV == true) {
+                    if (EstadioVA == false && EstadioVS == false) {
+                        jAlert('Seleccione un estadio!', 'Alerta');
+                        return;
+                    } else {
+                        if ($("#DensidadVA").val() < 1) {
+                            jAlert('Ingrese Densidad!', 'Alerta');
+                            return;
+                        }
+                    }
+                    
+                }
+
+                
                 //var EstadioNegativo= document.getElementById("EstadioNegativo").checked;
                 //var datoscompletos = RevisarDatosObligatoriosagregarpanel();
                 //if (datoscompletos == true) {
@@ -235,10 +292,107 @@
                 contentType: 'application/json',
                 data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
                 success: function (response) {
-                    //console.log("response: ", response);
                     $("#divmateriales").html(response);
-                    //$("#divpaneles").show();
+                    EditarPrimerMaterial()
                     CargarEditarMaterial();
+                }
+            });
+        }
+
+        function ObtenerLaboratorios() {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerLaboratoriosPorPanel",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idPanel: $("#panelId").val() },
+                success: function (response) {
+                    $("#divlaboratorios").html(response);
+                    CargarAsignarLaboratorio();
+                }
+            });
+        }
+
+        function CargarAsignarLaboratorio() {
+            $(".asignarpanel").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/CargarNuevoAgregarPanelLaboratorio",
+                    type: "GET",
+                    cache: false,
+                    data: { idPanel: $("#panelId").val() },
+                    success: function (response) {
+                        $("#divasignarlab").html(response);
+                        $("#divasignarlab").show();
+                        AsignarLaboratorio();
+                        CancelarAsignarLaboratorio();
+                    }
+                });
+            });
+        }
+
+        function AsignarLaboratorio() {
+            $("#btnAsignarLab").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/AsignarLaboratorioAPanel",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        IdPanel: $("#IdPanel").val(),
+                        IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
+                        //Ordenamiento: $("#OrdenamientoEnum").val()
+                    },
+                    success: function (response) {
+                        ObtenerLaboratorios();
+                        $("#divasignarlab").hide();
+                        return false;
+                    }
+                });
+            });
+        }
+
+        function CancelarAsignarLaboratorio() {
+            $("#btnCancelarAsignarLab").click(function (e) {
+                e.preventDefault();
+                $("#divasignarlab").hide();
+                CargarAsignarLaboratorio();
+            });
+        }
+
+        function EliminarAsignacionPanelLab() {
+            $(".eliminarasignacion").click(function (e) {
+                e.preventDefault();
+                var id = $("#idpanellaboratorio").val();
+                var idpanel = $("#idpanel").val();
+                $.ajax({
+                    url: "/PEED/EliminarAsignacionPanelLab",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        IdPanelLaboratorio: id,
+                        idPanel: idpanel
+                    },
+                    success: function (response) {
+                        $("#divlaboratorios").html(response);
+                        $("#divlaboratorios").show();
+                        return false;
+                    }
+                });
+            });
+        }
+
+        function EditarPrimerMaterial() {
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterial",
+                type: "GET",
+                cache: false,
+                data: { idPanel: $("#IdPanel").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterial();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
                 }
             });
         }
