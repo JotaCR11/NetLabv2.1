@@ -64,6 +64,9 @@
       <HintPath>..\packages\DocumentFormat.OpenXml.2.5\lib\DocumentFormat.OpenXml.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="EnhancedViewLocations, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\EnhancedViewLocations.1.0\lib\net40\EnhancedViewLocations.dll</HintPath>
+    </Reference>
     <Reference Include="idautomation.aztecservercontrol, Version=2009.0.0.0, Culture=neutral, PublicKeyToken=73d52f3f4f2e98a9">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\ReferenciasGlobales\idautomation.aztecservercontrol.dll</HintPath>

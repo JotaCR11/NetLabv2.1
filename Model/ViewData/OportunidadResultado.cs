@@ -17,4 +17,14 @@ namespace Model.ViewData
         public string porcOportunidad { get; set; }
         public int tiempoCatalogo { get; set; }
     }
+    [Serializable]
+    public class RechazosINS
+    {
+        public int idIndicador { get; set; }
+        public int total { get; set; }
+        public int anio { get; set; }
+        public string mes { get; set; }
+        public int nroRechazo { get; set; }
+        public string porcRechazo { get; set; }
+    }
 }

@@ -335,7 +335,7 @@ namespace NetLab.Controllers
             oOrdenMuestra.TipoMuestra = new TipoMuestra { idTipoMuestra = int.Parse(idTipoMuestra) };
             oOrdenMuestra.fechaColeccion = DateTime.Parse(fechaObtencion);
             oOrdenMuestra.horaColeccion = DateTime.Now;
-            oOrdenMuestra.idProyecto = 1;
+            oOrdenMuestra.idProyecto = 3;
             orden.idEstablecimiento = EstablecimientoOrigen;
             orden.editarEstablecimiento = "N";
             if (EstablecimientoOrigen != hddDatoEESSOrigenEdit)
@@ -410,6 +410,7 @@ namespace NetLab.Controllers
             int idEnfermedad = int.Parse(GetSetting<string>("EnfVirusRespiratorio")); //1005680;
             Guid idExamen = Guid.Parse(GetSetting<string>("Covid19"));
             var idTipoMuestra = int.Parse(GetSetting<string>("idTipoMuestra"));
+            idTipoMuestra = 1;
             orden.nroOficio = nroOficio;
             orden.codigoOrden = codigoOrdenGenerado;
             {
@@ -469,7 +470,7 @@ namespace NetLab.Controllers
                     }
                     orden.Proyecto = new Proyecto
                     {
-                        IdProyecto = 1
+                        IdProyecto = 3
                     };
 
                     if (continuar)
@@ -481,6 +482,7 @@ namespace NetLab.Controllers
                         materialList = new MaterialBl().GetMaterialesByIdTipoMuestra(idTipoMuestra).ToList();
                         var LstoExamen = new List<OrdenExamen>();
                         orden.ordenMuestraList = new List<OrdenMuestra>();
+                        //
                         orden.ordenMuestraList.Add(new OrdenMuestra
                         {
                             idTipoMuestra = idTipoMuestra,
@@ -491,7 +493,18 @@ namespace NetLab.Controllers
                             MuestraCodificacion = new MuestraCodificacion()
                         });
 
-                        var ordexmen = new OrdenExamen
+                        //var ordexamen = new OrdenExamen
+                        //{
+                        //    idEnfermedad = idEnfermedad,
+                        //    Enfermedad = new Enfermedad { idEnfermedad = idEnfermedad },
+                        //    idExamen = idExamen,
+                        //    Examen = new Examen { idExamen = idExamen },
+                        //    IdTipoMuestra = idTipoMuestra,
+                        //    ordenMuestraList = orden.ordenMuestraList
+                        //};
+                        idExamen = Guid.Parse("F9044905-BF2F-43E8-83F3-410E84ED6FF3");
+                        idTipoMuestra = 1;
+                        LstoExamen.Add(new OrdenExamen
                         {
                             idEnfermedad = idEnfermedad,
                             Enfermedad = new Enfermedad { idEnfermedad = idEnfermedad },
@@ -499,8 +512,27 @@ namespace NetLab.Controllers
                             Examen = new Examen { idExamen = idExamen },
                             IdTipoMuestra = idTipoMuestra,
                             ordenMuestraList = orden.ordenMuestraList
-                        };
-                        LstoExamen.Add(ordexmen);
+                        });
+                        idExamen = Guid.Parse("365F452F-D5A8-4664-9599-53D8034CAA94");
+                        LstoExamen.Add(new OrdenExamen
+                        {
+                            idEnfermedad = idEnfermedad,
+                            Enfermedad = new Enfermedad { idEnfermedad = idEnfermedad },
+                            idExamen = idExamen,
+                            Examen = new Examen { idExamen = idExamen },
+                            IdTipoMuestra = idTipoMuestra,
+                            ordenMuestraList = orden.ordenMuestraList
+                        });
+                        idExamen = Guid.Parse("251C748B-FE7A-466C-B7CD-C92BEEB79FB5");
+                        LstoExamen.Add(new OrdenExamen
+                        {
+                            idEnfermedad = idEnfermedad,
+                            Enfermedad = new Enfermedad { idEnfermedad = idEnfermedad },
+                            idExamen = idExamen,
+                            Examen = new Examen { idExamen = idExamen },
+                            IdTipoMuestra = idTipoMuestra,
+                            ordenMuestraList = orden.ordenMuestraList
+                        });
                         orden.ordenExamenList = LstoExamen;
 
                         orden.ordenMaterialList = new List<OrdenMaterial>();
@@ -510,17 +542,20 @@ namespace NetLab.Controllers
                         var material = materiales.FirstOrDefault();
                         if (material != null)
                         {
-                            orden.ordenMaterialList.Add(new OrdenMaterial
+                            foreach (var ordenExamen in orden.ordenExamenList)
                             {
-                                cantidad = 1,
-                                idMaterial = material.idMaterial,
-                                Material = new Material { idMaterial = material.idMaterial, TipoMuestra = new TipoMuestra { idTipoMuestra = idTipoMuestra } },
-                                fechaEnvio = DateTime.Today,
-                                horaEnvio = DateTime.Now,
-                                volumenMuestraColectada = material != null ? material.volumen : 1,
-                                OrdenExamen = ordexmen,
-                                Laboratorio = laboratorio
-                            });
+                                orden.ordenMaterialList.Add(new OrdenMaterial
+                                {
+                                    cantidad = 1,
+                                    idMaterial = material.idMaterial,
+                                    Material = new Material { idMaterial = material.idMaterial, TipoMuestra = new TipoMuestra { idTipoMuestra = idTipoMuestra } },
+                                    fechaEnvio = DateTime.Today,
+                                    horaEnvio = DateTime.Now,
+                                    volumenMuestraColectada = material != null ? material.volumen : 1,
+                                    OrdenExamen = ordenExamen,
+                                    Laboratorio = laboratorio
+                                });
+                            }
                         }
                         List<OrdenDatoClinico> ordenDatoClinicoList = new List<OrdenDatoClinico>();
                         var datoClinicoBl = new DatoClinicoBl();

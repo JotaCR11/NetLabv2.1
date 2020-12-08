@@ -1,18 +1,15 @@
 ﻿using System;
 using System.Globalization;
-using System.Linq;
-using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
-using System.Web.Security;
-using AutoMapper;
 //using Core.DAL;
 //using Core.Dominio.Modelos;
 using NetLab.App_Code;
 using Utilitario;
+using EnhancedViewLocations;
 namespace NetLab
 {
     public class MvcApplication : System.Web.HttpApplication
@@ -31,6 +28,7 @@ namespace NetLab
             BundleConfig.RegisterBundles(BundleTable.Bundles);
 
             Task.Factory.StartNew(() => StaticCache.LoadCache());
+            RegisterCustomViewLocations();
         }
 
         protected void Application_BeginRequest(Object sender, EventArgs e)
@@ -57,6 +55,24 @@ namespace NetLab
             string obj = string.Format("Global.asax - path: {0}", urlpath);
             new bsPage().LogError(exceptionObject, "LogNetLab", obj, Server.MachineName);
             Response.Redirect("~/Error");
+        }
+        private static void RegisterCustomViewLocations()
+        {
+            // We can optionally enable the standard Razor view CS
+            // (or VB) locations so we don't always search our
+            // extra / custom areas first when searching for a view.
+             EnhancedViewLocator.EnableStandardRazorCSLocations();
+
+            // Next, add two extra locations to store / arrange our views.
+
+            // 1. in the templates folder under the standard shared view
+            // folder.
+            EnhancedViewLocator.AddFolder("views/PEED/Covid");
+
+
+            // Finally, have the locator install a custom view
+            // engine to manage the lookups.
+           EnhancedViewLocator.Install(ControllerBuilder.Current);
         }
     }
 }
