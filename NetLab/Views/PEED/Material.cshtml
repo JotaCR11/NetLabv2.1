@@ -4,7 +4,7 @@
 }
 <input type="hidden" id="panelId" name="panelId" value="@panelId" />
 
-<div class="hidden" style="padding-top:10px;padding-bottom:10px;">
+<div style="padding-top:10px;padding-bottom:10px;">
     <h2 class="text-primary">Laboratorios</h2>
     <a class="btn btn-primary asignarpanel" href="">Asignar Laboratorio</a>
     <div id="divasignarlab" style="display:none;">
@@ -19,7 +19,7 @@
 
 <div id="divindex" style="padding-top:25px;">
     <div id="divmateriales" style="padding-top:25px;"></div>
-    @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarEvaluacion", idPanel = ViewBag.IdPanel }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+    @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanel", idPanel = ViewBag.IdPanel }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
     <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
 </div>
 

@@ -21,18 +21,15 @@ namespace Core.Dominio.Interfaces
         List<PEEDMaterial> ObtenerMateriales(int idPanel);
         List<PEEDMaterial> ObtenerMateriales(int idPanel, string nroCodigo);
 
-        List<PEEDPanelLaboratorio> ObtenerPanelesEvaluado(int idEvaluacion, int idEstablecimiento);
-
         string ObtenerNombreEvaluacion(int idEvaluacion);
         string ObtenerNroCodigoPanel(int idPanel);
         PEEDPanel ObtenerPanelPorId(int idPanel);
 
-        bool ExisteMaterialPorNroCodigo(int idPanel, string nroCodigo);
         void EditarMaterial(PEEDMaterial material);
         PEEDMaterial ObtenerMaterialPorId(int idMaterial);
-        void FinalizarEvaluacion(int idPanel);
+        void FinalizarPanel(int idPanel);
         List<PEEDPanelLaboratorio> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento);
-        void FinalizarEvaluacionEvaluado(int IdPanelLaboratorio);
+        void FinalizarPanelEvaluado(int IdPanelLaboratorio);
         void EditarMaterialEvaluado(PEEDPanelLaboratorioMaterial material);
         PEEDMaterial ObtenerSiguienteMaterialPorIdAnterior(int idMaterial);
         bool VerificarIngresoResultados(int idPanel);

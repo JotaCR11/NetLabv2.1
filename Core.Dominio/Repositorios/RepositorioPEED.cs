@@ -64,7 +64,7 @@ namespace Core.Dominio.Repositorios
                 return db.SingleById<PEEDEvaluacion>(idEvaluacion).Nombre;
             }
         }
-        public void FinalizarEvaluacion(int idPanel)
+        public void FinalizarPanel(int idPanel)
         {
             using (var db = DBContext.GetInstance())
             {
@@ -97,7 +97,7 @@ namespace Core.Dominio.Repositorios
             {
                 var paneles = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel)
                         .Where(x => x.Estado == 1 
-                        //&& x.EstadoEvaluacion == EstadoEvaluacion.Finalizado 
+                        && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado 
                         && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
 
                 paneles.ForEach(panelLab =>
@@ -108,7 +108,7 @@ namespace Core.Dominio.Repositorios
                 return paneles;
             }
         }
-        public void FinalizarEvaluacionEvaluado(int IdPanelLaboratorio)
+        public void FinalizarPanelEvaluado(int IdPanelLaboratorio)
         {
             using (var db = DBContext.GetInstance())
             {
@@ -180,7 +180,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<PEEDPanel>().Include(x => x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion).OrderBy(x=> x.NroCodigo).ToList();
+                return db.Query<PEEDPanel>().Include(x => x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion && x.Estado ==1).OrderBy(x=> x.NroCodigo).ToList();
                 //return db.Query<PEEDPanelLaboratorio>()
                 //.Include(x => x.Panel)
                 //.Where(x => x.Panel.IdEvaluacion == idEvaluacion).ToList();
@@ -190,7 +190,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<PEEDPanel>().Include(x=> x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion && x.NroCodigo.ToLower().Contains(filtro.ToLower())).OrderBy(x => x.NroCodigo).ToList();
+                return db.Query<PEEDPanel>().Include(x=> x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion && x.Estado == 1 && x.NroCodigo.ToLower().Contains(filtro.ToLower())).OrderBy(x => x.NroCodigo).ToList();
             }
         }
         public string ObtenerNroCodigoPanel(int idPanel)
@@ -261,16 +261,6 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public List<PEEDPanelLaboratorio> ObtenerPanelesEvaluado(int idEvaluacion, int idEstablecimiento)
-        {
-            using (var db = DBContext.GetInstance())
-            {
-                //return db.Query<PEEDPanel>().Include(x => x.Evaluacion).Where(x => x.IdEvaluacion == idEvaluacion).ToList();
-                return db.Query<PEEDPanelLaboratorio>()
-                .Include(x => x.Panel)
-                .Where(x => x.Panel.IdEvaluacion == idEvaluacion && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
-            }
-        }
         public List<PEEDPanelLaboratorio> ObtenerTodosPanelLaboratorio()
         {
             using (var db = DBContext.GetInstance())
@@ -304,14 +294,6 @@ namespace Core.Dominio.Repositorios
                 material.FechaRegistro = DateTime.Now;
                 material.Estado = 1;
                 db.Insert(material);
-            }
-        }
-        public bool ExisteMaterialPorNroCodigo(int idPanel, string nroCodigo)
-        {
-            using (var db = DBContext.GetInstance())
-            {
-                var result = db.Single<PEEDMaterial>(" where idPanel = @0 and nroCodigo = @1", idPanel, nroCodigo);
-                return result != null;
             }
         }
         public List<PEEDMaterial> ObtenerMateriales(int idPanel)

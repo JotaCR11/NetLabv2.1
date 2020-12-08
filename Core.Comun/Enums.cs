@@ -40,10 +40,8 @@
 
         public enum EstadoEvaluacion
         {
-            Inactivo = 0,
-            Activo = 1,
-            Registrado = 2,//Configurador
-            Finalizado = 3//Evaluado respondió la evaluación
+            Registrado = 2,
+            Finalizado = 3
         }
     }
 }

@@ -75,18 +75,18 @@ namespace NetLab.Controllers
             return RedirectToAction("ObtenerEvaluaciones", new { inicial = true });
         }
 
-        public ActionResult FinalizarEvaluacion(int idPanel)
-        {
-            _repoPEED.FinalizarEvaluacion(idPanel);
-            return RedirectToAction("Evaluacion");
-        }
-
         //Registrador - Ingreso de Resultados
         public ActionResult RegistroEvaluacion()
         {
             return View();
         }
 
+        /// <summary>
+        /// Obtiene lista de PanelLaboratorio con los filtros: Establecimiento y PanelLaboratorio.Panel.EstadEvaluacion = finalizado
+        /// </summary>
+        /// <param name="inicial"></param>
+        /// <param name="filtro"></param>
+        /// <returns></returns>
         public ActionResult ObtenerEvaluacionesRegistradas(bool inicial, string filtro)
         {
             //var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluacionesFinalizadas() : _repoPEED.ObtenerEvaluaciones(filtro);
@@ -107,12 +107,6 @@ namespace NetLab.Controllers
             ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
 
             return View();
-        }
-
-        public ActionResult FinalizarEvaluacionEvaluado(int IdPanelLaboratorio)
-        {
-            _repoPEED.FinalizarEvaluacionEvaluado(IdPanelLaboratorio);
-            return RedirectToAction("RegistroEvaluacion");
         }
 
         #endregion
@@ -138,6 +132,18 @@ namespace NetLab.Controllers
             return PartialView("_Paneles_SoloLectura", lista);
         }
 
+        public ActionResult FinalizarPanel(int idPanel)
+        {
+            _repoPEED.FinalizarPanel(idPanel);
+            return RedirectToAction("Evaluacion");
+        }
+
+        public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio)
+        {
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio);
+            return RedirectToAction("RegistroEvaluacion");
+        }
+
         public JsonResult VerificarExistePanel(int ordenamiento, string nroCodigo)
         {
             var existePanel = _repoPEED.VerificarPanel(ordenamiento, nroCodigo);
@@ -148,6 +154,7 @@ namespace NetLab.Controllers
         public ActionResult CrearPanel(PEEDPanel model)
         {
             model.UsuarioRegistro = Logueado.idUsuario;
+            model.EstadoEvaluacion = EstadoEvaluacion.Registrado;
             _repoPEED.AgregarPanel(model);
             return RedirectToAction("ObtenerPaneles", new { idEvaluacion = model.IdEvaluacion, inicial = true, filtro = string.Empty });
         }
@@ -395,7 +402,7 @@ namespace NetLab.Controllers
             var laboratorioList = StaticCache.ObtenerLaboratorios();
             if (laboratorioList.Any())
             {
-                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100);
+                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100 || x.IdEstablecimiento == 991);
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
 
                 laboratorioList = laboratorioEnumerable.ToList();
