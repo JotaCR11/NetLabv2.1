@@ -1,0 +1,55 @@
+﻿@using Core.Modelo;
+@model List<PEED.PEEDPanelLaboratorio>
+@{ 
+    int idPanel = ViewBag.IdPanel;
+}
+
+@Html.Hidden("IdPanel", idPanel)
+<div class="table-responsive">
+    <table class="table" id="tbllabsasignados">
+        <thead>
+            <tr>
+                <th>Nro. Código</th>
+                <th>Nombre</th>
+                <th>Tipo de Ordenamiento</th>
+                <th>Eliminar</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+            <tr>
+                <td>@item.LaboratorioEvaluado.CodigoUnico</td>
+                <td>@item.LaboratorioEvaluado.Nombre</td>
+                <td>@item.Panel.OrdenamientoString</td>
+                <td>
+                    <a class="btn fa fa-trash eliminarasignacion" href="" data-idpanel="@idPanel" data-idpanellaboratorio="@item.IdPanelLaboratorio"></a>
+                </td>
+                <td>
+                    @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
+                    {
+                    @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
+                    @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                    @Html.ActionLink(" ", "DescargarReporteHtml", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Resultados HTML" })
+                    }
+                </td>
+            </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<script type="text/javascript">
+    $(function () {
+        EliminarAsignacionPanelLab();
+    });
+</script>

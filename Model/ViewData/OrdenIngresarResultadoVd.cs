@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Enums;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading.Tasks;
@@ -142,6 +143,17 @@ namespace Model.ViewData
         public Guid idOrdenExamen { get; set; }
         public string Telefono { get; set; }
         public string FormatoSolicitud { get; set; }
+        public TipoEstablecimiento TipoEESSTomaMuestra { get; set; }
+        public string NombreEESSTipoMuestra { get; set; }
+        public string LugarTomaMuestra
+        {
+            get
+            {
+                var tipomuestra = TipoEESSTomaMuestra == TipoEstablecimiento.EmpresaMinera ? "Empresa Minera" : (TipoEESSTomaMuestra == TipoEstablecimiento.EmpresaVarios?"Empresa":TipoEESSTomaMuestra.ToString());
+                return TipoEESSTomaMuestra == TipoEstablecimiento.SinSeleccion ? string.Empty : string.Format("{0} {1}", tipomuestra, NombreEESSTipoMuestra);
+            }
+            set { }
+        }
     }
 
     [Serializable]

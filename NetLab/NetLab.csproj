@@ -1448,12 +1448,13 @@
     <Content Include="Views\PEED\IngresarResultados.cshtml" />
     <Content Include="Views\PEED\_Editar_Material_Evaluado.cshtml" />
     <Content Include="Views\PEED\_Materiales_Evaluado.cshtml" />
-    <Content Include="Views\PEED\Covid\_MaterialesCOVID.cshtml" />
-    <Content Include="Views\PEED\Covid\_MaterialCOVID_SoloLectura.cshtml" />
-    <Content Include="Views\PEED\Covid\_MaterialesCOVID_Evaluado.cshtml" />
-    <Content Include="Views\PEED\Covid\_Editar_MaterialCovid.cshtml" />
-    <Content Include="Views\Indicador\IndicadorRechazosRomLab.cshtml" />
-    <Content Include="Views\Indicador\IndicadorRechazosLab.cshtml" />
+    <Content Include="Views\PEED\ReporteResultado.cshtml" />
+    <Content Include="Views\PEED\_ReporteResultado.cshtml" />
+    <Content Include="Views\PEED\_Panel_Laboratorios.cshtml" />
+    <Content Include="Views\PEED\_Panel_AgregarLaboratorio.cshtml" />
+    <Content Include="Views\PEED\_Crear_PanelLab.cshtml" />
+    <Content Include="Views\PEED\PanelLaboratorio.cshtml" />
+    <Content Include="Views\PEED\_PanelLaboratorio_Todos.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

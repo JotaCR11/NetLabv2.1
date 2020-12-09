@@ -30,9 +30,10 @@
 <div id="divmateriales"></div>
 <div style="padding-top:20px;">
     @*<button type="button" id="regresarevaluaciones" class="btn btn-primary">Volver a Evaluaciones</button>*@
-    @Html.RouteLink("Volver a Evaluaciones", new { controller="PEED", action="Evaluacion"}, new { @class="btn btn-primary"})
+    @Html.RouteLink("Volver a Evaluaciones", new { controller = "PEED", action = "Evaluacion" }, new { @class = "btn btn-primary" })
 </div>
 @section Scripts{
+    @Scripts.Render("~/bundles/jqueryalert")
     <script type="text/javascript">
         $(function () {
             CargarNuevoAgregarPanel();
@@ -81,27 +82,43 @@
                 e.preventDefault();
                 //var datoscompletos = RevisarDatosObligatoriosagregarpanel();
                 //if (datoscompletos == true) {
-                $.ajax({
-                    url: "/PEED/CrearPanel",
-                    type: "POST",
-                    cache: false,
-                    data: {
-                        IdEvaluacion: $("#evaluacionId").val(),
-                        NroCodigo: $("#NroCodigo").val(),
-                        Ordenamiento: $("#OrdenamientoEnum").val()
-                    },
-                    success: function (response) {
-                        $("#divpaneles").html(response);
-                        $("#divindex").show();
-                        $("#divagregarpanel").hide();
-                        //ObtenerPaneles(false);
-                        CargarNuevoAgregarPanel();
-                        return false;
-                    }
-                });
-                //} else {
-                //    $("#btnAgregarPanel").prop("disabled", "disabled");
-                //}
+                if ($("#NroCodigo").val() != undefined && $("#NroCodigo").val() != "" && $("#NroCodigo").val().trim() != "" && $("#OrdenamientoEnum").val() > 0) {
+                    $.ajax({
+                        url: "/PEED/VerificarExistePanel",
+                        type: "GET",
+                        cache: false,
+                        data: {
+                            NroCodigo: $("#NroCodigo").val(),
+                            Ordenamiento: $("#OrdenamientoEnum").val()
+                        },
+                        success: function (response) {
+                            if (response) {
+                                jAlert('Ya existe un panel con este código y ordenamiento!', 'Alerta');
+                            } else {
+                                $.ajax({
+                                    url: "/PEED/CrearPanel",
+                                    type: "POST",
+                                    cache: false,
+                                    data: {
+                                        IdEvaluacion: $("#evaluacionId").val(),
+                                        NroCodigo: $("#NroCodigo").val(),
+                                        Ordenamiento: $("#OrdenamientoEnum").val()
+                                    },
+                                    success: function (response) {
+                                        $("#divpaneles").html(response);
+                                        $("#divindex").show();
+                                        $("#divagregarpanel").hide();
+                                        //ObtenerPaneles(false);
+                                        CargarNuevoAgregarPanel();
+                                        return false;
+                                    }
+                                });
+                            }
+                        }
+                    });
+                } else {
+                    jAlert('Nro. de Código y Ordenamiento son requeridos!', 'Alerta');
+                }
             });
         }
 
@@ -150,5 +167,6 @@
                 }
             });
         }
+
     </script>
 }
