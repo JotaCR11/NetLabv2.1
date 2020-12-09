@@ -159,6 +159,7 @@
         }
 
         function AgregarMaterial() {
+
             $("#btnGuardarMaterial").click(function (e) {
                 e.preventDefault();
                 var EspecieF = document.getElementById("EspecieF").checked;
@@ -195,7 +196,36 @@
                         DensidadPeso: $("#DensidadPeso").val(),
                         DensidadFA: $("#DensidadFA").val(),
                         DensidadVA: $("#DensidadVA").val(),
-                        Orden: $("#indxmaterialeditar").val()
+                        Orden: $("#indxmaterialeditar").val(),
+                        Respuesta: $("#indxmaterialeditar").val()
+                    },
+                    success: function (response) {
+                        $("#divmateriales").html(response);
+                        $("#divindex").show();
+                        CargarEditarMaterial();
+                        $("#diveditarmaterial").hide();
+                        EditarSiguienteMaterial($("#idmaterialeditar").val());
+                        return false;
+                    }
+                });
+                //} else {
+                //    $("#btnAgregarPanel").prop("disabled", "disabled");
+                //}
+            });
+            $("#btnGuardarMaterialCovid").click(function (e) {
+                e.preventDefault();
+                var Respuesta = $("#idmaterialeditar").val();
+                console.log(Respuesta);
+                $.ajax({
+                    url: "/PEED/EditarMaterialCovid",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        idMaterialCovid: $("#idmaterialeditar").val(),
+                        IdPanel: $("#panelId").val(),
+                        //
+                        Orden: $("#indxmaterialeditar").val(),
+                        Respuesta: $("#ddlResultadoMuestraCovid").val()
                     },
                     success: function (response) {
                         $("#divmateriales").html(response);
@@ -235,7 +265,7 @@
                 contentType: 'application/json',
                 data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
                 success: function (response) {
-                    //console.log("response: ", response);
+                    console.log("response: ", response);
                     $("#divmateriales").html(response);
                     //$("#divpaneles").show();
                     CargarEditarMaterial();

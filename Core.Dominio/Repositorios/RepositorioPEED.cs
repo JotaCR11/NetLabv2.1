@@ -36,7 +36,7 @@ namespace Core.Dominio.Repositorios
         {
             return false;
         }
-        public List<PEEDEvaluacion> ObtenerEvaluaciones()
+        public List<PEEDEvaluacion> ObtenerEvaluaciones(int idLaboratorioUsuario)
         {
             using (var db = DBContext.GetInstance())
             {
@@ -44,10 +44,11 @@ namespace Core.Dominio.Repositorios
                        .Include(x => x.EstablecimientoEvaluado)
                        .Include(x => x.EstablecimientoEvaluador)
                        .Include(x => x.Enfermedad)
+                       .Where(x => x.IdLaboratorioEvaluador == idLaboratorioUsuario)
                        .ToList();
             }
         }
-        public List<PEEDEvaluacion> ObtenerEvaluaciones(string filtro)
+        public List<PEEDEvaluacion> ObtenerEvaluaciones(string filtro, int idLaboratorioUsuario)
         {
             using (var db = DBContext.GetInstance())
             {
@@ -55,7 +56,9 @@ namespace Core.Dominio.Repositorios
                         .Include(x => x.EstablecimientoEvaluado)
                         .Include(x => x.EstablecimientoEvaluador)
                         .Include(x => x.Enfermedad)
-                        .Where(x => x.Nombre.ToLower().Contains(filtro.ToLower())).ToList();
+                        .Where(x => x.Nombre.ToLower().Contains(filtro.ToLower()) ||
+                                    x.IdLaboratorioEvaluador == idLaboratorioUsuario
+                        ).ToList();
             }
         }
         public string ObtenerNombreEvaluacion(int idEvaluacion)
@@ -93,7 +96,7 @@ namespace Core.Dominio.Repositorios
             }
         }
         //Registrador - Ingreso de Resultados
-        public List<PEEDEvaluacion> ObtenerEvaluacionesParaEvaluado()
+        public List<PEEDEvaluacion> ObtenerEvaluacionesParaEvaluado(int idLaboratorioUsuario)
         {
             using (var db = DBContext.GetInstance())
             {
@@ -111,7 +114,8 @@ namespace Core.Dominio.Repositorios
                        .Include(x => x.EstablecimientoEvaluador)
                        .Include(x => x.Enfermedad)
                        //.IncludeMany(x=> x.Panels)
-                       .Where(x => x.Estado >= (int)EstadoEvaluacion.Registrado)
+                       .Where(x => x.Estado >= (int)EstadoEvaluacion.Registrado &&
+                                   x.IdLaboratorioEvaluado == idLaboratorioUsuario)
                        .ToList();
 
                 foreach (var item in resultados)
@@ -147,27 +151,62 @@ namespace Core.Dominio.Repositorios
         #endregion
 
         #region Panel
-        public void AgregarPanel(PEEDPanel panel)
+        public void AgregarPanel(PEEDPanel panel, int idLaboratorio)
         {
             using (var db = DBContext.GetInstance())
             {
                 panel.FechaRegistro = DateTime.Now;
                 panel.Estado = 1;
                 db.Insert(panel);
-                List<PEEDMaterial> materiales = new List<PEEDMaterial>();
-                for (int i = 1; i < 21; i++)
+
+                switch (idLaboratorio)
                 {
-                    materiales.Add(new PEEDMaterial
-                    {
-                        IdPanel = panel.IdPanel,
-                        NroCodigo = $"P-I-{i:00}",
-                        FechaRegistro = panel.FechaRegistro,
-                        UsuarioRegistro = panel.UsuarioRegistro,
-                        Orden = i
-                    });
+                    case 977:
+                        List<PEEDMaterial> materiales = new List<PEEDMaterial>();
+                        //
+                        for (int i = 1; i < 21; i++)
+                        {
+                            materiales.Add(new PEEDMaterial
+                            {
+                                IdPanel = panel.IdPanel,
+                                NroCodigo = $"P-I-{i:00}",
+                                FechaRegistro = panel.FechaRegistro,
+                                UsuarioRegistro = panel.UsuarioRegistro,
+                                Orden = i
+                            });
+                        }
+
+                        db.InsertBatch(materiales);
+                        break;
+                    case 995:
+                        List<PEEDMaterialCOVID> materialesCOVID = new List<PEEDMaterialCOVID>();
+                        //01.CoV2.1.20
+                        //
+                        for (int i = 1; i < 11; i++)
+                        {
+                            materialesCOVID.Add(new PEEDMaterialCOVID
+                            {
+                                IdPanel = panel.IdPanel,
+                                NroCodigo = $"{i:00}.CoV2.1.20",
+                                FechaRegistro = panel.FechaRegistro,
+                                UsuarioRegistro = panel.UsuarioRegistro,
+                                Orden = i
+                            });
+                        }
+                        try
+                        {
+                            db.InsertBatch(materialesCOVID);
+
+                        }
+                        catch (Exception ex )
+                        {
+                            throw ex;
+                        }
+                        break;
+                    default:
+                        break;
                 }
 
-                db.InsertBatch(materiales);
             }
         }
         public List<PEEDPanel> ObtenerPaneles(int idEvaluacion)
@@ -232,6 +271,20 @@ namespace Core.Dominio.Repositorios
                 return db.Query<PEEDMaterial>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
             }
         }
+        public List<PEEDMaterialCOVID> ObtenerMaterialesCOVID(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMaterialCOVID>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel).ToList();
+            }
+        }
+        public List<PEEDMaterialCOVID> ObtenerMaterialesCOVID(int idPanel, string nroCodigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMaterialCOVID>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
+            }
+        }
         public void EditarMaterial(PEEDMaterial material)
         {
             using (var db = DBContext.GetInstance())
@@ -250,11 +303,28 @@ namespace Core.Dominio.Repositorios
                 db.Update(dbmaterial);
             }
         }
+        public void EditarMaterialCovid(PEEDMaterialCOVID material)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var dbmaterial = db.SingleById<PEEDMaterialCOVID>(material.idMaterialCovid);
+                dbmaterial.Respuesta = material.Respuesta;
+
+                db.Update(dbmaterial);
+            }
+        }
         public PEEDMaterial ObtenerMaterialPorId(int idMaterial)
         {
             using (var db = DBContext.GetInstance())
             {
                 return db.SingleById<PEEDMaterial>(idMaterial);
+            }
+        }
+        public PEEDMaterialCOVID ObtenerMaterialCovidPorId(int idMaterialCovid)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.SingleById<PEEDMaterialCOVID>(idMaterialCovid);
             }
         }
         public PEEDMaterial ObtenerSiguienteMaterialPorIdAnterior(int idMaterial)
