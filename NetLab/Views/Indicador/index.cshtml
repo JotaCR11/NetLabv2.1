@@ -168,10 +168,12 @@
             return e.mes;
         });
 
+        console.log(labels);
         var values = Lista.map(function (e) {
             return e.porcOportunidad;
         });
 
+        console.log(values);
         var chartPluginLineaHorizontal = {
             afterDraw: function(chartobj) {
                 if (chartobj.options.lines) {
@@ -204,7 +206,7 @@
 
         var ctx = document.getElementById('myChart').getContext('2d');
         var myChart = new Chart(ctx, {
-            type: 'line',
+            type: 'bar',
             data: {
                 labels: labels,
                 datasets: [{
