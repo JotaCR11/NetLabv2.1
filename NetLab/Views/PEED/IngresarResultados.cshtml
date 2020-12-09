@@ -16,7 +16,7 @@
     <div id="divmateriales" style="padding-top:25px;"></div>
     @if (ingresoResultados)
     {
-        @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarEvaluacionEvaluado", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+        @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanelEvaluado", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
         <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
     }
 </div>

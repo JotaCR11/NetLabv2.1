@@ -21,5 +21,19 @@ namespace BusinessLayer
                 return Indicador.GetOportunidadResultado(tipoIdicador, fechaDesde, fechaHasta, idExamenAgrupado, idLaboratorio);
             }
         }
+        public List<Model.ViewData.RechazosINS> GetRechazosRom(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
+        {
+            using (var Indicador = new IndicadorDal())
+            {
+                return Indicador.GetRechazosRom(fechaDesde, fechaHasta, idExamenAgrupado);
+            }
+        }
+        public List<Model.ViewData.RechazosINS> GetRechazosLab(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
+        {
+            using (var Indicador = new IndicadorDal())
+            {
+                return Indicador.GetRechazosLab(fechaDesde, fechaHasta, idExamenAgrupado);
+            }
+        }
     }
 }

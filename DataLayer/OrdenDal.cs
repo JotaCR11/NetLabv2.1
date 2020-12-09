@@ -13,6 +13,7 @@ using static Model.ResultadoWebService;
 using System.Net;
 using System.IO;
 using Utilitario;
+using Enums;
 
 namespace DataLayer
 {
@@ -57,6 +58,8 @@ namespace DataLayer
             InputParameterAdd.DateTime(objCommand, "fechaReevaluacionFicha", orden.fechaReevaluacionFicha);
             InputParameterAdd.Int(objCommand, "estatus", orden.estatus);
             InputParameterAdd.Varchar(objCommand, "codigoOrden", orden.codigoOrden);
+            //InputParameterAdd.Int(objCommand, "tipoeesstomamuestra", (int)orden.TipoEESSTomaMuestra);
+            //InputParameterAdd.Varchar(objCommand, "nombreeesstipomuestra", orden.NombreEESSTipoMuestra);
             OutputParameterAdd.Varchar(objCommand, "newCodigoOrden", 11);
             OutputParameterAdd.UniqueIdentifier(objCommand, "newIdOrden");
             OutputParameterAdd.Varchar(objCommand, "nombreEstablecimiento", 255);
@@ -1777,6 +1780,8 @@ namespace DataLayer
                                 obj.ConComponente = reader["Componente"] == DBNull.Value ? "" : reader["Componente"].ToString();
                                 //obj.ConFechAddExamen = reader["FechaAgregarExamenLAB"] == DBNull.Value ? "" : reader["FechaAgregarExamenLAB"].ToString();
                                 obj.Telefono = reader["celular1"].ToString();
+                                obj.TipoEESSTomaMuestra = reader["TipoEESSTomaMuestra"] == DBNull.Value ? TipoEstablecimiento.SinSeleccion : (TipoEstablecimiento)((int)reader["TipoEESSTomaMuestra"]);
+                                obj.NombreEESSTipoMuestra = reader["NombreEESSTipoMuestra"].ToString();
                                 listaOrdenes.Add(obj);
                             }
                         }
