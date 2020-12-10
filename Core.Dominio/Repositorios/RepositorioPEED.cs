@@ -710,7 +710,7 @@ namespace Core.Dominio.Repositorios
                 var panelLab = db.SingleById<PEEDPanelLaboratorio>(idPanelLaboratorio);
                 panelLab.Panel = db.SingleById<PEEDPanel>(panelLab.IdPanel);
                 panelLab.Panel.Evaluacion = db.SingleById<PEEDEvaluacion>(panelLab.Panel.IdEvaluacion);
-
+                panelLab.LaboratorioEvaluado = db.SingleById<Establecimiento>(panelLab.IdLaboratorioEvaluado);
                 return panelLab;
             }
         }
