@@ -293,5 +293,13 @@ namespace Core.Modelo
         {
             public int LaboratorioEvaluado { get; set; }
         }
+
+        public class PEEDPanelLaboratorioVM:PEED.PEEDBase
+        {
+            public int Ordenamiento { get; set; }
+            public string NroCodigo { get; set; }
+            public int IdLaboratorioEvaluado { get; set; }
+            
+        }
     }
 }

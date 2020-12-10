@@ -172,12 +172,12 @@ namespace NetLab.Controllers
             return PartialView("_Crear_PanelLab", new PEEDPanelLaboratorio { IdPanel = idPanel });
         }
 
-        [HttpPost]
-        public ActionResult AsignarLaboratorioAPanel(PEEDPanelLaboratorio panelLab)
-        {
-            _repoPEED.AsignarLaboratorioAPanel(panelLab);
-            return RedirectToAction("ObtenerLaboratoriosPorPanel", new { idPanel = panelLab.IdPanel });
-        }
+        //[HttpPost]
+        //public ActionResult AsignarLaboratorioAPanel(VMPEED.PEEDPanelLaboratorioVM panelLab)
+        //{
+        //    _repoPEED.AsignarLaboratorioAPanel(panelLab);
+        //    return RedirectToAction("ObtenerLaboratoriosPorPanel", new { idPanel = panelLab.IdPanel });
+        //}
         public ActionResult ObtenerLaboratoriosPorPanel(int idPanel)
         {
             var establecimientos = _repoPEED.ObtenerLaboratoriosEvaluadosPorPanel(idPanel);
@@ -203,8 +203,10 @@ namespace NetLab.Controllers
             return View();
         }
         [HttpPost]
-        public ActionResult CrearPanelLaboratorio(PEEDPanelLaboratorio panelLab)
+        public ActionResult CrearPanelLaboratorio(VMPEED.PEEDPanelLaboratorioVM panelLab)
         {
+            panelLab.UsuarioRegistro = Logueado.idUsuario;
+            panelLab.FechaRegistro = DateTime.Now;
             _repoPEED.AsignarLaboratorioAPanel(panelLab);
             return RedirectToAction("ObtenerTodosPanelLaboratorio");
         }
@@ -390,7 +392,7 @@ namespace NetLab.Controllers
         }
         public JsonResult VerificarAsignarPanelLaboratorio(VMPEED.PEEDPanel panel)
         {
-            var existePanel = _repoPEED.VerificarAsignarPanelLab(panel.IdPanel, panel.LaboratorioEvaluado, panel.Ordenamiento);
+            var existePanel = _repoPEED.VerificarAsignarPanelLab(panel.NroCodigo, panel.LaboratorioEvaluado, panel.Ordenamiento);
 
             return Json(existePanel, JsonRequestBehavior.AllowGet);
         }
