@@ -1,47 +1,14 @@
 ﻿@using Core.Modelo;
 @model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>, List<PEED.PEEDPanelLaboratorioMaterial>>
 @{
-    ViewBag.Title = "Resultados";
     Layout = null;
+    //ViewBag.Dataset = Model;
+    var Modelx = new List<Model.ViewData.OportunidadResultado>();
 }
-<style type="text/css">
-    .clearboth {
-        clear: both !important;
-    }
-    body{
-        padding-left:20px;
-        padding-right:20px;
-        padding-top:0px !important;
-    }
-    .page-breaker {
-        display: block;
-        clear: both;
-        page-break-after: always;
-    }
-    .morado{
-        background-color:mediumpurple;
-    }
-    .celeste{
-        background-color:deepskyblue;
-    }
-    .mostaza {
-        background-color: #FFDB58;
-    }
-
-    .cabeceraamarilla {
-        background-color: lightyellow !important;
-        color: black !important;
-    }
-
-    .cabeceraroja {
-        background-color: red !important;
-        color: black !important;
-    }
-</style>
 <!DOCTYPE html>
+
 <html>
 <head>
-    <title>Reporte de Resultados</title>
     <link href="~/Content/jquery-ui.css" rel="stylesheet" />
     <link href="~/Content/bootstrap.css" rel="stylesheet" />
     <link href="~/Content/site.css" rel="stylesheet" />
@@ -49,325 +16,425 @@
     <script src="~/Scripts/jquery-ui-1.12.1.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.min.js"></script>
     <meta name="viewport" content="width=device-width" />
-    <script type="text/javascript">
-        $(function () {
-            Function.prototype.bind = Function.prototype.bind || function (thisp) {
-                var fn = this;
-                return function () {
-                    return fn.apply(thisp, arguments);
-                };
-            };
-            var super$setLineDash = CanvasRenderingContext2D.prototype.setLineDash;
-            CanvasRenderingContext2D.prototype.setLineDash = function override$setLineDash(segments) {
-                if (segments.length === 0) {
-                    return;
-                }
-                super$setLineDash.bind(this)(segments);
-            };
-
-            var chartPluginLineaHorizontal = {
-                afterDraw: function (chartobj) {
-                    if (chartobj.options.lines) {
-                        var ctx = chartobj.chart.ctx;
-                        for (var idx = 0; idx < chartobj.options.lines.length; idx++) {
-                            var line = chartobj.options.lines[idx];
-                            line.iniCoord = [0, 0];
-                            line.endCoord = [0, 0];
-                            line.color = line.color ? line.color : "red";
-                            line.label = line.label ? line.label : "";
-                            if (line.type == "horizontal" && line.y) {
-                                line.iniCoord[1] = line.endCoord[1] = chartobj.scales["y-axis-0"].getPixelForValue(line.y);
-                                line.endCoord[0] = chartobj.chart.width;
-                            } else if (line.type == "vertical" && line.x) {
-                                line.iniCoord[0] = line.endCoord[0] = chartobj.scales["x-axis-0"].getPixelForValue(line.x);
-                                line.endCoord[1] = chartobj.chart.height;
-                            }
-                            ctx.beginPath();
-                            ctx.moveTo(line.iniCoord[0], line.iniCoord[1]);
-                            ctx.lineTo(line.endCoord[0], line.endCoord[1]);
-                            ctx.strokeStyle = line.color;
-                            ctx.stroke();
-                            ctx.fillStyle = line.color;
-                            ctx.fillText(line.label, line.iniCoord[0] + 3, line.iniCoord[1] + 3);
-                        }
-                    }
-                }
-            }
-            Chart.pluginService.register(chartPluginLineaHorizontal);
-
-            var ctxBar = document.getElementById("divbarChart").getContext('2d');
-            var barChartData = {
-                //labels: "['0.00 %','10.00 %','20.00 %','30.00 %',40.00 %,50.00 %,60.00 %,70.00 %,80.00 %,90.00 %,100.00 %]",
-                labels: ['Concordancia en el Resultado','Concordancia de Especie','Concordancia de Estadío','Concordancia de Densidad'],
-                datasets: [
-                    {
-                        //barPercentage: 0.5,
-                        //barThickness: 6,
-                        //maxBarThickness: 8,
-                        //minBarLength: 2,
-                        fillColor: "#8DB986",
-                        strokeColor: "#8DB986",
-                        highlightFill: "#ACCE91",
-                        highlightStroke: "#ACCE91",
-                        //data: [95.5, 81.3, 90, 50],
-                        data: @Html.Raw(ViewBag.Datos),
-                        label: 'Concordancia (%)'
-                    }
-                ],
-                //fill: true,
-                scaleGridLineColor: "#000"
-            }
-
-            var options = {
-                responsive: true,
-                //legend: { display: false },
-                title: { display: true, text: 'Concordancia obtenida en el PEEC de Malaria' },
-                rotation: -0.7 * Math.PI,
-                scales: {
-                    yAxes: [{
-                        ticks: {
-                            beginAtZero: true,
-                            max: 100,
-                            min: 0,
-                            stepSize: 20
-                        },
-                        scaleLabel: {
-                            display: true,
-                            labelString: '% de Concordancia'
-                        }
-                    }]
-                }
-            };
-
-            var myBarChart = new Chart(ctxBar, {
-                type: 'bar',
-                data: barChartData,
-                options: options
-            });
-        });
-    </script>
+    <title>Reporte de Resultados</title>
+    <link rel="stylesheet" type="text/css" href="~/Content/resultados.css" />
 </head>
-<body>
-    
-    <div class="page-header">
-        <h1>Programa de Evaluación Externa de la Calidad (PEEC) En el Diagnóstico por gota gruesa y Frotis de Malaria por la Coloración Giensa</h1>
-    </div>
-
-    <div class="row">
-        <div class="clearboth">
-            <div class="page-header">
-                <h1><small>Laboratorio Evaluado: @Model.Item1.LaboratorioEvaluado</small></h1>
-            </div>
+<body class="MarcaAgua">
+    <div id="reporte" style="text-align: center;">
+        <div class="page-header" style="text-align: center !important;">
+            <h1>
+                El Programa de Evaluación Externa de la Calidad para el Diagnóstico<br />
+                Microscópico de la Malaria (PEEC)
+            </h1>
         </div>
-    </div>
 
-    <div class="row page-breaker">
-        <div class="clearboth">
-            <div class="table-responsive2 col-md-10 col-xs-12">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Código</th>
-                            <th colspan="7" class="cabeceraamarilla">Laboratorio Evaluado</th>
-                            <th colspan="7" class="cabeceraroja">Resultado del Panel</th>
-                        </tr>
-                        <tr>
-                            <th></th>
-                            <th class="cabeceraamarilla">RESULTADO-LAB</th>
-                            <th class="cabeceraamarilla">VA-LAB</th>
-                            <th class="cabeceraamarilla">VS-LAB</th>
-                            <th class="cabeceraamarilla">Parasitemia P. vivax (EAS+ESS)</th>
-                            <th class="cabeceraamarilla">FA-LAB</th>
-                            <th class="cabeceraamarilla">FS-LAB</th>
-                            <th class="cabeceraamarilla">Parasitemia P. falciparum (EAS)</th>
-                            <th class="cabeceraroja">RESULTADO</th>
-                            <th class="cabeceraroja">VA</th>
-                            <th class="cabeceraroja">VS</th>
-                            <th class="cabeceraroja">Parasitemia P. vivax (EAS+ESS)</th>
-                            <th class="cabeceraroja">FA</th>
-                            <th class="cabeceraroja">FS</th>
-                            <th class="cabeceraroja">Parasitemia P. falciparum (EAS)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @for (int i = 0; i < 20; i++)
-                        {
-                            var item3 = Model.Item3[i];
-                            var item2 = Model.Item2[i];
+        <div class="row page-breaker">
+            <div class="clearboth">
+                <div class="table-responsive2 col-md-10 col-xs-12">
+                    <table class="table table-bordered">
+                        <thead>
                             <tr>
-                                <td>@item2.NroCodigo</td>
-                                <td>@(item3.MaterialEvaluador.EspecieV?"V":"")@(item3.MaterialEvaluador.EspecieF?"F":"")</td>
-                                <td>@(item3.MaterialEvaluador.EstadioVA?"X":"0")</td>
-                                <td>@(item3.MaterialEvaluador.EstadioVS?"X":"0")</td>
-                                <td>@item3.MaterialEvaluador.DensidadVA</td>
-                                <td>@(item3.MaterialEvaluador.EstadioFA?"X":"0")</td>
-                                <td>@(item3.MaterialEvaluador.EstadioFS?"X":"0")</td>
-                                <td>@item3.MaterialEvaluador.DensidadFA</td>
-                                <td>@(item3.EspecieVEvaluado?"V":"")@(item3.EspecieFEvaluado?"F":"")</td>
-                                <td>@(item3.EstadioVAEvaluado?"X":"0")</td>
-                                <td>@(item3.EstadioVSEvaluado?"X":"0")</td>
-                                <td>@item3.DensidadVAEvaluado</td>
-                                <td>@(item3.EstadioFAEvaluado?"X":"0")</td>
-                                <td>@(item3.EstadioFSEvaluado?"X":"0")</td>
-                                <td>@item3.DensidadFAEvaluado</td>
+                                <th>Código</th>
+                                <th colspan="7" class="cabeceraamarilla">Laboratorio Evaluado</th>
+                                <th colspan="7" class="cabeceraroja">Resultado del Panel</th>
                             </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <div class="row page-breaker">
-        <div class="clearboth">
-            <div class="table-responsive2 col-md-6 col-xs-12">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Concordancia en el Resultado</th>
-                            <th>Concordancia de Especie</th>
-                            <th>Concordancia de Estadío</th>
-                            <th>Concordancia de Densidad</th>
-                        </tr>
-                    </thead>
-                    <tr>
-                        <td>@string.Format("{0:0.##}", Model.Item1.Resultado * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.Especie * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.Estadio * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.Densidad * 100) %</td>
-                    </tr>
-                </table>
-            </div>
-
-            <div class="table-responsive2 col-md-10 col-xs-12" style="padding-top:10px;">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th colspan="3">Resultado</th>
-                            <th colspan="3">P. Vivax</th>
-                            <th colspan="3">P. Falciparum</th>
-                        </tr>
-                        <tr>
-                            <th>VPN %</th>
-                            <th>VPP %</th>
-                            <th>Kappa</th>
-                            <th>VPN %</th>
-                            <th>VPP %</th>
-                            <th>Kappa</th>
-                            <th>VPN %</th>
-                            <th>VPP %</th>
-                            <th>Kappa</th>
-                        </tr>
-                    </thead>
-                    <tr>
-                        <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPP * 100) %</td>
-                        <td>@Model.Item1.ResultadoKappa</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.PVVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.PVVPP * 100) %</td>
-                        <td>@Model.Item1.PVKappa</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.PFVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.PFVPP * 100) %</td>
-                        <td>@Model.Item1.PFKappa</td>
-                    </tr>
-                </table>
-            </div>
-
-            <div class="table-responsive2 col-md-12 col-xs-12" style="padding-top:10px;">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th colspan="12">ESTADIO</th>
-                        </tr>
-                        <tr>
-                            <th colspan="2">asexual</th>
-                            <th colspan="2">sexual</th>
-                            <th colspan="2">asexual</th>
-                            <th colspan="2">sexual</th>
-                            <th colspan="4">Kappa</th>
-                        </tr>
-                        <tr>
-                            <th>VPN</th>
-                            <th>VPP</th>
-                            <th>VPN</th>
-                            <th>VPP</th>
-                            <th>VPN</th>
-                            <th>VPP</th>
-                            <th>VPN</th>
-                            <th>VPP</th>
-                            <th>P.Vivax asexual</th>
-                            <th>P.Vivax sexual</th>
-                            <th>P.Falciparum asexual</th>
-                            <th>P.Falciparum sexual</th>
-                        </tr>
-                    </thead>
-                    <tr>
-                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPP * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPP * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPP * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPN * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPP * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVSexual * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFAsexual * 100) %</td>
-                        <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFSexual * 100) %</td>
-                    </tr>
-                </table>
-            </div>
-
-            <div class="table-responsive2 col-md-6 col-xs-12" style="padding-top:10px;">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th colspan="4">ESTADIO</th>
-                        </tr>
-                        <tr>
-                            <th colspan="4">Kappa</th>
-                        </tr>
-                        <tr>
-                            <th>P.Vivax asexual</th>
-                            <th>P.Vivax sexual</th>
-                            <th>P.Falciparum asexual</th>
-                            <th>P.Falciparum sexual</th>
-                        </tr>
-                    </thead>
-                    <tr>
-                        <td>@Model.Item1.EstadioKVAsexual</td>
-                        <td>@string.Format("{0:0.#}", Model.Item1.EstadioKVSexual)</td>
-                        <td>@Model.Item1.EstadioKFAsexual</td>
-                        <td>@string.Format("{0:0.#}", Model.Item1.EstadioKFSexual)</td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-    </div>
-    <div class="row page-breaker">
-        <div class="clearboth">
-            <div style="clear:both;">
-                <div class="col-md-6 col-xs-12 col-md-offset-3">
-                    <!--       Chart.js Canvas Tag -->
-                    <canvas id="divbarChart" style="display: block;width: 700px;height: 500px;"></canvas>
+                            <tr>
+                                <th></th>
+                                <th class="cabeceraamarilla">RESULTADO-LAB</th>
+                                <th class="cabeceraamarilla">VA-LAB</th>
+                                <th class="cabeceraamarilla">VS-LAB</th>
+                                <th class="cabeceraamarilla">Parasitemia P. vivax (EAS+ESS)</th>
+                                <th class="cabeceraamarilla">FA-LAB</th>
+                                <th class="cabeceraamarilla">FS-LAB</th>
+                                <th class="cabeceraamarilla">Parasitemia P. falciparum (EAS)</th>
+                                <th class="cabeceraroja">RESULTADO</th>
+                                <th class="cabeceraroja">VA</th>
+                                <th class="cabeceraroja">VS</th>
+                                <th class="cabeceraroja">Parasitemia P. vivax (EAS+ESS)</th>
+                                <th class="cabeceraroja">FA</th>
+                                <th class="cabeceraroja">FS</th>
+                                <th class="cabeceraroja">Parasitemia P. falciparum (EAS)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < 20; i++)
+                            {
+                                var item3 = Model.Item3[i];
+                                var item2 = Model.Item2[i];
+                                <tr>
+                                    <td>@item2.NroCodigo</td>
+                                    <td>@(item3.MaterialEvaluador.EspecieV?"V":"")@(item3.MaterialEvaluador.EspecieF?"F":"")</td>
+                                    <td>@(item3.MaterialEvaluador.EstadioVA?"X":"0")</td>
+                                    <td>@(item3.MaterialEvaluador.EstadioVS?"X":"0")</td>
+                                    <td>@item3.MaterialEvaluador.DensidadVA</td>
+                                    <td>@(item3.MaterialEvaluador.EstadioFA?"X":"0")</td>
+                                    <td>@(item3.MaterialEvaluador.EstadioFS?"X":"0")</td>
+                                    <td>@item3.MaterialEvaluador.DensidadFA</td>
+                                    <td>@(item3.EspecieVEvaluado?"V":"")@(item3.EspecieFEvaluado?"F":"")</td>
+                                    <td>@(item3.EstadioVAEvaluado?"X":"0")</td>
+                                    <td>@(item3.EstadioVSEvaluado?"X":"0")</td>
+                                    <td>@item3.DensidadVAEvaluado</td>
+                                    <td>@(item3.EstadioFAEvaluado?"X":"0")</td>
+                                    <td>@(item3.EstadioFSEvaluado?"X":"0")</td>
+                                    <td>@item3.DensidadFAEvaluado</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
                 </div>
             </div>
+        </div>
+        <br />
+        <br />
+        <div class="row">
+            <div class="clearboth">
+                <div class="page-header">
+                    <h1><small>Laboratorio Evaluado: @Model.Item1.LaboratorioEvaluado</small></h1>
+                </div>
+                <div class="table-responsive col-md-6 col-xs-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Concordancia en el Resultado</th>
+                                <th>Concordancia de Especie</th>
+                                <th>Concordancia de Estadío</th>
+                                <th>Concordancia de Densidad</th>
+                            </tr>
+                        </thead>
+                        <tr>
+                            <td>@string.Format("{0:0.##}", Model.Item1.Resultado * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.Especie * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.Estadio * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.Densidad * 100) %</td>
+                        </tr>
+                    </table>
+                </div>
 
-            <div class="clearboth" style="padding-top:10px;">
-                <span class="clearboth">Concordancia en el Resultado Aceptable 95 - 100 % No aceptable < 95%</span><br />
-                <span class="clearboth">Concordancia en la Especie Aceptable 95 - 100 % No aceptable < 95%</span><br />
-                <span class="clearboth">Concordancia en el Estadío Aceptable 80 - 100 % No aceptable < 80%</span><br />
-                <span class="clearboth">Concordancia en la Densidad Parasitaria Aceptable 50 - 100 % No aceptable < 50%</span>
+                <div class="table-responsive col-md-10 col-xs-12" style="padding-top:10px;">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th colspan="3">Resultado</th>
+                                <th colspan="3">P. Vivax</th>
+                                <th colspan="3">P. Falciparum</th>
+                            </tr>
+                            <tr>
+                                <th>VPN %</th>
+                                <th>VPP %</th>
+                                <th>Kappa</th>
+                                <th>VPN %</th>
+                                <th>VPP %</th>
+                                <th>Kappa</th>
+                                <th>VPN %</th>
+                                <th>VPP %</th>
+                                <th>Kappa</th>
+                            </tr>
+                        </thead>
+                        <tr>
+                            <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPN * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPP * 100) %</td>
+                            <td>@Model.Item1.ResultadoKappa</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.PVVPN * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.PVVPP * 100) %</td>
+                            <td>@Model.Item1.PVKappa</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.PFVPN * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.PFVPP * 100) %</td>
+                            <td>@Model.Item1.PFKappa</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="table-responsive col-md-12 col-xs-12" style="padding-top:10px;">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th colspan="12">ESTADIO</th>
+                            </tr>
+                            <tr>
+                                <th colspan="2">asexual</th>
+                                <th colspan="2">sexual</th>
+                                <th colspan="2">asexual</th>
+                                <th colspan="2">sexual</th>
+                                <th colspan="4">Kappa</th>
+                            </tr>
+                            <tr>
+                                <th>VPN</th>
+                                <th>VPP</th>
+                                <th>VPN</th>
+                                <th>VPP</th>
+                                <th>VPN</th>
+                                <th>VPP</th>
+                                <th>VPN</th>
+                                <th>VPP</th>
+                                <th>P.Vivax asexual</th>
+                                <th>P.Vivax sexual</th>
+                                <th>P.Falciparum asexual</th>
+                                <th>P.Falciparum sexual</th>
+                            </tr>
+                        </thead>
+                        <tr>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPN * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPP * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPN * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPP * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPN * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPP * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPN * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPP * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVSexual * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFAsexual * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFSexual * 100) %</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="table-responsive col-md-6 col-xs-12" style="padding-top:10px;">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th colspan="4">ESTADIO</th>
+                            </tr>
+                            <tr>
+                                <th colspan="4">Kappa</th>
+                            </tr>
+                            <tr>
+                                <th>P.Vivax asexual</th>
+                                <th>P.Vivax sexual</th>
+                                <th>P.Falciparum asexual</th>
+                                <th>P.Falciparum sexual</th>
+                            </tr>
+                        </thead>
+                        <tr>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual)</td>
+                            <td>@string.Format("{0:0.#}", Model.Item1.EstadioKVSexual)</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFAsexual)</td>
+                            <td>@string.Format("{0:0.#}", Model.Item1.EstadioKFSexual)</td>
+                        </tr>
+                    </table>
+                </div>
             </div>
         </div>
-        <div class="clearboth" style="padding-top:10px;padding-right:10px;float:right;clear:both;">
-            <div style="text-align:center;">
-                <span>--------------------------------------------------------------</span><br />
-                <span>Blgo. Carlos Arturo Bartra More</span><br />
-                <span>Responsable</span><br />
-                <span>Laboratorio Supranacional de Malaria</span>
-            </div>
+        <br />
+        <br />
+        <div class="block">
+            <div style="margin-top: 25px !important;">
+                <div class="row">
+                    <canvas id="myChart"></canvas>
+                    <script>
+                        Function.prototype.bind = Function.prototype.bind || function (thisp) {
+                            var fn = this;
+                            return function () {
+                                return fn.apply(thisp, arguments);
+                            };
+                        };
+                        var super$setLineDash = CanvasRenderingContext2D.prototype.setLineDash;
+                        CanvasRenderingContext2D.prototype.setLineDash = function override$setLineDash(segments) {
+                            if (segments.length === 0) {
+                                return;
+                            }
+                            super$setLineDash.bind(this)(segments);
+                        };
+                        window.chartColors = {
+                            red: 'rgb(255, 99, 132)',
+                            orange: 'rgb(255, 159, 64)',
+                            yellow: 'rgb(255, 205, 86)',
+                            green: 'rgb(75, 192, 192)',
+                            blue: 'rgb(54, 162, 235)',
+                            purple: 'rgb(153, 102, 255)',
+                            grey: 'rgb(201, 203, 207)'
+                        };
+
+                        var Lista = @Html.Raw(Json.Encode(@ViewBag.Datos));
+                        var labelArray = [];
+                        var values = Lista.map(function (e, i) {
+                            var valor = e.replace(",", ".");
+                            console.log("indice: ", i);
+                            var textolabel = "";
+                            switch (i) {
+                                case 0:
+                                    textolabel = "Conc. en el Resultado";
+                                    break;
+                                case 1:
+                                    textolabel = "Conc. de Especie";
+                                    break;
+                                case 2:
+                                    textolabel = "Conc. de Estadio";
+                                    break;
+                                case 3:
+                                    textolabel = "Conc. de Densidad";
+                                    break;
+                            }
+
+                            labelArray.push(textolabel + " (" + valor + ")");
+                            return valor;
+                        });
+
+                        var chartPluginLineaHorizontal = {
+                            afterDraw: function(chartobj) {
+                                if (chartobj.options.lines) {
+                                    var ctx = chartobj.chart.ctx;
+                                    for (var idx = 0; idx < chartobj.options.lines.length; idx++) {
+                                        var line = chartobj.options.lines[idx];
+                                        line.iniCoord = [0,0];
+                                        line.endCoord = [0,0];
+                                        line.color = line.color ? line.color : "red";
+                                        line.label = line.label ? line.label : "";
+                                        if (line.type == "horizontal" && line.y) {
+                                            line.iniCoord[1] = line.endCoord[1] = chartobj.scales["y-axis-0"].getPixelForValue(line.y);
+                                            line.endCoord[0] = chartobj.chart.width;
+                                        } else if (line.type == "vertical" && line.x) {
+                                            line.iniCoord[0] = line.endCoord[0] = chartobj.scales["x-axis-0"].getPixelForValue(line.x);
+                                            line.endCoord[1] = chartobj.chart.height;
+                                        }
+                                        ctx.beginPath();
+                                        ctx.moveTo(line.iniCoord[0], line.iniCoord[1]);
+                                        ctx.lineTo(line.endCoord[0], line.endCoord[1]);
+                                        ctx.strokeStyle = line.color;
+                                        ctx.stroke();
+                                        ctx.fillStyle = line.color;
+                                        ctx.fillText(line.label, line.iniCoord[0] + 3, line.iniCoord[1] + 3);
+                                    }
+                                }
+                            }
+                        }
+                        Chart.pluginService.register(chartPluginLineaHorizontal);
+                        var ctx = document.getElementById('myChart').getContext('2d');
+                        var myChart = new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: labelArray,//['Concordancia en el Resultado', 'Concordancia de Especie', 'Concordancia de Estadio', 'Concordancia de Densidad'],
+                                datasets: [{
+                                    //label: "Porcentaje de Concordancia",
+                                    data: values,
+                                    borderColor: window.chartColors.gray,
+                                    backgroundColor: window.chartColors.blue,
+                                    borderWidth: 1
+                                }],
+                                fill: true,
+                            },
+                            options: {
+                                title: { display: true, text: 'Concordancia obtenida en el PEEC de Malaria' },
+                                legend: { display: true },
+                                scales: {
+                                    yAxes: [{
+                                        gridLines: {
+                                            display: false,
+                                            color: "black"
+                                        },
+                                        ticks: {
+                                            beginAtZero: true,
+                                            max: 100,
+                                            min: 0,
+                                            stepSize: 20,
+                                            suggestedMin: 50,
+                                            suggestedMax: 100
+                                        },
+                                        scaleLabel: {
+                                            display: true,
+                                            labelString: 'Porcentaje de Concordancia'
+                                        },
+                                    }]
+                                }
+                            }
+                        });
+                    </script>
+                </div>
+            </div><br />
+            <br /><br />
+            <br />
+
         </div>
     </div>
 </body>
 </html>
+<style type="text/css">
+    table {
+        width: 100%;
+        text-align: center;
+        border-collapse: collapse;
+        margin: 0 0 1em 0;
+        caption-side: top;
+    }
+
+    caption, td, th {
+        padding: 0.3em;
+    }
+
+    th, td {
+        border-bottom: 1px solid #999;
+        width: 25%;
+    }
+
+    caption {
+        font-weight: bold;
+        font-style: italic;
+    }
+
+    .LogoRegional {
+        width: auto;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .column-left {
+        height: 100px;
+        line-height: 100px;
+        margin-left: 0px;
+    }
+
+    .column-right {
+        height: 100px;
+        line-height: 100px;
+    }
+
+    .LogoInstitucional {
+        width: 30%;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    #fechaReporte {
+        position: fixed;
+        top: 330mm;
+        height: auto;
+        width: auto;
+        text-align: right;
+    }
+
+    #reporte {
+        width: 100%;
+        height: 325mm;
+        /*border: 1px solid #000000;*/
+        margin: auto auto auto auto;
+    }
+
+    #header {
+        position: relative;
+        top: 0px;
+        left: 0px;
+    }
+
+    .column2-leftIndicador {
+        float: left;
+        width: 70%;
+    }
+
+    .column2-rightIndicador {
+        float: right;
+        width: 25%;
+    }
+
+    .page-breaker {
+        display: block;
+        clear: both;
+        page-break-after: always;
+    }
+
+    .MarcaAgua {
+        background-image: url('../../img/Marcadeagua.png');
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+    }
+</style>
