@@ -92,10 +92,14 @@
             if (varFalciparum == true) {
                 $(".divFalciparum").removeClass("hidden");
                 if (varNegativo == true) {
-                    $("#EspecieNegativoEvaluado").prop('checked', false);
+                    $("#EspecieNegativoEvaluado").prop('checked', false);                    
                 }
             } else {
                 $(".divFalciparum").addClass("hidden");
+                $("#EstadioFSEvaluado").prop('checked', false);
+                $("#EstadioFAEvaluado").prop('checked', false);
+                $("#DensidadFAEvaluado").val(" ");
+                ValidacionEstadio();
             }
 
             if (varVivax == true) {
@@ -105,6 +109,10 @@
                 }
             } else {
                 $(".divVivax").addClass("hidden");
+                $("#EstadioVSEvaluado").prop('checked', false);
+                $("#EstadioVAEvaluado").prop('checked', false);
+                $("#DensidadVAEvaluado").val(" ");
+                ValidacionEstadio();
             }
 
         }

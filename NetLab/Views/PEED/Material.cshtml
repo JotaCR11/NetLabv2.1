@@ -20,7 +20,7 @@
 <div id="divindex" style="padding-top:25px;">
     <div id="divmateriales" style="padding-top:25px;"></div>
     @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanel", idPanel = ViewBag.IdPanel }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
-    <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
+    <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Registro de Panel</a>
 </div>
 
 <div style="padding-top:20px;">
@@ -54,7 +54,7 @@
                         if (response) {
                             jAlert('Existen Muestras sin resultados!', 'Alerta');
                         } else {
-                            jConfirm('¿Está seguro de finalizar la evaluación?', 'Confirmar Finalización', function (r) {
+                            jConfirm('¿Está seguro de finalizar el registro de Panel?', 'Confirmar Finalización', function (r) {
                                 if (r) {
                                     //console.log("href: ", $("#btnfinalizarevaluacionhdn").prop("href"));
                                     window.location = $("#btnfinalizarevaluacionhdn").prop("href");
@@ -107,6 +107,10 @@
                 }
             } else {
                 $(".divFalciparum").addClass("hidden");
+                $("#EstadioFS").prop('checked', false);
+                $("#EstadioFA").prop('checked', false);
+                $("#DensidadFA").val(" ");
+                ValidacionEstadio();
             }
 
             if (varVivax == true) {
@@ -116,6 +120,10 @@
                 }
             } else {
                 $(".divVivax").addClass("hidden");
+                $("#EstadioVS").prop('checked', false);
+                $("#EstadioVA").prop('checked', false);
+                $("#DensidadVA").val(" ");
+                ValidacionEstadio();
             }
 
         }
