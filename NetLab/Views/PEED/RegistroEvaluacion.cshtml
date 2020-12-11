@@ -1,9 +1,10 @@
 ﻿
 @{
-    ViewBag.Title = "PEED - Evaluaciones";
+    ViewBag.Title = "PEEC - Evaluaciones";
 }
 
 <h2 class="text-primary">Registro de Resultados</h2>
+<button id="btnIngles" class="btn btn-default btn-sm" onclick="LenguajeIngles();">Ingles</button><button id="btnEspanol" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanol();">Español</button>
 
 <div id="divindex">
     <fieldset class="default hidden">
@@ -58,6 +59,28 @@
                     $("#divevaluaciones").show();
                 }
             });
+        }
+
+        function LenguajeIngles() {
+            
+            $("#SEvaluacion").text("Evaluation");
+            $("#SLabEvaluador").text("Lab. Evaluator");
+            $("#SPanel").text("Panel");
+            $("#SEnfermedad").text("Disease");
+            $("#SEstado").text("State");
+            $("#SAcciones").text("Actions");
+            $("#btnIngles").addClass("hidden");
+            $("#btnEspanol").removeClass("hidden");
+        }
+        function LenguajeEspanol() {
+            $("#SEvaluacion").text("Evaluación");
+            $("#SLabEvaluador").text("Lab. Evaluador");
+            $("#SPanel").text("Panel");
+            $("#SEnfermedad").text("Enfermedad");
+            $("#SEstado").text("Estado");
+            $("#SAcciones").text("Acciones");
+            $("#btnIngles").removeClass("hidden");
+            $("#btnEspanol").addClass("hidden");
         }
     </script>
 }

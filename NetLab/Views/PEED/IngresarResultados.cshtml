@@ -7,7 +7,9 @@
 }
 <input type="hidden" id="IdPanelLaboratorio" name="IdPanelLaboratorio" value="@IdPanelLaboratorio" />
 <input type="hidden" id="IdPanel" name="IdPanel" value="@IdPanel" />
-<h2 class="text-primary">Registro de Resultados para Evaluación: @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
+<h2 class="text-primary"><text id="tituloRegistroResultado">Registro de Resultados para Evaluación:</text> @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
+<button id="btnInglesReg" class="btn btn-default btn-sm" onclick="LenguajeInglesReg();">Ingles</button>
+<button id="btnEspanolReg" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanolReg();">Español</button>
 
 <div id="diveditarmaterial" style="padding-top:10px;">
 </div>
@@ -151,12 +153,19 @@
                 cache: false,
                 data: { idPanelLaboratorioMaterial: idPanelLaboratorioMaterial },
                 success: function (response) {
+                    let aux = $("#txtidioma").val();
                     $("#diveditarmaterial").html(response);
                     $("#diveditarmaterial").show();
                     AgregarMaterial();
                     CancelarCrearMaterial();
                     ScrollearHastaArriba();
                     IniciarValores();
+                    
+                    if (aux == 1) {
+                        $("#btnInglesReg").click();
+                    } else {
+                        $("#btnEspanolReg").click();
+                    }
                 }
             });
         }
@@ -338,6 +347,55 @@
             if (document.getElementById("EstadioVSEvaluado").checked == true || document.getElementById("EstadioVAEvaluado").checked == true) {
                 $(".densidadva").removeClass("hidden");
             }
+        }
+
+        function LenguajeInglesReg(){
+            $("#tituloRegistroResultado").text("Registry of results for evaluation");
+            $("#groupMateriales").text("Sample");
+            $("#SEspecie").text("Species");
+            $("#EspecieNegativoReg").text("Negative");
+            $("#SEstadio").text("Stadium");
+            $("#SPFSexuado").text("PF. Sexed");
+            $("#SPFAsexuado").text("PF. Sexless");
+            $("#SPVSexuado").text("PV. Sexual");
+            $("#SPVAsexuado").text("PV. Asexual");
+            $("#SDensidad").text("Density");
+            $("#PFAsexuado").text("PF. Sexless");
+            $("#PVTotales").text("PV. Totals");
+            $("#tblCodigo").text("Code");
+            $("#tblEspecie").text("Species");
+            $("#tblEstadio").text("Stadium");
+            $("#tblDensidad").text("Density");
+            $("#tblAcciones").text("Actions");
+            $("#btnInglesReg").addClass("hidden");
+            $("#btnEspanolReg").removeClass("hidden");
+            $("#btnfinalizarevaluacion").text("End evaluation");
+            $("#txtidioma").val("1");
+            //console.log("--" + $("#txtidioma").val());
+        }
+        function LenguajeEspanolReg() {
+            $("#tituloRegistroResultado").text("Registro de Resultados para Evaluación");
+            $("#groupMateriales").text("Material/Muestra");
+            $("#SEspecie").text("ESPECIE");
+            //$("#EspecieNegativoReg").text("Negativo");
+            $("#EspecieNegativoReg").text("Negativo");
+            $("#SEstadio").text("ESTADIO");
+            $("#SPFSexuado").text("PF. Sexuado");
+            $("#SPFAsexuado").text("PF. Asexuado");
+            $("#SPVSexuado").text("PV. Sexuado");
+            $("#SPVAsexuado").text("PV. Asexuado");
+            $("#SDensidad").text("DENSIDAD");
+            $("#PFAsexuado").text("PF. Asexuado");
+            $("#PVTotales").text("PV. Totales");
+            $("#tblCodigo").text("Código");
+            $("#tblEspecie").text("Especie");
+            $("#tblEstadio").text("Estadio");
+            $("#tblDensidad").text("Densidad");
+            $("#tblAcciones").text("Acciones");
+            $("#btnInglesReg").removeClass("hidden");
+            $("#btnEspanolReg").addClass("hidden");
+            $("#btnfinalizarevaluacion").text("Finalizar evaluación");
+            $("#txtidioma").val("0");
         }
     </script>
 }
