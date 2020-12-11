@@ -9,6 +9,7 @@ using Rotativa.Options;
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.Mvc.Html;
@@ -171,12 +172,12 @@ namespace NetLab.Controllers
             return PartialView("_Crear_PanelLab", new PEEDPanelLaboratorio { IdPanel = idPanel });
         }
 
-        [HttpPost]
-        public ActionResult AsignarLaboratorioAPanel(PEEDPanelLaboratorio panelLab)
-        {
-            _repoPEED.AsignarLaboratorioAPanel(panelLab);
-            return RedirectToAction("ObtenerLaboratoriosPorPanel", new { idPanel = panelLab.IdPanel });
-        }
+        //[HttpPost]
+        //public ActionResult AsignarLaboratorioAPanel(VMPEED.PEEDPanelLaboratorioVM panelLab)
+        //{
+        //    _repoPEED.AsignarLaboratorioAPanel(panelLab);
+        //    return RedirectToAction("ObtenerLaboratoriosPorPanel", new { idPanel = panelLab.IdPanel });
+        //}
         public ActionResult ObtenerLaboratoriosPorPanel(int idPanel)
         {
             var establecimientos = _repoPEED.ObtenerLaboratoriosEvaluadosPorPanel(idPanel);
@@ -202,8 +203,10 @@ namespace NetLab.Controllers
             return View();
         }
         [HttpPost]
-        public ActionResult CrearPanelLaboratorio(PEEDPanelLaboratorio panelLab)
+        public ActionResult CrearPanelLaboratorio(VMPEED.PEEDPanelLaboratorioVM panelLab)
         {
+            panelLab.UsuarioRegistro = Logueado.idUsuario;
+            panelLab.FechaRegistro = DateTime.Now;
             _repoPEED.AsignarLaboratorioAPanel(panelLab);
             return RedirectToAction("ObtenerTodosPanelLaboratorio");
         }
@@ -317,58 +320,70 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
 
-            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Resultado * 100));
-            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Especie * 100));
-            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Estadio * 100));
-            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Densidad * 100));
+            string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100);
+            string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100);
+            string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100);
+            string cd = string.Format("{0:0.##}", resultado.Item1.Densidad * 100);
 
             var datos = new[] { cr, ce, cet, cd };
-            ViewBag.Datos = JsonConvert.SerializeObject(datos);
+            ViewBag.Datos = datos;// JsonConvert.SerializeObject(datos);
             return View("ReporteResultado", resultado);
         }
         public ActionResult DescargarReporte(int idPanel)
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
 
-            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Resultado * 100));
-            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Especie * 100));
-            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Estadio * 100));
-            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Densidad * 100));
+            string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",",".");
+            string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
+            string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
+            string cd = string.Format("{0:0.##}", resultado.Item1.Densidad * 100).Replace(",", ".");
 
             var datos = new[] { cr, ce, cet, cd };
-            ViewBag.Datos = JsonConvert.SerializeObject(datos);
+            ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
                                                        "--footer-spacing \"10\" " +
                                                        "--footer-line  " +
                                                        "--footer-font-size \"10\" ", footer);
-            //UrlAsPdf()
+
             return new ViewAsPdf("_ReporteResultado", resultado)
             {
                 FileName = string.Format("Reporte-PEEC-Malaria-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(10, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
+        }
+        public ActionResult DescargarConstancia(int idPanel)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            CultureInfo ci = new CultureInfo("en-US");
+            ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
+            ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
+
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                        "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+            return new ViewAsPdf("_ReporteConstancia")
+            {
+                FileName = string.Format("Constancia-PEEC-Malaria-{0}-{1}.pdf", panelLab.LaboratorioEvaluado.CodigoUnico, DateTime.Now.Ticks),
                 PageSize = Size.A4,
                 PageOrientation = Orientation.Landscape,
                 PageMargins = new Margins(10, 10, 30, 10),
                 CustomSwitches = customSwitches
             };
-
-            //return new ActionAsPdf("DescargarReporteHtml", new { idPanel = idPanel }) { FileName = "test.pdf" };
-            //return new ActionAsPdf("DescargarPDF") { FileName = "test.pdf" };
         }
-        [AllowAnonymous]
-        public ActionResult DescargarReporteHtml(int idPanel)
+        public ActionResult VerConstancia(int idPanel)
         {
-            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
-
-            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Resultado * 100));
-            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Especie * 100));
-            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Estadio * 100));
-            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Densidad * 100));
-
-            var datos = new[] { cr, ce, cet, cd };
-            ViewBag.Datos = JsonConvert.SerializeObject(datos);
-            return View("_ReporteResultado", resultado);
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            return View();
         }
         public JsonResult ObtenerTodosPaneles(string nrocodigo)
         {
@@ -377,7 +392,7 @@ namespace NetLab.Controllers
         }
         public JsonResult VerificarAsignarPanelLaboratorio(VMPEED.PEEDPanel panel)
         {
-            var existePanel = _repoPEED.VerificarAsignarPanelLab(panel.IdPanel, panel.LaboratorioEvaluado, panel.Ordenamiento);
+            var existePanel = _repoPEED.VerificarAsignarPanelLab(panel.NroCodigo, panel.LaboratorioEvaluado, panel.Ordenamiento);
 
             return Json(existePanel, JsonRequestBehavior.AllowGet);
         }
