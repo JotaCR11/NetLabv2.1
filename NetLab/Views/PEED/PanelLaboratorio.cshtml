@@ -10,6 +10,7 @@
 <div style="clear:both;">
     @Html.Hidden("IdLaboratorioEvaluado")
     @Html.Hidden("IdPanel")
+    @Html.Hidden("NroCodigo")
     <div class="row">
         <div class="col-xs-12 col-md-1">
             @Html.Label("Código Panel:")
@@ -66,8 +67,8 @@
             <button type="button" id="btnAsignarLab" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Agregar</button>
         </div>
         @*<div class="col-sm-offset-2 col-xs-6 col-md-1">
-            <button type="button" value="cancelar" id="btnCancelar" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Cancelar</button>
-        </div>*@
+                <button type="button" value="cancelar" id="btnCancelar" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Cancelar</button>
+            </div>*@
     </div>
 </div>
 <div style="padding-top:10px;padding-bottom:10px;">
@@ -78,7 +79,9 @@
 @Scripts.Render("~/bundles/jqueryalert")
 <script type="text/javascript">
     $(function () {
+        console.log('inicio');
         ObtenerPaneles();
+        AsignarPanelLaboratorio();
         $("#labevaluado-au").autocomplete({
             source: function (request, response) {
                 $.ajax({
@@ -116,14 +119,15 @@
                     data: { nrocodigo: request.term },
                     success: function (respdatos) {
                         response($.map(respdatos, function (item) {
-                            return { label: item.NroCodigo, value: item.IdPanel };
+                            //return { label: item.NroCodigo, value: item.IdPanel };
+                            return { label: item, value: item };
                         }));
                     }
                 });
             },
             select: function (e, i) {
                 e.preventDefault();
-                $("#IdPanel").val(i.item.value);
+                $("#NroCodigo").val(i.item.value);
                 $("#panel-au").val(i.item.label);
             },
             minLength: 3
@@ -131,26 +135,31 @@
     });
 
     function ObtenerPaneles() {
+        console.log(2);
         $.ajax({
             url: URL_BASE + "PEED/ObtenerTodosPanelLaboratorio",
             type: 'GET',
             contentType: 'application/json',
             success: function (response) {
                 $("#divlaboratorios").html(response);
-                AsignarPanelLaboratorio();
+                console.log(22);
+                //AsignarPanelLaboratorio();
             }
         });
     }
 
     function AsignarPanelLaboratorio() {
+        console.log(1);
         $("#btnAsignarLab").click(function (e) {
+            console.log(11);
             e.preventDefault();
             $.ajax({
                 url: "/PEED/VerificarAsignarPanelLaboratorio",
                 type: "GET",
                 cache: false,
                 data: {
-                    IdPanel: $("#IdPanel").val(),
+                    //IdPanel: $("#IdPanel").val(),
+                    NroCodigo: $("#NroCodigo").val(),
                     LaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
                     Ordenamiento: $("#cmbTipoOrdenamiento").val()
                 },
@@ -163,13 +172,15 @@
                             type: "POST",
                             cache: false,
                             data: {
-                                IdPanel: $("#IdPanel").val(),
+                                //IdPanel: $("#IdPanel").val(),
+                                NroCodigo: $("#NroCodigo").val(),
                                 IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
-                                //Ordenamiento: $("#cmbTipoOrdenamiento")
+                                Ordenamiento: $("#cmbTipoOrdenamiento").val()
                             },
                             success: function (response) {
+                                console.log(3);
                                 ObtenerPaneles();
-                                return false;
+                                //return false;
                             }
                         });
                     }

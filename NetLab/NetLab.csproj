@@ -772,6 +772,9 @@
     <Content Include="img\openMenuRight.png" />
     <Content Include="img\pdf-icon.gif" />
     <Content Include="img\pdf-icon.png" />
+    <Content Include="img\peec\logo_honduras.jpg" />
+    <Content Include="img\peec\logo_ops.jpg" />
+    <Content Include="img\peec\logo_peru.jpg" />
     <Content Include="img\pencil.png" />
     <Content Include="img\picture.png" />
     <Content Include="img\quicktime.png" />
@@ -1455,6 +1458,8 @@
     <Content Include="Views\PEED\_Crear_PanelLab.cshtml" />
     <Content Include="Views\PEED\PanelLaboratorio.cshtml" />
     <Content Include="Views\PEED\_PanelLaboratorio_Todos.cshtml" />
+    <Content Include="Views\PEED\_ReporteConstancia.cshtml" />
+    <Content Include="Views\PEED\VerConstancia.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

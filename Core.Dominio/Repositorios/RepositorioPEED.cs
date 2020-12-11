@@ -155,16 +155,17 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public string VerificarAsignarPanelLab(int idPanel, int laboratorioevaluado, int ordenamiento)
+        public string VerificarAsignarPanelLab(string nroCodigo, int laboratorioevaluado, int ordenamiento)
         {
             using (var db = DBContext.GetInstance())
             {
                 string resultado = string.Empty;
-                var paneles = db.Query<PEEDPanel>().Where(x => x.IdPanel == idPanel && x.Ordenamiento == ordenamiento).ToList();
+                var paneles = db.Query<PEEDPanel>().Where(x => x.NroCodigo.ToLower().Trim() == nroCodigo.ToLower().Trim() && x.Ordenamiento == ordenamiento).ToList();
                 if (paneles.Any())
                 {
                     var idpanel = paneles.First().IdPanel;
                     var panellab = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanel == idpanel && x.IdLaboratorioEvaluado == laboratorioevaluado && x.Estado == 1);
+                    //var panellab = db.Query<PEEDPanelLaboratorio>().Where(x => paneles.Any(y=> y.IdPanel == x.IdPanel) && x.IdLaboratorioEvaluado == laboratorioevaluado && x.Estado == 1);
                     if (panellab.Any()) resultado = "Ya existe un panel asignado a ese laboratorio.";
                 }
                 else
@@ -219,13 +220,21 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public void AsignarLaboratorioAPanel(PEEDPanelLaboratorio nuevoPanelLab)
+        public void AsignarLaboratorioAPanel(VMPEED.PEEDPanelLaboratorioVM panelLab)
         {
             using (var db = DBContext.GetInstance())
             {
-                nuevoPanelLab.FechaRegistro = DateTime.Now;
-                nuevoPanelLab.Estado = 1;
-                nuevoPanelLab.EstadoEvaluacion = EstadoEvaluacion.Registrado;
+                var panel = db.Query<PEEDPanel>().Where(x => x.NroCodigo.ToLower().Trim() == panelLab.NroCodigo.ToLower().Trim() && x.Ordenamiento == panelLab.Ordenamiento && x.Estado == 1).FirstOrDefault();
+                var nuevoPanelLab = new PEEDPanelLaboratorio
+                {
+                    IdLaboratorioEvaluado = panelLab.IdLaboratorioEvaluado,
+                    IdPanel = panel.IdPanel,
+                    UsuarioRegistro = panelLab.UsuarioRegistro,
+                    FechaRegistro = DateTime.Now,
+                    Estado = 1,
+                    EstadoEvaluacion = EstadoEvaluacion.Registrado
+                };
+
                 db.Insert(nuevoPanelLab);
                 List<PEEDMaterial> materialesEvaluador = new List<PEEDMaterial>();
                 materialesEvaluador = db.Query<PEEDMaterial>().Where(x => x.IdPanel == nuevoPanelLab.IdPanel).ToList();
@@ -671,11 +680,11 @@ namespace Core.Dominio.Repositorios
                 return paneles;
             }
         }
-        public List<PEEDPanel> ObtenerTodosPaneles(string nroCodigo)
+        public List<string> ObtenerTodosPaneles(string nroCodigo)
         {
             using (var db = DBContext.GetInstance())
             {
-                var paneles = db.Query<PEEDPanel>().Where(x => x.NroCodigo.ToLower().Contains(nroCodigo.ToLower()) && x.Estado == 1).ToList();
+                var paneles = db.Query<PEEDPanel>().Where(x => x.NroCodigo.ToLower().Contains(nroCodigo.ToLower()) && x.Estado == 1).Distinct(x=> x.NroCodigo).ToList();
                 return paneles.ToList();
             }
         }
@@ -710,7 +719,7 @@ namespace Core.Dominio.Repositorios
                 var panelLab = db.SingleById<PEEDPanelLaboratorio>(idPanelLaboratorio);
                 panelLab.Panel = db.SingleById<PEEDPanel>(panelLab.IdPanel);
                 panelLab.Panel.Evaluacion = db.SingleById<PEEDEvaluacion>(panelLab.Panel.IdEvaluacion);
-
+                panelLab.LaboratorioEvaluado = db.SingleById<Establecimiento>(panelLab.IdLaboratorioEvaluado);
                 return panelLab;
             }
         }

@@ -6,12 +6,12 @@
     <table class="table" id="tblevaluaciones">
         <thead>
             <tr>
-                <th>Evaluación</th>
-                <th>Lab. Evaluador</th>
-                <th>Panel</th>
-                <th>Enfermedad</th>
-                <th>Estado</th>
-                <th>Acciones</th>
+                <th><span id="SEvaluacion">Evaluación</span></th>
+                <th><span id="SLabEvaluador">Lab. Evaluador</span></th>
+                <th><span id="SPanel">Panel</span></th>
+                <th><span id="SEnfermedad">Enfermedad</span></th>
+                <th><span id="SEstado">Estado</span></th>
+                <th><span id="SAcciones">Acciones</span></th>
             </tr>
         </thead>
         <tbody>
@@ -33,6 +33,8 @@
                     else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Finalizado)
                     {
                         @*@Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })*@
+                        @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                        @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Constancia" })
                     }
                 </td>
             </tr>
