@@ -38,6 +38,49 @@ function FechaValidaBusqueda(fechaDesde, fechaHasta) {
     return true;
 }
 
+function FechaValidaBusquedaMaxMes(fechaDesde, fechaHasta) {
+
+    var desde = $("#" + fechaDesde).val();
+    var hasta = $("#" + fechaHasta).val();
+
+    if (desde.trim() == "" || hasta.trim() == "") {
+        jAlert("Ingrese un rango de fecha válido");
+        return false;
+    }
+
+    if (desde.length < 10 || hasta.length < 10) {
+        jAlert("Ingrese un rango de fecha válido");
+        return false;
+    }
+
+    var fechaDesdeEsCorrecto = ValidarFechaSinMax(desde);
+    if (fechaDesdeEsCorrecto == false) {
+        $("#" + fechaDesde).focus();
+        return false;
+    }
+
+    var fechaHastaEsCorrecto = ValidarFechaSinMax(hasta);
+    if (fechaHastaEsCorrecto == false) {
+        $("#" + fechaHasta).focus();
+        return false;
+    }
+
+    const date1 = new Date(desde);
+    const date2 = new Date(hasta);
+    //console.log("fecha desde: ", date1);
+    //console.log("fecha hasta: ", date2);
+    const diffTime = Math.abs(date2 - date1);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    //console.log("diferencia en dias: ", diffDays);
+    if (diffDays > 30) {
+        $("#" + fechaDesde).focus();
+        jAlert("Ingrese un rango de fecha no mayor a 30 dias");
+        return false;
+    }
+
+    return true;
+}
+
 function dateControlConfig() {
     //Juan Muga - configuracion estará solo en setup.js
     $(".datepicker").setDefaultDatePicker();
