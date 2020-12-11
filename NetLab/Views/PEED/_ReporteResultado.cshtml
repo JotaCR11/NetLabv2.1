@@ -61,23 +61,23 @@
                             {
                                 var item3 = Model.Item3[i];
                                 var item2 = Model.Item2[i];
-                                <tr>
-                                    <td>@item2.NroCodigo</td>
-                                    <td>@(item3.MaterialEvaluador.EspecieV?"V":"")@(item3.MaterialEvaluador.EspecieF?"F":"")</td>
-                                    <td>@(item3.MaterialEvaluador.EstadioVA?"X":"0")</td>
-                                    <td>@(item3.MaterialEvaluador.EstadioVS?"X":"0")</td>
-                                    <td>@item3.MaterialEvaluador.DensidadVA</td>
-                                    <td>@(item3.MaterialEvaluador.EstadioFA?"X":"0")</td>
-                                    <td>@(item3.MaterialEvaluador.EstadioFS?"X":"0")</td>
-                                    <td>@item3.MaterialEvaluador.DensidadFA</td>
-                                    <td>@(item3.EspecieVEvaluado?"V":"")@(item3.EspecieFEvaluado?"F":"")</td>
-                                    <td>@(item3.EstadioVAEvaluado?"X":"0")</td>
-                                    <td>@(item3.EstadioVSEvaluado?"X":"0")</td>
-                                    <td>@item3.DensidadVAEvaluado</td>
-                                    <td>@(item3.EstadioFAEvaluado?"X":"0")</td>
-                                    <td>@(item3.EstadioFSEvaluado?"X":"0")</td>
-                                    <td>@item3.DensidadFAEvaluado</td>
-                                </tr>
+                            <tr>
+                                <td>@item2.NroCodigo</td>
+                                <td>@(item3.EspecieVEvaluado?"V":"")@(item3.EspecieFEvaluado?"F":"")</td>
+                                <td>@(item3.EstadioVAEvaluado?"X":"0")</td>
+                                <td>@(item3.EstadioVSEvaluado?"X":"0")</td>
+                                <td>@item3.DensidadVAEvaluado</td>
+                                <td>@(item3.EstadioFAEvaluado?"X":"0")</td>
+                                <td>@(item3.EstadioFSEvaluado?"X":"0")</td>
+                                <td>@item3.DensidadFAEvaluado</td>
+                                <td>@(item3.MaterialEvaluador.EspecieV?"V":"")@(item3.MaterialEvaluador.EspecieF?"F":"")</td>
+                                <td>@(item3.MaterialEvaluador.EstadioVA?"X":"0")</td>
+                                <td>@(item3.MaterialEvaluador.EstadioVS?"X":"0")</td>
+                                <td>@item3.MaterialEvaluador.DensidadVA</td>
+                                <td>@(item3.MaterialEvaluador.EstadioFA?"X":"0")</td>
+                                <td>@(item3.MaterialEvaluador.EstadioFS?"X":"0")</td>
+                                <td>@item3.MaterialEvaluador.DensidadFA</td>
+                            </tr>
                             }
                         </tbody>
                     </table>
