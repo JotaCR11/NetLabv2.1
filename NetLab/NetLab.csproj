@@ -1458,8 +1458,11 @@
     <Content Include="Views\PEED\_Crear_PanelLab.cshtml" />
     <Content Include="Views\PEED\PanelLaboratorio.cshtml" />
     <Content Include="Views\PEED\_PanelLaboratorio_Todos.cshtml" />
+    <Content Include="Views\Indicador\IndicadorRechazosLab.cshtml" />
+    <Content Include="Views\Indicador\IndicadorRechazosRomLab.cshtml" />
     <Content Include="Views\PEED\_ReporteConstancia.cshtml" />
     <Content Include="Views\PEED\VerConstancia.cshtml" />
+
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
