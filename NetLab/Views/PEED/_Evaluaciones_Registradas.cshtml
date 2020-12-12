@@ -24,7 +24,7 @@
                 <td>@item.Panel.Evaluacion.EstablecimientoEvaluador.Nombre</td>
                 <td>@item.Panel.NroCodigo</td>
                 <td>@item.Panel.Evaluacion.Enfermedad.Nombre</td>
-                <td>@item.EstadoEvaluacion.ToString()</td>
+                <td class="tbEstadoEvaluacion"><span id="SEstadoEvaluacion">@item.EstadoEvaluacion.ToString()</span></td>
                 <td>
                     @if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado)
                     {
