@@ -295,6 +295,15 @@ namespace Core.Dominio.Repositorios
                 }
             }
         }
+
+        public bool VerificarPanelLaboratorioFinalizado(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var panelLabs = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanel == idPanel && x.EstadoEvaluacion == EstadoEvaluacion.Finalizado).ToList();
+                return panelLabs.Any();
+            }
+        }
         #endregion
 
         #region Material
@@ -453,11 +462,12 @@ namespace Core.Dominio.Repositorios
         public Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>> ObtenerResultadosDePanel(int idPanelLaboratorio)
         {
             var materiales = new List<PEEDPanelLaboratorioMaterial>();
-            var panelEvaluado = new List<PEEDPanelLaboratorio>();
             var resultados = new List<VM.PEEDResultados>();
             string labEvaluado = string.Empty;
             string labEvaluadoCodigo = string.Empty;
             DateTime? fechafinalizacionPanel = null;
+            DateTime? fechafinalizacionPanelLab = null;
+            string codigoPanel = string.Empty;
             using (var db = DBContext.GetInstance())
             {
                 var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x=> x.Panel).Include(x=> x.LaboratorioEvaluado).Where(x=> x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
@@ -467,7 +477,9 @@ namespace Core.Dominio.Repositorios
                 labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;
                 labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
                 materiales = db.Query<PEEDPanelLaboratorioMaterial>().Include(x=> x.MaterialEvaluador).Include(x=> x.PanelLaboratorio).Where(x=> x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
-                fechafinalizacionPanel = panelLaboratorio.FechaFinalizacion;
+                fechafinalizacionPanelLab = panelLaboratorio.FechaFinalizacion;
+                fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
+                codigoPanel = panelLaboratorio.Panel.NroCodigo;
             }
 
             materiales.ForEach(material =>
@@ -533,6 +545,8 @@ namespace Core.Dominio.Repositorios
             //Concordancia
             VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
             concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue? fechafinalizacionPanel.Value.ToString("MM/dd/yyyy") : string.Empty;
+            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("MM/dd/yyyy") : string.Empty;
+            concordancia.PanelCodigo = codigoPanel;
             concordancia.LaboratorioEvaluado = labEvaluado;
             concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
             concordancia.Resultado = resultados.Sum(x => x.ResultadoValor ? 1 : 0) / 20;

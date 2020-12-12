@@ -52,5 +52,6 @@ namespace Core.Dominio.Interfaces
         PEEDPanelLaboratorioMaterial ObtenerPrimerMaterialEvaluado(int idPanelLaboratorio);
         PEEDMaterial ObtenerPrimerMaterial(int idPanel);
         PEEDPanelLaboratorio ObtenerPanelLaboratorioPorId(int idPanelLaboratorio);
+        bool VerificarPanelLaboratorioFinalizado(int idPanel);
     }
 }

@@ -9,7 +9,10 @@
                 <th>Especie</th>
                 <th>Estadio</th>
                 <th>Densidad</th>
-                <th>Acciones</th>
+                @if (Model.First().Panel.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Registrado)
+                {
+                    <th>Acciones</th>
+                }
             </tr>
         </thead>
         <tbody>
@@ -69,9 +72,12 @@
                                 <span class="text-success" title="DENSIDAD VIVAX">@item.DensidadVA</span><br />
                             }
                         </td>
-                        <td>
-                            <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdMaterial" data-orden="@indx"></a>
-                        </td>
+                        @if (item.Panel.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Registrado)
+                        {
+                            <td>
+                                <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdMaterial" data-orden="@indx"></a>
+                            </td>
+                        }
                     </tr>
                 }
             }

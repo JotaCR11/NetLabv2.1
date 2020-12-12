@@ -4,34 +4,46 @@
     ViewBag.Title = "PEED - Ingreso Resultados";
     int IdPanelLaboratorio = ViewBag.IdPanelLaboratorio;
     int IdPanel = ViewBag.IdPanel;
+    int panelLabFinalizado = ViewBag.PanelLabFinalizado ? 1 : 0;
 }
+<input type="hidden" id="panellabfinalizado" name="panellabfinalizado" value="@panelLabFinalizado" />
 <input type="hidden" id="IdPanelLaboratorio" name="IdPanelLaboratorio" value="@IdPanelLaboratorio" />
 <input type="hidden" id="IdPanel" name="IdPanel" value="@IdPanel" />
 <h2 class="text-primary"><text id="tituloRegistroResultado">Registro de Resultados para Evaluación:</text> @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
-<button id="btnInglesReg" class="btn btn-default btn-sm" onclick="LenguajeInglesReg();">Ingles</button>
-<button id="btnEspanolReg" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanolReg();">Español</button>
 
-<div id="diveditarmaterial" style="padding-top:10px;">
-</div>
+@if (panelLabFinalizado == 0)
+{
+    <button id="btnInglesReg" class="btn btn-default btn-sm" onclick="LenguajeInglesReg();">English</button>
+    <button id="btnEspanolReg" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanolReg();">Español</button>
 
-<div id="divindex" style="padding-top:25px;">
-    <div id="divmateriales" style="padding-top:25px;"></div>
-    @if (ingresoResultados)
-    {
-        @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanelEvaluado", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
-        <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
-    }
-</div>
+    <div id="diveditarmaterial" style="padding-top:10px;">
+    </div>
 
+
+    <div id="divindex" style="padding-top:25px;">
+        <div id="divmateriales" style="padding-top:25px;"></div>
+        @if (ingresoResultados)
+        {
+            @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanelEvaluado", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+            <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
+        }
+    </div>
+}
 <div style="padding-top:20px;">
     @Html.RouteLink("Volver a Evaluaciones", new { controller = "PEED", action = "RegistroEvaluacion" }, new { @class = "btn btn-primary" })
 </div>
 
 @section Scripts{
-@Scripts.Render("~/bundles/jqueryalert")
+    @Scripts.Render("~/bundles/jqueryalert")
     <script type="text/javascript">
         $(function () {
-            ObtenerMateriales(true);
+            console.log("panellabfinalizado: ", $("#panellabfinalizado").val());
+            if ($("#panellabfinalizado").val() == 1 || $("#panellabfinalizado").val() == "1") {
+                jAlert('Este panel ya fue finalizado!', 'Alerta');
+            } else {
+                ObtenerMateriales(true);
+            }
+
             FinalizarEvaluacion();
 
             //ValidarExpecieNegativo();
@@ -94,7 +106,7 @@
             if (varFalciparum == true) {
                 $(".divFalciparum").removeClass("hidden");
                 if (varNegativo == true) {
-                    $("#EspecieNegativoEvaluado").prop('checked', false);                    
+                    $("#EspecieNegativoEvaluado").prop('checked', false);
                 }
             } else {
                 $(".divFalciparum").addClass("hidden");
@@ -160,7 +172,7 @@
                     CancelarCrearMaterial();
                     ScrollearHastaArriba();
                     IniciarValores();
-                    
+
                     if (aux == 1) {
                         $("#btnInglesReg").click();
                     } else {
@@ -220,7 +232,7 @@
                     if (EstadioFS == false && EstadioFA == false) {
                         jAlert('Seleccione un estadio!', 'Alerta');
                         return;
-                    }                    
+                    }
                     if (EstadioFA == true) {
 
                         if ($("#DensidadFAEvaluado").val() < 1) {
@@ -298,7 +310,7 @@
                     $("#diveditarmaterial").show();
                     AgregarMaterial();
                     CancelarCrearMaterial();
-                    ScrollearHastaArriba();                    
+                    ScrollearHastaArriba();
                 }
             });
         }
@@ -349,7 +361,7 @@
             }
         }
 
-        function LenguajeInglesReg(){
+        function LenguajeInglesReg() {
             $("#tituloRegistroResultado").text("Registry of results for evaluation");
             $("#groupMateriales").text("Sample");
             $("#SEspecie").text("Species");

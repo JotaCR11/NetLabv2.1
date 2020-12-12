@@ -100,10 +100,26 @@
         <br />
         <div class="row">
             <div class="clearboth">
-                <div class="page-header">
-                    <h1><small>Laboratorio Evaluado: @Model.Item1.LaboratorioEvaluado</small></h1>
+                @*<div class="page-header">
+            <h1><small>Laboratorio Evaluado: @Model.Item1.LaboratorioEvaluado</small></h1>
+        </div>*@
+                <div class="page-header" style="text-align: left !important; clear: both !important;">
+                    <div class="div-row">
+                        @Html.Label("Laboratorio:", new { @class = " col-md-1 col-xs-12 " })
+                        <div class="col-md-5 col-xs-12"><span>@Model.Item1.LaboratorioEvaluado</span></div>
+                        @Html.Label("Fecha Recibo:", new { @class = " col-md-1 col-xs-12 " })
+                        <div class="col-md-5 col-xs-12"><span>@Model.Item1.FechaRecepcion</span></div>
+                    </div>
                 </div>
-                <div class="table-responsive col-md-6 col-xs-12">
+                <div class="page-header" style="text-align: left !important; clear: both !important;">
+                    <div class="div-row">
+                        @Html.Label("Código de Panel:", new { @class = " col-md-1 col-xs-12 " })
+                        <div class="col-md-5 col-xs-12"><span>@Model.Item1.PanelCodigo</span></div>
+                        @Html.Label("Fecha Proceso:", new { @class = " col-md-1 col-xs-12 " })
+                        <div class="col-md-5 col-xs-12"><span>@Model.Item1.FechaFinalizacionEvaluado</span></div>
+                    </div>
+                </div>
+                <div class="table-responsive col-md-6 col-xs-12" style="padding-top:5px !important;">
                     <table class="table table-bordered">
                         <thead>
                             <tr>

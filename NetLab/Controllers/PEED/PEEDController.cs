@@ -100,6 +100,7 @@ namespace NetLab.Controllers
             //var evaluacion = _repoPEED.ObtenerEvaluacionPorId(idEvaluacion);
             //var panelLab = _repoPEED.ObtenerPanelesEvaluado(idEvaluacion, EstablecimientoSeleccionado.IdEstablecimiento).FirstOrDefault();
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            ViewBag.PanelLabFinalizado = panelLab.EstadoEvaluacion == EstadoEvaluacion.Finalizado;
             ViewBag.NombreEvaluacion = panelLab.Panel.Evaluacion.Nombre;
             ViewBag.IdPanelLaboratorio = panelLab.IdPanelLaboratorio;
             ViewBag.IdPanel = panelLab.IdPanel;
@@ -230,6 +231,7 @@ namespace NetLab.Controllers
             ViewBag.IdPanel = panel.IdPanel;
             ViewBag.NombrePanel = panel.NroCodigo;
             ViewBag.IdEvaluacion = panel.IdEvaluacion;
+            ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
             return View();
         }
 
