@@ -28,6 +28,25 @@
             </h1>
         </div>
 
+        <div class="row clearboth">
+            <div class="page-header" style="text-align: left !important; clear: both !important;">
+                <div class="div-row">
+                    @Html.Label("Laboratorio:", new { @class = " col-md-2 col-xs-2 " })
+                    <div class="col-md-4 col-xs-4"><span>@Model.Item1.LaboratorioEvaluado</span></div>
+                    @Html.Label("Fecha Recibo:", new { @class = " col-md-2 col-xs-2 " })
+                    <div class="col-md-4 col-xs-4"><span>@Model.Item1.FechaRecepcion</span></div>
+                </div>
+            </div>
+            <div class="page-header" style="text-align: left !important; clear: both !important;">
+                <div class="div-row">
+                    @Html.Label("Código de Panel:", new { @class = " col-md-2 col-xs-2" })
+                    <div class="col-md-4 col-xs-4"><span>@Model.Item1.PanelCodigo</span></div>
+                    @Html.Label("Fecha Proceso:", new { @class = " col-md-2 col-xs-2 " })
+                    <div class="col-md-4 col-xs-4"><span>@Model.Item1.FechaFinalizacionEvaluado</span></div>
+                </div>
+            </div>
+        </div>
+
         <div class="row page-breaker">
             <div class="clearboth">
                 <div class="table-responsive2 col-md-10 col-xs-12">
@@ -61,35 +80,37 @@
                             {
                                 var item3 = Model.Item3[i];
                                 var item2 = Model.Item2[i];
-                            <tr>
-                                <td>@item2.NroCodigo</td>
-                                @if (item3.EspecieNegativoEvaluado)
-                                {
-                                    <td>N</td>
-                                }
-                                else {
-                                <td>@(item3.EspecieVEvaluado?"V":"")@(item3.EspecieFEvaluado?"F":"")</td>
-                                }
-                                <td>@(item3.EstadioVAEvaluado?"X":"0")</td>
-                                <td>@(item3.EstadioVSEvaluado?"X":"0")</td>
-                                <td>@item3.DensidadVAEvaluado</td>
-                                <td>@(item3.EstadioFAEvaluado?"X":"0")</td>
-                                <td>@(item3.EstadioFSEvaluado?"X":"0")</td>
-                                <td>@item3.DensidadFAEvaluado</td>
-                                @if (item3.MaterialEvaluador.EspecieNegativo)
-                                {
-                                    <td>N</td>
-                                }
-                                else { 
-                                <td>@(item3.MaterialEvaluador.EspecieV?"V":"")@(item3.MaterialEvaluador.EspecieF?"F":"")</td>
-                                }
-                                <td>@(item3.MaterialEvaluador.EstadioVA?"X":"0")</td>
-                                <td>@(item3.MaterialEvaluador.EstadioVS?"X":"0")</td>
-                                <td>@item3.MaterialEvaluador.DensidadVA</td>
-                                <td>@(item3.MaterialEvaluador.EstadioFA?"X":"0")</td>
-                                <td>@(item3.MaterialEvaluador.EstadioFS?"X":"0")</td>
-                                <td>@item3.MaterialEvaluador.DensidadFA</td>
-                            </tr>
+                                <tr>
+                                    <td>@item2.NroCodigo</td>
+                                    @if (item3.EspecieNegativoEvaluado)
+                                    {
+                                        <td>N</td>
+                                    }
+                                    else
+                                    {
+                                        <td>@(item3.EspecieVEvaluado?"V":"")@(item3.EspecieFEvaluado?"F":"")</td>
+                                    }
+                                    <td>@(item3.EstadioVAEvaluado?"X":"0")</td>
+                                    <td>@(item3.EstadioVSEvaluado?"X":"0")</td>
+                                    <td>@item3.DensidadVAEvaluado</td>
+                                    <td>@(item3.EstadioFAEvaluado?"X":"0")</td>
+                                    <td>@(item3.EstadioFSEvaluado?"X":"0")</td>
+                                    <td>@item3.DensidadFAEvaluado</td>
+                                    @if (item3.MaterialEvaluador.EspecieNegativo)
+                                    {
+                                        <td>N</td>
+                                    }
+                                    else
+                                    {
+                                        <td>@(item3.MaterialEvaluador.EspecieV?"V":"")@(item3.MaterialEvaluador.EspecieF?"F":"")</td>
+                                    }
+                                    <td>@(item3.MaterialEvaluador.EstadioVA?"X":"0")</td>
+                                    <td>@(item3.MaterialEvaluador.EstadioVS?"X":"0")</td>
+                                    <td>@item3.MaterialEvaluador.DensidadVA</td>
+                                    <td>@(item3.MaterialEvaluador.EstadioFA?"X":"0")</td>
+                                    <td>@(item3.MaterialEvaluador.EstadioFS?"X":"0")</td>
+                                    <td>@item3.MaterialEvaluador.DensidadFA</td>
+                                </tr>
                             }
                         </tbody>
                     </table>
@@ -101,24 +122,8 @@
         <div class="row">
             <div class="clearboth">
                 @*<div class="page-header">
-            <h1><small>Laboratorio Evaluado: @Model.Item1.LaboratorioEvaluado</small></h1>
-        </div>*@
-                <div class="page-header" style="text-align: left !important; clear: both !important;">
-                    <div class="div-row">
-                        @Html.Label("Laboratorio:", new { @class = " col-md-1 col-xs-12 " })
-                        <div class="col-md-5 col-xs-12"><span>@Model.Item1.LaboratorioEvaluado</span></div>
-                        @Html.Label("Fecha Recibo:", new { @class = " col-md-1 col-xs-12 " })
-                        <div class="col-md-5 col-xs-12"><span>@Model.Item1.FechaRecepcion</span></div>
-                    </div>
-                </div>
-                <div class="page-header" style="text-align: left !important; clear: both !important;">
-                    <div class="div-row">
-                        @Html.Label("Código de Panel:", new { @class = " col-md-1 col-xs-12 " })
-                        <div class="col-md-5 col-xs-12"><span>@Model.Item1.PanelCodigo</span></div>
-                        @Html.Label("Fecha Proceso:", new { @class = " col-md-1 col-xs-12 " })
-                        <div class="col-md-5 col-xs-12"><span>@Model.Item1.FechaFinalizacionEvaluado</span></div>
-                    </div>
-                </div>
+                    <h1><small>Laboratorio Evaluado: @Model.Item1.LaboratorioEvaluado</small></h1>
+                </div>*@
                 <div class="table-responsive col-md-6 col-xs-12" style="padding-top:5px !important;">
                     <table class="table table-bordered">
                         <thead>
