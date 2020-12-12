@@ -29,7 +29,7 @@ namespace Core.Dominio.Interfaces
         PEEDMaterial ObtenerMaterialPorId(int idMaterial);
         void FinalizarPanel(int idPanel);
         List<PEEDPanelLaboratorio> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento);
-        void FinalizarPanelEvaluado(int IdPanelLaboratorio);
+        void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion);
         void EditarMaterialEvaluado(PEEDPanelLaboratorioMaterial material);
         PEEDMaterial ObtenerSiguienteMaterialPorIdAnterior(int idMaterial);
         bool VerificarIngresoResultados(int idPanel);

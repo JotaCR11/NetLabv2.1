@@ -141,7 +141,7 @@ namespace NetLab.Controllers
 
         public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio)
         {
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario);
             return RedirectToAction("RegistroEvaluacion");
         }
 
@@ -417,7 +417,31 @@ namespace NetLab.Controllers
             var laboratorioList = StaticCache.ObtenerLaboratorios();
             if (laboratorioList.Any())
             {
-                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100 || x.IdEstablecimiento == 991);
+                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100);
+                laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
+
+                laboratorioList = laboratorioEnumerable.ToList();
+                laboratorioList.ForEach(l =>
+                {
+                    establecimientoList.Add(new Establecimiento
+                    {
+                        IdEstablecimiento = l.IdEstablecimiento,
+                        Nombre = l.NombreEstablecimiento
+                    });
+                });
+            }
+
+            return Json(establecimientoList, JsonRequestBehavior.AllowGet);
+        }
+        public JsonResult GetEstablecimientosEvaluadorMalaria(string nombre)
+        {
+            var establecimientoList = new List<Establecimiento>();
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            if (laboratorioList.Any())
+            {
+                var key = GetSetting<string>("labevaluadores");
+                List<int> labEvaluadores = key.Split(',').Select(Int32.Parse).ToList();
+                var laboratorioEnumerable = laboratorioList.Where(x => labEvaluadores.Any(y=> y == x.IdEstablecimiento));
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
 
                 laboratorioList = laboratorioEnumerable.ToList();
