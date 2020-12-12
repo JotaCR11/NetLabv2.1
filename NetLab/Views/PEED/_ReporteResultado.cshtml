@@ -63,14 +63,26 @@
                                 var item2 = Model.Item2[i];
                             <tr>
                                 <td>@item2.NroCodigo</td>
+                                @if (item3.EspecieNegativoEvaluado)
+                                {
+                                    <td>N</td>
+                                }
+                                else {
                                 <td>@(item3.EspecieVEvaluado?"V":"")@(item3.EspecieFEvaluado?"F":"")</td>
+                                }
                                 <td>@(item3.EstadioVAEvaluado?"X":"0")</td>
                                 <td>@(item3.EstadioVSEvaluado?"X":"0")</td>
                                 <td>@item3.DensidadVAEvaluado</td>
                                 <td>@(item3.EstadioFAEvaluado?"X":"0")</td>
                                 <td>@(item3.EstadioFSEvaluado?"X":"0")</td>
                                 <td>@item3.DensidadFAEvaluado</td>
+                                @if (item3.MaterialEvaluador.EspecieNegativo)
+                                {
+                                    <td>N</td>
+                                }
+                                else { 
                                 <td>@(item3.MaterialEvaluador.EspecieV?"V":"")@(item3.MaterialEvaluador.EspecieF?"F":"")</td>
+                                }
                                 <td>@(item3.MaterialEvaluador.EstadioVA?"X":"0")</td>
                                 <td>@(item3.MaterialEvaluador.EstadioVS?"X":"0")</td>
                                 <td>@item3.MaterialEvaluador.DensidadVA</td>
