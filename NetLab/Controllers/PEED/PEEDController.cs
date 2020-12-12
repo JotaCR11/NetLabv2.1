@@ -136,7 +136,7 @@ namespace NetLab.Controllers
 
         public ActionResult FinalizarPanel(int idPanel)
         {
-            _repoPEED.FinalizarPanel(idPanel);
+            _repoPEED.FinalizarPanel(idPanel, Logueado.idUsuario);
             return RedirectToAction("Evaluacion");
         }
 

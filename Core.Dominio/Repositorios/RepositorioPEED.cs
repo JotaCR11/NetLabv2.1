@@ -64,13 +64,15 @@ namespace Core.Dominio.Repositorios
                 return db.SingleById<PEEDEvaluacion>(idEvaluacion).Nombre;
             }
         }
-        public void FinalizarPanel(int idPanel)
+        public void FinalizarPanel(int idPanel, int idUsuario)
         {
             using (var db = DBContext.GetInstance())
             {
                 var item = db.SingleById<PEEDPanel>(idPanel);
                 item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
-                db.Update(item, x => new { x.EstadoEvaluacion });
+                item.UsuarioFinalizacion = idUsuario;
+                item.FechaFinalizacion = DateTime.Now;
+                db.Update(item, x => new { x.EstadoEvaluacion, x.UsuarioFinalizacion, x.FechaFinalizacion });
             }
         }
         public PEEDEvaluacion ObtenerEvaluacionPorId(int IdEvaluacion)

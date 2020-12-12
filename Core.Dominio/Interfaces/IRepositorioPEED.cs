@@ -27,7 +27,7 @@ namespace Core.Dominio.Interfaces
 
         void EditarMaterial(PEEDMaterial material);
         PEEDMaterial ObtenerMaterialPorId(int idMaterial);
-        void FinalizarPanel(int idPanel);
+        void FinalizarPanel(int idPanel, int idUsuario);
         List<PEEDPanelLaboratorio> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento);
         void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion);
         void EditarMaterialEvaluado(PEEDPanelLaboratorioMaterial material);
