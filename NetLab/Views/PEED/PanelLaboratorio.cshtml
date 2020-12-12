@@ -79,7 +79,6 @@
 @Scripts.Render("~/bundles/jqueryalert")
 <script type="text/javascript">
     $(function () {
-        console.log('inicio');
         ObtenerPaneles();
         AsignarPanelLaboratorio();
         $("#labevaluado-au").autocomplete({
@@ -135,23 +134,19 @@
     });
 
     function ObtenerPaneles() {
-        console.log(2);
         $.ajax({
             url: URL_BASE + "PEED/ObtenerTodosPanelLaboratorio",
             type: 'GET',
             contentType: 'application/json',
             success: function (response) {
                 $("#divlaboratorios").html(response);
-                console.log(22);
                 //AsignarPanelLaboratorio();
             }
         });
     }
 
     function AsignarPanelLaboratorio() {
-        console.log(1);
         $("#btnAsignarLab").click(function (e) {
-            console.log(11);
             e.preventDefault();
             $.ajax({
                 url: "/PEED/VerificarAsignarPanelLaboratorio",
@@ -178,7 +173,6 @@
                                 Ordenamiento: $("#cmbTipoOrdenamiento").val()
                             },
                             success: function (response) {
-                                console.log(3);
                                 ObtenerPaneles();
                                 //return false;
                             }

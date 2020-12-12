@@ -100,6 +100,7 @@ namespace NetLab.Controllers
             //var evaluacion = _repoPEED.ObtenerEvaluacionPorId(idEvaluacion);
             //var panelLab = _repoPEED.ObtenerPanelesEvaluado(idEvaluacion, EstablecimientoSeleccionado.IdEstablecimiento).FirstOrDefault();
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            ViewBag.PanelLabFinalizado = panelLab.EstadoEvaluacion == EstadoEvaluacion.Finalizado;
             ViewBag.NombreEvaluacion = panelLab.Panel.Evaluacion.Nombre;
             ViewBag.IdPanelLaboratorio = panelLab.IdPanelLaboratorio;
             ViewBag.IdPanel = panelLab.IdPanel;
@@ -135,13 +136,13 @@ namespace NetLab.Controllers
 
         public ActionResult FinalizarPanel(int idPanel)
         {
-            _repoPEED.FinalizarPanel(idPanel);
+            _repoPEED.FinalizarPanel(idPanel, Logueado.idUsuario);
             return RedirectToAction("Evaluacion");
         }
 
         public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio)
         {
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario);
             return RedirectToAction("RegistroEvaluacion");
         }
 
@@ -230,6 +231,7 @@ namespace NetLab.Controllers
             ViewBag.IdPanel = panel.IdPanel;
             ViewBag.NombrePanel = panel.NroCodigo;
             ViewBag.IdEvaluacion = panel.IdEvaluacion;
+            ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
             return View();
         }
 
@@ -417,7 +419,31 @@ namespace NetLab.Controllers
             var laboratorioList = StaticCache.ObtenerLaboratorios();
             if (laboratorioList.Any())
             {
-                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100 || x.IdEstablecimiento == 991);
+                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100);
+                laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
+
+                laboratorioList = laboratorioEnumerable.ToList();
+                laboratorioList.ForEach(l =>
+                {
+                    establecimientoList.Add(new Establecimiento
+                    {
+                        IdEstablecimiento = l.IdEstablecimiento,
+                        Nombre = l.NombreEstablecimiento
+                    });
+                });
+            }
+
+            return Json(establecimientoList, JsonRequestBehavior.AllowGet);
+        }
+        public JsonResult GetEstablecimientosEvaluadorMalaria(string nombre)
+        {
+            var establecimientoList = new List<Establecimiento>();
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            if (laboratorioList.Any())
+            {
+                var key = GetSetting<string>("labevaluadores");
+                List<int> labEvaluadores = key.Split(',').Select(Int32.Parse).ToList();
+                var laboratorioEnumerable = laboratorioList.Where(x => labEvaluadores.Any(y=> y == x.IdEstablecimiento));
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
 
                 laboratorioList = laboratorioEnumerable.ToList();
