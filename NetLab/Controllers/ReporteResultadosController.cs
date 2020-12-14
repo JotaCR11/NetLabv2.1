@@ -50,6 +50,8 @@ namespace NetLab.Controllers
         public ActionResult ImprimirResultadosBusqueda(Guid idOrden, int idLaboratorio, string idexamen)
         {
             string lineacorte = string.Empty;
+            string GenoIdExamen = ConfigurationManager.AppSettings["GenoIdExamen"];
+            
             try
             {
                 var resultados = new[] { idexamen };
@@ -104,9 +106,10 @@ namespace NetLab.Controllers
                     CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
                 };
 
+                string vista =  "ReporteGenotipificacion";
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
 
-                return new ViewAsPdf("Index", model)
+                return new ViewAsPdf(vista, model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
                     PageSize = Size.A4,
