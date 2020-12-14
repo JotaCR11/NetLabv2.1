@@ -1,0 +1,266 @@
+﻿@using Core.Modelo;
+@model PEED.PEEDMaterial
+<input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.IdMaterial" />
+<input type="hidden" id="indxmaterialeditar" name="indxmaterialeditar" value="@Model.Orden" />
+<div style="clear:both;">
+    <fieldset class="default">
+        <legend class="default">
+            <span>Configurar Muestra - @Model.NroCodigo</span>
+        </legend>
+        <div>
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="col-xs-12 col-md-4">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>ESPECIE</span>
+                            </legend>
+                            <div>
+                                <div class="row">
+                                    <div class="form-check col-xs-qw col-md-10">
+                                        @if (Model.EspecieF)
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EspecieF" name="EspecieF" checked onclick="ValidarEspecie();">
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EspecieF" name="EspecieF" onclick="ValidarEspecie();">
+                                        }
+                                        <label class="form-check-label" for="EspecieF">
+                                            P. falciparum
+                                        </label>
+                                    </div>
+                                    <div class="form-check col-xs-qw col-md-10">
+                                        @if (Model.EspecieV)
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EspecieV" name="EspecieV" checked onclick="ValidarEspecie();">
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EspecieV" name="EspecieV" onclick="ValidarEspecie();">
+                                        }
+
+                                        <label class="form-check-label" for="EspecieV">
+                                            P. vivax
+                                        </label>
+                                    </div>
+                                    <div class="form-check col-xs-qw col-md-10">
+                                        @if (Model.EspecieNegativo)
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EspecieNegativo" name="EspecieNegativo" checked onclick="ValidarExpecieNegativo();">
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EspecieNegativo" name="EspecieNegativo" onclick="ValidarExpecieNegativo();">
+                                        }
+                                        <label class="form-check-label" for="EspecieNegativo">
+                                            Negativo
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        @*<div style="padding-top:10px;">
+                                <div class="col-xs-6 col-md-4">
+                                    @Html.Label("Peso Especie")
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    <input type="number" class="form-control" id="EspeciePeso" name="EspeciePeso" />
+                                </div>
+                            </div>*@
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>ESTADIO</span>
+                            </legend>
+                            <div>
+                                <div class="row">
+                                    <div class="divFalciparum form-check col-xs-qw col-md-10 hidden">
+                                        @if (Model.EstadioFS)
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioFS" name="EstadioFS" checked>
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioFS" name="EstadioFS">
+                                        }
+
+                                        <label class="form-check-label" for="EstadioFS">
+                                            PF. Sexuado
+                                        </label>
+                                    </div>
+                                    <div class="divFalciparum form-check col-xs-qw col-md-10 hidden">
+                                        @if (Model.EstadioFA)
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioFA" name="EstadioFA" onclick="ValidacionEstadio();" checked>
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioFA" name="EstadioFA" onclick="ValidacionEstadio();">
+                                        }
+
+                                        <label class="form-check-label" for="EstadioFA">
+                                            PF. Asexuado
+                                        </label>
+                                    </div>
+                                    <div class="divVivax form-check col-xs-qw col-md-10 hidden">
+                                        @if (Model.EstadioVS)
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVS" name="EstadioVS" checked onclick="ValidacionEstadio();">
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVS" name="EstadioVS" onclick="ValidacionEstadio();">
+                                        }
+
+                                        <label class="form-check-label" for="EstadioFS">
+                                            PV. Sexuado
+                                        </label>
+                                    </div>
+                                    <div class="divVivax form-check col-xs-qw col-md-10 hidden">
+                                        @if (Model.EstadioVA)
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVA" name="EstadioVA" onclick="ValidacionEstadio();" checked>
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input" type="checkbox" value="" id="EstadioVA" name="EstadioVA" onclick="ValidacionEstadio();">
+                                        }
+
+                                        <label class="form-check-label" for="EstadioFA">
+                                            PV. Asexuado
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        @*<div style="padding-top:10px;">
+                                <div class="col-xs-6 col-md-4">
+                                    @Html.Label("Peso Estadio")
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    <input type="number" class="form-control" id="EstadioPeso" name="EstadioPeso" />
+                                </div>
+                            </div>*@
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>DENSIDAD</span>
+                            </legend>
+                            <div>
+                                <div class="densidadfa row22 hidden" style="clear:both;">
+                                    <div class="col-xs-6 col-md-4">
+                                        @Html.Label("PF. Asexuado", "PF. Asexuado")
+                                    </div>
+                                    <div class="col-xs-6 col-md-8">
+                                        <input type="number" class="form-control" id="DensidadFA" name="DensidadFA" value="@Model.DensidadFA" />
+                                    </div>
+                                </div>
+                                <div class="densidadva row22 hidden" style="clear:both;">
+                                    <div class="col-xs-6 col-md-4">
+                                        @Html.Label("PV. Totales", "PV. Totales")
+                                    </div>
+                                    <div class="col-xs-6 col-md-8">
+                                        <input type="number" class="form-control" id="DensidadVA" name="DensidadVA" value="@Model.DensidadVA" />
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        @*<div style="padding-top:10px;">
+                                <div class="col-xs-6 col-md-4">
+                                    @Html.Label("Peso Densidad")
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    <input type="number" class="form-control" id="DensidadPeso" name="DensidadPeso" />
+                                </div>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+            <div class="row hidden">
+                <div class="col-xs-12 col-md-4">
+                    <div style="padding-top:10px;">
+                        <div class="col-xs-6 col-md-4">
+                            @Html.Label("Peso Especie")
+                        </div>
+                        <div class="col-xs-6 col-md-8">
+                            <input type="number" class="form-control" id="EspeciePeso" name="EspeciePeso" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-4">
+                    <div style="padding-top:10px;">
+                        <div class="col-xs-6 col-md-4">
+                            @Html.Label("Peso Estadio")
+                        </div>
+                        <div class="col-xs-6 col-md-8">
+                            <input type="number" class="form-control" id="EstadioPeso" name="EstadioPeso" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-4">
+                    <div style="padding-top:10px;">
+                        <div class="col-xs-6 col-md-4">
+                            @Html.Label("Peso Densidad")
+                        </div>
+                        <div class="col-xs-6 col-md-8">
+                            <input type="number" class="form-control" id="DensidadPeso" name="DensidadPeso" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
+            </div>
+            <!--Botones-->
+            <div class="row" style="padding-top:5px;">
+                @*<div class="col-xs-12 col-md-10">
+                    <div class="row">*@
+
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" id="btnGuardarMaterial" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
+
+                </div>
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.IdMaterial" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
+                </div>
+                @*</div>
+                    </div>*@
+            </div>
+        </div>
+    </fieldset>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        ValidarEspecie();
+        ValidacionEstadio();
+        ValidarExpecieNegativo();
+    });
+
+    function RevisarDatosObligatoriosAgregarEvaluacion() {
+        $("#divErrores").hide();
+        $("#divErrores").html("");
+        var habilitarBotonAE = true;
+
+        if ($("#NroCodigo").val() == "" || $.trim($("#NroCodigo").val()) == "") {
+            habilitarBotonAE = false;
+        }
+
+        if (habilitarBotonAE == true) {
+            $("#btnGuardarMaterial").removeAttr("disabled");
+        } else {
+            $("#btnGuardarMaterial").prop("disabled", "disabled");
+        }
+
+        return habilitarBotonAE;
+    }
+</script>

@@ -15,7 +15,8 @@ namespace NetLab
             bundles.Add(new ScriptBundle("~/bundles/jquery-ui").Include(
                         "~/Scripts/jquery-ui-{version}.js"));
             bundles.Add(new ScriptBundle("~/bundles/jqueryvalTest").Include("~/Scripts/Presentacion.js", "~/Scripts/jquery.alerts/jquery.alerts.js"));
-
+            
+            bundles.Add(new ScriptBundle("~/bundles/jqueryalert").Include("~/Scripts/jquery.alerts/jquery.alerts.js"));
 
             bundles.Add(new ScriptBundle("~/bundles/jqueryval").Include(
                         "~/Scripts/jquery.validate*"));

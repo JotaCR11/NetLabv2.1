@@ -30,10 +30,11 @@ namespace DataLayer
         /// </summary>
         /// <param name="idUsuario"></param>
         /// <returns></returns>
-        public List<Menu> getMenuUsuario(int idUsuario)
+        public List<Menu> getMenuUsuario(int idUsuario, int idCategoriaUsuario)
         {
             var objCommand = GetSqlCommand("pNLS_MenuItemsByUser");
             InputParameterAdd.Int(objCommand, "idUser", idUsuario);
+            InputParameterAdd.Int(objCommand, "idCategoriaUsuario", idCategoriaUsuario);
 
             return UsuarioConvertTo.ListMenu(Execute(objCommand));
         }

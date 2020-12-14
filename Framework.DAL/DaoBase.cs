@@ -16,7 +16,7 @@ namespace Framework.DAL
             if (string.IsNullOrEmpty(settings.ConnectionString))
                 throw new InvalidOperationException("No se puede inicializar el acceso a datos sin una cadena de conexión válida.");
             _connection = new SqlConnection(settings.ConnectionString);
-
+            
             _connection.Open();
             _commandTimeout = settings.CommandTimeout;
         }

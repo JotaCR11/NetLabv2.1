@@ -322,6 +322,8 @@ namespace NetLab.Controllers
                 dtExportData.TableName = "Registros";
                 dtExportData.Columns.Remove("ConFechaHoraRecepcionInsRom");
                 dtExportData.Columns.Remove("ConHoraRecepcionROM");
+                dtExportData.Columns.Remove("TipoEESSTomaMuestra");
+                dtExportData.Columns.Remove("NombreEESSTipoMuestra");
                 switch (tipoUsuario)
                 {
                     case 1:

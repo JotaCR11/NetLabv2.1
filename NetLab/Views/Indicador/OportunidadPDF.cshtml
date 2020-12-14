@@ -109,11 +109,11 @@
                         var labels = Lista.map(function (e) {
                             return e.mes;
                         });
-
+                        console.log(labels);
                         var values = Lista.map(function (e) {
                             return e.porcOportunidad;
                         });
-
+                        console.log(values);
                         var chartPluginLineaHorizontal = {
                             afterDraw: function(chartobj) {
                                 if (chartobj.options.lines) {
@@ -145,7 +145,8 @@
                         Chart.pluginService.register(chartPluginLineaHorizontal);
                         var ctx = document.getElementById('myChart').getContext('2d');
                         var myChart = new Chart(ctx, {
-                            type: 'line',
+                            //type: 'line',
+                            type: 'bar',
                             data: {
                                 labels: labels,
                                 datasets: [{
@@ -213,7 +214,7 @@
                                 <td>
                                     @Html.DisplayFor(modelItem => item.porcOportunidad)
                                 </td>
-                                <td>90</td>
+                                <td>95</td>
                             </tr>
                         }
                     </table>

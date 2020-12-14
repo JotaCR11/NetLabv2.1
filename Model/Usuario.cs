@@ -104,10 +104,13 @@ namespace Model
         public string _profesion { get; set; }
         public string TipoUsuario { get; set; }
         public string componenteUsuario { get; set; }
-        [NotMapped]
+
         public int RespuestaLogin { get; set; }
         public string motivoInactividad { get; set; }
         public string observaciones { get; set; }
+        public int CategoriasUsuario { get; set; }
+        public int UsuarioCategoriaSeleccionado { get; set; }
+
     }
 
     [Serializable]

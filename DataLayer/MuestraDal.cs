@@ -306,5 +306,25 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "qr", qr);
             return objCommand.ExecuteScalar().ToString();
         }
+
+        public void GenerarCodigosMasivo(int cantidad, int idEstablecimiento, int idUsuario, int icodigoLineal)
+        {
+            /*
+             * var codificacion = ObtenerCodificacion(idEstablecimiento);
+
+            if (!string.IsNullOrEmpty(codificacion))
+                InsertarCodificacionDeMuestra(idEstablecimiento, codificacion, idUsuario, icodigoLineal);
+             */
+            var objCommand = GetSqlCommand("pNLI_GenerarCodificacionMasiva");
+
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            //esto se generaba con el SP pNLI_GenerarCodigosMuestra
+            //InputParameterAdd.Varchar(objCommand, "codificacion", codificacion); 
+            InputParameterAdd.Int(objCommand, "idUsuarioRegistro", idUsuario);
+            InputParameterAdd.Int(objCommand, "icodigoLineal", icodigoLineal);
+            InputParameterAdd.Int(objCommand, "cantidad", cantidad);
+
+            ExecuteNonQuery(objCommand);
+        }
     }
 }

@@ -205,17 +205,18 @@
             var tipoValidacion = $('#tipoValidacion').val();
             var idPaciente = $('#idPaciente').val();
             var rechazo = [];
+            var criterio = null;
             var ok = 0;
             debugger;          
             if (tipoValidacion == 1) {
-                $.each($(".criterioRechazo option:selected"), function(){            
+                $.each($(".criterioRechazo option:selected"), function () {
                     rechazo.push($(this).val());
                 });
-            }
-            var criterio = rechazo.toString();
-            if (criterio.length > 0) {
-                alert("Debe elegir algun criterio de rechazo.");
-                ok = 1;
+                criterio = rechazo.toString();
+                if (criterio.length == 0) {
+                    alert("Debe elegir algun criterio de rechazo.");
+                    ok = 1;
+                }
             }
             if (codificacion == "") {
                 alert("Código de muestra inválido");

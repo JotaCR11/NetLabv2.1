@@ -1,0 +1,415 @@
+﻿@using Core.Comun;
+@{
+    bool ingresoResultados = ViewBag.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado;
+    ViewBag.Title = "PEED - Ingreso Resultados";
+    int IdPanelLaboratorio = ViewBag.IdPanelLaboratorio;
+    int IdPanel = ViewBag.IdPanel;
+    int panelLabFinalizado = ViewBag.PanelLabFinalizado ? 1 : 0;
+}
+<input type="hidden" id="panellabfinalizado" name="panellabfinalizado" value="@panelLabFinalizado" />
+<input type="hidden" id="IdPanelLaboratorio" name="IdPanelLaboratorio" value="@IdPanelLaboratorio" />
+<input type="hidden" id="IdPanel" name="IdPanel" value="@IdPanel" />
+<h2 class="text-primary"><text id="tituloRegistroResultado">Registro de Resultados para Evaluación:</text> @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
+
+@if (panelLabFinalizado == 0)
+{
+    <button id="btnInglesReg" class="btn btn-default btn-sm" onclick="LenguajeInglesReg();">English</button>
+    <button id="btnEspanolReg" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanolReg();">Español</button>
+
+    <div id="diveditarmaterial" style="padding-top:10px;">
+    </div>
+
+
+    <div id="divindex" style="padding-top:25px;">
+        <div id="divmateriales" style="padding-top:25px;"></div>
+        @if (ingresoResultados)
+        {
+            @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanelEvaluado", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+            <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
+        }
+    </div>
+}
+<div style="padding-top:20px;">
+    @Html.RouteLink("Volver a Evaluaciones", new { controller = "PEED", action = "RegistroEvaluacion" }, new { @class = "btn btn-primary" })
+</div>
+
+@section Scripts{
+    @Scripts.Render("~/bundles/jqueryalert")
+    <script type="text/javascript">
+        $(function () {
+            console.log("panellabfinalizado: ", $("#panellabfinalizado").val());
+            if ($("#panellabfinalizado").val() == 1 || $("#panellabfinalizado").val() == "1") {
+                jAlert('Este panel ya fue finalizado!', 'Alerta');
+            } else {
+                ObtenerMateriales(true);
+            }
+
+            FinalizarEvaluacion();
+
+            //ValidarExpecieNegativo();
+            //ValidacionEstadio();
+        });
+
+        function FinalizarEvaluacion() {
+            $("#btnfinalizarevaluacion").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/VerificarExisteMaterialSinResultadoIngresado",
+                    type: "GET",
+                    cache: false,
+                    data: { idPanel: $("#IdPanelLaboratorio").val() },
+                    success: function (response) {
+                        if (response) {
+                            jAlert('Existen Muestras sin resultados ingresados!', 'Alerta');
+                        } else {
+                            jConfirm('¿Está seguro de finalizar la evaluación?', 'Confirmar Finalización', function (r) {
+                                if (r) {
+                                    //console.log("href: ", $("#btnfinalizarevaluacionhdn").prop("href"));
+                                    window.location = $("#btnfinalizarevaluacionhdn").prop("href");
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+
+        }
+
+        function ValidarExpecieNegativo() {
+            let varFalciparum = document.getElementById("EspecieFEvaluado").checked;
+            let varVivax = document.getElementById("EspecieVEvaluado").checked;
+            let varNegativo = document.getElementById("EspecieNegativoEvaluado").checked;
+            if (varNegativo == true) {
+                if (varFalciparum == true) {
+                    $("#EspecieFEvaluado").prop('checked', false);
+                    $(".divFalciparum").addClass("hidden");
+                }
+                if (varVivax == true) {
+                    $("#EspecieVEvaluado").prop('checked', false);
+                    $(".divVivax").addClass("hidden");
+                }
+                $("#EstadioFSEvaluado").prop('checked', false);
+                $("#EstadioFAEvaluado").prop('checked', false);
+                $("#EstadioVSEvaluado").prop('checked', false);
+                $("#EstadioVAEvaluado").prop('checked', false);
+                $("#DensidadFAEvaluado").val(" ");
+                $("#DensidadVAEvaluado").val(" ");
+                ValidacionEstadio();
+            }
+        }
+
+        function ValidarEspecie() {
+            let varFalciparum = document.getElementById("EspecieFEvaluado").checked;
+            let varVivax = document.getElementById("EspecieVEvaluado").checked;
+            let varNegativo = document.getElementById("EspecieNegativoEvaluado").checked;
+
+            if (varFalciparum == true) {
+                $(".divFalciparum").removeClass("hidden");
+                if (varNegativo == true) {
+                    $("#EspecieNegativoEvaluado").prop('checked', false);
+                }
+            } else {
+                $(".divFalciparum").addClass("hidden");
+                $("#EstadioFSEvaluado").prop('checked', false);
+                $("#EstadioFAEvaluado").prop('checked', false);
+                $("#DensidadFAEvaluado").val(" ");
+                ValidacionEstadio();
+            }
+
+            if (varVivax == true) {
+                $(".divVivax").removeClass("hidden");
+                if (varNegativo == true) {
+                    $("#EspecieNegativoEvaluado").prop('checked', false);
+                }
+            } else {
+                $(".divVivax").addClass("hidden");
+                $("#EstadioVSEvaluado").prop('checked', false);
+                $("#EstadioVAEvaluado").prop('checked', false);
+                $("#DensidadVAEvaluado").val(" ");
+                ValidacionEstadio();
+            }
+
+        }
+
+        function ValidacionEstadio() {
+            let varFAsexuado = document.getElementById("EstadioFAEvaluado").checked;
+            let varVAsexuado = document.getElementById("EstadioVAEvaluado").checked;
+            let varVSexuado = document.getElementById("EstadioVSEvaluado").checked;
+
+            if (varFAsexuado == true) {
+                $(".densidadfa").removeClass("hidden");
+            } else {
+                $(".densidadfa").addClass("hidden");
+            }
+
+            if (varVAsexuado == true || varVSexuado == true) {
+                $(".densidadva").removeClass("hidden");
+            } else {
+                $(".densidadva").addClass("hidden");
+            }
+
+        }
+
+        function CargarEditarMaterial() {
+            $(".editarmaterial").click(function (e) {
+                e.preventDefault();
+                EditarMaterial($(this).data("materialid"));
+            });
+        }
+
+        function EditarMaterial(idPanelLaboratorioMaterial) {
+            console.log("editarMaerial: idPanelLaboratorioMaterial - ", idPanelLaboratorioMaterial);
+            $.ajax({
+                url: "/PEED/CargarEditarMaterialEvaluado",
+                type: "GET",
+                cache: false,
+                data: { idPanelLaboratorioMaterial: idPanelLaboratorioMaterial },
+                success: function (response) {
+                    let aux = $("#txtidioma").val();
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterial();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
+                    IniciarValores();
+
+                    if (aux == 1) {
+                        $("#btnInglesReg").click();
+                    } else {
+                        $("#btnEspanolReg").click();
+                    }
+                }
+            });
+        }
+
+        function CancelarCrearMaterial() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                EditarMaterial($(this).data("idpanellaboratoriomaterial"));
+            });
+        }
+
+        function CancelarCrearMaterial() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                EditarMaterial($(this).data("idpanellaboratoriomaterial"));
+            });
+        }
+
+        function AgregarMaterial() {
+            $("#btnGuardarMaterial").click(function (e) {
+                e.preventDefault();
+                let contadorvalidador = 0;
+                var EspecieF = document.getElementById("EspecieFEvaluado").checked;
+                var EspecieV = document.getElementById("EspecieVEvaluado").checked;
+                var EspecieNegativo = document.getElementById("EspecieNegativoEvaluado").checked;
+                //
+                var EstadioFS = document.getElementById("EstadioFSEvaluado").checked;
+                var EstadioFA = document.getElementById("EstadioFAEvaluado").checked;
+                var EstadioVS = document.getElementById("EstadioVSEvaluado").checked;
+                var EstadioVA = document.getElementById("EstadioVAEvaluado").checked;
+
+                if (EspecieF == false) {
+                    contadorvalidador++;
+                }
+                if (EspecieV == false) {
+                    contadorvalidador++;
+                }
+                if (EspecieNegativo == 0) {
+                    contadorvalidador++;
+                }
+
+                if (contadorvalidador == 3) {
+                    jAlert('Seleccione un especie!', 'Alerta');
+                    return;
+                }
+
+                if (EspecieF == true) {
+                    if (EstadioFS == false && EstadioFA == false) {
+                        jAlert('Seleccione un estadio!', 'Alerta');
+                        return;
+                    }
+                    if (EstadioFA == true) {
+
+                        if ($("#DensidadFAEvaluado").val() < 1) {
+                            jAlert('Ingrese Densidad!', 'Alerta');
+                            return;
+                        }
+                    }
+                }
+                if (EspecieV == true) {
+                    if (EstadioVA == false && EstadioVS == false) {
+                        jAlert('Seleccione un estadio!', 'Alerta');
+                        return;
+                    } else {
+                        if ($("#DensidadVAEvaluado").val() < 1) {
+                            jAlert('Ingrese Densidad!', 'Alerta');
+                            return;
+                        }
+                    }
+
+                }
+                //var EstadioNegativo= document.getElementById("EstadioNegativo").checked;
+                //var datoscompletos = RevisarDatosObligatoriosagregarpanel();
+                //if (datoscompletos == true) {
+                $.ajax({
+                    url: "/PEED/EditarMaterialEvaluado",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        IdPanel: $("#IdPanel").val(),
+                        IdPanelLaboratorioMaterial: $("#idpanellaboratoriomaterialeditar").val(),
+                        IdMaterial: $("#idmaterialeditar").val(),
+                        IdPanelLaboratorio: $("#IdPanelLaboratorio").val(),
+                        //
+                        EspecieFEvaluado: EspecieF,
+                        EspecieVEvaluado: EspecieV,
+                        EspecieNegativoEvaluado: EspecieNegativo,
+                        //
+                        EstadioFSEvaluado: EstadioFS,
+                        EstadioFAEvaluado: EstadioFA,
+                        EstadioVSEvaluado: EstadioVS,
+                        EstadioVAEvaluado: EstadioVA,
+                        //EstadioNegativo: EstadioNegativo,
+                        //
+                        //EspeciePesoEvaluado: $("#EspeciePeso").val(),
+                        //EstadioPesoEvaluado: $("#EstadioPeso").val(),
+                        DensidadPesoEvaluado: $("#DensidadPesoEvaluado").val(),
+                        DensidadFAEvaluado: $("#DensidadFAEvaluado").val(),
+                        DensidadVAEvaluado: $("#DensidadVAEvaluado").val()
+                    },
+                    success: function (response) {
+                        $("#divmateriales").html(response);
+                        $("#divindex").show();
+                        $("#diveditarmaterial").hide();
+                        CargarEditarMaterial();
+                        EditarSiguienteMaterial($("#idpanellaboratoriomaterialeditar").val());
+                        return false;
+                    }
+                });
+            });
+        }
+
+        function ScrollearHastaArriba() {
+            document.body.scrollTop = 0; // For Safari
+            document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+        }
+
+        function EditarSiguienteMaterial(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarSiguienteEditarMaterialEvaluado",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterial();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function ObtenerMateriales(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerMaterialesEvaluado",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { IdPanelLaboratorio: $("#IdPanelLaboratorio").val(), inicial: inicial, filtro: "" },
+                success: function (response) {
+                    $("#divmateriales").html(response);
+                    EditarPrimerMaterial();
+                    CargarEditarMaterial();
+                }
+            });
+        }
+
+        function EditarPrimerMaterial() {
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterialEvaluado",
+                type: "GET",
+                cache: false,
+                data: { idPanelLaboratorio: $("#IdPanelLaboratorio").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterial();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
+                    IniciarValores();
+                }
+            });
+        }
+
+        function IniciarValores() {
+            if (document.getElementById("EspecieFEvaluado").checked == true) {
+                $(".divFalciparum").removeClass("hidden");
+            }
+            if (document.getElementById("EspecieVEvaluado").checked == true) {
+                $(".divVivax").removeClass("hidden");
+            }
+            if (document.getElementById("EstadioFAEvaluado").checked == true) {
+                $(".densidadfa").removeClass("hidden");
+            }
+            if (document.getElementById("EstadioVSEvaluado").checked == true || document.getElementById("EstadioVAEvaluado").checked == true) {
+                $(".densidadva").removeClass("hidden");
+            }
+        }
+
+        function LenguajeInglesReg() {
+            $("#tituloRegistroResultado").text("Registry of results for evaluation");
+            $("#groupMateriales").text("Sample");
+            $("#SEspecie").text("Species");
+            $("#EspecieNegativoReg").text("Negative");
+            $("#SEstadio").text("Stadium");
+            $("#SPFSexuado").text("PF. Sexed");
+            $("#SPFAsexuado").text("PF. Sexless");
+            $("#SPVSexuado").text("PV. Sexual");
+            $("#SPVAsexuado").text("PV. Asexual");
+            $("#SDensidad").text("Density");
+            $("#PFAsexuado").text("PF. Sexless");
+            $("#PVTotales").text("PV. Totals");
+            $("#tblCodigo").text("Code");
+            $("#tblEspecie").text("Species");
+            $("#tblEstadio").text("Stadium");
+            $("#tblDensidad").text("Density");
+            $("#tblAcciones").text("Actions");
+            $("#btnInglesReg").addClass("hidden");
+            $("#btnEspanolReg").removeClass("hidden");
+            $("#btnfinalizarevaluacion").text("End evaluation");
+            $("#txtidioma").val("1");
+            $("#btnGuardarMaterial").html("<span class='glyphicon glyphicon-ok'></span> Save");
+            //console.log("--" + $("#txtidioma").val());
+        }
+        function LenguajeEspanolReg() {
+            $("#tituloRegistroResultado").text("Registro de Resultados para Evaluación");
+            $("#groupMateriales").text("Material/Muestra");
+            $("#SEspecie").text("ESPECIE");
+            //$("#EspecieNegativoReg").text("Negativo");
+            $("#EspecieNegativoReg").text("Negativo");
+            $("#SEstadio").text("ESTADIO");
+            $("#SPFSexuado").text("PF. Sexuado");
+            $("#SPFAsexuado").text("PF. Asexuado");
+            $("#SPVSexuado").text("PV. Sexuado");
+            $("#SPVAsexuado").text("PV. Asexuado");
+            $("#SDensidad").text("DENSIDAD");
+            $("#PFAsexuado").text("PF. Asexuado");
+            $("#PVTotales").text("PV. Totales");
+            $("#tblCodigo").text("Código");
+            $("#tblEspecie").text("Especie");
+            $("#tblEstadio").text("Estadio");
+            $("#tblDensidad").text("Densidad");
+            $("#tblAcciones").text("Acciones");
+            $("#btnInglesReg").removeClass("hidden");
+            $("#btnEspanolReg").addClass("hidden");
+            $("#btnfinalizarevaluacion").text("Finalizar evaluación");
+            $("#txtidioma").val("0");
+            $("#btnGuardarMaterial").html("<span class='glyphicon glyphicon-ok'></span> Guardar");
+        }
+    </script>
+}

@@ -1,0 +1,106 @@
+﻿
+@{
+    ViewBag.Title = "PEEC - Evaluaciones";
+}
+
+<h2 class="text-primary">Registro de Resultados</h2>
+<button id="btnIngles" class="btn btn-default btn-sm" onclick="LenguajeIngles();">English</button><button id="btnEspanol" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanol();">Español</button>
+
+<div id="divindex">
+    <fieldset class="default hidden">
+        <legend class="default">
+            <span>Listado de Evaluaciones</span>
+        </legend>
+        @*<div>
+            <div class="prtesteval">
+                <div class="form-group">
+                    <label for="nombreevaluacion">Nombre Evaluación</label>
+                    <input type="text" class="form-control" id="nombrefiltro" placeholder="Ingrese nombre" />
+                </div>
+                <button type="button" id="buscarevaluaciones" class="btn btn-primary">Buscar</button>
+            </div>
+        </div>*@
+    </fieldset>
+    <div id="divevaluaciones" style="padding-top:25px;"></div>
+</div>
+
+<div id="divpaneles"></div>
+@section Scripts{
+    <script type="text/javascript">
+        $(function () {
+            ObtenerEvaluaciones(true);
+
+            $('#nombrefiltro').keyup(function (e) {
+                if (e.keyCode == 13) {
+                    e.preventDefault();
+                    ObtenerEvaluaciones(false);
+                    //return false;
+                }
+            });
+
+            $("#buscarevaluaciones").click(function () {
+                ObtenerEvaluaciones(false);
+            });
+        });
+
+        function ObtenerEvaluaciones(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerEvaluacionesRegistradas",
+                type: 'GET',
+                contentType: 'application/json',
+                //dataType: "json",
+                //data: JSON.stringify({
+                //    nombre: request.term
+                //}),
+                data: { inicial: inicial, filtro: $("#nombrefiltro").val() },
+                success: function (response) {
+                    //console.log("response: ", response);
+                    $("#divevaluaciones").html(response);
+                    $("#divevaluaciones").show();
+                }
+            });
+        }
+
+        function LenguajeIngles() {
+            
+            $("#SEvaluacion").text("Evaluation");
+            $("#SLabEvaluador").text("Lab. Evaluator");
+            $("#SPanel").text("Panel");
+            $("#SEnfermedad").text("Disease");
+            $("#SEstado").text("State");
+            $("#SAcciones").text("Actions");
+            $("#btnIngles").addClass("hidden");
+            $("#btnEspanol").removeClass("hidden");
+
+            $('td.tbEstadoEvaluacion').each(function () {                
+                let textoAuxiliar = $(this)[0].innerText;
+                if (textoAuxiliar == "Finalizado") {
+                    $(this)[0].innerText = "Finalized";
+                }
+                if (textoAuxiliar == "Registrado") {
+                    $(this)[0].innerText = "Registered";
+                }               
+            });
+        }
+        function LenguajeEspanol() {
+            $("#SEvaluacion").text("Evaluación");
+            $("#SLabEvaluador").text("Lab. Evaluador");
+            $("#SPanel").text("Panel");
+            $("#SEnfermedad").text("Enfermedad");
+            $("#SEstado").text("Estado");
+            $("#SAcciones").text("Acciones");
+            $("#btnIngles").removeClass("hidden");
+            $("#btnEspanol").addClass("hidden");
+
+            $('td.tbEstadoEvaluacion').each(function () {
+                let textoAuxiliar = $(this)[0].innerText;
+                if (textoAuxiliar == "Finalized") {
+                    $(this)[0].innerText = "Finalizado";
+                }
+                if (textoAuxiliar == "Registered") {
+                    $(this)[0].innerText = "Registrado";
+                }
+            });
+        }
+    </script>
+}

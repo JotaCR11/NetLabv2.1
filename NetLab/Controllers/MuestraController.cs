@@ -62,8 +62,15 @@ namespace NetLab.Controllers
             //{
             //    muestraBl.GeneraCodigosMuestra(cantidad, idEstablecimiento, idUsuario, string.IsNullOrEmpty(chkcodigoLineal) ? 0 : 1);
             //}
-
-            muestraBl.GeneraCodigosMuestra(cantidad, idEstablecimiento, idUsuario, string.IsNullOrEmpty(chkcodigoLineal) ? 0 : 1);
+            var usanuevageneracionmasiva = GetSetting<bool>("usanuevageneracionmasiva");
+            if (usanuevageneracionmasiva)
+            {
+                muestraBl.GenerarCodigosMasivo(cantidad, idEstablecimiento, idUsuario, string.IsNullOrEmpty(chkcodigoLineal) ? 0 : 1);
+            }
+            else
+            {
+                muestraBl.GeneraCodigosMuestra(cantidad, idEstablecimiento, idUsuario, string.IsNullOrEmpty(chkcodigoLineal) ? 0 : 1);
+            }
 
             Session["GCM_Cantidad"] = cantidad;
             Session["GCM_Establecimiento"] = idEstablecimiento;

@@ -1,0 +1,85 @@
+﻿@using Core.Modelo;
+@model List<PEED.PEEDPanelLaboratorioMaterial>
+
+<div class="table-responsive">
+    <table class="table" id="tblmateriales">
+        <thead>
+            <tr>
+                <th><text id="tblCodigo">Código</text></th>
+                <th><text id="tblEspecie">Especie</text></th>
+                <th><text id="tblEstadio">Estadio</text></th>
+                <th><text id="tblDensidad">Densidad</text></th>
+                <th><text id="tblAcciones">Acciones</text></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.NroCodigo</td>
+                        <td>
+                            @if (item.EspecieFEvaluado)
+                            {
+                                <span class="text-primary">Falciparum</span><br />
+                            }
+                            @if (item.EspecieVEvaluado)
+                            {
+                                <span class="text-success">Vivax</span><br />
+                            }
+                            @if (item.EspecieNegativoEvaluado)
+                            {
+                                <span>Negativo</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item.EspecieFEvaluado)
+                            {
+                                if (item.EstadioFSEvaluado)
+                                {
+                                    <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
+                                }
+                                if (item.EstadioFAEvaluado)
+                                {
+                                    <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
+                                }
+                            }
+                            @if (item.EspecieVEvaluado)
+                            {
+                                if (item.EstadioVSEvaluado)
+                                {
+                                    <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
+                                }
+                                if (item.EstadioVAEvaluado)
+                                {
+                                    <span class="text-success" title="Vivax Asexuado">Asexuado</span>
+                                }
+                            }
+                        </td>
+                        <td>
+                            @if (item.DensidadFAEvaluado > 0)
+                            {
+                                <span class="text-primary" title="DENSIDAD FALCIPARUM">@item.DensidadFAEvaluado</span><br />
+                            }
+                            @if (item.DensidadVAEvaluado > 0)
+                            {
+                                <span class="text-success" title="DENSIDAD VIVAX">@item.DensidadVAEvaluado</span><br />
+                            }
+                        </td>
+                        <td>
+                            <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdPanelLaboratorioMaterial"></a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

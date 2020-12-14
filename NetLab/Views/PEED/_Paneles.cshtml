@@ -1,0 +1,50 @@
+﻿@using Core.Modelo;
+@model List<PEED.PEEDPanel>
+
+    <div class="table-responsive">
+        <table class="table" id="tblpaneles">
+            <thead>
+                <tr>
+                    <th>Nro. Código</th>
+                    <th>Tipo Ordenamiento</th>
+                    <th>Estado</th>
+                    <th>Ver Materiales</th>
+                    <th>Agregar Material</th>
+                    @*<th>Resultados</th>*@
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                foreach (var item in Model)
+                {
+                <tr>
+                    <td>@item.NroCodigo</td>
+                    <td>@item.OrdenamientoString</td>
+                    <td>@item.EstadoEvaluacion.ToString()</td>
+                    @*<td>
+            @Html.ActionLink(" ", "EditarPanel", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-pencil editarevaluacion", @title = "Editar Panel" })
+        </td>*@
+                    <td>
+                        <a class="btn fa fa-eye vermateriales" href="" title="Ver Materiales" data-panelid="@item.IdPanel"></a>
+                    </td>
+                    <td>
+                        @Html.ActionLink(" ", "Material", "PEED", new { idPanel = item.IdPanel }, new { @class = "btn fa fa-plus-circle agregarmateriallink", @title = "Ver Material" })
+                    </td>
+                    @*<td>
+                        @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
+                        @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                        @Html.ActionLink(" ", "DescargarReporteHtml", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Resultados HTML" })
+                    </td>*@
+                </tr>
+                }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4">No existen registros.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>

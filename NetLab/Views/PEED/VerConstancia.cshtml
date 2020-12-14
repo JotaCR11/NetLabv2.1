@@ -1,0 +1,58 @@
+﻿@{
+}
+
+<div id="reporte" style="text-align: center">
+    <div id="header" class="block">
+        <div class="block">
+            <div class="logos"><img src="~/img/peec/logo_honduras.jpg" alt="" height="75" /></div>
+            <div class="logos"><img src="~/img/peec/logo_peru.jpg" alt="" height="75" /></div>
+            <div class="logos"><img src="~/img/peec/logo_ops.jpg" alt="" height="75" /></div>
+        </div>
+        <br />
+    </div>
+    <div class="block">
+        <div class="block">
+            <div>
+                <div class="row" style="text-align:center !important; font-size:29px;">
+                    <h1>CERTIFICADO DE PARTICIPACION</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="block">
+        <div style="text-align:center !important; font-size:27px;">
+            <p>El Programa de Evaluación Externa de la Calidad para el Diagnóstico</p>
+            <p>Microscópico de la Malaria (PEEC)</p>
+            <p>Otorga la presente constancia a:</p>
+            <p>@ViewBag.LabEvaluado</p>
+            <p>Por su participación en la VIII Ronda del PEEC</p><br />
+            <p>@string.Format("{0:MMMM} de {1}", DateTime.Today, DateTime.Today.Year)</p>
+        </div>
+    </div>
+</div>
+
+<style type="text/css">
+    .logos {
+        width: 32%!important;
+        display: inline-block !important;
+    }
+
+    #reporte {
+        width: 100%;
+        height: 325mm;
+        /*border: 1px solid #000000;*/
+        margin: auto auto auto auto;
+    }
+
+    #header {
+        position: relative;
+        top: 0px;
+        left: 0px;
+    }
+
+    .page-breaker {
+        display: block;
+        clear: both;
+        page-break-after: always;
+    }
+</style>
