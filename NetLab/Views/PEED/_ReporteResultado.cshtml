@@ -22,7 +22,7 @@
 <body class="MarcaAgua">
     <div id="reporte" style="text-align: center;">
         <div class="page-header" style="text-align: center !important;">
-            <h1>
+            <h1 style="text-align: center !important;">
                 El Programa de Evaluación Externa de la Calidad para el Diagnóstico<br />
                 Microscópico de la Malaria (PEEC)
             </h1>
@@ -125,6 +125,7 @@
                     <h1><small>Laboratorio Evaluado: @Model.Item1.LaboratorioEvaluado</small></h1>
                 </div>*@
                 <div class="table-responsive col-md-6 col-xs-12" style="padding-top:5px !important;">
+                    <h3>RESULTADO DE LA EVALUACION</h3>
                     <table class="table table-bordered">
                         <thead>
                             <tr>
@@ -144,6 +145,7 @@
                 </div>
 
                 <div class="table-responsive col-md-10 col-xs-12" style="padding-top:10px;">
+                    <h3>RESULTADO DE VALORES PREDICTIVOS y Y Kappa</h3>
                     <table class="table table-bordered">
                         <thead>
                             <tr>
@@ -188,7 +190,7 @@
                                 <th colspan="2">sexual</th>
                                 <th colspan="2">asexual</th>
                                 <th colspan="2">sexual</th>
-                                <th colspan="4">Kappa</th>
+                                @*<th colspan="4">Kappa</th>*@
                             </tr>
                             <tr>
                                 <th>VPN</th>
@@ -199,10 +201,10 @@
                                 <th>VPP</th>
                                 <th>VPN</th>
                                 <th>VPP</th>
-                                <th>P.Vivax asexual</th>
+                                @*<th>P.Vivax asexual</th>
                                 <th>P.Vivax sexual</th>
                                 <th>P.Falciparum asexual</th>
-                                <th>P.Falciparum sexual</th>
+                                <th>P.Falciparum sexual</th>*@
                             </tr>
                         </thead>
                         <tr>
@@ -214,10 +216,10 @@
                             <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPP * 100) %</td>
                             <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPN * 100) %</td>
                             <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPP * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual * 100) %</td>
+                            @*<td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual * 100) %</td>
                             <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVSexual * 100) %</td>
                             <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFAsexual * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFSexual * 100) %</td>
+                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFSexual * 100) %</td>*@
                         </tr>
                     </table>
                 </div>
@@ -377,6 +379,16 @@
             <br /><br />
             <br />
 
+        </div>
+        <div class="row">
+            <div class="clearboth">
+                <div class="clearboth" style="padding-top:10px;">
+                    <span class="clearboth">Concordancia en el Resultado Aceptable 95 - 100 % No aceptable < 95%</span><br />
+                    <span class="clearboth">Concordancia en la Especie Aceptable 95 - 100 % No aceptable < 95%</span><br />
+                    <span class="clearboth">Concordancia en el Estadío Aceptable 80 - 100 % No aceptable < 80%</span><br />
+                    <span class="clearboth">Concordancia en la Densidad Parasitaria Aceptable 50 - 100 % No aceptable < 50%</span>
+                </div>
+            </div>
         </div>
     </div>
 </body>
