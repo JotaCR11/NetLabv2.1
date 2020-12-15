@@ -279,7 +279,7 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 //x.Panel.Evaluacion.EstablecimientoEvaluador
-                var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Where(x => x.Estado == 1).ToList();
+                var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).ToList();
                 return items;
             }
         }
@@ -713,7 +713,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var paneles = db.Query<PEEDPanel>().Where(x => x.NroCodigo.ToLower().Contains(nroCodigo.ToLower()) && x.Estado == 1).Distinct(x => x.NroCodigo).ToList();
+                var paneles = db.Query<PEEDPanel>().Where(x => x.NroCodigo.ToLower().Contains(nroCodigo.ToLower()) && x.Estado == 1 && x.EstadoEvaluacion == EstadoEvaluacion.Finalizado).Distinct(x => x.NroCodigo).ToList();
                 return paneles.ToList();
             }
         }
