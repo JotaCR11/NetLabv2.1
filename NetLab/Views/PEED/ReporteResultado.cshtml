@@ -18,7 +18,6 @@
 
     th, td {
         border-bottom: 1px solid #999;
-        width: 25%;
     }
 
     caption {
@@ -95,7 +94,7 @@
 </style>
 <div class="page-header">
     <h1 style="text-align: center !important;">
-        El Programa de Evaluación Externa de la Calidad para el Diagnóstico<br />
+        Programa de Evaluación Externa de la Calidad para el Diagnóstico<br />
         Microscópico de la Malaria (PEEC)
     </h1>
 </div>
@@ -125,26 +124,17 @@
             <table class="table table-bordered">
                 <thead>
                     <tr>
-                        <th>Código</th>
-                        <th colspan="7" class="cabeceraamarilla">Laboratorio Evaluado</th>
-                        <th colspan="7" class="cabeceraroja">Resultado del Panel</th>
+                        <th colspan="4" class="bg-info">Resultado Laboratorio Evaluado</th>
+                        <th colspan="3" class="bg-info">Resultado del Panel</th>
                     </tr>
                     <tr>
-                        <th></th>
-                        <th class="cabeceraamarilla">RESULTADO-LAB</th>
-                        <th class="cabeceraamarilla">VA-LAB</th>
-                        <th class="cabeceraamarilla">VS-LAB</th>
-                        <th class="cabeceraamarilla">Parasitemia P. vivax (EAS+ESS)</th>
-                        <th class="cabeceraamarilla">FA-LAB</th>
-                        <th class="cabeceraamarilla">FS-LAB</th>
-                        <th class="cabeceraamarilla">Parasitemia P. falciparum (EAS)</th>
-                        <th class="cabeceraroja">RESULTADO</th>
-                        <th class="cabeceraroja">VA</th>
-                        <th class="cabeceraroja">VS</th>
-                        <th class="cabeceraroja">Parasitemia P. vivax (EAS+ESS)</th>
-                        <th class="cabeceraroja">FA</th>
-                        <th class="cabeceraroja">FS</th>
-                        <th class="cabeceraroja">Parasitemia P. falciparum (EAS)</th>
+                        <th>Nro. Código</th>
+                        <th>Especie</th>
+                        <th>Estadio</th>
+                        <th>Densidad</th>
+                        <th>Especie</th>
+                        <th>Estadio</th>
+                        <th>Densidad</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -154,30 +144,102 @@
                         var item2 = Model.Item2[i];
                     <tr>
                         <td>@item2.NroCodigo</td>
-                        @if (item3.EspecieNegativoEvaluado)
-                        {
-                            <td>N</td>
-                        }
-                        else {
-                        <td>@(item3.EspecieVEvaluado?"V":"")@(item3.EspecieFEvaluado?"F":"")</td>
-                        }
-                        <td>@(item3.EstadioVAEvaluado?"X":"0")</td>
-                        <td>@(item3.EstadioVSEvaluado?"X":"0")</td>
-                        <td>@item3.DensidadVAEvaluado</td>
-                        <td>@(item3.EstadioFAEvaluado?"X":"0")</td>
-                        <td>@(item3.EstadioFSEvaluado?"X":"0")</td>
-                        <td>@item3.DensidadFAEvaluado</td>
-                        @if (item3.MaterialEvaluador.EspecieNegativo)
-                        { <td>N</td>}
-                        else { 
-                        <td>@(item3.MaterialEvaluador.EspecieV?"V":"")@(item3.MaterialEvaluador.EspecieF?"F":"")</td>
-                        }
-                        <td>@(item3.MaterialEvaluador.EstadioVA?"X":"0")</td>
-                        <td>@(item3.MaterialEvaluador.EstadioVS?"X":"0")</td>
-                        <td>@item3.MaterialEvaluador.DensidadVA</td>
-                        <td>@(item3.MaterialEvaluador.EstadioFA?"X":"0")</td>
-                        <td>@(item3.MaterialEvaluador.EstadioFS?"X":"0")</td>
-                        <td>@item3.MaterialEvaluador.DensidadFA</td>
+                        <td>
+                            @if (item3.EspecieFEvaluado)
+                            {
+                                <span class="text-primary">Falciparum</span><br />
+                            }
+                            @if (item3.EspecieVEvaluado)
+                            {
+                                <span class="text-success">Vivax</span><br />
+                            }
+                            @if (item3.EspecieNegativoEvaluado)
+                            {
+                                <span>Negativo</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item3.EspecieFEvaluado)
+                            {
+                                if (item3.EstadioFSEvaluado)
+                                {
+                                    <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
+                                }
+                                if (item3.EstadioFAEvaluado)
+                                {
+                                    <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
+                                }
+                            }
+                            @if (item3.EspecieVEvaluado)
+                            {
+                                if (item3.EstadioVSEvaluado)
+                                {
+                                    <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
+                                }
+                                if (item3.EstadioVAEvaluado)
+                                {
+                                    <span class="text-success" title="Vivax Asexuado">Asexuado</span>
+                                }
+                            }
+                        </td>
+                        <td>
+                            @if (item3.DensidadFAEvaluado > 0)
+                            {
+                                <span class="text-primary" title="DENSIDAD FALCIPARUM">@item3.DensidadFAEvaluado</span><br />
+                            }
+                            @if (item3.DensidadVAEvaluado > 0)
+                            {
+                                <span class="text-success" title="DENSIDAD VIVAX">@item3.DensidadVAEvaluado</span><br />
+                            }
+                        </td>
+                        <td>
+                            @if (item3.MaterialEvaluador.EspecieF)
+                            {
+                                <span class="text-primary">Falciparum</span><br />
+                            }
+                            @if (item3.MaterialEvaluador.EspecieV)
+                            {
+                                <span class="text-success">Vivax</span><br />
+                            }
+                            @if (item3.MaterialEvaluador.EspecieNegativo)
+                            {
+                                <span>Negativo</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item3.MaterialEvaluador.EspecieF)
+                            {
+                                if (item3.MaterialEvaluador.EstadioFS)
+                                {
+                                    <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
+                                }
+                                if (item3.MaterialEvaluador.EstadioFA)
+                                {
+                                    <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
+                                }
+                            }
+                            @if (item3.MaterialEvaluador.EspecieV)
+                            {
+                                if (item3.MaterialEvaluador.EstadioVS)
+                                {
+                                    <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
+                                }
+                                if (item3.MaterialEvaluador.EstadioVA)
+                                {
+                                    <span class="text-success" title="Vivax Asexuado">Asexuado</span>
+                                }
+                            }
+                        </td>
+                        <td>
+                            @if (item3.MaterialEvaluador.DensidadFA > 0)
+                            {
+                                <span class="text-primary" title="DENSIDAD FALCIPARUM">@item3.MaterialEvaluador.DensidadFA</span><br />
+                            }
+                            @if (item3.MaterialEvaluador.DensidadVA > 0)
+                            {
+                                <span class="text-success" title="DENSIDAD VIVAX">@item3.MaterialEvaluador.DensidadVA</span><br />
+                            }
+                        </td>
                     </tr>
                     }
                 </tbody>
