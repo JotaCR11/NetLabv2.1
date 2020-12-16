@@ -110,13 +110,13 @@ namespace Core.Dominio.Repositorios
                 return paneles;
             }
         }
-        public void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion)
+        public void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion, DateTime fecharecepcionpanel)
         {
             using (var db = DBContext.GetInstance())
             {
                 var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
                 item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
-                item.FechaFinalizacion = DateTime.Now;
+                item.FechaFinalizacion = fecharecepcionpanel;
                 item.UsuarioFinalizacion = usuarioFinalizacion;
                 db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion });
             }
@@ -554,7 +554,6 @@ namespace Core.Dominio.Repositorios
             concordancia.Resultado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.ResultadoValor ? 1 : 0)) / 20, 4);
             concordancia.Estadio = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.CEtValor.HasValue ? x.CEtValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
             concordancia.Especie = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.EspecieValor.HasValue ? x.EspecieValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
-            
             concordancia.Densidad = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.DensidadValor.HasValue ? x.DensidadValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
             //
 

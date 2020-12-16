@@ -107,7 +107,7 @@ namespace NetLab.Controllers
             ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
             ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
             ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
-
+            ViewBag.FechaFinalizacion = panelLab.FechaFinalizacion;
             return View();
         }
 
@@ -140,9 +140,9 @@ namespace NetLab.Controllers
             return RedirectToAction("Evaluacion");
         }
 
-        public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio)
+        public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio, DateTime fecharecepcionpanel)
         {
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel);
             return RedirectToAction("RegistroEvaluacion");
         }
 
