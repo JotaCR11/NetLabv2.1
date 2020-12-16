@@ -140,10 +140,12 @@ namespace NetLab.Controllers
             return RedirectToAction("Evaluacion");
         }
 
-        public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio, DateTime fecharecepcionpanel)
-        {
+        public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio, string fecharecepcionpanel1)
+        {            
+            DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
             _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel);
             return RedirectToAction("RegistroEvaluacion");
+            
         }
 
         public JsonResult VerificarExistePanel(int ordenamiento, string nroCodigo)
