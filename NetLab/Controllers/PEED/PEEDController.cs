@@ -354,7 +354,7 @@ namespace NetLab.Controllers
                 FileName = string.Format("Reporte-PEEC-Malaria-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
                 PageSize = Size.A4,
                 PageOrientation = Orientation.Portrait,
-                PageMargins = new Margins(10, 10, 30, 10),
+                PageMargins = new Margins(2, 10, 30, 10),
                 CustomSwitches = customSwitches
             };
         }

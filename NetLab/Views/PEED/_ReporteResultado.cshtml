@@ -57,7 +57,7 @@
                                 <th colspan="3" class="bg-info">Resultado del Panel</th>
                             </tr>
                             <tr>
-                                <th>Nro. Código</th>
+                                <th>Nro. Código de panel</th>
                                 <th>Especie</th>
                                 <th>Estadio</th>
                                 <th>Densidad</th>
@@ -448,6 +448,14 @@
                     <span class="clearboth">Concordancia en la Densidad Parasitaria Aceptable 50 - 100 % No aceptable < 50%</span>
                 </div>
             </div>
+            <div class="clearboth" style="padding-top:10px;padding-right:10px;float:right;clear:both;">
+                <div style="text-align:center;">
+                    <span>--------------------------------------------------------------</span><br />
+                    @*<span>Blgo. Carlos Arturo Bartra More</span><br />
+                <span>Responsable</span><br />*@
+                    <span>@Model.Item1.LaboratorioEvaluado</span>
+                </div>
+            </div>
         </div>
     </div>
 </body>
@@ -539,5 +547,14 @@
         background-repeat: no-repeat;
         background-attachment: fixed;
         background-position: center;
+    }
+    .page-header{
+        margin-top: 0px!important;
+    }
+    .body-content {
+        padding-top: 0px !important;
+    }
+    body {
+        padding-top: 10px !important;
     }
 </style>
