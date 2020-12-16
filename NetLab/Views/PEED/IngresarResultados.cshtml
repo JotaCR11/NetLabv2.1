@@ -11,6 +11,12 @@
 <input type="hidden" id="IdPanel" name="IdPanel" value="@IdPanel" />
 <h2 class="text-primary"><text id="tituloRegistroResultado">Registro de Resultados para Evaluación:</text> @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
 
+<div class="row">
+    @Html.Label("Fecha Recepción de panel: ", new { @class= "col-md-2 col-xs-12" })
+    <div class="col-md-6 col-xs-12" style="padding-bottom: 20px !important;">
+        @Html.TextBox("FechaRecepcionPanel", (DateTime?)ViewBag.FechaFinalizacion, new { @class = "form-control input-sm datepickerMaxValue dateOnly", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+    </div>
+</div>
 @if (panelLabFinalizado == 0)
 {
     <button id="btnInglesReg" class="btn btn-default btn-sm" onclick="LenguajeInglesReg();">English</button>
@@ -48,6 +54,7 @@
 
             //ValidarExpecieNegativo();
             //ValidacionEstadio();
+            $(".datepickerMaxValue").setDatePickerWithMaxValue();
         });
 
         function FinalizarEvaluacion() {
@@ -65,7 +72,8 @@
                             jConfirm('¿Está seguro de finalizar la evaluación?', 'Confirmar Finalización', function (r) {
                                 if (r) {
                                     //console.log("href: ", $("#btnfinalizarevaluacionhdn").prop("href"));
-                                    window.location = $("#btnfinalizarevaluacionhdn").prop("href");
+                                    //fecharecepcionpanel: $("#FechaRecepcionPanel").val()
+                                    window.location = $("#btnfinalizarevaluacionhdn").prop("href") + "&fecharecepcionpanel=" + $("#FechaRecepcionPanel").val();
                                 }
                             });
                         }

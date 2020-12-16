@@ -110,13 +110,13 @@ namespace Core.Dominio.Repositorios
                 return paneles;
             }
         }
-        public void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion)
+        public void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion, DateTime fecharecepcionpanel)
         {
             using (var db = DBContext.GetInstance())
             {
                 var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
                 item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
-                item.FechaFinalizacion = DateTime.Now;
+                item.FechaFinalizacion = fecharecepcionpanel;
                 item.UsuarioFinalizacion = usuarioFinalizacion;
                 db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion });
             }
@@ -340,12 +340,12 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.EspecieF = material.EspecieF;
                 dbmaterial.EspecieV = material.EspecieV;
                 dbmaterial.EspecieNegativo = material.EspecieNegativo;
-                dbmaterial.EstadioFA = material.EstadioFA;
-                dbmaterial.EstadioFS = material.EstadioFS;
-                dbmaterial.EstadioVA = material.EstadioVA;
-                dbmaterial.EstadioVS = material.EstadioVS;
-                dbmaterial.DensidadFA = material.DensidadFA;
-                dbmaterial.DensidadVA = material.DensidadVA;
+                dbmaterial.EstadioFA = material.EspecieF ? material.EstadioFA : false;
+                dbmaterial.EstadioFS = material.EspecieF ? material.EstadioFS : false;
+                dbmaterial.EstadioVA = material.EspecieV ? material.EstadioVA : false;
+                dbmaterial.EstadioVS = material.EspecieV ? material.EstadioVS : false;
+                dbmaterial.DensidadFA = material.EspecieF ? material.DensidadFA : 0;
+                dbmaterial.DensidadVA = material.EspecieV ? material.DensidadVA : 0;
 
                 db.Update(dbmaterial);
             }
@@ -450,12 +450,12 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.EspecieFEvaluado = material.EspecieFEvaluado;
                 dbmaterial.EspecieVEvaluado = material.EspecieVEvaluado;
                 dbmaterial.EspecieNegativoEvaluado = material.EspecieNegativoEvaluado;
-                dbmaterial.EstadioFAEvaluado = material.EstadioFAEvaluado;
-                dbmaterial.EstadioFSEvaluado = material.EstadioFSEvaluado;
-                dbmaterial.EstadioVAEvaluado = material.EstadioVAEvaluado;
-                dbmaterial.EstadioVSEvaluado = material.EstadioVSEvaluado;
-                dbmaterial.DensidadFAEvaluado = material.DensidadFAEvaluado;
-                dbmaterial.DensidadVAEvaluado = material.DensidadVAEvaluado;
+                dbmaterial.EstadioFAEvaluado = material.EspecieFEvaluado ? material.EstadioFAEvaluado : false;
+                dbmaterial.EstadioFSEvaluado = material.EspecieFEvaluado ? material.EstadioFSEvaluado : false;
+                dbmaterial.EstadioVAEvaluado = material.EspecieVEvaluado ? material.EstadioVAEvaluado : false;
+                dbmaterial.EstadioVSEvaluado = material.EspecieVEvaluado ? material.EstadioVSEvaluado : false;
+                dbmaterial.DensidadFAEvaluado = material.EspecieFEvaluado ? material.DensidadFAEvaluado : 0;
+                dbmaterial.DensidadVAEvaluado = material.EspecieVEvaluado ? material.DensidadVAEvaluado : 0;
 
                 db.Update(dbmaterial);
             }
@@ -476,7 +476,7 @@ namespace Core.Dominio.Repositorios
 
                 var evaluacion = db.Query<PEEDEvaluacion>()
                         .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
-                labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;
+                labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre + " - " + panelLaboratorio.LaboratorioEvaluado.Direccion;
                 labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
                 materiales = db.Query<PEEDPanelLaboratorioMaterial>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
                 fechafinalizacionPanelLab = panelLaboratorio.FechaFinalizacion;
@@ -489,7 +489,7 @@ namespace Core.Dominio.Repositorios
                 var item = new VM.PEEDResultados
                 {
                     NroCodigo = material.NroCodigo,
-                    ResultadoMatch = material.MaterialEvaluador.EspecieNegativo ? (material.MaterialEvaluador.EspecieF == material.EspecieFEvaluado && material.MaterialEvaluador.EspecieV == material.EspecieVEvaluado ? "NN" : "PN") : (material.MaterialEvaluador.EspecieF == material.EspecieFEvaluado && material.MaterialEvaluador.EspecieV == material.EspecieVEvaluado ? "PP" : (!material.MaterialEvaluador.EspecieNegativo && !material.EspecieNegativoEvaluado ? "PP" : "NP")),
+                    ResultadoMatch = material.MaterialEvaluador.EspecieNegativo ? (material.MaterialEvaluador.EspecieNegativo == material.EspecieNegativoEvaluado ? "NN" : "PN") : (material.MaterialEvaluador.EspecieF == material.EspecieFEvaluado && material.MaterialEvaluador.EspecieV == material.EspecieVEvaluado ? "PP" : (!material.MaterialEvaluador.EspecieNegativo && !material.EspecieNegativoEvaluado ? "PP" : "NP")),
                     CEtVA = material.MaterialEvaluador.EstadioVA && material.EstadioVAEvaluado ? "PP" : (material.MaterialEvaluador.EstadioVA ? "NP" : (material.EstadioVAEvaluado ? "PN" : "NN")),
                     CEtVS = material.MaterialEvaluador.EstadioVS && material.EstadioVSEvaluado ? "PP" : (material.MaterialEvaluador.EstadioVS ? "NP" : (material.EstadioVSEvaluado ? "PN" : "NN")),
                     CEtFA = material.MaterialEvaluador.EstadioFA && material.EstadioFAEvaluado ? "PP" : (material.MaterialEvaluador.EstadioFA ? "NP" : (material.EstadioFAEvaluado ? "PN" : "NN")),
