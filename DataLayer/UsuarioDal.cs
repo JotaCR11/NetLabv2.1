@@ -34,7 +34,7 @@ namespace DataLayer
         {
             var objCommand = GetSqlCommand("pNLS_MenuItemsByUser");
             InputParameterAdd.Int(objCommand, "idUser", idUsuario);
-            //InputParameterAdd.Int(objCommand, "idCategoriaUsuario", idCategoriaUsuario);
+            InputParameterAdd.Int(objCommand, "idCategoriaUsuario", idCategoriaUsuario);
 
             return UsuarioConvertTo.ListMenu(Execute(objCommand));
         }

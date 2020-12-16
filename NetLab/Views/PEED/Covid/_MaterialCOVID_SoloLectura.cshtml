@@ -11,17 +11,26 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>Nro. Código</th>
+                    <th>Codigo Muestra</th>
                     <th>Respuesta</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var item in Model)
                 {
-                    <tr>
-                        <td>@item.NroCodigo</td>
-                        <td>@item.Respuesta</td>
-                    </tr>
+                <tr>
+                    <td>@item.NroCodigo</td>
+                    <td>
+                        @if (item.Respuesta == "1")
+                        {
+                            <span class="text-primary">POSITIVO</span><br />
+                        }
+                        @if (item.Respuesta == "2")
+                        {
+                            <span class="text-primary">NEGATIVO</span><br />
+                        }
+                    </td>
+                </tr>
                 }
             </tbody>
         </table>

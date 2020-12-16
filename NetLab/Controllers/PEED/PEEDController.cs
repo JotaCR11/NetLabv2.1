@@ -45,7 +45,8 @@ namespace NetLab.Controllers
 
         public ActionResult ObtenerEvaluaciones(bool inicial, string filtro)
         {
-            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluaciones() : _repoPEED.ObtenerEvaluaciones(filtro);
+            int idEstablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluaciones(idEstablecimientoUsuario) : _repoPEED.ObtenerEvaluaciones(filtro, idEstablecimientoUsuario);
             return PartialView("_Evaluaciones", lista);
         }
 
@@ -117,6 +118,7 @@ namespace NetLab.Controllers
         {
             ViewBag.IdEvaluacion = idEvaluacion;
             ViewBag.NombreEvaluacion = _repoPEED.ObtenerNombreEvaluacion(idEvaluacion);
+            ViewBag.IdEstablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
             return View();
         }
 
@@ -129,7 +131,7 @@ namespace NetLab.Controllers
         public ActionResult ObtenerPanelesSoloLectura(int idEvaluacion, bool inicial, string filtro)
         {
             var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerPaneles(idEvaluacion) : _repoPEED.ObtenerPaneles(idEvaluacion, filtro);
-            return PartialView("_Paneles_SoloLectura", lista);
+            return PartialView("_Paneles_SoloLectura", lista); 
         }
 
         public ActionResult FinalizarPanel(int idPanel)
@@ -155,7 +157,7 @@ namespace NetLab.Controllers
         {
             model.UsuarioRegistro = Logueado.idUsuario;
             model.EstadoEvaluacion = EstadoEvaluacion.Registrado;
-            _repoPEED.AgregarPanel(model);
+            _repoPEED.AgregarPanel(model,EstablecimientoSeleccionado.IdEstablecimiento);
             return RedirectToAction("ObtenerPaneles", new { idEvaluacion = model.IdEvaluacion, inicial = true, filtro = string.Empty });
         }
 
@@ -227,6 +229,7 @@ namespace NetLab.Controllers
             ViewBag.IdPanel = panel.IdPanel;
             ViewBag.NombrePanel = panel.NroCodigo;
             ViewBag.IdEvaluacion = panel.IdEvaluacion;
+            ViewBag.IdEstablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
             return View();
         }
 
@@ -242,6 +245,22 @@ namespace NetLab.Controllers
             return PartialView("_Materiales_SoloLectura", lista);
         }
 
+        public ActionResult ObtenerMaterialesCovid(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesCovid(idPanel) : _repoPEED.ObtenerMaterialesCovid(idPanel, filtro);
+            return PartialView("_MaterialesCOVID", lista);
+        }
+
+        public ActionResult ObtenerMaterialesCovidSoloLectura(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesCovid(idPanel) : _repoPEED.ObtenerMaterialesCovid(idPanel, filtro);
+            return PartialView("_MaterialCOVID_SoloLectura", lista);
+        }
+        public ActionResult CargarSiguienteEditarMaterialCovid(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnteriorCovid(idMaterial);
+            return PartialView("_Editar_MaterialCovid", material);
+        }
         [HttpPost]
         public ActionResult CrearMaterial(PEEDMaterial model)
         {
@@ -262,7 +281,11 @@ namespace NetLab.Controllers
             var material =_repoPEED.ObtenerMaterialPorId(idMaterial);
             return PartialView("_Editar_Material", material);
         }
-
+        public ActionResult CargarEditarMaterialCovid(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerMaterialPorIdCovid(idMaterial);
+            return PartialView("_Editar_MaterialCovid", material);
+        }
         [HttpPost]
         public ActionResult EditarMaterial(PEEDMaterial model)
         {
@@ -270,6 +293,18 @@ namespace NetLab.Controllers
             return RedirectToAction("ObtenerMateriales", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
         }
 
+        [HttpPost]
+        public ActionResult EditarMaterialCovid(PEEDMaterialCOVID model)
+        {
+            _repoPEED.EditarMaterialCovid(model);
+            return RedirectToAction("ObtenerMaterialesCovid", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+        }
+
+        public ActionResult CargarPrimerEditarMaterialCovid(int idPanel)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialCovid(idPanel);
+            return PartialView("_Editar_MaterialCovid", material);
+        }
         public ActionResult CargarEditarMaterialEvaluado(int idPanelLaboratorioMaterial)
         {
             var material = _repoPEED.ObtenerMaterialEvaluadoPorId(idPanelLaboratorioMaterial);
@@ -402,7 +437,7 @@ namespace NetLab.Controllers
             var laboratorioList = StaticCache.ObtenerLaboratorios();
             if (laboratorioList.Any())
             {
-                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100 || x.IdEstablecimiento == 991);
+                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100 || x.clasificacion == "LAB INS" || x.IdEstablecimiento == 995);
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
 
                 laboratorioList = laboratorioEnumerable.ToList();
