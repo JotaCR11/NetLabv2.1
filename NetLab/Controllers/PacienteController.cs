@@ -1065,5 +1065,21 @@ namespace NetLab.Controllers
             var resultado = listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle;
             return resultado;
         }
+
+        public ActionResult ResultadosSeroPrevalencia(string esFechaRegistro, string fechaDesde, string fechaHasta)
+        {
+            ViewBag.esFechaRegistro = (string.IsNullOrEmpty(esFechaRegistro)) ? "1":esFechaRegistro;
+            List<Paciente> listPaciente = null;
+            if (!string.IsNullOrEmpty(fechaDesde))
+            {
+                DateTime _fechaDesde = Convert.ToDateTime(fechaDesde);
+                DateTime _fechaHasta = Convert.ToDateTime(fechaHasta);
+                int _esFechaRegistro = Convert.ToInt32(esFechaRegistro);
+                var bl = new PacienteBl();
+                listPaciente = bl.GetResultadosSeroPrevalencia(_esFechaRegistro, _fechaDesde, _fechaDesde);
+            }
+            return View(listPaciente);
+        }
+
     }
 }
