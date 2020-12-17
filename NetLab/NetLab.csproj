@@ -923,7 +923,6 @@
     <Content Include="Documentos\ITT_536_CORRECTO_LLENADO_FORMULARIO_ACCESO_NETLAB.pdf" />
     <Content Include="Documentos\ITT_537_REGISTRO_Y_ACTUALIZACIÓN_DE_USUARIOS_SISTEMA_NETLAB.pdf" />
     <Content Include="fonts\glyphicons-halflings-regular.woff2" />
-    <Content Include="Documentos\Resolucion Ministerial N° 688-2020-MINSA ADJ ANEXO.pdf" />
     <None Include="Properties\PublishProfiles\deploy.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\NetLab.pubxml" />
