@@ -351,7 +351,7 @@
                     type: "POST",
                     cache: false,
                     data: {
-                        IdPanel: $("#IdPanel").val(),
+                        IdPanel: $("#panelId").val(),
                         IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
                         //Ordenamiento: $("#OrdenamientoEnum").val()
                     },
@@ -399,7 +399,7 @@
                 url: "/PEED/CargarPrimerEditarMaterial",
                 type: "GET",
                 cache: false,
-                data: { idPanel: $("#IdPanel").val() },
+                data: { idPanel: $("#panelId").val() },
                 success: function (response) {
                     $("#diveditarmaterial").html(response);
                     $("#diveditarmaterial").show();

@@ -107,7 +107,7 @@ namespace NetLab.Controllers
             ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
             ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
             ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
-
+            ViewBag.FechaFinalizacion = panelLab.FechaFinalizacion;
             return View();
         }
 
@@ -140,10 +140,12 @@ namespace NetLab.Controllers
             return RedirectToAction("Evaluacion");
         }
 
-        public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio)
-        {
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario);
+        public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio, string fecharecepcionpanel1)
+        {            
+            DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel);
             return RedirectToAction("RegistroEvaluacion");
+            
         }
 
         public JsonResult VerificarExistePanel(int ordenamiento, string nroCodigo)
@@ -354,7 +356,7 @@ namespace NetLab.Controllers
                 FileName = string.Format("Reporte-PEEC-Malaria-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
                 PageSize = Size.A4,
                 PageOrientation = Orientation.Portrait,
-                PageMargins = new Margins(10, 10, 30, 10),
+                PageMargins = new Margins(2, 10, 30, 10),
                 CustomSwitches = customSwitches
             };
         }
