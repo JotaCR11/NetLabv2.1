@@ -613,8 +613,8 @@ namespace Core.Dominio.Repositorios
             decimal resultadoSumPNPPH = resultadoPN + resultadoPP;
 
             ////Sumatorias Verticales
-            decimal resultadoSumNNNPV = resultadoNN + resultadoNP;
-            decimal resultadoSumPNPPV = resultadoPN + resultadoPP;
+            decimal resultadoSumNNNPV = resultadoNN + resultadoPN;
+            decimal resultadoSumPNPPV = resultadoNP + resultadoPP;
 
             ////Sumatoria Diagonal
             decimal resultadoSumPNPPD = resultadoSumNNNPV + resultadoSumPNPPV;
@@ -637,8 +637,8 @@ namespace Core.Dominio.Repositorios
             decimal resultadoSumPVPNPPH = resultadoPVPN + resultadoPVPP;
 
             ////Sumatorias Verticales
-            decimal resultadoSumPVNNNPV = resultadoPVNN + resultadoPVNP;
-            decimal resultadoSumPVPNPPV = resultadoPVPN + resultadoPVPP;
+            decimal resultadoSumPVNNNPV = resultadoPVNN + resultadoPVPN;
+            decimal resultadoSumPVPNPPV = resultadoPVNP + resultadoPVPP;
 
             ////Sumatoria Diagonal
             decimal resultadoSumPVPNPPD = resultadoSumPVNNNPV + resultadoSumPVPNPPV;
@@ -657,12 +657,12 @@ namespace Core.Dominio.Repositorios
             decimal resultadoPFPP = resultados.Count(x => x.EspeciePF == "PP");
 
             ////Sumatorias Horizontales
-            decimal resultadoSumPFNNNPH = resultadoPFNN + resultadoPFPN;
+            decimal resultadoSumPFNNNPH = resultadoPFNN + resultadoPFNP;
             decimal resultadoSumPFPNPPH = resultadoPFPN + resultadoPFPP;
 
             ////Sumatorias Verticales
-            decimal resultadoSumPFNNNPV = resultadoPFNN + resultadoPFNP;
-            decimal resultadoSumPFPNPPV = resultadoPFPN + resultadoPFPP;
+            decimal resultadoSumPFNNNPV = resultadoPFNN + resultadoPFPN;
+            decimal resultadoSumPFPNPPV = resultadoPFNP + resultadoPFPP;
 
             ////Sumatoria Diagonal
             decimal resultadoSumPFPNPPD = resultadoSumPFNNNPV + resultadoSumPFPNPPV;
