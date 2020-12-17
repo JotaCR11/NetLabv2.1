@@ -36,14 +36,15 @@
                 @if (Model.Usuario == null)
                 {
                     <div class="control-width2" style="display: flex">
-                        @Html.ActionLink("Buscar", "ValidarPersona", new {ViewBag.page, ViewBag.dni}, new {@class = "btn-link label-width2", @id = "btnBuscarValidarEdit", @type = "submit"})
+                        @Html.ActionLink("Buscar", "ValidarPersona", new { ViewBag.page, ViewBag.dni }, new { @class = "btn-link label-width2", @id = "btnBuscarValidarEdit", @type = "submit" })
                     </div>
                 }
 
                 @Html.Label("Activo:", new { @class = "control-label label-width3" })
-                <div class="control-width3" style="display:flex">
-                    @(Model.Usuario.Estado == 1 ? Html.CheckBox("chkActivo", true) : Html.CheckBox("chkActivo", false))
-                </div>
+            <div class="control-width3" style="display:flex">
+                @(Model.Usuario.Estado == 1 ? Html.CheckBox("chkActivo", true) : Html.CheckBox("chkActivo", false))
+                <input type="hidden" id="Estado" name="Estado" value="@Model.Usuario.Estado" />
+            </div>
 
                 @Html.Label("Renovación:", new { @class = "control-label label-width12" })
                 <div class="control-width3" style="display:flex">
@@ -52,7 +53,7 @@
                 </div>
                 @Html.Label("Fecha Caducidad:", new { @class = "control-label label-width12" })
                 <div class="control-width3" style="display:flex">
-                   <span>@Model.Usuario.fechaCaducidad.ToShortDateString()</span>
+                    <span>@Model.Usuario.fechaCaducidad.ToShortDateString()</span>
                 </div>
             </div>
         </div>
@@ -69,7 +70,7 @@
                     <div class="obligatorio">
                         <span>*</span>
                     </div>
-                    @Html.ValidationMessageFor(model => model.Usuario.login, "", new { @class = "text-danger" })                  
+                    @Html.ValidationMessageFor(model => model.Usuario.login, "", new { @class = "text-danger" })
                 </div>
 
                 @Html.Label("Colegiatura:", new { @class = "label-width2" })
@@ -79,8 +80,8 @@
                 </div>
                 @Html.Label("Profesión:", new { @class = "label-width" })
                 <div class="control-width" style="display:flex">
-                    @*@Html.DropDownList("profesion", Model.Profesion.SelectList, new { @class = "form-control cmbTipo", id = "cmbProfesion" })*@       
-                    @Html.DropDownListFor(model => model.Usuario.profesion, Model.Profesion.SelectList, new { @class = "form-control cmbTipo", id="profesion" }) 
+                    @*@Html.DropDownList("profesion", Model.Profesion.SelectList, new { @class = "form-control cmbTipo", id = "cmbProfesion" })*@
+                    @Html.DropDownListFor(model => model.Usuario.profesion, Model.Profesion.SelectList, new { @class = "form-control cmbTipo", id = "profesion" })
                 </div>
             </div>
         </div>
@@ -95,7 +96,7 @@
                     </div>
                     @Html.ValidationMessageFor(model => model.Usuario.tiempoCaducidad, "", new { @class = "text-danger" })
                 </div>
-                
+
                 @Html.Label("Correo:", new { @class = "label-width2" })
                 <div class="control-width2" style="display:flex">
                     @Html.Editor("correo", new { htmlAttributes = new { @class = "form-control ValidateLength", @Value = Model.Usuario.correo } })
@@ -123,12 +124,12 @@
                     @Html.Editor("telefono", new { htmlAttributes = new { @class = "form-control ValidateLength simpleNumbersOnly", @Value = Model.Usuario.telefono } })
                     @Html.ValidationMessageFor(model => model.Usuario.telefono, "", new { @class = "text-danger" })
                 </div>
-                @Html.Label("Tipo:", new { @class = "label-width3"})
+                @Html.Label("Tipo:", new { @class = "label-width3" })
                 <div class="control-width3" style="display:flex">
-                    @*@(Model.tipoUsuarioLogeado == 3 ? 
-                        Html.DropDownList("tipo", Model.TiposUsuario.SelectList, new { @class = "form-control cmbTipo", id = "cmbtipoUsuario", disabled = "disabled"}) : 
-                        Html.DropDownList("tipo", Model.TiposUsuario.SelectList, new { @class = "form-control cmbTipo", id = "cmbtipoUsuario"}))*@
-                    @Html.DropDownListFor(model => model.Usuario.tipo, Model.TiposUsuario.SelectList, new { @class = "form-control cmbTipo", id = "tipo" })                   
+                    @*@(Model.tipoUsuarioLogeado == 3 ?
+                    Html.DropDownList("tipo", Model.TiposUsuario.SelectList, new { @class = "form-control cmbTipo", id = "cmbtipoUsuario", disabled = "disabled"}) :
+                    Html.DropDownList("tipo", Model.TiposUsuario.SelectList, new { @class = "form-control cmbTipo", id = "cmbtipoUsuario"}))*@
+                    @Html.DropDownListFor(model => model.Usuario.tipo, Model.TiposUsuario.SelectList, new { @class = "form-control cmbTipo", id = "tipo" })
                 </div>
             </div>
 
@@ -165,17 +166,31 @@
                 @Html.Label("Componente Usuario:", new { @class = "label-width" })
                 <div class="control-width" style="display:flex">
                     @*@Html.DropDownList("componente", Model.Componente.SelectList, new { @class = "form-control cmbTipo"})*@
-                    @Html.DropDownListFor(m => m.Usuario.componente, Model.Componente.SelectList, new { @class = "form-control cmbTipo", id= "componente" })
+                    @Html.DropDownListFor(m => m.Usuario.componente, Model.Componente.SelectList, new { @class = "form-control cmbTipo", id = "componente" })
                 </div>
                 @Html.Label("Tipo Acceso:", new { @class = "label-width" })
                 <div class="control-width" style="display:flex">
                     @*@Html.DropDownList("acceso", Model.Acceso.SelectList, new { @class = "form-control cmbTipo", id = "cmbAcceso", name = "cmbAcceso" })*@
-                    @Html.DropDownListFor(model => model.Usuario.idTipoUsuario, Model.Acceso.SelectList, new { @class = "form-control cmbTipo", id= "idTipoUsuario" })
+                    @Html.DropDownListFor(model => model.Usuario.idTipoUsuario, Model.Acceso.SelectList, new { @class = "form-control cmbTipo", id = "idTipoUsuario" })
                 </div>
                 @Html.Label("Nivel Aprobación:", new { @class = "label-width" })
                 <div class="control-width" style="display:flex">
                     @*@Html.DropDownList("nAprobacion", Model.NivelAprobacion.SelectList, new { @class = "form-control cmbTipo", id = "cmbnAprobacion", name = "cmbnAprobacion" })*@
-                    @Html.DropDownListFor(model => model.Usuario.nAprobacion, Model.NivelAprobacion.SelectList, new { @class = "form-control cmbTipo", id= "nAprobacion" })
+                    @Html.DropDownListFor(model => model.Usuario.nAprobacion, Model.NivelAprobacion.SelectList, new { @class = "form-control cmbTipo", id = "nAprobacion" })
+                </div>
+            </div>
+        </div>
+
+        <div id="ListaInactividad" class="form-group" style="display:none;">
+            <div class="div-row">
+                @Html.Label("Motivo Inactividad:", new { @class = "label-width" })
+                <div class="col-md-3" style="display:flex">
+                    @Html.DropDownListFor(model => model.idMotivoInactividad, Model.MotivoInactividad.SelectList, new { @id = "idMotivoInactividad", @multiple = "multiple", @class = "form-control motivoInactividad" })
+                </div>
+
+                @Html.Label("Observaciones:", new { @class = "label-width" })
+                <div class="col-md-5" style="display:flex">
+                    <textarea class="form-control" id="observaciones" name="observaciones" rows="2"></textarea>
                 </div>
             </div>
         </div>
@@ -186,11 +201,11 @@
                     <input type="submit" id="btnEditarUsuario" value="Actualizar" class="btn btn-primary" />  <input id="btnVolverUsuarioEditar" type="submit" value="Volver a la Lista" class="btn-link" />
                 </div>
                 <div class="col-md-8">
-                </div>                
+                </div>
             </div>
         </div>
- 
-       </div>
+
+    </div>
 }
 <br />
 
@@ -313,6 +328,25 @@
 </style>
 
 <script type="text/javascript">
+
+    $("#chkActivo").change(function () {
+        debugger;
+        var activo = null;
+        if ($(this).is(':checked')) {
+            $("#ListaInactividad").css("display", "none");
+        } else {
+            $("#ListaInactividad").css("display", "block");
+        }
+    });
+
+    $('.motivoInactividad').change(function () {
+    }).multipleSelect({
+        width: '100%',
+        dropWidth: undefined,
+        multiple: true,
+        multipleWidth: 100
+    });
+
     $(function () {
         $(".lettersOnly").bind('keypress', function (e) {
             if (e.charCode === 32)
