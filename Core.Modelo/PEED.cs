@@ -110,7 +110,8 @@ namespace Core.Modelo
             
             public EstadoEvaluacion EstadoEvaluacion { get; set; }
             public int Estado { get; set; }//1 activo - 0 inactivo
-            
+            public DateTime? FechaFinalizacion { get; set; }
+            public int UsuarioFinalizacion { get; set; }
         }
 
         [PrimaryKey("IdPanel", AutoIncrement = true)]
@@ -138,6 +139,8 @@ namespace Core.Modelo
             public Ordenamiento OrdenamientoEnum { get; set; }
             public int Estado { get; set; }
             public EstadoEvaluacion EstadoEvaluacion { get; set; }
+            public DateTime? FechaFinalizacion { get; set; }
+            public int UsuarioFinalizacion { get; set; }
         }
 
         [PrimaryKey("IdEvaluacion", AutoIncrement = true)]
@@ -288,6 +291,10 @@ namespace Core.Modelo
             public decimal EstadioKVSexual { get; set; }
             public decimal EstadioKFAsexual { get; set; }//Estadio Kappa P.Falciparum Asexual
             public decimal EstadioKFSexual { get; set; }
+            //Fecha cuando evaluador finaliza el panel y queda listo para que evaluado ingrese sus resultados
+            public string FechaRecepcion { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            public string PanelCodigo { get; set; }
         }
         public class PEEDPanel : PEED.PEEDPanel
         {

@@ -772,9 +772,10 @@
     <Content Include="img\openMenuRight.png" />
     <Content Include="img\pdf-icon.gif" />
     <Content Include="img\pdf-icon.png" />
-    <Content Include="img\peec\logo_honduras.jpg" />
+    <Content Include="img\peec\logohonduras.jpeg" />
+    <Content Include="img\peec\logoins.jpeg" />
+    <Content Include="img\peec\logominsa.jpeg" />
     <Content Include="img\peec\logo_ops.jpg" />
-    <Content Include="img\peec\logo_peru.jpg" />
     <Content Include="img\pencil.png" />
     <Content Include="img\picture.png" />
     <Content Include="img\quicktime.png" />

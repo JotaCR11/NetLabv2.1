@@ -4,7 +4,7 @@
 }
 
 <h2 class="text-primary">Registro de Resultados</h2>
-<button id="btnIngles" class="btn btn-default btn-sm" onclick="LenguajeIngles();">Ingles</button><button id="btnEspanol" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanol();">Español</button>
+<button id="btnIngles" class="btn btn-default btn-sm" onclick="LenguajeIngles();">English</button><button id="btnEspanol" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanol();">Español</button>
 
 <div id="divindex">
     <fieldset class="default hidden">
@@ -71,6 +71,16 @@
             $("#SAcciones").text("Actions");
             $("#btnIngles").addClass("hidden");
             $("#btnEspanol").removeClass("hidden");
+
+            $('td.tbEstadoEvaluacion').each(function () {                
+                let textoAuxiliar = $(this)[0].innerText;
+                if (textoAuxiliar == "Finalizado") {
+                    $(this)[0].innerText = "Finalized";
+                }
+                if (textoAuxiliar == "Registrado") {
+                    $(this)[0].innerText = "Registered";
+                }               
+            });
         }
         function LenguajeEspanol() {
             $("#SEvaluacion").text("Evaluación");
@@ -81,6 +91,16 @@
             $("#SAcciones").text("Acciones");
             $("#btnIngles").removeClass("hidden");
             $("#btnEspanol").addClass("hidden");
+
+            $('td.tbEstadoEvaluacion').each(function () {
+                let textoAuxiliar = $(this)[0].innerText;
+                if (textoAuxiliar == "Finalized") {
+                    $(this)[0].innerText = "Finalizado";
+                }
+                if (textoAuxiliar == "Registered") {
+                    $(this)[0].innerText = "Registrado";
+                }
+            });
         }
     </script>
 }

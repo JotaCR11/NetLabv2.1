@@ -386,11 +386,11 @@ namespace NetLab.Controllers
             ViewBag.seguroList = seguroList;
 
             //estatus 0 SIN VALIDAR RENIEC, 1 VALIDADO CON RENIEC
-            if (paciente.estatus != 0)
-            {
+            //if (paciente.estatus != 0)
+            //{
                 ViewBag.TipoDocumento = listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle.Where(x => x.IdDetalleLista == 1).First().Glosa;
                 ViewBag.Genero = listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.GeneroPersona).ListaDetalle.Where(x => x.IdDetalleLista == paciente.Genero).First().Glosa;
-            }
+            //}
 
             ViewBag.SourceIsListaValidar = SourceIsListaValidar;
 
