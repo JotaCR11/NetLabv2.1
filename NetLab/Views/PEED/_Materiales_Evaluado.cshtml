@@ -5,11 +5,11 @@
     <table class="table" id="tblmateriales">
         <thead>
             <tr>
-                <th>Nro. Código</th>
-                <th>Especie</th>
-                <th>Estadio</th>
-                <th>Densidad</th>
-                <th>Acciones</th>
+                <th><text id="tblCodigo">Código</text></th>
+                <th><text id="tblEspecie">Especie</text></th>
+                <th><text id="tblEstadio">Estadio</text></th>
+                <th><text id="tblDensidad">Densidad</text></th>
+                <th><text id="tblAcciones">Acciones</text></th>
             </tr>
         </thead>
         <tbody>
@@ -22,11 +22,11 @@
                         <td>
                             @if (item.EspecieFEvaluado)
                             {
-                                <span class="text-primary">Falciparum</span><br />
+                                <span class="text-primary">P. falciparum</span><br />
                             }
                             @if (item.EspecieVEvaluado)
                             {
-                                <span class="text-success">Vivax</span><br />
+                                <span class="text-success">P. vivax</span><br />
                             }
                             @if (item.EspecieNegativoEvaluado)
                             {

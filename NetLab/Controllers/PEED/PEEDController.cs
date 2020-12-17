@@ -9,6 +9,7 @@ using Rotativa.Options;
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.Mvc.Html;
@@ -45,8 +46,7 @@ namespace NetLab.Controllers
 
         public ActionResult ObtenerEvaluaciones(bool inicial, string filtro)
         {
-            int idEstablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
-            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluaciones(idEstablecimientoUsuario) : _repoPEED.ObtenerEvaluaciones(filtro, idEstablecimientoUsuario);
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluaciones() : _repoPEED.ObtenerEvaluaciones(filtro);
             return PartialView("_Evaluaciones", lista);
         }
 
@@ -100,13 +100,14 @@ namespace NetLab.Controllers
             //var evaluacion = _repoPEED.ObtenerEvaluacionPorId(idEvaluacion);
             //var panelLab = _repoPEED.ObtenerPanelesEvaluado(idEvaluacion, EstablecimientoSeleccionado.IdEstablecimiento).FirstOrDefault();
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            ViewBag.PanelLabFinalizado = panelLab.EstadoEvaluacion == EstadoEvaluacion.Finalizado;
             ViewBag.NombreEvaluacion = panelLab.Panel.Evaluacion.Nombre;
             ViewBag.IdPanelLaboratorio = panelLab.IdPanelLaboratorio;
             ViewBag.IdPanel = panelLab.IdPanel;
             ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
             ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
             ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
-
+            ViewBag.FechaFinalizacion = panelLab.FechaFinalizacion;
             return View();
         }
 
@@ -118,7 +119,6 @@ namespace NetLab.Controllers
         {
             ViewBag.IdEvaluacion = idEvaluacion;
             ViewBag.NombreEvaluacion = _repoPEED.ObtenerNombreEvaluacion(idEvaluacion);
-            ViewBag.IdEstablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
             return View();
         }
 
@@ -131,18 +131,18 @@ namespace NetLab.Controllers
         public ActionResult ObtenerPanelesSoloLectura(int idEvaluacion, bool inicial, string filtro)
         {
             var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerPaneles(idEvaluacion) : _repoPEED.ObtenerPaneles(idEvaluacion, filtro);
-            return PartialView("_Paneles_SoloLectura", lista); 
+            return PartialView("_Paneles_SoloLectura", lista);
         }
 
         public ActionResult FinalizarPanel(int idPanel)
         {
-            _repoPEED.FinalizarPanel(idPanel);
+            _repoPEED.FinalizarPanel(idPanel, Logueado.idUsuario);
             return RedirectToAction("Evaluacion");
         }
 
-        public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio)
+        public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio, DateTime fecharecepcionpanel)
         {
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel);
             return RedirectToAction("RegistroEvaluacion");
         }
 
@@ -157,7 +157,7 @@ namespace NetLab.Controllers
         {
             model.UsuarioRegistro = Logueado.idUsuario;
             model.EstadoEvaluacion = EstadoEvaluacion.Registrado;
-            _repoPEED.AgregarPanel(model,EstablecimientoSeleccionado.IdEstablecimiento);
+            _repoPEED.AgregarPanel(model);
             return RedirectToAction("ObtenerPaneles", new { idEvaluacion = model.IdEvaluacion, inicial = true, filtro = string.Empty });
         }
 
@@ -173,12 +173,12 @@ namespace NetLab.Controllers
             return PartialView("_Crear_PanelLab", new PEEDPanelLaboratorio { IdPanel = idPanel });
         }
 
-        [HttpPost]
-        public ActionResult AsignarLaboratorioAPanel(PEEDPanelLaboratorio panelLab)
-        {
-            _repoPEED.AsignarLaboratorioAPanel(panelLab);
-            return RedirectToAction("ObtenerLaboratoriosPorPanel", new { idPanel = panelLab.IdPanel });
-        }
+        //[HttpPost]
+        //public ActionResult AsignarLaboratorioAPanel(VMPEED.PEEDPanelLaboratorioVM panelLab)
+        //{
+        //    _repoPEED.AsignarLaboratorioAPanel(panelLab);
+        //    return RedirectToAction("ObtenerLaboratoriosPorPanel", new { idPanel = panelLab.IdPanel });
+        //}
         public ActionResult ObtenerLaboratoriosPorPanel(int idPanel)
         {
             var establecimientos = _repoPEED.ObtenerLaboratoriosEvaluadosPorPanel(idPanel);
@@ -204,8 +204,10 @@ namespace NetLab.Controllers
             return View();
         }
         [HttpPost]
-        public ActionResult CrearPanelLaboratorio(PEEDPanelLaboratorio panelLab)
+        public ActionResult CrearPanelLaboratorio(VMPEED.PEEDPanelLaboratorioVM panelLab)
         {
+            panelLab.UsuarioRegistro = Logueado.idUsuario;
+            panelLab.FechaRegistro = DateTime.Now;
             _repoPEED.AsignarLaboratorioAPanel(panelLab);
             return RedirectToAction("ObtenerTodosPanelLaboratorio");
         }
@@ -229,7 +231,7 @@ namespace NetLab.Controllers
             ViewBag.IdPanel = panel.IdPanel;
             ViewBag.NombrePanel = panel.NroCodigo;
             ViewBag.IdEvaluacion = panel.IdEvaluacion;
-            ViewBag.IdEstablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
+            ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
             return View();
         }
 
@@ -245,22 +247,6 @@ namespace NetLab.Controllers
             return PartialView("_Materiales_SoloLectura", lista);
         }
 
-        public ActionResult ObtenerMaterialesCovid(int idPanel, bool inicial, string filtro)
-        {
-            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesCovid(idPanel) : _repoPEED.ObtenerMaterialesCovid(idPanel, filtro);
-            return PartialView("_MaterialesCOVID", lista);
-        }
-
-        public ActionResult ObtenerMaterialesCovidSoloLectura(int idPanel, bool inicial, string filtro)
-        {
-            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesCovid(idPanel) : _repoPEED.ObtenerMaterialesCovid(idPanel, filtro);
-            return PartialView("_MaterialCOVID_SoloLectura", lista);
-        }
-        public ActionResult CargarSiguienteEditarMaterialCovid(int idMaterial)
-        {
-            var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnteriorCovid(idMaterial);
-            return PartialView("_Editar_MaterialCovid", material);
-        }
         [HttpPost]
         public ActionResult CrearMaterial(PEEDMaterial model)
         {
@@ -281,11 +267,7 @@ namespace NetLab.Controllers
             var material =_repoPEED.ObtenerMaterialPorId(idMaterial);
             return PartialView("_Editar_Material", material);
         }
-        public ActionResult CargarEditarMaterialCovid(int idMaterial)
-        {
-            var material = _repoPEED.ObtenerMaterialPorIdCovid(idMaterial);
-            return PartialView("_Editar_MaterialCovid", material);
-        }
+
         [HttpPost]
         public ActionResult EditarMaterial(PEEDMaterial model)
         {
@@ -293,18 +275,6 @@ namespace NetLab.Controllers
             return RedirectToAction("ObtenerMateriales", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
         }
 
-        [HttpPost]
-        public ActionResult EditarMaterialCovid(PEEDMaterialCOVID model)
-        {
-            _repoPEED.EditarMaterialCovid(model);
-            return RedirectToAction("ObtenerMaterialesCovid", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
-        }
-
-        public ActionResult CargarPrimerEditarMaterialCovid(int idPanel)
-        {
-            var material = _repoPEED.ObtenerPrimerMaterialCovid(idPanel);
-            return PartialView("_Editar_MaterialCovid", material);
-        }
         public ActionResult CargarEditarMaterialEvaluado(int idPanelLaboratorioMaterial)
         {
             var material = _repoPEED.ObtenerMaterialEvaluadoPorId(idPanelLaboratorioMaterial);
@@ -352,58 +322,70 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
 
-            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Resultado * 100));
-            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Especie * 100));
-            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Estadio * 100));
-            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Densidad * 100));
+            string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100);
+            string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100);
+            string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100);
+            string cd = string.Format("{0:0.##}", resultado.Item1.Densidad * 100);
 
             var datos = new[] { cr, ce, cet, cd };
-            ViewBag.Datos = JsonConvert.SerializeObject(datos);
+            ViewBag.Datos = datos;// JsonConvert.SerializeObject(datos);
             return View("ReporteResultado", resultado);
         }
         public ActionResult DescargarReporte(int idPanel)
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
 
-            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Resultado * 100));
-            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Especie * 100));
-            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Estadio * 100));
-            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Densidad * 100));
+            string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",",".");
+            string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
+            string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
+            string cd = string.Format("{0:0.##}", resultado.Item1.Densidad * 100).Replace(",", ".");
 
             var datos = new[] { cr, ce, cet, cd };
-            ViewBag.Datos = JsonConvert.SerializeObject(datos);
+            ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
                                                        "--footer-spacing \"10\" " +
                                                        "--footer-line  " +
                                                        "--footer-font-size \"10\" ", footer);
-            //UrlAsPdf()
+
             return new ViewAsPdf("_ReporteResultado", resultado)
             {
                 FileName = string.Format("Reporte-PEEC-Malaria-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(2, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
+        }
+        public ActionResult DescargarConstancia(int idPanel)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            CultureInfo ci = new CultureInfo("en-US");
+            ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
+            ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
+
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                        "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+            return new ViewAsPdf("_ReporteConstancia")
+            {
+                FileName = string.Format("Constancia-PEEC-Malaria-{0}-{1}.pdf", panelLab.LaboratorioEvaluado.CodigoUnico, DateTime.Now.Ticks),
                 PageSize = Size.A4,
                 PageOrientation = Orientation.Landscape,
                 PageMargins = new Margins(10, 10, 30, 10),
                 CustomSwitches = customSwitches
             };
-
-            //return new ActionAsPdf("DescargarReporteHtml", new { idPanel = idPanel }) { FileName = "test.pdf" };
-            //return new ActionAsPdf("DescargarPDF") { FileName = "test.pdf" };
         }
-        [AllowAnonymous]
-        public ActionResult DescargarReporteHtml(int idPanel)
+        public ActionResult VerConstancia(int idPanel)
         {
-            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
-
-            decimal cr = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Resultado * 100));
-            decimal ce = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Especie * 100));
-            decimal cet = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Estadio * 100));
-            decimal cd = Convert.ToDecimal(string.Format("{0:0.##}", resultado.Item1.Densidad * 100));
-
-            var datos = new[] { cr, ce, cet, cd };
-            ViewBag.Datos = JsonConvert.SerializeObject(datos);
-            return View("_ReporteResultado", resultado);
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            return View();
         }
         public JsonResult ObtenerTodosPaneles(string nrocodigo)
         {
@@ -412,7 +394,7 @@ namespace NetLab.Controllers
         }
         public JsonResult VerificarAsignarPanelLaboratorio(VMPEED.PEEDPanel panel)
         {
-            var existePanel = _repoPEED.VerificarAsignarPanelLab(panel.IdPanel, panel.LaboratorioEvaluado, panel.Ordenamiento);
+            var existePanel = _repoPEED.VerificarAsignarPanelLab(panel.NroCodigo, panel.LaboratorioEvaluado, panel.Ordenamiento);
 
             return Json(existePanel, JsonRequestBehavior.AllowGet);
         }
@@ -437,7 +419,31 @@ namespace NetLab.Controllers
             var laboratorioList = StaticCache.ObtenerLaboratorios();
             if (laboratorioList.Any())
             {
-                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100 || x.clasificacion == "LAB INS" || x.IdEstablecimiento == 995);
+                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100);
+                laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
+
+                laboratorioList = laboratorioEnumerable.ToList();
+                laboratorioList.ForEach(l =>
+                {
+                    establecimientoList.Add(new Establecimiento
+                    {
+                        IdEstablecimiento = l.IdEstablecimiento,
+                        Nombre = l.NombreEstablecimiento
+                    });
+                });
+            }
+
+            return Json(establecimientoList, JsonRequestBehavior.AllowGet);
+        }
+        public JsonResult GetEstablecimientosEvaluadorMalaria(string nombre)
+        {
+            var establecimientoList = new List<Establecimiento>();
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            if (laboratorioList.Any())
+            {
+                var key = GetSetting<string>("labevaluadores");
+                List<int> labEvaluadores = key.Split(',').Select(Int32.Parse).ToList();
+                var laboratorioEnumerable = laboratorioList.Where(x => labEvaluadores.Any(y=> y == x.IdEstablecimiento));
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
 
                 laboratorioList = laboratorioEnumerable.ToList();

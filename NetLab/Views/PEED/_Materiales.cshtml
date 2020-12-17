@@ -5,11 +5,14 @@
     <table class="table" id="tblmateriales">
         <thead>
             <tr>
-                <th>Nro. Código</th>
+                <th>Nro. Código de panel</th>
                 <th>Especie</th>
                 <th>Estadio</th>
                 <th>Densidad</th>
-                <th>Acciones</th>
+                @if (Model.First().Panel.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Registrado)
+                {
+                    <th>Acciones</th>
+                }
             </tr>
         </thead>
         <tbody>
@@ -40,22 +43,22 @@
                             {
                                 if (item.EstadioFS)
                                 {
-                                    <span class="text-primary" title="Falciparum Sexuado">PF. Sexuado</span><br />
+                                    <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
                                 }
                                 if (item.EstadioFA)
                                 {
-                                    <span class="text-primary" title="Falciparum Asexuado">PF. Asexuado</span><br />
+                                    <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
                                 }
                             }
                             @if (item.EspecieV)
                             {
                                 if (item.EstadioVS)
                                 {
-                                    <span class="text-success" title="Vivax Sexuado">PV. Sexuado</span><br />
+                                    <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
                                 }
                                 if (item.EstadioVA)
                                 {
-                                    <span class="text-success" title="Vivax Asexuado">PV. Asexuado</span>
+                                    <span class="text-success" title="Vivax Asexuado">Asexuado</span>
                                 }
                             }
                         </td>
@@ -69,9 +72,12 @@
                                 <span class="text-success" title="DENSIDAD VIVAX">@item.DensidadVA</span><br />
                             }
                         </td>
-                        <td>
-                            <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdMaterial" data-orden="@indx"></a>
-                        </td>
+                        @if (item.Panel.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Registrado)
+                        {
+                            <td>
+                                <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdMaterial" data-orden="@indx"></a>
+                            </td>
+                        }
                     </tr>
                 }
             }

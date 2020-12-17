@@ -1,0 +1,132 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Constancia PEEC</title>
+    <link rel="stylesheet" type="text/css" href="~/Content/resultados.css" />
+</head>
+<body>
+    <div id="reporte" style="text-align: center">
+        <div class="page-breaker">
+            <div id="header" class="block">
+                <div class="block">
+                    <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="75" /></div>
+                    <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
+                    <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="75" /></div>
+                    <div class="logos"><img src="~/img/peec/logo_ops.jpg" alt="" height="75" /></div>
+                </div>
+                <br />
+            </div>
+            <div class="block">
+                <div>
+                    <div class="row" style="text-align:center !important; font-size:30px;">
+                        <h1>CERTIFICADO DE PARTICIPACION</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div style="text-align:center !important; font-size:27px;">
+                    <p>El Programa de Evaluación Externa de la Calidad para el Diagnóstico</p>
+                    <p>Microscópico de la Malaria (PEEC)</p>
+                    <p>Otorga la presente constancia a:</p>
+                    <p>@ViewBag.LabEvaluado</p>
+                    <p>Por su participación en la VIII Ronda del PEEC</p><br />
+                    <p>@ViewBag.Fecha</p>
+                </div>
+            </div>
+        </div>
+        <div class="page-breaker">
+            <div id="header" class="block">
+                <div class="block">
+                    <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="75" /></div>
+                    <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
+                    <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="75" /></div>
+                    <div class="logos"><img src="~/img/peec/logo_ops.jpg" alt="" height="75" /></div>
+                </div>
+                <br />
+            </div>
+            <div class="block">
+                <div>
+                    <div class="row" style="text-align:center !important; font-size:30px;">
+                        <h1>CERTIFICATE OF PARTICIPATION</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div style="text-align:center !important; font-size:27px;">
+                    <p>The External Quality Assessment Program for</p>
+                    <p>Malaria Microscopic Diagnosis (EQAP)</p>
+                    <p>Give this certificate to:</p>
+                    <p>@ViewBag.LabEvaluado</p>
+                    <p>For their participation in the VIII Round of the EQAP</p><br />
+                    <p>@ViewBag.FechaIngles</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<style type="text/css">
+    .logos {
+        width: 24% !important;
+        display: inline-block !important;
+    }
+
+    .LogoRegional {
+        width: auto;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .column-test {
+        height: 100px;
+        line-height: 100px;
+    }
+
+    .column-left {
+        height: 100px;
+        line-height: 100px;
+        margin-left: 0px;
+    }
+
+    .column-right {
+        height: 100px;
+        line-height: 100px;
+    }
+
+    .LogoInstitucional {
+        width: auto;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    #fechaReporte {
+        position: fixed;
+        top: 330mm;
+        height: auto;
+        width: auto;
+        text-align: right;
+    }
+
+    #reporte {
+        width: 100%;
+        height: 325mm;
+        /*border: 1px solid #000000;*/
+        margin: auto auto auto auto;
+    }
+
+    #header {
+        position: relative;
+        top: 0px;
+        left: 0px;
+    }
+
+    .page-breaker {
+        display: block;
+        clear: both;
+        page-break-after: always;
+    }
+</style>
