@@ -61,10 +61,6 @@
       <HintPath>..\packages\DocumentFormat.OpenXml.2.5\lib\DocumentFormat.OpenXml.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="EnhancedViewLocations, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>\\64.121.12.30\netlabv2prueba\bin\EnhancedViewLocations.dll</HintPath>
-    </Reference>
     <Reference Include="idautomation.aztecservercontrol, Version=2009.0.0.0, Culture=neutral, PublicKeyToken=73d52f3f4f2e98a9">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\ReferenciasGlobales\idautomation.aztecservercontrol.dll</HintPath>
@@ -1038,33 +1034,6 @@
     <Content Include="Scripts\_references.js" />
     <Content Include="Views\CuentaUsuario\SeguimientoEstadoSolicitud.cshtml" />
     <Content Include="Views\MuestrasOdkCollect\Index.cshtml" />
-    <Content Include="Views\PEED\Evaluacion.cshtml" />
-    <Content Include="Views\PEED\Index.cshtml" />
-    <Content Include="Views\PEED\IngresarResultados.cshtml" />
-    <Content Include="Views\PEED\Material.cshtml" />
-    <Content Include="Views\PEED\Panel.cshtml" />
-    <Content Include="Views\PEED\PanelLaboratorio.cshtml" />
-    <Content Include="Views\PEED\RegistroEvaluacion.cshtml" />
-    <Content Include="Views\PEED\ReporteResultado.cshtml" />
-    <Content Include="Views\PEED\VerConstancia.cshtml" />
-    <Content Include="Views\PEED\_Crear_Evaluacion.cshtml" />
-    <Content Include="Views\PEED\_Crear_Panel.cshtml" />
-    <Content Include="Views\PEED\_Crear_PanelLab.cshtml" />
-    <Content Include="Views\PEED\_Editar_Evaluacion.cshtml" />
-    <Content Include="Views\PEED\_Editar_Material.cshtml" />
-    <Content Include="Views\PEED\_Editar_Material_Evaluado.cshtml" />
-    <Content Include="Views\PEED\_Evaluaciones.cshtml" />
-    <Content Include="Views\PEED\_Evaluaciones_Registradas.cshtml" />
-    <Content Include="Views\PEED\_Materiales.cshtml" />
-    <Content Include="Views\PEED\_Materiales_Evaluado.cshtml" />
-    <Content Include="Views\PEED\_Materiales_SoloLectura.cshtml" />
-    <Content Include="Views\PEED\_Paneles.cshtml" />
-    <Content Include="Views\PEED\_Paneles_SoloLectura.cshtml" />
-    <Content Include="Views\PEED\_PanelLaboratorio_Todos.cshtml" />
-    <Content Include="Views\PEED\_Panel_AgregarLaboratorio.cshtml" />
-    <Content Include="Views\PEED\_Panel_Laboratorios.cshtml" />
-    <Content Include="Views\PEED\_ReporteConstancia.cshtml" />
-    <Content Include="Views\PEED\_ReporteResultado.cshtml" />
     <Content Include="Views\ProcesoDesatendido\RegistroPacientes.cshtml" />
     <Content Include="Views\ProtocoloLaboratorio\Protocolo.cshtml" />
     <Content Include="Views\RecepcionMuestraKobo\Index.cshtml" />
