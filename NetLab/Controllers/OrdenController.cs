@@ -1723,6 +1723,10 @@ namespace NetLab.Controllers
             //List<Examen> examenList = examenBl.GetExamenesByIdLaboratorio(idenfermedad, genero, data);
             var examenList = ObtenerExamenes(genero, idenfermedad);
             examenList = string.IsNullOrWhiteSpace(data)? examenList : examenList.Where(x => x.nombre.ToLower().Contains(data.Trim().ToLower())).ToList();
+            if (EstablecimientoSeleccionado.IdEstablecimiento != 991)
+            {
+                examenList = examenList.Where(e => e.idExamenAgrupado != 20).ToList();
+            }
 
             string resultado = "{\"q\":\"" + data + "\",\"results\":[";
 
