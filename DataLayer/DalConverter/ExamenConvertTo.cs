@@ -62,7 +62,8 @@ namespace DataLayer.DalConverter
                 Estado = GetInt(row, "estado"),
                 PruebaRapida = GetInt(row, "pruebarapida"),
                 Tipo = GetInt(row, "idTipo"),
-                nombreEnfermedad = GetString(row, "nombreEnfermedad")
+                nombreEnfermedad = GetString(row, "nombreEnfermedad"),
+                idExamenAgrupado = GetInt(row, "idExamenAgrupado")
             };
         }
         /// <summary>
