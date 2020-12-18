@@ -291,11 +291,11 @@ namespace NetLab.Controllers
                                                        "--footer-line  " +
                                                        "--footer-font-size \"10\" ", footer);
 
-                string vista = "Index";
-                vista = (resultados[0].ToString() == "3CB38222-93D3-46BC-A8BB-A36ADC5971D1") ? "ReporteGenotipificacion" : vista; 
+                //string vista = "Index";
+                //vista = (resultados[0].ToString() == "3CB38222-93D3-46BC-A8BB-A36ADC5971D1") ? "ReporteGenotipificacion" : vista; 
 
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
-                return new ViewAsPdf(vista, model)
+                return new ViewAsPdf("Index", model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
                     PageSize = Size.A4,

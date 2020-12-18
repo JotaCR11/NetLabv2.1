@@ -181,7 +181,7 @@
             </div>
         </div>
 
-        <div id="ListaInactividad" class="form-group" style="display:none;">
+        @*<div id="ListaInactividad" class="form-group" style="display:none;">
             <div class="div-row">
                 @Html.Label("Motivo Inactividad:", new { @class = "label-width" })
                 <div class="col-md-3" style="display:flex">
@@ -193,7 +193,7 @@
                     <textarea class="form-control" id="observaciones" name="observaciones" rows="2"></textarea>
                 </div>
             </div>
-        </div>
+        </div>*@
 
         <div class="form-group">
             <div class="div-rowBTN">
@@ -329,23 +329,23 @@
 
 <script type="text/javascript">
 
-    $("#chkActivo").change(function () {
-        debugger;
-        var activo = null;
-        if ($(this).is(':checked')) {
-            $("#ListaInactividad").css("display", "none");
-        } else {
-            $("#ListaInactividad").css("display", "block");
-        }
-    });
+    //$("#chkActivo").change(function () {
+    //    debugger;
+    //    var activo = null;
+    //    if ($(this).is(':checked')) {
+    //        $("#ListaInactividad").css("display", "none");
+    //    } else {
+    //        $("#ListaInactividad").css("display", "block");
+    //    }
+    //});
 
-    $('.motivoInactividad').change(function () {
-    }).multipleSelect({
-        width: '100%',
-        dropWidth: undefined,
-        multiple: true,
-        multipleWidth: 100
-    });
+    //$('.motivoInactividad').change(function () {
+    //}).multipleSelect({
+    //    width: '100%',
+    //    dropWidth: undefined,
+    //    multiple: true,
+    //    multipleWidth: 100
+    //});
 
     $(function () {
         $(".lettersOnly").bind('keypress', function (e) {

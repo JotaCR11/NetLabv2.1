@@ -326,7 +326,7 @@ namespace NetLab.Controllers
             var componente = listaBl.GetListaByOpcion(OpcionLista.Componente);
             var acceso = listaBl.GetListaByOpcion(OpcionLista.Acceso);
             var nAprobacion = listaBl.GetListaByOpcion(OpcionLista.nAprobacion);
-            var motivoInactividad = listaBl.GetListaByOpcion(OpcionLista.MotivoInactividad);
+            //var motivoInactividad = listaBl.GetListaByOpcion(OpcionLista.MotivoInactividad);
 
             var usuariovm = new UsuarioViewModels
             {
@@ -336,8 +336,8 @@ namespace NetLab.Controllers
                 Profesion = new ListaDetalleViewModels { Data = profesionesEdit.ListaDetalle },
                 Componente = new ListaDetalleViewModels { Data = componente.ListaDetalle },
                 Acceso = new ListaDetalleViewModels { Data = acceso.ListaDetalle },
-                NivelAprobacion = new ListaDetalleViewModels { Data = nAprobacion.ListaDetalle },
-                MotivoInactividad = new ListaDetalleViewModels { Data = motivoInactividad.ListaDetalle }
+                NivelAprobacion = new ListaDetalleViewModels { Data = nAprobacion.ListaDetalle }//,
+                //MotivoInactividad = new ListaDetalleViewModels { Data = motivoInactividad.ListaDetalle }
             };
 
             ViewBag.page = page;
@@ -407,23 +407,23 @@ namespace NetLab.Controllers
                 componente = int.Parse(componente),
                 idTipoUsuario = int.Parse(acceso),
                 nAprobacion = int.Parse(nAprobacion),
-                motivoInactividad = rechazo,
+                //motivoInactividad = rechazo,
                 observaciones = observaciones
             };
 
             var usuarioBl = new UsuarioBl();
             usuarioBl.UpdateUsuario(usuario);
 
-            //if (usuario.Renovacion == 1)
-            //{
-            //    string asunto = "Datos de acceso - Netlab 2.0";
-            //    string contenido = "";
-            //    contenido += "Estimado(a) usuario:\n";
-            //    contenido += "Se renovó su cuenta de usuario, favor de comprobarlo ingresando al sistema.\n";
-            //    contenido += "Saludos cordiales";
-            //    EnvioCorreo ec = new EnvioCorreo();
-            //    ec.EnviarCorreo(usuario.correo, asunto, contenido);
-            //}
+            if (usuario.Renovacion == 1)
+            {
+                string asunto = "datos de acceso - netlab 2.0";
+                string contenido = "";
+                contenido += "estimado(a) usuario:\n";
+                contenido += "se renovó su cuenta de usuario, favor de comprobarlo ingresando al sistema.\n";
+                contenido += "saludos cordiales";
+                EnvioCorreo ec = new EnvioCorreo();
+                ec.EnviarCorreo(usuario.correo, asunto, contenido);
+            }
             return RedirectToAction("Index", new { page, search = "" });
         }
 

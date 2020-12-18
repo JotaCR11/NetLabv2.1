@@ -1076,7 +1076,7 @@ namespace NetLab.Controllers
                 DateTime _fechaHasta = Convert.ToDateTime(fechaHasta);
                 int _esFechaRegistro = Convert.ToInt32(esFechaRegistro);
                 var bl = new PacienteBl();
-                listPaciente = bl.GetResultadosSeroPrevalencia(_esFechaRegistro, _fechaDesde, _fechaDesde);
+                listPaciente = bl.GetResultadosSeroPrevalencia(_esFechaRegistro, _fechaDesde, _fechaHasta);
             }
             return View(listPaciente);
         }
