@@ -4,10 +4,13 @@
 <div id="reporte" style="text-align: center">
     <div id="header" class="block">
         <div class="block">
-            <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="75" /></div>
-            <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
-            <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="75" /></div>
-            @*<div class="logos"><img src="~/img/peec/logo_ops.jpg" alt="" height="75" /></div>*@
+            <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" /></div>
+            <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" /></div>
+            <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" /></div>
+            @if (ViewBag.LabInternacional)
+            {
+            <div class="logoops"><img src="~/img/peec/logo_ops.png" alt="" /></div>
+            }
         </div>
         <br />
     </div>
@@ -15,7 +18,7 @@
         <div class="block">
             <div>
                 <div class="row" style="text-align:center !important; font-size:29px;">
-                    <h1>CERTIFICADO DE PARTICIPACION</h1>
+                    <h1>CERTIFICADO DE PARTICIPACIÓN</h1>
                 </div>
             </div>
         </div>
@@ -34,9 +37,18 @@
 
 <style type="text/css">
     .logos {
-        width: 32%!important;
+        width: 24%!important;
         display: inline-block !important;
     }
+    .logoops {
+        width: 27% !important;
+        display: inline-block !important;
+    }
+
+        .logos img, .logoops img {
+            width: 100px !important;
+            height: 100px !important;
+        }
 
     #reporte {
         width: 100%;

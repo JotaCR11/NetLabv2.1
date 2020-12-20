@@ -268,7 +268,7 @@
         </div>*@
         
         <div class="table-responsive col-md-6 col-xs-12" style="padding-top:10px !important;">
-            <h3>RESULTADO DE LA EVALUACION</h3>
+            <h3>RESULTADO DE LA EVALUACIÓN</h3>
             <table class="table table-bordered">
                 <thead>
                     <tr>
@@ -438,30 +438,73 @@
             };
 
             var Lista = @Html.Raw(Json.Encode(@ViewBag.Datos));
-            var labelArray = [];
+            //var labelArray = [];
+            //var values = Lista.map(function (e, i) {
+            //    var valor = e.replace(",", ".");
+            //    console.log("indice: ", i);
+            //    var textolabel = "";
+            //    switch (i) {
+            //        case 0:
+            //            textolabel = "Conc. en el Resultado";
+            //            break;
+            //        case 1:
+            //            textolabel = "Conc. de Especie";
+            //            break;
+            //        case 2:
+            //            textolabel = "Conc. de Estadio";
+            //            break;
+            //        case 3:
+            //            textolabel = "Conc. de Densidad";
+            //            break;
+            //    }
+
+            //    labelArray.push(textolabel + " (" + valor + ")");
+            //    return valor;
+            //});
+            var dataset = [];
             var values = Lista.map(function (e, i) {
                 var valor = e.replace(",", ".");
+                var valorfloat = parseFloat(e);
                 console.log("indice: ", i);
+                //console.log("e.tofixed , : ", parseFloat(e).toFixed());
+                //console.log("valor.tofixed . : ", parseFloat(valor).toFixed());
                 var textolabel = "";
+                var bgcolor = "";
                 switch (i) {
                     case 0:
                         textolabel = "Conc. en el Resultado";
+                        bgcolor = parseFloat(e).toFixed() < 95 ? window.chartColors.red : window.chartColors.green;
                         break;
                     case 1:
                         textolabel = "Conc. de Especie";
+                        bgcolor = parseFloat(e).toFixed() < 95 ? window.chartColors.red : window.chartColors.green;
                         break;
                     case 2:
                         textolabel = "Conc. de Estadio";
+                        bgcolor = parseFloat(e).toFixed() < 80 ? window.chartColors.red : window.chartColors.green;
                         break;
                     case 3:
                         textolabel = "Conc. de Densidad";
+                        bgcolor = parseFloat(e).toFixed() < 50 ? window.chartColors.red : window.chartColors.green;
                         break;
                 }
 
-                labelArray.push(textolabel + " (" + valor + ")");
+                //labelArray.push(textolabel + " (" + valor + ")");
+                var testarray = [];
+                testarray.push(valor);
+                dataset.push({
+                    label: textolabel + " (" + valor + "%)",
+                    data: testarray,//valor,
+                    borderColor: window.chartColors.gray,
+                    backgroundColor: bgcolor,//window.chartColors.blue,
+                    borderWidth: 1
+                });
+                
                 return valor;
             });
 
+            //console.log("dataset", dataset);
+            //console.log("test---------------------------------------------------------");
             var chartPluginLineaHorizontal = {
                 afterDraw: function (chartobj) {
                     if (chartobj.options.lines) {
@@ -495,19 +538,20 @@
             var myChart = new Chart(ctx, {
                 type: 'bar',
                 data: {
-                    labels: labelArray,//['Concordancia en el Resultado', 'Concordancia de Especie', 'Concordancia de Estadio', 'Concordancia de Densidad'],
-                    datasets: [{
-                        label: "Concordancia (%)",
-                        data: values,
-                        borderColor: window.chartColors.gray,
-                        backgroundColor: window.chartColors.blue,
-                        borderWidth: 1
-                    }],
+                    //labels: labelArray,//['Concordancia en el Resultado', 'Concordancia de Especie', 'Concordancia de Estadio', 'Concordancia de Densidad'],
+                    //datasets: [{
+                    //    label: "Concordancia (%)",
+                    //    data: values,
+                    //    borderColor: window.chartColors.gray,
+                    //    backgroundColor: window.chartColors.blue,
+                    //    borderWidth: 1
+                    //}],
+                    datasets: dataset,
                     fill: true,
                 },
                 options: {
                     title: { display: true, text: 'Concordancia obtenida en el PEEC de Malaria' },
-                    legend: { display: true },
+                    legend: { display: true, position: 'bottom' },
                     scales: {
                         yAxes: [{
                             gridLines: {
@@ -527,7 +571,14 @@
                                 labelString: 'Porcentaje de Concordancia'
                             },
                         }]
-                    }
+                    },
+                    lines: [
+                        {
+                            type: "horizontal",
+                            y: 100,
+                            color: "red",
+                            label: "meta"
+                        }]
                 }
             });
         });
