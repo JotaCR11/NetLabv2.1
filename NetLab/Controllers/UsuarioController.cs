@@ -326,6 +326,7 @@ namespace NetLab.Controllers
             var componente = listaBl.GetListaByOpcion(OpcionLista.Componente);
             var acceso = listaBl.GetListaByOpcion(OpcionLista.Acceso);
             var nAprobacion = listaBl.GetListaByOpcion(OpcionLista.nAprobacion);
+            //var motivoInactividad = listaBl.GetListaByOpcion(OpcionLista.MotivoInactividad);
 
             var usuariovm = new UsuarioViewModels
             {
@@ -335,7 +336,8 @@ namespace NetLab.Controllers
                 Profesion = new ListaDetalleViewModels { Data = profesionesEdit.ListaDetalle },
                 Componente = new ListaDetalleViewModels { Data = componente.ListaDetalle },
                 Acceso = new ListaDetalleViewModels { Data = acceso.ListaDetalle },
-                NivelAprobacion = new ListaDetalleViewModels { Data = nAprobacion.ListaDetalle }
+                NivelAprobacion = new ListaDetalleViewModels { Data = nAprobacion.ListaDetalle }//,
+                //MotivoInactividad = new ListaDetalleViewModels { Data = motivoInactividad.ListaDetalle }
             };
 
             ViewBag.page = page;
@@ -373,7 +375,7 @@ namespace NetLab.Controllers
         public ActionResult EditarUsuario(int id, int? page, string apellidoPaterno, string apellidoMaterno,
             string nombres, string login, string codigoColegio, string profesion, string rne, string correo, string cargo,
             string tiempoCaducidad, string telefono, string tipo, string componente, string acceso, string nAprobacion,
-            HttpPostedFileBase firmaEdit, string chkActivo, string chkActivoR)
+            HttpPostedFileBase firmaEdit, string chkActivo, string chkActivoR, string rechazo, string observaciones )
         {
             var usuarioEditBl = new UsuarioBl();
             var existeLogin = usuarioEditBl.ExisteLogin(login, 1);
@@ -404,7 +406,9 @@ namespace NetLab.Controllers
                 IdUsuarioEdicion = Logueado.idUsuario,
                 componente = int.Parse(componente),
                 idTipoUsuario = int.Parse(acceso),
-                nAprobacion = int.Parse(nAprobacion)
+                nAprobacion = int.Parse(nAprobacion),
+                //motivoInactividad = rechazo,
+                observaciones = observaciones
             };
 
             var usuarioBl = new UsuarioBl();
@@ -412,11 +416,11 @@ namespace NetLab.Controllers
 
             if (usuario.Renovacion == 1)
             {
-                string asunto = "Datos de acceso - Netlab 2.0";
+                string asunto = "datos de acceso - netlab 2.0";
                 string contenido = "";
-                contenido += "Estimado(a) usuario:\n";
-                contenido += "Se renovó su cuenta de usuario, favor de comprobarlo ingresando al sistema.\n";
-                contenido += "Saludos cordiales";
+                contenido += "estimado(a) usuario:\n";
+                contenido += "se renovó su cuenta de usuario, favor de comprobarlo ingresando al sistema.\n";
+                contenido += "saludos cordiales";
                 EnvioCorreo ec = new EnvioCorreo();
                 ec.EnviarCorreo(usuario.correo, asunto, contenido);
             }

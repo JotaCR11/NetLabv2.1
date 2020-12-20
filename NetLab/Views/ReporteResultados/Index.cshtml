@@ -113,11 +113,11 @@
                             <span style="font-size:medium;text-transform:uppercase">LABORATORIO PRIVADO</span>
                         }
 
-                        else if (Model.Laboratorio.IdDisa != "0 " && Model.Laboratorio.CodigoUnico != "00008720" && Model.Laboratorio.CodigoUnico != "00008265")
+                        else if (Model.Laboratorio.IdDisa != "0 " && Model.Laboratorio.CodigoUnico != "00008720" && Model.Laboratorio.CodigoUnico != "00008265" && Model.Laboratorio.CodigoUnico != "00008652")
                         {
                             <span style="font-size:medium;text-transform:uppercase">@Model.Laboratorio.nombreDisa</span>
                         }
-                        else if (Model.Laboratorio.CodigoUnico == "00008720" || Model.Laboratorio.CodigoUnico == "00008265")
+                        else if (Model.Laboratorio.CodigoUnico == "00008720" || Model.Laboratorio.CodigoUnico == "00008265"  && Model.Laboratorio.CodigoUnico != "00008652")
                         {
                             <span style="font-size:medium;text-transform:uppercase">SEGURO SOCIAL DE SALUD - ESSALUD</span>
                         }
