@@ -1,0 +1,38 @@
+﻿
+@using Core.Modelo;
+@model List<PEED.PEEDMaterialCOVID>
+
+<div class="table-responsive">
+    <table class="table" id="tblmateriales">
+        <thead>
+            <tr>
+                <th>Nro. Código</th>
+                <th>Respuesta</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                int indx = 0;
+                foreach (var item in Model)
+                {
+                    indx = indx++;
+                    <tr>
+                        <td>@item.NroCodigo</td>
+                        <td>@item.Respuesta</td>
+                        <td>
+                            <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.idMaterialCovid"></a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

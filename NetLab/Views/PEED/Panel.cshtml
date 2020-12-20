@@ -2,8 +2,10 @@
 @{
     ViewBag.Title = "PEEC";
     int evaluacionId = ViewBag.IdEvaluacion;
+    int IdEstablecimientoUsuario = ViewBag.IdEstablecimientoUsuario;
 }
 <input type="hidden" id="evaluacionId" name="evaluacionId" value="@evaluacionId" />
+<input type="hidden" id="IdEstablecimientoUsuario" name="IdEstablecimientoUsuario" value="@IdEstablecimientoUsuario" />
 <h2 class="text-primary">Configuración de Panel</h2>
 
 <div id="divagregarpanel" style="padding-top:10px; display:none;">
@@ -156,16 +158,30 @@
 
         function ObtenerMateriales(panelId) {
             $("#divmateriales").hide();
-            $.ajax({
-                url: URL_BASE + "PEED/ObtenerMaterialesSoloLectura",
-                type: 'GET',
-                contentType: 'application/json',
-                data: { idPanel: panelId, inicial: true },
-                success: function (response) {
-                    $("#divmateriales").html(response);
-                    $("#divmateriales").show();
-                }
-            });
+            if (IdEstablecimientoUsuario == 995) {
+                $.ajax({
+                    url: URL_BASE + "PEED/ObtenerMaterialesSoloLectura",
+                    type: 'GET',
+                    contentType: 'application/json',
+                    data: { idPanel: panelId, inicial: true },
+                    success: function (response) {
+                        $("#divmateriales").html(response);
+                        $("#divmateriales").show();
+                    }
+                });
+            }
+            else {
+                $.ajax({
+                    url: URL_BASE + "PEED/ObtenerMaterialesCovidSoloLectura",
+                    type: 'GET',
+                    contentType: 'application/json',
+                    data: { idPanel: panelId, inicial: true },
+                    success: function (response) {
+                        $("#divmateriales").html(response);
+                        $("#divmateriales").show();
+                    }
+                });
+            }
         }
 
     </script>

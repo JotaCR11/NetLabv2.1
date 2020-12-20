@@ -9,11 +9,11 @@ namespace Core.Dominio.Interfaces
     public interface IRepositorioPEED
     {
         void AgregarMaterial(PEEDMaterial material);
-        void AgregarPanel(PEEDPanel panel);
+        void AgregarPanel(PEEDPanel panel, int idEstablecimientoUsuario);
         void AgregarEvaluacion(PEEDEvaluacion evaluacion);
 
-        List<PEEDEvaluacion> ObtenerEvaluaciones();
-        List<PEEDEvaluacion> ObtenerEvaluaciones(string filtro);
+        List<PEEDEvaluacion> ObtenerEvaluaciones(int idEstablecimientoUsuario);
+        List<PEEDEvaluacion> ObtenerEvaluaciones(string filtro, int idEstablecimientoUsuario);
         PEEDEvaluacion ObtenerEvaluacionPorId(int IdEvaluacion);
         void EditarEvaluacion(PEEDEvaluacion evaluacion);
         List<PEEDPanel> ObtenerPaneles(int idEvaluacion);
@@ -53,5 +53,12 @@ namespace Core.Dominio.Interfaces
         PEEDMaterial ObtenerPrimerMaterial(int idPanel);
         PEEDPanelLaboratorio ObtenerPanelLaboratorioPorId(int idPanelLaboratorio);
         bool VerificarPanelLaboratorioFinalizado(int idPanel);
+
+        List<PEEDMaterialCOVID> ObtenerMaterialesCovid(int idPanel);
+        List<PEEDMaterialCOVID> ObtenerMaterialesCovid(int idPanel, string nroCodigo);
+        PEEDMaterialCOVID ObtenerPrimerMaterialCovid(int idPanel);
+        PEEDMaterialCOVID ObtenerSiguienteMaterialPorIdAnteriorCovid(int idMaterial);
+        void EditarMaterialCovid(PEEDMaterialCOVID material);
+        PEEDMaterialCOVID ObtenerMaterialPorIdCovid(int idMaterial);
     }
 }
