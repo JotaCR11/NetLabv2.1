@@ -418,7 +418,6 @@ $(document).ready(function () {
     //VALIDACION DE EDICION DE USUARIO 
     $("body").on("submit", "#formEditarUsuario", function (e) {
         e.preventDefault();
-        debugger;
         var ok = true;
         var mensajeValidacion = "Por favor ingresar los siguientes campos: \n";
 
@@ -468,6 +467,23 @@ $(document).ready(function () {
         var componente = $('#componente').val();
         var idTipoUsuario = $('#idTipoUsuario').val();
         var nAprobacion = $('#nAprobacion').val();
+
+        var rechazo = [];
+        var observaciones = null;
+        var criterio = null;
+        debugger;
+        if (chkActivo == undefined) {
+            $.each($(".motivoInactividad option:selected"), function () {
+                rechazo.push($(this).val());
+            });
+            criterio = rechazo.toString();
+            observaciones = $('#observaciones').val();
+            if (criterio.length == 0) {
+                jAlert("Debe elegir algun criterio de rechazo.", "Alerta");
+                ok = false;
+            }
+        }
+        
         if (ok) {
 
             $.ajax(
@@ -478,7 +494,7 @@ $(document).ready(function () {
                       id: id, page: 1, apellidoPaterno: apellidoPaterno, apellidoMaterno: apellidoMaterno,
                       nombres: nombres, login: login, codigoColegio: codigoColegio, profesion: profesion, rne: rne, correo: email, cargo: cargo,
                       tiempoCaducidad: tiempoCaducidad, telefono: telefono, tipo: tipo, componente: componente, acceso: idTipoUsuario, nAprobacion: nAprobacion,
-                      firmaEdit: null, chkActivo: chkActivo, chkActivoR: chkActivoR
+                      firmaEdit: null, chkActivo: chkActivo, chkActivoR: chkActivoR, rechazo: criterio, observaciones: observaciones
                   }),
                   
                   contentType: "application/json; charset=utf-8",

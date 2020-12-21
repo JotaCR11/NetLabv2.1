@@ -67,22 +67,25 @@ namespace Reniec
         public Persona ConvertNew(string[] personaArray)
         {
             if (NotFound(personaArray)) return null;
-            if (personaArray[3] == "SIN DATOS")
-            {
-                if (personaArray[4] == "SIN DATOS")
-                {
-                    personaArray[3] = "";
-                }
-                else
-                {
-                    personaArray[3] = personaArray[4];
-                }
-            }
+            //if (personaArray[3] == "SIN DATOS")
+            //{
+            //    if (personaArray[4] == "SIN DATOS")
+            //    {
+            //        personaArray[3] = "";
+            //    }
+            //    else
+            //    {
+            //        personaArray[3] = personaArray[4];
+            //    }
+            //}
+            string apeMaterno = personaArray[3] + " " + personaArray[4];
+            apeMaterno = apeMaterno.Replace("SIN DATOS", "");
+            apeMaterno = apeMaterno.Trim();
             return new Persona
             {
                 Nombres = personaArray[5],
                 ApellidoPaterno = personaArray[2],
-                ApellidoMaterno = personaArray[3],
+                ApellidoMaterno = apeMaterno,
                 Direccion = GetDireccionNew(personaArray),
                 //DonacionOrgano = GetDonacionOrgano(personaArray[20]),
                 Genero = GetGenero(personaArray[19]),

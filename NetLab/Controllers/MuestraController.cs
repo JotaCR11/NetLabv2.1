@@ -165,7 +165,7 @@ namespace NetLab.Controllers
 
             //Inicio - Sotero 03/07/2019 Generacion Codigo de Barra.
             string urlTemp = "";
-            int intMilliseconds = 1000;
+            //int intMilliseconds = 1000;
             List<PDFCodigoMuestraModel> lista = new List<PDFCodigoMuestraModel>();
             var varCodigoBarra = Request.RequestContext.RouteData.Values["id"];
             var varCodigoBarra2 = Request.Form["chkCodigoLineal"];
@@ -182,19 +182,19 @@ namespace NetLab.Controllers
             {
 
                 tipo = "B";
-                codigoBarras = varCodigoBarra.ToString();
-                urlTemp = string.Format("{0}://{1}{2}{3}/",
-                       Request.Url.Scheme,
-                       Request.Url.Host,
-                       Request.Url.Port == 80 ? string.Empty : ":" + Request.Url.Port,
-                       Request.ApplicationPath);
+                //codigoBarras = varCodigoBarra.ToString();
+                //urlTemp = string.Format("{0}://{1}{2}{3}/",
+                //       Request.Url.Scheme,
+                //       Request.Url.Host,
+                //       Request.Url.Port == 80 ? string.Empty : ":" + Request.Url.Port,
+                //       Request.ApplicationPath);
 
-                urlTemp = urlTemp + "QR/WFCodBarra.aspx?barcode=" + varCodigoBarra.ToString();
-                HttpWebRequest request = WebRequest.Create(urlTemp) as HttpWebRequest;
-                HttpWebResponse response = request.GetResponse() as HttpWebResponse;
-                Stream stream = response.GetResponseStream();
+                //urlTemp = urlTemp + "QR/WFCodBarra.aspx?barcode=" + varCodigoBarra.ToString();
+                //HttpWebRequest request = WebRequest.Create(urlTemp) as HttpWebRequest;
+                //HttpWebResponse response = request.GetResponse() as HttpWebResponse;
+                //Stream stream = response.GetResponseStream();
 
-                Thread.Sleep(intMilliseconds);
+                //Thread.Sleep(intMilliseconds);
 
                 lista.Add(new PDFCodigoMuestraModel()
                 {
@@ -245,19 +245,19 @@ namespace NetLab.Controllers
             {
                 if (tipo == "B")
                 {
-                    codigoBarras = codigo;
-                    urlTemp = string.Format("{0}://{1}{2}{3}/",
-                           Request.Url.Scheme,
-                           Request.Url.Host,
-                           Request.Url.Port == 80 ? string.Empty : ":" + Request.Url.Port,
-                           Request.ApplicationPath);
+                    //codigoBarras = codigo;
+                    //urlTemp = string.Format("{0}://{1}{2}{3}/",
+                    //       Request.Url.Scheme,
+                    //       Request.Url.Host,
+                    //       Request.Url.Port == 80 ? string.Empty : ":" + Request.Url.Port,
+                    //       Request.ApplicationPath);
 
-                    urlTemp = urlTemp + "QR/WFCodBarra.aspx?barcode=" + codigo;
-                    HttpWebRequest request = WebRequest.Create(urlTemp) as HttpWebRequest;
-                    HttpWebResponse response = request.GetResponse() as HttpWebResponse;
-                    Stream stream = response.GetResponseStream();
+                    //urlTemp = urlTemp + "QR/WFCodBarra.aspx?barcode=" + codigo;
+                    //HttpWebRequest request = WebRequest.Create(urlTemp) as HttpWebRequest;
+                    //HttpWebResponse response = request.GetResponse() as HttpWebResponse;
+                    //Stream stream = response.GetResponseStream();
 
-                    Thread.Sleep(intMilliseconds);
+                    //Thread.Sleep(intMilliseconds);
 
                     lista.Add(new PDFCodigoMuestraModel()
                     {
@@ -306,7 +306,7 @@ namespace NetLab.Controllers
 
             //Inicio - Sotero 03/07/2019 Generacion Codigo de Barra.
             string urlTemp = "";
-            int intMilliseconds = 1000;
+            //int intMilliseconds = 1000;
             List<PDFCodigoMuestraModel> lista = new List<PDFCodigoMuestraModel>();
             var varCodigoBarra = Request.RequestContext.RouteData.Values["id"];
             var varCodigoBarra2 = Request.Form["chkCodigoLineal"];
@@ -323,19 +323,19 @@ namespace NetLab.Controllers
             {
 
                 tipo = "B";
-                codigoBarras = varCodigoBarra.ToString();
-                urlTemp = string.Format("{0}://{1}{2}{3}/",
-                       Request.Url.Scheme,
-                       Request.Url.Host,
-                       Request.Url.Port == 80 ? string.Empty : ":" + Request.Url.Port,
-                       Request.ApplicationPath);
+                //codigoBarras = varCodigoBarra.ToString();
+                //urlTemp = string.Format("{0}://{1}{2}{3}/",
+                //       Request.Url.Scheme,
+                //       Request.Url.Host,
+                //       Request.Url.Port == 80 ? string.Empty : ":" + Request.Url.Port,
+                //       Request.ApplicationPath);
 
-                urlTemp = urlTemp + "QR/WFCodBarra.aspx?barcode=" + varCodigoBarra.ToString();
-                HttpWebRequest request = WebRequest.Create(urlTemp) as HttpWebRequest;
-                HttpWebResponse response = request.GetResponse() as HttpWebResponse;
-                Stream stream = response.GetResponseStream();
+                //urlTemp = urlTemp + "QR/WFCodBarra.aspx?barcode=" + varCodigoBarra.ToString();
+                //HttpWebRequest request = WebRequest.Create(urlTemp) as HttpWebRequest;
+                //HttpWebResponse response = request.GetResponse() as HttpWebResponse;
+                //Stream stream = response.GetResponseStream();
 
-                Thread.Sleep(intMilliseconds);
+                //Thread.Sleep(intMilliseconds);
 
                 lista.Add(new PDFCodigoMuestraModel()
                 {
@@ -404,19 +404,19 @@ namespace NetLab.Controllers
             {
                 if (tipo == "B")
                 {
-                    codigoBarras = codigo;
-                    urlTemp = string.Format("{0}://{1}{2}{3}/",
-                           Request.Url.Scheme,
-                           Request.Url.Host,
-                           Request.Url.Port == 80 ? string.Empty : ":" + Request.Url.Port,
-                           Request.ApplicationPath);
+                    //codigoBarras = codigo;
+                    //urlTemp = string.Format("{0}://{1}{2}{3}/",
+                    //       Request.Url.Scheme,
+                    //       Request.Url.Host,
+                    //       Request.Url.Port == 80 ? string.Empty : ":" + Request.Url.Port,
+                    //       Request.ApplicationPath);
 
-                    urlTemp = urlTemp + "QR/WFCodBarra.aspx?barcode=" + codigo;
-                    HttpWebRequest request = WebRequest.Create(urlTemp) as HttpWebRequest;
-                    HttpWebResponse response = request.GetResponse() as HttpWebResponse;
-                    Stream stream = response.GetResponseStream();
+                    //urlTemp = urlTemp + "QR/WFCodBarra.aspx?barcode=" + codigo;
+                    //HttpWebRequest request = WebRequest.Create(urlTemp) as HttpWebRequest;
+                    //HttpWebResponse response = request.GetResponse() as HttpWebResponse;
+                    //Stream stream = response.GetResponseStream();
 
-                    Thread.Sleep(intMilliseconds);
+                    //Thread.Sleep(intMilliseconds);
 
                     lista.Add(new PDFCodigoMuestraModel()
                     {
@@ -642,7 +642,7 @@ namespace NetLab.Controllers
         public ActionResult PrintCodigoSeleccionado(string codes, string tipo)
         {
             string urlTemp = "";
-            int intMilliseconds = 1000;
+            //int intMilliseconds = 1000;
             List<PDFCodigoMuestraModel> lista = new List<PDFCodigoMuestraModel>();
             var code = codes.Split(',');
 
@@ -650,18 +650,18 @@ namespace NetLab.Controllers
             {
                 if (tipo == "B")
                 {
-                    urlTemp = string.Format("{0}://{1}{2}{3}/",
-                           Request.Url.Scheme,
-                           Request.Url.Host,
-                           Request.Url.Port == 80 ? string.Empty : ":" + Request.Url.Port,
-                           Request.ApplicationPath);
+                    //urlTemp = string.Format("{0}://{1}{2}{3}/",
+                    //       Request.Url.Scheme,
+                    //       Request.Url.Host,
+                    //       Request.Url.Port == 80 ? string.Empty : ":" + Request.Url.Port,
+                    //       Request.ApplicationPath);
 
-                    urlTemp = urlTemp + "QR/WFCodBarra.aspx?barcode=" + code[i].ToString();
-                    HttpWebRequest request = WebRequest.Create(urlTemp) as HttpWebRequest;
-                    HttpWebResponse response = request.GetResponse() as HttpWebResponse;
-                    Stream stream = response.GetResponseStream();
+                    //urlTemp = urlTemp + "QR/WFCodBarra.aspx?barcode=" + code[i].ToString();
+                    //HttpWebRequest request = WebRequest.Create(urlTemp) as HttpWebRequest;
+                    //HttpWebResponse response = request.GetResponse() as HttpWebResponse;
+                    //Stream stream = response.GetResponseStream();
 
-                    Thread.Sleep(intMilliseconds);
+                    //Thread.Sleep(intMilliseconds);
 
                     lista.Add(new PDFCodigoMuestraModel()
                     {

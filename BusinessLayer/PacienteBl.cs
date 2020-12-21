@@ -659,5 +659,13 @@ namespace BusinessLayer
                 return pacienteDal.ValidaResultadoVih(idPaciente);
             }
         }
+
+        public List<Paciente> GetResultadosSeroPrevalencia(int tipo, DateTime fechaDesde, DateTime fechaHasta)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.GetResultadosSeroPrevalencia(tipo,fechaDesde,fechaHasta);
+            }
+        }
     }
 }

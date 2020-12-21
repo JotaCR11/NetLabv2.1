@@ -87,7 +87,7 @@
 
                         @Html.DropDownList("estadoOrden", new List<SelectListItem>
                           {
-                            new SelectListItem{ Text="Todos", Value = "0" },
+                            //new SelectListItem{ Text="Todos", Value = "0" },
                             new SelectListItem{ Text="Muestras Enviadas por UTM", Value = "1", Selected = true },
                             new SelectListItem{ Text="Muestras Enviadas por ROM", Value = "2" },
                              new SelectListItem{ Text="Rechazo en Lab.", Value = "4" }
@@ -145,7 +145,7 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-8 col-md-3 col-md-offset-5 col-lg-3 col-lg-offset-5">
                         <br />
-                        <button class="btn btn-primary" id="btnBuscar" value="Buscar" type="submit" onclick="return FechaValidaBusqueda('datepickerDesde', 'datepickerHasta');"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                        <button class="btn btn-primary" id="btnBuscar" value="Buscar" type="submit" onclick="return FechaValidaBusquedaMaxMes('datepickerDesde', 'datepickerHasta');"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
                         <button class="btn btn-primary" id="btnRecepcionMasiva" value="Recepcion"> <span class="fa fa-list-ol"></span> Recepción Masiva</button>
                     </div>
                 </div>

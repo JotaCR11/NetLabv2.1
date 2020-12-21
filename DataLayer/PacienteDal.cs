@@ -1303,6 +1303,71 @@ namespace DataLayer
             string valor = objCommand.ExecuteScalar().ToString();
             return valor;
         }
+
+        public List<Paciente> GetResultadosSeroPrevalencia(int tipo, DateTime fechaDesde, DateTime fechaHasta)
+        {
+            var pacienteList = new List<Paciente>();
+            var cnn = "";
+            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
+            {
+                if (c.Name.StartsWith("DefaultConnection"))
+                {
+                    cnn = c.Name;
+                }
+
+            }
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_ConsultaResultadoSeroPrevalencia", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    //comando.BeginExecuteNonQuery();
+                    comando.Parameters.Add(new SqlParameter("@tipoFecha", System.Data.SqlDbType.Int)).Value = tipo;
+                    comando.Parameters.Add(new SqlParameter("@fechaDesde", System.Data.SqlDbType.DateTime)).Value = fechaDesde;
+                    comando.Parameters.Add(new SqlParameter("@fechaHasta", System.Data.SqlDbType.DateTime)).Value = fechaHasta;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Paciente();
+                                obj.Enfermedad = reader["Enfermedad"].ToString();
+                                obj.FechaObtencion = (DateTime)reader["FechaObtencion"];
+                                obj.FechaValidacion = reader["FechaValidado"].ToString();
+                                obj.Examen = reader["Examen"].ToString();
+                                obj.Resultado = reader["Resultado"].ToString();
+                                obj.EESSOrigen = reader["EstablecimientoOrigen"].ToString();
+                                obj.EstablecimientoDestino = reader["EstablecimientoDestino"].ToString();
+                                obj.CodigoOrden = reader["Orden"].ToString();
+                                obj.NroOficio = reader["NroOficio"].ToString();
+                                obj.Nombres = reader["Paciente"].ToString();
+                                obj.NroDocumento = reader["Documento"].ToString();
+                                obj.idOrden = (Guid)reader["idOrden"];
+                                obj.idExamen = reader["idExamen"].ToString();
+                                obj.idEstablecimiento = (int)reader["idLaboratorioDestino"];
+                                pacienteList.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return pacienteList;
+        }
     }
 }
 

@@ -991,6 +991,7 @@
     <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\JsBarcode.all.min.js" />
     <Content Include="Scripts\JsExcel\cpexcel.js" />
     <Content Include="Scripts\JsExcel\jszip.js" />
     <Content Include="Scripts\JsExcel\shim.js" />
@@ -1459,8 +1460,14 @@
     <Content Include="Views\PEED\_Crear_PanelLab.cshtml" />
     <Content Include="Views\PEED\PanelLaboratorio.cshtml" />
     <Content Include="Views\PEED\_PanelLaboratorio_Todos.cshtml" />
+    <Content Include="Views\Indicador\IndicadorRechazosLab.cshtml" />
+    <Content Include="Views\Indicador\IndicadorRechazosRomLab.cshtml" />
     <Content Include="Views\PEED\_ReporteConstancia.cshtml" />
     <Content Include="Views\PEED\VerConstancia.cshtml" />
+    <Content Include="Views\PEED\Covid\_Editar_MaterialCovid.cshtml" />
+    <Content Include="Views\PEED\Covid\_MaterialCOVID_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\Covid\_MaterialesCOVID.cshtml" />
+    <Content Include="Views\PEED\Covid\_MaterialesCOVID_Evaluado.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

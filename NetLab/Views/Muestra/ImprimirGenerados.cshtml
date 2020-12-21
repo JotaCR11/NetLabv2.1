@@ -7,10 +7,10 @@
     Fecha de Modificacion: 20/03/2018
     Modificación: Muestra los códigos en tres columnas para su impresión.*@
 @using NetLab.Models;
-@{Layout = null;
-}
-
 @model  List<PDFCodigoMuestraModel>
+@{
+    Layout = null;
+}
 <style type="text/css">
     .divclass {
         position: relative;
@@ -31,17 +31,22 @@
         position: relative;
         top: 4px !important;
     }
-    table{
-        border-spacing:0px;
+
+    table {
+        border-spacing: 0px;
     }
-    .ultimotd{
+
+    .ultimotd {
         width: 10px !important;
     }
 </style>
 <!DOCTYPE html>
 <html>
+<head>
+    <script type="text/javascript" src="~/Scripts/jquery-1.10.2.js"></script>
+    <script type="text/javascript" src="~/Scripts/JsBarcode.all.min.js"></script>
+</head>
 <body style="width:450px !important; margin:0px;">
-
     @{
 
         for (int contador = 0; contador < Model.Count; contador++)
@@ -50,15 +55,15 @@
             {
                 <div id='divImprimir1' class='divImprimir1 divclass'>
                     <table>
-                            <tr>
-                                <td style="height:5px !important;"></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
+                        <tr>
+                            <td style="height:5px !important;"></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
                         <tr>
                             <td style="width:5px !important;padding-left:0px !important;margin:0px!important;"></td>
                             <td style="width:126px !important;">
@@ -133,67 +138,19 @@
         }
     }
 
-
-    <script type="text/javascript" src="~/Scripts/jquery-1.10.2.js"></script>
-    <script type="text/javascript" src="~/Scripts/JsBarcode.all.min.js"></script>
-
-    <script type="text/javascript" src="~/Scripts/printThis.js"></script>
-
     <script type="text/javascript">
-                $(document).ready(function () {
-                    //debugger;
-                    JsBarcode(".barcode").init();
-                    @*var tipo= @Html.Raw(Json.Encode(ViewBag.tipo));
-                    var lista = @Html.Raw(Json.Encode(ViewBag.lista));
-                    var nRegistros = lista.length;
-                    var printContents = "";
-                    var originalContents = "";
-                    if(tipo=='B'){
-                        for (var i = 0; i < nRegistros; i++) {
-                            JsBarcode(".barcode", lista[i]["codigo"], {
-                                //format: "CODE39",
-                                displayValue: true,
-                                width: 1.3,
-                                height: 40, //25 45
-                                fontSize:16,
-                                font:"arial",
-                                fontOptions: "bold"
-                            });
-                        }
-
-                    }*@
-
-                    var printContents = document.getElementById('divImprimir1').innerHTML;
-                    var originalContents = document.body.innerHTML;
-                    document.body.innerHTML = printContents;
-                    window.print();
-                    document.body.innerHTML = originalContents;
-
-
-                    /* $('.divImprimir1').printThis({
-                          debug: false,               // show the iframe for debugging
-                          importCSS: false,            // import page CSS
-                          importStyle: false,         // import style tags
-                          printContainer: true,       // grab outer container as well as the contents of the selector
-                          pageTitle: "",              // add title to print page
-                          removeInline: false,        // remove all inline styles from print elements
-                          printDelay: 333,            // variable print delay; depending on complexity a higher value may be necessary
-                          header: null,               // prefix to html
-                          footer: null,               // postfix to html
-                          base: false ,               // preserve the BASE tag, or accept a string for the URL
-                          formValues: true,           // preserve input/form values
-                          canvas: false,              // copy canvas elements (experimental)
-                          doctypeString: "",       // enter a different doctype for older markup
-                          removeScripts: false,       // remove script tags from print content
-                          copyTagClasses: false       // copy classes from the html & body tag
-                      });
-                      event.preventDefault();
-                  */
-                });
+        $(document).ready(function () {
+            JsBarcode(".barcode").init();
+            //setTimeout(function () {
+                var printContents = $('#divImprimir1')[0].innerHTML;
+                var originalContents = document.body.innerHTML;
+                document.body.innerHTML = printContents;
+                window.print();
+                document.body.innerHTML = originalContents;
+            //}, 1000);
+        });
 
     </script>
-
-    @*<script type="text/javascript" src="~/Scripts/PrintArea.js"></script>*@
 
 </body>
 </html>

@@ -242,7 +242,7 @@ namespace NetLab.Controllers
                                                        "--footer-spacing \"10\" " +
                                                        "--footer-line  " +
                                                        "--footer-font-size \"10\" ", footer);
-                return new ViewAsPdf("RechazoPDF", reporte)
+                return new ViewAsPdf("OportunidadPDF", reporte)
                 {
                     FileName = "Oportunidad-" + ViewBag.Examen + ".pdf",
                     PageSize = Size.A4,
