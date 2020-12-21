@@ -12,11 +12,10 @@
         <div class="page-breaker">
             <div id="header" class="block">
                 <div class="block">
-                    @*<div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="90" /></div>
-        <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" height="90" /></div>
-        <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="90" /></div>
-        <div class="logoops"><img src="~/img/peec/logo_ops.png" alt="" height="90" /></div>*@
-                    <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="80" /></div>
+                    @if (ViewBag.LabInternacional)
+                    {
+                        <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="80" /></div>
+                    }
                     <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
                     <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="75" /></div>
                     @if (ViewBag.LabInternacional)
@@ -47,10 +46,16 @@
         <div class="page-breaker">
             <div id="header" class="block">
                 <div class="block">
-                    <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="80" /></div>
+                    @if (ViewBag.LabInternacional)
+                    {
+                        <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="80" /></div>
+                    }
                     <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
                     <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="75" /></div>
-                    <div class="logos"><img src="~/img/peec/logo_ops.png" alt="" height="75" /></div>
+                    @if (ViewBag.LabInternacional)
+                    {
+                        <div class="logos"><img src="~/img/peec/logo_ops.png" alt="" height="75" /></div>
+                    }
                 </div>
                 <br />
             </div>

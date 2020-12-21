@@ -346,10 +346,10 @@
                             super$setLineDash.bind(this)(segments);
                         };
                         window.chartColors = {
-                            red: 'rgb(255, 99, 132)',
+                            red: 'rgb(220,20,60)',
                             orange: 'rgb(255, 159, 64)',
                             yellow: 'rgb(255, 205, 86)',
-                            green: 'rgb(75, 192, 192)',
+                            green: 'rgb(0,128,0)',
                             blue: 'rgb(54, 162, 235)',
                             purple: 'rgb(153, 102, 255)',
                             grey: 'rgb(201, 203, 207)'
@@ -385,7 +385,7 @@
                                         break;
                                 }
 
-                                labelArray.push(textolabel + " (" + valor + ")");
+                                //labelArray.push(textolabel + " (" + valor + ")");
                                 var testarray = [];
                                 testarray.push(valor);
                                 dataset.push({
@@ -434,7 +434,7 @@
                             var myChart = new Chart(ctx, {
                                 type: 'bar',
                                 data: {
-                                    //labels: ['Concordancia en el Resultado', 'Concordancia de Especie', 'Concordancia de Estadio', 'Concordancia de Densidad'],//labelArray,//
+                                    //labels: labelArray,//['Concordancia en el Resultado', 'Concordancia de Especie', 'Concordancia de Estadio', 'Concordancia de Densidad'],
                                     //datasets: [{
                                     //    label: "Concordancia (%)",
                                     //    data: values,
@@ -447,11 +447,8 @@
                                 },
                                 options: {
                                     title: { display: true, text: 'Concordancia obtenida en el PEEC de Malaria' },
-                                    legend: { display: false, position: 'bottom' },
+                                    legend: { display: true, position: 'bottom' },
                                     scales: {
-                                        //xAxes: [{
-                                        //    display: true
-                                        //}],
                                         yAxes: [{
                                             gridLines: {
                                                 display: false,
