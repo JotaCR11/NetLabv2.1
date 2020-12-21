@@ -799,6 +799,61 @@ namespace Core.Dominio.Repositorios
             }
         }
 
+        #region Duplicar Panel
+
+        public List<PEEDPanel> ObtenerPanelesFinalizadosPorLabEvaluador(int idEstablecimiento)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+               return db.Query<PEEDPanel>().Where(x => x.Evaluacion.IdLaboratorioEvaluador == idEstablecimiento && x.EstadoEvaluacion == EstadoEvaluacion.Finalizado && x.Estado == 1).ToList();
+            }
+        }
+        
+        public int DuplicarPanel(VM.PEEDDuplicarPanel model)
+        {
+            PEEDEvaluacion evaluacion = new PEEDEvaluacion
+            {
+                IdEnfermedad = model.IdEnfermedad,
+                IdLaboratorioEvaluador = model.IdLaboratorioEvaluador,
+                Nombre = model.NombreEvaluacion,
+                UsuarioRegistro = model.IdUsuarioRegistro,
+                FechaRegistro = DateTime.Now
+            };
+
+            var panel = new PEEDPanel
+            {
+                NroCodigo = model.CodigoPanel,
+                Ordenamiento = model.Ordenamiento,
+                EstadoEvaluacion = EstadoEvaluacion.Registrado,
+                UsuarioRegistro = model.IdUsuarioRegistro,
+                FechaRegistro = DateTime.Now
+            };
+
+            using (var db = DBContext.GetInstance())
+            {
+                db.Insert(evaluacion);
+                panel.IdEvaluacion = evaluacion.IdEvaluacion;
+                db.Insert(panel);
+                var dbMateriales = db.Query<PEEDMaterial>().Where(x => x.IdPanel == model.IdPanelPadre);
+                var materiales = new List<PEEDMaterial>();
+                materiales = dbMateriales.ToList();
+                materiales.ForEach(m =>
+                {
+                    m.IdMaterial = 0;
+                    m.IdPanel = panel.IdPanel;
+                    m.UsuarioEdicion = 0;
+                    m.FechaEdicion = (DateTime?)null;
+                    m.UsuarioRegistro = model.IdUsuarioRegistro;
+                    m.FechaRegistro = DateTime.Now;
+                });
+
+                db.InsertBatch(materiales);
+            }
+
+            return panel.IdPanel;
+        }
+        #endregion
+
         public PEEDMaterialCOVID ObtenerPrimerMaterialCovid(int idPanel)
         {
             var muestra = new PEEDMaterialCOVID();

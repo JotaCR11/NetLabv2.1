@@ -323,6 +323,16 @@ namespace Core.Modelo
             
         }
 
-        
+
+        public class PEEDDuplicarPanel
+        {
+            public int IdEnfermedad { get; set; }
+            public int IdLaboratorioEvaluador { get; set; }
+            public string NombreEvaluacion { get; set; }
+            public string CodigoPanel { get; set; }
+            public int Ordenamiento { get; set; }
+            public int IdPanelPadre { get; set; }
+            public int IdUsuarioRegistro { get; set; }
+        }
     }
 }

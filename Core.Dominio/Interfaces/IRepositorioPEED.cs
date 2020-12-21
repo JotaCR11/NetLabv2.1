@@ -53,6 +53,8 @@ namespace Core.Dominio.Interfaces
         PEEDMaterial ObtenerPrimerMaterial(int idPanel);
         PEEDPanelLaboratorio ObtenerPanelLaboratorioPorId(int idPanelLaboratorio);
         bool VerificarPanelLaboratorioFinalizado(int idPanel);
+        List<PEEDPanel> ObtenerPanelesFinalizadosPorLabEvaluador(int idEstablecimiento);
+        int DuplicarPanel(VM.PEEDDuplicarPanel model);
 
         List<PEEDMaterialCOVID> ObtenerMaterialesCovid(int idPanel);
         List<PEEDMaterialCOVID> ObtenerMaterialesCovid(int idPanel, string nroCodigo);

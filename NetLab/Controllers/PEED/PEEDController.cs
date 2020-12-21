@@ -243,6 +243,7 @@ namespace NetLab.Controllers
         public ActionResult ObtenerMateriales(int idPanel, bool inicial, string filtro)
         {
             var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMateriales(idPanel) : _repoPEED.ObtenerMateriales(idPanel, filtro);
+            ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
             return PartialView("_Materiales", lista);
         }
 
@@ -367,6 +368,7 @@ namespace NetLab.Controllers
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.IdLaboratorio == 110;
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
             ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
@@ -390,6 +392,7 @@ namespace NetLab.Controllers
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.IdLaboratorio == 110;
             return View();
         }
         public JsonResult ObtenerTodosPaneles(string nrocodigo)
@@ -424,7 +427,9 @@ namespace NetLab.Controllers
             var laboratorioList = StaticCache.ObtenerLaboratorios();
             if (laboratorioList.Any())
             {
-                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100 || x.clasificacion == "LAB INS" || x.IdEstablecimiento == 995);
+                //idLabIns: 100 --> Nacional - 110 --> Internacional
+                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100 || x.IdLabIns == 110 || x.clasificacion == "LAB INS" || x.IdEstablecimiento == 995);
+
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
 
                 laboratorioList = laboratorioEnumerable.ToList();

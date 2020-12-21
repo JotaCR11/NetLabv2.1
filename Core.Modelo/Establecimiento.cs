@@ -14,5 +14,6 @@ namespace Core.Modelo
         public string Nombre { get; set; }
         public string CodigoUnico { get; set; }
         public string Direccion { get; set; }
+        public int IdLaboratorio { get; set; }
     }
 }
