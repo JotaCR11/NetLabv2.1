@@ -259,7 +259,7 @@ else
                             {
                                 @*<span>@genero.Text.ToUpper()</span>*@
                                 @*@Html.DropDownListFor(model => model.Genero, generoList, new { @class = "form-control" })*@
-                                @Html.HiddenFor(model => model.Genero)
+                                @*@Html.HiddenFor(model => model.Genero)*@
                                 @*@Html.DropDownListFor(model => gen, generoList, new { @class = "form-control" })*@
                                 <select id="Genero" name="Genero" class="form-control">
                                     @for (int i = 0; i < generoList.Count; i++)
@@ -274,6 +274,7 @@ else
                                         </option>
                                     }
                                 </select>
+                                <input hidden="hidden" name="@Model.Genero" value="Genero" />
                             }
                         }
                     }
