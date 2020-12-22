@@ -106,7 +106,8 @@ namespace NetLab.Controllers
             ViewBag.ExamenFiltro = ExamenFiltro;
             ViewBag.idExamenFiltro = hdnExamen;
             Session["validaciones"] = validaciones;
-            return View(validaciones.Take(maximaCantidadFilas).ToList());
+            //return View(validaciones.Take(maximaCantidadFilas).ToList());
+            return View(validaciones);
         }
 
         /// <summary>
