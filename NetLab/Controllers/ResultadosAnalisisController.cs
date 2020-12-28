@@ -142,7 +142,8 @@ namespace NetLab.Controllers
                 ViewBag.estadoResultado = string.IsNullOrEmpty(codigoOrden) ? estadoResultadoF.ToString() : estadoResultado.ToString();
             }
 
-            return View(ordenes.Take(maximaCantidadFilas).ToList());
+            //return View(ordenes.Take(maximaCantidadFilas).ToList());
+            return View(ordenes);
         }
         /// <summary>
         /// Descripción: Action para obtener informacion de las muestras de la orden seleccionada.

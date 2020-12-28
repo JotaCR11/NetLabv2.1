@@ -1,9 +1,11 @@
 ﻿@{
-    ViewBag.Title = "PEED";
+    ViewBag.Title = "PEEC";
     int panelId = ViewBag.IdPanel;
+    int panelfinalizado = ViewBag.Finalizado?1:0;
     int IdEstablecimientoUsuario = ViewBag.IdEstablecimientoUsuario;
 }
 <input type="hidden" id="panelId" name="panelId" value="@panelId" />
+<input type="hidden" id="panelfinalizado" name="panelfinalizado" value="@panelfinalizado" />
 <input type="hidden" id="IdEstablecimientoUsuario" name="IdEstablecimientoUsuario" value="@IdEstablecimientoUsuario" />
 
 <div class="hidden" style="padding-top:10px;padding-bottom:10px;">
@@ -323,7 +325,10 @@
                 data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
                 success: function (response) {
                     $("#divmateriales").html(response);
-                    EditarPrimerMaterial()
+                    console.log("finalizado: ",$("#panelfinalizado").val());
+                    if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
+                        EditarPrimerMaterial();
+                    }
                     CargarEditarMaterial();
                 }
             });
