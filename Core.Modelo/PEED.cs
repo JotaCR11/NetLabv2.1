@@ -190,6 +190,31 @@ namespace Core.Modelo
             public int Orden { get; set; }
 
         }
+        [PrimaryKey("IdPanelLaboratorioMaterialCovid", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioMaterialCovid : PEEDBase
+        {
+            public int IdPanelLaboratorioMaterialCovid { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            //Material Evaluador - para obtener la relacion entre evaluador y evaluado
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterialCovid", ReferenceMemberName = "IdMaterialCovid")]
+            public PEEDMaterialCOVID MaterialEvaluador { get; set; }
+            [ForeignKey("IdMaterialCovid")]
+            public int IdMaterialCovid { get; set; }
+
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string Respuesta { get; set; }
+
+            public DateTime? FechaRegistroEvaluado { get; set; }
+            public int UsuarioRegistroEvaluado { get; set; }
+            [Ignore]
+            public int IdPanel { get; set; }
+        }
     }
 
     public class VMPEED

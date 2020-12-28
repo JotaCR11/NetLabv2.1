@@ -60,5 +60,13 @@ namespace Core.Dominio.Interfaces
         PEEDMaterialCOVID ObtenerSiguienteMaterialPorIdAnteriorCovid(int idMaterial);
         void EditarMaterialCovid(PEEDMaterialCOVID material);
         PEEDMaterialCOVID ObtenerMaterialPorIdCovid(int idMaterial);
+        void AsignarLaboratorioAPanelCovid(VMPEED.PEEDPanelLaboratorioVM nuevoPanelLab);
+        PEEDPanelLaboratorioMaterialCovid ObtenerMaterialEvaluadoCovidPorId(int idPanelLaboratorioMaterial);
+        PEEDPanelLaboratorioMaterialCovid ObtenerSiguienteMaterialPorIdAnteriorEvaluadoCovid(int idMaterial);
+        List<PEEDPanelLaboratorioMaterialCovid> ObtenerMaterialesEvaluadoCovid(int idPanelLaboratorio);
+        List<PEEDPanelLaboratorioMaterialCovid> ObtenerMaterialesEvaluadoCovid(int idPanelLaboratorio, string nroCodigo);
+        PEEDPanelLaboratorioMaterialCovid ObtenerPrimerMaterialEvaluadoCovid(int idPanelLaboratorio);
+        bool VerificarIngresoResultadosEvaluadoCovid(int idPanel);
+        void EditarMaterialEvaluadoCovid(PEEDPanelLaboratorioMaterialCovid material);
     }
 }

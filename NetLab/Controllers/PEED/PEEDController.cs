@@ -78,8 +78,9 @@ namespace NetLab.Controllers
         }
 
         //Registrador - Ingreso de Resultados
-        public ActionResult RegistroEvaluacion()
+        public ActionResult RegistroEvaluacion(int param1)
         {
+            ViewBag.covid = param1;
             return View();
         }
 
@@ -93,7 +94,16 @@ namespace NetLab.Controllers
         {
             //var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluacionesFinalizadas() : _repoPEED.ObtenerEvaluaciones(filtro);
             var lista = _repoPEED.ObtenerEvaluacionesParaEvaluado(EstablecimientoSeleccionado.IdEstablecimiento);
-            return PartialView("_Evaluaciones_Registradas", lista);
+            string view = "";
+            if (filtro == "1")
+            {
+                view = "_Evaluaciones_Registradas_Covid";
+            }
+            else
+            {
+                view = "_Evaluaciones_Registradas";
+            }
+            return PartialView(view, lista);
         }
 
         public ActionResult IngresarResultados(int idPanelLaboratorio)
@@ -146,7 +156,7 @@ namespace NetLab.Controllers
         {            
             DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
             _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel);
-            return RedirectToAction("RegistroEvaluacion");
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 0 });
             
         }
 
@@ -212,8 +222,19 @@ namespace NetLab.Controllers
         {
             panelLab.UsuarioRegistro = Logueado.idUsuario;
             panelLab.FechaRegistro = DateTime.Now;
-            _repoPEED.AsignarLaboratorioAPanel(panelLab);
+            //_repoPEED.AsignarLaboratorioAPanel(panelLab);
+            //return RedirectToAction("ObtenerTodosPanelLaboratorio");
+
+            if (EstablecimientoSeleccionado.IdEstablecimiento == 995)
+            {
+                _repoPEED.AsignarLaboratorioAPanelCovid(panelLab);
+            }
+            else
+            {
+                _repoPEED.AsignarLaboratorioAPanel(panelLab);
+            }
             return RedirectToAction("ObtenerTodosPanelLaboratorio");
+
         }
         public ActionResult ObtenerTodosPanelLaboratorio()
         {
@@ -424,6 +445,7 @@ namespace NetLab.Controllers
             var laboratorioList = StaticCache.ObtenerLaboratorios();
             if (laboratorioList.Any())
             {
+
                 var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100 || x.clasificacion == "LAB INS" || x.IdEstablecimiento == 995);
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
 
@@ -497,6 +519,63 @@ namespace NetLab.Controllers
         {
             var material = _repoPEED.ObtenerPrimerMaterialCovid(idPanel);
             return PartialView("_Editar_MaterialCovid", material);
+        }
+
+        public ActionResult CargarEditarMaterialEvaluadoCovid(int idPanelLaboratorioMaterial)
+        {
+            var material = _repoPEED.ObtenerMaterialEvaluadoPorId(idPanelLaboratorioMaterial);
+            return PartialView("_Editar_Material_Evaluado_Covid", material);
+        }
+
+        public ActionResult IngresarResultadosCovid(int idPanelLaboratorio)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            ViewBag.PanelLabFinalizado = panelLab.EstadoEvaluacion == EstadoEvaluacion.Finalizado;
+            ViewBag.NombreEvaluacion = panelLab.Panel.Evaluacion.Nombre;
+            ViewBag.IdPanelLaboratorio = panelLab.IdPanelLaboratorio;
+            ViewBag.IdPanel = panelLab.IdPanel;
+            ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
+            ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
+            ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
+            ViewBag.FechaFinalizacion = panelLab.FechaFinalizacion;
+
+            return View();
+        }
+        public ActionResult CargarSiguienteEditarMaterialEvaluadoCovid(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnteriorEvaluadoCovid(idMaterial);
+            return PartialView("_Editar_Material_Evaluado_Covid", material);
+        }
+        public ActionResult ObtenerMaterialesEvaluadoCovid(int IdPanelLaboratorio, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesEvaluadoCovid(IdPanelLaboratorio) : _repoPEED.ObtenerMaterialesEvaluadoCovid(IdPanelLaboratorio, filtro);
+            return PartialView("_Materiales_Evaluado_Covid", lista);
+        }
+        public ActionResult CargarPrimerEditarMaterialEvaluadoCovid(int idPanelLaboratorio)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialEvaluadoCovid(idPanelLaboratorio);
+            return PartialView("_Editar_Material_Evaluado_Covid", material);
+        }
+
+        public JsonResult VerificarExisteMaterialSinResultadoIngresadoCovid(int idPanel)
+        {
+            var resultado = _repoPEED.VerificarIngresoResultadosEvaluadoCovid(idPanel);
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+        [HttpPost]
+        public ActionResult EditarMaterialEvaluadoCovid(PEEDPanelLaboratorioMaterialCovid model)
+        {
+            model.UsuarioRegistroEvaluado = Logueado.idUsuario;
+            model.FechaRegistroEvaluado = DateTime.Now;
+            _repoPEED.EditarMaterialEvaluadoCovid(model);
+            return RedirectToAction("ObtenerMaterialesEvaluadoCovid", new { IdPanelLaboratorio = model.IdPanelLaboratorio, inicial = true, filtro = string.Empty });
+        }
+        public ActionResult FinalizarPanelEvaluadoCovid(int IdPanelLaboratorio, string fecharecepcionpanel1)
+        {
+            DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel);
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 1 });
+
         }
     }
 }

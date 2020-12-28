@@ -1,0 +1,64 @@
+﻿@using Core.Modelo;
+@model PEED.PEEDPanelLaboratorioMaterialCovid
+<input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.IdMaterialCovid" />
+<input type="hidden" id="idpanellaboratoriomaterialeditar" name="idpanellaboratoriomaterialeditar" value="@Model.IdPanelLaboratorioMaterialCovid" />
+
+<div style="clear:both;">
+    <fieldset class="default">
+        <legend class="default">
+            <span>Material/Muestra - @Model.NroCodigo</span>
+        </legend>
+        <div>
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="col-xs-12 col-md-4">
+                    <div class="row22">
+                        <label>Resultado:</label>
+
+                        @Html.DropDownList("ddlResultadoMuestraCovid", new List<SelectListItem>
+                            {
+                            new SelectListItem{ Text="POSITIVO", Value = "1" },
+                            new SelectListItem{ Text="NEGATIVO", Value = "2" }
+                            })
+                    </div>
+                    <div class="row" style="padding-top:5px;">
+                        <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                            <button type="button" id="btnGuardarMaterial" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
+
+                        </div>
+                        <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                            <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.IdMaterialCovid" data-idpanellaboratoriomaterial="@Model.IdPanelLaboratorioMaterialCovid" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-1"></div><div class="col-md-1"></div>
+            </div>
+            <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
+            </div>
+            <!--Botones-->
+            
+        </div>
+    </fieldset>
+</div>
+
+<script type="text/javascript">
+
+    function RevisarDatosObligatoriosAgregarEvaluacion() {
+        $("#divErrores").hide();
+        $("#divErrores").html("");
+        var habilitarBotonAE = true;
+
+        if ($("#NroCodigo").val() == "" || $.trim($("#NroCodigo").val()) == "") {
+            habilitarBotonAE = false;
+        }
+
+        if (habilitarBotonAE == true) {
+            $("#btnGuardarMaterial").removeAttr("disabled");
+        } else {
+            $("#btnGuardarMaterial").prop("disabled", "disabled");
+        }
+
+        return habilitarBotonAE;
+    }
+</script>
+
