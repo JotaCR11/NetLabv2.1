@@ -33,6 +33,7 @@
                             }
                             else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Finalizado)
                             {
+                                @Html.ActionLink(" ", "DescargarReporteCovid", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
                                 @*@Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })*@
                             }
                         </td>
@@ -48,3 +49,4 @@
         </tbody>
     </table>
 </div>
+

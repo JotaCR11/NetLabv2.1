@@ -1,8 +1,182 @@
-﻿
+﻿@using Core.Modelo;
+@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>, List<PEED.PEEDPanelLaboratorioMaterialCovid>>
 @{
-    ViewBag.Title = "ReporteResultadoCovid";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Resultados";
 }
+<style type="text/css">
+    table {
+        width: 100%;
+        text-align: center;
+        border-collapse: collapse;
+        margin: 0 0 1em 0;
+        caption-side: top;
+    }
 
-<h2>ReporteResultadoCovid</h2>
+    caption, td, th {
+        padding: 0.3em;
+    }
 
+    th, td {
+        border-bottom: 1px solid #999;
+    }
+
+    caption {
+        font-weight: bold;
+        font-style: italic;
+    }
+
+    .LogoRegional {
+        width: auto;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .column-left {
+        height: 100px;
+        line-height: 100px;
+        margin-left: 0px;
+    }
+
+    .column-right {
+        height: 100px;
+        line-height: 100px;
+    }
+
+    .LogoInstitucional {
+        width: 30%;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    #fechaReporte {
+        position: fixed;
+        top: 330mm;
+        height: auto;
+        width: auto;
+        text-align: right;
+    }
+
+    #reporte {
+        width: 100%;
+        height: 325mm;
+        /*border: 1px solid #000000;*/
+        margin: auto auto auto auto;
+    }
+
+    #header {
+        position: relative;
+        top: 0px;
+        left: 0px;
+    }
+
+    .column2-leftIndicador {
+        float: left;
+        width: 70%;
+    }
+
+    .column2-rightIndicador {
+        float: right;
+        width: 25%;
+    }
+
+    .page-breaker {
+        display: block;
+        clear: both;
+        page-break-after: always;
+    }
+
+    .MarcaAgua {
+        background-image: url('../../img/Marcadeagua.png');
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+    }
+
+    .page-header {
+        margin-top: 0px !important;
+    }
+
+    .body-content {
+        padding-top: 0px !important;
+    }
+
+    body {
+        padding-top: 60px !important;
+    }
+</style>
+<div class="page-header">
+    <h1 style="text-align: center !important;">
+        Programa de Evaluación Externa de la Calidad para el Diagnóstico<br />
+        COVID 19 (PEEC)
+    </h1>
+</div>
+<div class="row clearboth">
+    <div class="page-header" style="text-align: left !important; clear: both !important;">
+        <div class="div-row">
+            @Html.Label("Laboratorio:", new { @class = " col-md-1 col-xs-12 " })
+            <div class="col-md-5 col-xs-12"><span>@Model.Item1.LaboratorioEvaluado</span></div>
+            @Html.Label("Fecha Recibo:", new { @class = " col-md-1 col-xs-12 " })
+            <div class="col-md-5 col-xs-12"><span>@Model.Item1.FechaRecepcion</span></div>
+        </div>
+    </div>
+    <div class="page-header" style="text-align: left !important; clear: both !important;">
+        <div class="div-row">
+            @Html.Label("Código de Panel:", new { @class = " col-md-1 col-xs-12 " })
+            <div class="col-md-5 col-xs-12"><span>@Model.Item1.PanelCodigo</span></div>
+            @Html.Label("Fecha Proceso:", new { @class = " col-md-1 col-xs-12 " })
+            <div class="col-md-5 col-xs-12"><span>@Model.Item1.FechaFinalizacionEvaluado</span></div>
+        </div>
+    </div>
+</div>
+<div class="row page-breaker">
+    <div class="clearboth">
+        <div class="table-responsive2 col-md-10 col-xs-12">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th colspan="4" class="bg-info">Resultado Laboratorio Evaluado</th>
+                        <th colspan="3" class="bg-info">Resultado del Panel</th>
+                    </tr>
+                    <tr>
+                        <th>Nro. Código de panel</th>
+                        <th>Resultado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < 10; i++)
+                    {
+                        var item3 = Model.Item3[i];
+                        var item2 = Model.Item2[i];
+                        <tr>
+                            <td>@item2.NroCodigo</td>
+                            <td>
+                                <span class="text-primary"><text style="font-style:italic;">@item3.Respuesta</text></span><br />
+                            </td>
+                            <td>
+                                <span class="text-primary"><text style="font-style:italic;">@item3.MaterialEvaluador.Respuesta</text></span><br />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="clearboth">
+        <div class="clearboth" style="padding-top:10px;">
+            <span class="clearboth">
+                Cada Muestra tiene un puntaje de 10 % (10 muestras: puntaje total 100%).
+                Los rangos porcentuales se utilizan para la evaluación final en términos de concordancia y discordancia.
+            </span><br />
+        </div>
+        <div class="clearboth" style="padding-top:10px;">
+            <span class="clearboth">Concordancia en el Resultado Aceptable 90 - 100 % No aceptable < 90%</span><br />
+        </div>
+        @*<div class="clearboth" style="padding-top:10px;">
+            <span class="clearboth">
+                Por favor enviar vía electrónica a las siguientes direcciones
+            </span><br />
+        </div>*@
+    </div>
+</div>

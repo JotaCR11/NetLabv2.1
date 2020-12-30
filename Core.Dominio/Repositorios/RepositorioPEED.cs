@@ -956,16 +956,50 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        //public void FinalizarPanelEvaluadoCovid(int IdPanelLaboratorio, int usuarioFinalizacion, DateTime fecharecepcionpanel)
-        //{
-        //    using (var db = DBContext.GetInstance())
-        //    {
-        //        var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
-        //        item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
-        //        item.FechaFinalizacion = fecharecepcionpanel;
-        //        item.UsuarioFinalizacion = usuarioFinalizacion;
-        //        db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion });
-        //    }
-        //}
+        public Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterialCovid>> ObtenerResultadosDePanelCovid(int idPanelLaboratorio)
+        {
+            var materiales = new List<PEEDPanelLaboratorioMaterialCovid>();
+            var resultados = new List<VM.PEEDResultados>();
+            string labEvaluado = string.Empty;
+            string labEvaluadoCodigo = string.Empty;
+            DateTime? fechafinalizacionPanel = null;
+            DateTime? fechafinalizacionPanelLab = null;
+            string codigoPanel = string.Empty;
+            using (var db = DBContext.GetInstance())
+            {
+                var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+
+                var evaluacion = db.Query<PEEDEvaluacion>()
+                        .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
+                labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre + " - " + panelLaboratorio.LaboratorioEvaluado.Direccion;
+                labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
+                materiales = db.Query<PEEDPanelLaboratorioMaterialCovid>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+                fechafinalizacionPanelLab = panelLaboratorio.FechaFinalizacion;
+                fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
+                codigoPanel = panelLaboratorio.Panel.NroCodigo;
+            }
+
+            materiales.ForEach(material =>
+            {
+                var item = new VM.PEEDResultados
+                {
+                    NroCodigo = material.NroCodigo,
+                    vPuntaje = material.MaterialEvaluador.Respuesta == material.Respuesta ? 10 : 0
+                };
+
+                resultados.Add(item);
+            });
+
+            //Concordancia
+            VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
+            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("MM/dd/yyyy") : string.Empty;
+            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("MM/dd/yyyy") : string.Empty;
+            concordancia.PanelCodigo = codigoPanel;
+            concordancia.LaboratorioEvaluado = labEvaluado;
+            concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
+            concordancia.Resultado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.vPuntaje)) / 10, 2);
+
+            return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterialCovid>>(concordancia, resultados, materiales);
+        }
     }
 }

@@ -577,5 +577,32 @@ namespace NetLab.Controllers
             return RedirectToAction("RegistroEvaluacion", new { param1 = 1 });
 
         }
+        public ActionResult DescargarReporteCovid(int idPanel)
+        {
+            var resultado = _repoPEED.ObtenerResultadosDePanelCovid(idPanel);
+
+            //string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
+            //string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
+            //string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
+            //string cd = string.Format("{0:0.##}", resultado.Item1.Densidad * 100).Replace(",", ".");
+
+            //var datos = new[] { cr, ce, cet, cd };
+            //ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                        "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+
+            return new ViewAsPdf("_ReporteResultadoCovid", resultado)
+            {
+                FileName = string.Format("Reporte-PEEC-Covid-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(2, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
+        }
     }
 }

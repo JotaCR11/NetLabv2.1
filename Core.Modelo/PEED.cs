@@ -299,6 +299,9 @@ namespace Core.Modelo
                 }
                 set { }
             }
+            ///////////
+            public int vPuntaje { get; set; }
+            ///////////
         }
 
         public class PEEDConcordancia
@@ -334,6 +337,8 @@ namespace Core.Modelo
             public string FechaRecepcion { get; set; }
             public string FechaFinalizacionEvaluado { get; set; }
             public string PanelCodigo { get; set; }
+            //
+            public decimal ResultadoCovid { get; set; }
         }
         public class PEEDPanel : PEED.PEEDPanel
         {

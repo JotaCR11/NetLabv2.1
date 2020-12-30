@@ -1473,6 +1473,7 @@
     <Content Include="Views\PEED\Covid\_Editar_Material_Evaluado_Covid.cshtml" />
     <Content Include="Views\PEED\Covid\_Evaluaciones_Registradas_Covid.cshtml" />
     <Content Include="Views\PEED\Covid\_Materiales_Evaluado_Covid.cshtml" />
+    <Content Include="Views\Paciente\ResultadosSeroPrevalencia.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
