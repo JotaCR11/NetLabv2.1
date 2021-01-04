@@ -2,7 +2,131 @@
 @model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>, List<PEED.PEEDPanelLaboratorioMaterialCovid>>
 @{
     ViewBag.Title = "Resultados";
+    Layout = null;
 }
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <link href="~/Content/jquery-ui.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/site.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-1.12.4.js"></script>
+    <script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+    @*<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.min.js"></script>*@
+    <meta name="viewport" content="width=device-width" />
+    <title>Reporte de Resultados</title>
+    <link rel="stylesheet" type="text/css" href="~/Content/resultados.css" />
+</head>
+<body class="MarcaAgua">
+    <div id="reporte" style="text-align: center;">
+        <div id="header" class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
+            <div class="column-left" style="width:30%">
+                <img src="~/img/peec/logominsa.jpeg" alt="" width="90%" height="75" />
+            </div>
+            <div class="column-center" style="margin-top: 15px !important;width:38%">
+                <span style="font-size:medium;text-transform:uppercase">INSTITUTO NACIONAL DE SALUD</span>
+                <br />
+                <span style="font-size:small;text-transform:uppercase">ORGANISMO PÚBLICO EJECUTOR DEL SECTOR SALUD</span>
+                <br />
+                <span style="font-size:small;font-style:italic">"Investigar para proteger la salud"</span>
+            </div>
+            <div class="column-right" style="width:30%">
+                <img src="~/img/peec/logoins.jpeg" alt="" width="80" height="75" />
+            </div>
+        </div>
+        <div class="page-header" style="text-align: center !important;">
+            <h1 style="text-align: center !important;">
+                Programa de Evaluación Externa de la Calidad para el Diagnóstico<br />
+                COVID 19 (PEEC)
+            </h1>
+        </div>
+
+
+        <div class="row page-breaker222">
+            <div class="clearboth">
+                <div class="col-md-10 col-xs-12">
+                    <table class="table table-bordered">
+                        <tr>
+                            <td>Razón Social del Laboratorio Solicitante:</td>
+                            <td>@Model.Item1.LaboratorioEvaluado</td>
+                        </tr>
+                        <tr>
+                            <td>Fecha de recepción de panel (dd/mm/aa)</td>
+                            <td>@Model.Item1.FechaRecepcion</td>
+                        </tr>
+                        <tr>
+                            <td>Número de Panel</td>
+                            <td>@Model.Item1.PanelCodigo</td>
+                        </tr>
+                        <tr>
+                            <td>Fecha de ejecución del método</td>
+                            <td>@Model.Item1.FechaFinalizacionEvaluado</td>
+                        </tr>
+                        <tr>
+                            <td>Fecha del reporte de los resultados</td>
+                            <td></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="clearboth">
+                <div class="table-responsive2 col-md-10 col-xs-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="bg-info">Código de Muestra</th>
+                                <th class="bg-info">Resultado INS</th>
+                                <th class="bg-info">Resultado del Laboratorio Participante</th>
+                                <th class="bg-info">Porcentaje de Concordancia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < 10; i++)
+                            {
+                                var item3 = Model.Item3[i];
+                                var item2 = Model.Item2[i];
+                                <tr>
+                                    <td>@item2.NroCodigo</td>
+                                    <td>
+                                        <span class="text-primary"><text style="font-style:italic;">@(item3.Respuesta == "1"? "POSITIVO":"NEGATIVO")</text></span><br />
+                                    </td>
+                                    <td>
+                                        <span class="text-primary"><text style="font-style:italic;">@(item3.MaterialEvaluador.Respuesta == "1"? "POSITIVO":"NEGATIVO")</text></span><br />
+                                    </td>
+                                    <td>
+                                        <span class="text-primary"><text style="font-style:italic;">@item2.vPuntaje %</text></span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="clearboth">
+                <div class="clearboth">
+                    <span class="clearboth">
+                        Cada Muestra tiene un puntaje de 10 % (10 muestras: puntaje total 100%).
+                        Los rangos porcentuales se utilizan para la evaluación final en términos de concordancia y discordancia.
+                    </span><br />
+                </div>
+                <div class="clearboth">
+                    <span class="clearboth">Concordancia en el Resultado Aceptable 90 - 100 % No aceptable < 90%</span><br />
+                </div>
+                @*<div class="clearboth" style="padding-top:10px;">
+                    <span class="clearboth">
+                        Por favor enviar vía electrónica a las siguientes direcciones
+                    </span><br />
+                </div>*@
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
 <style type="text/css">
     table {
         width: 100%;
@@ -101,82 +225,6 @@
     }
 
     body {
-        padding-top: 60px !important;
+        padding-top: 10px !important;
     }
 </style>
-<div class="page-header">
-    <h1 style="text-align: center !important;">
-        Programa de Evaluación Externa de la Calidad para el Diagnóstico<br />
-        COVID 19 (PEEC)
-    </h1>
-</div>
-<div class="row clearboth">
-    <div class="page-header" style="text-align: left !important; clear: both !important;">
-        <div class="div-row">
-            @Html.Label("Laboratorio:", new { @class = " col-md-1 col-xs-12 " })
-            <div class="col-md-5 col-xs-12"><span>@Model.Item1.LaboratorioEvaluado</span></div>
-            @Html.Label("Fecha Recibo:", new { @class = " col-md-1 col-xs-12 " })
-            <div class="col-md-5 col-xs-12"><span>@Model.Item1.FechaRecepcion</span></div>
-        </div>
-    </div>
-    <div class="page-header" style="text-align: left !important; clear: both !important;">
-        <div class="div-row">
-            @Html.Label("Código de Panel:", new { @class = " col-md-1 col-xs-12 " })
-            <div class="col-md-5 col-xs-12"><span>@Model.Item1.PanelCodigo</span></div>
-            @Html.Label("Fecha Proceso:", new { @class = " col-md-1 col-xs-12 " })
-            <div class="col-md-5 col-xs-12"><span>@Model.Item1.FechaFinalizacionEvaluado</span></div>
-        </div>
-    </div>
-</div>
-<div class="row page-breaker">
-    <div class="clearboth">
-        <div class="table-responsive2 col-md-10 col-xs-12">
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th colspan="4" class="bg-info">Resultado Laboratorio Evaluado</th>
-                        <th colspan="3" class="bg-info">Resultado del Panel</th>
-                    </tr>
-                    <tr>
-                        <th>Nro. Código de panel</th>
-                        <th>Resultado</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @for (int i = 0; i < 10; i++)
-                    {
-                        var item3 = Model.Item3[i];
-                        var item2 = Model.Item2[i];
-                        <tr>
-                            <td>@item2.NroCodigo</td>
-                            <td>
-                                <span class="text-primary"><text style="font-style:italic;">@item3.Respuesta</text></span><br />
-                            </td>
-                            <td>
-                                <span class="text-primary"><text style="font-style:italic;">@item3.MaterialEvaluador.Respuesta</text></span><br />
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-<div class="row">
-    <div class="clearboth">
-        <div class="clearboth" style="padding-top:10px;">
-            <span class="clearboth">
-                Cada Muestra tiene un puntaje de 10 % (10 muestras: puntaje total 100%).
-                Los rangos porcentuales se utilizan para la evaluación final en términos de concordancia y discordancia.
-            </span><br />
-        </div>
-        <div class="clearboth" style="padding-top:10px;">
-            <span class="clearboth">Concordancia en el Resultado Aceptable 90 - 100 % No aceptable < 90%</span><br />
-        </div>
-        @*<div class="clearboth" style="padding-top:10px;">
-            <span class="clearboth">
-                Por favor enviar vía electrónica a las siguientes direcciones
-            </span><br />
-        </div>*@
-    </div>
-</div>

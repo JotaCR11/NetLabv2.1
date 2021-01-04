@@ -17,7 +17,7 @@
     <div id="divlaboratorios" style="padding-top:25px;"></div>
 </div>
 
-<h2 class="text-primary">Configuración de Resultados</h2>
+<h2 class="text-primary">Configuración de Panel @ViewBag.NombrePanel, ordenamiento @ViewBag.Ordenamiento</h2>
 <div id="diveditarmaterial" style="padding-top:10px;">
 </div>
 
@@ -308,11 +308,15 @@
                 cache: false,
                 data: { idMaterial: idmaterial },
                 success: function (response) {
-                    $("#diveditarmaterial").html(response);
-                    $("#diveditarmaterial").show();
-                    AgregarMaterial();
-                    CancelarCrearMaterial();
-                    ScrollearHastaArriba();
+                    if (response == 0 || response == "0") {
+                        ScrollearHastaArriba();
+                    } else {
+                        $("#diveditarmaterial").html(response);
+                        $("#diveditarmaterial").show();
+                        AgregarMaterial();
+                        CancelarCrearMaterial();
+                        ScrollearHastaArriba();
+                    }
                 }
             });
         }
@@ -439,14 +443,14 @@
                 data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
                 success: function (response) {
                     $("#divmateriales").html(response);
-                    EditarPrimerMaterialCovid()
+                    //EditarPrimerMaterialCovid()
                     CargarEditarMaterialCovid();
                 }
             });
         }
 
         function EditarPrimerMaterialCovid() {
-            debugger;
+            //debugger;
             $.ajax({
                 url: "/PEED/CargarPrimerEditarMaterialCovid",
                 type: "GET",

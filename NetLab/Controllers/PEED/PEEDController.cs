@@ -255,6 +255,7 @@ namespace NetLab.Controllers
             var panel = _repoPEED.ObtenerPanelPorId(idPanel);
             ViewBag.IdPanel = panel.IdPanel;
             ViewBag.NombrePanel = panel.NroCodigo;
+            ViewBag.Ordenamiento = panel.OrdenamientoString;
             ViewBag.IdEvaluacion = panel.IdEvaluacion;
             ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
             ViewBag.IdEstablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
@@ -264,6 +265,7 @@ namespace NetLab.Controllers
         public ActionResult ObtenerMateriales(int idPanel, bool inicial, string filtro)
         {
             var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMateriales(idPanel) : _repoPEED.ObtenerMateriales(idPanel, filtro);
+            ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
             return PartialView("_Materiales", lista);
         }
 
@@ -325,6 +327,11 @@ namespace NetLab.Controllers
         public ActionResult CargarSiguienteEditarMaterial(int idMaterial)
         {
             var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnterior(idMaterial);
+            if(material.IdMaterial == 0)
+            {
+                return Json(0, JsonRequestBehavior.AllowGet);
+            }
+
             return PartialView("_Editar_Material", material);
         }
 
@@ -595,7 +602,7 @@ namespace NetLab.Controllers
                                                        "--footer-line  " +
                                                        "--footer-font-size \"10\" ", footer);
 
-            return new ViewAsPdf("_ReporteResultadoCovid", resultado)
+            return new ViewAsPdf("ReporteResultadoCovid", resultado)
             {
                 FileName = string.Format("Reporte-PEEC-Covid-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
                 PageSize = Size.A4,
