@@ -201,9 +201,9 @@ namespace Core.Modelo
             [ForeignKey("IdPanelLaboratorio")]
             public int IdPanelLaboratorio { get; set; }
             //Material Evaluador - para obtener la relacion entre evaluador y evaluado
-            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterialCovid", ReferenceMemberName = "IdMaterialCovid")]
+            [Reference(ReferenceType.OneToOne, ColumnName = "idMaterialCovid", ReferenceMemberName = "idMaterialCovid")]
             public PEEDMaterialCOVID MaterialEvaluador { get; set; }
-            [ForeignKey("IdMaterialCovid")]
+            [ForeignKey("idMaterialCovid")]
             public int IdMaterialCovid { get; set; }
 
             public string NroCodigo { get; set; }

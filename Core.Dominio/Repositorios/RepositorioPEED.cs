@@ -408,7 +408,12 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 var ultimoMaterial = db.SingleById<PEEDMaterial>(idMaterial);
-                int nuevoOrden = ultimoMaterial.Orden == 20 ? 1 : ultimoMaterial.Orden + 1;
+                if(ultimoMaterial.Orden == 20)
+                {
+                    return new PEEDMaterial();
+                }
+
+                int nuevoOrden = ultimoMaterial.Orden + 1;//ultimoMaterial.Orden == 20 ? 1 : ultimoMaterial.Orden + 1;
 
                 return db.Single<PEEDMaterial>(" where idPanel = @0 and orden = @1", ultimoMaterial.IdPanel, nuevoOrden);
             }
@@ -992,12 +997,12 @@ namespace Core.Dominio.Repositorios
 
             //Concordancia
             VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
-            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("MM/dd/yyyy") : string.Empty;
-            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("MM/dd/yyyy") : string.Empty;
+            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("MM/dd/y") : string.Empty;
+            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("MM/dd/y") : string.Empty;
             concordancia.PanelCodigo = codigoPanel;
             concordancia.LaboratorioEvaluado = labEvaluado;
             concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
-            concordancia.Resultado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.vPuntaje)) / 10, 2);
+            concordancia.Resultado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.vPuntaje) / 10), 2);
 
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterialCovid>>(concordancia, resultados, materiales);
         }
