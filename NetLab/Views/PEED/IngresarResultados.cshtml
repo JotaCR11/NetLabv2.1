@@ -322,11 +322,15 @@
                 cache: false,
                 data: { idMaterial: idmaterial },
                 success: function (response) {
-                    $("#diveditarmaterial").html(response);
-                    $("#diveditarmaterial").show();
-                    AgregarMaterial();
-                    CancelarCrearMaterial();
-                    ScrollearHastaArriba();
+                    if (response == 0 || response == "0") {
+                        ScrollearHastaArriba();
+                    } else {
+                        $("#diveditarmaterial").html(response);
+                        $("#diveditarmaterial").show();
+                        AgregarMaterial();
+                        CancelarCrearMaterial();
+                        ScrollearHastaArriba();
+                    }
                 }
             });
         }
