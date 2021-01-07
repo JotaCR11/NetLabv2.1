@@ -434,6 +434,11 @@ namespace NetLab.Controllers
         public ActionResult CargarSiguienteEditarMaterialEvaluado(int idMaterial)
         {
             var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnteriorEvaluado(idMaterial);
+            if (material.IdPanelLaboratorioMaterial == 0)
+            {
+                return Json(0, JsonRequestBehavior.AllowGet);
+            }
+
             return PartialView("_Editar_Material_Evaluado", material);
         }
         public ActionResult CargarPrimerEditarMaterialEvaluado(int idPanelLaboratorio)
