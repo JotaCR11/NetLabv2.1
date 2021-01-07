@@ -773,7 +773,12 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 var ultimoMaterial = db.SingleById<PEEDPanelLaboratorioMaterial>(idMaterial);
-                int nuevoOrden = ultimoMaterial.Orden == 20 ? 1 : ultimoMaterial.Orden + 1;
+                if(ultimoMaterial.Orden == 20)
+                {
+                    return new PEEDPanelLaboratorioMaterial();
+                }
+
+                int nuevoOrden = ultimoMaterial.Orden + 1;
 
                 return db.Single<PEEDPanelLaboratorioMaterial>(" where IdPanelLaboratorio = @0 and orden = @1", ultimoMaterial.IdPanelLaboratorio, nuevoOrden);
             }
