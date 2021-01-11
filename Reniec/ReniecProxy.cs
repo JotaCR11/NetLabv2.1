@@ -29,8 +29,13 @@ namespace Reniec
             return persona;
         }
 
-        public Persona getReniec(string dni)
+        public Persona getReniec(string dni, bool useReniecServiceAnt)
         {
+            if (useReniecServiceAnt)
+            {
+                return getReniecAnt(dni);
+            }
+
             Credencialmq cm = new Credencialmq
             {
                 app = "INS",
@@ -41,9 +46,9 @@ namespace Reniec
             var client = new serviciomqSoapClient();
             var personaArray = client.obtenerDatosBasicos(cm, dni);
 
-            if (personaArray == null)
+            if (personaArray == null || personaArray.Length == 2)
             {
-                getReniecAnt(dni);
+                return getReniecAnt(dni);
             }
             var persona = _reniecConverter.ConvertNew(personaArray);
 
