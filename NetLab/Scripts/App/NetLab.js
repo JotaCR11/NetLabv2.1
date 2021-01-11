@@ -38,6 +38,16 @@ function FechaValidaBusqueda(fechaDesde, fechaHasta) {
     return true;
 }
 
+restaFechas = function (f1, f2) {
+    var aFecha1 = f1.split('/');
+    var aFecha2 = f2.split('/');
+    var fFecha1 = Date.UTC(aFecha1[2], aFecha1[1] - 1, aFecha1[0]);
+    var fFecha2 = Date.UTC(aFecha2[2], aFecha2[1] - 1, aFecha2[0]);
+    var dif = fFecha2 - fFecha1;
+    var dias = Math.floor(dif / (1000 * 60 * 60 * 24));
+    return dias;
+}
+
 function FechaValidaBusquedaMaxMes(fechaDesde, fechaHasta) {
 
     var desde = $("#" + fechaDesde).val();
@@ -65,13 +75,14 @@ function FechaValidaBusquedaMaxMes(fechaDesde, fechaHasta) {
         return false;
     }
 
-    const date1 = new Date(desde);
-    const date2 = new Date(hasta);
-    //console.log("fecha desde: ", date1);
-    //console.log("fecha hasta: ", date2);
-    const diffTime = Math.abs(date2 - date1);
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    //console.log("diferencia en dias: ", diffDays);
+    //const date1 = new Date(desde);
+    //const date2 = new Date(hasta);
+    ////console.log("fecha desde: ", date1);
+    ////console.log("fecha hasta: ", date2);
+    //const diffTime = Math.abs(date2 - date1);
+    //const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    ////console.log("diferencia en dias: ", diffDays);
+    var diffDays = restaFechas(desde, hasta);
     if (diffDays > 30) {
         $("#" + fechaDesde).focus();
         jAlert("Ingrese un rango de fecha no mayor a 30 dias");
