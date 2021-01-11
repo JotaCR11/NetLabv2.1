@@ -93,6 +93,11 @@
     </div>
 
     <div class="form-group">
+        <input type="checkbox" class="form-check-input" id="DrvLaboratorio" value="1">
+        <label>Derivar a Laboratorio</label>
+    </div>
+
+    <div class="form-group">
         <div class="col-md-offset-2 col-md-10">
             <button type="button" class="btn btn-default" id="btnGrabar">
                 <span class="glyphicon .glyphicon-plus-sign">Grabar</span>
@@ -204,6 +209,7 @@
             var codificacion = $('#codificacion').val();
             var tipoValidacion = $('#tipoValidacion').val();
             var idPaciente = $('#idPaciente').val();
+            var DrvLaboratorio = $('input:checkbox[id=DrvLaboratorio]:checked').val();
             var rechazo = [];
             var criterio = null;
             var ok = 0;
@@ -232,7 +238,7 @@
                     url: URL_BASE + "PreRecepcion/save",
                     cache: false,
                     method: "POST",
-                    data: { tipoValidacion: tipoValidacion, idPaciente: idPaciente, codificacion: codificacion, rechazo: criterio },
+                    data: { tipoValidacion: tipoValidacion, idPaciente: idPaciente, codificacion: codificacion, rechazo: criterio, DrvLaboratorio: DrvLaboratorio },
                     success: function (response) {
                         alert(response);
                         $('#idPaciente').val('');
@@ -249,6 +255,7 @@
                         res = null;
                         criterio = null;
                         $("#ListaRechazos").css("display", "none");
+                        DrvLaboratorio = null;
                     },
                 });
             }
