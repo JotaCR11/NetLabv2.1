@@ -35,6 +35,12 @@ function FechaValidaBusqueda(fechaDesde, fechaHasta) {
         return false;
     }
 
+    var diffDays = restaFechas(desde, hasta);
+    if (diffDays > 30) {
+        jAlert("Ingrese un rango de fecha no mayor a 30 dias");
+        return false;
+    }
+
     return true;
 }
 
