@@ -67,6 +67,10 @@
     <Reference Include="EnhancedViewLocations, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\EnhancedViewLocations.1.0\lib\net40\EnhancedViewLocations.dll</HintPath>
     </Reference>
+    <Reference Include="ExcelDataReader, Version=3.3.0.0, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\ReferenciasGlobales\ExcelDataReader.dll</HintPath>
+    </Reference>
     <Reference Include="idautomation.aztecservercontrol, Version=2009.0.0.0, Culture=neutral, PublicKeyToken=73d52f3f4f2e98a9">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\ReferenciasGlobales\idautomation.aztecservercontrol.dll</HintPath>
@@ -1474,12 +1478,14 @@
     <Content Include="Views\PEED\Covid\_Evaluaciones_Registradas_Covid.cshtml" />
     <Content Include="Views\PEED\Covid\_Materiales_Evaluado_Covid.cshtml" />
     <Content Include="Views\Paciente\ResultadosSeroPrevalencia.cshtml" />
+    <Content Include="Views\Muestra\ImprimirCodigosDesdeExcel.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Extensions\ClientIp\" />
+    <Folder Include="ImprimirCodigosExcel\" />
     <Folder Include="Views\ActualizaEstado\" />
     <Folder Include="Views\OrdenNuevo\" />
     <Folder Include="Views\Recepcion\" />
