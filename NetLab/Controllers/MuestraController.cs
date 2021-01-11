@@ -15,6 +15,8 @@ using System.Net;
 using System.Threading;
 using PagedList;
 using NetLab.App_Code;
+using System.Web;
+using ExcelDataReader;
 
 namespace NetLab.Controllers
 {
@@ -697,6 +699,101 @@ namespace NetLab.Controllers
         {
             var bl = new MuestraBl();
             return bl.ConsultaGeneraCodigoLineal(qr);
+        }
+
+        [HttpPost]
+        public ActionResult ImprimirCodigosDesdeExcel(FormCollection form)
+        {
+            List<Tuple<int, string>> codigos = new List<Tuple<int, string>>();
+            List<PDFCodigoMuestraModel> lista = new List<PDFCodigoMuestraModel>();
+            foreach (string inputTagName in Request.Files)
+            {
+                HttpPostedFileBase file = Request.Files[inputTagName];
+                if (file.ContentLength > 0)
+                {
+                    string fileName = string.Format("tmp_{0}.xls", DateTime.Now.ToFileTimeUtc());
+                    string rutaArchivo = Path.Combine(HttpContext.Request.MapPath("~/ImprimirCodigosExcel"), fileName);
+                    file.SaveAs(rutaArchivo);
+
+                    using (var stream = System.IO.File.Open(rutaArchivo, FileMode.Open, FileAccess.Read))
+                    {
+                        using (var reader = ExcelReaderFactory.CreateReader(stream))
+                        {
+                            do
+                            {
+                                if (reader.Name.ToLower() == "codigos")
+                                {
+                                    //int columnsCount = reader.FieldCount;
+                                    while (reader.Read())
+                                    {
+                                        if (reader.Depth > 0)//No lee la primera fila (cabecera)
+                                        {
+                                            int tipo = 2;//1: lineal(codlineal) ----- 2: qr (cod muestra)
+                                            string svalue = string.Empty;
+                                            if (!reader.IsDBNull(0))
+                                            {
+                                                svalue = reader.GetValue(0).ToString();
+                                            }
+
+                                            if (!string.IsNullOrWhiteSpace(svalue))
+                                            {
+                                                int codlineal = 0;
+                                                //Si es codigo lineal, revisar cuantos digitos tiene para llenarlo con cero
+                                                if(int.TryParse(svalue, out codlineal))
+                                                {
+                                                    tipo = 1;
+                                                    if (svalue.Length != 12)
+                                                    {
+                                                        svalue = codlineal.ToString("000000000000");
+                                                    }
+                                                }
+
+                                                codigos.Add(new Tuple<int, string>(tipo, svalue));
+                                            }
+                                        }
+                                    }
+                                }
+                            } while (reader.NextResult());
+                        }
+                    }
+                }
+            }
+
+            string urlTemp = string.Empty;
+            foreach (var item in codigos)
+            {
+                if (item.Item1 == 1)
+                {
+                    lista.Add(new PDFCodigoMuestraModel()
+                    {
+                        codigo = item.Item2,
+                        url = Url.Content("~") + "QR/Images/" + item.Item2 + ".png",
+                        cantidad = 1,
+                        Tipo = "B"
+                    });
+                }
+                else
+                {
+                    urlTemp = Url.Content("~") + "QR/WFCodBar.aspx?barcode=" + item.Item2 +
+                    "&MODE=" + 1 +
+                    "&PFMT=" + 0 +
+                    "&IR=" + 20 +
+                    "&X=" + "0.300" +
+                    "&Left_Margin=" + "0.05" +
+                    "&Top_Margin=" + "0.05" +
+                    "&FORMAT=" + "GIF";
+                    lista.Add(new PDFCodigoMuestraModel()
+                    {
+                        codigo = item.Item2,
+                        url = urlTemp,
+                        cantidad = 1,
+                        Tipo = "Q" // Sotero 03/07/2019 Generacion Codigo de Barra.
+                    });
+                }
+
+            }
+
+            return View(lista);
         }
     }
 }
