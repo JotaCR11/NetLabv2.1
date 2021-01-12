@@ -1,0 +1,53 @@
+﻿
+@using Core.Modelo;
+@model PEED.PEEDMaterialCOVID
+<input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.idMaterialCovid" />
+<input type="hidden" id="Respuesta" name="Respuesta" value="@Model.Respuesta" />
+<input type="hidden" id="indxmaterialeditar" name="indxmaterialeditar" value="@Model.Orden" />
+<div style="clear:both;">
+    <fieldset class="default">
+        <legend class="default">
+            <span>Configurar Muestra - @Model.NroCodigo</span>
+        </legend>
+        <div>
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="col-xs-12 col-md-4">
+                    <div>
+                        <div class="row">
+                            <label>Resultado:</label>
+
+                            @Html.DropDownList("ddlResultadoMuestraCovid", new List<SelectListItem>
+                                {
+                                new SelectListItem{ Text="POSITIVO", Value = "1" },
+                                new SelectListItem{ Text="NEGATIVO", Value = "2" }
+                                })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Botones-->
+            <div class="row" style="padding-top:5px;">
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" id="btnGuardarMaterialCovid" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
+                </div>
+                @*<div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.idMaterialCovid" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
+                </div>*@
+            </div>
+        </div>
+    </fieldset>
+</div>
+<script type="text/javascript">
+    $(function () {
+        debugger;
+        var valor = $("#Respuesta").val();
+
+        if (valor != null && valor != '') {
+            $('#ddlResultadoMuestraCovid').val(valor);
+        }
+        else {
+            $('#ddlResultadoMuestraCovid').val('1');
+        }
+    });
+</script>

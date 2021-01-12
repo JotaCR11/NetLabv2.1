@@ -48,8 +48,7 @@ namespace BusinessLayer
         {
             try
             {
-                var useReniecService = WebConfig.GetSetting<bool>("useReniecServiceAnt");
-                return _reniecProxy.getReniec(dni, useReniecService);
+                return _reniecProxy.getReniec(dni);
             }
             catch (Exception ex)
             {

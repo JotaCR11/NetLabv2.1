@@ -29,13 +29,8 @@ namespace Reniec
             return persona;
         }
 
-        public Persona getReniec(string dni, bool useReniecServiceAnt)
+        public Persona getReniec(string dni)
         {
-            if (useReniecServiceAnt)
-            {
-                return getReniecAnt(dni);
-            }
-
             Credencialmq cm = new Credencialmq
             {
                 app = "INS",
