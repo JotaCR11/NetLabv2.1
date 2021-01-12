@@ -6,7 +6,7 @@
 }
 
 <input type="hidden" id="covid" name="covid" value="@Covid" />
-<h2 class="text-primary">Registro de Resultados</h2>
+<h2 class="text-primary" id="titulovista">Registro de Resultados</h2>
 @if (Covid == 0)
 {
     <button id="btnIngles" class="btn btn-default btn-sm" onclick="LenguajeIngles();">English</button><button id="btnEspanol" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanol();">Español</button>
@@ -69,9 +69,9 @@
         }
 
         function LenguajeIngles() {
-            
+            $("#titulovista").text("Registration of Results");
             $("#SEvaluacion").text("Evaluation");
-            $("#SLabEvaluador").text("Lab. Evaluator");
+            $("#SLabEvaluador").text("Evaluation Laboratory");
             $("#SPanel").text("Panel");
             $("#SEnfermedad").text("Disease");
             $("#SEstado").text("State");
@@ -90,8 +90,9 @@
             });
         }
         function LenguajeEspanol() {
+            $("#titulovista").text("Registro de Resultados");
             $("#SEvaluacion").text("Evaluación");
-            $("#SLabEvaluador").text("Lab. Evaluador");
+            $("#SLabEvaluador").text("Laboratorio Evaluador");
             $("#SPanel").text("Panel");
             $("#SEnfermedad").text("Enfermedad");
             $("#SEstado").text("Estado");
