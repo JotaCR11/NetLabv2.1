@@ -170,8 +170,8 @@
                 return false;
             }
             var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
-            if (dFechas < 30) {
-                jAlert("La fecha del ultimo CD4 es menor a 30", "Alerta");
+            if (dFechas > 30) {
+                jAlert("La fecha del ultimo CD4 es mayor a 30", "Alerta");
                 return false;
             }
             //else if (dFechas > 90) {

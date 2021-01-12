@@ -96,13 +96,13 @@ namespace NetLab.Controllers
             }
             return res;
         }
-        public string save(int tipoValidacion, Guid idPaciente, string codificacion, string rechazo = null )
+        public string save(int tipoValidacion, Guid idPaciente, string codificacion, string rechazo = null, string DrvLaboratorio = null)
         {
             string res = "Registro con Exito";
             string valor = "";
             try
             {
-                valor = new TempOrdenBl().InsertPreRecepcion(tipoValidacion, idPaciente, codificacion,Logueado.idUsuario, rechazo);
+                valor = new TempOrdenBl().InsertPreRecepcion(tipoValidacion, idPaciente, codificacion,Logueado.idUsuario, rechazo, DrvLaboratorio);
                 res = (valor == "0") ? "No se pudo recepcionar la muestra, código de muestra ya fue utilizado en una orden." : res;
             }
             catch (Exception ex)
