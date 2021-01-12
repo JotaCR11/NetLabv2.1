@@ -49,7 +49,7 @@
                     <div class="div-row">
                         @Html.Label("Laboratorio:", new { @class = " col-md-2 col-xs-2 " })
                         <div class="col-md-4 col-xs-4"><span>@Model.Item1.LaboratorioEvaluado</span></div>
-                        @Html.Label("Fecha Recibo:", new { @class = " col-md-2 col-xs-2 " })
+                        @Html.Label("Fecha de Recepción:", new { @class = " col-md-2 col-xs-2 " })
                         <div class="col-md-4 col-xs-4"><span>@Model.Item1.FechaRecepcion</span></div>
                     </div>
                 </div>
@@ -57,7 +57,7 @@
                     <div class="div-row">
                         @Html.Label("Código de Panel:", new { @class = " col-md-2 col-xs-2" })
                         <div class="col-md-4 col-xs-4"><span>@Model.Item1.PanelCodigo</span></div>
-                        @Html.Label("Fecha Proceso:", new { @class = " col-md-2 col-xs-2 " })
+                        @Html.Label("Fecha de Proceso:", new { @class = " col-md-2 col-xs-2 " })
                         <div class="col-md-4 col-xs-4"><span>@Model.Item1.FechaFinalizacionEvaluado</span></div>
                     </div>
                 </div>
@@ -346,10 +346,10 @@
                             super$setLineDash.bind(this)(segments);
                         };
                         window.chartColors = {
-                            red: 'rgb(220,20,60)',
+                            red: 'rgb(233,112,112)',
                             orange: 'rgb(255, 159, 64)',
                             yellow: 'rgb(255, 205, 86)',
-                            green: 'rgb(0,128,0)',
+                            green: 'rgb(110,200,110)',
                             blue: 'rgb(54, 162, 235)',
                             purple: 'rgb(153, 102, 255)',
                             grey: 'rgb(201, 203, 207)'
@@ -456,7 +456,7 @@
                                             },
                                             ticks: {
                                                 beginAtZero: true,
-                                                max: 100,
+                                                max: 101,
                                                 min: 0,
                                                 stepSize: 20,
                                                 suggestedMin: 50,

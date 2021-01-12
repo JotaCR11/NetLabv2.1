@@ -166,7 +166,7 @@
                                         @Html.Label("PF. Asexuado", "PF. Asexuado")
                                     </div>
                                     <div class="col-xs-6 col-md-8">
-                                        <input type="number" class="form-control" id="DensidadFA" name="DensidadFA" value="@Model.DensidadFA" />
+                                        <input type="number" class="form-control" id="DensidadFA" name="DensidadFA" value="@Model.DensidadFA" min="0" />
                                     </div>
                                 </div>
                                 <div class="densidadva row22 hidden" style="clear:both;">
@@ -174,7 +174,7 @@
                                         @Html.Label("PV. Totales", "PV. Totales")
                                     </div>
                                     <div class="col-xs-6 col-md-8">
-                                        <input type="number" class="form-control" id="DensidadVA" name="DensidadVA" value="@Model.DensidadVA" />
+                                        <input type="number" class="form-control" id="DensidadVA" name="DensidadVA" value="@Model.DensidadVA" min="0" />
                                     </div>
                                 </div>
                             </div>
@@ -248,6 +248,20 @@
         ValidarEspecie();
         ValidacionEstadio();
         ValidarExpecieNegativo();
+
+        $("#DensidadFA").keyup(function () {
+            console.log("DensidadFA: ", $(this).val());
+            if ($(this).val() < 0) {
+                $("#DensidadFA").val(0);
+            }
+        });
+
+        $("#DensidadVA").keyup(function () {
+            console.log("DensidadVA: ", $(this).val());
+            if ($(this).val() < 0) {
+                $("#DensidadVA").val(0);
+            }
+        });
     });
 
     function RevisarDatosObligatoriosAgregarEvaluacion() {

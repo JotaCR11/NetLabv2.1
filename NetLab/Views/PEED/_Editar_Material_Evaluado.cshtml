@@ -182,7 +182,7 @@
                                         <label id="PFAsexuado">PF. Asexuado</label>
                                     </div>
                                     <div class="col-xs-6 col-md-8">
-                                        <input type="number" class="form-control" id="DensidadFAEvaluado" name="DensidadFAEvaluado" value="@Model.DensidadFAEvaluado" />
+                                        <input type="number" class="form-control" id="DensidadFAEvaluado" name="DensidadFAEvaluado" value="@Model.DensidadFAEvaluado" min="0" />
                                         <script>
                                             if ($("#DensidadFAEvaluado").val() > 0) {
                                                 $(".densidadfa").removeClass("hidden");
@@ -196,7 +196,7 @@
                                         <label id="PVTotales">PV. Totales</label>
                                     </div>
                                     <div class="col-xs-6 col-md-8">
-                                        <input type="number" class="form-control" id="DensidadVAEvaluado" name="DensidadVAEvaluado" value="@Model.DensidadVAEvaluado" />
+                                        <input type="number" class="form-control" id="DensidadVAEvaluado" name="DensidadVAEvaluado" value="@Model.DensidadVAEvaluado" min="0" />
                                         <script>
                                             if ($("#DensidadVAEvaluado").val() > 0) {
                                                 $(".densidadva").removeClass("hidden");
@@ -239,6 +239,13 @@
 </div>
 
 <script type="text/javascript">
+    $(function () {
+        $("#DensidadVAEvaluado").keyup(function () {
+            if ($(this).val() < 0) {
+                $("#DensidadVAEvaluado").val(0);
+            }
+        });
+    });
 
     function RevisarDatosObligatoriosAgregarEvaluacion() {
         $("#divErrores").hide();

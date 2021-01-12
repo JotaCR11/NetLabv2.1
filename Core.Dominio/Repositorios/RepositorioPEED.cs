@@ -2,9 +2,11 @@
 using Core.Dominio.Interfaces;
 using Core.Modelo;
 using Core.Persistencia;
+using ExcelDataReader;
 using NPoco;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using static Core.Comun.Enums;
 using static Core.Modelo.PEED;
@@ -325,7 +327,7 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 //x.Panel.Evaluacion.EstablecimientoEvaluador
-                var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).ToList();
+                var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).OrderBy(x=> x.Panel.IdEvaluacion).OrderBy(x=> x.IdPanel).ToList();
                 return items;
             }
         }
@@ -731,7 +733,7 @@ namespace Core.Dominio.Repositorios
             decimal p0EFA = Math.Round((faNN + faPP) / faSumDiagonal, 4);
             decimal p1EFA = Math.Round(((faNN + faNP) / faSumDiagonal), 4) * Math.Round(((faNN + faPN) / faSumDiagonal), 4) + Math.Round(((faPN + faPP) / faSumDiagonal), 4) * Math.Round(((faNP + faPP) / faSumDiagonal), 4);
 
-            concordancia.EstadioKFAsexual = Math.Round((p0EFA - p1EFA) / (1 - p1EFA), 1);
+            concordancia.EstadioKFAsexual = 1 - p1EFA == 0 ? 0 : Math.Round((p0EFA - p1EFA) / (1 - p1EFA), 1);
 
             // Falciparum Sexuado
             decimal fsNN = resultados.Count(x => x.CEtFS == "NN");
@@ -1010,6 +1012,61 @@ namespace Core.Dominio.Repositorios
             concordancia.Resultado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.vPuntaje) / 10), 2);
 
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterialCovid>>(concordancia, resultados, materiales);
+        }
+
+        public void CargarPanelDesdeExcel(int idpanel, string rutaarchivo)
+        {
+            List<string> keysOrder = new List<string>();
+            List<Dictionary<string, string>> allRowsDict = new List<Dictionary<string, string>>();
+            using (var stream = System.IO.File.Open(rutaarchivo, FileMode.Open, FileAccess.Read))
+            {
+                using (var reader = ExcelReaderFactory.CreateReader(stream))
+                {
+                    do
+                    {
+                        //if (reader.Name.ToLower() == "codigos")
+                        //{
+                            int columnsCount = reader.FieldCount;
+                            while (reader.Read())
+                            {
+                            if (reader.Depth == 0)
+                            {
+                                for (int i = 0; i < columnsCount; i++)
+                                {
+                                    keysOrder.Add(reader.GetString(i));
+                                }
+                            }
+                            if (reader.Depth > 0)//No lee la primera fila (cabecera)
+                                {
+                                Dictionary<string, string> rowsValuesDict = new Dictionary<string, string>();
+                                for (int i = 0; i < columnsCount; i++)
+                                {
+                                    //if (reader.IsDBNull(i))
+                                    //{
+                                    //    rowValues.Add(string.Empty);
+                                    //}
+                                    //else
+                                    //{
+                                    //    var objValue = reader.GetValue(i);
+                                    //    rowValues.Add(objValue.ToString());
+                                    //}
+                                    string svalue = string.Empty;
+                                    if (!reader.IsDBNull(i))
+                                    {
+                                        svalue = reader.GetValue(i).ToString();
+                                    }
+
+                                    rowsValuesDict.Add(keysOrder[i], svalue);
+                                }
+
+                                //allRows.Add(rowValues);
+                                allRowsDict.Add(rowsValuesDict);
+                            }
+                            }
+                        //}
+                    } while (reader.NextResult());
+                }
+            }
         }
     }
 }

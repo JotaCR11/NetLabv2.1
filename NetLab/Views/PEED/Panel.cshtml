@@ -158,7 +158,8 @@
 
         function ObtenerMateriales(panelId) {
             $("#divmateriales").hide();
-            if (IdEstablecimientoUsuario == 995) {
+            console.log("IdEstablecimientoUsuario: ", @IdEstablecimientoUsuario);
+            if (@IdEstablecimientoUsuario != 995) {
                 $.ajax({
                     url: URL_BASE + "PEED/ObtenerMaterialesSoloLectura",
                     type: 'GET',
