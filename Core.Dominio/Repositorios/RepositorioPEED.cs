@@ -327,7 +327,7 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 //x.Panel.Evaluacion.EstablecimientoEvaluador
-                var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).OrderBy(x=> x.Panel.IdEvaluacion).OrderBy(x=> x.IdPanel).ToList();
+                var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
                 return items;
             }
         }
@@ -410,7 +410,7 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 var ultimoMaterial = db.SingleById<PEEDMaterial>(idMaterial);
-                if(ultimoMaterial.Orden == 20)
+                if (ultimoMaterial.Orden == 20)
                 {
                     return new PEEDMaterial();
                 }
@@ -775,7 +775,7 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 var ultimoMaterial = db.SingleById<PEEDPanelLaboratorioMaterial>(idMaterial);
-                if(ultimoMaterial.Orden == 20)
+                if (ultimoMaterial.Orden == 20)
                 {
                     return new PEEDPanelLaboratorioMaterial();
                 }
@@ -952,7 +952,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var materiales = db.Fetch<PEEDPanelLaboratorioMaterialCovid>(" where IdPanelLaboratorio = @0 and Respuesta = @1", idPanel,null);
+                var materiales = db.Fetch<PEEDPanelLaboratorioMaterialCovid>(" where IdPanelLaboratorio = @0 and Respuesta = @1", idPanel, null);
                 return materiales.Any();
             }
         }
@@ -1026,9 +1026,9 @@ namespace Core.Dominio.Repositorios
                     {
                         //if (reader.Name.ToLower() == "codigos")
                         //{
-                            int columnsCount = reader.FieldCount;
-                            while (reader.Read())
-                            {
+                        int columnsCount = reader.FieldCount;
+                        while (reader.Read())
+                        {
                             if (reader.Depth == 0)
                             {
                                 for (int i = 0; i < columnsCount; i++)
@@ -1036,8 +1036,8 @@ namespace Core.Dominio.Repositorios
                                     keysOrder.Add(reader.GetString(i));
                                 }
                             }
-                            if (reader.Depth > 0)//No lee la primera fila (cabecera)
-                                {
+                            if (reader.Depth > 0)
+                            {
                                 Dictionary<string, string> rowsValuesDict = new Dictionary<string, string>();
                                 for (int i = 0; i < columnsCount; i++)
                                 {
@@ -1062,9 +1062,50 @@ namespace Core.Dominio.Repositorios
                                 //allRows.Add(rowValues);
                                 allRowsDict.Add(rowsValuesDict);
                             }
-                            }
+                        }
                         //}
                     } while (reader.NextResult());
+                }
+            }
+
+            foreach (var rowItem in allRowsDict)
+            {
+                for (int i = 0; i < keysOrder.Count; i++)
+                {
+                    var key = keysOrder[i];
+                    string svalue = string.Empty;
+                    if (rowItem.Count > i)
+                    {
+                        svalue = !string.IsNullOrEmpty(rowItem[key]) ? rowItem[key] : string.Empty;
+                        string keylower = key.ToLower();
+                        if(keylower == "resultado")
+                        {
+
+                        }else if(keylower == "va")
+                        {
+
+                        }
+                        else if (keylower == "vs")
+                        {
+
+                        }
+                        else if (keylower.Contains("vivax"))
+                        {
+
+                        }
+                        else if (keylower == "fa")
+                        {
+
+                        }
+                        else if (keylower == "fs")
+                        {
+
+                        }
+                        else if (keylower == "falc")
+                        {
+
+                        }
+                    }
                 }
             }
         }
