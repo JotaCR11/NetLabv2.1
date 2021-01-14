@@ -19,6 +19,8 @@
 
 <h2 class="text-primary">Configuración de Panel @ViewBag.NombrePanel, ordenamiento @ViewBag.Ordenamiento</h2>
 
+@if (!ViewBag.Finalizado)
+{
 <div class="form-group">
     <div class="control-text text-info">
         <p style="display:inline;">¿Cargar resultados de panel?</p>
@@ -37,6 +39,7 @@
         }
     </div>
 </div>
+}
 
 <div id="diveditarmaterial" style="padding-top:10px;">
 </div>

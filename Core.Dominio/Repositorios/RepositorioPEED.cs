@@ -1120,7 +1120,7 @@ namespace Core.Dominio.Repositorios
                             {
                                 material.EstadioFS = valuelower == "x";
                             }
-                            else if (keylower == "falc")
+                            else if (keylower.Contains("falc"))
                             {
                                 int dfa = 0;
                                 material.DensidadFA = int.TryParse(valuelower, out dfa) ? dfa : 0;
