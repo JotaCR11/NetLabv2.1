@@ -369,7 +369,8 @@ namespace NetLab.Controllers
         public ActionResult DescargarReporte(int idPanel)
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
-
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.IdLaboratorio == 110;
             string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",",".");
             string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
             string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
