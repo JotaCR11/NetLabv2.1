@@ -397,7 +397,7 @@ namespace NetLab.Controllers
         public ActionResult DescargarConstancia(int idPanel)
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre + " - " + panelLab.LaboratorioEvaluado.Direccion;
+            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;// + " - " + panelLab.LaboratorioEvaluado.Direccion;
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.IdLaboratorio == 110;
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
@@ -461,7 +461,8 @@ namespace NetLab.Controllers
             var laboratorioList = StaticCache.ObtenerLaboratorios();
             if (laboratorioList.Any())
             {
-                var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns == 100 || x.IdLabIns == 110 || x.clasificacion == "LAB INS" || x.IdEstablecimiento == 995);
+                //clasificacion == "LAB INS"
+                var laboratorioEnumerable = laboratorioList.Where(x => x.clasificacion == "PEECNACIONAL" || x.clasificacion == "PEECINTERNACIONAL" || x.IdEstablecimiento == 995);
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
 
                 laboratorioList = laboratorioEnumerable.ToList();
