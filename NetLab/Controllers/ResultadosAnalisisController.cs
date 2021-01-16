@@ -49,6 +49,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult Index(string codigoOrden = null, string estadoResultado = null)
         {
+            return View("~/Views/Shared/Redireccionar.cshtml");
             //ViewBag.IsSearch = false;
             //return View();
 

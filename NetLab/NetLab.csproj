@@ -1481,6 +1481,7 @@
     <Content Include="Views\PEED\Covid\_Materiales_Evaluado_Covid.cshtml" />
     <Content Include="Views\Paciente\ResultadosSeroPrevalencia.cshtml" />
     <Content Include="Views\Muestra\ImprimirCodigosDesdeExcel.cshtml" />
+    <Content Include="Views\Shared\Redireccionar.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
