@@ -1,10 +1,17 @@
 ﻿
 @{
-    ViewBag.Title = "PEEC - Evaluaciones";
+    ViewBag.Title = "PEED - Evaluaciones";
+
+    int Covid = ViewBag.covid;
 }
 
+<input type="hidden" id="covid" name="covid" value="@Covid" />
 <h2 class="text-primary">Registro de Resultados</h2>
-<button id="btnIngles" class="btn btn-default btn-sm" onclick="LenguajeIngles();">English</button><button id="btnEspanol" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanol();">Español</button>
+@if (Covid == 0)
+{
+    <button id="btnIngles" class="btn btn-default btn-sm" onclick="LenguajeIngles();">English</button><button id="btnEspanol" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanol();">Español</button>
+}
+
 
 <div id="divindex">
     <fieldset class="default hidden">
@@ -52,7 +59,7 @@
                 //data: JSON.stringify({
                 //    nombre: request.term
                 //}),
-                data: { inicial: inicial, filtro: $("#nombrefiltro").val() },
+                data: { inicial: inicial, filtro: $("#covid").val() },
                 success: function (response) {
                     //console.log("response: ", response);
                     $("#divevaluaciones").html(response);

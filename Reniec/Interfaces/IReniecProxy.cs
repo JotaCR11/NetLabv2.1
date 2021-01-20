@@ -4,6 +4,6 @@ namespace Reniec.Interfaces
 {
     public interface IReniecProxy
     {
-        Persona getReniec(string dni, bool useReniecServiceAnt);
+        Persona getReniec(string dni);
     }
 }

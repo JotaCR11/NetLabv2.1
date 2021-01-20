@@ -1,19 +1,23 @@
 ﻿@{
-    ViewBag.Title = "PEED";
+    ViewBag.Title = "PEEC";
     int panelId = ViewBag.IdPanel;
+    int panelfinalizado = ViewBag.Finalizado?1:0;
+    int IdEstablecimientoUsuario = ViewBag.IdEstablecimientoUsuario;
 }
 <input type="hidden" id="panelId" name="panelId" value="@panelId" />
+<input type="hidden" id="panelfinalizado" name="panelfinalizado" value="@panelfinalizado" />
+<input type="hidden" id="IdEstablecimientoUsuario" name="IdEstablecimientoUsuario" value="@IdEstablecimientoUsuario" />
 
 <div class="hidden" style="padding-top:10px;padding-bottom:10px;">
     <h2 class="text-primary">Laboratorios</h2>
     <a class="btn btn-primary asignarpanel" href="">Asignar Laboratorio</a>
     <div id="divasignarlab" style="display:none;">
-        
+
     </div>
     <div id="divlaboratorios" style="padding-top:25px;"></div>
 </div>
 
-<h2 class="text-primary">Configuración de Resultados</h2>
+<h2 class="text-primary">Configuración de Panel @ViewBag.NombrePanel, ordenamiento @ViewBag.Ordenamiento</h2>
 <div id="diveditarmaterial" style="padding-top:10px;">
 </div>
 
@@ -21,8 +25,8 @@
     <div id="divmateriales" style="padding-top:25px;"></div>
     @if (!ViewBag.Finalizado)
     {
-    @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanel", idPanel = ViewBag.IdPanel }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
-    <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Registro de Panel</a>
+        @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanel", idPanel = ViewBag.IdPanel }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+        <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Registro de Panel</a>
     }
 </div>
 
@@ -34,11 +38,26 @@
     @Scripts.Render("~/bundles/jqueryalert")
     <script type="text/javascript">
         $(function () {
+
             //ObtenerLaboratorios();
-            ObtenerMateriales(true);
+            if ($("#IdEstablecimientoUsuario").val() == 995) {
+
+                ObtenerMaterialesCovid(true);
+
+            }
+            else {
+                ObtenerMateriales(true);
+            }
 
             $("#buscarmateriales").click(function () {
-                ObtenerMateriales(false);
+                if ($("#IdEstablecimientoUsuario").val() == 995) {
+
+                    ObtenerMaterialesCovid(false);
+                }
+                else {
+
+                    ObtenerMateriales(false);
+                }
             });
 
             FinalizarEvaluacion();
@@ -67,7 +86,7 @@
                     }
                 });
             });
-            
+
         }
 
         function ScrollearHastaArriba() {
@@ -206,24 +225,24 @@
                 if (EspecieNegativo == 0) {
                     contadorvalidador++;
                 }
-                
+
                 if (contadorvalidador == 3) {
                     jAlert('Seleccione un especie!', 'Alerta');
                     return;
                 }
 
                 if (EspecieF == true) {
-                    if (EstadioFS == false && EstadioFA ==false) {
+                    if (EstadioFS == false && EstadioFA == false) {
                         jAlert('Seleccione un estadio!', 'Alerta');
                         return;
                     }
                     if (EstadioFA == true) {
-                        
+
                         if ($("#DensidadFA").val() < 1) {
                             jAlert('Ingrese Densidad!', 'Alerta');
                             return;
                         }
-                    }                    
+                    }
                 }
                 if (EspecieV == true) {
                     if (EstadioVA == false && EstadioVS == false) {
@@ -235,10 +254,10 @@
                             return;
                         }
                     }
-                    
+
                 }
 
-                
+
                 //var EstadioNegativo= document.getElementById("EstadioNegativo").checked;
                 //var datoscompletos = RevisarDatosObligatoriosagregarpanel();
                 //if (datoscompletos == true) {
@@ -289,11 +308,15 @@
                 cache: false,
                 data: { idMaterial: idmaterial },
                 success: function (response) {
-                    $("#diveditarmaterial").html(response);
-                    $("#diveditarmaterial").show();
-                    AgregarMaterial();
-                    CancelarCrearMaterial();
-                    ScrollearHastaArriba();
+                    if (response == 0 || response == "0") {
+                        ScrollearHastaArriba();
+                    } else {
+                        $("#diveditarmaterial").html(response);
+                        $("#diveditarmaterial").show();
+                        AgregarMaterial();
+                        CancelarCrearMaterial();
+                        ScrollearHastaArriba();
+                    }
                 }
             });
         }
@@ -306,7 +329,10 @@
                 data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
                 success: function (response) {
                     $("#divmateriales").html(response);
-                    EditarPrimerMaterial()
+                    console.log("finalizado: ",$("#panelfinalizado").val());
+                    if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
+                        EditarPrimerMaterial();
+                    }
                     CargarEditarMaterial();
                 }
             });
@@ -407,6 +433,110 @@
                     CancelarCrearMaterial();
                     ScrollearHastaArriba();
                 }
+            });
+        }
+        function ObtenerMaterialesCovid(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerMaterialesCovid",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
+                success: function (response) {
+                    $("#divmateriales").html(response);
+                    //EditarPrimerMaterialCovid()
+                    CargarEditarMaterialCovid();
+                }
+            });
+        }
+
+        function EditarPrimerMaterialCovid() {
+            //debugger;
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterialCovid",
+                type: "GET",
+                cache: false,
+                data: { idPanel: $("#panelId").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialCovid();
+                    CancelarCrearMaterialCovid();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function CancelarCrearMaterialCovid() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                EditarMaterialCovid($(this).data("materialid"), 1);
+                ScrollearHastaArriba();
+            });
+        }
+
+        function EditarMaterialCovid(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarEditarMaterialCovid",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialCovid();
+                    CancelarCrearMaterialCovid();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+        //NO FUNKA, hasta aqui llegué
+        function EditarSiguienteMaterialCovid(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarSiguienteEditarMaterialCovid",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialCovid();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+        function AgregarMaterialCovid() {
+            $("#btnGuardarMaterialCovid").click(function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: "/PEED/EditarMaterialCovid",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        idMaterialCovid: $("#idmaterialeditar").val(),
+                        IdPanel: $("#panelId").val(),
+                        //
+                        Respuesta: $("#ddlResultadoMuestraCovid").val(),
+                        Orden: $("#indxmaterialeditar").val()
+                    },
+                    success: function (response) {
+                        $("#divmateriales").html(response);
+                        $("#divindex").show();
+                        CargarEditarMaterialCovid();
+                        $("#diveditarmaterial").hide();
+                        EditarSiguienteMaterialCovid($("#idmaterialeditar").val());
+                        return false;
+                    }
+                });
+            });
+        }
+        function CargarEditarMaterialCovid() {
+            $(".editarmaterialcovid").click(function (e) {
+                e.preventDefault();
+                EditarMaterialCovid($(this).data("materialid"));
             });
         }
     </script>

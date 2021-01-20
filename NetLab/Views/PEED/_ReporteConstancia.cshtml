@@ -12,17 +12,23 @@
         <div class="page-breaker">
             <div id="header" class="block">
                 <div class="block">
-                    <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="75" /></div>
+                    @if (ViewBag.LabInternacional)
+                    {
+                        <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="80" /></div>
+                    }
                     <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
                     <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="75" /></div>
-                    <div class="logos"><img src="~/img/peec/logo_ops.jpg" alt="" height="75" /></div>
+                    @if (ViewBag.LabInternacional)
+                    {
+                        <div class="logoops"><img src="~/img/peec/logo_ops.png" alt="" height="75" /></div>
+                    }
                 </div>
                 <br />
             </div>
             <div class="block">
                 <div>
                     <div class="row" style="text-align:center !important; font-size:30px;">
-                        <h1>CERTIFICADO DE PARTICIPACION</h1>
+                        <h1>CERTIFICADO DE PARTICIPACIÓN</h1>
                     </div>
                 </div>
             </div>
@@ -40,10 +46,16 @@
         <div class="page-breaker">
             <div id="header" class="block">
                 <div class="block">
-                    <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="75" /></div>
+                    @if (ViewBag.LabInternacional)
+                    {
+                        <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="80" /></div>
+                    }
                     <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
                     <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="75" /></div>
-                    <div class="logos"><img src="~/img/peec/logo_ops.jpg" alt="" height="75" /></div>
+                    @if (ViewBag.LabInternacional)
+                    {
+                        <div class="logos"><img src="~/img/peec/logo_ops.png" alt="" height="75" /></div>
+                    }
                 </div>
                 <br />
             </div>
@@ -74,28 +86,14 @@
         width: 24% !important;
         display: inline-block !important;
     }
-
-    .LogoRegional {
-        width: auto;
-        height: auto;
-        vertical-align: middle;
+    .logoops {
+        width: 27% !important;
+        display: inline-block !important;
     }
-
-    .column-test {
-        height: 100px;
-        line-height: 100px;
-    }
-
-    .column-left {
-        height: 100px;
-        line-height: 100px;
-        margin-left: 0px;
-    }
-
-    .column-right {
-        height: 100px;
-        line-height: 100px;
-    }
+    /*.logos img, .logoops img{
+        width: 100% !important;
+        height: 100px !important;
+    }*/
 
     .LogoInstitucional {
         width: auto;

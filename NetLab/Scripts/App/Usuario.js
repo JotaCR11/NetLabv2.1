@@ -471,19 +471,7 @@ $(document).ready(function () {
         var rechazo = [];
         var observaciones = null;
         var criterio = null;
-        debugger;
-        if (chkActivo == undefined) {
-            $.each($(".motivoInactividad option:selected"), function () {
-                rechazo.push($(this).val());
-            });
-            criterio = rechazo.toString();
-            observaciones = $('#observaciones').val();
-            if (criterio.length == 0) {
-                jAlert("Debe elegir algun criterio de rechazo.", "Alerta");
-                ok = false;
-            }
-        }
-        
+                
         if (ok) {
 
             $.ajax(

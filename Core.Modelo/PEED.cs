@@ -176,6 +176,45 @@ namespace Core.Modelo
             }
             public List<PEEDPanelLaboratorio> Paneles { get; set; }
         }
+        [PrimaryKey("idMaterialCovid", AutoIncrement = true)]
+        public class PEEDMaterialCOVID : PEEDBase
+        {
+            public int idMaterialCovid { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
+            public PEEDPanel Panel { get; set; }
+            [ForeignKey("IdPanel")]
+            public int IdPanel { get; set; }
+            public string NroCodigo { get; set; }
+            public string Respuesta { get; set; }
+            public int Estado { get; set; }
+            public int Orden { get; set; }
+
+        }
+        [PrimaryKey("IdPanelLaboratorioMaterialCovid", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioMaterialCovid : PEEDBase
+        {
+            public int IdPanelLaboratorioMaterialCovid { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            //Material Evaluador - para obtener la relacion entre evaluador y evaluado
+            [Reference(ReferenceType.OneToOne, ColumnName = "idMaterialCovid", ReferenceMemberName = "idMaterialCovid")]
+            public PEEDMaterialCOVID MaterialEvaluador { get; set; }
+            [ForeignKey("idMaterialCovid")]
+            public int IdMaterialCovid { get; set; }
+
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string Respuesta { get; set; }
+
+            public DateTime? FechaRegistroEvaluado { get; set; }
+            public int UsuarioRegistroEvaluado { get; set; }
+            [Ignore]
+            public int IdPanel { get; set; }
+        }
     }
 
     public class VMPEED
@@ -260,6 +299,9 @@ namespace Core.Modelo
                 }
                 set { }
             }
+            ///////////
+            public int vPuntaje { get; set; }
+            ///////////
         }
 
         public class PEEDConcordancia
@@ -295,6 +337,8 @@ namespace Core.Modelo
             public string FechaRecepcion { get; set; }
             public string FechaFinalizacionEvaluado { get; set; }
             public string PanelCodigo { get; set; }
+            //
+            public decimal ResultadoCovid { get; set; }
         }
         public class PEEDPanel : PEED.PEEDPanel
         {
@@ -308,5 +352,7 @@ namespace Core.Modelo
             public int IdLaboratorioEvaluado { get; set; }
             
         }
+
+        
     }
 }

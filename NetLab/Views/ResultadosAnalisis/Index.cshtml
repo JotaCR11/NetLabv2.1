@@ -42,14 +42,14 @@
 
             <div class="form-group">
                 <div class="row">
-                    <div class="col-sm-3 divWidth">
+                    @*<div class="col-sm-3 divWidth">
                         <div class="input-group radioButtonWidthReg">
                             <span class="input-group-addon">
                                 @Html.RadioButton("esFechaRegistro", "-1", checkedReg)
                             </span>
                             <label type="text" class="form-control radioButtonWidth">No Considerar Rango de Fechas</label>
                         </div>
-                    </div>
+                    </div>*@
 
                     <div class="col-sm-3 divWidth">
                         <div class="input-group radioButtonWidthReg">
@@ -133,7 +133,7 @@
                     <div class="col-xs-1 col-sm-1 col-md-1 col-lg-2">
                         @Html.DropDownList("estadoResultado", new List<SelectListItem>
                             {
-                            new SelectListItem{ Text="-------------------Todos-------------------", Value = "0" },
+                            //new SelectListItem{ Text="-------------------Todos-------------------", Value = "0" },
                             new SelectListItem{ Text="Recepción pendiente LAB", Value = "4", Selected = true },
                             new SelectListItem{ Text="Validar muestra", Value = "5" },
                             new SelectListItem{ Text="Resultados", Value = "6" },
@@ -188,13 +188,13 @@
         @*<div class="wrapper">
         *@
 
-        if (ViewBag.MostrarMensaje)
+        @*if (ViewBag.MostrarMensaje)
         {
             <span>*Su búsqueda tiene @ViewBag.TotalRegistros resultados. Para visualizar todos los resultados descargue el archivo excel en el siguiente enlace.</span>
             <br />
-        }
+        }*@
 
-        <a href="@(Url.Action("ExportarExcel", "ResultadosAnalisis", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>
+        @*<a href="@(Url.Action("ExportarExcel", "ResultadosAnalisis", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>*@
         <br />
         <table class="table table-responsive table-bordered" id="dtResultados">
             <thead>

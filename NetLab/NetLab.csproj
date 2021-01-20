@@ -53,6 +53,9 @@
       <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="AutoMapper, Version=7.0.1.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.7.0.1\lib\net45\AutoMapper.dll</HintPath>
+    </Reference>
     <Reference Include="ClosedXML, Version=0.80.0.0, Culture=neutral, PublicKeyToken=fd1eb21b62ae805b, processorArchitecture=MSIL">
       <HintPath>..\packages\ClosedXML.0.80.1\lib\net40-client\ClosedXML.dll</HintPath>
       <Private>True</Private>
@@ -62,8 +65,11 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="EnhancedViewLocations, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\EnhancedViewLocations.1.0\lib\net40\EnhancedViewLocations.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelDataReader, Version=3.3.0.0, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>\\64.121.12.30\netlabv2prueba\bin\EnhancedViewLocations.dll</HintPath>
+      <HintPath>..\ReferenciasGlobales\ExcelDataReader.dll</HintPath>
     </Reference>
     <Reference Include="idautomation.aztecservercontrol, Version=2009.0.0.0, Culture=neutral, PublicKeyToken=73d52f3f4f2e98a9">
       <SpecificVersion>False</SpecificVersion>
@@ -127,6 +133,10 @@
       <HintPath>..\packages\System.Net.Http.2.0.20126.16343\lib\net40\System.Net.Http.WebRequest.dll</HintPath>
       <Private>True</Private>
       <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
     </Reference>
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Abstractions" />
@@ -193,6 +203,7 @@
     <Compile Include="Controllers\MicroRedController.cs" />
     <Compile Include="Controllers\MuestrasOdkCollectController.cs" />
     <Compile Include="Controllers\OrdenNuevoController.cs" />
+    <Compile Include="Controllers\PEED\PEEDController.cs" />
     <Compile Include="Controllers\PreRecepcionController.cs" />
     <Compile Include="Controllers\ProcesoDesatendidoController.cs" />
     <Compile Include="Controllers\ReactivoController.cs" />
@@ -765,6 +776,10 @@
     <Content Include="img\openMenuRight.png" />
     <Content Include="img\pdf-icon.gif" />
     <Content Include="img\pdf-icon.png" />
+    <Content Include="img\peec\logohonduras.jpeg" />
+    <Content Include="img\peec\logoins.jpeg" />
+    <Content Include="img\peec\logominsa.jpeg" />
+    <Content Include="img\peec\logo_ops.png" />
     <Content Include="img\pencil.png" />
     <Content Include="img\picture.png" />
     <Content Include="img\quicktime.png" />
@@ -980,6 +995,7 @@
     <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\JsBarcode.all.min.js" />
     <Content Include="Scripts\JsExcel\cpexcel.js" />
     <Content Include="Scripts\JsExcel\jszip.js" />
     <Content Include="Scripts\JsExcel\shim.js" />
@@ -1422,15 +1438,54 @@
     <Content Include="Views\ConsultaResultados\ConsultaEnfermedadResultados.cshtml" />
     <Content Include="Views\Orden\OrdenPendienteFinalizarROM.cshtml" />
     <Content Include="Views\Shared\_LayoutLogin.cshtml" />
-    <Content Include="Views\ReporteResultados\ReporteGenotipificacion.cshtml" />
-    <Content Include="Views\Paciente\ResultadosSeroPrevalencia.cshtml" />
+    <Content Include="Views\PEED\Index.cshtml" />
+    <Content Include="Views\PEED\_Evaluaciones.cshtml" />
+    <Content Include="Views\PEED\_Crear_Evaluacion.cshtml" />
+    <Content Include="Views\PEED\_Crear_Panel.cshtml" />
+    <Content Include="Views\PEED\Evaluacion.cshtml" />
+    <Content Include="Views\PEED\_Paneles.cshtml" />
+    <Content Include="Views\PEED\Panel.cshtml" />
+    <Content Include="Views\PEED\_Paneles_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\_Editar_Material.cshtml" />
+    <Content Include="Views\PEED\Material.cshtml" />
+    <Content Include="Views\PEED\_Materiales.cshtml" />
     <Content Include="Views\Login\SeleccionarCategoria.cshtml" />
+    <Content Include="Views\PEED\_Editar_Evaluacion.cshtml" />
+    <Content Include="Views\PEED\RegistroEvaluacion.cshtml" />
+    <Content Include="Views\PEED\_Evaluaciones_Registradas.cshtml" />
+    <Content Include="Views\PEED\_Materiales_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\IngresarResultados.cshtml" />
+    <Content Include="Views\PEED\_Editar_Material_Evaluado.cshtml" />
+    <Content Include="Views\PEED\_Materiales_Evaluado.cshtml" />
+    <Content Include="Views\PEED\ReporteResultado.cshtml" />
+    <Content Include="Views\PEED\_ReporteResultado.cshtml" />
+    <Content Include="Views\PEED\_Panel_Laboratorios.cshtml" />
+    <Content Include="Views\PEED\_Panel_AgregarLaboratorio.cshtml" />
+    <Content Include="Views\PEED\_Crear_PanelLab.cshtml" />
+    <Content Include="Views\PEED\PanelLaboratorio.cshtml" />
+    <Content Include="Views\PEED\_PanelLaboratorio_Todos.cshtml" />
+    <Content Include="Views\Indicador\IndicadorRechazosLab.cshtml" />
+    <Content Include="Views\Indicador\IndicadorRechazosRomLab.cshtml" />
+    <Content Include="Views\PEED\_ReporteConstancia.cshtml" />
+    <Content Include="Views\PEED\VerConstancia.cshtml" />
+    <Content Include="Views\PEED\Covid\_Editar_MaterialCovid.cshtml" />
+    <Content Include="Views\PEED\Covid\_MaterialCOVID_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\Covid\_MaterialesCOVID.cshtml" />
+    <Content Include="Views\PEED\Covid\_MaterialesCOVID_Evaluado.cshtml" />
+    <Content Include="Views\PEED\Covid\IngresarResultadosCovid.cshtml" />
+    <Content Include="Views\PEED\Covid\ReporteResultadoCovid.cshtml" />
+    <Content Include="Views\PEED\Covid\_Editar_Material_Evaluado_Covid.cshtml" />
+    <Content Include="Views\PEED\Covid\_Evaluaciones_Registradas_Covid.cshtml" />
+    <Content Include="Views\PEED\Covid\_Materiales_Evaluado_Covid.cshtml" />
+    <Content Include="Views\Paciente\ResultadosSeroPrevalencia.cshtml" />
+    <Content Include="Views\Muestra\ImprimirCodigosDesdeExcel.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Extensions\ClientIp\" />
+    <Folder Include="ImprimirCodigosExcel\" />
     <Folder Include="Views\ActualizaEstado\" />
     <Folder Include="Views\OrdenNuevo\" />
     <Folder Include="Views\Recepcion\" />
@@ -1448,6 +1503,18 @@
     <ProjectReference Include="..\BusinessLayer\BusinessLayer.csproj">
       <Project>{f93c55fa-7ff7-4af4-af0b-7c014b286cde}</Project>
       <Name>BusinessLayer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Comun\Core.Comun.csproj">
+      <Project>{10830D20-02D7-4B77-8303-8730884BEABB}</Project>
+      <Name>Core.Comun</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Dominio\Core.Dominio.csproj">
+      <Project>{73aed117-d474-4d38-acdb-e948ed4a6f1f}</Project>
+      <Name>Core.Dominio</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Modelo\Core.Modelo.csproj">
+      <Project>{20CE2F9B-71BA-4368-B895-4ECFD41987E4}</Project>
+      <Name>Core.Modelo</Name>
     </ProjectReference>
     <ProjectReference Include="..\DataLayer\DataLayer.csproj">
       <Project>{a7c12f64-a37d-468d-a3aa-47bb91d79168}</Project>

@@ -21,301 +21,317 @@
 </head>
 <body class="MarcaAgua">
     <div id="reporte" style="text-align: center;">
-        <div class="page-header" style="text-align: center !important;">
-            <h1 style="text-align: center !important;">
-                Programa de Evaluación Externa de la Calidad para el Diagnóstico<br />
-                Microscópico de la Malaria (PEEC)
-            </h1>
-        </div>
-
-        <div class="row clearboth">
-            <div class="page-header" style="text-align: left !important; clear: both !important;">
-                <div class="div-row">
-                    @Html.Label("Laboratorio:", new { @class = " col-md-2 col-xs-2 " })
-                    <div class="col-md-4 col-xs-4"><span>@Model.Item1.LaboratorioEvaluado</span></div>
-                    @Html.Label("Fecha Recibo:", new { @class = " col-md-2 col-xs-2 " })
-                    <div class="col-md-4 col-xs-4"><span>@Model.Item1.FechaRecepcion</span></div>
-                </div>
+        <div id="header" class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
+            <div class="column-left" style="width:30%">
+                <img src="~/img/peec/logominsa.jpeg" alt="" width="90%" height="75" />
             </div>
-            <div class="page-header" style="text-align: left !important; clear: both !important;">
-                <div class="div-row">
-                    @Html.Label("Código de Panel:", new { @class = " col-md-2 col-xs-2" })
-                    <div class="col-md-4 col-xs-4"><span>@Model.Item1.PanelCodigo</span></div>
-                    @Html.Label("Fecha Proceso:", new { @class = " col-md-2 col-xs-2 " })
-                    <div class="col-md-4 col-xs-4"><span>@Model.Item1.FechaFinalizacionEvaluado</span></div>
-                </div>
+            <div class="column-center" style="margin-top: 15px !important;width:38%">
+                <span style="font-size:medium;text-transform:uppercase">INSTITUTO NACIONAL DE SALUD</span>
+                <br />
+                <span style="font-size:small;text-transform:uppercase">ORGANISMO PÚBLICO EJECUTOR DEL SECTOR SALUD</span>
+                <br />
+                <span style="font-size:small;font-style:italic">"Investigar para proteger la salud"</span>
+            </div>
+            <div class="column-right" style="width:30%">
+                <img src="~/img/peec/logoins.jpeg" alt="" width="80" height="75" />
             </div>
         </div>
 
-        <div class="row page-breaker">
-            <div class="clearboth">
-                <div class="table-responsive2 col-md-10 col-xs-12">
-                    <table class="table table-bordered">
-                        <thead>
-                            <tr>
-                                <th colspan="4" class="bg-info">Resultado Laboratorio Evaluado</th>
-                                <th colspan="3" class="bg-info">Resultado del Panel</th>
-                            </tr>
-                            <tr>
-                                <th>Nro. Código de panel</th>
-                                <th>Especie</th>
-                                <th>Estadio</th>
-                                <th>Densidad</th>
-                                <th>Especie</th>
-                                <th>Estadio</th>
-                                <th>Densidad</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @for (int i = 0; i < 20; i++)
-                            {
-                                var item3 = Model.Item3[i];
-                                var item2 = Model.Item2[i];
+            <div class="page-header" style="text-align: center !important;">
+                <h1 style="text-align: center !important;">
+                    Programa de Evaluación Externa de la Calidad para el Diagnóstico<br />
+                    Microscópico de la Malaria (PEEC)
+                </h1>
+            </div>
+
+            <div class="row clearboth">
+                <div class="page-header" style="text-align: left !important; clear: both !important;">
+                    <div class="div-row">
+                        @Html.Label("Laboratorio:", new { @class = " col-md-2 col-xs-2 " })
+                        <div class="col-md-4 col-xs-4"><span>@Model.Item1.LaboratorioEvaluado</span></div>
+                        @Html.Label("Fecha Recibo:", new { @class = " col-md-2 col-xs-2 " })
+                        <div class="col-md-4 col-xs-4"><span>@Model.Item1.FechaRecepcion</span></div>
+                    </div>
+                </div>
+                <div class="page-header" style="text-align: left !important; clear: both !important;">
+                    <div class="div-row">
+                        @Html.Label("Código de Panel:", new { @class = " col-md-2 col-xs-2" })
+                        <div class="col-md-4 col-xs-4"><span>@Model.Item1.PanelCodigo</span></div>
+                        @Html.Label("Fecha Proceso:", new { @class = " col-md-2 col-xs-2 " })
+                        <div class="col-md-4 col-xs-4"><span>@Model.Item1.FechaFinalizacionEvaluado</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row page-breaker">
+                <div class="clearboth">
+                    <div class="table-responsive2 col-md-10 col-xs-12">
+                        <table class="table table-bordered">
+                            <thead>
                                 <tr>
-                                    <td>@item2.NroCodigo</td>
-                                    <td>
-                                        @if (item3.EspecieFEvaluado)
-                                        {
-                                            <span class="text-primary">P. falciparum</span><br />
-                                        }
-                                        @if (item3.EspecieVEvaluado)
-                                        {
-                                            <span class="text-success">P. vivax</span><br />
-                                        }
-                                        @if (item3.EspecieNegativoEvaluado)
-                                        {
-                                            <span>Negativo</span>
-                                        }
-                                    </td>
-                                    <td>
-                                        @if (item3.EspecieFEvaluado)
-                                        {
-                                            if (item3.EstadioFSEvaluado)
-                                            {
-                                                <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
-                                            }
-                                            if (item3.EstadioFAEvaluado)
-                                            {
-                                                <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
-                                            }
-                                        }
-                                        @if (item3.EspecieVEvaluado)
-                                        {
-                                            if (item3.EstadioVSEvaluado)
-                                            {
-                                                <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
-                                            }
-                                            if (item3.EstadioVAEvaluado)
-                                            {
-                                                <span class="text-success" title="Vivax Asexuado">Asexuado</span>
-                                            }
-                                        }
-                                    </td>
-                                    <td>
-                                        @if (item3.DensidadFAEvaluado > 0)
-                                        {
-                                            <span class="text-primary" title="DENSIDAD FALCIPARUM">@item3.DensidadFAEvaluado</span><br />
-                                        }
-                                        @if (item3.DensidadVAEvaluado > 0)
-                                        {
-                                            <span class="text-success" title="DENSIDAD VIVAX">@item3.DensidadVAEvaluado</span><br />
-                                        }
-                                    </td>
-                                    <td>
-                                        @if (item3.MaterialEvaluador.EspecieF)
-                                        {
-                                            <span class="text-primary">P. falciparum</span><br />
-                                        }
-                                        @if (item3.MaterialEvaluador.EspecieV)
-                                        {
-                                            <span class="text-success">P. vivax</span><br />
-                                        }
-                                        @if (item3.MaterialEvaluador.EspecieNegativo)
-                                        {
-                                            <span>Negativo</span>
-                                        }
-                                    </td>
-                                    <td>
-                                        @if (item3.MaterialEvaluador.EspecieF)
-                                        {
-                                            if (item3.MaterialEvaluador.EstadioFS)
-                                            {
-                                                <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
-                                            }
-                                            if (item3.MaterialEvaluador.EstadioFA)
-                                            {
-                                                <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
-                                            }
-                                        }
-                                        @if (item3.MaterialEvaluador.EspecieV)
-                                        {
-                                            if (item3.MaterialEvaluador.EstadioVS)
-                                            {
-                                                <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
-                                            }
-                                            if (item3.MaterialEvaluador.EstadioVA)
-                                            {
-                                                <span class="text-success" title="Vivax Asexuado">Asexuado</span>
-                                            }
-                                        }
-                                    </td>
-                                    <td>
-                                        @if (item3.MaterialEvaluador.DensidadFA > 0)
-                                        {
-                                            <span class="text-primary" title="DENSIDAD FALCIPARUM">@item3.MaterialEvaluador.DensidadFA</span><br />
-                                        }
-                                        @if (item3.MaterialEvaluador.DensidadVA > 0)
-                                        {
-                                            <span class="text-success" title="DENSIDAD VIVAX">@item3.MaterialEvaluador.DensidadVA</span><br />
-                                        }
-                                    </td>
+                                    <th colspan="4" class="bg-info">Resultado Laboratorio Evaluado</th>
+                                    <th colspan="3" class="bg-info">Resultado del Panel</th>
                                 </tr>
-                            }
-                        </tbody>
-                    </table>
+                                <tr>
+                                    <th>Código de panel</th>
+                                    <th>Especie</th>
+                                    <th>Estadio</th>
+                                    <th>Densidad</th>
+                                    <th>Especie</th>
+                                    <th>Estadio</th>
+                                    <th>Densidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < 20; i++)
+                                {
+                                    var item3 = Model.Item3[i];
+                                    var item2 = Model.Item2[i];
+                                    <tr>
+                                        <td>@item2.NroCodigo</td>
+                                        <td>
+                                            @if (item3.EspecieFEvaluado)
+                                            {
+                                                <span class="text-primary"><text style="font-style:italic;">P. falciparum</text></span><br />
+                                            }
+                                            @if (item3.EspecieVEvaluado)
+                                            {
+                                                <span class="text-success"><text style="font-style:italic;">P. vivax</text></span><br />
+                                            }
+                                            @if (item3.EspecieNegativoEvaluado)
+                                            {
+                                                <span>Negativo</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item3.EspecieFEvaluado)
+                                            {
+                                                if (item3.EstadioFSEvaluado)
+                                                {
+                                                    <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
+                                                }
+                                                if (item3.EstadioFAEvaluado)
+                                                {
+                                                    <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
+                                                }
+                                            }
+                                            @if (item3.EspecieVEvaluado)
+                                            {
+                                                if (item3.EstadioVSEvaluado)
+                                                {
+                                                    <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
+                                                }
+                                                if (item3.EstadioVAEvaluado)
+                                                {
+                                                    <span class="text-success" title="Vivax Asexuado">Asexuado</span>
+                                                }
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item3.DensidadFAEvaluado > 0)
+                                            {
+                                                <span class="text-primary" title="DENSIDAD FALCIPARUM">@item3.DensidadFAEvaluado</span><br />
+                                            }
+                                            @if (item3.DensidadVAEvaluado > 0)
+                                            {
+                                                <span class="text-success" title="DENSIDAD VIVAX">@item3.DensidadVAEvaluado</span><br />
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item3.MaterialEvaluador.EspecieF)
+                                            {
+                                                <span class="text-primary"><text style="font-style:italic;">P. falciparum</text></span><br />
+                                            }
+                                            @if (item3.MaterialEvaluador.EspecieV)
+                                            {
+                                                <span class="text-success"><text style="font-style:italic;">P. vivax</text></span><br />
+                                            }
+                                            @if (item3.MaterialEvaluador.EspecieNegativo)
+                                            {
+                                                <span>Negativo</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item3.MaterialEvaluador.EspecieF)
+                                            {
+                                                if (item3.MaterialEvaluador.EstadioFS)
+                                                {
+                                                    <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
+                                                }
+                                                if (item3.MaterialEvaluador.EstadioFA)
+                                                {
+                                                    <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
+                                                }
+                                            }
+                                            @if (item3.MaterialEvaluador.EspecieV)
+                                            {
+                                                if (item3.MaterialEvaluador.EstadioVS)
+                                                {
+                                                    <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
+                                                }
+                                                if (item3.MaterialEvaluador.EstadioVA)
+                                                {
+                                                    <span class="text-success" title="Vivax Asexuado">Asexuado</span>
+                                                }
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item3.MaterialEvaluador.DensidadFA > 0)
+                                            {
+                                                <span class="text-primary" title="DENSIDAD FALCIPARUM">@item3.MaterialEvaluador.DensidadFA</span><br />
+                                            }
+                                            @if (item3.MaterialEvaluador.DensidadVA > 0)
+                                            {
+                                                <span class="text-success" title="DENSIDAD VIVAX">@item3.MaterialEvaluador.DensidadVA</span><br />
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
-        </div>
-        <br />
-        <br />
-        <div class="row">
-            <div class="clearboth">
-                @*<div class="page-header">
+            <br />
+            <br />
+            <div class="row">
+                <div class="clearboth">
+                    @*<div class="page-header">
                     <h1><small>Laboratorio Evaluado: @Model.Item1.LaboratorioEvaluado</small></h1>
                 </div>*@
-                <div class="table-responsive col-md-6 col-xs-12" style="padding-top:5px !important;">
-                    <h3>RESULTADO DE LA EVALUACION</h3>
-                    <table class="table table-bordered">
-                        <thead>
+                    <div class="table-responsive col-md-6 col-xs-12" style="padding-top:5px !important;">
+                        <h3>RESULTADO DE LA EVALUACIÓN</h3>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Concordancia en el Resultado</th>
+                                    <th>Concordancia de Especie</th>
+                                    <th>Concordancia de Estadío</th>
+                                    <th>Concordancia de Densidad</th>
+                                </tr>
+                            </thead>
                             <tr>
-                                <th>Concordancia en el Resultado</th>
-                                <th>Concordancia de Especie</th>
-                                <th>Concordancia de Estadío</th>
-                                <th>Concordancia de Densidad</th>
+                                <td>@string.Format("{0:0.##}", Model.Item1.Resultado * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.Especie * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.Estadio * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.Densidad * 100) %</td>
                             </tr>
-                        </thead>
-                        <tr>
-                            <td>@string.Format("{0:0.##}", Model.Item1.Resultado * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.Especie * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.Estadio * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.Densidad * 100) %</td>
-                        </tr>
-                    </table>
-                </div>
+                        </table>
+                    </div>
 
-                <div class="table-responsive col-md-10 col-xs-12" style="padding-top:10px;">
-                    <h3>RESULTADO DE VALORES PREDICTIVOS y Y Kappa</h3>
-                    <table class="table table-bordered">
-                        <thead>
+                    <div class="table-responsive col-md-10 col-xs-12" style="padding-top:10px;">
+                        <h3>RESULTADO DE VALORES PREDICTIVOS y Kappa</h3>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th colspan="3">Resultado</th>
+                                    <th colspan="3"><text style="font-style:italic;">P. vivax</text></th>
+                                    <th colspan="3"><text style="font-style:italic;">P. falciparum</text></th>
+                                </tr>
+                                <tr>
+                                    <th>VPN %</th>
+                                    <th>VPP %</th>
+                                    <th>Kappa</th>
+                                    <th>VPN %</th>
+                                    <th>VPP %</th>
+                                    <th>Kappa</th>
+                                    <th>VPN %</th>
+                                    <th>VPP %</th>
+                                    <th>Kappa</th>
+                                </tr>
+                            </thead>
                             <tr>
-                                <th colspan="3">Resultado</th>
-                                <th colspan="3">P. Vivax</th>
-                                <th colspan="3">P. Falciparum</th>
+                                <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPN * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPP * 100) %</td>
+                                <td>@Model.Item1.ResultadoKappa</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.PVVPN * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.PVVPP * 100) %</td>
+                                <td>@Model.Item1.PVKappa</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.PFVPN * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.PFVPP * 100) %</td>
+                                <td>@Model.Item1.PFKappa</td>
                             </tr>
-                            <tr>
-                                <th>VPN %</th>
-                                <th>VPP %</th>
-                                <th>Kappa</th>
-                                <th>VPN %</th>
-                                <th>VPP %</th>
-                                <th>Kappa</th>
-                                <th>VPN %</th>
-                                <th>VPP %</th>
-                                <th>Kappa</th>
-                            </tr>
-                        </thead>
-                        <tr>
-                            <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPN * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPP * 100) %</td>
-                            <td>@Model.Item1.ResultadoKappa</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.PVVPN * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.PVVPP * 100) %</td>
-                            <td>@Model.Item1.PVKappa</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.PFVPN * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.PFVPP * 100) %</td>
-                            <td>@Model.Item1.PFKappa</td>
-                        </tr>
-                    </table>
-                </div>
+                        </table>
+                    </div>
 
-                <div class="table-responsive col-md-12 col-xs-12" style="padding-top:10px;">
-                    <table class="table table-bordered">
-                        <thead>
-                            <tr>
-                                <th colspan="12">ESTADIO</th>
-                            </tr>
-                            <tr>
-                                <th colspan="2">P. vivax asexual</th>
-                                <th colspan="2">P. vivax sexual</th>
-                                <th colspan="2">P. falciparum asexual</th>
-                                <th colspan="2">P. falciparum sexual</th>
-                                @*<th colspan="4">Kappa</th>*@
-                            </tr>
-                            <tr>
-                                <th>VPN</th>
-                                <th>VPP</th>
-                                <th>VPN</th>
-                                <th>VPP</th>
-                                <th>VPN</th>
-                                <th>VPP</th>
-                                <th>VPN</th>
-                                <th>VPP</th>
-                                @*<th>P.Vivax asexual</th>
+                    <div class="table-responsive col-md-12 col-xs-12" style="padding-top:10px;">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th colspan="12">ESTADIO</th>
+                                </tr>
+                                <tr>
+                                    <th colspan="2"><text style="font-style:italic;">P. vivax</text> asexual</th>
+                                    <th colspan="2"><text style="font-style:italic;">P. vivax</text> sexual</th>
+                                    <th colspan="2"><text style="font-style:italic;">P. falciparum</text> asexual</th>
+                                    <th colspan="2"><text style="font-style:italic;">P. falciparum</text> sexual</th>
+                                    @*<th colspan="4">Kappa</th>*@
+                                </tr>
+                                <tr>
+                                    <th>VPN</th>
+                                    <th>VPP</th>
+                                    <th>VPN</th>
+                                    <th>VPP</th>
+                                    <th>VPN</th>
+                                    <th>VPP</th>
+                                    <th>VPN</th>
+                                    <th>VPP</th>
+                                    @*<th>P.Vivax asexual</th>
                                 <th>P.Vivax sexual</th>
                                 <th>P.Falciparum asexual</th>
                                 <th>P.Falciparum sexual</th>*@
-                            </tr>
-                        </thead>
-                        <tr>
-                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPN * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPP * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPN * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPP * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPN * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPP * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPN * 100) %</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPP * 100) %</td>
-                            @*<td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual * 100) %</td>
+                                </tr>
+                            </thead>
+                            <tr>
+                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPN * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPP * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPN * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPP * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPN * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPP * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPN * 100) %</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPP * 100) %</td>
+                                @*<td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual * 100) %</td>
                             <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVSexual * 100) %</td>
                             <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFAsexual * 100) %</td>
                             <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFSexual * 100) %</td>*@
-                        </tr>
-                    </table>
-                </div>
+                            </tr>
+                        </table>
+                    </div>
 
-                <div class="table-responsive col-md-6 col-xs-12" style="padding-top:10px;">
-                    <table class="table table-bordered">
-                        <thead>
+                    <div class="table-responsive col-md-6 col-xs-12" style="padding-top:10px;">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th colspan="4">ESTADIO</th>
+                                </tr>
+                                <tr>
+                                    <th colspan="4">Kappa</th>
+                                </tr>
+                                <tr>
+                                    <th><text style="font-style:italic;">P. vivax</text> asexual</th>
+                                    <th><text style="font-style:italic;">P. vivax</text> sexual</th>
+                                    <th><text style="font-style:italic;">P. falciparum</text> asexual</th>
+                                    <th><text style="font-style:italic;">P. falciparum</text> sexual</th>
+                                </tr>
+                            </thead>
                             <tr>
-                                <th colspan="4">ESTADIO</th>
+                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual)</td>
+                                <td>@string.Format("{0:0.#}", Model.Item1.EstadioKVSexual)</td>
+                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFAsexual)</td>
+                                <td>@string.Format("{0:0.#}", Model.Item1.EstadioKFSexual)</td>
                             </tr>
-                            <tr>
-                                <th colspan="4">Kappa</th>
-                            </tr>
-                            <tr>
-                                <th>P.Vivax asexual</th>
-                                <th>P.Vivax sexual</th>
-                                <th>P.Falciparum asexual</th>
-                                <th>P.Falciparum sexual</th>
-                            </tr>
-                        </thead>
-                        <tr>
-                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual)</td>
-                            <td>@string.Format("{0:0.#}", Model.Item1.EstadioKVSexual)</td>
-                            <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFAsexual)</td>
-                            <td>@string.Format("{0:0.#}", Model.Item1.EstadioKFSexual)</td>
-                        </tr>
-                    </table>
+                        </table>
+                    </div>
                 </div>
             </div>
-        </div>
-        <br />
-        <br />
-        <div class="block">
-            <div style="margin-top: 25px !important;">
-                <div class="row">
-                    <canvas id="myChart"></canvas>
-                    <script>
+            <br />
+            <br />
+            <div class="block">
+                <div style="margin-top: 25px !important;">
+                    <div class="row">
+                        <canvas id="myChart"></canvas>
+                        <script>
                         Function.prototype.bind = Function.prototype.bind || function (thisp) {
                             var fn = this;
                             return function () {
@@ -330,134 +346,156 @@
                             super$setLineDash.bind(this)(segments);
                         };
                         window.chartColors = {
-                            red: 'rgb(255, 99, 132)',
+                            red: 'rgb(220,20,60)',
                             orange: 'rgb(255, 159, 64)',
                             yellow: 'rgb(255, 205, 86)',
-                            green: 'rgb(75, 192, 192)',
+                            green: 'rgb(0,128,0)',
                             blue: 'rgb(54, 162, 235)',
                             purple: 'rgb(153, 102, 255)',
                             grey: 'rgb(201, 203, 207)'
                         };
 
                         var Lista = @Html.Raw(Json.Encode(@ViewBag.Datos));
-                        var labelArray = [];
-                        var values = Lista.map(function (e, i) {
-                            var valor = e.replace(",", ".");
-                            console.log("indice: ", i);
-                            var textolabel = "";
-                            switch (i) {
-                                case 0:
-                                    textolabel = "Conc. en el Resultado";
-                                    break;
-                                case 1:
-                                    textolabel = "Conc. de Especie";
-                                    break;
-                                case 2:
-                                    textolabel = "Conc. de Estadio";
-                                    break;
-                                case 3:
-                                    textolabel = "Conc. de Densidad";
-                                    break;
-                            }
+                            var labelArray = [];
+                            var dataset = [];
+                            var values = Lista.map(function (e, i) {
+                                var valor = e.replace(",", ".");
+                                var valorfloat = parseFloat(e);
+                                console.log("indice: ", i);
+                                //console.log("e.tofixed , : ", parseFloat(e).toFixed());
+                                //console.log("valor.tofixed . : ", parseFloat(valor).toFixed());
+                                var textolabel = "";
+                                var bgcolor = "";
+                                switch (i) {
+                                    case 0:
+                                        textolabel = "Conc. en el Resultado";
+                                        bgcolor = parseFloat(e).toFixed() < 95 ? window.chartColors.red : window.chartColors.green;
+                                        break;
+                                    case 1:
+                                        textolabel = "Conc. de Especie";
+                                        bgcolor = parseFloat(e).toFixed() < 95 ? window.chartColors.red : window.chartColors.green;
+                                        break;
+                                    case 2:
+                                        textolabel = "Conc. de Estadio";
+                                        bgcolor = parseFloat(e).toFixed() < 80 ? window.chartColors.red : window.chartColors.green;
+                                        break;
+                                    case 3:
+                                        textolabel = "Conc. de Densidad";
+                                        bgcolor = parseFloat(e).toFixed() < 50 ? window.chartColors.red : window.chartColors.green;
+                                        break;
+                                }
 
-                            labelArray.push(textolabel + " (" + valor + ")");
-                            return valor;
-                        });
+                                //labelArray.push(textolabel + " (" + valor + ")");
+                                var testarray = [];
+                                testarray.push(valor);
+                                dataset.push({
+                                    label: textolabel + " (" + valor + "%)",
+                                    data: testarray,//valor,
+                                    borderColor: window.chartColors.gray,
+                                    backgroundColor: bgcolor,//window.chartColors.blue,
+                                    borderWidth: 1
+                                });
 
-                        var chartPluginLineaHorizontal = {
-                            afterDraw: function(chartobj) {
-                                if (chartobj.options.lines) {
-                                    var ctx = chartobj.chart.ctx;
-                                    for (var idx = 0; idx < chartobj.options.lines.length; idx++) {
-                                        var line = chartobj.options.lines[idx];
-                                        line.iniCoord = [0,0];
-                                        line.endCoord = [0,0];
-                                        line.color = line.color ? line.color : "red";
-                                        line.label = line.label ? line.label : "";
-                                        if (line.type == "horizontal" && line.y) {
-                                            line.iniCoord[1] = line.endCoord[1] = chartobj.scales["y-axis-0"].getPixelForValue(line.y);
-                                            line.endCoord[0] = chartobj.chart.width;
-                                        } else if (line.type == "vertical" && line.x) {
-                                            line.iniCoord[0] = line.endCoord[0] = chartobj.scales["x-axis-0"].getPixelForValue(line.x);
-                                            line.endCoord[1] = chartobj.chart.height;
+                                return valor;
+                            });
+
+                            //console.log("dataset", dataset);
+                            //console.log("test---------------------------------------------------------");
+                            var chartPluginLineaHorizontal = {
+                                afterDraw: function (chartobj) {
+                                    if (chartobj.options.lines) {
+                                        var ctx = chartobj.chart.ctx;
+                                        for (var idx = 0; idx < chartobj.options.lines.length; idx++) {
+                                            var line = chartobj.options.lines[idx];
+                                            line.iniCoord = [0, 0];
+                                            line.endCoord = [0, 0];
+                                            line.color = line.color ? line.color : "red";
+                                            line.label = line.label ? line.label : "";
+                                            if (line.type == "horizontal" && line.y) {
+                                                line.iniCoord[1] = line.endCoord[1] = chartobj.scales["y-axis-0"].getPixelForValue(line.y);
+                                                line.endCoord[0] = chartobj.chart.width;
+                                            } else if (line.type == "vertical" && line.x) {
+                                                line.iniCoord[0] = line.endCoord[0] = chartobj.scales["x-axis-0"].getPixelForValue(line.x);
+                                                line.endCoord[1] = chartobj.chart.height;
+                                            }
+                                            ctx.beginPath();
+                                            ctx.moveTo(line.iniCoord[0], line.iniCoord[1]);
+                                            ctx.lineTo(line.endCoord[0], line.endCoord[1]);
+                                            ctx.strokeStyle = line.color;
+                                            ctx.stroke();
+                                            ctx.fillStyle = line.color;
+                                            ctx.fillText(line.label, line.iniCoord[0] + 3, line.iniCoord[1] + 3);
                                         }
-                                        ctx.beginPath();
-                                        ctx.moveTo(line.iniCoord[0], line.iniCoord[1]);
-                                        ctx.lineTo(line.endCoord[0], line.endCoord[1]);
-                                        ctx.strokeStyle = line.color;
-                                        ctx.stroke();
-                                        ctx.fillStyle = line.color;
-                                        ctx.fillText(line.label, line.iniCoord[0] + 3, line.iniCoord[1] + 3);
                                     }
                                 }
                             }
-                        }
-                        Chart.pluginService.register(chartPluginLineaHorizontal);
-                        var ctx = document.getElementById('myChart').getContext('2d');
-                        var myChart = new Chart(ctx, {
-                            type: 'bar',
-                            data: {
-                                labels: labelArray,//['Concordancia en el Resultado', 'Concordancia de Especie', 'Concordancia de Estadio', 'Concordancia de Densidad'],
-                                datasets: [{
-                                    label: "Porcentaje de Concordancia",
-                                    data: values,
-                                    borderColor: window.chartColors.gray,
-                                    backgroundColor: window.chartColors.blue,
-                                    borderWidth: 1
-                                }],
-                                fill: true,
-                            },
-                            options: {
-                                title: { display: true, text: 'Concordancia obtenida en el PEEC de Malaria' },
-                                legend: { display: true },
-                                scales: {
-                                    yAxes: [{
-                                        gridLines: {
-                                            display: false,
-                                            color: "black"
-                                        },
-                                        ticks: {
-                                            beginAtZero: true,
-                                            max: 100,
-                                            min: 0,
-                                            stepSize: 20,
-                                            suggestedMin: 50,
-                                            suggestedMax: 100
-                                        },
-                                        scaleLabel: {
-                                            display: true,
-                                            labelString: 'Porcentaje de Concordancia'
-                                        },
-                                    }]
+                            Chart.pluginService.register(chartPluginLineaHorizontal);
+                            var ctx = document.getElementById('myChart').getContext('2d');
+                            var myChart = new Chart(ctx, {
+                                type: 'bar',
+                                data: {
+                                    //labels: labelArray,//['Concordancia en el Resultado', 'Concordancia de Especie', 'Concordancia de Estadio', 'Concordancia de Densidad'],
+                                    //datasets: [{
+                                    //    label: "Concordancia (%)",
+                                    //    data: values,
+                                    //    borderColor: window.chartColors.gray,
+                                    //    backgroundColor: window.chartColors.blue,
+                                    //    borderWidth: 1
+                                    //}],
+                                    datasets: dataset,
+                                    fill: true,
+                                },
+                                options: {
+                                    title: { display: true, text: 'Concordancia obtenida en el PEEC de Malaria' },
+                                    legend: { display: true, position: 'bottom' },
+                                    scales: {
+                                        yAxes: [{
+                                            gridLines: {
+                                                display: true,
+                                                color: "black"
+                                            },
+                                            ticks: {
+                                                beginAtZero: true,
+                                                max: 100,
+                                                min: 0,
+                                                stepSize: 20,
+                                                suggestedMin: 50,
+                                                suggestedMax: 100
+                                            },
+                                            scaleLabel: {
+                                                display: true,
+                                                labelString: 'Porcentaje de Concordancia'
+                                            },
+                                        }]
+                                    }
                                 }
-                            }
-                        });
-                    </script>
-                </div>
-            </div><br />
-            <br /><br />
-            <br />
+                            });
+                        </script>
+                    </div>
+                </div><br />
+                <br /><br />
+                <br />
 
-        </div>
-        <div class="row">
-            <div class="clearboth">
-                <div class="clearboth" style="padding-top:10px;">
-                    <span class="clearboth">Concordancia en el Resultado Aceptable 95 - 100 % No aceptable < 95%</span><br />
-                    <span class="clearboth">Concordancia en la Especie Aceptable 95 - 100 % No aceptable < 95%</span><br />
-                    <span class="clearboth">Concordancia en el Estadío Aceptable 80 - 100 % No aceptable < 80%</span><br />
-                    <span class="clearboth">Concordancia en la Densidad Parasitaria Aceptable 50 - 100 % No aceptable < 50%</span>
+            </div>
+            <div class="row">
+                <div class="clearboth">
+                    <div class="clearboth" style="padding-top:10px;">
+                        <span class="clearboth">Concordancia en el Resultado Aceptable 95 - 100 % No aceptable < 95%</span><br />
+                        <span class="clearboth">Concordancia en la Especie Aceptable 95 - 100 % No aceptable < 95%</span><br />
+                        <span class="clearboth">Concordancia en el Estadío Aceptable 80 - 100 % No aceptable < 80%</span><br />
+                        <span class="clearboth">Concordancia en la Densidad Parasitaria Aceptable 50 - 100 % No aceptable < 50%</span>
+                    </div>
+                </div>
+                <div class="clearboth" style="padding-top:10px;padding-right:10px;float:right;clear:both;">
+                    <div style="text-align:center;">
+                        <span>--------------------------------------------------------------</span><br />
+                        @*<span>Blgo. Carlos Arturo Bartra More</span><br />
+                    <span>Responsable</span><br />*@
+                        <span>@Model.Item1.LaboratorioEvaluado</span>
+                    </div>
                 </div>
             </div>
-            <div class="clearboth" style="padding-top:10px;padding-right:10px;float:right;clear:both;">
-                <div style="text-align:center;">
-                    <span>--------------------------------------------------------------</span><br />
-                    @*<span>Blgo. Carlos Arturo Bartra More</span><br />
-                <span>Responsable</span><br />*@
-                    <span>@Model.Item1.LaboratorioEvaluado</span>
-                </div>
-            </div>
         </div>
-    </div>
 </body>
 </html>
 <style type="text/css">

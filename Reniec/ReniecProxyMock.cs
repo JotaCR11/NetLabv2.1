@@ -8,7 +8,7 @@ namespace Reniec
 {
     public class ReniecProxyMock : IReniecProxy
     {
-        public Persona getReniec(string dni, bool useReniecServiceAnt)
+        public Persona getReniec(string dni)
         {
             switch (dni)
             {
