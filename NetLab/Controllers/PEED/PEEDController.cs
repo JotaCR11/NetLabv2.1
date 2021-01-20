@@ -10,7 +10,9 @@ using Rotativa.Options;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using System.Web.Mvc.Html;
 using static Core.Comun.Enums;
@@ -395,6 +397,7 @@ namespace NetLab.Controllers
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.IdLaboratorio == 110;
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
             ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
@@ -615,6 +618,24 @@ namespace NetLab.Controllers
                 PageMargins = new Margins(2, 10, 30, 10),
                 CustomSwitches = customSwitches
             };
+        }
+
+        public ActionResult CargarPanelExcel(FormCollection form)
+        {
+            string panelId = form["excelpanelid"];
+            string rutaArchivo = string.Empty;
+            foreach (string inputTagName in Request.Files)
+            {
+                HttpPostedFileBase file = Request.Files[inputTagName];
+                if (file.ContentLength > 0)
+                {
+                    string fileName = string.Format("tmp_{0}.xls", DateTime.Now.ToFileTimeUtc());
+                    rutaArchivo = Path.Combine(HttpContext.Request.MapPath("~/CargarPanel"), fileName);
+                    file.SaveAs(rutaArchivo);
+                }
+            }
+
+            return View();
         }
     }
 }

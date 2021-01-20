@@ -18,6 +18,26 @@
 </div>
 
 <h2 class="text-primary">Configuración de Panel @ViewBag.NombrePanel, ordenamiento @ViewBag.Ordenamiento</h2>
+
+@*<div class="form-group">
+    <div class="control-text text-info">
+        <p style="display:inline;">¿Cargar resultados de panel?</p>
+        <input type="checkbox" id="chbxcargarexcel" name="chbxcargarexcel" />
+    </div>
+    <div id="divcargarexcel" style="display:none; padding-top:10px !important;">
+        @using (Html.BeginForm("CargarPanelExcel", "PEED", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            <input type="hidden" id="excelpanelid" name="excelpanelid" value="@panelId" />
+            <input type="file" id="fileUpload" name="fileUpload" size="23" style="width: 80%;" />
+            <div style="padding-top:5px !important;">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa fa-print"></i> Cargar
+                </button>
+            </div>
+        }
+    </div>
+</div>*@
+
 <div id="diveditarmaterial" style="padding-top:10px;">
 </div>
 
@@ -62,6 +82,15 @@
 
             FinalizarEvaluacion();
             //CargarAsignarLaboratorio();
+
+            //imprimir codigos desde excel
+            $("#chbxcargarexcel").change(function () {
+                if ($(this)[0].checked === true) {
+                    $("#divcargarexcel").show();
+                } else {
+                    $("#divcargarexcel").hide();
+                }
+            });
         });
 
         function FinalizarEvaluacion() {
