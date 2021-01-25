@@ -529,7 +529,7 @@ namespace Core.Dominio.Repositorios
 
                 var evaluacion = db.Query<PEEDEvaluacion>()
                         .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
-                labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre + " - " + panelLaboratorio.LaboratorioEvaluado.Direccion;
+                labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;// + " - " + panelLaboratorio.LaboratorioEvaluado.Direccion;
                 labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
                 materiales = db.Query<PEEDPanelLaboratorioMaterial>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
                 fechafinalizacionPanelLab = panelLaboratorio.FechaFinalizacion;
@@ -983,7 +983,7 @@ namespace Core.Dominio.Repositorios
 
                 var evaluacion = db.Query<PEEDEvaluacion>()
                         .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
-                labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre + " - " + panelLaboratorio.LaboratorioEvaluado.Direccion;
+                labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;// + " - " + panelLaboratorio.LaboratorioEvaluado.Direccion;
                 labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
                 materiales = db.Query<PEEDPanelLaboratorioMaterialCovid>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
                 fechafinalizacionPanelLab = panelLaboratorio.FechaFinalizacion;
@@ -1014,7 +1014,7 @@ namespace Core.Dominio.Repositorios
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterialCovid>>(concordancia, resultados, materiales);
         }
 
-        public void CargarPanelDesdeExcel(int idpanel, string rutaarchivo)
+        public void CargarPanelDesdeExcel(int idpanel, string rutaarchivo, int idusuarioregistro)
         {
             List<string> keysOrder = new List<string>();
             List<Dictionary<string, string>> allRowsDict = new List<Dictionary<string, string>>();
@@ -1068,44 +1068,114 @@ namespace Core.Dominio.Repositorios
                 }
             }
 
+            List<PEEDMaterial> materiales = new List<PEEDMaterial>();
+            int orden = 0;
             foreach (var rowItem in allRowsDict)
             {
-                for (int i = 0; i < keysOrder.Count; i++)
+                if (orden < 21)
                 {
-                    var key = keysOrder[i];
-                    string svalue = string.Empty;
-                    if (rowItem.Count > i)
+                    orden++;
+                    //orden = orden + 1;
+                    var material = new PEEDMaterial
                     {
-                        svalue = !string.IsNullOrEmpty(rowItem[key]) ? rowItem[key] : string.Empty;
-                        string keylower = key.ToLower();
-                        if(keylower == "resultado")
-                        {
+                        IdPanel = idpanel,
+                        NroCodigo = $"P-I-{orden:00}",
+                        Orden = orden,
+                        //FechaRegistro = DateTime.Now
+                    };
 
-                        }else if(keylower == "va")
+                    for (int i = 0; i < keysOrder.Count; i++)
+                    {
+                        var key = keysOrder[i];
+                        string svalue = string.Empty;
+                        if (rowItem.Count > i)
                         {
-
-                        }
-                        else if (keylower == "vs")
-                        {
-
-                        }
-                        else if (keylower.Contains("vivax"))
-                        {
-
-                        }
-                        else if (keylower == "fa")
-                        {
-
-                        }
-                        else if (keylower == "fs")
-                        {
-
-                        }
-                        else if (keylower == "falc")
-                        {
-
+                            svalue = !string.IsNullOrEmpty(rowItem[key]) ? rowItem[key] : string.Empty;
+                            string valuelower = svalue.ToLower();
+                            string keylower = key.ToLower();
+                            if (keylower == "resultado")
+                            {
+                                material.EspecieNegativo = valuelower == "n";
+                                material.EspecieV = valuelower.Contains("v");
+                                material.EspecieF = valuelower.Contains("f");
+                            }
+                            else if (keylower == "va")
+                            {
+                                material.EstadioVA = valuelower == "x";
+                            }
+                            else if (keylower == "vs")
+                            {
+                                material.EstadioVS = valuelower == "x";
+                            }
+                            else if (keylower.Contains("vivax"))
+                            {
+                                int dva = 0;
+                                material.DensidadVA = int.TryParse(valuelower, out dva) ? dva : 0;
+                            }
+                            else if (keylower == "fa")
+                            {
+                                material.EstadioFA = valuelower == "x";
+                            }
+                            else if (keylower == "fs")
+                            {
+                                material.EstadioFS = valuelower == "x";
+                            }
+                            else if (keylower.Contains("falc"))
+                            {
+                                int dfa = 0;
+                                material.DensidadFA = int.TryParse(valuelower, out dfa) ? dfa : 0;
+                            }
                         }
                     }
+
+                    materiales.Add(material);
+                }
+            }
+
+            var dbmateriales = new List<PEEDMaterial>();
+            using (var db = DBContext.GetInstance())
+            {
+                dbmateriales = db.Query<PEEDMaterial>().Where(x => x.IdPanel == idpanel).ToList();
+            }
+
+            if (dbmateriales.Any())//ya existen registros, actualizarlos
+            {
+                dbmateriales.ForEach(dbm =>
+                {
+                    var nm = materiales.FirstOrDefault(x => x.Orden == dbm.Orden);
+                    dbm.UsuarioEdicion = idusuarioregistro;
+                    dbm.FechaEdicion = DateTime.Now;
+                    dbm.EspecieNegativo = nm.EspecieNegativo;
+                    dbm.EspecieF = nm.EspecieF;
+                    dbm.EspecieV = nm.EspecieV;
+                    dbm.EstadioVA = nm.EstadioVA;
+                    dbm.EstadioVS = nm.EstadioVS;
+                    dbm.DensidadVA = nm.DensidadVA;
+                    dbm.EstadioFA = nm.EstadioFA;
+                    dbm.EstadioFS = nm.EstadioFS;
+                    dbm.DensidadFA = nm.DensidadFA;
+                });
+
+                using (var db = DBContext.GetInstance())
+                {
+                    //db.UpdateBatch((IEnumerable<UpdateBatch<PEEDMaterial>>)dbmateriales);
+                    foreach (var material in dbmateriales)
+                    {
+                        db.Update(material);
+                    }
+                }
+            }
+            else
+            {
+                materiales.ForEach(m =>
+                {
+                    m.FechaRegistro = DateTime.Now;
+                    m.UsuarioRegistro = idusuarioregistro;
+                });
+
+                using (var db = DBContext.GetInstance())
+                {
+                    db.InsertBatch(materiales);
                 }
             }
         }

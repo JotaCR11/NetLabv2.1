@@ -69,5 +69,6 @@ namespace Core.Dominio.Interfaces
         bool VerificarIngresoResultadosEvaluadoCovid(int idPanel);
         void EditarMaterialEvaluadoCovid(PEEDPanelLaboratorioMaterialCovid material);
         Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterialCovid>> ObtenerResultadosDePanelCovid(int idPanelLaboratorio);
+        void CargarPanelDesdeExcel(int idpanel, string rutaarchivo, int idusuarioregistro);
     }
 }
