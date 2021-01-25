@@ -132,15 +132,25 @@ $(document).ready(function () {
 
                 
     });
-
-
-
+        
     $("#btnBuscarPaciente").on("click", function () {
         $("#dvResultado").html('');
+        var tipoDocumento = $("#tipoDocumento").val();
         var nroDocumento = $("#nroDocumento").val();
         var apellidoPaterno = $("#apellidoPaterno").val();
         var apellidoMaterno = $("#apellidoMaterno").val();
         var nombre = $("#nombre").val();
+        if (tipoDocumento == 1) {
+            if (nroDocumento.length != 8) {
+                jAlert("Documento de identidad debe tener 8 dígitos", "¡Alerta!");
+                return false;
+            }
+        } else {
+            if (nroDocumento.length < 6) {
+                jAlert("Ingrese el número de documento exacto", "¡Alerta!");
+                return false;
+            }
+        }
         $.ajax({
             type: "POST",
             cache: false,
@@ -176,15 +186,26 @@ $(document).ready(function () {
         });
     });
 
-
     $("#btnConsultarPaciente").on("click", function () {
         debugger;
         $("#dvResultado").html('');
         $('#InfoPruebaRapida').html('');
+        var tipoDocumento = $("#tipoDocumento").val();
         var nroDocumento = $("#nroDocumento").val();
         var apellidoPaterno = $("#apellidoPaterno").val();
         var apellidoMaterno = $("#apellidoMaterno").val();
         var nombre = $("#nombre").val();
+        if (tipoDocumento == 1) {
+            if (nroDocumento.length != 8) {
+                jAlert("Documento de identidad debe tener 8 dígitos", "¡Alerta!");
+                return false;
+            }
+        } else {
+            if (nroDocumento.length < 6) {
+                jAlert("Ingrese el número de documento exacto", "¡Alerta!");
+                return false;
+            }
+        }
         $.ajax({
             type: "POST",
             cache: false,

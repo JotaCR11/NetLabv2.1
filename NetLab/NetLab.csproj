@@ -202,6 +202,7 @@
     <Compile Include="Controllers\DetalleCatalogoController.cs" />
     <Compile Include="Controllers\MicroRedController.cs" />
     <Compile Include="Controllers\MuestrasOdkCollectController.cs" />
+    <Compile Include="Controllers\OrdenMuestraController.cs" />
     <Compile Include="Controllers\OrdenNuevoController.cs" />
     <Compile Include="Controllers\PEED\PEEDController.cs" />
     <Compile Include="Controllers\PreRecepcionController.cs" />
@@ -240,7 +241,6 @@
     <Compile Include="Controllers\MuestraController.cs" />
     <Compile Include="Controllers\BancoSangreController.cs" />
     <Compile Include="Controllers\OrdenAnimalController.cs" />
-    <Compile Include="Controllers\OrdenMuestraController.cs" />
     <Compile Include="Controllers\ParentController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\OrdenController.cs" />
@@ -804,6 +804,7 @@
     <Content Include="QR\WFCodBar.aspx" />
     <Content Include="QR\WFCodBarra.aspx" />
     <Content Include="Rotativa\wkhtmltopdf.exe" />
+    <Content Include="Rotativa\wkhtmltopdfx.exe" />
     <Content Include="Scripts\App\AnalitoValor.js" />
     <Content Include="Scripts\App\AnalitoOpcion.js" />
     <Content Include="Scripts\App\AnalitoMetodo.js" />
@@ -1482,6 +1483,7 @@
     <Content Include="Views\Paciente\ResultadosSeroPrevalencia.cshtml" />
     <Content Include="Views\Muestra\ImprimirCodigosDesdeExcel.cshtml" />
     <Content Include="Views\Shared\Redireccionar.cshtml" />
+    <Content Include="Views\ReporteResultados\ReporteGenotipificacion.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

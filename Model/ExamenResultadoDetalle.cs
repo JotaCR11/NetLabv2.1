@@ -16,9 +16,6 @@ namespace Model
         public DateTime FechaEmision { get; set; }
         public string Validador { get; set; }
         public string Liberador { get; set; }
-
-
-
         public string TipodeMuestra { get; set; }
         public string Enfermedad { get; set; }
         public string nombreExamen { get; set; }
@@ -38,6 +35,7 @@ namespace Model
         public string EjecutorPr { get; set; }
         public string Plataforma { get; set; }
         public int Inacal { get; set; }
+        public string idExamen { get; set; }
     }
 
     [Serializable]

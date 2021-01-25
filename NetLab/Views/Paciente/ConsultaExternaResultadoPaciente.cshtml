@@ -16,12 +16,33 @@
         </legend>
         <div id="dvBusquedaUsuario">
             <div class="form-group">
+                <div>
+                    @Html.Label("Tipo de Documento:", new { @class = "-label col-xs-6 col-sm-3 col-md-2 col-lg-1" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @*@Html.DropDownList("tipoDocumento", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control input-sm" })*@
+                    @Html.DropDownList("tipoDocumento", new List<SelectListItem>
+                            {
+                            new SelectListItem{ Text="Ninguno", Value = "0", Selected = true },
+                            new SelectListItem{ Text="DNI", Value = "1" },
+                            new SelectListItem{ Text="Carnet de Extranjeria", Value = "2" },
+                            new SelectListItem{ Text="Pasaporte", Value = "3" },
+                            new SelectListItem{ Text="Menor sin identificar", Value = "4" },
+                            new SelectListItem{ Text="Adulto sin identificar", Value = "7" },
+                            new SelectListItem{ Text="Cedula de identidad", Value = "8" },
+                            new SelectListItem{ Text="Carné de Solicitante de Refugio", Value = "9" },
+                            new SelectListItem{ Text="Permiso Temporal de Permanencia", Value = "10" }
+                            }, new { @class = "form-control cmbxBusqueda" })
+                </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
                     @Html.Label("Documento:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-2" })
                 </div>
-                <div class="col-sm-1">
-                    @Html.TextBox("nroDocumento", "", new { @class = "form-control", autocomplete = "off" })
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.TextBox("nroDocumento", "", new { @class = "form-control", @readonly = "readonly", autocomplete = "off" })
                 </div>
+            </div>
+            <br /><br /><br />
+            <div class="form-group">
                 <div>
                     @Html.Label("Apellido Paterno:", new { @class = "-label col-xs-6 col-sm-3  col-md-2 col-lg-1" })
                 </div>
@@ -39,6 +60,11 @@
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
                     @Html.TextBox("nombre", "", new { @class = "form-control", autocomplete = "off" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                    <span>
+                        <img src="~/img/001_76.png" title="La búsqueda por apellidos o nombres debe ser por el dato exacto." />
+                    </span>
                 </div>
             </div><br /><br />
             <div class="form-group">
@@ -64,7 +90,25 @@
     @section Scripts {
     @Scripts.Render("~/Scripts/App/Paciente.js")
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
-
+        <script type="text/javascript">
+            $("#tipoDocumento").change(function () {
+                var tipoDocumento = $("#tipoDocumento").val();
+                if (tipoDocumento == 0) {
+                    $('#nroDocumento').attr('readonly', true);
+                    $('#apellidoPaterno').attr('readonly', false);
+                    $('#apellidoMaterno').attr('readonly', false);
+                    $('#nombre').attr('readonly', false);
+                } else {
+                    $('#nroDocumento').attr('readonly', false);
+                    $('#apellidoPaterno').attr('readonly', true);
+                    $('#apellidoMaterno').attr('readonly', true);
+                    $('#nombre').attr('readonly', true);
+                    $('#apellidoPaterno').val('');
+                    $('#apellidoMaterno').val('');
+                    $('#nombre').val('');
+                }
+            });
+        </script>
 
     }
 
