@@ -49,6 +49,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult ImprimirResultadosBusqueda(Guid idOrden, int idLaboratorio, string idexamen)
         {
+            string idhla = ConfigurationManager.AppSettings["idhla"];
             string lineacorte = string.Empty;
             try
             {
@@ -86,7 +87,7 @@ namespace NetLab.Controllers
                     lineacorte = " - antes de GetClientSello - ";
                     GetClientSello(laboratorioUsuario.IdLaboratorio);
                 }
-
+                
                 string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
                 lineacorte = string.Format(" - footer: {0} - ", footer);
                 string customSwitches = string.Format("--print-media-type " +
@@ -95,6 +96,10 @@ namespace NetLab.Controllers
                                                       "--footer-spacing \"10\" " +
                                                       "--footer-line  " +
                                                       "--footer-font-size \"10\" ", footer);
+
+                var control = examenes.Where(x => x.idExamen.ToString().ToUpper() == idhla).ToList();
+                ordenResultado.control = (control.Count > 0) ? 1 : 0;
+
                 var model = new ReporteResultadoViewModels
                 {
                     Orden = ordenResultado,
@@ -165,6 +170,7 @@ namespace NetLab.Controllers
         [HttpPost]
         public ActionResult ImprimirResultado(Guid idOrden, int idLaboratorio, string[] resultados)
         {
+            string idhla = ConfigurationManager.AppSettings["idhla"];
             try
             {
                 var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio);
@@ -293,7 +299,8 @@ namespace NetLab.Controllers
 
                 //string vista = "Index";
                 //vista = (resultados[0].ToString() == "3CB38222-93D3-46BC-A8BB-A36ADC5971D1") ? "ReporteGenotipificacion" : vista; 
-
+                var control = examenes.Where(x => x.idExamen.ToString().ToUpper() == idhla).ToList();
+                ordenResultado.control = (control.Count > 0) ? 1 : 0;
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
                 return new ViewAsPdf("Index", model)
                 {

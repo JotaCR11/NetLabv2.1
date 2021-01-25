@@ -67,6 +67,8 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno)
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml");
+
             if (Session["RegistroOrdenRecepcion"] != null)
             {
                 ViewBag.RegistroOrdenRecepcion = Session["RegistroOrdenRecepcion"];

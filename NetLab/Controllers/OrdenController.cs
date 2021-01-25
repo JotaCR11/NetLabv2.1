@@ -3039,6 +3039,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult Search(string codigoOrden = null)
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml");
             ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
 
