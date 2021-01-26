@@ -181,6 +181,7 @@ namespace Model.ViewData
         public string ConfechaNacimiento { get; set; }
         public string nombrePaciente { get; set; }
         public int EdadAnios { get; set; }
+        public string direccionPaciente { get; set; }
         public string ConSexo { get; set; }
         public string ConTipoMuestra { get; set; }
         public string nombreEnfermedad { get; set; }
