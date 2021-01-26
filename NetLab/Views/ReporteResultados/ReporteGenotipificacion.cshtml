@@ -2,12 +2,17 @@
 
 @{
     Layout = null;
-        var Texto = "";
+    var Texto = "";
     string mensajeobservacion = string.Empty;
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
     {
         mensajeobservacion = ViewBag.MensajeObservacion;
     }
+
+    var examenes = Model.Examenes;
+    var muestras = Model.Muestras;
+    int nrosecuencia = 0;
+    string CodigoParent = string.Empty;
 }
 
 <!DOCTYPE html>
@@ -274,28 +279,21 @@
         </div>
 
     </div>
-
-
     <br />
     <br />
 
-@{ 
-    var examenes = Model.Examenes;
-    var muestras = Model.Muestras;
-    int nrosecuencia = 0;
-
-    if (examenes.Any())
+    @if (examenes.Any())
     {
         <div class="block">
-            <table style="width: 900px">
-                <tr style="background-color: lightgray">
-                    <th style="border-right-style: hidden">
+            <table style="width: 900px;">
+                <tr style="background-color: lightgray;">
+                    <th style="border-right-style: hidden;">
                         TIPO DE MUESTRA PRIMARIA:
                         <label>
                             @Html.DisplayFor(modelItem => muestras[0].tipodeMuestra)
                         </label>
                     </th>
-                    <th style="border-right-style: hidden">
+                    <th style="border-right-style: hidden;">
                         FECHA DE OBTENCIÓN:
                         <label>
                             @Html.DisplayFor(modelItem => muestras[0].FechaHoraColeccion)
@@ -309,8 +307,8 @@
                     </th>
                 </tr>
             </table>
-            <table style="width: 900px">
-                <tr style="background-color: lightgray">
+            <table style="width: 900px;">
+                <tr style="background-color: lightgray;">
                     <th width="85px">FECHA DE RESULTADO </th>
                     <th width="100px">ANÁLISIS</th>
                     <th width="100px">COMPONENTE</th>
@@ -325,18 +323,166 @@
                     <td>@examenes[0].interpretacion</td>
                 </tr>
             </table>
-            <table style="width: 900px">
-                <tr style="background-color: lightgray">
-                    <th width="900px" colspan="4">RESULTADOS</th>
+            <table style="width: 900px;">
+                <tr style="background-color: lightgray;">
+                    <th colspan="2">RESULTADO DE MUTACIONES DE RESISTENCIA EN LA PROTEASA (IP)</th>
+                    <th colspan="2">RESULTADO DE MUTACIONES DE RESISTENCIA EN LA TRANSCRIPTASA REVERSA (TR)</th>
+                    <th colspan="2">INHIBIDORES DE LA TRANSFERENCIA DE LA CADENA DE LA INTEGRASA</th>
                 </tr>
                 <tr>
-
+                    <td>INHIBIDORES DE LA PROTEASA (IP)</td>
+                    <td>@string.Join(" - ", @examenes[0].ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "2796").Select(s=> s.Glosa))</td>
+                    <td>INHIBIDORES NUCLEOSIDOS DE LA TRANSCRIPTASA RESERVA (INTR)</td>
+                    <td>@string.Join(" - ", @examenes[0].ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "2858").Select(s => s.Glosa))</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4112))
+                    {
+                        <td>INDETERMINADO</td>
+                        <td></td>
+                    }
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4113))
+                    {
+                        <td colspan="2">OTRAS DROGAS INTEGRASA</td>
+                    }
+                </tr>
+                <tr>
+                    <td>ATAZANAVIR (ATV/r)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2804").Glosa</td>
+                    <td>ABACAVIR (ABC)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2863").Glosa</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4113))
+                    {
+                        <td>BICTEGRAVIR (BIC)</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2937").Glosa</td>
+                    }
+                    else
+                    {
+                        <td></td>
+                        <td></td>
+                    }
+                </tr>
+                <tr>
+                    <td>DARUNAVIR (DRV/r)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2805").Glosa</td>
+                    <td>ZIDOVUDINA (AZT / ZDV)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2864").Glosa</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4113))
+                    {
+                        <td>DOLUTEGRAVIR (DTG)</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2938").Glosa</td>
+                    }
+                    else
+                    {
+                        <td></td>
+                        <td></td>
+                    }
+                </tr>
+                <tr>
+                    <td>FOSAMPRENAVIR (FPV/r)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2812").Glosa</td>
+                    <td>ESTAVUDINA (D4T)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2865").Glosa</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4113))
+                    {
+                        <td>ELVITEGRAVIR (EVG)</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2939").Glosa</td>
+                    }
+                    else
+                    {
+                        <td></td>
+                        <td></td>
+                    }
+                </tr>
+                <tr>
+                    <td>INDINAVIR (IDV/r)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2813").Glosa</td>
+                    <td>DIDANOSINA (DDI)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2866").Glosa</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4113))
+                    {
+                        <td>RALTEGRAVIR (RAL)</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2940").Glosa</td>
+                    }
+                    else
+                    {
+                        <td></td>
+                        <td></td>
+                    }
+                </tr>
+                <tr>
+                    <td>LOPINAVIR (LPV/r)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2814").Glosa</td>
+                    <td>EMTRICITABINA (FTC)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2867").Glosa</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>NELFINAVIR (NFV/r)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2815").Glosa</td>
+                    <td>LAMIVUDINA (3TC)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2868").Glosa</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>SAQUINAVIR (SQV/r)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2816").Glosa</td>
+                    <td>TENOFOVIR (TDF)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2869").Glosa</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>TIPRANAVIR (TPV/r)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2817").Glosa</td>
+                    <td>INHIBIDORES NO NUCLEOSIDOS TRANSCRIPTASA RESERVA (INNTR)</td>
+                    <td>@string.Join(" - ", @examenes[0].ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "2870").Select(s => s.Glosa))</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td>DORAVIRINA</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2876").Glosa</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td>EFAVIRENZ (EFV)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2872").Glosa</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td>ETRAVIRINA (ETR)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2873").Glosa</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td>NEVIRAPINA (NVP)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2874").Glosa</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td>RILPIVIRINA (RPV)</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2875").Glosa</td>
+                    <td></td>
+                    <td></td>
                 </tr>
             </table>
         </div>
     }
-}
-
 
     <div style="height: 70px"></div>
     <div class="block">
