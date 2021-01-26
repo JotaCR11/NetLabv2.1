@@ -19,13 +19,13 @@
                     <tr>
                         <td>@item.Panel.NroCodigo</td>
                         <td>@item.Panel.OrdenamientoString</td>
-                        <td>@item.LaboratorioEvaluado.Nombre</td>
+                        <td>@item.LaboratorioEvaluado.Nombre - @item.LaboratorioEvaluado.Direccion</td>
                         <td>
                             @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
                             {
                                 @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
                                 @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
-                                @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Constancia" })
+                                @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
                             }
                         </td>
                     </tr>
