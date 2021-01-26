@@ -1712,5 +1712,20 @@ namespace NetLab.Controllers
                 return new ExcelResult(wb, "DatosNominalesINS");
             }
         }
+
+        public ActionResult OrdenConsultaResultadoCovid(string page, string codigoOrden, string codigoMuestra, string documentoIdentidad,
+                                                                      string nombrePaciente, string apePatPaciente, string apeMatPaciente)
+        {
+            if (page == null)
+            {
+                return View();
+            }
+            else
+            {
+                var bl = new ConsultaResultadosBl();
+                var orden = bl.OrdenConsultaResultadoCovid(Logueado.idUsuario, codigoOrden, codigoMuestra, documentoIdentidad, nombrePaciente, apeMatPaciente, apeMatPaciente);
+                return View(orden);
+            }            
+        }
     }
 }

@@ -3332,5 +3332,93 @@ namespace DataLayer
             ExecuteNonQuery(objCommand);
         }
 
+        public List<EnfermedadResultados> OrdenConsultaResultadoCovid(int idUsuario, string codigoOrden, string codigoMuestra, string documentoIdentidad, 
+                                                                      string nombrePaciente, string apePatPaciente, string apeMatPaciente)
+        {
+            var listaOrdenes = new List<EnfermedadResultados>();
+            var cnn = "";
+            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
+            {
+                if (c.Name.StartsWith("DefaultConnection"))
+                {
+                    cnn = c.Name;
+                }
+
+            }
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_OrdenesConsultaResultadosCovid", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@IdUsuario", System.Data.SqlDbType.VarChar)).Value = idUsuario;
+                    comando.Parameters.Add(new SqlParameter("@CodigoOrden", System.Data.SqlDbType.VarChar)).Value = codigoOrden;
+                    comando.Parameters.Add(new SqlParameter("@CodigoMuestra", System.Data.SqlDbType.VarChar)).Value = codigoMuestra;
+                    comando.Parameters.Add(new SqlParameter("@NroDocumento", System.Data.SqlDbType.VarChar)).Value = documentoIdentidad;
+                    comando.Parameters.Add(new SqlParameter("@NombrePaciente", System.Data.SqlDbType.VarChar)).Value = nombrePaciente;
+                    comando.Parameters.Add(new SqlParameter("@ApepatPaciente", System.Data.SqlDbType.VarChar)).Value = apePatPaciente;
+                    comando.Parameters.Add(new SqlParameter("@ApematPaciente", System.Data.SqlDbType.VarChar)).Value = apeMatPaciente;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new EnfermedadResultados();
+                                obj.ConFechaSolicitud = reader["FechaSolicitud"].ToString();
+                                obj.codigoOrden = reader["codigoOrden"].ToString();
+                                obj.codigoMuestra = reader["codificacion"].ToString();
+                                obj.ConDepartamentoOrigen = reader["EESSDepOrigen"].ToString();
+                                obj.ConProvinciaOrigen = reader["EESSProvOrigen"].ToString();
+                                obj.ConDistritoOrigen = reader["EESSDistOrigen"].ToString();
+                                obj.ConDisaOrigen = reader["EESSDisaOrigen"].ToString();
+                                obj.ConRedOrigen = reader["EESSRedOrigen"].ToString();
+                                obj.ConMicroRedOrigen = reader["EESSMicroRedOrigen"].ToString();
+                                obj.ConEstablecimientoSolicitante = reader["EstablecimientoOrigen"].ToString();
+                                obj.ConDepartamentoDestino = reader["EESSDepDestino"].ToString();
+                                obj.ConProvinciaDestino = reader["EESSProvDestino"].ToString();
+                                obj.ConDistritoDestino = reader["EESSDistDestino"].ToString();
+                                obj.ConDisaDestino = reader["EESSDisaDestino"].ToString();
+                                obj.ConRedDestino = reader["EESSRedDestino"].ToString();
+                                obj.ConMicroRedDestino = reader["EESSMicroRedDestino"].ToString();
+                                obj.nombreEstablecimiento = reader["EESS_LAB_Destino"].ToString();
+                                obj.nroDocumento = reader["DocIdentidad"].ToString();
+                                obj.ConfechaNacimiento = reader["fechaNacimiento"].ToString();
+                                obj.nombrePaciente = reader["nombrePaciente"].ToString();
+                                obj.EdadAnios = (int)reader["edad"];
+                                obj.direccionPaciente = reader["direccionActual"].ToString();
+                                obj.ConTipoMuestra = reader["TipoMuestra"].ToString();
+                                obj.nombreEnfermedad = reader["Enfermedad"].ToString();
+                                obj.nombreExamen = reader["nombreExamen"].ToString();
+                                obj.ConComponente = reader["Componente"].ToString();
+                                obj.ConFechaHoraColeccion = reader["FechaHoraColeccion"].ToString();
+                                obj.ConFechaHoraRecepcionROM = reader["FechaRecepcionROM"].ToString();
+                                obj.ConFechaHoraRecepcionLAB = reader["FechaHoraRecepcionLAB"].ToString();
+                                obj.ConFechaHoravalidado = reader["FechaHoraValidado"].ToString();
+                                obj.ConMuestraConforme = reader["MuestraConforme"].ToString();
+                                obj.criteriosRechazo = reader["CriteriosRechazo"].ToString();
+                                obj.ConnResultado = reader["convResultado"].ToString();
+                                obj.ConEstatusE = reader["EstatusResultado"].ToString();
+                                listaOrdenes.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaOrdenes;
+        }
     }
 }
