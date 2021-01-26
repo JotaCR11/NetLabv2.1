@@ -1485,6 +1485,7 @@
     <Content Include="Views\Muestra\ImprimirCodigosDesdeExcel.cshtml" />
     <Content Include="Views\Shared\Redireccionar.cshtml" />
     <Content Include="Views\ReporteResultados\ReporteGenotipificacion.cshtml" />
+    <Content Include="Views\ConsultaResultados\OrdenConsultaResultadoCovid.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

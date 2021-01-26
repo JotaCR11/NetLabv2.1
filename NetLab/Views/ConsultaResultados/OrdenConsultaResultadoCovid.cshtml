@@ -1,0 +1,178 @@
+﻿@model List<Model.ViewData.EnfermedadResultados>
+
+@{
+    ViewBag.Title = "Consulta Resultados Covid";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>OrdenConsultaResultadoCovid</title>
+</head>
+<body>
+    @using (Html.BeginForm("OrdenConsultaResultadoCovid", "ConsultaResultados", FormMethod.Get))
+    {
+        <fieldset class="default">
+            <legend class="default">
+                CONSULTA RESULTADOS CORONAVIRUS
+            </legend>
+            <div>
+                <div class="form-group">
+                    <div>
+                        @Html.Label("Código Orden:", new { @class = "-label col-xs-6 col-sm-3 col-md-2 col-lg-1" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("codigoOrden", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                        @Html.Label("Código Muestra:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-3" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("codigoMuestra", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                        @Html.Label("Documento Identidad:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-3" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("documentoIdentidad", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                    </div>
+                </div>
+                <br /><br /><br />
+                <div class="form-group">
+                    <div>
+                        @Html.Label("Apellido Paterno:", new { @class = "-label col-xs-6 col-sm-3  col-md-2 col-lg-1" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("apePatPaciente", "", new { @class = "form-control input-sm keypresssearch", autocomplete = "off" })
+                    </div>
+                    <div>
+                        @Html.Label("Apellido Materno:", new { @class = "-label col-xs-6 col-sm-3  col-md-3 col-lg-1" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("apeMatPaciente", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                    </div>
+                    <div>
+                        @Html.Label("Nombre:", new { @class = "-label col-xs-6 col-sm-3  col-md-3 col-lg-1" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("nombrePaciente", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                    </div>
+                    <input hidden="hidden" name="page" value="1" />
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-5">
+                        <button class="btn btn-primary" id="btnBuscar" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                        <span>
+                            <img src="~/img/001_76.png" title="Debe ingresar mínimo 8 caracteres para búsqueda por Nro. Documento." />
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    }
+        @if (Model != null)
+        {
+            <table id="dtPacienteBusqueda" border="1">
+                <thead>
+                    <tr>
+                        <th> Fecha Solicitud</th>
+                        <th> Código Orden</th>
+                        <th> Código Muestra</th>
+                        <th> Departamento Origen</th>
+                        <th> Provincia Origen</th>
+                        <th> Distrito Origen</th>
+                        <th> Disa Origen</th>
+                        <th> Red Origen</th>
+                        <th> Micro Red Origen</th>
+                        <th> EE.SS Origen</th>
+                        <th> Departamento Destino</th>
+                        <th> Provincia Destino</th>
+                        <th> Distrito Destino</th>
+                        <th> Disa Destino</th>
+                        <th> Red Destino</th>
+                        <th> Micro Red Destino</th>
+                        <th> EESS / LAB Destino </th>
+                        <th> Documento Identidad </th>
+                        <th> Fecha Nacimiento </th>
+                        <th> Paciente </th>
+                        <th> Edad</th>
+                        <th> Dirección</th>
+                        <th> Tipo Muestra</th>
+                        <th> Enfermedad</th>
+                        <th> Examen</th>
+                        <th> Componente</th>
+                        <th> Fecha Colección</th>
+                        <th> Fecha Recepción ROM</th>
+                        <th> Fecha Recepción LAB</th>
+                        <th> Fecha Verificación</th>
+                        <th> Muestra Conforme</th>
+                        <th> Criterio de Rechazo</th>
+                        <th> Resultado</th>
+                        <th> Estado Resultado</th>
+                    </tr>
+                </thead>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.ConFechaSolicitud)</td>
+                        <td>@Html.DisplayFor(modelItem => item.codigoOrden)</td>
+                        <td>@Html.DisplayFor(modelItem => item.codigoMuestra)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConDisaOrigen)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConRedOrigen)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConMicroRedOrigen)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConDepartamentoDestino)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConProvinciaDestino)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConDistritoDestino)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConDisaDestino)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConRedDestino)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConMicroRedDestino)</td>
+                        <td>@Html.DisplayFor(modelItem => item.nombreEstablecimiento)</td>
+                        <td>@Html.DisplayFor(modelItem => item.nroDocumento)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConfechaNacimiento)</td>
+                        <td>@Html.DisplayFor(modelItem => item.nombrePaciente)</td>
+                        <td>@Html.DisplayFor(modelItem => item.EdadAnios)</td>
+                        <td>@Html.DisplayFor(modelItem => item.direccionPaciente)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConTipoMuestra)</td>
+                        <td>@Html.DisplayFor(modelItem => item.nombreEnfermedad)</td>
+                        <td>@Html.DisplayFor(modelItem => item.nombreExamen)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConComponente)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConMuestraConforme)</td>
+                        <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConnResultado)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ConEstatusE)</td>
+                    </tr>
+                }
+            </table>
+
+        }
+    </body>
+</html>
+
+@section Scripts {
+    <link rel='stylesheet' href='~/Content/dpLoading-2.x-min.css' />
+    <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
+    <script src='~/Scripts/dpLoading-2.x-min.js'></script>
+
+    <script type="text/javascript">
+        $('#dtPacienteBusqueda').DataTable({
+                "scrollY": "600px",
+                "scrollX": "200px",
+                "scrollCollapse": true,
+                "searching": true,
+            });
+            $('.dataTables_length').addClass('bs-select');
+
+    </script>
+}
