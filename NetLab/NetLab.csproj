@@ -1061,6 +1061,7 @@
     <Content Include="Views\ProtocoloLaboratorio\Protocolo.cshtml" />
     <Content Include="Views\RecepcionMuestraKobo\Index.cshtml" />
     <Content Include="Views\ReporteResultados\PrintFooter.html" />
+    <Content Include="Views\ReporteResultados\PrintHeader.html" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>

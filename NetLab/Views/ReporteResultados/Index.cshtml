@@ -23,6 +23,8 @@
     {
         inacal = 1;
     }
+
+    int idhla = ViewBag.idhla != "" ? 1 : 0;
 }
 <!DOCTYPE html>
 <html>
@@ -620,7 +622,7 @@
         }
         <br />
         @{
-            if (Model.Orden.control == 1)
+            if (Model.Orden.control == 1 && idhla == 1)
             {
                 <div class="block" style="border: 1px solid #000000;height:60px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
                     <div style="text-align:left; padding-left:10px;padding-right:10px;">

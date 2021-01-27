@@ -1723,7 +1723,7 @@ namespace NetLab.Controllers
             else
             {
                 var bl = new ConsultaResultadosBl();
-                var orden = bl.OrdenConsultaResultadoCovid(Logueado.idUsuario, codigoOrden, codigoMuestra, documentoIdentidad, nombrePaciente, apeMatPaciente, apeMatPaciente);
+                var orden = bl.OrdenConsultaResultadoCovid(Logueado.idUsuario, codigoOrden, codigoMuestra, documentoIdentidad, nombrePaciente, apePatPaciente, apeMatPaciente);
                 return View(orden);
             }            
         }
