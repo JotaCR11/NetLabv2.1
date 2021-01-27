@@ -13,6 +13,13 @@
     var muestras = Model.Muestras;
     int nrosecuencia = 0;
     string CodigoParent = string.Empty;
+
+    if (Model.Orden.control == 1)
+    {
+        mensajeobservacion = "Cualquier consulta técnica adicional llamar a MSc Susan Espetia Anco, Responsable del Área de Genotipificación de VIH, 7480000 anexo 1586.";
+    }
+
+    int idhla = ViewBag.idhla != "" ? 1 : 0;
 }
 
 <!DOCTYPE html>
@@ -55,78 +62,17 @@
                         <span>&nbsp;</span>
                     }
                 </div>
-                <div>
-                    @*@if (Model.Laboratorio.IdDisa != "0 ")
-                        {
-                        <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
-                        }*@
-                    @if (Model.Laboratorio.CodigoInstitucion == 12)
-                    {
-                        if (Model.Laboratorio.CodigoUnico == "00011875")
-                        {
-                            <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                        }
-                        else if (Model.Laboratorio.IdDisa != "6 ")
-                        {
-                            <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                        }
-                        else
-                        {
-                            <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
-                        }
 
-                        @*if (Model.Laboratorio.IdDisa != "6 ")
-                            {
-                                <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                            }
-                            else if (Model.Laboratorio.CodigoUnico == "00011875")
-                            {
-                                <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                            }
-                            else
-                            {
-                                <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
-                            }*@
-                    }
-                    else if (Model.Laboratorio.CodigoInstitucion == 17)
-                    {
-                        <span style="font-size:medium;text-transform:uppercase">LABORATORIO PRIVADO</span>
-                    }
-
-                    else if (Model.Laboratorio.IdDisa != "0 " && Model.Laboratorio.CodigoUnico != "00008720" && Model.Laboratorio.CodigoUnico != "00008265" && Model.Laboratorio.CodigoUnico != "00008652")
-                    {
-                        <span style="font-size:medium;text-transform:uppercase">@Model.Laboratorio.nombreDisa</span>
-                    }
-                    else if (Model.Laboratorio.CodigoUnico == "00008720" || Model.Laboratorio.CodigoUnico == "00008265" && Model.Laboratorio.CodigoUnico != "00008652")
-                    {
-                        <span style="font-size:medium;text-transform:uppercase">SEGURO SOCIAL DE SALUD - ESSALUD</span>
-                    }
-
-                </div>
                 <div>
                     @if (Model.Laboratorio.CodigoInstitucion == 20)
                     {
                         <span style="font-size:small">CENTRO NACIONAL DE SALUD PUBLICA</span>
                     }
-                    else if (Model.Laboratorio.IdRed == "0 ")
-                    {
-                        <span>&nbsp;</span>
-                    }
-                    else if (Model.Laboratorio.CodigoInstitucion == 13)
-                    {
-                        <span style="font-size:medium">@Model.Laboratorio.nombreRed </span>
-                    }
-                    else
-                    {
-                        <span style="font-size:medium">RED DE SALUD @Model.Laboratorio.nombreRed </span>
-                    }
+
                 </div>
                 <div>
                     <span style="font-size:small">@Model.Laboratorio.Nombre</span>
-                    @if (Model.Laboratorio.CodigoUnico == "00018522")
-                    {
-                        <br /><span style="font-size:small">RAZON SOCIAL: UNILABS PATHOLOGY DIAGNOSTICS SERVICES S.A.C.</span>
-                    }
+
                 </div>
             </div>
             <div class="column-right" style="width:30%">
@@ -328,10 +274,22 @@
                     <th colspan="2">INHIBIDORES DE LA TRANSFERENCIA DE LA CADENA DE LA INTEGRASA</th>
                 </tr>
                 <tr>
-                    <td>INHIBIDORES DE LA PROTEASA (IP)</td>
-                    <td>@string.Join(" - ", @examenes[0].ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "2796").Select(s=> s.Glosa))</td>
-                    <td>INHIBIDORES NUCLEOSIDOS DE LA TRANSCRIPTASA RESERVA (INTR)</td>
-                    <td>@string.Join(" - ", @examenes[0].ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "2858").Select(s => s.Glosa))</td>
+                    <td colspan="2">INHIBIDORES DE LA PROTEASA (IP)</td>
+                    <td colspan="2">INHIBIDORES NUCLEOSIDOS DE LA TRANSCRIPTASA RESERVA (INTR)</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4112))
+                    {
+                        <td>INDETERMINADO</td>
+                    }
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4113))
+                    {
+                        <td colspan="2">OTRAS DROGAS INTEGRASA</td>
+                    }
+                </tr>
+                <tr>
+                    <td>Mutaciones de resistencia principales a IP</td>
+                    <td width="100">@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2797).Glosa</td>
+                    <td>Mutaciones de resistencia a INTR</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2861).Glosa</td>
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4112))
                     {
                         <td>INDETERMINADO</td>
@@ -339,7 +297,40 @@
                     }
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4113))
                     {
-                        <td colspan="2">OTRAS DROGAS INTEGRASA</td>
+                        <td>Mutaciones de resistencia principales a IN</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 4170).Glosa</td>
+                    }
+                </tr>
+                <tr>
+                    <td>Mutaciones de resistencia secundarias a IP</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2798).Glosa</td>
+                    <td>Otras mutaciones en la Transcriptasa Reversa:</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2862).Glosa</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4112))
+                    {
+                        <td>INDETERMINADO</td>
+                        <td></td>
+                    }
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4113))
+                    {
+                        <td>Mutaciones de resistencia accesorias a IN</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 4171).Glosa</td>
+                    }
+                </tr>
+                <tr>
+                    <td>Otras mutaciones en la Proteasa</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2799).Glosa</td>
+                    <td></td>
+                    <td></td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4112))
+                    {
+                        <td>INDETERMINADO</td>
+                        <td></td>
+                    }
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 4113))
+                    {
+                        <td>Otras mutaciones</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 4172).Glosa</td>
                     }
                 </tr>
                 <tr>
@@ -433,8 +424,15 @@
                 <tr>
                     <td>TIPRANAVIR (TPV/r)</td>
                     <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2817").Glosa</td>
-                    <td>INHIBIDORES NO NUCLEOSIDOS TRANSCRIPTASA RESERVA (INNTR)</td>
-                    <td>@string.Join(" - ", @examenes[0].ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "2870").Select(s => s.Glosa))</td>
+                    <td colspan="2">INHIBIDORES NO NUCLEOSIDOS TRANSCRIPTASA RESERVA (INNTR)</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td>Mutaciones de resistencia a INNTR</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2871).Glosa</td>
                     <td></td>
                     <td></td>
                 </tr>
@@ -481,7 +479,13 @@
             </table>
         </div>
     }
-
+    <br /><br /><br />
+    @if (!string.IsNullOrWhiteSpace(mensajeobservacion))
+    {
+    <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
+        <p style="font-weight:bold;">@mensajeobservacion</p>
+    </div><br />
+    }
     <div style="height: 70px"></div>
     <div class="block">
         <div class="column2-left" style="margin-top: 25px !important;">
@@ -511,14 +515,7 @@
             <div class="row">
                 <div style="display: inline-block">
 
-                    @if (Model.Laboratorio.CodigoUnico == "00008720")
-                    {
-                        <img src="@ViewBag.ImageSello" alt="" width="200" height="100" />
-                    }
-                    else
-                    {
-                        <img src="@ViewBag.ImageSello" alt="" width="100" height="100" />
-                    }
+                    <img src="@ViewBag.ImageSello" alt="" width="100" height="100" />
                 </div>
             </div>
         </div>

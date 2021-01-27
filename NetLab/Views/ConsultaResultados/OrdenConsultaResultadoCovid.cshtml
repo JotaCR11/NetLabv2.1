@@ -166,6 +166,31 @@
     <script src='~/Scripts/dpLoading-2.x-min.js'></script>
 
     <script type="text/javascript">
+        $("#btnBuscar").on("click", function () {
+            var codigo = $('#codigoOrden').val().trim();
+            var muestra = $('#codigoMuestra').val().trim();
+            var dni = $('#documentoIdentidad').val().trim();
+            var apePatPaciente = $('#apePatPaciente').val().trim();
+            var apeMatPaciente = $('#apeMatPaciente').val().trim();
+            var nombrePaciente = $('#nombrePaciente').val().trim();
+
+            if (codigo == '' && muestra == '' && dni == '' && apePatPaciente == '' && apeMatPaciente == '' && nombrePaciente == '') {
+                alert('Debe ingresar algún dato de búsqueda.');
+                return false;
+            }
+            if (apePatPaciente != '') {
+                if (nombrePaciente == '' && apeMatPaciente == '') {
+                    alert('Debe ingresar el apellido materno o nombre');
+                    false;
+                }
+            }
+            if (apeMatPaciente != '') {
+                if (nombrePaciente == '' && apePatPaciente == '') {
+                    alert('Debe ingresar el apellido paterno o nombre');
+                    false;
+                }
+            }
+        });
         $('#dtPacienteBusqueda').DataTable({
                 "scrollY": "600px",
                 "scrollX": "200px",
