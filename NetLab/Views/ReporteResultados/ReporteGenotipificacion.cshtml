@@ -11,12 +11,11 @@
 
     var examenes = Model.Examenes;
     var muestras = Model.Muestras;
-    int nrosecuencia = 0;
     string CodigoParent = string.Empty;
 
     if (Model.Orden.control == 1)
     {
-        mensajeobservacion = "Cualquier consulta técnica adicional llamar a MSc Susan Espetia Anco, Responsable del Área de Genotipificación de VIH, 7480000 anexo 1586.";
+        mensajeobservacion = "Cualquier consulta técnica adicional llamar al Área de Genotipificación de VIH, 7480000 anexo 1586.";
     }
 
     int idhla = ViewBag.idhla != "" ? 1 : 0;
@@ -230,6 +229,18 @@
 
     @if (examenes.Any())
     {
+        int nrosecuencia = 0;
+        nrosecuencia = examenes.OrderByDescending(x => x.NroSecuencia).FirstOrDefault().NroSecuencia;
+        foreach (var item in examenes.Distinct())
+        {
+            if (item.NroSecuencia != nrosecuencia)
+            {
+                if (item.nroInforme != 0)
+                {
+                    Texto = "Este informe reemplaza al Informe Nro: " + item.nroInforme;
+                }
+            }
+        }
         <div class="block">
             <table style="width: 900px;">
                 <tr style="background-color: lightgray;">
@@ -482,9 +493,9 @@
     <br /><br /><br />
     @if (!string.IsNullOrWhiteSpace(mensajeobservacion))
     {
-    <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
-        <p style="font-weight:bold;">@mensajeobservacion</p>
-    </div><br />
+        <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
+            <p style="font-weight:bold;">@mensajeobservacion</p>
+        </div><br />
     }
     <div style="height: 70px"></div>
     <div class="block">

@@ -52,6 +52,7 @@ namespace NetLab.Controllers
             string idhla = ConfigurationManager.AppSettings["idhla"];
             string idexamengeno = ConfigurationManager.AppSettings["idexamengeno"];
             string idGenoIntegresa = ConfigurationManager.AppSettings["idGenoIntegresa"];
+            string idTropismo = ConfigurationManager.AppSettings["idTropismo"];
             Guid idExamenGeno = Guid.Parse(idexamengeno);
             string lineacorte = string.Empty;
             try
@@ -101,7 +102,7 @@ namespace NetLab.Controllers
                                                       "--footer-font-size \"10\" ", footer);
 
                 var control = examenes.Where(x => x.idExamen.ToString().ToUpper() == idhla || x.idExamen.ToString().ToUpper()==idGenoIntegresa || 
-                                             x.idExamen.ToString().ToUpper() == idexamengeno).ToList();
+                                             x.idExamen.ToString().ToUpper() == idexamengeno || x.idExamen.ToString().ToUpper() == idTropismo).ToList();
                 ordenResultado.control = (control.Count > 0) ? 1 : 0;
 
                 var model = new ReporteResultadoViewModels
@@ -184,6 +185,7 @@ namespace NetLab.Controllers
             string idhla = ConfigurationManager.AppSettings["idhla"];
             string idexamengeno = ConfigurationManager.AppSettings["idexamengeno"];
             string idGenoIntegresa = ConfigurationManager.AppSettings["idGenoIntegresa"];
+            string idTropismo = ConfigurationManager.AppSettings["idTropismo"];
             Guid idExamenGeno = Guid.Parse(idexamengeno);
             try
             {
@@ -314,7 +316,7 @@ namespace NetLab.Controllers
                 //string vista = "Index";
                 //vista = (resultados[0].ToString() == "3CB38222-93D3-46BC-A8BB-A36ADC5971D1") ? "ReporteGenotipificacion" : vista; 
                 var control = examenes.Where(x => x.idExamen.ToString().ToUpper() == idhla || x.idExamen.ToString().ToUpper() == idGenoIntegresa ||
-                                              x.idExamen.ToString().ToUpper() == idexamengeno).ToList();
+                                              x.idExamen.ToString().ToUpper() == idexamengeno || x.idExamen.ToString().ToUpper() == idTropismo).ToList();
                 ordenResultado.control = (control.Count > 0) ? 1 : 0;
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
                 string vista = "Index";
