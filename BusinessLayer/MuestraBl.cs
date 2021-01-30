@@ -1,5 +1,7 @@
 ﻿using DataLayer;
 using Model;
+using System.Collections.Generic;
+using static Model.ViewData.MuestraCodificacionVd;
 
 namespace BusinessLayer
 {
@@ -69,6 +71,12 @@ namespace BusinessLayer
         {
             var dal = new MuestraDal();
             dal.GenerarCodigosMasivo(cantidad, idEstablecimiento, idUsuario, icodigoLineal);
+        }
+
+        public List<CodigosGenerados> GenerarCodigosMasivoRetorno(int cantidad, int idEstablecimiento, int idUsuario)
+        {
+            var dal = new MuestraDal();
+            return dal.GenerarCodigosMasivoRetorno(cantidad, idEstablecimiento, idUsuario);
         }
     }
 }

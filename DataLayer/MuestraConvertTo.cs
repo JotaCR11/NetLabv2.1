@@ -3,6 +3,7 @@ using Framework.DAL;
 using System.Data;
 using System.Linq;
 using Model;
+using static Model.ViewData.MuestraCodificacionVd;
 
 namespace DataLayer
 {
@@ -109,5 +110,17 @@ namespace DataLayer
                     }).ToList();
         }
 
+        public static List<CodigosGenerados> ObtenerCodigosGenerados(DataTable dataTable)
+        {
+            if (dataTable.Rows.Count == 0)
+                return null;
+
+            return (from DataRow row in dataTable.Rows
+                    select new CodigosGenerados
+                    {
+                        Codificacion = row["codificacion"].ToString(),
+                        CodigoLineal = row["codigoLineal"].ToString()
+                    }).ToList();
+        }
     }
 }

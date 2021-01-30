@@ -1,0 +1,54 @@
+﻿@using Model.ViewData
+@model List<MuestraCodificacionVd.CodigosGenerados>
+
+<style type="text/css">
+    th {
+        text-align: center !important;
+    }
+
+    th, td {
+        padding: 5px !important;
+    }
+
+    .tablacodigos {
+        padding-top: 5px;
+        clear: both;
+        width: 300px;
+        height: 500px;
+        overflow-y: auto;
+    }
+</style>
+
+<div style="clear:both;">
+    <div class="row" style="padding-top:5px;clear: both;">
+        <div class="col-sm-offset-1 col-xs-10 col-md-1">
+            <button id="btnExportar" class="lnkForm btn btn-primary" href="#"><span class="fa fa-file-excel-o" aria-hidden="true"></span> Exportar Códigos Generados </button>
+            <form id="frmExportar" method="post" action="@(Url.Action("ExportarCodigosExcel", "MuestraCodificacion", null, Request.Url.Scheme))" target="_blank">
+                <input name="codigosgeneradosjson" id="codigosgeneradosjson" type="hidden" value="@ViewBag.CodigosGenerados" />
+                <a hidden id="lnkImprimir" href="#" class="lnkForm fa fa-file-excel-o">Exportar</a>
+            </form>
+        </div>
+        <div class="col-sm-offset-1 col-xs-10 col-md-1">
+            <button id="btnImprimir" class="lnkForm btn btn-primary" href="#"><span class="fa fa-print" aria-hidden="true"></span> Imprimir Códigos Generados </button>
+            <form id="frmImprimir" method="post" action="@(Url.Action("ImprimirCodigosExcel", "MuestraCodificacion", null, Request.Url.Scheme))" target="_blank">
+                <input name="codigosgeneradosjson" id="codigosgeneradosjson" type="hidden" value="@ViewBag.CodigosGenerados" />
+                <a hidden id="lnkImprimir" href="#" class="lnkForm fa fa-file-excel-o">Imprimir</a>
+            </form>
+        </div>
+    </div>
+    <div class="row col-sm-offset-1 col-xs-10 col-md-7 tablacodigos">
+        <table>
+            <tr>
+                <th>Codigo QR</th>
+                <th>Codigo Lineal</th>
+            </tr>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Codificacion</td>
+                    <td>@item.CodigoLineal</td>
+                </tr>
+            }
+        </table>
+    </div>
+</div>

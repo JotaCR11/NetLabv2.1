@@ -201,6 +201,7 @@
     <Compile Include="Controllers\MaterialController.cs" />
     <Compile Include="Controllers\DetalleCatalogoController.cs" />
     <Compile Include="Controllers\MicroRedController.cs" />
+    <Compile Include="Controllers\MuestraCodificacionController.cs" />
     <Compile Include="Controllers\MuestrasOdkCollectController.cs" />
     <Compile Include="Controllers\OrdenMuestraController.cs" />
     <Compile Include="Controllers\OrdenNuevoController.cs" />
@@ -1487,6 +1488,9 @@
     <Content Include="Views\Shared\Redireccionar.cshtml" />
     <Content Include="Views\ReporteResultados\ReporteGenotipificacion.cshtml" />
     <Content Include="Views\ConsultaResultados\OrdenConsultaResultadoCovid.cshtml" />
+    <Content Include="Views\MuestraCodificacion\Index.cshtml" />
+    <Content Include="Views\MuestraCodificacion\_CodigosGenerados.cshtml" />
+    <Content Include="Views\MuestraCodificacion\ImprimirCodigosExcel.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
