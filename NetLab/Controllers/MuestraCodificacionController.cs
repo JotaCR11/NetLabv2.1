@@ -76,23 +76,7 @@ namespace NetLab.Controllers
             string urlTemp = string.Empty;
             foreach (var item in codigosgenerados)
             {
-                lista.Add(new PDFCodigoMuestraModel()
-                {
-                    codigo = item.Codificacion,
-                    url = Url.Content("~") + "QR/Images/" + item.Codificacion + ".png",
-                    cantidad = 1,
-                    Tipo = "B"
-                });
-
-                lista.Add(new PDFCodigoMuestraModel()
-                {
-                    codigo = item.Codificacion,
-                    url = Url.Content("~") + "QR/Images/" + item.Codificacion + ".png",
-                    cantidad = 1,
-                    Tipo = "B"
-                });
-
-                urlTemp = Url.Content("~") + "QR/WFCodBar.aspx?barcode=" + item.CodigoLineal +
+                urlTemp = Url.Content("~") + "QR/WFCodBar.aspx?barcode=" + item.Codificacion +
                     "&MODE=" + 1 +
                     "&PFMT=" + 0 +
                     "&IR=" + 20 +
@@ -100,12 +84,29 @@ namespace NetLab.Controllers
                     "&Left_Margin=" + "0.05" +
                     "&Top_Margin=" + "0.05" +
                     "&FORMAT=" + "GIF";
+
                 lista.Add(new PDFCodigoMuestraModel()
                 {
-                    codigo = item.CodigoLineal,
+                    codigo = item.Codificacion,
                     url = urlTemp,
                     cantidad = 1,
                     Tipo = "Q"
+                });
+
+                lista.Add(new PDFCodigoMuestraModel()
+                {
+                    codigo = item.Codificacion,
+                    url = urlTemp,
+                    cantidad = 1,
+                    Tipo = "Q"
+                });
+
+                lista.Add(new PDFCodigoMuestraModel()
+                {
+                    codigo = item.CodigoLineal,
+                    url = Url.Content("~") + "QR/Images/" + item.CodigoLineal + ".png",
+                    cantidad = 1,
+                    Tipo = "B"
                 });
             }
 
