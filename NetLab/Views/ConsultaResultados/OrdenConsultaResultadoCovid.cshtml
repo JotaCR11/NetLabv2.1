@@ -181,13 +181,13 @@
             if (apePatPaciente != '') {
                 if (nombrePaciente == '' && apeMatPaciente == '') {
                     alert('Debe ingresar el apellido materno o nombre');
-                    false;
+                    return false;
                 }
             }
             if (apeMatPaciente != '') {
                 if (nombrePaciente == '' && apePatPaciente == '') {
                     alert('Debe ingresar el apellido paterno o nombre');
-                    false;
+                    return false;
                 }
             }
         });
