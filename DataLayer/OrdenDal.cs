@@ -3401,6 +3401,10 @@ namespace DataLayer
                                 obj.criteriosRechazo = reader["CriteriosRechazo"].ToString();
                                 obj.ConnResultado = reader["convResultado"].ToString();
                                 obj.ConEstatusE = reader["EstatusResultado"].ToString();
+                                obj.estatusE = (int)reader["estatusE"];
+                                obj.idOrden = (Guid)reader["idOrden"];
+                                obj.idOrdenExamen = (Guid)reader["idOrdenExamen"];
+                                obj.idLaboratorioDestino = (int)reader["idLaboratorioDestino"];
                                 listaOrdenes.Add(obj);
                             }
                         }

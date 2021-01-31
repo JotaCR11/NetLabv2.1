@@ -74,11 +74,13 @@
             </div>
         </fieldset>
     }
-        @if (Model != null)
+        @if (Model != null && Model.Count > 0)
         {
+            @*<a href ="#" onclick="fnExcelReport();" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>*@
             <table id="dtPacienteBusqueda" border="1">
                 <thead>
                     <tr>
+                        <th> </th>
                         <th> Fecha Solicitud</th>
                         <th> Código Orden</th>
                         <th> Código Muestra</th>
@@ -118,6 +120,14 @@
                 @foreach (var item in Model)
                 {
                     <tr>
+                        <td>
+                            @if (item.estatusE == 11 && !String.IsNullOrEmpty(item.ConnResultado))
+                            {
+                                <a href="@(Url.Action( "ImprimirResultadosBusqueda", "ReporteResultados", new { idOrden = item.idOrden, idLaboratorio = item.idLaboratorioDestino,idExamen=item.idOrdenExamen }))" target="_blank" class="lnkForm">
+                                    <img src="~/img/imgPdf.gif" />
+                                </a>
+                            }
+                        </td>
                         <td>@Html.DisplayFor(modelItem => item.ConFechaSolicitud)</td>
                         <td>@Html.DisplayFor(modelItem => item.codigoOrden)</td>
                         <td>@Html.DisplayFor(modelItem => item.codigoMuestra)</td>
@@ -157,6 +167,10 @@
             </table>
 
         }
+        else
+        {
+            <div class="alert alert-danger">No se encontraron resultados.</div>
+        }
     </body>
 </html>
 
@@ -191,6 +205,7 @@
                 }
             }
         });
+
         $('#dtPacienteBusqueda').DataTable({
                 "scrollY": "600px",
                 "scrollX": "200px",
