@@ -74,104 +74,110 @@
             </div>
         </fieldset>
     }
-        @if (Model != null && Model.Count > 0)
-        {
-            @*<a href ="#" onclick="fnExcelReport();" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>*@
-            <table id="dtPacienteBusqueda" border="1">
-                <thead>
-                    <tr>
-                        <th> </th>
-                        <th> Fecha Solicitud</th>
-                        <th> Código Orden</th>
-                        <th> Código Muestra</th>
-                        <th> Departamento Origen</th>
-                        <th> Provincia Origen</th>
-                        <th> Distrito Origen</th>
-                        <th> Disa Origen</th>
-                        <th> Red Origen</th>
-                        <th> Micro Red Origen</th>
-                        <th> EE.SS Origen</th>
-                        <th> Departamento Destino</th>
-                        <th> Provincia Destino</th>
-                        <th> Distrito Destino</th>
-                        <th> Disa Destino</th>
-                        <th> Red Destino</th>
-                        <th> Micro Red Destino</th>
-                        <th> EESS / LAB Destino </th>
-                        <th> Documento Identidad </th>
-                        <th> Fecha Nacimiento </th>
-                        <th> Paciente </th>
-                        <th> Edad</th>
-                        <th> Dirección</th>
-                        <th> Tipo Muestra</th>
-                        <th> Enfermedad</th>
-                        <th> Examen</th>
-                        <th> Componente</th>
-                        <th> Fecha Colección</th>
-                        <th> Fecha Recepción ROM</th>
-                        <th> Fecha Recepción LAB</th>
-                        <th> Fecha Verificación</th>
-                        <th> Muestra Conforme</th>
-                        <th> Criterio de Rechazo</th>
-                        <th> Resultado</th>
-                        <th> Estado Resultado</th>
-                    </tr>
-                </thead>
-                @foreach (var item in Model)
-                {
-                    <tr>
-                        <td>
-                            @if (item.estatusE == 11 && !String.IsNullOrEmpty(item.ConnResultado))
-                            {
-                                <a href="@(Url.Action( "ImprimirResultadosBusqueda", "ReporteResultados", new { idOrden = item.idOrden, idLaboratorio = item.idLaboratorioDestino,idExamen=item.idOrdenExamen }))" target="_blank" class="lnkForm">
-                                    <img src="~/img/imgPdf.gif" />
-                                </a>
-                            }
-                        </td>
-                        <td>@Html.DisplayFor(modelItem => item.ConFechaSolicitud)</td>
-                        <td>@Html.DisplayFor(modelItem => item.codigoOrden)</td>
-                        <td>@Html.DisplayFor(modelItem => item.codigoMuestra)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConDisaOrigen)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConRedOrigen)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConMicroRedOrigen)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConDepartamentoDestino)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConProvinciaDestino)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConDistritoDestino)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConDisaDestino)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConRedDestino)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConMicroRedDestino)</td>
-                        <td>@Html.DisplayFor(modelItem => item.nombreEstablecimiento)</td>
-                        <td>@Html.DisplayFor(modelItem => item.nroDocumento)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConfechaNacimiento)</td>
-                        <td>@Html.DisplayFor(modelItem => item.nombrePaciente)</td>
-                        <td>@Html.DisplayFor(modelItem => item.EdadAnios)</td>
-                        <td>@Html.DisplayFor(modelItem => item.direccionPaciente)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConTipoMuestra)</td>
-                        <td>@Html.DisplayFor(modelItem => item.nombreEnfermedad)</td>
-                        <td>@Html.DisplayFor(modelItem => item.nombreExamen)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConComponente)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConMuestraConforme)</td>
-                        <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConnResultado)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ConEstatusE)</td>
-                    </tr>
-                }
-            </table>
+    @if (Model != null && Model.Count > 0)
+    {
+        <a href="#" onclick="fnExcelReport();" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>
+        <table id="dtPacienteBusqueda" border="1">
+            <thead>
+                <tr>
+                    <th> </th>
+                    <th> Fecha Solicitud</th>
+                    <th> Codigo Orden</th>
+                    <th> Codigo Muestra</th>
+                    <th> Departamento Origen</th>
+                    <th> Provincia Origen</th>
+                    <th> Distrito Origen</th>
+                    <th> Disa Origen</th>
+                    <th> Red Origen</th>
+                    <th> Micro Red Origen</th>
+                    <th> EE.SS Origen</th>
+                    <th> Departamento Destino</th>
+                    <th> Provincia Destino</th>
+                    <th> Distrito Destino</th>
+                    <th> Disa Destino</th>
+                    <th> Red Destino</th>
+                    <th> Micro Red Destino</th>
+                    <th> EESS / LAB Destino </th>
+                    <th> Documento Identidad </th>
+                    <th> Fecha Nacimiento </th>
+                    <th> Paciente </th>
+                    <th> Edad</th>
+                    <th> Direccion</th>
+                    <th> Tipo Muestra</th>
+                    <th> Enfermedad</th>
+                    <th> Examen</th>
+                    <th> Componente</th>
+                    <th> Fecha Coleccion</th>
+                    <th> Fecha Recepcion ROM</th>
+                    <th> Fecha Recepcion LAB</th>
+                    <th> Fecha Verificacion</th>
+                    <th> Muestra Conforme</th>
+                    <th> Criterio de Rechazo</th>
+                    <th> Resultado</th>
+                    <th> Estado Resultado</th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @if (item.estatusE == 11 && !String.IsNullOrEmpty(item.ConnResultado))
+                        {
+                            <a href="@(Url.Action( "ImprimirResultadosBusqueda", "ReporteResultados", new { idOrden = item.idOrden, idLaboratorio = item.idLaboratorioDestino,idExamen=item.idOrdenExamen }))" target="_blank" class="lnkForm">
+                                <img src="~/img/imgPdf.gif" />
+                            </a>
+                        }
+                        @if (item.idPruebaRapidaKobo > 0)
+                        {
+                            <a href="@(Url.Action( "ImprimirResultadosKobos", "ReporteResultados", new { id = item.idPruebaRapidaKobo }))" target="_blank" class="lnkForm">
+                                <img src="~/img/imgPdf.gif" />
+                            </a>
+                        }
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.ConFechaSolicitud)</td>
+                    <td>@Html.DisplayFor(modelItem => item.codigoOrden)</td>
+                    <td>@Html.DisplayFor(modelItem => item.codigoMuestra)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConDisaOrigen)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConRedOrigen)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConMicroRedOrigen)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConDepartamentoDestino)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConProvinciaDestino)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConDistritoDestino)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConDisaDestino)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConRedDestino)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConMicroRedDestino)</td>
+                    <td>@Html.DisplayFor(modelItem => item.nombreEstablecimiento)</td>
+                    <td>@Html.DisplayFor(modelItem => item.nroDocumento)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConfechaNacimiento)</td>
+                    <td>@Html.DisplayFor(modelItem => item.nombrePaciente)</td>
+                    <td>@Html.DisplayFor(modelItem => item.EdadAnios)</td>
+                    <td>@Html.DisplayFor(modelItem => item.direccionPaciente)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConTipoMuestra)</td>
+                    <td>@Html.DisplayFor(modelItem => item.nombreEnfermedad)</td>
+                    <td>@Html.DisplayFor(modelItem => item.nombreExamen)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConComponente)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConMuestraConforme)</td>
+                    <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConnResultado)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ConEstatusE)</td>
+                </tr>
+            }
+        </table>
 
-        }
-        else
-        {
-            <div class="alert alert-danger">No se encontraron resultados.</div>
-        }
-    </body>
+    }
+    else
+    {
+        <div class="alert alert-danger">No se encontraron resultados.</div>
+    }
+</body>
 </html>
 
 @section Scripts {
@@ -207,12 +213,45 @@
         });
 
         $('#dtPacienteBusqueda').DataTable({
-                "scrollY": "600px",
-                "scrollX": "200px",
-                "scrollCollapse": true,
-                "searching": true,
-            });
-            $('.dataTables_length').addClass('bs-select');
+            "scrollY": "600px",
+            "scrollX": "200px",
+            "scrollCollapse": true,
+            "searching": true,
+        });
+        $('.dataTables_length').addClass('bs-select');
 
+
+        function fnExcelReport() {
+            //var tab_text = "<table border='2px'><tr bgcolor='#87AFC6'>";
+            //var textRange; var j = 0;
+            //tab = document.getElementById('dtPacienteBusqueda'); // id of table
+
+            //for (j = 0; j < tab.rows.length; j++) {
+            //    tab_text = tab_text + tab.rows[j].innerHTML + "</tr>";
+            //    //tab_text=tab_text+"</tr>";
+            //}
+
+            //tab_text = tab_text + "</table>";
+            //tab_text = tab_text.replace(/<A[^>]*>|<\/A>/g, "");//remove if u want links in your table
+            //tab_text = tab_text.replace(/<img[^>]*>/gi, ""); // remove if u want images in your table
+            //tab_text = tab_text.replace(/<input[^>]*>|<\/input>/gi, ""); // reomves input params
+
+            //var ua = window.navigator.userAgent;
+            //var msie = ua.indexOf("MSIE ");
+
+            //if (msie > 0 || !!navigator.userAgent.match(/Trident.*rv\:11\./))      // If Internet Explorer
+            //{
+            //    txtArea1.document.open("txt/html", "replace");
+            //    txtArea1.document.write(tab_text);
+            //    txtArea1.document.close();
+            //    txtArea1.focus();
+            //    sa = txtArea1.document.execCommand("SaveAs", true, "Say Thanks to Sumit.xls");
+            //}
+            //else                 //other browser not tested on IE 11
+            //    sa = window.open('data:application/vnd.ms-excel,' + encodeURIComponent(tab_text));
+
+            //return (sa);
+
+        }
     </script>
 }

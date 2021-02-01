@@ -200,5 +200,6 @@ namespace Model.ViewData
         public Guid idOrden { get; set; }
         public Guid idOrdenExamen { get; set; }
         public int idLaboratorioDestino { get; set; }
+        public int idPruebaRapidaKobo { get; set; }
     }
 }
