@@ -630,41 +630,148 @@ namespace DataLayer
         /// <returns></returns>
         public List<Paciente> ObtenerHistorialPacientePorUsuario(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
         {
-            var objCommand = GetSqlCommand("pNLS_BuscarHistorialPacientePorUsuario");
-            InputParameterAdd.Int(objCommand, "tipoDocumento", tipoDocumento);
-            InputParameterAdd.Varchar(objCommand, "nroDocumento", nroDocumento);
-            InputParameterAdd.Varchar(objCommand, "apePaterno", apellidoPaterno);
-            InputParameterAdd.Varchar(objCommand, "apeMaterno", apellidoMaterno);
-            InputParameterAdd.Varchar(objCommand, "nombre", nombre);
-            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
-            DataTable dataTable = Execute(objCommand);
-            List<Paciente> LisPaciente = new List<Paciente>();
-
-            if (dataTable.Rows.Count == 0)
+            var listaPaciente = new List<Paciente>();
+            var cnn = ConfigurationManager.AppSettings["cnn"];
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
             {
-                return LisPaciente;
+                using (SqlCommand comando = new SqlCommand("pNLS_BuscarHistorialPacientePorUsuario", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@idUsuario", System.Data.SqlDbType.VarChar)).Value = idUsuario;
+                    comando.Parameters.Add(new SqlParameter("@tipoDocumento", System.Data.SqlDbType.VarChar)).Value = tipoDocumento;
+                    comando.Parameters.Add(new SqlParameter("@nroDocumento", System.Data.SqlDbType.VarChar)).Value = nroDocumento;
+                    comando.Parameters.Add(new SqlParameter("@nombre", System.Data.SqlDbType.VarChar)).Value = nombre;
+                    comando.Parameters.Add(new SqlParameter("@apePaterno", System.Data.SqlDbType.VarChar)).Value = apellidoPaterno;
+                    comando.Parameters.Add(new SqlParameter("@apeMaterno", System.Data.SqlDbType.VarChar)).Value = apellidoMaterno;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Paciente();
+                                obj.IdPaciente = (Guid)reader["idPaciente"];
+                                obj.ApellidoPaterno = reader["apellidoPaterno"].ToString();
+                                obj.ApellidoMaterno = reader["apellidoMaterno"].ToString();
+                                obj.Nombres = reader["nombres"].ToString();
+                                obj.tipoDocumentoNombre = reader["glosaTipoDocumento"].ToString();
+                                obj.NroDocumento = reader["nroDocumento"].ToString();
+                                obj.TienePruebaRapidaSiscovid = (int)reader["TienePruebaRapidaSiscovid"];
+                                listaPaciente.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
             }
+            return listaPaciente;
+            //var objCommand = GetSqlCommand("pNLS_BuscarHistorialPacientePorUsuario");
+            //InputParameterAdd.Int(objCommand, "tipoDocumento", tipoDocumento);
+            //InputParameterAdd.Varchar(objCommand, "nroDocumento", nroDocumento);
+            //InputParameterAdd.Varchar(objCommand, "apePaterno", apellidoPaterno);
+            //InputParameterAdd.Varchar(objCommand, "apeMaterno", apellidoMaterno);
+            //InputParameterAdd.Varchar(objCommand, "nombre", nombre);
+            //InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            //DataTable dataTable = Execute(objCommand);
+            //List<Paciente> LisPaciente = new List<Paciente>();
 
-            LisPaciente = (from DataRow row in dataTable.Rows
-                           select new Paciente
-                           {
-                               IdPaciente = Converter.GetGuid(row, PacienteDal.ID_PACIENTE),
-                               ApellidoPaterno = row["apellidoPaterno"].ToString(),
-                               ApellidoMaterno = row["apellidoMaterno"].ToString(),
-                               Nombres = row["nombres"].ToString(),
-                               tipoDocumentoNombre = row["glosaTipoDocumento"].ToString(),
-                               NroDocumento = row["nroDocumento"].ToString(),
-                               TienePruebaRapidaSiscovid = Converter.GetInt(row, "TienePruebaRapidaSiscovid")
-                           }).ToList();
+            //if (dataTable.Rows.Count == 0)
+            //{
+            //    return LisPaciente;
+            //}
 
-            var agrupados = LisPaciente
-                    .GroupBy(u => u.NroDocumento)
-                    .Select(grp => grp.First())
-                    .ToList();
+            //LisPaciente = (from DataRow row in dataTable.Rows
+            //               select new Paciente
+            //               {
+            //                   IdPaciente = Converter.GetGuid(row, PacienteDal.ID_PACIENTE),
+            //                   ApellidoPaterno = row["apellidoPaterno"].ToString(),
+            //                   ApellidoMaterno = row["apellidoMaterno"].ToString(),
+            //                   Nombres = row["nombres"].ToString(),
+            //                   tipoDocumentoNombre = row["glosaTipoDocumento"].ToString(),
+            //                   NroDocumento = row["nroDocumento"].ToString(),
+            //                   TienePruebaRapidaSiscovid = Converter.GetInt(row, "TienePruebaRapidaSiscovid")
+            //               }).ToList();
 
-            //return LisPaciente;
-            return agrupados;
+            //var agrupados = LisPaciente
+            //        .GroupBy(u => u.NroDocumento)
+            //        .Select(grp => grp.First())
+            //        .ToList();
+
+            ////return LisPaciente;
+            //return agrupados;
         }
+
+        public List<Paciente> HistorialPacienteCoronavirus(Guid idPaciente, int idUsuario)
+        {
+            var listaPaciente = new List<Paciente>();
+            var cnn = ConfigurationManager.AppSettings["cnn"];
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_DatosPacienteByNroDocumentoCovid19", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@idPaciente", System.Data.SqlDbType.UniqueIdentifier)).Value = idPaciente;
+                    comando.Parameters.Add(new SqlParameter("@idUsuario", System.Data.SqlDbType.UniqueIdentifier)).Value = idUsuario;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Paciente();
+                                obj.Enfermedad = reader["Enfermedad"].ToString();
+                                obj.FechaObtencion = (DateTime)reader["FechaObtencion"];
+                                obj.FechaValidacion = reader["FechaValidado"].ToString();
+                                obj.idExamen = reader["idExamen"].ToString();
+                                obj.Examen = reader["Examen"].ToString();
+                                obj.Componente = reader["Componente"].ToString();
+                                obj.Resultado = reader["Resultado"].ToString();
+                                obj.EESSOrigen = reader["EstablecimientoOrigen"].ToString();
+                                obj.EstablecimientoDestino = reader["EstablecimientoDestino"].ToString();
+                                obj.EstadoResultado = reader["EstatusResultado"].ToString();
+                                obj.idOrden = (Guid)reader["idOrden"];
+                                obj.idEstablecimiento = (int)reader["idLaboratorioDestino"];
+                                obj.EstatusE = (int)reader["EstatusE"];
+                                obj.CodigoOrden = reader["Orden"].ToString();
+                                obj.NroOficio = reader["NroOficio"].ToString();
+                                obj.CriteriosRechazo = reader["CriterioRechazo"].ToString();
+                                obj.TienePruebaRapidaSiscovid = (int)reader["iPruebaRapida"];
+                                listaPaciente.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaPaciente;
+        }
+
 
         public SolicitudExamen GetResultadoPacienteVIH(string idPaciente, int tipoSolicitud)
         {
@@ -1215,15 +1322,7 @@ namespace DataLayer
         public List<Paciente> ConsultaPacienteSolicitudVIH(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombres)
         {
             var ListaPaciente = new List<Paciente>();
-            var cnn = "";
-            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
-            {
-                if (c.Name.StartsWith("DefaultConnection"))
-                {
-                    cnn = c.Name;
-                }
-
-            }
+            var cnn = ConfigurationManager.AppSettings["cnn"];
             using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ConsultaPacienteSolicitudVIH", conexion))
@@ -1307,15 +1406,7 @@ namespace DataLayer
         public List<Paciente> GetResultadosSeroPrevalencia(int tipo, DateTime fechaDesde, DateTime fechaHasta)
         {
             var pacienteList = new List<Paciente>();
-            var cnn = "";
-            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
-            {
-                if (c.Name.StartsWith("DefaultConnection"))
-                {
-                    cnn = c.Name;
-                }
-
-            }
+            var cnn = ConfigurationManager.AppSettings["cnn"];
             using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ConsultaResultadoSeroPrevalencia", conexion))
