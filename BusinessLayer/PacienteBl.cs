@@ -667,5 +667,13 @@ namespace BusinessLayer
                 return pacienteDal.GetResultadosSeroPrevalencia(tipo,fechaDesde,fechaHasta);
             }
         }
+
+        public List<Paciente> HistorialPacienteCoronavirus(Guid idPaciente, int idUsuario)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.HistorialPacienteCoronavirus(idPaciente,idUsuario);
+            }
+        }
     }
 }
