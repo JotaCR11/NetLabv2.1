@@ -3401,8 +3401,29 @@ namespace DataLayer
                                 obj.criteriosRechazo = reader["CriteriosRechazo"].ToString();
                                 obj.ConnResultado = reader["convResultado"].ToString();
                                 obj.ConEstatusE = reader["EstatusResultado"].ToString();
+                                obj.estatusE = (int)reader["estatusE"];
+                                obj.idOrden = (Guid)reader["idOrden"];
+                                obj.idOrdenExamen = (Guid)reader["idOrdenExamen"];
+                                obj.idLaboratorioDestino = (int)reader["idLaboratorioDestino"];
                                 listaOrdenes.Add(obj);
                             }
+                            reader.NextResult();
+                            while (reader.Read())
+                            {
+                                var obj2 = new EnfermedadResultados();
+                                obj2.idPruebaRapidaKobo = (int)reader["idPruebaRapidaKobo"];
+                                obj2.nombrePaciente = reader["Paciente"].ToString();
+                                obj2.ConFechaHoraColeccion = reader["FechaObtencion"].ToString();
+                                obj2.nombreEnfermedad = reader["Enfermedad"].ToString();
+                                obj2.nombreExamen = reader["Examen"].ToString();
+                                obj2.ConComponente = reader["Componente"].ToString();
+                                obj2.ConnResultado = reader["Resultado"].ToString();
+                                obj2.ConFechaHoravalidado = reader["fechaResultado"].ToString();
+                                obj2.ConEstablecimientoSolicitante = reader["EstablecimientoOrigen"].ToString();
+                                obj2.nombreEstablecimiento = reader["EstablecimientoDestino"].ToString();
+                                listaOrdenes.Add(obj2);
+                            }
+
                         }
                     }
                     catch (Exception ex)

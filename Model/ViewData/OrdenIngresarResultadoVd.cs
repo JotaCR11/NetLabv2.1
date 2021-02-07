@@ -196,5 +196,10 @@ namespace Model.ViewData
         public string criteriosRechazo { get; set; }
         public string ConnResultado { get; set; }
         public string ConEstatusE { get; set; }
+        public int estatusE { get; set; }
+        public Guid idOrden { get; set; }
+        public Guid idOrdenExamen { get; set; }
+        public int idLaboratorioDestino { get; set; }
+        public int idPruebaRapidaKobo { get; set; }
     }
 }

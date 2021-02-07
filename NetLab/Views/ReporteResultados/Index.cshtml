@@ -24,7 +24,7 @@
         inacal = 1;
     }
 
-    int idhla = ViewBag.idhla != "" ? 1 : 0;
+    int idhla = (ViewBag.idhla == Model.Examenes[0].idExamen) ? 1 : 0;  
 }
 <!DOCTYPE html>
 <html>
