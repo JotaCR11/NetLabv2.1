@@ -811,5 +811,27 @@ namespace BusinessLayer
                 return ordenMuestraDal.VerificarMuestrasMasivo(comentarioList, idUsuario);
             }
         }
+
+        public List<EnvioAlerta> VerificarMuestrasObtieneDatosCorreo(List<ValidaResultadoMasivo> comentarioList, int idUsuario)
+        {
+            List<EnvioAlerta> datos = new List<EnvioAlerta>();
+            using (var ordenMuestraDal = new OrdenMuestraDal())
+            {
+                try
+                {
+                    foreach (var item in comentarioList)
+                    {
+                        EnvioAlerta dato = ordenMuestraDal.VerificarMuestrasObtieneDatosCorreo(item, idUsuario);
+                        datos.Add(dato);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+
+            return datos;
+        }
     }
 }

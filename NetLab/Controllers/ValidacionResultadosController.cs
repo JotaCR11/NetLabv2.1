@@ -107,8 +107,8 @@ namespace NetLab.Controllers
             ViewBag.ExamenFiltro = ExamenFiltro;
             ViewBag.idExamenFiltro = hdnExamen;
             Session["validaciones"] = validaciones;
-            //return View(validaciones.Take(maximaCantidadFilas).ToList());
-            return View(validaciones);
+            return View(validaciones.Take(maximaCantidadFilas).ToList());
+            //return View(validaciones);
         }
 
         /// <summary>
@@ -757,64 +757,100 @@ namespace NetLab.Controllers
             }
         }
 
-
-        //public string ValidarMuestrasMasivo(List<ValidaResultadoMasivo> comentarioList)
+        //public ActionResult ValidarPorImportacion()
         //{
-        //    string rpta = "";
-        //    int idUsuario = Logueado.idUsuario;
-        //    string corte = string.Empty;
-        //    string infoData = "ValidarMuestrasMasivo - ";
-        //    try
-        //    {
-        //        if (comentarioList != null)
-        //        {
-        //            var bl = new OrdenMuestraBl();
-        //            rpta = bl.VerificarMuestrasMasivo(comentarioList, idUsuario);
-        //            if (rpta.Length > 0)
-        //            {
-        //                var sendSms = new EnvioCorreo();
-        //                var filas = rpta.Split('$');
-        //                for (int i = 0; i < filas.Length; i++)
-        //                {
-        //                    var col = filas[i].Split('|');
-        //                    var x = new UsuarioEnvioSms();
-        //                    x.Celular = col[0].ToString();
-        //                    x.mensaje = col[1].ToString();
-        //                    string send = sendSms.NewSendAlertaPaciente(x.Celular, x.mensaje);
-        //                }
-        //            }
+        //    return View();
+        //}
 
-        //            for (int i = 0; i < comentarioList.Count(); i++)
-        //            {
-        //                var resultadoBl = new ResultadosBl();
-        //                var data = resultadoBl.ObtenerResultadoCovidPorOrdenExamen(Guid.Parse(comentarioList[i].idOrdenExamen));
-        //                if (!string.IsNullOrWhiteSpace(data.tip_prueba))
-        //                {
-        //                    corte = " Masivo - despues de ObtenerResultadoCovidPorOrden";
-        //                    var enviocorrecto = new SendRquest().EnviarResultadosCovid(data);
-        //                    corte = " Masivo - resultado de envio webservice: " + enviocorrecto;
-        //                    if (!string.IsNullOrWhiteSpace(enviocorrecto))
-        //                    {
-        //                        corte = " Masivo - antes de InsertarResultadoCovidFallido";
-        //                        resultadoBl.InsertarResultadoCovidFallido(data, Logueado.idUsuario, enviocorrecto);
-        //                        corte = " Masivo - despues de InsertarResultadoCovidFallido";
-        //                    }
-        //                    else
-        //                    {
-        //                        infoData = string.Format("{0} -  Masivo - EnvioCorrecto a WebService MINSA", infoData);
-        //                        new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivo", " - Masivo - envio correcto SendRquest().EnviarResultadosCovid", infoData);
-        //                    }
-        //                }    
-        //            }
+        //public ActionResult CargarPanelExcel(FormCollection form)
+        //{
+        //    string rutaArchivo = string.Empty;
+        //    foreach (string inputTagName in Request.Files)
+        //    {
+        //        HttpPostedFileBase file = Request.Files[inputTagName];
+        //        if (file.ContentLength > 0)
+        //        {
+        //            string fileName = string.Format("tmp_{0}.xls", DateTime.Now.ToFileTimeUtc());
+        //            rutaArchivo = Path.Combine(HttpContext.Request.MapPath("~/ValidacionPorImportacion"), fileName);
+        //            file.SaveAs(rutaArchivo);
         //        }
         //    }
-        //    catch (Exception ex)
-        //    {
-        //        new bsPage().LogErrorValidacionResultados(ex, "LogNetLab", "ValidacionResultados.ValidarMuestrasMasivo", corte);
-        //    }
 
-        //    return rpta;
+        //    //.CargarPanelDesdeExcel(rutaArchivo, Logueado.idUsuario);
+
+        //    return View("ValidarPorImportacion");
         //}
-    }
+        public string ValidarMuestrasMasivoNuevo(List<ValidaResultadoMasivo> comentarioList)
+        {
+            string rpta = "";
+            var ordenMuestraBl = new OrdenMuestraBl();
+            string corte = string.Empty;
+            string infoData = "ValidarMuestrasMasivo - ";
+            new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", $" - Masivo - comienzo validacion - {comentarioList.Count} registros", infoData);
+            var watch = Stopwatch.StartNew();
+            try
+            {
+                if (comentarioList != null)
+                {
+                    var datosEnvio = ordenMuestraBl.VerificarMuestrasObtieneDatosCorreo(comentarioList, Logueado.idUsuario);
+                    watch.Stop();
+                    new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", $" - Masivo - fin VerificarMuestrasMasivo - {watch.ElapsedMilliseconds} ms", infoData);
+                    int i = 0;
+                    foreach (var datos in datosEnvio)
+                    {
+                        var watch2 = Stopwatch.StartNew();
+                        new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", $" - Masivo - inicio envio alerta - indice registro: {i} ", infoData);
+                        var resultadoBl = new ResultadosBl();
+                        if (!string.IsNullOrWhiteSpace(datos.CorreoSolicitante))
+                        {
+                            EnviarCorreo(datos);
+                        }
 
+                        if (datos.Envio == 1 && !string.IsNullOrWhiteSpace(datos.CelularPaciente))
+                        {
+                            var sendSms = new EnvioCorreo();
+                            string message = datos.Resultado;
+                            new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", $" - Masivo - inicio sms - indice registro: {i} ", infoData);
+                            string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente, message);
+                            corte = " Envio sms " + send;
+                            watch2.Stop();
+                            var ms = watch2.ElapsedMilliseconds;
+                            watch2.Restart();
+                            new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", $" - Masivo - fin sms - indice registro: {i} -tiempo transcurrido: {ms} ms ", infoData);
+                        }
+
+                        var data = resultadoBl.ObtenerResultadoCovidPorOrdenExamen(Guid.Parse(comentarioList[i].idOrdenExamen));
+                        if (!string.IsNullOrWhiteSpace(data.tip_prueba))
+                        {
+                            corte = " Masivo - despues de ObtenerResultadoCovidPorOrden";
+                            var enviocorrecto = new SendRquest().EnviarResultadosCovid(data);
+                            corte = " Masivo - resultado de envio webservice: " + enviocorrecto;
+                            if (!string.IsNullOrWhiteSpace(enviocorrecto))
+                            {
+                                corte = " Masivo - antes de InsertarResultadoCovidFallido";
+                                resultadoBl.InsertarResultadoCovidFallido(data, Logueado.idUsuario, enviocorrecto);
+                                corte = " Masivo - despues de InsertarResultadoCovidFallido";
+                            }
+                            else
+                            {
+                                infoData = string.Format("{0} -  Masivo - EnvioCorrecto a WebService MINSA", infoData);
+                                new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", " - Masivo - envio correcto SendRquest().EnviarResultadosCovid", infoData);
+                            }
+                        }
+                        i++;
+                    }
+
+                    rpta = "ok";
+                }
+            }
+            catch (Exception ex)
+            {
+                new bsPage().LogErrorValidacionResultados(ex, "LogNetLab", "ValidacionResultados.ValidarMuestrasMasivoNuevo", corte);
+            }
+
+            watch.Stop();
+            new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", $" - Masivo - fin validacion - {comentarioList.Count} - tiempo transcurrido: {watch.ElapsedMilliseconds} ms ", infoData);
+            return rpta;
+        }
+    }
 }

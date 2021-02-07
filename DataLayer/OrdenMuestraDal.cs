@@ -2916,6 +2916,46 @@ namespace DataLayer
             return objCommand.ExecuteScalar().ToString();
         }
 
+        public EnvioAlerta VerificarMuestrasObtieneDatosCorreo(ValidaResultadoMasivo ordenValidacion, int idUsuario)
+        {
+            try
+            {
+                var objCommands = GetSqlCommand("pNLU_ValidaResultado_pNLS_DatosCorreo");
+                InputParameterAdd.Guid(objCommands, "IdOrdenExamen", Guid.Parse(ordenValidacion.idOrdenExamen));
+                InputParameterAdd.Varchar(objCommands, "Comentarios", ordenValidacion.Comentarios);
+                InputParameterAdd.Int(objCommands, "Conforme", int.Parse(ordenValidacion.Conforme));
+                InputParameterAdd.Int(objCommands, "idUsuario", idUsuario);
+
+                DataTable dataTable = Execute(objCommands);
+                var datos = new EnvioAlerta
+                {
+                    OrdenExamen = Guid.Parse(ordenValidacion.idOrdenExamen)
+                };
+                if (dataTable != null)
+                {
+                    foreach (DataRow row in dataTable.Rows)
+                    {
+                        datos.Solicitante = Converter.GetString(row, "solicitante");
+                        datos.CorreoSolicitante = Converter.GetString(row, "correo");
+                        datos.CelularSolicitante = Converter.GetString(row, "Telefono");
+                        datos.Paciente = Converter.GetString(row, "paciente");
+                        datos.CorreoPaciente = Converter.GetString(row, "correoElectronico");
+                        datos.CelularPaciente = Converter.GetString(row, "Celular1");
+                        datos.CodigoOrden = Converter.GetString(row, "codigoOrden");
+                        datos.Resultado = Converter.GetString(row, "Resultado");
+                        datos.Envio = Converter.GetInt(row, "EnvioSMS");
+                    }
+                }
+
+                return datos;
+            }
+            catch (Exception)
+            {
+                return new EnvioAlerta();
+            }
+
+        }
+
         private static DataTable CreateDataTableVerificacionMasiva(List<ValidaResultadoMasivo> tabla)
         {
             DataTable table = new DataTable();
