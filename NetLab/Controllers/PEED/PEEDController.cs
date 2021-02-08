@@ -155,11 +155,11 @@ namespace NetLab.Controllers
         }
 
         public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio, string fecharecepcionpanel1)
-        {            
+        {
             DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
             _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel);
             return RedirectToAction("RegistroEvaluacion", new { param1 = 0 });
-            
+
         }
 
         public JsonResult VerificarExistePanel(int ordenamiento, string nroCodigo)
@@ -216,7 +216,7 @@ namespace NetLab.Controllers
             }).ToList();
 
             ViewBag.Ordenamiento = ordenamientoSelectListItem;
-            
+
             return View();
         }
         [HttpPost]
@@ -241,7 +241,8 @@ namespace NetLab.Controllers
         public ActionResult ObtenerTodosPanelLaboratorio()
         {
             //EstablecimientoSeleccionado.IdEstablecimiento
-            var items = _repoPEED.ObtenerTodosPanelLaboratorio();
+
+            var items = _repoPEED.ObtenerTodosPanelLaboratorio(Logueado.idUsuario == 3724 ? EstablecimientoSeleccionado.IdEstablecimiento : 0);
             return PartialView("_PanelLaboratorio_Todos", items);
         }
         public ActionResult EliminarAsignacionPanelLaboratorio(int idPanelLaboratorio)
@@ -294,7 +295,7 @@ namespace NetLab.Controllers
 
         public ActionResult CargarEditarMaterial(int idMaterial)
         {
-            var material =_repoPEED.ObtenerMaterialPorId(idMaterial);
+            var material = _repoPEED.ObtenerMaterialPorId(idMaterial);
             return PartialView("_Editar_Material", material);
         }
 
@@ -329,7 +330,7 @@ namespace NetLab.Controllers
         public ActionResult CargarSiguienteEditarMaterial(int idMaterial)
         {
             var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnterior(idMaterial);
-            if(material.IdMaterial == 0)
+            if (material.IdMaterial == 0)
             {
                 return Json(0, JsonRequestBehavior.AllowGet);
             }
@@ -371,7 +372,7 @@ namespace NetLab.Controllers
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.IdLaboratorio == 110;
-            string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",",".");
+            string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
             string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
             string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
             string cd = string.Format("{0:0.##}", resultado.Item1.Densidad * 100).Replace(",", ".");
@@ -397,7 +398,7 @@ namespace NetLab.Controllers
         public ActionResult DescargarConstancia(int idPanel)
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;// + " - " + panelLab.LaboratorioEvaluado.Direccion;
+            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.IdLaboratorio == 110;
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
@@ -461,8 +462,7 @@ namespace NetLab.Controllers
             var laboratorioList = StaticCache.ObtenerLaboratorios();
             if (laboratorioList.Any())
             {
-                //clasificacion == "LAB INS"
-                var laboratorioEnumerable = laboratorioList.Where(x => x.clasificacion == "PEECNACIONAL" || x.clasificacion == "PEECINTERNACIONAL" || x.IdEstablecimiento == 995);
+                var laboratorioEnumerable = laboratorioList.Where(x => x.clasificacion == "PEECNACIONAL" || x.clasificacion == "PEECINTERNACIONAL" || x.clasificacion == "LAB INS" || x.IdEstablecimiento == 995);
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
 
                 laboratorioList = laboratorioEnumerable.ToList();
@@ -486,8 +486,8 @@ namespace NetLab.Controllers
             {
                 var key = GetSetting<string>("labevaluadores");
                 List<int> labEvaluadores = key.Split(',').Select(Int32.Parse).ToList();
-                var laboratorioEnumerable = laboratorioList.Where(x => labEvaluadores.Any(y=> y == x.IdEstablecimiento));
-                laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
+                var laboratorioEnumerable = laboratorioList.Where(x => labEvaluadores.Any(y => y == x.IdEstablecimiento)).ToList();
+                laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower())).ToList();
 
                 laboratorioList = laboratorioEnumerable.ToList();
                 laboratorioList.ForEach(l =>

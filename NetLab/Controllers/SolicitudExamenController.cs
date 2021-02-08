@@ -10,6 +10,8 @@ using BusinessLayer.Compartido.Enums;
 using DataLayer;
 using Rotativa;
 using Rotativa.Options;
+using Newtonsoft.Json;
+using Model.Enums;
 
 namespace NetLab.Controllers
 {
@@ -53,8 +55,9 @@ namespace NetLab.Controllers
             return View(solicitud);
         }
 
-        public ActionResult RegistroSolicitudGenotipificacion(string criterio, string CodigoOrden, string[] getDroga)
+        public ActionResult RegistroSolicitudGenotipificacion(string criterio, string CodigoOrden, string drogasarray)
         {
+            var drogasSeleccionadas = JsonConvert.DeserializeObject<List<DrogaGeno>>(drogasarray);
             SolicitudExamen solicitud = (SolicitudExamen)Session["solicitud"];
             Session["solicitud"] = null;
             solicitud.fechaSolicitud = DateTime.Now.ToString();
@@ -63,15 +66,31 @@ namespace NetLab.Controllers
                 if (solicitud != null)
                 {
                     var ListaDrogas = solicitud.ListaDrogas;
-                    solicitud.drogas = new DrogaGeno();
+                    //solicitud.drogas = new DrogaGeno();
                     solicitud.Criterio = Convert.ToInt16(criterio);
-                    PacienteBl paciente = new PacienteBl();
-                    for (int i = 0; i < ListaDrogas.Count; i++)
+                    PacienteBl pacientebl = new PacienteBl();
+                    //for (int i = 0; i < ListaDrogas.Count; i++)
+                    //{
+                    //    solicitud.ListaDrogas[i].valor = getDroga[i].ToString();
+                    //    solicitud.drogas.idDroga = ListaDrogas[i].idDroga;
+                    //    solicitud.drogas.valor = getDroga[i].ToString();
+                    //    paciente.RegistroSolicitudGenotipificacion(solicitud);
+                    //}
+
+                    ListaDrogas.ForEach(item =>
                     {
-                        solicitud.ListaDrogas[i].valor = getDroga[i].ToString();
-                        solicitud.drogas.idDroga = ListaDrogas[i].idDroga;
-                        solicitud.drogas.valor = getDroga[i].ToString();
-                        paciente.RegistroSolicitudGenotipificacion(solicitud);
+                        solicitud.drogas = new DrogaGeno
+                        {
+                            idDroga = item.idDroga,
+                            valor = drogasSeleccionadas.Any(x => x.idDroga == item.idDroga) ? drogasSeleccionadas.First(x => x.idDroga == item.idDroga).valor : Model.Enums.ConsumoDroga.SinSeleccion
+                        };
+
+                        pacientebl.RegistroSolicitudGenotipificacion(solicitud);
+                    });
+
+                    foreach (var item in solicitud.ListaDrogas)
+                    {
+                        item.valor = drogasSeleccionadas.Any(x => x.idDroga == item.idDroga) ? drogasSeleccionadas.First(x => x.idDroga == item.idDroga).valor : Model.Enums.ConsumoDroga.SinSeleccion;
                     }
                 }
             }
@@ -174,7 +193,7 @@ namespace NetLab.Controllers
                     string[] dr = fila[i].Split('|');
                     solicitud.drogas.idDroga = Convert.ToInt32(dr[0]);
                     solicitud.drogas.nombreDroga = dr[1].ToString();
-                    solicitud.drogas.valor = dr[2].ToString();
+                    solicitud.drogas.valor = (ConsumoDroga)Convert.ToInt32(dr[2]);
                     solicitud.ListaDrogas.Add(solicitud.drogas);
                 }
             }

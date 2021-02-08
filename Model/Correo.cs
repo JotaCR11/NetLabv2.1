@@ -28,5 +28,6 @@ namespace Model
         public string CodigoOrden { get; set; }
         public string Resultado { get; set; }
         public int Envio { get; set; }
+        public Guid OrdenExamen { get; set; }
     }
 }
