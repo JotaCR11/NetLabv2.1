@@ -867,7 +867,7 @@ namespace DataLayer
                 InputParameterAdd.Int(objCommand, "idCriterio", solicitud.Criterio);
                 InputParameterAdd.Varchar(objCommand, "CodigoOrden", solicitud.CodigoOrden);
                 InputParameterAdd.Int(objCommand, "idDroga", solicitud.drogas.idDroga);
-                InputParameterAdd.Varchar(objCommand, "valor", solicitud.drogas.valor);
+                InputParameterAdd.Int(objCommand, "valor", (int)solicitud.drogas.valor);
                 InputParameterAdd.Int(objCommand, "idUsuario", solicitud.Solicitante.idSolicitante);
                 InputParameterAdd.Int(objCommand, "idEstablecimiento", solicitud.Establecimiento.IdEstablecimiento);
                 ExecuteNonQuery(objCommand);

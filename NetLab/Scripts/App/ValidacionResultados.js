@@ -1262,7 +1262,7 @@ $(".btnShowPopupEnfermedadExamen").on("click", function (e) {
 
 $("#btnValidacionMasiva").click(function (e) {
     e.preventDefault();
-    debugger;
+    //debugger;
 
     var data = '';
     var comentarioList = [];
@@ -1333,7 +1333,7 @@ function ValidacionMasivaMuestras(comentarioList) {
     $.ajax({
         type: "POST",
         cache: false,
-        url: URL_BASE + "ValidacionResultados/ValidarMuestrasMasivo",
+        url: URL_BASE + "ValidacionResultados/ValidarMuestrasMasivoNuevo",
         data: JSON.stringify(comentarioList),
         contentType: "application/json; charset=utf-8",
         success: function () {
