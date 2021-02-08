@@ -47,7 +47,31 @@
     }
 
     $("#btnEnviarGeno").on("click", function () {
+        //debugger;
+        //drag and drop
+        var drogasArray = [];
+        $("body #tblrecibe td.classdroga").each(function (i, td) {
+            var id = $(this).prop("id");
+            drogasArray.push({ idDroga: id, valor: 1 });//Recibe Actualmente
+        });
+
+        $("body #tblrecibido td.classdroga").each(function (i, td) {
+            var id = $(this).prop("id");
+            drogasArray.push({ idDroga: id, valor: 2 });//Ha Recibido Antes
+        });
+
+        $("body #tblambos td.classdroga").each(function (i, td) {
+            var id = $(this).prop("id");
+            drogasArray.push({ idDroga: id, valor: 3 });//Ambos
+        });
+
+        console.log("drogasArray: ", drogasArray);
+        console.log("JSON.stringify(drogasArray): ", JSON.stringify(drogasArray));
+        $("#drogasarray").val(JSON.stringify(drogasArray));
+
+        //pasar drogasArray como parametro en RegistroSolicitudGenotipificacion
         debugger;
+
         var criterio = $(':radio[name=criterio]:checked').val();
 
         var myDate = new Date();
