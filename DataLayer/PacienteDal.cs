@@ -725,7 +725,7 @@ namespace DataLayer
                     conexion.Open();
                     comando.CommandType = System.Data.CommandType.StoredProcedure;
                     comando.Parameters.Add(new SqlParameter("@idPaciente", System.Data.SqlDbType.UniqueIdentifier)).Value = idPaciente;
-                    comando.Parameters.Add(new SqlParameter("@idUsuario", System.Data.SqlDbType.UniqueIdentifier)).Value = idUsuario;
+                    comando.Parameters.Add(new SqlParameter("@idUsuario", System.Data.SqlDbType.Int)).Value = idUsuario;
                     comando.CommandTimeout = 0;
                     try
                     {
@@ -752,6 +752,7 @@ namespace DataLayer
                                 obj.NroOficio = reader["NroOficio"].ToString();
                                 obj.CriteriosRechazo = reader["CriterioRechazo"].ToString();
                                 obj.TienePruebaRapidaSiscovid = (int)reader["iPruebaRapida"];
+                                obj.FechaRecepcionROM = reader["FechaRecepcionROM"].ToString();
                                 listaPaciente.Add(obj);
                             }
                         }
@@ -1458,6 +1459,58 @@ namespace DataLayer
                 }
             }
             return pacienteList;
+        }
+
+        public List<SolicitudExamen> ListaSolicitudExamen(DateTime fechaDesde, DateTime fechaHasta)
+        {
+            var listSolicitudExamen = new List<SolicitudExamen>();
+            var cnn = ConfigurationManager.AppSettings["cnn"];
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_ListaSolicitudesExamenVih", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@fechaDesde", System.Data.SqlDbType.DateTime)).Value = fechaDesde;
+                    comando.Parameters.Add(new SqlParameter("@fechaHasta", System.Data.SqlDbType.DateTime)).Value = fechaHasta;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new SolicitudExamen();
+                                obj.Paciente = new Paciente();
+                                obj.Solicitante = new OrdenSolicitante();
+                                obj.Establecimiento = new Establecimiento();
+                                obj.numeroSolicitud = (int)reader["numeroSolicitud"];
+                                obj.Paciente.IdPaciente = (Guid)reader["idPaciente"];
+                                obj.Paciente.Nombres = reader["Paciente"].ToString();
+                                obj.Examen = reader["Examen"].ToString();
+                                obj.Solicitante.Nombres = reader["Usuario"].ToString();
+                                obj.Establecimiento.Nombre = reader["nombre"].ToString();
+                                obj.fechaSolicitud = reader["fechaEmision"].ToString();
+                                obj.estado = (int)reader["estado"];
+                                listSolicitudExamen.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listSolicitudExamen;
         }
     }
 }

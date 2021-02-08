@@ -3332,19 +3332,10 @@ namespace DataLayer
             ExecuteNonQuery(objCommand);
         }
 
-        public List<EnfermedadResultados> OrdenConsultaResultadoCovid(int idUsuario, string codigoOrden, string codigoMuestra, string documentoIdentidad, 
-                                                                      string nombrePaciente, string apePatPaciente, string apeMatPaciente)
+        public List<EnfermedadResultados> OrdenConsultaResultadoCovid(int idUsuario, Guid idPaciente)
         {
             var listaOrdenes = new List<EnfermedadResultados>();
-            var cnn = "";
-            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
-            {
-                if (c.Name.StartsWith("DefaultConnection"))
-                {
-                    cnn = c.Name;
-                }
-
-            }
+            var cnn = ConfigurationManager.AppSettings["cnn"];
             using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_OrdenesConsultaResultadosCovid", conexion))
@@ -3352,12 +3343,9 @@ namespace DataLayer
                     conexion.Open();
                     comando.CommandType = System.Data.CommandType.StoredProcedure;
                     comando.Parameters.Add(new SqlParameter("@IdUsuario", System.Data.SqlDbType.VarChar)).Value = idUsuario;
-                    comando.Parameters.Add(new SqlParameter("@CodigoOrden", System.Data.SqlDbType.VarChar)).Value = codigoOrden;
-                    comando.Parameters.Add(new SqlParameter("@CodigoMuestra", System.Data.SqlDbType.VarChar)).Value = codigoMuestra;
-                    comando.Parameters.Add(new SqlParameter("@NroDocumento", System.Data.SqlDbType.VarChar)).Value = documentoIdentidad;
-                    comando.Parameters.Add(new SqlParameter("@NombrePaciente", System.Data.SqlDbType.VarChar)).Value = nombrePaciente;
-                    comando.Parameters.Add(new SqlParameter("@ApepatPaciente", System.Data.SqlDbType.VarChar)).Value = apePatPaciente;
-                    comando.Parameters.Add(new SqlParameter("@ApematPaciente", System.Data.SqlDbType.VarChar)).Value = apeMatPaciente;
+                    //comando.Parameters.Add(new SqlParameter("@CodigoOrden", System.Data.SqlDbType.VarChar)).Value = codigoOrden;
+                    //comando.Parameters.Add(new SqlParameter("@CodigoMuestra", System.Data.SqlDbType.VarChar)).Value = codigoMuestra;
+                    comando.Parameters.Add(new SqlParameter("@idPaciente", System.Data.SqlDbType.UniqueIdentifier)).Value = idPaciente;
                     comando.CommandTimeout = 0;
                     try
                     {
@@ -3407,23 +3395,7 @@ namespace DataLayer
                                 obj.idLaboratorioDestino = (int)reader["idLaboratorioDestino"];
                                 listaOrdenes.Add(obj);
                             }
-                            reader.NextResult();
-                            while (reader.Read())
-                            {
-                                var obj2 = new EnfermedadResultados();
-                                obj2.idPruebaRapidaKobo = (int)reader["idPruebaRapidaKobo"];
-                                obj2.nombrePaciente = reader["Paciente"].ToString();
-                                obj2.ConFechaHoraColeccion = reader["FechaObtencion"].ToString();
-                                obj2.nombreEnfermedad = reader["Enfermedad"].ToString();
-                                obj2.nombreExamen = reader["Examen"].ToString();
-                                obj2.ConComponente = reader["Componente"].ToString();
-                                obj2.ConnResultado = reader["Resultado"].ToString();
-                                obj2.ConFechaHoravalidado = reader["fechaResultado"].ToString();
-                                obj2.ConEstablecimientoSolicitante = reader["EstablecimientoOrigen"].ToString();
-                                obj2.nombreEstablecimiento = reader["EstablecimientoDestino"].ToString();
-                                listaOrdenes.Add(obj2);
-                            }
-
+                            
                         }
                     }
                     catch (Exception ex)

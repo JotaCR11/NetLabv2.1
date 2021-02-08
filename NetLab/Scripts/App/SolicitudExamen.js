@@ -26,15 +26,27 @@
         }
     });
 
-    //function imprSelec(nombre) {
-    //    debugger;
-    //    var ficha = document.getElementById(nombre);
-    //    var ventimp = window.open(' ', 'popimpr');
-    //    ventimp.document.write(ficha.innerHTML);
-    //    ventimp.document.close();
-    //    ventimp.print();
-    //    ventimp.close();
-    //}
+    var myDate = new Date();
+    var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+    var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+    var anio = myDate.getFullYear();
+
+    if ($("#datepickerDesde").val() == "") {
+        var modDateYesterday = new Date(myDate - 86400000);
+        var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+        var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+        var anioY = modDateYesterday.getFullYear();
+        $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
+
+        $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
+    }
+
+    $("#datepickerDesde").kendoDatePicker({
+        culture: "es-PE"
+    });
+    $("#datepickerHasta").kendoDatePicker({
+        culture: "es-PE"
+    });
 
     restaFechas = function (f1, f2) {
         var aFecha1 = f1.split('/');
@@ -196,18 +208,18 @@
     });
 });
 
-//function SolicitudExamenVih(idPaciente, tipo) {
-//    debugger;
-//    $.ajax({
-//        type: "POST",
-//        cache: false,
-//        url: URL_BASE + "SolicitudExamen/SolicitudExamenVih",
-//        data: {
-//            idPaciente: idPaciente,
-//            tipoSolicitud: tipo
-//        }
-//    });
-//}
+function ValidarSolicitudExamenMasivo() {
+    debugger;
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "SolicitudExamen/SolicitudExamenVih",
+        data: {
+            idPaciente: idPaciente,
+            tipoSolicitud: tipo
+        }
+    });
+}
 
 function HistorialPacienteVIH(idPaciente) {
     $.ajax({

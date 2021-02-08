@@ -234,12 +234,11 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
             }
         }
 
-        public List<EnfermedadResultados> OrdenConsultaResultadoCovid(int idUsuario, string codigoOrden, string codigoMuestra, string documentoIdentidad,
-                                                                      string nombrePaciente, string apePatPaciente, string apeMatPaciente)
+        public List<EnfermedadResultados> OrdenConsultaResultadoCovid(int idUsuario, Guid idPaciente)
         {
             using (var ordenDal = new OrdenDal())
             {
-                return ordenDal.OrdenConsultaResultadoCovid(idUsuario, codigoOrden, codigoMuestra, documentoIdentidad, nombrePaciente, apePatPaciente, apeMatPaciente);
+                return ordenDal.OrdenConsultaResultadoCovid(idUsuario, idPaciente);
             }
         }
     }

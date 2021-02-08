@@ -675,5 +675,13 @@ namespace BusinessLayer
                 return pacienteDal.HistorialPacienteCoronavirus(idPaciente,idUsuario);
             }
         }
+
+        public List<SolicitudExamen> ListaSolicitudExamen(DateTime fechaDesde, DateTime fechaHasta)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.ListaSolicitudExamen(fechaDesde, fechaHasta);
+            }
+        }
     }
 }

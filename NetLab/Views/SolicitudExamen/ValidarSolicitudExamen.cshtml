@@ -1,0 +1,146 @@
+﻿@model List<Model.SolicitudExamen>
+
+@{
+    ViewBag.Title = "Lista Solicitudes Examen";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var classDatePicker = "form-control datepickerDesde datePickerWidth";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>ListaSolicitudExamen</title>
+</head>
+<body>
+    @using (Html.BeginForm("ValidarSolicitudExamen", "SolicitudExamen", FormMethod.Get))
+    {
+        <fieldset class="default">
+            <legend class="default">
+                SOLICITUDES DE EXAMEN VIH
+            </legend>
+            <div>
+                <div class="form-group">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                        @Html.Label("Fecha Desde:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-6" })
+                    </div>
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                        @Html.Label("Fecha Hasta:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-5" })
+                    </div>
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
+                    </div>
+                </div>
+                <br /><br /><br />
+                <br />
+                <div class="form-group">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-5">
+                        <button class="btn btn-primary" id="btnBuscar" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                        <span>
+                            <img src="~/img/001_76.png" title="Debe ingresar mínimo 8 caracteres para búsqueda por Nro. Documento." />
+                        </span>
+                        <button class="btn btn-primary" id="btnValidacionMasiva" onclick="ValidarSolicitudExamenMasivo()"> <span class="fa fa-list-ol"></span> Validacion Masiva</button>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    }
+
+    @if (Model != null && Model.Count() > 0)
+    {
+        <table id="dtSolicitudes">
+            <tr>
+                <th>Numero Solicitud</th>
+                <th>Paciente</th>
+                <th>Examen</th>
+                <th>Solicitante</th>
+                <th>Establecimiento</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.numeroSolicitud)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Paciente.Nombres)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Examen)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Solicitante.Nombres)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Establecimiento.Nombre)
+                    </td>
+                    <td>
+                        @if (item.estado == 0)
+                        {
+                            <div>
+                                <div class="input-group radioButtonWidthReg">
+                                    <span class="input-group-addon">
+                                        <input type="radio" value='@item.numeroSolicitud' name='@item.numeroSolicitud' id="rbConformeMasivo">
+                                    </span>
+                                    <label type="text" class="form-control radioButtonWidth">Conforme</label>
+                                </div>
+                            </div>
+                            <br />
+                            <div>
+                                <div class="input-group radioButtonWidthReg">
+                                    <span class="input-group-addon">
+                                        <input type="radio" value='@item.numeroSolicitud' name='@item.numeroSolicitud' id="rbNoConformeMasivo">
+                                    </span>
+                                    <label type="text" class="form-control radioButtonWidth">No es Conforme</label>
+                                </div>
+                            </div>
+                        }
+                        else if (item.estado == 1)
+                        {
+                            <span>SOLICITUD APROBADA</span>
+                        }
+                        else
+                        {
+                            <span>SOLICITUD RECHAZADA</span>
+                        }
+                    </td>
+                </tr>
+            }
+
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-danger">No se encontraron resultados.</div>
+    }
+</body>
+</html>
+@section Scripts {
+    <link rel='stylesheet' href='~/Content/dpLoading-2.x-min.css' />
+    <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
+    <script src='~/Scripts/dpLoading-2.x-min.js'></script>
+    @Scripts.Render("~/Scripts/App/SolicitudExamen.js")
+    
+    <script type="text/javascript">
+        $('#dtSolicitudes').DataTable({
+            "scrollCollapse": true
+        });
+        $('.dataTables_length').addClass('bs-select');
+
+    </script>
+}
+
+<style type="text/css" media="all">
+    .datePickerWidth {
+        width: 100px !important;
+    }
+</style>
