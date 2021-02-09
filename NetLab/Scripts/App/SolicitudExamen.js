@@ -2,17 +2,25 @@
     debugger;
     $("#divCargaViral").css("display", "none");
     $("#divCD4").css("display", "none");
+    $("#otros").css("display", "none");
     $(".criterio").click(function (evento) {
         var valor = $(this).val();
         if (valor == '2') {
             $("#divCargaViral").css("display", "block");
             $("#divCD4").css("display", "none");
+            $("#otros").css("display", "none");
         } else if (valor == '3') {
             $("#divCargaViral").css("display", "none");
             $("#divCD4").css("display", "block");
-        } else {
+            $("#otros").css("display", "none");
+        } else if (valor == '4') {
             $("#divCargaViral").css("display", "none");
             $("#divCD4").css("display", "none");
+            $("#otros").css("display", "block");
+        } else if (valor == '1'){
+            $("#divCargaViral").css("display", "none");
+            $("#divCD4").css("display", "none");
+            $("#otros").css("display", "none");
         }
     });
     $(".resultado").click(function (evento) {
@@ -92,7 +100,7 @@
         var anio = myDate.getFullYear();
         var fechaHoy = dia + '/' + mes + '/' + anio;
 
-        if (criterio == 0 || criterio == undefined || criterio == '') {
+        if (criterio == 0 || criterio == undefined || criterio == '' || criterio == 4) {
             jAlert("Seleccione algún criterio para uso de la prueba de genotipificación", "Alerta");
             return false;
         }
@@ -234,14 +242,12 @@
 
 function ValidarSolicitudExamenMasivo() {
     debugger;
-    $.ajax({
-        type: "POST",
-        cache: false,
-        url: URL_BASE + "SolicitudExamen/SolicitudExamenVih",
-        data: {
-            idPaciente: idPaciente,
-            tipoSolicitud: tipo
-        }
+    var data = '';
+    var comentarioList = [];
+    $('input[type=radio]').each(function () {
+        if (this.id == "rbConformeMasivo" && this.checked) {
+            data = $(this).val();
+        }  
     });
 }
 

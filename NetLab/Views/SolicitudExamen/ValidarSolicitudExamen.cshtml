@@ -52,27 +52,29 @@
         </fieldset>
     }
 
-    @if (Model != null && Model.Count() > 0)
+    @if (Model != null && Model.Count > 0)
     {
         <table id="dtSolicitudes">
-            <tr>
-                <th>Numero Solicitud</th>
-                <th>Paciente</th>
-                <th>Examen</th>
-                <th>Solicitante</th>
-                <th>Establecimiento</th>
-                <th>Estado</th>
-                <th></th>
-            </tr>
-
+            <thead>
+                <tr>
+                    <th>Numero Solicitud</th>
+                    <th>Paciente</th>
+                    <th>Examen</th>
+                    <th>Solicitante</th>
+                    <th>Establecimiento</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
             @foreach (var item in Model)
             {
                 <tr>
                     <td>
-                        @Html.DisplayFor(modelItem => item.numeroSolicitud)
+                        @Html.ActionLink(item.numeroSolicitud.ToString(), "ImprimirSolicitudExamen", "SolicitudExamen", new { idPaciente = item.Paciente.IdPaciente, idExamen = item.idExamen, codigo = "" }, new { @class = "btn-link", title = "Imprimir Solicitud de Examen" })
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.Paciente.Nombres)
+                        <button type="button" class="btn-link" data-toggle="modal" data-target="#myModal" onclick="HistorialPacienteVIH('@item.Paciente.IdPaciente')">
+                            @item.Paciente.Nombres
+                        </button>
                     </td>
                     <td>
                         @Html.DisplayFor(modelItem => item.Examen)
@@ -129,7 +131,7 @@
     <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
     <script src='~/Scripts/dpLoading-2.x-min.js'></script>
     @Scripts.Render("~/Scripts/App/SolicitudExamen.js")
-    
+
     <script type="text/javascript">
         $('#dtSolicitudes').DataTable({
             "scrollCollapse": true
@@ -138,6 +140,31 @@
 
     </script>
 }
+
+<!-- The Modal -->
+<div class="modal Adapterscreen-modal fade" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" style="width:55%;">
+        <div class="modal-content modal-dialog-centered" role="document">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+
+            <!-- Modal body -->
+            <div id="HistorialVIH" class="modal-body">
+            </div>
+
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
 
 <style type="text/css" media="all">
     .datePickerWidth {

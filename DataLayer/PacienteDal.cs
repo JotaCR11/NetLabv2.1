@@ -1488,6 +1488,7 @@ namespace DataLayer
                                 obj.numeroSolicitud = (int)reader["numeroSolicitud"];
                                 obj.Paciente.IdPaciente = (Guid)reader["idPaciente"];
                                 obj.Paciente.Nombres = reader["Paciente"].ToString();
+                                obj.idExamen = (Guid)reader["idExamen"];
                                 obj.Examen = reader["Examen"].ToString();
                                 obj.Solicitante.Nombres = reader["Usuario"].ToString();
                                 obj.Establecimiento.Nombre = reader["nombre"].ToString();
