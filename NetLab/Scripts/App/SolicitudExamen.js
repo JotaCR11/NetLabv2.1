@@ -242,13 +242,32 @@
 
 function ValidarSolicitudExamenMasivo() {
     debugger;
-    var data = '';
-    var comentarioList = [];
-    $('input[type=radio]').each(function () {
-        if (this.id == "rbConformeMasivo" && this.checked) {
-            data = $(this).val();
-        }  
+    var data = [];
+    $('#estadoConforme input:checked').each(function () {
+        data.push($(this).attr('name'));
     });
+    $('#estadoNoConforme input:checked').each(function () {
+        data.push($(this).attr('name'));
+    });
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "SolicitudExamen/ValidarSolicitudExamenMasivo",
+        data: {
+            listaSolicitud: data
+        },
+        //success: function (valor) {
+        //    debugger;
+        //    if (valor == '1') {
+        //        window.location.href = 'SolicitudExamen/SolicitudExamenVih?idPaciente=' + idPaciente + '&tipoSolicitud=' + tipo;
+        //        return false;
+        //    }
+        //    else {
+        //        jAlert('Los resultados de Carga Viral o CD4 no cumplen los requisitos para generar una solicitud de ' + examen + '. Revise el historial del paciente');
+        //    }
+        //}
+    });
+
 }
 
 function HistorialPacienteVIH(idPaciente) {

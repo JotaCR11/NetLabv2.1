@@ -61,6 +61,7 @@
                     <th>Paciente</th>
                     <th>Examen</th>
                     <th>Solicitante</th>
+                    <th>Fecha Solicitud</th>
                     <th>Establecimiento</th>
                     <th>Estado</th>
                 </tr>
@@ -83,24 +84,27 @@
                         @Html.DisplayFor(modelItem => item.Solicitante.Nombres)
                     </td>
                     <td>
+                        @Html.DisplayFor(modelItem => item.fechaSolicitud)
+                    </td>
+                    <td>
                         @Html.DisplayFor(modelItem => item.Establecimiento.Nombre)
                     </td>
                     <td>
                         @if (item.estado == 0)
                         {
-                            <div>
+                            <div id="estadoConforme">
                                 <div class="input-group radioButtonWidthReg">
                                     <span class="input-group-addon">
-                                        <input type="radio" value='@item.numeroSolicitud' name='@item.numeroSolicitud' id="rbConformeMasivo">
+                                        <input type="radio" value='@item.numeroSolicitud|@item.Paciente.IdPaciente|1' name='@item.numeroSolicitud|@item.Paciente.IdPaciente|1' id="rbConformeMasivo">
                                     </span>
                                     <label type="text" class="form-control radioButtonWidth">Conforme</label>
                                 </div>
                             </div>
                             <br />
-                            <div>
+                            <div id="estadoNoConforme">
                                 <div class="input-group radioButtonWidthReg">
                                     <span class="input-group-addon">
-                                        <input type="radio" value='@item.numeroSolicitud' name='@item.numeroSolicitud' id="rbNoConformeMasivo">
+                                        <input type="radio" value='@item.numeroSolicitud|@item.Paciente.IdPaciente|2' name='@item.numeroSolicitud|@item.Paciente.IdPaciente|2' id="rbNoConformeMasivo">
                                     </span>
                                     <label type="text" class="form-control radioButtonWidth">No es Conforme</label>
                                 </div>

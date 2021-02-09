@@ -1513,6 +1513,15 @@ namespace DataLayer
             }
             return listSolicitudExamen;
         }
+
+        public string ValidarSolicitudExamenMasivo(string lista)
+        {
+            string resultado = "";
+            var objCommand = GetSqlCommand("pNLU_ValidarSolicitudExamenMasivo");
+            InputParameterAdd.Varchar(objCommand, "Lista", lista);
+            resultado = objCommand.ExecuteScalar().ToString();
+            return resultado;
+        }
     }
 }
 

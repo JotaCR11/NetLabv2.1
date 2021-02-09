@@ -227,5 +227,12 @@ namespace NetLab.Controllers
             var listaSolicitudes = bl.ListaSolicitudExamen(_fechaDesde, _fechaHasta);
             return View(listaSolicitudes);
         }
+
+        public int ValidarSolicitudExamenMasivo(string[] listaSolicitud)
+        {
+            int valor = 0;
+            string x = string.Join(",", listaSolicitud);
+            return valor;
+        }
     }
 }
