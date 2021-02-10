@@ -1491,6 +1491,7 @@
     <Content Include="Views\MuestraCodificacion\Index.cshtml" />
     <Content Include="Views\MuestraCodificacion\_CodigosGenerados.cshtml" />
     <Content Include="Views\MuestraCodificacion\ImprimirCodigosExcel.cshtml" />
+    <Content Include="Views\OrdenMuestra\_RechazarMuestras.cshtml" />
     <Content Include="Views\ConsultaResultados\_ConsultaResultadosCovid.cshtml" />
     <Content Include="Views\SolicitudExamen\ValidarSolicitudExamen.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
