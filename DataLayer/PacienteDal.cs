@@ -1387,11 +1387,12 @@ namespace DataLayer
             return resultado;
         }
 
-        public string GetDatoSolicitudExamenVIH(Guid idPaciente, Guid idExamen)
+        public string GetDatoSolicitudExamenVIH(Guid idPaciente, Guid idExamen, int numeroSolicitud)
         {
             var objCommand = GetSqlCommand("pNLS_GetDatoSolicitudExamenVIH");
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
             InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
+            InputParameterAdd.Int(objCommand, "numeroSolicitud", numeroSolicitud);
             string resultado = objCommand.ExecuteScalar().ToString();
             return resultado;
         }

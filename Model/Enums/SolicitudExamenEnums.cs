@@ -14,7 +14,7 @@ namespace Model.Enums
         RecibeActualmente = 1,
         [Description("Ha Recibido Antes")]
         HaRecibidoAntes = 2,
-        [Description("Ambos")]
+        [Description("Ha Recibido y Recibe Actualmente")]
         Ambos = 3
     }
 

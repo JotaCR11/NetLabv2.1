@@ -17,7 +17,19 @@
                 @Html.Label("Tipo de Documento:", new { @class = "-label col-xs-6 col-sm-3 col-md-2 col-lg-1" })
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
-                @Html.DropDownList("tipoDocumento", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control input-sm" })
+                @*@Html.DropDownList("tipoDocumento", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control input-sm" })*@
+                @Html.DropDownList("tipoDocumento", new List<SelectListItem>
+                        {
+                        new SelectListItem{ Text="Ninguno", Value = "0", Selected = true },
+                        new SelectListItem{ Text="DNI", Value = "1" },
+                        new SelectListItem{ Text="Carnet de Extranjeria", Value = "2" },
+                        new SelectListItem{ Text="Pasaporte", Value = "3" },
+                        new SelectListItem{ Text="Menor sin identificar", Value = "4" },
+                        new SelectListItem{ Text="Adulto sin identificar", Value = "7" },
+                        new SelectListItem{ Text="Cedula de identidad", Value = "8" },
+                        new SelectListItem{ Text="Carné de Solicitante de Refugio", Value = "9" },
+                        new SelectListItem{ Text="Permiso Temporal de Permanencia", Value = "10" }
+                        }, new { @class = "form-control cmbxBusqueda" })
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
                 @Html.Label("Documento:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-3" })

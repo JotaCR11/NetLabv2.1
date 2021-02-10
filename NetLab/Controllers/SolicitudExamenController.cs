@@ -20,17 +20,21 @@ namespace NetLab.Controllers
         // GET: SolicitudExamen
         public ActionResult Index(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre)
         {
-            var listaBl = new ListaBl();
-            var tipoDocumentoList = new List<SelectListItem>();
+            if (tipoDocumento == null)
+            {
+                return View();
+            }
+            //var listaBl = new ListaBl();
+            //var tipoDocumentoList = new List<SelectListItem>();
             var tipoDocumentoCriteria = tipoDocumento ?? -1;
-            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
-                tipoDocumentoList.Add(new SelectListItem
-                {
-                    Text = itemDetalle.Glosa,
-                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
-                });
+            //foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
+            //    tipoDocumentoList.Add(new SelectListItem
+            //    {
+            //        Text = itemDetalle.Glosa,
+            //        Value = Convert.ToString(itemDetalle.IdDetalleLista)
+            //    });
 
-            ViewBag.tipoDocumentoList = tipoDocumentoList;
+            //ViewBag.tipoDocumentoList = tipoDocumentoList;
             PacienteBl paciente = new PacienteBl();
             List<Paciente> listPaciente = new List<Paciente>();
             listPaciente = paciente.ConsultaPacienteSolicitudVIH(tipoDocumentoCriteria, nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
@@ -147,12 +151,12 @@ namespace NetLab.Controllers
             return histPaciente;
         }
 
-        public ActionResult ImprimirSolicitudExamen(Guid idPaciente, Guid idExamen, string codigo)
+        public ActionResult ImprimirSolicitudExamen(Guid idPaciente, Guid idExamen, string codigo, int numeroSolicitud)
         {
             string vista = "RegistroSolicitudTropismo";
             SolicitudExamen solicitud = new SolicitudExamen();
             var bl = new PacienteBl();
-            string datos = bl.GetDatoSolicitudExamenVIH(idPaciente, idExamen);
+            string datos = bl.GetDatoSolicitudExamenVIH(idPaciente, idExamen, numeroSolicitud);
             string[] fila = datos.Split('$');
             string[] paciente = fila[0].Split('|');
             solicitud.Paciente = new Paciente();
