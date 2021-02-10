@@ -230,9 +230,17 @@ namespace NetLab.Controllers
 
         public int ValidarSolicitudExamenMasivo(string[] listaSolicitud)
         {
-            int valor = 0;
-            string x = string.Join(",", listaSolicitud);
-            return valor;
+            int resul = 0;
+            string valor = "";
+            string x = "";
+            var bl = new PacienteBl();
+            if (listaSolicitud.Length > 0)
+            {
+                x = string.Join(",", listaSolicitud);
+                valor = bl.ValidarSolicitudExamenMasivo(x);
+                resul = 1;
+            }
+            return resul;
         }
     }
 }

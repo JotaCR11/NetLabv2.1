@@ -683,5 +683,13 @@ namespace BusinessLayer
                 return pacienteDal.ListaSolicitudExamen(fechaDesde, fechaHasta);
             }
         }
+
+        public string ValidarSolicitudExamenMasivo(string lista)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.ValidarSolicitudExamenMasivo(lista);
+            }
+        }
     }
 }

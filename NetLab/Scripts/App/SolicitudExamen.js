@@ -249,6 +249,11 @@ function ValidarSolicitudExamenMasivo() {
     $('#estadoNoConforme input:checked').each(function () {
         data.push($(this).attr('name'));
     });
+
+    if (data.length == 0) {
+        jAlert('Debe seleccionar alguna solicitud para validar.', 'Alerta');
+        return false;
+    }
     $.ajax({
         type: "POST",
         cache: false,
@@ -256,16 +261,17 @@ function ValidarSolicitudExamenMasivo() {
         data: {
             listaSolicitud: data
         },
-        //success: function (valor) {
-        //    debugger;
-        //    if (valor == '1') {
-        //        window.location.href = 'SolicitudExamen/SolicitudExamenVih?idPaciente=' + idPaciente + '&tipoSolicitud=' + tipo;
-        //        return false;
-        //    }
-        //    else {
-        //        jAlert('Los resultados de Carga Viral o CD4 no cumplen los requisitos para generar una solicitud de ' + examen + '. Revise el historial del paciente');
-        //    }
-        //}
+        success: function (resul) {
+            debugger;
+            if (resul == 1) {
+                jAlert("Solicitud de usuario enviado exitósamente", "¡Alerta!", function () {
+                    location.reload(true);
+                });
+            }
+            else {
+                jAlert('No se validaron ninguna solicitud','Alerta');
+            }
+        }
     });
 
 }
