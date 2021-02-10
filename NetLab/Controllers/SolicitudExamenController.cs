@@ -214,5 +214,33 @@ namespace NetLab.Controllers
             string valor = bl.ValidaResultadoVih(idPaciente);
             return valor;
         }
+
+        public ActionResult ValidarSolicitudExamen(string fechaDesde, string fechaHasta)
+        {
+            if (string.IsNullOrEmpty(fechaDesde) || string.IsNullOrEmpty(fechaHasta))
+            {
+                return View();
+            }
+            var bl = new PacienteBl();
+            DateTime _fechaDesde = Convert.ToDateTime(fechaDesde);
+            DateTime _fechaHasta = Convert.ToDateTime(fechaHasta);
+            var listaSolicitudes = bl.ListaSolicitudExamen(_fechaDesde, _fechaHasta);
+            return View(listaSolicitudes);
+        }
+
+        public int ValidarSolicitudExamenMasivo(string[] listaSolicitud)
+        {
+            int resul = 0;
+            string valor = "";
+            string x = "";
+            var bl = new PacienteBl();
+            if (listaSolicitud.Length > 0)
+            {
+                x = string.Join(",", listaSolicitud);
+                valor = bl.ValidarSolicitudExamenMasivo(x);
+                resul = 1;
+            }
+            return resul;
+        }
     }
 }
