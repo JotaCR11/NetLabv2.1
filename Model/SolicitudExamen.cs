@@ -23,6 +23,9 @@ namespace Model
         public int numeroSolicitud { get; set; }
         public int tipoSolicitud { get; set; }
         public string fechaSolicitud { get; set; }
+        public Guid idExamen { get; set; }
+        public string Examen { get; set; }
+        public int estado { get; set; }
     }
 
     [Serializable]
