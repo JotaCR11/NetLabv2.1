@@ -1491,6 +1491,7 @@
     <Content Include="Views\MuestraCodificacion\Index.cshtml" />
     <Content Include="Views\MuestraCodificacion\_CodigosGenerados.cshtml" />
     <Content Include="Views\MuestraCodificacion\ImprimirCodigosExcel.cshtml" />
+    <Content Include="Views\OrdenMuestra\_RechazarMuestras.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

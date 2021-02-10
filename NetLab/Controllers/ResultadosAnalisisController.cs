@@ -162,8 +162,8 @@ namespace NetLab.Controllers
             var idEstablecimientoLogin = EstablecimientoSeleccionado.IdEstablecimiento;
 
             var ordenMuestraBl = new OrdenMuestraBl();
-            var ordenExamen = ordenMuestraBl.GetInfoOrden(id, EstablecimientoSeleccionado.IdEstablecimiento).ordenInfoList.Where(o => o.ConformeR == 1 && o.idExamen == idExamen).ToList().Count() >= 1 ? ordenMuestraBl.GetInfoOrden(id, EstablecimientoSeleccionado.IdEstablecimiento) : null;
-
+            var datos = ordenMuestraBl.GetInfoOrden(id, EstablecimientoSeleccionado.IdEstablecimiento);
+            var ordenExamen = datos.ordenInfoList.Any(o => o.ConformeR == 1 && o.idExamen == idExamen) ? datos : null;
 
             var orden = ordenBl.GetMuestrasValidarResultados(id, Logueado.idUsuario, idEstablecimientoLogin);
             if (orden.muestrasValidar.Count() == 0)
