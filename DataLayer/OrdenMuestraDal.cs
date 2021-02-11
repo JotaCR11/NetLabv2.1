@@ -2815,6 +2815,8 @@ namespace DataLayer
                 item.idOrdenMuestraRecepcion = Converter.GetString(itemRow, "idOrdenMuestraRecepcion");
                 item.idOrdenMaterial = Converter.GetString(itemRow, "idOrdenMaterial");
                 item.estadoOrden = Converter.GetInt(itemRow, "estado");
+                item.idTipoMuestra = Converter.GetInt(itemRow, "idTipoMuestra");
+                item.idExamen = Converter.GetGuid(itemRow, "idExamen");
                 listaOrdenes.Add(item);
             }
             return listaOrdenes;

@@ -154,6 +154,12 @@ namespace Model.ViewData
             }
             set { }
         }
+
+        public OrdenIngresarResultadoVd()
+        {
+            ordenInfoListnew = new List<OrdenVd>();
+            muestrasValidar = new List<MuestraResultadoVd>();
+        }
         public string numeroSolicitud { get; set; }
     }
 
