@@ -70,7 +70,7 @@
             {
                 <tr>
                     <td>
-                        @Html.ActionLink(item.numeroSolicitud.ToString(), "ImprimirSolicitudExamen", "SolicitudExamen", new { idPaciente = item.Paciente.IdPaciente, idExamen = item.idExamen, codigo = "" , numeroSolicitud = item.numeroSolicitud}, new { @class = "btn-link", title = "Imprimir Solicitud de Examen" })
+                        @Html.ActionLink(item.numeroSolicitud.ToString(), "ImprimirSolicitudExamen", "SolicitudExamen", new { idPaciente = item.Paciente.IdPaciente, idExamen = item.idExamen , numeroSolicitud = item.numeroSolicitud, codigo = ""}, new { @class = "btn-link", title = "Imprimir Solicitud de Examen" })
                     </td>
                     <td>
                         <button type="button" class="btn-link" data-toggle="modal" data-target="#myModal" onclick="HistorialPacienteVIH('@item.Paciente.IdPaciente')">

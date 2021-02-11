@@ -151,7 +151,7 @@ namespace NetLab.Controllers
             return histPaciente;
         }
 
-        public ActionResult ImprimirSolicitudExamen(Guid idPaciente, Guid idExamen, string codigo, int numeroSolicitud)
+        public ActionResult ImprimirSolicitudExamen(Guid idPaciente, Guid idExamen, int numeroSolicitud, string codigo)
         {
             string vista = "RegistroSolicitudTropismo";
             SolicitudExamen solicitud = new SolicitudExamen();

@@ -154,6 +154,7 @@ namespace Model.ViewData
             }
             set { }
         }
+        public string numeroSolicitud { get; set; }
     }
 
     [Serializable]

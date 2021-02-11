@@ -752,7 +752,7 @@ namespace DataLayer
                                 obj.NroOficio = reader["NroOficio"].ToString();
                                 obj.CriteriosRechazo = reader["CriterioRechazo"].ToString();
                                 obj.TienePruebaRapidaSiscovid = (int)reader["iPruebaRapida"];
-                                obj.FechaRecepcionROM = reader["FechaRecepcionROM"].ToString();
+                                obj.FechaRecepROM = reader["FechaRecepcionROM"].ToString();
                                 listaPaciente.Add(obj);
                             }
                         }
