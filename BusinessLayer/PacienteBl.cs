@@ -645,11 +645,11 @@ namespace BusinessLayer
                 return pacienteDal.ConsultaPacienteSolicitudVIH(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
             }
         }
-        public string GetDatoSolicitudExamenVIH(Guid idPaciente, Guid idExamen)
+        public string GetDatoSolicitudExamenVIH(Guid idPaciente, Guid idExamen, int numeroSolicitud)
         {
             using (var pacienteDal = new PacienteDal())
             {
-                return pacienteDal.GetDatoSolicitudExamenVIH(idPaciente, idExamen);
+                return pacienteDal.GetDatoSolicitudExamenVIH(idPaciente, idExamen, numeroSolicitud);
             }
         }
         public string ValidaResultadoVih(Guid idPaciente)

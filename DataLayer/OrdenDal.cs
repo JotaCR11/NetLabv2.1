@@ -3413,5 +3413,14 @@ namespace DataLayer
             }
             return listaOrdenes;
         }
+
+        public void UpdateSolicitudExamenVih(Guid idPaciente, Guid idExamen, Guid idOrdenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLU_UpdateSolicitudExamenVih");
+            InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
+            InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            ExecuteNonQuery(objCommand);
+        }
     }
 }

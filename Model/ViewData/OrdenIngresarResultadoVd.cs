@@ -160,6 +160,7 @@ namespace Model.ViewData
             ordenInfoListnew = new List<OrdenVd>();
             muestrasValidar = new List<MuestraResultadoVd>();
         }
+        public string numeroSolicitud { get; set; }
     }
 
     [Serializable]

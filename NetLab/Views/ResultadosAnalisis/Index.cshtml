@@ -376,9 +376,9 @@
                                 @item.nombreExamen
                             </button>
                         }
-                        else if (item.tipoExamen == 2)
+                        else if (!string.IsNullOrEmpty(item.numeroSolicitud))
                         {
-                            @Html.ActionLink(item.nombreExamen, "ImprimirSolicitudExamen", "SolicitudExamen", new { idPaciente = item.idPaciente, idExamen = item.idExamen, codigo = item.codigoMuestra }, new { @class = "btn-link", title = "Imprimir Solicitud de Examen" })
+                            @Html.ActionLink(item.nombreExamen, "ImprimirSolicitudExamen", "SolicitudExamen", new { idPaciente = item.idPaciente, idExamen = item.idExamen, numeroSolicitud = Convert.ToInt32(item.numeroSolicitud), codigo = item.codigoMuestra }, new { @class = "btn-link", title = "Imprimir Solicitud de Examen" })
                         }
                         else
                         {

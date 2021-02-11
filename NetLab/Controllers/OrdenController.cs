@@ -2653,6 +2653,25 @@ namespace NetLab.Controllers
                         //ordenBl.ProcesarOrden(orden, tipoRegistro);
                         Session["orden"] = orden;
 
+                        if (orden.ordenExamenList.Where(x => x.Enfermedad.idEnfermedad == 1005635).Count() > 0)
+                        {
+                            string idhla = ConfigurationManager.AppSettings["idhla"];
+                            string idexamengeno = ConfigurationManager.AppSettings["idexamengeno"];
+                            string idGenoIntegresa = ConfigurationManager.AppSettings["idGenoIntegresa"];
+                            string idTropismo = ConfigurationManager.AppSettings["idTropismo"];
+
+                            for (int i = 0; i < orden.ordenExamenList.Count; i++)
+                            {
+                                if (idhla == orden.ordenExamenList[i].Examen.idExamen.ToString().ToUpper() || idexamengeno == orden.ordenExamenList[i].Examen.idExamen.ToString().ToUpper()
+                                    || idGenoIntegresa == orden.ordenExamenList[i].Examen.idExamen.ToString().ToUpper() || idTropismo == orden.ordenExamenList[i].Examen.idExamen.ToString().ToUpper())
+                                {
+                                    ordenBl.UpdateSolicitudExamenVih(orden.Paciente.IdPaciente, orden.ordenExamenList[i].Examen.idExamen, orden.ordenExamenList[i].idOrdenExamen);
+                                }
+                                
+                            }
+                        }
+
+
                         if (chkActualizarUbicacion)
                         {
                             ViewBag.textoRegistro = "Se actualizó los datos del paciente con código: n° " +

@@ -752,7 +752,7 @@ namespace DataLayer
                                 obj.NroOficio = reader["NroOficio"].ToString();
                                 obj.CriteriosRechazo = reader["CriterioRechazo"].ToString();
                                 obj.TienePruebaRapidaSiscovid = (int)reader["iPruebaRapida"];
-                                obj.FechaRecepcionROM = reader["FechaRecepcionROM"].ToString();
+                                obj.FechaRecepROM = reader["FechaRecepcionROM"].ToString();
                                 listaPaciente.Add(obj);
                             }
                         }
@@ -1387,11 +1387,12 @@ namespace DataLayer
             return resultado;
         }
 
-        public string GetDatoSolicitudExamenVIH(Guid idPaciente, Guid idExamen)
+        public string GetDatoSolicitudExamenVIH(Guid idPaciente, Guid idExamen, int numeroSolicitud)
         {
             var objCommand = GetSqlCommand("pNLS_GetDatoSolicitudExamenVIH");
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
             InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
+            InputParameterAdd.Int(objCommand, "numeroSolicitud", numeroSolicitud);
             string resultado = objCommand.ExecuteScalar().ToString();
             return resultado;
         }
