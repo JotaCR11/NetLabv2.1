@@ -181,60 +181,60 @@ $(document).ready(function () {
         });
     });
 
-    $("#btnConsultarPaciente").on("click", function () {
-        debugger;
-        $("#dvResultado").html('');
-        $('#InfoPruebaRapida').html('');
-        var tipoDocumento = $("#tipoDocumento").val();
-        var nroDocumento = $("#nroDocumento").val().trim();
-        var apellidoPaterno = $("#apellidoPaterno").val();
-        var apellidoMaterno = $("#apellidoMaterno").val();
-        var nombre = $("#nombre").val();
-        if (tipoDocumento == 1) {
-            if (nroDocumento.length != 8) {
-                jAlert("Documento de identidad debe tener 8 dígitos", "¡Alerta!");
-                return false;
-            }
-        }
-        $.ajax({
-            type: "POST",
-            cache: false,
-            url: URL_BASE + "Paciente/ConsultaDatoPaciente",
-            data: {
-                nroDocumento: nroDocumento,
-                apellidoPaterno: apellidoPaterno,
-                apellidoMaterno: apellidoMaterno,
-                nombre: nombre
-            },
-            success: function (result) {
-                var lista = [];
-                var paciente = [];
-                var contenido = "";
-                if (result.length > 0) {
-                    lista = result.split('|');
-                    contenido += "<table id='dtPacienteExterno' class='table - responsive'><thead><tr><th>Tipo de Documento</th><th>Número de Documento</th><th>Apellido Paterno</th><th>Apellido Materno</th><th>Nombres</th>";
-                    contenido += "<th>Historial de Exámenes del Paciente</th><th>Información de Prueba Rápida</th></tr></thead>";
-                    for (var i = 0; i < lista.length; i++) {
-                        paciente = lista[i].split(',');
-                        contenido += "<tr><td style='display:none'>" + paciente[0] + "</td><td>" + paciente[4] + "</td><td>" + paciente[5] + "</td><td>" + paciente[1] + "</td><td>" + paciente[2] + "</td><td>" + paciente[3] + "</td>";
-                        contenido += "<td><button type='button' class='btn btn-default btn-block fa fa-user-md' onclick=verResultadoPacienteExterno(" + "'" + paciente[0] + "')></button></td>";
-                        if (paciente[6] != '0') {
-                            contenido += "<td><button type='button' class='btn btn-default btn-block fa fa-medkit' onclick=verResultadoPruebaRapidaCovid(" + "'" + paciente[5] + "')></button></td></tr>";
-                        } else {
-                            contenido += "<td>No registra Prueba Rápida SISCOVID</td></tr>";
-                        }
-                    }
-                    contenido += "</table>";
-                }
-                else {
-                    contenido = "<div class='alert alert-danger'>No se encontraron registros del paciente dentro de su Jurisdicción</div>";
-                }
+    //$("#btnConsultarPaciente").on("click", function () {
+    //    debugger;
+    //    $("#dvResultado").html('');
+    //    $('#InfoPruebaRapida').html('');
+    //    var tipoDocumento = $("#tipoDocumento").val();
+    //    var nroDocumento = $("#nroDocumento").val().trim();
+    //    var apellidoPaterno = $("#apellidoPaterno").val();
+    //    var apellidoMaterno = $("#apellidoMaterno").val();
+    //    var nombre = $("#nombre").val();
+    //    if (tipoDocumento == 1) {
+    //        if (nroDocumento.length != 8) {
+    //            jAlert("Documento de identidad debe tener 8 dígitos", "¡Alerta!");
+    //            return false;
+    //        }
+    //    }
+    //    $.ajax({
+    //        type: "POST",
+    //        cache: false,
+    //        url: URL_BASE + "Paciente/ConsultaDatoPaciente",
+    //        data: {
+    //            nroDocumento: nroDocumento,
+    //            apellidoPaterno: apellidoPaterno,
+    //            apellidoMaterno: apellidoMaterno,
+    //            nombre: nombre
+    //        },
+    //        success: function (result) {
+    //            var lista = [];
+    //            var paciente = [];
+    //            var contenido = "";
+    //            if (result.length > 0) {
+    //                lista = result.split('|');
+    //                contenido += "<table id='dtPacienteExterno' class='table - responsive'><thead><tr><th>Tipo de Documento</th><th>Número de Documento</th><th>Apellido Paterno</th><th>Apellido Materno</th><th>Nombres</th>";
+    //                contenido += "<th>Historial de Exámenes del Paciente</th><th>Información de Prueba Rápida</th></tr></thead>";
+    //                for (var i = 0; i < lista.length; i++) {
+    //                    paciente = lista[i].split(',');
+    //                    contenido += "<tr><td style='display:none'>" + paciente[0] + "</td><td>" + paciente[4] + "</td><td>" + paciente[5] + "</td><td>" + paciente[1] + "</td><td>" + paciente[2] + "</td><td>" + paciente[3] + "</td>";
+    //                    contenido += "<td><button type='button' class='btn btn-default btn-block fa fa-user-md' onclick=verResultadoPacienteExterno(" + "'" + paciente[0] + "')></button></td>";
+    //                    if (paciente[6] != '0') {
+    //                        contenido += "<td><button type='button' class='btn btn-default btn-block fa fa-medkit' onclick=verResultadoPruebaRapidaCovid(" + "'" + paciente[5] + "')></button></td></tr>";
+    //                    } else {
+    //                        contenido += "<td>No registra Prueba Rápida SISCOVID</td></tr>";
+    //                    }
+    //                }
+    //                contenido += "</table>";
+    //            }
+    //            else {
+    //                contenido = "<div class='alert alert-danger'>No se encontraron registros del paciente dentro de su Jurisdicción</div>";
+    //            }
 
-                $("#dvPaciente").html(contenido);
+    //            $("#dvPaciente").html(contenido);
 
-            }
-        });
-    });
+    //        }
+    //    });
+    //});
 
 });
 

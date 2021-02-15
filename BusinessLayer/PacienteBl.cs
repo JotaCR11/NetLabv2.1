@@ -691,5 +691,13 @@ namespace BusinessLayer
                 return pacienteDal.ValidarSolicitudExamenMasivo(lista);
             }
         }
+
+        public List<Paciente> ResultadosConsultaExternaPaciente(Guid idPaciente, int idUsuario)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.ResultadosConsultaExternaPaciente(idPaciente, idUsuario);
+            }
+        }
     }
 }
