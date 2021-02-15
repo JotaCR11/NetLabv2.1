@@ -18,6 +18,7 @@ namespace NetLab.Controllers
         // GET: Indicador
         public ActionResult index(int param1)
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml");
             ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
             Session["idExamenAgrupado"] = param1;
