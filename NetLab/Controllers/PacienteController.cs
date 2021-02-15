@@ -1079,26 +1079,86 @@ namespace NetLab.Controllers
             return PartialView("_ResultadosPRSiscovidPorNrodocumento", pageOfPacientes);
         }
 
-        public ActionResult ConsultaExternaResultadoPaciente()
+        /*Resultado Examen Paciente*/
+        public ActionResult ConsultaExternaResultadoPaciente(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
-            return View();
+            if (string.IsNullOrWhiteSpace(NroDocumento) && string.IsNullOrWhiteSpace(nombre) && string.IsNullOrWhiteSpace(apellidoPaterno) && string.IsNullOrWhiteSpace(apellidoMaterno))
+            {
+                return View();
+            }
+
+            PacienteBl pacienteBL = new PacienteBl();
+            List<Paciente> pacienteList = new List<Paciente>();
+            NroDocumento = NroDocumento.Trim();
+            pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+            if (!pacienteList.Any() && tipoDocumento == 1 && NroDocumento.Length == 8)
+            {
+                //Buscar si existe en tabla kobos
+                if (pacienteBL.BuscarPacientePorNroDocumentoEnPRK(NroDocumento))
+                {
+                    var pacienteDal = new PacienteDal();
+                    var reniec = pacienteDal.EstadoReniec();
+                    if (reniec)
+                    {
+                        //buscar paciente por reniec
+                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento });
+                        if (reneicpaciente != null)
+                        {
+                            //registrar paciente
+                            reneicpaciente.TipoDocumento = 1;//DNI
+                            reneicpaciente.tipoSeguroSalud = 0;
+                            reneicpaciente.estatus = 1;
+                            reneicpaciente.IdUsuarioRegistro = Logueado.idUsuario;
+                            reneicpaciente.UbigeoActual = reneicpaciente.UbigeoReniec;
+                            var nuevoPaciente = pacienteBL.InsertPaciente(reneicpaciente);
+                            if (nuevoPaciente != Guid.Empty)
+                            {
+                                //realizar nueva busqueda
+                                pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                            }
+                        }
+                    }
+                }
+            }
+            var pageNumber = page ?? 1;
+            var tipoPage = 1;
+            const int numRegPorPagima = 1000;
+            var pageOfPacientes = pacienteList.ToPagedList(pageNumber, numRegPorPagima);
+            ViewBag.notFound = "No se encontraron resultados";
+            //ViewBag.NroDocumento = NroDocumento;
+            ViewBag.tipo = tipoPage;
+            return View(pageOfPacientes);
         }
 
-        public string ConsultaDatoPaciente(string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre)
+        public ActionResult ResultadosConsultaExternaPaciente(int? page, Guid idPaciente, int? tipo)
         {
-            PacienteDal dal = new PacienteDal();
-            string paciente = "";
-            paciente = dal.ConsultaDatoPaciente(nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
-            return paciente;
+            PacienteBl pacienteBL = new PacienteBl();
+            List<Paciente> pacienteList = new List<Paciente>();
+            pacienteList = pacienteBL.ResultadosConsultaExternaPaciente(idPaciente, Logueado.idUsuario);
+            var pageNumber = page ?? 1;
+            var tipoPage = (tipo != 1) ? 0 : tipo;
+            const int numRegPorPagima = 1000;
+            var pageOfPacientes = pacienteList.ToPagedList(pageNumber, numRegPorPagima);
+            ViewBag.notFound = "No se encontraron resultados";
+            ViewBag.tipo = tipoPage;
+            return PartialView("_Busqueda", pageOfPacientes);
         }
 
-        public string ResultadosConsultaExternaPaciente(Guid idPaciente)
-        {
-            PacienteDal dal = new PacienteDal();
-            string resultado = "";
-            resultado = dal.ResultadosConsultaExternaPaciente(idPaciente);
-            return resultado;
-        }
+        //public string ConsultaDatoPaciente(string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre)
+        //{
+        //    PacienteDal dal = new PacienteDal();
+        //    string paciente = "";
+        //    paciente = dal.ConsultaDatoPaciente(nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+        //    return paciente;
+        //}
+
+        //public string ResultadosConsultaExternaPaciente(Guid idPaciente)
+        //{
+        //    PacienteDal dal = new PacienteDal();
+        //    string resultado = "";
+        //    resultado = dal.ResultadosConsultaExternaPaciente(idPaciente);
+        //    return resultado;
+        //}
 
         public List<SelectListItem> ObtenerListaTipoDocumento()
         {
