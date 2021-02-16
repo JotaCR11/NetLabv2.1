@@ -1064,13 +1064,13 @@ namespace NetLab.Controllers
         }
 
 
-        public ActionResult MostrarPruebaRapidaSiscovidPaciente(string nroDocumento)
+        public ActionResult MostrarPruebaRapidaSiscovidPaciente(string nroDocumento, int tipoPage = 1)
         {
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
             pacienteList = pacienteBL.ObtenerSiscovidPruebaRapidaPorNroDocumento(nroDocumento);
             var pageNumber = 1;
-            var tipoPage = 1;
+            //var tipoPage = 1;
             const int numRegPorPagima = 1000;
             var pageOfPacientes = pacienteList.ToPagedList(pageNumber, numRegPorPagima);
             ViewBag.notFound = "No se encontraron resultados";

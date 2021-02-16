@@ -1730,11 +1730,9 @@ namespace NetLab.Controllers
         public ActionResult ConsultaResultadosCovid(Guid idPaciente)
         {
             var bl = new ConsultaResultadosBl();
-            var pacienteList = new List<Paciente>();
             var orden = bl.OrdenConsultaResultadoCovid(Logueado.idUsuario, idPaciente);
-            
-            const int numRegPorPagima = 10;
-            var pageOforden = pacienteList.ToPagedList(1, numRegPorPagima);
+            const int numRegPorPagima = 30;
+            var pageOforden = orden.ToPagedList(1, numRegPorPagima);
             return View("_ConsultaResultadosCovid", pageOforden);
         }
 
