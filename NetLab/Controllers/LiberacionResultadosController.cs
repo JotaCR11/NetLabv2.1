@@ -22,7 +22,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml");
+            ;
             ViewBag.IsSearch = false;
             //return Index(1, "", "1", null, null, "", "", "","0",Logueado.idUsuario);
             return Index(1, "1", null, null, "", "", "", "0",1);

@@ -78,7 +78,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult BusquedaMuestraRecepcionar(string codigoOrden = null)
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml");
+            ;
             ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
             //return View();
@@ -896,7 +896,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult BusquedaMuestraReferenciar()
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml");
+            ;
             ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
 
@@ -1486,7 +1486,7 @@ namespace NetLab.Controllers
         }
         public ActionResult BusquedaMuestrasIngresadas()
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml");
+            ;
             return BusquedaMuestrasIngresadas("", "", "");
         }
         //public PartialViewResult LoadSolicitante()
@@ -1812,7 +1812,7 @@ namespace NetLab.Controllers
             var idEstablecimientoLogin = EstablecimientoSeleccionado.IdEstablecimiento;
 
             var ordenMuestraBl = new OrdenMuestraBl();
-            var datos = ordenMuestraBl.GetInfoOrden(id, EstablecimientoSeleccionado.IdEstablecimiento);
+            var datos = ordenMuestraBl.GetInfoOrdenParaRechazoEnRom(id, EstablecimientoSeleccionado.IdEstablecimiento);
 
             if(datos == null) return PartialView("_RechazarMuestras", new OrdenIngresarResultadoVd());
 
@@ -1821,7 +1821,7 @@ namespace NetLab.Controllers
             var orden = new OrdenIngresarResultadoVd();
             if (orden.muestrasValidar.Count() == 0)
             {
-                orden = ordenBl.GetRechazarExamen(id, Logueado.idUsuario, idEstablecimientoLogin);
+                orden = ordenMuestraBl.GetRechazarExamenParaRechazoEnRom(id, Logueado.idUsuario);
             }
             else
             {
