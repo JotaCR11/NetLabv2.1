@@ -104,6 +104,7 @@
                         </th>
                         <th>Historial de Exámenes del Paciente</th>
                         <th>Información de Prueba Rápida</th>
+                        <th>Historial de Exámenes del Paciente NetLab1</th>
                     </tr>
                 </thead>
                 @foreach (var item in Model)
@@ -139,6 +140,10 @@
                         {
                             <td>No registra Prueba Rápida SISCOVID</td>
                         }
+                        <td>
+                            <button type="button" class="btn btn-default  btn-block fa fa-book" data-target="#HisNetLab1"
+                                    onclick="ShowInformacionNetLabv1('@item.NroDocumento')"></button>
+                        </td>
                     </tr>
                 }
             </table>
@@ -167,44 +172,12 @@
         @*<div class="alert alert-danger">@ViewBag.notFound</div>*@
         @Html.Hidden("tipoPage")
     </div>
-
-    @*<br />
-        <div id="dvPaciente">
-
-        </div>
-        <br />
-        <div id="dvResultado">
-
-        </div>
-
-        <div id="InfoPruebaRapida" class="table-responsive">
-            @Html.Hidden("tipoPage")
-        </div>*@
+    <br />
+    <div id="HisNetLab1" class="table-responsive">
+    </div>
 
     @section Scripts {
-        @*@Scripts.Render("~/Scripts/App/Paciente.js")
-        @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")*@
         <script type="text/javascript">
-            //$("#tipoDocumento").change(function () {
-            //    debugger;
-            //    var tipoDocumento = $("#tipoDocumento").val();
-            //    if (tipoDocumento == 0) {
-            //        $('#nroDocumento').attr('readonly', true);
-            //        $('#apellidoPaterno').attr('readonly', false);
-            //        $('#apellidoMaterno').attr('readonly', false);
-            //        $('#nombre').attr('readonly', false);
-            //    } else {
-            //        $('#nroDocumento').attr('readonly', false);
-            //        $('#apellidoPaterno').attr('readonly', true);
-            //        $('#apellidoMaterno').attr('readonly', true);
-            //        $('#nombre').attr('readonly', true);
-            //        $('#apellidoPaterno').val('');
-            //        $('#apellidoMaterno').val('');
-            //        $('#nombre').val('');
-            //    }
-            //});
-
-
             function ShowHisClinico(idPaciente) {
                 debugger;
                 $.ajax({
@@ -235,13 +208,24 @@
                     url: URL_BASE + "Paciente/MostrarPruebaRapidaSiscovidPaciente",
                     data: { nroDocumento: NroDocumento },
                     success: function (result) {
-                        /*Cambio el valor del scroll X Y a 100% para que no se mueva el header*/
                         $('#InfoPruebaRapida').html(result);
-                        //$('#dtPRSiscovidPacienteResultados').DataTable({
-                        //    "scrollY": "500px",
-                        //    "scrollX": "100%",
-                        //    "scrollCollapse": true
-                        //});
+                        $('.dataTables_length').addClass('bs-select');
+                    }
+                });
+                console.log("entro");
+
+                return false;
+            }
+
+            function ShowInformacionNetLabv1(NroDocumento) {
+                debugger;
+                $.ajax({
+                    type: "POST",
+                    cache: false,
+                    url: URL_BASE + "Paciente/ShowInformacionNetLabv1",
+                    data: { page: 1, NroDocumento: NroDocumento, CodigoMuestra: '' },
+                    success: function (result) {
+                        $('#HisNetLab1').html(result);
                         $('.dataTables_length').addClass('bs-select');
                     }
                 });
@@ -283,33 +267,6 @@
         </script>
 
     }
-
-    @*<style type="text/css" media="all">
-            .fa-user-md:before {
-                content: "\f0f0";
-            }
-
-            table, td, th {
-                border: 1px solid black;
-                font: 90% Arial;
-                vertical-align: central;
-            }
-
-            table {
-                border-collapse: collapse;
-                width: 100%;
-            }
-
-            thead {
-                background-color: #337ab7;
-            }
-
-            th {
-                font-weight: bold;
-                height: 50px;
-                color: white;
-            }
-        </style>*@
 </body>
 </html>
 
