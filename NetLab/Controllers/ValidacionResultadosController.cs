@@ -30,7 +30,7 @@ namespace NetLab.Controllers
 
         public ActionResult Index()
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml");
+            ;
             var FechaDesde = DateTime.Parse(DateTime.Now.ToDefaultDateFormatString()).AddDays(-1).ToShortDateString().ToString();
             var FechaHasta = DateTime.Parse(DateTime.Now.ToDefaultDateFormatString()).ToShortDateString().ToString();
             return Index(1, "1", FechaDesde, FechaHasta, "", "", "", "0", "10", "","", "");
