@@ -12,8 +12,15 @@ namespace Model
 	    public int idProyecto {get;set;}//] [int] NULL,
 	    public Guid codigo {get;set;}//] [uniqueidentifier] NULL,
 	    public DateTime fechaColeccion {get;set;}//] [date] NULL,
-        public string fechaColeccionToString => fechaColeccion.ToString("dd/MM/yyyy");
-
+        //public string fechaColeccionToString => fechaColeccion.ToString("dd/MM/yyyy");
+        public string fechaColeccionToString
+        {
+            get
+            {
+                return fechaColeccion.Year <= 1900 ? string.Empty : fechaColeccion.ToString("dd/MM/yyyy");
+            }
+            set { }
+        }
 
         public DateTime horaColeccion {get;set;}//] [time](7) NULL,
 

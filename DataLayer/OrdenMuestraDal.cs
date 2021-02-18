@@ -496,7 +496,8 @@ namespace DataLayer
                     ConnombreExamen = row["codigoExamen"].ToString(),
                     ConComponente = row["Usuario"].ToString(),
                     fechaColeccion = Converter.GetDateTime(row, "fechaColeccion"),
-                    FormatoSolicitud = row["codigoFormato"].ToString()
+                    FormatoSolicitud = row["codigoFormato"].ToString(),
+                    numeroSolicitud = row["numeroSolicitud"].ToString()
                 };
 
                 var muestras = int.Parse(row["muestras"].ToString());
@@ -2814,6 +2815,8 @@ namespace DataLayer
                 item.idOrdenMuestraRecepcion = Converter.GetString(itemRow, "idOrdenMuestraRecepcion");
                 item.idOrdenMaterial = Converter.GetString(itemRow, "idOrdenMaterial");
                 item.estadoOrden = Converter.GetInt(itemRow, "estado");
+                item.idTipoMuestra = Converter.GetInt(itemRow, "idTipoMuestra");
+                item.idExamen = Converter.GetGuid(itemRow, "idExamen");
                 listaOrdenes.Add(item);
             }
             return listaOrdenes;
@@ -2916,6 +2919,46 @@ namespace DataLayer
             return objCommand.ExecuteScalar().ToString();
         }
 
+        public EnvioAlerta VerificarMuestrasObtieneDatosCorreo(ValidaResultadoMasivo ordenValidacion, int idUsuario)
+        {
+            try
+            {
+                var objCommands = GetSqlCommand("pNLU_ValidaResultado_pNLS_DatosCorreo");
+                InputParameterAdd.Guid(objCommands, "IdOrdenExamen", Guid.Parse(ordenValidacion.idOrdenExamen));
+                InputParameterAdd.Varchar(objCommands, "Comentarios", ordenValidacion.Comentarios);
+                InputParameterAdd.Int(objCommands, "Conforme", int.Parse(ordenValidacion.Conforme));
+                InputParameterAdd.Int(objCommands, "idUsuario", idUsuario);
+
+                DataTable dataTable = Execute(objCommands);
+                var datos = new EnvioAlerta
+                {
+                    OrdenExamen = Guid.Parse(ordenValidacion.idOrdenExamen)
+                };
+                if (dataTable != null)
+                {
+                    foreach (DataRow row in dataTable.Rows)
+                    {
+                        datos.Solicitante = Converter.GetString(row, "solicitante");
+                        datos.CorreoSolicitante = Converter.GetString(row, "correo");
+                        datos.CelularSolicitante = Converter.GetString(row, "Telefono");
+                        datos.Paciente = Converter.GetString(row, "paciente");
+                        datos.CorreoPaciente = Converter.GetString(row, "correoElectronico");
+                        datos.CelularPaciente = Converter.GetString(row, "Celular1");
+                        datos.CodigoOrden = Converter.GetString(row, "codigoOrden");
+                        datos.Resultado = Converter.GetString(row, "Resultado");
+                        datos.Envio = Converter.GetInt(row, "EnvioSMS");
+                    }
+                }
+
+                return datos;
+            }
+            catch (Exception)
+            {
+                return new EnvioAlerta();
+            }
+
+        }
+
         private static DataTable CreateDataTableVerificacionMasiva(List<ValidaResultadoMasivo> tabla)
         {
             DataTable table = new DataTable();
@@ -2934,6 +2977,131 @@ namespace DataLayer
             }
 
             return table;
+        }
+
+        public Orden GetInfoOrdenParaRechazoEnRom(Guid idOrden, int? idLabUsuario)
+        {
+            var ordenObjInfo = new Orden();
+            var listaOrdenInfo = new List<OrdenVd>();
+
+            var objCommand = GetSqlCommand("pNLS_InformacionOrdenByOrdenIdParaRechazoRom");
+            InputParameterAdd.Guid(objCommand, "IdOrden", idOrden);
+            InputParameterAdd.Int(objCommand, "IdLaboratorioDestino", idLabUsuario);
+            var dataOrdenMuestraInfo = Execute(objCommand);
+
+            if (dataOrdenMuestraInfo.Rows.Count == 0)
+                return null;
+
+            var codigoOrden = "";
+            var nroOficio = "";
+            var fechaINS = "";
+            var fechaEvaluacion = "";
+
+            for (var i = 0; i < dataOrdenMuestraInfo.Rows.Count; i++)
+            {
+                var row = dataOrdenMuestraInfo.Rows[i];
+
+                var ordenInfo = new OrdenVd
+                {
+                    idExamen = Guid.Parse(row["idExamen"].ToString()),
+                    nombreEnfermedad = row["nombreEnfermedad"].ToString(),
+                    nombreExamen = row["nombreExamen"].ToString(),
+                    nombreTipoMuestra = row["nombreTipoMuestra"].ToString(),
+                    ConformeR = string.IsNullOrEmpty(row["ConformeR"].ToString()) ? -1 : int.Parse(row["ConformeR"].ToString())
+                };
+
+                codigoOrden = row["codigoOrden"].ToString();
+                nroOficio = row["nroOficio"].ToString();
+                fechaINS = row["fechaRecepcionRomINS"].ToString();
+
+                fechaEvaluacion = row["fechaReevaluacionFicha"].ToString();
+                ordenObjInfo.usuario = new Usuario();
+                //Autor: Juan Muga
+                //Descripción: Se agrega campos de estados pertenecientes a la orden.
+                ordenObjInfo.ConformeR = string.IsNullOrEmpty(row["ConformeR"].ToString()) ? -1 : int.Parse(row["ConformeR"].ToString());
+                ordenObjInfo.EstadoOrdenExamen = string.IsNullOrEmpty(row["EstadoOrdenExamen"].ToString()) ? -1 : int.Parse(row["EstadoOrdenExamen"].ToString());
+                ordenObjInfo.EstadoOrdenExamenOrdenMuestra = string.IsNullOrEmpty(row["EstadoOrdenExamenOrdenMuestra"].ToString()) ? -1 : int.Parse(row["EstadoOrdenExamenOrdenMuestra"].ToString());
+                ordenObjInfo.EstadoOrdenMuestra = string.IsNullOrEmpty(row["EstadoOrdenMuestra"].ToString()) ? -1 : int.Parse(row["EstadoOrdenMuestra"].ToString());
+                ordenObjInfo.EstadoOrdenMuestraRecepcion = string.IsNullOrEmpty(row["EstadoOrdenMuestraRecepcion"].ToString()) ? -1 : int.Parse(row["EstadoOrdenMuestraRecepcion"].ToString());
+                ordenObjInfo.idOrden = idOrden;
+                //fin
+
+                listaOrdenInfo.Add(ordenInfo);
+            }
+            if (!string.IsNullOrEmpty(fechaINS))
+            {
+                ordenObjInfo.fechaIngresoINS = DateTime.Parse(fechaINS);
+            }
+            if (!string.IsNullOrEmpty(fechaEvaluacion))
+            {
+                ordenObjInfo.fechaReevaluacionFicha = DateTime.Parse(fechaEvaluacion);
+            }
+            ordenObjInfo.ordenInfoList = listaOrdenInfo;
+            ordenObjInfo.codigoOrden = codigoOrden;
+            ordenObjInfo.nroOficio = nroOficio;
+            return ordenObjInfo;
+        }
+
+        public OrdenIngresarResultadoVd RechazarExamenParaRechazoEnRom(Guid idOrden, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLS_RechazarExamenParaRechazoRom");
+            InputParameterAdd.Guid(objCommand, "IdOrden", idOrden);
+            InputParameterAdd.Int(objCommand, "IdUsuario", idUsuario);
+
+            var dataOrdenMuestraMaterial = Execute(objCommand);
+
+            var orden = new OrdenIngresarResultadoVd
+            {
+                muestrasValidar = new List<MuestraResultadoVd>()
+            };
+
+            if (dataOrdenMuestraMaterial.Rows.Count == 0)
+                return orden;
+
+            for (var i = 0; i < dataOrdenMuestraMaterial.Rows.Count; i++)
+            {
+                var row = dataOrdenMuestraMaterial.Rows[i];
+
+                if (i == 0)
+                {
+                    orden.codigoOrden = row["codigoOrden"].ToString();
+                    orden.nroOficio = row["nroOficio"].ToString();
+                    orden.nroDocumento = row["nroDocumento"].ToString();
+                    orden.tipoDocumento = row["tipoDocumento"].ToString();
+                    orden.nombrePaciente = row["nombrePaciente"] + " " + row["apellidoPaterno"] + " " + row["apellidoMaterno"];
+                    orden.nombreEstablecimiento = row["nombreEstablecimiento"].ToString();
+                    orden.idEstablecimiento = int.Parse(row["idEstablecimiento"].ToString());
+                    orden.idOrden = Converter.GetGuid(row, "idOrden");
+                    orden.codigoPaciente = row["codificacion"].ToString();
+                    //orden.fechaNacimiento = DateTime.Parse(row["fechaNacimiento"].ToString());
+                    orden.fechaNacimiento = (row["fechaNacimiento"]).ToString() != "" ? DateTime.Parse(row["fechaNacimiento"].ToString()) : DateTime.Parse("01/01/0001");
+                    orden.fechaRegistro = DateTime.Parse(row["fechaRegistroOrden"].ToString());
+                    orden.nombreProyecto = row["nombreProyecto"].ToString();
+                    orden.edadPaciente = row["Edad"].ToString();
+                }
+
+                var muestra = new MuestraResultadoVd
+                {
+                    idOrdenMaterial = Converter.GetGuid(row, "idOrdenMaterial"),
+                    idOrdenMuestraRecepcion = Converter.GetGuid(row, "idOrdenMuestraRecepcion"),
+                    idTipoMuestra = int.Parse(row["idTipoMuestra"].ToString()),
+                    tipoMuestra = row["nombreTipoMuestra"].ToString(),
+                    presentacion = row["nombrePresentacion"].ToString(),
+                    reactivo = row["nombreReactivo"].ToString(),
+                    codificacion = row["codigoMuestra"].ToString(),
+                    volumen = decimal.Parse(row["volumen"].ToString()),
+                    fechaColeccion = DateTime.Parse(row["fechaColeccion"].ToString()),
+                    fechaHoraColeccion = row["fechaHoraColeccion"].ToString(),
+                    fechaHoraRecepcionLAB = row["fechaHoraRecepcionLAB"].ToString(),
+                    fechaHoraRecepcionROM = row["fechaHoraRecepcionROM"].ToString(),
+                    nombreExamen = row["ExamenNombre"].ToString(),
+                    idExamen = Guid.Parse(row["idExamen"].ToString())
+                };
+
+                orden.muestrasValidar.Add(muestra);
+            }
+
+            return orden;
         }
     }
 }

@@ -78,6 +78,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult BusquedaMuestraRecepcionar(string codigoOrden = null)
         {
+            ;
             ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
             //return View();
@@ -895,6 +896,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult BusquedaMuestraReferenciar()
         {
+            ;
             ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
 
@@ -1484,6 +1486,7 @@ namespace NetLab.Controllers
         }
         public ActionResult BusquedaMuestrasIngresadas()
         {
+            ;
             return BusquedaMuestrasIngresadas("", "", "");
         }
         //public PartialViewResult LoadSolicitante()
@@ -1801,6 +1804,91 @@ namespace NetLab.Controllers
                 PageMargins = { Top = 15, Bottom = 25 },
                 CustomSwitches = customSwitches
             };
+        }
+
+        public ActionResult RechazarMuestra(Guid id, Guid idExamen)
+        {
+            var ordenBl = new IngresoResultadosBl();
+            var idEstablecimientoLogin = EstablecimientoSeleccionado.IdEstablecimiento;
+
+            var ordenMuestraBl = new OrdenMuestraBl();
+            var datos = ordenMuestraBl.GetInfoOrdenParaRechazoEnRom(id, EstablecimientoSeleccionado.IdEstablecimiento);
+
+            if(datos == null) return PartialView("_RechazarMuestras", new OrdenIngresarResultadoVd());
+
+            var ordenExamen = datos.ordenInfoList.Any(o => o.ConformeR == 1 && o.idExamen == idExamen) ? datos : null;
+
+            var orden = new OrdenIngresarResultadoVd();
+            if (orden.muestrasValidar.Count() == 0)
+            {
+                orden = ordenMuestraBl.GetRechazarExamenParaRechazoEnRom(id, Logueado.idUsuario);
+            }
+            else
+            {
+                orden = ordenBl.GetMuestrasValidarResultados(id, Logueado.idUsuario, idEstablecimientoLogin);
+            }
+
+            orden.ordenInfoListnew = ordenExamen.ordenInfoList.Where(x => x.ConformeR == 1 && x.idExamen == idExamen).ToList();
+            orden.muestrasValidar = orden.muestrasValidar.Where(r => r.idExamen == idExamen).ToList();
+
+            var listaCriterios = new Dictionary<int, List<SelectListItem>>();
+            var criteriosBl = new CriterioRechazoBl();
+
+            var fechaColeccion = DateTime.MinValue;
+
+            foreach (var item in orden.muestrasValidar)
+            {
+
+                if (fechaColeccion < item.fechaColeccion)
+                    fechaColeccion = item.fechaColeccion;
+
+                if (listaCriterios.ContainsKey(item.idTipoMuestra)) continue;
+
+                listaCriterios[item.idTipoMuestra] = new List<SelectListItem>();
+
+                foreach (var crItem in criteriosBl.GetCriteriosByTipoMuestra(item.idTipoMuestra, 3))
+                {
+                    listaCriterios[item.idTipoMuestra].Add(new SelectListItem
+                    {
+                        Text = crItem.Glosa,
+                        Value = crItem.IdCriterioRechazo.ToString()
+                    });
+                }
+            }
+
+            ViewBag.listaCriterios = listaCriterios;
+            return PartialView("_RechazarMuestras", orden);
+        }
+
+        public ActionResult ConfirmarRechazoMuestra(Guid[] codigoMuestra)
+        {
+            var ordenBl = new IngresoResultadosBl();
+
+            foreach (var t in codigoMuestra)
+            {
+                int conforme;
+                    conforme = 0;
+                    var criterios = Request.Params["criterioRechazo_" + t];
+
+                    var rechazos = criterios.Split(',');
+                    foreach (var rechazo in rechazos)
+                    {
+                        var criterioRechazo = int.Parse(rechazo);
+                        var item = new CriterioRechazo
+                        {
+                            IdOrdenMuestraRecepcion = t,
+                            IdUsuarioRegistro = Logueado.idUsuario,
+                            IdCriterioRechazo = criterioRechazo,
+                            observacionrechazo = Request.Params["observacionrechazo_" + t]
+                        };
+                        //if (rechazo == idRechazoFechasRom.ToString()) bRechazoFechaRom = true;
+                        ordenBl.RegistroCriterioRechazoResultado(item);
+                    }
+
+                ordenBl.ActualizaRecepcionConformeResultado(t, conforme, Logueado.idUsuario);
+            }
+
+            return RedirectToAction("BusquedaMuestrasIngresadas");
         }
     }
 }

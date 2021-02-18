@@ -178,6 +178,8 @@ namespace Model
         [NotMapped]
         public int TienePruebaRapidaSiscovid { get; set; }
         public Boolean EstadoReniec { get; set; }
+        public List<ViewData.EnfermedadResultados> listResultado { get; set; }
+        public string FechaRecepROM { get; set; }
     }
 
     [Serializable]

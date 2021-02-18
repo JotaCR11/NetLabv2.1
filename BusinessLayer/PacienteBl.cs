@@ -645,11 +645,11 @@ namespace BusinessLayer
                 return pacienteDal.ConsultaPacienteSolicitudVIH(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
             }
         }
-        public string GetDatoSolicitudExamenVIH(Guid idPaciente, Guid idExamen)
+        public string GetDatoSolicitudExamenVIH(Guid idPaciente, Guid idExamen, int numeroSolicitud)
         {
             using (var pacienteDal = new PacienteDal())
             {
-                return pacienteDal.GetDatoSolicitudExamenVIH(idPaciente, idExamen);
+                return pacienteDal.GetDatoSolicitudExamenVIH(idPaciente, idExamen, numeroSolicitud);
             }
         }
         public string ValidaResultadoVih(Guid idPaciente)
@@ -665,6 +665,38 @@ namespace BusinessLayer
             using (var pacienteDal = new PacienteDal())
             {
                 return pacienteDal.GetResultadosSeroPrevalencia(tipo,fechaDesde,fechaHasta);
+            }
+        }
+
+        public List<Paciente> HistorialPacienteCoronavirus(Guid idPaciente, int idUsuario)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.HistorialPacienteCoronavirus(idPaciente,idUsuario);
+            }
+        }
+
+        public List<SolicitudExamen> ListaSolicitudExamen(DateTime fechaDesde, DateTime fechaHasta)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.ListaSolicitudExamen(fechaDesde, fechaHasta);
+            }
+        }
+
+        public string ValidarSolicitudExamenMasivo(string lista)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.ValidarSolicitudExamenMasivo(lista);
+            }
+        }
+
+        public List<Paciente> ResultadosConsultaExternaPaciente(Guid idPaciente, int idUsuario)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.ResultadosConsultaExternaPaciente(idPaciente, idUsuario);
             }
         }
     }

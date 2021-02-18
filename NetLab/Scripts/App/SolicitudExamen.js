@@ -2,17 +2,25 @@
     debugger;
     $("#divCargaViral").css("display", "none");
     $("#divCD4").css("display", "none");
+    $("#otros").css("display", "none");
     $(".criterio").click(function (evento) {
         var valor = $(this).val();
         if (valor == '2') {
             $("#divCargaViral").css("display", "block");
             $("#divCD4").css("display", "none");
+            $("#otros").css("display", "none");
         } else if (valor == '3') {
             $("#divCargaViral").css("display", "none");
             $("#divCD4").css("display", "block");
-        } else {
+            $("#otros").css("display", "none");
+        } else if (valor == '4') {
             $("#divCargaViral").css("display", "none");
             $("#divCD4").css("display", "none");
+            $("#otros").css("display", "block");
+        } else if (valor == '1'){
+            $("#divCargaViral").css("display", "none");
+            $("#divCD4").css("display", "none");
+            $("#otros").css("display", "none");
         }
     });
     $(".resultado").click(function (evento) {
@@ -26,15 +34,27 @@
         }
     });
 
-    //function imprSelec(nombre) {
-    //    debugger;
-    //    var ficha = document.getElementById(nombre);
-    //    var ventimp = window.open(' ', 'popimpr');
-    //    ventimp.document.write(ficha.innerHTML);
-    //    ventimp.document.close();
-    //    ventimp.print();
-    //    ventimp.close();
-    //}
+    var myDate = new Date();
+    var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+    var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+    var anio = myDate.getFullYear();
+
+    if ($("#datepickerDesde").val() == "") {
+        var modDateYesterday = new Date(myDate - 86400000);
+        var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+        var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+        var anioY = modDateYesterday.getFullYear();
+        $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
+
+        $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
+    }
+
+    $("#datepickerDesde").kendoDatePicker({
+        culture: "es-PE"
+    });
+    $("#datepickerHasta").kendoDatePicker({
+        culture: "es-PE"
+    });
 
     restaFechas = function (f1, f2) {
         var aFecha1 = f1.split('/');
@@ -47,7 +67,31 @@
     }
 
     $("#btnEnviarGeno").on("click", function () {
+        //debugger;
+        //drag and drop
+        var drogasArray = [];
+        $("body #tblrecibe td.classdroga").each(function (i, td) {
+            var id = $(this).prop("id");
+            drogasArray.push({ idDroga: id, valor: 1 });//Recibe Actualmente
+        });
+
+        $("body #tblrecibido td.classdroga").each(function (i, td) {
+            var id = $(this).prop("id");
+            drogasArray.push({ idDroga: id, valor: 2 });//Ha Recibido Antes
+        });
+
+        $("body #tblambos td.classdroga").each(function (i, td) {
+            var id = $(this).prop("id");
+            drogasArray.push({ idDroga: id, valor: 3 });//Ambos
+        });
+
+        console.log("drogasArray: ", drogasArray);
+        console.log("JSON.stringify(drogasArray): ", JSON.stringify(drogasArray));
+        $("#drogasarray").val(JSON.stringify(drogasArray));
+
+        //pasar drogasArray como parametro en RegistroSolicitudGenotipificacion
         debugger;
+
         var criterio = $(':radio[name=criterio]:checked').val();
 
         var myDate = new Date();
@@ -56,7 +100,7 @@
         var anio = myDate.getFullYear();
         var fechaHoy = dia + '/' + mes + '/' + anio;
 
-        if (criterio == 0 || criterio == undefined || criterio == '') {
+        if (criterio == 0 || criterio == undefined || criterio == '' || criterio == 4) {
             jAlert("Seleccione algún criterio para uso de la prueba de genotipificación", "Alerta");
             return false;
         }
@@ -70,8 +114,8 @@
                 return false;
             }
             var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
-            if (dFechas < 30) {
-                jAlert("La fecha de la ultima Carga Viral es menor a 30", "Alerta");
+            if (dFechas > 30) {
+                jAlert("La fecha de la ultima Carga Viral es mayor a 30", "Alerta");
                 return false;
             } else if (dFechas > 90) {
                 jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
@@ -86,8 +130,8 @@
                 return false;
             }
             var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
-            if (dFechas < 30) {
-                jAlert("La fecha del ultimo CD4 es menor a 30", "Alerta");
+            if (dFechas > 30) {
+                jAlert("La fecha del ultimo CD4 es mayor a 30", "Alerta");
                 return false;
             } else if (dFechas > 90) {
                 jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
@@ -196,18 +240,41 @@
     });
 });
 
-//function SolicitudExamenVih(idPaciente, tipo) {
-//    debugger;
-//    $.ajax({
-//        type: "POST",
-//        cache: false,
-//        url: URL_BASE + "SolicitudExamen/SolicitudExamenVih",
-//        data: {
-//            idPaciente: idPaciente,
-//            tipoSolicitud: tipo
-//        }
-//    });
-//}
+function ValidarSolicitudExamenMasivo() {
+    debugger;
+    var data = [];
+    $('#estadoConforme input:checked').each(function () {
+        data.push($(this).attr('name'));
+    });
+    $('#estadoNoConforme input:checked').each(function () {
+        data.push($(this).attr('name'));
+    });
+
+    if (data.length == 0) {
+        jAlert('Debe seleccionar alguna solicitud para validar.', 'Alerta');
+        return false;
+    }
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "SolicitudExamen/ValidarSolicitudExamenMasivo",
+        data: {
+            listaSolicitud: data
+        },
+        success: function (resul) {
+            debugger;
+            if (resul == 1) {
+                jAlert("Solicitud de usuario enviado exitósamente", "¡Alerta!", function () {
+                    location.reload(true);
+                });
+            }
+            else {
+                jAlert('No se validaron ninguna solicitud','Alerta');
+            }
+        }
+    });
+
+}
 
 function HistorialPacienteVIH(idPaciente) {
     $.ajax({

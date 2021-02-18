@@ -1,0 +1,227 @@
+﻿@model List<Model.Paciente>
+
+@{
+    ViewBag.Title = "Consulta Resultados Covid";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+    @using (Html.BeginForm("OrdenConsultaResultadoCovid", "ConsultaResultados", FormMethod.Get))
+    {
+        <fieldset class="default">
+            <legend class="default">
+                CONSULTA RESULTADOS CORONAVIRUS
+            </legend>
+            <div>
+                <div class="form-group">
+                    @*<div>
+                        @Html.Label("Código Orden:", new { @class = "-label col-xs-6 col-sm-3 col-md-2 col-lg-1" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("codigoOrden", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                        @Html.Label("Código Muestra:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-3" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("codigoMuestra", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                    </div>*@
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                        @Html.Label("Documento Identidad:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-3" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("documentoIdentidad", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                    </div>
+                </div>
+                <br /><br /><br />
+                <div class="form-group">
+                    <div>
+                        @Html.Label("Apellido Paterno:", new { @class = "-label col-xs-6 col-sm-3  col-md-2 col-lg-1" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("apePatPaciente", "", new { @class = "form-control input-sm keypresssearch", autocomplete = "off" })
+                    </div>
+                    <div>
+                        @Html.Label("Apellido Materno:", new { @class = "-label col-xs-6 col-sm-3  col-md-3 col-lg-1" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("apeMatPaciente", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                    </div>
+                    <div>
+                        @Html.Label("Nombre:", new { @class = "-label col-xs-6 col-sm-3  col-md-3 col-lg-1" })
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("nombrePaciente", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                    </div>
+                    <input hidden="hidden" name="page" value="1" />
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-5">
+                        <button class="btn btn-primary" id="btnBuscar" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                        <span>
+                            <img src="~/img/001_76.png" title="Debe ingresar mínimo 8 caracteres para búsqueda por Nro. Documento." />
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    }
+    @if (Model != null && Model.Count > 0)
+    {
+
+        <table id="dtPaciente">
+            <thead>
+                <tr>
+                    <th>
+                        Tipo de Documento
+                    </th>
+                    <th>
+                        Número de Documento
+                    </th>
+                    <th>
+                        Apellido Paterno
+                    </th>
+                    <th>
+                        Apellido Materno
+                    </th>
+                    <th>
+                        Nombres
+                    </th>
+                    <th>Historial de Exámenes del Paciente</th>
+                    <th>Información de Prueba Rápida</th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr data-pruebarapida="@item.TienePruebaRapidaSiscovid">
+                    <td>
+                        @Html.DisplayFor(modelItem => item.tipoDocumentoNombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NroDocumento)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ApellidoPaterno)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ApellidoMaterno)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombres)
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-default btn-block fa fa-user-md" data-target="#HisClinica"
+                                onclick="ShowHisClinico('@item.IdPaciente')"></button>
+                    </td>
+                    @if (item.TienePruebaRapidaSiscovid > 0)
+                    {
+                        <td>
+                            <button type="button" class="btn btn-default btn-block fa fa-medkit" data-target="#InfoPruebaRapida"
+                                    onclick="MostrarPruebaRapida('@item.NroDocumento')"></button>
+                        </td>
+                    }
+                    else
+                    {
+                        <td>No registra Prueba Rápida SISCOVID</td>
+                    }
+                </tr>
+            }
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-danger">No se encontraron resultados.</div>
+    }
+
+<div id="HisClinica" class="table-responsive">
+    @Html.Hidden("tipoPage")
+</div>
+    <div id="InfoPruebaRapida" class="table-responsive">
+        @*<div class="alert alert-danger">@ViewBag.notFound</div>*@
+        @Html.Hidden("tipoPage")
+    </div>
+
+
+@section Scripts {
+    <link rel='stylesheet' href='~/Content/dpLoading-2.x-min.css' />
+    <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
+    <script src='~/Scripts/dpLoading-2.x-min.js'></script>
+
+    <script type="text/javascript">
+        $("#btnBuscar").on("click", function () {
+            var codigo = $('#codigoOrden').val().trim();
+            var muestra = $('#codigoMuestra').val().trim();
+            var dni = $('#documentoIdentidad').val().trim();
+            var apePatPaciente = $('#apePatPaciente').val().trim();
+            var apeMatPaciente = $('#apeMatPaciente').val().trim();
+            var nombrePaciente = $('#nombrePaciente').val().trim();
+
+            if (codigo == '' && muestra == '' && dni == '' && apePatPaciente == '' && apeMatPaciente == '' && nombrePaciente == '') {
+                alert('Debe ingresar algún dato de búsqueda.');
+                return false;
+            }
+            if (apePatPaciente != '') {
+                if (nombrePaciente == '' && apeMatPaciente == '') {
+                    alert('Debe ingresar el apellido materno o nombre');
+                    return false;
+                }
+            }
+            if (apeMatPaciente != '') {
+                if (nombrePaciente == '' && apePatPaciente == '') {
+                    alert('Debe ingresar el apellido paterno o nombre');
+                    return false;
+                }
+            }
+        });
+
+        $('#dtPaciente').DataTable({
+            "scrollCollapse": true
+        });
+        $('.dataTables_length').addClass('bs-select');
+
+        function ShowHisClinico(idPaciente) {
+            debugger;
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "ConsultaResultados/ConsultaResultadosCovid",
+                data: { idPaciente: idPaciente },
+                success: function (result) {
+                    /*Cambio el valor del scroll X Y a 100% para que no se mueva el header*/
+                    $('#HisClinica').html(result);
+                    $('#dtPacienteBusqueda').DataTable({
+                        "scrollY": "500px",
+                        "scrollX": "100%",
+                        "scrollCollapse": true
+                    });
+                    $('.dataTables_length').addClass('bs-select');
+                }
+            });
+            console.log("entro");
+
+            return false;
+        }
+
+        function MostrarPruebaRapida(NroDocumento) {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "Paciente/MostrarPruebaRapidaSiscovidPaciente",
+                data: { nroDocumento: NroDocumento, tipoPage: 0 },
+                success: function (result) {
+                    /*Cambio el valor del scroll X Y a 100% para que no se mueva el header*/
+                    $('#InfoPruebaRapida').html(result);
+                    //$('#dtPRSiscovidPacienteResultados').DataTable({
+                    //    "scrollY": "500px",
+                    //    "scrollX": "100%",
+                    //    "scrollCollapse": true
+                    //});
+                    $('.dataTables_length').addClass('bs-select');
+                }
+            });
+            console.log("entro");
+
+            return false;
+        }
+    </script>
+}

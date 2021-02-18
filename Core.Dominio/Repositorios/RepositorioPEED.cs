@@ -322,6 +322,24 @@ namespace Core.Dominio.Repositorios
             }
         }
 
+        public List<PEEDPanelLaboratorio> ObtenerTodosPanelLaboratorio(int verTodosEESS)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                //x.Panel.Evaluacion.EstablecimientoEvaluador
+                if (verTodosEESS == 0)//ver INS y Honduras
+                {
+                    var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
+                    return items;
+                }
+                else //ver solo Honduras
+                {
+                    var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Include(x => x.Panel.Evaluacion.EstablecimientoEvaluador).Where(x => x.Estado == 1 && x.Panel.Evaluacion.EstablecimientoEvaluador.IdEstablecimiento == verTodosEESS && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
+                    return items;
+                }
+            }
+        }
+
         public List<PEEDPanelLaboratorio> ObtenerTodosPanelLaboratorio()
         {
             using (var db = DBContext.GetInstance())

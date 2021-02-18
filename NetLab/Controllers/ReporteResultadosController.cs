@@ -49,6 +49,11 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult ImprimirResultadosBusqueda(Guid idOrden, int idLaboratorio, string idexamen)
         {
+            string idhla = ConfigurationManager.AppSettings["idhla"];
+            string idexamengeno = ConfigurationManager.AppSettings["idexamengeno"];
+            string idGenoIntegresa = ConfigurationManager.AppSettings["idGenoIntegresa"];
+            string idTropismo = ConfigurationManager.AppSettings["idTropismo"];
+            Guid idExamenGeno = Guid.Parse(idexamengeno);
             string lineacorte = string.Empty;
             try
             {
@@ -86,7 +91,7 @@ namespace NetLab.Controllers
                     lineacorte = " - antes de GetClientSello - ";
                     GetClientSello(laboratorioUsuario.IdLaboratorio);
                 }
-
+                
                 string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
                 lineacorte = string.Format(" - footer: {0} - ", footer);
                 string customSwitches = string.Format("--print-media-type " +
@@ -95,6 +100,11 @@ namespace NetLab.Controllers
                                                       "--footer-spacing \"10\" " +
                                                       "--footer-line  " +
                                                       "--footer-font-size \"10\" ", footer);
+
+                var control = examenes.Where(x => x.idExamen.ToString().ToUpper() == idhla || x.idExamen.ToString().ToUpper()==idGenoIntegresa || 
+                                             x.idExamen.ToString().ToUpper() == idexamengeno || x.idExamen.ToString().ToUpper() == idTropismo).ToList();
+                ordenResultado.control = (control.Count > 0) ? 1 : 0;
+
                 var model = new ReporteResultadoViewModels
                 {
                     Orden = ordenResultado,
@@ -106,7 +116,14 @@ namespace NetLab.Controllers
 
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
 
-                return new ViewAsPdf("Index", model)
+                string vista = "Index";
+                if(examenes.Any(x=> x.idExamen.Trim().ToUpper() == idexamengeno))
+                {
+                    vista = "ReporteGenotipificacion";
+                }
+
+                ViewBag.idhla = idhla;
+                return new ViewAsPdf(vista, model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
                     PageSize = Size.A4,
@@ -165,6 +182,11 @@ namespace NetLab.Controllers
         [HttpPost]
         public ActionResult ImprimirResultado(Guid idOrden, int idLaboratorio, string[] resultados)
         {
+            string idhla = ConfigurationManager.AppSettings["idhla"];
+            string idexamengeno = ConfigurationManager.AppSettings["idexamengeno"];
+            string idGenoIntegresa = ConfigurationManager.AppSettings["idGenoIntegresa"];
+            string idTropismo = ConfigurationManager.AppSettings["idTropismo"];
+            Guid idExamenGeno = Guid.Parse(idexamengeno);
             try
             {
                 var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio);
@@ -293,9 +315,17 @@ namespace NetLab.Controllers
 
                 //string vista = "Index";
                 //vista = (resultados[0].ToString() == "3CB38222-93D3-46BC-A8BB-A36ADC5971D1") ? "ReporteGenotipificacion" : vista; 
-
+                var control = examenes.Where(x => x.idExamen.ToString().ToUpper() == idhla || x.idExamen.ToString().ToUpper() == idGenoIntegresa ||
+                                              x.idExamen.ToString().ToUpper() == idexamengeno || x.idExamen.ToString().ToUpper() == idTropismo).ToList();
+                ordenResultado.control = (control.Count > 0) ? 1 : 0;
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
-                return new ViewAsPdf("Index", model)
+                string vista = "Index";
+                if (examenes.Any(x => x.idExamen.Trim().ToUpper() == idexamengeno))
+                {
+                    vista = "ReporteGenotipificacion";
+                }
+
+                return new ViewAsPdf(vista, model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
                     PageSize = Size.A4,

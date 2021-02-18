@@ -811,5 +811,43 @@ namespace BusinessLayer
                 return ordenMuestraDal.VerificarMuestrasMasivo(comentarioList, idUsuario);
             }
         }
+
+        public List<EnvioAlerta> VerificarMuestrasObtieneDatosCorreo(List<ValidaResultadoMasivo> comentarioList, int idUsuario)
+        {
+            List<EnvioAlerta> datos = new List<EnvioAlerta>();
+            using (var ordenMuestraDal = new OrdenMuestraDal())
+            {
+                try
+                {
+                    foreach (var item in comentarioList)
+                    {
+                        EnvioAlerta dato = ordenMuestraDal.VerificarMuestrasObtieneDatosCorreo(item, idUsuario);
+                        datos.Add(dato);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+
+            return datos;
+        }
+
+        public Orden GetInfoOrdenParaRechazoEnRom(Guid idOrden, int? idLabUsuario)
+        {
+            using (var ordenMuestraDal = new OrdenMuestraDal())
+            {
+                return ordenMuestraDal.GetInfoOrdenParaRechazoEnRom(idOrden, idLabUsuario);
+            }
+        }
+
+        public OrdenIngresarResultadoVd GetRechazarExamenParaRechazoEnRom(Guid idOrden, int idUsuario)
+        {
+            using (var ordenMuestraDal = new OrdenMuestraDal())
+            {
+                return ordenMuestraDal.RechazarExamenParaRechazoEnRom(idOrden, idUsuario);
+            }
+        }
     }
 }

@@ -32,6 +32,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult GenerarCodigo()
         {
+            ;
             ViewBag.isPost = false;
             ViewBag.idExtablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
 
@@ -464,6 +465,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult MostrarCodigo()
         {
+            ;
             ViewBag.isPost = false;
             MuestraDal dal = new MuestraDal();
             ViewBag.idExtablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
@@ -546,6 +548,7 @@ namespace NetLab.Controllers
         }
         public ActionResult ConsultaCodigosMuestra(string fechaDesde, string fechaHasta, string idEstablecimiento, string idMuestra, string estado)
         {
+            ;
             if (idEstablecimiento == null) return View();
             List<MuestraCodificacion> lista = new List<MuestraCodificacion>();
             var muestraBl = new MuestraBl();

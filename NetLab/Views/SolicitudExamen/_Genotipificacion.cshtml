@@ -1,9 +1,25 @@
 ﻿@model Model.SolicitudExamen
-@{ 
-//string classDatePicker = "form-control datepickerDesde datePickerWidth dateOnly";
+@{
+    //string classDatePicker = "form-control datepickerDesde datePickerWidth dateOnly";
 }
+<style type="text/css">
+    table {
+        border: 1px solid black;
+    }
+
+        table > tbody > tr > td > div {
+            min-height: 2px;
+        }
+
+    tr.disabled {
+        color: #fff;
+        background-color: #337ab7;
+        cursor: not-allowed;
+    }
+</style>
 @using (Html.BeginForm("RegistroSolicitudGenotipificacion", "SolicitudExamen", FormMethod.Get))
 {
+    <input type="hidden" name="drogasarray" id="drogasarray" />
     <fieldset class="default">
         <legend class="default">IV. Datos Clínicos</legend>
         <div class="div-row">
@@ -82,54 +98,111 @@
                     <input type="hidden" value="@Model.CodigoCD4" id="CodigoCD4" />
                 </div>
             </div>
-        </div>
-        <br /><br /><br />
-        <div class="div-row">
-            <div class="col-sm-3"><b>Drogas ARV que el paciente recibe o ha recibido</b></div>
-        </div>
-        <br /><br /><br />
-        <div class="row">
-            <div class="col-sm-4 divWidth">
-                @{
-                    for (int i = 0; i < Model.ListaDrogas.Count; i++)
-                    {
-                        @*<div class="div-row">
-                            @Html.Label("Inhibidores de la Transcriptasa Reserva", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-4" }) <br />
-                            <hr style="color: black" />
-                        </div>*@
-                        <div class="div-row">
-                            <div class="col-sm-5">
-                                <span>@Html.Raw(Model.ListaDrogas[i].nombreDroga)</span>
-                            </div>
-                            <div class="col-md-4">
-                                @Html.DropDownList("getDroga", new List<SelectListItem>
-                                  {
-                                    new SelectListItem{ Text="-----", Value = "No indica" ,Selected = true},
-                                    new SelectListItem{ Text="Recibe actualmente", Value = "Recibe actualmente" },
-                                    new SelectListItem{ Text="Ha recibido antes", Value = "Ha recibido antes" },
-                                    new SelectListItem{ Text="Ambos", Value = "Ambos" }
-                                  }, new { @class = "form-control input-sm" })
-                            </div>
-                        </div>
-                        <br /><br />
-                    }
-                }
-            </div>
-        </div>
-
-        <br /><br />
-        @*<fieldset class="form">
             <div class="row">
-                @Html.Label("Fecha de solicitud de la prueba de genotipificación: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-4" })
-                <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
-                    @Html.TextBox("fechaGeno", DateTime.Now, new { id = "datepickerfechaGeno", @class = classDatePicker, autocomplete = "off" })
+                <div class="col-sm-12 divWidth">
+                    <input class="criterio" name="criterio" type="radio" value="4" />
+                    <span>4. Otros</span>
+                </div>
+                <div id="otros" class="form-group" style="padding-left:60px;">
+                    <br /><br />
+                    <div>
+                        <input class="criterio" name="criterio" type="radio" value="5" />
+                        <span>No cuenta con resultado de carga viral.</span>
+                    </div>
+                    <div>
+                        <input class="criterio" name="criterio" type="radio" value="6" />
+                        <span>La carga viral es mayor a 6 seis meses, para lo cual se debe digitar el valor de carga viral y fecha.</span>
+                    </div>
+                    <br />
                 </div>
             </div>
-        </fieldset>*@
-        <button class="btn btn-primary btn-lg col-xs-offset-10" id="btnEnviarGeno" value="Enviar"> Enviar</button>
-        <a class="btn btn-primary btn-lg col-xs-offset-10" href="javascript:window.history.back();">&laquo; Retroceder</a>
-        @*<center>
-
-        </center>*@
+        </div>
+        <div style="clear:both;padding-top: 20px;">
+            <div class="div-row">
+                <div class="col-sm-3"><b>Drogas ARV que el paciente recibe o ha recibido</b></div>
+            </div>
+            <div class="div-row">
+                <div class="col-xs-12 col-md-3">
+                    <table class="tables_ui" id="t_draggable0">
+                        <caption><h4>Drogas ARV</h4></caption>
+                        <tbody class="t_sortable">
+                            @foreach (var item in Model.ListaDrogas)
+                            {
+                                <tr>
+                                    <td class="classdroga" id="@item.idDroga">@item.nombreDroga</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <table class="tables_ui t_draggabletarget" id="tblrecibe">
+                        <caption><h4>Recibe Actualmente</h4></caption>
+                        <tbody class="t_sortable">
+                            <tr class="disabled">
+                                <td><div>Arrastre aquí sus opciones</div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <table class="tables_ui t_draggabletarget" id="tblrecibido">
+                        <caption><h4>Ha Recibido Antes</h4></caption>
+                        <tbody class="t_sortable">
+                            <tr class="disabled">
+                                <td><div>Arrastre aquí sus opciones</div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <table class="tables_ui t_draggabletarget" id="tblambos">
+                        <caption><h4>Ambos</h4></caption>
+                        <tbody class="t_sortable">
+                            <tr class="disabled">
+                                <td><div>Arrastre aquí sus opciones</div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        @*<fieldset class="form">
+                <div class="row">
+                    @Html.Label("Fecha de solicitud de la prueba de genotipificación: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-4" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                        @Html.TextBox("fechaGeno", DateTime.Now, new { id = "datepickerfechaGeno", @class = classDatePicker, autocomplete = "off" })
+                    </div>
+                </div>
+            </fieldset>*@
+        <div style="clear:both; padding-top: 15px;">
+            <div class="div-row">
+                <div class="col-sm-offset-9 col-xs-12 col-md-3">
+                    <button class="btn btn-primary btn-lg" id="btnEnviarGeno" value="Enviar"> Enviar</button>
+                    <a class="btn btn-primary btn-lg" href="javascript:window.history.back();">&laquo; Retroceder</a>
+                </div>
+            </div>
+        </div>
     </fieldset>
 }
+<script type="text/javascript">
+    $(document).ready(function () {
+        var $tabs1 = $('#t_draggable1');
+        var $tabs2 = $('#t_draggable2');
+        var $tabs3 = $('#t_draggable3');
+        var $tabsAll = $(".t_draggabletarget");
+        $("tbody.t_sortable").sortable({
+            connectWith: ".t_sortable",
+            items: "> tr:not(.disabled)",
+            appendTo: $tabsAll,
+            helper: "clone",
+            zIndex: 999990
+        }).disableSelection();
+
+        var $tab_items = $(".nav-tabs > li", $tabsAll).droppable({
+            accept: ".t_sortable tr",
+            hoverClass: "ui-state-hover",
+            drop: function (event, ui) { return false; }
+        });
+    });
+</script>

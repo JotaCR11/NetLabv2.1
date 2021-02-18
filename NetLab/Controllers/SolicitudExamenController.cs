@@ -10,6 +10,8 @@ using BusinessLayer.Compartido.Enums;
 using DataLayer;
 using Rotativa;
 using Rotativa.Options;
+using Newtonsoft.Json;
+using Model.Enums;
 
 namespace NetLab.Controllers
 {
@@ -18,17 +20,21 @@ namespace NetLab.Controllers
         // GET: SolicitudExamen
         public ActionResult Index(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre)
         {
-            var listaBl = new ListaBl();
-            var tipoDocumentoList = new List<SelectListItem>();
+            if (tipoDocumento == null)
+            {
+                return View();
+            }
+            //var listaBl = new ListaBl();
+            //var tipoDocumentoList = new List<SelectListItem>();
             var tipoDocumentoCriteria = tipoDocumento ?? -1;
-            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
-                tipoDocumentoList.Add(new SelectListItem
-                {
-                    Text = itemDetalle.Glosa,
-                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
-                });
+            //foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
+            //    tipoDocumentoList.Add(new SelectListItem
+            //    {
+            //        Text = itemDetalle.Glosa,
+            //        Value = Convert.ToString(itemDetalle.IdDetalleLista)
+            //    });
 
-            ViewBag.tipoDocumentoList = tipoDocumentoList;
+            //ViewBag.tipoDocumentoList = tipoDocumentoList;
             PacienteBl paciente = new PacienteBl();
             List<Paciente> listPaciente = new List<Paciente>();
             listPaciente = paciente.ConsultaPacienteSolicitudVIH(tipoDocumentoCriteria, nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
@@ -53,8 +59,9 @@ namespace NetLab.Controllers
             return View(solicitud);
         }
 
-        public ActionResult RegistroSolicitudGenotipificacion(string criterio, string CodigoOrden, string[] getDroga)
+        public ActionResult RegistroSolicitudGenotipificacion(string criterio, string CodigoOrden, string drogasarray)
         {
+            var drogasSeleccionadas = JsonConvert.DeserializeObject<List<DrogaGeno>>(drogasarray);
             SolicitudExamen solicitud = (SolicitudExamen)Session["solicitud"];
             Session["solicitud"] = null;
             solicitud.fechaSolicitud = DateTime.Now.ToString();
@@ -63,15 +70,31 @@ namespace NetLab.Controllers
                 if (solicitud != null)
                 {
                     var ListaDrogas = solicitud.ListaDrogas;
-                    solicitud.drogas = new DrogaGeno();
+                    //solicitud.drogas = new DrogaGeno();
                     solicitud.Criterio = Convert.ToInt16(criterio);
-                    PacienteBl paciente = new PacienteBl();
-                    for (int i = 0; i < ListaDrogas.Count; i++)
+                    PacienteBl pacientebl = new PacienteBl();
+                    //for (int i = 0; i < ListaDrogas.Count; i++)
+                    //{
+                    //    solicitud.ListaDrogas[i].valor = getDroga[i].ToString();
+                    //    solicitud.drogas.idDroga = ListaDrogas[i].idDroga;
+                    //    solicitud.drogas.valor = getDroga[i].ToString();
+                    //    paciente.RegistroSolicitudGenotipificacion(solicitud);
+                    //}
+
+                    ListaDrogas.ForEach(item =>
                     {
-                        solicitud.ListaDrogas[i].valor = getDroga[i].ToString();
-                        solicitud.drogas.idDroga = ListaDrogas[i].idDroga;
-                        solicitud.drogas.valor = getDroga[i].ToString();
-                        paciente.RegistroSolicitudGenotipificacion(solicitud);
+                        solicitud.drogas = new DrogaGeno
+                        {
+                            idDroga = item.idDroga,
+                            valor = drogasSeleccionadas.Any(x => x.idDroga == item.idDroga) ? drogasSeleccionadas.First(x => x.idDroga == item.idDroga).valor : Model.Enums.ConsumoDroga.SinSeleccion
+                        };
+
+                        pacientebl.RegistroSolicitudGenotipificacion(solicitud);
+                    });
+
+                    foreach (var item in solicitud.ListaDrogas)
+                    {
+                        item.valor = drogasSeleccionadas.Any(x => x.idDroga == item.idDroga) ? drogasSeleccionadas.First(x => x.idDroga == item.idDroga).valor : Model.Enums.ConsumoDroga.SinSeleccion;
                     }
                 }
             }
@@ -128,12 +151,12 @@ namespace NetLab.Controllers
             return histPaciente;
         }
 
-        public ActionResult ImprimirSolicitudExamen(Guid idPaciente, Guid idExamen, string codigo)
+        public ActionResult ImprimirSolicitudExamen(Guid idPaciente, Guid idExamen, int numeroSolicitud, string codigo)
         {
             string vista = "RegistroSolicitudTropismo";
             SolicitudExamen solicitud = new SolicitudExamen();
             var bl = new PacienteBl();
-            string datos = bl.GetDatoSolicitudExamenVIH(idPaciente, idExamen);
+            string datos = bl.GetDatoSolicitudExamenVIH(idPaciente, idExamen, numeroSolicitud);
             string[] fila = datos.Split('$');
             string[] paciente = fila[0].Split('|');
             solicitud.Paciente = new Paciente();
@@ -174,7 +197,7 @@ namespace NetLab.Controllers
                     string[] dr = fila[i].Split('|');
                     solicitud.drogas.idDroga = Convert.ToInt32(dr[0]);
                     solicitud.drogas.nombreDroga = dr[1].ToString();
-                    solicitud.drogas.valor = dr[2].ToString();
+                    solicitud.drogas.valor = (ConsumoDroga)Convert.ToInt32(dr[2]);
                     solicitud.ListaDrogas.Add(solicitud.drogas);
                 }
             }
@@ -194,6 +217,34 @@ namespace NetLab.Controllers
             var bl = new PacienteBl();
             string valor = bl.ValidaResultadoVih(idPaciente);
             return valor;
+        }
+
+        public ActionResult ValidarSolicitudExamen(string fechaDesde, string fechaHasta)
+        {
+            if (string.IsNullOrEmpty(fechaDesde) || string.IsNullOrEmpty(fechaHasta))
+            {
+                return View();
+            }
+            var bl = new PacienteBl();
+            DateTime _fechaDesde = Convert.ToDateTime(fechaDesde);
+            DateTime _fechaHasta = Convert.ToDateTime(fechaHasta);
+            var listaSolicitudes = bl.ListaSolicitudExamen(_fechaDesde, _fechaHasta);
+            return View(listaSolicitudes);
+        }
+
+        public int ValidarSolicitudExamenMasivo(string[] listaSolicitud)
+        {
+            int resul = 0;
+            string valor = "";
+            string x = "";
+            var bl = new PacienteBl();
+            if (listaSolicitud.Length > 0)
+            {
+                x = string.Join(",", listaSolicitud);
+                valor = bl.ValidarSolicitudExamenMasivo(x);
+                resul = 1;
+            }
+            return resul;
         }
     }
 }

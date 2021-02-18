@@ -154,6 +154,13 @@ namespace Model.ViewData
             }
             set { }
         }
+
+        public OrdenIngresarResultadoVd()
+        {
+            ordenInfoListnew = new List<OrdenVd>();
+            muestrasValidar = new List<MuestraResultadoVd>();
+        }
+        public string numeroSolicitud { get; set; }
     }
 
     [Serializable]
@@ -181,6 +188,7 @@ namespace Model.ViewData
         public string ConfechaNacimiento { get; set; }
         public string nombrePaciente { get; set; }
         public int EdadAnios { get; set; }
+        public string direccionPaciente { get; set; }
         public string ConSexo { get; set; }
         public string ConTipoMuestra { get; set; }
         public string nombreEnfermedad { get; set; }
@@ -195,5 +203,10 @@ namespace Model.ViewData
         public string criteriosRechazo { get; set; }
         public string ConnResultado { get; set; }
         public string ConEstatusE { get; set; }
+        public int estatusE { get; set; }
+        public Guid idOrden { get; set; }
+        public Guid idOrdenExamen { get; set; }
+        public int idLaboratorioDestino { get; set; }
+        public int idPruebaRapidaKobo { get; set; }
     }
 }

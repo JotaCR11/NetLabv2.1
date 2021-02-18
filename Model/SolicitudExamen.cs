@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Model.Enums;
+using System;
 using System.Collections.Generic;
 
 namespace Model
@@ -22,6 +23,9 @@ namespace Model
         public int numeroSolicitud { get; set; }
         public int tipoSolicitud { get; set; }
         public string fechaSolicitud { get; set; }
+        public Guid idExamen { get; set; }
+        public string Examen { get; set; }
+        public int estado { get; set; }
     }
 
     [Serializable]
@@ -31,6 +35,14 @@ namespace Model
         public string nombreDroga { get; set; }
         public int estado { get; set; }
         public int idGrupo { get; set; }
-        public string valor { get; set; }
+        public ConsumoDroga valor { get; set; }
+        public string valordescripcion
+        {
+            get
+            {
+                return EnumExtensionMethods.GetDescription(valor);
+            }
+            set { }
+        }
     }
 }
