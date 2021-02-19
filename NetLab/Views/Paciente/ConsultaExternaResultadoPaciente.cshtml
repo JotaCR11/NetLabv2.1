@@ -261,6 +261,9 @@
                 if (ap.trim().length > 2 || am.trim().length > 2 || nm.trim().length > 2) {
                     disabled = false;
                 }
+                if (tipoDocumento != 1 && nd.trim().length > 3) {
+                    disabled = false;
+                }
 
                 $('#btnConsultarPaciente').prop('disabled', disabled);
             }

@@ -78,7 +78,6 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult BusquedaMuestraRecepcionar(string codigoOrden = null)
         {
-            ;
             ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
             //return View();
@@ -896,7 +895,6 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult BusquedaMuestraReferenciar()
         {
-            ;
             ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
 
@@ -1486,7 +1484,6 @@ namespace NetLab.Controllers
         }
         public ActionResult BusquedaMuestrasIngresadas()
         {
-            ;
             return BusquedaMuestrasIngresadas("", "", "");
         }
         //public PartialViewResult LoadSolicitante()

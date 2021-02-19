@@ -162,7 +162,7 @@
                     @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
                     <input type="hidden" id="idPage" value="RomINS" />
                     <br />
-                    @if (item.estadoOrdenResultado == "Pend. Recepcionar en Laboratorio")
+                    @if (item.estadoOrdenResultado == "Pend. Recepcionar en Laboratorio" && (((Model.Usuario)Session["UsuarioLogin"]).idUsuario == 709 || ((Model.Usuario)Session["UsuarioLogin"]).idUsuario == 432))
                     {
                         <button type="button" class="btn btn-warning" onclick="RechazarMuestraClick('@item.idOrden', '@item.idExamen')" data-toggle="modal" data-target="#RechazarMuestra" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
                             Rechazar
