@@ -113,14 +113,14 @@
                 jAlert("La CV debe ser ≥1000 para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
                 return false;
             }
-            var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
-            if (dFechas > 30) {
-                jAlert("La fecha de la ultima Carga Viral es mayor a 30", "Alerta");
-                return false;
-            } else if (dFechas > 90) {
-                jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
-                return false;
-            }
+            //var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
+            //if (dFechas > 30) {
+            //    jAlert("La fecha de la ultima Carga Viral es mayor a 30 días", "Alerta");
+            //    return false;
+            //} else if (dFechas > 90) {
+            //    jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
+            //    return false;
+            //}
         }
         else if (criterio == 3) {
             var ResultadoCD4 = $('#ResultadoCD4').val();
@@ -129,12 +129,29 @@
                 jAlert("El CD4 debe ser ≥100 para solicitar la genotipificación a partir de ADN", "Alerta");
                 return false;
             }
-            var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
-            if (dFechas > 30) {
-                jAlert("La fecha del ultimo CD4 es mayor a 30", "Alerta");
+            //var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
+            //if (dFechas > 30) {
+            //    jAlert("La fecha del ultimo CD4 es mayor a 30 días", "Alerta");
+            //    return false;
+            //} else if (dFechas > 90) {
+            //    jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
+            //    return false;
+            //}
+        }
+        else if (criterio == 5) {
+            var resulCv = $('#resultadoCV').val();
+            if (resulCv != '') {
+                jAlert("El paciente si cuenta con un resultado de Carga Viral", "Alerta");
                 return false;
-            } else if (dFechas > 90) {
-                jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
+            }
+        }
+        else if (criterio == 6) {
+            var resulCv = $('#resultadoCV').val();
+            var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
+           
+            var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
+            if (dFechas < 180) {
+                jAlert("Fecha de Carga Viral es menor a 6 meses.", "Alerta");
                 return false;
             }
         }
@@ -215,7 +232,7 @@
             }
             var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
             if (dFechas > 30) {
-                jAlert("La fecha del ultimo CD4 es mayor a 30", "Alerta");
+                jAlert("La fecha del ultimo CD4 es mayor a 30 días", "Alerta");
                 return false;
             }
             //else if (dFechas > 90) {
