@@ -20,7 +20,7 @@ namespace NetLab.Controllers
     {
         public ActionResult Index()
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
+            return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             return View();
         }
 
@@ -907,7 +907,7 @@ namespace NetLab.Controllers
 
         public ActionResult GetReporteProductividad()
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
+            return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             Session["reporteROM"] = null;
             var fecha = Request.Form["fechaDesde"];
             DateTime fechafinaux = Request.Form["fechaHasta"] == null ? DateTime.Today : Convert.ToDateTime(Request.Form["fechaHasta"]);
@@ -989,7 +989,7 @@ namespace NetLab.Controllers
 
         public ActionResult PacienteCoronavirus(string fechaDesde, string fechaHasta)
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
+            return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             ViewBag.TipoUsuarioEstablecimiento = EstablecimientoSeleccionado.CodigoUnico ;
             var ReporteCoronavirus = new DTOReporteCoronavirus();
             var LrptPacienteCoronavirus = new List<ReportePacienteCoronavirus>();

@@ -241,8 +241,8 @@ namespace NetLab.Controllers
         public ActionResult ObtenerTodosPanelLaboratorio()
         {
             //EstablecimientoSeleccionado.IdEstablecimiento
-
-            var items = _repoPEED.ObtenerTodosPanelLaboratorio(Logueado.idUsuario == 3724 ? EstablecimientoSeleccionado.IdEstablecimiento : 0);
+            ViewBag.UsuarioSoloInternacional = Logueado.idUsuario == 3725;
+            var items = _repoPEED.ObtenerTodosPanelLaboratorio(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
             return PartialView("_PanelLaboratorio_Todos", items);
         }
         public ActionResult EliminarAsignacionPanelLaboratorio(int idPanelLaboratorio)
@@ -639,6 +639,11 @@ namespace NetLab.Controllers
             _repoPEED.CargarPanelDesdeExcel(Convert.ToInt32(panelId), rutaArchivo, Logueado.idUsuario);
 
             return RedirectToAction("Material", new { idPanel = Convert.ToInt32(panelId) });
+        }
+
+        public ActionResult VerPaneles()
+        {
+            return View();
         }
     }
 }

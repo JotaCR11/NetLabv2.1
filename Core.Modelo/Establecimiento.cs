@@ -15,5 +15,22 @@ namespace Core.Modelo
         public string CodigoUnico { get; set; }
         public string Direccion { get; set; }
         public int IdLaboratorio { get; set; }
+        public string Clasificacion { get; set; }
+        [Ignore]
+        public bool PEECNacional
+        {
+            get
+            {
+                return Clasificacion == "PEECNACIONAL";
+            }
+        }
+        [Ignore]
+        public bool PEECInternacional
+        {
+            get
+            {
+                return Clasificacion == "PEECINTERNACIONAL";
+            }
+        }
     }
 }
