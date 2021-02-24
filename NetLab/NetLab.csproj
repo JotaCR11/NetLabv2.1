@@ -1494,6 +1494,7 @@
     <Content Include="Views\OrdenMuestra\_RechazarMuestras.cshtml" />
     <Content Include="Views\ConsultaResultados\_ConsultaResultadosCovid.cshtml" />
     <Content Include="Views\SolicitudExamen\ValidarSolicitudExamen.cshtml" />
+    <Content Include="Views\PEED\VerPaneles.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

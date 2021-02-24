@@ -67,8 +67,6 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno)
         {
-            ;
-
             if (Session["RegistroOrdenRecepcion"] != null)
             {
                 ViewBag.RegistroOrdenRecepcion = Session["RegistroOrdenRecepcion"];
@@ -719,7 +717,7 @@ namespace NetLab.Controllers
         /// Fecha Creacion: 08/05/2018
         public ActionResult ConsultaHistPaciente(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre)
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             var listaBl = new ListaBl();
             var tipoDocumentoList = new List<SelectListItem>();
             var tipoDocumentoCriteria = tipoDocumento ?? -1;
@@ -796,7 +794,7 @@ namespace NetLab.Controllers
 
         public ActionResult PacienteCoronavirus(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             //var tipoDocumentoList = new List<SelectListItem>();
             //tipoDocumentoList = ObtenerListaTipoDocumento();
             //ViewBag.tipoDocumentoList = tipoDocumentoList;
@@ -896,7 +894,7 @@ namespace NetLab.Controllers
         //Paciente/PacienteTbc - seguimiento de pacientes solo para enfermedad TBC
         public ActionResult PacienteTbc(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             var tipoDocumentoList = new List<SelectListItem>();
             tipoDocumentoList = ObtenerListaTipoDocumento();
             ViewBag.tipoDocumentoList = tipoDocumentoList;
@@ -925,7 +923,7 @@ namespace NetLab.Controllers
         //Paciente/PacienteVIH - seguimiento de pacientes solo para enfermedad VIH
         public ActionResult PacienteVIH(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             var tipoDocumentoList = new List<SelectListItem>();
             tipoDocumentoList = ObtenerListaTipoDocumento();
             ViewBag.tipoDocumentoList = tipoDocumentoList;
@@ -1013,7 +1011,7 @@ namespace NetLab.Controllers
 
         public ActionResult ConsultaOrdenResultadoPaciente()
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             return View();
         }
 
@@ -1035,7 +1033,7 @@ namespace NetLab.Controllers
 
         public ActionResult PacienteCoronavirusExterno(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             if (string.IsNullOrWhiteSpace(NroDocumento) && string.IsNullOrWhiteSpace(nombre) && string.IsNullOrWhiteSpace(apellidoPaterno) && string.IsNullOrWhiteSpace(apellidoMaterno))
             {
                 return View("PacienteCoronavirusExterno");
@@ -1088,7 +1086,7 @@ namespace NetLab.Controllers
         /*Resultado Examen Paciente*/
         public ActionResult ConsultaExternaResultadoPaciente(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             if (string.IsNullOrWhiteSpace(NroDocumento) && string.IsNullOrWhiteSpace(nombre) && string.IsNullOrWhiteSpace(apellidoPaterno) && string.IsNullOrWhiteSpace(apellidoMaterno))
             {
                 return View();
@@ -1209,7 +1207,7 @@ namespace NetLab.Controllers
 
         public ActionResult ResultadosSeroPrevalencia(string esFechaRegistro, string fechaDesde, string fechaHasta)
         {
-            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             ViewBag.esFechaRegistro = (string.IsNullOrEmpty(esFechaRegistro)) ? "1":esFechaRegistro;
             List<Paciente> listPaciente = null;
             if (!string.IsNullOrEmpty(fechaDesde))
