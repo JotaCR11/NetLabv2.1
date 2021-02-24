@@ -92,7 +92,7 @@ namespace NetLab.Controllers
                         var dal = new UsuarioDal();
                         int categoriaUsuario = Session["UsuarioCategoriaSeleccionado"] == null ? 1 : (int)Session["UsuarioCategoriaSeleccionado"];
                         permisos = dal.getMenuUsuario(Logueado.idUsuario, categoriaUsuario);
-                        permisos = permisos.Where(x => !menupadre.Contains(x.idMenuPadre) && !menupadre.Contains(x.idMenu)).ToList();
+                        //permisos = permisos.Where(x => !menupadre.Contains(x.idMenuPadre) && !menupadre.Contains(x.idMenu)).ToList();
                         Session["menuData"] = permisos;
                     }
 

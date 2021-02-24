@@ -415,7 +415,8 @@ namespace DataLayer
                     CodigoOrden = Converter.GetString(row, "Orden"),
                     NroOficio = Converter.GetString(row, "NroOficio"),
                     CriteriosRechazo = Converter.GetString(row, "CriterioRechazo"),
-                    TienePruebaRapidaSiscovid = Converter.GetInt(row, "TienePruebaRapidaSiscovid")
+                    TienePruebaRapidaSiscovid = Converter.GetInt(row, "TienePruebaRapidaSiscovid"),
+                    FechaRecepROM = Converter.GetString(row, "fechaRecepcionRom")
                 };
                 pacienteList.Add(paciente);
             }
