@@ -344,5 +344,18 @@ namespace DataLayer
 
             return MuestraConvertTo.ObtenerCodigosGenerados(Execute(objCommand));
         }
+        public bool ExisteCodigo(string codigo)
+        {
+            bool respuesta = false;
+            var objCommand = GetSqlCommand("pNLS_ExisteCodigo");
+            InputParameterAdd.Varchar(objCommand, "codificacion", codigo);
+            var x = objCommand.ExecuteScalar().ToString();
+
+            if (x == "0")
+            {
+                respuesta = true;
+            }
+            return respuesta;
+        }
     }
 }

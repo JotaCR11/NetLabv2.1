@@ -40,6 +40,7 @@ namespace NetLab.Controllers
         // GET: Consulta
         public ActionResult Index()
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
             ListaBl listaBl = new ListaBl();
             List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
             foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle)
@@ -1298,6 +1299,7 @@ namespace NetLab.Controllers
         /// Fecha Creacion: 15/07/2018
         public ActionResult ConsultaReporteResultado(string fechaDesde, string fechaHasta, string codigoOrden, string nroDocumento)
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
             ConsultaResultadosBl bl = new ConsultaResultadosBl();
             List<OrdenIngresarResultadoVd> result = null;
             if (fechaDesde == null || fechaHasta == null)
@@ -1311,6 +1313,7 @@ namespace NetLab.Controllers
 
         public ActionResult ConsultaEnfermedadResultados()
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
             return View();
         }
         public ActionResult ConsultaResultadosCovid()
@@ -1461,6 +1464,7 @@ namespace NetLab.Controllers
 
         public ActionResult DatosNominalesCovid()
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
             ListaBl listaBl = new ListaBl();
             List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
             foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle)
@@ -1689,6 +1693,7 @@ namespace NetLab.Controllers
 
         public ActionResult ConsultaResultadosRecepcionINS()
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml")//ocultar menu consultas;
             var enfermerdad = new DataLayer.EnfermedadDal();
             var enfermedades = enfermerdad.GetEnfermedades();
             ViewBag.enfermedad = enfermedades;

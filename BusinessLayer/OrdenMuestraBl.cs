@@ -833,5 +833,21 @@ namespace BusinessLayer
 
             return datos;
         }
+
+        public Orden GetInfoOrdenParaRechazoEnRom(Guid idOrden, int? idLabUsuario)
+        {
+            using (var ordenMuestraDal = new OrdenMuestraDal())
+            {
+                return ordenMuestraDal.GetInfoOrdenParaRechazoEnRom(idOrden, idLabUsuario);
+            }
+        }
+
+        public OrdenIngresarResultadoVd GetRechazarExamenParaRechazoEnRom(Guid idOrden, int idUsuario)
+        {
+            using (var ordenMuestraDal = new OrdenMuestraDal())
+            {
+                return ordenMuestraDal.RechazarExamenParaRechazoEnRom(idOrden, idUsuario);
+            }
+        }
     }
 }

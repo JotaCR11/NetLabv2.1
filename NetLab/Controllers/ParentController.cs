@@ -83,7 +83,7 @@ namespace NetLab.Controllers
                 var permisos = new List<Menu>();
                 var nombreLocal = "";
 
-                //List<int> menupadre = new List<int>() { 5, 37, 59, 69, 88, 98, 514 };
+                List<int> menupadre = new List<int>() { 5, 37, 59, 69, 88, 98 };
 
                 if (isLogin)
                 {
@@ -92,7 +92,7 @@ namespace NetLab.Controllers
                         var dal = new UsuarioDal();
                         int categoriaUsuario = Session["UsuarioCategoriaSeleccionado"] == null ? 1 : (int)Session["UsuarioCategoriaSeleccionado"];
                         permisos = dal.getMenuUsuario(Logueado.idUsuario, categoriaUsuario);
-                        //permisos = permisos.Where(x => menupadre.Contains(x.idMenuPadre) || menupadre.Contains(x.idMenu)).ToList();
+                        //permisos = permisos.Where(x => !menupadre.Contains(x.idMenuPadre) && !menupadre.Contains(x.idMenu)).ToList();
                         Session["menuData"] = permisos;
                     }
 
