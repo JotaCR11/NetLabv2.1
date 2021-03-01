@@ -706,7 +706,7 @@ namespace BusinessLayer
                 return ordenMuestraDal.GetOrdenCriterioRechazo(idOrden);
             }
         }
-        public void RegistrarLevantarObservacion(string hddRECHAZOFECHAINGRESOROM, string hddRECHAZOPACIENTE, string hddRECHAZODATOCLINICO, string hddRECHAZOCODIFICACION, string hddRECHAZOFECHAEVALFICHA, string hddRECHAZOFECHASOL, string hddRECHAZOFECHAOBTENCIONMUESTRA, string hddRECHAZOSOLICITANTE, string hddRECHAZONROOFICIO, Orden orden)
+        public void RegistrarLevantarObservacion(string hddRECHAZOFECHAINGRESOROM, string hddRECHAZOPACIENTE, string hddRECHAZODATOCLINICO, string hddRECHAZOCODIFICACION, string hddRECHAZOFECHAEVALFICHA, string hddRECHAZOFECHASOL, string hddRECHAZOFECHAOBTENCIONMUESTRA, string hddRECHAZOSOLICITANTE, string hddRECHAZONROOFICIO, Orden orden, string hddRECHAZOEESSORIGEN)
         {
             var bFechaRom = Convert.ToBoolean(hddRECHAZOFECHAINGRESOROM);
             var bPaciente = Convert.ToBoolean(hddRECHAZOPACIENTE);
@@ -716,6 +716,7 @@ namespace BusinessLayer
             var bFechaObtencion = Convert.ToBoolean(hddRECHAZOFECHAOBTENCIONMUESTRA);
             var bSolicitante = Convert.ToBoolean(hddRECHAZOSOLICITANTE);
             var bNroOficio = Convert.ToBoolean(hddRECHAZONROOFICIO);
+            var bEESSOrigen = Convert.ToBoolean(hddRECHAZOEESSORIGEN);
 
             List<int> ListaRechazos = new List<int>();
             if (bFechaRom)
@@ -750,13 +751,17 @@ namespace BusinessLayer
             {
                 ListaRechazos.Add((int)Enums.TipoRechazoAlta.RECHAZONROOFICIO);
             }
+            if (bEESSOrigen)
+            {
+                ListaRechazos.Add((int)Enums.TipoRechazoAlta.RECHAZOEESSORIGEN);
+            }
             using (var ordenMuestraDal = new OrdenMuestraDal())
             {
 
                 ordenMuestraDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
                 try
                 {
-                    if (bFechaRom || bPaciente || bFechaEval || bFechaSol || bSolicitante || bNroOficio)
+                    if (bFechaRom || bPaciente || bFechaEval || bFechaSol || bSolicitante || bNroOficio || bEESSOrigen)
                     {
                         ordenMuestraDal.UpdateOrdenRechazo(orden); //Error de fecha!!!!!!                        
                     }

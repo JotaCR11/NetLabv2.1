@@ -1261,12 +1261,13 @@ namespace NetLab.Controllers
 
         [HttpPost]
         public ActionResult LevantarObservacionesLab(string hddRECHAZOFECHAINGRESOROM, string hddRECHAZOPACIENTE, string hddRECHAZODATOCLINICO, string hddRECHAZOCODIFICACION, string hddRECHAZOFECHAEVALFICHA, string hddRECHAZOFECHASOL, string hddRECHAZOFECHAOBTENCIONMUESTRA, string hddRECHAZOSOLICITANTE, string hddRECHAZONROOFICIO, string hddRECHAZOEESSDESTINO, string fechaIngresoINS, string fechaReevaluacionFicha, string nroOficio, string fechaSolicitud, string hddFechaObtencion, string hddHoraObtencion,
-          string tipoDocumento, string nroDocumento, string idOrden, string Solicitante, Orden orden)
+          string tipoDocumento, string nroDocumento, string idOrden, string Solicitante, Orden orden,string hddRECHAZOEESSORIGEN)
         {
             var bDatoClinico = Convert.ToBoolean(hddRECHAZODATOCLINICO);
             var bpaciente = Convert.ToBoolean(hddRECHAZOPACIENTE);
             var bFechaObtencion = Convert.ToBoolean(hddRECHAZOFECHAOBTENCIONMUESTRA);
             var bEESSDestino = Convert.ToBoolean(hddRECHAZOEESSDESTINO);
+            var bEESSOrigen = Convert.ToBoolean(hddRECHAZOEESSORIGEN);
             var error = "";
             //string idPaciente = "";
             var sessionOrden = (Orden)Session["sOrden"];
@@ -1373,12 +1374,17 @@ namespace NetLab.Controllers
 
                 orden.enfermedadList = enfermedadListAgregados;
             }
+
+            if (bEESSOrigen)
+            {
+                orden.codigoOrden = new OrdenBl().GenerarCodigoOrden(orden.idEstablecimiento);
+            }
             //Registrar y/o actualizar!!!
             try
             {
                 var ordenMuestraBl = new OrdenMuestraBl();
                 orden.IdUsuarioEdicion = Logueado.idUsuario;
-                ordenMuestraBl.RegistrarLevantarObservacion(hddRECHAZOFECHAINGRESOROM, hddRECHAZOPACIENTE, hddRECHAZODATOCLINICO, hddRECHAZOCODIFICACION, hddRECHAZOFECHAEVALFICHA, hddRECHAZOFECHASOL, hddRECHAZOFECHAOBTENCIONMUESTRA, hddRECHAZOSOLICITANTE, hddRECHAZONROOFICIO, orden);
+                ordenMuestraBl.RegistrarLevantarObservacion(hddRECHAZOFECHAINGRESOROM, hddRECHAZOPACIENTE, hddRECHAZODATOCLINICO, hddRECHAZOCODIFICACION, hddRECHAZOFECHAEVALFICHA, hddRECHAZOFECHASOL, hddRECHAZOFECHAOBTENCIONMUESTRA, hddRECHAZOSOLICITANTE, hddRECHAZONROOFICIO, orden, hddRECHAZOEESSORIGEN);
             }
             catch (Exception ex)
             {
@@ -1391,7 +1397,7 @@ namespace NetLab.Controllers
                                     string hddRECHAZOFECHAEVALFICHA, string hddRECHAZOFECHASOL, string hddRECHAZOFECHAOBTENCIONMUESTRA, string hddRECHAZOSOLICITANTE,
                                     string hddRECHAZONROOFICIO, string hddRECHAZOEESSDESTINO,
                                     string fechaIngresoINS, string fechaReevaluacionFicha, string nroOficio, string fechaSolicitud,
-                                    string tipoDocumento, string nroDocumento, string idOrden, string Solicitante, string fechaObtencion, string horaObtencion)
+                                    string tipoDocumento, string nroDocumento, string idOrden, string Solicitante, string fechaObtencion, string horaObtencion, string hddRECHAZOEESSORIGEN, int? idEstablecimiento)
         {
             var bFechaRom = Convert.ToBoolean(hddRECHAZOFECHAINGRESOROM);
             var bPaciente = Convert.ToBoolean(hddRECHAZOPACIENTE);
@@ -1402,6 +1408,7 @@ namespace NetLab.Controllers
             var bSolicitante = Convert.ToBoolean(hddRECHAZOSOLICITANTE);
             var bNroOficio = Convert.ToBoolean(hddRECHAZONROOFICIO);
             var bEESSDestino = Convert.ToBoolean(hddRECHAZOEESSDESTINO);
+            var bEESSOrigen = Convert.ToBoolean(hddRECHAZOEESSORIGEN);
             var sessionOrden = (Orden)Session["sOrden"];
             var error = "";
             string idPaciente = "";
@@ -1466,7 +1473,13 @@ namespace NetLab.Controllers
                     error = error + "- El Nro Oficio no puede estar vacio." + "\n\r";
                 }
             }
-
+            if (bEESSOrigen)
+            {
+                if (idEstablecimiento == null)
+                {
+                    error = error + "- El Establecimiento Origen no puede estar vacio." + "\n\r";
+                }
+            }
             return error;
         }
         [HttpPost]
