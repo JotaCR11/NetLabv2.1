@@ -10,6 +10,7 @@
     bool errorSolicitante = false;
     bool errorfechasol = false;
     bool erroreessdestino = false;
+    bool erroreessorigen = false;
     string SinErrores = "";
     string idOrden = "";
 
@@ -56,6 +57,9 @@
             case Enums.TipoRechazoAlta.RECHAZOEESSDESTINO:
                 erroreessdestino = true;
                 break;
+            case Enums.TipoRechazoAlta.RECHAZOEESSORIGEN:
+                erroreessorigen = true;
+                break;
             default:
                 SinErrores = "LA ORDEN CONTIENE RECHAZOS SIN OPCION A MODIFICACIONES.";
                 break;
@@ -77,6 +81,7 @@
         @Html.Hidden("hddRECHAZOSOLICITANTE", errorSolicitante)
         @Html.Hidden("hddRECHAZONROOFICIO", errornrooficio)
         @Html.Hidden("hddRECHAZOEESSDESTINO", erroreessdestino)
+        @Html.Hidden("hddRECHAZOEESSORIGEN", erroreessorigen)
         @Html.Hidden("hddFechaObtencion")
         @Html.Hidden("hddHoraObtencion")
         @Html.Hidden("idOrden", Model.idOrden)
@@ -181,6 +186,21 @@
                     </div>
                 </fieldset>
             </div>
+        }
+        @if (erroreessorigen)
+        {
+            <br /><br />
+            <div class="div-row2">
+                @Html.LabelFor(model => model.idEstablecimiento, new { @class = "-label- col-xs-12 col-sm-3 col-md-1 col-lg-3" })
+                <div class="col-xs-12 col-sm-1 col-md-1 col-lg-8">
+                    <span>@Html.Raw(Model.establecimiento.Nombre)</span>
+                </div>
+                <div id="autocompletedividEstablecimiento" class="div-row" style="z-index:9999 !important;">
+                    @Html.TextBox("CodigoUnicoOrigen", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control" })
+                    @Html.HiddenFor(model => model.idEstablecimiento)
+                </div>
+            </div>
+
         }
         @if (erroreessdestino)
         {
