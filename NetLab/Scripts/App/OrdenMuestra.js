@@ -1502,6 +1502,32 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
             $(function () {
                 $("#tabs").tabs();
             });
+            $("#DataVerOrden2 #CodigoUnicoOrigen2").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "Orden/GetLaboratoriosNew?prefix=" + request.term + "&ExamenVA=RomINS",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            console.log("this: ", this);
+                            console.log("data: ", data);
+                            response($.map(data, function (item) {
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }))
+                        }
+                    })
+                },
+                appendTo: "#autocompletedividEstablecimiento",
+                select: function (e, i) {
+                    console.log(222);
+                    e.preventDefault();
+                    $("#idEstablecimiento").val(i.item.value);
+                    $("#CodigoUnicoOrigen2").val(i.item.label);
+                    //
+                },
+                minLength: 2
+            });
             $(".idLaboratorioDestinoMaterial").each(function () {
                 $(this).ajaxChosen({
                     dataType: "json",
