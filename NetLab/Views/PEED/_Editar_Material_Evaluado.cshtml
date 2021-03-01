@@ -8,7 +8,7 @@
     <fieldset class="default">
         <legend class="default">
             <span><text id="groupMateriales">Material/Muestra</text> - @Model.NroCodigo</span>
-       
+
         </legend>
         <div>
             @Html.AntiForgeryToken()
@@ -31,7 +31,9 @@
                                             <input class="form-check-input" type="checkbox" value="" id="EspecieFEvaluado" name="EspecieFEvaluado" onclick="ValidarEspecie();">
                                         }
                                         <label class="form-check-label" for="EspecieFEvaluado">
-                                            P. falciparum
+                                            <text style="font-style:italic;">
+                                                P. falciparum
+                                            </text>
                                         </label>
                                     </div>
                                     <div class="form-check col-xs-qw col-md-10">
@@ -45,7 +47,9 @@
                                         }
 
                                         <label class="form-check-label" for="EspecieVEvaluado">
-                                            P. vivax
+                                            <text style="font-style:italic;">
+                                                P. vivax
+                                            </text>
                                         </label>
                                     </div>
                                     <div class="form-check col-xs-qw col-md-10">
@@ -146,7 +150,7 @@
                                         {
                                             <input class="form-check-input" type="checkbox" value="" id="EstadioVAEvaluado" name="EstadioVAEvaluado" onclick="ValidacionEstadio();">
                                         }
-                                        
+
                                         <label class="form-check-label" for="EstadioFAEvaluado">
                                             <text id="SPVAsexuado">PV. Asexuado</text>
                                         </label>
@@ -174,15 +178,15 @@
                             <div>
                                 <div class="densidadfa row22 hidden" style="clear:both;">
                                     <div class="col-xs-6 col-md-4">
-                                       @* @Html.Label("F. Asexuado", "PF. Asexuado")*@
+                                        @* @Html.Label("F. Asexuado", "PF. Asexuado")*@
                                         <label id="PFAsexuado">PF. Asexuado</label>
                                     </div>
-                                    <div class="col-xs-6 col-md-8">                                        
-                                        <input type="number" class="form-control" id="DensidadFAEvaluado" name="DensidadFAEvaluado" value="@Model.DensidadFAEvaluado" />
+                                    <div class="col-xs-6 col-md-8">
+                                        <input type="number" class="form-control" id="DensidadFAEvaluado" name="DensidadFAEvaluado" value="@Model.DensidadFAEvaluado" min="0" />
                                         <script>
                                             if ($("#DensidadFAEvaluado").val() > 0) {
                                                 $(".densidadfa").removeClass("hidden");
-                                            }                                            
+                                            }
                                         </script>
                                     </div>
                                 </div>
@@ -192,7 +196,7 @@
                                         <label id="PVTotales">PV. Totales</label>
                                     </div>
                                     <div class="col-xs-6 col-md-8">
-                                        <input type="number" class="form-control" id="DensidadVAEvaluado" name="DensidadVAEvaluado" value="@Model.DensidadVAEvaluado" />
+                                        <input type="number" class="form-control" id="DensidadVAEvaluado" name="DensidadVAEvaluado" value="@Model.DensidadVAEvaluado" min="0" />
                                         <script>
                                             if ($("#DensidadVAEvaluado").val() > 0) {
                                                 $(".densidadva").removeClass("hidden");
@@ -224,7 +228,7 @@
                     <button type="button" id="btnGuardarMaterial" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
 
                 </div>
-                <div class="col-sm-offset-2 col-xs-6 col-md-1 hidden">
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
                     <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.IdMaterial" data-idpanellaboratoriomaterial="@Model.IdPanelLaboratorioMaterial" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
                 </div>
                 @*</div>
@@ -235,6 +239,13 @@
 </div>
 
 <script type="text/javascript">
+    $(function () {
+        $("#DensidadVAEvaluado").keyup(function () {
+            if ($(this).val() < 0) {
+                $("#DensidadVAEvaluado").val(0);
+            }
+        });
+    });
 
     function RevisarDatosObligatoriosAgregarEvaluacion() {
         $("#divErrores").hide();

@@ -83,5 +83,7 @@ namespace Model.ViewData
         public string estadoOrdenResultado { get; set; }
         public string idOrdenMuestraRecepcion { get; set; }
         public string idOrdenMaterial { get; set; }
+        public int idTipoMuestra { get; set; }
+        public Guid idExamen { get; set; }
     }
 }

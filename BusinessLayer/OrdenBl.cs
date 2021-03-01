@@ -1176,5 +1176,13 @@ namespace BusinessLayer
                 }
             }
         }
+
+        public void UpdateSolicitudExamenVih(Guid idPaciente, Guid idExamen, Guid idOrdenExamen)
+        {
+            using (var ordendal = new OrdenDal())
+            {
+                ordendal.UpdateSolicitudExamenVih(idPaciente, idExamen, idOrdenExamen);
+            }
+        }
     }
 }

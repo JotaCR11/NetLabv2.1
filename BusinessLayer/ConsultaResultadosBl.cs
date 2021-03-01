@@ -233,5 +233,13 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
                 return ordenDal.GetConsultaResultadosRecepcionINS(idEnfermedad, fechaDesde, fechaHasta);
             }
         }
+
+        public List<EnfermedadResultados> OrdenConsultaResultadoCovid(int idUsuario, Guid idPaciente)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.OrdenConsultaResultadoCovid(idUsuario, idPaciente);
+            }
+        }
     }
 }

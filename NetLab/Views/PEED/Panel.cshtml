@@ -2,7 +2,6 @@
 @{
     ViewBag.Title = "PEEC";
     int evaluacionId = ViewBag.IdEvaluacion;
-
     int IdEstablecimientoUsuario = ViewBag.IdEstablecimientoUsuario;
 }
 <input type="hidden" id="evaluacionId" name="evaluacionId" value="@evaluacionId" />
@@ -20,7 +19,7 @@
         <div>
             <div>
                 <div class="form-group">
-                    <label for="nombreevaluacion">Nro. Código</label>
+                    <label for="nombreevaluacion">Código de Panel</label>
                     <input type="text" class="form-control" id="nrocodigofiltro" placeholder="Ingrese nombre" />
                 </div>
                 <button type="button" id="buscarpaneles" class="btn btn-primary">Buscar</button>
@@ -159,7 +158,8 @@
 
         function ObtenerMateriales(panelId) {
             $("#divmateriales").hide();
-            if (IdEstablecimientoUsuario == 995 ) {
+            console.log("IdEstablecimientoUsuario: ", @IdEstablecimientoUsuario);
+            if (@IdEstablecimientoUsuario != 995) {
                 $.ajax({
                     url: URL_BASE + "PEED/ObtenerMaterialesSoloLectura",
                     type: 'GET',
@@ -183,7 +183,6 @@
                     }
                 });
             }
-            
         }
 
     </script>

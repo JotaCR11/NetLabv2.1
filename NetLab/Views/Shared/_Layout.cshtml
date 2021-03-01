@@ -120,7 +120,15 @@
                                         if (!(url.Equals("#") || url.Equals("")))
                                         {
                                             var actions = url.Split('/');
-                                            url = Url.Action(actions[2], actions[1]);
+                                            if (actions.Length > 3)
+                                            {
+                                                url = Url.Action(actions[2], actions[1], new { param1 = actions[3] });
+                                            }
+                                            else
+                                            {
+                                                url = Url.Action(actions[2], actions[1]);
+                                            }
+                                            //url = Url.Action(actions[2], actions[1]);
                                         }
                                         <li>
                                             <a href="@url"><img src="~/img/iconos_menu/@icono" alt="">@itemHijo.nombre</a>

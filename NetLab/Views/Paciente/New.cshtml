@@ -244,30 +244,46 @@ else
                         }
                     </div>
                     @Html.LabelFor(model => model.Genero, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
-                    <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
-                        @*@Html.LabelFor(model => model.Genero, new { @class = "label-width4" })
-                            <div class="control-width4" style="display: flex">*@
-                        @if (@funcion == "Edit")
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    @*@Html.LabelFor(model => model.Genero, new { @class = "label-width4" })
+        <div class="control-width4" style="display: flex">*@
+                    @if (@funcion == "Edit")
+                    {
+                        if (ViewBag.generoList != null)
                         {
-                            if (ViewBag.generoList != null)
+                            var generoList = ((List<SelectListItem>)ViewBag.generoList);
+
+                            var value = Model.Genero == null ? "0" : Model.Genero.ToString();
+                            var genero = generoList.FirstOrDefault(x => x.Value == value);
+                            if (genero != null)
                             {
-                                var generoList = ((List<SelectListItem>)ViewBag.generoList);
-                                var value = Model.Genero == null ? "0" : Model.Genero.ToString();
-                                var genero = generoList.FirstOrDefault(x => x.Value == value);
-                                if (genero != null)
-                                {
-                        @*<span>@genero.Text.ToUpper()</span>*@
-                              @Html.DropDownListFor(model => model.Genero, generoList, new { @class = "form-control" })
-                        @Html.HiddenFor(model => model.Genero)
-                                }
+                                @*<span>@genero.Text.ToUpper()</span>*@
+                                @*@Html.DropDownListFor(model => model.Genero, generoList, new { @class = "form-control" })*@
+                                @*@Html.HiddenFor(model => model.Genero)*@
+                                @*@Html.DropDownListFor(model => gen, generoList, new { @class = "form-control" })*@
+                                <select id="Genero" name="Genero" class="form-control">
+                                    @for (int i = 0; i < generoList.Count; i++)
+                                    {
+                                        var selected = "";
+                                        if (generoList[i].Value == value)
+                                        {
+                                            selected = "selected";
+                                        }
+                                        <option value="@generoList[i].Value" @selected>
+                                            @generoList[i].Text
+                                        </option>
+                                    }
+                                </select>
+                                <input hidden="hidden" name="@Model.Genero" value="Genero" />
                             }
                         }
-                        else
-                        {
+                    }
+                    else
+                    {
                         @Html.DropDownListFor(model => model.Genero, (List<SelectListItem>)ViewBag.generoList, new { @class = "form-control  input-sm" })
                         @Html.ValidationMessageFor(model => model.Genero)
-                        }
-                    </div>
+                    }
+                </div>
                 </div>
 
 

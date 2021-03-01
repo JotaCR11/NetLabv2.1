@@ -23,6 +23,7 @@
         Profesion = 12,
         Acceso = 20,
         Componente = 21,
-        nAprobacion = 22
+        nAprobacion = 22,
+        MotivoInactividad = 23
     }
 }

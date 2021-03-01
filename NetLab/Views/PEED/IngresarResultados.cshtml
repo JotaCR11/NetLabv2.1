@@ -9,10 +9,10 @@
 <input type="hidden" id="panellabfinalizado" name="panellabfinalizado" value="@panelLabFinalizado" />
 <input type="hidden" id="IdPanelLaboratorio" name="IdPanelLaboratorio" value="@IdPanelLaboratorio" />
 <input type="hidden" id="IdPanel" name="IdPanel" value="@IdPanel" />
-<h2 class="text-primary"><text id="tituloRegistroResultado">Registro de Resultados para Evaluación:</text> @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
+<h2 class="text-primary"><text id="tituloRegistroResultado">Registro de Resultados para Evaluación:</text> @ViewBag.NombreEvaluacion <text id="tituloRegistroResultado2">y</text> Panel: @ViewBag.NombrePanel</h2>
 
 <div class="row">
-    @Html.Label("Fecha Recepción de panel: ", new { @class= "col-md-2 col-xs-12" })
+    @Html.Label("Fecha Recepción de panel: ", new { @class= "col-md-2 col-xs-12", id="lblfecharecepcionpanel" })
     <div class="col-md-6 col-xs-12" style="padding-bottom: 20px !important;">
         @Html.TextBox("FechaRecepcionPanel", (DateTime?)ViewBag.FechaFinalizacion, new { @class = "form-control input-sm datepickerMaxValue dateOnly", autocomplete = "off", placeholder = "dd/mm/yyyy" })
     </div>
@@ -36,14 +36,14 @@
     </div>
 }
 <div style="padding-top:20px;">
-    @Html.RouteLink("Volver a Evaluaciones", new { controller = "PEED", action = "RegistroEvaluacion" }, new { @class = "btn btn-primary" })
+    @Html.RouteLink("Volver a Evaluaciones", new { controller = "PEED", action = "RegistroEvaluacion" }, new { @class = "btn btn-primary", id="btnvolverevaluaciones" })
 </div>
 
 @section Scripts{
     @Scripts.Render("~/bundles/jqueryalert")
     <script type="text/javascript">
         $(function () {
-            console.log("panellabfinalizado: ", $("#panellabfinalizado").val());
+            //console.log("panellabfinalizado: ", $("#panellabfinalizado").val());
             if ($("#panellabfinalizado").val() == 1 || $("#panellabfinalizado").val() == "1") {
                 jAlert('Este panel ya fue finalizado!', 'Alerta');
             } else {
@@ -322,11 +322,15 @@
                 cache: false,
                 data: { idMaterial: idmaterial },
                 success: function (response) {
-                    $("#diveditarmaterial").html(response);
-                    $("#diveditarmaterial").show();
-                    AgregarMaterial();
-                    CancelarCrearMaterial();
-                    ScrollearHastaArriba();
+                    if (response == 0 || response == "0") {
+                        ScrollearHastaArriba();
+                    } else {
+                        $("#diveditarmaterial").html(response);
+                        $("#diveditarmaterial").show();
+                        AgregarMaterial();
+                        CancelarCrearMaterial();
+                        ScrollearHastaArriba();
+                    }
                 }
             });
         }
@@ -379,6 +383,9 @@
 
         function LenguajeInglesReg() {
             $("#tituloRegistroResultado").text("Registry of results for evaluation");
+            $("#tituloRegistroResultado2").text("and");
+            $("#btnvolverevaluaciones").text("Back to Evaluations");
+            $("#lblfecharecepcionpanel").text("Date of Receipt the Panel: ");
             $("#groupMateriales").text("Sample");
             $("#SEspecie").text("Species");
             $("#EspecieNegativoReg").text("Negative");
@@ -404,6 +411,9 @@
         }
         function LenguajeEspanolReg() {
             $("#tituloRegistroResultado").text("Registro de Resultados para Evaluación");
+            $("#tituloRegistroResultado2").text("y");
+            $("#btnvolverevaluaciones").text("Volver a Evaluaciones");
+            $("#lblfecharecepcionpanel").text("Fecha Recepción de panel: ");
             $("#groupMateriales").text("Material/Muestra");
             $("#SEspecie").text("ESPECIE");
             //$("#EspecieNegativoReg").text("Negativo");

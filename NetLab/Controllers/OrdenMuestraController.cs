@@ -1261,12 +1261,13 @@ namespace NetLab.Controllers
 
         [HttpPost]
         public ActionResult LevantarObservacionesLab(string hddRECHAZOFECHAINGRESOROM, string hddRECHAZOPACIENTE, string hddRECHAZODATOCLINICO, string hddRECHAZOCODIFICACION, string hddRECHAZOFECHAEVALFICHA, string hddRECHAZOFECHASOL, string hddRECHAZOFECHAOBTENCIONMUESTRA, string hddRECHAZOSOLICITANTE, string hddRECHAZONROOFICIO, string hddRECHAZOEESSDESTINO, string fechaIngresoINS, string fechaReevaluacionFicha, string nroOficio, string fechaSolicitud, string hddFechaObtencion, string hddHoraObtencion,
-          string tipoDocumento, string nroDocumento, string idOrden, string Solicitante, Orden orden)
+          string tipoDocumento, string nroDocumento, string idOrden, string Solicitante, Orden orden,string hddRECHAZOEESSORIGEN)
         {
             var bDatoClinico = Convert.ToBoolean(hddRECHAZODATOCLINICO);
             var bpaciente = Convert.ToBoolean(hddRECHAZOPACIENTE);
             var bFechaObtencion = Convert.ToBoolean(hddRECHAZOFECHAOBTENCIONMUESTRA);
             var bEESSDestino = Convert.ToBoolean(hddRECHAZOEESSDESTINO);
+            var bEESSOrigen = Convert.ToBoolean(hddRECHAZOEESSORIGEN);
             var error = "";
             //string idPaciente = "";
             var sessionOrden = (Orden)Session["sOrden"];
@@ -1373,12 +1374,17 @@ namespace NetLab.Controllers
 
                 orden.enfermedadList = enfermedadListAgregados;
             }
+
+            if (bEESSOrigen)
+            {
+                orden.codigoOrden = new OrdenBl().GenerarCodigoOrden(orden.idEstablecimiento);
+            }
             //Registrar y/o actualizar!!!
             try
             {
                 var ordenMuestraBl = new OrdenMuestraBl();
                 orden.IdUsuarioEdicion = Logueado.idUsuario;
-                ordenMuestraBl.RegistrarLevantarObservacion(hddRECHAZOFECHAINGRESOROM, hddRECHAZOPACIENTE, hddRECHAZODATOCLINICO, hddRECHAZOCODIFICACION, hddRECHAZOFECHAEVALFICHA, hddRECHAZOFECHASOL, hddRECHAZOFECHAOBTENCIONMUESTRA, hddRECHAZOSOLICITANTE, hddRECHAZONROOFICIO, orden);
+                ordenMuestraBl.RegistrarLevantarObservacion(hddRECHAZOFECHAINGRESOROM, hddRECHAZOPACIENTE, hddRECHAZODATOCLINICO, hddRECHAZOCODIFICACION, hddRECHAZOFECHAEVALFICHA, hddRECHAZOFECHASOL, hddRECHAZOFECHAOBTENCIONMUESTRA, hddRECHAZOSOLICITANTE, hddRECHAZONROOFICIO, orden, hddRECHAZOEESSORIGEN);
             }
             catch (Exception ex)
             {
@@ -1391,7 +1397,7 @@ namespace NetLab.Controllers
                                     string hddRECHAZOFECHAEVALFICHA, string hddRECHAZOFECHASOL, string hddRECHAZOFECHAOBTENCIONMUESTRA, string hddRECHAZOSOLICITANTE,
                                     string hddRECHAZONROOFICIO, string hddRECHAZOEESSDESTINO,
                                     string fechaIngresoINS, string fechaReevaluacionFicha, string nroOficio, string fechaSolicitud,
-                                    string tipoDocumento, string nroDocumento, string idOrden, string Solicitante, string fechaObtencion, string horaObtencion)
+                                    string tipoDocumento, string nroDocumento, string idOrden, string Solicitante, string fechaObtencion, string horaObtencion, string hddRECHAZOEESSORIGEN, int? idEstablecimiento)
         {
             var bFechaRom = Convert.ToBoolean(hddRECHAZOFECHAINGRESOROM);
             var bPaciente = Convert.ToBoolean(hddRECHAZOPACIENTE);
@@ -1402,6 +1408,7 @@ namespace NetLab.Controllers
             var bSolicitante = Convert.ToBoolean(hddRECHAZOSOLICITANTE);
             var bNroOficio = Convert.ToBoolean(hddRECHAZONROOFICIO);
             var bEESSDestino = Convert.ToBoolean(hddRECHAZOEESSDESTINO);
+            var bEESSOrigen = Convert.ToBoolean(hddRECHAZOEESSORIGEN);
             var sessionOrden = (Orden)Session["sOrden"];
             var error = "";
             string idPaciente = "";
@@ -1466,7 +1473,13 @@ namespace NetLab.Controllers
                     error = error + "- El Nro Oficio no puede estar vacio." + "\n\r";
                 }
             }
-
+            if (bEESSOrigen)
+            {
+                if (idEstablecimiento == null)
+                {
+                    error = error + "- El Establecimiento Origen no puede estar vacio." + "\n\r";
+                }
+            }
             return error;
         }
         [HttpPost]
@@ -1801,6 +1814,91 @@ namespace NetLab.Controllers
                 PageMargins = { Top = 15, Bottom = 25 },
                 CustomSwitches = customSwitches
             };
+        }
+
+        public ActionResult RechazarMuestra(Guid id, Guid idExamen)
+        {
+            var ordenBl = new IngresoResultadosBl();
+            var idEstablecimientoLogin = EstablecimientoSeleccionado.IdEstablecimiento;
+
+            var ordenMuestraBl = new OrdenMuestraBl();
+            var datos = ordenMuestraBl.GetInfoOrdenParaRechazoEnRom(id, EstablecimientoSeleccionado.IdEstablecimiento);
+
+            if(datos == null) return PartialView("_RechazarMuestras", new OrdenIngresarResultadoVd());
+
+            var ordenExamen = datos.ordenInfoList.Any(o => o.ConformeR == 1 && o.idExamen == idExamen) ? datos : null;
+
+            var orden = new OrdenIngresarResultadoVd();
+            if (orden.muestrasValidar.Count() == 0)
+            {
+                orden = ordenMuestraBl.GetRechazarExamenParaRechazoEnRom(id, Logueado.idUsuario);
+            }
+            else
+            {
+                orden = ordenBl.GetMuestrasValidarResultados(id, Logueado.idUsuario, idEstablecimientoLogin);
+            }
+
+            orden.ordenInfoListnew = ordenExamen.ordenInfoList.Where(x => x.ConformeR == 1 && x.idExamen == idExamen).ToList();
+            orden.muestrasValidar = orden.muestrasValidar.Where(r => r.idExamen == idExamen).ToList();
+
+            var listaCriterios = new Dictionary<int, List<SelectListItem>>();
+            var criteriosBl = new CriterioRechazoBl();
+
+            var fechaColeccion = DateTime.MinValue;
+
+            foreach (var item in orden.muestrasValidar)
+            {
+
+                if (fechaColeccion < item.fechaColeccion)
+                    fechaColeccion = item.fechaColeccion;
+
+                if (listaCriterios.ContainsKey(item.idTipoMuestra)) continue;
+
+                listaCriterios[item.idTipoMuestra] = new List<SelectListItem>();
+
+                foreach (var crItem in criteriosBl.GetCriteriosByTipoMuestra(item.idTipoMuestra, 3))
+                {
+                    listaCriterios[item.idTipoMuestra].Add(new SelectListItem
+                    {
+                        Text = crItem.Glosa,
+                        Value = crItem.IdCriterioRechazo.ToString()
+                    });
+                }
+            }
+
+            ViewBag.listaCriterios = listaCriterios;
+            return PartialView("_RechazarMuestras", orden);
+        }
+
+        public ActionResult ConfirmarRechazoMuestra(Guid[] codigoMuestra)
+        {
+            var ordenBl = new IngresoResultadosBl();
+
+            foreach (var t in codigoMuestra)
+            {
+                int conforme;
+                    conforme = 0;
+                    var criterios = Request.Params["criterioRechazo_" + t];
+
+                    var rechazos = criterios.Split(',');
+                    foreach (var rechazo in rechazos)
+                    {
+                        var criterioRechazo = int.Parse(rechazo);
+                        var item = new CriterioRechazo
+                        {
+                            IdOrdenMuestraRecepcion = t,
+                            IdUsuarioRegistro = Logueado.idUsuario,
+                            IdCriterioRechazo = criterioRechazo,
+                            observacionrechazo = Request.Params["observacionrechazo_" + t]
+                        };
+                        //if (rechazo == idRechazoFechasRom.ToString()) bRechazoFechaRom = true;
+                        ordenBl.RegistroCriterioRechazoResultado(item);
+                    }
+
+                ordenBl.ActualizaRecepcionConformeResultado(t, conforme, Logueado.idUsuario);
+            }
+
+            return RedirectToAction("BusquedaMuestrasIngresadas");
         }
     }
 }

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Model;
 using System;
 using System.Data;
+using static Model.ViewData.MuestraCodificacionVd;
 
 namespace DataLayer
 {
@@ -325,6 +326,36 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "cantidad", cantidad);
 
             ExecuteNonQuery(objCommand);
+        }
+
+        public List<CodigosGenerados> GenerarCodigosMasivoRetorno(int cantidad, int idEstablecimiento, int idUsuario)
+        {
+            /*
+             * var codificacion = ObtenerCodificacion(idEstablecimiento);
+
+            if (!string.IsNullOrEmpty(codificacion))
+                InsertarCodificacionDeMuestra(idEstablecimiento, codificacion, idUsuario, icodigoLineal);
+             */
+            var objCommand = GetSqlCommand("pNLI_GenerarCodificacionMasiva_Retorno");
+
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Int(objCommand, "idUsuarioRegistro", idUsuario);
+            InputParameterAdd.Int(objCommand, "cantidad", cantidad);
+
+            return MuestraConvertTo.ObtenerCodigosGenerados(Execute(objCommand));
+        }
+        public bool ExisteCodigo(string codigo)
+        {
+            bool respuesta = false;
+            var objCommand = GetSqlCommand("pNLS_ExisteCodigo");
+            InputParameterAdd.Varchar(objCommand, "codificacion", codigo);
+            var x = objCommand.ExecuteScalar().ToString();
+
+            if (x == "0")
+            {
+                respuesta = true;
+            }
+            return respuesta;
         }
     }
 }

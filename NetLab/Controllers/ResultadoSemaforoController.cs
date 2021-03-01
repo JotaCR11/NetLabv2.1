@@ -20,6 +20,7 @@ namespace NetLab.Controllers
         // GET: ResultadoSemaforo
         public ActionResult Index()
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             ListaBl listaBl = new ListaBl();
             List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
             foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle)

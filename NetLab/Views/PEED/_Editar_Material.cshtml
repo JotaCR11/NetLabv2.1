@@ -28,7 +28,9 @@
                                             <input class="form-check-input" type="checkbox" value="" id="EspecieF" name="EspecieF" onclick="ValidarEspecie();">
                                         }
                                         <label class="form-check-label" for="EspecieF">
-                                            P. falciparum
+                                            <text style="font-style:italic;">
+                                                P. falciparum
+                                            </text>
                                         </label>
                                     </div>
                                     <div class="form-check col-xs-qw col-md-10">
@@ -42,7 +44,9 @@
                                         }
 
                                         <label class="form-check-label" for="EspecieV">
-                                            P. vivax
+                                            <text style="font-style:italic;">
+                                                P. vivax
+                                            </text>
                                         </label>
                                     </div>
                                     <div class="form-check col-xs-qw col-md-10">
@@ -162,7 +166,7 @@
                                         @Html.Label("PF. Asexuado", "PF. Asexuado")
                                     </div>
                                     <div class="col-xs-6 col-md-8">
-                                        <input type="number" class="form-control" id="DensidadFA" name="DensidadFA" value="@Model.DensidadFA" />
+                                        <input type="number" class="form-control" id="DensidadFA" name="DensidadFA" value="@Model.DensidadFA" min="0" />
                                     </div>
                                 </div>
                                 <div class="densidadva row22 hidden" style="clear:both;">
@@ -170,7 +174,7 @@
                                         @Html.Label("PV. Totales", "PV. Totales")
                                     </div>
                                     <div class="col-xs-6 col-md-8">
-                                        <input type="number" class="form-control" id="DensidadVA" name="DensidadVA" value="@Model.DensidadVA" />
+                                        <input type="number" class="form-control" id="DensidadVA" name="DensidadVA" value="@Model.DensidadVA" min="0" />
                                     </div>
                                 </div>
                             </div>
@@ -244,6 +248,20 @@
         ValidarEspecie();
         ValidacionEstadio();
         ValidarExpecieNegativo();
+
+        $("#DensidadFA").keyup(function () {
+            console.log("DensidadFA: ", $(this).val());
+            if ($(this).val() < 0) {
+                $("#DensidadFA").val(0);
+            }
+        });
+
+        $("#DensidadVA").keyup(function () {
+            console.log("DensidadVA: ", $(this).val());
+            if ($(this).val() < 0) {
+                $("#DensidadVA").val(0);
+            }
+        });
     });
 
     function RevisarDatosObligatoriosAgregarEvaluacion() {

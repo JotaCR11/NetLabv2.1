@@ -409,6 +409,7 @@ function btnLevatnarObservacion() {
     //las fechas las mandan unidefined
     var hddRECHAZODATOSFICHA = $("#hddRECHAZODATOSFICHA").val();
     var hddRECHAZOPACIENTE = $("#hddRECHAZOPACIENTE").val();
+    var hddRECHAZOEESSORIGEN = $("#hddRECHAZOEESSORIGEN").val();
     var fechaIngresoINS = "";
     var fechaReevaluacionFicha = "";
     if ($("#fechaIngresoINS").val() === undefined) {
@@ -807,7 +808,6 @@ $(document).ready(function () {
     //Descripción:Envío de resultados a otros al EQhali 
     //Author: Juan Muga.
     function EnviarRespuesta(idPopup) {
-        debugger;
         if (idPopup.length > 0) {
             var url = 'http://localhost:27110/Token';
             var body = {
@@ -822,9 +822,7 @@ $(document).ready(function () {
                 contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
                 data: body,
                 success: function (result) {
-                    debugger;
                     Token = result.access_token;
-                    console.log(Token);
                     if (Token.length > 0) {
                         $.ajax({
                             url: URL_BASE + "OrdenMuestra/GetTramaResultadobyCodigoOrden?idPopup=" + idPopup,
@@ -833,8 +831,6 @@ $(document).ready(function () {
                             dataType: "json",
                             contentType: "application/json; charset=utf-8",
                             success: function (result) {
-                                debugger;
-                                console.log(result);
                                 if (result.length > 0) {
                                     $.ajax({
                                         url: 'http://localhost:27110/api/paciente/ReadResultado?Resultado=' + JSON.stringify(result),
@@ -843,8 +839,6 @@ $(document).ready(function () {
                                         contentType: "application/json;chartset=utf-8",
                                         headers: { "Authorization": Token },
                                         success: function (response) {
-                                            debugger;
-                                            console.log(JSON.stringify(response));
                                             $.ajax({
                                                 url: URL_BASE + "OrdenMuestra/UpdateTramaResultadobyCodigoOrden?idPopup=" + idPopup,
                                                 cache: false,
@@ -894,6 +888,27 @@ $(document).ready(function () {
     function extractLast(term) {
         return split(term).pop();
     }
+
+    $('body #DataRechazarMuestra').on('click', '.conformeMuestra', function (e) {
+        if ($(this).is(':checked')) {
+            $(this).closest("tr").find('.selMotivoRechazoDiv').hide();
+        } else {
+            var isFirst = $(this).attr("isFirst");
+            //alert("veee"+isFirst);
+            if (isFirst == "1") {
+                $(this).attr("isFirst", "0");
+                var itemEvent = this;
+                $(this).closest("tr").find('.selMotivoRechazoDiv').show();
+
+                //setTimeout(function () {
+                //    $(itemEvent).closest("tr").find('.selMotivoRechazo').SumoSelect({ placeholder: 'Seleccione Motivo de Rechazo' });
+                //}, 300);
+            } else {
+                //   $(this).closest("tr").find('.selMotivoRechazo').removeAttr('disabled');
+                $(this).closest("tr").find('.selMotivoRechazoDiv').show();
+            }
+        }
+    });
 });
 
 function EsCombinacionEspecial(event) {
@@ -965,7 +980,6 @@ function agregarEventosPopupEnfermedadExamen(x) {
         placeholder_text_single: "Seleccione la Enfermedad", no_results_text: "No existen coincidencias"
     }).change(function () {
         idEnfermedad = $("#idEnfermedad").val();
-        console.log(idEnfermedad);
         $("#idExamen").ajaxChosen({
             dataType: "json",
             type: "POST",
@@ -983,7 +997,6 @@ function agregarEventosPopupEnfermedadExamen(x) {
 
     if (idEnfermedad == '') {
         idEnfermedad = $("#idEnfermedad").val();
-        console.log(idEnfermedad);
     }
     //alert(idEnfermedad);
 
@@ -1001,10 +1014,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
     }).change(function () {
         idLaboratorio = $("#idLaboratorio").val();
     });
-    console.log(idEnfermedad);
-    console.log('value');
-    console.log($("#idEnfermedad").val());
-    console.log('-------');
+
     $("#CodigoUnicoDestino").autocomplete({
         source: function (request, response) {
             $.ajax({
@@ -1295,6 +1305,32 @@ function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion,
             $(function () {
                 $("#tabs").tabs();
             });
+            $("#DataLevantarObservacion #CodigoUnicoOrigen").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "Orden/GetLaboratoriosNew?prefix=" + request.term + "&ExamenVA=RomINS",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            console.log("this: ", this);
+                            console.log("data: ", data);
+                            response($.map(data, function (item) {
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }))
+                        }
+                    })
+                },
+                appendTo: "#autocompletedividEstablecimiento",
+                select: function (e, i) {
+                    console.log(222);
+                    e.preventDefault();
+                    $("#idEstablecimiento").val(i.item.value);
+                    $("#CodigoUnicoOrigen").val(i.item.label);
+                    //
+                },
+                minLength: 2
+            });
             $(".idLaboratorioDestinoMaterial").each(function () {
                 $(this).ajaxChosen({
                     dataType: "json",
@@ -1452,7 +1488,7 @@ function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion,
                             + "&hddRECHAZONROOFICIO=" + $("#hddRECHAZONROOFICIO").val() + "&hddRECHAZOEESSDESTINO=" + $("#hddRECHAZOEESSDESTINO").val() + "&fechaIngresoINS=" + $("#fechaIngresoINS").val() + "&fechaReevaluacionFicha=" + $("#fechaReevaluacionFicha").val()
                             + "&nroOficio=" + $("#nroOficioNew").val() + "&fechaSolicitud=" + $("#fechaSolicitud").val()
                 + "&tipoDocumento=" + $("#tipoDocumento").val() + "&nroDocumento=" + $("#nroDocumento").val() + "&idOrden=" + $("#idOrden").val() + "&Solicitante=" + $("#solicitante").val()
-                + "&fechaObtencion=" + fechaObtencion + "&horaObtencion=" + horaObtencion;
+                    + "&fechaObtencion=" + fechaObtencion + "&horaObtencion=" + horaObtencion + "&hddRECHAZOEESSORIGEN=" + $("#hddRECHAZOEESSORIGEN").val() + "&idEstablecimiento=" + $("#idEstablecimiento").val();
                 $.ajax(
                         {
                             url: URL_BASE + "OrdenMuestra/ValidarRegistro" + datos,
@@ -1481,8 +1517,6 @@ function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion,
     });
 }
 function VerOrden(idOrden, Origen, Controlador, codigo) {
-    console.log(codigo);
-    debugger;
     $.ajax({
         type: "POST",
         cache: false,
@@ -1494,6 +1528,32 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
             $(".datepickerMaxValue").setDatePickerWithMaxValue();
             $(function () {
                 $("#tabs").tabs();
+            });
+            $("#DataVerOrden2 #CodigoUnicoOrigen2").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "Orden/GetLaboratoriosNew?prefix=" + request.term + "&ExamenVA=RomINS",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            console.log("this: ", this);
+                            console.log("data: ", data);
+                            response($.map(data, function (item) {
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }))
+                        }
+                    })
+                },
+                appendTo: "#autocompletedividEstablecimiento",
+                select: function (e, i) {
+                    console.log(222);
+                    e.preventDefault();
+                    $("#idEstablecimiento").val(i.item.value);
+                    $("#CodigoUnicoOrigen2").val(i.item.label);
+                    //
+                },
+                minLength: 2
             });
             $(".idLaboratorioDestinoMaterial").each(function () {
                 $(this).ajaxChosen({
@@ -1551,10 +1611,6 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
             });
             $('body').on('click', '#btnRechazarOrden', function (e) {
                 e.preventDefault();
-                console.log(DatoRechazo);
-                console.log(idOrden);
-                console.log(Controlador);
-                console.log(codigo);
                 $.ajax(
                         {
                             url: URL_BASE + "Orden/RechazarOrden?idRechazo=" + DatoRechazo + "&idOrden=" + idOrden + "&Controlador=" + Controlador + "&codigoOrden=" + codigo,
@@ -1618,7 +1674,6 @@ $("#btnBuscarSolicitud").on("click", function () {
 
 
 function EnvioMuestraROM() {
-    debugger;
     if ($("#CodigoMuestra").val().length > 0 || $("#Oficio").val().length > 0) {
         $.ajax({
             type: "POST",
@@ -1636,7 +1691,6 @@ function EnvioMuestraROM() {
                 }
                 else
                 {
-                    console.log(data);
                     var rows = [];
                     rows = data.split("|");
                     for (var i = 0; i < rows.length; i++) {
@@ -1800,4 +1854,19 @@ function ExportPDF(formato) {
 
 
     
+}
+
+function RechazarMuestraClick(idOrden, idExamen) {
+    $.ajax({
+        type: "GET",
+        cache: false,
+        url: URL_BASE + "OrdenMuestra/RechazarMuestra",
+        data: { id: idOrden, idExamen: idExamen },
+        success: function (result) {
+            $('#DataRechazarMuestra').html(result);
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.log(XMLHttpRequest);
+        }
+    });
 }

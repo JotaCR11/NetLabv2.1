@@ -21,16 +21,25 @@
                 @if (tipo == 1)
                 {
                     <th></th>
-                }        
-                <th>
-                    Nro Oficio
-                </th>
+                }
+                @if (tipo == 0)
+                {
+                    <th>
+                        Nro Oficio
+                    </th>
+                }
                 <th>
                     Código Orden
                 </th>
                 <th>
                     Fecha Obtención
                 </th>
+                @if (tipo == 1)
+                {
+                    <th>
+                        Fecha de recepcion - EESS destino
+                    </th>
+                }
                 <th>
                     Enfermedad
                 </th>
@@ -80,15 +89,24 @@
                         }
                     </td>
                 }
-                <td>
-                    @Html.DisplayFor(modelItem => item.NroOficio)
-                </td>
+                @if (tipo == 0)
+                {
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NroOficio)
+                    </td>
+                }
                 <td>
                     @Html.DisplayFor(modelItem => item.CodigoOrden)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.FechaObtencion)
                 </td>
+                @if (tipo == 1)
+                {
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaRecepROM)
+                    </td>
+                }
                 <td>
                     @Html.DisplayFor(modelItem => item.Enfermedad)
                 </td>

@@ -41,9 +41,9 @@ namespace Reniec
             var client = new serviciomqSoapClient();
             var personaArray = client.obtenerDatosBasicos(cm, dni);
 
-            if (personaArray == null)
+            if (personaArray == null || personaArray.Length == 2)
             {
-                getReniecAnt(dni);
+                return getReniecAnt(dni);
             }
             var persona = _reniecConverter.ConvertNew(personaArray);
 

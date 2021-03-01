@@ -1,0 +1,155 @@
+﻿@using NetLab.Models;
+@model  List<PDFCodigoMuestraModel>
+@{
+    Layout = null;
+    var t = Model.Count % 3;
+    var filas = t > 0 ? Model.Count / 3 + 1 : Model.Count / 3;
+}
+<style type="text/css">
+    .divclass {
+        position: relative;
+        top: 2px;
+        left: 2px;
+        
+        display: block;
+        width: 450px !important;
+        clear: both;
+        max-height: 60px !important;
+        padding-right: 1px !important;
+        padding-left: 4px !important;
+        padding-bottom: 2px !important;
+        vertical-align: bottom !important;
+    }
+
+    .divqr {
+        position: relative;
+        top: 4px !important;
+    }
+
+    table {
+        border-spacing: 0px;
+    }
+
+    .ultimotd {
+        width: 10px !important;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<head>
+    <script type="text/javascript" src="~/Scripts/jquery-1.10.2.js"></script>
+    <script type="text/javascript" src="~/Scripts/JsBarcode.all.min.js"></script>
+</head>
+<body style="width:450px !important; margin:0px;">
+    @{
+        <div id="divImprimir1">
+            @for (int contador = 0; contador < filas; contador++)
+            {
+                var modelX = Model[(3 * contador)];
+                var modelY = 3 * contador + 1 < Model.Count ? Model[(3 * contador + 1)] : null;
+                var modelZ = 3 * contador + 2 < Model.Count ? Model[(3 * contador + 2)] : null;
+                <div class='divImprimir1 divclass'>
+                    <table>
+                        <tr>
+                            <td style="height:5px !important;"></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td style="width:5px !important;padding-left:0px !important;margin:0px!important;"></td>
+                            <td style="width:126px !important;">
+                                @*<br />*@
+                                @if (modelX.Tipo == "Q")
+                                {
+                                    <div class="divqr">
+                                        <div style="width:123px !important;text-align:center !important;">
+                                            <img src=@modelX.url />
+                                        </div>
+                                        <div style="font-size:16px;font-weight:bold;text-align:center !important;">
+                                            @modelX.codigo
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div>
+                                        <svg style="width:123px!important;" class="barcode" jsbarcode-value="@modelX.codigo" jsbarcode-displayValue="true" jsbarcode-width="2" jsbarcode-height="34" jsbarcode-fontSize="26" jsbarcode-font="arial" jsbarcode-margin="0"></svg>
+                                    </div>
+                                }
+                            </td>
+                            <td style="width:22px !important;"></td>
+                            <td style="width:124px !important;">
+                                @if (modelY != null)
+                                {
+                                    if (modelY.Tipo == "Q")
+                                    {
+                                        <div class="divqr">
+                                            <div style="width:125px !important;text-align:center !important;">
+                                                <img src=@modelY.url />
+                                            </div>
+                                            <div style="font-size:16px;font-weight:bold;text-align:center !important;">
+                                                @modelY.codigo
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div>
+                                            <svg style="width:123px!important;" class="barcode" jsbarcode-value="@modelY.codigo" jsbarcode-displayValue="true" jsbarcode-width="2" jsbarcode-height="34" jsbarcode-fontSize="26" jsbarcode-font="arial" jsbarcode-margin="0"></svg>
+                                        </div>
+                                    }
+                                }
+                            </td>
+                            <td style="width:22px !important; padding-right:1px!important; padding-left:0px!important;"></td>
+                            <td style="width:126px !important;padding-left:2px !important;position:relative;left:4px !important;">
+                                @if (modelZ != null)
+                                {
+                                    if (modelZ.Tipo == "Q")
+                                    {
+                                        <div class="divqr">
+                                            <div style="width:123px !important;text-align:center !important; ">
+                                                <img src=@modelZ.url />
+                                            </div>
+                                            <div style="font-size:16px;font-weight:bold;text-align:center !important;">
+                                                @modelZ.codigo
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div>
+                                            <svg style="width:123px!important;" class="barcode" jsbarcode-value="@modelZ.codigo" jsbarcode-displayValue="true" jsbarcode-width="2" jsbarcode-height="34" jsbarcode-fontSize="26" jsbarcode-font="arial" jsbarcode-margin="0"></svg>
+                                        </div>
+                                    }
+                                }
+                            </td>
+                            <td class="ultimotd"></td>
+                        </tr>
+
+                    </table>
+                </div>
+            }
+        </div>
+    }
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            JsBarcode(".barcode").init();
+            //setTimeout(function () {
+            var printContents = $('#divImprimir1')[0].innerHTML;
+            console.log("html: ", printContents);
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = printContents;
+            window.print();
+            document.body.innerHTML = originalContents;
+            //}, 1000);
+        });
+
+    </script>
+
+</body>
+</html>

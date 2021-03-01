@@ -44,21 +44,21 @@
         <div class="form-group">
             <label for="selTipo" class="col-md-1 control-label">EESS/LAB</label>
             @*<div class="col-md-4">
-                <select id="selEstablecimiento" name="selEstablecimiento" class="form-control">
-                    @foreach (Establecimiento item in ViewBag.establecimientosUsuario)
-                    {
-                        <option value="@item.IdEstablecimiento">@item.CodigoUnico.Substring(3) - @item.Nombre</option>
-                    }
-                </select>
-            </div>*@
+                    <select id="selEstablecimiento" name="selEstablecimiento" class="form-control">
+                        @foreach (Establecimiento item in ViewBag.establecimientosUsuario)
+                        {
+                            <option value="@item.IdEstablecimiento">@item.CodigoUnico.Substring(3) - @item.Nombre</option>
+                        }
+                    </select>
+                </div>*@
 
 
             <div class="col-md-4">
                 @Html.TextBox("CodigoUnico", (string)ViewBag.textoLaboratorioPreSeleccionada, new { @class = "form-control" })
                 @Html.Hidden("idEstablecimiento", (string)ViewBag.valueLaboratorioPreSeleccionada)
                 @*<select class="form-control input-sm" id="idEstablecimiento" name="idEstablecimiento">
-                    <option value=""></option>
-                </select>*@
+                        <option value=""></option>
+                    </select>*@
             </div>
 
 
@@ -113,7 +113,8 @@
             <a id="btnImprimir" href="#" class="btn btn-primary"><span class="fa fa-print"></span> Imprimir</a>
             <a id="btnValidar" Class="btn btn-primary"><span class="fa fa-print"></span> Validar </a>
             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#PrintCode">
-                <span class="fa fa-print"></span> Códigos Seleccionados</button>
+                <span class="fa fa-print"></span> Códigos Seleccionados
+            </button>
         </div>
     </div>
 
@@ -124,6 +125,27 @@
 
     </div>
 
+    if (ViewBag.idExtablecimientoUsuario == 991 || ViewBag.idExtablecimientoUsuario == 995)
+    {
+        <div class="form-group">
+            <div class="control-text text-info">
+                <p style="display:inline;">¿Imprimir desde Archivo Excel?</p>
+                <input type="checkbox" id="chbximportarexcel" name="chbximportarexcel" />
+            </div>
+            <div id="divimportarexcel" style="display:none; padding-top:10px !important;">
+                @using (Html.BeginForm("ImprimirCodigosDesdeExcel", "Muestra", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    <input type="file" id="fileUpload" name="fileUpload" size="23" style="width: 80%;" />
+                    <div style="padding-top:5px !important;">
+                        @*<input type="submit" value="Imprimir" class="button" />*@
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa fa-print"></i> Imprimir
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    }
 }
 
 <div class="modal Adapterscreen-modal fade" id="PrintCode" tabindex="-1" role="dialog" aria-hidden="true">
@@ -296,7 +318,18 @@
             //        });
             //    });
         }
-    })
+
+        //imprimir codigos desde excel
+        $("#chbximportarexcel").change(function () {
+            console.log("change: ", $(this)[0].checked);
+            if ($(this)[0].checked === true) {
+                $("#divimportarexcel").show();
+            } else {
+                $("#divimportarexcel").hide();
+            }
+        });
+    });
+
     $("#CodigoMuestra").keyup(function (event) {
         if (event.keyCode == 13) {
             $("#btnAddMuestra").click();
@@ -316,12 +349,12 @@
         }
 
         $.ajax({
-        type: "POST",
-        cache: false,
-        url: URL_BASE + "Muestra/ConsultaGeneraCodigoLineal",
-        data: {
-            qr: CodigoMuestra
-        },
+            type: "POST",
+            cache: false,
+            url: URL_BASE + "Muestra/ConsultaGeneraCodigoLineal",
+            data: {
+                qr: CodigoMuestra
+            },
             success: function (result) {
                 debugger;
                 var lista = [];
@@ -331,10 +364,10 @@
                     $("#CodigoMuestra").val("");
                     $("#code").append(contenido);
                 }
-        }
-    });
+            }
+        });
 
-        
+
     }
 
     function ImprimirCodigoROM() {
@@ -367,7 +400,7 @@
             window.open(URL_BASE + "Muestra/PrintCodigoSeleccionado?codes=" + _code + "&tipo=" + tipo + ",_blank");
         }
 
-        
+
     }
 
     function fnExcelReport() {
@@ -396,7 +429,7 @@
         return (sa);
     }
     window.onload = function () {
-        
+
 
         //$("#selEstablecimiento").chosen({ placeholder_text_single: "Seleccione un EESS/LAB", no_results_text: "No existen coincidencias" });
         //$("#idEstablecimiento").chosen({ placeholder_text_single: "Seleccione el Establecimiento", no_results_text: "No existen coincidencias" });
@@ -466,7 +499,7 @@
                     ok = false;
                 }
             }
-            
+
 
             if (ok && (cantidad == undefined || cantidad == "")) {
                 jAlert("Ingrese una cantidad.", "Alerta!");

@@ -9,7 +9,7 @@
     <table class="table" id="tbllabsasignados">
         <thead>
             <tr>
-                <th>Nro. Código</th>
+                <th>Código de Panel</th>
                 <th>Nombre</th>
                 <th>Tipo de Ordenamiento</th>
                 <th>Eliminar</th>
@@ -26,7 +26,11 @@
                 <td>@item.LaboratorioEvaluado.Nombre</td>
                 <td>@item.Panel.OrdenamientoString</td>
                 <td>
-                    <a class="btn fa fa-trash eliminarasignacion" href="" data-idpanel="@idPanel" data-idpanellaboratorio="@item.IdPanelLaboratorio"></a>
+                    @if (item.EstadoEvaluacion != Core.Comun.Enums.EstadoEvaluacion.Finalizado)
+                    {
+                        <a class="btn fa fa-trash eliminarasignacion" href="" data-idpanel="@idPanel" data-idpanellaboratorio="@item.IdPanelLaboratorio"></a>
+                    }
+
                 </td>
                 <td>
                     @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)

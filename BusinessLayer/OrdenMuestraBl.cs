@@ -706,7 +706,7 @@ namespace BusinessLayer
                 return ordenMuestraDal.GetOrdenCriterioRechazo(idOrden);
             }
         }
-        public void RegistrarLevantarObservacion(string hddRECHAZOFECHAINGRESOROM, string hddRECHAZOPACIENTE, string hddRECHAZODATOCLINICO, string hddRECHAZOCODIFICACION, string hddRECHAZOFECHAEVALFICHA, string hddRECHAZOFECHASOL, string hddRECHAZOFECHAOBTENCIONMUESTRA, string hddRECHAZOSOLICITANTE, string hddRECHAZONROOFICIO, Orden orden)
+        public void RegistrarLevantarObservacion(string hddRECHAZOFECHAINGRESOROM, string hddRECHAZOPACIENTE, string hddRECHAZODATOCLINICO, string hddRECHAZOCODIFICACION, string hddRECHAZOFECHAEVALFICHA, string hddRECHAZOFECHASOL, string hddRECHAZOFECHAOBTENCIONMUESTRA, string hddRECHAZOSOLICITANTE, string hddRECHAZONROOFICIO, Orden orden, string hddRECHAZOEESSORIGEN)
         {
             var bFechaRom = Convert.ToBoolean(hddRECHAZOFECHAINGRESOROM);
             var bPaciente = Convert.ToBoolean(hddRECHAZOPACIENTE);
@@ -716,6 +716,7 @@ namespace BusinessLayer
             var bFechaObtencion = Convert.ToBoolean(hddRECHAZOFECHAOBTENCIONMUESTRA);
             var bSolicitante = Convert.ToBoolean(hddRECHAZOSOLICITANTE);
             var bNroOficio = Convert.ToBoolean(hddRECHAZONROOFICIO);
+            var bEESSOrigen = Convert.ToBoolean(hddRECHAZOEESSORIGEN);
 
             List<int> ListaRechazos = new List<int>();
             if (bFechaRom)
@@ -750,13 +751,17 @@ namespace BusinessLayer
             {
                 ListaRechazos.Add((int)Enums.TipoRechazoAlta.RECHAZONROOFICIO);
             }
+            if (bEESSOrigen)
+            {
+                ListaRechazos.Add((int)Enums.TipoRechazoAlta.RECHAZOEESSORIGEN);
+            }
             using (var ordenMuestraDal = new OrdenMuestraDal())
             {
 
                 ordenMuestraDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
                 try
                 {
-                    if (bFechaRom || bPaciente || bFechaEval || bFechaSol || bSolicitante || bNroOficio)
+                    if (bFechaRom || bPaciente || bFechaEval || bFechaSol || bSolicitante || bNroOficio || bEESSOrigen)
                     {
                         ordenMuestraDal.UpdateOrdenRechazo(orden); //Error de fecha!!!!!!                        
                     }
@@ -809,6 +814,44 @@ namespace BusinessLayer
             using (var ordenMuestraDal = new OrdenMuestraDal())
             {
                 return ordenMuestraDal.VerificarMuestrasMasivo(comentarioList, idUsuario);
+            }
+        }
+
+        public List<EnvioAlerta> VerificarMuestrasObtieneDatosCorreo(List<ValidaResultadoMasivo> comentarioList, int idUsuario)
+        {
+            List<EnvioAlerta> datos = new List<EnvioAlerta>();
+            using (var ordenMuestraDal = new OrdenMuestraDal())
+            {
+                try
+                {
+                    foreach (var item in comentarioList)
+                    {
+                        EnvioAlerta dato = ordenMuestraDal.VerificarMuestrasObtieneDatosCorreo(item, idUsuario);
+                        datos.Add(dato);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+
+            return datos;
+        }
+
+        public Orden GetInfoOrdenParaRechazoEnRom(Guid idOrden, int? idLabUsuario)
+        {
+            using (var ordenMuestraDal = new OrdenMuestraDal())
+            {
+                return ordenMuestraDal.GetInfoOrdenParaRechazoEnRom(idOrden, idLabUsuario);
+            }
+        }
+
+        public OrdenIngresarResultadoVd GetRechazarExamenParaRechazoEnRom(Guid idOrden, int idUsuario)
+        {
+            using (var ordenMuestraDal = new OrdenMuestraDal())
+            {
+                return ordenMuestraDal.RechazarExamenParaRechazoEnRom(idOrden, idUsuario);
             }
         }
     }

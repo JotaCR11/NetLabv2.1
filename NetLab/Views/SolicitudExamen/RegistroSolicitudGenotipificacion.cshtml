@@ -13,9 +13,17 @@
     {
         criterio = "Los niveles plasmáticos de CV, que han estado previamente indetectables, presentan valores mayores de 1000 copias / ml.en dos mediciones efectuadas con un intervalo de 4 semanas(resistencia adquirida)";
     }
-    else
+    else if (Model.Criterio == 3)
     {
         criterio = "Si la carga viral se mantiene por encima de niveles indetectables y por debajo de 1000 copias";
+    }
+    else if (Model.Criterio == 5)
+    {
+        criterio = "No cuenta con resultado de carga viral.";
+    }
+    else
+    {
+        criterio = "La carga viral es mayor a 6 seis meses, para lo cual se debe digitar el valor de carga viral y fecha.";
     }
     string nombreCompletoPaciente = Model.Paciente.Nombres + " " + Model.Paciente.ApellidoPaterno + " " + Model.Paciente.ApellidoMaterno;
     string ubicacion = Model.Paciente.UbigeoActual.Departamento + " - " + Model.Paciente.UbigeoActual.Provincia + " - " + Model.Paciente.UbigeoActual.Distrito;
@@ -169,14 +177,18 @@
                             }
                             <br />
                         </div>
-                        <br /><br /><br /><br />
+                        <br />
                         <div class="column2-left">
                             @{
                                 for (int i = 0; i < Model.ListaDrogas.Count; i++)
                                 {
-                                    <div class="row">
-                                        <span>@Model.ListaDrogas[i].nombreDroga: </span>&nbsp;<span><b>@Model.ListaDrogas[i].valor</b></span>
-                                    </div>
+                                    if (@Model.ListaDrogas[i].valordescripcion != "No Seleccionado")
+                                    {
+                                        <div class="row">
+                                            <span>@Model.ListaDrogas[i].nombreDroga: </span>&nbsp;<span><b>@Model.ListaDrogas[i].valordescripcion</b></span>
+                                        </div>
+                                    }
+
                                 }
                             }
                         </div>

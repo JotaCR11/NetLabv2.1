@@ -87,7 +87,7 @@
 
                         @Html.DropDownList("estadoOrden", new List<SelectListItem>
                           {
-                            new SelectListItem{ Text="Todos", Value = "0" },
+                            //new SelectListItem{ Text="Todos", Value = "0" },
                             new SelectListItem{ Text="Muestras Enviadas por UTM", Value = "1", Selected = true },
                             new SelectListItem{ Text="Muestras Enviadas por ROM", Value = "2" },
                              new SelectListItem{ Text="Rechazo en Lab.", Value = "4" }
@@ -268,12 +268,9 @@
                             @Html.ActionLink("Muestras Enviadas por ROM", "OrdenMuestraRecepcionada", new { id = item.idOrden, codigo = item.codigo }, new { @class = "recepcionadoDialog btn btn-success btn-block", id = item.idOrden, codigo = item.codigo })
                             @*@Html.ActionLink("Agregar Examen", " ", new { id = item.idOrden, codigo = item.codigo, genero = item.genero }, new { @class = "editDialog btn btn-warning btn-block", id = item.idOrden, codigo = item.codigo, genero = item.genero })*@
                         }
-                        else
+                        @if (item.EXISTE_PENDIENTE == 1)
                         {
-                            if (item.EXISTE_PENDIENTE == 1)
-                            {
-                                @Html.ActionLink("Muestras Enviadas por UTM", "RecepcionarMuestra", new { id = item.idOrden, codigo = item.codigo, genero = item.genero }, new { @class = "editDialog btn btn-warning btn-block", id = item.idOrden, codigo = item.codigo, genero = item.genero })
-                            }
+                            @Html.ActionLink("Muestras Enviadas por UTM", "RecepcionarMuestra", new { id = item.idOrden, codigo = item.codigo, genero = item.genero }, new { @class = "editDialog btn btn-warning btn-block", id = item.idOrden, codigo = item.codigo, genero = item.genero })
                         }
                     </td>
                     @*@if (item.EXISTE_RECHAZOLAB == 1)

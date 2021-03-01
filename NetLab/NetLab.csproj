@@ -67,6 +67,10 @@
     <Reference Include="EnhancedViewLocations, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\EnhancedViewLocations.1.0\lib\net40\EnhancedViewLocations.dll</HintPath>
     </Reference>
+    <Reference Include="ExcelDataReader, Version=3.3.0.0, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\ReferenciasGlobales\ExcelDataReader.dll</HintPath>
+    </Reference>
     <Reference Include="idautomation.aztecservercontrol, Version=2009.0.0.0, Culture=neutral, PublicKeyToken=73d52f3f4f2e98a9">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\ReferenciasGlobales\idautomation.aztecservercontrol.dll</HintPath>
@@ -197,7 +201,9 @@
     <Compile Include="Controllers\MaterialController.cs" />
     <Compile Include="Controllers\DetalleCatalogoController.cs" />
     <Compile Include="Controllers\MicroRedController.cs" />
+    <Compile Include="Controllers\MuestraCodificacionController.cs" />
     <Compile Include="Controllers\MuestrasOdkCollectController.cs" />
+    <Compile Include="Controllers\OrdenMuestraController.cs" />
     <Compile Include="Controllers\OrdenNuevoController.cs" />
     <Compile Include="Controllers\PEED\PEEDController.cs" />
     <Compile Include="Controllers\PreRecepcionController.cs" />
@@ -236,7 +242,6 @@
     <Compile Include="Controllers\MuestraController.cs" />
     <Compile Include="Controllers\BancoSangreController.cs" />
     <Compile Include="Controllers\OrdenAnimalController.cs" />
-    <Compile Include="Controllers\OrdenMuestraController.cs" />
     <Compile Include="Controllers\ParentController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\OrdenController.cs" />
@@ -376,7 +381,9 @@
     <Content Include="bin\es\System.Web.WebPages.Razor.resources.dll" />
     <Content Include="bin\es\System.Web.WebPages.resources.dll" />-->
     <Content Include="bin\ExcelDataReader.dll" />
-    <Content Include="bin\ExcelDataReader.xml" />
+    <Content Include="bin\ExcelDataReader.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="bin\Framework.DAL.dll" />
     <Content Include="bin\Framework.DAL.pdb" />
     <Content Include="bin\Framework.DAL.Settings.dll" />
@@ -652,6 +659,7 @@
     <Content Include="img\checkmark9.png" />
     <Content Include="img\chess.png" />
     <Content Include="img\Comunicado.PNG" />
+    <Content Include="img\comunicado_desact_consultas.gif" />
     <Content Include="img\construccion.jpg" />
     <Content Include="img\curriculum.png" />
     <Content Include="img\Dashboard_COVID.jpg" />
@@ -775,7 +783,7 @@
     <Content Include="img\peec\logohonduras.jpeg" />
     <Content Include="img\peec\logoins.jpeg" />
     <Content Include="img\peec\logominsa.jpeg" />
-    <Content Include="img\peec\logo_ops.jpg" />
+    <Content Include="img\peec\logo_ops.png" />
     <Content Include="img\pencil.png" />
     <Content Include="img\picture.png" />
     <Content Include="img\quicktime.png" />
@@ -798,6 +806,7 @@
     <Content Include="QR\WFCodBar.aspx" />
     <Content Include="QR\WFCodBarra.aspx" />
     <Content Include="Rotativa\wkhtmltopdf.exe" />
+    <Content Include="Rotativa\wkhtmltopdfx.exe" />
     <Content Include="Scripts\App\AnalitoValor.js" />
     <Content Include="Scripts\App\AnalitoOpcion.js" />
     <Content Include="Scripts\App\AnalitoMetodo.js" />
@@ -1053,6 +1062,7 @@
     <Content Include="Views\ProtocoloLaboratorio\Protocolo.cshtml" />
     <Content Include="Views\RecepcionMuestraKobo\Index.cshtml" />
     <Content Include="Views\ReporteResultados\PrintFooter.html" />
+    <Content Include="Views\ReporteResultados\PrintHeader.html" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -1464,12 +1474,34 @@
     <Content Include="Views\Indicador\IndicadorRechazosRomLab.cshtml" />
     <Content Include="Views\PEED\_ReporteConstancia.cshtml" />
     <Content Include="Views\PEED\VerConstancia.cshtml" />
+    <Content Include="Views\PEED\Covid\_Editar_MaterialCovid.cshtml" />
+    <Content Include="Views\PEED\Covid\_MaterialCOVID_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\Covid\_MaterialesCOVID.cshtml" />
+    <Content Include="Views\PEED\Covid\_MaterialesCOVID_Evaluado.cshtml" />
+    <Content Include="Views\PEED\Covid\IngresarResultadosCovid.cshtml" />
+    <Content Include="Views\PEED\Covid\ReporteResultadoCovid.cshtml" />
+    <Content Include="Views\PEED\Covid\_Editar_Material_Evaluado_Covid.cshtml" />
+    <Content Include="Views\PEED\Covid\_Evaluaciones_Registradas_Covid.cshtml" />
+    <Content Include="Views\PEED\Covid\_Materiales_Evaluado_Covid.cshtml" />
+    <Content Include="Views\Paciente\ResultadosSeroPrevalencia.cshtml" />
+    <Content Include="Views\Muestra\ImprimirCodigosDesdeExcel.cshtml" />
+    <Content Include="Views\Shared\Redireccionar.cshtml" />
+    <Content Include="Views\ReporteResultados\ReporteGenotipificacion.cshtml" />
+    <Content Include="Views\ConsultaResultados\OrdenConsultaResultadoCovid.cshtml" />
+    <Content Include="Views\MuestraCodificacion\Index.cshtml" />
+    <Content Include="Views\MuestraCodificacion\_CodigosGenerados.cshtml" />
+    <Content Include="Views\MuestraCodificacion\ImprimirCodigosExcel.cshtml" />
+    <Content Include="Views\OrdenMuestra\_RechazarMuestras.cshtml" />
+    <Content Include="Views\ConsultaResultados\_ConsultaResultadosCovid.cshtml" />
+    <Content Include="Views\SolicitudExamen\ValidarSolicitudExamen.cshtml" />
+    <Content Include="Views\PEED\VerPaneles.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Extensions\ClientIp\" />
+    <Folder Include="ImprimirCodigosExcel\" />
     <Folder Include="Views\ActualizaEstado\" />
     <Folder Include="Views\OrdenNuevo\" />
     <Folder Include="Views\Recepcion\" />

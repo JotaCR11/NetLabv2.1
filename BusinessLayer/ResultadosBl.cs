@@ -174,5 +174,59 @@ namespace BusinessLayer
                 
             }
         }
+
+        //public void CargarPanelDesdeExcel(string rutaarchivo, int idusuarioregistro)
+        //{
+        //    List<string> keysOrder = new List<string>();
+        //    List<string> allRowsDict = new List<string>();
+        //    using (var stream = System.IO.File.Open(rutaarchivo, FileMode.Open, FileAccess.Read))
+        //    {
+        //        using (var reader = ExcelReaderFactory.CreateReader(stream))
+        //        {
+        //            do
+        //            {
+        //                //if (reader.Name.ToLower() == "codigos")//nombre de hoja
+        //                //{
+        //                int columnsCount = reader.FieldCount;
+        //                while (reader.Read())
+        //                {
+        //                    if (reader.Depth == 0)
+        //                    {
+        //                        for (int i = 0; i < columnsCount; i++)
+        //                        {
+        //                            keysOrder.Add(reader.GetString(i));
+        //                        }
+        //                    }
+        //                    if (reader.Depth > 0)
+        //                    {
+        //                        //Dictionary<string, string> rowsValuesDict = new Dictionary<string, string>();
+        //                        //for (int i = 0; i < columnsCount; i++)
+        //                        //{
+        //                            string svalue = string.Empty;
+        //                            if (!reader.IsDBNull(0))
+        //                            {
+        //                                svalue = reader.GetValue(0).ToString();
+        //                            }
+
+        //                            //rowsValuesDict.Add(keysOrder[i], svalue);
+        //                        //}
+
+        //                        allRowsDict.Add(svalue);
+        //                    }
+        //                }
+        //                //}
+        //            } while (reader.NextResult());
+        //        }
+        //    }
+
+        //    List<string> materiales = new List<string>();
+        //    int orden = 0;
+
+        //    foreach (var rowItem in allRowsDict)
+        //    {
+        //            orden++;
+        //            //Validar 1 x 1
+        //    }
+        //}
     }
 }

@@ -49,5 +49,6 @@ namespace Model
         public int idLaboratorioDestino { get; set; }
         public Guid idOrden { get; set; }
         public int Inacal { get; set; }
+        public int control { get; set; }
     }
 }

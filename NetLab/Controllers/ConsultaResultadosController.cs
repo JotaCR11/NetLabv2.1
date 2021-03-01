@@ -40,6 +40,7 @@ namespace NetLab.Controllers
         // GET: Consulta
         public ActionResult Index()
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             ListaBl listaBl = new ListaBl();
             List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
             foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle)
@@ -1298,6 +1299,7 @@ namespace NetLab.Controllers
         /// Fecha Creacion: 15/07/2018
         public ActionResult ConsultaReporteResultado(string fechaDesde, string fechaHasta, string codigoOrden, string nroDocumento)
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             ConsultaResultadosBl bl = new ConsultaResultadosBl();
             List<OrdenIngresarResultadoVd> result = null;
             if (fechaDesde == null || fechaHasta == null)
@@ -1311,6 +1313,7 @@ namespace NetLab.Controllers
 
         public ActionResult ConsultaEnfermedadResultados()
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             return View();
         }
         public ActionResult ConsultaResultadosCovid()
@@ -1461,6 +1464,7 @@ namespace NetLab.Controllers
 
         public ActionResult DatosNominalesCovid()
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             ListaBl listaBl = new ListaBl();
             List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
             foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle)
@@ -1689,6 +1693,7 @@ namespace NetLab.Controllers
 
         public ActionResult ConsultaResultadosRecepcionINS()
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             var enfermerdad = new DataLayer.EnfermedadDal();
             var enfermedades = enfermerdad.GetEnfermedades();
             ViewBag.enfermedad = enfermedades;
@@ -1711,6 +1716,67 @@ namespace NetLab.Controllers
 
                 return new ExcelResult(wb, "DatosNominalesINS");
             }
+        }
+
+        public ActionResult OrdenConsultaResultadoCovid(string page, string documentoIdentidad, string nombrePaciente, string apePatPaciente, string apeMatPaciente)
+        {
+            if (page == null)
+            {
+                return View();
+            }
+            else
+            {
+                var pacienteList = new List<Paciente>();
+                pacienteList = ListPacienteCoronavirus(0, documentoIdentidad, nombrePaciente, apePatPaciente, apeMatPaciente);
+                return View(pacienteList);
+            }            
+        }
+        [HttpPost]
+        public ActionResult ConsultaResultadosCovid(Guid idPaciente)
+        {
+            var bl = new ConsultaResultadosBl();
+            var orden = bl.OrdenConsultaResultadoCovid(Logueado.idUsuario, idPaciente);
+            const int numRegPorPagima = 30;
+            var pageOforden = orden.ToPagedList(1, numRegPorPagima);
+            return View("_ConsultaResultadosCovid", pageOforden);
+        }
+
+        public List<Paciente> ListPacienteCoronavirus(int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
+        {
+            PacienteBl pacienteBL = new PacienteBl();
+            List<Paciente> pacienteList = new List<Paciente>();
+            NroDocumento = NroDocumento.Trim();
+            pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+            if (!pacienteList.Any() && tipoDocumento == 1 && NroDocumento.Length == 8)
+            {
+                //Buscar si existe en tabla kobos
+                if (pacienteBL.BuscarPacientePorNroDocumentoEnPRK(NroDocumento))
+                {
+                    var pacienteDal = new PacienteDal();
+                    var reniec = pacienteDal.EstadoReniec();
+                    if (reniec)
+                    {
+                        //buscar paciente por reniec
+                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento });
+                        if (reneicpaciente != null)
+                        {
+                            //registrar paciente
+                            reneicpaciente.TipoDocumento = 1;//DNI
+                            reneicpaciente.tipoSeguroSalud = 0;
+                            reneicpaciente.estatus = 1;
+                            reneicpaciente.IdUsuarioRegistro = Logueado.idUsuario;
+                            reneicpaciente.UbigeoActual = reneicpaciente.UbigeoReniec;
+                            var nuevoPaciente = pacienteBL.InsertPaciente(reneicpaciente);
+                            if (nuevoPaciente != Guid.Empty)
+                            {
+                                //realizar nueva busqueda
+                                pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                            }
+                        }
+                    }
+                }
+            }
+            return pacienteList;
         }
     }
 }

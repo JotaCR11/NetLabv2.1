@@ -9,11 +9,11 @@ namespace Core.Dominio.Interfaces
     public interface IRepositorioPEED
     {
         void AgregarMaterial(PEEDMaterial material);
-        void AgregarPanel(PEEDPanel panel);
+        void AgregarPanel(PEEDPanel panel, int idEstablecimientoUsuario);
         void AgregarEvaluacion(PEEDEvaluacion evaluacion);
 
-        List<PEEDEvaluacion> ObtenerEvaluaciones();
-        List<PEEDEvaluacion> ObtenerEvaluaciones(string filtro);
+        List<PEEDEvaluacion> ObtenerEvaluaciones(int idEstablecimientoUsuario);
+        List<PEEDEvaluacion> ObtenerEvaluaciones(string filtro, int idEstablecimientoUsuario);
         PEEDEvaluacion ObtenerEvaluacionPorId(int IdEvaluacion);
         void EditarEvaluacion(PEEDEvaluacion evaluacion);
         List<PEEDPanel> ObtenerPaneles(int idEvaluacion);
@@ -45,7 +45,7 @@ namespace Core.Dominio.Interfaces
         List<PEEDPanel> ObtenerTodosPaneles();
         //string VerificarAsignarPanelLab(int idPanel, int laboratorioevaluado, int ordenamiento);
         string VerificarAsignarPanelLab(string nroCodigo, int laboratorioevaluado, int ordenamiento);
-        List<PEEDPanelLaboratorio> ObtenerTodosPanelLaboratorio();
+        List<PEEDPanelLaboratorio> ObtenerTodosPanelLaboratorio(int usuarioLogueado, int idEstablecimientoSeleccionado);
         void EliminarAsignacionPanelLaboratorioPorId(int idPanelLaboratorio);
         List<string> ObtenerTodosPaneles(string nroCodigo);
         PEEDPanelLaboratorioMaterial ObtenerSiguienteMaterialPorIdAnteriorEvaluado(int idMaterial);
@@ -60,5 +60,15 @@ namespace Core.Dominio.Interfaces
         PEEDMaterialCOVID ObtenerSiguienteMaterialPorIdAnteriorCovid(int idMaterial);
         void EditarMaterialCovid(PEEDMaterialCOVID material);
         PEEDMaterialCOVID ObtenerMaterialPorIdCovid(int idMaterial);
+        void AsignarLaboratorioAPanelCovid(VMPEED.PEEDPanelLaboratorioVM nuevoPanelLab);
+        PEEDPanelLaboratorioMaterialCovid ObtenerMaterialEvaluadoCovidPorId(int idPanelLaboratorioMaterial);
+        PEEDPanelLaboratorioMaterialCovid ObtenerSiguienteMaterialPorIdAnteriorEvaluadoCovid(int idMaterial);
+        List<PEEDPanelLaboratorioMaterialCovid> ObtenerMaterialesEvaluadoCovid(int idPanelLaboratorio);
+        List<PEEDPanelLaboratorioMaterialCovid> ObtenerMaterialesEvaluadoCovid(int idPanelLaboratorio, string nroCodigo);
+        PEEDPanelLaboratorioMaterialCovid ObtenerPrimerMaterialEvaluadoCovid(int idPanelLaboratorio);
+        bool VerificarIngresoResultadosEvaluadoCovid(int idPanel);
+        void EditarMaterialEvaluadoCovid(PEEDPanelLaboratorioMaterialCovid material);
+        Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterialCovid>> ObtenerResultadosDePanelCovid(int idPanelLaboratorio);
+        void CargarPanelDesdeExcel(int idpanel, string rutaarchivo, int idusuarioregistro);
     }
 }

@@ -1,0 +1,118 @@
+﻿
+@{
+    ViewBag.Title = "Generar Códigos de Muestra";
+}
+
+<h2>@ViewBag.Title (QR + Lineal).</h2>
+
+<div style="clear:both;">
+    <div class="row">
+        <label for="selTipo" class="col-xs-12 col-md-1">EESS/LAB</label>
+        <div class="col-xs-10 col-md-7">
+            @Html.TextBox("CodigoUnico", (string)ViewBag.textoLaboratorioPreSeleccionada, new { @class = "form-control" })
+            @Html.Hidden("idEstablecimiento", (string)ViewBag.valueLaboratorioPreSeleccionada)
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <label for="txtCantidad" class="col-xs-12 col-md-1">Cantidad de Tipos de Muestra</label>
+        <div class="col-xs-6 col-md-1">
+            <input id="txtCantidad" name="txtCantidad" class="form-control ValidateLength" type="number" min="1" max="50" value="1" onkeypress="return isNumberKey(event)" />
+        </div>
+    </div>
+    <br />
+    <div class="row" style="padding-top:5px;">
+        <div class="col-sm-offset-2 col-xs-6 col-md-1">
+            <button id="btnGenerar" class="lnkForm btn btn-primary" href="#"><span class="fa fa-qrcode" aria-hidden="true"></span> Generar </button>
+        </div>
+    </div>
+</div>
+
+<div id="divcodigosgenerados" style="display:none;padding-top:25px;">
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        $("#CodigoUnico").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Muestra/GetEstablecimientos?prefix=" + request.term,
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.Nombre, value: item.IdEstablecimiento };
+                        }))
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#idEstablecimiento").val(i.item.value);
+                $("#CodigoUnico").val(i.item.label);
+            },
+            minLength: 2
+        });
+
+        $("#CodigoUnico").click(function () {
+            $("#idEstablecimiento").val("");
+            $("#CodigoUnico").val("");
+        });
+
+        $('#btnGenerar').click(function (e) {
+            e.preventDefault();
+            $("#divcodigosgenerados").html("");
+            $("#divcodigosgenerados").hide();
+            var ok = true;
+
+            var cantidad = $("#txtCantidad").val();
+            var idEstablecimiento = $("#idEstablecimiento").val();
+
+            if (idEstablecimiento == undefined || idEstablecimiento == "" || idEstablecimiento == 0) {
+                jAlert("Seleccione un EESS/LAB.", "Alerta!");
+                ok = false;
+            }
+
+            if (cantidad == undefined || cantidad == "" || cantidad == 0) {
+                jAlert("Ingrese la cantidad de códigos a generar.", "Alerta!");
+                ok = false;
+            }
+
+            if (ok) {
+                //$('#frmGenerar').submit();
+                $.ajax({
+                    url: "/MuestraCodificacion/Generar",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        IdEstablecimiento: $("#idEstablecimiento").val(),
+                        CantidadMuestras: $("#txtCantidad").val()
+                    },
+                    success: function (response) {
+                        //ObtenerPaneles();
+                        //return false;
+                        $("#divcodigosgenerados").html(response);
+                        $("#divcodigosgenerados").show();
+                        ExportarCodigos();
+                        ImprimirCodigos();
+                    }
+                });
+            }
+        });
+    });
+
+    function ExportarCodigos() {
+        $("#btnExportar").click(function (e) {
+            e.preventDefault();
+            $("#frmExportar").submit();
+        });
+    }
+
+    function ImprimirCodigos() {
+        $("#btnImprimir").click(function (e) {
+            e.preventDefault();
+            $("#frmImprimir").submit();
+        });
+    }
+</script>

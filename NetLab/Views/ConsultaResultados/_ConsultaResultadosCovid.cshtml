@@ -1,0 +1,105 @@
+﻿@model PagedList.IPagedList<Model.ViewData.EnfermedadResultados>
+@{
+    ViewBag.Title = "Historial de Resultados Covid";
+    Layout = null;
+}
+<h3 class="text-primary">Historial de Exámenes del Paciente</h3>
+<br />
+@if (Model != null && Model.TotalItemCount > 0)
+{
+    <table id="dtPacienteBusqueda">
+        <thead>
+            <tr>
+                @*<th> </th>*@
+                <th> Fecha Solicitud</th>
+                <th> Codigo Orden</th>
+                <th> Codigo Muestra</th>
+                <th> Departamento Origen</th>
+                <th> Provincia Origen</th>
+                <th> Distrito Origen</th>
+                <th> Disa Origen</th>
+                <th> Red Origen</th>
+                <th> Micro Red Origen</th>
+                <th> EE.SS Origen</th>
+                <th> Departamento Destino</th>
+                <th> Provincia Destino</th>
+                <th> Distrito Destino</th>
+                <th> Disa Destino</th>
+                <th> Red Destino</th>
+                <th> Micro Red Destino</th>
+                <th> EESS / LAB Destino </th>
+                <th> Documento Identidad </th>
+                <th> Fecha Nacimiento </th>
+                <th> Paciente </th>
+                <th> Edad</th>
+                <th> Direccion</th>
+                <th> Tipo Muestra</th>
+                <th> Enfermedad</th>
+                <th> Examen</th>
+                <th> Componente</th>
+                <th> Fecha Coleccion</th>
+                <th> Fecha Recepcion ROM</th>
+                <th> Fecha Recepcion LAB</th>
+                <th> Fecha Verificacion</th>
+                <th> Muestra Conforme</th>
+                <th> Criterio de Rechazo</th>
+                <th> Resultado</th>
+                <th> Estado Resultado</th>
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+            <tr>
+                @*<td>
+                        @if (item.estatusE == 11 && !String.IsNullOrEmpty(item.ConnResultado))
+                        {
+                            <a href="@(Url.Action( "ImprimirResultadosBusqueda", "ReporteResultados", new { idOrden = item.idOrden, idLaboratorio = item.idLaboratorioDestino,idExamen=item.idOrdenExamen }))" target="_blank" class="lnkForm">
+                                <img src="~/img/imgPdf.gif" />
+                            </a>
+                        }
+                        @if (item.idPruebaRapidaKobo > 0)
+                        {
+                            <a href="@(Url.Action( "ImprimirResultadosKobos", "ReporteResultados", new { id = item.idPruebaRapidaKobo }))" target="_blank" class="lnkForm">
+                                <img src="~/img/imgPdf.gif" />
+                            </a>
+                        }
+                    </td>*@
+                <td>@Html.DisplayFor(modelItem => item.ConFechaSolicitud)</td>
+                <td>@Html.DisplayFor(modelItem => item.codigoOrden)</td>
+                <td>@Html.DisplayFor(modelItem => item.codigoMuestra)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConDepartamentoOrigen)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConProvinciaOrigen)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConDistritoOrigen)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConDisaOrigen)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConRedOrigen)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConMicroRedOrigen)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConEstablecimientoSolicitante)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConDepartamentoDestino)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConProvinciaDestino)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConDistritoDestino)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConDisaDestino)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConRedDestino)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConMicroRedDestino)</td>
+                <td>@Html.DisplayFor(modelItem => item.nombreEstablecimiento)</td>
+                <td>@Html.DisplayFor(modelItem => item.nroDocumento)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConfechaNacimiento)</td>
+                <td>@Html.DisplayFor(modelItem => item.nombrePaciente)</td>
+                <td>@Html.DisplayFor(modelItem => item.EdadAnios)</td>
+                <td>@Html.DisplayFor(modelItem => item.direccionPaciente)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConTipoMuestra)</td>
+                <td>@Html.DisplayFor(modelItem => item.nombreEnfermedad)</td>
+                <td>@Html.DisplayFor(modelItem => item.nombreExamen)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConComponente)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConFechaHoraColeccion)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionROM)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConFechaHoraRecepcionLAB)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConFechaHoravalidado)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConMuestraConforme)</td>
+                <td>@Html.DisplayFor(modelItem => item.criteriosRechazo)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConnResultado)</td>
+                <td>@Html.DisplayFor(modelItem => item.ConEstatusE)</td>
+            </tr>
+        }
+    </table>
+}
+
