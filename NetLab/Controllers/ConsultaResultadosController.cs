@@ -1778,5 +1778,13 @@ namespace NetLab.Controllers
             }
             return pacienteList;
         }
+
+        public ActionResult ConsultaExternaLabDestino(int tipoReporte, int tipoFecha, string fechaDesde, string fechaHasta, string codigoOrden, 
+            string codigoMuestra, string nroDocumento, int idEnfermedad, Guid idExamen, string nombrePaciente, string apellidoPaciente, string apellidoMaciente)
+        {
+            int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]) ? ordenes.Count : int.Parse(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]);
+            return View("Index", ordenes.Take(maximaCantidadFilas));
+            return View();
+        }
     }
 }
