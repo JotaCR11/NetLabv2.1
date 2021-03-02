@@ -1779,12 +1779,22 @@ namespace NetLab.Controllers
             return pacienteList;
         }
 
-        public ActionResult ConsultaExternaLabDestino(int tipoReporte, int tipoFecha, string fechaDesde, string fechaHasta, string codigoOrden, 
-            string codigoMuestra, string nroDocumento, int idEnfermedad, Guid idExamen, string nombrePaciente, string apellidoPaciente, string apellidoMaciente)
+        public ActionResult ConsultaExternaLabDestino()
         {
-            int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]) ? ordenes.Count : int.Parse(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]);
-            return View("Index", ordenes.Take(maximaCantidadFilas));
+            var bl = new ConsultaResultadosBl();
+            var listaEnfermedad = bl.GetListaEnfermedadByLaboratorio(EstablecimientoSeleccionado.IdEstablecimiento);
+            ViewBag.listaEnfermedad = listaEnfermedad;
             return View();
         }
+
+        //public ActionResult ConsultaExternaLabDestino(int tipoReporte, int tipoFecha, string fechaDesde, string fechaHasta, string codigoOrden, 
+        //    string codigoMuestra, string nroDocumento, int idEnfermedad, Guid idExamen, string nombrePaciente, string apellidoPaterno, string apellidoMaterno)
+        //{
+        //    var bl = new ConsultaResultadosBl();
+        //    var ordenes = bl.GetOrdenesConsultaExternaLabDestino(tipoReporte, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, tipoFecha, fechaDesde, fechaHasta, codigoOrden,
+        //                                                        codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno);
+        //    int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]) ? ordenes.Count : int.Parse(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]);
+        //    return View("ConsultaExternaLabDestino", ordenes.Take(maximaCantidadFilas));
+        //}
     }
 }

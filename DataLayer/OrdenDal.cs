@@ -3425,7 +3425,7 @@ namespace DataLayer
 
         public List<OrdenIngresarResultadoVd> GetOrdenesConsultaExternaLabDestino(int tipoReporte, int idUsuario, int idEstablecimiento, int tipoFecha, 
             string fechaDesde, string fechaHasta, string codigoOrden, string codigoMuestra, string nroDocumento, int idEnfermedad, Guid idExamen, 
-            string nombrePaciente, string apellidoPaciente, string apellidoMaciente)
+            string nombrePaciente, string apellidoPaterno, string apellidoMaterno)
         {
             var listaOrdenes = new List<OrdenIngresarResultadoVd>();
             var cnn = ConfigurationManager.AppSettings["cnn"]; ;
@@ -3448,8 +3448,8 @@ namespace DataLayer
                     comando.Parameters.Add(new SqlParameter("@idEnfermedad", System.Data.SqlDbType.Int)).Value = idEnfermedad;
                     comando.Parameters.Add(new SqlParameter("@idExamen", System.Data.SqlDbType.UniqueIdentifier)).Value = idExamen;
                     comando.Parameters.Add(new SqlParameter("@nombrePaciente", System.Data.SqlDbType.VarChar)).Value = nombrePaciente;
-                    comando.Parameters.Add(new SqlParameter("@apellidoPaterno", System.Data.SqlDbType.VarChar)).Value = apellidoPaciente;
-                    comando.Parameters.Add(new SqlParameter("@apellidoMaterno", System.Data.SqlDbType.VarChar)).Value = apellidoMaciente;
+                    comando.Parameters.Add(new SqlParameter("@apellidoPaterno", System.Data.SqlDbType.VarChar)).Value = apellidoPaterno;
+                    comando.Parameters.Add(new SqlParameter("@apellidoMaterno", System.Data.SqlDbType.VarChar)).Value = apellidoMaterno;
                     comando.CommandTimeout = 0;
                     try
                     {
@@ -3514,6 +3514,50 @@ namespace DataLayer
                 }
             }
             return listaOrdenes;
+        }
+
+        public List<Enfermedad> GetListaEnfermedadByLaboratorio(int idLaboratorio)
+        {
+            var listaEnfermedad = new List<Enfermedad>();
+            var cnn = ConfigurationManager.AppSettings["cnn"]; ;
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_EnfermedadByEstablecimiento", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    //comando.BeginExecuteNonQuery();
+                    comando.Parameters.Add(new SqlParameter("@idLaboratorio", System.Data.SqlDbType.Int)).Value = idLaboratorio;
+                    
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Enfermedad();
+                                obj.idEnfermedad = (int)reader["idEnfermedad"];
+                                obj.nombre = reader["nombre"].ToString();
+                                listaEnfermedad.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaEnfermedad;
         }
     }
 }

@@ -244,14 +244,24 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
 
         public List<OrdenIngresarResultadoVd> GetOrdenesConsultaExternaLabDestino(int tipoReporte, int idUsuario, int idEstablecimiento, int tipoFecha,
             string fechaDesde, string fechaHasta, string codigoOrden, string codigoMuestra, string nroDocumento, int idEnfermedad, Guid idExamen,
-            string nombrePaciente, string apellidoPaciente, string apellidoMaciente)
+            string nombrePaciente, string apellidoPaterno, string apellidoMaterno)
         {
             using (var ordenDal = new OrdenDal())
             {
                 return ordenDal.GetOrdenesConsultaExternaLabDestino(tipoReporte, idUsuario, idEstablecimiento, tipoFecha, fechaDesde, fechaHasta, 
-                codigoOrden, codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaciente, apellidoMaciente);
+                codigoOrden, codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno);
             }
         }
-        
+
+        public List<Enfermedad> GetListaEnfermedadByLaboratorio(int idLaboratorio)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.GetListaEnfermedadByLaboratorio(idLaboratorio);
+            }
+
+        }
+
+
     }
 }
