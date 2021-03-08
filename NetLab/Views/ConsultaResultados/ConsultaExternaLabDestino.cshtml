@@ -25,21 +25,20 @@
                     <label type="text" for="rbnFechaColeccion" class="form-control radioButtonWidth">Fecha Obtención</label>
                 </div>
             </div>
-            <div class="col-sm-2" style="margin-left: 10px;">
-                <div class="input-group radioButtonWidthColec">
-                    <span class="input-group-addon">
-                        <input type="radio" id="rbnFechaResultado" name="esFechaRegistro" value="3">
-                    </span>
-                    <label type="text" for="rbnFechaResultado" class="form-control radioButtonWidth">Fecha Resultado</label>
-                </div>
-            </div>
-
             <div class="col-sm-3" style="margin-left: 10px;">
                 <div class="input-group radioButtonWidthColec">
                     <span class="input-group-addon">
-                        <input type="radio" id="rbnFechaResultadoROM" name="esFechaRegistro" value="4">
+                        <input type="radio" id="rbnFechaResultadoROM" name="esFechaRegistro" value="3">
                     </span>
                     <label type="text" for="rbnFechaResultadoROM" class="form-control radioButtonWidth">Fecha Recepción ROM</label>
+                </div>
+            </div>
+            <div class="col-sm-2" style="margin-left: 10px;">
+                <div class="input-group radioButtonWidthColec">
+                    <span class="input-group-addon">
+                        <input type="radio" id="rbnFechaResultado" name="esFechaRegistro" value="4">
+                    </span>
+                    <label type="text" for="rbnFechaResultado" class="form-control radioButtonWidth">Fecha Resultado</label>
                 </div>
             </div>
             <div class="col-sm-1">
@@ -92,23 +91,23 @@
                     </select>
                 </div>
 
-                @*@Html.Label("Examen:", new { @class = "control-label col-md-1" })
+                @Html.Label("Examen:", new { @class = "control-label col-md-1" })
                     <input type="hidden" id="hdnExamen" name="hdnExamen" value="0" />
                     <div class="col-md-2">
-                        <select id="idExamen" name="idExamen" class="sizeChosen form-control ">
+                        <select id="idExamen" name="idExamen" class="form-control ">
                             <option value=""></option>
                             @if (ViewBag.examen != null)
                             {
                                 <option value=@ViewBag.examen>@ViewBag.examen</option>
                             }
                         </select>
-                        @if (ViewBag.examen != null)
+                        @*@if (ViewBag.examen != null)
                         {
                             <script type="text/javascript">
                                 $("#idExamen").val(@ViewBag.examen).trigger("liszt:updated");
                             </script>
-                        }
-                    </div>*@
+                        }*@
+                    </div>
             </div>
         </div>
         <div class="form-group">
@@ -128,8 +127,10 @@
             </div>
         </div>
     </div>
-
-    <button id="btnEstablecimiento" href="#" class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Buscar</button>
+    <center>
+        <button class="btn btn-primary" onclick="BuscarResultadosPorDestino()"><span class="glyphicon glyphicon-search"></span> Buscar</button>
+    </center>
+    
 
 </fieldset>
 

@@ -3423,7 +3423,7 @@ namespace DataLayer
             ExecuteNonQuery(objCommand);
         }
 
-        public List<OrdenIngresarResultadoVd> GetOrdenesConsultaExternaLabDestino(int tipoReporte, int idUsuario, int idEstablecimiento, int tipoFecha, 
+        public List<OrdenIngresarResultadoVd> GetOrdenesConsultaExternaLabDestino(int idUsuario, int idEstablecimiento, int tipoFecha, 
             string fechaDesde, string fechaHasta, string codigoOrden, string codigoMuestra, string nroDocumento, int idEnfermedad, Guid idExamen, 
             string nombrePaciente, string apellidoPaterno, string apellidoMaterno)
         {
@@ -3436,7 +3436,6 @@ namespace DataLayer
                     conexion.Open();
                     comando.CommandType = System.Data.CommandType.StoredProcedure;
                     //comando.BeginExecuteNonQuery();
-                    comando.Parameters.Add(new SqlParameter("@tipoReporte", System.Data.SqlDbType.Int)).Value = tipoReporte;
                     comando.Parameters.Add(new SqlParameter("@idUsuario", System.Data.SqlDbType.Int)).Value = idUsuario;
                     comando.Parameters.Add(new SqlParameter("@idEstablecimiento", System.Data.SqlDbType.Int)).Value = idEstablecimiento;
                     comando.Parameters.Add(new SqlParameter("@tipoFecha", System.Data.SqlDbType.Int)).Value = tipoFecha;

@@ -61,6 +61,44 @@ function BuscarEstablecimiento() {
     });
 }
 
+function BuscarResultadosPorDestino() {
+    debugger;
+    var tipoFecha = $(':radio[name=esFechaRegistro]:checked').val();
+    var fechaDesde = $('#datepickerDesde').val();
+    var fechaHasta = $('#datepickerHasta').val();
+    var codigoOrden = $('#codigoOrden').val();
+    var codigoMuestra = $('#codigoMuestra').val();
+    var idEnfermedad = $('#idEnfermedad').val();
+    var idExamen = $('#idExamen').val();
+    var nombrePaciente = $('#nombrePaciente').val();
+    var apellidoPaterno = $('#apellidoPaterno').val();
+    var apellidoMaterno = $('#apellidoMaterno').val();
+    var dFechas = restaFechas(fechaDesde, fechaHasta);
+    var cantidadEnfermedad = $('#idEnfermedad option').length;
+
+    if (cantidadEnfermedad > 2) {
+        jAlert("Debe seleccionar la enfermedad", "Alerta");
+        return false;
+    }
+    if (dFechas >= 31) {
+        jAlert("La diferencia entre fechas no deben ser mayor a un mes", "Alerta");
+        return false;
+    }
+
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "ConsultaResultados/ConsultaExternaLabDestino",
+        data: {
+            tipoFecha: tipoFecha, fechaDesde: fechaDesde, fechaHasta: fechaHasta, codigoOrden: codigoOrden, codigoMuestra: codigoMuestra, nroDocumento: nroDocumento,
+            idEnfermedad: idEnfermedad, idExamen: idExamen, nombrePaciente: nombrePaciente, apellidoPaterno: apellidoPaterno, apellidoMaterno: apellidoMaterno
+        },
+        success: function (result) {
+
+        }
+    });
+}
+
 $(document).ready(function () {
     if ($("#datepickerDesde").val() == "") {
         var modDateYesterday = new Date(myDate - 86400000);
@@ -336,10 +374,3 @@ $(document).ready(function () {
     });
 
 });
-
-
-
-
-
-
-
