@@ -1609,7 +1609,7 @@ namespace DataLayer
                 orden.idOrden = Converter.GetGuid(row, "idOrden");
                 orden.idOrdenExamen = Converter.GetGuid(row, "idOrdenExamen");
                 orden.codigoOrden = row["codigoOrden"].ToString();
-                orden.nroOficio = row["nroOficio"].ToString();
+                orden.nroOficio = row["nroOficio"].ToString();                  
                 orden.fechaRegistro = DateTime.Parse(row["fechaRegistroOrden"].ToString());
                 orden.idExamen = Guid.Parse(row["idExamen"].ToString());
                 AreaProcesamiento area = new AreaProcesamiento();

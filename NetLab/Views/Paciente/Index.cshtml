@@ -128,7 +128,7 @@
 
                 <th>Editar</th>
                 <th>Historial de Exámenes del Paciente</th>
-                <th>Info. NetLab v1</th>
+                @*<th>Info. NetLab v1</th>*@
             </tr>
         </thead>
         @foreach (var item in Model)
@@ -207,11 +207,11 @@
                     data-toggle="collapse" data-target="#HisClinica"
                     href="@Url.Action("ShowHistoriaClinicaPaciente", "Paciente")" data-nrodocumento="@item.NroDocumento"></button>
         </td>
-        <td>
+        @*<td>
             <button class="btn btn-default  btn-block fa fa-book" id="HCPacienteNetLab1"
                     data-toggle="collapse" data-target="#HisNetLab1" onclick="Paginacion()"
                     href="@Url.Action("ShowInformacionNetLabv1", "Paciente")" data-nrodocumento="@item.NroDocumento"></button>
-        </td>
+        </td>*@
     </tr>
         }
     </table>
