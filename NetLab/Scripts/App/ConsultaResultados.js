@@ -68,6 +68,7 @@ function BuscarResultadosPorDestino() {
     var fechaHasta = $('#datepickerHasta').val();
     var codigoOrden = $('#codigoOrden').val();
     var codigoMuestra = $('#codigoMuestra').val();
+    var nroDocumento = $('#nroDocumento').val();
     var idEnfermedad = $('#idEnfermedad').val();
     var idExamen = $('#idExamen').val();
     var nombrePaciente = $('#nombrePaciente').val();
@@ -76,7 +77,7 @@ function BuscarResultadosPorDestino() {
     var dFechas = restaFechas(fechaDesde, fechaHasta);
     var cantidadEnfermedad = $('#idEnfermedad option').length;
 
-    if (cantidadEnfermedad > 2) {
+    if (cantidadEnfermedad > 2 && idEnfermedad == 0) {
         jAlert("Debe seleccionar la enfermedad", "Alerta");
         return false;
     }
@@ -88,13 +89,19 @@ function BuscarResultadosPorDestino() {
     $.ajax({
         type: "POST",
         cache: false,
-        url: URL_BASE + "ConsultaResultados/ConsultaExternaLabDestino",
+        url: URL_BASE + "ConsultaResultados/ConsultaExternaLaboratorioDestino",
         data: {
             tipoFecha: tipoFecha, fechaDesde: fechaDesde, fechaHasta: fechaHasta, codigoOrden: codigoOrden, codigoMuestra: codigoMuestra, nroDocumento: nroDocumento,
             idEnfermedad: idEnfermedad, idExamen: idExamen, nombrePaciente: nombrePaciente, apellidoPaterno: apellidoPaterno, apellidoMaterno: apellidoMaterno
         },
         success: function (result) {
-
+            $('#HisClinica').html(result);
+            $('#dtPacienteBusqueda').DataTable({
+                "scrollY": "500px",
+                "scrollX": "100%",
+                "scrollCollapse": true
+            });
+            $('.dataTables_length').addClass('bs-select');
         }
     });
 }

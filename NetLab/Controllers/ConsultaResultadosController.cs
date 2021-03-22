@@ -1786,15 +1786,17 @@ namespace NetLab.Controllers
             ViewBag.listaEnfermedad = listaEnfermedad;
             return View();
         }
-        [HttpPost]
-        public ActionResult ConsultaExternaLabDestino(string tipoFecha, string fechaDesde, string fechaHasta, string codigoOrden,
+
+        public ActionResult ConsultaExternaLaboratorioDestino(string tipoFecha, string fechaDesde, string fechaHasta, string codigoOrden,
             string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaterno, string apellidoMaterno)
         {
             var bl = new ConsultaResultadosBl();
             var ordenes = bl.GetOrdenesConsultaExternaLabDestino(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, Convert.ToInt32(tipoFecha), fechaDesde, fechaHasta, codigoOrden,
-                                                                codigoMuestra, nroDocumento, idEnfermedad,new Guid(idExamen), nombrePaciente, apellidoPaterno, apellidoMaterno);
-            int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]) ? ordenes.Count : int.Parse(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]);
-            return View("ConsultaExternaLabDestino", ordenes.Take(maximaCantidadFilas));
+                                                                codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno);
+            var pageNumber = 1;
+            const int numRegPorPagima = 1000;
+            var pageOfOrden = ordenes.ToPagedList(pageNumber, numRegPorPagima);
+            return PartialView("_ConsultaResultadosCovid", pageOfOrden);
         }
     }
 }

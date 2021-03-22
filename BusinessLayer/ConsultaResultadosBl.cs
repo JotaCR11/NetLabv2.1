@@ -242,8 +242,8 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
             }
         }
 
-        public List<OrdenIngresarResultadoVd> GetOrdenesConsultaExternaLabDestino(int idUsuario, int idEstablecimiento, int tipoFecha,
-            string fechaDesde, string fechaHasta, string codigoOrden, string codigoMuestra, string nroDocumento, int idEnfermedad, Guid idExamen,
+        public List<EnfermedadResultados> GetOrdenesConsultaExternaLabDestino(int idUsuario, int idEstablecimiento, int tipoFecha,
+            string fechaDesde, string fechaHasta, string codigoOrden, string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen,
             string nombrePaciente, string apellidoPaterno, string apellidoMaterno)
         {
             using (var ordenDal = new OrdenDal())
