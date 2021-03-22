@@ -165,6 +165,8 @@ namespace Model
         public string Resultado { get; set; }
         public int edad { get; set; }
         public string nroInforme { get; set; }
+        public string Examen { get; set; }
+        public string tipoMuestra { get; set; }
     }
 
     [Serializable]
