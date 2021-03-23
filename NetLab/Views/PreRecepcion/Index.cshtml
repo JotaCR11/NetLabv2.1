@@ -1,170 +1,395 @@
 ﻿@model Model.MuestraPreRecepcion
 
 @{
-    ViewBag.Title = "Pre Recepción de Muestras";
+    ViewBag.Title = "Pre Recepción de Muestras COVID";
     Layout = "~/Views/Shared/_Layout.cshtml";
     int estadoReniec = (Model.EstadoReniec == true) ? 1 : 0;
 }
+<link rel="stylesheet" href="~/Content/bootstrapValidator.min.css" />
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<form id="FormPreRecepcion" runat="server" method="post">
+    <hr />UBIGEO PACIENTE
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.tipoDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-sm-2">
+                @Html.DropDownList("tipoDocumento", (List<SelectListItem>)Model.tipoDocumentoList, new { @class = "form-control input-sm col-md-2" })
+            </div>
 
-<h2>Pre Recepción de Muestras</h2>
+            @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
 
-<div class="form-horizontal">
+            <div class="col-md-2">
+                <input class="input-group-lg" type="text" id="nroDocumento">
+                @Html.Hidden("idPaciente")
+                <button type="button" class="btn alert-success" id="btnValidar">
+                    <span class="glyphicon glyphicon-check"></span>  VALIDAR
+                </button>
+            </div>
+            @Html.LabelFor(model => model.fechaNacimiento, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @if (!string.IsNullOrEmpty(Model.fechaNacimiento.ToString()))
+                {
+                    <label id="lblFechaNacimiento" style="display:none"></label>
+                }
+                else
+                {
+                    <input type="date" class="form-control" id="fechaNacimiento">
+                }
+
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.apePaterno, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @if (!string.IsNullOrEmpty(Model.apePaterno))
+                {
+                    <span>@Html.Raw(Model.apePaterno)</span>
+                }
+                else
+                {
+                    <input class="form-control" type="text" id="apePaterno">
+                }
+
+            </div>
+            @Html.LabelFor(model => model.apeMaterno, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @if (!string.IsNullOrEmpty(Model.apeMaterno))
+                {
+                    <span>@Html.Raw(Model.apeMaterno)</span>
+                }
+                else
+                {
+                    <input class="form-control" type="text" id="apeMaterno">
+                }
+            </div>
+            @Html.LabelFor(model => model.nombres, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @if (!string.IsNullOrEmpty(Model.nombres))
+                {
+                    <span>@Html.Raw(Model.nombres)</span>
+                }
+                else
+                {
+                    <input class="form-control" type="text" id="nombres">
+                }
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("Seguro:", new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @*<input class="form-control" type="text" id="celular">*@
+                @Html.DropDownListFor(model => model.tipoSeguroSalud, (List<SelectListItem>)ViewBag.seguroList, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+            </div>
+            @Html.Label("Celular:", new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input class="form-control" type="text" id="celular" name="celular">
+            </div>
+            @Html.Label("Genero:", new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @*<input class="form-control" type="text" id="genero">*@
+                @Html.DropDownListFor(model => model.Sexo, (List<SelectListItem>)ViewBag.generoList, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="form-group">
+
+            @Html.Label("DEPARTAMENTO:", new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @Html.Action("GetDepartamentos", "UbigeoPaciente",
+                    new
+                    {
+                        departamentoSelectId = "ActualDepartamento",
+                        provinciaSelectId = "ActualProvincia",
+                        distritoSelectId = "ActualDistrito",
+                        provinciaDivId = "dvProvincias",
+                        distritoDivId = "dvDistritos",
+                        selectedValue = Model.UbigeoActual.Id.Substring(0, 2)
+                    })
+            </div>
+            @Html.Label("PROVINCIA:", new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @Html.Action("GetProvinciasPorDepartamento", "UbigeoPaciente",
+                      new
+                      {
+                          departamentoSelectId = "ActualDepartamento",
+                          provinciaSelectId = "ActualProvincia",
+                          distritoSelectId = "ActualDistrito",
+                          distritoDivId = "dvDistritos",
+                          codigoDepartamento = Model.UbigeoActual.Id.Substring(0, 2),
+                          selectedValue = Model.UbigeoActual.Id.Substring(2, 2)
+                      })
+            </div>
+            @Html.Label("DISTRITO:", new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @Html.Action("GetDistritosPorProvincia", "UbigeoPaciente", new
+           {
+               distritoSelectId = "ActualDistrito",
+               codigoDepartamento = Model.UbigeoActual.Id.Substring(0, 2),
+               codigoProvincia = Model.UbigeoActual.Id.Substring(2, 2),
+               selectedValue = Model.UbigeoActual.Id.Substring(4, 2)
+           })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("DIRECCION:", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input class="form-control" type="text" id="direccion">
+            </div>
+
+        </div>
+
+    </div>
+    <hr />Datos Generales de la Ficha
+    <div class="form-horizontal">
+        <hr />
+        <input id="reniec" name="reniec" type="hidden" value=@estadoReniec>
+        <div class="form-group">
+
+            @Html.Label("Fecha Recepción ROM INS:", new { @class = "control-label col-md-2" })
+            <div class="date-form">
+                <div class="col-sm-2">
+                    <div class="input-group">
+                        <input type="date" id="FechaRom" name="FechaRom" class="form-control max-today" />
+                    </div>
+                </div>
+            </div>
+
+            @Html.Label("Fecha Obtención:", new { @class = "control-label col-md-2" })
+            <div class="date-form">
+                <div class="col-sm-2">
+                    <div class="input-group">
+                        <input type="date" id="FechaObtencion" name="FechaObtencion" class="form-control max-today" />
+                    </div>
+                </div>
+            </div>
+            @Html.Label("Fecha Inicio de Síntomas:", new { @class = "control-label col-md-2" })
+            <div class="date-form">
+                <div class="col-sm-2">
+                    <div class="input-group">
+                        <input type="date" id="FechaIniSintomas" name="FechaIniSintomas" class="form-control max-today" />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Establecimiento Origen", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="ui-autocomplete1 col-sm-6">
+                @Html.TextBox("CodigoUnicoOrigen", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control" })
+                @Html.Hidden("hddDatoEESSOrigen", (string)ViewBag.idEstablecimiento)
+            </div>
+            @Html.LabelFor(model => model.codificacion, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input class="form-control" type="text" id="codificacion">
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Solicitante:", new { @class = "control-label col-md-2" })
+            <div id="divSolicitante" class="col-md-5">
+                @Html.Partial("_Solicitante")
+            </div>
+            <div class="col-sm-1">
+                <button type="button" class="btn alert-info" onclick="VerSolicitanteClick()" data-toggle="modal" data-target="#Ver"><span class="glyphicon glyphicon-plus-sign"></span>  AGREGAR </button>
+            </div>
+            @Html.Label("Fecha Solicitud:", new { @class = "control-label col-md-2" })
+            <div class="date-form">
+                <div class="col-sm-2">
+                    <div class="input-group">
+                        <input type="date" id="FechaSolicitud" name="FechaSolicitud" class="form-control max-today" />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Nro Oficio", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-sm-6">
+                <input type="text" id="nroOficio" name="nroOficio" class="form-control" />
+            </div>
+
+        </div>
+        <div class="form-group">
+
+        </div>
+        <div class="form-group">
+
+        </div>
+    </div>
     <hr />
-    <input id="reniec" name="reniec" type="hidden" value=@estadoReniec>
-    @*@Html.ValidationSummary(true, "", new { @class = "text-danger" })*@
-    <div class="form-group">
-        @Html.LabelFor(model => model.tipoDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-2">
-            @*@Html.EditorFor(model => model.tipoDocumento, new { htmlAttributes = new { @class = "form-control" } })*@
-            @Html.DropDownList("tipoDocumento", (List<SelectListItem>)Model.tipoDocumentoList, new { @class = "form-control input-sm" })
-            @*@Html.ValidationMessageFor(model => model.tipoDocumento, "", new { @class = "text-danger" })*@
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.Label("Derivar a Laboratorio", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input type="checkbox" class="form-check-input" id="DrvLaboratorio" value="1">
+
+            </div>
+
+            @Html.LabelFor(model => model.tipoValidacion, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @Html.DropDownList("tipoValidacion", new List<SelectListItem>
+                            {
+                            new SelectListItem{ Text="--------CONFORME----------", Value = "0", Selected = true },
+                            new SelectListItem{ Text="------NO CONFORME---------", Value = "1" }
+                            }, new { @class = "form-control cmbxBusqueda col-md-2" })
+            </div>
+            <div id="ListaRechazos" class="form-group" style="display:none">
+                @Html.LabelFor(model => model.ListRechazos, "Rechazos", new { @class = "control-label col-md-2" })
+                <div id="criterios" class="col-md-2">
+                    @Html.DropDownListFor(model => model.idCriterioRechazo, Model.ListRechazos, new { @id = "idCriterioRechazo", @multiple = "multiple", @class = "form-control criterioRechazo" })
+                </div>
+            </div>
         </div>
-    </div>
+        <div class="form-group">
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-2">
-            @*@Html.EditorFor(model => model.nroDocumento, new { htmlAttributes = new { @class = "form-control input-sm" } })*@
-            @*@Html.ValidationMessageFor(model => model.nroDocumento, "", new { @class = "text-danger" })*@
-            <input class="form-control" type="text" id="nroDocumento">
-            <button type="button" class="btn btn-default" id="btnValidar">
-                Validar
-            </button>
-            @Html.Hidden("idPaciente")
         </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.apePaterno, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-2">
-            @*@Html.EditorFor(model => model.apePaterno, new { htmlAttributes = new { @class = "form-control input-sm" } })*@
-            @*@Html.ValidationMessageFor(model => model.apePaterno, "", new { @class = "text-danger" })*@
-            <input class="form-control" type="text" id="apePaterno">
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.apeMaterno, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-2">
-            @*@Html.EditorFor(model => model.apeMaterno, new { htmlAttributes = new { @class = "form-control input-sm" } })*@
-            @*@Html.ValidationMessageFor(model => model.apeMaterno, "", new { @class = "text-danger" })*@
-            <input class="form-control" type="text" id="apeMaterno">
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.nombres, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-2">
-            @*@Html.EditorFor(model => model.nombres, new { htmlAttributes = new { @class = "form-control input-sm" } })*@
-            @*@Html.ValidationMessageFor(model => model.nombres, "", new { @class = "text-danger" })*@
-            <input class="form-control" type="text" id="nombres">
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.codificacion, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-2">
-            @*@Html.EditorFor(model => model.codificacion, new { htmlAttributes = new { @class = "form-control input-sm" } })*@
-            @*@Html.ValidationMessageFor(model => model.nombres, "", new { @class = "text-danger" })*@
-            <input class="form-control" type="text" id="codificacion">
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.tipoValidacion, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-2">
-            @*@Html.EditorFor(model => model.tipoValidacion, new { htmlAttributes = new { @class = "form-control" } })*@
-            @*@Html.ValidationMessageFor(model => model.tipoValidacion, "", new { @class = "text-danger" })*@
-            @Html.DropDownList("tipoValidacion", new List<SelectListItem>
-                        {
-                        new SelectListItem{ Text="--------CONFORME----------", Value = "0", Selected = true },
-                        //new SelectListItem{ Text="Datos paciente NO CONFORME", Value = "1" },
-                        //new SelectListItem{ Text="Muestra NO CONFORME", Value = "2" }
-                        new SelectListItem{ Text="------NO CONFORME---------", Value = "1" }
-                        }, new { @class = "form-control cmbxBusqueda" })
-        </div>
-    </div>
-
-    <div id="ListaRechazos" class="form-group" style="display:none">
-        @Html.LabelFor(model => model.ListRechazos, "Rechazos", new { @class = "control-label col-md-3" })
-        <div id="criterios" class="col-md-3">
-            @Html.DropDownListFor(model => model.idCriterioRechazo, Model.ListRechazos, new { @id = "idCriterioRechazo", @multiple = "multiple", @class = "form-control criterioRechazo" })
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.Label("Derivar a Laboratorio", htmlAttributes: new { @class = "control-label col-md-2" })
-        <input type="checkbox" class="form-check-input" id="DrvLaboratorio" value="1">
-    </div>
-
-    <div class="form-group">
-        <div class="col-md-offset-2 col-md-10">
-            <button type="button" class="btn btn-default" id="btnGrabar">
-                <span class="glyphicon .glyphicon-plus-sign">Grabar</span>
+        <div class="form-group">
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="btnGrabar">
+                GRABAR
             </button>
         </div>
     </div>
-</div>
-
-@if (!Model.EstadoReniec)
-{
-<div class="alert alert-danger">Servicio de Reniec no operativo, por favor ingrese todos los datos del paciente.</div>
-}
-
-@section Scripts {
+    @if (!Model.EstadoReniec)
+    {
+        <div class="alert alert-danger">Servicio de Reniec no operativo, por favor ingrese todos los datos del paciente.</div>
+    }
+</form>
+@section Scripts{
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Setup.js?updated={0}", new Random().Next(0, 999))))
+    @Scripts.Render("~/Scripts/bootstrapValidator.min.js")
     @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
     <script type="text/javascript">
-        $(document).ready(function () {
-
-            $("#tipoValidacion").change(function () {
-                var tipoValidacion = $('#tipoValidacion').val();
-                if (tipoValidacion == 1) {
-                    $("#ListaRechazos").css("display", "block");
-                }
-                else {
-                    $("#ListaRechazos").css("display", "none");
-                }
+        $(function () {
+            $('[type="date"].max-today').prop('max', function () {
+                return new Date().toJSON().split('T')[0];
             });
-
-            
-
-            $('.criterioRechazo').change(function () {
-            }).multipleSelect({
-                width: '100%',
-                dropWidth: undefined,
-                multiple: true,
-                multipleWidth: 100
-            });
-
-            $("#tipoDocumento").change(function () {
-                var tipoDocumento = $('#tipoDocumento').val();
-
-                if (tipoDocumento == '4' || tipoDocumento == '7') {
-                    var d = new Date();
-                    var month = d.getMonth() + 1;
-                    var day = d.getDate();
-                    var hour = d.getHours();
-                    var minute = d.getMinutes();
-                    var second = d.getSeconds();
-
-                    var output = d.getFullYear().toString().substring(2, 4) + '' +
-                        (('' + month).length < 2 ? '0' : '') + month + '' +
-                        (('' + day).length < 2 ? '0' : '') + day + '' +
-                        (('' + hour).length < 2 ? '0' : '') + hour + '' +
-                        (('' + minute).length < 2 ? '0' : '') + minute + '' +
-                        (('' + second).length < 2 ? '0' : '') + second;
-
-                    $('#nroDocumento').attr('readonly', true);
-                    $("#nroDocumento").val(output);
-                }
-                else {
-                    $('#nroDocumento').val('');
-                    $('#nroDocumento').attr('readonly', false);
-                }
-            });
-
         });
-        
+
+        $('#FormPreRecepcion').bootstrapValidator({
+            feedbackIcons: {
+                valid: 'glyphicon glyphicon-ok',
+                invalid: 'glyphicon glyphicon-remove',
+                validating: 'glyphicon glyphicon-refresh'
+            },
+            fields: {
+                celular: {
+                    validators: {
+                        maxSize: 9,
+                        digits: {
+                            message: 'Solo números.'
+                        }
+                    }
+                },
+                FechaSolicitud: {
+                    validators: {
+                        notEmpty: {
+                            enable: true,
+                            message: 'Campo obligatorio.'
+                        },
+                        date: {
+                            format: 'MM/DD/YYYY',
+                            message: 'Formato dd/mm/yyyy'
+                        }
+
+                    }
+                },
+                FechaIniSintomas: {
+                    validators: {
+                        notEmpty: {
+                            enable: true,
+                            message: 'Campo obligatorio.'
+                        },
+                        date: {
+                            format: 'MM/DD/YYYY',
+                            message: 'Formato dd/mm/yyyy'
+                        }
+
+                    }
+                },
+                FechaRom: {
+                    validators: {
+                        notEmpty: {
+                            enable: true,
+                            message: 'Campo obligatorio.'
+                        },
+                        date: {
+                            format: 'MM/DD/YYYY',
+                            message: 'Formato dd/mm/yyyy'
+                        },
+                        stringLength: {
+                            max: 10,
+                            minlength: 10,
+                            message: 'The Pay Date must be 10 characters long'
+                        }
+                    }
+                },
+                FechaObtencion: {
+                    validators: {
+                        notEmpty: {
+                            enable: true,
+                            message: 'Campo obligatorio.'
+                        },
+                        date: {
+                            format: 'MM/DD/YYYY',
+                            message: 'Formato dd/mm/yyyy'
+                        }
+
+                    }
+                }
+            }
+        });
+        $('.date-picker').on('changeDate show', function (e) {
+            $('#FormPreRecepcion').bootstrapValidator('revalidateField', 'FechaSolicitud');
+        });
+
+        $("#tipoValidacion").change(function () {
+            var tipoValidacion = $('#tipoValidacion').val();
+            if (tipoValidacion == 1) {
+                $("#ListaRechazos").css("display", "block");
+            }
+            else {
+                $("#ListaRechazos").css("display", "none");
+            }
+        });
+
+        $('.criterioRechazo').change(function () {
+        }).multipleSelect({
+            width: '100%',
+            dropWidth: undefined,
+            multiple: true,
+            multipleWidth: 100
+        });
+
+        $("#tipoDocumento").change(function () {
+            var tipoDocumento = $('#tipoDocumento').val();
+
+            if (tipoDocumento == '4' || tipoDocumento == '7') {
+                var d = new Date();
+                var month = d.getMonth() + 1;
+                var day = d.getDate();
+                var hour = d.getHours();
+                var minute = d.getMinutes();
+                var second = d.getSeconds();
+
+                var output = d.getFullYear().toString().substring(2, 4) + '' +
+                    (('' + month).length < 2 ? '0' : '') + month + '' +
+                    (('' + day).length < 2 ? '0' : '') + day + '' +
+                    (('' + hour).length < 2 ? '0' : '') + hour + '' +
+                    (('' + minute).length < 2 ? '0' : '') + minute + '' +
+                    (('' + second).length < 2 ? '0' : '') + second;
+
+                $('#nroDocumento').attr('readonly', true);
+                $("#nroDocumento").val(output);
+            }
+            else {
+                $('#nroDocumento').val('');
+                $('#nroDocumento').attr('readonly', false);
+            }
+        });
+
         $("#btnValidar").click(function () {
             debugger;
             var reniec = $('#reniec').val();
@@ -178,34 +403,40 @@
                     alert("Ingrese todos los datos del paciente");
                     return false;
                 }
-            } 
+            }
 
             $.ajax({
-                    url: URL_BASE + "PreRecepcion/ValidarPersona",
-                    cache: false,
-                    method: "POST",
-                    data: { tipoDocumento: tipoDocumento, nroDocumento: dni, apellidoPaterno: apePate, apellidoMaterno: apeMater, nombres: nombre, reniec:reniec },
-                    success: function (response) {
-                        var splitData = response.split('/');
-                        var Nombre = splitData[0];
-                        var Paterno = splitData[1];
-                        var Materno = splitData[2];
-                        var idPaciente = splitData[3];
-                        $('#idPaciente').val(idPaciente);
-                        $('#nombres').val(Nombre);
-                        $('#apePaterno').val(Paterno);
-                        $('#apeMaterno').val(Materno);
+                url: URL_BASE + "PreRecepcion/ValidarPersona",
+                cache: false,
+                method: "POST",
+                data: { tipoDocumento: tipoDocumento, nroDocumento: dni, apellidoPaterno: apePate, apellidoMaterno: apeMater, nombres: nombre, reniec: reniec },
+                success: function (response) {
+                    debugger;
+                    var splitData = response.split('/');
+                    var Nombre = splitData[0];
+                    var Paterno = splitData[1];
+                    var Materno = splitData[2];
+                    var fechaNacimiento = splitData[2];
+                    var idPaciente = splitData[3];
+                    $('#idPaciente').val(idPaciente);
+                    $('#nombres').val(Nombre);
+                    $('#apePaterno').val(Paterno);
+                    $('#apeMaterno').val(Materno);
+                    $('#lblFechaNacimiento').text(fechaNacimiento);
 
-                        $('#nroDocumento').attr('readonly', true);
-                        $('#nombres').attr('readonly', true);
-                        $('#apePaterno').attr('readonly', true);
-                        $('#apeMaterno').attr('readonly', true);
-                    },
-                });
+
+
+
+                    $('#nroDocumento').attr('readonly', true);
+                    $('#nombres').attr('readonly', true);
+                    $('#apePaterno').attr('readonly', true);
+                    $('#apeMaterno').attr('readonly', true);
+                },
+            });
         });
 
         $("#btnGrabar").click(function () {
-            
+
             var codificacion = $('#codificacion').val();
             var tipoValidacion = $('#tipoValidacion').val();
             var idPaciente = $('#idPaciente').val();
@@ -213,7 +444,7 @@
             var rechazo = [];
             var criterio = null;
             var ok = 0;
-            debugger;          
+            debugger;
             if (tipoValidacion == 1) {
                 $.each($(".criterioRechazo option:selected"), function () {
                     rechazo.push($(this).val());
@@ -231,8 +462,8 @@
             if (idPaciente == "") {
                 alert("Debe validar el registro del paciente.");
                 ok = 1;
-            }    
-                   
+            }
+
             if (ok == 0) {
                 $.ajax({
                     url: URL_BASE + "PreRecepcion/save",
@@ -241,6 +472,7 @@
                     data: { tipoValidacion: tipoValidacion, idPaciente: idPaciente, codificacion: codificacion, rechazo: criterio, DrvLaboratorio: DrvLaboratorio },
                     success: function (response) {
                         alert(response);
+
                         $('#idPaciente').val('');
                         $('#tipoDocumento').val('0');
                         $('#nroDocumento').val('');
@@ -248,10 +480,13 @@
                         $('#apePaterno').val('');
                         $('#apeMaterno').val('');
                         $('#codificacion').val('');
+
                         $('#nroDocumento').attr('readonly', false);
                         $('#nombres').attr('readonly', false);
                         $('#apePaterno').attr('readonly', false);
                         $('#apeMaterno').attr('readonly', false);
+
+
                         res = null;
                         criterio = null;
                         $("#ListaRechazos").css("display", "none");

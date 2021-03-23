@@ -8,7 +8,7 @@ using BusinessLayer.Compartido;
 using BusinessLayer.Compartido.Enums;
 using DataLayer;
 using Model;
-
+using Ubigeo = Model.Ubigeo;
 namespace NetLab.Controllers
 {
     public class PreRecepcionController : ParentController
@@ -41,6 +41,20 @@ namespace NetLab.Controllers
                     Value = crItem.IdCriterioRechazo.ToString()
                 });
             }
+
+            List<SelectListItem> generoList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.GeneroPersona).ListaDetalle)
+                generoList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.generoList = generoList;
+
+            List<SelectListItem> seguroList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoSeguroSalud).ListaDetalle)
+                seguroList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.seguroList = seguroList;
+
+            prerecepcion.UbigeoActual = new Ubigeo();
+            prerecepcion.UbigeoActual.Id = "      ";
+
             prerecepcion.ListRechazos = listaCriterios;
             var pacienteDal = new PacienteDal();
             prerecepcion.EstadoReniec = pacienteDal.EstadoReniec();
@@ -52,7 +66,7 @@ namespace NetLab.Controllers
             var paciente = new Paciente();
             var res = "";
             paciente.NroDocumento = nroDocumento;
-            List<Paciente> pacienteList = pacienteBl.getPacientes(1, 10, tipoDocumento, paciente.NroDocumento, "", "");
+            List<Paciente> pacienteList = pacienteBl.getPacientes(1, 1, tipoDocumento, paciente.NroDocumento, "", "");
             if (!pacienteList.Any())
             {
                 paciente.TipoDocumento = tipoDocumento;
@@ -73,26 +87,26 @@ namespace NetLab.Controllers
                         res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
                     }
                 }
-                else
-                {
-                    if (paciente != null)
-                    {
-                        paciente.IdUsuarioRegistro = Logueado.idUsuario;
-                        paciente.UbigeoActual = new Model.Ubigeo();
-                        paciente.UbigeoActual.Id = "140134";
-                        paciente.UbigeoReniec = new Model.Ubigeo();
-                        paciente.UbigeoReniec.Id = "140134";
-                        paciente.Genero = 1;
-                        paciente.UbigeoReniec = new Model.Ubigeo();
-                        paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
-                        res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
-                    }   
-                }    
+                //else
+                //{
+                    //if (paciente != null)
+                    //{
+                    //    paciente.IdUsuarioRegistro = Logueado.idUsuario;
+                        //paciente.UbigeoActual = new Model.Ubigeo();
+                        //paciente.UbigeoActual.Id = "140134";
+                        //paciente.UbigeoReniec = new Model.Ubigeo();
+                        //paciente.UbigeoReniec.Id = "140134";
+                        //paciente.Genero = 1;
+                        //paciente.UbigeoReniec = new Model.Ubigeo();
+                        //paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
+                    //    res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
+                    //}
+                //}
             }
             else
             {
                 paciente = pacienteList.FirstOrDefault();
-                res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
+                res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente + "/" + paciente.FechaNacimiento + "/" + "/" + paciente.Celular1 + "/" + paciente.UbigeoReniec.Departamento + "/" + paciente.UbigeoReniec.Provincia + "/" + paciente.UbigeoReniec.Distrito + "/" + paciente.tipoSeguro + "/" + paciente.generoNombre + "/";
             }
             return res;
         }
@@ -102,7 +116,7 @@ namespace NetLab.Controllers
             string valor = "";
             try
             {
-                valor = new TempOrdenBl().InsertPreRecepcion(tipoValidacion, idPaciente, codificacion,Logueado.idUsuario, rechazo, DrvLaboratorio);
+                valor = new TempOrdenBl().InsertPreRecepcion(tipoValidacion, idPaciente, codificacion, Logueado.idUsuario, rechazo, DrvLaboratorio);
                 res = (valor == "0") ? "No se pudo recepcionar la muestra, código de muestra ya fue utilizado en una orden." : res;
             }
             catch (Exception ex)
