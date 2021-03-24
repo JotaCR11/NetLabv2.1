@@ -76,6 +76,7 @@ function BuscarResultadosPorDestino() {
     var apellidoMaterno = $('#apellidoMaterno').val();
     var dFechas = restaFechas(fechaDesde, fechaHasta);
     var cantidadEnfermedad = $('#idEnfermedad option').length;
+    var esDatoClinico = $('input:checkbox[id=rbnDatoClinico]:checked').val();
 
     if (cantidadEnfermedad > 2 && idEnfermedad == 0) {
         jAlert("Debe seleccionar la enfermedad", "Alerta");
@@ -92,7 +93,8 @@ function BuscarResultadosPorDestino() {
         url: URL_BASE + "ConsultaResultados/ConsultaExternaLaboratorioDestino",
         data: {
             tipoFecha: tipoFecha, fechaDesde: fechaDesde, fechaHasta: fechaHasta, codigoOrden: codigoOrden, codigoMuestra: codigoMuestra, nroDocumento: nroDocumento,
-            idEnfermedad: idEnfermedad, idExamen: idExamen, nombrePaciente: nombrePaciente, apellidoPaterno: apellidoPaterno, apellidoMaterno: apellidoMaterno
+            idEnfermedad: idEnfermedad, idExamen: idExamen, nombrePaciente: nombrePaciente, apellidoPaterno: apellidoPaterno, apellidoMaterno: apellidoMaterno,
+            esDatoClinico: esDatoClinico
         },
         success: function (result) {
             $('#HisClinica').html(result);

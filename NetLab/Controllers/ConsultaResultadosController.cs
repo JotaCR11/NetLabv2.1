@@ -1788,15 +1788,31 @@ namespace NetLab.Controllers
         }
 
         public ActionResult ConsultaExternaLaboratorioDestino(string tipoFecha, string fechaDesde, string fechaHasta, string codigoOrden,
-            string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaterno, string apellidoMaterno)
+            string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaterno, string apellidoMaterno, string esDatoClinico)
         {
             var bl = new ConsultaResultadosBl();
             var ordenes = bl.GetOrdenesConsultaExternaLabDestino(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, Convert.ToInt32(tipoFecha), fechaDesde, fechaHasta, codigoOrden,
                                                                 codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno);
-            var pageNumber = 1;
-            const int numRegPorPagima = 1000;
-            var pageOfOrden = ordenes.ToPagedList(pageNumber, numRegPorPagima);
-            return PartialView("_ConsultaResultadosCovid", pageOfOrden);
+
+            int maximaCantidadFilas = int.Parse(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]);
+            //if (ordenes.Count > maximaCantidadFilas)
+            //{
+            //    var dt = ConvertToDataTable(ordenes);
+            //    return ExportarExcelResultados(dt);
+            //}
+            //else
+            //{
+            //    var pageNumber = 1;
+            //    const int numRegPorPagima = 1000;
+            //    var pageOfOrden = ordenes.ToPagedList(pageNumber, numRegPorPagima);
+            //    return PartialView("_ConsultaResultadosCovid", pageOfOrden);
+            //}
+
+            var dt = ConvertToDataTable(ordenes);
+            return ExportarExcelResultados(dt);
+
         }
+
+        
     }
 }
