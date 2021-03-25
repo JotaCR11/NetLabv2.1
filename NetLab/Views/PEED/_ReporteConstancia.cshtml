@@ -8,8 +8,8 @@
     <link rel="stylesheet" type="text/css" href="~/Content/resultados.css" />
 </head>
 <body>
-    <div id="reporte" style="text-align: center">
-        <div class="page-breaker">
+    <div id="reporte" style="text-align: center;">
+        <div class="page-breakerxxx">
             <div id="header" class="block">
                 <div class="block">
                     @if (ViewBag.LabInternacional)
@@ -23,7 +23,6 @@
                         <div class="logoops"><img src="~/img/peec/logo_ops.png" alt="" height="75" /></div>
                     }
                 </div>
-                <br />
             </div>
             <div class="block">
                 <div>
@@ -40,40 +39,6 @@
                     <p>@ViewBag.LabEvaluado</p>
                     <p>Por su participación en la VIII Ronda del PEEC</p><br />
                     <p>@ViewBag.Fecha</p>
-                </div>
-            </div>
-        </div>
-        <div class="page-breaker">
-            <div id="header" class="block">
-                <div class="block">
-                    @if (ViewBag.LabInternacional)
-                    {
-                        <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="80" /></div>
-                    }
-                    <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
-                    <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="75" /></div>
-                    @if (ViewBag.LabInternacional)
-                    {
-                        <div class="logos"><img src="~/img/peec/logo_ops.png" alt="" height="75" /></div>
-                    }
-                </div>
-                <br />
-            </div>
-            <div class="block">
-                <div>
-                    <div class="row" style="text-align:center !important; font-size:30px;">
-                        <h1>CERTIFICATE OF PARTICIPATION</h1>
-                    </div>
-                </div>
-            </div>
-            <div class="block">
-                <div style="text-align:center !important; font-size:27px;">
-                    <p>The External Quality Assessment Program for</p>
-                    <p>Malaria Microscopic Diagnosis (EQAP)</p>
-                    <p>Give this certificate to:</p>
-                    <p>@ViewBag.LabEvaluado</p>
-                    <p>For their participation in the VIII Round of the EQAP</p><br />
-                    <p>@ViewBag.FechaIngles</p>
                 </div>
             </div>
         </div>
