@@ -61,22 +61,23 @@ function BuscarEstablecimiento() {
     });
 }
 
-function BuscarResultadosPorDestino() {
+$("#ExportarExcel").click(function (e) {
     debugger;
-    var tipoFecha = $(':radio[name=esFechaRegistro]:checked').val();
+    e.preventDefault();
+    //var tipoFecha = $(':radio[name=esFechaRegistro]:checked').val();
     var fechaDesde = $('#datepickerDesde').val();
     var fechaHasta = $('#datepickerHasta').val();
-    var codigoOrden = $('#codigoOrden').val();
-    var codigoMuestra = $('#codigoMuestra').val();
-    var nroDocumento = $('#nroDocumento').val();
+    //var codigoOrden = $('#codigoOrden').val();
+    //var codigoMuestra = $('#codigoMuestra').val();
+    //var nroDocumento = $('#nroDocumento').val();
     var idEnfermedad = $('#idEnfermedad').val();
-    var idExamen = $('#idExamen').val();
-    var nombrePaciente = $('#nombrePaciente').val();
-    var apellidoPaterno = $('#apellidoPaterno').val();
-    var apellidoMaterno = $('#apellidoMaterno').val();
+    //var idExamen = $('#idExamen').val();
+    //var nombrePaciente = $('#nombrePaciente').val();
+    //var apellidoPaterno = $('#apellidoPaterno').val();
+    //var apellidoMaterno = $('#apellidoMaterno').val();
     var dFechas = restaFechas(fechaDesde, fechaHasta);
     var cantidadEnfermedad = $('#idEnfermedad option').length;
-    var esDatoClinico = $('input:checkbox[id=rbnDatoClinico]:checked').val();
+    //var esDatoClinico = $('input:checkbox[id=rbnDatoClinico]:checked').val();
 
     if (cantidadEnfermedad > 2 && idEnfermedad == 0) {
         jAlert("Debe seleccionar la enfermedad", "Alerta");
@@ -86,27 +87,33 @@ function BuscarResultadosPorDestino() {
         jAlert("La diferencia entre fechas no deben ser mayor a un mes", "Alerta");
         return false;
     }
-
-    $.ajax({
-        type: "POST",
-        cache: false,
-        url: URL_BASE + "ConsultaResultados/ConsultaExternaLaboratorioDestino",
-        data: {
-            tipoFecha: tipoFecha, fechaDesde: fechaDesde, fechaHasta: fechaHasta, codigoOrden: codigoOrden, codigoMuestra: codigoMuestra, nroDocumento: nroDocumento,
-            idEnfermedad: idEnfermedad, idExamen: idExamen, nombrePaciente: nombrePaciente, apellidoPaterno: apellidoPaterno, apellidoMaterno: apellidoMaterno,
-            esDatoClinico: esDatoClinico
-        },
-        success: function (result) {
-            $('#HisClinica').html(result);
-            $('#dtPacienteBusqueda').DataTable({
-                "scrollY": "500px",
-                "scrollX": "100%",
-                "scrollCollapse": true
-            });
-            $('.dataTables_length').addClass('bs-select');
-        }
-    });
-}
+    $("#frmConsultaLabDestino").submit();
+    //$.ajax({
+    //    type: "POST",
+    //    cache: false,
+    //    url: URL_BASE + "ConsultaResultados/ConsultaExternaLaboratorioDestino",
+    //    data: {
+    //        tipoFecha: tipoFecha, fechaDesde: fechaDesde, fechaHasta: fechaHasta, codigoOrden: codigoOrden, codigoMuestra: codigoMuestra, nroDocumento: nroDocumento,
+    //        idEnfermedad: idEnfermedad, idExamen: idExamen, nombrePaciente: nombrePaciente, apellidoPaterno: apellidoPaterno, apellidoMaterno: apellidoMaterno,
+    //        esDatoClinico: esDatoClinico
+    //    },
+    //    success: function (result) {
+    //        //debugger;
+    //        console.log("result: ", result);
+    //        if (result.exportar) {
+    //            window.location = URL_BASE + "ConsultaResultados/DescargarExcel";
+    //        } else {
+    //            $('#HisClinica').html(result.tabla);
+    //            $('#dtPacienteBusqueda').DataTable({
+    //                "scrollY": "500px",
+    //                "scrollX": "100%",
+    //                "scrollCollapse": true
+    //            });
+    //            $('.dataTables_length').addClass('bs-select');
+    //        }
+    //    }
+    //});
+});
 
 $(document).ready(function () {
     if ($("#datepickerDesde").val() == "") {

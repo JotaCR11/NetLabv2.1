@@ -9,6 +9,7 @@ using Model.ViewData;
 using NetLab.App_Code;
 using NetLab.Extensions.ActionResults;
 using NetLab.Models.Shared;
+using Newtonsoft.Json;
 using PagedList;
 using System;
 using System.Collections.Generic;
@@ -1426,6 +1427,11 @@ namespace NetLab.Controllers
                 if (dt.Rows.Count > 0)
                 {
                     dt.TableName = "Base Resultados";
+                    dt.Columns.Remove("estatusE");
+                    dt.Columns.Remove("idOrden");
+                    dt.Columns.Remove("idOrdenExamen");
+                    dt.Columns.Remove("idLaboratorioDestino");
+                    dt.Columns.Remove("idPruebaRapidaKobo");
                     using (XLWorkbook wb = new XLWorkbook())
                     {
                         wb.Worksheets.Add(dt);
@@ -1787,32 +1793,25 @@ namespace NetLab.Controllers
             return View();
         }
 
-        public ActionResult ConsultaExternaLaboratorioDestino(string tipoFecha, string fechaDesde, string fechaHasta, string codigoOrden,
+        public ActionResult ConsultaExternaLaboratorioDestino(string esFechaRegistro, string fechaDesde, string fechaHasta, string codigoOrden,
             string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaterno, string apellidoMaterno, string esDatoClinico)
         {
             var bl = new ConsultaResultadosBl();
-            var ordenes = bl.GetOrdenesConsultaExternaLabDestino(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, Convert.ToInt32(tipoFecha), fechaDesde, fechaHasta, codigoOrden,
+            var ordenes = bl.GetOrdenesConsultaExternaLabDestino(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, Convert.ToInt32(esFechaRegistro), fechaDesde, fechaHasta, codigoOrden,
                                                                 codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno);
 
-            int maximaCantidadFilas = int.Parse(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]);
-            //if (ordenes.Count > maximaCantidadFilas)
-            //{
-            //    var dt = ConvertToDataTable(ordenes);
-            //    return ExportarExcelResultados(dt);
-            //}
-            //else
-            //{
-            //    var pageNumber = 1;
-            //    const int numRegPorPagima = 1000;
-            //    var pageOfOrden = ordenes.ToPagedList(pageNumber, numRegPorPagima);
-            //    return PartialView("_ConsultaResultadosCovid", pageOfOrden);
-            //}
-
+            //int maximaCantidadFilas = int.Parse(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]);
+          
             var dt = ConvertToDataTable(ordenes);
+            //var exportarExcel = dt.Columns.Count > 10;
+            //if (exportarExcel)
+            //{
+            //    Session["celdOrdenes"] = ordenes;
+            //}
+            //var resultado = new { tabla = JsonConvert.SerializeObject(dt), exportar = exportarExcel };
+            ////return ExportarExcelResultados(dt);
+            //return Json(resultado, JsonRequestBehavior.AllowGet);
             return ExportarExcelResultados(dt);
-
         }
-
-        
     }
 }
