@@ -1,0 +1,30 @@
+﻿
+@{
+    ViewBag.Title = "VerPaneles";
+}
+
+<h2>Paneles</h2>
+
+<div style="padding-top:10px;padding-bottom:10px;">
+    @*<h2 class="text-primary">Paneles</h2>*@
+    <div id="divlaboratorios" style="padding-top:25px;"></div>
+</div>
+
+@Scripts.Render("~/bundles/jqueryalert")
+<script type="text/javascript">
+    $(function () {
+        ObtenerPaneles();
+    });
+
+    function ObtenerPaneles() {
+        $.ajax({
+            url: URL_BASE + "PEED/ObtenerTodosPanelLaboratorio",
+            type: 'GET',
+            contentType: 'application/json',
+            success: function (response) {
+                $("#divlaboratorios").html(response);
+                //AsignarPanelLaboratorio();
+            }
+        });
+    }
+</script>

@@ -23,7 +23,7 @@
         color: Red;
     }
 
-    .ui-autocomplete1 {
+    .ui-autocomplete {
         max-height: 100px;
         overflow-y: auto;
         overflow-x: hidden;
@@ -34,6 +34,11 @@
         background-position: right center;
         background-repeat: no-repeat;
     }
+
+    /*.ui-menu.ui-widget.ui-widget-content.ui-autocomplete.ui-front {
+        position: relative !important;
+        z-index: 99999 !important;
+    }*/
 </style>
 
 @*<script src="~/Scripts/jquery.autocomplete.multiselect.js"></script>*@
@@ -200,10 +205,24 @@
             </div>
             <br /><br /><br />
             <div class="div-row2">
-                @Html.LabelFor(model => model.idEstablecimiento, new { @class = "-label- col-xs-12 col-sm-3 col-md-1 col-lg-3" })
-                <div class="col-xs-12 col-sm-1 col-md-1 col-lg-8">
-                    <span>@Html.Raw(Model.establecimiento.Nombre)</span>
-                </div>
+                @if (Model.ordenExamenList.Where(x => x.estatusE == 11).ToList().Count() == 0 && Origen == "BusquedaMuestrasIngresadas") 
+                {
+                    @Html.LabelFor(model => model.idEstablecimiento, new { @class = "-label- col-xs-12 col-sm-3 col-md-1 col-lg-3" })
+                    <div class="col-xs-12 col-sm-1 col-md-1 col-lg-8">
+                        <span>@Html.Raw(Model.establecimiento.Nombre)</span>
+                    </div>
+                    <div id="autocompletedividEstablecimiento" class="div-row" style="z-index:9999 !important;">
+                        @Html.TextBox("CodigoUnicoOrigen2", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control" })
+                        @Html.HiddenFor(model => model.idEstablecimiento)
+                    </div>
+                }
+                else
+                {
+                    @Html.LabelFor(model => model.idEstablecimiento, new { @class = "-label- col-xs-12 col-sm-3 col-md-1 col-lg-3" })
+                    <div class="col-xs-12 col-sm-1 col-md-1 col-lg-8">
+                        <span>@Html.Raw(Model.establecimiento.Nombre)</span>
+                    </div>
+                }
             </div>
             <br /><br /><br />
             <div class="div-row2">
@@ -448,6 +467,8 @@
         height: 60px;
         padding: 5px;
     }
+
+    
 </style>
 
 @section Scripts {

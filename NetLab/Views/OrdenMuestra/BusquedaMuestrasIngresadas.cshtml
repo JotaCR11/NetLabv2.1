@@ -40,8 +40,8 @@
                         <br />
                         <button class="btn btn-primary" id="btnBuscarOrdenesIngresadas" value="Buscar" type="submit"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
                     </div><br /><br />
-                    
-                    
+
+
                 </div>
             </div>
         </div>
@@ -266,11 +266,12 @@ else
 <div id="dialog-load" style="display: none"></div>
 
 @section Scripts {
-@Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
-@Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/OrdenMuestra.js?updated={0}", new Random().Next(0, 999))))
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/PopupAgregarExamen.js?updated={0}", new Random().Next(0, 999))))
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
+    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden.js?updated={0}", new Random().Next(0, 999))))*@
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
     <script type="text/javascript">
         $(document).ready(function () {
@@ -286,7 +287,7 @@ else
                 }
             });
 
-            
+
             $("input.datepickerTelerik:text").setDefaultDatePicker();
             var myDate = new Date();
             myDate.setMinutes(myDate.getMinutes() + 10);
@@ -307,12 +308,35 @@ else
             $('body').on('click', '#btnRechazarMuestra', function (e) {
                 $('body #formrechazarmuestras').submit();
             });
+            
         });
+        function OnFechaInicioSintomasChange(control) {
+            var fechaSintomas = $.trim($("#" + control.id).val());
+
+            if ($("#" + control.id)[0].disabled) {
+                $.trim($("#" + control.id).val(""));
+                return false;
+            }
+
+            if (fechaSintomas != "") {
+                var today = new Date().getTime();
+                var idate = fechaSintomas.split("/");
+
+                idate = new Date(idate[2], idate[1] - 1, idate[0]).getTime();
+                if ((today - idate) < 0) {
+                    $.trim($("#" + control.id).val(""));
+                    jAlert("La Fecha de Inicio de Síntomas no puede ser mayor a la Fecha Actual", "¡Alerta!");
+                    return false;
+                }
+            }
+
+            return true;
+        }
     </script>
 }
 
 <style type="text/css">
-    
+
     .formFecha {
         width: 120px;
     }
@@ -320,6 +344,4 @@ else
     .formHora {
         width: 40px;
     }
-
-    
 </style>

@@ -409,6 +409,7 @@ function btnLevatnarObservacion() {
     //las fechas las mandan unidefined
     var hddRECHAZODATOSFICHA = $("#hddRECHAZODATOSFICHA").val();
     var hddRECHAZOPACIENTE = $("#hddRECHAZOPACIENTE").val();
+    var hddRECHAZOEESSORIGEN = $("#hddRECHAZOEESSORIGEN").val();
     var fechaIngresoINS = "";
     var fechaReevaluacionFicha = "";
     if ($("#fechaIngresoINS").val() === undefined) {
@@ -1304,6 +1305,32 @@ function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion,
             $(function () {
                 $("#tabs").tabs();
             });
+            $("#DataLevantarObservacion #CodigoUnicoOrigen").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "Orden/GetLaboratoriosNew?prefix=" + request.term + "&ExamenVA=RomINS",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            console.log("this: ", this);
+                            console.log("data: ", data);
+                            response($.map(data, function (item) {
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }))
+                        }
+                    })
+                },
+                appendTo: "#autocompletedividEstablecimiento",
+                select: function (e, i) {
+                    console.log(222);
+                    e.preventDefault();
+                    $("#idEstablecimiento").val(i.item.value);
+                    $("#CodigoUnicoOrigen").val(i.item.label);
+                    //
+                },
+                minLength: 2
+            });
             $(".idLaboratorioDestinoMaterial").each(function () {
                 $(this).ajaxChosen({
                     dataType: "json",
@@ -1461,7 +1488,7 @@ function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion,
                             + "&hddRECHAZONROOFICIO=" + $("#hddRECHAZONROOFICIO").val() + "&hddRECHAZOEESSDESTINO=" + $("#hddRECHAZOEESSDESTINO").val() + "&fechaIngresoINS=" + $("#fechaIngresoINS").val() + "&fechaReevaluacionFicha=" + $("#fechaReevaluacionFicha").val()
                             + "&nroOficio=" + $("#nroOficioNew").val() + "&fechaSolicitud=" + $("#fechaSolicitud").val()
                 + "&tipoDocumento=" + $("#tipoDocumento").val() + "&nroDocumento=" + $("#nroDocumento").val() + "&idOrden=" + $("#idOrden").val() + "&Solicitante=" + $("#solicitante").val()
-                + "&fechaObtencion=" + fechaObtencion + "&horaObtencion=" + horaObtencion;
+                    + "&fechaObtencion=" + fechaObtencion + "&horaObtencion=" + horaObtencion + "&hddRECHAZOEESSORIGEN=" + $("#hddRECHAZOEESSORIGEN").val() + "&idEstablecimiento=" + $("#idEstablecimiento").val();
                 $.ajax(
                         {
                             url: URL_BASE + "OrdenMuestra/ValidarRegistro" + datos,
@@ -1501,6 +1528,32 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
             $(".datepickerMaxValue").setDatePickerWithMaxValue();
             $(function () {
                 $("#tabs").tabs();
+            });
+            $("#DataVerOrden2 #CodigoUnicoOrigen2").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "Orden/GetLaboratoriosNew?prefix=" + request.term + "&ExamenVA=RomINS",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            console.log("this: ", this);
+                            console.log("data: ", data);
+                            response($.map(data, function (item) {
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }))
+                        }
+                    })
+                },
+                appendTo: "#autocompletedividEstablecimiento",
+                select: function (e, i) {
+                    console.log(222);
+                    e.preventDefault();
+                    $("#idEstablecimiento").val(i.item.value);
+                    $("#CodigoUnicoOrigen2").val(i.item.label);
+                    //
+                },
+                minLength: 2
             });
             $(".idLaboratorioDestinoMaterial").each(function () {
                 $(this).ajaxChosen({

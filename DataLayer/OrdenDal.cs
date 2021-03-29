@@ -147,6 +147,8 @@ namespace DataLayer
             InputParameterAdd.DateTime(objCommand, "fechaRecepcionRomINS", orden.fechaIngresoINS);
             InputParameterAdd.DateTime(objCommand, "fechaReevaluacionFicha", orden.fechaReevaluacionFicha);
             InputParameterAdd.DateTime(objCommand, "fechaSolicitud", orden.fechaSolicitud);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", orden.idEstablecimiento);
+            InputParameterAdd.Varchar(objCommand, "codigoOrden", orden.codigoOrden);
             ExecuteNonQuery(objCommand);
         }
         /// <summary>

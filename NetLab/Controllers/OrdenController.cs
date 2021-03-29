@@ -3394,7 +3394,13 @@ namespace NetLab.Controllers
             ordenSession.fechaIngresoINS = orden.fechaIngresoINS;
             ordenSession.fechaReevaluacionFicha = orden.fechaReevaluacionFicha;
             ordenSession.fechaSolicitud = orden.fechaSolicitud;
-
+            //Editar Establecimiento Origen
+            if (orden.idEstablecimiento != ordenSession.idEstablecimiento)
+            {
+                ordenSession.codigoOrden = ordenBl.GenerarCodigoOrden(orden.idEstablecimiento);
+                ordenSession.idEstablecimiento = orden.idEstablecimiento;
+            }
+            //
             if (!string.IsNullOrEmpty(ValidacionDatoClinico))
             {
                 ViewBag.textoRegistro = ValidacionDatoClinico;

@@ -241,8 +241,8 @@ namespace NetLab.Controllers
         public ActionResult ObtenerTodosPanelLaboratorio()
         {
             //EstablecimientoSeleccionado.IdEstablecimiento
-
-            var items = _repoPEED.ObtenerTodosPanelLaboratorio(Logueado.idUsuario == 3724 ? EstablecimientoSeleccionado.IdEstablecimiento : 0);
+            ViewBag.UsuarioSoloInternacional = Logueado.idUsuario == 3725;
+            var items = _repoPEED.ObtenerTodosPanelLaboratorio(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
             return PartialView("_PanelLaboratorio_Todos", items);
         }
         public ActionResult EliminarAsignacionPanelLaboratorio(int idPanelLaboratorio)
@@ -357,7 +357,8 @@ namespace NetLab.Controllers
         public ActionResult VerReporteResultado(int idPanel)
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
-
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
             string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100);
             string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100);
             string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100);
@@ -371,7 +372,7 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.IdLaboratorio == 110;
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
             string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
             string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
             string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
@@ -399,7 +400,7 @@ namespace NetLab.Controllers
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.IdLaboratorio == 110;
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
             ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
@@ -419,10 +420,81 @@ namespace NetLab.Controllers
                 CustomSwitches = customSwitches
             };
         }
-        public ActionResult VerConstancia(int idPanel)
+
+        public ActionResult SeeResultsReport(int idPanel)
+        {
+            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
+            string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100);
+            string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100);
+            string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100);
+            string cd = string.Format("{0:0.##}", resultado.Item1.Densidad * 100);
+
+            var datos = new[] { cr, ce, cet, cd };
+            ViewBag.Datos = datos;// JsonConvert.SerializeObject(datos);
+            return View("ReporteResultadoEN", resultado);
+        }
+        public ActionResult DownloadResultsReport(int idPanel)
+        {
+            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
+            string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
+            string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
+            string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
+            string cd = string.Format("{0:0.##}", resultado.Item1.Densidad * 100).Replace(",", ".");
+
+            var datos = new[] { cr, ce, cet, cd };
+            ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooterEN.html");
+            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                        "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+
+            return new ViewAsPdf("_ReporteResultadoEN", resultado)
+            {
+                FileName = string.Format("Results-Report-EQAP-Malaria-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(2, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
+        }
+        public ActionResult DownloadCertificate(int idPanel)
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
+            CultureInfo ci = new CultureInfo("en-US");
+            ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
+            ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
+
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooterEN.html");
+            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                        "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+            return new ViewAsPdf("_ReporteConstanciaEN")
+            {
+                FileName = string.Format("Certificate-EQAP-Malaria-{0}-{1}.pdf", panelLab.LaboratorioEvaluado.CodigoUnico, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Landscape,
+                PageMargins = new Margins(10, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
+        }
+        public ActionResult VerConstancia(int idPanel)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
+            CultureInfo ci = new CultureInfo("en-US");
+            ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
+            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
             return View();
         }
         public JsonResult ObtenerTodosPaneles(string nrocodigo)
@@ -639,6 +711,11 @@ namespace NetLab.Controllers
             _repoPEED.CargarPanelDesdeExcel(Convert.ToInt32(panelId), rutaArchivo, Logueado.idUsuario);
 
             return RedirectToAction("Material", new { idPanel = Convert.ToInt32(panelId) });
+        }
+
+        public ActionResult VerPaneles()
+        {
+            return View();
         }
     }
 }

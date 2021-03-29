@@ -1609,7 +1609,7 @@ namespace DataLayer
                 orden.idOrden = Converter.GetGuid(row, "idOrden");
                 orden.idOrdenExamen = Converter.GetGuid(row, "idOrdenExamen");
                 orden.codigoOrden = row["codigoOrden"].ToString();
-                orden.nroOficio = row["nroOficio"].ToString();
+                orden.nroOficio = row["nroOficio"].ToString();                  
                 orden.fechaRegistro = DateTime.Parse(row["fechaRegistroOrden"].ToString());
                 orden.idExamen = Guid.Parse(row["idExamen"].ToString());
                 AreaProcesamiento area = new AreaProcesamiento();
@@ -2848,6 +2848,8 @@ namespace DataLayer
             InputParameterAdd.DateTime(objCommand, "fechaRecepcionRomINS", orden.fechaIngresoINS);
             InputParameterAdd.DateTime(objCommand, "fechaReevaluacionFicha", orden.fechaReevaluacionFicha);
             InputParameterAdd.DateTime(objCommand, "fechaSolicitud", orden.fechaSolicitud);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", orden.idEstablecimiento);
+            InputParameterAdd.Varchar(objCommand, "codigoOrden", orden.codigoOrden);
             ExecuteNonQuery(objCommand);
         }
         public void UpdateOrdenMuestraRechazo(Orden orden)

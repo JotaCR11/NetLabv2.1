@@ -149,7 +149,7 @@
                     <th style="border-right-style: hidden">
                         TIPO DE MUESTRA PRIMARIA:
                         <label>
-                            SANGRE
+                            @Model.tipoMuestra
                         </label>
                     </th>
                     @if (!string.IsNullOrEmpty(@Model.fechaObtencion))
@@ -177,15 +177,15 @@
                 <tr style="background-color: lightgray">
                     <th width="85px">FECHA DE RESULTADO </th>
                     <th width="100px">ANÁLISIS</th>
-                    <th width="100px">COMPONENTE</th>
-                    <th width="100px">METODO</th>
+                    @*<th width="100px">COMPONENTE</th>
+                    <th width="100px">METODO</th>*@
                     <th width="300px">RESULTADOS</th>
                 </tr>
                 <tr>
                     <td>@Model.FechaResultado</td>
-                    <td>PRUEBA RÁPIDA PARA LA DETECCIÓN CUALITATIVA DE ANTICUERPOS IgM e IgG DE COVID-19, MEDIANTE MÉTODO INMUNOCROMATOGRÁFICO</td>
-                    <td>COVID-19 AC IGM & IGG</td>
-                    <td>INMUNOCROMATOGRÁFICO</td>
+                    <td>@Model.Examen</td>
+                    @*<td>COVID-19 AC IGM & IGG</td>
+                    <td>INMUNOCROMATOGRÁFICO</td>*@
                     <td>@Model.Resultado</td>
                 </tr>
             </table>
