@@ -198,6 +198,7 @@
     <Compile Include="Controllers\ExternoController.cs" />
     <Compile Include="Controllers\IndicadorController.cs" />
     <Compile Include="Controllers\InstitucionController.cs" />
+    <Compile Include="Controllers\Inventario\InventarioMTVController.cs" />
     <Compile Include="Controllers\MaterialController.cs" />
     <Compile Include="Controllers\DetalleCatalogoController.cs" />
     <Compile Include="Controllers\MicroRedController.cs" />
@@ -1499,6 +1500,10 @@
     <Content Include="Views\ConsultaResultados\_ConsultaResultadosCovid.cshtml" />
     <Content Include="Views\SolicitudExamen\ValidarSolicitudExamen.cshtml" />
     <Content Include="Views\PEED\VerPaneles.cshtml" />
+    <Content Include="Views\InventarioMTV\Index.cshtml" />
+    <Content Include="Views\InventarioMTV\_AsignarMTV.cshtml" />
+    <Content Include="Views\InventarioMTV\_CrearSolicitudMTV.cshtml" />
+    <Content Include="Views\InventarioMTV\RecepcionMTV.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

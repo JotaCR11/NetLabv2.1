@@ -116,6 +116,7 @@
     <Compile Include="ExcelResultadoTbGenotype.cs" />
     <Compile Include="IngresoResultadosPEEC.cs" />
     <Compile Include="Institucion.cs" />
+    <Compile Include="InventarioMTV\DistribucionMTV.cs" />
     <Compile Include="Laboratorio.cs" />
     <Compile Include="Liberados.cs" />
     <Compile Include="Local.cs" />
@@ -210,6 +211,7 @@
     <None Include="app.config" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

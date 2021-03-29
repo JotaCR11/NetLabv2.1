@@ -1,0 +1,350 @@
+﻿@model IEnumerable<Model.InventarioMTV.BandejaDistribucion>
+@using PagedList.Mvc;
+@using NetLab.Helpers;
+@using System.Globalization
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-primary">Distribucion MTV</h2>
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+@using (Html.BeginForm("Index", "InventarioMTV", FormMethod.Post))
+{
+    <div>
+
+        <div class="form-group">
+            @*<div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                        @Html.Label("DIRIS/DIRESA:", new { @class = "col-xs-12 col-sm-12 col-md-12 col-lg-4" })
+                    </div>
+
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.DropDownList("tipoDocumento", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control input-sm" })
+                    </div>
+
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-5">
+                    BUSCAR
+                </div>*@
+        </div>
+    </div>
+
+}
+@if (Model != null)
+{
+    <table class="table table-responsive table-bordered" id="dtDistribucionMTV">
+        <thead>
+            <tr>
+                <th>
+                    Estado
+                </th>
+                <th>
+                    Codigo Solicitud
+                </th>
+                <th>
+                    fecha Envio Solicitud
+                </th>
+                <th>
+                    DIRIS/DIRESA
+                </th>
+                <th>
+                    Cantidad Solicitada
+                </th>
+                @*<th>
+            Cantidad Asignada/Entregada/Despachada
+        </th>*@
+                <th>
+                    Fecha de Entrega MTV
+                </th>
+                <th>ATENDER SOLICITUD</th>
+                <th>IMPRIMIR ETIQUETAS</th>
+                <th>GENERAR CARGO</th>
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+    <tr>
+        <td style="text-align:center">
+            <h4> <span class="label label-info">@Html.DisplayFor(modelItem => item.estadoSolicitud)</span></h4>
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.codigoSolicitudMTV)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.fechaEnvioSolicitudMTV)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.establecimiento)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.cantidadSolicitadoMtv)
+        </td>
+
+        @*<td>
+            @Html.DisplayFor(modelItem => item.cantidadAsignadoMtv)
+        </td>*@
+        <td>
+            @Html.DisplayFor(modelItem => item.fechaAsignaMTV)
+        </td>
+        <td style="text-align:center">
+            @if (item.estadoSolicitud == "Pendiente de Recepcionar")
+            {
+                <button type="button" class="label label-success"
+                        onclick="btnAsignarMtv('@item.idSolicitudMTV')"
+                        data-toggle="modal" data-target="#AsignarMTV" data-id="@item.idSolicitudMTV">
+                    <h4> <span class="label">ATENDER SOLICITUD</span></h4>
+                </button>
+            }
+            else
+            {
+                <button type="button" class="btn btn-success">
+                    <h4> <span class="label">SOLICITUD ATENDIDA</span></h4>
+                </button>
+            }
+        </td>
+        <td style="text-align:center">
+            @if (item.estadoSolicitud == "Recepcionado")
+            {
+                <button type="button" class="label label-success">
+                    <h4> <span class="label">IMPRIMIR QR</span></h4>
+                </button>
+            }
+        </td>
+        <td style="text-align:center">
+            @if (item.estadoSolicitud == "Recepcionado")
+            {
+                <button type="button" class="label label-success">
+                    <h4> <span class="label">GENRAR CARGO</span></h4>
+                </button>
+            }
+        </td>
+    </tr>
+        }
+    </table>
+}
+else
+{
+    @Html.EmptyTable()
+}
+<div class="modal fade small" data-spy="scroll" id="AsignarMTV" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content modal-dialog-centered" role="document">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h3 class="modal-title">NetLab - Instituto Nacional de Salud</h3>
+            </div>
+
+            <!-- Modal body -->
+            <div id="Dato" class="modal-body">
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/Scripts/App/tabladata.js")
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+
+    <script type="text/javascript">
+        function btnAsignarMtv(idSolicitudMTV) {
+            $.ajax({
+                type: "GET",
+                cache: false,
+                url: URL_BASE + "InventarioMTV/AsignarMTV",
+                data: { idSolicitudMTV: idSolicitudMTV },
+                success: function (result) {
+                    $('#Dato').html(result);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+        function AsignaDistribucionMTV(cantidadMTV) {
+            if (($("#nroLoteAsignaMTV").val().length == 0 || $("#nroAsignaMTV").val().length == 0)) {
+                alert("Error: El nro Lote y el nro de MTV son obligatorios");
+            }
+            else if ($("#nroAsignaMTV").val() > cantidadMTV || $("#nroAsignaMTV").val() == 0) {
+                alert("Error: Nro MTV no es válido, el valor debe ser mayor a 0 y menor a la cantidad de MTV solicitada.");
+            }
+            else {
+                $.ajax({
+                    type: "POST",
+                    cache: false,
+                    url: URL_BASE + "InventarioMTV/RecepcionarSolicitudMTV?nrolote=" + $("#nroLoteAsignaMTV").val() + "&nroAsignaMTV=" + $("#nroAsignaMTV").val() + "&idSolicitudMTV=" + $("#idSolicitudMTV").val(),
+                    success: function (result) {
+                        location.reload(true);
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        console.log(XMLHttpRequest);
+                    }
+                });
+            }
+
+        }
+    </script>
+
+}
+<style type="text/css" media="all">
+    .Fullerscreen-modal .modal-dialog {
+        margin: 0;
+        margin-right: auto;
+        margin-left: auto;
+        width: 100%;
+    }
+
+    .cmbxBusqueda {
+        width: 230px !important;
+    }
+
+    .datePickerWidth {
+        width: 100px !important;
+    }
+
+    .radioButtonWidthReg {
+        width: 250px !important;
+    }
+
+    .radioButtonWidthColec {
+        width: 275px !important;
+    }
+
+    .radioButtonWidthRom {
+        width: 275px !important;
+    }
+
+    .divWidth {
+        width: 260px !important;
+    }
+
+    .cont-line {
+        width: 100%;
+        display: block;
+        margin-left: -15px;
+    }
+
+    .block-line {
+        display: table-cell;
+        padding: 5px 30px;
+        width: 315px;
+    }
+
+    .rowExamen {
+        background-color: #67a8d4;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    h4.center {
+        text-align: center !important;
+    }
+
+    .headerRegRes {
+        position: relative;
+        margin: 0 auto;
+        line-height: 1.4em;
+        width: 960px !important;
+        padding: 0 10px;
+        text-align: center;
+    }
+
+    #tblOrdenExamen {
+        width: 100%;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+        #tblOrdenExamen th, #tblOrdenExamen td {
+            border: 1px solid black;
+            padding: 3px;
+        }
+
+    #tblResultados {
+        width: 100%;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+        #tblResultados thead, #tblResultados th, #tblResultados td, #tblResultados tr {
+            border: 1px solid black;
+            padding: 3px;
+        }
+
+    .linksForm {
+        width: 100%;
+        text-align: center;
+    }
+
+    .lnkForm img {
+        height: 26px;
+    }
+
+    #lnkRegistrar, #lnkRegistrarResultados, #lnkFinalizarResultados, #CerrarPopUp {
+        width: 100px;
+    }
+
+    .criterioRechazo {
+        width: 100%;
+    }
+
+    .SumoSelect {
+        width: 100%;
+    }
+
+
+        .SumoSelect > .optWrapper > .options {
+            max-height: 145px;
+        }
+
+    .ms-choice {
+        height: 20px;
+    }
+
+        .ms-choice span {
+            margin-top: -3px;
+        }
+
+    .lockedTR {
+        background-color: #808080;
+    }
+
+    .ingresadoTR {
+        background-color: #EEEEEE;
+    }
+
+    .titleExamen {
+        width: 40% !important;
+        max-width: 40% !important;
+        display: inline-block;
+        vertical-align: top;
+    }
+
+    .titleMuestra {
+        width: 30% !important;
+        max-width: 30% !important;
+        display: inline-block;
+        vertical-align: top;
+    }
+
+    .rigthMetodo {
+        width: 28% !important;
+        max-width: 28% !important;
+        display: inline-block !important;
+        vertical-align: top;
+    }
+
+        .rigthMetodo select {
+            width: 80% !important;
+            max-width: 80% !important;
+            display: inline-block !important;
+        }
+</style>

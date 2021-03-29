@@ -75,6 +75,7 @@
     <Compile Include="DalConverter\DisaMantConverterTo.cs" />
     <Compile Include="DalConverter\ExamenResultadoConvertTo.cs" />
     <Compile Include="DalConverter\ExamenResultadoDetalleConvertTo.cs" />
+    <Compile Include="DalConverter\InventarioMTVConvertTo.cs" />
     <Compile Include="DalConverter\MaterialConvertTo.cs" />
     <Compile Include="DalConverter\MicroRedMantConvertTo.cs" />
     <Compile Include="DalConverter\MuestraResultadoConvertTo.cs" />
@@ -88,6 +89,7 @@
     <Compile Include="DetalleCatalogoDal.cs" />
     <Compile Include="DisaMantDal.cs" />
     <Compile Include="IndicadorDal.cs" />
+    <Compile Include="InventarioMTV\InventarioDal.cs" />
     <Compile Include="MenuDal.cs" />
     <Compile Include="DalConverter\AnalitoConvertTo.cs" />
     <Compile Include="DalConverter\AnimalConvertTo.cs" />
