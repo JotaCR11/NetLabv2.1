@@ -1799,10 +1799,8 @@ namespace NetLab.Controllers
             var bl = new ConsultaResultadosBl();
             var ordenes = bl.GetOrdenesConsultaExternaLabDestino(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, Convert.ToInt32(esFechaRegistro), fechaDesde, fechaHasta, codigoOrden,
                                                                 codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno);
-
-            //int maximaCantidadFilas = int.Parse(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]);
-          
             var dt = ConvertToDataTable(ordenes);
+            return ExportarExcelResultados(dt);
             //var exportarExcel = dt.Columns.Count > 10;
             //if (exportarExcel)
             //{
@@ -1811,7 +1809,6 @@ namespace NetLab.Controllers
             //var resultado = new { tabla = JsonConvert.SerializeObject(dt), exportar = exportarExcel };
             ////return ExportarExcelResultados(dt);
             //return Json(resultado, JsonRequestBehavior.AllowGet);
-            return ExportarExcelResultados(dt);
         }
     }
 }

@@ -64,22 +64,19 @@ function BuscarEstablecimiento() {
 $("#ExportarExcel").click(function (e) {
     debugger;
     e.preventDefault();
-    //var tipoFecha = $(':radio[name=esFechaRegistro]:checked').val();
     var fechaDesde = $('#datepickerDesde').val();
     var fechaHasta = $('#datepickerHasta').val();
-    //var codigoOrden = $('#codigoOrden').val();
-    //var codigoMuestra = $('#codigoMuestra').val();
-    //var nroDocumento = $('#nroDocumento').val();
     var idEnfermedad = $('#idEnfermedad').val();
-    //var idExamen = $('#idExamen').val();
-    //var nombrePaciente = $('#nombrePaciente').val();
-    //var apellidoPaterno = $('#apellidoPaterno').val();
-    //var apellidoMaterno = $('#apellidoMaterno').val();
     var dFechas = restaFechas(fechaDesde, fechaHasta);
-    var cantidadEnfermedad = $('#idEnfermedad option').length;
+    //var cantidadEnfermedad = $('#idEnfermedad option').length;
     //var esDatoClinico = $('input:checkbox[id=rbnDatoClinico]:checked').val();
-
-    if (cantidadEnfermedad > 2 && idEnfermedad == 0) {
+    //var vals = [];
+    //var sel = document.querySelector("#idEnfermedad");
+    //for (var i = 0, n = sel.options.length; i < n; i++) { // looping over the options
+    //    if (sel.options[i].value) vals.push(sel.options[i].value);
+    //}
+    //var m = vals[1];
+    if (idEnfermedad == 0) {
         jAlert("Debe seleccionar la enfermedad", "Alerta");
         return false;
     }
@@ -113,6 +110,19 @@ $("#ExportarExcel").click(function (e) {
     //        }
     //    }
     //});
+});
+
+$("#btnBuscarProdRom").click(function (e) {
+    debugger;
+    e.preventDefault();
+    var fechaDesde = $('#datepickerDesde').val();
+    var fechaHasta = $('#datepickerHasta').val();
+    var dFechas = restaFechas(fechaDesde, fechaHasta);  
+    if (dFechas >= 31) {
+        jAlert("La diferencia entre fechas no deben ser mayor a un mes", "Alerta");
+        return false;
+    }
+    $("#frmConsultaProductividadRom").submit();
 });
 
 $(document).ready(function () {

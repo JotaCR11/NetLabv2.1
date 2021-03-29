@@ -165,11 +165,12 @@ namespace Model.ReportesDTO
         public string Muestra { get; set; }
         public string Paciente { get; set; }
         public string nombreEstablecimientoOrigen { get; set; }
+        public string nombreDestino { get; set; }
         public string fechaSolicitud { get; set; }
         public DateTime fechaRegistro { get; set; }
+        public string fechaColeccion { get; set; }
         public string fechaRecepcion { get; set; }
         public string Enfermedad { get; set; }
-        //public string nombreDestino { get; set; }
         public string nombreExamen { get; set; }
 
     }
