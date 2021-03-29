@@ -48,10 +48,16 @@
                         ESTABLECIMIENTO ORIGEN
                     </th>
                     <th>
+                        ESTABLECIMIENTO DESTINO
+                    </th>
+                    <th>
                         FECHA SOLICITUD
                     </th>
                     <th>
                         FECHA REGISTRO
+                    </th>
+                    <th>
+                        FECHA OBTENCION MUESTRA
                     </th>
                     <th>
                         FECHA RECEPCION
@@ -85,10 +91,16 @@
                             @Html.DisplayFor(modelItem => item.nombreEstablecimientoOrigen)
                         </td>
                         <td>
+                            @Html.DisplayFor(modelItem => item.nombreDestino)
+                        </td>
+                        <td>
                             @Html.DisplayFor(modelItem => item.fechaSolicitud)
                         </td>
                         <td>
                             @Html.DisplayFor(modelItem => item.fechaRegistro)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.fechaColeccion)
                         </td>
                         <td>
                             @Html.DisplayFor(modelItem => item.fechaRecepcion)

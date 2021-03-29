@@ -762,11 +762,13 @@ namespace NetLab.Controllers
                         dtExportData.Columns[2].ColumnName = "TIPO DE MUESTRA";
                         dtExportData.Columns[3].ColumnName = "PACIENTE";
                         dtExportData.Columns[4].ColumnName = "ESTABLECIMIENTO ORIGEN";
-                        dtExportData.Columns[5].ColumnName = "FECHA SOLICITUD";
-                        dtExportData.Columns[6].ColumnName = "FECHA REGISTRO";
-                        dtExportData.Columns[7].ColumnName = "FECHA RECEPCION";
-                        dtExportData.Columns[8].ColumnName = "ENFERMEDAD";
-                        dtExportData.Columns[9].ColumnName = "EXAMEN";
+                        dtExportData.Columns[5].ColumnName = "ESTABLECIMIENTO DESTINO";
+                        dtExportData.Columns[6].ColumnName = "FECHA SOLICITUD";
+                        dtExportData.Columns[7].ColumnName = "FECHA REGISTRO";
+                        dtExportData.Columns[8].ColumnName = "FECHA OBTENCION MUESTRA";
+                        dtExportData.Columns[9].ColumnName = "FECHA RECEPCION";
+                        dtExportData.Columns[10].ColumnName = "ENFERMEDAD";
+                        dtExportData.Columns[11].ColumnName = "EXAMEN";
                         break;
 
                 }

@@ -9,6 +9,7 @@ using Model.ViewData;
 using NetLab.App_Code;
 using NetLab.Extensions.ActionResults;
 using NetLab.Models.Shared;
+using Newtonsoft.Json;
 using PagedList;
 using System;
 using System.Collections.Generic;
@@ -1426,6 +1427,11 @@ namespace NetLab.Controllers
                 if (dt.Rows.Count > 0)
                 {
                     dt.TableName = "Base Resultados";
+                    dt.Columns.Remove("estatusE");
+                    dt.Columns.Remove("idOrden");
+                    dt.Columns.Remove("idOrdenExamen");
+                    dt.Columns.Remove("idLaboratorioDestino");
+                    dt.Columns.Remove("idPruebaRapidaKobo");
                     using (XLWorkbook wb = new XLWorkbook())
                     {
                         wb.Worksheets.Add(dt);
@@ -1777,6 +1783,32 @@ namespace NetLab.Controllers
                 }
             }
             return pacienteList;
+        }
+
+        public ActionResult ConsultaExternaLabDestino()
+        {
+            var bl = new ConsultaResultadosBl();
+            var listaEnfermedad = bl.GetListaEnfermedadByLaboratorio(EstablecimientoSeleccionado.IdEstablecimiento);
+            ViewBag.listaEnfermedad = listaEnfermedad;
+            return View();
+        }
+
+        public ActionResult ConsultaExternaLaboratorioDestino(string esFechaRegistro, string fechaDesde, string fechaHasta, string codigoOrden,
+            string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaterno, string apellidoMaterno, string esDatoClinico)
+        {
+            var bl = new ConsultaResultadosBl();
+            var ordenes = bl.GetOrdenesConsultaExternaLabDestino(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, Convert.ToInt32(esFechaRegistro), fechaDesde, fechaHasta, codigoOrden,
+                                                                codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno);
+            var dt = ConvertToDataTable(ordenes);
+            return ExportarExcelResultados(dt);
+            //var exportarExcel = dt.Columns.Count > 10;
+            //if (exportarExcel)
+            //{
+            //    Session["celdOrdenes"] = ordenes;
+            //}
+            //var resultado = new { tabla = JsonConvert.SerializeObject(dt), exportar = exportarExcel };
+            ////return ExportarExcelResultados(dt);
+            //return Json(resultado, JsonRequestBehavior.AllowGet);
         }
     }
 }
