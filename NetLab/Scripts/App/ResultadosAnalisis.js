@@ -33,7 +33,10 @@ var todosResultados = [];
 var enableButtons = true;
 var BoolFinalizar = false;
 
-
+function CargarDTresultado() {
+    console.log("CargarDTresultado", "1234");
+    $("#fechaResultado").setDatePickerWithMaxValue();
+}
 $('body').on('click', '#btnEditar', function (e) {
     e.preventDefault();
     setTimeout(function () {
@@ -41,6 +44,7 @@ $('body').on('click', '#btnEditar', function (e) {
         dpUI.loading.start("Editando Orden ...");
     }, 3000);
 });
+
 $(document).ready(function () {
 
     $.ajaxSetup({ cache: false });
@@ -382,6 +386,11 @@ $(document).ready(function () {
         var val2 = 0;
         var res = 0;
         debugger;
+        if ($("#fechaResultado").val() == "") {
+            jAlert("Debe seleccionar la fecha de ingreso de resultado", "Alerta!");
+            return false;
+        }
+
         $.each(document.getElementsByClassName("classSelect"), function (i, item) {
             if (!item.value) {
                 jAlert("Por favor, llene todos los resultados.", "Alerta!");
@@ -457,6 +466,17 @@ $(document).ready(function () {
         $.each(document.getElementsByClassName("classTextarea"), function (i, item) {
             jsonvalues.push({ "Tipo": "textarea", "Id": item.dataset.optid, "Value": item.value, "AnalitoId": item.dataset.analitoid, "IdOrdenExamen": item.dataset.idordenexamen, "IdOrdenResultadoAnalito": item.dataset.idordenresultadoanalito });
         });
+
+        //Naval 05Abril
+        //$.each(document.getElementsByClassName("dtprresultado"), function (i, item) {
+        //    if (item.value) {
+        //        if (item.className.indexOf("k-datepicker") < 0) {
+        //            jsonvalues.push({ "Tipo": "dtprresultado", "Id": item.dataset.optid, "Value": item.value, "AnalitoId": item.dataset.analitoid, "IdOrdenExamen": item.dataset.idordenexamen, "IdOrdenResultadoAnalito": item.dataset.idordenresultadoanalito });
+        //        }
+        //    } else {
+        //        jAlert("Por favor, llene todos los resultados.", "Alerta!");
+        //    }
+        //});
 
         document.getElementById("jsonvalues").value = JSON.stringify(jsonvalues);
         document.getElementById("observacionesjsonvalues").value = JSON.stringify(observaciones);
@@ -814,88 +834,6 @@ $(document).ready(function () {
     if (event.keyCode === 13) {
         iBuscarClick();
     }
-    //Descripción:Envío de resultados a otros al EQhali 
-    //Author: Juan Muga.
-    //function EnviarRespuesta(idPopup) {
-    //    debugger;
-    //    if (idPopup.length > 0) {
-    //        var url = 'http://localhost:27110/Token';
-    //        var body = {
-    //            grant_type: 'password',
-    //            username: 'wsnetlab2',
-    //            password: '0'
-    //        };
-    //        //Get Token
-    //        $.ajax({
-    //            url: url,
-    //            method: 'POST',
-    //            contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
-    //            data: body,
-    //            success: function (result) {
-    //                debugger;
-    //                Token = result.access_token;
-    //                console.log(Token);
-    //                if (Token.length > 0) {
-    //                    $.ajax({
-    //                        url: URL_BASE + "OrdenMuestra/GetTramaResultadobyCodigoOrden?idPopup=" + idPopup,
-    //                        cache: false,
-    //                        method: "GET",
-    //                        dataType: "json",
-    //                        contentType: "application/json; charset=utf-8",
-    //                        success: function (result) {
-    //                            debugger;
-    //                            console.log(result);
-    //                            if (result.length > 0) {
-    //                                $.ajax({
-    //                                    url: 'http://localhost:27110/api/paciente/ReadResultado?Resultado=' + JSON.stringify(result),
-    //                                    type: 'GET',
-    //                                    data: { Resultado: JSON.stringify(result) },
-    //                                    contentType: "application/json;chartset=utf-8",
-    //                                    headers: { "Authorization": Token },
-    //                                    success: function (response) {
-    //                                        debugger;
-    //                                        console.log(JSON.stringify(response));
-    //                                        $.ajax({
-    //                                            url: URL_BASE + "OrdenMuestra/UpdateTramaResultadobyCodigoOrden?idPopup=" + idPopup,
-    //                                            cache: false,
-    //                                            method: "GET"
-    //                                        });
-    //                                    },
-    //                                    statusCode: {
-    //                                        statusCode: {
-    //                                            200: function () {
-    //                                                alert('200');
-    //                                            },
-    //                                            404: function () {
-    //                                                alert('404');
-    //                                            },
-    //                                            500: function () {
-    //                                                alert('500');
-    //                                            }
-    //                                        }
-    //                                    },
-    //                                    error: function (xhr) {
-    //                                        alert('Request Status: ' + xhr.status + ' Status Text: ' + xhr.statusText + ' ' + xhr.responseText);
-    //                                    }
-    //                                });
-    //                            }
-    //                        },
-    //                        error: function (jqXHR) {
-    //                            alert(jqXHR.responseText);
-    //                        }
-    //                    }).fail(function () {
-    //                        //debugger;
-    //                        jAlert("Se produjo un error de Conexión.", "Error")
-    //                    })
-    //                }
-
-    //            },
-    //            error: function (jqXHR) {
-    //                alert(jqXHR.responseText);
-    //            }
-    //        });
-    //    }
-    //}
 });
 function HPacienteClick(NroDocumento) {
     debugger;
@@ -1194,6 +1132,9 @@ function crearVista(rpta) {
         contenido += "Examen</th>";
         contenido += "<th class='rowExamen2' style='width:15%;'>Componente</th>";
         contenido += "<th class='rowExamen2' style='width:20%;'>Resultado</th>";
+        //if ($("#eessseleccionado").val() == "12127") {
+        //    contenido += "<th class='rowExamen2' style='width:20%;'>Fecha Resultado</th>";
+        //}
         contenido += "<th class='rowExamen2' style='width:15%;'>Observaciones</th>";
         contenido += "<th class='rowExamen2' style='width:10%;'>Unidad</th>";
         contenido += "<th class='rowExamen2' style='width:10%;'>Valor Normal / Referencia</th>";
@@ -1369,6 +1310,18 @@ function crearVista(rpta) {
             });
             contenido += "</td>";
 
+            //fecha para naval
+            //if ($("#eessseleccionado").val() == "12127") {
+            //    contenido += "<td>";
+            //    contenido += "<input type='text' class='form-control dtprresultado' ";
+            //    contenido += " name='resultadodt-" + lista[i]["IdOrdenExamen"] + "' ";
+            //    contenido += " data-idordenexamen='" + lista[i]["IdOrdenExamen"] + "' ";
+            //    contenido += " data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + "' ";
+            //    contenido += " data-optid='" + lista[i]["IdOrdenResultadoAnalito"] + "' ";
+            //    contenido += " data-analitoid='" + lista[i]["IdAnalito"] + "' />";
+            //    contenido += "</td>";
+            //}
+            //
             contenido += "<td>";
             contenido += "<input type='text' name='observacion[]' class='form-control input observacion' value= '";
             contenido += lista[i]["Observacion"] == '' ? "" : lista[i]["Observacion"];
@@ -1428,6 +1381,10 @@ function crearVista(rpta) {
             $(".classInputdate").setDatePickerWithMaxValue();
         }
     }
+
+    //if ($("#eessseleccionado").val() == "12127") {
+    //    $(".dtprresultado").setDatePickerWithMaxValue();
+    //}
 }
 //Autor : Juan Muga
 //Fecha Creacion: 21/08/2018
