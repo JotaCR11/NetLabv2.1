@@ -9,6 +9,7 @@ using Model.ViewData;
 using NetLab.App_Code;
 using NetLab.Extensions.ActionResults;
 using NetLab.Models.Shared;
+using Newtonsoft.Json;
 using PagedList;
 using System;
 using System.Collections.Generic;
@@ -40,7 +41,7 @@ namespace NetLab.Controllers
         // GET: Consulta
         public ActionResult Index()
         {
-            return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             ListaBl listaBl = new ListaBl();
             List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
             foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle)
@@ -1299,7 +1300,7 @@ namespace NetLab.Controllers
         /// Fecha Creacion: 15/07/2018
         public ActionResult ConsultaReporteResultado(string fechaDesde, string fechaHasta, string codigoOrden, string nroDocumento)
         {
-            return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             ConsultaResultadosBl bl = new ConsultaResultadosBl();
             List<OrdenIngresarResultadoVd> result = null;
             if (fechaDesde == null || fechaHasta == null)
@@ -1313,7 +1314,7 @@ namespace NetLab.Controllers
 
         public ActionResult ConsultaEnfermedadResultados()
         {
-            return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             return View();
         }
         public ActionResult ConsultaResultadosCovid()
@@ -1426,6 +1427,11 @@ namespace NetLab.Controllers
                 if (dt.Rows.Count > 0)
                 {
                     dt.TableName = "Base Resultados";
+                    dt.Columns.Remove("estatusE");
+                    dt.Columns.Remove("idOrden");
+                    dt.Columns.Remove("idOrdenExamen");
+                    dt.Columns.Remove("idLaboratorioDestino");
+                    dt.Columns.Remove("idPruebaRapidaKobo");
                     using (XLWorkbook wb = new XLWorkbook())
                     {
                         wb.Worksheets.Add(dt);
@@ -1464,7 +1470,7 @@ namespace NetLab.Controllers
 
         public ActionResult DatosNominalesCovid()
         {
-            return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             ListaBl listaBl = new ListaBl();
             List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
             foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle)
@@ -1693,7 +1699,7 @@ namespace NetLab.Controllers
 
         public ActionResult ConsultaResultadosRecepcionINS()
         {
-            return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             var enfermerdad = new DataLayer.EnfermedadDal();
             var enfermedades = enfermerdad.GetEnfermedades();
             ViewBag.enfermedad = enfermedades;
@@ -1777,6 +1783,32 @@ namespace NetLab.Controllers
                 }
             }
             return pacienteList;
+        }
+
+        public ActionResult ConsultaExternaLabDestino()
+        {
+            var bl = new ConsultaResultadosBl();
+            var listaEnfermedad = bl.GetListaEnfermedadByLaboratorio(EstablecimientoSeleccionado.IdEstablecimiento);
+            ViewBag.listaEnfermedad = listaEnfermedad;
+            return View();
+        }
+
+        public ActionResult ConsultaExternaLaboratorioDestino(string esFechaRegistro, string fechaDesde, string fechaHasta, string codigoOrden,
+            string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaterno, string apellidoMaterno, string esDatoClinico)
+        {
+            var bl = new ConsultaResultadosBl();
+            var ordenes = bl.GetOrdenesConsultaExternaLabDestino(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, Convert.ToInt32(esFechaRegistro), fechaDesde, fechaHasta, codigoOrden,
+                                                                codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno);
+            var dt = ConvertToDataTable(ordenes);
+            return ExportarExcelResultados(dt);
+            //var exportarExcel = dt.Columns.Count > 10;
+            //if (exportarExcel)
+            //{
+            //    Session["celdOrdenes"] = ordenes;
+            //}
+            //var resultado = new { tabla = JsonConvert.SerializeObject(dt), exportar = exportarExcel };
+            ////return ExportarExcelResultados(dt);
+            //return Json(resultado, JsonRequestBehavior.AllowGet);
         }
     }
 }

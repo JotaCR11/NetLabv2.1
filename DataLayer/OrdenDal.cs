@@ -309,53 +309,53 @@ namespace DataLayer
         public OrdenMuestra InsertOrdenMuestraKobo(OrdenMuestra ordenMuestra, int idEstablecimiento)
         {
             try {
-            var objCommand = GetSqlCommand("pNLI_OrdenMuestra_Kobo");
-            InputParameterAdd.Guid(objCommand, "idOrdenMuestra", ordenMuestra.idOrdenMuestra);
-            InputParameterAdd.Guid(objCommand, "idOrden", ordenMuestra.idOrden);
-            InputParameterAdd.Int(objCommand, "idTipoMuestra", ordenMuestra.TipoMuestra.idTipoMuestra);
-            InputParameterAdd.Int(objCommand, "idProyecto", ordenMuestra.idProyecto);
-            InputParameterAdd.DateTime(objCommand, "fechaColeccion", ordenMuestra.fechaColeccion);
-            InputParameterAdd.Varchar(objCommand, "horaColeccion", ordenMuestra.horaColeccion.ToString("HH':'mm"));
-            InputParameterAdd.Int(objCommand, "numero", 1);
-            InputParameterAdd.Int(objCommand, "seriado", 0);
-            InputParameterAdd.Varchar(objCommand, "codificacion", ordenMuestra.MuestraCodificacion.codificacion);
-            InputParameterAdd.Int(objCommand, "estado", 1);
-            InputParameterAdd.Int(objCommand, "idUsuarioRegistro", ordenMuestra.IdUsuarioRegistro);
-            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
-            InputParameterAdd.Int(objCommand, "estatus", ordenMuestra.estatus);
-            OutputParameterAdd.UniqueIdentifier(objCommand, "newIdMuestraCod");
-            OutputParameterAdd.UniqueIdentifier(objCommand, "newIdOrdenMuestra");
-            OutputParameterAdd.Varchar(objCommand, "codificacionGenerada", 50);
-            OutputParameterAdd.Varchar(objCommand, "codificacionLinealGenerada", 50);
-            ExecuteNonQuery(objCommand);
-            ordenMuestra.idOrdenMuestra = (Guid)objCommand.Parameters["@newIdOrdenMuestra"].Value;
-            ordenMuestra.MuestraCodificacion.codificacion = (String)objCommand.Parameters["@codificacionGenerada"].Value;
-            ordenMuestra.MuestraCodificacion.codificacionLineal = (String)objCommand.Parameters["@codificacionLinealGenerada"].Value;
-            if (ordenMuestra.estatus > OrdenDal.ESTADO_BORRADOR)
-            {
-                ordenMuestra.MuestraCodificacion = new MuestraCodificacion();
-                //Juan Muga - inicio
-                if (objCommand.Parameters["@newIdMuestraCod"].Value != DBNull.Value)
+                var objCommand = GetSqlCommand("pNLI_OrdenMuestra_Kobo");
+                InputParameterAdd.Guid(objCommand, "idOrdenMuestra", ordenMuestra.idOrdenMuestra);
+                InputParameterAdd.Guid(objCommand, "idOrden", ordenMuestra.idOrden);
+                InputParameterAdd.Int(objCommand, "idTipoMuestra", ordenMuestra.TipoMuestra.idTipoMuestra);
+                InputParameterAdd.Int(objCommand, "idProyecto", ordenMuestra.idProyecto);
+                InputParameterAdd.DateTime(objCommand, "fechaColeccion", ordenMuestra.fechaColeccion);
+                InputParameterAdd.Varchar(objCommand, "horaColeccion", ordenMuestra.horaColeccion.ToString("HH':'mm"));
+                InputParameterAdd.Int(objCommand, "numero", 1);
+                InputParameterAdd.Int(objCommand, "seriado", 0);
+                InputParameterAdd.Varchar(objCommand, "codificacion", ordenMuestra.MuestraCodificacion.codificacion);
+                InputParameterAdd.Int(objCommand, "estado", 1);
+                InputParameterAdd.Int(objCommand, "idUsuarioRegistro", ordenMuestra.IdUsuarioRegistro);
+                InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+                InputParameterAdd.Int(objCommand, "estatus", ordenMuestra.estatus);
+                OutputParameterAdd.UniqueIdentifier(objCommand, "newIdMuestraCod");
+                OutputParameterAdd.UniqueIdentifier(objCommand, "newIdOrdenMuestra");
+                OutputParameterAdd.Varchar(objCommand, "codificacionGenerada", 50);
+                OutputParameterAdd.Varchar(objCommand, "codificacionLinealGenerada", 50);
+                ExecuteNonQuery(objCommand);
+                ordenMuestra.idOrdenMuestra = (Guid)objCommand.Parameters["@newIdOrdenMuestra"].Value;
+                ordenMuestra.MuestraCodificacion.codificacion = (String)objCommand.Parameters["@codificacionGenerada"].Value;
+                ordenMuestra.MuestraCodificacion.codificacionLineal = (String)objCommand.Parameters["@codificacionLinealGenerada"].Value;
+                if (ordenMuestra.estatus > OrdenDal.ESTADO_BORRADOR)
                 {
-                    ordenMuestra.idMuestraCod = (Guid)objCommand.Parameters["@newIdMuestraCod"].Value;
+                    ordenMuestra.MuestraCodificacion = new MuestraCodificacion();
+                    //Juan Muga - inicio
+                    if (objCommand.Parameters["@newIdMuestraCod"].Value != DBNull.Value)
+                    {
+                        ordenMuestra.idMuestraCod = (Guid)objCommand.Parameters["@newIdMuestraCod"].Value;
+                    }
+                    //ordenMuestra.idMuestraCod  = (Guid)objCommand.Parameters["@newIdMuestraCod"].Value;
+                    if (objCommand.Parameters["@codificacionGenerada"].Value != DBNull.Value)
+                    {
+                        ordenMuestra.MuestraCodificacion.codificacion = (String)objCommand.Parameters["@codificacionGenerada"].Value;
+                    }
+                    //ordenMuestra.idMuestraCod  = (Guid)objCommand.Parameters["@newIdMuestraCod"].Value;
+                    if (objCommand.Parameters["@codificacionLinealGenerada"].Value != DBNull.Value)
+                    {
+                        ordenMuestra.MuestraCodificacion.codificacionLineal = (String)objCommand.Parameters["@codificacionLinealGenerada"].Value;
+                    }
+                    ////Juan Muga - fin
+                    //ordenMuestra.idMuestraCod = (Guid)objCommand.Parameters["@newIdMuestraCod"].Value;
+                    //ordenMuestra.MuestraCodificacion.codificacion = (String)objCommand.Parameters["@codificacionGenerada"].Value;
+                    //ordenMuestra.MuestraCodificacion.codificacionLineal = (String)objCommand.Parameters["@codificacionLinealGenerada"].Value;
                 }
-                //ordenMuestra.idMuestraCod  = (Guid)objCommand.Parameters["@newIdMuestraCod"].Value;
-                if (objCommand.Parameters["@codificacionGenerada"].Value != DBNull.Value)
-                {
-                    ordenMuestra.MuestraCodificacion.codificacion = (String)objCommand.Parameters["@codificacionGenerada"].Value;
-                }
-                //ordenMuestra.idMuestraCod  = (Guid)objCommand.Parameters["@newIdMuestraCod"].Value;
-                if (objCommand.Parameters["@codificacionLinealGenerada"].Value != DBNull.Value)
-                {
-                    ordenMuestra.MuestraCodificacion.codificacionLineal = (String)objCommand.Parameters["@codificacionLinealGenerada"].Value;
-                }
-                ////Juan Muga - fin
-                //ordenMuestra.idMuestraCod = (Guid)objCommand.Parameters["@newIdMuestraCod"].Value;
-                //ordenMuestra.MuestraCodificacion.codificacion = (String)objCommand.Parameters["@codificacionGenerada"].Value;
-                //ordenMuestra.MuestraCodificacion.codificacionLineal = (String)objCommand.Parameters["@codificacionLinealGenerada"].Value;
-            }
 
-            return ordenMuestra;
+                return ordenMuestra;
             }
             catch (Exception ex)
             {
@@ -470,17 +470,17 @@ namespace DataLayer
         {
             try
             {
-            var objCommand = GetSqlCommand("pNLI_OrdenExamen");
-            InputParameterAdd.Guid(objCommand, "idOrdenExamen", ordenExamen.idOrdenExamen);
-            InputParameterAdd.Guid(objCommand, "idOrden", ordenExamen.idOrden);
-            InputParameterAdd.Guid(objCommand, "idExamen", ordenExamen.Examen.idExamen);
-            InputParameterAdd.Int(objCommand, "idEnfermedad", ordenExamen.Enfermedad.idEnfermedad);
-            InputParameterAdd.Int(objCommand, "idTipoMuestra", ordenExamen.IdTipoMuestra);
-            InputParameterAdd.Int(objCommand, "idUsuarioRegistro", ordenExamen.IdUsuarioRegistro);
-            InputParameterAdd.Int(objCommand, "estatus", ordenExamen.estatus);
-            OutputParameterAdd.UniqueIdentifier(objCommand, "newIdOrdenExamen");
-            ExecuteNonQuery(objCommand);
-            return (Guid)objCommand.Parameters["@newIdOrdenExamen"].Value;
+                var objCommand = GetSqlCommand("pNLI_OrdenExamen");
+                InputParameterAdd.Guid(objCommand, "idOrdenExamen", ordenExamen.idOrdenExamen);
+                InputParameterAdd.Guid(objCommand, "idOrden", ordenExamen.idOrden);
+                InputParameterAdd.Guid(objCommand, "idExamen", ordenExamen.Examen.idExamen);
+                InputParameterAdd.Int(objCommand, "idEnfermedad", ordenExamen.Enfermedad.idEnfermedad);
+                InputParameterAdd.Int(objCommand, "idTipoMuestra", ordenExamen.IdTipoMuestra);
+                InputParameterAdd.Int(objCommand, "idUsuarioRegistro", ordenExamen.IdUsuarioRegistro);
+                InputParameterAdd.Int(objCommand, "estatus", ordenExamen.estatus);
+                OutputParameterAdd.UniqueIdentifier(objCommand, "newIdOrdenExamen");
+                ExecuteNonQuery(objCommand);
+                return (Guid)objCommand.Parameters["@newIdOrdenExamen"].Value;
             }
             catch (Exception ex)
             {
@@ -1753,7 +1753,7 @@ namespace DataLayer
                                 obj.ConFechaHoravalidado = reader["FechaValidado"] == DBNull.Value ? "" : reader["FechaValidado"].ToString().Substring(0, 10);
                                 obj.ConHoravalidado = reader["HoraValidado"] == DBNull.Value ? "" : reader["HoraValidado"].ToString().Substring(0, 5);
                                 obj.fechaRegistroOrden = reader["fechaRegistroOrden"] == DBNull.Value ? "" : reader["fechaRegistroOrden"].ToString().Substring(0, 10);
-                                obj.HoraRegistroOrden = reader["HoraRegistroOrden"] == DBNull.Value ? "" : reader["HoraRegistroOrden"].ToString().Substring(0,5);
+                                obj.HoraRegistroOrden = reader["HoraRegistroOrden"] == DBNull.Value ? "" : reader["HoraRegistroOrden"].ToString().Substring(0, 5);
                                 obj.fechaRegistroRecepcionMuestra = reader["fechaRegistroRecepcionMuestra"] == DBNull.Value ? "" : reader["fechaRegistroRecepcionMuestra"].ToString().Substring(0, 10);
                                 obj.HoraRegistroRecepcionMuestra = reader["HoraRegistroRecepcionMuestra"] == DBNull.Value ? "" : reader["HoraRegistroRecepcionMuestra"].ToString().Substring(0, 5);
                                 obj.ConEstatusResultado = reader["EstatusResultado"] == DBNull.Value ? "" : reader["EstatusResultado"].ToString();
@@ -3048,7 +3048,7 @@ namespace DataLayer
             var objCommand = GetSqlCommand("deleteOrden");
             InputParameterAdd.Guid(objCommand, "codigoOrden", idorden);
             DataTable dataTable = Execute(objCommand);
-            
+
         }
 
         public string GenerarCodigoOrden(int idEstablecimiento)
@@ -3069,7 +3069,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idtipoMuestra", orden.ordenMuestraList.First().TipoMuestra.idTipoMuestra);
             InputParameterAdd.Guid(objCommand, "idMuestraCod", orden.ordenMuestraList.First().MuestraCodificacion.idMuestraCod);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", orden.idEstablecimiento);
-            InputParameterAdd.Varchar(objCommand, "nroCelular", string.IsNullOrEmpty(orden.Paciente.Celular1) ? null: orden.Paciente.Celular1);
+            InputParameterAdd.Varchar(objCommand, "nroCelular", string.IsNullOrEmpty(orden.Paciente.Celular1) ? null : orden.Paciente.Celular1);
             InputParameterAdd.Guid(objCommand, "idPaciente", orden.Paciente.IdPaciente);
             InputParameterAdd.Varchar(objCommand, "editaEESS", orden.editarEstablecimiento);
             ExecuteNonQuery(objCommand);
@@ -3079,7 +3079,7 @@ namespace DataLayer
             var objCommand = GetSqlCommand("pNLS_GetOrdenExcel");
             InputParameterAdd.Varchar(objCommand, "dato", dato);
             DataTable dataTable = Execute(objCommand);
-            List <OrdenMuestraLinealkobo> ListOrdenMuestraLinealkobo= new List<OrdenMuestraLinealkobo>();
+            List<OrdenMuestraLinealkobo> ListOrdenMuestraLinealkobo = new List<OrdenMuestraLinealkobo>();
             foreach (DataRow row in dataTable.Rows)
             {
                 ListOrdenMuestraLinealkobo.Add(new OrdenMuestraLinealkobo
@@ -3221,7 +3221,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idestablecimiento", idLaboratorio);
             InputParameterAdd.DateTime(objCommand, "fechacoleccion", fechaColeccion);
             DataTable dataTable = Execute(objCommand);
-            
+
             //true = si existe examen para paciente.
             return dataTable.Rows.Count != 0;
         }
@@ -3326,7 +3326,7 @@ namespace DataLayer
             InputParameterAdd.DateTime(objCommand, "fechaIngresoINS", orden.fechaIngresoINS);
             InputParameterAdd.DateTime(objCommand, "fechaReevaluacionFicha", orden.fechaReevaluacionFicha);
             InputParameterAdd.DateTime(objCommand, "FechaObtencion", orden.FechaObtencion);
-            InputParameterAdd.DateTime(objCommand, "hora",horaColeccion);
+            InputParameterAdd.DateTime(objCommand, "hora", horaColeccion);
             InputParameterAdd.Varchar(objCommand, "solicitante", orden.solicitante);
             InputParameterAdd.Varchar(objCommand, "observacion", orden.observacion);
             InputParameterAdd.Int(objCommand, "idUsuario", orden.IdUsuarioEdicion);
@@ -3397,7 +3397,7 @@ namespace DataLayer
                                 obj.idLaboratorioDestino = (int)reader["idLaboratorioDestino"];
                                 listaOrdenes.Add(obj);
                             }
-                            
+
                         }
                     }
                     catch (Exception ex)
@@ -3423,6 +3423,142 @@ namespace DataLayer
             InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
             InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
             ExecuteNonQuery(objCommand);
+        }
+
+        public List<EnfermedadResultados> GetOrdenesConsultaExternaLabDestino(int idUsuario, int idEstablecimiento, int tipoFecha, 
+            string fechaDesde, string fechaHasta, string codigoOrden, string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, 
+            string nombrePaciente, string apellidoPaterno, string apellidoMaterno)
+        {
+            var listaOrdenes = new List<EnfermedadResultados>();
+            var cnn = ConfigurationManager.AppSettings["cnn"];
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_ConsultaResultadosLabDestino", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    //comando.BeginExecuteNonQuery();
+                    comando.Parameters.Add(new SqlParameter("@idUsuario", System.Data.SqlDbType.Int)).Value = idUsuario;
+                    comando.Parameters.Add(new SqlParameter("@idEstablecimiento", System.Data.SqlDbType.Int)).Value = idEstablecimiento;
+                    comando.Parameters.Add(new SqlParameter("@tipoFecha", System.Data.SqlDbType.Int)).Value = tipoFecha;
+                    comando.Parameters.Add(new SqlParameter("@fechaDesde", System.Data.SqlDbType.VarChar)).Value = fechaDesde;
+                    comando.Parameters.Add(new SqlParameter("@fechaHasta", System.Data.SqlDbType.VarChar)).Value = fechaHasta;
+                    comando.Parameters.Add(new SqlParameter("@codigoOrden", System.Data.SqlDbType.VarChar)).Value = codigoOrden;
+                    comando.Parameters.Add(new SqlParameter("@codigoMuestra", System.Data.SqlDbType.VarChar)).Value = codigoMuestra;
+                    comando.Parameters.Add(new SqlParameter("@nroDocumento", System.Data.SqlDbType.VarChar)).Value = nroDocumento;
+                    comando.Parameters.Add(new SqlParameter("@idEnfermedad", System.Data.SqlDbType.Int)).Value = idEnfermedad;
+                    comando.Parameters.Add(new SqlParameter("@idExamen", System.Data.SqlDbType.VarChar)).Value = idExamen;
+                    comando.Parameters.Add(new SqlParameter("@nombrePaciente", System.Data.SqlDbType.VarChar)).Value = nombrePaciente;
+                    comando.Parameters.Add(new SqlParameter("@apellidoPaterno", System.Data.SqlDbType.VarChar)).Value = apellidoPaterno;
+                    comando.Parameters.Add(new SqlParameter("@apellidoMaterno", System.Data.SqlDbType.VarChar)).Value = apellidoMaterno;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new EnfermedadResultados();
+                                obj.ConFechaSolicitud = reader["FechaSolicitud"].ToString();
+                                obj.codigoOrden = reader["codigoOrden"].ToString();
+                                obj.codigoMuestra = reader["codificacion"].ToString();
+                                obj.nroOficio = reader["Oficio"].ToString();
+                                obj.ConDepartamentoOrigen = reader["EESSDepOrigen"].ToString();
+                                obj.ConProvinciaOrigen = reader["EESSProvOrigen"].ToString();
+                                obj.ConDistritoOrigen = reader["EESSDistOrigen"].ToString();
+                                obj.ConDisaOrigen = reader["EESSDisaOrigen"].ToString();
+                                obj.ConRedOrigen = reader["EESSRedOrigen"].ToString();
+                                obj.ConMicroRedOrigen = reader["EESSMicroRedOrigen"].ToString();
+                                obj.ConEstablecimientoSolicitante = reader["EstablecimientoOrigen"].ToString();
+                                obj.ConDepartamentoDestino = reader["EESSDepDestino"].ToString();
+                                obj.ConProvinciaDestino = reader["EESSProvDestino"].ToString();
+                                obj.ConDistritoDestino = reader["EESSDistDestino"].ToString();
+                                obj.ConDisaDestino = reader["EESSDisaDestino"].ToString();
+                                obj.ConRedDestino = reader["EESSRedDestino"].ToString();
+                                obj.ConMicroRedDestino = reader["EESSMicroRedDestino"].ToString();
+                                obj.nombreEstablecimiento = reader["EESS_LAB_Destino"].ToString();
+                                obj.nroDocumento = reader["DocIdentidad"].ToString();
+                                obj.ConfechaNacimiento = reader["fechaNacimiento"].ToString();
+                                obj.nombrePaciente = reader["nombrePaciente"].ToString();
+                                obj.EdadAnios = (int)reader["edad"];
+                                obj.ConSexo = reader["SexoPaciente"].ToString();
+                                obj.ConTipoMuestra = reader["TipoMuestra"].ToString();
+                                obj.nombreEnfermedad = reader["Enfermedad"].ToString();
+                                obj.nombreExamen = reader["nombreExamen"].ToString();
+                                obj.ConComponente = reader["Componente"] == DBNull.Value ? "" : reader["Componente"].ToString();
+                                obj.fechaRegistro = (DateTime)reader["fechaRegistroOrden"];
+                                obj.ConFechaHoraColeccion = reader["FechaHoraColeccion"] == DBNull.Value ? "" : reader["FechaHoraColeccion"].ToString();
+                                obj.ConFechaHoraRecepcionROM = reader["FechaRecepcionROM"] == DBNull.Value ? "" : reader["FechaRecepcionROM"].ToString();
+                                obj.ConFechaHoraRecepcionLAB = reader["FechaHoraRecepcionLAB"] == DBNull.Value ? "" : reader["FechaHoraRecepcionLAB"].ToString();
+                                obj.ConFechaHoravalidado = reader["FechaHoraValidado"] == DBNull.Value ? "" : reader["FechaHoraValidado"].ToString();
+                                obj.ConMuestraConforme = reader["MuestraConforme"] == DBNull.Value ? "" : reader["MuestraConforme"].ToString();
+                                obj.criteriosRechazo = reader["CriteriosRechazo"].ToString();
+                                //obj.ObservacionRechazo = reader["ObservacionRechazo"].ToString();
+                                obj.ConnResultado = reader["convResultado"] == DBNull.Value ? "" : reader["convResultado"].ToString();
+                                obj.ConEstatusE = reader["EstatusResultado"] == DBNull.Value ? "" : reader["EstatusResultado"].ToString();
+                                listaOrdenes.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaOrdenes;
+        }
+
+        public List<Enfermedad> GetListaEnfermedadByLaboratorio(int idLaboratorio)
+        {
+            var listaEnfermedad = new List<Enfermedad>();
+            var cnn = ConfigurationManager.AppSettings["cnn"]; ;
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_EnfermedadByEstablecimiento", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    //comando.BeginExecuteNonQuery();
+                    comando.Parameters.Add(new SqlParameter("@idLaboratorio", System.Data.SqlDbType.Int)).Value = idLaboratorio;
+                    
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Enfermedad();
+                                obj.idEnfermedad = (int)reader["idEnfermedad"];
+                                obj.nombre = reader["nombre"].ToString();
+                                listaEnfermedad.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaEnfermedad;
         }
     }
 }
