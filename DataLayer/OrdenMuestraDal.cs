@@ -1916,6 +1916,7 @@ namespace DataLayer
                     InputParameterAdd.Varchar(objCommand, "interpretacion", item.interpretacion);
                     InputParameterAdd.Int(objCommand, "RegistraryFinalizar", item.RegistroyFinalizacion);
                     InputParameterAdd.Int(objCommand, "idPlataforma", item.Plataforma);
+                    InputParameterAdd.DateTime(objCommand, "fecharesultado", item.fecharesultado);
                     ExecuteNonQuery(objCommand);
                 }
             }

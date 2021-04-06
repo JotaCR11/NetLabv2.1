@@ -1449,3 +1449,8 @@ $(".ficha").click(function (e) {
             }
         });
 });
+
+function CargarDTvalidacion() {
+    console.log("ValidarResultado.js", "1234");
+    $("#fechaValidacion").setDatePickerWithMaxValue();
+}
