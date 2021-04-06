@@ -597,7 +597,7 @@ namespace NetLab.Controllers
             return PartialView("_Editar_MaterialCovid", material);
         }
         [HttpPost]
-        public ActionResult EditarMaterialCovid(PEEDMaterialCOVID model)
+        public ActionResult EditarMaterialCovid(PEEDMaterialCovid model)
         {
             _repoPEED.EditarMaterialCovid(model);
             return RedirectToAction("ObtenerMaterialesCovid", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
