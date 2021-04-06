@@ -3451,14 +3451,32 @@ namespace DataLayer
                     comando.Parameters.Add(new SqlParameter("@nombrePaciente", System.Data.SqlDbType.VarChar)).Value = nombrePaciente;
                     comando.Parameters.Add(new SqlParameter("@apellidoPaterno", System.Data.SqlDbType.VarChar)).Value = apellidoPaterno;
                     comando.Parameters.Add(new SqlParameter("@apellidoMaterno", System.Data.SqlDbType.VarChar)).Value = apellidoMaterno;
+                    //comando.Parameters.Add(new SqlParameter("@datoClinico", System.Data.SqlDbType.Int)).Value = 1;
                     comando.CommandTimeout = 0;
                     try
                     {
                         var reader = comando.ExecuteReader();
                         if (reader.HasRows)
                         {
+                            //var test = reader.GetValue(1);
+                            //Dictionary<string, string> objvalor = new Dictionary<string, string>();
+                            //    for (int i = 0; i < reader.FieldCount; i++)
+                            //    {
+                            //        //var nombrecolumna =reader.GetName(i);
+                            //        //var valor = reader[nombrecolumna].ToString();
+                            //        var valor = reader.;
+                            //        objvalor.Add(reader.GetName(i), reader.GetValue(i).ToString());
+                            //    }
                             while (reader.Read())
                             {
+                                //for (int i = 0; i < reader.FieldCount; i++)
+                                //{
+                                //    var test = reader.GetValue(reader.Depth).ToString();
+                                //    var testnombre = reader.GetName(reader.Depth).ToString();
+                                //    objvalor.Add(test, testnombre);
+                                //}
+
+
                                 var obj = new EnfermedadResultados();
                                 obj.ConFechaSolicitud = reader["FechaSolicitud"].ToString();
                                 obj.codigoOrden = reader["codigoOrden"].ToString();

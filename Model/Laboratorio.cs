@@ -69,10 +69,10 @@ namespace Model
 
         public string nombreMicroRED { get; set; }
         public int IdLabIns { get; set; }
-        public string AnteriorNombre { get; set; }
-        public byte[] AnteriorLogoRegional { get; set; } 
-        public byte[] AnteriorLogo { get; set; }
-        public byte[] AnteriorSello { get; set; }
-        public DateTime fechaRegistro { get; set; }
+        //public string AnteriorNombre { get; set; }
+        //public byte[] AnteriorLogoRegional { get; set; } 
+        //public byte[] AnteriorLogo { get; set; }
+        //public byte[] AnteriorSello { get; set; }
+        //public DateTime fechaRegistro { get; set; }
     }
 }

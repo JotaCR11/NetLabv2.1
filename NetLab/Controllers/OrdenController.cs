@@ -362,8 +362,8 @@ namespace NetLab.Controllers
             }
             else
             {
-                Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns != 1).ToList();
-                laboratorioList = laboratorioList.FindAll(p => p.IdLabIns != 1).ToList();
+                Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns > 1).ToList();
+                laboratorioList = laboratorioList.FindAll(p => p.IdLabIns > 1).ToList();
             }
 
             return Json(laboratorioList, JsonRequestBehavior.AllowGet);
