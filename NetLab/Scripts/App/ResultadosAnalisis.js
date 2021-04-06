@@ -1044,14 +1044,9 @@ function verDetalle() {
     document.getElementById("divDetalle").innerHTML = "";
     var selectedElements = [];
     var idPlataforma = $('#ListaPlataforma').val();
+    var estatusE = $('#estatusE').val();
 
-    //var nombreLocal = $('#nombreLocal').val();
-    //var validaLabo = false;
-    //if (nombreLocal == 'INS VIRUS RESPIRATORIO' || nombreLocal == 'HOSPITAL NACIONAL ALBERTO SABOGAL SOLOGUREN DE LA RED ASISTENCIAL SABOGAL') {
-    //    validaLabo = true;
-    //}
-
-    if (idPlataforma == -1) {
+    if (idPlataforma == -1 && estatusE < 9) {
         jAlert('Seleccione Plataforma de procesamiento', 'Alerta!');
         $("#resultados").attr('checked', false);
         return false;

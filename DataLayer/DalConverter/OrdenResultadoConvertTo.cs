@@ -121,7 +121,9 @@ namespace DataLayer.DalConverter
                 fechaObtencion = GetString(row, "fechaObtencion"),
                 FechaResultado = GetString(row, "FechaResultado"),
                 Resultado = GetString(row, "Resultado"),
-                nroInforme = GetString(row, "nroInforme")
+                nroInforme = GetString(row, "nroInforme"),
+                Examen = GetString(row, "Examen"),
+                tipoMuestra = GetString(row, "Muestra")
             };
         }
         public static CargoUsuarioEstablecimiento CargoUsuarioEstablecimiento(DataTable dataTable)
