@@ -1794,7 +1794,7 @@ namespace NetLab.Controllers
         }
 
         public ActionResult ConsultaExternaLaboratorioDestino(string esFechaRegistro, string fechaDesde, string fechaHasta, string codigoOrden,
-            string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaterno, string apellidoMaterno, string esDatoClinico)
+            string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaterno, string apellidoMaterno)
         {
             var bl = new ConsultaResultadosBl();
             var ordenes = bl.GetOrdenesConsultaExternaLabDestino(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, Convert.ToInt32(esFechaRegistro), fechaDesde, fechaHasta, codigoOrden,
