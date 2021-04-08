@@ -90,7 +90,7 @@
                     <!--</div>-->
                 </td>
                 @*Juan Muga - permitir ingreso manual en datepicker - sacar onkeydown="return false;"*@
-                <td>@Html.TextBox("fechaEnvio" + idRow, item.fechaEnvioToString, new { @class = "datepickerTelerik dateOnly form-control input-sm", style = "max-width:100px", autocomplete = "off" })</td>
+                <td>@Html.TextBox("fechaEnvio" + idRow, item.fechaEnvioToString, new { @class = "datepickerTelerikxxx form-control input-sm dtfechaobtencion", style = "max-width:100px", autocomplete = "off" })</td>
                 <td>@Html.TextBox("horaEnvio" + idRow, item.horaEnvioToString, new { @class = "timepicker form-control input-sm", style = "max-width:100px" })</td>
                 @*JRCR-REQ01*@
                 @Html.HiddenFor(model => item.Material.descripcion, new { @class = "dis-none" })
