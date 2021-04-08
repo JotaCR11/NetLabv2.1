@@ -578,7 +578,7 @@ namespace NetLab.Controllers
         public ActionResult ObtenerMaterialesCovid(int idPanel, bool inicial, string filtro)
         {
             var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesCovid(idPanel) : _repoPEED.ObtenerMaterialesCovid(idPanel, filtro);
-            return PartialView("_MaterialesCOVID", lista);
+            return PartialView("Covid/_MaterialesCOVID", lista);
         }
 
         public ActionResult ObtenerMaterialesCovidSoloLectura(int idPanel, bool inicial, string filtro)

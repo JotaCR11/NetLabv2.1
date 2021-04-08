@@ -187,19 +187,6 @@ namespace Core.Modelo
             public int IdPanel { get; set; }
 
             public string NroCodigo { get; set; }
-            public bool EspecieF { get; set; }//Falciparum
-            public bool EspecieV { get; set; }//Vivax
-            public bool EspecieNegativo { get; set; }
-            public double EspeciePeso { get; set; }
-            public bool EstadioFS { get; set; }//Falciparum-Sexuado
-            public bool EstadioFA { get; set; }//Falciparum-Asexuado
-            public bool EstadioVS { get; set; }//Vivax-Sexuado
-            public bool EstadioVA { get; set; }//Vivax-Asexuado
-            public bool EstadioNegativo { get; set; }
-            public double EstadioPeso { get; set; }
-            public int DensidadFA { get; set; }//Falciparum-Asexuado
-            public int DensidadVA { get; set; }//Vivax-Asexuado
-            public double DensidadPeso { get; set; }
             public int Estado { get; set; }
             public int Orden { get; set; }
             public string Respuesta { get; set; }
@@ -222,16 +209,6 @@ namespace Core.Modelo
 
             public string NroCodigo { get; set; }
             public int Orden { get; set; }
-            public bool EspecieFEvaluado { get; set; }//Falciparum
-            public bool EspecieVEvaluado { get; set; }//Vivax
-            public bool EspecieNegativoEvaluado { get; set; }
-            public bool EstadioFSEvaluado { get; set; }//Falciparum-Sexuado
-            public bool EstadioFAEvaluado { get; set; }//Falciparum-Asexuado
-            public bool EstadioVSEvaluado { get; set; }//Vivax-Sexuado
-            public bool EstadioVAEvaluado { get; set; }//Vivax-Asexuado
-            public bool EstadioNegativoEvaluado { get; set; }
-            public int DensidadFAEvaluado { get; set; }//Falciparum-Asexuado
-            public int DensidadVAEvaluado { get; set; }//Vivax-Asexuado
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
             public string Respuesta { get; set; }

@@ -993,9 +993,9 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 var dbmaterial = db.SingleById<PEEDPanelLaboratorioMaterialCovid>(material.IdPanelLaboratorioMaterialCovid);
-                //dbmaterial.Respuesta = material.Respuesta;
-
-                //db.Update(dbmaterial);
+                dbmaterial.Respuesta = material.Respuesta;
+                
+                db.Update(dbmaterial);
             }
         }
 
