@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -68,7 +69,8 @@ namespace Model.ViewModels
         {
             get
             {
-                return string.IsNullOrWhiteSpace(FechaObtencion) ? DateTime.Now : DateTime.Parse(FechaObtencion);
+                CultureInfo provider = CultureInfo.InvariantCulture;
+                return string.IsNullOrWhiteSpace(FechaObtencion) ? DateTime.Now : DateTime.ParseExact(FechaObtencion, "MM/dd/yyyy", provider);
             }
         }
         public DateTime HoraObtencionDT

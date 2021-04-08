@@ -177,18 +177,19 @@ namespace Core.Modelo
             public List<PEEDPanelLaboratorio> Paneles { get; set; }
         }
         [PrimaryKey("idMaterialCovid", AutoIncrement = true)]
-        public class PEEDMaterialCOVID : PEEDBase
+        public class PEEDMaterialCovid : PEEDBase
         {
-            public int idMaterialCovid { get; set; }
+            public int IdMaterialCovid { get; set; }
+
             [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
             public PEEDPanel Panel { get; set; }
             [ForeignKey("IdPanel")]
             public int IdPanel { get; set; }
+
             public string NroCodigo { get; set; }
-            public string Respuesta { get; set; }
             public int Estado { get; set; }
             public int Orden { get; set; }
-
+            public string Respuesta { get; set; }
         }
         [PrimaryKey("IdPanelLaboratorioMaterialCovid", AutoIncrement = true)]
         public class PEEDPanelLaboratorioMaterialCovid : PEEDBase
@@ -201,17 +202,16 @@ namespace Core.Modelo
             [ForeignKey("IdPanelLaboratorio")]
             public int IdPanelLaboratorio { get; set; }
             //Material Evaluador - para obtener la relacion entre evaluador y evaluado
-            [Reference(ReferenceType.OneToOne, ColumnName = "idMaterialCovid", ReferenceMemberName = "idMaterialCovid")]
-            public PEEDMaterialCOVID MaterialEvaluador { get; set; }
-            [ForeignKey("idMaterialCovid")]
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterialCovid", ReferenceMemberName = "IdMaterialCovid")]
+            public PEEDMaterialCovid MaterialEvaluador { get; set; }
+            [ForeignKey("IdMaterialCovid")]
             public int IdMaterialCovid { get; set; }
 
             public string NroCodigo { get; set; }
             public int Orden { get; set; }
-            public string Respuesta { get; set; }
-
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
+            public string Respuesta { get; set; }
             [Ignore]
             public int IdPanel { get; set; }
         }
