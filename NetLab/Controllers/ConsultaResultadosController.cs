@@ -1427,11 +1427,11 @@ namespace NetLab.Controllers
                 if (dt.Rows.Count > 0)
                 {
                     dt.TableName = "Base Resultados";
-                    dt.Columns.Remove("estatusE");
+                    //dt.Columns.Remove("estatusE");
                     dt.Columns.Remove("idOrden");
-                    dt.Columns.Remove("idOrdenExamen");
-                    dt.Columns.Remove("idLaboratorioDestino");
-                    dt.Columns.Remove("idPruebaRapidaKobo");
+                    //dt.Columns.Remove("idOrdenExamen");
+                    //dt.Columns.Remove("idLaboratorioDestino");
+                    //dt.Columns.Remove("idPruebaRapidaKobo");
                     using (XLWorkbook wb = new XLWorkbook())
                     {
                         wb.Worksheets.Add(dt);
@@ -1794,13 +1794,13 @@ namespace NetLab.Controllers
         }
 
         public ActionResult ConsultaExternaLaboratorioDestino(string esFechaRegistro, string fechaDesde, string fechaHasta, string codigoOrden,
-            string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaterno, string apellidoMaterno)
+            string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaterno, string apellidoMaterno, string esDatoClinico)
         {
+            int _esDatoClinico = Convert.ToInt32(esDatoClinico);
             var bl = new ConsultaResultadosBl();
             var ordenes = bl.GetOrdenesConsultaExternaLabDestino(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, Convert.ToInt32(esFechaRegistro), fechaDesde, fechaHasta, codigoOrden,
-                                                                codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno);
-            var dt = ConvertToDataTable(ordenes);
-            return ExportarExcelResultados(dt);
+                                                                codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno, _esDatoClinico);
+            return ExportarExcelResultados(ordenes);
             //var exportarExcel = dt.Columns.Count > 10;
             //if (exportarExcel)
             //{

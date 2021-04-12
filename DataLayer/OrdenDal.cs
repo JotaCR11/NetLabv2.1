@@ -3425,114 +3425,31 @@ namespace DataLayer
             ExecuteNonQuery(objCommand);
         }
 
-        public List<EnfermedadResultados> GetOrdenesConsultaExternaLabDestino(int idUsuario, int idEstablecimiento, int tipoFecha, 
+        public DataTable GetOrdenesConsultaExternaLabDestino(int idUsuario, int idEstablecimiento, int tipoFecha, 
             string fechaDesde, string fechaHasta, string codigoOrden, string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, 
-            string nombrePaciente, string apellidoPaterno, string apellidoMaterno)
+            string nombrePaciente, string apellidoPaterno, string apellidoMaterno, int esDatoClinico)
         {
-            var listaOrdenes = new List<EnfermedadResultados>();
-            var cnn = ConfigurationManager.AppSettings["cnn"];
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            var objCommand = GetSqlCommand("pNLS_ConsultaResultadosLabDestino");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Int(objCommand, "tipoFecha", tipoFecha);
+            InputParameterAdd.Varchar(objCommand, "fechaDesde", fechaDesde);
+            InputParameterAdd.Varchar(objCommand, "fechaHasta", fechaHasta);
+            InputParameterAdd.Varchar(objCommand, "codigoOrden", codigoOrden);
+            InputParameterAdd.Varchar(objCommand, "codigoMuestra", codigoMuestra);
+            InputParameterAdd.Varchar(objCommand, "nroDocumento", nroDocumento);
+            InputParameterAdd.Int(objCommand, "idEnfermedad", idEnfermedad);
+            InputParameterAdd.Varchar(objCommand, "idExamen", idExamen);
+            InputParameterAdd.Varchar(objCommand, "nombrePaciente", nombrePaciente);
+            InputParameterAdd.Varchar(objCommand, "apellidoPaterno", apellidoPaterno);
+            InputParameterAdd.Varchar(objCommand, "apellidoMaterno", apellidoMaterno);
+            InputParameterAdd.Int(objCommand, "datoClinico", esDatoClinico);
+            DataTable dataTable = Execute(objCommand);
+            if (dataTable.Rows.Count == 0)
             {
-                using (SqlCommand comando = new SqlCommand("pNLS_ConsultaResultadosLabDestino", conexion))
-                {
-                    conexion.Open();
-                    comando.CommandType = System.Data.CommandType.StoredProcedure;
-                    //comando.BeginExecuteNonQuery();
-                    comando.Parameters.Add(new SqlParameter("@idUsuario", System.Data.SqlDbType.Int)).Value = idUsuario;
-                    comando.Parameters.Add(new SqlParameter("@idEstablecimiento", System.Data.SqlDbType.Int)).Value = idEstablecimiento;
-                    comando.Parameters.Add(new SqlParameter("@tipoFecha", System.Data.SqlDbType.Int)).Value = tipoFecha;
-                    comando.Parameters.Add(new SqlParameter("@fechaDesde", System.Data.SqlDbType.VarChar)).Value = fechaDesde;
-                    comando.Parameters.Add(new SqlParameter("@fechaHasta", System.Data.SqlDbType.VarChar)).Value = fechaHasta;
-                    comando.Parameters.Add(new SqlParameter("@codigoOrden", System.Data.SqlDbType.VarChar)).Value = codigoOrden;
-                    comando.Parameters.Add(new SqlParameter("@codigoMuestra", System.Data.SqlDbType.VarChar)).Value = codigoMuestra;
-                    comando.Parameters.Add(new SqlParameter("@nroDocumento", System.Data.SqlDbType.VarChar)).Value = nroDocumento;
-                    comando.Parameters.Add(new SqlParameter("@idEnfermedad", System.Data.SqlDbType.Int)).Value = idEnfermedad;
-                    comando.Parameters.Add(new SqlParameter("@idExamen", System.Data.SqlDbType.VarChar)).Value = idExamen;
-                    comando.Parameters.Add(new SqlParameter("@nombrePaciente", System.Data.SqlDbType.VarChar)).Value = nombrePaciente;
-                    comando.Parameters.Add(new SqlParameter("@apellidoPaterno", System.Data.SqlDbType.VarChar)).Value = apellidoPaterno;
-                    comando.Parameters.Add(new SqlParameter("@apellidoMaterno", System.Data.SqlDbType.VarChar)).Value = apellidoMaterno;
-                    //comando.Parameters.Add(new SqlParameter("@datoClinico", System.Data.SqlDbType.Int)).Value = 1;
-                    comando.CommandTimeout = 0;
-                    try
-                    {
-                        var reader = comando.ExecuteReader();
-                        if (reader.HasRows)
-                        {
-                            //var test = reader.GetValue(1);
-                            //Dictionary<string, string> objvalor = new Dictionary<string, string>();
-                            //    for (int i = 0; i < reader.FieldCount; i++)
-                            //    {
-                            //        //var nombrecolumna =reader.GetName(i);
-                            //        //var valor = reader[nombrecolumna].ToString();
-                            //        var valor = reader.;
-                            //        objvalor.Add(reader.GetName(i), reader.GetValue(i).ToString());
-                            //    }
-                            while (reader.Read())
-                            {
-                                //for (int i = 0; i < reader.FieldCount; i++)
-                                //{
-                                //    var test = reader.GetValue(reader.Depth).ToString();
-                                //    var testnombre = reader.GetName(reader.Depth).ToString();
-                                //    objvalor.Add(test, testnombre);
-                                //}
-
-
-                                var obj = new EnfermedadResultados();
-                                obj.ConFechaSolicitud = reader["FechaSolicitud"].ToString();
-                                obj.codigoOrden = reader["codigoOrden"].ToString();
-                                obj.codigoMuestra = reader["codificacion"].ToString();
-                                obj.nroOficio = reader["Oficio"].ToString();
-                                obj.ConDepartamentoOrigen = reader["EESSDepOrigen"].ToString();
-                                obj.ConProvinciaOrigen = reader["EESSProvOrigen"].ToString();
-                                obj.ConDistritoOrigen = reader["EESSDistOrigen"].ToString();
-                                obj.ConDisaOrigen = reader["EESSDisaOrigen"].ToString();
-                                obj.ConRedOrigen = reader["EESSRedOrigen"].ToString();
-                                obj.ConMicroRedOrigen = reader["EESSMicroRedOrigen"].ToString();
-                                obj.ConEstablecimientoSolicitante = reader["EstablecimientoOrigen"].ToString();
-                                obj.ConDepartamentoDestino = reader["EESSDepDestino"].ToString();
-                                obj.ConProvinciaDestino = reader["EESSProvDestino"].ToString();
-                                obj.ConDistritoDestino = reader["EESSDistDestino"].ToString();
-                                obj.ConDisaDestino = reader["EESSDisaDestino"].ToString();
-                                obj.ConRedDestino = reader["EESSRedDestino"].ToString();
-                                obj.ConMicroRedDestino = reader["EESSMicroRedDestino"].ToString();
-                                obj.nombreEstablecimiento = reader["EESS_LAB_Destino"].ToString();
-                                obj.nroDocumento = reader["DocIdentidad"].ToString();
-                                obj.ConfechaNacimiento = reader["fechaNacimiento"].ToString();
-                                obj.nombrePaciente = reader["nombrePaciente"].ToString();
-                                obj.EdadAnios = (int)reader["edad"];
-                                obj.ConSexo = reader["SexoPaciente"].ToString();
-                                obj.ConTipoMuestra = reader["TipoMuestra"].ToString();
-                                obj.nombreEnfermedad = reader["Enfermedad"].ToString();
-                                obj.nombreExamen = reader["nombreExamen"].ToString();
-                                obj.ConComponente = reader["Componente"] == DBNull.Value ? "" : reader["Componente"].ToString();
-                                obj.fechaRegistro = (DateTime)reader["fechaRegistroOrden"];
-                                obj.ConFechaHoraColeccion = reader["FechaHoraColeccion"] == DBNull.Value ? "" : reader["FechaHoraColeccion"].ToString();
-                                obj.ConFechaHoraRecepcionROM = reader["FechaRecepcionROM"] == DBNull.Value ? "" : reader["FechaRecepcionROM"].ToString();
-                                obj.ConFechaHoraRecepcionLAB = reader["FechaHoraRecepcionLAB"] == DBNull.Value ? "" : reader["FechaHoraRecepcionLAB"].ToString();
-                                obj.ConFechaHoravalidado = reader["FechaHoraValidado"] == DBNull.Value ? "" : reader["FechaHoraValidado"].ToString();
-                                obj.ConMuestraConforme = reader["MuestraConforme"] == DBNull.Value ? "" : reader["MuestraConforme"].ToString();
-                                obj.criteriosRechazo = reader["CriteriosRechazo"].ToString();
-                                //obj.ObservacionRechazo = reader["ObservacionRechazo"].ToString();
-                                obj.ConnResultado = reader["convResultado"] == DBNull.Value ? "" : reader["convResultado"].ToString();
-                                obj.ConEstatusE = reader["EstatusResultado"] == DBNull.Value ? "" : reader["EstatusResultado"].ToString();
-                                listaOrdenes.Add(obj);
-                            }
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        conexion.Close();
-                        conexion.Dispose();
-                        throw ex;
-                    }
-                    finally
-                    {
-                        conexion.Close();
-                        conexion.Dispose();
-                    }
-                }
+                return null;
             }
-            return listaOrdenes;
+            return dataTable;
         }
 
         public List<Enfermedad> GetListaEnfermedadByLaboratorio(int idLaboratorio)
