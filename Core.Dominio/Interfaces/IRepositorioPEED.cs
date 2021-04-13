@@ -1,6 +1,7 @@
 ﻿using Core.Modelo;
 using System;
 using System.Collections.Generic;
+using static Core.Comun.Enums;
 using static Core.Modelo.PEED;
 using VM = Core.Modelo.VMPEED;
 
@@ -69,6 +70,7 @@ namespace Core.Dominio.Interfaces
         bool VerificarIngresoResultadosEvaluadoCovid(int idPanel);
         void EditarMaterialEvaluadoCovid(PEEDPanelLaboratorioMaterialCovid material);
         Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterialCovid>> ObtenerResultadosDePanelCovid(int idPanelLaboratorio);
+        PEEDEnfermedad ObtenerEnfermedadPorEvaluacion(int idEvaluacion);
         void CargarPanelDesdeExcel(int idpanel, string rutaarchivo, int idusuarioregistro);
     }
 }

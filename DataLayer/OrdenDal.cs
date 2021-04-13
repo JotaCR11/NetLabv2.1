@@ -1191,7 +1191,8 @@ namespace DataLayer
                     Examen = new Examen
                     {
                         nombre = Converter.GetString(row, "examen_nombre"),
-                        idExamen = Converter.GetGuid(row, "examen_idExamen")
+                        idExamen = Converter.GetGuid(row, "examen_idExamen"),
+                        idExamenAgrupado = Converter.GetInt(row, "idExamenAgrupado")
                     },
                     IdTipoMuestra = Converter.GetInt(row, "idTipoMuestra"),
                     ordenMuestraList = new List<OrdenMuestra>()
