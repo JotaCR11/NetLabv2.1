@@ -242,14 +242,14 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
             }
         }
 
-        public List<EnfermedadResultados> GetOrdenesConsultaExternaLabDestino(int idUsuario, int idEstablecimiento, int tipoFecha,
+        public DataTable GetOrdenesConsultaExternaLabDestino(int idUsuario, int idEstablecimiento, int tipoFecha,
             string fechaDesde, string fechaHasta, string codigoOrden, string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen,
-            string nombrePaciente, string apellidoPaterno, string apellidoMaterno)
+            string nombrePaciente, string apellidoPaterno, string apellidoMaterno, int esDatoClinico)
         {
             using (var ordenDal = new OrdenDal())
             {
                 return ordenDal.GetOrdenesConsultaExternaLabDestino(idUsuario, idEstablecimiento, tipoFecha, fechaDesde, fechaHasta, 
-                codigoOrden, codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno);
+                codigoOrden, codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno, esDatoClinico);
             }
         }
 
