@@ -9,7 +9,7 @@ namespace BusinessLayer.Interfaces
         List<LaboratorioVMSelect> GetLaboratoriosByTextoBusqueda(string textoBusqueda, int idUsuario);
         List<LaboratorioVMSelect> GetLaboratoriosByTextoBusqueda(string textoBusqueda, int idUsuario, Guid idExamen);
         List<Laboratorio> GetLaboratoriosByNombre(string nombre);
-        Laboratorio GetLaboratorioById(int id);
+        Laboratorio GetLaboratorioById(int id, string idOrdenExamen = null);
         List<Laboratorio> GetLaboratoriosAllByTextoBusqueda(string textoBusqueda);
         void UpdateLaboratorio(Laboratorio laboratorio);
 
