@@ -1537,6 +1537,12 @@ namespace NetLab.Controllers
 
             return PartialView("_FormPopupEnfermedadExamen");
         }
+
+        public ActionResult ShowPopupNuevoEnfermedadExamenVerificado()
+        {
+            ViewBag.DesdeVerificado = true;
+            return ShowPopupNuevoEnfermedadExamen();
+        }
         /// <summary>
         /// Descripción: Controlador usado para mostrar el popup de Enfermedades.
         /// Formulario enlazado _FormPopupMaterial

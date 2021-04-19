@@ -1117,6 +1117,7 @@ namespace DataLayer
             var ordenMaterialDataTable = dataSet.Tables[3];
             var enfermedadDataTable = dataSet.Tables[4];
             var opcionDataTable = dataSet.Tables[5];
+            var insviresEESSDataTable = dataSet.Tables[6];
 
             #region Orden
 
@@ -1244,6 +1245,13 @@ namespace DataLayer
 
             #endregion
 
+            Establecimiento insvires = new Establecimiento();
+            foreach (DataRow row in insviresEESSDataTable.Rows)
+            {
+                insvires.IdEstablecimiento = Converter.GetInt(row, "eess_id");
+                insvires.Nombre = Converter.GetString(row, "eess_nombre");
+            }
+
             #region OrdenMaterial
 
             orden.ordenMaterialList = new List<OrdenMaterial>();
@@ -1274,7 +1282,13 @@ namespace DataLayer
                         volumen = Converter.GetDecimal(row, "volumen")
                     },
                     ordenMuestra = new OrdenMuestra(),
-                    Laboratorio = new Laboratorio(),
+                    Laboratorio = idEstablecimiento == 991 ?
+                                new Laboratorio
+                                {
+                                    IdLaboratorio = 995,
+                                    Nombre = insvires.Nombre
+                                }
+                                : new Laboratorio(),
                     OrdenExamen = new OrdenExamen
                     {
                         Enfermedad = new Enfermedad

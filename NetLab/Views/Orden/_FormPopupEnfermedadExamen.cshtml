@@ -172,75 +172,30 @@
     @*JRCR-REQ01*@
     @Html.Hidden("idMaterial", 0)
     <div class="divRow" style="display:none;">
-        @*<div style="clear: both; float: left">
-                @Html.Label("Material:", htmlAttributes: new { @class = "labelPopup" })
-            </div>*@
         <div id="dvPopupMaterial" style="float: left; width: 300px">
-            @*@Html.Partial("_Material", new List<Model.Material>())*@
         </div>
-        @*<div class="obligatorio">
-                <span>*</span>
-            </div>*@
     </div>
     <!--Volumen Muestra Colectada-->
     @*JRCR-REQ01*@
     @Html.Hidden("volumenPopup", 1)
     @Html.Hidden("volumenNoPrecisaPopup", false)
-    @*<div class="divRow">
-            <div style="clear: both; float: left">
-                @Html.Label("Volumen Muestra Colectada:", htmlAttributes: new { @class = "labelPopup" })
-            </div>
-            <div style="float: left">
-                <input id="volumenPopup" class="formFecha" name="volumenPopup" type="number" value="1" min="0.10" max="100" step="0.10" />
-            </div>
-            <div class="obligatorio">
-                <span>*</span>
-            </div>
-            <div style="float: left; margin-left: 5px">
-                <input type="checkbox" name="volumenNoPrecisaPopup" id="volumenNoPrecisaPopup" />
-                <label for="volumenNoPrecisaPopup">No Precisa</label>
-            </div>
-        </div>*@
     <!--Cantidad-->
     @*JRCR-REQ01*@
     @Html.Hidden("cantidadPopup", 1)
     @Html.Hidden("tipoMaterialPopup", 1)
+
+    <!--Motivo y otro Campo-->
     @*<div class="divRow">
-            <div style="clear: both; float: left">
-                @Html.Label("Cantidad:", htmlAttributes: new { @class = "labelPopup" })
-            </div>
-            <div style="float: left">
-                <input id="cantidadPopup" class="formFecha" name="cantidadPopup" type="number" value="1" min="1" max="100" step="1" />
-            </div>
-            <div class="obligatorio">
-                <span>*</span>
-            </div>
-            <div style="float: left; margin-left: 5px">
-                <select id="tipoMaterialPopup" name="tipoMaterialPopup" style="width:150px;">
-                    <option value="1" selected="selected">Muestra Primaria</option>
-                    <option value="2">Alícuota</option>
-                </select>
-            </div>
-        </div>*@
-    <!--Fecha hora envio-->
-    @*<div class="invisible divRow">
         <div style="clear: both; float: left">
-            @Html.Label("Fecha/Hora de Envío:", htmlAttributes: new { @class = "labelPopup" })
+            @Html.Label("Motivo:", htmlAttributes: new { @class = "labelPopup" })
         </div>
-        <div style="float: left">*@
-    @*Juan Muga - permitir ingreso manual en datepicker - sacar onkeydown="return false;"*@
-    @*<input id="fechaEnvioPopup" placeholder="dd/mm/yyyy" class="datepickerTelerik form-control formFecha" autocomplete="off" />
-            </div>
-            <div class="obligatorio">
-                <span>*</span>
-            </div>
-            <div style="float: left; margin-left: 5px">
-                <input id="horaEnvioPopup" placeholder="hh:mm" class="timepicker form-control formFecha" />
-            </div>
-            <div class="obligatorio">
-                <span>*</span>
-            </div>
-        </div>*@
+        <div id="dvPopupTipoMuestra" style="float: left; width: 300px">
+            @Html.DropDownListFor(model => model.Proyecto.IdProyecto, new SelectList(ViewBag.proyectoList, "idProyecto", "nombre"), new { @id = "Proyectoval", @class = "form-control input-sm" })
+        </div>
+        <div class="obligatorio">
+            <span>*</span>
+        </div>
+    </div>*@
     @*Alexander Buchelli - inicio - fecha 24/08/17 - se cambiaron los enlaces por botones*@
     <div id="validacionexamenpacientedivid" class="alert alert-danger" role="alert" style="display:none;">
         <strong>Inválido!</strong> El paciente ya cuenta con este examen.

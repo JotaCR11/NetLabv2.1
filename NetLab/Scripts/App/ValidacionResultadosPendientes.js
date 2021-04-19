@@ -25,11 +25,11 @@
     var idOrden = $("#CodigoOrdenEnvioRespuesta").val();
 
     $.each($("input[name='resultados']:checked"), function () {
-
+        var testdt = kendo.toString($("#fechaValidacion").val(), "dd/MM/yyyy");
         deferred.push($.ajax({
             type: "POST",
             cache: false,
-            url: URL_BASE + "ValidacionResultados/Update?idOrdenExamen=" + $(this).val() + "&comentario=" + comentario + "&esconforme=" + esconforme + "&idOrden=" + idOrden + "&fechavalidacion=" + $("#fechaValidacion").val(),
+            url: URL_BASE + "ValidacionResultados/Update?idOrdenExamen=" + $(this).val() + "&comentario=" + comentario + "&esconforme=" + esconforme + "&idOrden=" + idOrden + "&fechavalidacionstring=" + testdt,//$("#fechaValidacion").val(),
             data: $(this).serialize(),
             failure: function () {
                 ok = false;

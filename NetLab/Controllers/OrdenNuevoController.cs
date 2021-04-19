@@ -43,7 +43,7 @@ namespace NetLab.Controllers
             var paciente = new Paciente();
             using (var coreBl = new CoreBl())
             {
-                    ordenId = coreBl.CrearOrdenInicial(idPaciente, Logueado.idUsuario, tipoRegistro, idPlantilla);
+                    ordenId = coreBl.CrearOrdenInicial(idPaciente, Logueado.idUsuario, tipoRegistro, EstablecimientoSeleccionado.IdEstablecimiento, idPlantilla);
             }
 
             return RedirectToAction("Procesar", new { ordenId, idPaciente });
