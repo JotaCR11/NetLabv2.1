@@ -185,7 +185,7 @@ namespace NetLab.Controllers
             string corte = string.Empty;
             var resultadoBl = new ResultadosBl();
             var fechavalidacion = DateTime.Now;
-            if (string.IsNullOrWhiteSpace(fechavalidacionstring))
+            if (!string.IsNullOrWhiteSpace(fechavalidacionstring))
             {
                 var dtArray = fechavalidacionstring.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries).Select(s => int.Parse(s)).ToArray();
                 fechavalidacion = new DateTime(dtArray[2], dtArray[1], dtArray[0]);
