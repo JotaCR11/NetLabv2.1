@@ -211,7 +211,7 @@
                             @if (ViewBag.EESSSeleccionado == 12127)
                             {
                                 <td>
-                                    @Html.TextBox("fechaValidacion", (string)ViewBag.fechaValidacion, new { id = "fechaValidacion", @class = "form-control fechaValidacion", autocomplete = "off" })
+                                    @Html.TextBox("fechaValidacion", (string)ViewBag.fechaValidacion, "{0:dd/MM/yyyy}", new { id = "fechaValidacion", @class = "form-control fechaValidacion", autocomplete = "off" })
                                 </td>
                             }
                             <td>

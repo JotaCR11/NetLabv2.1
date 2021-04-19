@@ -12,7 +12,7 @@ namespace BusinessLayer
 {
     public interface ICoreBl : IDisposable //Hay que ver bien esto como funciona
     {
-        Guid CrearOrdenInicial(Guid pacienteId, int idUsuario, TipoRegistroOrden tipoRegistro, int plantillaId = 0);
+        Guid CrearOrdenInicial(Guid pacienteId, int idUsuario, TipoRegistroOrden tipoRegistro, int idEstablecimiento, int plantillaId = 0);
         void CrearOrdenExamenCore(CrearOrdenExamenVM model);
         Paciente ObtenerPacientePorId(Guid idpaciente);
         void CrearOrdenDatosClinicos(List<OrdenDatoClinicoCore> datosclinicos, List<CrearOrdenExamenTabla> ordenexamenes);
@@ -27,18 +27,15 @@ namespace BusinessLayer
             instancia = null;
         }
 
-        public Guid CrearOrdenInicial(Guid pacienteId, int idUsuario, TipoRegistroOrden tipoRegistro, int plantillaId = 0)
+        public Guid CrearOrdenInicial(Guid pacienteId, int idUsuario, TipoRegistroOrden tipoRegistro, int idEstablecimiento, int plantillaId = 0)
         {
             var ordenId = Guid.NewGuid();
             using (var dal = new CoreDal())
             {
-                if (plantillaId == 0)
+                dal.CrearOrdenInicial(ordenId, pacienteId, idUsuario, tipoRegistro);
+                if (plantillaId != 0)
                 {
-                    dal.CrearOrdenInicial(ordenId, pacienteId, idUsuario, tipoRegistro);
-                }
-                else
-                {
-                    dal.CrearOrdenConPlantillaInicial(ordenId, plantillaId, pacienteId, idUsuario, tipoRegistro);
+                    dal.CrearOrdenConPlantillaInicial(ordenId, plantillaId, pacienteId, idUsuario, tipoRegistro, idEstablecimiento);
                 }
             }
 

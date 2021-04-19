@@ -312,16 +312,8 @@ namespace DataLayer
         }
 
         #region Plantilla
-        public void CrearOrdenConPlantillaInicial(Guid ordenId, int plantillaId, Guid pacienteId, int idUsuario, TipoRegistroOrden tipoRegistro)
+        public void CrearOrdenConPlantillaInicial(Guid ordenId, int plantillaId, Guid pacienteId, int idUsuario, TipoRegistroOrden tipoRegistro, int idEstablecimiento)
         {
-            var objCommand = GetSqlCommand("pNLI_CrearNuevaOrdenConPlantillaInicialCore");
-            InputParameterAdd.Guid(objCommand, "ordenId", ordenId);
-            InputParameterAdd.Int(objCommand, "plantillaId", plantillaId);
-            InputParameterAdd.Guid(objCommand, "pacienteId", pacienteId);
-            InputParameterAdd.Int(objCommand, "usuarioId", idUsuario);
-            InputParameterAdd.Bit(objCommand, "tipoRegistro", tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION);
-            objCommand.ExecuteNonQuery();
-
             var plantillaObjCommand = GetSqlCommand("pNLS_PlantillaEnfermedadExamenCore");
             InputParameterAdd.Int(plantillaObjCommand, "idPlantilla", plantillaId);
 
@@ -329,18 +321,25 @@ namespace DataLayer
             var ordenExamenes = new List<CrearOrdenExamenVM>();
             foreach (DataRow row in dataTable.Rows)
             {
-                ordenExamenes.Add(new CrearOrdenExamenVM
+                var nuevoOE = new CrearOrdenExamenVM
                 {
                     OrdenId = ordenId,
                     ExamenId = Converter.GetGuid(row, "idExamen"),
                     EnfermedadId = Converter.GetInt(row, "idEnfermedad"),
                     TipoMuestraId = Converter.GetInt(row, "idTipoMuestra"),
                     UsuarioId = idUsuario,
-                    FechaObtencion = DateTime.Now.ToString("MM/dd/yyyy"),
+                    FechaObtencion = DateTime.Now.ToString("yyyy/MM/dd"),
                     HoraObtencion = DateTime.Now.ToString("HH:mm"),
                     //EstablecimientoDestinoId = //aun no seteado, el usuario debe agregarlo luego, verificar
                     TipoRegistro = tipoRegistro
-                });
+                };
+
+                if(idEstablecimiento == 991)
+                {
+                    nuevoOE.EstablecimientoDestinoId = 995;
+                }
+
+                ordenExamenes.Add(nuevoOE);
             }
 
             ordenExamenes.ForEach(x =>

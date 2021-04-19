@@ -570,7 +570,7 @@
     @if (ViewBag.tipoRegistro == Enums.TipoRegistroOrden.EDITAR_ORDEN_DATOCLINICO)
     {
         <fieldset class="default">
-            <legend class="default">Examenes</legend> <div id="dvTblExamen" class="table-responsive div-row-width">
+            <legend class="default">Exámenes</legend> <div id="dvTblExamen" class="table-responsive div-row-width">
                 @Html.Partial("_TblExamenNoEdit", (List<Model.OrdenExamen>)Model.ordenExamenList)
             </div>
         </fieldset>
@@ -585,7 +585,7 @@
     {
         <fieldset class="default">
             <legend class="default">
-                Examenes
+                Exámenes
                 <span>
                     @*<a href="@Url.Action("ShowPopupEnfermedadExamen", "Orden")" id="btnShowPopupEnfermedadExamen" title="Agregar Examen">Agregar</a>*@
                     <button class="btn btn-default btn-sm" href="@Url.Action("ShowPopupEnfermedadExamen", "Orden")" id="btnShowPopupEnfermedadExamen" title="Agregar Examen">
