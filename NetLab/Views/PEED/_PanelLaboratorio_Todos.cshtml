@@ -1,8 +1,18 @@
-﻿@using Core.Modelo;
+﻿@using Core.Modelo;         
 @model List<PEED.PEEDPanelLaboratorio>
 @{
-    var nacionales = Model.Where(x => x.LaboratorioEvaluado.PEECNacional).ToList();
-    var internacionales = Model.Where(x => x.LaboratorioEvaluado.PEECInternacional).ToList();
+    var nacionales = new List<PEED.PEEDPanelLaboratorio>();
+    var internacionales = new List<PEED.PEEDPanelLaboratorio>();
+    var coviditems = new List<PEED.PEEDPanelLaboratorio>();
+    if (ViewBag.Enfermedad == 995)
+    {
+        coviditems = Model;
+    }
+    else
+    {
+        nacionales = Model.Where(x => x.LaboratorioEvaluado.PEECNacional).ToList();
+        internacionales = Model.Where(x => x.LaboratorioEvaluado.PEECInternacional).ToList();
+    }
 }
 <style type="text/css">
     td {
@@ -10,134 +20,10 @@
     }
 </style>
 <input id="usuariosolointer" name="usuariosolointer" type="hidden" value="@((bool)ViewBag.UsuarioSoloInternacional? 1:0)" />
-@if (!(bool)ViewBag.UsuarioSoloInternacional)
+@if (ViewBag.Enfermedad == 995)
 {
-    <ul class="nav nav-tabs">
-        <li role="presentation" class="active"><a data-toggle="tab" href="#divnacional">Nacional</a></li>
-        <li role="presentation"><a data-toggle="tab" href="#divinternacional">Internacional</a></li>
-    </ul>
-
-    <div class="tab-content">
-        @if (nacionales.Any())
-        {
-            <div id="divnacional" class="table-responsive tab-pane fade in active">
-                <table class="table" id="tbllabsasignadosnacional">
-                    <thead>
-                        <tr>
-                            <th>Código de Panel</th>
-                            <th>Ordenamiento</th>
-                            <th>Laboratorio Evaluado</th>
-                            <th>Acciones</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if (nacionales.Any())
-                        {
-                            foreach (var gpanel in nacionales.GroupBy(x => x.Panel.IdEvaluacion))
-                            {
-                                <tr class="info">
-                                    <td colspan="5">Evaluación: @gpanel.First().Panel.NroCodigo</td>
-                                </tr>
-                                foreach (var item in gpanel)
-                                {
-                                    <tr>
-                                        <td>@item.Panel.NroCodigo</td>
-                                        <td>@item.Panel.OrdenamientoString</td>
-                                        <td>@item.LaboratorioEvaluado.Nombre</td>
-                                        <td>
-                                            @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
-                                            {
-                                                @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
-                                                @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
-                                                @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
-                                            }
-                                        </td>
-                                        <td>
-                                            @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
-                                            {
-                                                @Html.ActionLink(" ", "SeeResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "See Results" })
-                                                @Html.ActionLink(" ", "DownloadResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Download Results" })
-                                                @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
-                                            }
-                                        </td>
-                                    </tr>
-                                }
-                            }
-                        }
-                        else
-                        {
-                            <tr>
-                                <td colspan="5">No existen registros.</td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        }
-        @if (internacionales.Any())
-        {
-            <div id="divinternacional" class="table-responsive tab-pane fade">
-                <table class="table" id="tbllabsasignadosinternacional">
-                    <thead>
-                        <tr>
-                            <th>Código de Panel</th>
-                            <th>Ordenamiento</th>
-                            <th>Laboratorio Evaluado</th>
-                            <th>Acciones</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if (internacionales.Any())
-                        {
-                            foreach (var gpanel in internacionales.GroupBy(x => x.Panel.IdEvaluacion))
-                            {
-                                <tr class="info">
-                                    <td colspan="5">Evaluación: @gpanel.First().Panel.NroCodigo</td>
-                                </tr>
-                                foreach (var item in gpanel)
-                                {
-                                    <tr>
-                                        <td>@item.Panel.NroCodigo</td>
-                                        <td>@item.Panel.OrdenamientoString</td>
-                                        <td>@item.LaboratorioEvaluado.Nombre</td>
-                                        <td>
-                                            @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
-                                            {
-                                                @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
-                                                @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
-                                                @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
-                                            }
-                                        </td>
-                                        <td>
-                                            @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
-                                            {
-                                                @Html.ActionLink(" ", "SeeResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "See Results" })
-                                                @Html.ActionLink(" ", "DownloadResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Download Results" })
-                                                @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
-                                            }
-                                        </td>
-                                    </tr>
-                                }
-                            }
-                        }
-                        else
-                        {
-                            <tr>
-                                <td colspan="5">No existen registros.</td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        }
-    </div>
-}
-else
-{
-    <div id="divinternacional" class="table-responsive">
-        <table class="table" id="tbllabsasignadosinternacional2">
+    <div id="divcovid" class="table-responsive tab-pane fade in active">
+        <table class="table" id="tbllabsasignadosnacional">
             <thead>
                 <tr>
                     <th>Código de Panel</th>
@@ -148,9 +34,9 @@ else
                 </tr>
             </thead>
             <tbody>
-                @if (internacionales.Any())
+                @if (coviditems.Any())
                 {
-                    foreach (var gpanel in internacionales.GroupBy(x => x.Panel.IdEvaluacion))
+                    foreach (var gpanel in coviditems.GroupBy(x => x.Panel.IdEvaluacion))
                     {
                         <tr class="info">
                             <td colspan="5">Evaluación: @gpanel.First().Panel.NroCodigo</td>
@@ -162,21 +48,21 @@ else
                                 <td>@item.Panel.OrdenamientoString</td>
                                 <td>@item.LaboratorioEvaluado.Nombre</td>
                                 <td>
-                                            @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
-                                            {
-                                                @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
-                                                @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
-                                                @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
-                                            }
-                                        </td>
-                                        <td>
-                                            @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
-                                            {
-                                                @Html.ActionLink(" ", "SeeResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "See Results" })
-                                                @Html.ActionLink(" ", "DownloadResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Download Results" })
-                                                @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
-                                            }
-                                        </td>
+                                    @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
+                                    {
+                                        @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
+                                        @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                                        @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
+                                    {
+                                        @Html.ActionLink(" ", "SeeResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "See Results" })
+                                        @Html.ActionLink(" ", "DownloadResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Download Results" })
+                                        @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
+                                    }
+                                </td>
                             </tr>
                         }
                     }
@@ -190,6 +76,191 @@ else
             </tbody>
         </table>
     </div>
+}
+else
+{
+    if (!(bool)ViewBag.UsuarioSoloInternacional)
+    {
+        <ul class="nav nav-tabs">
+            <li role="presentation" class="active"><a data-toggle="tab" href="#divnacional">Nacional</a></li>
+            <li role="presentation"><a data-toggle="tab" href="#divinternacional">Internacional</a></li>
+        </ul>
+
+        <div class="tab-content">
+
+            @if (nacionales.Any())
+            {
+                <div id="divnacional" class="table-responsive tab-pane fade in active">
+                    <table class="table" id="tbllabsasignadosnacional">
+                        <thead>
+                            <tr>
+                                <th>Código de Panel</th>
+                                <th>Ordenamiento</th>
+                                <th>Laboratorio Evaluado</th>
+                                <th>Acciones</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (nacionales.Any())
+                            {
+                                foreach (var gpanel in nacionales.GroupBy(x => x.Panel.IdEvaluacion))
+                                {
+                                    <tr class="info">
+                                        <td colspan="5">Evaluación: @gpanel.First().Panel.NroCodigo</td>
+                                    </tr>
+                                    foreach (var item in gpanel)
+                                    {
+                                        <tr>
+                                            <td>@item.Panel.NroCodigo</td>
+                                            <td>@item.Panel.OrdenamientoString</td>
+                                            <td>@item.LaboratorioEvaluado.Nombre</td>
+                                            <td>
+                                                @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
+                                                {
+                                                    @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
+                                                    @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                                                    @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
+                                                {
+                                                    @Html.ActionLink(" ", "SeeResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "See Results" })
+                                                    @Html.ActionLink(" ", "DownloadResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Download Results" })
+                                                    @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5">No existen registros.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            @if (internacionales.Any())
+            {
+                <div id="divinternacional" class="table-responsive tab-pane fade">
+                    <table class="table" id="tbllabsasignadosinternacional">
+                        <thead>
+                            <tr>
+                                <th>Código de Panel</th>
+                                <th>Ordenamiento</th>
+                                <th>Laboratorio Evaluado</th>
+                                <th>Acciones</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (internacionales.Any())
+                            {
+                                foreach (var gpanel in internacionales.GroupBy(x => x.Panel.IdEvaluacion))
+                                {
+                                    <tr class="info">
+                                        <td colspan="5">Evaluación: @gpanel.First().Panel.NroCodigo</td>
+                                    </tr>
+                                    foreach (var item in gpanel)
+                                    {
+                                        <tr>
+                                            <td>@item.Panel.NroCodigo</td>
+                                            <td>@item.Panel.OrdenamientoString</td>
+                                            <td>@item.LaboratorioEvaluado.Nombre</td>
+                                            <td>
+                                                @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
+                                                {
+                                                    @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
+                                                    @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                                                    @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
+                                                {
+                                                    @Html.ActionLink(" ", "SeeResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "See Results" })
+                                                    @Html.ActionLink(" ", "DownloadResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Download Results" })
+                                                    @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5">No existen registros.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div id="divinternacional" class="table-responsive">
+            <table class="table" id="tbllabsasignadosinternacional2">
+                <thead>
+                    <tr>
+                        <th>Código de Panel</th>
+                        <th>Ordenamiento</th>
+                        <th>Laboratorio Evaluado</th>
+                        <th>Acciones</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (internacionales.Any())
+                    {
+                        foreach (var gpanel in internacionales.GroupBy(x => x.Panel.IdEvaluacion))
+                        {
+                            <tr class="info">
+                                <td colspan="5">Evaluación: @gpanel.First().Panel.NroCodigo</td>
+                            </tr>
+                            foreach (var item in gpanel)
+                            {
+                                <tr>
+                                    <td>@item.Panel.NroCodigo</td>
+                                    <td>@item.Panel.OrdenamientoString</td>
+                                    <td>@item.LaboratorioEvaluado.Nombre</td>
+                                    <td>
+                                        @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
+                                        {
+                                            @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
+                                            @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                                            @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
+                                        {
+                                            @Html.ActionLink(" ", "SeeResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "See Results" })
+                                            @Html.ActionLink(" ", "DownloadResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Download Results" })
+                                            @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5">No existen registros.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
 }
 <script type="text/javascript">
     $(function () {

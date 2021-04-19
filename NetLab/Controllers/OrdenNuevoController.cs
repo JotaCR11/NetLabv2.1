@@ -1,4 +1,5 @@
 ﻿using BusinessLayer;
+using BusinessLayer.Plantilla;
 using Enums;
 using Model.Entidades;
 using Model.ViewModels;
@@ -36,13 +37,13 @@ namespace NetLab.Controllers
             return View("Crear", model);
         }
 
-        public ActionResult Crear(Guid idPaciente, string codigoOrden, TipoRegistroOrden tipoRegistro)
+        public ActionResult Crear(Guid idPaciente, string codigoOrden, TipoRegistroOrden tipoRegistro, int idPlantilla = 0)
         {
             Guid ordenId = Guid.Empty;
             var paciente = new Paciente();
             using (var coreBl = new CoreBl())
             {
-                ordenId = coreBl.CrearOrdenInicial(idPaciente, Logueado.idUsuario, tipoRegistro);
+                    ordenId = coreBl.CrearOrdenInicial(idPaciente, Logueado.idUsuario, tipoRegistro, EstablecimientoSeleccionado.IdEstablecimiento, idPlantilla);
             }
 
             return RedirectToAction("Procesar", new { ordenId, idPaciente });
@@ -305,5 +306,23 @@ namespace NetLab.Controllers
 
             return Json(codigosValidos, JsonRequestBehavior.AllowGet);
         }
+
+        #region Plantillas
+        public ActionResult MostrarPlantillas(string idPaciente, string codigoOrden, int? tipoRegistro)
+        {
+            ViewBag.idPaciente = idPaciente;
+            ViewBag.codigoOrden = codigoOrden;
+            ViewBag.tipoRegistro = tipoRegistro;
+
+            var plantillaList = new List<Model.Plantilla>();
+            var plantillaBl = new PlantillaBl();
+
+            if (EstablecimientoSeleccionado == null)
+                return PartialView("_Crear_MostrarPlantillas", plantillaList);
+
+            plantillaList = plantillaBl.GetPlantillaByEstablecimiento(EstablecimientoSeleccionado.IdEstablecimiento);
+            return PartialView("_Crear_MostrarPlantillas", plantillaList);
+        }
+        #endregion
     }
 }

@@ -51,11 +51,11 @@ namespace BusinessLayer
         /// <param name="comentario"></param>
         /// <param name="esConforme"></param>
         /// <param name="idUsuario"></param>
-        public void UpdateDatosResultados(Guid idOrdenExamen, string comentario, int esConforme, int idUsuario)
+        public void UpdateDatosResultados(Guid idOrdenExamen, string comentario, int esConforme, int idUsuario, DateTime? fechavalidacion = null)
         {
             using (var resultadosDal = new ResultadosDal())
             {
-                resultadosDal.UpdateResultado(idOrdenExamen, comentario, esConforme, idUsuario);
+                resultadosDal.UpdateResultado(idOrdenExamen, comentario, esConforme, idUsuario, fechavalidacion);
             }
         }
 

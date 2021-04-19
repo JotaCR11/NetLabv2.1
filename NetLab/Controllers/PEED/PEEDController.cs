@@ -139,6 +139,7 @@ namespace NetLab.Controllers
         public ActionResult ObtenerPaneles(int idEvaluacion, bool inicial, string filtro)
         {
             var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerPaneles(idEvaluacion) : _repoPEED.ObtenerPaneles(idEvaluacion, filtro);
+            //ViewBag.Enfermedad = _repoPEED.ObtenerEnfermedadPorEvaluacion(idEvaluacion);
             return PartialView("_Paneles", lista);
         }
 
@@ -243,6 +244,7 @@ namespace NetLab.Controllers
             //EstablecimientoSeleccionado.IdEstablecimiento
             ViewBag.UsuarioSoloInternacional = Logueado.idUsuario == 3725;
             var items = _repoPEED.ObtenerTodosPanelLaboratorio(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
+            ViewBag.Enfermedad = EstablecimientoSeleccionado.IdEstablecimiento;//(PEEDEnfermedad)EstablecimientoSeleccionado.IdEstablecimiento;
             return PartialView("_PanelLaboratorio_Todos", items);
         }
         public ActionResult EliminarAsignacionPanelLaboratorio(int idPanelLaboratorio)
@@ -597,7 +599,7 @@ namespace NetLab.Controllers
             return PartialView("_Editar_MaterialCovid", material);
         }
         [HttpPost]
-        public ActionResult EditarMaterialCovid(PEEDMaterialCOVID model)
+        public ActionResult EditarMaterialCovid(PEEDMaterialCovid model)
         {
             _repoPEED.EditarMaterialCovid(model);
             return RedirectToAction("ObtenerMaterialesCovid", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });

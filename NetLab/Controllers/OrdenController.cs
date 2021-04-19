@@ -77,15 +77,12 @@ namespace NetLab.Controllers
             //Session["tipoRegistro"] = tipoRegistro == null ? TipoRegistroOrden.SOLO_ORDEN : TipoRegistroOrden.ORDEN_RECEPCION;
             //this.Session["tipoRegistro"] = Enums.TipoRegistroOrden.SOLO_ORDEN_MUESTRA;
 
-            var plantillaList = new List<Plantilla>();
-            var establecimiento = Session["establecimientoSeleccionado"] as Establecimiento;
-            Session["establecimientoActual"] = establecimiento;
+            //var establecimiento = Session["establecimientoSeleccionado"] as Establecimiento;
+            //Session["establecimientoActual"] = establecimiento;
             IPlantillaBl plantillaBl = new PlantillaBl();
 
-            if (establecimiento == null)
-                return PartialView("_FormSeleccionarPlantilla", plantillaList);
-
-            plantillaList = plantillaBl.GetPlantillaByEstablecimiento(establecimiento.IdEstablecimiento);
+            var plantillaList = EstablecimientoSeleccionado.IdEstablecimiento == 0 ? new List<Plantilla>() : plantillaBl.GetPlantillaByEstablecimiento(EstablecimientoSeleccionado.IdEstablecimiento);
+            
             return PartialView("_FormSeleccionarPlantilla", plantillaList);
         }
 
@@ -106,32 +103,20 @@ namespace NetLab.Controllers
         {
             DelSessionOrden();
             Session["idPaciente"] = idPaciente;
-            var ordenBl = new OrdenBl();
-            var establecimiento = (Establecimiento)Session["establecimientoActual"];
-
-            var orden = ordenBl.GetOrdenByIdPlantilla(idPlantilla, establecimiento.IdEstablecimiento, Guid.Parse(idPaciente));
-
             ViewBag.OrdenExistente = false;
-            //if (Session["ordenExamenListAgregados"] != null)
-            //{
-            //    ViewBag.OrdenExistente = true;
-            //}
+            var ordenBl = new OrdenBl();
+            //var establecimiento = (Establecimiento)Session["establecimientoActual"];
+
+            var orden = ordenBl.GetOrdenByIdPlantilla(idPlantilla, EstablecimientoSeleccionado.IdEstablecimiento, Guid.Parse(idPaciente));
 
             ViewBag.tipoRegistro = (TipoRegistroOrden)Session["tipoRegistro"];
 
-            var listaBl = new ListaBl();
-
-            var seguroList = listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoSeguroSalud).
-                ListaDetalle.Select(itemDetalle =>
-                new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) }).ToList();
-
-            ViewBag.seguroList = seguroList;
+            CargarSeguroList();
 
             var establecimientoList = new List<SelectListItem> { new SelectListItem { Text = "", Value = "" } };
             ViewBag.establecimientoList = establecimientoList;
 
-            IProyectoBl proyectoBl = new ProyectoBl();
-            ViewBag.proyectoList = proyectoBl.GetProyectos();
+            CargarProyectos();
 
             var establecimientoBl = new EstablecimientoBl();
             var establecimientosFrecuentes = establecimientoBl.GetEstablecimientosFrecuentesByIdUsuario(((Usuario)Session["UsuarioLogin"]).idUsuario);
@@ -173,7 +158,16 @@ namespace NetLab.Controllers
 
             CargaUbigeoEstablecimiento();
             getDatosFromSession(orden);
-
+            ViewBag.SolicitanteNombre = string.Empty;
+            if (Session["SolicitanteSeleccionadoId"] != null && Session["SolicitanteSeleccionadoNombre"] != null)
+            {
+                //ViewBag.SolicitanteId = solicitanteSeleccionado.FirstOrDefault().Value;
+                orden.solicitante = (string)Session["SolicitanteSeleccionadoId"];
+                ViewBag.SolicitanteNombre = (string)Session["SolicitanteSeleccionadoNombre"];
+                var solicitanteListItem = new List<SelectListItem>();
+                solicitanteListItem.Add(new SelectListItem { Value = orden.solicitante, Text = ViewBag.SolicitanteNombre });
+                ViewBag.Solicitantes = solicitanteListItem;
+            }
             //ViewBag.idEstablecimiento = orden.establecimiento.IdEstablecimiento;
             //ViewBag.nombreEstablecimiento = orden.establecimiento.Nombre;
 
@@ -1542,6 +1536,12 @@ namespace NetLab.Controllers
             ViewBag.tipoMuestraList = new List<TipoMuestra>();
 
             return PartialView("_FormPopupEnfermedadExamen");
+        }
+
+        public ActionResult ShowPopupNuevoEnfermedadExamenVerificado()
+        {
+            ViewBag.DesdeVerificado = true;
+            return ShowPopupNuevoEnfermedadExamen();
         }
         /// <summary>
         /// Descripción: Controlador usado para mostrar el popup de Enfermedades.
