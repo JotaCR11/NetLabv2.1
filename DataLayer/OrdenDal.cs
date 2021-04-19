@@ -3462,7 +3462,7 @@ namespace DataLayer
             DataTable dataTable = Execute(objCommand);
             if (dataTable.Rows.Count == 0)
             {
-                return null;
+                dataTable.TableName= "Base Resultados";
             }
             return dataTable;
         }
