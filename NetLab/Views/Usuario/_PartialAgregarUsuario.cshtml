@@ -24,7 +24,7 @@
             <div class="div-row">
                 @Html.Label("DNI:", new { @class = "label-width" })
                 <div class="control-width" style="display:flex">
-                    @Html.TextBox("txtDni", (string)ViewBag.dni, new { id = "txtDniAgregar", @class = "form-control", maxlength = 8, onkeypress = "return isNumberKey(event)", onpaste = "return false" })
+                    @Html.TextBox("txtDni", (string)ViewBag.dni, new { id = "txtDniAgregar", @class = "form-control", maxlength = 9, onkeypress = "return isNumberKey(event)", onpaste = "return false" })
                     <div class="obligatorio">
                         <span>*</span>
                     </div>

@@ -94,10 +94,11 @@ namespace DataLayer
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        public Laboratorio GetLaboratorioById(int id)
+        public Laboratorio GetLaboratorioById(int id, string idOrdenExamen)
         {
             var objCommand = GetSqlCommand("pNLS_LaboratorioById");
             InputParameterAdd.Int(objCommand, "idLaboratorio", id);
+            InputParameterAdd.Varchar(objCommand, "idOrdenExamen", idOrdenExamen);
 
             return LaboratorioConvertTo.Laboratorio(Execute(objCommand));
         }
