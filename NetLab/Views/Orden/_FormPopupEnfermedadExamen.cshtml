@@ -184,18 +184,32 @@
     @Html.Hidden("cantidadPopup", 1)
     @Html.Hidden("tipoMaterialPopup", 1)
 
+    @if (ViewBag.DesdeVerificado != null && ViewBag.DesdeVerificado)
+    {
     <!--Motivo y otro Campo-->
-    @*<div class="divRow">
-        <div style="clear: both; float: left">
+    <div class="divRow">
+        <div style="clear: both; float: left;">
             @Html.Label("Motivo:", htmlAttributes: new { @class = "labelPopup" })
         </div>
-        <div id="dvPopupTipoMuestra" style="float: left; width: 300px">
-            @Html.DropDownListFor(model => model.Proyecto.IdProyecto, new SelectList(ViewBag.proyectoList, "idProyecto", "nombre"), new { @id = "Proyectoval", @class = "form-control input-sm" })
+        <div id="dvPopupTipoMuestra" style="float: left; width: 300px;">
+            @Html.DropDownList("verificadoidproyecto", new SelectList(ViewBag.proyectoList, "idProyecto", "nombre", ViewBag.idProyecto), new { @id = "verificadoidproyecto", @class = "form-control input-sm" })
         </div>
         <div class="obligatorio">
             <span>*</span>
         </div>
-    </div>*@
+    </div>
+    <div class="divRow">
+        <div style="clear: both; float: left;">
+            @Html.Label("Otro campo:", htmlAttributes: new { @class = "labelPopup" })
+        </div>
+        <div id="dvPopupTipoMuestra" style="float: left; width: 300px;">
+            @Html.TextBox("verificadootrocampo", string.Empty, new { @id = "verificadootrocampo", @class = "form-control input-sm" })
+        </div>
+        <div class="obligatorio">
+            <span>*</span>
+        </div>
+    </div>
+    }
     @*Alexander Buchelli - inicio - fecha 24/08/17 - se cambiaron los enlaces por botones*@
     <div id="validacionexamenpacientedivid" class="alert alert-danger" role="alert" style="display:none;">
         <strong>Inválido!</strong> El paciente ya cuenta con este examen.
@@ -204,12 +218,12 @@
         <strong>Inválido!</strong> El paciente no cuenta con una solicitud para este Examen.
     </div>
     <div class="divRow">
-        <div style="clear: both; float: left" class="labelPopup">&nbsp;</div>
-        <div class="controlPopup" style="float: left">
+        <div style="clear: both; float: left;" class="labelPopup">&nbsp;</div>
+        <div class="controlPopup" style="float: left;">
             <label id="btnAgregarExamen" class="btn btn-default btn-sm" text-center"><span class="glyphicon glyphicon-ok "></span> Agregar</label>
             @* <label id="btnAgregarExamen" class="btn-link text-center">Agregar</label>*@
         </div>
-        <div style="float: left">
+        <div style="float: left;">
             <label onclick="$('#dialog-open').dialog('close');" class="btn btn-default btn-sm" text-center"><span class="glyphicon glyphicon-remove"></span> Cancelar</label>
             @*<label onclick="$('#dialog-open').dialog('close');" class="btn-link text-center">Cancelar</label>*@
         </div>
