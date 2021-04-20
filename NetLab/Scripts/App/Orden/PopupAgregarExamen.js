@@ -239,6 +239,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
     $("#idEstablecimientoMuestra").val("1").trigger("liszt:updated");
     //Agregar Examen a la Orden 
     $("#btnAgregarExamen").on("click", function () {
+        console.log("btnAgregarExamen click");
         //debugger;
         //var idLaboratorio = $("#idLaboratorio").val();
         $("#validacionexamenpacientedivid").hide();
@@ -353,24 +354,24 @@ function agregarEventosPopupEnfermedadExamen(x) {
         }
         
         if (idPage == "Validador"){
-
+            console.log("idPage - validador");
             var data = idOrden + '|' +
-                        idLaboratorio + "|" +
-                        idEnfermedad + "|" +
-                        idExamen + "|" +
-                        idTipoMuestra + "|" +
-                        fechaColeccion + "|" +
-                        horaColeccion + "|" +
-                        idMaterial + "|" +
-                        Number(volumenNoPrecisaPopup) + "|" +
-                        volumenPopup + "|" +
-                        cantidadPopup + "|" +
-                        tipoMaterialPopup
+                idLaboratorio + "|" +
+                idEnfermedad + "|" +
+                idExamen + "|" +
+                idTipoMuestra + "|" +
+                fechaColeccion + "|" +
+                horaColeccion + "|" +
+                idMaterial + "|" +
+                Number(volumenNoPrecisaPopup) + "|" +
+                volumenPopup + "|" +
+                cantidadPopup + "|" +
+                tipoMaterialPopup;
             //Juan Muga
             //
             //"fechaEnvio=" + fechaEnvio + "&" +
             //"horaEnvio=" + horaEnvio  
-            var datos = "?datos=" + data;
+            var datos = "?datos=" + data + '&verificadoidproyecto=' + $("#verificadoidproyecto").val() + '&verificadootrocampo=' + $("#verificadootrocampo").val();
 
             $("#dialog-open").dialog("close");
             /*Agrega el examen*/

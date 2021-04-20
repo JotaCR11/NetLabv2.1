@@ -885,9 +885,10 @@ namespace NetLab.Controllers
         /// <returns></returns>
         /// 
 
-        public ContentResult AddExamenVerificador(string datos)
+        public ContentResult AddExamenVerificador(string datos, string verificadootrocampo, int verificadoidproyecto = 0)
         {
-            new OrdenBl().InsertOrdenVerificador(datos, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
+
+            new OrdenBl().InsertOrdenVerificador(datos, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, verificadoidproyecto, verificadootrocampo);
             return null;
         }
         /// <summary>
@@ -1538,9 +1539,12 @@ namespace NetLab.Controllers
             return PartialView("_FormPopupEnfermedadExamen");
         }
 
-        public ActionResult ShowPopupNuevoEnfermedadExamenVerificado()
+        public ActionResult ShowPopupNuevoEnfermedadExamenVerificado(Guid id)
         {
             ViewBag.DesdeVerificado = true;
+            CargarProyectos();
+            var ordenbl = new OrdenBl();
+            ViewBag.idProyecto = ordenbl.ObtenerProyectoPorOrden(id);
             return ShowPopupNuevoEnfermedadExamen();
         }
         /// <summary>

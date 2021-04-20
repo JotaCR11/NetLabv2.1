@@ -89,12 +89,14 @@ namespace DataLayer
         /// <param name="idUsuario"></param>
         /// /// <param name="idEstablecimiento"></param>
         /// <returns></returns>
-        public void InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento)
+        public void InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento, int idProyecto, string otrocampo)
         {
             var objCommand2 = GetSqlCommand("pNLI_InsertarNuevoExamenVerificador");
             InputParameterAdd.Varchar(objCommand2, "Lista", datos);
             InputParameterAdd.Int(objCommand2, "idUsuario", idUsuario);
             InputParameterAdd.Int(objCommand2, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Int(objCommand2, "idProyecto", idProyecto);
+            InputParameterAdd.Varchar(objCommand2, "valorct", otrocampo);
             ExecuteNonQuery(objCommand2);
 
         }
@@ -3509,6 +3511,20 @@ namespace DataLayer
                 }
             }
             return listaEnfermedad;
+        }
+
+        public int ObtenerProyectoPorOrden(Guid idOrden)
+        {
+            int result = 1;
+            var objCommand = GetSqlCommand("pNLS_ProyectoPorOrden");
+            InputParameterAdd.Guid(objCommand, "idOrden", idOrden);
+            DataTable dataTable = Execute(objCommand);
+            foreach (DataRow item in dataTable.Rows)
+            {
+                result = Converter.GetInt(item, "idProyecto");
+            }
+
+            return result;
         }
     }
 }
