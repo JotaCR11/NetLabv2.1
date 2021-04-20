@@ -150,7 +150,7 @@
                     </div>
                     <div>
                         <span style="font-size:small">@Model.Laboratorio.Nombre</span>
-                        @if (Model.Laboratorio.CodigoUnico == "00018522")
+                        @if (Model.Laboratorio.CodigoUnico == "00018522" && Model.Laboratorio.Estado == 0)
                         {
                             <br /><span style="font-size:small">RAZON SOCIAL: UNILABS PATHOLOGY DIAGNOSTICS SERVICES S.A.C.</span>
                         }
