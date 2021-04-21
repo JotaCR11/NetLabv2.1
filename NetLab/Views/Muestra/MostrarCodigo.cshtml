@@ -430,21 +430,6 @@
     }
     window.onload = function () {
 
-
-        //$("#selEstablecimiento").chosen({ placeholder_text_single: "Seleccione un EESS/LAB", no_results_text: "No existen coincidencias" });
-        //$("#idEstablecimiento").chosen({ placeholder_text_single: "Seleccione el Establecimiento", no_results_text: "No existen coincidencias" });
-        //    $("#idEstablecimiento").ajaxChosen({
-        //        dataType: "json",
-        //        type: "POST",
-        //        minTermLength: 5,
-        //        afterTypeDelay: 1000,
-        //        cache: false,
-        //        url: URL_BASE + "Muestra/GetEstablecimientos"
-        //    }, {
-        //        loadingImg: URL_BASE + "Content/images/loading.gif"
-        //    });
-
-
         $("#CodigoUnico").autocomplete({
             source: function (request, response) {
                 $.ajax({
@@ -471,7 +456,6 @@
             $("#idEstablecimiento").val("");
             $("#CodigoUnico").val("");
         });
-        //$("#selEstablecimiento").chosen();
 
         $('#btnImprimir').click(function (e) {
             e.preventDefault();

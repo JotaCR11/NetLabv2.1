@@ -14,13 +14,13 @@
 <div>
 
     @{ var urlTemp = Url.Content("~") + "QR/WFCodBar.aspx?barcode=" + Model.codificacion +
-                                              "&MODE=" + 1 +
-                                              "&PFMT=" + 0 +
-                                              "&IR=" + 20 +
-                                              "&X=" + "0.300" +
-                                              "&Left_Margin=" + "0.05" +
-                                              "&Top_Margin=" + "0.05" +
-                                              "&FORMAT=" + "GIF";
+                                                "&MODE=" + 1 +
+                                                "&PFMT=" + 0 +
+                                                "&IR=" + 20 +
+                                                "&X=" + "0.300" +
+                                                "&Left_Margin=" + "0.05" +
+                                                "&Top_Margin=" + "0.05" +
+                                                "&FORMAT=" + "GIF";
     }
 
     <form>
@@ -28,14 +28,22 @@
             <div style="float: left;"><img src="@urlTemp" /> </div>
             <div class="qrCode">@Model.codificacion</div>
         </div>
-        @*<a id="btnImprimir" href="#" onclick="printPartOfPage('imprimirCodificacion'); return false;">Imprimir </a>*@
-        <a id="btnImprimir" href="#">Imprimir </a>
+        <a id="btnimprimircodigos" href="@(Url.Action("ImprimirGeneradosRecepcion", "Muestra", new {codigo = Model.codificacion}, Request.Url.Scheme))" target="_blank">Imprimir</a>
+        
+        @*<a id="btnImprimirCodigos" href="@(Url.Action("ImprimirGenerados", "Muestra", null, Request.Url.Scheme))" target="_blank">Imprimir1</a>*@
     </form>
 
 </div>
 @section Scripts {
     @Scripts.Render("~/Scripts/App/Orden/Search.js")
 }
+<script type="text/javascript">
+    window.onload = function () {
+        $('#btnImprimirCodigos').click(function () {
+            $('#frmImprimir').submit();
+        });
+    }
+</script>
 <style type="text/css">
     .qrCode {
         float: left;
