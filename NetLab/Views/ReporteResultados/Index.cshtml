@@ -53,15 +53,11 @@
         <div id="header" class="block">
             <div class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
                 <div class="column-left" style="width:30%">
-                    @if (Model.Laboratorio.LogoRegional != null)
+                    @if (Model.Laboratorio.LogoRegional != null && Model.Laboratorio.Estado == 1)
                     {
                         <img src="@ViewBag.ImageLogReg" class="LogoRegional" />
                     }
-                    else
-                    {
-                        @*<span>&nbsp;</span>*@
-                        <img src="~/img/logo regional.png" alt="" width="75" height="75" />
-                    }
+
                 </div>
                 <div class="column-center" style="margin-top: 15px !important;width:38%">
                     <div>
@@ -157,14 +153,11 @@
                     </div>
                 </div>
                 <div class="column-right" style="width:30%">
-                    @if (Model.Laboratorio.Logo != null)
+                    @if (Model.Laboratorio.Logo != null && Model.Laboratorio.Estado == 1)
                     {
                         <img src="@ViewBag.ImageData" class="LogoInstitucional" />
                     }
-                    else
-                    {
-                        <img src="~/img/logo institucional.png" alt="" width="75" height="75" />
-                    }
+                    
                 </div>
             </div>
             <div>
