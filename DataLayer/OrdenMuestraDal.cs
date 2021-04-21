@@ -990,12 +990,13 @@ namespace DataLayer
         /// <param name="listaMuestras"></param>
         /// <param name="idOrden"></param>
         /// <param name="registroResultados"></param>
-        public void RecepcionarMuestrasMasivo(string datos, int idUsuario)
+        public void RecepcionarMuestrasMasivo(string datos, int idUsuario, int idEstablecimiento)
         {
 
             var objCommands = GetSqlCommand("pNLU_RecepcionarOrdenMuestraMasiva");
             InputParameterAdd.Varchar(objCommands, "Lista", datos);
             InputParameterAdd.Int(objCommands, "idUsuario", idUsuario);
+            InputParameterAdd.Int(objCommands, "idEstablecimiento", idEstablecimiento);
 
             ExecuteNonQuery(objCommands);
 
