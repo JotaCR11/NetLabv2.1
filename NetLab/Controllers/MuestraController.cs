@@ -147,16 +147,42 @@ namespace NetLab.Controllers
             }
 
         }
-
-        /// <summary>
-        /// Descripción: Controlador para imprimir los codigos de muestra por EESS.
-        /// Author: Terceros.
-        /// Fecha Creacion: 01/01/2017
-        /// Fecha Modificación: 02/02/2017.
-        /// Modificación: Se agregaron comentarios.
-        /// </summary>
-        /// <returns></returns>
-        public ActionResult ImprimirGenerados()
+        public ActionResult ImprimirGeneradosRecepcion(string codigo)
+        {
+            var urlTemp = Url.Content("~") + "QR/WFCodBar.aspx?barcode=" + codigo +
+                    "&MODE=" + 1 +
+                    "&PFMT=" + 0 +
+                    "&IR=" + 20 +
+                    "&X=" + "0.300" +
+                    "&Left_Margin=" + "0.05" +
+                    "&Top_Margin=" + "0.05" +
+                    "&FORMAT=" + "GIF";
+            var lista = new List<PDFCodigoMuestraModel>();
+            lista.Add(new PDFCodigoMuestraModel()
+            {
+                codigo = codigo,
+                url = urlTemp,
+                cantidad = 1,
+                Tipo = "Q"
+            });
+            ViewBag.lista = lista;
+            ViewBag.tipo = "Q";
+            this.Session["GCM_codigoLineal"] = null;
+            this.Session["GCM_Cantidad"] = null;
+            this.Session["GCM_Establecimiento"] = null;
+            this.Session["GCM_Duplicados"] = null;
+            this.Session["GCM_ListaCodigos"] = null;
+            return View("ImprimirGenerados",lista);
+        }
+            /// <summary>
+            /// Descripción: Controlador para imprimir los codigos de muestra por EESS.
+            /// Author: Terceros.
+            /// Fecha Creacion: 01/01/2017
+            /// Fecha Modificación: 02/02/2017.
+            /// Modificación: Se agregaron comentarios.
+            /// </summary>
+            /// <returns></returns>
+            public ActionResult ImprimirGenerados()
         {
             MuestraDal dal = new MuestraDal();
 
@@ -290,7 +316,22 @@ namespace NetLab.Controllers
                 }
 
             }
-
+            urlTemp = Url.Content("~") + "QR/WFCodBar.aspx?barcode=" + "AAA1231" +
+                     "&MODE=" + 1 +
+                     "&PFMT=" + 0 +
+                     "&IR=" + 20 +
+                     "&X=" + "0.300" +
+                     "&Left_Margin=" + "0.05" +
+                     "&Top_Margin=" + "0.05" +
+                     "&FORMAT=" + "GIF";
+            
+            lista.Add(new PDFCodigoMuestraModel()
+            {
+                codigo = "AAA1231",
+                url = urlTemp,
+                cantidad = 1,
+                Tipo = "Q"
+            });
             ViewBag.lista = lista;
             ViewBag.tipo = tipo;
             //ViewBag.codigoBarras = codigoBarras;

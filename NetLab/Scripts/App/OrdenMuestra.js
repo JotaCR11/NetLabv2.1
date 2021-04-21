@@ -1524,7 +1524,7 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
         data: { idOrden: idOrden, Origen: Origen, Controlador: Controlador },
         success: function (result) {
             $('#DataVerOrden2').html(result);
-
+            
             $(".datepickerMaxValue").setDatePickerWithMaxValue();
             $(function () {
                 $("#tabs").tabs();
@@ -1624,6 +1624,7 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
                         })
             });
 
+            
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.log(XMLHttpRequest);

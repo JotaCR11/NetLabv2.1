@@ -1,0 +1,20 @@
+﻿using Model.InventarioMTV;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BusinessLayer.Interfaces
+{
+    public interface IinventarioBL
+    {
+        List<BandejaDistribucion> getDistribucionMTV();
+        SolicitudMTV getSolicitudMTV(Guid idSolicitudMTV);
+        string RecepcionarSolicitudMTV(DistribucionMTV oDistribucionMTV);
+        List<BandejaDistribucionRecepcion> getDistribucionRecepcionMTV(int idEstablecimiento);
+        //
+        string RegistrarSolicitudMTV(SolicitudMTV oSolicitudMTV);
+        string RecepcionarMTV(string idDistribucionMTV, int idUsuario);
+    }
+}

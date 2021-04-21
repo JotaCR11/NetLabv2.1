@@ -27,6 +27,32 @@ namespace Model
         public bool EstadoReniec { get; set; }
         [Display(Name = "Criterios de Rechazo:")]
         public List<SelectListItem> ListRechazos { get; set; }
+
+        [Display(Name = "Tipo Seguro de Salud:")]
+        public string tipoSeguro { get; set; }
+        public int? tipoSeguroSalud { get; set; }
+
         public int idCriterioRechazo { get; set; }
+
+        public Ubigeo UbigeoActual { get; set; }
+
+        public Ubigeo UbigeoReniec { get; set; }
+
+        public string DireccionReniec { get; set; }
+        public string DireccionActual { get; set; }
+
+        [Display(Name = "Genero:")]
+        public string Sexo { get; set; }
+        public int? Genero { get; set; }
+        [Display(Name = "Cecluar:")]
+        public string Celular1 { get; set; }
+        [Display(Name = "Fecha Ingreso INS:")]
+        public DateTime fechaIngresoINS { get; set; }
+        [Display(Name = "Fecha Obtención:")]
+        public DateTime FechaObtencion { get; set; }
+        [Display(Name = "Fecha Inicio de Síntomas:")]
+        public DateTime? FechaInicioSintomas { get; set; }
+        [Display(Name = "Fecha Nacimiento:")]
+        public DateTime fechaNacimiento { get; set; }
     }
 }

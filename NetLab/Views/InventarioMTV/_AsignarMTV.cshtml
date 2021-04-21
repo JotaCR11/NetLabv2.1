@@ -1,0 +1,50 @@
+﻿@using System.Globalization
+@model Model.InventarioMTV.SolicitudMTV
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+
+<h2 class="center bg-info text-center">Solicitud N° @Model.codigoSolicitudMTV</h2>
+<br />
+<input type="hidden" id="idSolicitudMTV" name="idSolicitudMTV" value="@Model.idSolicitudMTV"/>
+<div class="cont-line">
+    <div class="block-line headerRegRes">
+        <div class="form-group">
+            <label>Nro MTV Solicitado</label><br />
+            <span>@Model.cantidadSolicitadoMtv</span>
+        </div>
+    </div>
+    <div class="block-line headerRegRes">
+        <div class="form-group">
+            <label>Fecha de Envío Solicitud</label><br />
+            <span>@Model.fechaEnvioSolicitudMTV.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</span>
+        </div>
+    </div>
+    <div class="block-line headerRegRes">
+        <div class="form-group">
+            <label>Establecimiento</label><br />
+            <span>@Model.Establecimiento</span>
+        </div>
+    </div>
+</div>
+<hr />
+<div class="cont-line">
+    <div class="block-line headerRegRes">
+        <div class="form-group">
+            <label>Nro Lote MTV</label><br />
+            <input type="text" id="nroLoteAsignaMTV" name="nroLoteAsignaMTV" required />
+        </div>
+    </div>
+    <div class="block-line headerRegRes">
+        <div class="form-group">
+            <label>Nro MTV</label><br />
+            <input type="number" id="nroAsignaMTV" name="nroAsignaMTV" required />
+        </div>
+    </div>
+</div>
+<hr />
+<div class="form-group center-block">
+    <input type="submit" id="btnAsignaDistribucionMTV" onclick="AsignaDistribucionMTV('@Model.cantidadSolicitadoMtv');" value="Recepcionar Solicitud" class="btn btn-primary" />
+</div>
+

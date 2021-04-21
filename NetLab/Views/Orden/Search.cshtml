@@ -180,10 +180,10 @@
             <tr>
                 @Html.HiddenFor(modelItem => item.idOrden)
                 <td>
-                    @Html.Raw(String.Format("{0:dd/MM/yyyy}", item.FechaRegistro))
+                    @Html.Raw(String.Format("{0:dd/MM/yyyy}", item.fechaSolicitud))
                 </td>
                 <td>
-                    @Html.Raw(String.Format("{0:dd/MM/yyyy}", item.fechaSolicitud))
+                    @Html.Raw(String.Format("{0:dd/MM/yyyy}", item.FechaRegistro))
                 </td>
                 <td>
                     <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','Search','Orden')" data-toggle="modal"

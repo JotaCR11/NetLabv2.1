@@ -198,6 +198,7 @@
     <Compile Include="Controllers\ExternoController.cs" />
     <Compile Include="Controllers\IndicadorController.cs" />
     <Compile Include="Controllers\InstitucionController.cs" />
+    <Compile Include="Controllers\Inventario\InventarioMTVController.cs" />
     <Compile Include="Controllers\MaterialController.cs" />
     <Compile Include="Controllers\DetalleCatalogoController.cs" />
     <Compile Include="Controllers\MicroRedController.cs" />
@@ -429,6 +430,8 @@
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrapValidator.css" />
+    <Content Include="Content\bootstrapValidator.min.css" />
     <Content Include="Content\chosen-sprite%402x.png" />
     <Content Include="Content\chosen-sprite.png" />
     <Content Include="Content\cssAutocomplete\main.css" />
@@ -954,6 +957,8 @@
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\NetLab.pubxml" />
     <None Include="Properties\PublishProfiles\NetLabPublish.pubxml" />
+    <Content Include="Scripts\bootstrapValidator.js" />
+    <Content Include="Scripts\bootstrapValidator.min.js" />
     <Content Include="Scripts\bower.json" />
     <None Include="Properties\PublishProfiles\Netlabv2.pubxml" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
@@ -1499,6 +1504,10 @@
     <Content Include="Views\ConsultaResultados\_ConsultaResultadosCovid.cshtml" />
     <Content Include="Views\SolicitudExamen\ValidarSolicitudExamen.cshtml" />
     <Content Include="Views\PEED\VerPaneles.cshtml" />
+    <Content Include="Views\InventarioMTV\Index.cshtml" />
+    <Content Include="Views\InventarioMTV\_AsignarMTV.cshtml" />
+    <Content Include="Views\InventarioMTV\_CrearSolicitudMTV.cshtml" />
+    <Content Include="Views\InventarioMTV\RecepcionMTV.cshtml" />
     <Content Include="Views\PEED\_ReporteConstanciaEN.cshtml" />
     <Content Include="Views\PEED\_ReporteResultadoEN.cshtml" />
     <Content Include="Views\PEED\ReporteResultadoEN.cshtml" />

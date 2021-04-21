@@ -70,6 +70,7 @@
     <Compile Include="EnvioCorreo.cs" />
     <Compile Include="IndicadorBl.cs" />
     <Compile Include="Interfaces\IDisaBI.cs" />
+    <Compile Include="Interfaces\IinventarioBL.cs" />
     <Compile Include="Interfaces\IMicroRedBI.cs" />
     <Compile Include="Interfaces\IReactivoBl.cs" />
     <Compile Include="Interfaces\IPresentacionTipoMuestraBl.cs" />
@@ -77,6 +78,7 @@
     <Compile Include="Interfaces\IRedBl.cs" />
     <Compile Include="Interfaces\IUsuarioAreaProcesamientoBl.cs" />
     <Compile Include="Interfaces\IUsuarioRolBl.cs" />
+    <Compile Include="Inventario\InventarioBl.cs" />
     <Compile Include="LocalBl.cs" />
     <Compile Include="MenuBl.cs" />
     <Compile Include="Interfaces\IMenuBl.cs" />

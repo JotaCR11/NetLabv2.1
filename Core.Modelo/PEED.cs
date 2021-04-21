@@ -114,6 +114,20 @@ namespace Core.Modelo
             public int UsuarioFinalizacion { get; set; }
         }
 
+        [PrimaryKey("idMaterialCovid", AutoIncrement = true)]
+        public class PEEDMaterialCOVID : PEEDBase
+        {
+            public int idMaterialCovid { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
+            public PEEDPanel Panel { get; set; }
+            [ForeignKey("IdPanel")]
+            public int IdPanel { get; set; }
+            public string NroCodigo { get; set; }
+            public string Respuesta { get; set; }
+            public int Estado { get; set; }
+            public int Orden { get; set; }
+
+        }
         [PrimaryKey("IdPanel", AutoIncrement = true)]
         public class PEEDPanel : PEEDBase
         {
