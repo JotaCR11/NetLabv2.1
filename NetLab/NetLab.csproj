@@ -784,9 +784,12 @@
     <Content Include="img\pdf-icon.gif" />
     <Content Include="img\pdf-icon.png" />
     <Content Include="img\peec\logohonduras.jpeg" />
+    <Content Include="img\peec\logohonduras2.jpeg" />
     <Content Include="img\peec\logoins.jpeg" />
+    <Content Include="img\peec\logominsa-ins.png" />
     <Content Include="img\peec\logominsa.jpeg" />
     <Content Include="img\peec\logo_ops.png" />
+    <Content Include="img\peec\logo_ops2.png" />
     <Content Include="img\pencil.png" />
     <Content Include="img\picture.png" />
     <Content Include="img\quicktime.png" />
@@ -1067,6 +1070,7 @@
     <Content Include="Views\ProtocoloLaboratorio\Protocolo.cshtml" />
     <Content Include="Views\RecepcionMuestraKobo\Index.cshtml" />
     <Content Include="Views\ReporteResultados\PrintFooter.html" />
+    <Content Include="Views\ReporteResultados\PrintFooterEN.html" />
     <Content Include="Views\ReporteResultados\PrintHeader.html" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -1504,11 +1508,17 @@
     <Content Include="Views\InventarioMTV\_AsignarMTV.cshtml" />
     <Content Include="Views\InventarioMTV\_CrearSolicitudMTV.cshtml" />
     <Content Include="Views\InventarioMTV\RecepcionMTV.cshtml" />
+    <Content Include="Views\PEED\_ReporteConstanciaEN.cshtml" />
+    <Content Include="Views\PEED\_ReporteResultadoEN.cshtml" />
+    <Content Include="Views\PEED\ReporteResultadoEN.cshtml" />
+    <Content Include="Views\Orden\_Crear_MostrarPlantillas.cshtml" />
+    <Content Include="Views\ConsultaResultados\ConsultaExternaLabDestino.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="CargarPanel\" />
     <Folder Include="Extensions\ClientIp\" />
     <Folder Include="ImprimirCodigosExcel\" />
     <Folder Include="Views\ActualizaEstado\" />

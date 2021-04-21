@@ -124,11 +124,11 @@ namespace BusinessLayer
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        public Laboratorio GetLaboratorioById(int id)
+        public Laboratorio GetLaboratorioById(int id, string idOrdenExamen)
         {
             using (var laboratorioDal = new LaboratorioDal())
             {
-                return laboratorioDal.GetLaboratorioById(id);
+                return laboratorioDal.GetLaboratorioById(id, idOrdenExamen);
             }
         }
         /// <summary>

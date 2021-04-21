@@ -1,4 +1,5 @@
-﻿using Enums;
+﻿using DataLayer.DalConverter;
+using Enums;
 using Framework.DAL;
 using Framework.DAL.Settings.Implementations;
 using Microsoft.SqlServer.Server;
@@ -309,6 +310,45 @@ namespace DataLayer
 
             objCommand.ExecuteNonQuery();
         }
+
+        #region Plantilla
+        public void CrearOrdenConPlantillaInicial(Guid ordenId, int plantillaId, Guid pacienteId, int idUsuario, TipoRegistroOrden tipoRegistro, int idEstablecimiento)
+        {
+            var plantillaObjCommand = GetSqlCommand("pNLS_PlantillaEnfermedadExamenCore");
+            InputParameterAdd.Int(plantillaObjCommand, "idPlantilla", plantillaId);
+
+            var dataTable = Execute(plantillaObjCommand);
+            var ordenExamenes = new List<CrearOrdenExamenVM>();
+            foreach (DataRow row in dataTable.Rows)
+            {
+                var nuevoOE = new CrearOrdenExamenVM
+                {
+                    OrdenId = ordenId,
+                    ExamenId = Converter.GetGuid(row, "idExamen"),
+                    EnfermedadId = Converter.GetInt(row, "idEnfermedad"),
+                    TipoMuestraId = Converter.GetInt(row, "idTipoMuestra"),
+                    UsuarioId = idUsuario,
+                    FechaObtencion = DateTime.Now.ToString("yyyy/MM/dd"),
+                    HoraObtencion = DateTime.Now.ToString("HH:mm"),
+                    //EstablecimientoDestinoId = //aun no seteado, el usuario debe agregarlo luego, verificar
+                    TipoRegistro = tipoRegistro
+                };
+
+                if(idEstablecimiento == 991)
+                {
+                    nuevoOE.EstablecimientoDestinoId = 995;
+                }
+
+                ordenExamenes.Add(nuevoOE);
+            }
+
+            ordenExamenes.ForEach(x =>
+            {
+                CrearOrdenExamenCore(x);
+            });
+        }
+
+        #endregion
     }
 
     public class OrdenDatoClinicoDataRecord : IEnumerable<SqlDataRecord>

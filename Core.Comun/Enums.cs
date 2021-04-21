@@ -43,5 +43,11 @@
             Registrado = 2,
             Finalizado = 3
         }
+
+        public enum PEEDEnfermedad
+        {
+            Malaria = 1005682,
+            Covid = 1005680//Enf. Respiratoria (ER) ... si se crea peed para otra ER, cambiar estrategia
+        }
     }
 }

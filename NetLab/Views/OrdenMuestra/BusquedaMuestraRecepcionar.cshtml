@@ -87,11 +87,10 @@
 
                         @Html.DropDownList("estadoOrden", new List<SelectListItem>
                           {
-                            //new SelectListItem{ Text="Todos", Value = "0" },
                             new SelectListItem{ Text="Muestras Enviadas por UTM", Value = "1", Selected = true },
                             new SelectListItem{ Text="Muestras Enviadas por ROM", Value = "2" },
                              new SelectListItem{ Text="Rechazo en Lab.", Value = "4" }
-                          }, (string)ViewBag.estadoOrden, new { @class = "form-control cmbxBusqueda col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                          }, new { @class = "form-control cmbxBusqueda col-xs-12 col-sm-8 col-md-2 col-lg-2" })
                     </div>
                     <div>
                         @Html.Label("Código de Muestra:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })

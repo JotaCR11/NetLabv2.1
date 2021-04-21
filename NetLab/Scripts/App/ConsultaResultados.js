@@ -61,6 +61,70 @@ function BuscarEstablecimiento() {
     });
 }
 
+$("#ExportarExcel").click(function (e) {
+    debugger;
+    e.preventDefault();
+    var fechaDesde = $('#datepickerDesde').val();
+    var fechaHasta = $('#datepickerHasta').val();
+    var idEnfermedad = $('#idEnfermedad').val();
+    var dFechas = restaFechas(fechaDesde, fechaHasta);
+    //var cantidadEnfermedad = $('#idEnfermedad option').length;
+    //var esDatoClinico = $('input:checkbox[id=rbnDatoClinico]:checked').val();
+    //var vals = [];
+    //var sel = document.querySelector("#idEnfermedad");
+    //for (var i = 0, n = sel.options.length; i < n; i++) { // looping over the options
+    //    if (sel.options[i].value) vals.push(sel.options[i].value);
+    //}
+    //var m = vals[1];
+    if (idEnfermedad == 0) {
+        jAlert("Debe seleccionar la enfermedad", "Alerta");
+        return false;
+    }
+    if (dFechas >= 31) {
+        jAlert("La diferencia entre fechas no deben ser mayor a un mes", "Alerta");
+        return false;
+    }
+    $("#frmConsultaLabDestino").submit();
+    //$.ajax({
+    //    type: "POST",
+    //    cache: false,
+    //    url: URL_BASE + "ConsultaResultados/ConsultaExternaLaboratorioDestino",
+    //    data: {
+    //        tipoFecha: tipoFecha, fechaDesde: fechaDesde, fechaHasta: fechaHasta, codigoOrden: codigoOrden, codigoMuestra: codigoMuestra, nroDocumento: nroDocumento,
+    //        idEnfermedad: idEnfermedad, idExamen: idExamen, nombrePaciente: nombrePaciente, apellidoPaterno: apellidoPaterno, apellidoMaterno: apellidoMaterno,
+    //        esDatoClinico: esDatoClinico
+    //    },
+    //    success: function (result) {
+    //        //debugger;
+    //        console.log("result: ", result);
+    //        if (result.exportar) {
+    //            window.location = URL_BASE + "ConsultaResultados/DescargarExcel";
+    //        } else {
+    //            $('#HisClinica').html(result.tabla);
+    //            $('#dtPacienteBusqueda').DataTable({
+    //                "scrollY": "500px",
+    //                "scrollX": "100%",
+    //                "scrollCollapse": true
+    //            });
+    //            $('.dataTables_length').addClass('bs-select');
+    //        }
+    //    }
+    //});
+});
+
+$("#btnBuscarProdRom").click(function (e) {
+    debugger;
+    e.preventDefault();
+    var fechaDesde = $('#datepickerDesde').val();
+    var fechaHasta = $('#datepickerHasta').val();
+    var dFechas = restaFechas(fechaDesde, fechaHasta);  
+    if (dFechas >= 31) {
+        jAlert("La diferencia entre fechas no deben ser mayor a un mes", "Alerta");
+        return false;
+    }
+    $("#frmConsultaProductividadRom").submit();
+});
+
 $(document).ready(function () {
     if ($("#datepickerDesde").val() == "") {
         var modDateYesterday = new Date(myDate - 86400000);
@@ -336,10 +400,3 @@ $(document).ready(function () {
     });
 
 });
-
-
-
-
-
-
-

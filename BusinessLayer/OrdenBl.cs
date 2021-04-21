@@ -159,14 +159,14 @@ namespace BusinessLayer
         /// /// <param name="idEstablecimiento"></param>
         /// <returns></returns>
 
-        public string InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento)
+        public string InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento, int idProyecto, string otrocampo)
         {
             var ordenDal = new OrdenDal();
             ordenDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
             try
             {
 
-                ordenDal.InsertOrdenVerificador(datos, idUsuario, idEstablecimiento);
+                ordenDal.InsertOrdenVerificador(datos, idUsuario, idEstablecimiento, idProyecto, otrocampo);
                 ordenDal.Commit();
             }
             catch (Exception ex)
@@ -1182,6 +1182,14 @@ namespace BusinessLayer
             using (var ordendal = new OrdenDal())
             {
                 ordendal.UpdateSolicitudExamenVih(idPaciente, idExamen, idOrdenExamen);
+            }
+        }
+
+        public int ObtenerProyectoPorOrden(Guid idOrden)
+        {
+            using (var dal = new OrdenDal())
+            {
+                return dal.ObtenerProyectoPorOrden(idOrden);
             }
         }
     }

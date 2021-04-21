@@ -37,6 +37,6 @@ namespace Model
         public int idSecuencia { get; set; }
         public int RegistroyFinalizacion { get; set; }
         public int Plataforma { get; set; }
-
+        public DateTime fecharesultado { get; set; }
     }
 }
