@@ -1409,16 +1409,8 @@ namespace DataLayer
                                 obj.ApellidoPaterno = reader["apellidoPaterno"].ToString();
                                 obj.ApellidoMaterno = reader["apellidoMaterno"].ToString();
                                 obj.Nombres = reader["nombres"].ToString();
-                                //obj.generoNombre = reader["genero"].ToString();
-                                //obj.FechaNacimiento = (DateTime)reader["fechaNacimiento"];
-                                //obj.edadAnios = (int)reader["Edad"];
                                 obj.tipoDocumentoNombre = reader["tipoDocumento"].ToString();
                                 obj.NroDocumento = reader["nroDocumento"].ToString();
-                                //obj.Celular1 = reader["celular1"].ToString();
-                                //obj.UbigeoActual = new Ubigeo();
-                                //obj.UbigeoActual.Departamento = reader["departamentoActual"].ToString();
-                                //obj.UbigeoActual.Provincia = reader["provinciaActual"].ToString();
-                                //obj.UbigeoActual.Distrito = reader["distritoActual"].ToString();
                                 ListaPaciente.Add(obj);
                             }
                         }
@@ -1582,6 +1574,31 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "Lista", lista);
             resultado = objCommand.ExecuteScalar().ToString();
             return resultado;
+        }
+
+        public bool ConsultaExistePacienteVIH(string nroDocumento)
+        {
+            bool bit = false;
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1"].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_ConsultaExistePacienteVIH", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@sNumeroDocumento", System.Data.SqlDbType.VarChar)).Value = nroDocumento;
+
+                    var reader = comando.ExecuteReader();
+
+                    while (reader.Read())
+                    {
+                        bit = reader.GetBoolean(0);
+                    }
+                    conexion.Close();
+                    conexion.Dispose();
+                }
+
+            }
+            return bit;
         }
     }
 }

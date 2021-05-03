@@ -699,5 +699,13 @@ namespace BusinessLayer
                 return pacienteDal.ResultadosConsultaExternaPaciente(idPaciente, idUsuario);
             }
         }
+
+        public bool ConsultaExistePacienteVIH(string nroDocumento)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.ConsultaExistePacienteVIH(nroDocumento);
+            }
+        }
     }
 }

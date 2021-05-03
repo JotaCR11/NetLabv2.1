@@ -24,21 +24,49 @@ namespace NetLab.Controllers
             {
                 return View();
             }
-            //var listaBl = new ListaBl();
-            //var tipoDocumentoList = new List<SelectListItem>();
-            var tipoDocumentoCriteria = tipoDocumento ?? -1;
-            //foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
-            //    tipoDocumentoList.Add(new SelectListItem
-            //    {
-            //        Text = itemDetalle.Glosa,
-            //        Value = Convert.ToString(itemDetalle.IdDetalleLista)
-            //    });
 
-            //ViewBag.tipoDocumentoList = tipoDocumentoList;
-            PacienteBl paciente = new PacienteBl();
-            List<Paciente> listPaciente = new List<Paciente>();
-            listPaciente = paciente.ConsultaPacienteSolicitudVIH(tipoDocumentoCriteria, nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
-            return View(listPaciente);
+            var tipoDocumentoCriteria = tipoDocumento ?? -1;
+
+            PacienteBl pacienteBL = new PacienteBl();
+            List<Paciente> pacienteList = new List<Paciente>();
+            nroDocumento = nroDocumento.Trim();
+            
+            //Busca al paciente en la base del netlab 2 con examenes de cv y cd4
+            pacienteList = pacienteBL.ConsultaPacienteSolicitudVIH(tipoDocumentoCriteria, nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
+            if (!pacienteList.Any() && tipoDocumento == 1 && nroDocumento.Length == 8)
+            {
+                //Buscar si existe en el paciente en Netlab 1 con pruebas de cv y cd4
+                if (pacienteBL.ConsultaExistePacienteVIH(nroDocumento))
+                {
+                    pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                    if (!pacienteList.Any())
+                    {
+                        var pacienteDal = new PacienteDal();
+                        var reniec = pacienteDal.EstadoReniec();
+                        if (reniec)
+                        {
+                            //buscar paciente por reniec
+                            var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = nroDocumento });
+                            if (reneicpaciente != null)
+                            {
+                                //registrar paciente
+                                reneicpaciente.TipoDocumento = 1;//DNI
+                                reneicpaciente.tipoSeguroSalud = 0;
+                                reneicpaciente.estatus = 1;
+                                reneicpaciente.IdUsuarioRegistro = Logueado.idUsuario;
+                                reneicpaciente.UbigeoActual = reneicpaciente.UbigeoReniec;
+                                var nuevoPaciente = pacienteBL.InsertPaciente(reneicpaciente);
+                                if (nuevoPaciente != Guid.Empty)
+                                {
+                                    //realizar nueva busqueda
+                                    pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return View(pacienteList);
         }
 
         public ActionResult SolicitudExamenVih(string idPaciente, int tipoSolicitud)
