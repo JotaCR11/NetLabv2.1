@@ -430,7 +430,7 @@ namespace NetLab.Controllers
                     {
                         var examenValido = listaExamenesValidos.FindAll(p => p.IdExamen == itemR.idExamen);
 
-                        if (examenValido.Any())
+                        if (examenValido.Any() || (!examenValido.Any() && itemR.conforme == 0))
                         {
                             listaParaRecepcionar.Add(itemR);
                             totalMuestrasValidas = totalMuestrasValidas + 1;

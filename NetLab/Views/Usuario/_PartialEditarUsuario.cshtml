@@ -51,6 +51,24 @@
                     @*@(Model.Usuario.Estado == 1 ? Html.CheckBox("chkActivoR", true) : Html.CheckBox("chkActivoR", false))*@
                     @Html.CheckBox("chkActivoR", false)
                 </div>
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="div-row">
+                @Html.Label("Fecha Creación:", new { @class = "control-label label-width12" })
+                <div class="control-width3" style="display:flex">
+                    <span>@Model.Usuario.FechaRegistro.ToShortDateString()</span>
+                </div>
+                @Html.Label("Fecha Renovación:", new { @class = "control-label label-width12" })
+                <div class="control-width3" style="display:flex">
+                @if(Model.Usuario.FechaRenovacion.ToShortDateString()!= "01/01/0001")
+                {
+                    <span>@Model.Usuario.FechaRenovacion.ToShortDateString()</span>
+                }
+                    
+                </div>
                 @Html.Label("Fecha Caducidad:", new { @class = "control-label label-width12" })
                 <div class="control-width3" style="display:flex">
                     <span>@Model.Usuario.fechaCaducidad.ToShortDateString()</span>

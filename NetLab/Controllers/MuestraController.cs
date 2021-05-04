@@ -316,22 +316,7 @@ namespace NetLab.Controllers
                 }
 
             }
-            urlTemp = Url.Content("~") + "QR/WFCodBar.aspx?barcode=" + "AAA1231" +
-                     "&MODE=" + 1 +
-                     "&PFMT=" + 0 +
-                     "&IR=" + 20 +
-                     "&X=" + "0.300" +
-                     "&Left_Margin=" + "0.05" +
-                     "&Top_Margin=" + "0.05" +
-                     "&FORMAT=" + "GIF";
             
-            lista.Add(new PDFCodigoMuestraModel()
-            {
-                codigo = "AAA1231",
-                url = urlTemp,
-                cantidad = 1,
-                Tipo = "Q"
-            });
             ViewBag.lista = lista;
             ViewBag.tipo = tipo;
             //ViewBag.codigoBarras = codigoBarras;

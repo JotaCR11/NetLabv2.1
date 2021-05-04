@@ -308,7 +308,8 @@ function HistorialPacienteVIH(idPaciente) {
             if (result.length > 0) {
                 lista = result.split('$');
                 var contenido = "";
-                contenido += "<table id='dtResultado' class='table - responsive'><thead><tr><th>Nro Oficio</th><th>Código Orden</th><th>Fecha Obtención</th><th>Examen</th>";
+                contenido += "<h3 class='text - primary'>Historial de Exámenes del Paciente</h3>";
+                contenido += "<br/><table id='dtResultado' class='table - responsive'><thead><tr><th>Nro Oficio</th><th>Código Orden</th><th>Fecha Obtención</th><th>Examen</th>";
                 contenido += "<th>Componente</th><th>Resultado</th><th>Fecha Publicacion Resultado</th><th>EESS-Origen</th><th>EESS-Destino</th></tr></thead>";
                 for (var i = 0; i < lista.length; i++) {
                     resultado = lista[i].split('|');
