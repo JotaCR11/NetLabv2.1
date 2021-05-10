@@ -184,32 +184,29 @@
     @Html.Hidden("cantidadPopup", 1)
     @Html.Hidden("tipoMaterialPopup", 1)
 
-    @if (ViewBag.DesdeVerificado != null && ViewBag.DesdeVerificado)
-    {
-    <!--Motivo y otro Campo-->
-    <div class="divRow">
-        <div style="clear: both; float: left;">
-            @Html.Label("Motivo:", htmlAttributes: new { @class = "labelPopup" })
-        </div>
-        <div id="dvPopupTipoMuestra" style="float: left; width: 300px;">
-            @Html.DropDownList("verificadoidproyecto", new SelectList(ViewBag.proyectoList, "idProyecto", "nombre", ViewBag.idProyecto), new { @id = "verificadoidproyecto", @class = "form-control input-sm" })
-        </div>
-        <div class="obligatorio">
-            <span>*</span>
-        </div>
+    <div id="divvaloresverificador" style="display:none;">
+        @if (ViewBag.DesdeVerificado != null && ViewBag.DesdeVerificado)
+        {
+            <!--Motivo y otro Campo-->
+            <div class="divRow">
+                <div style="clear: both; float: left;">
+                    @Html.Label("Motivo:", htmlAttributes: new { @class = "labelPopup" })
+                </div>
+                <div id="dvPopupTipoMuestra" style="float: left; width: 300px;">
+                    @Html.DropDownList("verificadoidproyecto", new SelectList(ViewBag.proyectoList, "idProyecto", "nombre", ViewBag.idProyecto), new { @id = "verificadoidproyecto", @class = "form-control input-sm" })
+                </div>
+            </div>
+            <div class="divRow">
+                <div style="clear: both; float: left;">
+                    @Html.Label("Valor CT:", htmlAttributes: new { @class = "labelPopup" })
+                </div>
+                <div id="dvPopupTipoMuestra" style="float: left; width: 300px;">
+                    @Html.TextBox("verificadootrocampo", string.Empty, new { @id = "verificadootrocampo", @class = "form-control input-sm" })
+                </div>
+            </div>
+        }
     </div>
-    <div class="divRow">
-        <div style="clear: both; float: left;">
-            @Html.Label("Valor CT:", htmlAttributes: new { @class = "labelPopup" })
-        </div>
-        <div id="dvPopupTipoMuestra" style="float: left; width: 300px;">
-            @Html.TextBox("verificadootrocampo", string.Empty, new { @id = "verificadootrocampo", @class = "form-control input-sm" })
-        </div>
-        <div class="obligatorio">
-            <span>*</span>
-        </div>
-    </div>
-    }
+
     @*Alexander Buchelli - inicio - fecha 24/08/17 - se cambiaron los enlaces por botones*@
     <div id="validacionexamenpacientedivid" class="alert alert-danger" role="alert" style="display:none;">
         <strong>Inválido!</strong> El paciente ya cuenta con este examen.
