@@ -245,6 +245,8 @@ namespace NetLab.Controllers
             ViewBag.UsuarioSoloInternacional = Logueado.idUsuario == 3725;
             var items = _repoPEED.ObtenerTodosPanelLaboratorio(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
             ViewBag.Enfermedad = EstablecimientoSeleccionado.IdEstablecimiento;//(PEEDEnfermedad)EstablecimientoSeleccionado.IdEstablecimiento;
+            //Para diferenciar si es peec covid
+            ViewBag.PEECCovid = EstablecimientoSeleccionado.IdEstablecimiento == 995;
             return PartialView("_PanelLaboratorio_Todos", items);
         }
         public ActionResult EliminarAsignacionPanelLaboratorio(int idPanelLaboratorio)
@@ -372,6 +374,11 @@ namespace NetLab.Controllers
         }
         public ActionResult DescargarReporte(int idPanel)
         {
+            if (EstablecimientoSeleccionado.IdEstablecimiento == 995)
+            {
+                return RedirectToAction("DescargarReporteCovid", new { idPanel = idPanel });
+            }
+
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
@@ -400,6 +407,11 @@ namespace NetLab.Controllers
         }
         public ActionResult DescargarConstancia(int idPanel)
         {
+            if (EstablecimientoSeleccionado.IdEstablecimiento == 995)
+            {
+                return RedirectToAction("DescargarConstanciaCovid", new { idPanel = idPanel });
+            }
+
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
@@ -691,6 +703,27 @@ namespace NetLab.Controllers
                 PageSize = Size.A4,
                 PageOrientation = Orientation.Portrait,
                 PageMargins = new Margins(2, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
+        }
+        public ActionResult DescargarConstanciaCovid(int idPanel)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
+
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                        "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+            return new ViewAsPdf("_ReporteConstanciaCovid")
+            {
+                FileName = string.Format("Constancia-PEEC-Covid-{0}-{1}.pdf", panelLab.LaboratorioEvaluado.CodigoUnico, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Landscape,
+                PageMargins = new Margins(10, 10, 30, 10),
                 CustomSwitches = customSwitches
             };
         }

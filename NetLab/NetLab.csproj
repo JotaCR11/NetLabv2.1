@@ -1513,6 +1513,7 @@
     <Content Include="Views\PEED\ReporteResultadoEN.cshtml" />
     <Content Include="Views\Orden\_Crear_MostrarPlantillas.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaExternaLabDestino.cshtml" />
+    <Content Include="Views\PEED\Covid\_ReporteConstanciaCovid.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

@@ -1,4 +1,4 @@
-﻿@using Core.Modelo;         
+﻿@using Core.Modelo;
 @model List<PEED.PEEDPanelLaboratorio>
 @{
     var nacionales = new List<PEED.PEEDPanelLaboratorio>();
@@ -22,6 +22,8 @@
 <input id="usuariosolointer" name="usuariosolointer" type="hidden" value="@((bool)ViewBag.UsuarioSoloInternacional? 1:0)" />
 @if (ViewBag.Enfermedad == 995)
 {
+
+
     <div id="divcovid" class="table-responsive tab-pane fade in active">
         <table class="table" id="tbllabsasignadosnacional">
             <thead>
@@ -30,7 +32,10 @@
                     <th>Ordenamiento</th>
                     <th>Laboratorio Evaluado</th>
                     <th>Acciones</th>
-                    <th>Actions</th>
+                    @if (ViewBag.PEECCovid == null || !ViewBag.PEECCovid)
+                    {
+                        <th>Actions</th>
+                    }
                 </tr>
             </thead>
             <tbody>
@@ -39,7 +44,7 @@
                     foreach (var gpanel in coviditems.GroupBy(x => x.Panel.IdEvaluacion))
                     {
                         <tr class="info">
-                            <td colspan="5">Evaluación: @gpanel.First().Panel.NroCodigo</td>
+                            <td colspan="@(ViewBag.PEECCovid == null || !ViewBag.PEECCovid ? 5 : 4)">Evaluación: @gpanel.First().Panel.NroCodigo</td>
                         </tr>
                         foreach (var item in gpanel)
                         {
@@ -55,14 +60,17 @@
                                         @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
                                     }
                                 </td>
-                                <td>
-                                    @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
-                                    {
-                                        @Html.ActionLink(" ", "SeeResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "See Results" })
-                                        @Html.ActionLink(" ", "DownloadResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Download Results" })
-                                        @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
-                                    }
-                                </td>
+                                @if (ViewBag.PEECCovid == null || !ViewBag.PEECCovid)
+                                {
+                                    <td>
+                                        @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
+                                        {
+                                            @Html.ActionLink(" ", "SeeResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "See Results" })
+                                            @Html.ActionLink(" ", "DownloadResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Download Results" })
+                                            @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
+                                        }
+                                    </td>
+                                }
                             </tr>
                         }
                     }
@@ -70,7 +78,7 @@
                 else
                 {
                     <tr>
-                        <td colspan="5">No existen registros.</td>
+                        <td colspan="@(ViewBag.PEECCovid == null || !ViewBag.PEECCovid ? 5 : 4)">No existen registros.</td>
                     </tr>
                 }
             </tbody>
