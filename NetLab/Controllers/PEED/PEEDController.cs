@@ -163,9 +163,9 @@ namespace NetLab.Controllers
 
         }
 
-        public JsonResult VerificarExistePanel(int ordenamiento, string nroCodigo)
+        public JsonResult VerificarExistePanel(int idEvaluacion, int ordenamiento, string nroCodigo)
         {
-            var existePanel = _repoPEED.VerificarPanel(ordenamiento, nroCodigo);
+            var existePanel = _repoPEED.VerificarPanel(idEvaluacion, ordenamiento, nroCodigo);
             return Json(existePanel, JsonRequestBehavior.AllowGet);
         }
 
@@ -518,7 +518,7 @@ namespace NetLab.Controllers
         }
         public JsonResult VerificarAsignarPanelLaboratorio(VMPEED.PEEDPanel panel)
         {
-            var existePanel = _repoPEED.VerificarAsignarPanelLab(panel.NroCodigo, panel.LaboratorioEvaluado, panel.Ordenamiento);
+            var existePanel = _repoPEED.VerificarAsignarPanelLab(panel.IdPanel, panel.NroCodigo, panel.LaboratorioEvaluado, panel.Ordenamiento);
 
             return Json(existePanel, JsonRequestBehavior.AllowGet);
         }

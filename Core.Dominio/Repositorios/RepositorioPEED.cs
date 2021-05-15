@@ -162,7 +162,7 @@ namespace Core.Dominio.Repositorios
                         materialesCOVID.Add(new PEEDMaterialCovid
                         {
                             IdPanel = panel.IdPanel,
-                            NroCodigo = $"{i:00}.CoV2.1.20",
+                            NroCodigo = $"{i:00}.CoV2.1.10",
                             FechaRegistro = panel.FechaRegistro,
                             UsuarioRegistro = panel.UsuarioRegistro,
                             Orden = i
@@ -207,12 +207,22 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public string VerificarAsignarPanelLab(string nroCodigo, int laboratorioevaluado, int ordenamiento)
+        public bool VerificarPanel(int idEvaluacion, int ordenamiento, string nroCodigo)
         {
             using (var db = DBContext.GetInstance())
             {
+                var paneles = db.Query<PEEDPanel>().Where(x => x.IdEvaluacion == idEvaluacion && x.Ordenamiento == ordenamiento && x.NroCodigo.ToLower() == nroCodigo.ToLower() && x.Estado == 1);
+                return paneles.Any();
+            }
+        }
+
+        public string VerificarAsignarPanelLab(int idPanel, string nroCodigo, int laboratorioevaluado, int ordenamiento)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var panel = db.SingleById<PEEDPanel>(idPanel);
                 string resultado = string.Empty;
-                var paneles = db.Query<PEEDPanel>().Where(x => x.NroCodigo.ToLower().Trim() == nroCodigo.ToLower().Trim() && x.Ordenamiento == ordenamiento).ToList();
+                var paneles = db.Query<PEEDPanel>().Where(x => x.IdEvaluacion == panel.IdEvaluacion && x.NroCodigo.ToLower().Trim() == nroCodigo.ToLower().Trim() && x.Ordenamiento == ordenamiento).ToList();
                 if (paneles.Any())
                 {
                     var idpanel = paneles.First().IdPanel;
@@ -926,7 +936,7 @@ namespace Core.Dominio.Repositorios
                     {
                         IdPanelLaboratorio = nuevoPanelLab.IdPanelLaboratorio,
                         IdMaterialCovid = materialesEvaluador.Any(x => x.Orden == i) ? materialesEvaluador.First(x => x.Orden == i).IdMaterialCovid : 0,
-                        NroCodigo = $"{i:00}.CoV2.1.20",
+                        NroCodigo = $"{i:00}.CoV2.1.10",
                         FechaRegistro = nuevoPanelLab.FechaRegistro,
                         UsuarioRegistro = nuevoPanelLab.UsuarioRegistro,
                         Orden = i
