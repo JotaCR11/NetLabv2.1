@@ -8,6 +8,7 @@ using NetLab.App_Code;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Web;
 using System.Web.Mvc;
 using Utilitario;
@@ -201,6 +202,16 @@ namespace NetLab.Controllers
             var idUsuario = Logueado.idUsuario;
             StaticCache.EliminarDatosExamenPorUsuario(idUsuario);
             return Json(true, JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult Prueba()
+        {
+            Type objType = typeof(Paciente);
+            PropertyInfo[] type = objType.GetProperties();
+
+            //var test = Type.GetType("Model.Entidades").GetProperties();
+            var propertyInfos = typeof(Paciente).GetProperties(BindingFlags.Public);
+            return new EmptyResult();
         }
     }
 }

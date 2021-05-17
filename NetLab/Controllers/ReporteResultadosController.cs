@@ -58,8 +58,9 @@ namespace NetLab.Controllers
             try
             {
                 var resultados = new[] { idexamen };
+                string idOrdenExamen = resultados.First().ToString();
 
-                var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio);
+                var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio, idOrdenExamen);
                 lineacorte = string.Format(" - laboratorioUsuario is null: {0} - ", laboratorioUsuario == null);
                 if (laboratorioUsuario == null) return View("Error");
 
@@ -76,6 +77,7 @@ namespace NetLab.Controllers
                 lineacorte = string.Format(" - examenes is null: {0} - ", examenes == null);
                 //var interpretacion = _reporteResultadosBl.GetInterpretacionExamen(resultados);
                 var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(idLaboratorio, examenes.First().FechaHoraEmision);
+
                 if (laboratorioUsuario.LogoRegional != null)
                 {
                     lineacorte = " - antes de GetClientLogoReg - ";
@@ -145,7 +147,8 @@ namespace NetLab.Controllers
         [HttpPost]
         public ActionResult Print(Guid idOrden, int idLaboratorio, string[] resultados)
         {
-            var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio);
+            string idOrdenExamen = resultados.First().ToString();
+            var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio,idOrdenExamen);
 
             if (laboratorioUsuario == null) return null;
 
@@ -155,7 +158,7 @@ namespace NetLab.Controllers
 
             var examenes = _reporteResultadosBl.GetDetalleExamenes(idOrden, idLaboratorio, resultados);
             var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(idLaboratorio, examenes.First().FechaHoraEmision);
-
+                    
             var model = new ReporteResultadoViewModels
             {
                 Orden = ordenResultado,
@@ -189,7 +192,8 @@ namespace NetLab.Controllers
             Guid idExamenGeno = Guid.Parse(idexamengeno);
             try
             {
-                var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio);
+                string idOrdenExamen = resultados.First().ToString();
+                var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio, idOrdenExamen);
 
                 if (laboratorioUsuario == null) return null;
 
@@ -455,7 +459,8 @@ namespace NetLab.Controllers
         {
             try
             {
-                var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio);
+                string idOrdenExamen = idexamen.First().ToString();
+                var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio, idOrdenExamen);
 
                 if (laboratorioUsuario == null) return View("Error");
 

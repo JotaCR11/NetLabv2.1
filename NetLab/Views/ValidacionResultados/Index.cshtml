@@ -313,7 +313,7 @@
                                 <td>
                                     @if (item.EXISTE_VALIDADO == 1)
                                     {
-                                        @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
+                                        @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamenVerificado", "Orden", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
 
                                         <input type="hidden" id="idPage" value="Validador" />
                                         <input type="hidden" id="idProyecto" value="@item.idProyecto" />

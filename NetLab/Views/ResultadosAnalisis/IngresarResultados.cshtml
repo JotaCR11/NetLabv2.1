@@ -82,6 +82,10 @@
                     <th width="70px">Fecha-Hora Recepción LAB</th>
                     <th>Método</th>
                     <th>Plataforma</th>
+                    @if (ViewBag.EESSSeleccionado == 12127)
+                    {
+                    <th>Fecha Resultado</th>
+                    }
                     <th>Motivo No conforme</th>
                 </tr>
             </thead>
@@ -99,81 +103,88 @@
                 {
                     x = x + 1;
                 }
-            <tr class="@examen.IdOrdenExamen">
-                <td><input type="checkbox" id="resultados" name="resultados" value="@examen.IdOrdenExamen" onclick="verDetalle();" /></td>
-                <td>@examen.NombreEnfermedad</td>
-                <td>@examen.Item.nombre</td>
-                <td>@examen.Item.descripcion</td>
-                <td>@examen.CodigoMuestra | @examen.CodigoBarra</td>
-                @*<td>
-                @Html.ActionLink(@examen.CodigoMuestra, "ImprimirGenerados", "Muestra", new { id = @examen.CodigoBarra }, new { @class = "btn btn-link btnShowPopupEnfermedadExamen", id = @examen.CodigoBarra, @target = "_blank" })
-                </td>*@
-                <td>@examen.Muestra.tipoMuestra </td>
-                <td>@examen.Muestra.fechaColeccion.ToString("dd/MM/yy HH:mm")</td>
-                <td>@examen.Muestra.fechaRecepcion.ToString("dd/MM/yy HH:mm")</td>
-                <td>@examen.Muestra.fechaRecepcionP.ToString("dd/MM/yy HH:mm")</td>
+                <tr class="@examen.IdOrdenExamen">
+                    <td><input type="checkbox" id="resultados" name="resultados" value="@examen.IdOrdenExamen" onclick="verDetalle();" /></td>
+                    <td>@examen.NombreEnfermedad</td>
+                    <td>@examen.Item.nombre</td>
+                    <td>@examen.Item.descripcion</td>
+                    <td>@examen.CodigoMuestra | @examen.CodigoBarra</td>
+                    @*<td>
+        @Html.ActionLink(@examen.CodigoMuestra, "ImprimirGenerados", "Muestra", new { id = @examen.CodigoBarra }, new { @class = "btn btn-link btnShowPopupEnfermedadExamen", id = @examen.CodigoBarra, @target = "_blank" })
+        </td>*@
+                    <td>@examen.Muestra.tipoMuestra </td>
+                    <td>@examen.Muestra.fechaColeccion.ToString("dd/MM/yy HH:mm")</td>
+                    <td>@examen.Muestra.fechaRecepcion.ToString("dd/MM/yy HH:mm")</td>
+                    <td>@examen.Muestra.fechaRecepcionP.ToString("dd/MM/yy HH:mm")</td>
 
                 <td>
                     <input type="hidden" name="ordenExamen[]" value="@examen.IdOrdenExamen" />
-                    <input type="hidden" name="estatusOrdenExamen[]" value="@examen.estatusE" />
+                    <input type="hidden" id="estatusE" name="estatusOrdenExamen[]" value="@examen.estatusE" />
                     @if (x >= 1)
+
                         {
-                        <input type="hidden" id="EnabledButton" value="1" />
+                            <input type="hidden" id="EnabledButton" value="1" />
                         }
 
-                    @if (examen.Metodos.Count > 0)
+                        @if (examen.Metodos.Count > 0)
                         {
 
-                        <select id="@examen.IdOrdenExamen" name="metodo[]" class="form-control" @disable>
-                            <option value="-1">Seleccione</option>
-                            @foreach (var metodo in examen.Metodos)
+                            <select id="@examen.IdOrdenExamen" name="metodo[]" class="form-control" @disable>
+                                <option value="-1">Seleccione</option>
+                                @foreach (var metodo in examen.Metodos)
                                 {
                                     var selectedMetodo = "";
                                     if (examen.IdExamenMetodo == metodo.IdExamenMetodo || examen.Metodos.Count == 1)
                                     {
                                         selectedMetodo = "selected";
                                     }
-                        <option value="@metodo.IdExamenMetodo" @selectedMetodo>
-                            @metodo.Glosa
-                        </option>
+                                    <option value="@metodo.IdExamenMetodo" @selectedMetodo>
+                                        @metodo.Glosa
+                                    </option>
                                 }
-                        </select>
+                            </select>
 
                         }
                         else
                         {
-                        @Html.Raw("No especificado")
+                            @Html.Raw("No especificado")
                         }
-                </td>
-                <td>
-                    @if (examen.Plataformas.Count > 0)
-                    {
-                        <select id="ListaPlataforma" name="ListaPlataforma" class="form-control" @disable>
-                            <option value="-1">Seleccione</option>
-                            @foreach (var plataforma in examen.Plataformas)
-                            {
-                                var selectedPlataforma = "";
-                                if (examen.Plataformas.Count == 1)
+                    </td>
+                    <td>
+                        @if (examen.Plataformas.Count > 0)
+                        {
+                            <select id="ListaPlataforma" name="ListaPlataforma" class="form-control" @disable>
+                                <option value="-1">Seleccione</option>
+                                @foreach (var plataforma in examen.Plataformas)
                                 {
-                                    selectedPlataforma = "selected";
+                                    var selectedPlataforma = "";
+                                    if (examen.Plataformas.Count == 1)
+                                    {
+                                        selectedPlataforma = "selected";
+                                    }
+                                    <option value="@plataforma.idPlataforma" @selectedPlataforma>
+                                        @plataforma.Plataforma
+                                    </option>
                                 }
-                                <option value="@plataforma.idPlataforma" @selectedPlataforma>
-                                    @plataforma.Plataforma
-                                </option>
-                            }
-                        </select>
-                    }
-                    else
+                            </select>
+                        }
+                        else
+                        {
+                            <select id="ListaPlataforma" name="ListaPlataforma" class="form-control" @disable>
+                                <option value="0">Ninguno</option>
+                            </select>
+                        }
+                    </td>
+                    @if (ViewBag.EESSSeleccionado == 12127)
                     {
-                        <select id="ListaPlataforma" name="ListaPlataforma" class="form-control" @disable>
-                            <option value="0">Ninguno</option>
-                        </select>
+                        <td>
+                            @Html.TextBox("fechaResultado", (string)ViewBag.fechaResultado, new { id = "fechaResultado", @class = "form-control fechaResultado", autocomplete = "off" })
+                        </td>
                     }
-                </td>
-                <td>
-                    @examen.Muestra.MotivoNoConforme
-                </td>
-            </tr>
+                    <td>
+                        @examen.Muestra.MotivoNoConforme
+                    </td>
+                </tr>
             }
             </tbody>
         </table>
@@ -202,6 +213,9 @@
         }).change(function () {
             //console.log($(this).val());
         });
+
+        //$("#fechaResultado").setDatePickerWithMaxValue();
+        CargarDTresultado();
     });
 </script>
 

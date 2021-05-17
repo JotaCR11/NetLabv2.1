@@ -1085,7 +1085,7 @@ namespace NetLab.Controllers
             int idUsuario = Logueado.idUsuario;
             if (datos != null)
             {
-                if (ordenMuestraBl.RecepcionarMuestrasMasivo(datos, idUsuario))
+                if (ordenMuestraBl.RecepcionarMuestrasMasivo(datos, idUsuario, EstablecimientoSeleccionado.IdEstablecimiento))
                 {
 
                     rpta = "ok";

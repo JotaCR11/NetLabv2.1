@@ -88,7 +88,7 @@
             @foreach (Model.ViewData.OrdenExamenResultadosVd examen in ViewBag.examenes)
             {
             <tr class="@examen.IdOrdenExamen">
-                <td><input type="checkbox" name="resultados" value="@examen.IdOrdenExamen" onclick="verDetalleVerificador();" /></td>
+                <td><input type="checkbox" name="resultados" id="resultados" value="@examen.IdOrdenExamen" onclick="verDetalleVerificador();" /></td>
                 <td>@examen.NombreEnfermedad</td>
                 <td>@examen.Item.nombre</td>
                 <td>@examen.CodigoMuestra</td>

@@ -98,7 +98,7 @@
                         </th>
                         <th>Historial de Exámenes del Paciente</th>
                         <th>Información de Prueba Rápida</th>
-                        <th>Historial de Exámenes del Paciente NetLab1</th>
+                        @*<th>Historial de Exámenes del Paciente NetLab1</th>*@
                     </tr>
                 </thead>
                 @foreach (var item in Model)
@@ -134,10 +134,10 @@
                         {
                             <td>No registra Prueba Rápida SISCOVID</td>
                         }
-                        <td>
+                        @*<td>
                             <button type="button" class="btn btn-default  btn-block fa fa-book" data-target="#HisNetLab1"
                                     onclick="ShowInformacionNetLabv1('@item.NroDocumento')"></button>
-                        </td>
+                        </td>*@
                     </tr>
                 }
             </table>

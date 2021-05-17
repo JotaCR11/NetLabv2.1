@@ -990,12 +990,13 @@ namespace DataLayer
         /// <param name="listaMuestras"></param>
         /// <param name="idOrden"></param>
         /// <param name="registroResultados"></param>
-        public void RecepcionarMuestrasMasivo(string datos, int idUsuario)
+        public void RecepcionarMuestrasMasivo(string datos, int idUsuario, int idEstablecimiento)
         {
 
             var objCommands = GetSqlCommand("pNLU_RecepcionarOrdenMuestraMasiva");
             InputParameterAdd.Varchar(objCommands, "Lista", datos);
             InputParameterAdd.Int(objCommands, "idUsuario", idUsuario);
+            InputParameterAdd.Int(objCommands, "idEstablecimiento", idEstablecimiento);
 
             ExecuteNonQuery(objCommands);
 
@@ -1609,7 +1610,7 @@ namespace DataLayer
                 orden.idOrden = Converter.GetGuid(row, "idOrden");
                 orden.idOrdenExamen = Converter.GetGuid(row, "idOrdenExamen");
                 orden.codigoOrden = row["codigoOrden"].ToString();
-                orden.nroOficio = row["nroOficio"].ToString();
+                orden.nroOficio = row["nroOficio"].ToString();                  
                 orden.fechaRegistro = DateTime.Parse(row["fechaRegistroOrden"].ToString());
                 orden.idExamen = Guid.Parse(row["idExamen"].ToString());
                 AreaProcesamiento area = new AreaProcesamiento();
@@ -1916,6 +1917,7 @@ namespace DataLayer
                     InputParameterAdd.Varchar(objCommand, "interpretacion", item.interpretacion);
                     InputParameterAdd.Int(objCommand, "RegistraryFinalizar", item.RegistroyFinalizacion);
                     InputParameterAdd.Int(objCommand, "idPlataforma", item.Plataforma);
+                    InputParameterAdd.DateTime(objCommand, "fecharesultado", item.fecharesultado);
                     ExecuteNonQuery(objCommand);
                 }
             }

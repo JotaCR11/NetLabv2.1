@@ -1,0 +1,161 @@
+﻿@*@model PagedList.IPagedList<Model.ViewData.EnfermedadResultados>*@
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string classDatePicker = "form-control datepickerDesde datePickerWidth dateOnly";
+}
+
+@using (Html.BeginForm("ConsultaExternaLaboratorioDestino", "ConsultaResultados", FormMethod.Post, new { id = "frmConsultaLabDestino" }))
+{
+    <fieldset class="default">
+        <legend class="default">Búsqueda de Resultados Online:</legend>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-sm-2 divWidth">
+                    <div class="input-group radioButtonWidthReg">
+                        <span class="input-group-addon">
+                            <input type="radio" id="rbnFechaRegistro" name="esFechaRegistro" value="1" checked>
+                        </span>
+                        <label type="text" for="rbnFechaRegistro" class="form-control radioButtonWidth">Fecha Solicitud</label>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="input-group radioButtonWidthColec">
+                        <span class="input-group-addon">
+                            <input type="radio" id="rbnFechaColeccion" name="esFechaRegistro" value="2">
+                        </span>
+                        <label type="text" for="rbnFechaColeccion" class="form-control radioButtonWidth">Fecha Obtención</label>
+                    </div>
+                </div>
+                <div class="col-sm-3" style="margin-left: 10px;">
+                    <div class="input-group radioButtonWidthColec">
+                        <span class="input-group-addon">
+                            <input type="radio" id="rbnFechaResultadoROM" name="esFechaRegistro" value="3">
+                        </span>
+                        <label type="text" for="rbnFechaResultadoROM" class="form-control radioButtonWidth">Fecha Recepción ROM</label>
+                    </div>
+                </div>
+                <div class="col-sm-2" style="margin-left: 10px;">
+                    <div class="input-group radioButtonWidthColec">
+                        <span class="input-group-addon">
+                            <input type="radio" id="rbnFechaResultado" name="esFechaRegistro" value="4">
+                        </span>
+                        <label type="text" for="rbnFechaResultado" class="form-control radioButtonWidth">Fecha Resultado</label>
+                    </div>
+                </div>
+                <div class="col-sm-1">
+                </div>
+            </div>
+        </div>
+        <div id="dvBusquedaUsuario2">
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Fecha Inicio: ", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { @id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
+                    </div>
+                    @Html.Label("Fecha Fin: ", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { @id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Código de Orden:", new { @class = "control-label col-md-1" })
+                    <div class="col-md-2">
+                        @Html.TextBox("codigoOrden", (string)ViewBag.codigoOrden, new { @class = "form-control" })
+                    </div>
+                    <label class="control-label col-md-1">Código Muestra:</label>
+                    <div class="col-md-2">
+                        @Html.TextBox("codigoMuestra", (string)ViewBag.codigoMuestra, new { @class = "form-control" })
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="input-group radioButtonWidthColec">
+                            <span class="input-group-addon">
+                                <input type="checkbox" id="rbnDatoClinico" name="esDatoClinico" value="1">
+                            </span>
+                            <label type="text" for="rbnDatoClinico" class="form-control radioButtonWidth">Con Datos Clínico</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Doc Identidad:", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        @Html.TextBox("nroDocumento", (string)ViewBag.nroDocumento, new { @class = "form-control" })
+                    </div>
+
+                    @Html.Label("Enfermedad", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        <select id="idEnfermedad" name="idEnfermedad" class="form-control">
+                            <option value="0">Seleccione Enfermedad</option>
+                            @foreach (var item in ViewBag.listaEnfermedad)
+                            {
+                                <option value="@item.idEnfermedad">@item.nombre</option>
+                            }
+                        </select>
+                    </div>
+
+                    @Html.Label("Examen:", new { @class = "control-label col-md-1" })
+                    <input type="hidden" id="hdnExamen" name="hdnExamen" value="0" />
+                    <div class="col-md-2">
+                        <select id="idExamen" name="idExamen" class="form-control ">
+                            <option value=""></option>
+                            @if (ViewBag.examen != null)
+                            {
+                                <option value=@ViewBag.examen>@ViewBag.examen</option>
+                            }
+                        </select>
+                        @*@if (ViewBag.examen != null)
+                            {
+                                <script type="text/javascript">
+                                    $("#idExamen").val(@ViewBag.examen).trigger("liszt:updated");
+                                </script>
+                            }*@
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Nombres Paciente:", new { @class = "control-label col-md-1" })
+                    <div class="col-md-2">
+                        @Html.TextBox("nombrePaciente", (string)ViewBag.nombrePaciente, new { @class = "form-control" })
+                    </div>
+                    <label class="control-label col-md-1">Apellido Paterno</label>
+                    <div class="col-md-2">
+                        @Html.TextBox("apellidoPaterno", (string)ViewBag.apellidoPaciente, new { @class = "form-control" })
+                    </div>
+                    <label class="control-label col-md-1">Apellido  Materno</label>
+                    <div class="col-md-2">
+                        @Html.TextBox("apellidoMaterno", (string)ViewBag.apellidoPaciente2, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <center>
+            <button class="btn btn-primary" id="ExportarExcel"><span class="glyphicon glyphicon-search"></span> Exportar Excel</button>
+        </center>
+    </fieldset>
+}
+
+@if (@ViewBag.notFound != null)
+{
+    <div class="alert alert-danger">@ViewBag.notFound</div>
+}
+
+
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/App/ConsultaResultados.js")
+
+    <style type="text/css" media="all">
+        .datePickerWidth {
+            width: 100px !important;
+        }
+    </style>
+}
