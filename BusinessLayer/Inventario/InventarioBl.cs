@@ -53,5 +53,29 @@ namespace BusinessLayer.Inventario
                 return InventarioDal.RecepcionarMTV(idDistribucionMTV,idUsuario);
             }
         }
+
+        public EnvioFechaRecojo ActualizarFechaRecojoMtv(string fechaRecojo, string idSolicitudMtv)
+        {
+            using (var InventarioDal = new InventarioDal())
+            {
+                return InventarioDal.ActualizarFechaRecojoMtv(fechaRecojo, idSolicitudMtv);
+            }
+        }
+
+        public void ConfirmarFechaRecojoMtv(Guid idSolicitudMtv)
+        {
+            using (var InventarioDal = new InventarioDal())
+            {
+                InventarioDal.ConfirmarFechaRecojoMtv(idSolicitudMtv);
+            }
+        }
+       
+        public void DespachoSolicitudMTV(SolicitudMTV solicitudMtv)
+        {
+            using (var InventarioDal = new InventarioDal())
+            {
+                InventarioDal.DespachoSolicitudMTV(solicitudMtv);
+            }
+        }
     }
 }

@@ -196,6 +196,7 @@
     <Compile Include="Controllers\DisaMantController.cs" />
     <Compile Include="Controllers\EESSController.cs" />
     <Compile Include="Controllers\ExternoController.cs" />
+    <Compile Include="Controllers\GestionPersonal\GestionPersonalController.cs" />
     <Compile Include="Controllers\IndicadorController.cs" />
     <Compile Include="Controllers\InstitucionController.cs" />
     <Compile Include="Controllers\Inventario\InventarioMTVController.cs" />
@@ -275,6 +276,7 @@
     <Compile Include="Models\AnalitoMetodoViewModels.cs" />
     <Compile Include="Models\AsignarEstablecimientoViewModels.cs" />
     <Compile Include="Models\DatoClinico\ListaDatoViewModels.cs" />
+    <Compile Include="Models\DespachoViewModels.cs" />
     <Compile Include="Models\ExamenMetodoViewModels.cs" />
     <Compile Include="Models\ExcelResultadoViewModels.cs" />
     <Compile Include="Models\Login\LocalViewModel.cs" />
@@ -430,6 +432,7 @@
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\BootStrap4\bootstrap4.css" />
     <Content Include="Content\bootstrapValidator.css" />
     <Content Include="Content\bootstrapValidator.min.css" />
     <Content Include="Content\chosen-sprite%402x.png" />
@@ -1504,6 +1507,13 @@
     <Content Include="Views\InventarioMTV\_AsignarMTV.cshtml" />
     <Content Include="Views\InventarioMTV\_CrearSolicitudMTV.cshtml" />
     <Content Include="Views\InventarioMTV\RecepcionMTV.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\Personal.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_ExperienciaLaboral.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_Conociminetos.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_DatosPersonales.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_GradoInstruccion.cshtml" />
+    <Content Include="Views\InventarioMTV\_ConfirmaFechaRecojoMTV.cshtml" />
+    <Content Include="Views\InventarioMTV\_RegistroSalidaMTV.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
@@ -1512,6 +1522,9 @@
     <Folder Include="Extensions\ClientIp\" />
     <Folder Include="ImprimirCodigosExcel\" />
     <Folder Include="Views\ActualizaEstado\" />
+    <Folder Include="Views\GestionPersonal\Evaluacion\" />
+    <Folder Include="Views\GestionPersonal\Induccion\" />
+    <Folder Include="Views\GestionPersonal\Programacion\" />
     <Folder Include="Views\OrdenNuevo\" />
     <Folder Include="Views\Recepcion\" />
     <Folder Include="Views\UbigeoPaciente\" />
