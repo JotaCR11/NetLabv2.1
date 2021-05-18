@@ -1493,6 +1493,10 @@ namespace NetLab.Controllers
             var ordenesRecepcion = ordenMuestraBl.GetOrdenMuestraIngresada(codigoOrden, nroOficio, codigoMuestra);
 
             Session["tipoRegistro"] = Enums.TipoRegistroOrden.EDITAR_ORDEN_DATOCLINICO;
+
+            var ids = GetSetting<string>("rechazarmuestrasusuarios");
+            List<int> mostrarRechazarMuestras = ids.Split(',').Select(Int32.Parse).ToList();
+            ViewBag.MostrarBotonRechazarMuestras = mostrarRechazarMuestras.Any(x => x == Logueado.idUsuario);
             return View(ordenesRecepcion);
         }
         public ActionResult BusquedaMuestrasIngresadas()
