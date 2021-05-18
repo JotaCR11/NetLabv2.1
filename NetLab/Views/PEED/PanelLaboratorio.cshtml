@@ -117,17 +117,20 @@
                     dataType: "json",
                     data: { nrocodigo: request.term },
                     success: function (respdatos) {
+                        //alert(1);
+                        console.log("paneles: ", respdatos);
                         response($.map(respdatos, function (item) {
                             //return { label: item.NroCodigo, value: item.IdPanel };
-                            return { label: item, value: item };
+                            return { label: item.text, value: item.id, nrocodigo: item.nrocodigo };
                         }));
                     }
                 });
             },
             select: function (e, i) {
                 e.preventDefault();
-                $("#NroCodigo").val(i.item.value);
+                $("#NroCodigo").val(i.item.nrocodigo);
                 $("#panel-au").val(i.item.label);
+                $("#IdPanel").val(i.item.value);
             },
             minLength: 3
         });
