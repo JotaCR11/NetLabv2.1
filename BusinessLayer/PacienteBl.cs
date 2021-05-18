@@ -707,5 +707,13 @@ namespace BusinessLayer
                 return pacienteDal.ConsultaExistePacienteVIH(nroDocumento);
             }
         }
+
+        public SolicitudExamen GetResultadoPacienteVIHNetLab1(string nroDocumento)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.GetResultadoPacienteVIHNetLab1(nroDocumento);
+            }
+        }
     }
 }
