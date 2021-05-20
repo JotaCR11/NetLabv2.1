@@ -26,7 +26,6 @@
             @Html.Label("Criterios para uso de la prueba de Genotipificación de VIH", new { @class = "-label- col-xs-12 col-sm-12 col-md-1 col-lg-9" })
         </div>
         <br />
-
         <div class="form-group" style="padding-left:20px;">
             <div class="row">
                 <div class="col-sm-10 divWidth">
@@ -50,21 +49,21 @@
                     <div class="div-row">
                         @Html.Label("Código Orden última carga viral:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
                         <div class="col-xs-12 col-sm-8 col-md-3 col-lg-1">
-                            <span>@Html.Raw(Model.CodigoOrden)</span>
+                            <span>@Html.Raw(Model.CodigoCV)</span>
                         </div>
                     </div>
                     @Html.Label("Carga Viral (copias/ml):", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
                     <div class="col-xs-12 col-sm-2 col-md-2 col-lg-2">
-                        <span>@Html.Raw(Model.Resultado.Resultado)</span>
+                        <span>@Html.Raw(Model.pResultado)</span>
                     </div>
                     @Html.Label("Fecha:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-1" })
                     <div class="col-xs-12 col-sm-2 col-md-2 col-lg-1">
-                        <span>@Html.Raw(Model.Resultado.FechaHoraEmision.Substring(0, 10))</span>
+                        <span>@Html.Raw(Model.pFechaResultado)</span>
                     </div>
                     <br /><br />
-                    <input type="hidden" value="@Model.CodigoOrden" name="CodigoOrden" />
-                    <input type="hidden" value="@Model.Resultado.Resultado" id="resultadoCV" />
-                    <input type="hidden" value="@Model.Resultado.FechaHoraEmision.Substring(0, 10)" id="FechaHoraEmisionCV" />
+                    <input type="hidden" value="@Model.CodigoCV" name="CodigoOrden" />
+                    <input type="hidden" value="@Model.pResultado" id="resultadoCV" />
+                    <input type="hidden" value="@Model.pFechaResultado" id="FechaHoraEmisionCV" />
                 </div>
             </div>
             <div class="row">
@@ -95,7 +94,7 @@
                     <br /><br />
                     <input type="hidden" value="@Model.ResultadoCD4" id="ResultadoCD4" />
                     <input type="hidden" value="@Model.FechaResultadoCD4" id="FechaResultadoCD4" />
-                    <input type="hidden" value="@Model.CodigoCD4" id="CodigoCD4" />
+                    <input type="hidden" value="@Model.CodigoCD4" id="CodigoCD4" name="CodigoOrden"/>
                 </div>
             </div>
             <div class="row">
@@ -168,13 +167,13 @@
             </div>
         </div>
         @*<fieldset class="form">
-                <div class="row">
-                    @Html.Label("Fecha de solicitud de la prueba de genotipificación: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-4" })
-                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
-                        @Html.TextBox("fechaGeno", DateTime.Now, new { id = "datepickerfechaGeno", @class = classDatePicker, autocomplete = "off" })
-                    </div>
+            <div class="row">
+                @Html.Label("Fecha de solicitud de la prueba de genotipificación: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-4" })
+                <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                    @Html.TextBox("fechaGeno", DateTime.Now, new { id = "datepickerfechaGeno", @class = classDatePicker, autocomplete = "off" })
                 </div>
-            </fieldset>*@
+            </div>
+        </fieldset>*@
         <div style="clear:both; padding-top: 15px;">
             <div class="div-row">
                 <div class="col-sm-offset-9 col-xs-12 col-md-3">

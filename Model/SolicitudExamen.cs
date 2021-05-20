@@ -11,8 +11,8 @@ namespace Model
         public Establecimiento Establecimiento { get; set; }
         public OrdenSolicitante Solicitante { get; set; }
         public int Criterio { get; set; }
-        public string CodigoOrden { get; set; }
-        public ExamenResultadoDetalle Resultado { get; set; }
+        public string CodigoCV { get; set; }
+        //public ExamenResultadoDetalle Resultado { get; set; }
         public string pResultado { get; set; }
         public string pFechaResultado { get; set; }
         public string ResultadoCD4 { get; set; }
@@ -26,6 +26,8 @@ namespace Model
         public Guid idExamen { get; set; }
         public string Examen { get; set; }
         public int estado { get; set; }
+        public int tipoNetlab { get; set; }
+        public string codificacion { get; set; }
     }
 
     [Serializable]
