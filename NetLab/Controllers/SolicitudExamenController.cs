@@ -74,6 +74,21 @@ namespace NetLab.Controllers
             PacienteBl pacienteBl = new PacienteBl();
             SolicitudExamen solicitud = new SolicitudExamen();
             solicitud = pacienteBl.GetResultadoPacienteVIH(idPaciente, tipoSolicitud);
+            var datoNetlab1 = pacienteBl.GetResultadoPacienteVIHNetLab1(solicitud.Paciente.tipoDocumentoNombre);
+            if (Convert.ToDateTime(datoNetlab1.pFechaResultado) > Convert.ToDateTime(solicitud.pFechaResultado))
+            {
+                solicitud.CodigoCV = datoNetlab1.CodigoCV;
+                solicitud.pFechaResultado = datoNetlab1.pFechaResultado;
+                solicitud.pResultado = datoNetlab1.pResultado;
+                solicitud.tipoNetlab = 1;
+            }
+            if (Convert.ToDateTime(datoNetlab1.FechaResultadoCD4) > Convert.ToDateTime(solicitud.FechaResultadoCD4))
+            {
+                solicitud.CodigoCD4 = datoNetlab1.CodigoCD4;
+                solicitud.FechaResultadoCD4 = datoNetlab1.FechaResultadoCD4;
+                solicitud.ResultadoCD4 = datoNetlab1.ResultadoCD4;
+                solicitud.tipoNetlab = 1;
+            }
             solicitud.Establecimiento = new Establecimiento();
             solicitud.Establecimiento.IdEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento;
             solicitud.Establecimiento.Nombre = EstablecimientoSeleccionado.Nombre;
@@ -87,7 +102,7 @@ namespace NetLab.Controllers
             return View(solicitud);
         }
 
-        public ActionResult RegistroSolicitudGenotipificacion(string criterio, string CodigoOrden, string drogasarray)
+        public ActionResult RegistroSolicitudGenotipificacion(string criterio, string drogasarray)
         {
             var drogasSeleccionadas = JsonConvert.DeserializeObject<List<DrogaGeno>>(drogasarray);
             SolicitudExamen solicitud = (SolicitudExamen)Session["solicitud"];
@@ -152,7 +167,7 @@ namespace NetLab.Controllers
                 {
                     PacienteBl paciente = new PacienteBl();
                     solicitud.Criterio = Convert.ToInt16(criterio);
-                    solicitud.CodigoOrden = CodigoOrden;
+                    solicitud.CodigoCD4 = CodigoOrden;
                     solicitud.tipoSolicitud = Convert.ToInt16(tipoSolicitud);
                     paciente.RegistroSolicitudTropismo(solicitud);
                 }
@@ -206,15 +221,15 @@ namespace NetLab.Controllers
             solicitud.numeroSolicitud = Convert.ToInt32(paciente[12]);
             solicitud.Criterio = Convert.ToInt32(paciente[13]);
             solicitud.tipoSolicitud = Convert.ToInt32(paciente[14]);
-            solicitud.CodigoOrden = paciente[15].ToString();
-            solicitud.Resultado = new ExamenResultadoDetalle();
-            solicitud.Resultado.Resultado = paciente[16].ToString();
-            solicitud.Resultado.FechaEmision = Convert.ToDateTime(paciente[17]);
+            solicitud.CodigoCV = paciente[15].ToString();
+            //solicitud.Resultado = new ExamenResultadoDetalle();
+            solicitud.pResultado = paciente[16].ToString();
+            solicitud.pFechaResultado = paciente[17].ToString();
             solicitud.fechaSolicitud = paciente[18].ToString();
-            solicitud.CodigoCD4 = solicitud.CodigoOrden;
-            solicitud.ResultadoCD4 = solicitud.Resultado.Resultado;
-            solicitud.FechaResultadoCD4 = solicitud.Resultado.FechaEmision.ToString();
-            solicitud.pResultado = codigo;      
+            solicitud.CodigoCD4 = solicitud.CodigoCV;
+            solicitud.ResultadoCD4 = solicitud.pResultado;
+            solicitud.FechaResultadoCD4 = solicitud.pFechaResultado;
+            solicitud.codificacion = codigo;      
             solicitud.ListaDrogas = new List<DrogaGeno>();
             if (fila.Length > 2)
             {
