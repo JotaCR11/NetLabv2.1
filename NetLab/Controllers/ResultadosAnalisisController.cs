@@ -592,11 +592,11 @@ namespace NetLab.Controllers
             List<Model.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(Request.Form["jsonvalues"]);
             List<ObservacionesValues> deserializedObservaciones = JsonConvert.DeserializeObject<List<ObservacionesValues>>(Request.Form["observacionesjsonvalues"]);
             DateTime? fecharesultado = null;
-            bool idEESSNaval = EstablecimientoSeleccionado.IdEstablecimiento == 12127;
-            if (idEESSNaval)
-            {
-                fecharesultado = DateTime.Parse(Request.Form["fechaResultado"]);
-            }
+            //bool idEESSNaval = EstablecimientoSeleccionado.IdEstablecimiento == 12127;
+            //if (idEESSNaval)
+            //{
+            //    fecharesultado = DateTime.Parse(Request.Form["fechaResultado"]);
+            //}
 
             List<AnalitoOpcionResultado> resul = null;
             string convResultado = "";
@@ -649,10 +649,10 @@ namespace NetLab.Controllers
                             Plataforma = ListaPlataforma
                         };
 
-                        if (idEESSNaval)
-                        {
-                            analito.fecharesultado = fecharesultado.Value;
-                        }
+                        //if (idEESSNaval)
+                        //{
+                        //    analito.fecharesultado = fecharesultado.Value;
+                        //}
 
                         if (deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key))
                         {

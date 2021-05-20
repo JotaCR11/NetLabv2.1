@@ -163,9 +163,9 @@ namespace NetLab.Controllers
 
         }
 
-        public JsonResult VerificarExistePanel(int ordenamiento, string nroCodigo)
+        public JsonResult VerificarExistePanel(int idEvaluacion, int ordenamiento, string nroCodigo)
         {
-            var existePanel = _repoPEED.VerificarPanel(ordenamiento, nroCodigo);
+            var existePanel = _repoPEED.VerificarPanel(idEvaluacion, ordenamiento, nroCodigo);
             return Json(existePanel, JsonRequestBehavior.AllowGet);
         }
 
@@ -514,11 +514,13 @@ namespace NetLab.Controllers
         public JsonResult ObtenerTodosPaneles(string nrocodigo)
         {
             var paneles = _repoPEED.ObtenerTodosPaneles(nrocodigo);
-            return Json(paneles, JsonRequestBehavior.AllowGet);
+            //var test = JsonConvert.SerializeObject(paneles);
+            var test = paneles.Select(x => new { id = x.Item1, text = x.Item2, nrocodigo = x.Item3 }).ToList();
+            return Json(test, JsonRequestBehavior.AllowGet);
         }
         public JsonResult VerificarAsignarPanelLaboratorio(VMPEED.PEEDPanel panel)
         {
-            var existePanel = _repoPEED.VerificarAsignarPanelLab(panel.NroCodigo, panel.LaboratorioEvaluado, panel.Ordenamiento);
+            var existePanel = _repoPEED.VerificarAsignarPanelLab(panel.IdPanel, panel.NroCodigo, panel.LaboratorioEvaluado, panel.Ordenamiento);
 
             return Json(existePanel, JsonRequestBehavior.AllowGet);
         }
@@ -625,7 +627,7 @@ namespace NetLab.Controllers
 
         public ActionResult CargarEditarMaterialEvaluadoCovid(int idPanelLaboratorioMaterial)
         {
-            var material = _repoPEED.ObtenerMaterialEvaluadoPorId(idPanelLaboratorioMaterial);
+            var material = _repoPEED.ObtenerMaterialEvaluadoCovidPorId(idPanelLaboratorioMaterial);
             return PartialView("_Editar_Material_Evaluado_Covid", material);
         }
 

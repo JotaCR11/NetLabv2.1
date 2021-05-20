@@ -184,14 +184,14 @@ namespace NetLab.Controllers
         {
             string corte = string.Empty;
             var resultadoBl = new ResultadosBl();
-            var fechavalidacion = DateTime.Now;
-            if (!string.IsNullOrWhiteSpace(fechavalidacionstring))
-            {
-                var dtArray = fechavalidacionstring.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries).Select(s => int.Parse(s)).ToArray();
-                fechavalidacion = new DateTime(dtArray[2], dtArray[1], dtArray[0]);
-            }
+            //var fechavalidacion = DateTime.Now;
+            //if (!string.IsNullOrWhiteSpace(fechavalidacionstring))
+            //{
+            //    var dtArray = fechavalidacionstring.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries).Select(s => int.Parse(s)).ToArray();
+            //    fechavalidacion = new DateTime(dtArray[2], dtArray[1], dtArray[0]);
+            //}
 
-            resultadoBl.UpdateDatosResultados(idOrdenExamen, comentario, esConforme, Logueado.idUsuario, fechavalidacion);
+            resultadoBl.UpdateDatosResultados(idOrdenExamen, comentario, esConforme, Logueado.idUsuario);//, fechavalidacion);
             corte = "despues de resultadoBl.UpdateDatosResultados";
             string infoData = string.Format("idOrdenExamen: {0} - comentario: {1} - esConforme: {2} - idOrden: {3} - idUsuario: {4} - ", idOrdenExamen, comentario, esConforme, idOrden, Logueado.idUsuario);
             new bsPage().LogInfoValidacionResultados("ValidacionResultados.Update", "despues de resultadoBl.UpdateDatosResultados", infoData);

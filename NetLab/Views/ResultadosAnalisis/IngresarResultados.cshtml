@@ -82,10 +82,10 @@
                     <th width="70px">Fecha-Hora Recepción LAB</th>
                     <th>Método</th>
                     <th>Plataforma</th>
-                    @if (ViewBag.EESSSeleccionado == 12127)
+                    @*@if (ViewBag.EESSSeleccionado == 12127)
                     {
                     <th>Fecha Resultado</th>
-                    }
+                    }*@
                     <th>Motivo No conforme</th>
                 </tr>
             </thead>
@@ -175,12 +175,12 @@
                             </select>
                         }
                     </td>
-                    @if (ViewBag.EESSSeleccionado == 12127)
+                    @*@if (ViewBag.EESSSeleccionado == 12127)
                     {
                         <td>
                             @Html.TextBox("fechaResultado", (string)ViewBag.fechaResultado, new { id = "fechaResultado", @class = "form-control fechaResultado", autocomplete = "off" })
                         </td>
-                    }
+                    }*@
                     <td>
                         @examen.Muestra.MotivoNoConforme
                     </td>

@@ -29,7 +29,8 @@
         deferred.push($.ajax({
             type: "POST",
             cache: false,
-            url: URL_BASE + "ValidacionResultados/Update?idOrdenExamen=" + $(this).val() + "&comentario=" + comentario + "&esconforme=" + esconforme + "&idOrden=" + idOrden + "&fechavalidacionstring=" + testdt,//$("#fechaValidacion").val(),
+            url: URL_BASE + "ValidacionResultados/Update?idOrdenExamen=" + $(this).val() + "&comentario=" + comentario + "&esconforme=" + esconforme + "&idOrden=" + idOrden, //
+            //+ "&fechavalidacionstring=" + testdt,//$("#fechaValidacion").val(),
             data: $(this).serialize(),
             failure: function () {
                 ok = false;
