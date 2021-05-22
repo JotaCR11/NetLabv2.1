@@ -199,6 +199,13 @@ namespace DataLayer
                 else
                     ordenRecepcion.nombreEstablecimiento = "";
 
+                if (!row.IsNull("Enfermedad"))
+                {
+                    ordenRecepcion.enfermedad = row["Enfermedad"].ToString();
+                }
+                else
+                    ordenRecepcion.enfermedad = "";
+
                 if (!row.IsNull("EXISTE_RECIBIDO"))
                     ordenRecepcion.EXISTE_RECIBIDO = int.Parse(row["EXISTE_RECIBIDO"].ToString());
                 else

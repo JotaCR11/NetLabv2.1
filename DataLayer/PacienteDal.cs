@@ -778,7 +778,7 @@ namespace DataLayer
         public SolicitudExamen GetResultadoPacienteVIH(string idPaciente, int tipoSolicitud)
         {
             SolicitudExamen paciente = new SolicitudExamen();
-            paciente.Resultado = new ExamenResultadoDetalle();
+            //paciente.Resultado = new ExamenResultadoDetalle();
             var objCommand = GetSqlCommand("pNLS_ObtenerResultadosPacienteVIH");
             InputParameterAdd.Varchar(objCommand, "idPaciente", idPaciente);
             DataSet dataSet = ExecuteDataSet(objCommand);
@@ -801,6 +801,7 @@ namespace DataLayer
                     generoNombre = Converter.GetString(row, PacienteDal.GENERO),
                     FechaNacimiento = Converter.GetDateTime(row, PacienteDal.FECHA_NACIMIENTO),
                     NroDocumento = Converter.GetString(row, PacienteDal.NRO_DOCUMENTO),
+                    tipoDocumentoNombre = Converter.GetString(row, "nroDocumento2"),
                     UbigeoActual = new Ubigeo
                     {
                         Id = Converter.GetString(row, PacienteDal.ID_UBIGEO_ACTUAL),
@@ -817,31 +818,31 @@ namespace DataLayer
             if (DataCV.Rows.Count > 0)
             {
                 var cv = DataCV.Rows[0];
-                paciente.Resultado.Resultado = Converter.GetString(cv, "Cv");
-                paciente.Resultado.FechaHoraEmision = Converter.GetString(cv, "fechaResultado");
-                paciente.CodigoOrden = Converter.GetString(cv, "codigoOrden");
+                paciente.pResultado = Converter.GetString(cv, "Cv");
+                paciente.pFechaResultado = Converter.GetString(cv, "fechaResultado");
+                paciente.CodigoCV = Converter.GetString(cv, "codificacion");
             }
-            else
-            {
-                paciente.Resultado.Resultado = "No presenta";
-                paciente.Resultado.FechaHoraEmision = "No presenta";
-                paciente.pResultado = "No presenta";
-                paciente.pFechaResultado = "No presenta";
-            }
+            //else
+            //{
+            //    paciente.Resultado.Resultado = "No presenta";
+            //    paciente.Resultado.FechaHoraEmision = "No presenta";
+            //    paciente.pResultado = "No presenta";
+            //    paciente.pFechaResultado = "No presenta";
+            //}
 
             if (DataCD.Rows.Count > 0)
             {
                 var cd = DataCD.Rows[0];
                 paciente.ResultadoCD4 = Converter.GetString(cd, "CD4");
                 paciente.FechaResultadoCD4 = Converter.GetString(cd, "fechaResultado");
-                paciente.CodigoCD4 = Converter.GetString(cd, "codigoOrden");
+                paciente.CodigoCD4 = Converter.GetString(cd, "codificacion");
             }
-            else
-            {
-                paciente.ResultadoCD4 = "No presenta";
-                paciente.FechaResultadoCD4 = "No presenta";
-                paciente.CodigoCD4 = "No presenta";
-            }
+            //else
+            //{
+            //    paciente.ResultadoCD4 = "No presenta";
+            //    paciente.FechaResultadoCD4 = "No presenta";
+            //    paciente.CodigoCD4 = "No presenta";
+            //}
 
             if (Drogas.Rows.Count > 0)
             {
@@ -867,11 +868,40 @@ namespace DataLayer
                 InputParameterAdd.Int(objCommand, "numeroSolicitud", solicitud.numeroSolicitud);
                 InputParameterAdd.Guid(objCommand, "idPaciente", solicitud.Paciente.IdPaciente);
                 InputParameterAdd.Int(objCommand, "idCriterio", solicitud.Criterio);
-                InputParameterAdd.Varchar(objCommand, "CodigoOrden", solicitud.CodigoOrden);
+                InputParameterAdd.Int(objCommand, "idEstablecimiento", solicitud.Establecimiento.IdEstablecimiento);
+                if (solicitud.Criterio == 2)
+                {
+                    InputParameterAdd.Varchar(objCommand, "CodigoMuestra", solicitud.CodigoCV);
+                    InputParameterAdd.Varchar(objCommand, "fechaResultado", solicitud.pFechaResultado);
+                    InputParameterAdd.Varchar(objCommand, "resultado", solicitud.pResultado);
+                }
+                if (solicitud.Criterio == 3)
+                {
+                    InputParameterAdd.Varchar(objCommand, "CodigoMuestra", solicitud.CodigoCD4);
+                    InputParameterAdd.Varchar(objCommand, "fechaResultado", solicitud.FechaResultadoCD4);
+                    InputParameterAdd.Varchar(objCommand, "resultado", solicitud.ResultadoCD4);
+                }
                 InputParameterAdd.Int(objCommand, "idDroga", solicitud.drogas.idDroga);
                 InputParameterAdd.Int(objCommand, "valor", (int)solicitud.drogas.valor);
                 InputParameterAdd.Int(objCommand, "idUsuario", solicitud.Solicitante.idSolicitante);
-                InputParameterAdd.Int(objCommand, "idEstablecimiento", solicitud.Establecimiento.IdEstablecimiento);
+                
+
+                //if (solicitud.tipoNetlab == 1)
+                //{
+                //    if (solicitud.Criterio == 2)
+                //    {
+                //        InputParameterAdd.Varchar(objCommand, "cCodMuestra", solicitud.CodigoOrden);
+                //        InputParameterAdd.Varchar(objCommand, "fechaMuestra", solicitud.pFechaResultado);
+                //        InputParameterAdd.Varchar(objCommand, "resultado", solicitud.pResultado);
+                //    }
+                //    if (solicitud.Criterio == 3)
+                //    {
+                //        InputParameterAdd.Varchar(objCommand, "cCodMuestra", solicitud.CodigoCD4);
+                //        InputParameterAdd.Varchar(objCommand, "fechaMuestra", solicitud.FechaResultadoCD4);
+                //        InputParameterAdd.Varchar(objCommand, "resultado", solicitud.ResultadoCD4);
+                //    }
+                //}
+                
                 ExecuteNonQuery(objCommand);
 
             }
@@ -890,9 +920,12 @@ namespace DataLayer
                 InputParameterAdd.Guid(objCommand, "idPaciente", solicitud.Paciente.IdPaciente);
                 InputParameterAdd.Int(objCommand, "tipoSolicitud", solicitud.tipoSolicitud);
                 InputParameterAdd.Int(objCommand, "idCriterio", solicitud.Criterio);
-                InputParameterAdd.Varchar(objCommand, "CodigoOrden", solicitud.CodigoOrden);
                 InputParameterAdd.Int(objCommand, "idUsuario", solicitud.Solicitante.idSolicitante);
                 InputParameterAdd.Int(objCommand, "idEstablecimiento", solicitud.Establecimiento.IdEstablecimiento);
+                InputParameterAdd.Varchar(objCommand, "CodigoMuestra", solicitud.CodigoCD4);
+                InputParameterAdd.Varchar(objCommand, "fechaResultado", solicitud.FechaResultadoCD4);
+                InputParameterAdd.Varchar(objCommand, "resultado", solicitud.ResultadoCD4);
+
                 ExecuteNonQuery(objCommand);
 
             }
@@ -1599,6 +1632,42 @@ namespace DataLayer
 
             }
             return bit;
+        }
+
+        public SolicitudExamen GetResultadoPacienteVIHNetLab1(string nroDocumento)
+        {
+            var resulVih = new SolicitudExamen();
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1"].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_ObtenerResultadosPacienteVIHnetlabv1", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@sNumeroDocumento", System.Data.SqlDbType.VarChar)).Value = nroDocumento;
+
+                    var reader = comando.ExecuteReader();
+
+                    while (reader.Read())
+                    {
+                        resulVih.CodigoCV = reader.GetString(reader.GetOrdinal("codigoCv"));
+                        resulVih.pFechaResultado = reader.GetString(reader.GetOrdinal("fechaResultadoCv"));
+                        resulVih.pResultado = reader.GetString(reader.GetOrdinal("resultadoCv"));
+                    }
+                    if (reader.NextResult())
+                    {
+                        while (reader.Read())
+                        {
+                            resulVih.CodigoCD4 = reader.GetString(reader.GetOrdinal("codigoCD4"));
+                            resulVih.FechaResultadoCD4 = reader.GetString(reader.GetOrdinal("fechaResultadoCD4"));
+                            resulVih.ResultadoCD4 = reader.GetString(reader.GetOrdinal("resultadoCD4"));
+                        }   
+                    }
+                    conexion.Close();
+                    conexion.Dispose();
+                }
+
+            }
+            return resulVih;
         }
     }
 }
