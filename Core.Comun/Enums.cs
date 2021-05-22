@@ -49,5 +49,22 @@
             Malaria = 1005682,
             Covid = 1005680//Enf. Respiratoria (ER) ... si se crea peed para otra ER, cambiar estrategia
         }
+
+        public enum GenOpciones
+        {
+            SinSeleccionar = 0,
+            RdRp = 1,
+            S = 2,
+            ORF = 3,
+            E = 4
+        }
+
+        public enum GenControlInternoOpciones
+        {
+            SinSeleccionar = 0,
+            RNasaP = 1,
+            GAPDH = 2,
+            Exogeno = 3
+        }
     }
 }

@@ -204,6 +204,14 @@ namespace Core.Modelo
             public int Estado { get; set; }
             public int Orden { get; set; }
             public string Respuesta { get; set; }
+            public GenOpciones Gen1 { get; set; }
+            public string Gen1Ct { get; set; }
+            public GenOpciones Gen2 { get; set; }
+            public string Gen2Ct { get; set; }
+            public GenOpciones Gen3 { get; set; }
+            public string Gen3Ct { get; set; }
+            public GenControlInternoOpciones ControlInterno { get; set; }
+            public string GenControlInternoCt { get; set; }
         }
         [PrimaryKey("IdPanelLaboratorioMaterialCovid", AutoIncrement = true)]
         public class PEEDPanelLaboratorioMaterialCovid : PEEDBase
@@ -226,6 +234,14 @@ namespace Core.Modelo
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
             public string Respuesta { get; set; }
+            public GenOpciones Gen1Evaluado { get; set; }
+            public string Gen1CtEvaluado { get; set; }
+            public GenOpciones Gen2Evaluado { get; set; }
+            public string Gen2CtEvaluado { get; set; }
+            public GenOpciones Gen3Evaluado { get; set; }
+            public string Gen3CtEvaluado { get; set; }
+            public GenControlInternoOpciones ControlInternoEvaluado { get; set; }
+            public string GenControlInternoCtEvaluado { get; set; }
             [Ignore]
             public int IdPanel { get; set; }
         }

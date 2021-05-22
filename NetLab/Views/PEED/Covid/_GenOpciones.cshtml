@@ -1,0 +1,11 @@
+﻿@model int
+    @{ 
+        string nombre = (string)ViewData["nombre"];
+    }
+@Html.DropDownList(nombre, new List<SelectListItem>
+{
+new SelectListItem{ Text="Gen RdRp", Value = "1", Selected = Model == 1 },
+new SelectListItem{ Text="Gen S", Value = "2", Selected = Model == 2 },
+new SelectListItem{ Text="Gen ORF 1ab", Value = "3", Selected = Model == 3 },
+new SelectListItem{ Text="Gen E", Value = "4", Selected = Model == 4 }
+})

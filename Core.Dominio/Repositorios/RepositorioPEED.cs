@@ -925,6 +925,14 @@ namespace Core.Dominio.Repositorios
             {
                 var dbmaterial = db.SingleById<PEEDMaterialCovid>(material.IdMaterialCovid);
                 dbmaterial.Respuesta = material.Respuesta;
+                dbmaterial.Gen1 = material.Gen1;
+                dbmaterial.Gen2 = material.Gen2;
+                dbmaterial.Gen3 = material.Gen3;
+                dbmaterial.ControlInterno = material.ControlInterno;
+                dbmaterial.Gen1Ct = material.Gen1Ct;
+                dbmaterial.Gen2Ct = material.Gen2Ct;
+                dbmaterial.Gen3Ct = material.Gen3Ct;
+                dbmaterial.GenControlInternoCt = material.GenControlInternoCt;
                 db.Update(dbmaterial);
             }
         }
@@ -1037,7 +1045,14 @@ namespace Core.Dominio.Repositorios
             {
                 var dbmaterial = db.SingleById<PEEDPanelLaboratorioMaterialCovid>(material.IdPanelLaboratorioMaterialCovid);
                 dbmaterial.Respuesta = material.Respuesta;
-                
+                dbmaterial.Gen1Evaluado = material.Gen1Evaluado;
+                dbmaterial.Gen2Evaluado = material.Gen2Evaluado;
+                dbmaterial.Gen3Evaluado = material.Gen3Evaluado;
+                dbmaterial.ControlInternoEvaluado = material.ControlInternoEvaluado;
+                dbmaterial.Gen1CtEvaluado = material.Gen1CtEvaluado;
+                dbmaterial.Gen2CtEvaluado = material.Gen2CtEvaluado;
+                dbmaterial.Gen3CtEvaluado = material.Gen3CtEvaluado;
+                dbmaterial.GenControlInternoCtEvaluado = material.GenControlInternoCtEvaluado;
                 db.Update(dbmaterial);
             }
         }
