@@ -932,7 +932,7 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.Gen1Ct = material.Gen1Ct;
                 dbmaterial.Gen2Ct = material.Gen2Ct;
                 dbmaterial.Gen3Ct = material.Gen3Ct;
-                dbmaterial.GenControlInternoCt = material.GenControlInternoCt;
+                dbmaterial.ControlInternoCt = material.ControlInternoCt;
                 db.Update(dbmaterial);
             }
         }
@@ -1052,7 +1052,7 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.Gen1CtEvaluado = material.Gen1CtEvaluado;
                 dbmaterial.Gen2CtEvaluado = material.Gen2CtEvaluado;
                 dbmaterial.Gen3CtEvaluado = material.Gen3CtEvaluado;
-                dbmaterial.GenControlInternoCtEvaluado = material.GenControlInternoCtEvaluado;
+                dbmaterial.ControlInternoCtEvaluado = material.ControlInternoCtEvaluado;
                 db.Update(dbmaterial);
             }
         }

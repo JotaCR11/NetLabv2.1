@@ -211,7 +211,7 @@ namespace Core.Modelo
             public GenOpciones Gen3 { get; set; }
             public string Gen3Ct { get; set; }
             public GenControlInternoOpciones ControlInterno { get; set; }
-            public string GenControlInternoCt { get; set; }
+            public string ControlInternoCt { get; set; }
         }
         [PrimaryKey("IdPanelLaboratorioMaterialCovid", AutoIncrement = true)]
         public class PEEDPanelLaboratorioMaterialCovid : PEEDBase
@@ -241,7 +241,7 @@ namespace Core.Modelo
             public GenOpciones Gen3Evaluado { get; set; }
             public string Gen3CtEvaluado { get; set; }
             public GenControlInternoOpciones ControlInternoEvaluado { get; set; }
-            public string GenControlInternoCtEvaluado { get; set; }
+            public string ControlInternoCtEvaluado { get; set; }
             [Ignore]
             public int IdPanel { get; set; }
         }
