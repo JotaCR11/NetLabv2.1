@@ -24,10 +24,18 @@
 
     <div id="divindex" style="padding-top:25px;">
         <div id="divmateriales" style="padding-top:25px;"></div>
+        <div id="divotrosdatos" style="padding-top:25px; display:none;"></div>
         @if (ingresoResultados)
         {
-            @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanelEvaluadoCovid", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
-            <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
+            <div class="row">
+                <div class="col-md-2 col-xs-12">
+                    <a id="btnotrosdatos" class="btn btn-warning" href="#">Completar Datos de Panel</a>
+                </div>
+                <div class="col-md-2 col-xs-12">
+                    @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanelEvaluadoCovid", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+                    <a id="btnfinalizarevaluacion" class="btn btn-primary disabled" href="#">Finalizar Evaluación</a>
+                </div>
+            </div>
         }
     </div>
 }
@@ -46,11 +54,28 @@
             }
 
             FinalizarEvaluacion();
-
+            CompletarOtrosDatosPanel();
+            ValidarOtrosDatos();
             //ValidarExpecieNegativo();
             //ValidacionEstadio();
             $(".datepickerMaxValue").setDatePickerWithMaxValue();
         });
+
+        function CompletarOtrosDatosPanel() {
+            $("#btnotrosdatos").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/CargarOtrosDatosPanelEvaluado",
+                    type: "GET",
+                    cache: false,
+                    success: function (response) {
+                        $("#divmateriales").hide();
+                        $("#divotrosdatos").html(response);
+                        $("#divotrosdatos").show();
+                    }
+                });
+            });
+        }
 
         function FinalizarEvaluacion() {
             $("#btnfinalizarevaluacion").click(function (e) {
@@ -71,7 +96,7 @@
                             jConfirm('¿Está seguro de finalizar la evaluación?', 'Confirmar Finalización', function (r) {
                                 if (r) {
                                     //console.log("href: ", $("#btnfinalizarevaluacionhdn").prop("href"));
-                                    //fecharecepcionpanel: $("#FechaRecepcionPanel").val()                                  
+                                    //fecharecepcionpanel: $("#FechaRecepcionPanel").val()
                                     window.location = $("#btnfinalizarevaluacionhdn").prop("href") + "&fecharecepcionpanel1=" + $("#FechaRecepcionPanel").val();
                                 }
                             });
@@ -217,5 +242,37 @@
             });
         }
 
+        function ValidarOtrosDatos() {
+            $('input[type=radio][name=optplataforma]').change(function () {
+                if (this.value == '1') {
+                    $("*[name$='optsemiauto']").attr("disabled", "disabled");
+                    $("*[name$='optsemiauto']").attr('checked', false);
+                    $("*[name$='optextraccion']").attr("disabled", "disabled");
+                    $("*[name$='optextraccion']").attr('checked', false);
+                    $("*[name$='optamplificacion']").attr("disabled", "disabled");
+                    $("*[name$='optamplificacion']").attr('checked', false);
+                    $("*[name$='optequipo']").removeAttr("disabled");
+                }
+                else if (this.value == '2') {
+                    $("*[name$='optequipo']").attr("disabled", "disabled");
+                    $("*[name$='optequipo']").attr('checked', false);
+                    $("*[name$='optsemiauto']").removeAttr("disabled");
+                    $("*[name$='optextraccion']").removeAttr("disabled");
+                    $("*[name$='optamplificacion']").removeAttr("disabled");
+                }
+            });
+
+            $('input[type=radio][name=optsemiauto]').change(function () {
+                if (this.value == '211' || this.value == '212' || this.value == '213') {//extractor
+                    $("*[name$='optamplificacion']").attr("disabled", "disabled");
+                    $("*[name$='optamplificacion']").attr('checked', false);
+                    $("*[name$='optextraccion']").removeAttr("disabled");
+                } else if (this.value == '221' || this.value == '222' || this.value == '223' || this.value == '224' || this.value == '225') {//termociclador
+                    $("*[name$='optextraccion']").attr("disabled", "disabled");
+                    $("*[name$='optextraccion']").attr('checked', false);
+                    $("*[name$='optamplificacion']").removeAttr("disabled");
+                }
+            });
+        }
     </script>
 }

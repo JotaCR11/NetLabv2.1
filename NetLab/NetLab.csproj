@@ -1516,6 +1516,7 @@
     <Content Include="Views\ConsultaResultados\ConsultaExternaLabDestino.cshtml" />
     <Content Include="Views\PEED\Covid\_ReporteConstanciaCovid.cshtml" />
     <Content Include="Views\PEED\Covid\_GenOpciones.cshtml" />
+    <Content Include="Views\PEED\Covid\_OtrosDatosPanelEvaluado.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

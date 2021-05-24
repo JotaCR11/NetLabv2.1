@@ -361,7 +361,7 @@
                 data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
                 success: function (response) {
                     $("#divmateriales").html(response);
-                    console.log("finalizado: ",$("#panelfinalizado").val());
+                    //console.log("finalizado: ",$("#panelfinalizado").val());
                     if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
                         EditarPrimerMaterial();
                     }
@@ -476,7 +476,10 @@
                 data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
                 success: function (response) {
                     $("#divmateriales").html(response);
-                    //EditarPrimerMaterialCovid()
+                    if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
+                        EditarPrimerMaterialCovid();
+                    }
+
                     CargarEditarMaterialCovid();
                 }
             });

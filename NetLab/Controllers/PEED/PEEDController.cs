@@ -594,6 +594,7 @@ namespace NetLab.Controllers
         public ActionResult ObtenerMaterialesCovid(int idPanel, bool inicial, string filtro)
         {
             var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesCovid(idPanel) : _repoPEED.ObtenerMaterialesCovid(idPanel, filtro);
+            ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
             return PartialView("_MaterialesCOVID", lista);
         }
 
@@ -753,6 +754,11 @@ namespace NetLab.Controllers
         public ActionResult VerPaneles()
         {
             return View();
+        }
+
+        public ActionResult CargarOtrosDatosPanelEvaluado()
+        {
+            return PartialView("_OtrosDatosPanelEvaluado");
         }
     }
 }
