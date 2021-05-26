@@ -50,5 +50,15 @@ namespace BusinessLayer.GestionPersonal
                 return GestionPersonalDal.updatePersonalConocimiento(oPersonalConocimiento);
             }
         }
+
+        public string Adjuntararchivo(Archivo oArchivo, int tipo)
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonalConocimiento insertPersonalConocimiento(PersonalGradoInstruccion oPersonalGradoInstruccion)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

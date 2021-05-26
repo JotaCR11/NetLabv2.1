@@ -1,0 +1,23 @@
+﻿@using System.Globalization
+@model Model.InventarioMTV.SolicitudMTV
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+
+<h2 class="center bg-info text-center">Solicitud N° @Model.codigoSolicitudMTV</h2>
+<br />
+<input type="hidden" id="hddidSolicitudMTV" name="hddidSolicitudMTV" value="@Model.idSolicitudMTV" />
+
+@using (Html.BeginForm())
+{
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.Label("Fecha Recojo MTV:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="date" id="fechaRecojoMTV" name="fechaRecojoMTV" />
+                <input type="button" id="btnConfirmarRecojoMTV" onclick="SendEnvioMTV();" value="Notificar Envío" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+}

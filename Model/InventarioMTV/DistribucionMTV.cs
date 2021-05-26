@@ -36,6 +36,10 @@ namespace Model.InventarioMTV
         public int estatusR { get; set; }
         public int idEstablecimiento { get; set; }
         public string Establecimiento { get; set; }
+        public byte[] imgDocumentoIdentidadRecojo { get; set; }
+        public byte[] imgSolicitudRecojo { get; set; }
+        public string fechaRecojo { get; set; }
+        public byte[] imgSolicitud { get; set; }
     }
     public class BandejaDistribucionRecepcion
     {
@@ -43,11 +47,24 @@ namespace Model.InventarioMTV
         public Guid idSolicitudMTV { get; set; }
         public string estadoRecepcionMTV { get; set; }
         public string estadoSolicitud { get; set; }
+        public string estadoFechaRecojoMTV { get; set; }
         public string codigoSolicitudMTV { get; set; }
         public DateTime? fechaEnvioSolicitudMTV { get; set; }
         public int cantidadAsignadoMtv { get; set; }
         public DateTime? fechaAsignaMTV { get; set; }
         public DateTime? fechaRecepcionMTV { get; set; }
-        
+        public DateTime? fechaRecojoMTV { get; set; }
+        public byte[] imgDocumentoIdentidadRecojo { get; set; }
+        public byte[] imgSolicitudRecojo { get; set; }
+    }
+    public class EnvioFechaRecojo
+    {
+        public DateTime? FechaAtencionMtv { get; set; }
+        public string UsuarioAtencion { get; set; }
+        public int NroMtvSolicitado { get; set; }
+        public int NroMtvAsignado { get; set; }
+        public DateTime? fechaRecojoMtv { get; set; }
+        public Guid idSolicitudMTV { get; set; }
+        public string email { get; set; }
     }
 }
