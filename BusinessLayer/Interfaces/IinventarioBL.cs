@@ -16,5 +16,9 @@ namespace BusinessLayer.Interfaces
         //
         string RegistrarSolicitudMTV(SolicitudMTV oSolicitudMTV);
         string RecepcionarMTV(string idDistribucionMTV, int idUsuario);
+        //
+        EnvioFechaRecojo ActualizarFechaRecojoMtv(string fechaRecojo, string idSolicitudMtv);
+        void ConfirmarFechaRecojoMtv(Guid idSolicitudMtv);
+        void DespachoSolicitudMTV(SolicitudMTV solicitudMtv);
     }
 }

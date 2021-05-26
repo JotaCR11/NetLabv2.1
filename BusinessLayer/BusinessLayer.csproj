@@ -68,8 +68,10 @@
     <Compile Include="DetalleCatalogoBl.cs" />
     <Compile Include="DisaMantBl.cs" />
     <Compile Include="EnvioCorreo.cs" />
+    <Compile Include="GestionPersonal\GestionPersonalBl.cs" />
     <Compile Include="IndicadorBl.cs" />
     <Compile Include="Interfaces\IDisaBI.cs" />
+    <Compile Include="Interfaces\IGestionPersonal.cs" />
     <Compile Include="Interfaces\IinventarioBL.cs" />
     <Compile Include="Interfaces\IMicroRedBI.cs" />
     <Compile Include="Interfaces\IReactivoBl.cs" />

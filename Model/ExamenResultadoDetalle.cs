@@ -8,7 +8,7 @@ namespace Model
     {
         public string CodigoMuestra { get; set; }
         public string TipoMuestra { get; set; }
-        public string Analito { get; set; } 
+        public string Analito { get; set; }
         public string Resultado { get; set; }
         public decimal ValorInferior { get; set; }
         public decimal ValorSuperior { get; set; }

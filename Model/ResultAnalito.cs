@@ -63,6 +63,7 @@ namespace Model
         public Guid IdOrdenExamen { get; set; }
         public Guid IdOrdenResultadoAnalito { get; set; }
         public string Tipo { get; set; }
+        public int visible { get; set; }
     }
     [Serializable]
     public class AnalitoResultValues

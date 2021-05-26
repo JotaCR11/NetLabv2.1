@@ -114,6 +114,8 @@
     <Compile Include="ExamenUsuario.cs" />
     <Compile Include="ExcelDTO\ExcelDTO.cs" />
     <Compile Include="ExcelResultadoTbGenotype.cs" />
+    <Compile Include="GestionPersonal\Archivo.cs" />
+    <Compile Include="GestionPersonal\Personal.cs" />
     <Compile Include="IngresoResultadosPEEC.cs" />
     <Compile Include="Institucion.cs" />
     <Compile Include="InventarioMTV\DistribucionMTV.cs" />

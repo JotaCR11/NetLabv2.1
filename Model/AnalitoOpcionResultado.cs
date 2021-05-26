@@ -27,5 +27,6 @@ namespace Model
         public List<SelectListItem> listPlataformas { get; set; }
         public string Plataforma { get; set; }
         public string[] idPlataforma { get; set; }
+        public bool visible { get; set; }
     }
 }

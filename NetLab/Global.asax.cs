@@ -68,11 +68,12 @@ namespace NetLab
             // 1. in the templates folder under the standard shared view
             // folder.
             EnhancedViewLocator.AddFolder("views/PEED/Covid");
+            EnhancedViewLocator.AddFolder("views/GestionPersonal/Personal");
 
 
             // Finally, have the locator install a custom view
             // engine to manage the lookups.
-           EnhancedViewLocator.Install(ControllerBuilder.Current);
+            EnhancedViewLocator.Install(ControllerBuilder.Current);
         }
     }
 }
