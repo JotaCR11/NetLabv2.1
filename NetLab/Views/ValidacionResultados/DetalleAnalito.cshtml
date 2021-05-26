@@ -17,10 +17,10 @@
                         <th class="rowExamen2">Examen</th>
                         <th class="rowExamen2">Componente</th>
                         <th class="rowExamen">Resultado</th>
-                        @if (ViewBag.EESSSeleccionado == 12127)
+                        @*@if (ViewBag.EESSSeleccionado == 12127)
                         {
                             <th class="rowExamen">Fecha Validación</th>
-                        }
+                        }*@
                         <th class="rowExamen2">Observaciones</th>
                         <th class="rowExamen">Unidad</th>
                         <th class="rowExamen">Valor Normal / Referencia</th>
@@ -208,12 +208,12 @@
                                     }
                                 }
                             </td>
-                            @if (ViewBag.EESSSeleccionado == 12127)
+                            @*@if (ViewBag.EESSSeleccionado == 12127)
                             {
                                 <td>
                                     @Html.TextBox("fechaValidacion", (string)ViewBag.fechaValidacion, "{0:dd/MM/yyyy}", new { id = "fechaValidacion", @class = "form-control fechaValidacion", autocomplete = "off" })
                                 </td>
-                            }
+                            }*@
                             <td>
                                 @Html.DisplayFor(modelItem => item.Observacion)
                             </td>

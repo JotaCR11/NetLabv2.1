@@ -197,7 +197,8 @@
                         Género
                     </th>
                     <th>
-                        Fecha Nacimiento
+                        Enfermedad
+                        @*Fecha Nacimiento*@
                     </th>
                     <th>
                         Estado
@@ -247,10 +248,11 @@
                         @Html.Raw(item.nombreGenero)
                     </td>
                     <td>
-                        @if (item.fechaNacimiento != null)
-                        {
-                            @Html.Raw(item.fechaNacimiento.Value.ToShortDateString())
-                        }
+                        @*@if (item.fechaNacimiento != null)
+        {
+            @Html.Raw(item.fechaNacimiento.Value.ToShortDateString())
+        }*@
+                        @Html.Raw(item.enfermedad)
                     </td>
                     <td>
                         @*En Proceso*@

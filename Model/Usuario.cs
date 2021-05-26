@@ -110,7 +110,7 @@ namespace Model
         public string observaciones { get; set; }
         public int CategoriasUsuario { get; set; }
         public int UsuarioCategoriaSeleccionado { get; set; }
-
+        public DateTime FechaRenovacion { get; set; }
     }
 
     [Serializable]
