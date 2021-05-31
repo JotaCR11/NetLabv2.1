@@ -83,9 +83,9 @@
                     </div>
                     <div>
                         @*@if (Model.Laboratorio.IdDisa != "0 ")
-                            {
-                            <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
-                            }*@
+                        {
+                        <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
+                        }*@
                         @if (Model.Laboratorio.CodigoInstitucion == 12)
                         {
                             if (Model.Laboratorio.CodigoUnico == "00011875")
@@ -102,17 +102,17 @@
                             }
 
                             @*if (Model.Laboratorio.IdDisa != "6 ")
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                                }
-                                else if (Model.Laboratorio.CodigoUnico == "00011875")
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                                }
-                                else
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
-                                }*@
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                            }
+                            else if (Model.Laboratorio.CodigoUnico == "00011875")
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                            }
+                            else
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
+                            }*@
                         }
                         else if (Model.Laboratorio.CodigoInstitucion == 17)
                         {
@@ -692,12 +692,12 @@
                 }
 
                 @*<div style="text-align:left; padding-left:10px;padding-right:10px;">
-                        INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
-                        <br />
-                        FECHA DE PRUEBA RÁPIDA: 30/03/2020
-                        <br />
-                        RESULTADO: IgG REACTIVO
-                    </div>*@
+                    INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
+                    <br />
+                    FECHA DE PRUEBA RÁPIDA: 30/03/2020
+                    <br />
+                    RESULTADO: IgG REACTIVO
+                </div>*@
             </div><br /><br /><br />
             if (!string.IsNullOrWhiteSpace(mensajeobservacion))
             {
@@ -708,17 +708,17 @@
         }
 
         @*<br />
-              <br />
-            <div class="block">
-              <div class="column2-right">
-              <div class="column2-right">
-              <div>
-              <span style="font-size:small">Lab. Verificador: </span>@Model.Orden.EstablecimientoDestino
-              </div>
-              </div>
-              </div>
-              </div>*@
-        <div style="height: 50px"></div>
+          <br />
+        <div class="block">
+          <div class="column2-right">
+          <div class="column2-right">
+          <div>
+          <span style="font-size:small">Lab. Verificador: </span>@Model.Orden.EstablecimientoDestino
+          </div>
+          </div>
+          </div>
+          </div>*@
+        @*<div style="height: 50px"></div>*@
         <div class="block">
             <div class="column2-left" style="margin-top: 25px !important;">
                 <div class="row">
@@ -760,9 +760,9 @@
         </div>
         @if (bSars == 1)
         {
-            <div style="height: 227px"></div>
-            <div class="block" style="text-align:left; padding-left:10px;padding-right:10px;">
-                <b>Método de ensayo:</b>
+            <div style="height: 220px"></div>
+            <div class="block" style="text-align: left;padding-left: 10px;padding-right: 10px;">
+                <b>Método de ensayo:1</b>
                 <br />
                 La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
                 El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
@@ -776,9 +776,9 @@
         @if (bSarsPanel == 1)
         {
             <div style="height: 88px"></div>
-            @*<div class="block" style="text-align:left; padding-left:10px;padding-right:10px;">*@
-            <div class="block" style="text-align:left">
-                <b>Método de ensayo:</b>
+            <div class="block" style="text-align:left; padding-left:10px;padding-right:10px;">
+            @*<div class="block" style="text-align:left">*@
+                <b>Método de ensayo:2</b>
                 <br />
                 La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
                 El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
@@ -790,6 +790,8 @@
             </div>
         }
     </div>
+    
+    
 </body>
 </html>
 
