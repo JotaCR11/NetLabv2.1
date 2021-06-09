@@ -158,7 +158,7 @@ namespace NetLab.Controllers
         public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio, string fecharecepcionpanel1)
         {
             DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel, new VMPEED.PEEDCOVIDOtrosDatos());
             return RedirectToAction("RegistroEvaluacion", new { param1 = 0 });
 
         }
@@ -675,10 +675,11 @@ namespace NetLab.Controllers
             _repoPEED.EditarMaterialEvaluadoCovid(model);
             return RedirectToAction("ObtenerMaterialesEvaluadoCovid", new { IdPanelLaboratorio = model.IdPanelLaboratorio, inicial = true, filtro = string.Empty });
         }
-        public ActionResult FinalizarPanelEvaluadoCovid(int IdPanelLaboratorio, string fecharecepcionpanel1)
+        public ActionResult FinalizarPanelEvaluadoCovid(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos)
         {
             DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel);
+            var otrosdatos = JsonConvert.DeserializeObject<VMPEED.PEEDCOVIDOtrosDatos>(valoresotrosdatos);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel, otrosdatos);
             return RedirectToAction("RegistroEvaluacion", new { param1 = 1 });
 
         }

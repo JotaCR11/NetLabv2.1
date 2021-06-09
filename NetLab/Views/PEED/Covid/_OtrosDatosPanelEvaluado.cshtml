@@ -32,14 +32,14 @@
                     <span id="equipo">Equipo</span>
                 </legend>
                 <div class="row">
-                        <div class="col-xs-10 col-md-10" style="clear:both;">
-                            <div class="radio">
-                                <label>
-                                    <input type="radio" name="optequipo" id="optequipo1" value="11" checked>
-                                    GeneXpert
-                                </label>
-                            </div>
+                    <div class="col-xs-10 col-md-10" style="clear:both;">
+                        <div class="radio">
+                            <label>
+                                <input type="radio" name="optequipo" id="optequipo1" value="11">
+                                GeneXpert
+                            </label>
                         </div>
+                    </div>
                 </div>
             </fieldset>
         </div>
@@ -192,10 +192,46 @@
 </div>
 <!--Botones-->
 <div class="row" style="padding-top:5px;">
-    <div class="col-sm-offset-2 col-xs-6 col-md-1">
+    @*<div class="col-sm-offset-2 col-xs-6 col-md-1">
         <button type="button" id="btnGuardarMaterial" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
     </div>
     <div class="col-sm-offset-2 col-xs-6 col-md-1">
         <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.IdMaterialCovid" data-idpanellaboratoriomaterial="@Model.IdPanelLaboratorioMaterialCovid" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
-    </div>
+    </div>*@
 </div>
+<script type="text/javascript">
+    $(function () {
+        $('input[type=radio][name=optplataforma]').change(function (e) {
+            //console.log("optplataforma - this.value: ", this.value);
+            if (this.value == '1') {
+                $('input[type=radio][name=optsemiauto]').attr("disabled", "disabled");
+                $('input[type=radio][name=optsemiauto]').attr('checked', false);
+                $('input[type=radio][name=optextraccion]').attr("disabled", "disabled");
+                $('input[type=radio][name=optextraccion]').attr('checked', false);
+                $('input[type=radio][name=optamplificacion]').attr("disabled", "disabled");
+                $('input[type=radio][name=optamplificacion]').attr('checked', false);
+                $('input[type=radio][name=optequipo]').removeAttr("disabled");
+                $('input[type=radio][name=optequipo]').prop('checked', true);
+            }
+            else if (this.value == '2') {
+                $('input[type=radio][name=optequipo]').attr("disabled", "disabled");
+                $('input[type=radio][name=optequipo]').attr('checked', false);
+                $('input[type=radio][name=optsemiauto]').removeAttr("disabled");
+                $('input[type=radio][name=optextraccion]').removeAttr("disabled");
+                $('input[type=radio][name=optamplificacion]').removeAttr("disabled");
+            }
+        });
+
+        $('input[type=radio][name=optsemiauto]').change(function () {
+            if (this.value == '211' || this.value == '212' || this.value == '213') {//extractor
+                $('input[type=radio][name=optamplificacion]').attr("disabled", "disabled");
+                $('input[type=radio][name=optamplificacion]').attr('checked', false);
+                $('input[type=radio][name=optextraccion]').removeAttr("disabled");
+            } else if (this.value == '221' || this.value == '222' || this.value == '223' || this.value == '224' || this.value == '225') {//termociclador
+                $('input[type=radio][name=optextraccion]').attr("disabled", "disabled");
+                $('input[type=radio][name=optextraccion]').attr('checked', false);
+                $('input[type=radio][name=optamplificacion]').removeAttr("disabled");
+            }
+        });
+    });
+    </script>
