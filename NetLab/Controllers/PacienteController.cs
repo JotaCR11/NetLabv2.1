@@ -670,9 +670,12 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult ShowInformacionNetLabv1(int? page, string NroDocumento, string CodigoMuestra)
         {
+            /*  Page = 1: Consulta historial de seguimiento y resto de formularios de consulta.
+             *  Page = 2: Consulta historial de la solicitud de examen vih.*/
             List<Paciente> pacienteList = new List<Paciente>();
             if (String.IsNullOrEmpty(NroDocumento) && String.IsNullOrEmpty(CodigoMuestra)) return View();
             pacienteList = GetDataNetLab1(NroDocumento, CodigoMuestra);
+            pacienteList = (page == 2) ? pacienteList.Where(x => x.cCodPrueba == 31 || x.cCodPrueba == 32).ToList() : pacienteList;
             var pageNumber = page ?? 1;
             var pageOfPacientes = pacienteList.ToPagedList(1, 100);
             ViewBag.notFound = "No se encontraron resultados";

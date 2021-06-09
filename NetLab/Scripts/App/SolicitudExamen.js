@@ -365,7 +365,7 @@ function ShowInformacionNetLabv1(NroDocumento) {
         type: "POST",
         cache: false,
         url: URL_BASE + "Paciente/ShowInformacionNetLabv1",
-        data: { page: 1, NroDocumento: NroDocumento, CodigoMuestra: '' },
+        data: { page: 2, NroDocumento: NroDocumento, CodigoMuestra: '' },
         success: function (result) {
             $('#HisNetLab1').html(result);
             $('.dataTables_length').addClass('bs-select');
