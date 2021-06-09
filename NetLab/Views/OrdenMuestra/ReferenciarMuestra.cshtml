@@ -141,6 +141,7 @@
                                             @Html.Hidden("idOrdenReferencia", item1.idOrdenMuestraRecepcion)
                                             @Html.Hidden("idOrdenPadre", item1.idOrdenMuestraRecepcion)
                                             @Html.Hidden("idTipoMuestra", item.idTipoMuestra)
+                                            @Html.Hidden("codigoMuestra", item1.codigoMuestra)
                                         </td>
                                         <td>
                                             <a id="btnShowCodigoMuestra" class="btnShowCodigoMuestra" href="@Url.Action("ShowPopupCodigoMuestra", "Orden", new { codificacion = item1.codigoMuestra })">
@@ -306,3 +307,10 @@
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
 }
+<script type="text/javascript">
+    window.onload = function () {
+        $('#btnImprimirCodigos').click(function () {
+            $('#frmImprimir').submit();
+        });
+    }
+</script>

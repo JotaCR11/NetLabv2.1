@@ -27,7 +27,7 @@ namespace DataLayer.InventarioMTV
                 codigoSolicitudMTV = Converter.GetString(row, "codigoSolicitudMTV"),
                 establecimiento = Converter.GetString(row, "establecimiento"),
                 estadoSolicitud = Converter.GetString(row, "estadoSolicitud"),
-                fechaAsignaMTV = Converter.GetDateTimeNullable(row, "fechaAsignaMTV"),
+                fechaAsignaMTV = Converter.GetDateTimeNullable(row, "fechaRecojoMTV"),
                 fechaEnvioSolicitudMTV = Converter.GetDateTimeNullable(row, "fechaEnvioSolicitudMTV"),
                 cantidadSolicitadoMtv = Converter.GetInt(row, "cantidadSolicitudMTV"),
                 idSolicitudMTV = Converter.GetGuid(row, "idSolicitudMTV")
@@ -74,7 +74,11 @@ namespace DataLayer.InventarioMTV
                 fechaAsignaMTV = Converter.GetDateTimeNullable(row, "fechaAsignaMTV"),
                 fechaEnvioSolicitudMTV = Converter.GetDateTimeNullable(row, "fechaEnvioSolicitudMTV"),
                 fechaRecepcionMTV = Converter.GetDateTimeNullable(row, "fechaRecepcionMTV"),
-                idSolicitudMTV = Converter.GetGuid(row, "idSolicitudMTV")
+                idSolicitudMTV = Converter.GetGuid(row, "idSolicitudMTV"),
+                fechaRecojoMTV = Converter.GetDateTimeNullable(row, "fechaRecojoMTV"),
+                estadoFechaRecojoMTV = Converter.GetString(row, "estadoConfirmaFechaRecojo"),
+                imgDocumentoIdentidadRecojo = Converter.GetBytes(row, "imgDocumentoIdentidadRecojo"),
+                imgSolicitudRecojo = Converter.GetBytes(row, "imgSolicitudRecojo")
             }).ToList();
         }
         public string RegistrarSolicitudMTV(SolicitudMTV oSolicitudMTV)
@@ -85,6 +89,7 @@ namespace DataLayer.InventarioMTV
             InputParameterAdd.Varchar(objCommand, "codigoSolicitudMTV", oSolicitudMTV.codigoSolicitudMTV);
             InputParameterAdd.Int(objCommand, "idUsuario", oSolicitudMTV.IdUsuarioRegistro);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", oSolicitudMTV.idEstablecimiento);
+            InputParameterAdd.VarBinary(objCommand, "imgSolicitud", oSolicitudMTV.imgSolicitud);
             try
             {
                 ExecuteNonQuery(objCommand);
@@ -110,6 +115,50 @@ namespace DataLayer.InventarioMTV
                 respuesta = ex.Message;
             }
             return respuesta;
+        }
+        public EnvioFechaRecojo ActualizarFechaRecojoMtv(string fechaRecojo, string idSolicitudMtv)
+        {
+            var objCommand = GetSqlCommand("pNLU_fechaRecojodistribucionMTV");
+            InputParameterAdd.Guid(objCommand, "@idSolicitudMtv", Guid.Parse(idSolicitudMtv));
+            InputParameterAdd.DateTime(objCommand, "fechaRecojoMTV", DateTime.Parse(fechaRecojo));
+            return Execute(objCommand).AsEnumerable().Select(row => new EnvioFechaRecojo()
+            {
+                FechaAtencionMtv = Converter.GetDateTimeNullable(row, "FechaAtencionMtv"),
+                UsuarioAtencion = Converter.GetString(row, "UsuarioAtencion"),
+                NroMtvSolicitado = Converter.GetInt(row, "NroMtvSolicitado"),
+                NroMtvAsignado = Converter.GetInt(row, "NroMtvAsignado"),
+                fechaRecojoMtv = Converter.GetDateTimeNullable(row, "FechaRecojoMTV"),
+                email = Converter.GetString(row, "email")
+            }).SingleOrDefault();
+        }
+        public void ConfirmarFechaRecojoMtv(Guid idSolicitudMtv)
+        {
+            var objCommand = GetSqlCommand("pNLU_ConfirmaFechaRecojoMTV");
+            InputParameterAdd.Guid(objCommand, "idSolicitudMtv", idSolicitudMtv);
+            try
+            {
+                ExecuteNonQuery(objCommand);
+            }
+            catch (Exception ex)
+            {
+                throw(ex);
+            }
+        }
+        public void DespachoSolicitudMTV(SolicitudMTV solicitudMtv)
+        { 
+            var objCommand = GetSqlCommand("pNLU_solicitudMTVRecojo");
+            InputParameterAdd.Guid(objCommand, "idSolicitudMtv", solicitudMtv.idSolicitudMTV);
+            InputParameterAdd.VarBinary(objCommand, "imgDocumentoIdentidadRecojo", solicitudMtv.imgSolicitudRecojo);
+            InputParameterAdd.VarBinary(objCommand, "imgSolicitudRecojo", solicitudMtv.imgSolicitudRecojo);
+            InputParameterAdd.DateTime(objCommand, "fechaRecojo", DateTime.Parse(solicitudMtv.fechaRecojo));
+            try
+            {
+                ExecuteNonQuery(objCommand);
+            }
+            catch (Exception ex)
+            {
+                throw (ex);
+            }
         }
     }
 }

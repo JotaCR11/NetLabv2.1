@@ -59,55 +59,72 @@
                     Cantidad Asignada
                 </th>
                 <th>Recepcionar MTV</th>
-                <th>GENERAR CARGO RECEPCION</th>
+                <th>Generar Cargo</th>
+                <th>Fecha Recojo MTV</th>
             </tr>
         </thead>
         @foreach (var item in Model)
         {
-    <tr style="text-align:center">
-        <td>
-            <h4> <span class="label label-info">@Html.DisplayFor(modelItem => item.estadoRecepcionMTV)</span></h4>
+            <tr style="text-align:center">
+                <td>
+                    <h4> <span class="label label-info">@Html.DisplayFor(modelItem => item.estadoRecepcionMTV)</span></h4>
 
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.fechaRecepcionMTV)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.fechaRecepcionMTV)
 
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.estadoSolicitud)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.codigoSolicitudMTV)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.fechaEnvioSolicitudMTV)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.fechaAsignaMTV)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.cantidadAsignadoMtv)
-        </td>
-        <td>
-            @if (item.estadoSolicitud == "Recepcionado" && item.estadoRecepcionMTV == "Pendiente de Recepcionar")
-            {
-                <button type="button" class="btn btn-danger"
-                        onclick="RecepcionarMtv('@item.idDistribucionMTV')" data-id="@item.idDistribucionMTV">
-                    <h4> <span class="label">RECEPCIONAR MTV</span></h4>
-                </button>
-            }
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.estadoSolicitud)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.codigoSolicitudMTV)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.fechaEnvioSolicitudMTV)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.fechaAsignaMTV)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.cantidadAsignadoMtv)
+                </td>
+                <td>
+                    @if (item.estadoSolicitud == "Recepcionado" && item.estadoRecepcionMTV == "Pendiente de Recepcionar" && item.estadoFechaRecojoMTV == "Confirmado"
+                        && item.imgDocumentoIdentidadRecojo != null && item.imgSolicitudRecojo != null)
+                    {
+                        <button type="button" class="btn btn-danger"
+                                onclick="RecepcionarMtv('@item.idDistribucionMTV')" data-id="@item.idDistribucionMTV">
+                            <h4> <span class="label">RECEPCIONAR MTV</span></h4>
+                        </button>
+                    }
 
-        </td>
-        <td>
-            @if (item.estadoSolicitud == "Recepcionado" && item.estadoRecepcionMTV == "Recepcionado")
-            {
-                <button type="button" class="btn btn-success">
-                    <h4> <span class="label">GENRAR CARGO</span></h4>
-                </button>
-            }
+                </td>
+                <td>
+                    @if (item.estadoSolicitud == "Recepcionado" && item.estadoRecepcionMTV == "Recepcionado")
+                    {
+                        <button type="button" class="btn btn-success">
+                            <h4> <span class="label">GENRAR CARGO</span></h4>
+                        </button>
+                    }
 
-        </td>
-    </tr>
+                </td>
+                <td>
+                    @if (item.estadoFechaRecojoMTV == "por Confirmar" && @item.fechaRecojoMTV != null)
+                    {
+                        <button type="button" class="btn btn-danger"
+                                onclick="ConfirmarFechaRecojoMtv('@item.idSolicitudMTV')" data-id="@item.idSolicitudMTV">
+                            <h4> <span class="label">CONFIRMAR FECHA RECOJO MTV</span></h4>
+                        </button>
+                    }
+                    @if (item.estadoFechaRecojoMTV == "Confirmado" && @item.fechaRecojoMTV != null)
+                    {
+                        <button type="button" class="btn btn-success">
+                            <h4> <span class="label">FECHA RECOJO MTV - @item.fechaRecojoMTV</span></h4>
+                        </button>
+                    }
+                </td>
+            </tr>
         }
     </table>
 }
@@ -130,6 +147,59 @@ else
             <!-- Modal body -->
             <div id="DatoSolicitud" class="modal-body">
                 <h3>CREAR SOLICITUD MTV</h3>
+                <hr />
+                @using (Html.BeginForm("CrearSolicitudMTV", "InventarioMTV", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    <div class="form-group">
+                        <label>Código de Solicitud</label>
+                        <input type="text" id="codigoSolicitud" name="codigoSolicitud" required class="form-control" />
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad MTV</label>
+                        <input type="number" id="canitdadSolicitudMTV" name="canitdadSolicitudMTV" required class="form-control" />
+                    </div>
+                    <div class="form-group">
+                        <label>Solictud</label><br />
+                        <input type="file" id="imgSolicitud" name="imgSolicitud" required />
+                    </div>
+                    <div class="cont-line">
+                        <div class="block-line headerRegRes">
+                            <div class="form-group">
+                                <input type="submit" id="btnGrabarSolicitudMTV" value="Registrar Solicitud" class="btn btn-group-xs" />
+                                @*<input type="submit" id="btnGrabarSolicitudMTV" onclick="GenerarSolicitud();" value="Registrar Solicitud" class="btn btn-group-xs" />*@
+                                @*<input type="button" id="btnDescargaPDF" onclick="btnDescargaPDF();" value="Descargar PDF" class="btn btn-group-xs" />*@
+                            </div>
+                            <div class="form-group">
+
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" data-spy="scroll" id="RecepcionarMTV" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content modal-dialog-centered" role="document">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h3 class="modal-title">NetLab - Instituto Nacional de Salud</h3>
+            </div>
+
+            <!-- Modal body -->
+            <div id="DatoSolicitud" class="modal-body">
+                <h3>RECEPCIONAR SOLICITUD MTV</h3>
                 <hr />
                 <div class="form-group">
                     <label>Código de Solicitud</label>
@@ -160,6 +230,8 @@ else
         </div>
     </div>
 </div>
+
+
 @section Scripts {
 
     @Scripts.Render("~/bundles/jqueryval")
@@ -193,6 +265,33 @@ else
                 type: "POST",
                 cache: false,
                 url: URL_BASE + "InventarioMTV/RecepcionarMTV?idDistribucionMTV=" + idDistribucionMTV,
+                success: function (result) {
+                    location.reload(true);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+        function ConfirmarRecojoMTV(idDistribucionMTV) {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "InventarioMTV/ConfirmarRecojoMTV?idDistribucionMTV=" + idDistribucionMTV,
+                success: function (result) {
+                    location.reload(true);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+        function ConfirmarFechaRecojoMtv(idSolicitudMTV) {
+            $.ajax({
+                type: "GET",
+                cache: false,
+                url: URL_BASE + "InventarioMTV/ConfirmarFechaRecojoMtv",
+                data: { idSolicitudMTV: idSolicitudMTV },
                 success: function (result) {
                     location.reload(true);
                 },

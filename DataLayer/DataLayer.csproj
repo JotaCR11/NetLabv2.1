@@ -88,6 +88,7 @@
     <Compile Include="DetalleAnalitoDal.cs" />
     <Compile Include="DetalleCatalogoDal.cs" />
     <Compile Include="DisaMantDal.cs" />
+    <Compile Include="GestionPersonalDal.cs" />
     <Compile Include="IndicadorDal.cs" />
     <Compile Include="InventarioMTV\InventarioDal.cs" />
     <Compile Include="MenuDal.cs" />

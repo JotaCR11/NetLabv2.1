@@ -132,7 +132,8 @@ namespace DataLayer
                         Glosa = row["glosa"].ToString(),
                         Orden = int.Parse(row["ordenOpcR"].ToString()),
                         IdOrdenResultadoAnalito = _IdOrdenResultadoAnalito,
-                        IdOrdenExamen = idOrdenExamen
+                        IdOrdenExamen = idOrdenExamen,
+                        visible = Converter.GetBool(row, "visible")
                     }).ToList();
         }
         /// <summary>
@@ -161,7 +162,8 @@ namespace DataLayer
                         Estado = Converter.GetInt(dr, "estado"),
                         IdAnalitoOpcionParent = Converter.GetString(dr, "idOpcionParent").ToString().TrimEnd(),
                         Tipo = Converter.GetInt(dr, "tipo"),
-                        idAnalitoCabeceraVariable = Converter.GetInt(dr, "idAnalitoCabeceraVariable")
+                        idAnalitoCabeceraVariable = Converter.GetInt(dr, "idAnalitoCabeceraVariable"),
+                        visible = Converter.GetBool(dr, "visible")
                     }).ToList();
                 }
 

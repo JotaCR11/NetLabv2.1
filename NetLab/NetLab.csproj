@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
@@ -196,6 +196,7 @@
     <Compile Include="Controllers\DisaMantController.cs" />
     <Compile Include="Controllers\EESSController.cs" />
     <Compile Include="Controllers\ExternoController.cs" />
+    <Compile Include="Controllers\GestionPersonal\GestionPersonalController.cs" />
     <Compile Include="Controllers\IndicadorController.cs" />
     <Compile Include="Controllers\InstitucionController.cs" />
     <Compile Include="Controllers\Inventario\InventarioMTVController.cs" />
@@ -275,6 +276,7 @@
     <Compile Include="Models\AnalitoMetodoViewModels.cs" />
     <Compile Include="Models\AsignarEstablecimientoViewModels.cs" />
     <Compile Include="Models\DatoClinico\ListaDatoViewModels.cs" />
+    <Compile Include="Models\DespachoViewModels.cs" />
     <Compile Include="Models\ExamenMetodoViewModels.cs" />
     <Compile Include="Models\ExcelResultadoViewModels.cs" />
     <Compile Include="Models\Login\LocalViewModel.cs" />
@@ -430,6 +432,7 @@
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\BootStrap4\bootstrap4.css" />
     <Content Include="Content\bootstrapValidator.css" />
     <Content Include="Content\bootstrapValidator.min.css" />
     <Content Include="Content\chosen-sprite%402x.png" />
@@ -776,7 +779,6 @@
     <Content Include="img\logoMinsa.png" />
     <Content Include="img\Marcadeagua.png" />
     <Content Include="img\mensajeINS.bmp" />
-    <Content Include="img\Mesa de trabajo 10 copia 5 - 2.png" />
     <Content Include="img\monitor.png" />
     <Content Include="img\music.png" />
     <Content Include="img\MyComputer.png" />
@@ -785,12 +787,9 @@
     <Content Include="img\pdf-icon.gif" />
     <Content Include="img\pdf-icon.png" />
     <Content Include="img\peec\logohonduras.jpeg" />
-    <Content Include="img\peec\logohonduras2.jpeg" />
     <Content Include="img\peec\logoins.jpeg" />
-    <Content Include="img\peec\logominsa-ins.png" />
     <Content Include="img\peec\logominsa.jpeg" />
     <Content Include="img\peec\logo_ops.png" />
-    <Content Include="img\peec\logo_ops2.png" />
     <Content Include="img\pencil.png" />
     <Content Include="img\picture.png" />
     <Content Include="img\quicktime.png" />
@@ -1071,7 +1070,6 @@
     <Content Include="Views\ProtocoloLaboratorio\Protocolo.cshtml" />
     <Content Include="Views\RecepcionMuestraKobo\Index.cshtml" />
     <Content Include="Views\ReporteResultados\PrintFooter.html" />
-    <Content Include="Views\ReporteResultados\PrintFooterEN.html" />
     <Content Include="Views\ReporteResultados\PrintHeader.html" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -1517,15 +1515,26 @@
     <Content Include="Views\PEED\Covid\_ReporteConstanciaCovid.cshtml" />
     <Content Include="Views\PEED\Covid\_GenOpciones.cshtml" />
     <Content Include="Views\PEED\Covid\_OtrosDatosPanelEvaluado.cshtml" />
+
+    <Content Include="Views\GestionPersonal\Personal\Personal.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_ExperienciaLaboral.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_Conociminetos.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_DatosPersonales.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_GradoInstruccion.cshtml" />
+    <Content Include="Views\InventarioMTV\_ConfirmaFechaRecojoMTV.cshtml" />
+    <Content Include="Views\InventarioMTV\_RegistroSalidaMTV.cshtml" />
+
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="CargarPanel\" />
     <Folder Include="Extensions\ClientIp\" />
     <Folder Include="ImprimirCodigosExcel\" />
     <Folder Include="Views\ActualizaEstado\" />
+    <Folder Include="Views\GestionPersonal\Evaluacion\" />
+    <Folder Include="Views\GestionPersonal\Induccion\" />
+    <Folder Include="Views\GestionPersonal\Programacion\" />
     <Folder Include="Views\OrdenNuevo\" />
     <Folder Include="Views\Recepcion\" />
     <Folder Include="Views\UbigeoPaciente\" />
