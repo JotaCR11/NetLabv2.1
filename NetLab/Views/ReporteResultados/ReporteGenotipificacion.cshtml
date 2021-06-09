@@ -294,15 +294,15 @@
                     <th colspan="2" style="max-width:300px!important;">INHIBIDORES DE LA TRANSFERENCIA DE LA CADENA DE LA INTEGRASA</th>
                 </tr>
                 <tr>
-                    <td colspan="2" style="max-width:300px!important;">INHIBIDORES DE LA PROTEASA (IP)</td>
-                    <td colspan="2" style="max-width:300px!important;">INHIBIDORES NUCLEOSIDOS DE LA TRANSCRIPTASA RESERVA (INTR)</td>
+                    <td colspan="2" style="max-width:300px!important;"><b>INHIBIDORES DE LA PROTEASA (IP)</b></td>
+                    <td colspan="2" style="max-width:300px!important;"><b>INHIBIDORES NUCLEOSIDOS DE LA TRANSCRIPTASA RESERVA (INTR)</b></td>
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902))
                     {
                         <td colspan="2" style="max-width:300px!important;">INDETERMINADO</td>
                     }
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
                     {
-                        <td colspan="2" style="max-width:300px!important;">OTRAS DROGAS INTEGRASA</td>
+                        <td colspan="2" style="max-width:300px!important;"><b>OTRAS DROGAS INTEGRASA</b></td>
                     }
                 </tr>
                 <tr>
@@ -312,7 +312,7 @@
                     <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2839).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902))
                     {
-                        <td>INDETERMINADO</td>
+                        <td></td>
                         <td></td>
                     }
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
@@ -328,7 +328,7 @@
                     <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2840).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902))
                     {
-                        <td>INDETERMINADO</td>
+                        <td></td>
                         <td></td>
                     }
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
@@ -344,7 +344,7 @@
                     <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2826").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902))
                     {
-                        <td>INDETERMINADO</td>
+                        <td></td>
                         <td></td>
                     }
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
@@ -436,7 +436,7 @@
                 <tr>
                     <td>SAQUINAVIR (SQV/r)</td>
                     <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2780").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
-                    <td colspan="2">INHIBIDORES NO NUCLEOSIDOS TRANSCRIPTASA RESERVA (INNTR)</td>
+                    <td colspan="2"><b>INHIBIDORES NO NUCLEOSIDOS TRANSCRIPTASA RESERVA (INNTR)</b></td>
                     <td></td>
                     <td></td>
                 </tr>
@@ -498,15 +498,15 @@
                     <th colspan="2" style="max-width:300px!important;">INHIBIDORES DE LA TRANSFERENCIA DE LA CADENA DE LA INTEGRASA</th>
                 </tr>
                 <tr>
-                    <td colspan="2" style="max-width:300px!important;">INHIBIDORES DE LA PROTEASA (IP)</td>
-                    <td colspan="2" style="max-width:300px!important;">INHIBIDORES NUCLEOSIDOS DE LA TRANSCRIPTASA RESERVA (INTR)</td>
+                    <td colspan="2" style="max-width:300px!important;"><b>INHIBIDORES DE LA PROTEASA (IP)</b></td>
+                    <td colspan="2" style="max-width:300px!important;"><b>INHIBIDORES NUCLEOSIDOS DE LA TRANSCRIPTASA RESERVA (INTR)</b></td>
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2864))
                     {
                         <td colspan="2" style="max-width:300px!important;">INDETERMINADO</td>
                     }
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2865))
                     {
-                        <td colspan="2" style="max-width:300px!important;">OTRAS DROGAS INTEGRASA</td>
+                        <td colspan="2" style="max-width:300px!important;"><b>OTRAS DROGAS INTEGRASA</b></td>
                     }
                 </tr>
                 <tr>
@@ -516,7 +516,7 @@
                     <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2801).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2864))
                     {
-                        <td>INDETERMINADO</td>
+                        <td></td>
                         <td></td>
                     }
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2865))
@@ -532,7 +532,7 @@
                     <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2802).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2864))
                     {
-                        <td>INDETERMINADO</td>
+                        <td></td>
                         <td></td>
                     }
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2865))
@@ -548,7 +548,7 @@
                     <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2788").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2864))
                     {
-                        <td>INDETERMINADO</td>
+                        <td></td>
                         <td></td>
                     }
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2865))
@@ -640,7 +640,7 @@
                 <tr>
                     <td>SAQUINAVIR (SQV/r)</td>
                     <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2742").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
-                    <td colspan="2">INHIBIDORES NO NUCLEOSIDOS TRANSCRIPTASA RESERVA (INNTR)</td>
+                    <td colspan="2"><b>INHIBIDORES NO NUCLEOSIDOS TRANSCRIPTASA RESERVA (INNTR)</b></td>
                     <td></td>
                     <td></td>
                 </tr>
