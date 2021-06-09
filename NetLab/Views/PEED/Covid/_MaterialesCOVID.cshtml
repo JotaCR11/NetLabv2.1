@@ -7,7 +7,10 @@
             <tr>
                 <th>Nro. Código</th>
                 <th>Respuesta</th>
+                @if (!ViewBag.Finalizado)
+                {
                 <th>Acciones</th>
+                }
             </tr>
         </thead>
         <tbody>
@@ -29,9 +32,12 @@
                                 <span class="text-primary">NEGATIVO</span><br />
                             }
                         </td>
+                        @if (ViewBag.Finalizado)
+                        {
                         <td>
                             <a class="btn fa fa-pencil editarmaterialcovid" href="" title="Editar Material" data-materialid="@item.IdMaterialCovid" data-orden="@indx"></a>
                         </td>
+                        }
                     </tr>
                 }
             }

@@ -1507,6 +1507,15 @@
     <Content Include="Views\InventarioMTV\_AsignarMTV.cshtml" />
     <Content Include="Views\InventarioMTV\_CrearSolicitudMTV.cshtml" />
     <Content Include="Views\InventarioMTV\RecepcionMTV.cshtml" />
+    <Content Include="Views\PEED\_ReporteConstanciaEN.cshtml" />
+    <Content Include="Views\PEED\_ReporteResultadoEN.cshtml" />
+    <Content Include="Views\PEED\ReporteResultadoEN.cshtml" />
+    <Content Include="Views\Orden\_Crear_MostrarPlantillas.cshtml" />
+    <Content Include="Views\ConsultaResultados\ConsultaExternaLabDestino.cshtml" />
+    <Content Include="Views\PEED\Covid\_ReporteConstanciaCovid.cshtml" />
+    <Content Include="Views\PEED\Covid\_GenOpciones.cshtml" />
+    <Content Include="Views\PEED\Covid\_OtrosDatosPanelEvaluado.cshtml" />
+
     <Content Include="Views\GestionPersonal\Personal\Personal.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ExperienciaLaboral.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_Conociminetos.cshtml" />
@@ -1514,6 +1523,7 @@
     <Content Include="Views\GestionPersonal\Personal\_GradoInstruccion.cshtml" />
     <Content Include="Views\InventarioMTV\_ConfirmaFechaRecojoMTV.cshtml" />
     <Content Include="Views\InventarioMTV\_RegistroSalidaMTV.cshtml" />
+
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

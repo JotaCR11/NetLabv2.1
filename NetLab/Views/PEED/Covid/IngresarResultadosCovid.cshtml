@@ -9,6 +9,12 @@
 <input type="hidden" id="panellabfinalizado" name="panellabfinalizado" value="@panelLabFinalizado" />
 <input type="hidden" id="IdPanelLaboratorio" name="IdPanelLaboratorio" value="@IdPanelLaboratorio" />
 <input type="hidden" id="IdPanel" name="IdPanel" value="@IdPanel" />
+@*<input type="hidden" id="plataformavalue" name="plataformavalue" />*@
+@*psavalue: plataforma semiautomatizada: extractor o termiciclador*@
+@*<input type="hidden" id="psavalue" name="psavalue" />
+<input type="hidden" id="kitextractorvalue" name="kitextractorvalue" />
+<input type="hidden" id="kitamplificadorvalue" name="kitamplificadorvalue" />*@
+<input type="hidden" id="valoresotrosdatos" name="valoresotrosdatos" />
 <h2 class="text-primary">Registro de Resultados para Evaluación: @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
 
 <div class="row">
@@ -24,10 +30,21 @@
 
     <div id="divindex" style="padding-top:25px;">
         <div id="divmateriales" style="padding-top:25px;"></div>
+        <div id="divotrosdatos" style="padding-top:25px; display:none;"></div>
         @if (ingresoResultados)
         {
-            @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanelEvaluadoCovid", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
-            <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
+            <div class="row">
+                <div class="col-md-2 col-xs-12">
+                    <a id="btnotrosdatos" class="btn btn-warning" href="#">Completar Datos de Panel</a>
+                </div>
+                <div class="col-md-2 col-xs-12">
+                    <a id="btnotrosdatosconfirmar" class="btn btn-default btn-sm" href="#" style="display:none;">Confirmar Selección</a>
+                </div>
+                <div class="col-md-2 col-xs-12">
+                    @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanelEvaluadoCovid", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+                    <a id="btnfinalizarevaluacion" class="btn btn-primary disabled" href="#">Finalizar Evaluación</a>
+                </div>
+            </div>
         }
     </div>
 }
@@ -46,11 +63,56 @@
             }
 
             FinalizarEvaluacion();
-
+            CompletarOtrosDatosPanel();
+            //ValidarOtrosDatos();
             //ValidarExpecieNegativo();
             //ValidacionEstadio();
             $(".datepickerMaxValue").setDatePickerWithMaxValue();
         });
+
+        function CompletarOtrosDatosPanel() {
+            $("#btnotrosdatos").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/CargarOtrosDatosPanelEvaluado",
+                    type: "GET",
+                    cache: false,
+                    success: function (response) {
+                        $("#divmateriales").hide();
+                        $("#diveditarmaterial").hide();
+                        $("#divotrosdatos").html(response);
+                        $("#divotrosdatos").show();
+                        $("#btnotrosdatos").hide();
+                        $("#btnotrosdatosconfirmar").show();
+                        ConfirmarOtrosDatos();
+                    }
+                });
+            });
+        }
+
+        function ConfirmarOtrosDatos() {
+            $("#btnotrosdatosconfirmar").click(function (e) {
+                e.preventDefault();
+                //$("#plataformavalue").val($("#optplataforma").val());
+                //$("#psavalue").val($("input[name='optsemiauto']:checked").val());
+                //$("#kitextractorvalue").val($("input[name='optextraccion']:checked").val());
+                //$("#kitamplificadorvalue").val($("input[name='optamplificacion']:checked").val());
+                var odObj = {};
+                odObj["plataformavalue"] = $("input[name='optplataforma']:checked").val();
+                odObj["psavalue"] = $("input[name='optsemiauto']:checked").val();
+                odObj["kitextractorvalue"] = $("input[name='optextraccion']:checked").val();
+                odObj["kitamplificadorvalue"] = $("input[name='optamplificacion']:checked").val();
+                console.log("odobj: ", odObj);
+                console.log("odobj stringify: ", JSON.stringify(odObj));
+                $("#valoresotrosdatos").val(JSON.stringify(odObj));
+                $("#divotrosdatos").hide();
+                $("#divmateriales").show();
+                $("#diveditarmaterial").show();
+                $("#btnotrosdatos").show();
+                $("#btnotrosdatosconfirmar").hide();
+                $("#btnfinalizarevaluacion").removeAttr("disabled");
+            });
+        }
 
         function FinalizarEvaluacion() {
             $("#btnfinalizarevaluacion").click(function (e) {
@@ -71,8 +133,8 @@
                             jConfirm('¿Está seguro de finalizar la evaluación?', 'Confirmar Finalización', function (r) {
                                 if (r) {
                                     //console.log("href: ", $("#btnfinalizarevaluacionhdn").prop("href"));
-                                    //fecharecepcionpanel: $("#FechaRecepcionPanel").val()                                  
-                                    window.location = $("#btnfinalizarevaluacionhdn").prop("href") + "&fecharecepcionpanel1=" + $("#FechaRecepcionPanel").val();
+                                    //fecharecepcionpanel: $("#FechaRecepcionPanel").val()
+                                    window.location = $("#btnfinalizarevaluacionhdn").prop("href") + "&fecharecepcionpanel1=" + $("#FechaRecepcionPanel").val() + "&valoresotrosdatos=" + $("#valoresotrosdatos").val();
                                 }
                             });
                         }
@@ -128,7 +190,6 @@
             $("#btnGuardarMaterial").click(function (e) {
                 e.preventDefault();
                 let contadorvalidador = 0;
-                debugger;
                 $.ajax({
                     url: "/PEED/EditarMaterialEvaluadoCovid",
                     type: "POST",
@@ -139,7 +200,15 @@
                         idMaterialCovid: $("#idmaterialeditar").val(),
                         IdPanelLaboratorio: $("#IdPanelLaboratorio").val(),
                         //
-                        Respuesta: $("#ddlResultadoMuestraCovid").val()
+                        Respuesta: $("#ddlResultadoMuestraCovid").val(),
+                        Gen1Evaluado: $("#Gen1Evaluado").val(),
+                        Gen2Evaluado: $("#Gen2Evaluado").val(),
+                        Gen3Evaluado: $("#Gen3Evaluado").val(),
+                        ControlInternoEvaluado: $("#ControlInternoEvaluado").val(),
+                        Gen1CtEvaluado: $("#Gen1CtEvaluado").val(),
+                        Gen2CtEvaluado: $("#Gen2CtEvaluado").val(),
+                        Gen3CtEvaluado: $("#Gen3CtEvaluado").val(),
+                        ControlInternoCtEvaluado: $("#ControlInternoCtEvaluado").val()
                     },
                     success: function (response) {
                         $("#divmateriales").html(response);
@@ -209,6 +278,5 @@
                 }
             });
         }
-
     </script>
 }
