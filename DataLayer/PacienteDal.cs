@@ -42,6 +42,7 @@ namespace DataLayer
         private const String ID_ESTABLECIMIENTO = "idestablecimiento";
         private const String mcaDatoTutor = "mcaDatoTutor";
         private const String IDUSUARIO = "idUsuario";
+        private const String PAIS = "pais";
 
         public PacienteDal(IDalSettings settings) : base(settings)
         {
@@ -288,6 +289,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, PacienteDal.ESTATUS, paciente.estatus);
             InputParameterAdd.Int(objCommand, PacienteDal.ID_USUARIO_REGISTRO, paciente.IdUsuarioRegistro);
             InputParameterAdd.Int(objCommand, PacienteDal.mcaDatoTutor, paciente.mcaDatoTutor);
+            InputParameterAdd.Varchar(objCommand, PacienteDal.PAIS, paciente.NombrePais);
             OutputParameterAdd.UniqueIdentifier(objCommand, "newIdPaciente");
             ExecuteNonQuery(objCommand);
             return (Guid)objCommand.Parameters["@newIdPaciente"].Value;

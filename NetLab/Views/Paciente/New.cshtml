@@ -378,6 +378,14 @@ else
             <fieldset class="default">
                 <legend class="default">Dirección Reniec</legend>
                 <div class="div-row">
+                    @Html.Label("País:", new { @class = "-label col-xs-12 col-sm-7 col-md-2 col-lg-2" })
+                    <div class="-label col-xs-12 col-sm-2 col-md-2 col-lg-1">
+                        <span>@Html.Raw(Model.NombrePais)</span>
+                        @Html.HiddenFor(model => model.NombrePais)
+                    </div>
+                </div>
+                <br /><br />
+                <div class="div-row">
                     @Html.LabelFor(model => model.UbigeoReniec.Departamento, new { @class = "-label col-xs-12 col-sm-7 col-md-2 col-lg-2" })
                     <div class="-label col-xs-12 col-sm-2 col-md-2 col-lg-1">
                         <span>@Html.Raw(Model.UbigeoReniec.Departamento)</span>
