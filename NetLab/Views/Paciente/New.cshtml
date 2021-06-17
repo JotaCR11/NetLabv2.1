@@ -377,14 +377,7 @@ else
 
             <fieldset class="default">
                 <legend class="default">Dirección Reniec</legend>
-                <div class="div-row">
-                    @Html.Label("País:", new { @class = "-label col-xs-12 col-sm-7 col-md-2 col-lg-2" })
-                    <div class="-label col-xs-12 col-sm-2 col-md-2 col-lg-1">
-                        <span>@Html.Raw(Model.NombrePais)</span>
-                        @Html.HiddenFor(model => model.NombrePais)
-                    </div>
-                </div>
-                <br /><br />
+
                 <div class="div-row">
                     @Html.LabelFor(model => model.UbigeoReniec.Departamento, new { @class = "-label col-xs-12 col-sm-7 col-md-2 col-lg-2" })
                     <div class="-label col-xs-12 col-sm-2 col-md-2 col-lg-1">
@@ -423,7 +416,6 @@ else
             Modificación: Se agregaron comentarios.*@
         <fieldset class="default">
             <legend class="default">Dirección Actual de Residencia</legend>
-
             @if (Model.estatus == 1)
             {
                 <div class="div-row">
@@ -437,76 +429,100 @@ else
                 </div>
             }
 
-            <div id="direccionActualFieldSet1" class="div-row">
-                @Html.LabelFor(model => model.UbigeoActual.Departamento, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
-                <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
+        <div id="direccionActualFieldSet1" class="div-row">
 
-
-                    @Html.Action("GetDepartamentos", "UbigeoPaciente",
-                     new
-                     {
-                         departamentoSelectId = "ActualDepartamento",
-                         provinciaSelectId = "ActualProvincia",
-                         distritoSelectId = "ActualDistrito",
-                         provinciaDivId = "dvProvincias",
-                         distritoDivId = "dvDistritos",
-                         selectedValue = Model.UbigeoActual.Id.Substring(0, 2)
-                     })
-                    <div class="obligatorio">
-                        <span>*</span>
-                    </div>
-                </div>
-                @Html.LabelFor(model => model.UbigeoActual.Provincia, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
-                <div id="dvProvincias" class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
-
-
-                    @*@Html.LabelFor(model => model.UbigeoActual.Provincia, new { @class = "label-provincia-width" })
-                        <div id="dvProvincias" class="control-provincia-width" style="display:flex">*@
-
-
-                    @Html.Action("GetProvinciasPorDepartamento", "UbigeoPaciente",
-                     new
-                     {
-                         departamentoSelectId = "ActualDepartamento",
-                         provinciaSelectId = "ActualProvincia",
-                         distritoSelectId = "ActualDistrito",
-                         distritoDivId = "dvDistritos",
-                         codigoDepartamento = Model.UbigeoActual.Id.Substring(0, 2),
-                         selectedValue = Model.UbigeoActual.Id.Substring(2, 2)
-                     })
-                    <div class="obligatorio">
-                        <span>*</span>
-                    </div>
-                </div>
-                @Html.LabelFor(model => model.UbigeoActual.Distrito, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
-                <div id="dvDistritos" class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3" @*style="display:flex"*@>
-
-                    @*@Html.LabelFor(model => model.UbigeoActual.Distrito, new { @class = "label-distrito-width" })
-                        <div id="dvDistritos" class="control-distrito-width" style="display:flex">*@
-
-
-                    @Html.Action("GetDistritosPorProvincia", "UbigeoPaciente", new
-               {
-                   distritoSelectId = "ActualDistrito",
-                   codigoDepartamento = Model.UbigeoActual.Id.Substring(0, 2),
-                   codigoProvincia = Model.UbigeoActual.Id.Substring(2, 2),
-                   selectedValue = Model.UbigeoActual.Id.Substring(4, 2)
-               })
-                    <div class="obligatorio">
-                        <span>*</span>
+            @if (@funcion == "Edit" && Model.estatus == 0)
+            {
+                <div class="div-row">
+                    @Html.Label("País:", new { @class = "-label col-xs-12 col-sm-7 col-md-2 col-lg-1" })
+                    <div class="-label col-xs-12 col-sm-2 col-md-2 col-lg-1">
+                        @Html.EditorFor(model => model.NombrePais, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength" } })
+                        @Html.HiddenFor(model => model.idPais)
                     </div>
                 </div>
                 <br /><br /><br />
-                @Html.LabelFor(model => model.DireccionActual, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
-                <div class="-label col-xs-12 col-sm-6 col-md-4 col-lg-8">
-                    @*@Html.LabelFor(model => model.DireccionActual, new { @class = "label-direccion-width" })
-                        <div class="control-direccion-width" style="display:flex">*@
-                    @Html.EditorFor(model => model.DireccionActual, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength" } })
-                    <div class="obligatorio">
-                        <span>*</span>
+            }
+            else if (@funcion == "New" && Model.estatus == 0)
+            {
+                <div class="div-row">
+                    @Html.Label("País:", new { @class = "-label col-xs-12 col-sm-7 col-md-2 col-lg-1" })
+                    <div class="ui-autocomplete1 col-md-2">
+                        @Html.TextBox("NombrePais", (string)Model.NombrePais, new { @class = "form-control" })
+                        @Html.Hidden("idPais", (int)Model.idPais)
                     </div>
                 </div>
+                <br /><br /><br />
+            }
+
+            @Html.LabelFor(model => model.UbigeoActual.Departamento, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+            <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
+
+
+                @Html.Action("GetDepartamentos", "UbigeoPaciente",
+                 new
+                 {
+                     departamentoSelectId = "ActualDepartamento",
+                     provinciaSelectId = "ActualProvincia",
+                     distritoSelectId = "ActualDistrito",
+                     provinciaDivId = "dvProvincias",
+                     distritoDivId = "dvDistritos",
+                     selectedValue = Model.UbigeoActual.Id.Substring(0, 2)
+                 })
+                <div class="obligatorio">
+                    <span>*</span>
+                </div>
             </div>
+            @Html.LabelFor(model => model.UbigeoActual.Provincia, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+            <div id="dvProvincias" class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
+
+
+                @*@Html.LabelFor(model => model.UbigeoActual.Provincia, new { @class = "label-provincia-width" })
+            <div id="dvProvincias" class="control-provincia-width" style="display:flex">*@
+
+
+                @Html.Action("GetProvinciasPorDepartamento", "UbigeoPaciente",
+                 new
+                 {
+                     departamentoSelectId = "ActualDepartamento",
+                     provinciaSelectId = "ActualProvincia",
+                     distritoSelectId = "ActualDistrito",
+                     distritoDivId = "dvDistritos",
+                     codigoDepartamento = Model.UbigeoActual.Id.Substring(0, 2),
+                     selectedValue = Model.UbigeoActual.Id.Substring(2, 2)
+                 })
+                <div class="obligatorio">
+                    <span>*</span>
+                </div>
+            </div>
+            @Html.LabelFor(model => model.UbigeoActual.Distrito, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+            <div id="dvDistritos" class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3" @*style="display:flex"*@>
+
+                @*@Html.LabelFor(model => model.UbigeoActual.Distrito, new { @class = "label-distrito-width" })
+            <div id="dvDistritos" class="control-distrito-width" style="display:flex">*@
+
+
+                @Html.Action("GetDistritosPorProvincia", "UbigeoPaciente", new
+           {
+               distritoSelectId = "ActualDistrito",
+               codigoDepartamento = Model.UbigeoActual.Id.Substring(0, 2),
+               codigoProvincia = Model.UbigeoActual.Id.Substring(2, 2),
+               selectedValue = Model.UbigeoActual.Id.Substring(4, 2)
+           })
+                <div class="obligatorio">
+                    <span>*</span>
+                </div>
+            </div>
+            <br /><br /><br />
+            @Html.LabelFor(model => model.DireccionActual, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+            <div class="-label col-xs-12 col-sm-6 col-md-4 col-lg-8">
+                @*@Html.LabelFor(model => model.DireccionActual, new { @class = "label-direccion-width" })
+            <div class="control-direccion-width" style="display:flex">*@
+                @Html.EditorFor(model => model.DireccionActual, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength" } })
+                <div class="obligatorio">
+                    <span>*</span>
+                </div>
+            </div>
+        </div>
         </fieldset>
         
         @*  Descripción: Vista, muestra la pantalla para el registro/edicion de un paciente.

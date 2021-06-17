@@ -140,6 +140,7 @@ namespace Model
         public DateTime FechaReferencia { get; set; }
 
         public virtual List<Paciente> ListPaciente { get; set; }
+        public int idPais { get; set; }
         public string NombrePais { get; set; }
 
         #region HistorialLaboratorio

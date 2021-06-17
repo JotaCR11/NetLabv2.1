@@ -101,13 +101,13 @@
         <thead>
             <tr>
                 <th>
+                    Pais
+                </th>
+                <th>
                     Tipo de Documento
                 </th>
                 <th>
                     Número de Documento
-                </th>
-                <th>
-                    Pais
                 </th>
                 <th>
                     Apellido Paterno
@@ -137,13 +137,13 @@
         {
             <tr>
                 <td>
+                    @Html.DisplayFor(modelItem => item.NombrePais)
+                </td>
+                <td>
                     @Html.DisplayFor(modelItem => item.listaDetalleTipoDocumento.Glosa)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.NroDocumento)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.NombrePais)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.ApellidoPaterno)
