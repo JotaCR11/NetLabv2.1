@@ -476,6 +476,7 @@ namespace NetLab.Controllers
             if (paciente.TipoDocumento == 1 && paciente.EstadoReniec)
             {
                 paciente = pacienteBl.getReniec(paciente);
+                paciente.idPais = 89;
             }
 
             
@@ -1226,5 +1227,12 @@ namespace NetLab.Controllers
             return View(listPaciente);
         }
 
+        public JsonResult GetPaisPaciente(string Prefix)
+        {
+            var bl = new PacienteBl();
+            var ciudadList = new List<Ciudad>();
+            ciudadList = bl.GetCiudadProcedencia(Prefix);
+            return Json(ciudadList, JsonRequestBehavior.AllowGet);
+        }
     }
 }

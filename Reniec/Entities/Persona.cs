@@ -13,5 +13,6 @@ namespace Reniec.Entities
         public Genero Genero { get; set; }
         public DonacionOrgano DonacionOrgano { get; set; }
         public Direccion Direccion { get; set; }
+        public string Pais { get; set; }
     }
 }

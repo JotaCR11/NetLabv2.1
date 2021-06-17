@@ -101,6 +101,9 @@
         <thead>
             <tr>
                 <th>
+                    Pais
+                </th>
+                <th>
                     Tipo de Documento
                 </th>
                 <th>
@@ -133,6 +136,9 @@
         @foreach (var item in Model)
         {
             <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NombrePais)
+                </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.listaDetalleTipoDocumento.Glosa)
                 </td>

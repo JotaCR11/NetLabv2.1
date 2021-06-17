@@ -146,6 +146,12 @@ function getTodayStringDate(today) {
 $(document).ready(function () {
 
     $("#btnGuardar").click(function () {
+        debugger;
+        var idPais = $("#idPais").val();
+        if (idPais == '0') {
+            jAlert("Debe ingresar el país del paciente.");
+            return false;
+        }
 
         var telefonoFijoValido = $.trim($("#TelefonoFijo").val());
 
@@ -323,6 +329,28 @@ $(document).ready(function () {
             $('#NroDocumento').attr('readonly', false);
             $("#NroDocumento").val('');
         }
+    });
+
+    $("#NombrePais").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: URL_BASE + "Paciente/GetPaisPaciente?prefix=" + request.term,
+                type: "POST",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: item.NombrePais, value: item.idPais };
+                    }))
+                }
+            });
+        },
+        select: function (e, i) {
+            e.preventDefault();
+            $("#idPais").val(i.item.value);
+            $("#NombrePais").val(i.item.label);
+        },
+        minLength: 3
     });
 
 });
