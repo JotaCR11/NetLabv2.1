@@ -32,7 +32,7 @@
                                 <span class="text-primary">NEGATIVO</span><br />
                             }
                         </td>
-                        @if (ViewBag.Finalizado)
+                        @if (!ViewBag.Finalizado)
                         {
                         <td>
                             <a class="btn fa fa-pencil editarmaterialcovid" href="" title="Editar Material" data-materialid="@item.IdMaterialCovid" data-orden="@indx"></a>
