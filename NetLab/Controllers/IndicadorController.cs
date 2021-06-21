@@ -113,6 +113,71 @@ namespace NetLab.Controllers
             Session["nombreExamen"] = ViewBag.Examen;
             return indexRechazosLab(ViewBag.fechaDesde, ViewBag.fechaHasta, ViewBag.Examen);
         }
+        public ActionResult indexRechazoCodificacion(int param1)
+        {
+            ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
+            ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
+            Session["idExamenAgrupado"] = param1;
+            switch (param1)
+            {
+                case 5:
+                    ViewBag.Examen = "COMPLEJO MYCOBACTERIUM TUBERCULOSIS [IDENTIFICACIÓN] Y RESISTENCIA A FLUOROQUINOLONAS, AMINOGLUCÓSIDOS / PÉPTIDOS CÍCLICOS [SUSCEPTIBILIDAD] ASOCIADA A GENES [PRESENCIA] POR ENSAYO DE SONDA LINEAL";
+                    break;
+                case 6:
+                    ViewBag.Examen = "ENSAYO DE SONDA EN LÍNEA PARA LA IDENTIFICACIÓN Y DETECCIÓN DE RESISTENCIA A RIFAMPICINA E ISONIACIDA DEL COMPLEJO MYCOBACTERIUM TUBERCULOSIS";
+                    break;
+                case 13:
+                    ViewBag.Examen = "CUANTIFICACIÓN DE CARGA VIRAL VIH-1 MEDIANTE PCR EN TIEMPO REAL - PLATAFORMA DE COBAS 6800";
+                    break;
+                case 14:
+                    ViewBag.Examen = "RECUENTO DE LINFOCITOS T CD4,CD8,CD3";
+                    break;
+                case 17:
+                    ViewBag.Examen = "RT-PCR";
+                    break;
+                case 19:
+                    ViewBag.Examen = "SARS COV19";
+                    break;
+                default:
+                    break;
+            }
+
+            Session["nombreExamen"] = ViewBag.Examen;
+            return indexRechazoCodificacion(ViewBag.fechaDesde, ViewBag.fechaHasta, ViewBag.Examen);
+        }
+
+        public ActionResult indexRechazoDatosSolicitud(int param1)
+        {
+            ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
+            ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
+            Session["idExamenAgrupado"] = param1;
+            switch (param1)
+            {
+                case 5:
+                    ViewBag.Examen = "COMPLEJO MYCOBACTERIUM TUBERCULOSIS [IDENTIFICACIÓN] Y RESISTENCIA A FLUOROQUINOLONAS, AMINOGLUCÓSIDOS / PÉPTIDOS CÍCLICOS [SUSCEPTIBILIDAD] ASOCIADA A GENES [PRESENCIA] POR ENSAYO DE SONDA LINEAL";
+                    break;
+                case 6:
+                    ViewBag.Examen = "ENSAYO DE SONDA EN LÍNEA PARA LA IDENTIFICACIÓN Y DETECCIÓN DE RESISTENCIA A RIFAMPICINA E ISONIACIDA DEL COMPLEJO MYCOBACTERIUM TUBERCULOSIS";
+                    break;
+                case 13:
+                    ViewBag.Examen = "CUANTIFICACIÓN DE CARGA VIRAL VIH-1 MEDIANTE PCR EN TIEMPO REAL - PLATAFORMA DE COBAS 6800";
+                    break;
+                case 14:
+                    ViewBag.Examen = "RECUENTO DE LINFOCITOS T CD4,CD8,CD3";
+                    break;
+                case 17:
+                    ViewBag.Examen = "RT-PCR";
+                    break;
+                case 19:
+                    ViewBag.Examen = "SARS COV19";
+                    break;
+                default:
+                    break;
+            }
+
+            Session["nombreExamen"] = ViewBag.Examen;
+            return indexRechazoDatosSolicitud(ViewBag.fechaDesde, ViewBag.fechaHasta, ViewBag.Examen);
+        }
         [HttpPost]
         public ActionResult index(string tipoIndicador, string fechaDesde, string fechaHasta, string examen)
         {
@@ -147,7 +212,6 @@ namespace NetLab.Controllers
             ViewBag.Examen = (string)Session["nombreExamen"];
             return View(resultado);
         }
-
         [HttpPost]
         public ActionResult indexRechazos(string fechaDesde, string fechaHasta, string examen)
         {
@@ -177,7 +241,6 @@ namespace NetLab.Controllers
             ViewBag.Examen = (string)Session["nombreExamen"];
             return View("IndicadorRechazosRomLab",resultado);
         }
-
         [HttpPost]
         public ActionResult indexRechazosLab(string fechaDesde, string fechaHasta, string examen)
         {
@@ -207,7 +270,65 @@ namespace NetLab.Controllers
             ViewBag.Examen = (string)Session["nombreExamen"];
             return View("IndicadorRechazosLab",resultado);
         }
+        [HttpPost]
+        public ActionResult indexRechazoCodificacion(string fechaDesde, string fechaHasta, string examen)
+        {
+            var fechaDesdeA = new DateTime();
+            var fechaHastaA = new DateTime();
+            var idExamenAgrupado = (int)(Session["idExamenAgrupado"]);
 
+            var fechaDesdeCriteria = fechaDesde ?? string.Empty;
+            var fechaHastaCriteria = fechaHasta ?? string.Empty;
+
+            if (!fechaDesdeCriteria.Equals(""))
+                fechaDesdeA = DateTime.Parse(fechaDesdeCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+            if (!fechaHastaCriteria.Equals(""))
+                fechaHastaA = DateTime.Parse(fechaHastaCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+
+            Session["fechaInicio"] = fechaDesde;
+            Session["fechaFin"] = fechaHasta;
+            //Session["tipoIndicador"] = tipoIndicador;
+
+            var indicadorBl = new IndicadorBl();
+            var resultado = new Model.ViewData.RechazoCodificacion();
+            {
+                resultado = indicadorBl.GetRechazoCodificacion(fechaDesdeA, fechaHastaA, idExamenAgrupado);
+            }
+
+            Session["IndicadorRechazoCodificacion"] = resultado;
+            ViewBag.Examen = (string)Session["nombreExamen"];
+            return View("IndicadorRechazoCodificacion", resultado);
+        }
+
+        [HttpPost]
+        public ActionResult indexRechazoDatosSolicitud(string fechaDesde, string fechaHasta, string examen)
+        {
+            var fechaDesdeA = new DateTime();
+            var fechaHastaA = new DateTime();
+            var idExamenAgrupado = (int)(Session["idExamenAgrupado"]);
+
+            var fechaDesdeCriteria = fechaDesde ?? string.Empty;
+            var fechaHastaCriteria = fechaHasta ?? string.Empty;
+
+            if (!fechaDesdeCriteria.Equals(""))
+                fechaDesdeA = DateTime.Parse(fechaDesdeCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+            if (!fechaHastaCriteria.Equals(""))
+                fechaHastaA = DateTime.Parse(fechaHastaCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+
+            Session["fechaInicio"] = fechaDesde;
+            Session["fechaFin"] = fechaHasta;
+            //Session["tipoIndicador"] = tipoIndicador;
+
+            var indicadorBl = new IndicadorBl();
+            var resultado = new Model.ViewData.RechazoCodificacion();
+            {
+                resultado = indicadorBl.GetRechazoCodificacion(fechaDesdeA, fechaHastaA, idExamenAgrupado);
+            }
+
+            Session["IndicadorRechazoDatosSolicitud"] = resultado;
+            ViewBag.Examen = (string)Session["nombreExamen"];
+            return View("IndicadorRechazoDatosSolicitud", resultado);
+        }
 
 
         public DataTable ConvertToDataTable<T>(IList<T> data)
@@ -333,6 +454,119 @@ namespace NetLab.Controllers
             dtlista.Columns[2].ColumnName = "Mes";
             dtlista.Columns[3].ColumnName = "NroRechazos";
             dtlista.Columns[4].ColumnName = "Porcentaje";
+
+
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                wb.Worksheets.Add(dtlista);
+                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                wb.Style.Font.Bold = true;
+
+                return new ExcelResult(wb, "Rechazos");
+            }
+        }
+        public ActionResult ExportarExcelRechazoCodificacionIndicador()
+        {
+            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            if (this.Session["IndicadorRechazoCodificacion"] != null)
+            {
+                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
+            }
+            
+            DataTable dtlista = new DataTable("dtlista");
+            dtlista = ConvertToDataTable(lista.RechazoCodificacionIndicador);
+            dtlista.Columns.Remove("idIndicador");
+            dtlista.TableName = "Porcentaje Rechazos";
+            dtlista.Columns[0].ColumnName = "Total Muestras";
+            dtlista.Columns[1].ColumnName = "Año";
+            dtlista.Columns[2].ColumnName = "Mes";
+            dtlista.Columns[3].ColumnName = "NroRechazos";
+            dtlista.Columns[4].ColumnName = "Porcentaje";
+
+
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                wb.Worksheets.Add(dtlista);
+                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                wb.Style.Font.Bold = true;
+
+                return new ExcelResult(wb, "Rechazos");
+            }
+        }
+        public ActionResult ExportarExcelRechazoCodificacionRanking()
+        {
+            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            if (this.Session["IndicadorRechazoCodificacion"] != null)
+            {
+                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
+            }
+
+            DataTable dtlista = new DataTable("dtlista");
+            dtlista = ConvertToDataTable(lista.ListaRechazoRanking);
+            dtlista.Columns.Remove("NroMes");
+            dtlista.TableName = "Ranking Rechazos";
+            dtlista.Columns[0].ColumnName = "Ranking";
+            dtlista.Columns[1].ColumnName = "Año";
+            dtlista.Columns[2].ColumnName = "Mes";
+            dtlista.Columns[3].ColumnName = "Usuario";
+            dtlista.Columns[4].ColumnName = "NroRechazos";
+
+
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                wb.Worksheets.Add(dtlista);
+                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                wb.Style.Font.Bold = true;
+
+                return new ExcelResult(wb, "Rechazos");
+            }
+        }
+
+        public ActionResult ExportarExcelRechazoCodificacionEstablecimiento()
+        {
+            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            if (this.Session["IndicadorRechazoCodificacion"] != null)
+            {
+                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
+            }
+
+            DataTable dtlista = new DataTable("dtlista");
+            dtlista = ConvertToDataTable(lista.ListaRechazoxEstablecimiento);
+            dtlista.Columns.Remove("NroMes");
+            dtlista.TableName = "Establecimiento Rechazos";
+            dtlista.Columns[0].ColumnName = "Año";
+            dtlista.Columns[1].ColumnName = "Mes";
+            dtlista.Columns[2].ColumnName = "NroRechazos";
+            dtlista.Columns[3].ColumnName = "EstablecimientoOrigen";
+
+
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                wb.Worksheets.Add(dtlista);
+                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                wb.Style.Font.Bold = true;
+
+                return new ExcelResult(wb, "Rechazos");
+            }
+        }
+
+        public ActionResult ExportarExcelRechazoCodificacionEstablecimientoTotal()
+        {
+            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            if (this.Session["IndicadorRechazoCodificacion"] != null)
+            {
+                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
+            }
+
+            DataTable dtlista = new DataTable("dtlista");
+            dtlista = ConvertToDataTable(lista.ListaRechazoTotal);
+            dtlista.TableName = "Establecimiento Rechazos";
+            dtlista.Columns[0].ColumnName = "EstablecimientoOrigen";
+            dtlista.Columns[1].ColumnName = "Fecha";
+            dtlista.Columns[2].ColumnName = "Anio";
+            dtlista.Columns[3].ColumnName = "Mes";
+            dtlista.Columns[3].ColumnName = "Rechazo";
+            dtlista.Columns[3].ColumnName = "Usuario";
 
 
             using (XLWorkbook wb = new XLWorkbook())
