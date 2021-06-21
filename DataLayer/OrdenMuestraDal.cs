@@ -2730,6 +2730,7 @@ namespace DataLayer
                 usuario.Celular = row["telefonoContacto"].ToString();
                 usuario.codigoMuestra = row["CodigoMuestra"].ToString();
                 usuario.Establecimiento = row["nombreExamen"].ToString();
+                usuario.mensaje = row["Mensaje"].ToString();
             }
             return usuario;
         }

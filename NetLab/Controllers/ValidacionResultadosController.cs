@@ -557,12 +557,6 @@ namespace NetLab.Controllers
                 //    var sendSms = new EnvioCorreo();
                 //    string send = sendSms.NewSendAlertaPaciente(liberador.Celular, liberador.mensaje);
                 //}
-                var send = new EnvioCorreo();
-                string asunto = "Solicitud de Edición de Resultado";
-                string contenido = "";
-                contenido += "Estimado(a) " + liberador.Nombre + ", tiene una solicitud de edición de resultado con código de mmuestra ";
-                contenido += liberador.codigoMuestra + " para el examen " + liberador.Establecimiento;
-                send.EnviarCorreo(liberador.Correo, asunto, contenido);
             }
             catch (Exception ex)
             {
@@ -696,7 +690,6 @@ namespace NetLab.Controllers
             var liberadorDal = new OrdenMuestraDal();
             UsuarioEnvioSms liberador = new UsuarioEnvioSms();
             liberador = liberadorDal.ObtenerDatosUsuarioLiberador(id);
-
             return liberador;
         }
 
