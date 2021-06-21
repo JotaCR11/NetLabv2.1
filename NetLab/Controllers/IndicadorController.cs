@@ -465,6 +465,7 @@ namespace NetLab.Controllers
                 return new ExcelResult(wb, "Rechazos");
             }
         }
+        #region ExcelCodificacion
         public ActionResult ExportarExcelRechazoCodificacionIndicador()
         {
             Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
@@ -472,7 +473,7 @@ namespace NetLab.Controllers
             {
                 lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
             }
-            
+
             DataTable dtlista = new DataTable("dtlista");
             dtlista = ConvertToDataTable(lista.RechazoCodificacionIndicador);
             dtlista.Columns.Remove("idIndicador");
@@ -493,6 +494,7 @@ namespace NetLab.Controllers
                 return new ExcelResult(wb, "Rechazos");
             }
         }
+
         public ActionResult ExportarExcelRechazoCodificacionRanking()
         {
             Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
@@ -578,5 +580,124 @@ namespace NetLab.Controllers
                 return new ExcelResult(wb, "Rechazos");
             }
         }
+        #endregion
+
+        #region ExcelErrorDatos
+        public ActionResult ExportarExcelErrorDatosIndicador()
+        {
+            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            if (this.Session["IndicadorRechazoDatosSolicitud"] != null)
+            {
+                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoDatosSolicitud"];
+            }
+
+            DataTable dtlista = new DataTable("dtlista");
+            dtlista = ConvertToDataTable(lista.RechazoCodificacionIndicador);
+            dtlista.Columns.Remove("idIndicador");
+            dtlista.TableName = "Porcentaje Rechazos";
+            dtlista.Columns[0].ColumnName = "Total Muestras";
+            dtlista.Columns[1].ColumnName = "Año";
+            dtlista.Columns[2].ColumnName = "Mes";
+            dtlista.Columns[3].ColumnName = "NroRechazos";
+            dtlista.Columns[4].ColumnName = "Porcentaje";
+
+
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                wb.Worksheets.Add(dtlista);
+                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                wb.Style.Font.Bold = true;
+
+                return new ExcelResult(wb, "Rechazos");
+            }
+        }
+
+        public ActionResult ExportarExcelErrorDatosRanking()
+        {
+            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            if (this.Session["IndicadorRechazoDatosSolicitud"] != null)
+            {
+                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoDatosSolicitud"];
+            }
+
+            DataTable dtlista = new DataTable("dtlista");
+            dtlista = ConvertToDataTable(lista.ListaRechazoRanking);
+            dtlista.Columns.Remove("NroMes");
+            dtlista.TableName = "Ranking Rechazos";
+            dtlista.Columns[0].ColumnName = "Ranking";
+            dtlista.Columns[1].ColumnName = "Año";
+            dtlista.Columns[2].ColumnName = "Mes";
+            dtlista.Columns[3].ColumnName = "Usuario";
+            dtlista.Columns[4].ColumnName = "NroRechazos";
+
+
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                wb.Worksheets.Add(dtlista);
+                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                wb.Style.Font.Bold = true;
+
+                return new ExcelResult(wb, "Rechazos");
+            }
+        }
+
+        public ActionResult ExportarExcelErrorDatosEstablecimiento()
+        {
+            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            if (this.Session["IndicadorRechazoDatosSolicitud"] != null)
+            {
+                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoDatosSolicitud"];
+            }
+
+            DataTable dtlista = new DataTable("dtlista");
+            dtlista = ConvertToDataTable(lista.ListaRechazoxEstablecimiento);
+            dtlista.Columns.Remove("NroMes");
+            dtlista.TableName = "Establecimiento Rechazos";
+            dtlista.Columns[0].ColumnName = "Año";
+            dtlista.Columns[1].ColumnName = "Mes";
+            dtlista.Columns[2].ColumnName = "NroRechazos";
+            dtlista.Columns[3].ColumnName = "EstablecimientoOrigen";
+
+
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                wb.Worksheets.Add(dtlista);
+                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                wb.Style.Font.Bold = true;
+
+                return new ExcelResult(wb, "Rechazos");
+            }
+        }
+
+        public ActionResult ExportarExcelErrorDatosEstablecimientoTotal()
+        {
+            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            if (this.Session["IndicadorRechazoDatosSolicitud"] != null)
+            {
+                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoDatosSolicitud"];
+            }
+
+            DataTable dtlista = new DataTable("dtlista");
+            dtlista = ConvertToDataTable(lista.ListaRechazoTotal);
+            dtlista.TableName = "Establecimiento Rechazos";
+            dtlista.Columns[0].ColumnName = "EstablecimientoOrigen";
+            dtlista.Columns[1].ColumnName = "Fecha";
+            dtlista.Columns[2].ColumnName = "Anio";
+            dtlista.Columns[3].ColumnName = "Mes";
+            dtlista.Columns[3].ColumnName = "Rechazo";
+            dtlista.Columns[3].ColumnName = "Usuario";
+
+
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                wb.Worksheets.Add(dtlista);
+                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                wb.Style.Font.Bold = true;
+
+                return new ExcelResult(wb, "Rechazos");
+            }
+        }
+
+        #endregion
     }
 }
