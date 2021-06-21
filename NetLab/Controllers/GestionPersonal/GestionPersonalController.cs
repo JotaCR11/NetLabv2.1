@@ -1,4 +1,6 @@
-﻿using BusinessLayer.GestionPersonal;
+﻿using BusinessLayer.Compartido;
+using BusinessLayer.Compartido.Enums;
+using BusinessLayer.GestionPersonal;
 using Model.GestionPersonal;
 using System;
 using System.Collections.Generic;
@@ -21,7 +23,30 @@ namespace NetLab.Controllers
         // GET: Personal
         public ActionResult Personal()
         {
-           return View(_GestionPersonalBl.getPersonalbyId(Logueado.idUsuario));
+            var listaBl = new ListaBl();
+            var estadoCivilList = new List<SelectListItem>();
+
+            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.estadoCivil).ListaDetalle)
+                estadoCivilList.Add(new SelectListItem
+                {
+                    Text = itemDetalle.Glosa,
+                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
+                });
+
+            ViewBag.estadoCivilList = estadoCivilList;
+
+            var nacionalidadList = new List<SelectListItem>();
+
+            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.Nacionalidad).ListaDetalle)
+                nacionalidadList.Add(new SelectListItem
+                {
+                    Text = itemDetalle.Glosa,
+                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
+                });
+
+            ViewBag.nacionalidadList = nacionalidadList; 
+
+            return View(_GestionPersonalBl.getPersonalbyId(Logueado.idUsuario));
         }
     }
 }

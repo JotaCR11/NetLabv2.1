@@ -64,11 +64,11 @@ namespace NetLab.Controllers
             return _IinventarioBL.RecepcionarSolicitudMTV(oDistribucionMTV);
         }
 
-        public ActionResult RecepcionMTV()
+        public ActionResult RecepcionMTV(string codigoSolicitudMTV)
         {
            //var inventarioBl = new InventarioBl();
 
-            var inventarioMTV = _IinventarioBL.getDistribucionRecepcionMTV(EstablecimientoSeleccionado.IdEstablecimiento);
+            var inventarioMTV = _IinventarioBL.getDistribucionRecepcionMTV(EstablecimientoSeleccionado.IdEstablecimiento, codigoSolicitudMTV);
 
             if (inventarioMTV == null) return View();
 
@@ -82,6 +82,7 @@ namespace NetLab.Controllers
             {
                 img = FileHelpers.GetBytes(Request.Files["imgSolicitud"]);
             }
+            
             var oSolicitudMTV = new SolicitudMTV()
             {
                 codigoSolicitudMTV = codigoSolicitud,
@@ -165,6 +166,10 @@ namespace NetLab.Controllers
             };
             _IinventarioBL.DespachoSolicitudMTV(SolicitudMtv);
             return RedirectToAction("Index");
+        }
+        public ActionResult Seguimiento(string NroSolictud)
+        {
+            return View("SeguimientoMTV");
         }
     }
 }

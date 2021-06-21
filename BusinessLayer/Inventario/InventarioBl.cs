@@ -30,11 +30,11 @@ namespace BusinessLayer.Inventario
                 return InventarioDal.RecepcionarSolicitudMTV(oDistribucionMTV);
             }
         }
-        public List<BandejaDistribucionRecepcion> getDistribucionRecepcionMTV(int idEstablecimiento)
+        public List<BandejaDistribucionRecepcion> getDistribucionRecepcionMTV(int idEstablecimiento, string codigoSolicitudMTV)
         {
             using (var InventarioDal = new InventarioDal())
             {
-                return InventarioDal.getDistribucionRecepcionMTV(idEstablecimiento);
+                return InventarioDal.getDistribucionRecepcionMTV(idEstablecimiento, codigoSolicitudMTV);
             }
         }
 

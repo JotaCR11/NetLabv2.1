@@ -24,6 +24,8 @@
         Acceso = 20,
         Componente = 21,
         nAprobacion = 22,
-        MotivoInactividad = 23
+        MotivoInactividad = 23,
+        estadoCivil = 100,
+        Nacionalidad = 200  
     }
 }

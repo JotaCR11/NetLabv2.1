@@ -19,8 +19,7 @@ namespace Model.GestionPersonal
         [Display(Name = "Apellido Materno:")]
         public string apellidoMaterno { get; set; }
         [Display(Name = "Estado Civil:")]
-        public int idestadoCivil { get; set; }
-		public string estadoCivil { get; set; }
+		public int estadoCivil { get; set; }
 
         [Display(Name = "Nacionalidad:")]
         public string nacionalidad { get; set; }

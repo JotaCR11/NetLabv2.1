@@ -28,10 +28,10 @@ namespace DataLayer
             DataTable dtpersonalConocimiento = dataSet.Tables[1];
             DataTable dtpersonalExperienciaLaboral = dataSet.Tables[2];
             DataTable dtpersonalGradoInstruccion = dataSet.Tables[3];
-            DataTable dtpersonalAdjunto = dataSet.Tables[4];
-            DataTable dtpersonalConocimientoAdjunto = dataSet.Tables[5];
-            DataTable dtpersonalExperienciaLaboralAdjunto = dataSet.Tables[6];
-            DataTable dtpersonalGradoInstruccionAdjunto = dataSet.Tables[7];
+            //DataTable dtpersonalAdjunto = dataSet.Tables[4];
+            //DataTable dtpersonalConocimientoAdjunto = dataSet.Tables[5];
+            //DataTable dtpersonalExperienciaLaboralAdjunto = dataSet.Tables[6];
+            //DataTable dtpersonalGradoInstruccionAdjunto = dataSet.Tables[7];
 
             Personal oPersonal = new Personal();
             foreach (DataRow item in dtpersonal.Rows)
@@ -41,7 +41,7 @@ namespace DataLayer
                 oPersonal.nombres = Converter.GetString(item, "nombres");
                 oPersonal.apellidoPaterno = Converter.GetString(item, "apellidoPaterno");
                 oPersonal.apellidoMaterno = Converter.GetString(item, "apellidoMaterno");
-                oPersonal.estadoCivil = Converter.GetString(item, "estadoCivil");
+                oPersonal.estadoCivil = Converter.GetInt(item, "estadoCivil");
                 oPersonal.nacionalidad = Converter.GetString(item, "nacionalidad");
                 oPersonal.codigoUbigeo = Converter.GetString(item, "ubigeo");
                 oPersonal.nroDocumento = Converter.GetString(item, "nroDocumento");
@@ -52,14 +52,14 @@ namespace DataLayer
                 oPersonal.email = Converter.GetString(item, "email");
             }
 
-            oPersonal.listaArchivo = new List<Archivo>();
-            foreach (DataRow item in dtpersonalAdjunto.Rows)
-            {
-                var _archivo = new Archivo();
-                _archivo.idArchivo = Converter.GetGuid(item, "idArchivo");
-                //_archivo.archivofisico = Converter.(item, "archivoFisico");
-                _archivo.nombreArchivo = Converter.GetString(item, "nombreArchivo");
-            }
+            //oPersonal.listaArchivo = new List<Archivo>();
+            //foreach (DataRow item in dtpersonalAdjunto.Rows)
+            //{
+            //    var _archivo = new Archivo();
+            //    _archivo.idArchivo = Converter.GetGuid(item, "idArchivo");
+            //    //_archivo.archivofisico = Converter.(item, "archivoFisico");
+            //    _archivo.nombreArchivo = Converter.GetString(item, "nombreArchivo");
+            //}
 
             oPersonal.personalConocimientoList = new List<PersonalConocimiento>();
             foreach (DataRow item in dtpersonalConocimiento.Rows)
@@ -116,7 +116,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "nombres", oPaciente.nombres);
             InputParameterAdd.Varchar(objCommand, "apellidoPaterno", oPaciente.apellidoPaterno);
             InputParameterAdd.Varchar(objCommand, "apellidoMaterno", oPaciente.apellidoMaterno);
-            InputParameterAdd.Varchar(objCommand, "estadoCivil", oPaciente.estadoCivil);
+            InputParameterAdd.Int(objCommand, "estadoCivil", oPaciente.estadoCivil);
             InputParameterAdd.Varchar(objCommand, "nacionalidad", oPaciente.nacionalidad);
             InputParameterAdd.Varchar(objCommand, "ubigeo", oPaciente.Ubigeo.Id);
             InputParameterAdd.Varchar(objCommand, "nroDocumento", oPaciente.nroDocumento);
@@ -136,7 +136,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "nombres", oPaciente.nombres);
             InputParameterAdd.Varchar(objCommand, "apellidoPaterno", oPaciente.apellidoPaterno);
             InputParameterAdd.Varchar(objCommand, "apellidoMaterno", oPaciente.apellidoMaterno);
-            InputParameterAdd.Varchar(objCommand, "estadoCivil", oPaciente.estadoCivil);
+            InputParameterAdd.Int(objCommand, "estadoCivil", oPaciente.estadoCivil);
             InputParameterAdd.Varchar(objCommand, "nacionalidad", oPaciente.nacionalidad);
             InputParameterAdd.Varchar(objCommand, "ubigeo", oPaciente.Ubigeo.Id);
             InputParameterAdd.Varchar(objCommand, "nroDocumento", oPaciente.nroDocumento);

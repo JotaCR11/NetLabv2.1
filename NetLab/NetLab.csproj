@@ -466,6 +466,8 @@
     <Content Include="Content\dpLoading-2.x-min.css" />
     <Content Include="Content\dpLoading-2.x-skin-grey-min.css" />
     <Content Include="Content\dpLoading-2.x-skin-grey.gif" />
+    <Content Include="Content\estiloProgres3.css" />
+    <Content Include="Content\estiloProgress2.css" />
     <Content Include="Content\font-awesome.css" />
     <Content Include="Content\font-awesome.min.css" />
     <Content Include="Content\images\barcode2dx.png" />
@@ -507,6 +509,8 @@
     <Content Include="Content\multiple-select.png" />
     <Content Include="Content\ordenNew.css" />
     <Content Include="Content\PagedList.css" />
+    <Content Include="Content\Progres2JS.js" />
+    <Content Include="Content\ProgressJS.js" />
     <Content Include="Content\resultados.css" />
     <Content Include="Content\sumoselect.css" />
     <Content Include="Content\TablaCSS.css" />
@@ -953,6 +957,7 @@
     <Content Include="Documentos\ITT_536_CORRECTO_LLENADO_FORMULARIO_ACCESO_NETLAB.pdf" />
     <Content Include="Documentos\ITT_537_REGISTRO_Y_ACTUALIZACIÓN_DE_USUARIOS_SISTEMA_NETLAB.pdf" />
     <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Content\estiloProgres.css" />
     <None Include="Properties\PublishProfiles\deploy.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\NetLab.pubxml" />
@@ -1514,6 +1519,9 @@
     <Content Include="Views\GestionPersonal\Personal\_GradoInstruccion.cshtml" />
     <Content Include="Views\InventarioMTV\_ConfirmaFechaRecojoMTV.cshtml" />
     <Content Include="Views\InventarioMTV\_RegistroSalidaMTV.cshtml" />
+    <Content Include="Views\InventarioMTV\SeguimientoMTV.cshtml" />
+    <Content Include="Views\Indicador\IndicadorRechazoCodificacion.cshtml" />
+    <Content Include="Views\Indicador\IndicadorRechazoDatosSolicitud.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
