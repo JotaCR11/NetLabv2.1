@@ -188,7 +188,7 @@ namespace DataLayer
 
         public Model.ViewData.RechazoCodificacion GetRechazoDatosSolicitud(DateTime fechaDesdeA, DateTime fechaHastaA, int idExamenAgrupado)
         {
-            var objCommand = GetSqlCommand("pNLS_RechazoCodificacion");
+            var objCommand = GetSqlCommand("pNLS_RechazoIngresoDatos");
             InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesdeA);
             InputParameterAdd.DateTime(objCommand, "fechafin", fechaHastaA);
             InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);

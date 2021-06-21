@@ -322,7 +322,7 @@ namespace NetLab.Controllers
             var indicadorBl = new IndicadorBl();
             var resultado = new Model.ViewData.RechazoCodificacion();
             {
-                resultado = indicadorBl.GetRechazoCodificacion(fechaDesdeA, fechaHastaA, idExamenAgrupado);
+                resultado = indicadorBl.GetRechazoDatosSolicitud(fechaDesdeA, fechaHastaA, idExamenAgrupado);
             }
 
             Session["IndicadorRechazoDatosSolicitud"] = resultado;
