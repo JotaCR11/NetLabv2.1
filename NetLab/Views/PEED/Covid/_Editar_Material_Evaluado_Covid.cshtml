@@ -11,32 +11,123 @@
         <div>
             @Html.AntiForgeryToken()
             <div class="row">
-                <div class="col-xs-12 col-md-4">
-                    <div class="row22">
-                        <label>Resultado:</label>
-
-                        @Html.DropDownList("ddlResultadoMuestraCovid", new List<SelectListItem>
-                            {
-                            new SelectListItem{ Text="POSITIVO", Value = "1" },
-                            new SelectListItem{ Text="NEGATIVO", Value = "2" }
-                            })
-                    </div>
-                    <div class="row" style="padding-top:5px;">
-                        <div class="col-sm-offset-2 col-xs-6 col-md-1">
-                            <button type="button" id="btnGuardarMaterial" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
-
-                        </div>
-                        <div class="col-sm-offset-2 col-xs-6 col-md-1">
-                            <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.IdMaterialCovid" data-idpanellaboratoriomaterial="@Model.IdPanelLaboratorioMaterialCovid" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
-                        </div>
-                    </div>
+                <div class="col-xs-12 col-md-3">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span id="SEspecie">RESULTADO</span>
+                            </legend>
+                            <div>
+                                <div class="row">
+                                    <div class="col-xs-10 col-md-10">
+                                        @Html.DropDownList("ddlResultadoMuestraCovid", new List<SelectListItem>
+                                        {
+                                        new SelectListItem{ Text="POSITIVO", Value = "1", Selected = Model.Respuesta == "1" },
+                                        new SelectListItem{ Text="NEGATIVO", Value = "2", Selected = Model.Respuesta == "2" }
+                                        })
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
                 </div>
-                <div class="col-md-1"></div><div class="col-md-1"></div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-4">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span id="SEstadio">GEN</span>
+                            </legend>
+                                <div class="row">
+                                    <div style="clear:both;">
+                                        <div class="col-xs-6 col-md-4">
+                                            <label>Gen 1</label>
+                                        </div>
+                                        <div class="col-xs-6 col-md-8">
+                                            @Html.Partial("_GenOpciones", (int)Model.Gen1Evaluado, new ViewDataDictionary { { "nombre", "Gen1Evaluado" } })
+                                        </div>
+                                    </div>
+                                    <div style="clear:both;">
+                                        <div class="col-xs-6 col-md-4">
+                                            <label>Gen 2</label>
+                                        </div>
+                                        <div class="col-xs-6 col-md-8">
+                                            @Html.Partial("_GenOpciones", (int)Model.Gen2Evaluado, new ViewDataDictionary { { "nombre", "Gen2Evaluado" } })
+                                        </div>
+                                    </div>
+                                    <div style="clear:both;">
+                                        <div class="col-xs-6 col-md-4">
+                                            <label>Gen 3</label>
+                                        </div>
+                                        <div class="col-xs-6 col-md-8">
+                                            @Html.Partial("_GenOpciones", (int)Model.Gen3Evaluado, new ViewDataDictionary { { "nombre", "Gen3Evaluado" } })
+                                        </div>
+                                    </div>
+                                    <div style="clear:both;">
+                                        <div class="col-xs-6 col-md-4">
+                                            <label>Control Interno</label>
+                                        </div>
+                                        <div class="col-xs-6 col-md-8">
+                                            @Html.DropDownList("ControlInternoEvaluado", new List<SelectListItem>
+                                            {
+                                            new SelectListItem{ Text="Gen RNasaP", Value = "1", Selected = Model.ControlInternoEvaluado == Core.Comun.Enums.GenControlInternoOpciones.RNasaP },
+                                            new SelectListItem{ Text="Gen GAPDH", Value = "2", Selected = Model.ControlInternoEvaluado == Core.Comun.Enums.GenControlInternoOpciones.GAPDH },
+                                            new SelectListItem{ Text="Exógeno", Value = "3", Selected = Model.ControlInternoEvaluado == Core.Comun.Enums.GenControlInternoOpciones.Exogeno }
+                                            })
+                                        </div>
+                                    </div>
+                                </div>
+                        </fieldset>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <fieldset class="default">
+                        <legend class="default">
+                            <span id="SDensidad">Ct</span>
+                        </legend>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Gen 1</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="Gen1CtEvaluado" name="Gen1CtEvaluado" value="@Model.Gen1CtEvaluado" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Gen 2</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="Gen2CtEvaluado" name="Gen2CtEvaluado" value="@Model.Gen2CtEvaluado" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Gen 3</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="Gen3CtEvaluado" name="Gen3CtEvaluado" value="@Model.Gen3CtEvaluado" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Control Interno</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="ControlInternoCtEvaluado" name="ControlInternoCtEvaluado" value="@Model.ControlInternoCtEvaluado" />
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
             </div>
             <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
             </div>
             <!--Botones-->
-            
+            <div class="row" style="padding-top:5px;">
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" id="btnGuardarMaterial" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
+                </div>
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.IdMaterialCovid" data-idpanellaboratoriomaterial="@Model.IdPanelLaboratorioMaterialCovid" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
+                </div>
+            </div>
         </div>
     </fieldset>
 </div>

@@ -89,7 +89,8 @@ namespace Reniec
                 Direccion = GetDireccionNew(personaArray),
                 //DonacionOrgano = GetDonacionOrgano(personaArray[20]),
                 Genero = GetGenero(personaArray[19]),
-                FechaNacimiento = GetFechaNacimientoNew(personaArray[20])
+                FechaNacimiento = GetFechaNacimientoNew(personaArray[20]),
+                Pais = personaArray[13]
             };
         }
 

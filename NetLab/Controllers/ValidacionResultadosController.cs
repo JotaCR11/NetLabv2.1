@@ -552,11 +552,11 @@ namespace NetLab.Controllers
                 IngresoResultadosBl ordenBl = new IngresoResultadosBl();
                 ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol);
                 var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
-                if (liberador.Celular != "")
-                {
-                    var sendSms = new EnvioCorreo();
-                    string send = sendSms.NewSendAlertaPaciente(liberador.Celular, liberador.mensaje);
-                }
+                //if (liberador.Celular != "")
+                //{
+                //    var sendSms = new EnvioCorreo();
+                //    string send = sendSms.NewSendAlertaPaciente(liberador.Celular, liberador.mensaje);
+                //}
             }
             catch (Exception ex)
             {
