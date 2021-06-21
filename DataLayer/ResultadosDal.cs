@@ -158,7 +158,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "comentario", comentario);
             InputParameterAdd.Int(objCommand, "esConforme", esConforme);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
-            InputParameterAdd.DateTime(objCommand, "fechavalidado", fechavalidacion);
+            //InputParameterAdd.DateTime(objCommand, "fechavalidado", fechavalidacion);
             ExecuteNonQuery(objCommand);
         }
 

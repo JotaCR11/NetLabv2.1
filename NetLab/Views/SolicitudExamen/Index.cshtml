@@ -91,6 +91,7 @@
                     Nombres
                 </th>
                 <th>Ver Historial</th>
+                <th>Ver Historial Netlab 1</th>
                 <th>Genotipificación</th>
                 <th>Tropismo</th>
                 <th>HLA B*5701</th>
@@ -118,6 +119,9 @@
                     <button type='button' class='btn btn-default btn-block fa fa-user-md' onclick=HistorialPacienteVIH('@item.IdPaciente')></button>
                 </td>
                 <td>
+                    <button type="button" class="btn btn-default  btn-block fa fa-book" data-target="#HisNetLab1" onclick="ShowInformacionNetLabv1('@item.NroDocumento')"></button>
+                </td>
+                <td>
                     @Html.ActionLink(" ", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
                     @*<button class="btn btn-default btn-block fa fa-file-text-o" onclick="ValidaDatosExamen('@item.IdPaciente','1')" ></button>*@
                 </td>
@@ -141,6 +145,8 @@ else
 <br />
 <div id="HistorialVIH">
 
+</div>
+<div id="HisNetLab1" class="table-responsive">
 </div>
 
 @section Scripts {

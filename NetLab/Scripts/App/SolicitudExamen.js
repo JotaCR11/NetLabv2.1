@@ -304,11 +304,11 @@ function HistorialPacienteVIH(idPaciente) {
         success: function (result) {
             var lista = [];
             var resultado = [];
-
+            var contenido = "";
             if (result.length > 0) {
                 lista = result.split('$');
-                var contenido = "";
-                contenido += "<table id='dtResultado' class='table - responsive'><thead><tr><th>Nro Oficio</th><th>Código Orden</th><th>Fecha Obtención</th><th>Examen</th>";
+                contenido += "<h3 class='text - primary'>Historial de Exámenes del Paciente</h3>";
+                contenido += "<br/><table id='dtResultado' class='table - responsive'><thead><tr><th>Nro Oficio</th><th>Código Orden</th><th>Fecha Obtención</th><th>Examen</th>";
                 contenido += "<th>Componente</th><th>Resultado</th><th>Fecha Publicacion Resultado</th><th>EESS-Origen</th><th>EESS-Destino</th></tr></thead>";
                 for (var i = 0; i < lista.length; i++) {
                     resultado = lista[i].split('|');
@@ -316,6 +316,9 @@ function HistorialPacienteVIH(idPaciente) {
                     contenido += "<td>" + resultado[5] + "</td><td>" + resultado[6] + "</td><td>" + resultado[7] + "</td><td>" + resultado[8] + "</td></tr>";
                 }
                 contenido += "</table>";
+            } else {
+                contenido += "<h3 class='text - primary'>Historial de Exámenes del Paciente</h3>";
+                contenido += "<div class='alert alert - danger'>No se encontraron resultados</div>";
             }
 
             $("#HistorialVIH").html(contenido);
@@ -354,4 +357,21 @@ function ValidaDatosExamen(idPaciente, tipo) {
             }
         }
     });
+}
+
+function ShowInformacionNetLabv1(NroDocumento) {
+    debugger;
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "Paciente/ShowInformacionNetLabv1",
+        data: { page: 1, NroDocumento: NroDocumento, CodigoMuestra: '' },
+        success: function (result) {
+            $('#HisNetLab1').html(result);
+            $('.dataTables_length').addClass('bs-select');
+        }
+    });
+    console.log("entro");
+
+    return false;
 }

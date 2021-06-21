@@ -416,11 +416,11 @@ namespace NetLab.Controllers
 
             if (usuario.Renovacion == 1)
             {
-                string asunto = "datos de acceso - netlab 2.0";
+                string asunto = "Datos de acceso - netlab 2.0";
                 string contenido = "";
-                contenido += "estimado(a) usuario:\n";
-                contenido += "se renovó su cuenta de usuario, favor de comprobarlo ingresando al sistema.\n";
-                contenido += "saludos cordiales";
+                contenido += "Estimado(a) usuario: " + (nombres + ' ' + apellidoPaterno + ' ' + apellidoMaterno);
+                contenido += ", se renovó su cuenta de usuario, favor de comprobarlo ingresando al sistema.\n";
+                contenido += "Saludos cordiales";
                 EnvioCorreo ec = new EnvioCorreo();
                 ec.EnviarCorreo(usuario.correo, asunto, contenido);
             }
