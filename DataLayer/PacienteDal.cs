@@ -42,6 +42,7 @@ namespace DataLayer
         private const String ID_ESTABLECIMIENTO = "idestablecimiento";
         private const String mcaDatoTutor = "mcaDatoTutor";
         private const String IDUSUARIO = "idUsuario";
+        private const String PAIS = "idPais";
 
         public PacienteDal(IDalSettings settings) : base(settings)
         {
@@ -90,7 +91,8 @@ namespace DataLayer
                     NroDocumento = Converter.GetString(row, PacienteDal.NRO_DOCUMENTO),
                     DireccionReniec = Converter.GetString(row, PacienteDal.DIRECCION_RENIEC) ?? string.Empty,
                     listaDetalleTipoDocumento = new ListaDetalle { Glosa = Converter.GetString(row, "glosaTipoDocumento") },
-                    UbigeoReniec = new Ubigeo { Id = Converter.GetString(row, PacienteDal.ID_UBIGEO_RENIEC) ?? string.Empty }
+                    UbigeoReniec = new Ubigeo { Id = Converter.GetString(row, PacienteDal.ID_UBIGEO_RENIEC) ?? string.Empty },
+                    NombrePais = Converter.GetString(row, "paisnombre")
                 };
                 pacienteList.Add(paciente);
             }
@@ -250,7 +252,9 @@ namespace DataLayer
                     edadAnios = Converter.GetInt(row, "Edad"),
                     edadMeses = Converter.GetInt(row, PacienteDal.EDAD_MESES),
                     mcaDatoTutor = Converter.GetInt(row, PacienteDal.mcaDatoTutor),
-                    EstatusE = Converter.GetInt(row, "estatusE")
+                    EstatusE = Converter.GetInt(row, "estatusE"),
+                    idPais = Converter.GetInt(row, PacienteDal.PAIS),
+                    NombrePais = Converter.GetString(row, "paisnombre")
                 };
             }
             return paciente;
@@ -288,6 +292,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, PacienteDal.ESTATUS, paciente.estatus);
             InputParameterAdd.Int(objCommand, PacienteDal.ID_USUARIO_REGISTRO, paciente.IdUsuarioRegistro);
             InputParameterAdd.Int(objCommand, PacienteDal.mcaDatoTutor, paciente.mcaDatoTutor);
+            InputParameterAdd.Int(objCommand, PacienteDal.PAIS, paciente.idPais);
             OutputParameterAdd.UniqueIdentifier(objCommand, "newIdPaciente");
             ExecuteNonQuery(objCommand);
             return (Guid)objCommand.Parameters["@newIdPaciente"].Value;
@@ -1148,7 +1153,7 @@ namespace DataLayer
 
         public List<Ciudad> GetCiudadProcedencia(String textoBusqueda)
         {
-            var objCommand = GetSqlCommand("pNLS_CiudadTextoBusqueda");
+            var objCommand = GetSqlCommand("pNLS_PaisTextoBusqueda");
             InputParameterAdd.Varchar(objCommand, "texto", textoBusqueda);
             DataTable dataTable = Execute(objCommand);
             List<Ciudad> ciudadList = new List<Ciudad>();
@@ -1158,9 +1163,7 @@ namespace DataLayer
                 Ciudad ciudad = new Ciudad
                 {
                     idPais = Converter.GetInt(row, "idPais"),
-                    NombrePais = Converter.GetString(row, "paisnombre"),
-                    idCiudad = Converter.GetInt(row, "idCiudad"),
-                    NombreCiudad = Converter.GetString(row, "estadonombre")
+                    NombrePais = Converter.GetString(row, "paisnombre")
                 };
                 ciudadList.Add(ciudad);
             }

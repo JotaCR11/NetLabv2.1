@@ -361,7 +361,7 @@
                 data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
                 success: function (response) {
                     $("#divmateriales").html(response);
-                    console.log("finalizado: ",$("#panelfinalizado").val());
+                    //console.log("finalizado: ",$("#panelfinalizado").val());
                     if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
                         EditarPrimerMaterial();
                     }
@@ -476,7 +476,10 @@
                 data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
                 success: function (response) {
                     $("#divmateriales").html(response);
-                    //EditarPrimerMaterialCovid()
+                    if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
+                        EditarPrimerMaterialCovid();
+                    }
+
                     CargarEditarMaterialCovid();
                 }
             });
@@ -554,7 +557,15 @@
                         IdPanel: $("#panelId").val(),
                         //
                         Respuesta: $("#ddlResultadoMuestraCovid").val(),
-                        Orden: $("#indxmaterialeditar").val()
+                        Orden: $("#indxmaterialeditar").val(),
+                        Gen1: $("#Gen1").val(),
+                        Gen2: $("#Gen2").val(),
+                        Gen3: $("#Gen3").val(),
+                        ControlInterno: $("#ControlInterno").val(),
+                        Gen1Ct: $("#Gen1Ct").val(),
+                        Gen2Ct: $("#Gen2Ct").val(),
+                        Gen3Ct: $("#Gen3Ct").val(),
+                        ControlInternoCt: $("#ControlInternoCt").val()
                     },
                     success: function (response) {
                         $("#divmateriales").html(response);

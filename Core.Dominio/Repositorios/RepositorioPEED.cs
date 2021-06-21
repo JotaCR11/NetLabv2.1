@@ -115,7 +115,7 @@ namespace Core.Dominio.Repositorios
                 return paneles;
             }
         }
-        public void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion, DateTime fecharecepcionpanel)
+        public void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion, DateTime fecharecepcionpanel, VMPEED.PEEDCOVIDOtrosDatos otrosdatos)
         {
             using (var db = DBContext.GetInstance())
             {
@@ -123,7 +123,11 @@ namespace Core.Dominio.Repositorios
                 item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
                 item.FechaFinalizacion = fecharecepcionpanel;
                 item.UsuarioFinalizacion = usuarioFinalizacion;
-                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion });
+                item.Plataforma = !string.IsNullOrWhiteSpace(otrosdatos.plataformavalue) ? Convert.ToInt32(otrosdatos.plataformavalue) : 0;
+                item.PSemiAutomatica = !string.IsNullOrWhiteSpace(otrosdatos.psavalue) ? Convert.ToInt32(otrosdatos.psavalue) : 0;
+                item.KitExtraccion = !string.IsNullOrWhiteSpace(otrosdatos.kitextractorvalue) ? Convert.ToInt32(otrosdatos.kitextractorvalue) : 0;
+                item.KitAmplificador = !string.IsNullOrWhiteSpace(otrosdatos.kitamplificadorvalue) ? Convert.ToInt32(otrosdatos.kitamplificadorvalue) : 0;
+                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion, x.Plataforma, x.PSemiAutomatica, x.KitExtraccion, x.KitAmplificador });
             }
         }
         #endregion
@@ -835,7 +839,7 @@ namespace Core.Dominio.Repositorios
             paneles.ForEach(p =>
             {
                 string dictvalue = string.Format("{0} - {1}", p.Evaluacion.Nombre, p.NroCodigo);
-                if (!tuple.Any(x => x.Item2.ToLower() == dictvalue.ToLower()) && !idevaluaciones.Any(x=> x.Key == p.IdEvaluacion && x.Value == p.IdPanel))
+                if (!tuple.Any(x => x.Item2.ToLower() == dictvalue.ToLower()) && !idevaluaciones.Any(x => x.Key == p.IdEvaluacion && x.Value == p.IdPanel))
                 {
                     tuple.Add(new Tuple<int, string, string>(p.IdPanel, dictvalue, p.NroCodigo));
                     idevaluaciones.Add(p.IdEvaluacion, p.IdPanel);
@@ -925,6 +929,14 @@ namespace Core.Dominio.Repositorios
             {
                 var dbmaterial = db.SingleById<PEEDMaterialCovid>(material.IdMaterialCovid);
                 dbmaterial.Respuesta = material.Respuesta;
+                dbmaterial.Gen1 = material.Gen1;
+                dbmaterial.Gen2 = material.Gen2;
+                dbmaterial.Gen3 = material.Gen3;
+                dbmaterial.ControlInterno = material.ControlInterno;
+                dbmaterial.Gen1Ct = material.Gen1Ct;
+                dbmaterial.Gen2Ct = material.Gen2Ct;
+                dbmaterial.Gen3Ct = material.Gen3Ct;
+                dbmaterial.ControlInternoCt = material.ControlInternoCt;
                 db.Update(dbmaterial);
             }
         }
@@ -1037,7 +1049,14 @@ namespace Core.Dominio.Repositorios
             {
                 var dbmaterial = db.SingleById<PEEDPanelLaboratorioMaterialCovid>(material.IdPanelLaboratorioMaterialCovid);
                 dbmaterial.Respuesta = material.Respuesta;
-                
+                dbmaterial.Gen1Evaluado = material.Gen1Evaluado;
+                dbmaterial.Gen2Evaluado = material.Gen2Evaluado;
+                dbmaterial.Gen3Evaluado = material.Gen3Evaluado;
+                dbmaterial.ControlInternoEvaluado = material.ControlInternoEvaluado;
+                dbmaterial.Gen1CtEvaluado = material.Gen1CtEvaluado;
+                dbmaterial.Gen2CtEvaluado = material.Gen2CtEvaluado;
+                dbmaterial.Gen3CtEvaluado = material.Gen3CtEvaluado;
+                dbmaterial.ControlInternoCtEvaluado = material.ControlInternoCtEvaluado;
                 db.Update(dbmaterial);
             }
         }
@@ -1076,6 +1095,19 @@ namespace Core.Dominio.Repositorios
                 resultados.Add(item);
             });
 
+            int verdaderoPositivo = materiales.Count(x => x.MaterialEvaluador.Respuesta == "1");
+            int positivosEvaluado = materiales.Count(x => x.Respuesta == "1");
+            int verdaderoNegativo = materiales.Count(x => x.MaterialEvaluador.Respuesta == "2");
+            int negativoEvaluado = materiales.Count(x => x.Respuesta == "2");
+            int falsoPositivo = verdaderoPositivo < positivosEvaluado ? positivosEvaluado - verdaderoPositivo : 0;
+            int falsoNegativo = verdaderoNegativo < negativoEvaluado ? negativoEvaluado - verdaderoNegativo : 0;
+            ///sensibilidad: verdaderoPositivo+falsoNegativo == 0
+            ///especificidad: verdaderoNegativo + falsoPositivo == 0
+            ///si se da uno de estos casos, por ahora, se esta asumiendo que es 100% ... a la espera de confirmacion de usuarios.
+            decimal sensibilidad = verdaderoPositivo + falsoNegativo < 1 ? 100 : Math.Round(verdaderoPositivo / Convert.ToDecimal(verdaderoPositivo + falsoNegativo) * 100, 2);
+            decimal especificidad = verdaderoNegativo + falsoPositivo < 1 ? 100 : Math.Round(verdaderoNegativo / Convert.ToDecimal(verdaderoNegativo + falsoPositivo) * 100, 2);
+            decimal porcentajeconcordancia = Math.Round(100 - Convert.ToDecimal(falsoPositivo + falsoNegativo) * 100 / 10, 2);
+
             //Concordancia
             VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
             concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("MM/dd/y") : string.Empty;
@@ -1084,6 +1116,9 @@ namespace Core.Dominio.Repositorios
             concordancia.LaboratorioEvaluado = labEvaluado;
             concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
             concordancia.Resultado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.vPuntaje) / 10), 2);
+            concordancia.Concordancia = porcentajeconcordancia;
+            concordancia.Sensibilidad = sensibilidad;
+            concordancia.Especificidad = especificidad;
 
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterialCovid>>(concordancia, resultados, materiales);
         }

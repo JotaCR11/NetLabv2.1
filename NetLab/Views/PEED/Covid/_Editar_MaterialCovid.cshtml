@@ -12,18 +12,110 @@
         <div>
             @Html.AntiForgeryToken()
             <div class="row">
-                <div class="col-xs-12 col-md-4">
-                    <div>
-                        <div class="row">
-                            <label>Resultado:</label>
-
-                            @Html.DropDownList("ddlResultadoMuestraCovid", new List<SelectListItem>
-                                {
-                                new SelectListItem{ Text="POSITIVO", Value = "1" },
-                                new SelectListItem{ Text="NEGATIVO", Value = "2" }
-                                })
+                <div class="col-xs-12 col-md-3">
+                    <fieldset class="default">
+                        <legend class="default">
+                            <span id="SEspecie">RESULTADO</span>
+                        </legend>
+                        <div>
+                            <div class="row">
+                                <div class="col-xs-10 col-md-10">
+                                    @Html.DropDownList("ddlResultadoMuestraCovid", new List<SelectListItem>
+                                    {
+                                    new SelectListItem{ Text="POSITIVO", Value = "1" },
+                                    new SelectListItem{ Text="NEGATIVO", Value = "2" }
+                                    })
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-4">
+                    <fieldset class="default">
+                        <legend class="default">
+                            <span id="SEstadio">GEN</span>
+                        </legend>
+                        <div class="row">
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Gen 1</label>
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen1, new ViewDataDictionary { { "nombre", "Gen1" } })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Gen 2</label>
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen2, new ViewDataDictionary { { "nombre", "Gen2" } })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Gen 3</label>
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen3, new ViewDataDictionary { { "nombre", "Gen3" } })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Control Interno</label>
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    @Html.DropDownList("ControlInterno", new List<SelectListItem>
+                                    {
+                                    new SelectListItem{ Text="Gen RNasaP", Value = "1", Selected = Model.ControlInterno == Core.Comun.Enums.GenControlInternoOpciones.RNasaP },
+                                    new SelectListItem{ Text="Gen GAPDH", Value = "2", Selected = Model.ControlInterno == Core.Comun.Enums.GenControlInternoOpciones.GAPDH },
+                                    new SelectListItem{ Text="Exógeno", Value = "3", Selected = Model.ControlInterno == Core.Comun.Enums.GenControlInternoOpciones.Exogeno }
+                                    })
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <fieldset class="default">
+                        <legend class="default">
+                            <span id="SDensidad">Ct</span>
+                        </legend>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Gen 1</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="Gen1Ct" name="Gen1Ct" value="@Model.Gen1Ct" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Gen 2</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="Gen2Ct" name="Gen2Ct" value="@Model.Gen2Ct" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Gen 3</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="Gen3Ct" name="Gen3Ct" value="@Model.Gen3Ct" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Control Interno</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="ControlInternoCt" name="ControlInternoCt" value="@Model.ControlInternoCt" />
+                            </div>
+                        </div>
+                    </fieldset>
                 </div>
             </div>
             <!--Botones-->

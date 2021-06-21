@@ -121,6 +121,7 @@ namespace NetLab.Controllers
                 string vista = "Index";
                 if(examenes.Any(x=> x.idExamen.Trim().ToUpper() == idexamengeno))
                 {
+                    ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
                 }
 
@@ -326,6 +327,7 @@ namespace NetLab.Controllers
                 string vista = "Index";
                 if (examenes.Any(x => x.idExamen.Trim().ToUpper() == idexamengeno))
                 {
+                    ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
                 }
 
