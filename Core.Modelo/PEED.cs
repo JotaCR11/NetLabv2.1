@@ -249,6 +249,11 @@ namespace Core.Modelo
             public string ControlInternoCtEvaluado { get; set; }
             [Ignore]
             public int IdPanel { get; set; }
+            public PEEDPanelLaboratorioMaterialCovid()
+            {
+                Gen2Evaluado = Gen1Evaluado == GenOpciones.RdRp ? GenOpciones.S : Gen2Evaluado;
+                Gen3Evaluado = Gen1Evaluado == GenOpciones.RdRp ? (Gen2Evaluado == GenOpciones.S ? GenOpciones.ORF : GenOpciones.S) : Gen3Evaluado;
+            }
         }
     }
 

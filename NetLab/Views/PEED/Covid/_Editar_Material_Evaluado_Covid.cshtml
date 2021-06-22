@@ -48,16 +48,16 @@
                                         <div class="col-xs-6 col-md-4">
                                             <label>Gen 2</label>
                                         </div>
-                                        <div class="col-xs-6 col-md-8">
-                                            @Html.Partial("_GenOpciones", (int)Model.Gen2Evaluado, new ViewDataDictionary { { "nombre", "Gen2Evaluado" } })
+                                        <div id="divgen2" class="col-xs-6 col-md-8">
+                                            @Html.Partial("_GenOpciones", (int)Model.Gen2Evaluado, new ViewDataDictionary { { "nombre", "Gen2Evaluado" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1Evaluado } } })
                                         </div>
                                     </div>
                                     <div style="clear:both;">
                                         <div class="col-xs-6 col-md-4">
                                             <label>Gen 3</label>
                                         </div>
-                                        <div class="col-xs-6 col-md-8">
-                                            @Html.Partial("_GenOpciones", (int)Model.Gen3Evaluado, new ViewDataDictionary { { "nombre", "Gen3Evaluado" } })
+                                        <div id="divgen3" class="col-xs-6 col-md-8">
+                                            @Html.Partial("_GenOpciones", (int)Model.Gen3Evaluado, new ViewDataDictionary { { "nombre", "Gen3Evaluado" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1Evaluado, (int)Model.Gen2Evaluado } } })
                                         </div>
                                     </div>
                                     <div style="clear:both;">
@@ -151,5 +151,45 @@
 
         return habilitarBotonAE;
     }
+
+    function cargargen3() {
+        $.ajax({
+            url: "/PEED/CargarGenOpcionesPartial",
+            data: { nombre: "Gen3Evaluado", gen1: $("#Gen1Evaluado").val(), gen2: $("#Gen2Evaluado").val() },
+            type: "GET",
+            cache: false,
+            success: function (response) {
+                $("#divgen3").html(response);
+                $("#divgen3").show();
+            }
+        });
+    }
+
+    function gen2Change() {
+        $("#Gen2Evaluado").change(function (e) {
+            e.preventDefault();
+            $("#divgen3").hide();
+            cargargen3();
+        });
+    }
+
+    $(function () {
+        $("#Gen1Evaluado").change(function (e) {
+            e.preventDefault();
+            $("#divgen2, #divgen3").hide();
+            $.ajax({
+                url: "/PEED/CargarGenOpcionesPartial",
+                data: { nombre: "Gen2Evaluado", gen1: $("#Gen1Evaluado").val() },
+                type: "GET",
+                cache: false,
+                success: function (response) {
+                    $("#divgen2").html(response);
+                    $("#divgen2").show();
+                    gen2Change();
+                    cargargen3();
+                }
+            });
+        });
+    });
 </script>
 
