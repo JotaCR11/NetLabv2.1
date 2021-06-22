@@ -476,6 +476,7 @@ namespace NetLab.Controllers
             if (paciente.TipoDocumento == 1 && paciente.EstadoReniec)
             {
                 paciente = pacienteBl.getReniec(paciente);
+                paciente.idPais = 89;
             }
 
             
@@ -670,9 +671,12 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult ShowInformacionNetLabv1(int? page, string NroDocumento, string CodigoMuestra)
         {
+            /*  Page = 1: Consulta historial de seguimiento y resto de formularios de consulta.
+             *  Page = 2: Consulta historial de la solicitud de examen vih.*/
             List<Paciente> pacienteList = new List<Paciente>();
             if (String.IsNullOrEmpty(NroDocumento) && String.IsNullOrEmpty(CodigoMuestra)) return View();
             pacienteList = GetDataNetLab1(NroDocumento, CodigoMuestra);
+            pacienteList = (page == 2) ? pacienteList.Where(x => x.cCodPrueba == 31 || x.cCodPrueba == 32).ToList() : pacienteList;
             var pageNumber = page ?? 1;
             var pageOfPacientes = pacienteList.ToPagedList(1, 100);
             ViewBag.notFound = "No se encontraron resultados";
@@ -1223,5 +1227,12 @@ namespace NetLab.Controllers
             return View(listPaciente);
         }
 
+        public JsonResult GetPaisPaciente(string Prefix)
+        {
+            var bl = new PacienteBl();
+            var ciudadList = new List<Ciudad>();
+            ciudadList = bl.GetCiudadProcedencia(Prefix);
+            return Json(ciudadList, JsonRequestBehavior.AllowGet);
+        }
     }
 }
