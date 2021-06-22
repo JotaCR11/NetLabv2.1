@@ -100,9 +100,9 @@
     <table class="table table-responsive table-bordered" id="dtPaciente">
         <thead>
             <tr>
-                <th>
+                @*<th>
                     Pais
-                </th>
+                </th>*@
                 <th>
                     Tipo de Documento
                 </th>
@@ -136,9 +136,9 @@
         @foreach (var item in Model)
         {
             <tr>
-                <td>
+                @*<td>
                     @Html.DisplayFor(modelItem => item.NombrePais)
-                </td>
+                </td>*@
                 <td>
                     @Html.DisplayFor(modelItem => item.listaDetalleTipoDocumento.Glosa)
                 </td>
