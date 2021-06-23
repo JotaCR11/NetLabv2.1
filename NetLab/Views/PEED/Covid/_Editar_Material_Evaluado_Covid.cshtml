@@ -153,12 +153,16 @@
     }
 
     function cargargen3() {
+        console.log("cargar gen3");
+        console.log("gen1: ", $("#Gen1Evaluado").val());
+        console.log("gen2: ", $("#Gen2Evaluado").val());
         $.ajax({
             url: "/PEED/CargarGenOpcionesPartial",
             data: { nombre: "Gen3Evaluado", gen1: $("#Gen1Evaluado").val(), gen2: $("#Gen2Evaluado").val() },
             type: "GET",
             cache: false,
             success: function (response) {
+                console.log("gen3 response: ", response);
                 $("#divgen3").html(response);
                 $("#divgen3").show();
             }
@@ -176,6 +180,9 @@
     $(function () {
         $("#Gen1Evaluado").change(function (e) {
             e.preventDefault();
+            console.log("gen1 change");
+            console.log("gen1: ", $("#Gen1Evaluado").val());
+            console.log("gen2: ", $("#Gen2Evaluado").val());
             $("#divgen2, #divgen3").hide();
             $.ajax({
                 url: "/PEED/CargarGenOpcionesPartial",
@@ -183,6 +190,7 @@
                 type: "GET",
                 cache: false,
                 success: function (response) {
+                    console.log("gen2 response: ", response);
                     $("#divgen2").html(response);
                     $("#divgen2").show();
                     gen2Change();
