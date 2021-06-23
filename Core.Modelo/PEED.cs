@@ -249,6 +249,11 @@ namespace Core.Modelo
             public string ControlInternoCtEvaluado { get; set; }
             [Ignore]
             public int IdPanel { get; set; }
+            public PEEDPanelLaboratorioMaterialCovid()
+            {
+                Gen2Evaluado = Gen1Evaluado == GenOpciones.RdRp ? GenOpciones.S : Gen2Evaluado;
+                Gen3Evaluado = Gen1Evaluado == GenOpciones.RdRp ? (Gen2Evaluado == GenOpciones.S ? GenOpciones.ORF : GenOpciones.S) : Gen3Evaluado;
+            }
         }
     }
 
@@ -397,6 +402,23 @@ namespace Core.Modelo
             public string psavalue { get; set; }
             public string kitextractorvalue { get; set; }
             public string kitamplificadorvalue { get; set; }
+        }
+
+        public class PEEDCOVIDResultados
+        {
+            public string CodigoMuestra { get; set; }
+            public string PanelResultado { get; set; }
+            public string PanelCtRdRp { get; set; }
+            public string PanelCtS { get; set; }
+            public string PanelCtORF1ab { get; set; }
+            public string PanelCtE { get; set; }
+            public string PanelCtControlInterno { get; set; }
+            public string EvaluadoResultado { get; set; }
+            public string EvaluadoCtRdRp { get; set; }
+            public string EvaluadoCtS { get; set; }
+            public string EvaluadoCtORF1ab { get; set; }
+            public string EvaluadoCtE { get; set; }
+            public string EvaluadoCtControlInterno { get; set; }
         }
     }
 }
