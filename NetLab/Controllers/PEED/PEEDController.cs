@@ -266,6 +266,8 @@ namespace NetLab.Controllers
             ViewBag.IdEvaluacion = panel.IdEvaluacion;
             ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
             ViewBag.IdEstablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
+            var evaluacion = _repoPEED.ObtenerEvaluacionPorId(panel.IdEvaluacion);
+            ViewBag.MostrarImportacion = evaluacion.IdEnfermedad == 1005682;//solo para malaria por ahora
             return View();
         }
 
