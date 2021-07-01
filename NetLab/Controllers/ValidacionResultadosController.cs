@@ -560,7 +560,7 @@ namespace NetLab.Controllers
                 var send = new EnvioCorreo();
                 string asunto = "Solicitud de Edición de Resultado";
                 string contenido = "";
-                contenido += "Estimado(a) " + liberador.Nombre + ", tiene una solicitud de edición de resultado con código de mmuestra ";
+                contenido += "Estimado(a) " + liberador.Nombre + ", tiene una solicitud de edición de resultado con código de muestra ";
                 contenido += liberador.codigoMuestra + " para el examen " + liberador.Establecimiento;
                 send.EnviarCorreo(liberador.Correo, asunto, contenido);
             }
