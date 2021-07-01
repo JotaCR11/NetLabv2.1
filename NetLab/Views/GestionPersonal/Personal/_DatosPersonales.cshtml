@@ -51,17 +51,10 @@
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.idestadoCivil, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.idestadoCivil, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.idestadoCivil, "", new { @class = "text-danger" })
-        </div>
-    </div>
-
-    <div class="form-group">
         @Html.LabelFor(model => model.estadoCivil, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
-            @Html.EditorFor(model => model.estadoCivil, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.DropDownListFor(model => model.estadoCivil, (List<SelectListItem>)ViewBag.EstadoCivilList, new { @class = "form-control" })
+            @*@Html.EditorFor(model => model.estadoCivil, new { htmlAttributes = new { @class = "form-control" } })*@
             @Html.ValidationMessageFor(model => model.estadoCivil, "", new { @class = "text-danger" })
         </div>
     </div>
@@ -69,7 +62,8 @@
     <div class="form-group">
         @Html.LabelFor(model => model.nacionalidad, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
-            @Html.EditorFor(model => model.nacionalidad, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.DropDownListFor(model => model.nacionalidad, (List<SelectListItem>)ViewBag.nacionalidadList, new { @class = "form-control" })
+            @*@Html.EditorFor(model => model.nacionalidad, new { htmlAttributes = new { @class = "form-control" } })*@
             @Html.ValidationMessageFor(model => model.nacionalidad, "", new { @class = "text-danger" })
         </div>
     </div>
@@ -90,7 +84,7 @@
         </div>
     </div>
     <div id="direccionActualFieldSet1" class="form-group">
-        @Html.LabelFor(model => labModel.UbigeoLaboratorio.Departamento, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+        @Html.LabelFor(model => model.Ubigeo.Departamento, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
         <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
 
             @Html.Action("GetDepartamentos", "Ubigeo",
@@ -101,14 +95,14 @@
                      distritoSelectId = "ActualDistrito",
                      provinciaDivId = "dvProvincias",
                      distritoDivId = "dvDistritos",
-                     selectedValue = labModel.UbigeoLaboratorio.Id.Substring(0, 2)
+                     selectedValue = Model.Ubigeo.Id.Substring(0, 2)
                  })
             <div class="obligatorio">
                 <span>*</span>
             </div>
         </div>
         <br />      <br /><br />
-        @Html.LabelFor(model => labModel.UbigeoLaboratorio.Provincia, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+        @Html.LabelFor(model => model.Ubigeo.Provincia, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
         <div id="dvProvincias" class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
 
             @Html.Action("GetProvinciasPorDepartamento", "Ubigeo",
@@ -118,23 +112,23 @@
                      provinciaSelectId = "ActualProvincia",
                      distritoSelectId = "ActualDistrito",
                      distritoDivId = "dvDistritos",
-                     codigoDepartamento = labModel.UbigeoLaboratorio.Id.Substring(0, 2),
-                     selectedValue = labModel.UbigeoLaboratorio.Id.Substring(2, 2)
+                     codigoDepartamento = Model.Ubigeo.Id.Substring(0, 2),
+                     selectedValue = Model.Ubigeo.Id.Substring(2, 2)
                  })
             <div class="obligatorio">
                 <span>*</span>
             </div>
         </div>
         <br />      <br /><br />
-        @Html.LabelFor(model => labModel.UbigeoLaboratorio.Distrito, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+        @Html.LabelFor(model => model.Ubigeo.Distrito, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
         <div id="dvDistritos" class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
 
             @Html.Action("GetDistritosPorProvincia", "Ubigeo", new
        {
            distritoSelectId = "ActualDistrito",
-           codigoDepartamento = labModel.UbigeoLaboratorio.Id.Substring(0, 2),
-           codigoProvincia = labModel.UbigeoLaboratorio.Id.Substring(2, 2),
-           selectedValue = labModel.UbigeoLaboratorio.Id.Substring(4, 2)
+           codigoDepartamento = Model.Ubigeo.Id.Substring(0, 2),
+           codigoProvincia = Model.Ubigeo.Id.Substring(2, 2),
+           selectedValue = Model.Ubigeo.Id.Substring(4, 2)
        })
             <div class="obligatorio">
                 <span>*</span>
@@ -172,14 +166,7 @@
             @Html.ValidationMessageFor(model => model.email, "", new { @class = "text-danger" })
         </div>
     </div>
-    <div class="form-group">
-        @Html.Label("Adjunto:", new { @class = "control-label col-md-1" })
-        <div class="col-md-7 divFileLogo">
-            @*@Html.TextBoxFor(model => model.LogoRegional, new { id = "logoRegional", type = "file" })
-                @Html.ValidationMessageFor(model => model.LogoRegional, "", new { @class = "text-danger" })*@
-            <input type="file" id="Adjunto" name="Adjunto" />
-        </div>
-    </div>
+    
     <div class="form-group">
         <div class="col-md-offset-2 col-md-10">
             <input type="submit" value="Grabar" class="btn btn-default" />

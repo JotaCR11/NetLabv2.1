@@ -455,6 +455,9 @@ function agregarEventosPopupEnfermedadExamen(x) {
                     else if (respdatos == '2') {
                         $("#validacionexamenpacientevih").show();
                     }
+                    else if (respdatos == '99') {
+                        $("#validacionfechaobtencion48hrs").show();
+                    }
                     else {
                         //////
 

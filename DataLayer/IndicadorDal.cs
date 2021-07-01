@@ -110,5 +110,156 @@ namespace DataLayer
             }
             return LstRechazosINS;
         }
+        public Model.ViewData.RechazoCodificacion GetRechazoCodificacion(DateTime fechaDesdeA, DateTime fechaHastaA, int idExamenAgrupado)
+        {
+            var objCommand = GetSqlCommand("pNLS_RechazoCodificacion");
+            InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesdeA);
+            InputParameterAdd.DateTime(objCommand, "fechafin", fechaHastaA);
+            InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
+            DataSet dataSet = ExecuteDataSet(objCommand);
+            Model.ViewData.RechazoCodificacion RechazoCodificacionINS = new Model.ViewData.RechazoCodificacion();
+
+            DataTable IndicadorRechazo = dataSet.Tables[0];
+            DataTable ListaRechazoTotal = dataSet.Tables[1];
+            DataTable ListaRechazoxEstablecimiento = dataSet.Tables[2];
+            DataTable ListaRechazoRanking = dataSet.Tables[3];
+
+            var RechazoCodificacion = new Model.ViewData.RechazoCodificacion();
+
+            var lis1 = new List<Model.ViewData.RechazoCodificacionIndicador>(); 
+            var lis2 = new List<Model.ViewData.RechazoCodificacionTotal>();
+            var lis3 = new List<Model.ViewData.RechazoCodificacionEstablecimientoOrigen>();
+            var lis4 = new List<Model.ViewData.RechazoCodificacionRanking>();
+            foreach (DataRow item in IndicadorRechazo.Rows)
+            {
+                var xIndicador = new Model.ViewData.RechazoCodificacionIndicador
+                {
+                    total = Converter.GetInt(item, "total"),
+                    anio = Converter.GetInt(item, "anio"),
+                    mes = Converter.GetString(item, "mes"),
+                    nroRechazo = Converter.GetInt(item, "NroRechazo"),
+                    porcRechazo = Converter.GetString(item, "porcRechazos")
+                };
+                lis1.Add(xIndicador);
+            }
+            RechazoCodificacion.RechazoCodificacionIndicador = lis1;
+            foreach (DataRow item in ListaRechazoTotal.Rows)
+            {
+                var xIndicador = new Model.ViewData.RechazoCodificacionTotal
+                {
+                    EstablecimientoOrigen = Converter.GetString(item, "EstablecimientoOrigen"),
+                    Anio = Converter.GetInt(item, "Anio"),
+                    MesNombre = Converter.GetString(item, "MesNombre"),
+                    Usuario = Converter.GetString(item, "Usuario"),
+                    Rechazo = Converter.GetString(item, "Rechazo")
+                };                
+                lis2.Add(xIndicador);
+            }
+            RechazoCodificacion.ListaRechazoTotal = lis2;
+
+            foreach (DataRow item in ListaRechazoxEstablecimiento.Rows)
+            {
+                var xIndicador = new Model.ViewData.RechazoCodificacionEstablecimientoOrigen
+                {
+                    EstablecimientoOrigen = Converter.GetString(item, "EstablecimientoOrigen"),
+                    Anio = Converter.GetInt(item, "Anio"),
+                    MesNombre = Converter.GetString(item, "MesNombre"),
+                    NroRechazos = Converter.GetInt(item, "TotalRechazos")
+                };
+                lis3.Add(xIndicador);
+            }
+            RechazoCodificacion.ListaRechazoxEstablecimiento = lis3;
+
+            foreach (DataRow item in ListaRechazoRanking.Rows)
+            {
+                var xIndicador = new Model.ViewData.RechazoCodificacionRanking
+                {
+                    Usuario = Converter.GetString(item, "Usuario"),
+                    Anio = Converter.GetInt(item, "Anio"),
+                    MesNombre = Converter.GetString(item, "MesNombre"),
+                    NroRechazos = Converter.GetInt(item, "r"),
+                    Ranking = Converter.GetInt(item, "usuario_rank"),
+                };
+                lis4.Add(xIndicador);
+            }
+            RechazoCodificacion.ListaRechazoRanking = lis4;
+            return RechazoCodificacion;
+        }
+
+        public Model.ViewData.RechazoCodificacion GetRechazoDatosSolicitud(DateTime fechaDesdeA, DateTime fechaHastaA, int idExamenAgrupado)
+        {
+            var objCommand = GetSqlCommand("pNLS_RechazoIngresoDatos");
+            InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesdeA);
+            InputParameterAdd.DateTime(objCommand, "fechafin", fechaHastaA);
+            InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
+            DataSet dataSet = ExecuteDataSet(objCommand);
+            Model.ViewData.RechazoCodificacion RechazoCodificacionINS = new Model.ViewData.RechazoCodificacion();
+
+            DataTable IndicadorRechazo = dataSet.Tables[0];
+            DataTable ListaRechazoTotal = dataSet.Tables[1];
+            DataTable ListaRechazoxEstablecimiento = dataSet.Tables[2];
+            DataTable ListaRechazoRanking = dataSet.Tables[3];
+
+            var RechazoCodificacion = new Model.ViewData.RechazoCodificacion();
+
+            var lis1 = new List<Model.ViewData.RechazoCodificacionIndicador>();
+            var lis2 = new List<Model.ViewData.RechazoCodificacionTotal>();
+            var lis3 = new List<Model.ViewData.RechazoCodificacionEstablecimientoOrigen>();
+            var lis4 = new List<Model.ViewData.RechazoCodificacionRanking>();
+            foreach (DataRow item in IndicadorRechazo.Rows)
+            {
+                var xIndicador = new Model.ViewData.RechazoCodificacionIndicador
+                {
+                    total = Converter.GetInt(item, "total"),
+                    anio = Converter.GetInt(item, "anio"),
+                    mes = Converter.GetString(item, "mes"),
+                    nroRechazo = Converter.GetInt(item, "NroRechazo"),
+                    porcRechazo = Converter.GetString(item, "porcRechazos")
+                };
+                lis1.Add(xIndicador);
+            }
+            RechazoCodificacion.RechazoCodificacionIndicador = lis1;
+            foreach (DataRow item in ListaRechazoTotal.Rows)
+            {
+                var xIndicador = new Model.ViewData.RechazoCodificacionTotal
+                {
+                    EstablecimientoOrigen = Converter.GetString(item, "EstablecimientoOrigen"),
+                    Anio = Converter.GetInt(item, "Anio"),
+                    MesNombre = Converter.GetString(item, "MesNombre"),
+                    Usuario = Converter.GetString(item, "Usuario"),
+                    Rechazo = Converter.GetString(item, "Rechazo")
+                };
+                lis2.Add(xIndicador);
+            }
+            RechazoCodificacion.ListaRechazoTotal = lis2;
+
+            foreach (DataRow item in ListaRechazoxEstablecimiento.Rows)
+            {
+                var xIndicador = new Model.ViewData.RechazoCodificacionEstablecimientoOrigen
+                {
+                    EstablecimientoOrigen = Converter.GetString(item, "EstablecimientoOrigen"),
+                    Anio = Converter.GetInt(item, "Anio"),
+                    MesNombre = Converter.GetString(item, "MesNombre"),
+                    NroRechazos = Converter.GetInt(item, "TotalRechazos")
+                };
+                lis3.Add(xIndicador);
+            }
+            RechazoCodificacion.ListaRechazoxEstablecimiento = lis3;
+
+            foreach (DataRow item in ListaRechazoRanking.Rows)
+            {
+                var xIndicador = new Model.ViewData.RechazoCodificacionRanking
+                {
+                    Usuario = Converter.GetString(item, "Usuario"),
+                    Anio = Converter.GetInt(item, "Anio"),
+                    MesNombre = Converter.GetString(item, "MesNombre"),
+                    NroRechazos = Converter.GetInt(item, "r"),
+                    Ranking = Converter.GetInt(item, "usuario_rank"),
+                };
+                lis4.Add(xIndicador);
+            }
+            RechazoCodificacion.ListaRechazoRanking = lis4;
+            return RechazoCodificacion;
+        }
     }
 }

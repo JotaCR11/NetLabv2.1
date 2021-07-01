@@ -266,6 +266,8 @@ namespace NetLab.Controllers
             ViewBag.IdEvaluacion = panel.IdEvaluacion;
             ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
             ViewBag.IdEstablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
+            var evaluacion = _repoPEED.ObtenerEvaluacionPorId(panel.IdEvaluacion);
+            ViewBag.MostrarImportacion = evaluacion.IdEnfermedad == 1005682;//solo para malaria por ahora
             return View();
         }
 
@@ -705,7 +707,7 @@ namespace NetLab.Controllers
             {
                 FileName = string.Format("Reporte-PEEC-Covid-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
                 PageSize = Size.A4,
-                PageOrientation = Orientation.Portrait,
+                PageOrientation = Orientation.Landscape,
                 PageMargins = new Margins(2, 10, 30, 10),
                 CustomSwitches = customSwitches
             };
@@ -760,6 +762,19 @@ namespace NetLab.Controllers
         public ActionResult CargarOtrosDatosPanelEvaluado()
         {
             return PartialView("_OtrosDatosPanelEvaluado");
+        }
+
+        public ActionResult CargarGenOpcionesPartial(string nombre, int gen1, int? gen2 = null)
+        {
+            int preseleccion = 4;
+            var seleccionados = new List<int>() { gen1 };
+            if (gen2.HasValue) seleccionados.Add(gen2.Value);
+
+            ViewBag.genes = seleccionados;
+            ViewData["nombre"] = nombre;
+            var values = Enum.GetValues(typeof(GenOpciones)).Cast<int>().ToList();
+            preseleccion = values.FirstOrDefault(x => !seleccionados.Any(y => y == x) && x != 0);
+            return PartialView("_GenOpciones", preseleccion);
         }
     }
 }

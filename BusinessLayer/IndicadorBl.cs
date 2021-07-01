@@ -35,5 +35,19 @@ namespace BusinessLayer
                 return Indicador.GetRechazosLab(fechaDesde, fechaHasta, idExamenAgrupado);
             }
         }
+        public Model.ViewData.RechazoCodificacion GetRechazoCodificacion(DateTime fechaDesdeA, DateTime fechaHastaA, int idExamenAgrupado)
+        {
+            using (var Indicador = new IndicadorDal())
+            {
+                return Indicador.GetRechazoCodificacion(fechaDesdeA, fechaHastaA, idExamenAgrupado);
+            }
+        }
+        public Model.ViewData.RechazoCodificacion GetRechazoDatosSolicitud(DateTime fechaDesdeA, DateTime fechaHastaA, int idExamenAgrupado)
+        {
+            using (var Indicador = new IndicadorDal())
+            {
+                return Indicador.GetRechazoDatosSolicitud(fechaDesdeA, fechaHastaA, idExamenAgrupado);
+            }
+        }
     }
 }

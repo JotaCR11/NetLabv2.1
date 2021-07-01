@@ -59,11 +59,12 @@ namespace DataLayer.InventarioMTV
             }
             return respuesta;
         }
-        public List<BandejaDistribucionRecepcion> getDistribucionRecepcionMTV(int idEstablecimiento)
+        public List<BandejaDistribucionRecepcion> getDistribucionRecepcionMTV(int idEstablecimiento,string codigoSolicitudMTV)
         {
             var objCommand = GetSqlCommand("pNLS_getDistribucionPendienteMTV");
 
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Varchar(objCommand, "codigoSolicitud", codigoSolicitudMTV);
             return Execute(objCommand).AsEnumerable().Select(row => new BandejaDistribucionRecepcion()
             {
                 idDistribucionMTV = Converter.GetGuid(row, "idDistribucionMTV"),

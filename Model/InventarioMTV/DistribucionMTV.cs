@@ -67,4 +67,14 @@ namespace Model.InventarioMTV
         public Guid idSolicitudMTV { get; set; }
         public string email { get; set; }
     }
+    public class SeguimientoInventario
+    {
+        public string SolicitudGenerada { get; set; }
+        public string SolicitudAceptada { get; set; }
+        public string ProcesoAtencion { get; set; }
+        public string Despacho { get; set; }
+        public string Despachado { get; set; }
+        public string ConfirmarRecepcion { get; set; }
+        public string NroSolicitud { get; set; }
+    }
 }

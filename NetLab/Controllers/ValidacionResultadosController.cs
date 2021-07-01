@@ -696,7 +696,6 @@ namespace NetLab.Controllers
             var liberadorDal = new OrdenMuestraDal();
             UsuarioEnvioSms liberador = new UsuarioEnvioSms();
             liberador = liberadorDal.ObtenerDatosUsuarioLiberador(id);
-
             return liberador;
         }
 

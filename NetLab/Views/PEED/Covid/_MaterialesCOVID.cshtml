@@ -1,16 +1,29 @@
 ﻿@using Core.Modelo;
 @model List<PEED.PEEDMaterialCovid>
-
+@*<style type="text/css">
+    .textoderecha20padding {
+        text-align: right;
+        padding-right: 20px;
+    }
+</style>*@
 <div class="table-responsive">
     <table class="table" id="tblmateriales">
         <thead>
             <tr>
-                <th>Nro. Código</th>
-                <th>Respuesta</th>
+                <th rowspan="2" style="vertical-align:middle;">Nro. Código</th>
+                <th colspan="6">Respuesta</th>
                 @if (!ViewBag.Finalizado)
                 {
-                <th>Acciones</th>
+                    <th rowspan="2" style="vertical-align:middle;">Acciones</th>
                 }
+            </tr>
+            <tr>
+                <th>Resultado</th>
+                <th>RdRp</th>
+                <th>S</th>
+                <th>ORF 1ab</th>
+                <th>E</th>
+                <th>Control Interno</th>
             </tr>
         </thead>
         <tbody>
@@ -20,25 +33,30 @@
                 foreach (var item in Model)
                 {
                     indx = indx++;
-                    <tr>
-                        <td>@item.NroCodigo</td>
-                        <td>
-                            @if (item.Respuesta == "1")
-                            {
-                                <span class="text-primary">POSITIVO</span><br />
-                            }
-                            @if (item.Respuesta == "2")
-                            {
-                                <span class="text-primary">NEGATIVO</span><br />
-                            }
-                        </td>
-                        @if (ViewBag.Finalizado)
-                        {
-                        <td>
-                            <a class="btn fa fa-pencil editarmaterialcovid" href="" title="Editar Material" data-materialid="@item.IdMaterialCovid" data-orden="@indx"></a>
-                        </td>
-                        }
-                    </tr>
+            <tr>
+                <td style="text-align:center;">@item.NroCodigo</td>
+                <td style="text-align: center;">
+                    @if (item.Respuesta == "1")
+                    {
+                        <span class="text-primary">POSITIVO</span><br />
+                    }
+                    @if (item.Respuesta == "2")
+                    {
+                        <span class="text-primary">NEGATIVO</span><br />
+                    }
+                </td>
+                <td style="text-align: right;padding-right: 20px;">@(item.Gen1 == Core.Comun.Enums.GenOpciones.RdRp ? item.Gen1Ct : (item.Gen2 == Core.Comun.Enums.GenOpciones.RdRp ? item.Gen2Ct : (item.Gen3 == Core.Comun.Enums.GenOpciones.RdRp ? item.Gen3Ct : string.Empty)))</td>
+                <td style="text-align: right;padding-right: 20px;">@(item.Gen1 == Core.Comun.Enums.GenOpciones.S ? item.Gen1Ct : (item.Gen2 == Core.Comun.Enums.GenOpciones.S ? item.Gen2Ct : (item.Gen3 == Core.Comun.Enums.GenOpciones.S ? item.Gen3Ct : string.Empty)))</td>
+                <td style="text-align: right;padding-right: 20px;">@(item.Gen1 == Core.Comun.Enums.GenOpciones.ORF ? item.Gen1Ct : (item.Gen2 == Core.Comun.Enums.GenOpciones.ORF ? item.Gen2Ct : (item.Gen3 == Core.Comun.Enums.GenOpciones.ORF ? item.Gen3Ct : string.Empty)))</td>
+                <td style="text-align: right;padding-right: 20px;">@(item.Gen1 == Core.Comun.Enums.GenOpciones.E ? item.Gen1Ct : (item.Gen2 == Core.Comun.Enums.GenOpciones.E ? item.Gen2Ct : (item.Gen3 == Core.Comun.Enums.GenOpciones.E ? item.Gen3Ct : string.Empty)))</td>
+                <td style="text-align: right;padding-right: 20px;">@(item.ControlInterno == Core.Comun.Enums.GenControlInternoOpciones.SinSeleccionar ? string.Empty : item.ControlInterno == Core.Comun.Enums.GenControlInternoOpciones.Exogeno ? item.ControlInterno.ToString() : string.Format("Gen {0}", item.ControlInterno)) @(item.ControlInterno == Core.Comun.Enums.GenControlInternoOpciones.SinSeleccionar ? string.Empty : string.Format("- Ct: {0}", item.ControlInternoCt))</td>
+                @if (!ViewBag.Finalizado)
+                {
+                    <td style="text-align: center;">
+                        <a class="btn fa fa-pencil editarmaterialcovid" href="" title="Editar Material" data-materialid="@item.IdMaterialCovid" data-orden="@indx"></a>
+                    </td>
+                }
+            </tr>
                 }
             }
             else

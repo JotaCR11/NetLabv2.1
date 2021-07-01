@@ -70,7 +70,7 @@ namespace Core.Dominio.Interfaces
         PEEDPanelLaboratorioMaterialCovid ObtenerPrimerMaterialEvaluadoCovid(int idPanelLaboratorio);
         bool VerificarIngresoResultadosEvaluadoCovid(int idPanel);
         void EditarMaterialEvaluadoCovid(PEEDPanelLaboratorioMaterialCovid material);
-        Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterialCovid>> ObtenerResultadosDePanelCovid(int idPanelLaboratorio);
+        Tuple<VM.PEEDConcordancia, List<VM.PEEDCOVIDResultados>, List<PEEDPanelLaboratorioMaterialCovid>> ObtenerResultadosDePanelCovid(int idPanelLaboratorio);
         PEEDEnfermedad ObtenerEnfermedadPorEvaluacion(int idEvaluacion);
         void CargarPanelDesdeExcel(int idpanel, string rutaarchivo, int idusuarioregistro);
     }

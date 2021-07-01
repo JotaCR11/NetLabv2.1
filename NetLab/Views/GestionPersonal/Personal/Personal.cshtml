@@ -1,4 +1,4 @@
-﻿
+﻿@model Model.GestionPersonal.Personal
 @{
     ViewBag.Title = "Personal";
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -14,9 +14,9 @@
                 </a>
             </h4>
         </div>
-        <div id="DATOPERSONAL" class="panel-collapse collapse in">
+        <div id="DATOPERSONAL" class="panel-collapse collapse">
             <div class="panel-body">
-                @Html.Partial("_DatosPersonales", null)
+                @Html.Partial("_DatosPersonales", Model)
             </div>
         </div>
     </div>
