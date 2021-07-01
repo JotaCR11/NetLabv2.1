@@ -245,7 +245,15 @@ namespace NetLab.Controllers
             var fecha = fechaColeccion.Split('/');
             var dt = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
             //existeExamen = ordenBL.VerificarExisteExamenPorPaciente(idPaciente, idLaboratorio, idExamen, dt);
-            existeExamen = ordenBL.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, dt);
+            if (DateTime.Today.AddHours(-48) > dt)
+            {
+                existeExamen = "99";//
+            }
+            else
+            {
+                existeExamen = ordenBL.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, dt);
+            }
+
             return Json(existeExamen, JsonRequestBehavior.AllowGet);
         }
 
@@ -324,5 +332,24 @@ namespace NetLab.Controllers
             return PartialView("_Crear_MostrarPlantillas", plantillaList);
         }
         #endregion
+
+        public JsonResult ValidarFechas(int tipoRegistro, string fechaIngresoINS)
+        {
+            string validacion = string.Empty;
+
+            var fecha = fechaIngresoINS.Split('/');
+            var dtIngresoINS = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
+
+            List<Model.OrdenExamen> ordenExamenListAgregados = new List<Model.OrdenExamen>();
+            if (this.Session["ordenExamenListAgregados"] != null)
+            {
+                ordenExamenListAgregados = (List<Model.OrdenExamen>)this.Session["ordenExamenListAgregados"];
+            }
+
+            //validar fecha obtencion de cada OrdenExamen vs fecha actual
+            //validar fecha obtencion de cada OrdenExamen vs fechaIngresoINS
+
+            return Json(validacion, JsonRequestBehavior.AllowGet);
+        }
     }
 }
