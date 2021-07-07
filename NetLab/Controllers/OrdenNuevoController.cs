@@ -337,8 +337,12 @@ namespace NetLab.Controllers
         {
             string validacion = string.Empty;
 
-            var fecha = fechaIngresoINS.Split('/');
-            var dtIngresoINS = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
+            DateTime dtIngresoINS = DateTime.Today;
+            if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS))
+            {
+                var fecha = fechaIngresoINS.Split('/');
+                dtIngresoINS = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
+            }
 
             List<Model.OrdenExamen> ordenExamenListAgregados = new List<Model.OrdenExamen>();
             if (this.Session["ordenExamenListAgregados"] != null)
@@ -360,22 +364,28 @@ namespace NetLab.Controllers
                              validacion1 = (DateTime.Today - x.horaColeccion).TotalHours > 48;
                          }
 
-                         if (!validacion2)
+                         if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION)
                          {
-                             if (x.horaColeccion > dtIngresoINS)
+                             if (!validacion2)
                              {
-                                 validacion2 = (x.horaColeccion - dtIngresoINS).TotalHours > 48;
-                             }
-                             else
-                             {
-                                 validacion2 = (x.horaColeccion - dtIngresoINS).TotalHours > 48;
+                                 if (x.horaColeccion > dtIngresoINS)
+                                 {
+                                     validacion2 = (x.horaColeccion - dtIngresoINS).TotalHours > 48;
+                                 }
+                                 else
+                                 {
+                                     validacion2 = (x.horaColeccion - dtIngresoINS).TotalHours > 48;
+                                 }
                              }
                          }
                      });
                  }
              });
 
-            validacion3 = (DateTime.Today - dtIngresoINS).TotalHours > 48;
+            if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION)
+            {
+                validacion3 = (DateTime.Today - dtIngresoINS).TotalHours > 48;
+            }
 
             return Json(new { val1 = validacion1, val2 = validacion2, val3 = validacion3 }, JsonRequestBehavior.AllowGet);
         }
