@@ -346,10 +346,38 @@ namespace NetLab.Controllers
                 ordenExamenListAgregados = (List<Model.OrdenExamen>)this.Session["ordenExamenListAgregados"];
             }
 
-            //validar fecha obtencion de cada OrdenExamen vs fecha actual
-            //validar fecha obtencion de cada OrdenExamen vs fechaIngresoINS
+            bool validacion1 = false;//validar fecha obtencion de cada OrdenExamen vs fecha actual
+            bool validacion2 = false;//validar fecha obtencion de cada OrdenExamen vs fechaIngresoINS
+            bool validacion3 = false;//validar fecha fechaIngresoINS  vs fecha actual
+            ordenExamenListAgregados.ToList().ForEach(oe =>
+             {
+                 if (oe.Examen.idExamenAgrupado == 19)//coronavirus
+                 {
+                     oe.ordenMuestraList.ForEach(x =>
+                     {
+                         if (!validacion1)
+                         {
+                             validacion1 = (DateTime.Today - x.horaColeccion).TotalHours > 48;
+                         }
 
-            return Json(validacion, JsonRequestBehavior.AllowGet);
+                         if (!validacion2)
+                         {
+                             if (x.horaColeccion > dtIngresoINS)
+                             {
+                                 validacion2 = (x.horaColeccion - dtIngresoINS).TotalHours > 48;
+                             }
+                             else
+                             {
+                                 validacion2 = (x.horaColeccion - dtIngresoINS).TotalHours > 48;
+                             }
+                         }
+                     });
+                 }
+             });
+
+            validacion3 = (DateTime.Today - dtIngresoINS).TotalHours > 48;
+
+            return Json(new { val1 = validacion1, val2 = validacion2, val3 = validacion3 }, JsonRequestBehavior.AllowGet);
         }
     }
 }

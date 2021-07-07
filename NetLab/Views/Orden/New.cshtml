@@ -368,36 +368,36 @@
                 }
             </div>
             @*<div class="div-row" style="clear:both;padding-top:5px;">
-                <div class="col-xs-12 col-md-1">
-                    @Html.Label("Lugar Toma de Muestra:")
-                </div>
+                    <div class="col-xs-12 col-md-1">
+                        @Html.Label("Lugar Toma de Muestra:")
+                    </div>
 
-                <div class="col-xs-12 col-md-10">
-                    <div class="row">
-                        <div class="col-xs-12 col-md-2">
-                            <input type="checkbox" id="eesstomamuestrachbx" name="eesstomamuestrachbx" checked="checked" title="Es igual al EESS Origen?" />
-                            <label>Es igual al EESS Origen?</label>
-                        </div>
-                        <div class="col-xs-12 col-md-4">
-                            <select disabled id="eesstomamuestraselect" name="eesstomamuestraselect" class="form-control">
-                                <option value="0" disabled>Sin Selección</option>
-                                <option value="8">COLEGIO</option>
-                                <option value="7">DOMICILIO</option>
-                                <option value="1">ESTADIO</option>
-                                <option value="2">MERCADO</option>
-                                <option value="3">MUNICIPALIDAD</option>
-                                <option value="4">PARQUE</option>
-                                <option value="5">EMPRESA Minera</option>
-                                <option value="6">EMPRESA Varios</option>
-                                <option value="10">OTRO</option>
-                            </select>
-                        </div>
-                        <div class="col-xs-12 col-md-6">
-                            @Html.TextBox("eesstomamuestranombre", null, new { @class="form-control", id="eesstomamuestranombre", disabled="disabled"})
+                    <div class="col-xs-12 col-md-10">
+                        <div class="row">
+                            <div class="col-xs-12 col-md-2">
+                                <input type="checkbox" id="eesstomamuestrachbx" name="eesstomamuestrachbx" checked="checked" title="Es igual al EESS Origen?" />
+                                <label>Es igual al EESS Origen?</label>
+                            </div>
+                            <div class="col-xs-12 col-md-4">
+                                <select disabled id="eesstomamuestraselect" name="eesstomamuestraselect" class="form-control">
+                                    <option value="0" disabled>Sin Selección</option>
+                                    <option value="8">COLEGIO</option>
+                                    <option value="7">DOMICILIO</option>
+                                    <option value="1">ESTADIO</option>
+                                    <option value="2">MERCADO</option>
+                                    <option value="3">MUNICIPALIDAD</option>
+                                    <option value="4">PARQUE</option>
+                                    <option value="5">EMPRESA Minera</option>
+                                    <option value="6">EMPRESA Varios</option>
+                                    <option value="10">OTRO</option>
+                                </select>
+                            </div>
+                            <div class="col-xs-12 col-md-6">
+                                @Html.TextBox("eesstomamuestranombre", null, new { @class="form-control", id="eesstomamuestranombre", disabled="disabled"})
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>*@
+                </div>*@
             if ((Enums.TipoRegistroOrden)ViewBag.tipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)
             {
                 <br /><br /><br />
@@ -452,7 +452,8 @@
 
                             @if (ViewBag.idEstablecimiento != null)
                             {
-                                <option selected="selected" value="@ViewBag.idEstablecimiento">@ViewBag.nombreEstablecimiento</option>// cuando el dato viene de una plantilla
+                                <option selected="selected" value="@ViewBag.idEstablecimiento">@ViewBag.nombreEstablecimiento</option>
+                                // cuando el dato viene de una plantilla
                             }
 
                         </select>
@@ -756,7 +757,17 @@
 
         <br /><br /><br /><br /><br /><br />
     </fieldset>
-    <br /><br /><br /><br /><br /><br />
+    @*<br /><br /><br /><br /><br /><br />*@
+<div style="padding-top:20px !important;">
+    <div id="vfrdivid" class="alert alert-danger" role="alert" style="display:none;">
+        <strong>Inválido!</strong> La fecha de obtención no debe ser mayor a 48 horas respecto a la fecha actual.
+    </div>
+    <div id="vfrfodivid" class="alert alert-danger" role="alert" style="display:none;">
+        <strong>Inválido!</strong> La fecha de obtención y la fecha de ingreso ROM-INS no deben tener una diferencia mayor a 48 horas.
+    </div>
+    <div id="vfrfadivid" class="alert alert-danger" role="alert" style="display:none;">
+        <strong>Inválido!</strong> La fecha de ingreso ROM-INS no deben tener una diferencia mayor a 48 horas respecto a la fecha actual.
+    </div>
     @if (string.IsNullOrWhiteSpace(Model.codigoOrden))
     {
         <button class="btn btn-primary btn-lg col-xs-offset-10" id="btnGuardar" value="Guardar"> <span class="fa fa-floppy-o "></span> Guardar</button>
@@ -772,8 +783,7 @@
             <button class="btn btn-primary  btn-lg col-xs-offset-10" id="btnFinalizar" value="Finalizar"> <span class="fa fa-exclamation "></span> Finalizar</button>
         }
     }
-
-
+</div>
 </div>
     <div id="dialog-open" style="display: none">
     </div>
