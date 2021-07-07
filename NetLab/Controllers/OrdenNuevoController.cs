@@ -245,7 +245,7 @@ namespace NetLab.Controllers
             var fecha = fechaColeccion.Split('/');
             var dt = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
             //existeExamen = ordenBL.VerificarExisteExamenPorPaciente(idPaciente, idLaboratorio, idExamen, dt);
-            if (DateTime.Today.AddHours(-48) > dt)
+            if (DateTime.Today.AddHours(-48) > dt && new ExamenBl().GetExamenById(idExamen).idExamenAgrupado == 19)
             {
                 existeExamen = "99";//
             }
