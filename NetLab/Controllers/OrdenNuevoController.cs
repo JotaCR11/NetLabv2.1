@@ -379,13 +379,13 @@ namespace NetLab.Controllers
                              }
                          }
                      });
+
+                     if (!validacion3 && (Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION)
+                     {
+                         validacion3 = (DateTime.Today - dtIngresoINS).TotalHours > 48;
+                     }
                  }
              });
-
-            if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION)
-            {
-                validacion3 = (DateTime.Today - dtIngresoINS).TotalHours > 48;
-            }
 
             return Json(new { val1 = validacion1, val2 = validacion2, val3 = validacion3 }, JsonRequestBehavior.AllowGet);
         }
