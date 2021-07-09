@@ -245,7 +245,15 @@ namespace NetLab.Controllers
             var fecha = fechaColeccion.Split('/');
             var dt = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
             //existeExamen = ordenBL.VerificarExisteExamenPorPaciente(idPaciente, idLaboratorio, idExamen, dt);
+            //if (DateTime.Today.AddHours(-48) > dt && new ExamenBl().GetExamenById(idExamen).idExamenAgrupado == 19)
+            //{
+            //    existeExamen = "99";//
+            //}
+            //else
+            //{
             existeExamen = ordenBL.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, dt);
+            //}
+
             return Json(existeExamen, JsonRequestBehavior.AllowGet);
         }
 
@@ -324,5 +332,62 @@ namespace NetLab.Controllers
             return PartialView("_Crear_MostrarPlantillas", plantillaList);
         }
         #endregion
+
+        public JsonResult ValidarFechas(int tipoRegistro, string fechaIngresoINS)
+        {
+            string validacion = string.Empty;
+
+            DateTime dtIngresoINS = DateTime.Today;
+            if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS))
+            {
+                var fecha = fechaIngresoINS.Split('/');
+                dtIngresoINS = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
+            }
+
+            List<Model.OrdenExamen> ordenExamenListAgregados = new List<Model.OrdenExamen>();
+            if (this.Session["ordenExamenListAgregados"] != null)
+            {
+                ordenExamenListAgregados = (List<Model.OrdenExamen>)this.Session["ordenExamenListAgregados"];
+            }
+
+            bool validacion1 = false;//validar fecha obtencion de cada OrdenExamen vs fecha actual
+            bool validacion2 = false;//validar fecha obtencion de cada OrdenExamen vs fechaIngresoINS
+            bool validacion3 = false;//validar fecha fechaIngresoINS  vs fecha actual
+            ordenExamenListAgregados.ToList().ForEach(oe =>
+             {
+                 if (oe.Examen.idExamenAgrupado == 19)//coronavirus
+                 {
+                     oe.ordenMuestraList.ForEach(x =>
+                     {
+                         //if (!validacion1)
+                         //{
+                         //    validacion1 = (DateTime.Today - x.horaColeccion).TotalHours > 48;
+                         //}
+
+                         if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION)
+                         {
+                             if (!validacion2)
+                             {
+                                 if (x.horaColeccion > dtIngresoINS)
+                                 {
+                                     validacion2 = (x.horaColeccion - dtIngresoINS).TotalHours > 48;
+                                 }
+                                 else
+                                 {
+                                     validacion2 = (x.horaColeccion - dtIngresoINS).TotalHours > 48;
+                                 }
+                             }
+                         }
+                     });
+
+                     if (!validacion3 && (Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION)
+                     {
+                         validacion3 = (DateTime.Today - dtIngresoINS).TotalHours > 48;
+                     }
+                 }
+             });
+
+            return Json(new { val1 = validacion1, val2 = validacion2, val3 = validacion3 }, JsonRequestBehavior.AllowGet);
+        }
     }
 }

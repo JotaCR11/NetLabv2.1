@@ -1,5 +1,6 @@
-﻿@using Core.Modelo;
-@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>, List<PEED.PEEDPanelLaboratorioMaterialCovid>>
+﻿
+@using Core.Modelo;
+@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDCOVIDResultados>, List<PEED.PEEDPanelLaboratorioMaterialCovid>>
 @{
     ViewBag.Title = "Resultados";
     Layout = null;
@@ -42,8 +43,6 @@
                 COVID 19 (PEEC)
             </h1>
         </div>
-
-
         <div class="row page-breaker222">
             <div class="clearboth">
                 <div class="col-md-10 col-xs-12">
@@ -53,20 +52,8 @@
                             <td>@Model.Item1.LaboratorioEvaluado</td>
                         </tr>
                         <tr>
-                            <td>Fecha de recepción de panel (dd/mm/aa)</td>
-                            <td>@Model.Item1.FechaRecepcion</td>
-                        </tr>
-                        <tr>
-                            <td>Número de Panel</td>
-                            <td>@Model.Item1.PanelCodigo</td>
-                        </tr>
-                        <tr>
                             <td>Fecha de ejecución del método</td>
                             <td>@Model.Item1.FechaFinalizacionEvaluado</td>
-                        </tr>
-                        <tr>
-                            <td>Fecha del reporte de los resultados</td>
-                            <td></td>
                         </tr>
                     </table>
                 </div>
@@ -76,32 +63,93 @@
                     <table class="table table-bordered">
                         <thead>
                             <tr>
-                                <th class="bg-info">Código de Muestra</th>
-                                <th class="bg-info">Resultado INS</th>
-                                <th class="bg-info">Resultado del Laboratorio Participante</th>
-                                <th class="bg-info">Porcentaje de Concordancia</th>
+                                <th colspan="7" class="bg-info">PANEL</th>
+                                <th></th>
+                                <th colspan="7" class="bg-info">RESULTADOS DE LA EVALUACIÓN DEL PANEL</th>
+                            </tr>
+                            <tr>
+                                <th class="bg-info">Código Muestra</th>
+                                <th class="bg-info">Resultado</th>
+                                <th class="bg-info">RdRp</th>
+                                <th class="bg-info">S</th>
+                                <th class="bg-info">ORF 1ab</th>
+                                <th class="bg-info">E</th>
+                                <th class="bg-info">Control Interno</th>
+                                <th></th>
+                                <th class="bg-info">Código Muestra</th>
+                                <th class="bg-info">Resultado</th>
+                                <th class="bg-info">RdRp</th>
+                                <th class="bg-info">S</th>
+                                <th class="bg-info">ORF 1ab</th>
+                                <th class="bg-info">E</th>
+                                <th class="bg-info">Control Interno</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @for (int i = 0; i < 10; i++)
+                            @foreach (var item in Model.Item2)
                             {
-                                var item3 = Model.Item3[i];
-                                var item2 = Model.Item2[i];
                                 <tr>
-                                    <td>@item2.NroCodigo</td>
+                                    <td>@item.CodigoMuestra</td>
                                     <td>
-                                        <span class="text-primary"><text style="font-style:italic;">@(item3.Respuesta == "1"? "POSITIVO":"NEGATIVO")</text></span><br />
+                                        <span class="text-primary"><text style="font-style:italic;">@item.PanelResultado</text></span>
                                     </td>
+                                    <td>@item.PanelCtRdRp</td>
+                                    <td>@item.PanelCtS</td>
+                                    <td>@item.PanelCtORF1ab</td>
+                                    <td>@item.PanelCtE</td>
+                                    <td>@item.PanelCtControlInterno</td>
+                                    <td></td>
+                                    <td>@item.CodigoMuestra</td>
                                     <td>
-                                        <span class="text-primary"><text style="font-style:italic;">@(item3.MaterialEvaluador.Respuesta == "1"? "POSITIVO":"NEGATIVO")</text></span><br />
+                                        <span class="text-primary"><text style="font-style:italic;">@item.EvaluadoResultado</text></span>
                                     </td>
-                                    <td>
-                                        <span class="text-primary"><text style="font-style:italic;">@item2.vPuntaje %</text></span>
-                                    </td>
+                                    <td>@item.EvaluadoCtRdRp</td>
+                                    <td>@item.EvaluadoCtS</td>
+                                    <td>@item.EvaluadoCtORF1ab</td>
+                                    <td>@item.EvaluadoCtE</td>
+                                    <td>@item.EvaluadoCtControlInterno</td>
                                 </tr>
                             }
                         </tbody>
                     </table>
+                </div>
+            </div>
+            <div class="clearboth col-xs-12">
+                <div class="col-md-6 col-xs-6">
+                    <div class="col-md-1 col-xs-1">
+                    </div>
+                    <div class="col-md-5 col-xs-5">
+                        <table class="table table-bordered">
+                            <tr>
+                                <td>Positivos (total)</td>
+                                <td>@Model.Item2.Count(x=> x.PanelResultado == "POSITIVO")</td>
+                            </tr>
+                            <tr>
+                                <td>Negativos (total)</td>
+                                <td>@Model.Item2.Count(x => x.PanelResultado == "NEGATIVO")</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6 col-xs-6">
+                    </div>
+                </div>
+                <div class="col-md-6 col-xs-6">
+                    <div class="col-md-1 col-xs-1">
+                    </div>
+                    <div class="col-md-5 col-xs-5">
+                        <table class="table table-bordered">
+                            <tr>
+                                <td>Positivos (total)</td>
+                                <td>@Model.Item2.Count(x => x.EvaluadoResultado == "POSITIVO")</td>
+                            </tr>
+                            <tr>
+                                <td>Negativos (total)</td>
+                                <td>@Model.Item2.Count(x => x.EvaluadoResultado == "NEGATIVO")</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6 col-xs-6">
+                    </div>
                 </div>
             </div>
             <div class="clearboth">
@@ -135,12 +183,11 @@
             <div class="clearboth">
                 <div class="clearboth">
                     <span class="clearboth">
-                        Cada Muestra tiene un puntaje de 10 % (10 muestras: puntaje total 100%).
-                        Los rangos porcentuales se utilizan para la evaluación final en términos de concordancia y discordancia.
+                        * World Health Organization. Target product profiles for priority diagnostics to support response to the COVID-19 pandemic v.1.0 [Internet].2020 [Consultado 13 May 2021]. Disponible en: who.int/publications/m/item/covid-19-target-product-profiles-for-priority-diagnostics-to-support-response-to-the-covid-19-pandemic-v.0.1
                     </span><br />
                 </div>
                 <div class="clearboth">
-                    <span class="clearboth">Concordancia en el Resultado Aceptable 90 - 100 % No aceptable < 90%</span><br />
+                    <span class="clearboth">* McHugh M. Interrater reliability: the kappa statistic. Biochem Med. 2012; 22(3): 276–282.</span><br />
                 </div>
                 @*<div class="clearboth" style="padding-top:10px;">
                     <span class="clearboth">

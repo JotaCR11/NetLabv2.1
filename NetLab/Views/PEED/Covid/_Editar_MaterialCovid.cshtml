@@ -49,16 +49,16 @@
                                 <div class="col-xs-6 col-md-4">
                                     <label>Gen 2</label>
                                 </div>
-                                <div class="col-xs-6 col-md-8">
-                                    @Html.Partial("_GenOpciones", (int)Model.Gen2, new ViewDataDictionary { { "nombre", "Gen2" } })
+                                <div id="divgen2" class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen2, new ViewDataDictionary { { "nombre", "Gen2" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1 } } })
                                 </div>
                             </div>
                             <div style="clear:both;">
                                 <div class="col-xs-6 col-md-4">
                                     <label>Gen 3</label>
                                 </div>
-                                <div class="col-xs-6 col-md-8">
-                                    @Html.Partial("_GenOpciones", (int)Model.Gen3, new ViewDataDictionary { { "nombre", "Gen3" } })
+                                <div id="divgen3" class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen3, new ViewDataDictionary { { "nombre", "Gen3" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1, (int)Model.Gen2 } } })
                                 </div>
                             </div>
                             <div style="clear:both;">
@@ -131,8 +131,32 @@
     </fieldset>
 </div>
 <script type="text/javascript">
+    function cargargen3() {
+        console.log("cargar gen3");
+        console.log("gen1: ", $("#Gen1").val());
+        console.log("gen2: ", $("#Gen2").val());
+        $.ajax({
+            url: "/PEED/CargarGenOpcionesPartial",
+            data: { nombre: "Gen3", gen1: $("#Gen1").val(), gen2: $("#Gen2").val() },
+            type: "GET",
+            cache: false,
+            success: function (response) {
+                console.log("gen3 response: ", response);
+                $("#divgen3").html(response);
+                $("#divgen3").show();
+            }
+        });
+    }
+
+    function gen2Change() {
+        $("#Gen2").change(function (e) {
+            e.preventDefault();
+            $("#divgen3").hide();
+            cargargen3();
+        });
+    }
+
     $(function () {
-        debugger;
         var valor = $("#Respuesta").val();
 
         if (valor != null && valor != '') {
@@ -141,5 +165,26 @@
         else {
             $('#ddlResultadoMuestraCovid').val('1');
         }
+
+        $("#Gen1").change(function (e) {
+            e.preventDefault();
+            console.log("gen1 change");
+            console.log("gen1: ", $("#Gen1").val());
+            console.log("gen2: ", $("#Gen2").val());
+            $("#divgen2, #divgen3").hide();
+            $.ajax({
+                url: "/PEED/CargarGenOpcionesPartial",
+                data: { nombre: "Gen2", gen1: $("#Gen1").val() },
+                type: "GET",
+                cache: false,
+                success: function (response) {
+                    console.log("gen2 response: ", response);
+                    $("#divgen2").html(response);
+                    $("#divgen2").show();
+                    gen2Change();
+                    cargargen3();
+                }
+            });
+        });
     });
 </script>
