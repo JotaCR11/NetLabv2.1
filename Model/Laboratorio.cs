@@ -69,5 +69,6 @@ namespace Model
 
         public string nombreMicroRED { get; set; }
         public int IdLabIns { get; set; }
+        public string telefono { get; set; }
     }
 }

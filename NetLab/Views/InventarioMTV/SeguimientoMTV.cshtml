@@ -8,44 +8,34 @@
 }
 <link href="~/Content/estiloProgres.css" rel="stylesheet" />
 <link href="~/Content/estiloProgress2.css" rel="stylesheet" />
-@using (Html.BeginForm("Seguimiento", "InventarioMTV", FormMethod.Post))
-{
-    <fieldset class="default">
-        <legend class="default">SEGUIMIENTO MTV</legend>
-        <div id="dvBusquedaUsuario2">
-            <div class="form-group">
-                <br /><br />
-                <div class="row">
-                    @Html.Label("Nro Solicitud: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
-                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
-                        @Html.TextBox("NroSolicitud", (string)ViewBag.NroSolicitud)
-                        <button class="btn btn-primary" id="btnBuscar" value="Buscar" type="submit"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
-                    </div>
-                </div>
-            </div>
+<fieldset class="default">
+    <legend class="default">SEGUIMIENTO MTV</legend>
+    <div class="form-group">
+        <div class="row">
+            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                @Html.Label("Nro Solicitud: ")
+                @Html.TextBox("NroSolicitud", (string)ViewBag.NroSolicitud)
 
+                <input type="button" id="btnBuscar" onclick="btnBuscar();" value="Buscar Solicitud" class="btn btn-info" />
+            </div>
         </div>
-    </fieldset>
-}
+    </div>
+</fieldset>
 <div class="container px-1 px-md-4 py-5 mx-auto">
     <div class="card table-responsive-md">
         <div class="row d-flex justify-content-between px-3 top">
             <div class="d-flex">
-                <h5>SOLICITUD <span class="text-primary font-weight-bold">#SOLICITUD 6152</span></h5>
+                <h5>SOLICITUD <span id="Solicitud" class="text-primary font-weight-bold"></span></h5>
             </div>
-            @*<div class="d-flex flex-column text-sm-right">
-                    <p class="mb-0">Expected Arrival <span>01/06/20</span></p>
-                    <p>Grasshoppers <span class="font-weight-bold"><a href="https://www.grasshoppers.lk/customers/action/track/V534HB">V534HB</a></span></p>
-                </div>*@
         </div> <!-- Add class 'active' to progress -->
         <div class="row d-flex justify-content-center">
             <div class="col-10">
                 <ul id="progressbar" class="text-center">
-                    <li class="active step0"></li>
-                    <li class="active step0"></li>
-                    <li class="active step0"></li>
-                    <li class="active step0"></li>
-                    <li class="step0"></li>
+                    <li id="paso1" class="step0"></li>
+                    <li id="paso2" class="step0"></li>
+                    <li id="paso3" class="step0"></li>
+                    <li id="paso4" class="step0"></li>
+                    <li id="paso5" class="step0"></li>
                 </ul>
             </div>
         </div>
@@ -100,117 +90,142 @@
             </div>
         </div>*@
 </div>
-    @section Scripts{
+@section Scripts{
+    <script type="text/javascript">
+        function btnBuscar() {
+            var sol = $("#NroSolicitud").val();
+            for (var i = 1; i <= 5; i++) {
+                $("#progressbar li#paso" + i).removeClass("active");
+            }
+            $.ajax({
+                type: "GET",
+                cache: false,
+                url: URL_BASE + "InventarioMTV/SeguimientoSolicitud",
+                data: { NroSolicitud: $("#NroSolicitud").val() },
+                success: function (result) {
+                    var estado = result;
+                    $("#Solicitud").text('#' + sol);
+                    for (var i = 1; i <= estado; i++) {
+                        $("#progressbar li#paso" + i).addClass("active");
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+    </script>
+
+}
+<style type="text/css" media="all">
+    .card {
+        z-index: 0;
+        background-color: gainsboro;
+        padding-bottom: 20px;
+        margin-top: 90px;
+        margin-bottom: 90px;
+        border-radius: 10px
     }
-    <style type="text/css" media="all">
-        .card {
-            z-index: 0;
-            background-color: gainsboro;
-            padding-bottom: 20px;
-            margin-top: 90px;
-            margin-bottom: 90px;
-            border-radius: 10px
+
+    .top {
+        padding-top: 40px;
+        padding-left: 13% !important;
+        padding-right: 13% !important
+    }
+
+    #progressbar {
+        margin-bottom: 30px;
+        overflow: hidden;
+        color: #455A64;
+        padding-left: 0px;
+        margin-top: 30px
+    }
+
+        #progressbar li {
+            list-style-type: none;
+            font-size: 13px;
+            width: 20%;
+            float: left;
+            position: relative;
+            font-weight: 400
         }
 
-        .top {
-            padding-top: 40px;
-            padding-left: 13% !important;
-            padding-right: 13% !important
+        #progressbar .step0:before {
+            font-family: FontAwesome;
+            content: "\f10c";
+            color: #fff
         }
 
-        #progressbar {
-            margin-bottom: 30px;
-            overflow: hidden;
-            color: #455A64;
-            padding-left: 0px;
-            margin-top: 30px
+        #progressbar li:before {
+            width: 40px;
+            height: 40px;
+            line-height: 45px;
+            display: block;
+            font-size: 20px;
+            background: #C5CAE9;
+            border-radius: 50%;
+            margin: auto;
+            padding: 0px
         }
 
-            #progressbar li {
-                list-style-type: none;
-                font-size: 13px;
-                width: 20%;
-                float: left;
-                position: relative;
-                font-weight: 400
-            }
-
-            #progressbar .step0:before {
-                font-family: FontAwesome;
-                content: "\f10c";
-                color: #fff
-            }
-
-            #progressbar li:before {
-                width: 40px;
-                height: 40px;
-                line-height: 45px;
-                display: block;
-                font-size: 20px;
-                background: #C5CAE9;
-                border-radius: 50%;
-                margin: auto;
-                padding: 0px
-            }
-
-            #progressbar li:after {
-                content: '';
-                width: 100%;
-                height: 12px;
-                background: #C5CAE9;
-                position: absolute;
-                left: 0;
-                top: 16px;
-                z-index: -1
-            }
-
-            #progressbar li:last-child:after {
-                border-top-right-radius: 10px;
-                border-bottom-right-radius: 10px;
-                position: absolute;
-                left: -50%
-            }
-
-            #progressbar li:nth-child(2):after,
-            #progressbar li:nth-child(3):after,
-            #progressbar li:nth-child(4):after {
-                left: -50%
-            }
-
-            #progressbar li:first-child:after {
-                border-top-left-radius: 10px;
-                border-bottom-left-radius: 10px;
-                position: absolute;
-                left: 50%
-            }
-
-            #progressbar li:last-child:after {
-                border-top-right-radius: 10px;
-                border-bottom-right-radius: 10px
-            }
-
-            #progressbar li:first-child:after {
-                border-top-left-radius: 10px;
-                border-bottom-left-radius: 10px
-            }
-
-            #progressbar li.active:before,
-            #progressbar li.active:after {
-                background: #651FFF
-            }
-
-            #progressbar li.active:before {
-                font-family: FontAwesome;
-                content: "\f00c"
-            }
-
-        .icon {
-            width: 60px;
-            height: 60px;
-            margin-right: 15px
+        #progressbar li:after {
+            content: '';
+            width: 100%;
+            height: 12px;
+            background: #C5CAE9;
+            position: absolute;
+            left: 0;
+            top: 16px;
+            z-index: -1
         }
 
-        .icon-content {
-            padding-bottom: 20px
+        #progressbar li:last-child:after {
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+            position: absolute;
+            left: -50%
         }
-    </style>
+
+        #progressbar li:nth-child(2):after,
+        #progressbar li:nth-child(3):after,
+        #progressbar li:nth-child(4):after {
+            left: -50%
+        }
+
+        #progressbar li:first-child:after {
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+            position: absolute;
+            left: 50%
+        }
+
+        #progressbar li:last-child:after {
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px
+        }
+
+        #progressbar li:first-child:after {
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px
+        }
+
+        #progressbar li.active:before,
+        #progressbar li.active:after {
+            background: #651FFF
+        }
+
+        #progressbar li.active:before {
+            font-family: FontAwesome;
+            content: "\f00c"
+        }
+
+    .icon {
+        width: 60px;
+        height: 60px;
+        margin-right: 15px
+    }
+
+    .icon-content {
+        padding-bottom: 20px
+    }
+</style>

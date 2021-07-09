@@ -77,5 +77,28 @@ namespace BusinessLayer.Inventario
                 InventarioDal.DespachoSolicitudMTV(solicitudMtv);
             }
         }
+
+        public string SeguimientoSolicitud(string NroSolicitud, int idEstablecimiento)
+        {
+            using (var InventarioDal = new InventarioDal())
+            {
+                return InventarioDal.SeguimientoSolicitud(NroSolicitud, idEstablecimiento);
+            }
+        }
+
+        public List<EstablecimientoMTV> EstablecimientoMTV(string nombre)
+        {
+            using (var InventarioDal = new InventarioDal())
+            {
+                return InventarioDal.EstablecimientoMTV(nombre);
+            }
+        }
+        public List<MonitoreoMTV> MonitoreoInventarioMTV(string Establecimiento, DateTime fechaDesde, DateTime fechaHasta)
+        {
+            using (var InventarioDal = new InventarioDal())
+            {
+                return InventarioDal.MonitoreoInventarioMTV(Establecimiento,fechaDesde,fechaHasta);
+            }
+        }
     }
 }

@@ -1,0 +1,188 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/Content/chosen.css">
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/multiple-select.css" />
+
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/font-awesome.css">
+<h3 class="text-primary"></h3>
+
+<fieldset class="default">
+    <legend class="default">MONITOREO DE USO DE MTV NIVEL NACIONAL</legend>
+    <div id="dvBusquedaUsuario2">
+        <div class="form-group">
+            <br /><br />
+            <div class="row">
+                @Html.Label("Fecha Desde: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                    @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { id = "datepickerDesde", @class = "form-control datepickerDesde datePickerWidth", autocomplete = "off" })
+                </div>
+                @Html.Label("Fecha Hasta: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                    @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { id = "datepickerHasta", @class = "form-control datepickerHasta datePickerWidth", autocomplete = "off" })
+                </div>
+            </div>
+            <div class="row">
+                <input type="hidden" value="" id="hddEstablecimiento" />
+                <div id="autocomplete" class="div-row" style="z-index:9999 !important;">
+                    @Html.Label("Establecimiento", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
+                    <input id="EstablecimientoList" type="text" class="form-control" />
+                    <br />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-8 col-md-3 col-md-offset-5 col-lg-3 col-lg-offset-5">
+            <br />
+            <button class="btn btn-primary" id="btnBuscar" value="Buscar" onclick="Buscar()"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+            <br />
+        </div>
+    </div>
+</fieldset>
+
+<br />
+<br />
+<table class="table" id="dtMonitoreo">
+    <thead>
+        <tr>
+            <th>
+                Utilizado
+            </th>
+            <th>
+                Enviado
+            </th>
+            <th>
+                Mes
+            </th>
+            <th>
+                Año
+            </th>
+        </tr>
+    </thead>
+    <tbody id="filaMonitoreo"></tbody>
+</table>
+
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
+    <script type="text/javascript">
+        var myDate = new Date();
+
+
+        var DatoEstablecimiento = [];
+
+
+        var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+        var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+        var anio = myDate.getFullYear();
+
+        $(document).ready(function () {
+            $.ajaxSetup({ cache: false });
+        });
+        if ($("#datepickerDesde").val() == "") {
+            var modDateYesterday = new Date(myDate - 86400000);
+            var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+            var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+            var anioY = modDateYesterday.getFullYear();
+            $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
+
+            $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
+        }
+
+        $("#datepickerDesde").kendoDatePicker({
+            culture: "es-PE"
+        });
+        $("#datepickerHasta").kendoDatePicker({
+            culture: "es-PE"
+        });
+        function split(val) {
+            return val.split(/,\s*/);
+        }
+        function extractLast(term) {
+            return split(term).pop();
+        }
+
+        $("#EstablecimientoList").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "InventarioMTV/EstablecimientosMTV?Prefix=" + extractLast(request.term),
+                    type: 'POST',
+                    dataType: "JSON",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.ui.autocomplete.filter(
+                            data, extractLast(request.term)));
+                    }
+                });
+            },
+            //appendTo: "#autocomplete",
+            search: function () {
+                // custom minLength
+                var term = extractLast(this.value);
+                if (term.length < 2) {
+                    return false;
+                }
+            },
+            focus: function () {
+                return false;
+            },
+            select: function (event, ui) {
+                var terms = split(this.value);
+                terms.pop();
+                terms.push(ui.item.label);
+                terms.push("");
+                this.value = terms.join(", ");
+                DatoEstablecimiento.push(ui.item.data);
+                return false;
+            }
+        });
+        function Buscar() {
+            debugger;
+            console.log(DatoEstablecimiento);
+            //$.ajax({
+            //    url: URL_BASE + "InventarioMTV/MonitoreoInventarioMTV?Establecimiento=" + DatoEstablecimiento + "&fechaDesde=" + $("#fechaDesde").val() + "&fechaHasta=" + $("#fechaHasta").val(),
+            //    type: 'POST',
+            //    dataType: "JSON",
+            //    contentType: "application/json; charset=utf-8",
+            //    success: function (data) {
+
+            //    }
+            //});
+
+            var establecimiento = DatoEstablecimiento.join(",");
+            var x = $("#fechaDesde").val();
+            var y = $("#fechaHasta").val();
+            if (establecimiento.length > 0) {
+                $.ajax({
+                    url: URL_BASE + "InventarioMTV/MonitoreoMTV?Establecimiento=" + establecimiento + "&fechaDesde=" + $("#datepickerDesde").val() + "&fechaHasta=" + $("#datepickerHasta").val(),
+                    type: "POST",
+                    cache: false,
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        debugger;
+                        //$('#dtEtiqueta').html(result);
+                        $.each(data, function (key, val) {
+                            var fila =
+                                "<td>" + val.Utilizado + "</td>" +
+                                "<td>" + val.Enviado + "</td>" +
+                                "<td>" + val.Mes + "</td>" +
+                                "<td>" + val.Anio + "</td>"
+                            "</tr>";
+                            $(fila).appendTo($("#filaMonitoreo"));
+                        });
+                    }
+                })
+            }
+
+        }
+    </script>
+}
+<style type="text/css" media="all">
+    .datePickerWidth {
+        width: 120px !important;
+    }
+</style>

@@ -22,7 +22,8 @@ namespace DataLayer
                 fechaEnvioSolicitudMTV = Converter.GetDateTime(row, "fechaEnvioSolicitudMTV"),
                 estatusR = Converter.GetInt(row, "estatusR"),
                 idEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
-                Establecimiento = Converter.GetString(row, "establecimiento")
+                Establecimiento = Converter.GetString(row, "establecimiento"),
+                Usuario = Converter.GetString(row, "Usuario")
             };
         }
     }
