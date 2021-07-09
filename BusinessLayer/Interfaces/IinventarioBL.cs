@@ -20,5 +20,8 @@ namespace BusinessLayer.Interfaces
         EnvioFechaRecojo ActualizarFechaRecojoMtv(string fechaRecojo, string idSolicitudMtv);
         void ConfirmarFechaRecojoMtv(Guid idSolicitudMtv);
         void DespachoSolicitudMTV(SolicitudMTV solicitudMtv);
+        string SeguimientoSolicitud(string NroSolicitud, int idEstablecimiento);
+        List<EstablecimientoMTV> EstablecimientoMTV(string nombre);
+        List<MonitoreoMTV> MonitoreoInventarioMTV(string Establecimiento, DateTime fechaDesde, DateTime fechaHasta);
     }
 }

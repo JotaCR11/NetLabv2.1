@@ -3,7 +3,6 @@
 
 @model Model.ViewData.RechazoCodificacion
 @{
-    ViewBag.Title = "Indicador de Rechazo Codificación";
     Layout = "~/Views/Shared/_Layout.cshtml";
 
     ViewBag.Dataset1 = Model.RechazoCodificacionIndicador;
@@ -20,8 +19,6 @@
 
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 <link rel="stylesheet" href="~/Content/font-awesome.css">
-<h3 class="text-primary"></h3>
-<h2>Indicador Rechazo Codificación</h2>
 
 @using (Html.BeginForm("indexRechazoCodificacion", "Indicador", FormMethod.Post))
 {
@@ -82,7 +79,7 @@
                                         Muestras Registradas
                                     </th>
                                     <th>
-                                        Nro de Rechazos
+                                        Nro de Errores
                                     </th>
                                     <th>
                                         Porcentaje
@@ -131,7 +128,7 @@
                                         Usuario
                                     </th>
                                     <th>
-                                        Nro Rechazos
+                                        Nro Errores
                                     </th>
                                     <th>
                                         Año
@@ -168,7 +165,7 @@
             <div class="col-xl-8 col-lg-7">
                 <div class="card shadow mb-4">
                     <div class="card-header py-3">
-                        <h6 class="m-0 font-weight-bold text-primary">Gráfico Rechazos</h6>
+                        <h6 class="m-0 font-weight-bold text-primary">Gráfico Errores</h6>
                     </div>
                     <div class="card-body">
                         <div class="chart-area">
@@ -194,7 +191,7 @@
                                         Establecimiento Origen
                                     </th>
                                     <th>
-                                        Nro Rechazos
+                                        Nro Errores
                                     </th>
                                     <th>
                                         Año
@@ -243,7 +240,7 @@
                                         Mes
                                     </th>
                                     <th>
-                                        Total Rechazo
+                                        Tipo Errores
                                     </th>
                                     <th>
                                         Establecimiento Origen
@@ -347,7 +344,7 @@
             data: {
                 labels: labels,
                 datasets: [{
-                    label: "Rechazo",
+                    label: "Errores",
                     data: values,
                     lineTension: 0.3,
                     backgroundColor: "rgba(78, 115, 223, 0.05)",
