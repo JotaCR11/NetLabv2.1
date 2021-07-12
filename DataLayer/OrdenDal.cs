@@ -3585,5 +3585,15 @@ namespace DataLayer
 
             return orden;
         }
+        public bool ObtenerFechasOrdenesValidadasCovid(Guid idpaciente, DateTime dtIngresoINS)
+        {
+            List<DateTime> LstDato = new List<DateTime>();
+            var objCommand = GetSqlCommand("pNLS_FechasOrdenesValidadasCovid");
+            InputParameterAdd.Guid(objCommand, "idpaciente", idpaciente);
+            InputParameterAdd.DateTime(objCommand, "fechaingresorom", dtIngresoINS);
+            string respuesta = objCommand.ExecuteScalar().ToString();
+
+            return !string.IsNullOrWhiteSpace(respuesta) && respuesta != "0";
+        }
     }
 }
