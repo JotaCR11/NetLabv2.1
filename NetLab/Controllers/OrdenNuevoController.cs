@@ -239,11 +239,15 @@ namespace NetLab.Controllers
 
         public JsonResult ValidarExamen(Guid idPaciente, int idLaboratorio, Guid idExamen, string fechaColeccion)
         {
-            //bool existeExamen = false;
-            string existeExamen = "";
+            string existeExamen = string.Empty;
             var ordenBL = new OrdenBl();
             var fecha = fechaColeccion.Split('/');
             var dt = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
+            //if (ordenBL.ValidarFechasOrdenesValidadasCovid(idPaciente))
+            //{
+            //    existeExamen = "99";
+            //}
+            
             //existeExamen = ordenBL.VerificarExisteExamenPorPaciente(idPaciente, idLaboratorio, idExamen, dt);
             //if (DateTime.Today.AddHours(-48) > dt && new ExamenBl().GetExamenById(idExamen).idExamenAgrupado == 19)
             //{
@@ -333,10 +337,10 @@ namespace NetLab.Controllers
         }
         #endregion
 
-        public JsonResult ValidarFechas(int tipoRegistro, string fechaIngresoINS, string horaIngresoINS)
+        public JsonResult ValidarFechas(Guid idpaciente, int tipoRegistro, string fechaIngresoINS, string horaIngresoINS)
         {
             string validacion = string.Empty;
-
+            DateTime ahora = DateTime.Now;
             DateTime dtIngresoINS = DateTime.Today;
             if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS) && !string.IsNullOrWhiteSpace(horaIngresoINS))
             {
@@ -354,6 +358,8 @@ namespace NetLab.Controllers
             bool validacion1 = false;//validar fecha obtencion de cada OrdenExamen vs fecha actual
             bool validacion2 = false;//validar fecha obtencion de cada OrdenExamen vs fechaIngresoINS
             bool validacion3 = false;//validar fecha fechaIngresoINS  vs fecha actual
+            bool validacion4 = false;//validar fecha fechaIngresoINS  vs fecha actual, no debe ser mayor
+            //bool validacion5 = false;//validar fechavalidada segun resultado(positivo/negativo) vs fecha ingreso rom
             ordenExamenListAgregados.ToList().ForEach(oe =>
              {
                  if (oe.Examen.idExamenAgrupado == 19)//coronavirus
@@ -371,11 +377,11 @@ namespace NetLab.Controllers
                              {
                                  if (x.horaColeccion > dtIngresoINS)
                                  {
-                                     validacion2 = (x.horaColeccion - dtIngresoINS).TotalHours > 48;
+                                     validacion2 = (x.horaColeccion - dtIngresoINS).TotalHours > 24;
                                  }
                                  else
                                  {
-                                     validacion2 = (dtIngresoINS - x.horaColeccion).TotalHours > 48;
+                                     validacion2 = (dtIngresoINS - x.horaColeccion).TotalHours > 24;
                                  }
                              }
                          }
@@ -383,12 +389,41 @@ namespace NetLab.Controllers
 
                      if (!validacion3 && (Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION)
                      {
-                         validacion3 = (DateTime.Today - dtIngresoINS).TotalHours > 48;
+                         validacion3 = (DateTime.Today - dtIngresoINS).TotalHours > 24;
                      }
                  }
              });
 
-            return Json(new { val1 = validacion1, val2 = validacion2, val3 = validacion3 }, JsonRequestBehavior.AllowGet);
+            if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS) && !string.IsNullOrWhiteSpace(horaIngresoINS))
+            {
+                validacion4 = dtIngresoINS > ahora;
+                //var ordenBL = new OrdenBl();
+                //validacion5 = ordenBL.ObtenerFechasOrdenesValidadasCovid(idpaciente, dtIngresoINS);
+                
+            }
+
+            return Json(new { val1 = validacion1, val2 = validacion2, val3 = validacion3, val4 = validacion4 }, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult ValidarFechasAlertas(Guid idpaciente, int tipoRegistro, string fechaIngresoINS, string horaIngresoINS)
+        {
+            DateTime dtIngresoINS = DateTime.Today;
+            if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS) && !string.IsNullOrWhiteSpace(horaIngresoINS))
+            {
+                var fecha = fechaIngresoINS.Split('/');
+                var hora = horaIngresoINS.Split(':');
+                dtIngresoINS = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);
+            }
+
+            bool validacion5 = false;//validar fechavalidada segun resultado(positivo/negativo) vs fecha ingreso rom
+            if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS) && !string.IsNullOrWhiteSpace(horaIngresoINS))
+            {
+                var ordenBL = new OrdenBl();
+                validacion5 = ordenBL.ObtenerFechasOrdenesValidadasCovid(idpaciente, dtIngresoINS);
+
+            }
+
+            return Json(new { val5 = validacion5 }, JsonRequestBehavior.AllowGet);
         }
     }
 }

@@ -761,13 +761,16 @@
     @*<br /><br /><br /><br /><br /><br />*@
 <div style="padding-top:20px !important;">
     <div id="vfrdivid" class="alert alert-danger" role="alert" style="display:none;">
-        <strong>Inválido!</strong> La fecha de obtención no debe ser mayor a 48 horas respecto a la fecha actual.
+        <strong>Inválido!</strong> La fecha de obtención no debe ser mayor a 24 horas respecto a la fecha actual.
     </div>
     <div id="vfrfodivid" class="alert alert-danger" role="alert" style="display:none;">
-        <strong>Inválido!</strong> La fecha de obtención y la fecha de ingreso ROM-INS no deben tener una diferencia mayor a 48 horas.
+        <strong>Inválido!</strong> La fecha de obtención y la fecha de ingreso ROM-INS no deben tener una diferencia mayor a 24 horas.
     </div>
     <div id="vfrfadivid" class="alert alert-danger" role="alert" style="display:none;">
-        <strong>Inválido!</strong> La fecha de ingreso ROM-INS no deben tener una diferencia mayor a 48 horas respecto a la fecha actual.
+        <strong>Inválido!</strong> La fecha de ingreso ROM-INS no deben tener una diferencia mayor a 24 horas respecto a la fecha actual.
+    </div>
+    <div id="vfrfafuturadivid" class="alert alert-danger" role="alert" style="display:none;">
+        <strong>Inválido!</strong> La fecha de ingreso ROM-INS no debe ser mayor a la fecha actual.
     </div>
     @if (string.IsNullOrWhiteSpace(Model.codigoOrden))
     {

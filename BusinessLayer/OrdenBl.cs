@@ -1204,5 +1204,13 @@ namespace BusinessLayer
 
             return orden;
         }
+
+        public bool ObtenerFechasOrdenesValidadasCovid(Guid idpaciente, DateTime dtIngresoINS)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.ObtenerFechasOrdenesValidadasCovid(idpaciente, dtIngresoINS);
+            }
+        }
     }
 }
