@@ -411,7 +411,7 @@ $(document).ready(function () {
             type: 'GET',
             contentType: 'application/json',
             dataType: "json",
-            data: { tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val() },
+            data: { tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val(), horaIngresoINS: $('[name="HoraIngresoINS"]').val() },
             success: function (respdatos) {
                 console.log("respuesta Orden/ValidarFechas :", respdatos);
                 if (respdatos.val1) {//validacion fecha recepcion rom < 48hrs
