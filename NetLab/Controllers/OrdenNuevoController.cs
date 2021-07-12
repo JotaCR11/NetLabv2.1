@@ -333,15 +333,16 @@ namespace NetLab.Controllers
         }
         #endregion
 
-        public JsonResult ValidarFechas(int tipoRegistro, string fechaIngresoINS)
+        public JsonResult ValidarFechas(int tipoRegistro, string fechaIngresoINS, string horaIngresoINS)
         {
             string validacion = string.Empty;
 
             DateTime dtIngresoINS = DateTime.Today;
-            if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS))
+            if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS) && !string.IsNullOrWhiteSpace(horaIngresoINS))
             {
                 var fecha = fechaIngresoINS.Split('/');
-                dtIngresoINS = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
+                var hora = horaIngresoINS.Split(':');
+                dtIngresoINS = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);
             }
 
             List<Model.OrdenExamen> ordenExamenListAgregados = new List<Model.OrdenExamen>();
@@ -374,7 +375,7 @@ namespace NetLab.Controllers
                                  }
                                  else
                                  {
-                                     validacion2 = (x.horaColeccion - dtIngresoINS).TotalHours > 48;
+                                     validacion2 = (dtIngresoINS - x.horaColeccion).TotalHours > 48;
                                  }
                              }
                          }

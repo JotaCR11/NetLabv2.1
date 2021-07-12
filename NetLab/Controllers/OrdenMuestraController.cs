@@ -157,7 +157,7 @@ namespace NetLab.Controllers
             apellidomaterno = string.IsNullOrWhiteSpace(apellidomaterno) ? "" : apellidomaterno;
             nombres = string.IsNullOrWhiteSpace(nombres) ? "" : nombres;
             //Se agregaron filtros de paciente(dni, ap.paterno, ap.materno, nombres)
-            var ordenesRecepcion = ordenBl.GetOrdenMuestraByEstablecimiento(estadoOrdenF, fechaRegistro, Logueado.idUsuario, codigoOrdenF, fechaDesdeA, fechaHastaA, nroOficioA, tipoOrdenF, idMuestraF, idLaboratorio, nroDocumento,apellidopaterno,apellidomaterno,nombres);
+            var ordenesRecepcion = ordenBl.GetOrdenMuestraByEstablecimiento(estadoOrdenF, fechaRegistro, Logueado.idUsuario, codigoOrdenF, fechaDesdeA, fechaHastaA, nroOficioA, tipoOrdenF, idMuestraF, idLaboratorio, nroDocumento, apellidopaterno, apellidomaterno, nombres);
 
             if (ordenesRecepcion == null) return View();
 
@@ -177,7 +177,7 @@ namespace NetLab.Controllers
             //{
             //    OrdenDetalle = ordenMuestraBL.MuestrasByOrdenDetalle(idLaboratorio);
             //}
-           
+
             //this.Session["OrdenDetalle"] = OrdenDetalle;
             Session["ordenesRecepcion"] = null;
             Session["ordenesRecepcion"] = ordenesRecepcion;
@@ -308,7 +308,7 @@ namespace NetLab.Controllers
             orden.genero = int.Parse(genero);
             orden.idLaboratorioRecepcion = EstablecimientoSeleccionado.IdEstablecimiento;
             orden.ClasificacionEstablecimiento = EstablecimientoSeleccionado.clasificacion;
-            
+
             return PartialView("ReferenciarMuestra", orden);
         }
 
@@ -378,11 +378,11 @@ namespace NetLab.Controllers
             var listaRechazosCriterioTmp = new List<List<CriterioRechazo>>();
             var listaRechazosRegistrar = new List<List<CriterioRechazo>>();
             Orden _orden = new Orden() {
-                idOrden = Guid.Parse(id),                
+                idOrden = Guid.Parse(id),
                 fechaIngresoINS = fechaRom,
                 fechaReevaluacionFicha = fechaReeval,
                 nroOficio = nroOficio,
-                idEstablecimientoEnvio = int.Parse(string.IsNullOrEmpty(hddDatoEESSEnvio)? "0": hddDatoEESSEnvio)
+                idEstablecimientoEnvio = int.Parse(string.IsNullOrEmpty(hddDatoEESSEnvio) ? "0" : hddDatoEESSEnvio)
             };
 
             var listFr = new List<DateTime>();
@@ -492,7 +492,7 @@ namespace NetLab.Controllers
 
                         if (usuario.Celular != null || usuario.Celular != "")
                         {
-                            string message = "Estimado(a) usuario, se rechazo un examen con Codigo de Orden " +  usuario.codigoOrden + " revise su bandeja de Muestras Rechazadas en el sistema Netlab v2.";
+                            string message = "Estimado(a) usuario, se rechazo un examen con Codigo de Orden " + usuario.codigoOrden + " revise su bandeja de Muestras Rechazadas en el sistema Netlab v2.";
                             //string send = correo.NewSendAlertaPaciente(usuario.Celular,message);
                         }
                     }
@@ -1261,7 +1261,7 @@ namespace NetLab.Controllers
 
         [HttpPost]
         public ActionResult LevantarObservacionesLab(string hddRECHAZOFECHAINGRESOROM, string hddRECHAZOPACIENTE, string hddRECHAZODATOCLINICO, string hddRECHAZOCODIFICACION, string hddRECHAZOFECHAEVALFICHA, string hddRECHAZOFECHASOL, string hddRECHAZOFECHAOBTENCIONMUESTRA, string hddRECHAZOSOLICITANTE, string hddRECHAZONROOFICIO, string hddRECHAZOEESSDESTINO, string fechaIngresoINS, string fechaReevaluacionFicha, string nroOficio, string fechaSolicitud, string hddFechaObtencion, string hddHoraObtencion,
-          string tipoDocumento, string nroDocumento, string idOrden, string Solicitante, Orden orden,string hddRECHAZOEESSORIGEN)
+          string tipoDocumento, string nroDocumento, string idOrden, string Solicitante, Orden orden, string hddRECHAZOEESSORIGEN)
         {
             var bDatoClinico = Convert.ToBoolean(hddRECHAZODATOCLINICO);
             var bpaciente = Convert.ToBoolean(hddRECHAZOPACIENTE);
@@ -1644,7 +1644,7 @@ namespace NetLab.Controllers
             dtlista.Columns.Remove("EXISTE_ORDENRECHAZO");
             dtlista.Columns.Remove("EXISTE_RECHAZOLAB");
             dtlista.Columns.Remove("genero");
-            
+
             dtlista.Columns.Remove("fechaSolicitud");
             dtlista.Columns.Remove("paciente");
             dtlista.Columns.Remove("nombreEstablecimientoDestino");
@@ -1757,7 +1757,7 @@ namespace NetLab.Controllers
         public ActionResult ExportarSolicitudExcel(string formato)
         {
             DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
-            string _formato = dal.ListarSolicitudSalidaMuestraRomPorFormato(formato,1,Logueado.idUsuario);
+            string _formato = dal.ListarSolicitudSalidaMuestraRomPorFormato(formato, 1, Logueado.idUsuario);
 
             DataTable DTexcelDatos = ConvertStringToDatatable(_formato);
 
@@ -1779,7 +1779,7 @@ namespace NetLab.Controllers
         public ActionResult ExportarSolicitudPDF(string formato)
         {
             DataLayer.OrdenMuestraDal dal = new DataLayer.OrdenMuestraDal();
-            string _formato = dal.ListarSolicitudSalidaMuestraRomPorFormato(formato,2,Logueado.idUsuario);
+            string _formato = dal.ListarSolicitudSalidaMuestraRomPorFormato(formato, 2, Logueado.idUsuario);
             List<OrdenSolicitudSalidaMuestra> ListOrden = new List<OrdenSolicitudSalidaMuestra>();
 
             if (_formato.Length > 0)
@@ -1828,7 +1828,7 @@ namespace NetLab.Controllers
             var ordenMuestraBl = new OrdenMuestraBl();
             var datos = ordenMuestraBl.GetInfoOrdenParaRechazoEnRom(id, EstablecimientoSeleccionado.IdEstablecimiento);
 
-            if(datos == null) return PartialView("_RechazarMuestras", new OrdenIngresarResultadoVd());
+            if (datos == null) return PartialView("_RechazarMuestras", new OrdenIngresarResultadoVd());
 
             var ordenExamen = datos.ordenInfoList.Any(o => o.ConformeR == 1 && o.idExamen == idExamen) ? datos : null;
 
@@ -1881,28 +1881,69 @@ namespace NetLab.Controllers
             foreach (var t in codigoMuestra)
             {
                 int conforme;
-                    conforme = 0;
-                    var criterios = Request.Params["criterioRechazo_" + t];
+                conforme = 0;
+                var criterios = Request.Params["criterioRechazo_" + t];
 
-                    var rechazos = criterios.Split(',');
-                    foreach (var rechazo in rechazos)
+                var rechazos = criterios.Split(',');
+                foreach (var rechazo in rechazos)
+                {
+                    var criterioRechazo = int.Parse(rechazo);
+                    var item = new CriterioRechazo
                     {
-                        var criterioRechazo = int.Parse(rechazo);
-                        var item = new CriterioRechazo
-                        {
-                            IdOrdenMuestraRecepcion = t,
-                            IdUsuarioRegistro = Logueado.idUsuario,
-                            IdCriterioRechazo = criterioRechazo,
-                            observacionrechazo = Request.Params["observacionrechazo_" + t]
-                        };
-                        //if (rechazo == idRechazoFechasRom.ToString()) bRechazoFechaRom = true;
-                        ordenBl.RegistroCriterioRechazoResultado(item);
-                    }
+                        IdOrdenMuestraRecepcion = t,
+                        IdUsuarioRegistro = Logueado.idUsuario,
+                        IdCriterioRechazo = criterioRechazo,
+                        observacionrechazo = Request.Params["observacionrechazo_" + t]
+                    };
+                    //if (rechazo == idRechazoFechasRom.ToString()) bRechazoFechaRom = true;
+                    ordenBl.RegistroCriterioRechazoResultado(item);
+                }
 
                 ordenBl.ActualizaRecepcionConformeResultado(t, conforme, Logueado.idUsuario);
             }
 
             return RedirectToAction("BusquedaMuestrasIngresadas");
+        }
+
+        public JsonResult ValidarFechas(string codigoorden, string[] fecharegistro, string[] horaregistro)
+        {
+            OrdenBl ordenBl = new OrdenBl();
+            Orden orden = ordenBl.ObtenerOrdenPorCodigoOrden(codigoorden);
+            List<DateTime> fechasRecepcion = new List<DateTime>();
+
+            for (int i = 0; i < fecharegistro.Length; i++)
+            {
+                var fecha = fecharegistro[i].Split('/');
+                var hora = horaregistro[i].Split(':');
+
+                var stringyear = (fecha[2]).Replace("\"]", string.Empty);
+                var stringday = (fecha[0]).Replace("[\"", string.Empty);
+                var stringhora = (hora[0]).Replace("[\"", string.Empty);
+                var stringminuto = (hora[1]).Replace("\"]", string.Empty);
+                var fecharecepcion = new DateTime(Convert.ToInt32(stringyear), Convert.ToInt32(fecha[1]), Convert.ToInt32(stringday), Convert.ToInt32(stringhora), Convert.ToInt32(stringminuto), 0);
+                fechasRecepcion.Add(fecharecepcion);
+            }
+
+            bool validacion = false;
+            orden.ordenMuestraList.ForEach(x =>
+            {
+                if (!validacion)
+                {
+                    fechasRecepcion.ForEach(f =>
+                    {
+                        if (x.horaColeccion > f)
+                        {
+                            validacion = (x.horaColeccion - f).TotalHours > 24;
+                        }
+                        else
+                        {
+                            validacion = (f - x.horaColeccion).TotalHours > 24;
+                        }
+                    });
+                }
+            });
+
+            return Json(new { val1 = validacion }, JsonRequestBehavior.AllowGet);
         }
     }
 }
