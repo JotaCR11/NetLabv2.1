@@ -77,7 +77,8 @@ namespace DataLayer
                     apellidoPaterno = Converter.GetString(row, "ApePat"),
                     apellidoMaterno = Converter.GetString(row, "ApeMat"),
                     codigoColegio = Converter.GetInt(row, "codigoColegio"),
-                    Nombres = Converter.GetString(row, "Nombres")
+                    Nombres = Converter.GetString(row, "Nombres"),
+                    Establecimiento = Converter.GetString(row, "Establecimiento")
                 };
 
                 result.Add(solicitante);
