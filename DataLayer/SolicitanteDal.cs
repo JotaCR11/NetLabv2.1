@@ -53,11 +53,12 @@ namespace DataLayer
             return dataTable.Rows.Count > 0;
         }
 
-        public bool GetCodigoSolicitantePorCodigo(string CodigoColegio)
+        public bool GetCodigoSolicitantePorCodigo(string CodigoColegio, int idEstablecimiento)
         {
             //bool Resultado = false;
             var objCommand = GetSqlCommand("pNLS_SolicitantePorCodigoColegio");
             InputParameterAdd.Varchar(objCommand, "CodigoColegio", CodigoColegio);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
             DataTable dataTable = Execute(objCommand);
             return dataTable.Rows.Count > 0;
         }
@@ -117,7 +118,8 @@ namespace DataLayer
                     {
                         idSolicitante = Converter.GetInt(row, "IdSolicitnte"),
                         CodigoUnico = Converter.GetString(row, "CodigoColegio"),
-                        Nombres = Converter.GetString(row, "Nombres")
+                        Nombres = Converter.GetString(row, "Nombres"),
+                        Establecimiento = Converter.GetString(row, "Establecimiento")
                     };
                     result.Add(solicitante);
                 }

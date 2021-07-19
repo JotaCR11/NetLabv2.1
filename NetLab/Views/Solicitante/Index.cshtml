@@ -44,22 +44,28 @@
                     <th>
                         Solicitante
                     </th>
+                    <th>
+                        Establecimiento
+                    </th>
                     <th>Editar</th>
                 </tr>
             </thead>
             @foreach (var item in Model)
             {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.CodigoUnico)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Nombres)
-                    </td>
-                    <td>
-                        @Html.ActionLink(" ", "Edit", new { idSolicitante = item.idSolicitante }, new { id = "editDialog", @class = "btn btn-default btn-block fa fa-pencil-square-o editDialog" })
-                    </td>
-                </tr>
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CodigoUnico)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombres)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Establecimiento)
+            </td>
+            <td>
+                @Html.ActionLink(" ", "Edit", new { idSolicitante = item.idSolicitante }, new { id = "editDialog", @class = "btn btn-default btn-block fa fa-pencil-square-o editDialog" })
+            </td>
+        </tr>
             }
 
         </table>

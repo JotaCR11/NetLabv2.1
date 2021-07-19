@@ -2928,9 +2928,9 @@ namespace NetLab.Controllers
             return PartialView("_Solicitante");
         }
 
-        public bool ValidarCodigoColegio(string codigoColegio)
+        public bool ValidarCodigoColegio(string codigoColegio, int idEstablecimiento)
         {
-            return new SolicitanteBl().GetCodigoSolicitantePorCodigo(codigoColegio);
+            return new SolicitanteBl().GetCodigoSolicitantePorCodigo(codigoColegio, idEstablecimiento);
         }
 
         //private void LoadSolicitantes()
