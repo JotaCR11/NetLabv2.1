@@ -376,6 +376,7 @@ namespace Core.Modelo
             //Fecha cuando evaluador finaliza el panel y queda listo para que evaluado ingrese sus resultados
             public string FechaRecepcion { get; set; }
             public string FechaFinalizacionEvaluado { get; set; }
+            public string FechaRegistroResultadosEvaluado { get; set; }
             public string PanelCodigo { get; set; }
             //COVID
             public decimal ResultadoCovid { get; set; }
