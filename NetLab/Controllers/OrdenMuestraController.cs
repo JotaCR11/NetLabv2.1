@@ -1905,21 +1905,21 @@ namespace NetLab.Controllers
             return RedirectToAction("BusquedaMuestrasIngresadas");
         }
 
-        public JsonResult ValidarFechas(string codigoorden, string[] fecharegistro, string[] horaregistro)
+        public JsonResult ValidarFechas(string codigoorden, List<string> fecharegistro, string[] horaregistro)
         {
             OrdenBl ordenBl = new OrdenBl();
             Orden orden = ordenBl.ObtenerOrdenPorCodigoOrden(codigoorden);
             List<DateTime> fechasRecepcion = new List<DateTime>();
 
-            for (int i = 0; i < fecharegistro.Length; i++)
+            for (int i = 0; i < fecharegistro.Count; i++)
             {
                 var fecha = fecharegistro[i].Split('/');
                 var hora = horaregistro[i].Split(':');
 
-                var stringyear = (fecha[2]).Replace("\"]", string.Empty);
-                var stringday = (fecha[0]).Replace("[\"", string.Empty);
-                var stringhora = (hora[0]).Replace("[\"", string.Empty);
-                var stringminuto = (hora[1]).Replace("\"]", string.Empty);
+                var stringyear = (fecha[2]).Replace("]", string.Empty);
+                var stringday = (fecha[0]).Replace("[", string.Empty);
+                var stringhora = (hora[0]).Replace("[", string.Empty);
+                var stringminuto = (hora[1]).Replace("]", string.Empty);
                 var fecharecepcion = new DateTime(Convert.ToInt32(stringyear), Convert.ToInt32(fecha[1]), Convert.ToInt32(stringday), Convert.ToInt32(stringhora), Convert.ToInt32(stringminuto), 0);
                 fechasRecepcion.Add(fecharecepcion);
             }

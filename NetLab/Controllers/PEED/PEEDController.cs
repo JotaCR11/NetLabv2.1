@@ -773,7 +773,7 @@ namespace NetLab.Controllers
             ViewBag.genes = seleccionados;
             ViewData["nombre"] = nombre;
             var values = Enum.GetValues(typeof(GenOpciones)).Cast<int>().ToList();
-            preseleccion = values.FirstOrDefault(x => !seleccionados.Any(y => y == x) && x != 0);
+            preseleccion = values.FirstOrDefault(x => !seleccionados.Any(y => y == x));// && x != 0);
             return PartialView("_GenOpciones", preseleccion);
         }
     }
