@@ -267,8 +267,10 @@
         $("#btnGuardarRecepcion").click(function (e) {
             e.preventDefault();
             $("#vfecharecdivid").hide();
-            var fechasrecepcion = [];
-            fechasrecepcion = $("input[name^='fechaRecepcion']").map(function () { return $(this).val(); }).get();
+            //var fechasrecepcion = [];
+            //$("input[name^='fechaRecepcion']").map(function () { return $(this).val(); }).get();
+            //$("input[name^='horaRecepcion']").map(function () { return $(this).val(); }).get();
+            var fechasrecepcion = $("input[name^='fechaRecepcion']").map(function () { return $(this).val(); }).get();
             var horasrecepcion = $("input[name^='horaRecepcion']").map(function () { return $(this).val(); }).get();
             console.log("-fechasrecepcion: ", fechasrecepcion);
             console.log("-horasrecepcion: ", horasrecepcion);
@@ -277,7 +279,8 @@
                 type: 'GET',
                 contentType: 'application/json',
                 dataType: "json",
-                data: { codigoorden: '@Model.codigoOrden', fecharegistro: JSON.stringify(fechasrecepcion), horaregistro: JSON.stringify(horasrecepcion) },
+                traditional: true,
+                data: { codigoorden: '@Model.codigoOrden', fecharegistro: fechasrecepcion, horaregistro: horasrecepcion },
                 success: function (respdatos) {
                     if (respdatos.val1) {//validacion fecha recepcion vs fecha coleccion(OrdenMuestra.fechaColeccion)
                         $("#vfecharecdivid").show();

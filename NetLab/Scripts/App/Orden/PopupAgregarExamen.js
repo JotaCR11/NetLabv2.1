@@ -42,8 +42,13 @@ function agregarEventosPopupEnfermedadExamen(x) {
                 }, {
                     placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias con el texto"
                 }).change(function () {
-                    //examen en qa: 7390f6ef-786f-4c09-8a35-338aa085b014
-                    if (idEnfermedad == "1005680" && $("#idExamen").val() == "634dc0f9-d65d-464c-a14b-84cbf33e890d") {
+                    //examen en qa
+					////variante de preocupacion: 7390f6ef-786f-4c09-8a35-338aa085b014
+                    ////secuenciacion genomica: 109dc5af-faed-4fae-a47e-2fa9ef405cc5
+					//examen en prod
+					////variante de preocupacion: 634dc0f9-d65d-464c-a14b-84cbf33e890d
+					////secuenciacion genomica: b0cdfeb3-c764-4e2b-abed-02e103098376
+                    if (idEnfermedad == "1005680" && ($("#idExamen").val() == "634dc0f9-d65d-464c-a14b-84cbf33e890d" || $("#idExamen").val() == "b0cdfeb3-c764-4e2b-abed-02e103098376")) {
                         $("body #divvaloresverificador").show();
                     } else {
                         $("body #divvaloresverificador").hide();

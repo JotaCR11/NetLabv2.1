@@ -88,7 +88,7 @@
                                 <label>Gen 1</label>
                             </div>
                             <div class="col-xs-6 col-md-8">
-                                <input type="text" class="form-control" id="Gen1Ct" name="Gen1Ct" value="@Model.Gen1Ct" />
+                                <input type="text" class="form-control solodecimales" id="Gen1Ct" name="Gen1Ct" value="@Model.Gen1Ct" autocomplete="off" />
                             </div>
                         </div>
                         <div style="clear:both;">
@@ -96,7 +96,7 @@
                                 <label>Gen 2</label>
                             </div>
                             <div class="col-xs-6 col-md-8">
-                                <input type="text" class="form-control" id="Gen2Ct" name="Gen2Ct" value="@Model.Gen2Ct" />
+                                <input type="number" min="0" max="100" pattern="^\d*(\.\d{0,2})?$" class="form-control solodecimales" id="Gen2Ct" name="Gen2Ct" value="@Model.Gen2Ct" />
                             </div>
                         </div>
                         <div style="clear:both;">
@@ -185,6 +185,58 @@
                     cargargen3();
                 }
             });
+        });
+
+        $('.solodecimales').keypress(function (event) {
+            //console.log("this.val() :", $(this).val());
+            //console.log("this.val().length :", $(this).val().length);
+            //console.log("this.val().indexOf . :", $(this).val().indexOf('.'));
+            //console.log("event.which :", event.which);
+            //var decimales = ($(this).val().match(/./g) || []).length;
+            //console.log("decimales . : ", decimales);
+            //if (decimales > 1 || (($(this).val().length == 0 && event.which == 46 && $(this).val().indexOf('.') == -1) &&
+            //    ((event.which < 48 || event.which > 57) &&
+            //        (event.which != 0 && event.which != 8)))) {
+            //    console.log("222222");
+            //    $(this).val().slice(0, -1)
+            //    event.preventDefault();
+            //}
+
+            //var text = $(this).val();
+            //console.log("text: ", text);
+            //console.log("text.indexOf . :", text.indexOf('.').length);
+            //if ((text.indexOf('.') != -1) &&
+            //    (text.substring(text.indexOf('.')).length > 2) &&
+            //    (event.which != 0 && event.which != 8) &&
+            //    ($(this)[0].selectionStart >= text.length - 2)) {
+            //    event.preventDefault();
+            //}
+            ////var separados = $(this).val().split('.');
+
+            ////if ((event.which != 46 || $(this).val().indexOf('.') != -1) &&
+            ////    ((event.which < 48 || event.which > 57) &&
+            ////        (event.which != 0 && event.which != 8))) {
+            ////    event.preventDefault();
+            ////}
+
+            ////var text = $(this).val();
+
+            ////if ((text.indexOf('.') != -1) &&
+            ////    (text.substring(text.indexOf('.')).length > 2) &&
+            ////    (event.which != 0 && event.which != 8) &&
+            ////    ($(this)[0].selectionStart >= text.length - 2)) {
+            ////    event.preventDefault();
+            ////}
+            var input = $(this);
+            var oldVal = input.val();
+            var regex = new RegExp(input.attr('pattern'), 'g');
+
+            setTimeout(function () {
+                var newVal = input.val();
+                if (!regex.test(newVal)) {
+                    input.val(oldVal);
+                }
+            }, 0);
         });
     });
 </script>

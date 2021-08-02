@@ -1069,6 +1069,7 @@ namespace Core.Dominio.Repositorios
             string labEvaluadoCodigo = string.Empty;
             DateTime? fechafinalizacionPanel = null;
             DateTime? fechafinalizacionPanelLab = null;
+            DateTime? fecharegistroresultadosPanelLab = null;
             string codigoPanel = string.Empty;
             using (var db = DBContext.GetInstance())
             {
@@ -1076,12 +1077,13 @@ namespace Core.Dominio.Repositorios
 
                 var evaluacion = db.Query<PEEDEvaluacion>()
                         .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
-                labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;// + " - " + panelLaboratorio.LaboratorioEvaluado.Direccion;
+                labEvaluado =$"{panelLaboratorio.LaboratorioEvaluado.CodigoUnico} - {panelLaboratorio.LaboratorioEvaluado.Nombre}";
                 labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
                 materiales = db.Query<PEEDPanelLaboratorioMaterialCovid>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
                 fechafinalizacionPanelLab = panelLaboratorio.FechaFinalizacion;
                 fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
                 codigoPanel = panelLaboratorio.Panel.NroCodigo;
+                fecharegistroresultadosPanelLab = panelLaboratorio.FechaRegistro;
             }
             
             materiales.ForEach(material =>
@@ -1130,7 +1132,7 @@ namespace Core.Dominio.Repositorios
             concordancia.Concordancia = porcentajeconcordancia;
             concordancia.Sensibilidad = sensibilidad;
             concordancia.Especificidad = especificidad;
-
+            concordancia.FechaRegistroResultadosEvaluado = fecharegistroresultadosPanelLab.Value.ToString("MM/dd/y");
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDCOVIDResultados>, List<PEEDPanelLaboratorioMaterialCovid>>(concordancia, resultados, materiales);
         }
 
