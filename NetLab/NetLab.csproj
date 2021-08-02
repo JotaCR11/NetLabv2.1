@@ -1527,6 +1527,7 @@
     <Content Include="Views\InventarioMTV\SeguimientoMTV.cshtml" />
     <Content Include="Views\InventarioMTV\ModeloSolicitudMTV.cshtml" />
     <Content Include="Views\InventarioMTV\MonitoreoInventarioMTV.cshtml" />
+    <Content Include="Views\Examen\ExamenPlataforma.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
