@@ -7,6 +7,8 @@
 @{
     Layout = null;
     var Texto = "";
+    int sars = 0; 
+    int panelsars = 0;
     string mensajeobservacion = string.Empty;
     string mensajeResultadoSars = string.Empty;
     int bSars = 0;
@@ -28,6 +30,17 @@
     }
 
     int idhla = (ViewBag.idhla == Model.Examenes[0].idExamen) ? 1 : 0;
+
+    if (System.Configuration.ConfigurationManager.AppSettings["useConnectionProd"] == "true")
+    {
+        sars = 2672;
+        panelsars = 2690;
+    }
+    if (System.Configuration.ConfigurationManager.AppSettings["useConnectionQA"] == "true")
+    {
+        sars = 2663;
+        panelsars = 2937;
+    }
 }
 <!DOCTYPE html>
 <html>
@@ -83,9 +96,9 @@
                     </div>
                     <div>
                         @*@if (Model.Laboratorio.IdDisa != "0 ")
-                        {
-                        <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
-                        }*@
+                            {
+                            <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
+                            }*@
                         @if (Model.Laboratorio.CodigoInstitucion == 12)
                         {
                             if (Model.Laboratorio.CodigoUnico == "00011875")
@@ -102,17 +115,17 @@
                             }
 
                             @*if (Model.Laboratorio.IdDisa != "6 ")
-                            {
-                                <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                            }
-                            else if (Model.Laboratorio.CodigoUnico == "00011875")
-                            {
-                                <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                            }
-                            else
-                            {
-                                <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
-                            }*@
+                                {
+                                    <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                                }
+                                else if (Model.Laboratorio.CodigoUnico == "00011875")
+                                {
+                                    <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                                }
+                                else
+                                {
+                                    <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
+                                }*@
                         }
                         else if (Model.Laboratorio.CodigoInstitucion == 17)
                         {
@@ -399,7 +412,7 @@
                                     {
                                         if (item.nroInforme != 0)
                                         {
-                                            Texto = "Este informe reemplaza al Informe Nro: " + item.nroInforme;
+                                            Texto = "Este informe reemplaza al Informe Nro: " + item.nroInforme + ", donde se realizó el cambio de resultado solicitado.";
                                         }
                                     }
                                 }
@@ -446,9 +459,7 @@
                                                                 if (!string.IsNullOrEmpty(opcion.GlosaParent))
                                                                 {
                                                                     <div>
-
                                                                         <u>
-                                                                            123
                                                                             @Html.DisplayFor(modelItem => opcion.GlosaParent)
                                                                         </u>
 
@@ -570,7 +581,7 @@
                                                                             </div>
                                                                             @*<br />*@
                                                                         }
-                                                                        if (ValOpcion3.IdAnalitoOpcionResultado == 2663)
+                                                                        if (ValOpcion3.IdAnalitoOpcionResultado == sars)
                                                                         {
                                                                             mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion3.Glosa.ToString();
                                                                             bSars = 1;
@@ -600,7 +611,7 @@
                                                                                         </p>
                                                                                     </div>
                                                                                 }
-                                                                                if (ValOpcion5.IdAnalitoOpcionResultado == 2937)
+                                                                                if (ValOpcion5.IdAnalitoOpcionResultado == panelsars)
                                                                                 {
                                                                                     mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion5.Glosa.ToString();
                                                                                     bSarsPanel = 1;
@@ -692,12 +703,12 @@
                 }
 
                 @*<div style="text-align:left; padding-left:10px;padding-right:10px;">
-                    INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
-                    <br />
-                    FECHA DE PRUEBA RÁPIDA: 30/03/2020
-                    <br />
-                    RESULTADO: IgG REACTIVO
-                </div>*@
+                        INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
+                        <br />
+                        FECHA DE PRUEBA RÁPIDA: 30/03/2020
+                        <br />
+                        RESULTADO: IgG REACTIVO
+                    </div>*@
             </div><br /><br /><br />
             if (!string.IsNullOrWhiteSpace(mensajeobservacion))
             {
@@ -708,16 +719,16 @@
         }
 
         @*<br />
-          <br />
-        <div class="block">
-          <div class="column2-right">
-          <div class="column2-right">
-          <div>
-          <span style="font-size:small">Lab. Verificador: </span>@Model.Orden.EstablecimientoDestino
-          </div>
-          </div>
-          </div>
-          </div>*@
+              <br />
+            <div class="block">
+              <div class="column2-right">
+              <div class="column2-right">
+              <div>
+              <span style="font-size:small">Lab. Verificador: </span>@Model.Orden.EstablecimientoDestino
+              </div>
+              </div>
+              </div>
+              </div>*@
         @*<div style="height: 50px"></div>*@
         <div class="block">
             <div class="column2-left" style="margin-top: 25px !important;">
@@ -777,7 +788,7 @@
         {
             <div style="height: 88px"></div>
             <div class="block" style="text-align:left; padding-left:10px;padding-right:10px;">
-            @*<div class="block" style="text-align:left">*@
+                @*<div class="block" style="text-align:left">*@
                 <b>Método de ensayo:2</b>
                 <br />
                 La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
@@ -790,8 +801,8 @@
             </div>
         }
     </div>
-    
-    
+
+
 </body>
 </html>
 
