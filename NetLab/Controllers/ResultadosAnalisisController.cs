@@ -1379,16 +1379,16 @@ namespace NetLab.Controllers
                     //var res = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(LstJsonRes);
                     foreach (var item2 in LstJsonRes.GroupBy(x => x.IdOrdenResultadoAnalito))
                     {
-                        string serializedObject = JsonConvert.SerializeObject(item2.ToList());
+                        //string serializedObject = JsonConvert.SerializeObject(item2.ToList());
                         //List<Model.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(item);
 
                         var analito = new OrdenResultadoAnalito
                         {
                             idOrdenResultadoAnalisis = item2.Key,
-                            resultado = serializedObject,
+                            resultado = JsonConvert.SerializeObject(item2.ToList()),
                             idExamenMetodo = 550,//,549
                             observacion = "",
-                            convResultado = new OrdenDal().RetornaResultado(new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(LstJsonRes)),
+                            convResultado = "",//new OrdenDal().RetornaResultado(new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(LstJsonRes)),
                             RegistroyFinalizacion = 1
                         };
 
