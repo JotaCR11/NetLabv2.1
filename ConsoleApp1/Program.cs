@@ -16,7 +16,7 @@ namespace FichasNetLab
             string targetPath = @"D:\fichas";
             string[] Files =
             {
-                "ISLESAAOGL"
+                "ISLESAARWN"
             };
             foreach (var item in Files)
             {

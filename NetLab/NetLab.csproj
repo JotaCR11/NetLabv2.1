@@ -1527,6 +1527,8 @@
     <Content Include="Views\InventarioMTV\SeguimientoMTV.cshtml" />
     <Content Include="Views\InventarioMTV\ModeloSolicitudMTV.cshtml" />
     <Content Include="Views\InventarioMTV\MonitoreoInventarioMTV.cshtml" />
+    <Content Include="Views\InventarioMTV\_AsginarEESSLocalMTV.cshtml" />
+    <Content Include="Views\InventarioMTV\_ConfirmarFechaRecojoDatoCourier.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

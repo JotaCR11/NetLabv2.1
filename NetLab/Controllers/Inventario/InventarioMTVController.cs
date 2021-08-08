@@ -124,8 +124,14 @@ namespace NetLab.Controllers
 
             return "";
         }
+        [HttpPost]
         public void ConfirmarFechaRecojoMtv(string idSolicitudMTV)
         {
+            byte[] img = null;
+            if (Request.Files["imgPersonalRecojo"] != null && Request.Files["imgPersonalRecojo"].ContentLength > 0)
+            {
+                img = FileHelpers.GetBytes(Request.Files["imgPersonalRecojo"]);
+            }
             _IinventarioBL.ConfirmarFechaRecojoMtv(Guid.Parse(idSolicitudMTV));
         }
 
@@ -272,6 +278,16 @@ namespace NetLab.Controllers
                 dateTo = DateTime.ParseExact(fechaHasta, "dd/MM/yyyy", CultureInfo.InvariantCulture);
 
             return _IinventarioBL.MonitoreoInventarioMTV(Establecimiento, dateFrom, dateTo);
+        }
+        [HttpPost]
+        public ActionResult ConfirmarFechaResultado(string id,string codigoSolicitud)
+        {
+            var SolicitudMtv = new SolicitudMTV
+            {
+                idSolicitudMTV = Guid.Parse(id),
+                codigoSolicitudMTV = codigoSolicitud
+            };
+            return PartialView("_ConfirmarFEchaRecojoDatoCourier", SolicitudMtv);
         }
     }
 }

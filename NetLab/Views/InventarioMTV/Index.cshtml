@@ -136,7 +136,7 @@
                     </button>
                 </td>
                 <td style="text-align:center">
-                    @if (item.confirmarFechaRecojo == "1" && item.fechaAsignaMTV == null)
+                    @if (item.confirmarFechaRecojo == "1")
                     {
                         <button type="button" class="btn btn-danger"
                                 onclick="DespacharMtv('@item.idSolicitudMTV', '@item.codigoSolicitudMTV')"
@@ -145,12 +145,12 @@
                             <h4> <span class="label">DESPACHO</span></h4>
                         </button>
                     }
-                    @*else
+                    else
                     {
                         <button type="button" class="btn btn-success">
                             <h4> <span class="label">DESPACHADO</span></h4>
                         </button>
-                    }*@
+                    }
                 </td>
             </tr>
         }
