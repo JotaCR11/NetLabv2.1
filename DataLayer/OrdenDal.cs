@@ -55,6 +55,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "solicitante", orden.solicitante);
             InputParameterAdd.DateTime(objCommand, "fechaSolicitud", fechaSolicitud);
             InputParameterAdd.DateTime(objCommand, "fechaRecepcionRomINS", orden.fechaIngresoINS);
+            InputParameterAdd.DateTime(objCommand, "horaRecepcionRomINS", orden.HoraIngresoINS);
             InputParameterAdd.DateTime(objCommand, "fechaReevaluacionFicha", orden.fechaReevaluacionFicha);
             InputParameterAdd.Int(objCommand, "estatus", orden.estatus);
             InputParameterAdd.Varchar(objCommand, "codigoOrden", orden.codigoOrden);
@@ -310,7 +311,8 @@ namespace DataLayer
         }
         public OrdenMuestra InsertOrdenMuestraKobo(OrdenMuestra ordenMuestra, int idEstablecimiento)
         {
-            try {
+            try
+            {
                 var objCommand = GetSqlCommand("pNLI_OrdenMuestra_Kobo");
                 InputParameterAdd.Guid(objCommand, "idOrdenMuestra", ordenMuestra.idOrdenMuestra);
                 InputParameterAdd.Guid(objCommand, "idOrden", ordenMuestra.idOrden);
@@ -3442,8 +3444,8 @@ namespace DataLayer
             ExecuteNonQuery(objCommand);
         }
 
-        public DataTable GetOrdenesConsultaExternaLabDestino(int idUsuario, int idEstablecimiento, int tipoFecha, 
-            string fechaDesde, string fechaHasta, string codigoOrden, string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen, 
+        public DataTable GetOrdenesConsultaExternaLabDestino(int idUsuario, int idEstablecimiento, int tipoFecha,
+            string fechaDesde, string fechaHasta, string codigoOrden, string codigoMuestra, string nroDocumento, int idEnfermedad, string idExamen,
             string nombrePaciente, string apellidoPaterno, string apellidoMaterno, int esDatoClinico)
         {
             var objCommand = GetSqlCommand("pNLS_ConsultaResultadosLabDestino");
@@ -3464,7 +3466,7 @@ namespace DataLayer
             DataTable dataTable = Execute(objCommand);
             if (dataTable.Rows.Count == 0)
             {
-                dataTable.TableName= "Base Resultados";
+                dataTable.TableName = "Base Resultados";
             }
             return dataTable;
         }
@@ -3481,7 +3483,7 @@ namespace DataLayer
                     comando.CommandType = System.Data.CommandType.StoredProcedure;
                     //comando.BeginExecuteNonQuery();
                     comando.Parameters.Add(new SqlParameter("@idLaboratorio", System.Data.SqlDbType.Int)).Value = idLaboratorio;
-                    
+
                     comando.CommandTimeout = 0;
                     try
                     {
@@ -3525,6 +3527,73 @@ namespace DataLayer
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Por ahora esta devolviendo solo OrdenExamen y OrdenMuestra
+        /// </summary>
+        /// <param name="codigoorden"></param>
+        /// <returns></returns>
+        public Orden ObtenerOrdenPorCodigoOrden(string codigoorden)
+        {
+            var objCommand = GetSqlCommand("pNLS_OrdenCompletaByCodigoOrden");
+            InputParameterAdd.Varchar(objCommand, "codigoorden", codigoorden);
+            DataSet dataSet = ExecuteDataSet(objCommand);
+
+            DataTable ordenExamenDataTable = dataSet.Tables[0];
+            DataTable ordenMuestraDataTable = dataSet.Tables[1];
+            Orden orden = new Orden();
+
+            #region OrdenExamen
+            orden.ordenExamenList = new List<OrdenExamen>();
+            foreach (DataRow row in ordenExamenDataTable.Rows)
+            {
+                OrdenExamen ordenExamen = new OrdenExamen();
+                ordenExamen.idOrdenExamen = Converter.GetGuid(row, "idOrdenExamen");
+                ordenExamen.Enfermedad = new Enfermedad();
+                ordenExamen.Enfermedad.idEnfermedad = Converter.GetInt(row, "enfermedad_idEnfermedad");
+                ordenExamen.Enfermedad.nombre = Converter.GetString(row, "enfermedad_nombre");
+                ordenExamen.Enfermedad.Snomed = Converter.GetString(row, "snomed");
+                ordenExamen.Examen = new Examen();
+                ordenExamen.Examen.nombre = Converter.GetString(row, "examen_nombre");
+                ordenExamen.Examen.idExamen = Converter.GetGuid(row, "examen_idExamen");
+                ordenExamen.Examen.PruebaRapida = Converter.GetInt(row, "iPruebaRapida");
+                ordenExamen.estatusE = Converter.GetInt(row, "estatusE");
+                ordenExamen.ordenMuestraList = new List<OrdenMuestra>();
+                orden.ordenExamenList.Add(ordenExamen);
+            }
+            #endregion
+
+            #region OrdenMuestra
+            orden.ordenMuestraList = new List<OrdenMuestra>();
+            foreach (DataRow row in ordenMuestraDataTable.Rows)
+            {
+                OrdenMuestra ordenMuestra = new OrdenMuestra();
+                ordenMuestra.idOrdenMuestra = Converter.GetGuid(row, "idOrdenMuestra");
+                ordenMuestra.MuestraCodificacion = new MuestraCodificacion();
+                ordenMuestra.MuestraCodificacion.codificacion = Converter.GetString(row, "muestracodificacion_codificacion");
+                ordenMuestra.TipoMuestra = new TipoMuestra();
+                ordenMuestra.TipoMuestra.nombre = Converter.GetString(row, "tipomuestra_nombre");
+                ordenMuestra.TipoMuestra.idTipoMuestra = Converter.GetInt(row, "idTipoMuestra");
+                ordenMuestra.fechaColeccion = Converter.GetDateTime(row, "fechaColeccion");
+                string[] horaColeccion = Converter.GetString(row, "horaColeccion").Split(':');
+                ordenMuestra.horaColeccion = new DateTime(ordenMuestra.fechaColeccion.Year, ordenMuestra.fechaColeccion.Month, ordenMuestra.fechaColeccion.Day, Convert.ToInt32(horaColeccion[0]), Convert.ToInt32(horaColeccion[1]), Convert.ToInt32(horaColeccion[2]));
+                ordenMuestra.ordenExamenList = new List<OrdenExamen>();
+                orden.ordenMuestraList.Add(ordenMuestra);
+            }
+            #endregion
+
+            return orden;
+        }
+        public bool ObtenerFechasOrdenesValidadasCovid(Guid idpaciente, DateTime dtIngresoINS)
+        {
+            List<DateTime> LstDato = new List<DateTime>();
+            var objCommand = GetSqlCommand("pNLS_FechasOrdenesValidadasCovid");
+            InputParameterAdd.Guid(objCommand, "idpaciente", idpaciente);
+            InputParameterAdd.DateTime(objCommand, "fechaingresorom", dtIngresoINS);
+            string respuesta = objCommand.ExecuteScalar().ToString();
+
+            return !string.IsNullOrWhiteSpace(respuesta) && respuesta != "0";
         }
     }
 }

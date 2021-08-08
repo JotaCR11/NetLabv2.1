@@ -1043,6 +1043,7 @@ namespace NetLab.Controllers
         public ActionResult SeleccionarCategoria(int usuariocategoria)
         {
             Session["UsuarioCategoriaSeleccionado"] = usuariocategoria;
+            Session["menuData"] = null;
             return RedirectToAction("Index", "Home");
         }
     }

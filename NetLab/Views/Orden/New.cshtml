@@ -413,7 +413,8 @@
                 <div class="div-row">
                     @Html.LabelFor(model => model.fechaIngresoINS, new { @class = "-label- col-xs-12 col-sm-1 col-md-1 col-lg-1" })
                     <div class="col-xs-12 col-sm-2 col-md-2 col-lg-2" style="display:flex">
-                        @Html.TextBoxFor(model => model.fechaIngresoINS, "{0:dd/MM/yyyy}", new { @class = "form-control  input-sm datepickerMaxValue dateOnly", Style = "width: 105px;", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                        @Html.TextBoxFor(model => model.fechaIngresoINS, "{0:dd/MM/yyyy}", new { @class = "form-control input-sm datepickerMaxValue dateOnly", Style = "width: 105px;", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                        @Html.TextBoxFor(model => model.HoraIngresoINS, "{0:HH:mm}", new { @id = "HoraIngresoINS", @class = "form-control horaingresoins", Style = "width: 105px;", autocomplete = "off", placeholder = "HH:mm" })
                     </div>
                     @Html.LabelFor(model => model.fechaReevaluacionFicha, new { @class = "-label- col-xs-3 col-sm-3 col-md-1 col-lg-2" })
                     <div class="col-sm-9 col-md-3 col-lg-3" style="display:flex">
@@ -760,13 +761,16 @@
     @*<br /><br /><br /><br /><br /><br />*@
 <div style="padding-top:20px !important;">
     <div id="vfrdivid" class="alert alert-danger" role="alert" style="display:none;">
-        <strong>Inválido!</strong> La fecha de obtención no debe ser mayor a 48 horas respecto a la fecha actual.
+        <strong>Inválido!</strong> La fecha de obtención no debe ser mayor a 24 horas respecto a la fecha actual.
     </div>
     <div id="vfrfodivid" class="alert alert-danger" role="alert" style="display:none;">
-        <strong>Inválido!</strong> La fecha de obtención y la fecha de ingreso ROM-INS no deben tener una diferencia mayor a 48 horas.
+        <strong>Inválido!</strong> La fecha de obtención y la fecha de ingreso ROM-INS no deben tener una diferencia mayor a 24 horas.
     </div>
     <div id="vfrfadivid" class="alert alert-danger" role="alert" style="display:none;">
-        <strong>Inválido!</strong> La fecha de ingreso ROM-INS no deben tener una diferencia mayor a 48 horas respecto a la fecha actual.
+        <strong>Inválido!</strong> La fecha de ingreso ROM-INS no deben tener una diferencia mayor a 24 horas respecto a la fecha actual.
+    </div>
+    <div id="vfrfafuturadivid" class="alert alert-danger" role="alert" style="display:none;">
+        <strong>Inválido!</strong> La fecha de ingreso ROM-INS no debe ser mayor a la fecha actual.
     </div>
     @if (string.IsNullOrWhiteSpace(Model.codigoOrden))
     {
@@ -873,6 +877,11 @@
             $(".datepickerExtension").setDefaultDatePicker();
             SetDateOnly();
             $(".dtfechaobtencion").setDatePickerWithMaxValue();
+            $(".horaingresoins").timeEntry({ show24Hours: true });
+            myDate = new Date();
+            var hora = (myDate.getHours() >= 10) ? myDate.getHours() : "0" + myDate.getHours();
+            var minutos = (myDate.getMinutes() >= 10) ? myDate.getMinutes() : "0" + myDate.getMinutes();
+            $(".horaingresoins").val(hora + ":" + minutos);
 
             $("#limpiarcache").click(function() {
                 $.ajax({

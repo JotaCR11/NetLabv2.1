@@ -244,14 +244,12 @@
         }
 
         function ObtenerMaterialesCovid(inicial) {
-            debugger;
             $.ajax({
                 url: URL_BASE + "PEED/ObtenerMaterialesEvaluadoCovid",
                 type: 'GET',
                 contentType: 'application/json',
                 data: { IdPanelLaboratorio: $("#IdPanelLaboratorio").val(), inicial: inicial, filtro: "" },
                 error: function (xhr, status, error) {
-                    debugger;
                     console.log(xhr.responseText);
 
                 },
