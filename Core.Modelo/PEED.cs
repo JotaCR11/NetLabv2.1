@@ -217,6 +217,8 @@ namespace Core.Modelo
             public string Gen3Ct { get; set; }
             public GenControlInternoOpciones ControlInterno { get; set; }
             public string ControlInternoCt { get; set; }
+            public GenOpciones Gen4 { get; set; }
+            public string Gen4Ct { get; set; }
         }
         [PrimaryKey("IdPanelLaboratorioMaterialCovid", AutoIncrement = true)]
         public class PEEDPanelLaboratorioMaterialCovid : PEEDBase
@@ -245,6 +247,9 @@ namespace Core.Modelo
             public string Gen2CtEvaluado { get; set; }
             public GenOpciones Gen3Evaluado { get; set; }
             public string Gen3CtEvaluado { get; set; }
+
+            public GenOpciones Gen4Evaluado { get; set; }
+            public string Gen4CtEvaluado { get; set; }
             public GenControlInternoOpciones ControlInternoEvaluado { get; set; }
             public string ControlInternoCtEvaluado { get; set; }
             [Ignore]
@@ -413,12 +418,14 @@ namespace Core.Modelo
             public string PanelCtS { get; set; }
             public string PanelCtORF1ab { get; set; }
             public string PanelCtE { get; set; }
+            public string PanelCtN { get; set; }
             public string PanelCtControlInterno { get; set; }
             public string EvaluadoResultado { get; set; }
             public string EvaluadoCtRdRp { get; set; }
             public string EvaluadoCtS { get; set; }
             public string EvaluadoCtORF1ab { get; set; }
             public string EvaluadoCtE { get; set; }
+            public string EvaluadoCtN { get; set; }
             public string EvaluadoCtControlInterno { get; set; }
         }
     }

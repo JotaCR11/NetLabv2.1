@@ -932,10 +932,12 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.Gen1 = material.Gen1;
                 dbmaterial.Gen2 = material.Gen2;
                 dbmaterial.Gen3 = material.Gen3;
+                dbmaterial.Gen4 = material.Gen4;
                 dbmaterial.ControlInterno = material.ControlInterno;
                 dbmaterial.Gen1Ct = material.Gen1Ct;
                 dbmaterial.Gen2Ct = material.Gen2Ct;
                 dbmaterial.Gen3Ct = material.Gen3Ct;
+                dbmaterial.Gen4Ct = material.Gen4Ct;
                 dbmaterial.ControlInternoCt = material.ControlInternoCt;
                 db.Update(dbmaterial);
             }
@@ -1052,10 +1054,12 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.Gen1Evaluado = material.Gen1Evaluado;
                 dbmaterial.Gen2Evaluado = material.Gen2Evaluado;
                 dbmaterial.Gen3Evaluado = material.Gen3Evaluado;
+                dbmaterial.Gen4Evaluado = material.Gen4Evaluado;
                 dbmaterial.ControlInternoEvaluado = material.ControlInternoEvaluado;
                 dbmaterial.Gen1CtEvaluado = material.Gen1CtEvaluado;
                 dbmaterial.Gen2CtEvaluado = material.Gen2CtEvaluado;
                 dbmaterial.Gen3CtEvaluado = material.Gen3CtEvaluado;
+                dbmaterial.Gen4CtEvaluado = material.Gen4CtEvaluado;
                 dbmaterial.ControlInternoCtEvaluado = material.ControlInternoCtEvaluado;
                 db.Update(dbmaterial);
             }
@@ -1092,16 +1096,19 @@ namespace Core.Dominio.Repositorios
                 {
                     CodigoMuestra = material.MaterialEvaluador.NroCodigo,
                     PanelResultado = material.Respuesta == "1"? "POSITIVO" : "NEGATIVO",
-                    PanelCtRdRp = material.MaterialEvaluador.Gen1 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen3Ct : string.Empty)),
-                    PanelCtE = material.MaterialEvaluador.Gen1 == GenOpciones.E ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.E ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.E ? material.MaterialEvaluador.Gen3Ct : string.Empty)),
-                    PanelCtORF1ab = material.MaterialEvaluador.Gen1 == GenOpciones.ORF ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.ORF ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.ORF ? material.MaterialEvaluador.Gen3Ct : string.Empty)),
-                    PanelCtS = material.MaterialEvaluador.Gen1 == GenOpciones.S ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.S ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.S ? material.MaterialEvaluador.Gen3Ct : string.Empty)),
+                    PanelCtRdRp = material.MaterialEvaluador.Gen1 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtE = material.MaterialEvaluador.Gen1 == GenOpciones.E ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.E ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.E ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtORF1ab = material.MaterialEvaluador.Gen1 == GenOpciones.ORF ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.ORF ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.ORF ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtS = material.MaterialEvaluador.Gen1 == GenOpciones.S ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.S ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.S ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtN = material.MaterialEvaluador.Gen1 == GenOpciones.S ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.S ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.S ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
                     PanelCtControlInterno = material.MaterialEvaluador.ControlInternoCt,
+
                     EvaluadoResultado = material.Respuesta == "1" ? "POSITIVO" : "NEGATIVO",
-                    EvaluadoCtRdRp = material.Gen1Evaluado == GenOpciones.RdRp ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.RdRp ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.RdRp ? material.Gen3CtEvaluado : string.Empty)),
-                    EvaluadoCtE = material.Gen1Evaluado == GenOpciones.E ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.E ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.E ? material.Gen3CtEvaluado : string.Empty)),
-                    EvaluadoCtORF1ab = material.Gen1Evaluado == GenOpciones.ORF ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.ORF ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.ORF ? material.Gen3CtEvaluado : string.Empty)),
-                    EvaluadoCtS = material.Gen1Evaluado == GenOpciones.S ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.S ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.S ? material.Gen3CtEvaluado : string.Empty)),
+                    EvaluadoCtRdRp = material.Gen1Evaluado == GenOpciones.RdRp ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.RdRp ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.RdRp ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtE = material.Gen1Evaluado == GenOpciones.E ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.E ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.E ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtORF1ab = material.Gen1Evaluado == GenOpciones.ORF ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.ORF ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.ORF ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtS = material.Gen1Evaluado == GenOpciones.S ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.S ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.S ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtN = material.Gen1Evaluado == GenOpciones.S ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.S ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.S ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
                     EvaluadoCtControlInterno = material.ControlInternoCtEvaluado
                 };
 
