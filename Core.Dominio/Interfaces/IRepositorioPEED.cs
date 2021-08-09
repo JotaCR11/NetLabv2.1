@@ -29,8 +29,8 @@ namespace Core.Dominio.Interfaces
         void EditarMaterial(PEEDMaterial material);
         PEEDMaterial ObtenerMaterialPorId(int idMaterial);
         void FinalizarPanel(int idPanel, int idUsuario);
-        List<PEEDPanelLaboratorio> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento);
-        void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion, DateTime fecharecepcionpanel, VMPEED.PEEDCOVIDOtrosDatos otrosdatos);
+        List<PEEDPanelLaboratorio> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento);//, string filtro);
+        void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion, VMPEED.PEEDCOVIDOtrosDatos otrosdatos, DateTime? fecharecepcionpanel = null);
         void EditarMaterialEvaluado(PEEDPanelLaboratorioMaterial material);
         PEEDMaterial ObtenerSiguienteMaterialPorIdAnterior(int idMaterial);
         bool VerificarIngresoResultados(int idPanel);
@@ -73,5 +73,7 @@ namespace Core.Dominio.Interfaces
         Tuple<VM.PEEDConcordancia, List<VM.PEEDCOVIDResultados>, List<PEEDPanelLaboratorioMaterialCovid>> ObtenerResultadosDePanelCovid(int idPanelLaboratorio);
         PEEDEnfermedad ObtenerEnfermedadPorEvaluacion(int idEvaluacion);
         void CargarPanelDesdeExcel(int idpanel, string rutaarchivo, int idusuarioregistro);
+        List<PEEDPanelLaboratorio> ObtenerPanelesPorRecepcionar(int idEstablecimientoUsuario);
+        void RecepcionarPanelCovid(PEEDPanelLaboratorioRecepcion panellabrecepcion);
     }
 }

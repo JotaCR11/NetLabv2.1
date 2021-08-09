@@ -98,14 +98,27 @@ namespace Core.Dominio.Repositorios
             }
         }
         //Registrador - Ingreso de Resultados
-        public List<PEEDPanelLaboratorio> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento)
+        public List<PEEDPanelLaboratorio> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento)//, string filtro)
         {
             using (var db = DBContext.GetInstance())
             {
-                var paneles = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel)
-                        .Where(x => x.Estado == 1
-                        && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado
-                        && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
+                var paneles = new List<PEEDPanelLaboratorio>();
+                ////se agregó este if para que el cambio afecte solo a covid y no tumbarse peed malaria
+                //if (filtro == "1")
+                //{
+                //    paneles = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel)
+                //            .Where(x => x.Estado == 1
+                //            && x.EstadoEvaluacion == EstadoEvaluacion.Recepcionado
+                //            && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado
+                //            && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
+                //}
+                //else
+                //{
+                    paneles = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel)
+                            .Where(x => x.Estado == 1
+                            && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado
+                            && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
+                //}
 
                 paneles.ForEach(panelLab =>
                 {
@@ -115,12 +128,13 @@ namespace Core.Dominio.Repositorios
                 return paneles;
             }
         }
-        public void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion, DateTime fecharecepcionpanel, VMPEED.PEEDCOVIDOtrosDatos otrosdatos)
+        public void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion, VMPEED.PEEDCOVIDOtrosDatos otrosdatos, DateTime? fecharecepcionpanel = null)
         {
             using (var db = DBContext.GetInstance())
             {
                 var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
                 item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
+                
                 item.FechaFinalizacion = fecharecepcionpanel;
                 item.UsuarioFinalizacion = usuarioFinalizacion;
                 item.Plataforma = !string.IsNullOrWhiteSpace(otrosdatos.plataformavalue) ? Convert.ToInt32(otrosdatos.plataformavalue) : 0;
@@ -1313,6 +1327,33 @@ namespace Core.Dominio.Repositorios
                 {
                     db.InsertBatch(materiales);
                 }
+            }
+        }
+
+        public List<PEEDPanelLaboratorio> ObtenerPanelesPorRecepcionar(int idEstablecimientoUsuario)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorio>()
+                       .Where(x => x.IdLaboratorioEvaluado == idEstablecimientoUsuario && x.EstadoEvaluacion == EstadoEvaluacion.Registrado)
+                       .ToList();
+            }
+        }
+        
+        public void RecepcionarPanelCovid(PEEDPanelLaboratorioRecepcion panellabrecepcion)
+        {
+            var hora = DateTime.Now;
+            panellabrecepcion.FechaRecepcion = panellabrecepcion.FechaRecepcion.Add(new TimeSpan(hora.Hour, hora.Minute, hora.Second));
+            panellabrecepcion.FechaRegistro = DateTime.Now;
+            
+            using (var db = DBContext.GetInstance())
+            {
+                var panellab = db.SingleById<PEEDPanelLaboratorio>(panellabrecepcion.IdPanelLaboratorio);
+                panellab.EstadoEvaluacion = EstadoEvaluacion.Recepcionado;
+                panellab.FechaEdicion = DateTime.Now;
+                panellab.UsuarioEdicion = panellabrecepcion.IdUsuarioRegistro;
+                db.Insert(panellabrecepcion);
+                db.Update(panellab, x => new { x.EstadoEvaluacion, x.FechaEdicion, x.UsuarioEdicion });
             }
         }
     }

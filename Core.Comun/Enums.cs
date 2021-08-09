@@ -41,7 +41,8 @@
         public enum EstadoEvaluacion
         {
             Registrado = 2,
-            Finalizado = 3
+            Finalizado = 3,
+            Recepcionado = 21
         }
 
         public enum PEEDEnfermedad

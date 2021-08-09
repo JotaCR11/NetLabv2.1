@@ -117,6 +117,30 @@ namespace Core.Modelo
             public int PSemiAutomatica { get; set; }
             public int KitExtraccion { get; set; }
             public int KitAmplificador { get; set; }
+            
+        }
+
+        [PrimaryKey("IdPanelLaboratorioRecepcion", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioRecepcion
+        {
+            public int IdPanelLaboratorioRecepcion { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            public int IdUsuarioRecepcion { get; set; }
+            public DateTime FechaRecepcion { get; set; }
+            public int CriterioRecepcion { get; set; }
+            public string Observacion { get; set; }
+            public DateTime FechaRegistro { get; set; }
+            public int IdUsuarioRegistro { get; set; }
+            public DateTime? FechaEdicion { get; set; }
+            public int? IdUsuarioEdicion { get; set; }
+            public PEEDPanelLaboratorioRecepcion()
+            {
+                FechaRecepcion = DateTime.Today;
+            }
         }
 
         [PrimaryKey("idMaterialCovid", AutoIncrement = true)]
