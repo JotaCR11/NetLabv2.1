@@ -1,6 +1,6 @@
 ﻿@using Core.Comun;
 @{
-    bool ingresoResultados = ViewBag.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado;
+    bool ingresoResultados = ViewBag.EstadoEvaluacion == Enums.EstadoEvaluacion.Recepcionado;
     ViewBag.Title = "PEED - Ingreso Resultados";
     int IdPanelLaboratorio = ViewBag.IdPanelLaboratorio;
     int IdPanel = ViewBag.IdPanel;
@@ -17,12 +17,12 @@
 <input type="hidden" id="valoresotrosdatos" name="valoresotrosdatos" />
 <h2 class="text-primary">Registro de Resultados para Evaluación: @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
 
-<div class="row">
+@*<div class="row">
     @Html.Label("Fecha Recepción de panel: ", new { @class = "col-md-2 col-xs-12" })
     <div class="col-md-6 col-xs-12" style="padding-bottom: 20px !important;">
         @Html.TextBox("FechaRecepcionPanel", (DateTime?)ViewBag.FechaFinalizacion, new { @class = "form-control input-sm datepickerMaxValue dateOnly", autocomplete = "off", placeholder = "dd/mm/yyyy" })
     </div>
-</div>
+</div>*@
 @if (panelLabFinalizado == 0)
 {
     <div id="diveditarmaterial" style="padding-top:10px;">
@@ -204,10 +204,12 @@
                         Gen1Evaluado: $("#Gen1Evaluado").val(),
                         Gen2Evaluado: $("#Gen2Evaluado").val(),
                         Gen3Evaluado: $("#Gen3Evaluado").val(),
+                        Gen4Evaluado: $("#Gen4Evaluado").val(),
                         ControlInternoEvaluado: $("#ControlInternoEvaluado").val(),
                         Gen1CtEvaluado: $("#Gen1CtEvaluado").val(),
                         Gen2CtEvaluado: $("#Gen2CtEvaluado").val(),
                         Gen3CtEvaluado: $("#Gen3CtEvaluado").val(),
+                        Gen4CtEvaluado: $("#Gen4CtEvaluado").val(),
                         ControlInternoCtEvaluado: $("#ControlInternoCtEvaluado").val()
                     },
                     success: function (response) {
@@ -244,14 +246,12 @@
         }
 
         function ObtenerMaterialesCovid(inicial) {
-            debugger;
             $.ajax({
                 url: URL_BASE + "PEED/ObtenerMaterialesEvaluadoCovid",
                 type: 'GET',
                 contentType: 'application/json',
                 data: { IdPanelLaboratorio: $("#IdPanelLaboratorio").val(), inicial: inicial, filtro: "" },
                 error: function (xhr, status, error) {
-                    debugger;
                     console.log(xhr.responseText);
 
                 },

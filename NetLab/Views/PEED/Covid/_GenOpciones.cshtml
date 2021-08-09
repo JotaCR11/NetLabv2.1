@@ -14,6 +14,8 @@
     }
 @Html.DropDownList(nombre, new List<SelectListItem>
 {
+new SelectListItem{ Text="Ninguno", Value = "-1", Selected = Model == -1, Disabled = seleccionados.Any(x=> x == -1) },
+new SelectListItem{ Text="Gen N", Value = "0", Selected = Model == 0, Disabled = seleccionados.Any(x=> x == 0) },
 new SelectListItem{ Text="Gen RdRp", Value = "1", Selected = Model == 1, Disabled = seleccionados.Any(x=> x == 1) },
 new SelectListItem{ Text="Gen S", Value = "2", Selected = Model == 2, Disabled = seleccionados.Any(x=> x == 2) },
 new SelectListItem{ Text="Gen ORF 1ab", Value = "3", Selected = Model == 3, Disabled = seleccionados.Any(x=> x == 3) },

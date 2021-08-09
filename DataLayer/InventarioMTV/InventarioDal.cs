@@ -30,7 +30,8 @@ namespace DataLayer.InventarioMTV
                 fechaAsignaMTV = Converter.GetDateTimeNullable(row, "fechaRecojoMTV"),
                 fechaEnvioSolicitudMTV = Converter.GetDateTimeNullable(row, "fechaEnvioSolicitudMTV"),
                 cantidadSolicitadoMtv = Converter.GetInt(row, "cantidadSolicitudMTV"),
-                idSolicitudMTV = Converter.GetGuid(row, "idSolicitudMTV")
+                idSolicitudMTV = Converter.GetGuid(row, "idSolicitudMTV"),
+                confirmarFechaRecojo = Converter.GetString(row, "confirmarFechaRecojo")
 
             }).ToList();
         }
@@ -160,6 +161,41 @@ namespace DataLayer.InventarioMTV
             {
                 throw (ex);
             }
+        }
+        public string SeguimientoSolicitud(string NroSolicitud, int idEstablecimiento)
+        {
+            var objCommand = GetSqlCommand("pNLS_SeguimientoMtv");
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Varchar(objCommand, "codigoSolicitud", NroSolicitud);
+            return objCommand.ExecuteScalar().ToString(); ;
+        }
+        public List<EstablecimientoMTV> EstablecimientoMTV(string nombre)
+        {
+            var objCommand = GetSqlCommand("pNLS_getEstablecimientoMTV");
+
+            InputParameterAdd.Varchar(objCommand, "nombre", nombre);
+            return Execute(objCommand).AsEnumerable().Select(row => new EstablecimientoMTV()
+            {
+                data = Converter.GetInt(row, "idEstablecimiento"),
+                value = Converter.GetString(row, "nombre")
+            }).ToList();
+        }
+        public List<MonitoreoMTV> MonitoreoInventarioMTV(string Establecimiento, DateTime fechaDesde, DateTime fechaHasta)
+        {
+            var objCommand = GetSqlCommand("pNLS_MonitoreoInventarioMTV");
+
+            InputParameterAdd.Varchar(objCommand, "Establecimiento", Establecimiento);
+            InputParameterAdd.DateTime(objCommand, "fechaDesde", fechaDesde);
+            InputParameterAdd.DateTime(objCommand, "fechaHasta", fechaHasta);
+
+            return Execute(objCommand).AsEnumerable().Select(row => new MonitoreoMTV()
+            {
+                Establecimiento = Converter.GetString(row, "Establecimiento"),
+                Utilizado = Converter.GetInt(row, "Utilizado"),
+                Enviado = Converter.GetInt(row, "Enviado"),
+                Mes = Converter.GetString(row, "Mes"),
+                Anio = Converter.GetString(row, "Anio")                
+            }).ToList();
         }
     }
 }

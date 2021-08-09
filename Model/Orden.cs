@@ -155,6 +155,7 @@ namespace Model
         //EESS Tipo Muestra
         //public TipoEstablecimiento TipoEESSTomaMuestra { get; set; }
         //public string NombreEESSTipoMuestra { get; set; }
+        public DateTime? HoraIngresoINS { get; set; }
 
     }
     [Serializable]

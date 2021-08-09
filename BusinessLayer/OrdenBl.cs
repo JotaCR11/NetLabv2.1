@@ -1192,5 +1192,25 @@ namespace BusinessLayer
                 return dal.ObtenerProyectoPorOrden(idOrden);
             }
         }
+
+        public Orden ObtenerOrdenPorCodigoOrden(string codigoorden)
+        {
+            Orden orden;
+
+            using (var ordenDal = new OrdenDal())
+            {
+                orden = ordenDal.ObtenerOrdenPorCodigoOrden(codigoorden);
+            }
+
+            return orden;
+        }
+
+        public bool ObtenerFechasOrdenesValidadasCovid(Guid idpaciente, DateTime dtIngresoINS)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.ObtenerFechasOrdenesValidadasCovid(idpaciente, dtIngresoINS);
+            }
+        }
     }
 }
