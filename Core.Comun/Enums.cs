@@ -41,7 +41,8 @@
         public enum EstadoEvaluacion
         {
             Registrado = 2,
-            Finalizado = 3
+            Finalizado = 3,
+            Recepcionado = 21
         }
 
         public enum PEEDEnfermedad
@@ -52,7 +53,8 @@
 
         public enum GenOpciones
         {
-            SinSeleccionar = 0,
+            SinSeleccionar = -1,
+            N = 0,
             RdRp = 1,
             S = 2,
             ORF = 3,
