@@ -159,7 +159,7 @@ namespace NetLab.Controllers
         public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio, string fecharecepcionpanel1)
         {
             DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, new VMPEED.PEEDCOVIDOtrosDatos(), fecharecepcionpanel);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, new VMPEED.PEEDCOVIDOtrosDatos(), string.Empty, string.Empty, fecharecepcionpanel);
             return RedirectToAction("RegistroEvaluacion", new { param1 = 0 });
 
         }
@@ -645,7 +645,7 @@ namespace NetLab.Controllers
             ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
             ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
             ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
-            ViewBag.FechaFinalizacion = panelLab.FechaFinalizacion;
+            ViewBag.FechaRecepcion = panelLab.FechaRecepcion;
 
             return View();
         }
@@ -678,11 +678,11 @@ namespace NetLab.Controllers
             _repoPEED.EditarMaterialEvaluadoCovid(model);
             return RedirectToAction("ObtenerMaterialesEvaluadoCovid", new { IdPanelLaboratorio = model.IdPanelLaboratorio, inicial = true, filtro = string.Empty });
         }
-        public ActionResult FinalizarPanelEvaluadoCovid(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos)
+        public ActionResult FinalizarPanelEvaluadoCovid(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos, string analista, string director)
         {
            // DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
             var otrosdatos = JsonConvert.DeserializeObject<VMPEED.PEEDCOVIDOtrosDatos>(valoresotrosdatos);
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, otrosdatos);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, otrosdatos, analista, director);
             return RedirectToAction("RegistroEvaluacion", new { param1 = 1 });
 
         }

@@ -12,17 +12,30 @@
 @*<input type="hidden" id="plataformavalue" name="plataformavalue" />*@
 @*psavalue: plataforma semiautomatizada: extractor o termiciclador*@
 @*<input type="hidden" id="psavalue" name="psavalue" />
-<input type="hidden" id="kitextractorvalue" name="kitextractorvalue" />
-<input type="hidden" id="kitamplificadorvalue" name="kitamplificadorvalue" />*@
+    <input type="hidden" id="kitextractorvalue" name="kitextractorvalue" />
+    <input type="hidden" id="kitamplificadorvalue" name="kitamplificadorvalue" />*@
 <input type="hidden" id="valoresotrosdatos" name="valoresotrosdatos" />
 <h2 class="text-primary">Registro de Resultados para Evaluación: @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
 
-@*<div class="row">
+<div class="row">
     @Html.Label("Fecha Recepción de panel: ", new { @class = "col-md-2 col-xs-12" })
     <div class="col-md-6 col-xs-12" style="padding-bottom: 20px !important;">
-        @Html.TextBox("FechaRecepcionPanel", (DateTime?)ViewBag.FechaFinalizacion, new { @class = "form-control input-sm datepickerMaxValue dateOnly", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+        @*@Html.TextBox("FechaRecepcionPanel", (DateTime?)ViewBag.FechaRecepcion, new { @class = "form-control input-sm datepickerMaxValue dateOnly", autocomplete = "off", placeholder = "dd/mm/yyyy" })*@
+        <input type="text" value="@(((DateTime)ViewBag.FechaRecepcion).ToString("dd/MM/yyyy"))" disabled class="col-md-4 col-xs-12" />
     </div>
-</div>*@
+</div>
+<div class="row">
+    @Html.Label("Analista: ", new { @class = "col-md-2 col-xs-12" })
+    <div class="col-md-6 col-xs-12" style="padding-bottom: 20px !important;">
+        <input type="text" id="analista" name="analista" class="col-md-12 col-xs-12" />
+    </div>
+</div>
+<div class="row">
+    @Html.Label("Director: ", new { @class = "col-md-2 col-xs-12" })
+    <div class="col-md-6 col-xs-12" style="padding-bottom: 20px !important;">
+        <input type="text" id="director" name="director" class="col-md-12 col-xs-12" />
+    </div>
+</div>
 @if (panelLabFinalizado == 0)
 {
     <div id="diveditarmaterial" style="padding-top:10px;">
@@ -67,7 +80,7 @@
             //ValidarOtrosDatos();
             //ValidarExpecieNegativo();
             //ValidacionEstadio();
-            $(".datepickerMaxValue").setDatePickerWithMaxValue();
+            //$(".datepickerMaxValue").setDatePickerWithMaxValueDisabled();
         });
 
         function CompletarOtrosDatosPanel() {
@@ -134,7 +147,7 @@
                                 if (r) {
                                     //console.log("href: ", $("#btnfinalizarevaluacionhdn").prop("href"));
                                     //fecharecepcionpanel: $("#FechaRecepcionPanel").val()
-                                    window.location = $("#btnfinalizarevaluacionhdn").prop("href") + "&fecharecepcionpanel1=" + $("#FechaRecepcionPanel").val() + "&valoresotrosdatos=" + $("#valoresotrosdatos").val();
+                                    window.location = $("#btnfinalizarevaluacionhdn").prop("href") + "&fecharecepcionpanel1=" + $("#FechaRecepcionPanel").val() + "&valoresotrosdatos=" + $("#valoresotrosdatos").val() + "&analista="+$("#analista").val()+"&director="+$("#director").val();
                                 }
                             });
                         }
