@@ -117,7 +117,11 @@ namespace Core.Modelo
             public int PSemiAutomatica { get; set; }
             public int KitExtraccion { get; set; }
             public int KitAmplificador { get; set; }
-            
+            public string Analista { get; set; }
+            public string Director { get; set; }
+            public decimal? Concordancia { get; set; }
+            [Ignore]
+            public DateTime FechaRecepcion { get; set; }
         }
 
         [PrimaryKey("IdPanelLaboratorioRecepcion", AutoIncrement = true)]
