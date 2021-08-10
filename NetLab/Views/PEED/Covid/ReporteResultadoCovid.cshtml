@@ -49,16 +49,21 @@
                     <table class="table table-bordered">
                         <tr>
                             <td>Razón Social del Laboratorio Solicitante:</td>
-                            <td>@Model.Item1.LaboratorioEvaluado</td>
+                            <td colspan="3">@Model.Item1.LaboratorioEvaluado</td>
                         </tr>
                         <tr>
-                            <td>Fecha de Recepción de Panel</td>
+                            <td width="15%">Fecha de Recepción de Panel</td>
                             <td>@Model.Item1.FechaFinalizacionEvaluado</td>
-                        </tr>
-                        <tr>
-                            <td>Fecha de Ingreso de Resultados</td>
+                            <td width="15%">Fecha de Ingreso de Resultados</td>
                             <td>@Model.Item1.FechaRegistroResultadosEvaluado</td>
                         </tr>
+                        <tr>
+                            <td width="15%">Analista</td>
+                            <td></td>
+                            <td width="15%">Director</td>
+                            <td></td>
+                        </tr>
+                    </table>
                 </div>
             </div>
             <div class="clearboth">

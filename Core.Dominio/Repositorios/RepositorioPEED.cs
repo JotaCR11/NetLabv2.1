@@ -600,6 +600,8 @@ namespace Core.Dominio.Repositorios
             DateTime? fechafinalizacionPanel = null;
             DateTime? fechafinalizacionPanelLab = null;
             string codigoPanel = string.Empty;
+            string analista = string.Empty;
+            string director = string.Empty;
             using (var db = DBContext.GetInstance())
             {
                 var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
@@ -612,6 +614,8 @@ namespace Core.Dominio.Repositorios
                 fechafinalizacionPanelLab = panelLaboratorio.FechaFinalizacion;
                 fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
                 codigoPanel = panelLaboratorio.Panel.NroCodigo;
+                analista = panelLaboratorio.Analista;
+                director = panelLaboratorio.Director;
             }
 
             materiales.ForEach(material =>
@@ -676,8 +680,8 @@ namespace Core.Dominio.Repositorios
 
             //Concordancia
             VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
-            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("MM/dd/yyyy") : string.Empty;
-            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("MM/dd/yyyy") : string.Empty;
+            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;
+            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("dd/MM/yyyy") : string.Empty;
             concordancia.PanelCodigo = codigoPanel;
             concordancia.LaboratorioEvaluado = labEvaluado;
             concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
@@ -829,6 +833,8 @@ namespace Core.Dominio.Repositorios
 
             concordancia.EstadioKFSexual = Math.Round((p0EFS - p1EFS) / (1 - p1EFS), 1);
 
+            concordancia.Analista = analista;
+            concordancia.Director = director;
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>>(concordancia, resultados, materiales);
         }
         public List<PEEDPanel> ObtenerTodosPaneles()
@@ -1151,8 +1157,8 @@ namespace Core.Dominio.Repositorios
 
             //Concordancia
             VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
-            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("MM/dd/y") : string.Empty;
-            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("MM/dd/y") : string.Empty;
+            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;
+            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("dd/MM/yyyy") : string.Empty;
             concordancia.PanelCodigo = codigoPanel;
             concordancia.LaboratorioEvaluado = labEvaluado;
             concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
@@ -1160,7 +1166,7 @@ namespace Core.Dominio.Repositorios
             concordancia.Concordancia = porcentajeconcordancia;
             concordancia.Sensibilidad = sensibilidad;
             concordancia.Especificidad = especificidad;
-            concordancia.FechaRegistroResultadosEvaluado = fecharegistroresultadosPanelLab.Value.ToString("MM/dd/y");
+            concordancia.FechaRegistroResultadosEvaluado = fecharegistroresultadosPanelLab.Value.ToString("dd/MM/yyyy");
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDCOVIDResultados>, List<PEEDPanelLaboratorioMaterialCovid>>(concordancia, resultados, materiales);
         }
 

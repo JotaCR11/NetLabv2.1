@@ -416,6 +416,8 @@ namespace Core.Modelo
             public decimal Concordancia { get; set; }
             public decimal Sensibilidad { get; set; }
             public decimal Especificidad { get; set; }
+            public string Analista { get; set; }
+            public string Director { get; set; }
         }
         public class PEEDPanel : PEED.PEEDPanel
         {
