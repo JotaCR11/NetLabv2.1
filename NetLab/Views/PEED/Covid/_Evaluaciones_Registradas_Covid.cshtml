@@ -29,12 +29,20 @@
                         <td>
                             @if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado)
                             {
+                                @Html.ActionLink(" ", "RecepcionarPanelCovid", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check-circle", @title = "Recepcionar Panel" })
+                            }
+                            else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Recepcionado)
+                            {
                                 @Html.ActionLink(" ", "IngresarResultadosCovid", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-pencil", @title = "Ingresar Resultados" })
                             }
                             else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Finalizado)
                             {
                                 @Html.ActionLink(" ", "DescargarReporteCovid", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
-                                @*@Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })*@
+                                @*COlocar if por porcentaje*@
+                                if (item.Concordancia.HasValue && item.Concordancia > 90)
+                                {
+                                    @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })
+                                }
                             }
                         </td>
                     </tr>

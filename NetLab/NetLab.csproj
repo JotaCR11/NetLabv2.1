@@ -1530,6 +1530,7 @@
     <Content Include="Views\InventarioMTV\_AsginarEESSLocalMTV.cshtml" />
     <Content Include="Views\InventarioMTV\_ConfirmarFechaRecojoDatoCourier.cshtml" />
     <Content Include="Views\Examen\ExamenPlataforma.cshtml" />
+    <Content Include="Views\PEED\Covid\RecepcionarPanelCovid.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

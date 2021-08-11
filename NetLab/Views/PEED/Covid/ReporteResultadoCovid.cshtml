@@ -49,15 +49,19 @@
                     <table class="table table-bordered">
                         <tr>
                             <td>Razón Social del Laboratorio Solicitante:</td>
-                            <td>@Model.Item1.LaboratorioEvaluado</td>
+                            <td colspan="3">@Model.Item1.LaboratorioEvaluado</td>
                         </tr>
                         <tr>
-                            <td>Fecha de Recepción de Panel</td>
+                            <td width="15%">Fecha de Recepción de Panel</td>
                             <td>@Model.Item1.FechaFinalizacionEvaluado</td>
+                            <td width="15%">Fecha de Ingreso de Resultados</td>
+                            <td>@Model.Item1.FechaRegistroResultadosEvaluado</td>
                         </tr>
                         <tr>
-                            <td>Fecha de Ingreso de Resultados</td>
-                            <td>@Model.Item1.FechaRegistroResultadosEvaluado</td>
+                            <td width="15%">Analista</td>
+                            <td></td>
+                            <td width="15%">Director</td>
+                            <td></td>
                         </tr>
                     </table>
                 </div>
@@ -67,9 +71,9 @@
                     <table class="table table-bordered">
                         <thead>
                             <tr>
-                                <th colspan="7" class="bg-info">PANEL</th>
+                                <th colspan="8" class="bg-info">PANEL</th>
                                 <th></th>
-                                <th colspan="7" class="bg-info">RESULTADOS DE LA EVALUACIÓN DEL PANEL</th>
+                                <th colspan="8" class="bg-info">RESULTADOS DE LA EVALUACIÓN DEL PANEL</th>
                             </tr>
                             <tr>
                                 <th class="bg-info">Código Muestra</th>
@@ -78,6 +82,7 @@
                                 <th class="bg-info">S</th>
                                 <th class="bg-info">ORF 1ab</th>
                                 <th class="bg-info">E</th>
+                                <th class="bg-info">N</th>
                                 <th class="bg-info">Control Interno</th>
                                 <th></th>
                                 <th class="bg-info">Código Muestra</th>
@@ -86,6 +91,7 @@
                                 <th class="bg-info">S</th>
                                 <th class="bg-info">ORF 1ab</th>
                                 <th class="bg-info">E</th>
+                                <th class="bg-info">N</th>
                                 <th class="bg-info">Control Interno</th>
                             </tr>
                         </thead>
@@ -101,6 +107,7 @@
                                     <td>@item.PanelCtS</td>
                                     <td>@item.PanelCtORF1ab</td>
                                     <td>@item.PanelCtE</td>
+                                    <td>@item.PanelCtN</td>
                                     <td>@item.PanelCtControlInterno</td>
                                     <td></td>
                                     <td>@item.CodigoMuestra</td>
@@ -111,6 +118,7 @@
                                     <td>@item.EvaluadoCtS</td>
                                     <td>@item.EvaluadoCtORF1ab</td>
                                     <td>@item.EvaluadoCtE</td>
+                                    <td>@item.EvaluadoCtN</td>
                                     <td>@item.EvaluadoCtControlInterno</td>
                                 </tr>
                             }
@@ -162,8 +170,8 @@
                         <thead>
                             <tr>
                                 <th class="bg-info">Porcentaje de Concordancia</th>
-                                <th class="bg-info">Porcentaje de Sensibilidad</th>
-                                <th class="bg-info">Porcentaje de Especificidad</th>
+                                @*<th class="bg-info">Porcentaje de Sensibilidad</th>
+                                <th class="bg-info">Porcentaje de Especificidad</th>*@
                             </tr>
                         </thead>
                         <tbody>
@@ -171,19 +179,19 @@
                                     <td>
                                         <span class="text-primary"><text style="font-style:italic;">@Model.Item1.Concordancia %</text></span><br />
                                     </td>
-                                    <td>
+                                    @*<td>
                                         <span class="text-primary"><text style="font-style:italic;">@Model.Item1.Sensibilidad %</text></span><br />
                                     </td>
                                     <td>
                                         <span class="text-primary"><text style="font-style:italic;">@Model.Item1.Especificidad %</text></span>
-                                    </td>
+                                    </td>*@
                                 </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
-        <div class="row">
+        <div class="row" style="display:none">
             <div class="clearboth">
                 <div class="clearboth">
                     <span class="clearboth">

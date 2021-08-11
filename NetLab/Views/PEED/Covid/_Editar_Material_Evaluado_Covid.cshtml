@@ -62,6 +62,14 @@
                                     </div>
                                     <div style="clear:both;">
                                         <div class="col-xs-6 col-md-4">
+                                            <label>Gen 4</label>
+                                        </div>
+                                        <div id="divgen4" class="col-xs-6 col-md-8">
+                                            @Html.Partial("_GenOpciones", (int)Model.Gen4Evaluado, new ViewDataDictionary { { "nombre", "Gen4Evaluado" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1Evaluado, (int)Model.Gen2Evaluado } } })
+                                        </div>
+                                    </div>
+                                    <div style="clear:both;">
+                                        <div class="col-xs-6 col-md-4">
                                             <label>Control Interno</label>
                                         </div>
                                         <div class="col-xs-6 col-md-8">
@@ -104,6 +112,14 @@
                             </div>
                             <div class="col-xs-6 col-md-8">
                                 <input type="text" class="form-control genct" id="Gen3CtEvaluado" name="Gen3CtEvaluado" value="@Model.Gen3CtEvaluado" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Gen 4</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control genct" id="Gen4CtEvaluado" name="Gen4CtEvaluado" value="@Model.Gen4CtEvaluado" />
                             </div>
                         </div>
                         <div style="clear:both;">

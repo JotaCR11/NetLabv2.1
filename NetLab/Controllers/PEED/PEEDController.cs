@@ -56,7 +56,7 @@ namespace NetLab.Controllers
         [HttpPost]
         public ActionResult CrearEvaluacion(PEEDEvaluacion model)
         {
-            model.UsuarioRegistro = Logueado.IdUsuarioRegistro;
+            model.UsuarioRegistro = Logueado.idUsuario;
             _repoPEED.AgregarEvaluacion(model);
             return RedirectToAction("ObtenerEvaluaciones", new { inicial = true, filtro = string.Empty });
         }
@@ -95,8 +95,8 @@ namespace NetLab.Controllers
         public ActionResult ObtenerEvaluacionesRegistradas(bool inicial, string filtro)
         {
             //var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluacionesFinalizadas() : _repoPEED.ObtenerEvaluaciones(filtro);
-            var lista = _repoPEED.ObtenerEvaluacionesParaEvaluado(EstablecimientoSeleccionado.IdEstablecimiento);
-            string view = "";
+            var lista = _repoPEED.ObtenerEvaluacionesParaEvaluado(EstablecimientoSeleccionado.IdEstablecimiento);//, filtro);
+            string view = string.Empty;
             if (filtro == "1")
             {
                 view = "_Evaluaciones_Registradas_Covid";
@@ -105,6 +105,7 @@ namespace NetLab.Controllers
             {
                 view = "_Evaluaciones_Registradas";
             }
+
             return PartialView(view, lista);
         }
 
@@ -158,7 +159,7 @@ namespace NetLab.Controllers
         public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio, string fecharecepcionpanel1)
         {
             DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel, new VMPEED.PEEDCOVIDOtrosDatos());
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, new VMPEED.PEEDCOVIDOtrosDatos(), string.Empty, string.Empty, fecharecepcionpanel);
             return RedirectToAction("RegistroEvaluacion", new { param1 = 0 });
 
         }
@@ -644,7 +645,7 @@ namespace NetLab.Controllers
             ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
             ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
             ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
-            ViewBag.FechaFinalizacion = panelLab.FechaFinalizacion;
+            ViewBag.FechaRecepcion = panelLab.FechaRecepcion;
 
             return View();
         }
@@ -677,11 +678,11 @@ namespace NetLab.Controllers
             _repoPEED.EditarMaterialEvaluadoCovid(model);
             return RedirectToAction("ObtenerMaterialesEvaluadoCovid", new { IdPanelLaboratorio = model.IdPanelLaboratorio, inicial = true, filtro = string.Empty });
         }
-        public ActionResult FinalizarPanelEvaluadoCovid(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos)
+        public ActionResult FinalizarPanelEvaluadoCovid(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos, string analista, string director)
         {
-            DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
+           // DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
             var otrosdatos = JsonConvert.DeserializeObject<VMPEED.PEEDCOVIDOtrosDatos>(valoresotrosdatos);
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, fecharecepcionpanel, otrosdatos);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, otrosdatos, analista, director);
             return RedirectToAction("RegistroEvaluacion", new { param1 = 1 });
 
         }
@@ -775,6 +776,26 @@ namespace NetLab.Controllers
             var values = Enum.GetValues(typeof(GenOpciones)).Cast<int>().ToList();
             preseleccion = values.FirstOrDefault(x => !seleccionados.Any(y => y == x));// && x != 0);
             return PartialView("_GenOpciones", preseleccion);
+        }
+
+        public ActionResult RecepcionarPanelCovid(int idPanelLaboratorio)
+        {
+            var panellab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            var panellabRecepcion = new PEEDPanelLaboratorioRecepcion
+            {
+                PanelLaboratorio = panellab
+            };
+
+            return View(panellabRecepcion);
+        }
+
+        [HttpPost]
+        public ActionResult RecepcionarPanelCovid(PEEDPanelLaboratorioRecepcion panellabrecepcion)
+        {
+            panellabrecepcion.IdUsuarioRecepcion = Logueado.idUsuario;
+            panellabrecepcion.IdUsuarioRegistro = Logueado.idUsuario;
+            _repoPEED.RecepcionarPanelCovid(panellabrecepcion);
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 1 });
         }
     }
 }

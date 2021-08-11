@@ -98,14 +98,27 @@ namespace Core.Dominio.Repositorios
             }
         }
         //Registrador - Ingreso de Resultados
-        public List<PEEDPanelLaboratorio> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento)
+        public List<PEEDPanelLaboratorio> ObtenerEvaluacionesParaEvaluado(int idEstablecimiento)//, string filtro)
         {
             using (var db = DBContext.GetInstance())
             {
-                var paneles = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel)
-                        .Where(x => x.Estado == 1
-                        && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado
-                        && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
+                var paneles = new List<PEEDPanelLaboratorio>();
+                ////se agregó este if para que el cambio afecte solo a covid y no tumbarse peed malaria
+                //if (filtro == "1")
+                //{
+                //    paneles = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel)
+                //            .Where(x => x.Estado == 1
+                //            && x.EstadoEvaluacion == EstadoEvaluacion.Recepcionado
+                //            && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado
+                //            && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
+                //}
+                //else
+                //{
+                    paneles = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel)
+                            .Where(x => x.Estado == 1
+                            && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado
+                            && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
+                //}
 
                 paneles.ForEach(panelLab =>
                 {
@@ -115,19 +128,23 @@ namespace Core.Dominio.Repositorios
                 return paneles;
             }
         }
-        public void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion, DateTime fecharecepcionpanel, VMPEED.PEEDCOVIDOtrosDatos otrosdatos)
+        public void FinalizarPanelEvaluado(int IdPanelLaboratorio, int usuarioFinalizacion, VMPEED.PEEDCOVIDOtrosDatos otrosdatos, string analista, string director, DateTime? fecharecepcionpanel = null)
         {
             using (var db = DBContext.GetInstance())
             {
                 var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
                 item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
+                
                 item.FechaFinalizacion = fecharecepcionpanel;
                 item.UsuarioFinalizacion = usuarioFinalizacion;
                 item.Plataforma = !string.IsNullOrWhiteSpace(otrosdatos.plataformavalue) ? Convert.ToInt32(otrosdatos.plataformavalue) : 0;
                 item.PSemiAutomatica = !string.IsNullOrWhiteSpace(otrosdatos.psavalue) ? Convert.ToInt32(otrosdatos.psavalue) : 0;
                 item.KitExtraccion = !string.IsNullOrWhiteSpace(otrosdatos.kitextractorvalue) ? Convert.ToInt32(otrosdatos.kitextractorvalue) : 0;
                 item.KitAmplificador = !string.IsNullOrWhiteSpace(otrosdatos.kitamplificadorvalue) ? Convert.ToInt32(otrosdatos.kitamplificadorvalue) : 0;
-                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion, x.Plataforma, x.PSemiAutomatica, x.KitExtraccion, x.KitAmplificador });
+                item.Analista = analista;
+                item.Director = director;
+                item.Concordancia = ObtenerPorcentajeConcordancia(IdPanelLaboratorio);
+                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion, x.Plataforma, x.PSemiAutomatica, x.KitExtraccion, x.KitAmplificador, x.Analista, x.Director, x.Concordancia });
             }
         }
         #endregion
@@ -583,6 +600,8 @@ namespace Core.Dominio.Repositorios
             DateTime? fechafinalizacionPanel = null;
             DateTime? fechafinalizacionPanelLab = null;
             string codigoPanel = string.Empty;
+            string analista = string.Empty;
+            string director = string.Empty;
             using (var db = DBContext.GetInstance())
             {
                 var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
@@ -595,6 +614,8 @@ namespace Core.Dominio.Repositorios
                 fechafinalizacionPanelLab = panelLaboratorio.FechaFinalizacion;
                 fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
                 codigoPanel = panelLaboratorio.Panel.NroCodigo;
+                analista = panelLaboratorio.Analista;
+                director = panelLaboratorio.Director;
             }
 
             materiales.ForEach(material =>
@@ -659,8 +680,8 @@ namespace Core.Dominio.Repositorios
 
             //Concordancia
             VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
-            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("MM/dd/yyyy") : string.Empty;
-            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("MM/dd/yyyy") : string.Empty;
+            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;
+            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("dd/MM/yyyy") : string.Empty;
             concordancia.PanelCodigo = codigoPanel;
             concordancia.LaboratorioEvaluado = labEvaluado;
             concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
@@ -812,6 +833,8 @@ namespace Core.Dominio.Repositorios
 
             concordancia.EstadioKFSexual = Math.Round((p0EFS - p1EFS) / (1 - p1EFS), 1);
 
+            concordancia.Analista = analista;
+            concordancia.Director = director;
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>>(concordancia, resultados, materiales);
         }
         public List<PEEDPanel> ObtenerTodosPaneles()
@@ -882,6 +905,8 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 var panelLab = db.SingleById<PEEDPanelLaboratorio>(idPanelLaboratorio);
+                var panellabrecepcion = db.Query<PEEDPanelLaboratorioRecepcion>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+                panelLab.FechaRecepcion = panellabrecepcion.FechaRecepcion;
                 panelLab.Panel = db.SingleById<PEEDPanel>(panelLab.IdPanel);
                 panelLab.Panel.Evaluacion = db.SingleById<PEEDEvaluacion>(panelLab.Panel.IdEvaluacion);
                 panelLab.LaboratorioEvaluado = db.SingleById<Establecimiento>(panelLab.IdLaboratorioEvaluado);
@@ -932,10 +957,12 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.Gen1 = material.Gen1;
                 dbmaterial.Gen2 = material.Gen2;
                 dbmaterial.Gen3 = material.Gen3;
+                dbmaterial.Gen4 = material.Gen4;
                 dbmaterial.ControlInterno = material.ControlInterno;
                 dbmaterial.Gen1Ct = material.Gen1Ct;
                 dbmaterial.Gen2Ct = material.Gen2Ct;
                 dbmaterial.Gen3Ct = material.Gen3Ct;
+                dbmaterial.Gen4Ct = material.Gen4Ct;
                 dbmaterial.ControlInternoCt = material.ControlInternoCt;
                 db.Update(dbmaterial);
             }
@@ -1052,10 +1079,12 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.Gen1Evaluado = material.Gen1Evaluado;
                 dbmaterial.Gen2Evaluado = material.Gen2Evaluado;
                 dbmaterial.Gen3Evaluado = material.Gen3Evaluado;
+                dbmaterial.Gen4Evaluado = material.Gen4Evaluado;
                 dbmaterial.ControlInternoEvaluado = material.ControlInternoEvaluado;
                 dbmaterial.Gen1CtEvaluado = material.Gen1CtEvaluado;
                 dbmaterial.Gen2CtEvaluado = material.Gen2CtEvaluado;
                 dbmaterial.Gen3CtEvaluado = material.Gen3CtEvaluado;
+                dbmaterial.Gen4CtEvaluado = material.Gen4CtEvaluado;
                 dbmaterial.ControlInternoCtEvaluado = material.ControlInternoCtEvaluado;
                 db.Update(dbmaterial);
             }
@@ -1075,12 +1104,14 @@ namespace Core.Dominio.Repositorios
             {
                 var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
 
+                var panelalboratoriorecepcion = db.Query<PEEDPanelLaboratorioRecepcion>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+
                 var evaluacion = db.Query<PEEDEvaluacion>()
                         .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
                 labEvaluado =$"{panelLaboratorio.LaboratorioEvaluado.CodigoUnico} - {panelLaboratorio.LaboratorioEvaluado.Nombre}";
                 labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
                 materiales = db.Query<PEEDPanelLaboratorioMaterialCovid>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
-                fechafinalizacionPanelLab = panelLaboratorio.FechaFinalizacion;
+                fechafinalizacionPanelLab = panelalboratoriorecepcion == null ? (DateTime?)null : panelalboratoriorecepcion.FechaRecepcion;//panelLaboratorio.FechaFinalizacion;
                 fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
                 codigoPanel = panelLaboratorio.Panel.NroCodigo;
                 fecharegistroresultadosPanelLab = panelLaboratorio.FechaRegistro;
@@ -1091,17 +1122,20 @@ namespace Core.Dominio.Repositorios
                 var item = new VM.PEEDCOVIDResultados
                 {
                     CodigoMuestra = material.MaterialEvaluador.NroCodigo,
-                    PanelResultado = material.Respuesta == "1"? "POSITIVO" : "NEGATIVO",
-                    PanelCtRdRp = material.MaterialEvaluador.Gen1 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen3Ct : string.Empty)),
-                    PanelCtE = material.MaterialEvaluador.Gen1 == GenOpciones.E ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.E ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.E ? material.MaterialEvaluador.Gen3Ct : string.Empty)),
-                    PanelCtORF1ab = material.MaterialEvaluador.Gen1 == GenOpciones.ORF ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.ORF ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.ORF ? material.MaterialEvaluador.Gen3Ct : string.Empty)),
-                    PanelCtS = material.MaterialEvaluador.Gen1 == GenOpciones.S ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.S ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.S ? material.MaterialEvaluador.Gen3Ct : string.Empty)),
+                    PanelResultado = material.MaterialEvaluador.Respuesta == "1"? "POSITIVO" : "NEGATIVO",
+                    PanelCtRdRp = material.MaterialEvaluador.Gen1 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtE = material.MaterialEvaluador.Gen1 == GenOpciones.E ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.E ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.E ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtORF1ab = material.MaterialEvaluador.Gen1 == GenOpciones.ORF ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.ORF ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.ORF ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtS = material.MaterialEvaluador.Gen1 == GenOpciones.S ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.S ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.S ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtN = material.MaterialEvaluador.Gen1 == GenOpciones.S ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.S ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.S ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
                     PanelCtControlInterno = material.MaterialEvaluador.ControlInternoCt,
+
                     EvaluadoResultado = material.Respuesta == "1" ? "POSITIVO" : "NEGATIVO",
-                    EvaluadoCtRdRp = material.Gen1Evaluado == GenOpciones.RdRp ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.RdRp ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.RdRp ? material.Gen3CtEvaluado : string.Empty)),
-                    EvaluadoCtE = material.Gen1Evaluado == GenOpciones.E ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.E ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.E ? material.Gen3CtEvaluado : string.Empty)),
-                    EvaluadoCtORF1ab = material.Gen1Evaluado == GenOpciones.ORF ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.ORF ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.ORF ? material.Gen3CtEvaluado : string.Empty)),
-                    EvaluadoCtS = material.Gen1Evaluado == GenOpciones.S ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.S ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.S ? material.Gen3CtEvaluado : string.Empty)),
+                    EvaluadoCtRdRp = material.Gen1Evaluado == GenOpciones.RdRp ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.RdRp ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.RdRp ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtE = material.Gen1Evaluado == GenOpciones.E ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.E ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.E ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtORF1ab = material.Gen1Evaluado == GenOpciones.ORF ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.ORF ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.ORF ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtS = material.Gen1Evaluado == GenOpciones.S ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.S ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.S ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtN = material.Gen1Evaluado == GenOpciones.S ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.S ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.S ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
                     EvaluadoCtControlInterno = material.ControlInternoCtEvaluado
                 };
 
@@ -1123,8 +1157,8 @@ namespace Core.Dominio.Repositorios
 
             //Concordancia
             VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
-            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("MM/dd/y") : string.Empty;
-            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("MM/dd/y") : string.Empty;
+            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;
+            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("dd/MM/yyyy") : string.Empty;
             concordancia.PanelCodigo = codigoPanel;
             concordancia.LaboratorioEvaluado = labEvaluado;
             concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
@@ -1132,7 +1166,7 @@ namespace Core.Dominio.Repositorios
             concordancia.Concordancia = porcentajeconcordancia;
             concordancia.Sensibilidad = sensibilidad;
             concordancia.Especificidad = especificidad;
-            concordancia.FechaRegistroResultadosEvaluado = fecharegistroresultadosPanelLab.Value.ToString("MM/dd/y");
+            concordancia.FechaRegistroResultadosEvaluado = fecharegistroresultadosPanelLab.Value.ToString("dd/MM/yyyy");
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDCOVIDResultados>, List<PEEDPanelLaboratorioMaterialCovid>>(concordancia, resultados, materiales);
         }
 
@@ -1307,6 +1341,79 @@ namespace Core.Dominio.Repositorios
                     db.InsertBatch(materiales);
                 }
             }
+        }
+
+        public List<PEEDPanelLaboratorio> ObtenerPanelesPorRecepcionar(int idEstablecimientoUsuario)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorio>()
+                       .Where(x => x.IdLaboratorioEvaluado == idEstablecimientoUsuario && x.EstadoEvaluacion == EstadoEvaluacion.Registrado)
+                       .ToList();
+            }
+        }
+        
+        public void RecepcionarPanelCovid(PEEDPanelLaboratorioRecepcion panellabrecepcion)
+        {
+            var hora = DateTime.Now;
+            panellabrecepcion.FechaRecepcion = panellabrecepcion.FechaRecepcion.Add(new TimeSpan(hora.Hour, hora.Minute, hora.Second));
+            panellabrecepcion.FechaRegistro = DateTime.Now;
+            
+            using (var db = DBContext.GetInstance())
+            {
+                var panellab = db.SingleById<PEEDPanelLaboratorio>(panellabrecepcion.IdPanelLaboratorio);
+                panellab.EstadoEvaluacion = EstadoEvaluacion.Recepcionado;
+                panellab.FechaEdicion = DateTime.Now;
+                panellab.UsuarioEdicion = panellabrecepcion.IdUsuarioRegistro;
+                db.Insert(panellabrecepcion);
+                db.Update(panellab, x => new { x.EstadoEvaluacion, x.FechaEdicion, x.UsuarioEdicion });
+            }
+        }
+        private decimal ObtenerPorcentajeConcordancia(int idPanelLaboratorio)
+        {
+            var materiales = new List<PEEDPanelLaboratorioMaterialCovid>();
+            var resultados = new List<VM.PEEDCOVIDResultados>();
+            using (var db = DBContext.GetInstance())
+            {
+                materiales = db.Query<PEEDPanelLaboratorioMaterialCovid>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+            }
+
+            materiales.ForEach(material =>
+            {
+                var item = new VM.PEEDCOVIDResultados
+                {
+                    CodigoMuestra = material.MaterialEvaluador.NroCodigo,
+                    PanelResultado = material.Respuesta == "1" ? "POSITIVO" : "NEGATIVO",
+                    PanelCtRdRp = material.MaterialEvaluador.Gen1 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.RdRp ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtE = material.MaterialEvaluador.Gen1 == GenOpciones.E ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.E ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.E ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtORF1ab = material.MaterialEvaluador.Gen1 == GenOpciones.ORF ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.ORF ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.ORF ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtS = material.MaterialEvaluador.Gen1 == GenOpciones.S ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.S ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.S ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtN = material.MaterialEvaluador.Gen1 == GenOpciones.S ? material.MaterialEvaluador.Gen1Ct : (material.MaterialEvaluador.Gen2 == GenOpciones.S ? material.MaterialEvaluador.Gen2Ct : (material.MaterialEvaluador.Gen3 == GenOpciones.S ? material.MaterialEvaluador.Gen3Ct : (material.MaterialEvaluador.Gen4 == GenOpciones.N ? material.MaterialEvaluador.Gen4Ct : string.Empty))),
+                    PanelCtControlInterno = material.MaterialEvaluador.ControlInternoCt,
+
+                    EvaluadoResultado = material.Respuesta == "1" ? "POSITIVO" : "NEGATIVO",
+                    EvaluadoCtRdRp = material.Gen1Evaluado == GenOpciones.RdRp ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.RdRp ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.RdRp ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtE = material.Gen1Evaluado == GenOpciones.E ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.E ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.E ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtORF1ab = material.Gen1Evaluado == GenOpciones.ORF ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.ORF ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.ORF ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtS = material.Gen1Evaluado == GenOpciones.S ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.S ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.S ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtN = material.Gen1Evaluado == GenOpciones.S ? material.Gen1CtEvaluado : (material.Gen2Evaluado == GenOpciones.S ? material.Gen2CtEvaluado : (material.Gen3Evaluado == GenOpciones.S ? material.Gen3CtEvaluado : (material.Gen4Evaluado == GenOpciones.N ? material.Gen4CtEvaluado : string.Empty))),
+                    EvaluadoCtControlInterno = material.ControlInternoCtEvaluado
+                };
+
+                resultados.Add(item);
+            });
+
+            int verdaderoPositivo = materiales.Count(x => x.MaterialEvaluador.Respuesta == "1");
+            int positivosEvaluado = materiales.Count(x => x.Respuesta == "1");
+            int verdaderoNegativo = materiales.Count(x => x.MaterialEvaluador.Respuesta == "2");
+            int negativoEvaluado = materiales.Count(x => x.Respuesta == "2");
+            int falsoPositivo = verdaderoPositivo < positivosEvaluado ? positivosEvaluado - verdaderoPositivo : 0;
+            int falsoNegativo = verdaderoNegativo < negativoEvaluado ? negativoEvaluado - verdaderoNegativo : 0;
+            decimal sensibilidad = verdaderoPositivo + falsoNegativo < 1 ? 100 : Math.Round(verdaderoPositivo / Convert.ToDecimal(verdaderoPositivo + falsoNegativo) * 100, 2);
+            decimal especificidad = verdaderoNegativo + falsoPositivo < 1 ? 100 : Math.Round(verdaderoNegativo / Convert.ToDecimal(verdaderoNegativo + falsoPositivo) * 100, 2);
+            decimal porcentajeconcordancia = Math.Round(100 - Convert.ToDecimal(falsoPositivo + falsoNegativo) * 100 / 10, 2);
+
+            return porcentajeconcordancia;
         }
     }
 }
