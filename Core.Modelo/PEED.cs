@@ -121,7 +121,7 @@ namespace Core.Modelo
             public string Director { get; set; }
             public decimal? Concordancia { get; set; }
             [Ignore]
-            public DateTime FechaRecepcion { get; set; }
+            public DateTime? FechaRecepcion { get; set; }
         }
 
         [PrimaryKey("IdPanelLaboratorioRecepcion", AutoIncrement = true)]

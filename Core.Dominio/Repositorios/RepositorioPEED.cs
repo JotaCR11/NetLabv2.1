@@ -906,7 +906,7 @@ namespace Core.Dominio.Repositorios
             {
                 var panelLab = db.SingleById<PEEDPanelLaboratorio>(idPanelLaboratorio);
                 var panellabrecepcion = db.Query<PEEDPanelLaboratorioRecepcion>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
-                panelLab.FechaRecepcion = panellabrecepcion.FechaRecepcion;
+                panelLab.FechaRecepcion = panellabrecepcion == null? (DateTime?)null : panellabrecepcion.FechaRecepcion;
                 panelLab.Panel = db.SingleById<PEEDPanel>(panelLab.IdPanel);
                 panelLab.Panel.Evaluacion = db.SingleById<PEEDEvaluacion>(panelLab.Panel.IdEvaluacion);
                 panelLab.LaboratorioEvaluado = db.SingleById<Establecimiento>(panelLab.IdLaboratorioEvaluado);
