@@ -40,7 +40,7 @@
         <div class="page-header" style="text-align: center !important;">
             <h1 style="text-align: center !important;">
                 Programa de Evaluación Externa de la Calidad para el Diagnóstico<br />
-                COVID 19 (PEEC)
+                COVID 19 (PEED)
             </h1>
         </div>
         <div class="row page-breaker222">
@@ -59,9 +59,11 @@
                         </tr>
                         <tr>
                             <td width="15%">Analista</td>
-                            <td></td>
-                            <td width="15%">Director</td>
-                            <td></td>
+                            <td>@Model.Item1.Analista</td>
+                            <td width="15%">Responsable del Laboratorio de Diagnóstico Molecular de COVID-19</td>
+                            <td>@Model.Item1.ResponsableLabDiagnostico</td>
+                            <td width="15%">Responsable del Laboratorio de Referencia Regional</td>
+                            <td>@Model.Item1.ResponsableLabReferenciaRegional</td>
                         </tr>
                     </table>
                 </div>
@@ -83,7 +85,8 @@
                                 <th class="bg-info">ORF 1ab</th>
                                 <th class="bg-info">E</th>
                                 <th class="bg-info">N</th>
-                                <th class="bg-info">Control Interno</th>
+                                <th class="bg-info">Control Interno Endógeno</th>
+                                <th class="bg-info">Control Interno Exógeno</th>
                                 <th></th>
                                 <th class="bg-info">Código Muestra</th>
                                 <th class="bg-info">Resultado</th>
@@ -92,35 +95,38 @@
                                 <th class="bg-info">ORF 1ab</th>
                                 <th class="bg-info">E</th>
                                 <th class="bg-info">N</th>
-                                <th class="bg-info">Control Interno</th>
+                                <th class="bg-info">Control Interno Endógeno</th>
+                                <th class="bg-info">Control Interno Exógeno</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (var item in Model.Item2)
                             {
-                                <tr>
-                                    <td>@item.CodigoMuestra</td>
-                                    <td>
-                                        <span class="text-primary"><text style="font-style:italic;">@item.PanelResultado</text></span>
-                                    </td>
-                                    <td>@item.PanelCtRdRp</td>
-                                    <td>@item.PanelCtS</td>
-                                    <td>@item.PanelCtORF1ab</td>
-                                    <td>@item.PanelCtE</td>
-                                    <td>@item.PanelCtN</td>
-                                    <td>@item.PanelCtControlInterno</td>
-                                    <td></td>
-                                    <td>@item.CodigoMuestra</td>
-                                    <td>
-                                        <span class="text-primary"><text style="font-style:italic;">@item.EvaluadoResultado</text></span>
-                                    </td>
-                                    <td>@item.EvaluadoCtRdRp</td>
-                                    <td>@item.EvaluadoCtS</td>
-                                    <td>@item.EvaluadoCtORF1ab</td>
-                                    <td>@item.EvaluadoCtE</td>
-                                    <td>@item.EvaluadoCtN</td>
-                                    <td>@item.EvaluadoCtControlInterno</td>
-                                </tr>
+                            <tr>
+                                <td>@item.CodigoMuestra</td>
+                                <td>
+                                    <span class="text-primary"><text style="font-style:italic;">@item.PanelResultado</text></span>
+                                </td>
+                                <td>@item.PanelCtRdRp</td>
+                                <td>@item.PanelCtS</td>
+                                <td>@item.PanelCtORF1ab</td>
+                                <td>@item.PanelCtE</td>
+                                <td>@item.PanelCtN</td>
+                                <td>@item.PanelCtControlInternoEn</td>
+                                <td>@item.PanelCtControlInternoEx</td>
+                                <td></td>
+                                <td>@item.CodigoMuestra</td>
+                                <td>
+                                    <span class="text-primary"><text style="font-style:italic;">@item.EvaluadoResultado</text></span>
+                                </td>
+                                <td>@item.EvaluadoCtRdRp</td>
+                                <td>@item.EvaluadoCtS</td>
+                                <td>@item.EvaluadoCtORF1ab</td>
+                                <td>@item.EvaluadoCtE</td>
+                                <td>@item.EvaluadoCtN</td>
+                                <td>@item.EvaluadoCtControlInternoEn</td>
+                                <td>@item.EvaluadoCtControlInternoEx</td>
+                            </tr>
                             }
                         </tbody>
                     </table>
