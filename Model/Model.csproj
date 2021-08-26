@@ -83,6 +83,7 @@
     <Compile Include="Enums\TipoProcesoMasivo.cs" />
     <Compile Include="Enums\TipoRechazoAlta.cs" />
     <Compile Include="Enums\TipoValidacionResultado.cs" />
+    <Compile Include="Enums\Validaciones.cs" />
     <Compile Include="ExamenMetodo.cs" />
     <Compile Include="AreaProcesamientoExamen.cs" />
     <Compile Include="AreaProcesamiento.cs" />
@@ -190,6 +191,7 @@
     <Compile Include="UsuarioResultado.cs" />
     <Compile Include="UsuarioAreaProcesamiento.cs" />
     <Compile Include="UsuarioRol.cs" />
+    <Compile Include="Validacion\Validacion.cs" />
     <Compile Include="ValidaResult.cs" />
     <Compile Include="ViewData\DatoVd.cs" />
     <Compile Include="ViewData\AnalitoVd.cs" />

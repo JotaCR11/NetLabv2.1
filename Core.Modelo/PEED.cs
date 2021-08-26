@@ -118,7 +118,8 @@ namespace Core.Modelo
             public int KitExtraccion { get; set; }
             public int KitAmplificador { get; set; }
             public string Analista { get; set; }
-            public string Director { get; set; }
+            public string ResponsableLabDiagnostico { get; set; }
+            public string ResponsableLabReferenciaRegional { get; set; }
             public decimal? Concordancia { get; set; }
             [Ignore]
             public DateTime? FechaRecepcion { get; set; }
@@ -243,8 +244,10 @@ namespace Core.Modelo
             public string Gen2Ct { get; set; }
             public GenOpciones Gen3 { get; set; }
             public string Gen3Ct { get; set; }
-            public GenControlInternoOpciones ControlInterno { get; set; }
-            public string ControlInternoCt { get; set; }
+            public GenControlInternoOpciones ControlInternoEn { get; set; }
+            public GenControlInternoOpciones ControlInternoEx { get; set; }
+            public string ControlInternoEnCt { get; set; }
+            public string ControlInternoExCt { get; set; }
             public GenOpciones Gen4 { get; set; }
             public string Gen4Ct { get; set; }
         }
@@ -278,8 +281,10 @@ namespace Core.Modelo
 
             public GenOpciones Gen4Evaluado { get; set; }
             public string Gen4CtEvaluado { get; set; }
-            public GenControlInternoOpciones ControlInternoEvaluado { get; set; }
-            public string ControlInternoCtEvaluado { get; set; }
+            public GenControlInternoOpciones ControlInternoEnEvaluado { get; set; }
+            public GenControlInternoOpciones ControlInternoExEvaluado { get; set; }
+            public string ControlInternoEnCtEvaluado { get; set; }
+            public string ControlInternoExCtEvaluado { get; set; }
             [Ignore]
             public int IdPanel { get; set; }
             public PEEDPanelLaboratorioMaterialCovid()
@@ -417,7 +422,8 @@ namespace Core.Modelo
             public decimal Sensibilidad { get; set; }
             public decimal Especificidad { get; set; }
             public string Analista { get; set; }
-            public string Director { get; set; }
+            public string ResponsableLabDiagnostico { get; set; }
+            public string ResponsableLabReferenciaRegional { get; set; }
         }
         public class PEEDPanel : PEED.PEEDPanel
         {
@@ -449,14 +455,16 @@ namespace Core.Modelo
             public string PanelCtORF1ab { get; set; }
             public string PanelCtE { get; set; }
             public string PanelCtN { get; set; }
-            public string PanelCtControlInterno { get; set; }
+            public string PanelCtControlInternoEn { get; set; }
+            public string PanelCtControlInternoEx { get; set; }
             public string EvaluadoResultado { get; set; }
             public string EvaluadoCtRdRp { get; set; }
             public string EvaluadoCtS { get; set; }
             public string EvaluadoCtORF1ab { get; set; }
             public string EvaluadoCtE { get; set; }
             public string EvaluadoCtN { get; set; }
-            public string EvaluadoCtControlInterno { get; set; }
+            public string EvaluadoCtControlInternoEn { get; set; }
+            public string EvaluadoCtControlInternoEx { get; set; }
         }
     }
 }
