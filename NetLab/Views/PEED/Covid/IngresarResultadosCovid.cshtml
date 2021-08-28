@@ -48,7 +48,7 @@
     </div>
 
     <div id="divindex" style="padding-top:25px;">
-        @*<div id="divmateriales" style="padding-top:25px;"></div>*@
+        <div id="divmateriales" style="padding-top:25px;"></div>
         <div id="divotrosdatos" style="padding-top:25px; display:none;"></div>
         @if (ingresoResultados)
         {
@@ -97,7 +97,7 @@
                     type: "GET",
                     cache: false,
                     success: function (response) {
-                        console.log("otros datos response: ", response);
+                        //console.log("otros datos response: ", response);
                         $("#divmateriales").hide();
                         $("#diveditarmaterial").hide();
                         $("#divotrosdatos").html(response);
@@ -122,6 +122,11 @@
                 odObj["psavalue"] = $("input[name='optsemiauto']:checked").val();
                 odObj["kitextractorvalue"] = $("input[name='optextraccion']:checked").val();
                 odObj["kitamplificadorvalue"] = $("input[name='optamplificacion']:checked").val();
+                odObj["optequipootros"] = $("#optequipootros").val();
+                odObj["optsemiautoeotros"] = $("#optsemiautoeotros").val();
+                odObj["optsemiautototros"] = $("#optsemiautototros").val();
+                odObj["optextraccionotros"] = $("#optextraccionotros").val();
+                odObj["optamplificacionotros"] = $("#optamplificacionotros").val();
                 //console.log("odobj: ", odObj);
                 //console.log("odobj stringify: ", JSON.stringify(odObj));
                 $("#valoresotrosdatos").val(JSON.stringify(odObj));
@@ -231,8 +236,8 @@
                         Gen2CtEvaluado: $("#Gen2CtEvaluado").val(),
                         Gen3CtEvaluado: $("#Gen3CtEvaluado").val(),
                         Gen4CtEvaluado: $("#Gen4CtEvaluado").val(),
-                        ControlInternoEnCtEvaluado: $("#ControlInternoCtEvaluado").val(),
-                        ControlInternoExCtEvaluado: $("#ControlInternoCtEvaluado").val()
+                        ControlInternoEnCtEvaluado: $("#ControlInternoEnCtEvaluado").val(),
+                        ControlInternoExCtEvaluado: $("#ControlInternoExCtEvaluado").val()
                     },
                     success: function (response) {
                         $("#divmateriales").html(response);
