@@ -129,6 +129,15 @@ namespace Core.Modelo
             public DateTime? FechaFinRegistro { get; set; }
             [Ignore]
             public DateTime? FechaRecepcion { get; set; }
+            [Ignore]
+            public string FechaFinRegistroString
+            {
+                get
+                {
+                    return FechaFinRegistro.HasValue ? FechaFinRegistro.Value.ToString("dd/MM/yyyy") : string.Empty;
+                }
+                set { }
+            }
         }
 
         [PrimaryKey("IdPanelLaboratorioRecepcion", AutoIncrement = true)]
