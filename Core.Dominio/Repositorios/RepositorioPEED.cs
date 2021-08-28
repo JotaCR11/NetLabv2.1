@@ -144,8 +144,13 @@ namespace Core.Dominio.Repositorios
                 item.Analista = analista;
                 item.ResponsableLabDiagnostico = resp1;
                 item.ResponsableLabReferenciaRegional = resp2;
+                item.OtrosEquipo = otrosdatos.optequipootros;
+                item.OtrosExtractor = otrosdatos.optsemiautoeotros;
+                item.OtrosTermociclador = otrosdatos.optsemiautototros;
+                item.OtrosKitExtraccion = otrosdatos.optextraccionotros;
+                item.OtrosKitAmplificacion = otrosdatos.optamplificacionotros;
                 item.Concordancia = ObtenerPorcentajeConcordancia(IdPanelLaboratorio);
-                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion, x.Plataforma, x.PSemiAutomatica, x.KitExtraccion, x.KitAmplificador, x.Analista, x.ResponsableLabDiagnostico, x.ResponsableLabReferenciaRegional, x.Concordancia });
+                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion, x.Plataforma, x.PSemiAutomatica, x.KitExtraccion, x.KitAmplificador, x.Analista, x.ResponsableLabDiagnostico, x.ResponsableLabReferenciaRegional, x.Concordancia, x.OtrosEquipo, x.OtrosExtractor, x.OtrosKitAmplificacion, x.OtrosKitExtraccion, x.OtrosTermociclador });
             }
         }
         #endregion
@@ -869,7 +874,10 @@ namespace Core.Dominio.Repositorios
                 if (!tuple.Any(x => x.Item2.ToLower() == dictvalue.ToLower()) && !idevaluaciones.Any(x => x.Key == p.IdEvaluacion && x.Value == p.IdPanel))
                 {
                     tuple.Add(new Tuple<int, string, string>(p.IdPanel, dictvalue, p.NroCodigo));
-                    idevaluaciones.Add(p.IdEvaluacion, p.IdPanel);
+                    if (!idevaluaciones.Any(x => x.Key == p.IdEvaluacion))
+                    {
+                        idevaluaciones.Add(p.IdEvaluacion, p.IdPanel);
+                    }
                 }
             });
 
@@ -993,7 +1001,8 @@ namespace Core.Dominio.Repositorios
                     UsuarioRegistro = panelLab.UsuarioRegistro,
                     FechaRegistro = DateTime.Now,
                     Estado = 1,
-                    EstadoEvaluacion = EstadoEvaluacion.Registrado
+                    EstadoEvaluacion = EstadoEvaluacion.Registrado,
+                    FechaFinRegistro = panelLab.FechaFinRegistro
                 };
 
                 db.Insert(nuevoPanelLab);

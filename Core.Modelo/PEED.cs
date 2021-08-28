@@ -121,6 +121,12 @@ namespace Core.Modelo
             public string ResponsableLabDiagnostico { get; set; }
             public string ResponsableLabReferenciaRegional { get; set; }
             public decimal? Concordancia { get; set; }
+            public string OtrosEquipo { get; set; }
+            public string OtrosExtractor { get; set; }
+            public string OtrosTermociclador { get; set; }
+            public string OtrosKitExtraccion { get; set; }
+            public string OtrosKitAmplificacion { get; set; }
+            public DateTime? FechaFinRegistro { get; set; }
             [Ignore]
             public DateTime? FechaRecepcion { get; set; }
         }
@@ -435,7 +441,7 @@ namespace Core.Modelo
             public int Ordenamiento { get; set; }
             public string NroCodigo { get; set; }
             public int IdLaboratorioEvaluado { get; set; }
-            
+            public DateTime? FechaFinRegistro { get; set; }
         }
 
         public class PEEDCOVIDOtrosDatos
@@ -444,6 +450,11 @@ namespace Core.Modelo
             public string psavalue { get; set; }
             public string kitextractorvalue { get; set; }
             public string kitamplificadorvalue { get; set; }
+            public string optequipootros { get; set; }
+            public string optsemiautoeotros { get; set; }
+            public string optsemiautototros { get; set; }
+            public string optextraccionotros { get; set; }
+            public string optamplificacionotros { get; set; }
         }
 
         public class PEEDCOVIDResultados
