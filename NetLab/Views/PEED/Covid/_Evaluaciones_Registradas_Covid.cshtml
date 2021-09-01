@@ -43,7 +43,7 @@
                                 @*COlocar if por porcentaje*@
                                 if (item.Concordancia.HasValue && item.Concordancia > 90)
                                 {
-                                    @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })
+                                    @Html.ActionLink(" ", "DescargarConstanciaCovid", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })
                                 }
                             }
                         </td>
