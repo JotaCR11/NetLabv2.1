@@ -180,6 +180,13 @@ $(document).ready(function (e) {
         $(this).attr("readonly", "readonly");
     };
 
+    $.fn.setDatePickerWithoutLimit = function () {
+        $(this).kendoDatePicker({
+            culture: "es-PE"
+        });
+        $(this).attr("readonly", "readonly");
+    };
+
     $("#ExamenFiltro").autocomplete({
         source: function (request, response) {
             $.ajax({
