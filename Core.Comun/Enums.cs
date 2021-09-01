@@ -64,6 +64,7 @@
         public enum GenControlInternoOpciones
         {
             SinSeleccionar = 0,
+            Ninguno = -1,
             RNasaP = 1,
             GAPDH = 2,
             Exogeno = 3

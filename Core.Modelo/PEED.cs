@@ -138,6 +138,34 @@ namespace Core.Modelo
                 }
                 set { }
             }
+            [Ignore]
+            public string MensajeFechaFin
+            {
+                get
+                {
+                    if (FechaFinRegistro.HasValue)
+                    {
+                        if (EstadoEvaluacion != EstadoEvaluacion.Finalizado)
+                        {
+                            var dias = (FechaFinRegistro.Value - DateTime.Today).TotalDays;
+                            if (dias >= 0)
+                            {
+                                return $"Quedan {dias} día(s) para la fecha límite de registro de resultados.";
+                            }
+                            else
+                            {
+                                return $"La fecha límite de registro de resultados culminó hace {dias} días.";
+                            }
+                        }
+                        else { return "Registro Finalizado"; }
+                    }
+                    else
+                    {
+                        return string.Empty;
+                    }
+                }
+                set { }
+            }
         }
 
         [PrimaryKey("IdPanelLaboratorioRecepcion", AutoIncrement = true)]
