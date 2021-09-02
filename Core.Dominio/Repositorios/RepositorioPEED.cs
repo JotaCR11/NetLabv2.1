@@ -1117,6 +1117,9 @@ namespace Core.Dominio.Repositorios
             DateTime? fechafinalizacionPanelLab = null;
             DateTime? fecharegistroresultadosPanelLab = null;
             string codigoPanel = string.Empty;
+            string analista = string.Empty;
+            string resp1 = string.Empty;
+            string resp2 = string.Empty;
             using (var db = DBContext.GetInstance())
             {
                 var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
@@ -1131,6 +1134,9 @@ namespace Core.Dominio.Repositorios
                 fechafinalizacionPanelLab = panelalboratoriorecepcion == null ? (DateTime?)null : panelalboratoriorecepcion.FechaRecepcion;//panelLaboratorio.FechaFinalizacion;
                 fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
                 codigoPanel = panelLaboratorio.Panel.NroCodigo;
+                analista = panelLaboratorio.Analista;
+                resp1 = panelLaboratorio.ResponsableLabDiagnostico;
+                resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
                 fecharegistroresultadosPanelLab = panelLaboratorio.FechaRegistro;
             }
             
@@ -1186,6 +1192,9 @@ namespace Core.Dominio.Repositorios
             concordancia.Sensibilidad = sensibilidad;
             concordancia.Especificidad = especificidad;
             concordancia.FechaRegistroResultadosEvaluado = fecharegistroresultadosPanelLab.Value.ToString("dd/MM/yyyy");
+            concordancia.Analista = analista;
+            concordancia.ResponsableLabDiagnostico = resp1;
+            concordancia.ResponsableLabReferenciaRegional = resp2;
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDCOVIDResultados>, List<PEEDPanelLaboratorioMaterialCovid>>(concordancia, resultados, materiales);
         }
 
