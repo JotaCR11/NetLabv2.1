@@ -41,7 +41,7 @@
                             {
                                 @Html.ActionLink(" ", "DescargarReporteCovid", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
                                 @*COlocar if por porcentaje*@
-                                if (item.Concordancia.HasValue && item.Concordancia > 90)
+                                if (item.Concordancia.HasValue && item.Concordancia >= 90)
                                 {
                                     @Html.ActionLink(" ", "DescargarConstanciaCovid", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })
                                 }
