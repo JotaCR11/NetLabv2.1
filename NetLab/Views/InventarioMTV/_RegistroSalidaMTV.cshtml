@@ -1,45 +1,107 @@
 ﻿@model NetLab.Models.DespachoViewModels
 
+
+<h4 class="center">Código de Solicitud N° @Model.xSolicitudMTV.codigoSolicitudMTV</h4>
+<br />
+<div class="cont-line">
+    <div style="text-align: center;">
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Institución </label><br />
+                <span>@Model.xSolicitudMTV.institucionPersonalRecojo</span>
+            </div>
+        </div>
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Datos del Personal </label><br />
+                <span>@Model.xSolicitudMTV.datosPersonalRecojo</span>
+            </div>
+        </div>
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Nro Documento Personal </label><br />
+                <span>@Model.xSolicitudMTV.nroDocumentoIdentidadPersonalRecojo</span>
+            </div>
+        </div>
+    </div>
+</div><div class="cont-line">
+
+</div>
+<br />
 @using (Html.BeginForm("RegistarDespacho", "InventarioMTV", FormMethod.Post, new { enctype = "multipart/form-data" }))
-//@using (Html.BeginForm("SelectMain", "EESS", new { ViewBag.page, ViewBag.search }, FormMethod.Post, new { @id = "frmInstituciones", enctype = "multipart/form-data" }))
 {
     @Html.AntiForgeryToken()
     <input type="hidden" id="hddidSolicitudMTV" name="hddidSolicitudMTV" value="@Model.xSolicitudMTV.idSolicitudMTV" />
-    <div class="form-horizontal">
-        <div class="form-group">
-            <div class="col-md-10"></div>
-        </div>
-    </div>
-    <div class="form-horizontal">
-        <div class="form-group">
-            <div class="col-md-10">
-                <label>Código de Solicitud: @Model.xSolicitudMTV.codigoSolicitudMTV</label>
-            </div>
-        </div>
-        <div class="form-group">
-            <div class="col-md-10">
-                <label>Fecha Despacho MTV</label><br />
-                <input type="date" id="fechaDespachoMTV" name="fechaDespachoMTV" required />
-            </div>
-        </div>
-        <div class="form-group">
-            <div class="col-md-10">
-                <label>Documento Identidad</label><br />
-                <input type="file" id="imgDocumentoIdentidadRecojo" name="imgDocumentoIdentidadRecojo" required />
-            </div>
 
+    <div class="form-horizontal">
+
+        <div class="cont-line">
+            <div class="block-line">
+                <div class="form-group">
+                    <label>Nro Documento Courier</label>
+                    <input type="text" id="NroDocCourier" name="NroDocCourier" required />
+                </div>
+                <input type="file" id="imgDocumentoIdentidadRecojo" name="imgDocumentoIdentidadRecojo" />
+            </div>
+            <div class="block-line">
+                <div class="form-group">
+                    <label>Fecha Despacho MTV</label><br />
+                    <input type="date" id="fechaDespachoMTV" name="fechaDespachoMTV" required />
+                </div>
+            </div>
         </div>
-        <div class="form-group">
-            <div class="col-md-10">
-                <label>Solicitud</label><br />
-                <input type="file" id="imgSolicitudRecojo" name="imgSolicitudRecojo" required />
+        <hr />
+        <br />
+        <div class="cont-line">
+            <div class="block-line headerRegRes">
+                <div class="form-group">
+                    <label>Nro de Oficio </label><br />
+                    <input type="text" id="nroOficio" name="nroOficio" required />
+                </div>
+            </div>
+            <div class="block-line headerRegRes">
+                <div class="form-group">
+                    <label>Nro Guia del Envío</label><br />
+                    <input type="text" id="nroGuiaEnvio" name="nroGuiaEnvio" required />
+                </div>
+            </div>
+        </div>
+        <div class="cont-line">
+            <div class="block-line headerRegRes">
+                <div class="form-group">
+                    <label>Nro de Lote </label><br />
+                    <input type="text" id="nroLoteAsignaMTV" name="nroLoteAsignaMTV" required />
+                </div>
+            </div>
+            <div class="block-line headerRegRes">
+                <div class="form-group">
+                    <label>Fecha Vencimiento </label><br />
+                    <input type="date" id="fechaVencimiento" name="fechaVencimiento" required />
+                </div>
+            </div>
+        </div>
+        <div class="cont-line">
+            <div class="block-line headerRegRes">
+                <div class="form-group">
+                    <label>Orden de Compra </label><br />
+                    <input type="text" id="ordenCompra"      name="ordenCompra" required />
+                </div>
+            </div>
+            <div class="block-line headerRegRes">
+                <div class="form-group">
+                    <label>PECOSA</label><br />
+                    <input type="text" id="nroPecosa" name="nroPecosa" />
+                </div>
             </div>
         </div>
     </div>
+    <hr />
+    <br />
     <div class="cont-line">
         <div class="block-line headerRegRes">
             <div class="form-group">
-                <input type="submit" id="btnGrabarDespachoMTV" onclick="DespachoSolicitudMTV()" value="Registrar Despacho" class="btn btn-group-xs" />
+                <input type="submit" id="btnGrabarDespachoMTV" onclick="DespachoSolicitudMTV()" value="Registrar Despacho" class="btn btn-info" />
+                <input type="button" id="DescargaSalidaFor059Pdf" onclick="ImprimirSalidaFor059Pdf()" value="Descargar PDF Despacho" class="btn btn-info" />
             </div>
         </div>
     </div>

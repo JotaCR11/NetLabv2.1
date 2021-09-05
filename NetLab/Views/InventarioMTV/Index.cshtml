@@ -59,7 +59,7 @@
                 </th>
                 <th>ATENDER SOLICITUD</th>
                 <th>IMPRIMIR ETIQUETAS</th>
-                <th>DESCARGAR SOLICITUD</th>
+                @*<th>DESCARGAR SOLICITUD</th>*@
                 <th>DESPACHO</th>
             </tr>
         </thead>
@@ -67,21 +67,22 @@
         {
             <tr>
                 <td style="text-align:center">
-                    @if (item.estadoSolicitud == "Recepcionado" && item.confirmarFechaRecojo == "0")
-                    {
-                        <button type="button" class="btn btn-danger"
-                                onclick="ConfirmarRecojoMtv('@item.idSolicitudMTV')"
-                                data-toggle="modal" data-target="#ConfirmarRecojoMtv" data-id="@item.idSolicitudMTV">
-                            <h4> <span class="label">Confirmar Envío</span></h4>
-                        </button>
-                    }
-                    else
-                    {
-                        <button type="button" class="btn btn-success">
-                            <h4> <span class="label">NOTIFICADO</span></h4>
-                        </button>
-                    }
-                </td>
+                        @if (item.estadoSolicitud == "Recepcionado" && item.fechaRecojoMtv == null)
+                        {
+                            <button type="button" class="btn btn-danger"
+                                    onclick="ConfirmarRecojoMtv('@item.idSolicitudMTV')"
+                                    data-toggle="modal" data-target="#ConfirmarRecojoMtv"
+                                    data-id="@item.idSolicitudMTV">
+                                <h4><span class="label">Confirmar Envío</span></h4>
+                            </button>
+                        }
+                        @if (item.estadoSolicitud == "Recepcionado" && item.fechaRecojoMtv != null)
+                        {
+                            <button type="button" class="btn btn-success">
+                                <h4> <span class="label">NOTIFICADO</span></h4>
+                            </button>
+                        }
+                    </td>
                 <td style="text-align:center">
                     <h4> <span class="label label-info">@Html.DisplayFor(modelItem => item.estadoSolicitud)</span></h4>
                 </td>
@@ -113,45 +114,43 @@
                             <h4> <span class="label">ATENDER SOLICITUD</span></h4>
                         </button>
                     }
-                    @*else
+                    else
                     {
                         <button type="button" class="btn btn-success">
                             <h4> <span class="label">SOLICITUD ATENDIDA</span></h4>
                         </button>
-                    }*@
-                </td>
-                <td style="text-align:center">
-                    @if (item.estadoSolicitud == "Recepcionado")
-                    {
-                        <button type="button" class="label label-info">
-                            <h4>
-                                @Html.ActionLink("IMPRIMIR QR", "GenerarCodigo", "Muestra", null, new { target = "_blank" })
-                            </h4>
-                        </button>
                     }
                 </td>
                 <td style="text-align:center">
+                    <button type="button" class="label label-info">
+                        <h4>
+                            @Html.ActionLink("IMPRIMIR QR", "GenerarCodigo", "Muestra", null, new { target = "_blank" })
+                        </h4>
+                    </button>
+                </td>
+                @*<td style="text-align:center">
                     <button type="button" class="btn btn-info">
                         @Html.ActionLink("Solicitud PDF", "ImprimirCargoSolicitudPdf", "InventarioMTV", new { item.idSolicitudMTV }, new { target = "_blank" })
                     </button>
-                </td>
-                <td style="text-align:center">
-                    @if (item.confirmarFechaRecojo == "1")
-                    {
-                        <button type="button" class="btn btn-danger"
-                                onclick="DespacharMtv('@item.idSolicitudMTV', '@item.codigoSolicitudMTV')"
-                                data-toggle="modal" data-target="#RegistrarRecojoMtv" data-idSolicitudMTV="@item.idSolicitudMTV"
-                                data-codigoSolicitudMTV="@item.codigoSolicitudMTV">
-                            <h4> <span class="label">DESPACHO</span></h4>
-                        </button>
-                    }
-                    else
-                    {
-                        <button type="button" class="btn btn-success">
-                            <h4> <span class="label">DESPACHADO</span></h4>
-                        </button>
-                    }
-                </td>
+                </td>*@
+            <td style="text-align:center">
+                @*  item.confirmarFechaRecojo == "0"  *@
+                @if (item.confirmarFechaRecojo == "1" && item.fechaRecojoDespacho == null)
+                {
+                    <button type="button" class="btn btn-danger"
+                            onclick="DespacharMtv('@item.idSolicitudMTV', '@item.codigoSolicitudMTV','@item.institucionPersonalRecojo','@item.datosPersonalRecojo','@item.nroDocumentoIdentidadPersonalRecojo')"
+                            data-toggle="modal" data-target="#RegistrarRecojoMtv" data-idSolicitudMTV="@item.idSolicitudMTV"
+                            data-codigoSolicitudMTV="@item.codigoSolicitudMTV">
+                        <h4> <span class="label">DESPACHO</span></h4>
+                    </button>
+                }
+                @if (item.fechaRecojoDespacho != null)
+                {
+                    <button type="button" class="btn btn-success">
+                        <h4> <span class="label">DESPACHADO</span></h4>
+                    </button>
+                }
+            </td>
             </tr>
         }
     </table>
@@ -256,8 +255,8 @@ else
             });
         }
         function AsignaDistribucionMTV(cantidadMTV) {
-            if (($("#nroLoteAsignaMTV").val().length == 0 || $("#nroAsignaMTV").val().length == 0)) {
-                alert("Error: El nro Lote y el nro de MTV son obligatorios");
+            if ($("#nroAsignaMTV").val().length == 0) {
+                alert("Error: El Nro de MTV son obligatorios");
             }
             else if ($("#nroAsignaMTV").val() > cantidadMTV || $("#nroAsignaMTV").val() == 0) {
                 alert("Error: Nro MTV no es válido, el valor debe ser mayor a 0 y menor a la cantidad de MTV solicitada.");
@@ -266,7 +265,7 @@ else
                 $.ajax({
                     type: "POST",
                     cache: false,
-                    url: URL_BASE + "InventarioMTV/RecepcionarSolicitudMTV?nrolote=" + $("#nroLoteAsignaMTV").val() + "&nroAsignaMTV=" + $("#nroAsignaMTV").val() + "&idSolicitudMTV=" + $("#idSolicitudMTV").val(),
+                    url: URL_BASE + "InventarioMTV/RecepcionarSolicitudMTV?nroAsignaMTV=" + $("#nroAsignaMTV").val() + "&idSolicitudMTV=" + $("#idSolicitudMTV").val(),
                     success: function (result) {
                         location.reload(true);
                     },
@@ -309,12 +308,14 @@ else
         function DespachoSolicitudMTV() {
             location.reload(true);
         }
-        function DespacharMtv(idSolicitudMTV, codigoSolicitudMTV) {
+        function DespacharMtv(idSolicitudMTV, codigoSolicitudMTV, institucionPersonalRecojo, datospersonal, nrodocpersonal) {
             $.ajax({
                 type: "GET",
                 cache: false,
                 url: URL_BASE + "InventarioMTV/DespacharMTV",
-                data: { idSolicitudMTV: idSolicitudMTV, codigoSolicitudMTV: codigoSolicitudMTV },
+                data: {
+                    idSolicitudMTV: idSolicitudMTV, codigoSolicitudMTV: codigoSolicitudMTV,
+                    institucionPersonalRecojo: institucionPersonalRecojo, datospersonal: datospersonal, nrodocpersonal: nrodocpersonal},
                 success: function (result) {
                     $('#DespachoMTV').html(result);
                 },
@@ -322,6 +323,9 @@ else
                     console.log(XMLHttpRequest);
                 }
             });
+        }
+        function ImprimirSalidaFor059Pdf() {
+            $(window).attr('location', URL_BASE + "InventarioMTV/ImprimirSalidaFor059Pdf");
         }
     </script>
 

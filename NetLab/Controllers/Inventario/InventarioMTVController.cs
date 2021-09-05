@@ -12,6 +12,7 @@ using Newtonsoft.Json;
 using Rotativa.Options;
 using System.Globalization;
 using System.Collections.Generic;
+using System.Web;
 
 namespace NetLab.Controllers
 {
@@ -27,7 +28,7 @@ namespace NetLab.Controllers
             _IinventarioBL = inventarioBL;
             _laboratorioBl = laboratorioBl;
         }
-        public InventarioMTVController() : this(new InventarioBl(),new LaboratorioBl())
+        public InventarioMTVController() : this(new InventarioBl(), new LaboratorioBl())
         {
         }
         // GET: InventarioMTV
@@ -59,11 +60,11 @@ namespace NetLab.Controllers
             return PartialView("_AsignarMTV", solicituMTV);
         }
 
-        public string RecepcionarSolicitudMTV(string nrolote, string nroAsignaMTV, string idSolicitudMTV)
+        public string RecepcionarSolicitudMTV(string nroAsignaMTV, string idSolicitudMTV)
         {
             var oDistribucionMTV = new DistribucionMTV()
             {
-                nroLoteMTV = nrolote,
+                nroLoteMTV = "",
                 cantidadAsignadoMtv = string.IsNullOrWhiteSpace(nroAsignaMTV) ? 0 : int.Parse(nroAsignaMTV),
                 idSolicitudMTV = Guid.Parse(idSolicitudMTV),
                 IdUsuarioEdicion = Logueado.idUsuario
@@ -81,7 +82,7 @@ namespace NetLab.Controllers
             return View(inventarioMTV);
         }
         [HttpPost]
-        public ActionResult CrearSolicitudMTV(string codigoSolicitud, string canitdadSolicitudMTV)
+        public ActionResult CrearSolicitudMTV(string codigoSolicitud, string canitdadSolicitudMTV, string PECOSA)
         {
             byte[] img = null;
             if (Request.Files["imgSolicitud"] != null && Request.Files["imgSolicitud"].ContentLength > 0)
@@ -96,10 +97,11 @@ namespace NetLab.Controllers
                 fechaEnvioSolicitudMTV = DateTime.Now,
                 idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento,
                 IdUsuarioRegistro = Logueado.idUsuario,
-                imgSolicitud = img
+                imgSolicitud = img,
+                Pecosa = PECOSA == "on" ? 1 : 0
             };
             _IinventarioBL.RegistrarSolicitudMTV(oSolicitudMTV);
-                        
+
             return RedirectToAction("RecepcionMTV");
         }
 
@@ -125,32 +127,44 @@ namespace NetLab.Controllers
             return "";
         }
         [HttpPost]
-        public void ConfirmarFechaRecojoMtv(string idSolicitudMTV)
+        public void ConfirmarFechaRecojoMtv(string hddidSolicitudMTV, string institucion, string NombreApellido, string NroDocumentoIdentidad)
         {
-            byte[] img = null;
-            if (Request.Files["imgPersonalRecojo"] != null && Request.Files["imgPersonalRecojo"].ContentLength > 0)
+            //byte[] img = null;
+            //if (Request.Files["imgPersonalRecojo"] != null && Request.Files["imgPersonalRecojo"].ContentLength > 0)
+            //{
+            //    img = FileHelpers.GetBytes(Request.Files["imgPersonalRecojo"]);
+            //}
+            var SolicituMtv = new SolicitudMTV
             {
-                img = FileHelpers.GetBytes(Request.Files["imgPersonalRecojo"]);
-            }
-            _IinventarioBL.ConfirmarFechaRecojoMtv(Guid.Parse(idSolicitudMTV));
+                idSolicitudMTV = Guid.Parse(hddidSolicitudMTV),
+                institucionPersonalRecojo = institucion,
+                datosPersonalRecojo = NombreApellido,
+                nroDocumentoIdentidadPersonalRecojo = NroDocumentoIdentidad
+            };
+
+
+            _IinventarioBL.ConfirmarFechaRecojoMtv(SolicituMtv);
         }
 
         [HttpGet]
-        public ActionResult DespacharMTV(Guid idSolicitudMTV, string codigoSolicitudMTV)
+        public ActionResult DespacharMTV(Guid idSolicitudMTV, string codigoSolicitudMTV, string institucionPersonalRecojo, string datospersonal, string nrodocpersonal)
         {
             var datos = new DespachoViewModels
             {
                 xSolicitudMTV = new SolicitudMTV
                 {
                     idSolicitudMTV = idSolicitudMTV,
-                    codigoSolicitudMTV = codigoSolicitudMTV
+                    codigoSolicitudMTV = codigoSolicitudMTV,
+                    institucionPersonalRecojo = institucionPersonalRecojo,
+                    datosPersonalRecojo = datospersonal,
+                    nroDocumentoIdentidadPersonalRecojo = nrodocpersonal
                 }
             };
             return PartialView("_RegistroSalidaMTV", datos);
         }
 
         [HttpPost]
-        public ActionResult RegistarDespacho(string hddidSolicitudMTV, string fechaDespachoMTV)
+        public ActionResult RegistarDespacho(string hddidSolicitudMTV, string fechaDespachoMTV,string nroOficio, string nroGuiaEnvio, string nroLoteAsignaMTV, string ordenCompra, string nroPecosa, string fechaVencimiento)
         {
             DespachoViewModels model = new DespachoViewModels();
 
@@ -159,23 +173,27 @@ namespace NetLab.Controllers
                 model.InsertarimgDocumentoIdentidadRecojo = FileHelpers.GetBytes(Request.Files["imgDocumentoIdentidadRecojo"]);
             }
 
-            if (Request.Files["imgSolicitudRecojo"] != null && Request.Files["imgSolicitudRecojo"].ContentLength > 0)
-            {
-                model.InsertarimgSolicitudRecojo = FileHelpers.GetBytes(Request.Files["imgSolicitudRecojo"]);
-            }
-            model.xSolicitudMTV = new SolicitudMTV
-            {
-                idSolicitudMTV = Guid.Parse(hddidSolicitudMTV)
-            };
-            var imgSolicitud = model.InsertarimgSolicitudRecojo;
+            //if (Request.Files["imgSolicitudRecojo"] != null && Request.Files["imgSolicitudRecojo"].ContentLength > 0)
+            //{
+            //    model.InsertarimgSolicitudRecojo = FileHelpers.GetBytes(Request.Files["imgSolicitudRecojo"]);
+            //}
+            //model.xSolicitudMTV = new SolicitudMTV
+            //{
+            //    idSolicitudMTV = Guid.Parse(hddidSolicitudMTV)
+            //};
             var imgNroDoc = model.InsertarimgDocumentoIdentidadRecojo;
 
             var SolicitudMtv = new SolicitudMTV
             {
                 imgDocumentoIdentidadRecojo = imgNroDoc,
-                imgSolicitudRecojo = imgSolicitud,
                 idSolicitudMTV = Guid.Parse(hddidSolicitudMTV),
-                fechaRecojo = fechaDespachoMTV
+                fechaRecojo = fechaDespachoMTV,
+                nroOficio = nroOficio,
+                nroGuiaEnvio = nroGuiaEnvio,
+                fecVctoLote = fechaVencimiento,
+                nroOrdenCompra = ordenCompra,
+                nroPecosa = nroPecosa,
+                nroLoteMTV = nroLoteAsignaMTV
             };
             _IinventarioBL.DespachoSolicitudMTV(SolicitudMtv);
             return RedirectToAction("Index");
@@ -184,7 +202,7 @@ namespace NetLab.Controllers
         {
             return View("SeguimientoMTV");
         }
-        
+
         public string SeguimientoSolicitud(string NroSolicitud)
         {
             return _IinventarioBL.SeguimientoSolicitud(NroSolicitud, EstablecimientoSeleccionado.IdEstablecimiento);
@@ -266,28 +284,96 @@ namespace NetLab.Controllers
         {
             return Json(_IinventarioBL.EstablecimientoMTV(Prefix), JsonRequestBehavior.AllowGet);
         }
-        public List<MonitoreoMTV> MonitoreoMTV(string Establecimiento,string fechaDesde,string fechaHasta)
+        public List<MonitoreoMTV> MonitoreoMTV(string Establecimiento, string fechaDesde, string fechaHasta)
         {
 
             var dateFrom = new DateTime();
             var dateTo = new DateTime();
             if (!string.IsNullOrEmpty(fechaDesde))
-               dateFrom = DateTime.ParseExact(fechaDesde, "dd/MM/yyyy", CultureInfo.InvariantCulture);
+                dateFrom = DateTime.ParseExact(fechaDesde, "dd/MM/yyyy", CultureInfo.InvariantCulture);
 
             if (!string.IsNullOrEmpty(fechaHasta))
                 dateTo = DateTime.ParseExact(fechaHasta, "dd/MM/yyyy", CultureInfo.InvariantCulture);
 
             return _IinventarioBL.MonitoreoInventarioMTV(Establecimiento, dateFrom, dateTo);
         }
+
         [HttpPost]
-        public ActionResult ConfirmarFechaResultado(string id,string codigoSolicitud)
+        public ActionResult ConfirmarFechaRecojoDatoCourier(string id, string codigoSolicitud)
         {
             var SolicitudMtv = new SolicitudMTV
             {
                 idSolicitudMTV = Guid.Parse(id),
                 codigoSolicitudMTV = codigoSolicitud
             };
-            return PartialView("_ConfirmarFEchaRecojoDatoCourier", SolicitudMtv);
+            return PartialView("_ConfirmarFechaRecojoDatoCourier", SolicitudMtv);
+        }
+
+        [HttpPost]
+        public ActionResult ObservacionMtv(string id, string codigoSolicitud, string cantidadAsignadoMtv)
+        {
+            var ObservacionMTV = new ObservacionMTV
+            {
+                idSolicitudMTV = Guid.Parse(id),
+                codigoSolicitudMTV = codigoSolicitud,
+                cantidadAsignadaMtv = int.Parse(cantidadAsignadoMtv.ToString())
+            };
+            return PartialView("_ObservacionSolicitudMTV", ObservacionMTV);
+        }
+        [HttpPost]
+        public ActionResult RegistrarObservacionMTV(string hddidSolicitudMTV, string cantidadAfectadoMtv, string glosa)
+        {
+            byte[] img = null;
+            if (Request.Files["imgSustento"] != null && Request.Files["imgSustento"].ContentLength > 0)
+            {
+                img = FileHelpers.GetBytes(Request.Files["imgSustento"]);
+            }
+            var ObservacionMTV = new ObservacionMTV
+            {
+                idSolicitudMTV = Guid.Parse(hddidSolicitudMTV),
+                imgSustento = img,
+                cantidadAfectadoMtv = int.Parse(cantidadAfectadoMtv.ToString()),
+                glosa = glosa,
+                IdUsuarioRegistro = Logueado.idUsuario
+            };
+            try
+            {
+                _IinventarioBL.RegistrarObservacionMTV(ObservacionMTV);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return View("RecepcionMTV");
+        }
+
+        public ActionResult ImprimirSalidaFor059Pdf()
+        {
+
+            //var lab = _laboratorioBl.GetLaboratorioById(EstablecimientoSeleccionado.IdEstablecimiento);
+            //GetClientLogo(lab.IdLaboratorio);
+            //var reporteSolictudMtv = new SolicitudPDF
+            //{
+            //    laboratorio = lab,
+            //    UsuarioRegistro = Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno,
+            //    NroMtvSolicitado = canitdadSolicitudMTV
+            //};
+
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format("--print-media-type " +
+                                                      "--header-spacing \"0\" " +
+                                                      "--footer-html \"{0}\" " +
+                                                      "--footer-spacing \"10\" " +
+                                                      "--footer-line  " +
+                                                      "--footer-font-size \"10\" ", footer);
+            return new ViewAsPdf("ModeloFOR_CNSP_059", null)
+            {
+                CustomSwitches = customSwitches,
+                PageSize = Rotativa.Options.Size.A4,
+                FileName = "FOR-CNSP-059 Ed. 02.pdf",
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(10, 20, 20, 20)
+            };
         }
     }
 }
