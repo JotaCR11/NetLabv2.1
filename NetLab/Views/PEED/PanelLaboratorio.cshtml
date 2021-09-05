@@ -63,6 +63,23 @@
         </div>
     </div>
     <div class="row" style="padding-top:5px;">
+        <div class="col-xs-12 col-md-1">
+            @Html.Label("Fecha Fin Registro de Resultados:")
+        </div>
+        <div class="col-xs-10 col-md-7">
+            <div class="row">
+                <div class="col-xs-12 col-md-12">
+                    <input class="form-control input-sm datepickerMinValue" id="dtfinregistro" name="dtfinregistro" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-2 col-md-1">
+            <div class="obligatorio">
+                <span>*</span>
+            </div>
+        </div>
+    </div>
+    <div class="row" style="padding-top:5px;">
         <div class="col-sm-offset-2 col-xs-6 col-md-1">
             <button type="button" id="btnAsignarLab" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Agregar</button>
         </div>
@@ -77,131 +94,136 @@
 </div>
 
 @Scripts.Render("~/bundles/jqueryalert")
-<script type="text/javascript">
-    $(function () {
-        ObtenerPaneles();
-        AsignarPanelLaboratorio();
-        $("#labevaluado-au").autocomplete({
-            source: function (request, response) {
-                $.ajax({
-                    url: URL_BASE + "PEED/GetEstablecimientosMalaria",
-                    type: 'GET',
-                    contentType: 'application/json',
-                    dataType: "json",
-                    //data: JSON.stringify({
-                    //    nombre: request.term
-                    //}),
-                    data: { nombre: request.term },
-                    success: function (respdatos) {
-                        response($.map(respdatos, function (item) {
-                            return { label: item.Nombre, value: item.IdEstablecimiento };
-                        }));
-                    }
-                });
-            },
-            select: function (e, i) {
-                e.preventDefault();
-                $("#IdLaboratorioEvaluado").val(i.item.value);
-                $("#labevaluado-au").val(i.item.label);
-                //RevisarDatosObligatoriosAgregarEvaluacion();
-            },
-            minLength: 3
-        });
-
-        $("#panel-au").autocomplete({
-            source: function (request, response) {
-                $.ajax({
-                    url: URL_BASE + "PEED/ObtenerTodosPaneles",
-                    type: 'GET',
-                    contentType: 'application/json',
-                    dataType: "json",
-                    data: { nrocodigo: request.term },
-                    success: function (respdatos) {
-                        //alert(1);
-                        console.log("paneles: ", respdatos);
-                        response($.map(respdatos, function (item) {
-                            //return { label: item.NroCodigo, value: item.IdPanel };
-                            return { label: item.text, value: item.id, nrocodigo: item.nrocodigo };
-                        }));
-                    }
-                });
-            },
-            select: function (e, i) {
-                e.preventDefault();
-                $("#NroCodigo").val(i.item.nrocodigo);
-                $("#panel-au").val(i.item.label);
-                $("#IdPanel").val(i.item.value);
-            },
-            minLength: 3
-        });
-    });
-
-    function ObtenerPaneles() {
-        $.ajax({
-            url: URL_BASE + "PEED/ObtenerTodosPanelLaboratorio",
-            type: 'GET',
-            contentType: 'application/json',
-            success: function (response) {
-                $("#divlaboratorios").html(response);
-                //AsignarPanelLaboratorio();
-            }
-        });
-    }
-
-    function AsignarPanelLaboratorio() {
-        $("#btnAsignarLab").click(function (e) {
-            e.preventDefault();
-            $.ajax({
-                url: "/PEED/VerificarAsignarPanelLaboratorio",
-                type: "GET",
-                cache: false,
-                data: {
-                    IdPanel: $("#IdPanel").val(),
-                    NroCodigo: $("#NroCodigo").val(),
-                    LaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
-                    Ordenamiento: $("#cmbTipoOrdenamiento").val()
+@section Scripts {
+    <script type="text/javascript">
+        $(function () {
+        /*$(".datepickerMinValue").setDatePickerWithMinValue(30);*/
+            $(".datepickerMinValue").setDatePickerWithoutLimit();
+            ObtenerPaneles();
+            AsignarPanelLaboratorio();
+            $("#labevaluado-au").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "PEED/GetEstablecimientosMalaria",
+                        type: 'GET',
+                        contentType: 'application/json',
+                        dataType: "json",
+                        //data: JSON.stringify({
+                        //    nombre: request.term
+                        //}),
+                        data: { nombre: request.term },
+                        success: function (respdatos) {
+                            response($.map(respdatos, function (item) {
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }));
+                        }
+                    });
                 },
-                success: function (response) {
-                    if (response != "") {
-                        jAlert(response, 'Alerta');
-                    } else {
-                        $.ajax({
-                            url: "/PEED/CrearPanelLaboratorio",
-                            type: "POST",
-                            cache: false,
-                            data: {
-                                //IdPanel: $("#IdPanel").val(),
-                                NroCodigo: $("#NroCodigo").val(),
-                                IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
-                                Ordenamiento: $("#cmbTipoOrdenamiento").val()
-                            },
-                            success: function (response) {
-                                ObtenerPaneles();
-                                //return false;
-                            }
-                        });
-                    }
-                }
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#IdLaboratorioEvaluado").val(i.item.value);
+                    $("#labevaluado-au").val(i.item.label);
+                    //RevisarDatosObligatoriosAgregarEvaluacion();
+                },
+                minLength: 3
+            });
+
+            $("#panel-au").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "PEED/ObtenerTodosPaneles",
+                        type: 'GET',
+                        contentType: 'application/json',
+                        dataType: "json",
+                        data: { nrocodigo: request.term },
+                        success: function (respdatos) {
+                            //alert(1);
+                            console.log("paneles: ", respdatos);
+                            response($.map(respdatos, function (item) {
+                                //return { label: item.NroCodigo, value: item.IdPanel };
+                                return { label: item.text, value: item.id, nrocodigo: item.nrocodigo };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#NroCodigo").val(i.item.nrocodigo);
+                    $("#panel-au").val(i.item.label);
+                    $("#IdPanel").val(i.item.value);
+                },
+                minLength: 3
             });
         });
-    }
 
-    function EliminarAsignacionPanelLab() {
-        $(".eliminarasignacion").click(function (e) {
-            e.preventDefault();
-            var id = $(this).data("panellaboratorioid");
+        function ObtenerPaneles() {
             $.ajax({
-                url: "/PEED/EliminarAsignacionPanelLaboratorio",
-                type: "POST",
-                cache: false,
-                data: {
-                    idPanelLaboratorio: id
-                },
+                url: URL_BASE + "PEED/ObtenerTodosPanelLaboratorio",
+                type: 'GET',
+                contentType: 'application/json',
                 success: function (response) {
                     $("#divlaboratorios").html(response);
-                    return false;
+                    //AsignarPanelLaboratorio();
                 }
             });
-        });
-    }
-</script>
+        }
+
+        function AsignarPanelLaboratorio() {
+            $("#btnAsignarLab").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/VerificarAsignarPanelLaboratorio",
+                    type: "GET",
+                    cache: false,
+                    data: {
+                        IdPanel: $("#IdPanel").val(),
+                        NroCodigo: $("#NroCodigo").val(),
+                        LaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
+                        Ordenamiento: $("#cmbTipoOrdenamiento").val()
+                    },
+                    success: function (response) {
+                        if (response != "") {
+                            jAlert(response, 'Alerta');
+                        } else {
+                            $.ajax({
+                                url: "/PEED/CrearPanelLaboratorio",
+                                type: "POST",
+                                cache: false,
+                                data: {
+                                    //IdPanel: $("#IdPanel").val(),
+                                    NroCodigo: $("#NroCodigo").val(),
+                                    IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
+                                    Ordenamiento: $("#cmbTipoOrdenamiento").val(),
+                                    FechaFinRegistro: $("#dtfinregistro").val()
+                                },
+                                success: function (response) {
+                                    ObtenerPaneles();
+                                    //return false;
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        }
+
+        function EliminarAsignacionPanelLab() {
+            $(".eliminarasignacion").click(function (e) {
+                e.preventDefault();
+                var id = $(this).data("panellaboratorioid");
+                $.ajax({
+                    url: "/PEED/EliminarAsignacionPanelLaboratorio",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        idPanelLaboratorio: id
+                    },
+                    success: function (response) {
+                        $("#divlaboratorios").html(response);
+                        return false;
+                    }
+                });
+            });
+        }
+    </script>
+}

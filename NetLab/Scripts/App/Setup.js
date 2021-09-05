@@ -166,6 +166,27 @@ $(document).ready(function (e) {
         $(this).attr("readonly", "readonly");
     };
 
+    $.fn.setDatePickerWithMinValue = function (dias) {
+        if (dias < 1) {
+            dias = 1;
+        }
+        var today = (new Date);
+        today.setDate(today.getDate() + dias);
+        var dateparts = today.toLocaleDateString().split('/');
+        $(this).kendoDatePicker({
+            culture: "es-PE",
+            min: new Date(dateparts[2], dateparts[1] - 1, dateparts[0])
+        });
+        $(this).attr("readonly", "readonly");
+    };
+
+    $.fn.setDatePickerWithoutLimit = function () {
+        $(this).kendoDatePicker({
+            culture: "es-PE"
+        });
+        $(this).attr("readonly", "readonly");
+    };
+
     $("#ExamenFiltro").autocomplete({
         source: function (request, response) {
             $.ajax({

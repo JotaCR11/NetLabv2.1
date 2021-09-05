@@ -118,10 +118,54 @@ namespace Core.Modelo
             public int KitExtraccion { get; set; }
             public int KitAmplificador { get; set; }
             public string Analista { get; set; }
-            public string Director { get; set; }
+            public string ResponsableLabDiagnostico { get; set; }
+            public string ResponsableLabReferenciaRegional { get; set; }
             public decimal? Concordancia { get; set; }
+            public string OtrosEquipo { get; set; }
+            public string OtrosExtractor { get; set; }
+            public string OtrosTermociclador { get; set; }
+            public string OtrosKitExtraccion { get; set; }
+            public string OtrosKitAmplificacion { get; set; }
+            public DateTime? FechaFinRegistro { get; set; }
             [Ignore]
-            public DateTime FechaRecepcion { get; set; }
+            public DateTime? FechaRecepcion { get; set; }
+            [Ignore]
+            public string FechaFinRegistroString
+            {
+                get
+                {
+                    return FechaFinRegistro.HasValue ? FechaFinRegistro.Value.ToString("dd/MM/yyyy") : string.Empty;
+                }
+                set { }
+            }
+            [Ignore]
+            public string MensajeFechaFin
+            {
+                get
+                {
+                    if (FechaFinRegistro.HasValue)
+                    {
+                        if (EstadoEvaluacion != EstadoEvaluacion.Finalizado)
+                        {
+                            var dias = (FechaFinRegistro.Value - DateTime.Today).TotalDays;
+                            if (dias >= 0)
+                            {
+                                return $"Quedan {dias} día(s) para la fecha límite de registro de resultados.";
+                            }
+                            else
+                            {
+                                return $"La fecha límite de registro de resultados culminó hace {dias} días.";
+                            }
+                        }
+                        else { return "Registro Finalizado"; }
+                    }
+                    else
+                    {
+                        return string.Empty;
+                    }
+                }
+                set { }
+            }
         }
 
         [PrimaryKey("IdPanelLaboratorioRecepcion", AutoIncrement = true)]
@@ -243,8 +287,10 @@ namespace Core.Modelo
             public string Gen2Ct { get; set; }
             public GenOpciones Gen3 { get; set; }
             public string Gen3Ct { get; set; }
-            public GenControlInternoOpciones ControlInterno { get; set; }
-            public string ControlInternoCt { get; set; }
+            public GenControlInternoOpciones ControlInternoEn { get; set; }
+            public GenControlInternoOpciones ControlInternoEx { get; set; }
+            public string ControlInternoEnCt { get; set; }
+            public string ControlInternoExCt { get; set; }
             public GenOpciones Gen4 { get; set; }
             public string Gen4Ct { get; set; }
         }
@@ -278,8 +324,10 @@ namespace Core.Modelo
 
             public GenOpciones Gen4Evaluado { get; set; }
             public string Gen4CtEvaluado { get; set; }
-            public GenControlInternoOpciones ControlInternoEvaluado { get; set; }
-            public string ControlInternoCtEvaluado { get; set; }
+            public GenControlInternoOpciones ControlInternoEnEvaluado { get; set; }
+            public GenControlInternoOpciones ControlInternoExEvaluado { get; set; }
+            public string ControlInternoEnCtEvaluado { get; set; }
+            public string ControlInternoExCtEvaluado { get; set; }
             [Ignore]
             public int IdPanel { get; set; }
             public PEEDPanelLaboratorioMaterialCovid()
@@ -417,7 +465,8 @@ namespace Core.Modelo
             public decimal Sensibilidad { get; set; }
             public decimal Especificidad { get; set; }
             public string Analista { get; set; }
-            public string Director { get; set; }
+            public string ResponsableLabDiagnostico { get; set; }
+            public string ResponsableLabReferenciaRegional { get; set; }
         }
         public class PEEDPanel : PEED.PEEDPanel
         {
@@ -429,7 +478,7 @@ namespace Core.Modelo
             public int Ordenamiento { get; set; }
             public string NroCodigo { get; set; }
             public int IdLaboratorioEvaluado { get; set; }
-            
+            public DateTime? FechaFinRegistro { get; set; }
         }
 
         public class PEEDCOVIDOtrosDatos
@@ -438,6 +487,11 @@ namespace Core.Modelo
             public string psavalue { get; set; }
             public string kitextractorvalue { get; set; }
             public string kitamplificadorvalue { get; set; }
+            public string optequipootros { get; set; }
+            public string optsemiautoeotros { get; set; }
+            public string optsemiautototros { get; set; }
+            public string optextraccionotros { get; set; }
+            public string optamplificacionotros { get; set; }
         }
 
         public class PEEDCOVIDResultados
@@ -449,14 +503,16 @@ namespace Core.Modelo
             public string PanelCtORF1ab { get; set; }
             public string PanelCtE { get; set; }
             public string PanelCtN { get; set; }
-            public string PanelCtControlInterno { get; set; }
+            public string PanelCtControlInternoEn { get; set; }
+            public string PanelCtControlInternoEx { get; set; }
             public string EvaluadoResultado { get; set; }
             public string EvaluadoCtRdRp { get; set; }
             public string EvaluadoCtS { get; set; }
             public string EvaluadoCtORF1ab { get; set; }
             public string EvaluadoCtE { get; set; }
             public string EvaluadoCtN { get; set; }
-            public string EvaluadoCtControlInterno { get; set; }
+            public string EvaluadoCtControlInternoEn { get; set; }
+            public string EvaluadoCtControlInternoEx { get; set; }
         }
     }
 }

@@ -12,77 +12,92 @@
             @Html.AntiForgeryToken()
             <div class="row">
                 <div class="col-xs-12 col-md-3">
-                        <fieldset class="default">
-                            <legend class="default">
-                                <span id="SEspecie">RESULTADO</span>
-                            </legend>
-                            <div>
-                                <div class="row">
-                                    <div class="col-xs-10 col-md-10">
-                                        @Html.DropDownList("ddlResultadoMuestraCovid", new List<SelectListItem>
-                                        {
-                                        new SelectListItem{ Text="POSITIVO", Value = "1", Selected = Model.Respuesta == "1" },
-                                        new SelectListItem{ Text="NEGATIVO", Value = "2", Selected = Model.Respuesta == "2" }
-                                        })
-                                    </div>
+                    <fieldset class="default">
+                        <legend class="default">
+                            <span id="SEspecie">RESULTADO</span>
+                        </legend>
+                        <div>
+                            <div class="row">
+                                <div class="col-xs-10 col-md-10">
+                                    @Html.DropDownList("ddlResultadoMuestraCovid", new List<SelectListItem>
+                                    {
+                                    new SelectListItem{ Text="POSITIVO", Value = "1", Selected = Model.Respuesta == "1" },
+                                    new SelectListItem{ Text="NEGATIVO", Value = "2", Selected = Model.Respuesta == "2" }
+                                    })
                                 </div>
                             </div>
-                        </fieldset>
+                        </div>
+                    </fieldset>
                 </div>
                 <div class="col-md-1"></div>
                 <div class="col-xs-12 col-md-4">
-                        <fieldset class="default">
-                            <legend class="default">
-                                <span id="SEstadio">GEN</span>
-                            </legend>
-                                <div class="row">
-                                    <div style="clear:both;">
-                                        <div class="col-xs-6 col-md-4">
-                                            <label>Gen 1</label>
-                                        </div>
-                                        <div class="col-xs-6 col-md-8">
-                                            @Html.Partial("_GenOpciones", (int)Model.Gen1Evaluado, new ViewDataDictionary { { "nombre", "Gen1Evaluado" } })
-                                        </div>
-                                    </div>
-                                    <div style="clear:both;">
-                                        <div class="col-xs-6 col-md-4">
-                                            <label>Gen 2</label>
-                                        </div>
-                                        <div id="divgen2" class="col-xs-6 col-md-8">
-                                            @Html.Partial("_GenOpciones", (int)Model.Gen2Evaluado, new ViewDataDictionary { { "nombre", "Gen2Evaluado" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1Evaluado } } })
-                                        </div>
-                                    </div>
-                                    <div style="clear:both;">
-                                        <div class="col-xs-6 col-md-4">
-                                            <label>Gen 3</label>
-                                        </div>
-                                        <div id="divgen3" class="col-xs-6 col-md-8">
-                                            @Html.Partial("_GenOpciones", (int)Model.Gen3Evaluado, new ViewDataDictionary { { "nombre", "Gen3Evaluado" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1Evaluado, (int)Model.Gen2Evaluado } } })
-                                        </div>
-                                    </div>
-                                    <div style="clear:both;">
-                                        <div class="col-xs-6 col-md-4">
-                                            <label>Gen 4</label>
-                                        </div>
-                                        <div id="divgen4" class="col-xs-6 col-md-8">
-                                            @Html.Partial("_GenOpciones", (int)Model.Gen4Evaluado, new ViewDataDictionary { { "nombre", "Gen4Evaluado" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1Evaluado, (int)Model.Gen2Evaluado } } })
-                                        </div>
-                                    </div>
-                                    <div style="clear:both;">
-                                        <div class="col-xs-6 col-md-4">
-                                            <label>Control Interno</label>
-                                        </div>
-                                        <div class="col-xs-6 col-md-8">
-                                            @Html.DropDownList("ControlInternoEvaluado", new List<SelectListItem>
-                                            {
-                                            new SelectListItem{ Text="Gen RNasaP", Value = "1", Selected = Model.ControlInternoEvaluado == Core.Comun.Enums.GenControlInternoOpciones.RNasaP },
-                                            new SelectListItem{ Text="Gen GAPDH", Value = "2", Selected = Model.ControlInternoEvaluado == Core.Comun.Enums.GenControlInternoOpciones.GAPDH },
-                                            new SelectListItem{ Text="Exógeno", Value = "3", Selected = Model.ControlInternoEvaluado == Core.Comun.Enums.GenControlInternoOpciones.Exogeno }
-                                            })
-                                        </div>
-                                    </div>
+                    <fieldset class="default">
+                        <legend class="default">
+                            <span id="SEstadio">GEN</span>
+                        </legend>
+                        <div class="row">
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Gen 1</label>
                                 </div>
-                        </fieldset>
+                                <div class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen1Evaluado, new ViewDataDictionary { { "nombre", "Gen1Evaluado" } })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Gen 2</label>
+                                </div>
+                                <div id="divgen2" class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen2Evaluado, new ViewDataDictionary { { "nombre", "Gen2Evaluado" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1Evaluado } } })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Gen 3</label>
+                                </div>
+                                <div id="divgen3" class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen3Evaluado, new ViewDataDictionary { { "nombre", "Gen3Evaluado" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1Evaluado, (int)Model.Gen2Evaluado } } })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Gen 4</label>
+                                </div>
+                                <div id="divgen4" class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen4Evaluado, new ViewDataDictionary { { "nombre", "Gen4Evaluado" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1Evaluado, (int)Model.Gen2Evaluado } } })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Control Interno Endógeno</label>
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    @Html.DropDownList("ControlInternoEnEvaluado", new List<SelectListItem>
+                                    {
+                                    new SelectListItem{ Text="Ninguno", Value = "-1", Selected = Model.ControlInternoEnEvaluado == Core.Comun.Enums.GenControlInternoOpciones.Ninguno },
+                                    new SelectListItem{ Text="Gen RNasaP", Value = "1", Selected = Model.ControlInternoEnEvaluado == Core.Comun.Enums.GenControlInternoOpciones.RNasaP },
+                                    new SelectListItem{ Text="Gen GAPDH", Value = "2", Selected = Model.ControlInternoEnEvaluado == Core.Comun.Enums.GenControlInternoOpciones.GAPDH }
+                                    //new SelectListItem{ Text="Exógeno", Value = "3", Selected = Model.ControlInternoEnEvaluado == Core.Comun.Enums.GenControlInternoOpciones.Exogeno }
+                                    })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Control Interno Exógeno</label>
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    @Html.DropDownList("ControlInternoExEvaluado", new List<SelectListItem>
+                                    {
+                                    //new SelectListItem{ Text="Gen RNasaP", Value = "1", Selected = Model.ControlInternoExEvaluado == Core.Comun.Enums.GenControlInternoOpciones.RNasaP },
+                                    //new SelectListItem{ Text="Gen GAPDH", Value = "2", Selected = Model.ControlInternoExEvaluado == Core.Comun.Enums.GenControlInternoOpciones.GAPDH },
+                                    new SelectListItem{ Text="Ninguno", Value = "-1", Selected = Model.ControlInternoExEvaluado == Core.Comun.Enums.GenControlInternoOpciones.Ninguno },
+                                    new SelectListItem{ Text="Exógeno", Value = "3", Selected = Model.ControlInternoExEvaluado == Core.Comun.Enums.GenControlInternoOpciones.Exogeno }
+                                    })
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
                 </div>
                 <div class="col-md-1"></div>
                 <div class="col-xs-12 col-md-3">
@@ -124,10 +139,18 @@
                         </div>
                         <div style="clear:both;">
                             <div class="col-xs-6 col-md-4">
-                                <label>Control Interno</label>
+                                <label>Control Interno Endógeno</label>
                             </div>
                             <div class="col-xs-6 col-md-8">
-                                <input type="text" class="form-control genct" id="ControlInternoCtEvaluado" name="ControlInternoCtEvaluado" value="@Model.ControlInternoCtEvaluado" />
+                                <input type="text" class="form-control genct" id="ControlInternoEnCtEvaluado" name="ControlInternoEnCtEvaluado" value="@Model.ControlInternoEnCtEvaluado" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Control Interno Exógeno</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control genct" id="ControlInternoExCtEvaluado" name="ControlInternoExCtEvaluado" value="@Model.ControlInternoExCtEvaluado" />
                             </div>
                         </div>
                     </fieldset>
@@ -211,11 +234,11 @@
     $("input.genct").keydown(function (e) {
         var input = $(this);
         var oldVal = input.val();
-        console.log("old val: ", oldVal);
-        console.log("input: ", input);
+        //console.log("old val: ", oldVal);
+        //console.log("input: ", input);
         setTimeout(function () {
             let newVal = input.val();
-            console.log("/^\d{0,2}(\.\d{0,2})?$/.test(newVal) : ", /^\d{0,2}(\.\d{0,2})?$/.test(newVal));
+            //console.log("/^\d{0,2}(\.\d{0,2})?$/.test(newVal) : ", /^\d{0,2}(\.\d{0,2})?$/.test(newVal));
             if (/^\d{0,2}(\.\d{0,2})?$/.test(newVal)) {
                 input.val(newVal);
             } else {
@@ -231,7 +254,7 @@
     //    console.log("old val: ", oldVal);
     //    console.log("new val: ", input);
     //    var regex = new RegExp("^\d{0,2}(\.\d{0,2})?$");//, 'm');//input.attr('pattern'));
-        
+
     //    setTimeout(function () {
     //        let newVal = input.val();
     //        console.log("--setTimeout - newval: ", newVal);

@@ -159,7 +159,7 @@ namespace NetLab.Controllers
         public ActionResult FinalizarPanelEvaluado(int IdPanelLaboratorio, string fecharecepcionpanel1)
         {
             DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, new VMPEED.PEEDCOVIDOtrosDatos(), string.Empty, string.Empty, fecharecepcionpanel);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, new VMPEED.PEEDCOVIDOtrosDatos(), string.Empty, string.Empty, string.Empty, fecharecepcionpanel);
             return RedirectToAction("RegistroEvaluacion", new { param1 = 0 });
 
         }
@@ -678,11 +678,11 @@ namespace NetLab.Controllers
             _repoPEED.EditarMaterialEvaluadoCovid(model);
             return RedirectToAction("ObtenerMaterialesEvaluadoCovid", new { IdPanelLaboratorio = model.IdPanelLaboratorio, inicial = true, filtro = string.Empty });
         }
-        public ActionResult FinalizarPanelEvaluadoCovid(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos, string analista, string director)
+        public ActionResult FinalizarPanelEvaluadoCovid(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos, string analista, string resp1, string resp2)
         {
            // DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
             var otrosdatos = JsonConvert.DeserializeObject<VMPEED.PEEDCOVIDOtrosDatos>(valoresotrosdatos);
-            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, otrosdatos, analista, director);
+            _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, otrosdatos, analista, resp1, resp2);
             return RedirectToAction("RegistroEvaluacion", new { param1 = 1 });
 
         }
@@ -718,7 +718,7 @@ namespace NetLab.Controllers
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
             ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
-
+            ViewBag.Evaluacion = panelLab.Panel.Evaluacion.Nombre;
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
