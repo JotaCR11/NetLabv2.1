@@ -296,72 +296,72 @@
                 <tr>
                     <td colspan="2" style="max-width:300px!important;"><b>INHIBIDORES DE LA PROTEASA (IP)</b></td>
                     <td colspan="2" style="max-width:300px!important;"><b>INHIBIDORES NUCLEOSIDOS DE LA TRANSCRIPTASA RESERVA (INTR)</b></td>
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902))
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902 || p.IdAnalitoOpcionResultado == 3157))
                     {
                         <td colspan="2" style="max-width:300px!important;">INDETERMINADO</td>
                     }
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
                         <td colspan="2" style="max-width:300px!important;"><b>OTRAS DROGAS INTEGRASA</b></td>
                     }
                 </tr>
                 <tr>
                     <td>Mutaciones de resistencia principales a IP</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2782).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2782 || p.IdAnalitoOpcionResultado == 3037).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td>Mutaciones de resistencia a INTR</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2839).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902))
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2839 || p.IdAnalitoOpcionResultado == 3094).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902 || p.IdAnalitoOpcionResultado == 3157))
                     {
                         <td></td>
                         <td></td>
                     }
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
                         <td>Mutaciones de resistencia principales a IN</td>
-                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2929).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2929 || p.IdAnalitoOpcionResultado == 2941).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     }
                 </tr>
                 <tr>
                     <td>Mutaciones de resistencia secundarias a IP</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2783).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2783 || p.IdAnalitoOpcionResultado == 3038).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td>Otras mutaciones en la Transcriptasa Reversa:</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2840).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902))
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2840 || p.IdAnalitoOpcionResultado == 3095).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902 || p.IdAnalitoOpcionResultado == 3157))
                     {
                         <td></td>
                         <td></td>
                     }
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
                         <td>Mutaciones de resistencia accesorias a IN</td>
-                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2930).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2930 || p.IdAnalitoOpcionResultado == 2942).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     }
                 </tr>
                 <tr>
                     <td>Otras mutaciones en la Proteasa</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2784).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2784 || p.IdAnalitoOpcionResultado == 3039).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td>ABACAVIR (ABC)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2826").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902))
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2826" || p.IdAnalitoOpcionParent == "3081").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902 || p.IdAnalitoOpcionResultado == 3157))
                     {
                         <td></td>
                         <td></td>
                     }
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
                         <td>Otras mutaciones</td>
-                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2931).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2931 || p.IdAnalitoOpcionResultado == 2943).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     }
                 </tr>
                 <tr>
                     <td>ATAZANAVIR (ATV/r)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2774").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2774" || p.IdAnalitoOpcionParent == "3029").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td>ZIDOVUDINA (AZT / ZDV)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2827").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2827" || p.IdAnalitoOpcionParent == "3082").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
                         <td>BICTEGRAVIR (BIC)</td>
-                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2905").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2905" || p.IdAnalitoOpcionParent == "2937").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     }
                     else
                     {
@@ -371,13 +371,13 @@
                 </tr>
                 <tr>
                     <td>DARUNAVIR (DRV/r)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2775").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2775" || p.IdAnalitoOpcionParent == "3030").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td>ESTAVUDINA (D4T)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2828").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2828" || p.IdAnalitoOpcionParent == "3083").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
                         <td>DOLUTEGRAVIR (DTG)</td>
-                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2906").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2906" || p.IdAnalitoOpcionParent == "2938").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     }
                     else
                     {
@@ -387,10 +387,10 @@
                 </tr>
                 <tr>
                     <td>FOSAMPRENAVIR (FPV/r)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2776").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2776" || p.IdAnalitoOpcionParent == "3031").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td>DIDANOSINA (DDI)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2829").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2829" || p.IdAnalitoOpcionParent == "3084").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
                         <td>ELVITEGRAVIR (EVG)</td>
                         <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2907").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
@@ -406,10 +406,10 @@
                     <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2777").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td>EMTRICITABINA (FTC)</td>
                     <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2830").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
                         <td>RALTEGRAVIR (RAL)</td>
-                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2908").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2908" || p.IdAnalitoOpcionParent == "2939").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     }
                     else
                     {
@@ -419,32 +419,32 @@
                 </tr>
                 <tr>
                     <td>LOPINAVIR (LPV/r)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2778").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2778" || p.IdAnalitoOpcionParent == "3033").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td>LAMIVUDINA (3TC)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2831").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2831" || p.IdAnalitoOpcionParent == "3086").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td></td>
                     <td></td>
                 </tr>
                 <tr>
                     <td>NELFINAVIR (NFV/r)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2779").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2779" || p.IdAnalitoOpcionParent == "3034").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td>TENOFOVIR (TDF)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2832").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2832" || p.IdAnalitoOpcionParent == "3087").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td></td>
                     <td></td>
                 </tr>
                 <tr>
                     <td>SAQUINAVIR (SQV/r)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2780").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2780" || p.IdAnalitoOpcionParent == "3035").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td colspan="2"><b>INHIBIDORES NO NUCLEOSIDOS TRANSCRIPTASA RESERVA (INNTR)</b></td>
                     <td></td>
                     <td></td>
                 </tr>
                 <tr>
                     <td>TIPRANAVIR (TPV/r)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2781").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2781" || p.IdAnalitoOpcionParent == "3036").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td>Mutaciones de resistencia a INNTR</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2876).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 2876 || p.IdAnalitoOpcionResultado == 3131).Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td></td>
                     <td></td>
                 </tr>
@@ -452,7 +452,7 @@
                     <td></td>
                     <td></td>
                     <td>DORAVIRINA</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2834").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2834" || p.IdAnalitoOpcionParent == "3089").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td></td>
                     <td></td>
                 </tr>
@@ -460,7 +460,7 @@
                     <td></td>
                     <td></td>
                     <td>EFAVIRENZ (EFV)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2835").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2835" || p.IdAnalitoOpcionParent == "3090").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td></td>
                     <td></td>
                 </tr>
@@ -468,7 +468,7 @@
                     <td></td>
                     <td></td>
                     <td>ETRAVIRINA (ETR)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2836").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2836" || p.IdAnalitoOpcionParent == "3091").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td></td>
                     <td></td>
                 </tr>
@@ -476,7 +476,7 @@
                     <td></td>
                     <td></td>
                     <td>NEVIRAPINA (NVP)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2837").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2837" || p.IdAnalitoOpcionParent == "3092").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td></td>
                     <td></td>
                 </tr>
@@ -484,7 +484,7 @@
                     <td></td>
                     <td></td>
                     <td>RILPIVIRINA (RPV)</td>
-                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2838").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2838" || p.IdAnalitoOpcionParent == "3093").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     <td></td>
                     <td></td>
                 </tr>

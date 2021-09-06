@@ -119,7 +119,7 @@ namespace NetLab.Controllers
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
 
                 string vista = "Index";
-                if(examenes.Any(x=> x.idExamen.Trim().ToUpper() == idexamengeno))
+                if(examenes.Any(x=> x.idExamen.Trim().ToUpper() == idexamengeno || x.idExamen.Trim().ToUpper() == idGenoIntegresa))
                 {
                     ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
@@ -325,7 +325,7 @@ namespace NetLab.Controllers
                 ordenResultado.control = (control.Count > 0) ? 1 : 0;
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
                 string vista = "Index";
-                if (examenes.Any(x => x.idExamen.Trim().ToUpper() == idexamengeno))
+                if (examenes.Any(x => x.idExamen.Trim().ToUpper() == idexamengeno || x.idExamen.Trim().ToUpper() == idGenoIntegresa))
                 {
                     ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
