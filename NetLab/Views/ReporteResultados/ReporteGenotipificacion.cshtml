@@ -296,11 +296,11 @@
                 <tr>
                     <td colspan="2" style="max-width:300px!important;"><b>INHIBIDORES DE LA PROTEASA (IP)</b></td>
                     <td colspan="2" style="max-width:300px!important;"><b>INHIBIDORES NUCLEOSIDOS DE LA TRANSCRIPTASA RESERVA (INTR)</b></td>
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902))
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902 || p.IdAnalitoOpcionResultado == 3157))
                     {
                         <td colspan="2" style="max-width:300px!important;">INDETERMINADO</td>
                     }
-                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903))
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
                         <td colspan="2" style="max-width:300px!important;"><b>OTRAS DROGAS INTEGRASA</b></td>
                     }
