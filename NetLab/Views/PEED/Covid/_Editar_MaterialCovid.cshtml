@@ -71,14 +71,26 @@
                             </div>
                             <div style="clear:both;">
                                 <div class="col-xs-6 col-md-4">
-                                    <label>Control Interno</label>
+                                    <label>Control Interno Endógeno</label>
                                 </div>
                                 <div class="col-xs-6 col-md-8">
-                                    @Html.DropDownList("ControlInterno", new List<SelectListItem>
+                                    @Html.DropDownList("ControlInternoEn", new List<SelectListItem>
                                     {
-                                    new SelectListItem{ Text="Gen RNasaP", Value = "1", Selected = Model.ControlInterno == Core.Comun.Enums.GenControlInternoOpciones.RNasaP },
-                                    new SelectListItem{ Text="Gen GAPDH", Value = "2", Selected = Model.ControlInterno == Core.Comun.Enums.GenControlInternoOpciones.GAPDH },
-                                    new SelectListItem{ Text="Exógeno", Value = "3", Selected = Model.ControlInterno == Core.Comun.Enums.GenControlInternoOpciones.Exogeno }
+                                    new SelectListItem{ Text="Ninguno", Value = "-1", Selected = Model.ControlInternoEn == Core.Comun.Enums.GenControlInternoOpciones.Ninguno },
+                                    new SelectListItem{ Text="Gen RNasaP", Value = "1", Selected = Model.ControlInternoEn == Core.Comun.Enums.GenControlInternoOpciones.RNasaP },
+                                    new SelectListItem{ Text="Gen GAPDH", Value = "2", Selected = Model.ControlInternoEn == Core.Comun.Enums.GenControlInternoOpciones.GAPDH }
+                                    })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Control Interno Exógeno</label>
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    @Html.DropDownList("ControlInternoEx", new List<SelectListItem>
+                                    {
+                                    new SelectListItem{ Text="Ninguno", Value = "-1", Selected = Model.ControlInternoEx == Core.Comun.Enums.GenControlInternoOpciones.Ninguno },
+                                    new SelectListItem{ Text="Exógeno", Value = "3", Selected = Model.ControlInternoEx == Core.Comun.Enums.GenControlInternoOpciones.Exogeno }
                                     })
                                 </div>
                             </div>
@@ -125,10 +137,18 @@
                         </div>
                         <div style="clear:both;">
                             <div class="col-xs-6 col-md-4">
-                                <label>Control Interno</label>
+                                <label>Control Interno Endógeno</label>
                             </div>
                             <div class="col-xs-6 col-md-8">
-                                <input type="text" class="form-control" id="ControlInternoCt" name="ControlInternoCt" value="@Model.ControlInternoCt" />
+                                <input type="text" class="form-control" id="ControlInternoEnCt" name="ControlInternoEnCt" value="@Model.ControlInternoEnCt" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Control Interno Exógeno</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="ControlInternoExCt" name="ControlInternoExCt" value="@Model.ControlInternoExCt" />
                             </div>
                         </div>
                     </fieldset>

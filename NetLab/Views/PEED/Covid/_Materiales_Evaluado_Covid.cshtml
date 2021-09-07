@@ -11,7 +11,7 @@
         <thead>
             <tr>
                 <th rowspan="2" style="vertical-align:middle;">Nro. Código</th>
-                <th colspan="7">Respuesta</th>
+                <th colspan="8">Respuesta</th>
                 <th rowspan="2" style="vertical-align:middle;">Acciones</th>
             </tr>
             <tr>
@@ -21,7 +21,8 @@
                 <th>ORF 1ab</th>
                 <th>E</th>
                 <th>N</th>
-                <th>Control Interno</th>
+                <th>Control Interno Endógeno</th>
+                <th>Control Interno Exógeno</th>
             </tr>
         </thead>
         <tbody>
@@ -47,17 +48,19 @@
                     }
                 </td>
                 <td style="text-align: right;padding-right: 20px;">
-                    
+
                     @(item.Gen1Evaluado == Core.Comun.Enums.GenOpciones.RdRp ? item.Gen1CtEvaluado : (item.Gen2Evaluado == Core.Comun.Enums.GenOpciones.RdRp ? item.Gen2CtEvaluado : (item.Gen3Evaluado == Core.Comun.Enums.GenOpciones.RdRp ? item.Gen3CtEvaluado : (item.Gen4Evaluado == Core.Comun.Enums.GenOpciones.RdRp ? item.Gen4CtEvaluado : string.Empty))))
-                
+
                 </td>
-                <td style="text-align: right;padding-right: 20px;">@(item.Gen1Evaluado == Core.Comun.Enums.GenOpciones.S ? item.Gen1CtEvaluado : (item.Gen2Evaluado == Core.Comun.Enums.GenOpciones.S ? item.Gen2CtEvaluado : (item.Gen3Evaluado == Core.Comun.Enums.GenOpciones.S ? item.Gen3CtEvaluado : (item.Gen4Evaluado == Core.Comun.Enums.GenOpciones.S ? item.Gen4CtEvaluado : string.Empty))))
-                
+                <td style="text-align: right;padding-right: 20px;">
+                    @(item.Gen1Evaluado == Core.Comun.Enums.GenOpciones.S ? item.Gen1CtEvaluado : (item.Gen2Evaluado == Core.Comun.Enums.GenOpciones.S ? item.Gen2CtEvaluado : (item.Gen3Evaluado == Core.Comun.Enums.GenOpciones.S ? item.Gen3CtEvaluado : (item.Gen4Evaluado == Core.Comun.Enums.GenOpciones.S ? item.Gen4CtEvaluado : string.Empty))))
+
                 </td>
                 <td style="text-align: right;padding-right: 20px;">@(item.Gen1Evaluado == Core.Comun.Enums.GenOpciones.ORF ? item.Gen1CtEvaluado : (item.Gen2Evaluado == Core.Comun.Enums.GenOpciones.ORF ? item.Gen2CtEvaluado : (item.Gen3Evaluado == Core.Comun.Enums.GenOpciones.ORF ? item.Gen3CtEvaluado : (item.Gen4Evaluado == Core.Comun.Enums.GenOpciones.ORF ? item.Gen4CtEvaluado : string.Empty))))</td>
                 <td style="text-align: right;padding-right: 20px;">@(item.Gen1Evaluado == Core.Comun.Enums.GenOpciones.E ? item.Gen1CtEvaluado : (item.Gen2Evaluado == Core.Comun.Enums.GenOpciones.E ? item.Gen2CtEvaluado : (item.Gen3Evaluado == Core.Comun.Enums.GenOpciones.E ? item.Gen3CtEvaluado : (item.Gen4Evaluado == Core.Comun.Enums.GenOpciones.E ? item.Gen4CtEvaluado : string.Empty))))</td>
                 <td style="text-align: right;padding-right: 20px;">@(item.Gen1Evaluado == Core.Comun.Enums.GenOpciones.N ? item.Gen1CtEvaluado : (item.Gen2Evaluado == Core.Comun.Enums.GenOpciones.N ? item.Gen2CtEvaluado : (item.Gen3Evaluado == Core.Comun.Enums.GenOpciones.N ? item.Gen3CtEvaluado : (item.Gen4Evaluado == Core.Comun.Enums.GenOpciones.N ? item.Gen4CtEvaluado : string.Empty))))</td>
-                <td style="text-align: right;padding-right: 20px;">@(item.ControlInternoEvaluado == Core.Comun.Enums.GenControlInternoOpciones.SinSeleccionar ? string.Empty : item.ControlInternoEvaluado == Core.Comun.Enums.GenControlInternoOpciones.Exogeno ? item.ControlInternoEvaluado.ToString() : string.Format("Gen {0}", item.ControlInternoEvaluado)) @(item.ControlInternoEvaluado == Core.Comun.Enums.GenControlInternoOpciones.SinSeleccionar ? string.Empty : string.Format("- Ct: {0}", item.ControlInternoCtEvaluado))</td>
+                <td style="text-align: right;padding-right: 20px;">@(item.ControlInternoEnEvaluado == Core.Comun.Enums.GenControlInternoOpciones.SinSeleccionar ? string.Empty : item.ControlInternoEnEvaluado == Core.Comun.Enums.GenControlInternoOpciones.Exogeno ? item.ControlInternoEnEvaluado.ToString() : string.Format("Gen {0}", item.ControlInternoEnEvaluado)) @(item.ControlInternoEnEvaluado == Core.Comun.Enums.GenControlInternoOpciones.SinSeleccionar ? string.Empty : string.Format("- Ct: {0}", item.ControlInternoEnCtEvaluado))</td>
+                <td style="text-align: right;padding-right: 20px;">@(item.ControlInternoExEvaluado == Core.Comun.Enums.GenControlInternoOpciones.SinSeleccionar ? string.Empty : item.ControlInternoExEvaluado == Core.Comun.Enums.GenControlInternoOpciones.Exogeno ? item.ControlInternoExEvaluado.ToString() : string.Format("Gen {0}", item.ControlInternoExEvaluado)) @(item.ControlInternoExEvaluado == Core.Comun.Enums.GenControlInternoOpciones.SinSeleccionar ? string.Empty : string.Format("- Ct: {0}", item.ControlInternoExCtEvaluado))</td>
                 <td style="text-align: center;">
                     <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdPanelLaboratorioMaterialCovid" data-orden="@indx"></a>
                 </td>
@@ -67,7 +70,7 @@
             else
             {
                 <tr>
-                    <td colspan="3">No existen registros.</td>
+                    <td colspan="10">No existen registros.</td>
                 </tr>
             }
         </tbody>

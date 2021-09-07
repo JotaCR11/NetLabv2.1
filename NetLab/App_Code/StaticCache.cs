@@ -19,7 +19,7 @@ namespace NetLab.App_Code
         private static List<Proyecto> _listaProyectos = null;
         private static List<LaboratorioVMSelect> _listaLaboratorios = null;
         private static List<DatosOrdenExamenSesison> _listacargaDatosOrdenExamen = null;
-
+        private static List<Validacion> _validaciones = null;
         public static void CargarDatosOrdenExamen(DatosOrdenExamenSesison cargaDatosOrdenExamen)
         {
             if (cargaDatosOrdenExamen != null)
@@ -150,6 +150,16 @@ namespace NetLab.App_Code
         public static void LimpiarTodosDatosExamenes()
         {
             _listacargaDatosOrdenExamen = new List<DatosOrdenExamenSesison>();
+        }
+
+        private static List<Validacion> CargarValidaciones()
+        {
+            return new List<Validacion>();
+        }
+
+        public static List<Validacion> ObtenerValidaciones()
+        {
+            return _validaciones ?? CargarValidaciones();
         }
     }
 }

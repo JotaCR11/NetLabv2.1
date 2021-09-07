@@ -11,6 +11,7 @@
                 <th>Lab. Evaluador</th>
                 <th>Panel</th>
                 <th>Enfermedad</th>
+                <th>Fecha Límite para Registro</th>
                 <th>Estado</th>
                 <th>Acciones</th>
             </tr>
@@ -25,6 +26,7 @@
                         <td>@item.Panel.Evaluacion.EstablecimientoEvaluador.Nombre</td>
                         <td>@item.Panel.NroCodigo</td>
                         <td>@item.Panel.Evaluacion.Enfermedad.Nombre</td>
+                        <td>@item.FechaFinRegistroString @(string.IsNullOrWhiteSpace(item.MensajeFechaFin)? "" : " - " + item.MensajeFechaFin)</td>
                         <td>@item.EstadoEvaluacion.ToString()</td>
                         <td>
                             @if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado)
@@ -39,9 +41,9 @@
                             {
                                 @Html.ActionLink(" ", "DescargarReporteCovid", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
                                 @*COlocar if por porcentaje*@
-                                if (item.Concordancia.HasValue && item.Concordancia > 90)
+                                if (item.Concordancia.HasValue && item.Concordancia >= 90)
                                 {
-                                    @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })
+                                    @Html.ActionLink(" ", "DescargarConstanciaCovid", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })
                                 }
                             }
                         </td>
@@ -51,7 +53,7 @@
             else
             {
                 <tr>
-                    <td colspan="6">No existen registros.</td>
+                    <td colspan="7">No existen registros.</td>
                 </tr>
             }
         </tbody>
