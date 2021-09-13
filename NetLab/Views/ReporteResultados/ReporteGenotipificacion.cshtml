@@ -391,8 +391,10 @@
                     }
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
-                        <td>DOLUTEGRAVIR (DTG)</td>
-                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2906" || p.IdAnalitoOpcionParent == "2938").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                        @*<td>DOLUTEGRAVIR (DTG)</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2906" || p.IdAnalitoOpcionParent == "2938").Glosa.Replace(",", ", ").Replace(";", "; ")</td>*@
+                        <td>CABOTEGRAVIR (CAB)</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "3159" || p.IdAnalitoOpcionParent == "3160").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     }
                     @*else
         {
@@ -412,8 +414,10 @@
                     }
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
-                        <td>ELVITEGRAVIR (EVG)</td>
-                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2907" || p.IdAnalitoOpcionParent == "2940").Glosa.Replace(", ", ", ").Replace(";", "; ")</td>
+                        @*<td>ELVITEGRAVIR (EVG)</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2907" || p.IdAnalitoOpcionParent == "2940").Glosa.Replace(", ", ", ").Replace(";", "; ")</td>*@
+                        <td>DOLUTEGRAVIR (DTG)</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2906" || p.IdAnalitoOpcionParent == "2938").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
                     }
                     @*else
                     {
@@ -433,8 +437,10 @@
                     }
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
-                        <td>RALTEGRAVIR (RAL)</td>
-                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2908" || p.IdAnalitoOpcionParent == "2939").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                        @*<td>RALTEGRAVIR (RAL)</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2908" || p.IdAnalitoOpcionParent == "2939").Glosa.Replace(",", ", ").Replace(";", "; ")</td>*@
+                        <td>ELVITEGRAVIR (EVG)</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2907" || p.IdAnalitoOpcionParent == "2940").Glosa.Replace(", ", ", ").Replace(";", "; ")</td>
                     }
                     @*else
                     {
@@ -454,6 +460,11 @@
                     }
                     @*<td></td>
                     <td></td>*@
+                    @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
+                    {
+                        <td>RALTEGRAVIR (RAL)</td>
+                        <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2908" || p.IdAnalitoOpcionParent == "2939").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
+                    }
                 </tr>
                 <tr>
                     <td>NELFINAVIR (NFV/r)</td>
