@@ -189,7 +189,7 @@ namespace Core.Dominio.Repositorios
                         materialesCOVID.Add(new PEEDMaterialCovid
                         {
                             IdPanel = panel.IdPanel,
-                            NroCodigo = $"{i:00}.CoV2.1.10",
+                            NroCodigo = $"{i:00}.CoV2.RG1.21",
                             FechaRegistro = panel.FechaRegistro,
                             UsuarioRegistro = panel.UsuarioRegistro,
                             Orden = i
@@ -1015,7 +1015,7 @@ namespace Core.Dominio.Repositorios
                     {
                         IdPanelLaboratorio = nuevoPanelLab.IdPanelLaboratorio,
                         IdMaterialCovid = materialesEvaluador.Any(x => x.Orden == i) ? materialesEvaluador.First(x => x.Orden == i).IdMaterialCovid : 0,
-                        NroCodigo = $"{i:00}.CoV2.1.10",
+                        NroCodigo = $"{i:00}.CoV2.RG1.21",
                         FechaRegistro = nuevoPanelLab.FechaRegistro,
                         UsuarioRegistro = nuevoPanelLab.UsuarioRegistro,
                         Orden = i
