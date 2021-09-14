@@ -553,7 +553,10 @@ namespace NetLab.Controllers
             var laboratorioList = StaticCache.ObtenerLaboratorios();
             if (laboratorioList.Any())
             {
-                var laboratorioEnumerable = laboratorioList.Where(x => x.clasificacion == "PEECNACIONAL" || x.clasificacion == "PEECINTERNACIONAL" || x.clasificacion == "LAB INS" || x.IdEstablecimiento == 995);
+                //clasificacion == "PEECNACIONAL" = 1
+                //clasificacion == "PEECINTERNACIONAL" = 2
+                //clasificacion == "LAB INS" = 3
+                var laboratorioEnumerable = laboratorioList.Where(x => x.Peec.HasValue || x.IdEstablecimiento == 995);
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
 
                 laboratorioList = laboratorioEnumerable.ToList();
@@ -680,7 +683,7 @@ namespace NetLab.Controllers
         }
         public ActionResult FinalizarPanelEvaluadoCovid(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos, string analista, string resp1, string resp2)
         {
-           // DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
+            // DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
             var otrosdatos = JsonConvert.DeserializeObject<VMPEED.PEEDCOVIDOtrosDatos>(valoresotrosdatos);
             _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, otrosdatos, analista, resp1, resp2);
             return RedirectToAction("RegistroEvaluacion", new { param1 = 1 });
@@ -717,7 +720,16 @@ namespace NetLab.Controllers
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
-            ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
+            //ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
+            if (panelLab.FechaFinalizacion.HasValue)
+            {
+                ViewBag.Fecha = string.Format("{0} de {1}", panelLab.FechaFinalizacion.Value.ToString("MMMM"), panelLab.FechaFinalizacion.Value.Year);
+            }
+            else
+            {
+                ViewBag.Fecha = string.Empty;
+            }
+            
             ViewBag.Evaluacion = panelLab.Panel.Evaluacion.Nombre;
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
