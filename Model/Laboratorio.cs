@@ -14,6 +14,7 @@ namespace Model
         public string Direccion { get; set; }
         public string clasificacion { get; set; }
         public int? IdLabIns { get; set; }
+        public int? Peec { get; set; }
     }
 
     [Serializable]

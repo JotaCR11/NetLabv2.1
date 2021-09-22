@@ -340,7 +340,8 @@ namespace DataLayer
                         Ubigeo = Converter.GetString(row, "ubigeo"),
                         Direccion = Converter.GetString(row, "direccion"),
                         clasificacion = Converter.GetString(row, "clasificacion"),
-                        IdLabIns = Converter.GetIntNullable(row, "idLabIns")
+                        IdLabIns = Converter.GetIntNullable(row, "idLabIns"),
+                        Peec = Converter.GetIntNullable(row, "peec")
                     }).ToList();
         }
     }
