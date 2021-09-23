@@ -95,5 +95,13 @@ namespace BusinessLayer
                 }
             }
         }
+
+        public List<ExamenConsulta> ListaExamenConsultaUsuario(int idUsuario)
+        {
+            using (var UsuarioExamenDal = new UsuarioExamenDal())
+            {
+                return UsuarioExamenDal.ListaExamenConsultaUsuario(idUsuario);
+            }
+        }
     }
 }

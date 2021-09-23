@@ -61,5 +61,32 @@ namespace DataLayer
 
             ExecuteNonQuery(objCommand);
         }
+
+        public List<ExamenConsulta> ListaExamenConsultaUsuario(int idUsuario)
+        {
+            List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
+
+            var objCommand = GetSqlCommand("ListaExamenConsultaUsuario");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+
+            DataTable dataExamen = Execute(objCommand);
+            if (dataExamen.Rows.Count == 0)
+                return null;
+
+            foreach (DataRow row in dataExamen.Rows)
+            {
+                ExamenConsulta examen = new ExamenConsulta
+                {
+                    idExamen = Converter.GetGuid(row, "idExamen"),
+                    Examen = Converter.GetString(row, "Examen"),
+                    idEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
+                    Establecimiento = Converter.GetString(row, "Establecimiento"),
+                    TipoAcceso = Converter.GetString(row, "TipoAcceso")
+                };
+                listaExamen.Add(examen);
+            }
+
+            return listaExamen;
+        }
     }
 }

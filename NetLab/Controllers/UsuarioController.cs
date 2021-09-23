@@ -1226,6 +1226,11 @@ namespace NetLab.Controllers
         }
         #endregion
 
+        public ActionResult UsuarioConsultaExamen()
+        {
+            return View();
+        }
+
         #region Gestion Usuarios
         public ActionResult ValidarSolicitudUsuario(string fechaDesde, string fechaHasta, string nroDocumento, string nombre, string apePaterno, string apeMaterno, string estado)
         {
