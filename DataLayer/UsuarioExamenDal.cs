@@ -66,7 +66,7 @@ namespace DataLayer
         {
             List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
 
-            var objCommand = GetSqlCommand("ListaExamenConsultaUsuario");
+            var objCommand = GetSqlCommand("pNLS_ListaExamenConsultaUsuario");
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
 
             DataTable dataExamen = Execute(objCommand);
@@ -79,6 +79,7 @@ namespace DataLayer
                 {
                     idExamen = Converter.GetGuid(row, "idExamen"),
                     Examen = Converter.GetString(row, "Examen"),
+                    Enfermedad = Converter.GetString(row, "Enfermedad"),
                     idEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
                     Establecimiento = Converter.GetString(row, "Establecimiento"),
                     TipoAcceso = Converter.GetString(row, "TipoAcceso")

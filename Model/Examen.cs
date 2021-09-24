@@ -54,6 +54,7 @@ namespace Model
     {
         public Guid idExamen { get; set; }
         public string Examen { get; set; }
+        public string Enfermedad { get; set; }
         public int idEstablecimiento { get; set; }
         public string Establecimiento { get; set; }
         public int idTipoAcceso { get; set; }

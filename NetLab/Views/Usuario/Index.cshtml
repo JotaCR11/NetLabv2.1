@@ -118,6 +118,7 @@
             <th>Roles</th>
             <th>Áreas</th>
             <th>Exámenes</th>
+            <th>Exámenes Consulta</th>
             <th>EESS/LAB</th>
             <th>Editar</th>
             <th>Resetear</th>
@@ -168,6 +169,9 @@
                 </td>
                 <td>
                     @Html.ActionLink(" ", "Examenes", new { id = item.idUsuario }, new { @class = "btn btn-default btn-block fa fa-flask", @title = "Asignación de Exámenes" })
+                </td>
+                <td>
+                    @Html.ActionLink(" ", "UsuarioConsultaExamen", new { idUsuario = item.idUsuario, usuario = (item.nombres + " " + item.apellidoPaterno + " " + item.apellidoMaterno) }, new { @class = "btn btn-default btn-block fa fa-flask", @title = "Asignación de Exámenes para consulta" })
                 </td>
                 <td>
                     @Html.ActionLink(" ", "Establecimientos", new { item.idUsuario }, new { @class = "btn btn-default btn-block fa fa-hospital-o", @title = "Asignación de EESS/LAB" })

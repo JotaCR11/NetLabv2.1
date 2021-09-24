@@ -1224,12 +1224,20 @@ namespace NetLab.Controllers
                 return View("Error");
             }
         }
+
+        [HttpGet]
+        public ActionResult UsuarioConsultaExamen(int idUsuario, string usuario)
+        {
+            var listaExamenConsulta = new List<ExamenConsulta>();
+            var bl = new UsuarioEnfermedadExamenBl();
+            listaExamenConsulta = bl.ListaExamenConsultaUsuario(idUsuario);
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return View(listaExamenConsulta);
+        }
         #endregion
 
-        public ActionResult UsuarioConsultaExamen()
-        {
-            return View();
-        }
+
 
         #region Gestion Usuarios
         public ActionResult ValidarSolicitudUsuario(string fechaDesde, string fechaHasta, string nroDocumento, string nombre, string apePaterno, string apeMaterno, string estado)
