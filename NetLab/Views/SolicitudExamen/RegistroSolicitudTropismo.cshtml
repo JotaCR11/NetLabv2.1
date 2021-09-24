@@ -56,7 +56,14 @@
     <div class="reporte">
         <input type="hidden" value="@ViewBag.textoRegistro" id="textoRegistro" />
         <h3 style="text-align:right">@Model.pResultado</h3>
-        <h3 style="text-align:center" class="text-primary">SOLICITUD DE LA PRUEBA DE RESISTENCIA A DROGAS ARV DEL VIH POR TROPISMO</h3>
+        @if (Model.tipoSolicitud == 2)
+        {
+            <h3 style="text-align:center" class="text-primary">SOLICITUD DE LA PRUEBA DE RESISTENCIA A DROGAS ARV DEL VIH POR TROPISMO</h3>
+        }
+        else
+        {
+            <h3 style="text-align:center" class="text-primary">SOLICITUD DE LA PRUEBA DE RESISTENCIA A DROGAS ARV DEL VIH POR HLA B*5701</h3>
+        }
         <h4 style="text-align:center">Solicitud Nro @Html.Raw(Model.numeroSolicitud)</h4>
 
         <label><b>I. DATOS DEL PACIENTE</b></label>
@@ -80,7 +87,7 @@
                         </div>
                         <div class="column2-left">
                             <div class="row">
-                                <span><b>FECHA NACIMIENTO: </b></span><label>@fechaNacimiento.Substring(0,10)</label>
+                                <span><b>FECHA NACIMIENTO: </b></span><label>@fechaNacimiento.Substring(0, 10)</label>
                             </div>
                         </div>
                         <div class="column2-left">
