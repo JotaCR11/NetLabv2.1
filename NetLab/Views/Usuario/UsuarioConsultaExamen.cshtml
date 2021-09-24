@@ -6,10 +6,33 @@
 }
 
 <h2 class="text-primary">Exámenes de Consulta para el Usuario:</h2>
-
 <br />
 <br />
-<fieldset>
+<fieldset class="default">
+    <div class="form-group">
 
+        @Html.Label("Tipo Acceso:", new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+        <div class="control-width" style="display:flex">
+            @Html.DropDownList("acceso", Model.Acceso.SelectList, new { @class = "form-control cmbTipo", id = "cmbAcceso", name = "cmbAcceso" })
+        </div>
+
+        <label class=" -label col-xs-12 col-sm-3 col-md-2 col-lg-1">Enfermedad:</label>
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+            <select id="cboEnfermedad" data-placeholder="Seleccione la Enfermedad..." class="chosen-select form-control" tabindex="2">
+            </select>
+        </div>
+
+        <label class=" -label col-xs-12 col-sm-3 col-md-2 col-lg-1">Examen:</label>
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+            <select id="cboExamen" data-placeholder="Seleccione el/los Examen(es)..." class="chosen-select form-control" tabindex="2">
+            </select>
+        </div>
+    </div>
+    <br /><br />
+    <div class="form-group">
+        <center>
+            <button class="btn btn-primary" id="btnBuscar" value="Buscar" onclick="AsignarPerilUsuario()"> <span class="glyphicon glyphicon-search"></span> Asignar</button>
+        </center>
+    </div>
 </fieldset>
 
