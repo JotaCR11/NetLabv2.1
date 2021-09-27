@@ -780,8 +780,10 @@ namespace NetLab.Controllers
         public ActionResult CargarGenOpcionesPartial(string nombre, int gen1, int? gen2 = null)
         {
             int preseleccion = 4;
-            var seleccionados = new List<int>() { gen1 };
-            if (gen2.HasValue) seleccionados.Add(gen2.Value);
+            var seleccionados = new List<int>();
+            if (gen1 > -1) seleccionados.Add(gen1);
+
+            if (gen2.HasValue && gen2.Value>-1) seleccionados.Add(gen2.Value);
 
             ViewBag.genes = seleccionados;
             ViewData["nombre"] = nombre;
