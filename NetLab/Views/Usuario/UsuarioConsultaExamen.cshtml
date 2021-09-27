@@ -12,7 +12,7 @@
 <br />
 <fieldset>
     <div class="row">
-        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ListaExamen">
+        <button type="button" class="btn btn-primary" onclick="GetDatosExamen();" data-toggle="modal" data-target="#ListaExamen">
             + Agregar Examen
         </button>
     </div>
@@ -89,18 +89,18 @@
                 <div class="div-row">
                     <h5 class="modal-title" id="exampleModalLongTitle">Tipo Acceso:</h5>
 
-                        <div class="col-xs-12 col-sm-6 col-md-2 col-lg-5">
-                            <select id="cboTipoAcceso" class="form-control">
-                                <option value="1">LOCAL</option>
-                                <option value="2">MICRORED</option>
-                                <option value="3">RED</option>
-                                <option value="4">DISA</option>
-                                <option value="5">REGIONAL</option>
-                                <option value="6">NACIONAL</option>
-                                <option value="7">SUB SECTOR</option>
-                                <option value="8">CORPORACION</option>
-                            </select>
-                        </div>
+                    <div class="col-xs-12 col-sm-6 col-md-2 col-lg-5">
+                        <select id="cboTipoAcceso" class="form-control">
+                            <option value="1">LOCAL</option>
+                            <option value="2">MICRORED</option>
+                            <option value="3">RED</option>
+                            <option value="4">DISA</option>
+                            <option value="5">REGIONAL</option>
+                            <option value="6">NACIONAL</option>
+                            <option value="7">SUB SECTOR</option>
+                            <option value="8">CORPORACION</option>
+                        </select>
+                    </div>
 
                     <br /><br />
                     <h5 class="modal-title" id="exampleModalLongTitle">Examen:</h5>
@@ -128,6 +128,7 @@
 
 @section Scripts {
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/App/UsuarioExamen.js")
     @Scripts.Render("~/bundles/jqueryval")
     <script type="text/javascript">
         $(document).ready(function () {

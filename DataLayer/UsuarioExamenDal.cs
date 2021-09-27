@@ -89,5 +89,47 @@ namespace DataLayer
 
             return listaExamen;
         }
+
+        public ExamenConsulta GetDatosExamenConsulta()
+        {
+            ExamenConsulta DatoExamenConsulta = new ExamenConsulta();
+            DatoExamenConsulta.listaEnfermedad = new List<Enfermedad>();
+            DatoExamenConsulta.listaExamen = new List<Examen>();
+            DatoExamenConsulta.listaEstablecimiento = new List<Establecimiento>();
+            var objCommand = GetSqlCommand("pNLS_GetDatosExamenConsulta");
+            DataSet dataSet = ExecuteDataSet(objCommand);
+            DataTable dataEnfermedad = dataSet.Tables[0];
+            DataTable dataExamen = dataSet.Tables[1];
+            DataTable dataEstablecimiento = dataSet.Tables[2];
+
+            foreach (DataRow row in dataEnfermedad.Rows)
+            {
+                var enfermedad = new Enfermedad
+                {
+                    idEnfermedad = Converter.GetInt(row, "idEnfermedad"),
+                    nombre = Converter.GetString(row, "Enfermedad")
+                };
+                DatoExamenConsulta.listaEnfermedad.Add(enfermedad);
+            }
+            foreach (DataRow row in dataExamen.Rows)
+            {
+                var examen = new Examen
+                {
+                    idExamen = Converter.GetGuid(row, "idExamen"),
+                    nombre = Converter.GetString(row, "Examen")
+                };
+                DatoExamenConsulta.listaExamen.Add(examen);
+            }
+            foreach (DataRow row in dataEstablecimiento.Rows)
+            {
+                var establecimiento = new Establecimiento
+                {
+                    IdEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
+                    Nombre = Converter.GetString(row, "Establecimiento")
+                };
+                DatoExamenConsulta.listaEstablecimiento.Add(establecimiento);
+            }
+            return DatoExamenConsulta;
+        }
     }
 }

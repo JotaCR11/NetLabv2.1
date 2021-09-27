@@ -1235,6 +1235,14 @@ namespace NetLab.Controllers
             ViewBag.usuario = usuario;
             return View(listaExamenConsulta);
         }
+
+        public JsonResult GetDatosExamenConsulta()
+        {
+            var bl = new UsuarioEnfermedadExamenBl();
+            var DatoExamenConsulta = new ExamenConsulta();
+            DatoExamenConsulta = bl.GetDatosExamenConsulta();
+            return Json(DatoExamenConsulta, JsonRequestBehavior.AllowGet);
+        }
         #endregion
 
 

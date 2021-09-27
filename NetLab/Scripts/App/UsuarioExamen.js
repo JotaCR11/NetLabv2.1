@@ -119,3 +119,18 @@ $("body").on("submit", "#formAgregarExamenUsuario", function (e) {
     return false;
 });
 
+function GetDatosExamen() {
+    debugger;
+    $.ajax({
+        url: URL_BASE + "Usuario/GetDatosExamenConsulta",
+        type: "POST",
+        dataType: "json",
+        contentType: "application/json; charset=utf-8",
+        success: function (data) {
+            debugger;
+            response($.map(data, function (item) {
+                //return { label: item.Nombre, value: item.IdEstablecimiento };
+            }))
+        }
+    });
+}
