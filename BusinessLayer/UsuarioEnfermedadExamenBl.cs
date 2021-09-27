@@ -103,13 +103,5 @@ namespace BusinessLayer
                 return UsuarioExamenDal.ListaExamenConsultaUsuario(idUsuario);
             }
         }
-
-        public ExamenConsulta GetDatosExamenConsulta()
-        {
-            using (var UsuarioExamenDal = new UsuarioExamenDal())
-            {
-                return UsuarioExamenDal.GetDatosExamenConsulta();
-            }
-        }
     }
 }

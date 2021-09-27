@@ -1236,12 +1236,12 @@ namespace NetLab.Controllers
             return View(listaExamenConsulta);
         }
 
-        public JsonResult GetDatosExamenConsulta()
+
+        public JsonResult GetEnfermedad()
         {
-            var bl = new UsuarioEnfermedadExamenBl();
-            var DatoExamenConsulta = new ExamenConsulta();
-            DatoExamenConsulta = bl.GetDatosExamenConsulta();
-            return Json(DatoExamenConsulta, JsonRequestBehavior.AllowGet);
+            var EnfermedadBl = new EnfermedadBl();
+            var listaEnfermedad = EnfermedadBl.GetEnfermedades();
+            return Json(listaEnfermedad, JsonRequestBehavior.AllowGet);
         }
         #endregion
 

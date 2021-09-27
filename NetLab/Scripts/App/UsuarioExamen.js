@@ -119,18 +119,22 @@ $("body").on("submit", "#formAgregarExamenUsuario", function (e) {
     return false;
 });
 
-function GetDatosExamen() {
-    debugger;
+$(".getdatosexamen").click(function (e) {
+    e.preventDefault();
+    console.log(11);
     $.ajax({
-        url: URL_BASE + "Usuario/GetDatosExamenConsulta",
-        type: "POST",
-        dataType: "json",
-        contentType: "application/json; charset=utf-8",
+        url: URL_BASE + "Usuario/GetEnfermedad",
+        //type: "POST",
+        type: 'GET',
+        //dataType: "json",
+        contentType: "application/json",
         success: function (data) {
+            $("#cboEnfermedad").empty();
             debugger;
-            response($.map(data, function (item) {
-                //return { label: item.Nombre, value: item.IdEstablecimiento };
-            }))
+            for (var i = 0; i < data.length; i++) {
+                $("#cboEnfermedad").append('<option value="' + data[i].idEnfermedad + '">' + data[i].nombre + "</option>");
+            } $("#cboEnfermedad").trigger("chosen:updated");
         }
     });
-}
+})
+

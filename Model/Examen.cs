@@ -62,6 +62,6 @@ namespace Model
         public string TipoAcceso { get; set; }
         public List<Enfermedad> listaEnfermedad { get; set; }
         public List<Examen> listaExamen { get; set; }
-        public List<Establecimiento> listaEstablecimiento { get; set; }
+        //public List<Establecimiento> listaEstablecimiento { get; set; }
     }
 }
