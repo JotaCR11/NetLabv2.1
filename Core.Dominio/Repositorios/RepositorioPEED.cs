@@ -135,7 +135,7 @@ namespace Core.Dominio.Repositorios
                 var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
                 item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
                 
-                item.FechaFinalizacion = fecharecepcionpanel;
+                item.FechaFinalizacion = fecharecepcionpanel ?? DateTime.Now;
                 item.UsuarioFinalizacion = usuarioFinalizacion;
                 item.Plataforma = !string.IsNullOrWhiteSpace(otrosdatos.plataformavalue) ? Convert.ToInt32(otrosdatos.plataformavalue) : 0;
                 item.PSemiAutomatica = !string.IsNullOrWhiteSpace(otrosdatos.psavalue) ? Convert.ToInt32(otrosdatos.psavalue) : 0;
@@ -1137,7 +1137,7 @@ namespace Core.Dominio.Repositorios
                 analista = panelLaboratorio.Analista;
                 resp1 = panelLaboratorio.ResponsableLabDiagnostico;
                 resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
-                fecharegistroresultadosPanelLab = panelLaboratorio.FechaRegistro;
+                fecharegistroresultadosPanelLab = panelLaboratorio.FechaFinalizacion;//.FechaFinRegistro;
             }
             
             materiales.ForEach(material =>
