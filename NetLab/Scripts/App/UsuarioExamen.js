@@ -121,19 +121,19 @@ $("body").on("submit", "#formAgregarExamenUsuario", function (e) {
 
 $(".getdatosexamen").click(function (e) {
     e.preventDefault();
-    console.log(11);
+    var idEnfermedad = $('#cboEnfermedad').val();
     $.ajax({
-        url: URL_BASE + "Usuario/GetEnfermedad",
+        url: URL_BASE + "Orden/ObtenerExamenes?idGenero=3&idEnfermedad=" + idEnfermedad,
         //type: "POST",
         type: 'GET',
         //dataType: "json",
         contentType: "application/json",
         success: function (data) {
-            $("#cboEnfermedad").empty();
+            $("#cboExamen").empty();
             debugger;
             for (var i = 0; i < data.length; i++) {
-                $("#cboEnfermedad").append('<option value="' + data[i].idEnfermedad + '">' + data[i].nombre + "</option>");
-            } $("#cboEnfermedad").trigger("chosen:updated");
+                $("#cboExamen").append('<option value="' + data[i].idExamen + '">' + data[i].nombre + "</option>");
+            } $("#cboExamen").trigger("chosen:updated");
         }
     });
 })
