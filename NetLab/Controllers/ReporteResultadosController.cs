@@ -516,7 +516,7 @@ namespace NetLab.Controllers
                                                        "--footer-line  " +
                                                        "--footer-font-size \"10\" ", footer);
 
-                ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
+                //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
                 return new ViewAsPdf("Index", model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
