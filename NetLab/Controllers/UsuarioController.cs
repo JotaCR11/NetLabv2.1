@@ -1237,11 +1237,11 @@ namespace NetLab.Controllers
         }
 
 
-        public JsonResult GetEnfermedad()
+        public JsonResult GetExamenesPorEnfermedad(int idEnfermedad)
         {
-            var EnfermedadBl = new EnfermedadBl();
-            var listaEnfermedad = EnfermedadBl.GetEnfermedades();
-            return Json(listaEnfermedad, JsonRequestBehavior.AllowGet);
+            var ExamenBl = new ExamenBl();
+            var listaExamen = ExamenBl.GetExamenesPorEnfermedad(idEnfermedad);
+            return Json(listaExamen, JsonRequestBehavior.AllowGet);
         }
         #endregion
 

@@ -123,10 +123,10 @@ $(".getdatosexamen").click(function (e) {
     e.preventDefault();
     var idEnfermedad = $('#cboEnfermedad').val();
     $.ajax({
-        url: URL_BASE + "Orden/ObtenerExamenes?idGenero=3&idEnfermedad=" + idEnfermedad,
-        //type: "POST",
-        type: 'GET',
-        //dataType: "json",
+        url: URL_BASE + "Usuario/GetExamenesPorEnfermedad?idEnfermedad=" + idEnfermedad,
+        type: "POST",
+        //type: 'GET',
+        dataType: "json",
         contentType: "application/json",
         success: function (data) {
             $("#cboExamen").empty();
