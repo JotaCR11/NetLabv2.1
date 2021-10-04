@@ -1142,7 +1142,7 @@ namespace NetLab.Controllers
         /// <param name="idUsuario"></param>
         /// <returns></returns>
         [HttpGet]
-        public ActionResult AgregarExamen(int? page, string search, int idUsuario, string ddlTipoUsuario)
+        public ActionResult AgregarExamen(int? page, string search, int idUsuario, string ddlTipoUsuario, int? form)
         {
             var pageNumber = page ?? 1;
             var examenes = new ExamenBl().GetExamenesByNombre(search);
@@ -1150,6 +1150,7 @@ namespace NetLab.Controllers
 
             ViewBag.search = search;
             ViewBag.idUsuario = idUsuario;
+            ViewBag.form = form;
 
             return PartialView("_AgregarExamen", pageOfExamenes);
         }
@@ -1236,12 +1237,26 @@ namespace NetLab.Controllers
             return View(listaExamenConsulta);
         }
 
-
-        public JsonResult GetExamenesPorEnfermedad(int idEnfermedad)
+        public ActionResult AgregarExamenConsulta(int? page, int idUsuario, string[] examenes, string ddlTipoUsuario, string ddlEnfermedad)
         {
-            var ExamenBl = new ExamenBl();
-            var listaExamen = ExamenBl.GetExamenesPorEnfermedad(idEnfermedad);
-            return Json(listaExamen, JsonRequestBehavior.AllowGet);
+            var usuario = _usuarioBl.GetUsuarioById(idUsuario);
+            var idUsuarioLogueado = Logueado.idUsuario;
+            new UsuarioEnfermedadExamenBl().InsertExamenByUsuario(usuario, examenes, idUsuarioLogueado, int.Parse(ddlTipoUsuario), int.Parse(ddlEnfermedad));
+
+            var pageNumber = page ?? 1;
+            var examen = new ExamenBl().GetExamenesByNombre("");
+
+            var pageOfExamenes = examen.ToPagedList(pageNumber, GetSetting<int>(PageSize1));
+
+            ViewBag.search = "";
+            ViewBag.idUsuario = idUsuario;
+            usuario.idTipoUsuario = int.Parse(ddlTipoUsuario);
+            var model = new UsuarioEnfermedadExamenViewModels
+            {
+                Usuario = usuario,
+                Examenes = new UsuarioEnfermedadExamenBl().GetExamenByUsuarioId(idUsuario)
+            };
+            return View("UsuarioConsultaExamen", model);
         }
         #endregion
 

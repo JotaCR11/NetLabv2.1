@@ -64,12 +64,8 @@ $(document).ready(function () {
 
     createNewHandler();
 
-    confirmDeleteHandler();
-
+    confirmDeleteHandler();   
 });
-
-
-
 
 $('#dialog-edit').on('click', '#btnGuardarExamen', function (e) {
     $('#formAgregarExamen').submit();
@@ -119,22 +115,34 @@ $("body").on("submit", "#formAgregarExamenUsuario", function (e) {
     return false;
 });
 
-$(".getdatosexamen").click(function (e) {
-    e.preventDefault();
-    var idEnfermedad = $('#cboEnfermedad').val();
-    $.ajax({
-        url: URL_BASE + "Usuario/GetExamenesPorEnfermedad?idEnfermedad=" + idEnfermedad,
-        type: "POST",
-        //type: 'GET',
-        dataType: "json",
-        contentType: "application/json",
-        success: function (data) {
-            $("#cboExamen").empty();
-            debugger;
-            for (var i = 0; i < data.length; i++) {
-                $("#cboExamen").append('<option value="' + data[i].idExamen + '">' + data[i].nombre + "</option>");
-            } $("#cboExamen").trigger("chosen:updated");
-        }
-    });
-})
+$("#CodigoUnico").autocomplete({
+    source: function (request, response) {
+        $.ajax({
+            url: URL_BASE + "CuentaUsuario/GetEstablecimientos?prefix=" + request.term,
+            type: "POST",
+            dataType: "json",
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                response($.map(data, function (item) {
+                    return { label: item.Nombre, value: item.IdEstablecimiento };
+                }))
+             }
+        });
+    },
+    select: function (e, i) {
+        e.preventDefault();
+        $("#idEstablecimiento").val(i.item.value);
+        $("#CodigoUnico").val(i.item.label);
+    },
+    minLength: 3
+});
 
+$('#openDialog').click(function (e) {
+    debugger;
+    e.preventDefault();
+    var idEstablecimiento = $("#idEstablecimiento").val();
+    if (idEstablecimiento == '') {
+        jAlert('Debe seleccionar algun establecimiento', 'Aviso');
+        return false;
+    }
+});
