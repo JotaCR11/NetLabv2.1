@@ -338,3 +338,9 @@ ASALocalRun/
 .mfractor/
 
 *.netlab
+*.csproj
+NetLab/NetLab.csproj
+NetLab/NetLab.csproj
+NetLab/NetLab.csproj
+*.csproj
+NetLab/Web.config
