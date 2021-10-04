@@ -38,7 +38,7 @@ namespace Model.GestionPersonal
         public string nroTelefonoCelular { get; set; }
         [Display(Name = "Email:")]
         public string email { get; set; }
-        public List<Archivo> listaArchivo { get; set; }
+        public List<ArchivoPersonal> listaArchivoPersonal { get; set; }
         //
         public List<PersonalConocimiento> personalConocimientoList { get; set; }
         public List<PersonalExperienciaLaboral> personalExperienciaLaboralList { get; set; }
