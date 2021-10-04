@@ -1,0 +1,31 @@
+﻿@model Model.InventarioMTV.SolicitudMTV
+@{
+    Layout = null;
+}
+<h2 class="center bg-info text-center">IDENTIFICACION DEL PERSONAL DE RECOJO DE MTV</h2>
+<h3><b> Solicitud N° @Model.codigoSolicitudMTV </b></h3>
+<br />
+<input type="hidden" id="hddidSolicitudMTV" name="hddidSolicitudMTV" value="@Model.idSolicitudMTV" />
+<div class="form-group">
+    <label>Institución:</label><br />
+    <input type="text" class="form-control" id="institucion" name="institucion" required />
+</div>
+<div class="form-group">
+    <label>Nombre y Apellido:</label><br />
+    <input type="text" class="form-control" id="NombreApellido" name="NombreApellido" required />
+</div>
+<div class="form-group">
+    <label>Nro Documento Identidad:</label><br />
+    <input type="text" class="form-control" id="NroDocumentoIdentidad" name="NroDocumentoIdentidad" required />
+</div>
+@*<div class="form-group">
+        <label>Documento del Personal</label><br />
+        <input type="file" class="form-control"  id="imgPersonalRecojo" name="imgPersonalRecojo" />
+    </div>*@
+<div class="cont-line">
+    <div class="block-line headerRegRes">
+        <div class="form-group">
+            <input type="button" id="btnRegistrarDocumentoPersonal" onclick="RegistrarDocumentoPersonal();" value="Registrar" class="btn-primary btn-group-xs" />
+        </div>
+    </div>
+</div>

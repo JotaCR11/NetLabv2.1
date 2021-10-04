@@ -1,0 +1,23 @@
+﻿@model List<Model.GestionPersonal.ArchivoPersonal>
+<table class="table table-responsive table-bordered" id="tblPersonal">
+    @foreach (var item in Model)
+    {
+
+        <tr>
+            <td>
+                <a href="@(Url.Action("DescargarArchivo", "GestionPersonal", new { ruta = item.ruta, filename = item.nombreArchivo }))" class="@("lnkForm")" target="_blank">
+                    <img src="~/img/imgPdf.gif" />
+                </a>                
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.nombreArchivo)
+            </td>
+            <td>
+                <button type="button" class="btn btn-primary" onclick="EliminarArchivo('@item.idArchivoPersonal','@item.nombreArchivo');">
+                    <span class="glyphicon glyphicon-trash"></span>
+                </button>
+            </td>
+        </tr>
+    }
+</table>
+

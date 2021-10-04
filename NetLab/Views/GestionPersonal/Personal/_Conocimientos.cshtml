@@ -1,0 +1,104 @@
+﻿@*@model Model.GestionPersonal.PersonalConocimiento*@
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    <h4>Conocimientos</h4>
+    <hr />
+    @*<div class="form-group">
+        <label>Nombre Curso</label>
+        @Html.LabelFor(model => model.nombreCurso, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.nombreCurso, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.nombreCurso, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.nombreInstitucion, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.nombreInstitucion, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.nombreInstitucion, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.inicioMesAnio, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.inicioMesAnio, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.inicioMesAnio, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.finMesAnio, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.finMesAnio, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.finMesAnio, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.tipoParticipacion, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.tipoParticipacion, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.tipoParticipacion, "", new { @class = "text-danger" })
+        </div>        
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.Archivo.archivofisico, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <input type="file" id="imgArchivoConocimiento" name="imgArchivoConocimiento" />
+        </div>
+    </div>*@
+    <table id="dtOrden" class="table table-responsive table-bordered">
+        <thead>
+            <tr>
+                <th>
+                    Nombre del Curso
+                </th>
+                <th>
+                    Nombre de la Institución
+                </th>
+                <th>
+                    Inicio(MMAA)
+                </th>
+                <th>
+                    Fin(MMAA)
+                </th>
+                <th>
+                    Tipo Participación
+                </th>
+                <th>
+                    Archivo
+                </th>
+            </tr>
+        </thead>
+        @*@foreach (var item in Model)
+            {*@
+    <tr>
+
+        <td>
+        </td>
+        <td>
+        </td>
+        <td>
+        </td>
+        <td>
+        </td>
+        <td>
+        </td>
+        <td>
+        </td>
+    </tr>
+        @*}*@
+    </table>
+</div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
