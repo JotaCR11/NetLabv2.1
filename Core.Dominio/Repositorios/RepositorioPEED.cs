@@ -135,7 +135,7 @@ namespace Core.Dominio.Repositorios
                 var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
                 item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
                 
-                item.FechaFinalizacion = fecharecepcionpanel;
+                item.FechaFinalizacion = fecharecepcionpanel ?? DateTime.Now;
                 item.UsuarioFinalizacion = usuarioFinalizacion;
                 item.Plataforma = !string.IsNullOrWhiteSpace(otrosdatos.plataformavalue) ? Convert.ToInt32(otrosdatos.plataformavalue) : 0;
                 item.PSemiAutomatica = !string.IsNullOrWhiteSpace(otrosdatos.psavalue) ? Convert.ToInt32(otrosdatos.psavalue) : 0;
@@ -189,7 +189,7 @@ namespace Core.Dominio.Repositorios
                         materialesCOVID.Add(new PEEDMaterialCovid
                         {
                             IdPanel = panel.IdPanel,
-                            NroCodigo = $"{i:00}.CoV2.1.10",
+                            NroCodigo = $"{i:00}.CoV2.RG1.21",
                             FechaRegistro = panel.FechaRegistro,
                             UsuarioRegistro = panel.UsuarioRegistro,
                             Orden = i
@@ -1015,7 +1015,7 @@ namespace Core.Dominio.Repositorios
                     {
                         IdPanelLaboratorio = nuevoPanelLab.IdPanelLaboratorio,
                         IdMaterialCovid = materialesEvaluador.Any(x => x.Orden == i) ? materialesEvaluador.First(x => x.Orden == i).IdMaterialCovid : 0,
-                        NroCodigo = $"{i:00}.CoV2.1.10",
+                        NroCodigo = $"{i:00}.CoV2.RG1.21",
                         FechaRegistro = nuevoPanelLab.FechaRegistro,
                         UsuarioRegistro = nuevoPanelLab.UsuarioRegistro,
                         Orden = i
@@ -1137,7 +1137,7 @@ namespace Core.Dominio.Repositorios
                 analista = panelLaboratorio.Analista;
                 resp1 = panelLaboratorio.ResponsableLabDiagnostico;
                 resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
-                fecharegistroresultadosPanelLab = panelLaboratorio.FechaRegistro;
+                fecharegistroresultadosPanelLab = panelLaboratorio.FechaFinalizacion;//.FechaFinRegistro;
             }
             
             materiales.ForEach(material =>

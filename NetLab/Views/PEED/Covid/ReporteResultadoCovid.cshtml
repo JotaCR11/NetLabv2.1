@@ -113,17 +113,16 @@
     <link href="~/Content/jquery-ui.css" rel="stylesheet" />
     <link href="~/Content/bootstrap.css" rel="stylesheet" />
     <link href="~/Content/site.css" rel="stylesheet" />
-    <script src="~/Scripts/jquery-1.12.4.js"></script>
-    <script src="~/Scripts/jquery-ui-1.12.1.js"></script>
-    @*<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.min.js"></script>*@
-    <meta name="viewport" content="width=device-width" />
+    @*<script src="~/Scripts/jquery-1.12.4.js"></script>
+    <script src="~/Scripts/jquery-ui-1.12.1.js"></script>*@
+    @*<meta name="viewport" content="width=device-width" />*@
     <title>Reporte de Resultados</title>
     <link rel="stylesheet" type="text/css" href="~/Content/resultados.css" />
 </head>
 <body class="MarcaAgua">
     <div id="reporte" style="text-align: center;">
         <div id="header" class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
-            <div class="column-left" style="width:30%">
+            <div class="column-left" style="margin-top: 15px !important; width: 30%">
                 <img src="~/img/peec/logominsa.jpeg" alt="" width="90%" height="75" />
             </div>
             <div class="column-center" style="margin-top: 15px !important;width:38%">
@@ -133,13 +132,13 @@
                 <br />
                 <span style="font-size:small;font-style:italic">"Investigar para proteger la salud"</span>
             </div>
-            <div class="column-right" style="width:30%">
+            <div class="column-right" style="margin-top: 15px !important; width: 30%">
                 <img src="~/img/peec/logoins.jpeg" alt="" width="80" height="75" />
             </div>
         </div>
         <div class="page-header" style="text-align: center !important;">
             <h1 style="text-align: center !important;">
-                Programa de Evaluación Externa de la Calidad 2020 de la prueba de <br />
+                Programa de Evaluación Externa de la Calidad 2021 de la prueba de <br />
                 RT-PCR en tiempo real para la detección de ARN del SARS-CoV-2
             </h1>
         </div>
@@ -148,22 +147,22 @@
                 <div class="col-md-10 col-xs-12">
                     <table class="table table-bordered">
                         <tr>
-                            <td>Razón Social del Laboratorio Solicitante:</td>
-                            <td>@Model.Item1.LaboratorioEvaluado</td>
+                            <td width="15%">Razón Social del Laboratorio Solicitante:</td>
+                            <td width="35%">@Model.Item1.LaboratorioEvaluado</td>
                             <td width="15%">Fecha de Recepción de Panel</td>
-                            <td>@Model.Item1.FechaFinalizacionEvaluado</td>
+                            <td width="35%">@Model.Item1.FechaFinalizacionEvaluado</td>
                         </tr>
                         <tr>
                             <td width="15%">Responsable del Laboratorio de Diagnóstico Molecular de COVID-19</td>
-                            <td>@Model.Item1.ResponsableLabDiagnostico</td>
+                            <td width="35%">@Model.Item1.ResponsableLabDiagnostico</td>
                             <td width="15%">Fecha de Ingreso de Resultados</td>
-                            <td>@Model.Item1.FechaRegistroResultadosEvaluado</td>
+                            <td width="15%">@Model.Item1.FechaRegistroResultadosEvaluado</td>
                         </tr>
                         <tr>
                             <td width="15%">Analista</td>
-                            <td>@Model.Item1.Analista</td>
+                            <td width="35%">@Model.Item1.Analista</td>
                             <td width="15%">Responsable del Laboratorio de Referencia Regional</td>
-                            <td>@Model.Item1.ResponsableLabReferenciaRegional</td>
+                            <td width="35%">@Model.Item1.ResponsableLabReferenciaRegional</td>
                         </tr>
                     </table>
                 </div>
@@ -173,9 +172,9 @@
                     <table class="table table-bordered">
                         <thead>
                             <tr>
-                                <th colspan="9" class="bg-info">PANEL</th>
+                                <th colspan="9" class="bg-info">RESULTADOS DE INSTITUTO NACIONAL DE SALUD</th>
                                 <th></th>
-                                <th colspan="9" style="background-color:#5e8bf2;">RESULTADOS DE LA EVALUACIÓN DEL PANEL</th>
+                                <th colspan="9" style="background-color:#5e8bf2;">RESULTADOS DE LABORATORIO EVALUADO</th>
                             </tr>
                             <tr>
                                 <th class="bg-info">Código Muestra</th>
@@ -202,31 +201,31 @@
                         <tbody>
                             @foreach (var item in Model.Item2)
                             {
-                            <tr>
-                                <td>@item.CodigoMuestra</td>
-                                <td>
-                                    <span class="text-primary"><text style="font-style:italic;">@item.PanelResultado</text></span>
-                                </td>
-                                <td>@item.PanelCtRdRp</td>
-                                <td>@item.PanelCtS</td>
-                                <td>@item.PanelCtORF1ab</td>
-                                <td>@item.PanelCtE</td>
-                                <td>@item.PanelCtN</td>
-                                <td>@item.PanelCtControlInternoEn</td>
-                                <td>@item.PanelCtControlInternoEx</td>
-                                <td></td>
-                                <td>@item.CodigoMuestra</td>
-                                <td>
-                                    <span class="text-primary"><text style="font-style:italic;">@item.EvaluadoResultado</text></span>
-                                </td>
-                                <td>@item.EvaluadoCtRdRp</td>
-                                <td>@item.EvaluadoCtS</td>
-                                <td>@item.EvaluadoCtORF1ab</td>
-                                <td>@item.EvaluadoCtE</td>
-                                <td>@item.EvaluadoCtN</td>
-                                <td>@item.EvaluadoCtControlInternoEn</td>
-                                <td>@item.EvaluadoCtControlInternoEx</td>
-                            </tr>
+                                <tr>
+                                    <td>@item.CodigoMuestra</td>
+                                    <td>
+                                        <span class="text-primary"><text style="font-style:italic;">@item.PanelResultado</text></span>
+                                    </td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.PanelCtRdRp) ? "-" : item.PanelCtRdRp)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.PanelCtS) ? "-" : item.PanelCtS)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.PanelCtORF1ab) ? "-" : item.PanelCtORF1ab)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.PanelCtE) ? "-" : item.PanelCtE)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.PanelCtN) ? "-" : item.PanelCtN)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.PanelCtControlInternoEn) ? "-" : item.PanelCtControlInternoEn)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.PanelCtControlInternoEx) ? "-" : item.PanelCtControlInternoEx)</td>
+                                    <td></td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.CodigoMuestra)?"-": item.CodigoMuestra)</td>
+                                    <td>
+                                        <span class="text-primary"><text style="font-style:italic;">@(string.IsNullOrWhiteSpace(item.EvaluadoResultado)?"-": item.EvaluadoResultado)</text></span>
+                                    </td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.EvaluadoCtRdRp) ? "-" : item.EvaluadoCtRdRp)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.EvaluadoCtS) ? "-" : item.EvaluadoCtS)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.EvaluadoCtORF1ab) ? "-" : item.EvaluadoCtORF1ab)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.EvaluadoCtE) ? "-" : item.EvaluadoCtE)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.EvaluadoCtN) ? "-" : item.EvaluadoCtN)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.EvaluadoCtControlInternoEn) ? "-" : item.EvaluadoCtControlInternoEn)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.EvaluadoCtControlInternoEx) ? "-" : item.EvaluadoCtControlInternoEx)</td>
+                                </tr>
                             }
                         </tbody>
                     </table>
@@ -240,7 +239,7 @@
                         <table class="table table-bordered">
                             <tr>
                                 <td>Positivos (total)</td>
-                                <td>@Model.Item2.Count(x=> x.PanelResultado == "POSITIVO")</td>
+                                <td>@Model.Item2.Count(x => x.PanelResultado == "POSITIVO")</td>
                             </tr>
                             <tr>
                                 <td>Negativos (total)</td>
@@ -277,38 +276,42 @@
                             <tr>
                                 <th class="bg-info">Porcentaje de Concordancia</th>
                                 @*<th class="bg-info">Porcentaje de Sensibilidad</th>
-                                <th class="bg-info">Porcentaje de Especificidad</th>*@
+                                    <th class="bg-info">Porcentaje de Especificidad</th>*@
                             </tr>
                         </thead>
                         <tbody>
-                                <tr>
-                                    <td>
-                                        <span class="text-primary"><text style="font-style:italic;">@Model.Item1.Concordancia %</text></span><br />
-                                    </td>
-                                    @*<td>
+                            <tr>
+                                <td>
+                                    <span class="text-primary"><text style="font-style:italic;">@Model.Item1.Concordancia %</text></span><br />
+                                </td>
+                                @*<td>
                                         <span class="text-primary"><text style="font-style:italic;">@Model.Item1.Sensibilidad %</text></span><br />
                                     </td>
                                     <td>
                                         <span class="text-primary"><text style="font-style:italic;">@Model.Item1.Especificidad %</text></span>
                                     </td>*@
-                                </tr>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
         @*<div class="row" style="display:none;">
-            <div>
                 <div>
-                    <span>
-                        * World Health Organization. Target product profiles for priority diagnostics to support response to the COVID-19 pandemic v.1.0 [Internet].2020 [Consultado 13 May 2021]. Disponible en: who.int/publications/m/item/covid-19-target-product-profiles-for-priority-diagnostics-to-support-response-to-the-covid-19-pandemic-v.0.1
-                    </span><br />
+                    <div>
+                        <span>
+                            * World Health Organization. Target product profiles for priority diagnostics to support response to the COVID-19 pandemic v.1.0 [Internet].2020 [Consultado 13 May 2021]. Disponible en: who.int/publications/m/item/covid-19-target-product-profiles-for-priority-diagnostics-to-support-response-to-the-covid-19-pandemic-v.0.1
+                        </span><br />
+                    </div>
+                    <div>
+                        <span>* McHugh M. Interrater reliability: the kappa statistic. Biochem Med. 2012; 22(3): 276–282.</span><br />
+                    </div>
                 </div>
-                <div>
-                    <span>* McHugh M. Interrater reliability: the kappa statistic. Biochem Med. 2012; 22(3): 276–282.</span><br />
-                </div>
-            </div>
-        </div>*@
+            </div>*@
     </div>
+    @*<div class="row page-breaker">
+        <div class="clearboth">
+        </div>
+    </div>*@
 </body>
 </html>
