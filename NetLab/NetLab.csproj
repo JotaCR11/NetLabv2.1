@@ -1073,7 +1073,6 @@
     <Content Include="Views\GestionPersonal\Personal\Personal.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ArchivoPersonal.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_Conocimientos.cshtml" />
-    <Content Include="Views\GestionPersonal\Personal\_Conociminetos.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_DatosPersonales.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ExperienciaLaboral.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_GradoInstruccion.cshtml" />
