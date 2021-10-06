@@ -9,7 +9,7 @@ function createNewHandler() {
             autoOpen: false,
             resizable: false,
             height: 'auto',
-            width: 600,
+            width: 700,
             position: {
                 my: "center top",
                 at: ("center top++" + (window.innerHeight * .1)),
@@ -65,6 +65,28 @@ $(document).ready(function () {
     createNewHandler();
 
     confirmDeleteHandler();   
+
+    $("#CodigoUnico").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: URL_BASE + "CuentaUsuario/GetEstablecimientos?prefix=" + request.term,
+                type: "POST",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: item.Nombre, value: item.IdEstablecimiento };
+                    }))
+                }
+            });
+        },
+        select: function (e, i) {
+            e.preventDefault();
+            $("#idEstablecimiento").val(i.item.value);
+            $("#CodigoUnico").val(i.item.label);
+        },
+        minLength: 3
+    });
 });
 
 $('#dialog-edit').on('click', '#btnGuardarExamen', function (e) {
@@ -113,36 +135,4 @@ $("body").on("submit", "#formAgregarExamenUsuario", function (e) {
 
     e.preventDefault();
     return false;
-});
-
-$("#CodigoUnico").autocomplete({
-    source: function (request, response) {
-        $.ajax({
-            url: URL_BASE + "CuentaUsuario/GetEstablecimientos?prefix=" + request.term,
-            type: "POST",
-            dataType: "json",
-            contentType: "application/json; charset=utf-8",
-            success: function (data) {
-                response($.map(data, function (item) {
-                    return { label: item.Nombre, value: item.IdEstablecimiento };
-                }))
-             }
-        });
-    },
-    select: function (e, i) {
-        e.preventDefault();
-        $("#idEstablecimiento").val(i.item.value);
-        $("#CodigoUnico").val(i.item.label);
-    },
-    minLength: 3
-});
-
-$('#openDialog').click(function (e) {
-    debugger;
-    e.preventDefault();
-    var idEstablecimiento = $("#idEstablecimiento").val();
-    if (idEstablecimiento == '') {
-        jAlert('Debe seleccionar algun establecimiento', 'Aviso');
-        return false;
-    }
 });

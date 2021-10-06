@@ -1540,6 +1540,7 @@
     <Content Include="Views\Examen\ExamenPlataforma.cshtml" />
     <Content Include="Views\PEED\Covid\RecepcionarPanelCovid.cshtml" />
     <Content Include="Views\Usuario\UsuarioConsultaExamen.cshtml" />
+    <Content Include="Views\Usuario\_AgregarExamenConsulta.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

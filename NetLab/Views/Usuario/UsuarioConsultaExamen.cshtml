@@ -7,22 +7,12 @@
     string usuario = ViewBag.usuario;
 }
 
-<input type="hidden" name="form" value="1" />
 <h2 class="text-primary">Exámenes de Consulta para el Usuario:</h2>
 <h2> @usuario </h2>
 <br />
 <fieldset>
     <div class="div-row">
-        <label for="selTipo" class="col-md-1 control-label">EESS/LAB</label>
-        <div class="col-xs-12 col-sm-6 col-md-2 col-lg-6">
-            @Html.TextBox("CodigoUnico", (string)ViewBag.textoLaboratorioPreSeleccionada, new { @class = "form-control" })
-            @Html.Hidden("idEstablecimiento", (string)ViewBag.valueLaboratorioPreSeleccionada)
-        </div>
-        <div class="obligatorio">
-            <span>*</span>
-        </div>
-        <br />
-        @Html.ActionLink("+ Agregar Exámenes", "AgregarExamen", new { idUsuario, form = 1 },new { id = "openDialog", @class = "btn btn-primary" })
+        @Html.ActionLink("+ Agregar Exámenes", "AgregarExamenConsulta", new { idUsuario },new { id = "openDialog", @class = "btn btn-primary" })
         <br />
     </div>
 </fieldset>
