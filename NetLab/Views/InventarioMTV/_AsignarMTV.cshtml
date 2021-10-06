@@ -30,10 +30,10 @@
 </div>
 <hr />
 <div class="cont-line">
-    <div class="block-line headerRegRes">
+    <div class="block-line headerRegRes" style="display:none" >
         <div class="form-group">
             <label>Nro Lote MTV</label><br />
-            <input type="text" id="nroLoteAsignaMTV" name="nroLoteAsignaMTV" required />
+            <input type="text" id="nroLoteAsignaMTV" name="nroLoteAsignaMTV" />
         </div>
     </div>
     <div class="block-line headerRegRes">
@@ -43,6 +43,7 @@
         </div>
     </div>
 </div>
+
 <hr />
 <div class="form-group center-block">
     <input type="submit" id="btnAsignaDistribucionMTV" onclick="AsignaDistribucionMTV('@Model.cantidadSolicitadoMtv');" value="Recepcionar Solicitud" class="btn btn-primary" />

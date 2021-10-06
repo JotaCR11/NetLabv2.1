@@ -316,11 +316,13 @@ namespace NetLab.Controllers
                 if (ClasificacionEESS.TrimEnd().ToString().Contains("LAB INS"))
                 {
                     Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns == 1 || p.IdEstablecimiento == 21701).ToList();
+
                     laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1 || p.IdEstablecimiento == 21701).ToList();
+
                 }
                 else
                 {
-                    Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns != 1).ToList();
+                    Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns != 1 || p.IdEstablecimiento == 21701).ToList();
                     laboratorioList = laboratorioList.FindAll(p => p.IdLabIns != 1).ToList();
                 }
                 return Json(laboratorioList, JsonRequestBehavior.AllowGet);

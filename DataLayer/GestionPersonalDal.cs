@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using DataLayer.DalConverter;
 using Framework.DAL;
 using Framework.DAL.Settings.Implementations;
@@ -28,7 +29,7 @@ namespace DataLayer
             DataTable dtpersonalConocimiento = dataSet.Tables[1];
             DataTable dtpersonalExperienciaLaboral = dataSet.Tables[2];
             DataTable dtpersonalGradoInstruccion = dataSet.Tables[3];
-            //DataTable dtpersonalAdjunto = dataSet.Tables[4];
+            DataTable dtpersonalAdjunto = dataSet.Tables[4];
             //DataTable dtpersonalConocimientoAdjunto = dataSet.Tables[5];
             //DataTable dtpersonalExperienciaLaboralAdjunto = dataSet.Tables[6];
             //DataTable dtpersonalGradoInstruccionAdjunto = dataSet.Tables[7];
@@ -43,7 +44,11 @@ namespace DataLayer
                 oPersonal.apellidoMaterno = Converter.GetString(item, "apellidoMaterno");
                 oPersonal.estadoCivil = Converter.GetInt(item, "estadoCivil");
                 oPersonal.nacionalidad = Converter.GetString(item, "nacionalidad");
-                oPersonal.codigoUbigeo = Converter.GetString(item, "ubigeo");
+
+                Model.Ubigeo oUbigeo = new Model.Ubigeo();
+                oUbigeo.Id = string.IsNullOrEmpty(Converter.GetString(item, "ubigeo")) ? "      " : Converter.GetString(item, "ubigeo");
+
+                oPersonal.Ubigeo = oUbigeo;
                 oPersonal.nroDocumento = Converter.GetString(item, "nroDocumento");
                 oPersonal.nroRuc = Converter.GetString(item, "nroRuc");
                 oPersonal.direccionActual = Converter.GetString(item, "direccionActual");
@@ -52,14 +57,16 @@ namespace DataLayer
                 oPersonal.email = Converter.GetString(item, "email");
             }
 
-            //oPersonal.listaArchivo = new List<Archivo>();
-            //foreach (DataRow item in dtpersonalAdjunto.Rows)
-            //{
-            //    var _archivo = new Archivo();
-            //    _archivo.idArchivo = Converter.GetGuid(item, "idArchivo");
-            //    //_archivo.archivofisico = Converter.(item, "archivoFisico");
-            //    _archivo.nombreArchivo = Converter.GetString(item, "nombreArchivo");
-            //}
+            oPersonal.listaArchivoPersonal = new List<ArchivoPersonal>();
+            foreach (DataRow item in dtpersonalAdjunto.Rows)
+            {
+                var _archivo = new ArchivoPersonal();
+                _archivo.idArchivoPersonal = Converter.GetGuid(item, "idArchivoPersonal");
+                _archivo.idPersonal = Converter.GetGuid(item, "idPersonal");
+                _archivo.nombreArchivo = Converter.GetString(item, "nombreArchivo");
+                _archivo.ruta = Converter.GetString(item, "ruta");
+                oPersonal.listaArchivoPersonal.Add(_archivo);
+            }
 
             oPersonal.personalConocimientoList = new List<PersonalConocimiento>();
             foreach (DataRow item in dtpersonalConocimiento.Rows)
@@ -112,20 +119,20 @@ namespace DataLayer
         public Personal insertPersonalDatoPersonal(Personal oPaciente)
         {
 
-            var objCommand = GetSqlCommand("pNLI_PersonalDatoPersonal");
+            var objCommand = GetSqlCommand("pNLU_PersonalDatoPersonal");
             InputParameterAdd.Varchar(objCommand, "nombres", oPaciente.nombres);
             InputParameterAdd.Varchar(objCommand, "apellidoPaterno", oPaciente.apellidoPaterno);
             InputParameterAdd.Varchar(objCommand, "apellidoMaterno", oPaciente.apellidoMaterno);
             InputParameterAdd.Int(objCommand, "estadoCivil", oPaciente.estadoCivil);
             InputParameterAdd.Varchar(objCommand, "nacionalidad", oPaciente.nacionalidad);
-            InputParameterAdd.Varchar(objCommand, "ubigeo", oPaciente.Ubigeo.Id);
+            InputParameterAdd.Varchar(objCommand, "ubigeo", oPaciente.codigoUbigeo);
             InputParameterAdd.Varchar(objCommand, "nroDocumento", oPaciente.nroDocumento);
             InputParameterAdd.Varchar(objCommand, "nroRuc", oPaciente.nroRuc);
             InputParameterAdd.Varchar(objCommand, "direccionActual", oPaciente.direccionActual);
             InputParameterAdd.Varchar(objCommand, "nroTelefonoFijo", oPaciente.nroTelefonoFijo);
             InputParameterAdd.Varchar(objCommand, "nroTelefonoCelular", oPaciente.nroTelefonoCelular);
             InputParameterAdd.Varchar(objCommand, "email", oPaciente.email);
-            InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", oPaciente.UsuarioRegistro.IdUsuarioRegistro);
+            InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", 72);
             ExecuteNonQuery(objCommand);
             return oPaciente;
         }
@@ -153,11 +160,48 @@ namespace DataLayer
         {
             var objCommand = GetSqlCommand("pNLI_Archivo");
             InputParameterAdd.Varchar(objCommand, "nombreArchivo", oArchivo.nombreArchivo);
-            InputParameterAdd.VarBinary(objCommand, "adjunto", oArchivo.archivofisico);
+            InputParameterAdd.Guid(objCommand, "idPersonal", oArchivo.idPersonal);
             ExecuteNonQuery(objCommand);
             var resArchivo = new Archivo();
             return resArchivo;
+
         }
+        public List<ArchivoPersonal> AdjuntarArchivoPersonal(ArchivoPersonal oArchivo)
+        {
+            var objCommand = GetSqlCommand("pNLI_Archivo");
+            InputParameterAdd.Varchar(objCommand, "nombreArchivo", oArchivo.nombreArchivo);
+            InputParameterAdd.Varchar(objCommand, "ruta", oArchivo.ruta);
+            InputParameterAdd.Guid(objCommand, "idPersonal", oArchivo.idPersonal);
+            InputParameterAdd.Int(objCommand, "idUsuario", oArchivo.IdUsuarioRegistro);
+            var dataTable = Execute(objCommand);
+
+            return (from DataRow row in dataTable.Rows
+                    select new ArchivoPersonal
+                    {
+                        idArchivoPersonal = Converter.GetGuid(row, "idArchivoPersonal"),
+                        idPersonal = Converter.GetGuid(row, "idPersonal"),
+                        nombreArchivo = Converter.GetString(row, "nombreArchivo"),
+                        ruta = Converter.GetString(row, "ruta")
+                    }).ToList();
+        }
+        public List<ArchivoPersonal> GetArchivoPersonal(ArchivoPersonal oArchivo)
+        {
+            var objCommand = GetSqlCommand("pNLS_Archivo");
+            InputParameterAdd.Guid(objCommand, "idPersonal", oArchivo.idPersonal);
+            var dataTable = Execute(objCommand);
+
+            return (from DataRow row in dataTable.Rows
+                    select new ArchivoPersonal
+                    {
+                        idArchivoPersonal = Converter.GetGuid(row, "idArchivoPersonal"),
+                        idPersonal = Converter.GetGuid(row, "idPersonal"),
+                        nombreArchivo = Converter.GetString(row, "nombreArchivo")
+                    }).ToList();
+        }
+
+
+
+        
         public PersonalConocimiento insertPersonalConocimiento(PersonalConocimiento oPersonalConocimiento)
         {
 
@@ -182,6 +226,22 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "IdUsuarioEdicion", oPersonalConocimiento.UsuarioRegistro.IdUsuarioEdicion);
             ExecuteNonQuery(objCommand);
             return oPersonalConocimiento;
+        }
+        public List<ArchivoPersonal> EliminarArchivoPersonal(string idArchivo)
+        {
+            var objCommand = GetSqlCommand("pNLD_Archivo");
+            InputParameterAdd.Guid(objCommand, "idArchivoPersonal", Guid.Parse(idArchivo));
+            
+            var dataTable = Execute(objCommand);
+
+            return (from DataRow row in dataTable.Rows
+                    select new ArchivoPersonal
+                    {
+                        idArchivoPersonal = Converter.GetGuid(row, "idArchivoPersonal"),
+                        idPersonal = Converter.GetGuid(row, "idPersonal"),
+                        nombreArchivo = Converter.GetString(row, "nombreArchivo"),
+                        ruta = Converter.GetString(row, "ruta")
+                    }).ToList();
         }
     }
 }

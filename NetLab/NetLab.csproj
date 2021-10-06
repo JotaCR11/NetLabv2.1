@@ -774,6 +774,7 @@
     <Content Include="img\ja.gif" />
     <Content Include="img\Laptop.png" />
     <Content Include="img\loading.gif" />
+    <Content Include="img\Logo INS - Blanco Negro.png" />
     <Content Include="img\logo ins.jpg" />
     <Content Include="img\logo institucional.png" />
     <Content Include="img\logo regional.png" />
@@ -1069,6 +1070,13 @@
     <Content Include="Scripts\telerik\messages\kendo.messages.es-ES.min.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Views\CuentaUsuario\SeguimientoEstadoSolicitud.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\Personal.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_ArchivoPersonal.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_Conocimientos.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_Conociminetos.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_DatosPersonales.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_ExperienciaLaboral.cshtml" />
+    <Content Include="Views\GestionPersonal\Personal\_GradoInstruccion.cshtml" />
     <Content Include="Views\MuestrasOdkCollect\Index.cshtml" />
     <Content Include="Views\ProcesoDesatendido\RegistroPacientes.cshtml" />
     <Content Include="Views\ProtocoloLaboratorio\Protocolo.cshtml" />
@@ -1519,11 +1527,6 @@
     <Content Include="Views\PEED\Covid\_ReporteConstanciaCovid.cshtml" />
     <Content Include="Views\PEED\Covid\_GenOpciones.cshtml" />
     <Content Include="Views\PEED\Covid\_OtrosDatosPanelEvaluado.cshtml" />
-    <Content Include="Views\GestionPersonal\Personal\Personal.cshtml" />
-    <Content Include="Views\GestionPersonal\Personal\_ExperienciaLaboral.cshtml" />
-    <Content Include="Views\GestionPersonal\Personal\_Conociminetos.cshtml" />
-    <Content Include="Views\GestionPersonal\Personal\_DatosPersonales.cshtml" />
-    <Content Include="Views\GestionPersonal\Personal\_GradoInstruccion.cshtml" />
     <Content Include="Views\InventarioMTV\_ConfirmaFechaRecojoMTV.cshtml" />
     <Content Include="Views\InventarioMTV\_RegistroSalidaMTV.cshtml" />
     <Content Include="Views\Indicador\IndicadorRechazoCodificacion.cshtml" />
@@ -1531,8 +1534,12 @@
     <Content Include="Views\InventarioMTV\SeguimientoMTV.cshtml" />
     <Content Include="Views\InventarioMTV\ModeloSolicitudMTV.cshtml" />
     <Content Include="Views\InventarioMTV\MonitoreoInventarioMTV.cshtml" />
+    <Content Include="Views\InventarioMTV\_AsginarEESSLocalMTV.cshtml" />
+    <Content Include="Views\InventarioMTV\_ConfirmarFechaRecojoDatoCourier.cshtml" />
     <Content Include="Views\Examen\ExamenPlataforma.cshtml" />
     <Content Include="Views\PEED\Covid\RecepcionarPanelCovid.cshtml" />
+    <Content Include="Views\InventarioMTV\_ObservacionSolicitudMTV.cshtml" />
+    <Content Include="Views\InventarioMTV\ModeloFOR_CNSP_059.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

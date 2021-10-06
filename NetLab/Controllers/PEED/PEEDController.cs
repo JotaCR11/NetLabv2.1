@@ -558,6 +558,14 @@ namespace NetLab.Controllers
                 //clasificacion == "LAB INS" = 3
                 var laboratorioEnumerable = laboratorioList.Where(x => x.Peec.HasValue || x.IdEstablecimiento == 995);
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
+                
+                var d = "";
+                foreach (var item in laboratorioList)
+                {
+                      d = item.NombreEstablecimiento == "LABORATORIO DE SALUD PUBLICA TACNA" ? item.NombreEstablecimiento:"NO";
+                }
+
+
 
                 laboratorioList = laboratorioEnumerable.ToList();
                 laboratorioList.ForEach(l =>

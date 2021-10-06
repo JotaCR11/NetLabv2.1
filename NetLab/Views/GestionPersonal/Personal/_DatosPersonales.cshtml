@@ -1,184 +1,193 @@
 ﻿@model Model.GestionPersonal.Personal
 
 
-@using (Html.BeginForm()) 
+@using (Html.BeginForm("RegistrarPersonal", "GestionPersonal", FormMethod.Post, new { enctype = "multipart/form-data" }))
 {
     @Html.AntiForgeryToken()
-    
-<div class="form-horizontal">
-    <h4>Personal</h4>
-    <hr />
-    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
-    @*<div class="form-group">
-            @Html.LabelFor(model => model.idPersonal, htmlAttributes: new { @class = "control-label col-md-2" })
+    <div class="form-horizontal">
+        <h4>Personal</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @*<div class="form-group">
+                @Html.LabelFor(model => model.idPersonal, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.idPersonal, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.idPersonal, "", new { @class = "text-danger" })
+                </div>
+            </div>*@
+
+        @*<div class="form-group">
+                @Html.LabelFor(model => model.idArchivoPersonal, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.idArchivoPersonal, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.idArchivoPersonal, "", new { @class = "text-danger" })
+                </div>
+            </div>*@
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.nombres, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.EditorFor(model => model.idPersonal, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.idPersonal, "", new { @class = "text-danger" })
+                @Html.EditorFor(model => model.nombres, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.nombres, "", new { @class = "text-danger" })
             </div>
-        </div>*@
+        </div>
 
-    @*<div class="form-group">
-            @Html.LabelFor(model => model.idArchivoPersonal, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.apellidoPaterno, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.EditorFor(model => model.idArchivoPersonal, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.idArchivoPersonal, "", new { @class = "text-danger" })
-            </div>
-        </div>*@
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.nombres, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.nombres, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.nombres, "", new { @class = "text-danger" })
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.apellidoPaterno, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.apellidoPaterno, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.apellidoPaterno, "", new { @class = "text-danger" })
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.apellidoMaterno, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.apellidoMaterno, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.apellidoMaterno, "", new { @class = "text-danger" })
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.estadoCivil, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.DropDownListFor(model => model.estadoCivil, (List<SelectListItem>)ViewBag.EstadoCivilList, new { @class = "form-control" })
-            @*@Html.EditorFor(model => model.estadoCivil, new { htmlAttributes = new { @class = "form-control" } })*@
-            @Html.ValidationMessageFor(model => model.estadoCivil, "", new { @class = "text-danger" })
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.nacionalidad, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.DropDownListFor(model => model.nacionalidad, (List<SelectListItem>)ViewBag.nacionalidadList, new { @class = "form-control" })
-            @*@Html.EditorFor(model => model.nacionalidad, new { htmlAttributes = new { @class = "form-control" } })*@
-            @Html.ValidationMessageFor(model => model.nacionalidad, "", new { @class = "text-danger" })
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.nroDocumento, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.nroDocumento, "", new { @class = "text-danger" })
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.nroRuc, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.nroRuc, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.nroRuc, "", new { @class = "text-danger" })
-        </div>
-    </div>
-    <div id="direccionActualFieldSet1" class="form-group">
-        @Html.LabelFor(model => model.Ubigeo.Departamento, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
-        <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
-
-            @Html.Action("GetDepartamentos", "Ubigeo",
-                 new
-                 {
-                     departamentoSelectId = "ActualDepartamento",
-                     provinciaSelectId = "ActualProvincia",
-                     distritoSelectId = "ActualDistrito",
-                     provinciaDivId = "dvProvincias",
-                     distritoDivId = "dvDistritos",
-                     selectedValue = Model.Ubigeo.Id.Substring(0, 2)
-                 })
-            <div class="obligatorio">
-                <span>*</span>
+                @Html.EditorFor(model => model.apellidoPaterno, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.apellidoPaterno, "", new { @class = "text-danger" })
             </div>
         </div>
-        <br />      <br /><br />
-        @Html.LabelFor(model => model.Ubigeo.Provincia, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
-        <div id="dvProvincias" class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
 
-            @Html.Action("GetProvinciasPorDepartamento", "Ubigeo",
-                 new
-                 {
-                     departamentoSelectId = "ActualDepartamento",
-                     provinciaSelectId = "ActualProvincia",
-                     distritoSelectId = "ActualDistrito",
-                     distritoDivId = "dvDistritos",
-                     codigoDepartamento = Model.Ubigeo.Id.Substring(0, 2),
-                     selectedValue = Model.Ubigeo.Id.Substring(2, 2)
-                 })
-            <div class="obligatorio">
-                <span>*</span>
+        <div class="form-group">
+            @Html.LabelFor(model => model.apellidoMaterno, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.apellidoMaterno, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.apellidoMaterno, "", new { @class = "text-danger" })
             </div>
         </div>
-        <br />      <br /><br />
-        @Html.LabelFor(model => model.Ubigeo.Distrito, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
-        <div id="dvDistritos" class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
 
-            @Html.Action("GetDistritosPorProvincia", "Ubigeo", new
-       {
-           distritoSelectId = "ActualDistrito",
-           codigoDepartamento = Model.Ubigeo.Id.Substring(0, 2),
-           codigoProvincia = Model.Ubigeo.Id.Substring(2, 2),
-           selectedValue = Model.Ubigeo.Id.Substring(4, 2)
-       })
-            <div class="obligatorio">
-                <span>*</span>
+        <div class="form-group">
+            @Html.LabelFor(model => model.estadoCivil, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.estadoCivil, (List<SelectListItem>)ViewBag.EstadoCivilList, new { @class = "form-control" })
+                @*@Html.EditorFor(model => model.estadoCivil, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.estadoCivil, "", new { @class = "text-danger" })
             </div>
         </div>
-    </div>
-    <div class="form-group">
-        @Html.LabelFor(model => model.direccionActual, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.direccionActual, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.direccionActual, "", new { @class = "text-danger" })
-        </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.nroTelefonoFijo, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.nroTelefonoFijo, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.nroTelefonoFijo, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.nacionalidad, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.nacionalidad, (List<SelectListItem>)ViewBag.nacionalidadList, new { @class = "form-control" })
+                @*@Html.EditorFor(model => model.nacionalidad, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.nacionalidad, "", new { @class = "text-danger" })
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.nroTelefonoCelular, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.nroTelefonoCelular, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.nroTelefonoCelular, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.nroDocumento, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.nroDocumento, "", new { @class = "text-danger" })
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.email, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.email, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.email, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.nroRuc, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.nroRuc, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.nroRuc, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Ubigeo.Departamento, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.Action("GetDepartamentos", "Ubigeo",
+                     new
+                     {
+                         departamentoSelectId = "ActualDepartamento",
+                         provinciaSelectId = "ActualProvincia",
+                         distritoSelectId = "ActualDistrito",
+                         provinciaDivId = "dvProvincias",
+                         distritoDivId = "dvDistritos",
+                         selectedValue = Model.Ubigeo.Id.Substring(0, 2)
+                     })
+            </div>
+            <br />      <br /><br />
+            @Html.LabelFor(model => model.Ubigeo.Provincia, new { @class = "control-label col-md-2" })
+            <div id="dvProvincias" class="col-md-10">
+
+                @Html.Action("GetProvinciasPorDepartamento", "Ubigeo",
+                     new
+                     {
+                         departamentoSelectId = "ActualDepartamento",
+                         provinciaSelectId = "ActualProvincia",
+                         distritoSelectId = "ActualDistrito",
+                         distritoDivId = "dvDistritos",
+                         codigoDepartamento = Model.Ubigeo.Id.Substring(0, 2),
+                         selectedValue = Model.Ubigeo.Id.Substring(2, 2)
+                     })
+            </div>
+            <br />      <br /><br />
+            @Html.LabelFor(model => model.Ubigeo.Distrito, new { @class = "control-label col-md-2" })
+            <div id="dvDistritos" class="col-md-10">
+
+                @Html.Action("GetDistritosPorProvincia", "Ubigeo", new
+           {
+               distritoSelectId = "ActualDistrito",
+               codigoDepartamento = Model.Ubigeo.Id.Substring(0, 2),
+               codigoProvincia = Model.Ubigeo.Id.Substring(2, 2),
+               selectedValue = Model.Ubigeo.Id.Substring(4, 2)
+           })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.direccionActual, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.direccionActual, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.direccionActual, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.nroTelefonoFijo, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.nroTelefonoFijo, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.nroTelefonoFijo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.nroTelefonoCelular, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.nroTelefonoCelular, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.nroTelefonoCelular, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.email, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.email, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.email, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("Agregar Documentos:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="row">
+                <div class="col-md-2">
+                    <input type="file" id="imgArchivoPersonal" name="imgArchivoPersonal" />
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn-success" onclick="AgregarArchivoPersonal('@Model.idPersonal');">
+                        <span class="glyphicon glyphicon-cloud-upload">  CargarArchivo</span>
+                    </button>
+                </div>
+                <div class="col-md-2" id="ArchivoPersonal">
+                    @Html.Partial("_ArchivoPersonal", Model.listaArchivoPersonal)
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+
         </div>
     </div>
-    
     <div class="form-group">
         <div class="col-md-offset-2 col-md-10">
-            <input type="submit" value="Grabar" class="btn btn-default" />
+            <input type="submit" value="Grabar" class="btn btn-info" />
         </div>
     </div>
-</div>
 }
 
-<div>
-    @Html.ActionLink("Back to List", "Index")
-</div>
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+
+       
+    </script>
 }
