@@ -3,6 +3,9 @@ using DataLayer;
 using System;
 using System.Collections.Generic;
 using Model;
+using System.Reflection;
+using System.Linq;
+using DataLayer.Compartido;
 
 namespace BusinessLayer
 {
@@ -424,6 +427,241 @@ namespace BusinessLayer
             {
                 return dal.GetBodyCorreo(usuario);
             }
+        }
+
+        public void InactivarUsuario(int idUsuario, int motivo, string otromotivo, int idUsuarioInactivacion)
+        {
+            using (var dal = new UsuarioDal())
+            {
+                dal.InactivarUsuario(idUsuario, motivo, otromotivo, idUsuarioInactivacion);
+            }
+        }
+
+        public List<HistUsuarioCambios> ObtenerHistorialDeUsuario(int idUsuario)
+        {
+            //datos de lista para componente, nivel de aprobacion, etc
+            List<ListaDetalle> tipousuarios = new List<ListaDetalle>();
+            List<ListaDetalle> profesiones = new List<ListaDetalle>();
+            List<ListaDetalle> componentes = new List<ListaDetalle>();
+            List<ListaDetalle> accesos = new List<ListaDetalle>();
+            List<ListaDetalle> nivelaprobacion = new List<ListaDetalle>();
+            using (var listaDetalleDal = new ListaDetalleDal())
+            {
+                tipousuarios = listaDetalleDal.GetListaDetalleById(11);
+                profesiones = listaDetalleDal.GetListaDetalleById(12);
+                componentes = listaDetalleDal.GetListaDetalleById(21);
+                accesos = listaDetalleDal.GetListaDetalleById(20);
+                nivelaprobacion = listaDetalleDal.GetListaDetalleById(22);
+            }
+
+            //objeto que va a regesar al controller
+            var resultado = new List<HistUsuarioCambios>();
+            //listado de histUsuario de BD por idusuario
+            var listageneral = new List<HistUsuario>();
+            using (var dal = new UsuarioDal())
+            {
+                listageneral = dal.ObtenerHistorialDeUsuario(idUsuario);
+            }
+
+            if (listageneral != null && listageneral.Any())
+            {
+                //llenar listageneral - ordenado por fecharegistro descendente
+                listageneral = listageneral.OrderByDescending(x => x.FechaRegistro).ToList();
+
+                //Separamos la lista total en grupos de 2
+                var listaAgrupada = new List<HistUsuarioAgrupado>();
+                for (int i = 0; i < listageneral.Count - 1; i++)
+                {
+                    listaAgrupada.Add(new HistUsuarioAgrupado
+                    {
+                        Actual = listageneral[i],
+                        Anterior = listageneral[i + 1]
+                    });
+                }
+
+                //Recorremos cada grupo de 2 para buscar diferencias
+                listaAgrupada.ForEach(grupo =>
+                {
+                    var datosactual = ObtenerValoresDeObjeto(grupo.Actual);
+                    var datosanterior = ObtenerValoresDeObjeto(grupo.Anterior);
+                    var fecha = datosactual.FirstOrDefault(x => x.Key == "FechaRegistro").Value;
+                    var nombreusuario = datosactual.FirstOrDefault(x => x.Key == "NombreUsuario").Value;
+                    foreach (var item in datosactual)
+                    {
+                        if (item.Key != "FechaRegistro" && datosanterior.Any(x => x.Key == item.Key))
+                        {
+                            var ant = datosanterior.First(x => x.Key == item.Key);
+                            if (!Object.Equals(item.Value, ant.Value))
+                            {
+                                var resultadoitem = new HistUsuarioCambios
+                                {
+                                    Columna = item.Key,
+                                    FechaCambio = Convert.ToDateTime(fecha),
+                                    NombreUsuario = nombreusuario.ToString()
+                                };
+                                switch (item.Key.ToLower())
+                                {
+                                    case "idtipousuario":
+                                        resultadoitem.ValorActual = tipousuarios.Any(x => x.IdDetalleLista == int.Parse(item.Value.ToString())) ? tipousuarios.First(x => x.IdDetalleLista == int.Parse(item.Value.ToString())).Glosa : string.Empty;
+                                        resultadoitem.ValorAnterior = tipousuarios.Any(x => x.IdDetalleLista == int.Parse(ant.Value.ToString())) ? tipousuarios.First(x => x.IdDetalleLista == int.Parse(ant.Value.ToString())).Glosa : string.Empty;
+                                        break;
+                                    case "idprofesion":
+                                        resultadoitem.ValorActual = profesiones.Any(x => x.IdDetalleLista == int.Parse(item.Value.ToString())) ? profesiones.First(x => x.IdDetalleLista == int.Parse(item.Value.ToString())).Glosa : string.Empty;
+                                        resultadoitem.ValorAnterior = profesiones.Any(x => x.IdDetalleLista == int.Parse(ant.Value.ToString())) ? profesiones.First(x => x.IdDetalleLista == int.Parse(ant.Value.ToString())).Glosa : string.Empty;
+                                        break;
+                                    case "idcomponente":
+                                        resultadoitem.ValorActual = componentes.Any(x => x.IdDetalleLista == int.Parse(item.Value.ToString())) ? componentes.First(x => x.IdDetalleLista == int.Parse(item.Value.ToString())).Glosa : string.Empty;
+                                        resultadoitem.ValorAnterior = componentes.Any(x => x.IdDetalleLista == int.Parse(ant.Value.ToString())) ? componentes.First(x => x.IdDetalleLista == int.Parse(ant.Value.ToString())).Glosa : string.Empty;
+                                        break;
+                                    case "idtipoacceso":
+                                        resultadoitem.ValorActual = accesos.Any(x => x.IdDetalleLista == int.Parse(item.Value.ToString())) ? accesos.First(x => x.IdDetalleLista == int.Parse(item.Value.ToString())).Glosa : string.Empty;
+                                        resultadoitem.ValorAnterior = accesos.Any(x => x.IdDetalleLista == int.Parse(ant.Value.ToString())) ? accesos.First(x => x.IdDetalleLista == int.Parse(ant.Value.ToString())).Glosa : string.Empty;
+                                        break;
+                                    case "idnivelaprobacion":
+                                        resultadoitem.ValorActual = nivelaprobacion.Any(x => x.IdDetalleLista == int.Parse(item.Value.ToString())) ? nivelaprobacion.First(x => x.IdDetalleLista == int.Parse(item.Value.ToString())).Glosa : string.Empty;
+                                        resultadoitem.ValorAnterior = nivelaprobacion.Any(x => x.IdDetalleLista == int.Parse(ant.Value.ToString())) ? nivelaprobacion.First(x => x.IdDetalleLista == int.Parse(ant.Value.ToString())).Glosa : string.Empty;
+                                        break;
+                                    default:
+                                        resultadoitem.ValorActual = item.Value.ToString();
+                                        resultadoitem.ValorAnterior = ant.Value == null ? string.Empty : ant.Value.ToString();
+                                        break;
+                                }
+
+                                resultado.Add(resultadoitem);
+                            }
+                        }
+                    }
+                });
+            }
+
+            return resultado;
+        }
+
+        public List<HistUsuarioRolAgrupado> ObtenerHistorialdeUsuarioRol(int idUsuario)
+        {
+            var resultado = new List<HistUsuarioRolAgrupado>();
+            //listado de histUsuario de BD por idusuario
+            var listageneral = new List<HistUsuarioRol>();
+            using (var dal = new UsuarioDal())
+            {
+                listageneral = dal.ObtenerHistorialDeUsuarioRol(idUsuario);
+            }
+
+            //llenar listageneral - ordenado por fecharegistro descendente
+            listageneral = listageneral.OrderByDescending(x => x.FechaCambio).ToList();
+            foreach (var grupo in listageneral.GroupBy(x=> new { x.FechaCambio.Date, x.NombreUsuario }))
+            {
+                var item = new HistUsuarioRolAgrupado
+                {
+                    FechaCambio = grupo.Key.Date.ToString("dd/MM/yyy"),
+                    Agregados = grupo.Where(x => x.Activo).Select(x => x.NombreRol).ToList(),
+                    Removidos = grupo.Where(x => !x.Activo).Select(x => x.NombreRol).ToList(),
+                    NombreUsuario = grupo.Key.NombreUsuario
+                };
+
+                resultado.Add(item);
+            }
+
+            return resultado;
+        }
+
+        public List<HistUsuarioItemAgrupado> ObtenerHistorialdeUsuarioAreaProcesamiento(int idUsuario)
+        {
+            var resultado = new List<HistUsuarioItemAgrupado>();
+            //listado de histUsuario de BD por idusuario
+            var listageneral = new List<HistUsuarioItem>();
+            using (var dal = new UsuarioDal())
+            {
+                listageneral = dal.ObtenerHistorialDeUsuarioAreaProcesamiento(idUsuario);
+            }
+
+            //llenar listageneral - ordenado por fecharegistro descendente
+            listageneral = listageneral.OrderByDescending(x => x.FechaCambio).ToList();
+            foreach (var grupo in listageneral.GroupBy(x => new { x.FechaCambio.Date, x.NombreUsuario }))
+            {
+                var item = new HistUsuarioItemAgrupado
+                {
+                    FechaCambio = grupo.Key.Date.ToString("dd/MM/yyy"),
+                    Agregados = grupo.Where(x => x.Activo).Select(x => x.NombreItem).ToList(),
+                    Removidos = grupo.Where(x => !x.Activo).Select(x => x.NombreItem).ToList(),
+                    NombreUsuario = grupo.Key.NombreUsuario
+                };
+
+                resultado.Add(item);
+            }
+
+            return resultado;
+        }
+
+        public List<HistUsuarioItemAgrupado> ObtenerHistorialdeUsuarioExamen(int idUsuario)
+        {
+            var resultado = new List<HistUsuarioItemAgrupado>();
+            //listado de histUsuario de BD por idusuario
+            var listageneral = new List<HistUsuarioItem>();
+            using (var dal = new UsuarioDal())
+            {
+                listageneral = dal.ObtenerHistorialDeUsuarioExamen(idUsuario);
+            }
+
+            //llenar listageneral - ordenado por fecharegistro descendente
+            listageneral = listageneral.OrderByDescending(x => x.FechaCambio).ToList();
+            foreach (var grupo in listageneral.GroupBy(x => new { x.FechaCambio.Date, x.NombreUsuario }))
+            {
+                var item = new HistUsuarioItemAgrupado
+                {
+                    FechaCambio = grupo.Key.Date.ToString("dd/MM/yyy"),
+                    Agregados = grupo.Where(x => x.Activo).Select(x => x.NombreItem).ToList(),
+                    Removidos = grupo.Where(x => !x.Activo).Select(x => x.NombreItem).ToList(),
+                    NombreUsuario = grupo.Key.NombreUsuario
+                };
+
+                resultado.Add(item);
+            }
+
+            return resultado;
+        }
+
+        public List<HistUsuarioItemAgrupado> ObtenerHistorialdeUsuarioEstablecimiento(int idUsuario)
+        {
+            var resultado = new List<HistUsuarioItemAgrupado>();
+            //listado de histUsuario de BD por idusuario
+            var listageneral = new List<HistUsuarioItem>();
+            using (var dal = new UsuarioDal())
+            {
+                listageneral = dal.ObtenerHistorialDeUsuarioEstablecimiento(idUsuario);
+            }
+
+            //llenar listageneral - ordenado por fecharegistro descendente
+            listageneral = listageneral.OrderByDescending(x => x.FechaCambio).ToList();
+            foreach (var grupo in listageneral.GroupBy(x => new { x.FechaCambio.Date, x.NombreUsuario }))
+            {
+                var item = new HistUsuarioItemAgrupado
+                {
+                    FechaCambio = grupo.Key.Date.ToString("dd/MM/yyy"),
+                    Agregados = grupo.Where(x => x.Activo).Select(x => x.NombreItem).ToList(),
+                    Removidos = grupo.Where(x => !x.Activo).Select(x => x.NombreItem).ToList(),
+                    NombreUsuario = grupo.Key.NombreUsuario
+                };
+
+                resultado.Add(item);
+            }
+
+            return resultado;
+        }
+
+        public static Dictionary<string, object> ObtenerValoresDeObjeto(object atype)
+        {
+            if (atype == null) return new Dictionary<string, object>();
+            Type t = atype.GetType();
+            PropertyInfo[] props = t.GetProperties();
+            Dictionary<string, object> dict = new Dictionary<string, object>();
+            foreach (PropertyInfo prp in props)
+            {
+                object value = prp.GetValue(atype, new object[] { });
+                dict.Add(prp.Name, value);
+            }
+
+            return dict;
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -10,5 +11,6 @@ namespace NetLab.Models
     {
         public Model.Usuario Usuario { get; set; }
         public List<Model.Examen> Examenes { get; set; }
+        public List<HistUsuarioItemAgrupado> Historial { get; set; }
     }
 }

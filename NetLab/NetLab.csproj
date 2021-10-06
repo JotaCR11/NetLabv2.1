@@ -1540,6 +1540,7 @@
     <Content Include="Views\PEED\Covid\RecepcionarPanelCovid.cshtml" />
     <Content Include="Views\InventarioMTV\_ObservacionSolicitudMTV.cshtml" />
     <Content Include="Views\InventarioMTV\ModeloFOR_CNSP_059.cshtml" />
+    <Content Include="Views\Usuario\Historial\_HistorialDatos.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

@@ -9,7 +9,6 @@ using System.Data.SqlClient;
 using System.Configuration;
 
 using System.Net;
-using System.Net.NetworkInformation;
 
 namespace DataLayer
 {
@@ -1066,6 +1065,167 @@ namespace DataLayer
                 }
             }
             return body;
+        }
+
+        public List<HistUsuario> ObtenerHistorialDeUsuario(int idUsuario)
+        {
+            var resultado = new List<HistUsuario>();
+            var objCommand = GetSqlCommand("pNLS_HistUsuarioPorId");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+
+            DataTable dataUsuarios = Execute(objCommand);
+
+            if (dataUsuarios.Rows.Count == 0)
+                return null;
+
+            for (int i = 0; i < dataUsuarios.Rows.Count; i++)
+            {
+                var row = dataUsuarios.Rows[i];
+                HistUsuario usuario = new HistUsuario();
+                usuario.idUsuario = Converter.GetInt(row, "idUsuario");
+                if (row["idTipoUsuario"] != DBNull.Value)
+                    usuario.idTipoUsuario = int.Parse(row["idTipoUsuario"].ToString());
+
+                usuario.idProfesion = int.Parse(row["idprofesion"].ToString());
+                usuario.codigoColegio = row["codigoColegio"].ToString();
+                usuario.RNE = row["RNE"].ToString();
+                usuario.cargo = row["cargo"].ToString();
+                usuario.telefonoContacto = row["telefonoContacto"].ToString();
+                usuario.correo = row["correo"].ToString();
+                //usuario.firmadigital = Converter.GetBytes(row, "firmadigital");
+                usuario.tiempoCaducidad = Converter.GetInt(row, "tiempoCaducidad");
+                if (!row.IsNull("fechaCaducidad"))
+                    usuario.fechaCaducidad = Converter.GetDateTime(row, "fechaCaducidad");
+
+                if (!row.IsNull("fechaRenovacion"))
+                    usuario.fechaRenovacion = Converter.GetDateTime(row, "fechaRenovacion");
+
+                usuario.idComponente = int.Parse(row["idcomponente"].ToString());
+                usuario.idTipoAcceso = int.Parse(row["idTipoAcceso"].ToString());
+                usuario.idNivelAprobacion = int.Parse(row["idNivelAprobacion"].ToString());
+                usuario.FechaRegistro = Converter.GetDateTime(row, "FechaRegistro");
+                usuario.estatus = Converter.GetIntNullable(row, "estatus");
+                usuario.estado = Converter.GetIntNullable(row, "estado");
+                usuario.NombreUsuario = row["NombreUsuario"].ToString();
+                resultado.Add(usuario);
+            }
+
+            return resultado;
+        }
+
+        public List<HistUsuarioRol> ObtenerHistorialDeUsuarioRol(int idUsuario)
+        {
+            var resultado = new List<HistUsuarioRol>();
+            var objCommand = GetSqlCommand("pNLS_HistUsuarioRolPorId");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+
+            DataTable dataUsuarios = Execute(objCommand);
+
+            if (dataUsuarios.Rows.Count == 0)
+                return resultado;
+
+            for (int i = 0; i < dataUsuarios.Rows.Count; i++)
+            {
+                var row = dataUsuarios.Rows[i];
+                HistUsuarioRol usuario = new HistUsuarioRol();
+                usuario.FechaCambio= Converter.GetDateTime(row, "fechaRegistro");
+                usuario.Activo = Converter.GetBool(row, "Activo");
+                usuario.NombreRol = row["NOMBRE"].ToString();
+                usuario.NombreUsuario = row["NombreUsuario"].ToString();
+                resultado.Add(usuario);
+            }
+
+            return resultado;
+        }
+
+        public List<HistUsuarioItem> ObtenerHistorialDeUsuarioAreaProcesamiento(int idUsuario)
+        {
+            var resultado = new List<HistUsuarioItem>();
+            var objCommand = GetSqlCommand("pNLS_HistUsuarioAreaProcesamientoPorId");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+
+            DataTable dataUsuarios = Execute(objCommand);
+
+            if (dataUsuarios.Rows.Count == 0)
+                return resultado;
+
+            for (int i = 0; i < dataUsuarios.Rows.Count; i++)
+            {
+                var row = dataUsuarios.Rows[i];
+                var usuario = new HistUsuarioItem();
+                usuario.FechaCambio = Converter.GetDateTime(row, "fechaRegistro");
+                usuario.Activo = Converter.GetBool(row, "Activo");
+                usuario.NombreItem = row["NOMBRE"].ToString();
+                usuario.NombreUsuario = row["NombreUsuario"].ToString();
+
+                resultado.Add(usuario);
+            }
+
+            return resultado;
+        }
+
+        public List<HistUsuarioItem> ObtenerHistorialDeUsuarioExamen(int idUsuario)
+        {
+            var resultado = new List<HistUsuarioItem>();
+            var objCommand = GetSqlCommand("pNLS_HistUsuarioExamenPorId");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+
+            DataTable dataUsuarios = Execute(objCommand);
+
+            if (dataUsuarios.Rows.Count == 0)
+                return resultado;
+
+            for (int i = 0; i < dataUsuarios.Rows.Count; i++)
+            {
+                var row = dataUsuarios.Rows[i];
+                var usuario = new HistUsuarioItem();
+                usuario.FechaCambio = Converter.GetDateTime(row, "fechaRegistro");
+                usuario.Activo = Converter.GetBool(row, "Activo");
+                usuario.NombreItem = row["NOMBRE"].ToString();
+                usuario.NombreUsuario = row["NombreUsuario"].ToString();
+
+                resultado.Add(usuario);
+            }
+
+            return resultado;
+        }
+
+        public List<HistUsuarioItem> ObtenerHistorialDeUsuarioEstablecimiento(int idUsuario)
+        {
+            var resultado = new List<HistUsuarioItem>();
+            var objCommand = GetSqlCommand("pNLS_HistUsuarioEstablecimientoPorId");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+
+            DataTable dataUsuarios = Execute(objCommand);
+
+            if (dataUsuarios.Rows.Count == 0)
+                return resultado;
+
+            for (int i = 0; i < dataUsuarios.Rows.Count; i++)
+            {
+                var row = dataUsuarios.Rows[i];
+                var usuario = new HistUsuarioItem();
+                usuario.FechaCambio = Converter.GetDateTime(row, "fechaRegistro");
+                usuario.Activo = Converter.GetBool(row, "Activo");
+                usuario.NombreItem = row["NOMBRE"].ToString();
+                usuario.NombreUsuario = row["NombreUsuario"].ToString();
+
+                resultado.Add(usuario);
+            }
+
+            return resultado;
+        }
+
+        public void InactivarUsuario(int idUsuario, int motivo, string otromotivo, int idUsuarioInactivacion)
+        {
+            var objCommand = GetSqlCommand("pNLU_InactivarUsuario");
+
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            InputParameterAdd.Int(objCommand, "MotivoInactivacion", motivo);
+            InputParameterAdd.Varchar(objCommand, "OtroMotivoInactivacion", otromotivo);
+            InputParameterAdd.Int(objCommand, "UsuarioInactivacion", idUsuarioInactivacion);
+
+            ExecuteNonQuery(objCommand);
         }
     }
 

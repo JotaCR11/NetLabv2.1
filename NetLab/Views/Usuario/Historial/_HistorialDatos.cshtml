@@ -1,0 +1,39 @@
+﻿@using Model
+@model List<HistUsuarioCambios>
+    @{ 
+        int test = 0;
+    }
+
+<h3>Historial de Usuario</h3>
+@if (Model.Any())
+{
+    <table class="table table-sm table-striped">
+        <thead>
+            <tr>
+                <td>Columna</td>
+                <td>Dato Anterior</td>
+                <td>Dato Actual</td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var grupo in Model.GroupBy(x=> new { x.FechaCambio, x.NombreUsuario }))
+            {
+                <tr class="info">
+                    <td colspan="3">Fecha: @grupo.First().FechaCambio.ToString("dd/MM/yyyy") - Usuario: @grupo.First().NombreUsuario</td>
+                </tr>
+                foreach (var item in grupo)
+                {
+                    <tr>
+                        <td>@item.Columna</td>
+                        <td>@item.ValorAnterior</td>
+                        <td>@item.ValorActual</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-danger">No existen datos para mostrar.</div>
+}
