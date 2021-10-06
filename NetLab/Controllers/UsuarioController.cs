@@ -661,6 +661,13 @@ namespace NetLab.Controllers
                     Roles = roles
                 };
 
+                //primera opcion: jalar directo el historial y ponerlo en una tabla oculta
+                //segunda opcion: cargar historial por ajax al darle click en Mostrar historial
+
+                //primera opcion:
+                UsuarioBl _usuario = new UsuarioBl();
+                model.Historial = _usuario.ObtenerHistorialdeUsuarioRol(id);
+
                 return View("UsuarioRol", model);
             }
             catch (Exception)
@@ -770,6 +777,9 @@ namespace NetLab.Controllers
                     Usuario = usuario,
                     Areas = areas
                 };
+
+                UsuarioBl _usuario = new UsuarioBl();
+                model.Historial = _usuario.ObtenerHistorialdeUsuarioAreaProcesamiento(id);
 
                 return View("UsuarioAreaProcesamiento", model);
             }
@@ -885,6 +895,8 @@ namespace NetLab.Controllers
                         establecimientos, pageNumber, pageSize, totalCount).GetMetaData()
                 };
 
+                UsuarioBl _usuario = new UsuarioBl();
+                model.Historial = _usuario.ObtenerHistorialdeUsuarioEstablecimiento(idUsuario);
                 return View("UsuarioEstablecimiento", model);
             }
             catch (Exception)
@@ -1123,6 +1135,9 @@ namespace NetLab.Controllers
                     Examenes = examenes
                 };
 
+                UsuarioBl _usuario = new UsuarioBl();
+                model.Historial = _usuario.ObtenerHistorialdeUsuarioExamen(id);
+
                 return View("UsuarioEnfermedadExamen", model);
             }
             catch (Exception)
@@ -1327,6 +1342,23 @@ namespace NetLab.Controllers
             };
         }
         #endregion
-        
+
+        public ActionResult InactivarUsuario(int idUsuario, string login, int motivo, string otromotivo)
+        {
+            UsuarioBl _usuario = new UsuarioBl();
+            _usuario.InactivarUsuario(idUsuario, motivo, otromotivo, Logueado.idUsuario);
+            int page = 1;
+            return RedirectToAction("Index", new { page, login });
+        }
+
+        #region Historial
+        public ActionResult ObtenerHistorialDeUsuario(int idUsuario)
+        {
+            UsuarioBl _usuario = new UsuarioBl();
+            var historial = _usuario.ObtenerHistorialDeUsuario(idUsuario);
+
+            return PartialView("Historial/_HistorialDatos", historial);
+        }
+        #endregion
     }
 }

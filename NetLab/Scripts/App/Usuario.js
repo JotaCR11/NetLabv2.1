@@ -272,6 +272,55 @@ $(document).ready(function () {
         return false;
     });
 
+    $(".inactivarDialog").on("click", function () {
+        //var url = $(this).attr("href");
+        var idusuario = $(this).data("idusuario");
+        var login = $(this).data("login");
+        $("#dialog-inactivar").dialog({
+            autoOpen: false,
+            resizable: false,
+            height: 'auto',
+            width: 550,
+            show: { effect: "drop", direction: "up" },
+            modal: true,
+            draggable: true,
+            buttons: {
+                "OK": function () {
+                    if ($('#motivoinact').val() === "" || ($('#motivoinact').val() == "0" && $.trim($('#otromotivoinact').val()) == "")) {
+                        $("#msjeseleccionar").show();
+                        return false;
+                    } else {
+                        $(this).dialog("close");
+                        $.ajax({
+                            url: URL_BASE + "Usuario/InactivarUsuario",
+                            type: 'GET',
+                            contentType: 'application/json',
+                            data: { idUsuario: idusuario, login: login, motivo: $('#motivoinact').val(), otromotivo: $('#otromotivoinact').val() },
+                            success: function (response) {
+                                
+                            }
+                        });
+                        window.location = url;
+                    }
+                },
+                "Cancel": function () {
+                    $(this).dialog("close");
+                }
+            }
+        });
+
+        $("#dialog-inactivar").dialog("open");
+        return false;
+    });
+
+    $('#motivoinact').change(function () {
+        if ($('#motivoinact').val() == '0') {
+            $('#otromotivoinact').show();
+        } else {
+            $('#otromotivoinact').val("");
+            $('#otromotivoinact').hide();
+        }
+    });
 
     function fileValidationHandler(fileId, classId) {
 
@@ -546,5 +595,23 @@ $(document).ready(function () {
             jAlert("Ingrese Nro de DNI válido, debe ser de 8 dígitos.", "Alerta");
             return false;
         }
+    });
+
+    $(".mostrarhistorial").click(function (e) {
+        e.preventDefault();
+        $("#HistorialUsuario").hide();
+        var idusuario = $(this).data("idusuario");
+
+        $.ajax({
+            url: URL_BASE + "Usuario/ObtenerHistorialDeUsuario",
+            type: 'GET',
+            contentType: 'application/json',
+            data: { idUsuario: idusuario },
+            success: function (response) {
+                console.log("response: ", response);
+                $("#HistorialUsuario").html(response);
+                $("#HistorialUsuario").show();
+            }
+        });
     });
 });
