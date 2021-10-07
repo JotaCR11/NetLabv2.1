@@ -679,12 +679,12 @@ namespace NetLab.Controllers
                 EnviarCorreo(datos);
             }
 
-            if (datos.Envio == 1 && datos.CelularPaciente != "")
-            {
-                var sendSms = new EnvioCorreo();
-                string message = datos.Resultado;
-                string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente, message);
-            }
+            //if (datos.Envio == 1 && datos.CelularPaciente != "")
+            //{
+            //    var sendSms = new EnvioCorreo();
+            //    string message = datos.Resultado;
+            //    string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente, message);
+            //}
 
             int idLaboratorio = Convert.ToInt32(sIdOrden);
             return idLaboratorio;

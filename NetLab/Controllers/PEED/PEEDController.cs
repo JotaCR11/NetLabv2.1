@@ -558,6 +558,14 @@ namespace NetLab.Controllers
                 //clasificacion == "LAB INS" = 3
                 var laboratorioEnumerable = laboratorioList.Where(x => x.Peec.HasValue || x.IdEstablecimiento == 995);
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
+                
+                var d = "";
+                foreach (var item in laboratorioList)
+                {
+                      d = item.NombreEstablecimiento == "LABORATORIO DE SALUD PUBLICA TACNA" ? item.NombreEstablecimiento:"NO";
+                }
+
+
 
                 laboratorioList = laboratorioEnumerable.ToList();
                 laboratorioList.ForEach(l =>
@@ -780,8 +788,10 @@ namespace NetLab.Controllers
         public ActionResult CargarGenOpcionesPartial(string nombre, int gen1, int? gen2 = null)
         {
             int preseleccion = 4;
-            var seleccionados = new List<int>() { gen1 };
-            if (gen2.HasValue) seleccionados.Add(gen2.Value);
+            var seleccionados = new List<int>();
+            if (gen1 > -1) seleccionados.Add(gen1);
+
+            if (gen2.HasValue && gen2.Value>-1) seleccionados.Add(gen2.Value);
 
             ViewBag.genes = seleccionados;
             ViewData["nombre"] = nombre;

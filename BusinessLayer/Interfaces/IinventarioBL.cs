@@ -18,10 +18,12 @@ namespace BusinessLayer.Interfaces
         string RecepcionarMTV(string idDistribucionMTV, int idUsuario);
         //
         EnvioFechaRecojo ActualizarFechaRecojoMtv(string fechaRecojo, string idSolicitudMtv);
-        void ConfirmarFechaRecojoMtv(Guid idSolicitudMtv);
+        void ConfirmarFechaRecojoMtv(SolicitudMTV SolicitudMtv);
         void DespachoSolicitudMTV(SolicitudMTV solicitudMtv);
         string SeguimientoSolicitud(string NroSolicitud, int idEstablecimiento);
         List<EstablecimientoMTV> EstablecimientoMTV(string nombre);
         List<MonitoreoMTV> MonitoreoInventarioMTV(string Establecimiento, DateTime fechaDesde, DateTime fechaHasta);
+        //
+        void RegistrarObservacionMTV(ObservacionMTV ObservacionMTV);
     }
 }

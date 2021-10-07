@@ -9,5 +9,6 @@ namespace NetLab.Models
     {
         public Model.Usuario Usuario { get; set; }
         public List<Model.AreaProcesamiento> Areas { get; set; }
+        public List<HistUsuarioItemAgrupado> Historial { get; set; }
     }
 }

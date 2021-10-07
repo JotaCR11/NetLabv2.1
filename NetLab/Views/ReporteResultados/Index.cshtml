@@ -277,7 +277,7 @@
             <br /><br />
             <div class="block" style="border: 1px solid #000000; border-radius: 10px 10px 10px 10px;">
                 <div>
-                    @if (Model.Orden.FechaIngresoInsRom != null && Model.Laboratorio.CodigoInstitucion != 17)
+                    @if (Model.Orden.FechaIngresoInsRom != null && Model.Laboratorio.clasificacion == "LAB INS")
                     {
                         <div class="row">
                             <div class="column2">
@@ -773,7 +773,7 @@
         {
             <div style="height: 220px"></div>
             <div class="block" style="text-align: left;padding-left: 10px;padding-right: 10px;">
-                <b>Método de ensayo:1</b>
+                <b>Método de ensayo:</b>
                 <br />
                 La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
                 El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
@@ -789,7 +789,7 @@
             <div style="height: 88px"></div>
             <div class="block" style="text-align:left; padding-left:10px;padding-right:10px;">
                 @*<div class="block" style="text-align:left">*@
-                <b>Método de ensayo:2</b>
+                <b>Método de ensayo:</b>
                 <br />
                 La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
                 El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.

@@ -31,7 +31,12 @@ namespace DataLayer.InventarioMTV
                 fechaEnvioSolicitudMTV = Converter.GetDateTimeNullable(row, "fechaEnvioSolicitudMTV"),
                 cantidadSolicitadoMtv = Converter.GetInt(row, "cantidadSolicitudMTV"),
                 idSolicitudMTV = Converter.GetGuid(row, "idSolicitudMTV"),
-                confirmarFechaRecojo = Converter.GetString(row, "confirmarFechaRecojo")
+                confirmarFechaRecojo = Converter.GetString(row, "confirmarFechaRecojo"),
+                fechaRecojoMtv = Converter.GetDateTimeNullable(row, "FechaRecojoMTV"),
+                fechaRecojoDespacho = Converter.GetDateTimeNullable(row, "fechaRecojoDespacho"),
+                institucionPersonalRecojo = Converter.GetString(row, "institucionPersonalRecojo"),
+                datosPersonalRecojo = Converter.GetString(row, "datosPersonalRecojo"),
+                nroDocumentoIdentidadPersonalRecojo = Converter.GetString(row, "nroDocumentoIdentidadPersonalRecojo")
 
             }).ToList();
         }
@@ -47,7 +52,6 @@ namespace DataLayer.InventarioMTV
             string respuesta = string.Empty;
             var objCommand = GetSqlCommand("pNLU_distribucionmtv");
             InputParameterAdd.Guid(objCommand, "idSolicitudMTV", oDistribucionMTV.idSolicitudMTV);
-            InputParameterAdd.Varchar(objCommand, "nrloteMTV", oDistribucionMTV.nroLoteMTV);
             InputParameterAdd.Int(objCommand, "cantidadAsignadoMtv", oDistribucionMTV.cantidadAsignadoMtv);
             InputParameterAdd.Int(objCommand, "idUsuarioAsignaMTV", oDistribucionMTV.IdUsuarioEdicion);
             try
@@ -60,7 +64,7 @@ namespace DataLayer.InventarioMTV
             }
             return respuesta;
         }
-        public List<BandejaDistribucionRecepcion> getDistribucionRecepcionMTV(int idEstablecimiento,string codigoSolicitudMTV)
+        public List<BandejaDistribucionRecepcion> getDistribucionRecepcionMTV(int idEstablecimiento, string codigoSolicitudMTV)
         {
             var objCommand = GetSqlCommand("pNLS_getDistribucionPendienteMTV");
 
@@ -92,6 +96,7 @@ namespace DataLayer.InventarioMTV
             InputParameterAdd.Int(objCommand, "idUsuario", oSolicitudMTV.IdUsuarioRegistro);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", oSolicitudMTV.idEstablecimiento);
             InputParameterAdd.VarBinary(objCommand, "imgSolicitud", oSolicitudMTV.imgSolicitud);
+            InputParameterAdd.Int(objCommand, "pecosa", oSolicitudMTV.Pecosa);
             try
             {
                 ExecuteNonQuery(objCommand);
@@ -133,26 +138,35 @@ namespace DataLayer.InventarioMTV
                 email = Converter.GetString(row, "email")
             }).SingleOrDefault();
         }
-        public void ConfirmarFechaRecojoMtv(Guid idSolicitudMtv)
+        public void ConfirmarFechaRecojoMtv(SolicitudMTV oSolicitudMTV)
         {
             var objCommand = GetSqlCommand("pNLU_ConfirmaFechaRecojoMTV");
-            InputParameterAdd.Guid(objCommand, "idSolicitudMtv", idSolicitudMtv);
+            InputParameterAdd.Guid(objCommand, "idSolicitudMtv", oSolicitudMTV.idSolicitudMTV);
+            InputParameterAdd.Varchar(objCommand, "institucionPersonalRecojo", oSolicitudMTV.institucionPersonalRecojo);
+            InputParameterAdd.Varchar(objCommand, "nroDocumentoIdentidadPersonalRecojo", oSolicitudMTV.nroDocumentoIdentidadPersonalRecojo);
+            InputParameterAdd.Varchar(objCommand, "datosPersonalRecojo", oSolicitudMTV.datosPersonalRecojo);
             try
             {
                 ExecuteNonQuery(objCommand);
             }
             catch (Exception ex)
             {
-                throw(ex);
+                throw (ex);
             }
         }
         public void DespachoSolicitudMTV(SolicitudMTV solicitudMtv)
-        { 
+        {
             var objCommand = GetSqlCommand("pNLU_solicitudMTVRecojo");
+
             InputParameterAdd.Guid(objCommand, "idSolicitudMtv", solicitudMtv.idSolicitudMTV);
-            InputParameterAdd.VarBinary(objCommand, "imgDocumentoIdentidadRecojo", solicitudMtv.imgSolicitudRecojo);
-            InputParameterAdd.VarBinary(objCommand, "imgSolicitudRecojo", solicitudMtv.imgSolicitudRecojo);
+            InputParameterAdd.VarBinary(objCommand, "imgDocumentoIdentidadRecojo", solicitudMtv.imgDocumentoIdentidadRecojo);
             InputParameterAdd.DateTime(objCommand, "fechaRecojo", DateTime.Parse(solicitudMtv.fechaRecojo));
+            InputParameterAdd.DateTime(objCommand, "fecVctoLote", DateTime.Parse(solicitudMtv.fecVctoLote));
+            InputParameterAdd.Varchar(objCommand, "nroOficio", solicitudMtv.nroOficio);
+            InputParameterAdd.Varchar(objCommand, "nroGuiaEnvio", solicitudMtv.nroGuiaEnvio);
+            InputParameterAdd.Varchar(objCommand, "nroOrdenCompra", solicitudMtv.nroOrdenCompra);
+            InputParameterAdd.Varchar(objCommand, "nroPecosa", solicitudMtv.nroPecosa);
+
             try
             {
                 ExecuteNonQuery(objCommand);
@@ -194,8 +208,25 @@ namespace DataLayer.InventarioMTV
                 Utilizado = Converter.GetInt(row, "Utilizado"),
                 Enviado = Converter.GetInt(row, "Enviado"),
                 Mes = Converter.GetString(row, "Mes"),
-                Anio = Converter.GetString(row, "Anio")                
+                Anio = Converter.GetString(row, "Anio")
             }).ToList();
+        }
+        public void RegistrarObservacionMTV(ObservacionMTV ObservacionMTV)
+        {
+            var objCommand = GetSqlCommand("pNLI_ObservacionMTV");
+            InputParameterAdd.Guid(objCommand, "idSolicitudMtv", ObservacionMTV.idSolicitudMTV);
+            InputParameterAdd.Varchar(objCommand, "glosa", ObservacionMTV.glosa);
+            InputParameterAdd.Int(objCommand, "cantidadAfectadoMtv", ObservacionMTV.cantidadAfectadoMtv);
+            InputParameterAdd.VarBinary(objCommand, "imgSustento", ObservacionMTV.imgSustento);
+            InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", ObservacionMTV.IdUsuarioRegistro);
+            try
+            {
+                ExecuteNonQuery(objCommand);
+            }
+            catch (Exception ex)
+            {
+                throw (ex);
+            }
         }
     }
 }

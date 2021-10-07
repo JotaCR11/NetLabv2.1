@@ -25,7 +25,8 @@
 
 <h2 class="text-primary">Áreas de Procesamiento para el Usuario: </h2>
 <h2>@Model.Usuario.nombres @Model.Usuario.apellidoPaterno @Model.Usuario.apellidoMaterno  </h2>
-<br /><br />
+<br />
+<br />
 <p>
     @Html.ActionLink("+ Agregar Área de Procesamiento", "AgregarAreaProcesamiento", new { Model.Usuario.idUsuario }, new { id = "openDialog", @class = "btn btn-primary" })
 </p>
@@ -65,31 +66,112 @@ else
     @Html.EmptyTable()
 }
 
+<div class="clearfix">
+    <a class="btn btn-default fa fa-history verhistorialareaproc" href="#">Ver Historial</a>
+</div>
+<div id="tablahistorialareaproc" class="clearfix" style="display:none;">
+    @if (Model.Historial != null && Model.Historial.Any())
+    {
+        <div class="col-xs-6">
+            <table class="table table-sm table-striped caption-top">
+                <caption>Areas de Procesamiento Agregados</caption>
+                <thead>
+                    <tr>
+                        <td>Area de Procesamiento</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Historial)
+                    {
+                        <tr class="info">
+                            <td>Fecha: @item.FechaCambio - Usuario: @item.NombreUsuario</td>
+                        </tr>
+                        if (item.Agregados.Any())
+                        {
+                            foreach (var agregado in item.Agregados)
+                            {
+                                <tr>
+                                    <td>@agregado</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td>No hay áreas de procesamiento agregados para esta fecha</td></tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-xs-6">
+            <table class="table table-sm table-striped caption-top">
+                <caption>Areas de Procesamiento Removidos</caption>
+                <thead>
+                    <tr>
+                        <td>Area de Procesamiento</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Historial)
+                    {
+                        <tr class="info">
+                            <td>Fecha: @item.FechaCambio - Usuario: @item.NombreUsuario</td>
+                        </tr>
+                        if (item.Removidos.Any())
+                        {
+                            foreach (var r in item.Removidos)
+                            {
+                                <tr>
+                                    <td>@r</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td>No hay áreas de procesamiento removidos para esta fecha</td></tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">No existen datos para mostrar.</div>
+    }
+</div>
 
 <div>
     @*opcion para retroceder a pagina anterior de historial*@
-
 
     <a class="btn btn-default" href="javascript:window.history.back();">&laquo; Retroceder</a>
 
     @Html.ActionLink("  Salir", "Index")
 
-
-
-
-
-
-
 </div>
 
-<div id="dialog-confirm" style="display: none">
+<div id="dialog-confirm" style="display: none;">
     <p>
         <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
         ¿ Está seguro de eliminar el registro seleccionado ?
     </p>
 </div>
-<div id="dialog-edit" style="display: none">
+<div id="dialog-edit" style="display: none;">
 </div>
+
+<script>
+    $(document).ready(function () {
+        $(".verhistorialareaproc").click(function (e) {
+            e.preventDefault();
+            var x = document.getElementById("tablahistorialareaproc");
+            if (x.style.display === "none") {
+                x.style.display = "block";
+            } else {
+                x.style.display = "none";
+            }
+        });
+    });
+</script>
 @section Scripts
 {
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")

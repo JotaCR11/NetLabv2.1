@@ -67,20 +67,86 @@ else
 {
     @Html.EmptyTable()
 }
-
+<div class="clearfix">
+    <a class="btn btn-default fa fa-history verhistorialrol" href="#">Ver Historial</a>
+</div>
+<div id="tablahistorialrol" class="clearfix" style="display:none;">
+    @if (Model.Historial != null && Model.Historial.Any())
+    {
+        <div class="col-xs-6">
+            <table class="table table-sm table-striped caption-top">
+                <caption>Roles Agregados</caption>
+                <thead>
+                    <tr>
+                        <td>Rol</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Historial)
+                    {
+                        <tr class="info">
+                            <td>Fecha: @item.FechaCambio - Usuario: @item.NombreUsuario</td>
+                        </tr>
+                        if (item.Agregados.Any())
+                        {
+                            foreach (var agregado in item.Agregados)
+                            {
+                            <tr>
+                                <td>@agregado</td>
+                            </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td>No hay roles agregados para esta fecha</td></tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-xs-6">
+            <table class="table table-sm table-striped caption-top">
+                <caption>Roles Removidos</caption>
+                <thead>
+                    <tr>
+                        <td>Rol</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Historial)
+                    {
+                        <tr class="info">
+                            <td>Fecha: @item.FechaCambio - Usuario: @item.NombreUsuario</td>
+                        </tr>
+                        if (item.Removidos.Any())
+                        {
+                            foreach (var r in item.Removidos)
+                            {
+                            <tr>
+                                <td>@r</td>
+                            </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td>No hay roles removidos para esta fecha</td></tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">No existen datos para mostrar.</div>
+    }
+</div>
 <br />
 <br />
 <div>
-
     @*opcion para retroceder a pagina anterior de historial*@
-
-
     <a class="btn btn-default" href="javascript:window.history.back();">&laquo; Retroceder</a>
-
     @Html.ActionLink("  Salir", "Index")
-
-
-
 </div>
 
 <div class="modal Adapterscreen-modal fade" id="AgregarRolUsuario" tabindex="-1" role="dialog" aria-hidden="true">
@@ -127,13 +193,23 @@ else
             //"bInfo" : false,
 
             aLengthMenu: [
-    [10, 25, 50, 100, -1],
-    [10, 25, 50, 100, "Todos"]
+                [10, 25, 50, 100, -1],
+                [10, 25, 50, 100, "Todos"]
             ],
             //          iDisplayLength: -1,
             //          "dom": '<"top"iflp<"clear">>rt<"bottom"iflp<"clear">>'
 
-        })
+        });
+
+        $(".verhistorialrol").click(function (e) {
+            e.preventDefault();
+            var x = document.getElementById("tablahistorialrol");
+            if (x.style.display === "none") {
+                x.style.display = "block";
+            } else {
+                x.style.display = "none";
+            }
+        });
     });
 </script>
 

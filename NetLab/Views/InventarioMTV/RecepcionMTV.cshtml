@@ -46,8 +46,8 @@
                     Fecha Recepción MTV
                 </th>
                 @*<th>
-                    Estado Solicitud
-                </th>*@
+            Estado Solicitud
+        </th>*@
                 <th>
                     Código Solicitud
                 </th>
@@ -63,6 +63,7 @@
                 <th>Recepcionar MTV</th>
                 @*<th>Generar Cargo</th>*@
                 <th>Fecha Recojo MTV</th>
+                <th>Observacion</th>
             </tr>
         </thead>
         @foreach (var item in Model)
@@ -70,15 +71,13 @@
             <tr style="text-align:center">
                 <td>
                     <h4> <span class="label label-info">@Html.DisplayFor(modelItem => item.estadoRecepcionMTV)</span></h4>
-
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.fechaRecepcionMTV)
-
                 </td>
                 @*<td>
-                    @Html.DisplayFor(modelItem => item.estadoSolicitud)
-                </td>*@
+                        @Html.DisplayFor(modelItem => item.estadoSolicitud)
+                    </td>*@
                 <td>
                     @Html.DisplayFor(modelItem => item.codigoSolicitudMTV)
                 </td>
@@ -92,33 +91,34 @@
                     @Html.DisplayFor(modelItem => item.cantidadAsignadoMtv)
                 </td>
                 <td>
-                    @if (item.imgDocumentoIdentidadRecojo.Length > 0 && item.imgSolicitudRecojo.Length > 0 && item.estadoRecepcionMTV != "Recepcionado")
+                    @if (item.imgDocumentoIdentidadRecojo.Length > 0  && item.estadoRecepcionMTV != "Recepcionado")
                     {
                         <button type="button" class="btn btn-danger"
                                 onclick="RecepcionarMtv('@item.idDistribucionMTV')" data-id="@item.idDistribucionMTV">
                             <h4> <span class="label">RECEPCIONAR MTV</span></h4>
                         </button>
                     }
-                    else
+                    @*else
                     {
-                        <h4> <span class="label">RECEPCIONAR MTV</span></h4>
-                    }
+                        <h4> <span class="label label-info">RECEPCIONADO</span></h4>
+                    }*@
 
                 </td>
                 @*<td>
-                    @if (item.estadoSolicitud == "Recepcionado" && item.estadoRecepcionMTV == "Recepcionado")
-                    {
-                        <button type="button" class="btn btn-success">
-                            <h4> <span class="label">GENRAR CARGO</span></h4>
-                        </button>
-                    }
+                        @if (item.estadoSolicitud == "Recepcionado" && item.estadoRecepcionMTV == "Recepcionado")
+                        {
+                            <button type="button" class="btn btn-success">
+                                <h4> <span class="label">GENRAR CARGO</span></h4>
+                            </button>
+                        }
 
-                </td>*@
+                    </td>*@
                 <td>
                     @if (item.estadoFechaRecojoMTV == "por Confirmar" && @item.fechaRecojoMTV != null)
                     {
-                        <button type="button" class="btn btn-danger"
-                                onclick="ConfirmarFechaRecojoMtv('@item.idSolicitudMTV')" data-id="@item.idSolicitudMTV">
+                        <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#IdentificarCourierMTV" 
+                                data-id="@item.idSolicitudMTV" data-codigoSolicitud="@item.codigoSolicitudMTV"
+                            onclick="ConfirmarFechaCourierRecojoMtv('@item.idSolicitudMTV','@item.codigoSolicitudMTV')">
                             <h4> <span class="label">CONFIRMAR FECHA RECOJO MTV</span></h4>
                         </button>
                     }
@@ -126,6 +126,16 @@
                     {
                         <button type="button" class="btn btn-success">
                             <h4> <span class="label">FECHA RECOJO MTV - @item.fechaRecojoMTV</span></h4>
+                        </button>
+                    }
+                </td>
+                <td>
+                    @if (item.estadoRecepcionMTV == "Recepcionado")
+                    {
+                        <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#ObservacionSolicitudMTV" 
+                                onclick="ObservacionMtv('@item.idSolicitudMTV','@item.codigoSolicitudMTV','@item.cantidadAsignadoMtv')" 
+                                data-id="@item.idSolicitudMTV" data-codigoSolicitud="@item.codigoSolicitudMTV" data-cantidadAsignadoMtv ="@item.cantidadAsignadoMtv">
+                            <h4> <span class="label">AGREGAR OBSERVACION MTV</span></h4>
                         </button>
                     }
                 </td>
@@ -163,15 +173,23 @@ else
                         <input type="number" id="canitdadSolicitudMTV" name="canitdadSolicitudMTV" required class="form-control" />
                     </div>
                     <div class="form-group">
+                        <div class="form-check">
+                            <label class="form-check-label" for="PECOSA">
+                                ¿PECOSA?
+                            </label>
+                            <input class="form-check-input" type="checkbox"  id="PECOSA" name="PECOSA">
+                        </div>
+                    </div>
+                    <div class="form-group">
                         <label>Solictud</label><br />
-                        <input type="file" id="imgSolicitud" name="imgSolicitud" required />
+                        <input type="file" id="imgSolicitud" name="imgSolicitud" accept="image/png, image/jpeg" required />
                     </div>
                     <div class="cont-line">
                         <div class="block-line headerRegRes">
                             <div class="form-group">
                                 <input type="submit" id="btnGrabarSolicitudMTV" value="Registrar Solicitud" class="btn btn-info" />
-                                @*<input type="submit" id="btnGrabarSolicitudMTV" onclick="GenerarSolicitud();" value="Registrar Solicitud" class="btn btn-group-xs" />*@
-                                <input type="button" id="btnDescargaPDF" onclick="DescargaPDF();" value="Descargar PDF" class="btn btn-info" />
+                                @*<input type="submit" id="btnGrabarSolicitudMTV" onclick="GenerarSolicitud();" value="Registrar Solicitud" class="btn btn-group-xs" />
+                        <input type="button" id="btnDescargaPDF" onclick="DescargaPDF();" value="Descargar PDF" class="btn btn-info" />*@
                             </div>
                             <div class="form-group">
 
@@ -191,113 +209,158 @@ else
     </div>
 </div>
 
-<!--<div class="modal fade" data-spy="scroll" id="RecepcionarMTV" tabindex="-1" role="dialog" aria-hidden="true">
+<div class="modal fade" data-spy="scroll" id="IdentificarCourierMTV" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog">
-        <div class="modal-content modal-dialog-centered" role="document">-->
-
-            <!-- Modal Header -->
-            <!--<div class="modal-header">
+        <div class="modal-content modal-dialog-centered" role="document">
+            <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h3 class="modal-title">NetLab - Instituto Nacional de Salud</h3>
-            </div>-->
+            </div>
 
-            <!-- Modal body -->
-            <!--<div id="DatoSolicitud" class="modal-body">
-                <h3>RECEPCIONAR SOLICITUD MTVasdsd</h3>
-                <hr />
-                <div class="form-group">
-                    <label>Código de Solicitud</label>
-                    <input type="text" id="codigoSolicitud" name="codigoSolicitud" required class="form-control" />
-                </div>
-                <div class="form-group">
-                    <label>Cantidad MTV</label>
-                    <input type="number" id="canitdadSolicitudMTV" name="canitdadSolicitudMTV" required class="form-control" />
-                </div>
-                <div class="cont-line">
-                    <div class="block-line headerRegRes">
-                        <div class="form-group">
-                            <input type="button" id="btnGrabarSolicitudMTV" onclick="GenerarSolicitud();" value="Registrar Solicitud" class="btn btn-group-xs" />
-                            <input type="button" id="btnDescargaPDF" onclick="btnDescargaPDF();" value="Descargar PDF" class="btn btn-group-xs" />
-                        </div>
-                        <div class="form-group">
+            <div id="DatoCourier" class="modal-body">
+              
+            </div>
 
-                        </div>
-                    </div>
-                </div>
-            </div>-->
-
-            <!-- Modal footer -->
-            <!--<div class="modal-footer">
+            <div class="modal-footer">
                 <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
             </div>
 
         </div>
     </div>
-</div>-->
+</div>
 
+<div class="modal fade" data-spy="scroll" id="ObservacionSolicitudMTV" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content modal-dialog-centered" role="document">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h3 class="modal-title">NetLab - Instituto Nacional de Salud</h3>
+            </div>
 
+            <div id="DatoObservacion" class="modal-body">
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
 @section Scripts {
 
-@Scripts.Render("~/bundles/jqueryval")
-@Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
-@Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
 
-<script type="text/javascript">
-    $(document).ready(function () {
-        $('#dtDistribucionRecepcionMTV').DataTable({
-           
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dtDistribucionRecepcionMTV').DataTable({
+
+            });
+            $('.dataTables_length').addClass('bs-select');
         });
-        $('.dataTables_length').addClass('bs-select');        
-    });
-    function DescargaPDF() {
-        if ($("#canitdadSolicitudMTV").val().length == 0) {
-            alert("Error: La cantidad de MTV es obligatorio.");
+        function DescargaPDF() {
+            if ($("#canitdadSolicitudMTV").val().length == 0) {
+                alert("Error: La cantidad de MTV es obligatorio.");
+            }
+            else {
+                $(window).attr('location', URL_BASE + "InventarioMTV/ImprimirSolicitudPdf?canitdadSolicitudMTV=" + $("#canitdadSolicitudMTV").val());
+            }
         }
-        else {
-            $(window).attr('location', URL_BASE + "InventarioMTV/ImprimirSolicitudPdf?canitdadSolicitudMTV=" + $("#canitdadSolicitudMTV").val());
+        function RecepcionarMtv(idDistribucionMTV) {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "InventarioMTV/RecepcionarMTV?idDistribucionMTV=" + idDistribucionMTV,
+                success: function (result) {
+                    location.reload(true);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
         }
-    }
-    function RecepcionarMtv(idDistribucionMTV) {
-        $.ajax({
-            type: "POST",
-            cache: false,
-            url: URL_BASE + "InventarioMTV/RecepcionarMTV?idDistribucionMTV=" + idDistribucionMTV,
-            success: function (result) {
-                location.reload(true);
-            },
-            error: function (XMLHttpRequest, textStatus, errorThrown) {
-                console.log(XMLHttpRequest);
+        function ConfirmarRecojoMTV(idDistribucionMTV) {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "InventarioMTV/ConfirmarRecojoMTV?idDistribucionMTV=" + idDistribucionMTV,
+                success: function (result) {
+                    location.reload(true);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+        function ConfirmarFechaCourierRecojoMtv(id, codigoSolicitud) {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "InventarioMTV/ConfirmarFechaRecojoDatoCourier",
+                data: { id: id, codigoSolicitud: codigoSolicitud },
+                success: function (result) {
+                    console.log(result);   
+                    $('#DatoCourier').html(result);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+        function RegistrarDocumentoPersonal() {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "InventarioMTV/ConfirmarFechaRecojoMtv",
+                data: { hddidSolicitudMTV: $("#hddidSolicitudMTV").val(), institucion: $("#institucion").val(), NombreApellido: $("#NombreApellido").val(), NroDocumentoIdentidad: $("#NroDocumentoIdentidad").val()},
+                success: function (result) {
+                    location.reload(true);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+        function ObservacionMtv(id, codigoSolicitud, cantidadAsignadoMtv) {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "InventarioMTV/ObservacionMtv",
+                data: { id: id, codigoSolicitud: codigoSolicitud, cantidadAsignadoMtv : cantidadAsignadoMtv },
+                success: function (result) {
+                    $('#DatoObservacion').html(result);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+        function RegistrarObservacionMtv() {
+            debugger;
+            var fd = new FormData();
+            var files = $('#imgSustento')[0].files;
+            var NroMtvAsignado = $("#hddNroMtvAsignado").val();
+            var NroMtvObservacion = $("#cantidadAfectadoMtv").val();
+            var diferencia = NroMtvAsignado - NroMtvObservacion;
+            var x = $("#glosa").val().trim.length;
+            console.log(diferencia);
+            if (diferencia < 0 || NroMtvObservacion <= 0) {
+                alert("Error: No se puede observar " + NroMtvObservacion + " Mtv's.");
             }
-        });
-    }
-    function ConfirmarRecojoMTV(idDistribucionMTV) {
-        $.ajax({
-            type: "POST",
-            cache: false,
-            url: URL_BASE + "InventarioMTV/ConfirmarRecojoMTV?idDistribucionMTV=" + idDistribucionMTV,
-            success: function (result) {
-                location.reload(true);
-            },
-            error: function (XMLHttpRequest, textStatus, errorThrown) {
-                console.log(XMLHttpRequest);
+            else if (NroMtvObservacion.length == 0) {
+                alert("Por favor ingresar la cantidad de MTV válido.");
             }
-        });
-    }
-    function ConfirmarFechaRecojoMtv(idSolicitudMTV) {
-        $.ajax({
-            type: "GET",
-            cache: false,
-            url: URL_BASE + "InventarioMTV/ConfirmarFechaRecojoMtv",
-            data: { idSolicitudMTV: idSolicitudMTV },
-            success: function (result) {
-                location.reload(true);
-            },
-            error: function (XMLHttpRequest, textStatus, errorThrown) {
-                console.log(XMLHttpRequest);
+            else if (x == 0) {
+                alert("Por favor, Agregar una observación y/o descripción.");
+            } 
+            else {
+                $("#formObservacionMTV").submit();
             }
-        });
-    }
-</script>
+        }
+    </script>
 }
 <style type="text/css" media="all">
     .Fullerscreen-modal .modal-dialog {

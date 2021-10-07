@@ -60,5 +60,26 @@ namespace BusinessLayer.GestionPersonal
         {
             throw new NotImplementedException();
         }
+        public List<ArchivoPersonal> AdjuntarArchivoPersonal(ArchivoPersonal oArchivo)
+        {
+            using (var GestionPersonalDal = new GestionPersonalDal())
+            {
+                return GestionPersonalDal.AdjuntarArchivoPersonal(oArchivo);
+            }
+        }
+        public List<ArchivoPersonal> GetArchivoPersonal(ArchivoPersonal oArchivo)
+        {
+            using (var GestionPersonalDal = new GestionPersonalDal())
+            {
+                return GestionPersonalDal.GetArchivoPersonal(oArchivo);
+            }
+        }
+        public List<ArchivoPersonal> EliminarArchivoPersonal(string idArchivo)
+        {
+            using (var GestionPersonalDal = new GestionPersonalDal())
+            {
+                return GestionPersonalDal.EliminarArchivoPersonal(idArchivo);
+            }
+        }
     }
 }

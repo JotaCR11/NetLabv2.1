@@ -26,7 +26,7 @@ $("body #dialog-edit, body #IngresarResultados").on("click", ".irIngresarResulta
     var idOrden = $(this).attr('idorden');
     var idArea = $(this).attr('idarea');
     var idExamen = $(this).attr('idexamen');
-
+    debugger;
     $.ajax({
         type: "POST",
         cache: false,
@@ -108,7 +108,7 @@ $(document).ready(function () {
     var esPruebaRapida = $("#esPruebaRapida").val();
     if (!isNaN(esPruebaRapida) || esPruebaRapida != undefined) {
         if (getBool(esPruebaRapida)) {
-            jConfirm('Existen exámenes seleccionados como Prueba Rápida, ¿Desea Ingresar Resultados ahora?',
+            jConfirm('Existen exámenes categorizados como Prueba Rápida, ¿Desea Ingresar Resultados ahora?',
                 'Registro Prueba Rápida', function (r) {
                     debugger;
                     if (r) {
@@ -134,6 +134,7 @@ $(document).ready(function () {
                             method: "POST",
                             data: { idOrden: IdOrden },
                             success: function (response) {
+                                debugger;
                                 var idOrdenExamen = response;
                                 if (idOrdenExamen != null || idOrdenExamen != undefined) {
                                     $('#SeleccionarAP').modal('show');
@@ -710,7 +711,8 @@ function mostrarOpciones() {
     }
 }
 
-function SeleccionarAPClick(idOrdenExamen,pr) {
+function SeleccionarAPClick(idOrdenExamen, pr) {
+    debugger;
     $.ajax({
         type: "GET",
         cache: false,

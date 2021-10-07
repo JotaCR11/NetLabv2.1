@@ -1,0 +1,41 @@
+﻿@model Model.InventarioMTV.ObservacionMTV
+
+<h2 class="center bg-info text-center">REGISTRO DE OBSERVACIONES MTV</h2>
+<b> Solicitud N° @Model.codigoSolicitudMTV </b>
+<br />
+<b> Nro Mtv Asignado: @Model.cantidadAsignadaMtv </b>
+<hr />
+<div></div>
+@using (Html.BeginForm("RegistrarObservacionMTV", "InventarioMTV", FormMethod.Post, new { @id = "formObservacionMTV" ,enctype = "multipart/form-data" }))
+{
+    <input type="hidden" id="hddidSolicitudMTV" name="hddidSolicitudMTV" value="@Model.idSolicitudMTV" />
+    <input type="hidden" id="hddNroMtvAsignado" name="hddNroMtvAsignado" value="@Model.cantidadAsignadaMtv" />
+    <div></div>
+    <div class="form-group">
+        <label>Cantidad Mtv Afectado:</label><br />
+        <input type="number" id="cantidadAfectadoMtv" name="cantidadAfectadoMtv" min="0"  required />
+    </div>
+    <div class="form-group">
+        <label>Descripción:</label><br />
+        <textarea id="glosa" name="golsa" rows="4" cols="50" maxlength="200" required style="margin: 0px; width: 561px; height: 76px;" draggable="false" dropzone="text">
+        </textarea>
+    </div>
+    <div class="form-group">
+        <label>Sustento:</label><br />
+        <div class="col-md-10">
+            <input type="file" class="form-control" id="imgSustento" name="imgSustento" accept="image/png, image/jpeg" required />
+        </div>
+        <hr />
+        <div></div>
+    </div>
+    <div></div>
+
+    <div></div>
+    <div class="cont-line">
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <input type="button" value="btnRegistrarObservacionMtv" name="btnRegistrarObservacionMtv" onclick="RegistrarObservacionMtv();" class="btn btn-info" />
+            </div>
+        </div>
+    </div>
+}
