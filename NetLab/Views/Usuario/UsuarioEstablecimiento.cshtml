@@ -195,7 +195,7 @@
         <a class="btn btn-default fa fa-history verhistorialeess" href="#">Ver Historial</a>
     </div>
     <div id="tablahistorialeess" class="clearfix" style="display:none;">
-        @if (Model.Historial.Any())
+        @if (Model.Historial != null && Model.Historial.Any())
         {
             <div class="col-xs-6">
                 <table class="table table-sm table-striped caption-top">
