@@ -239,9 +239,10 @@ else
     <div>
         @Html.DropDownList("motivoinact", new List<SelectListItem>
         {
-        new SelectListItem{ Text="Motivo 1", Value = "1" },
-        new SelectListItem{ Text="Motivo 2", Value = "2" },
-        new SelectListItem{ Text="Motivo 3", Value = "3" },
+        new SelectListItem{ Text="Solicitud de jefe inmediato", Value = "1" },
+        new SelectListItem{ Text="Renuncia o despido", Value = "2" },
+        new SelectListItem{ Text="Cierre de servicio de EESS", Value = "3" },
+        new SelectListItem{ Text="Mal uso de la información", Value = "4" },
         new SelectListItem{ Text="Otro", Value = "0" }
         }, new { @id = "motivoinact" })
 
