@@ -1,7 +1,7 @@
 ﻿@model PagedList.IPagedList<Model.Examen>
 @using PagedList.Mvc;
 
-@using (Ajax.BeginForm("AgregarExamenConsulta", new { ViewBag.idUsuario }, new AjaxOptions { HttpMethod = "GET", UpdateTargetId = "dialog-edit" }))
+@using (Ajax.BeginForm("AgregarExamenConsulta", new { ViewBag.idUsuario, ViewBag.usuario }, new AjaxOptions { HttpMethod = "GET", UpdateTargetId = "dialog-edit" }))
 {
     <label>Ingrese filtro de búsqueda:</label>
     @Html.TextBox("search", (string)ViewBag.search, new { style = "width:250px" })
@@ -9,7 +9,7 @@
     <button class="btn btn-primary" type="submit" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
 }
 <br />
-@using (Html.BeginForm("AgregarExamenesConsulta", "Usuario", new { ViewBag.idUsuario, ViewBag.ddlTipoUsuario, ViewBag.TipoAcceso }, FormMethod.Post, new { @id = "formAgregarExamen" }))
+@using (Html.BeginForm("AgregarExamenesConsulta", "Usuario", new { ViewBag.idUsuario, ViewBag.usuario, ViewBag.ddlTipoUsuario, ViewBag.TipoAcceso }, FormMethod.Post, new { @id = "formAgregarExamen" }))
 {
     @Html.AntiForgeryToken()
     <div class="row">
@@ -33,9 +33,9 @@
             @Html.DropDownList("ddlEnfermedad", new List<SelectListItem>
                             {
                             new SelectListItem{ Text="Seleccionar", Value = "0" , Selected = true },
-                            new SelectListItem{ Text="Tuberculosis", Value = "1"},
-                            new SelectListItem{ Text="VIH", Value = "2" },
-                            new SelectListItem{ Text="Virus Respiratorio", Value = "3" },
+                            new SelectListItem{ Text="Tuberculosis", Value = "1005634"},
+                            new SelectListItem{ Text="VIH", Value = "1005635" },
+                            new SelectListItem{ Text="Virus Respiratorio", Value = "1005680" },
                             }, (string)ViewBag.ddlTipoUsuario, new { @class = "form-control cmbxBusqueda" })
         </div>
     </div>
@@ -102,17 +102,36 @@
 
 
 @*seleccionar todos los checkbox*@
-
-@section Scripts {
-    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
-    @Scripts.Render("~/Scripts/App/UsuarioExamen.js")
-    @Scripts.Render("~/bundles/jqueryval")
-    <script type="text/javascript">
+<script type="text/javascript">
+    $(function () {
         $('#chkAll').click(function (e) {
             var table = $(e.target).closest('table');
             $('td input:checkbox', table).prop('checked', this.checked);
         });
-
-        
+        $("#CodigoUnico").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "CuentaUsuario/GetEstablecimientos?Prefix=" + request.term,
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.Nombre, value: item.IdEstablecimiento };
+                        }));
+                    }
+                });
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#idEstablecimiento").val(i.item.value);
+                $("#CodigoUnico").val(i.item.label);
+            },
+            minLength: 3
+        });
+    });
 </script>
+@section Scripts {
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/bundles/jqueryval")
 }

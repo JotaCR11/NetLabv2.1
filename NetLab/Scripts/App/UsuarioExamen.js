@@ -60,34 +60,15 @@ function confirmDeleteHandler() {
         return false;
     });
 }
+
 $(document).ready(function () {
 
     createNewHandler();
 
-    confirmDeleteHandler();   
-
-    $("#CodigoUnico").autocomplete({
-        source: function (request, response) {
-            $.ajax({
-                url: URL_BASE + "CuentaUsuario/GetEstablecimientos?prefix=" + request.term,
-                type: "POST",
-                dataType: "json",
-                contentType: "application/json; charset=utf-8",
-                success: function (data) {
-                    response($.map(data, function (item) {
-                        return { label: item.Nombre, value: item.IdEstablecimiento };
-                    }))
-                }
-            });
-        },
-        select: function (e, i) {
-            e.preventDefault();
-            $("#idEstablecimiento").val(i.item.value);
-            $("#CodigoUnico").val(i.item.label);
-        },
-        minLength: 3
-    });
+    confirmDeleteHandler();
 });
+
+
 
 $('#dialog-edit').on('click', '#btnGuardarExamen', function (e) {
     $('#formAgregarExamen').submit();

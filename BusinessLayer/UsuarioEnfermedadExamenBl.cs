@@ -103,5 +103,21 @@ namespace BusinessLayer
                 return UsuarioExamenDal.ListaExamenConsultaUsuario(idUsuario);
             }
         }
+
+        public List<ExamenConsulta> AgregarExamenesConsulta(int idUsuario, int Enfermedad, string Examenes, int tipoAcceso, int idEstablecimiento, int IdUsuarioRegistro)
+        {
+            using (var examenDal = new UsuarioExamenDal())
+            {
+                return examenDal.AgregarExamenesConsulta(idUsuario, Enfermedad, Examenes, tipoAcceso, idEstablecimiento, IdUsuarioRegistro);
+            }
+        }
+
+        public List<ExamenConsulta> UpdateUsuarioExamenConsulta(int idUsuario, System.Guid idExamen, int idEstablecimiento, int idUsuarioEdicion)
+        {
+            using (var examenDal = new UsuarioExamenDal())
+            {
+                return examenDal.UpdateUsuarioExamenConsulta(idUsuario,idExamen,idEstablecimiento,idUsuarioEdicion);
+            }
+        }
     }
 }

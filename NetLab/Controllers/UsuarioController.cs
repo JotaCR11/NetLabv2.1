@@ -1236,7 +1236,7 @@ namespace NetLab.Controllers
             return View(listaExamenConsulta);
         }
 
-        public ActionResult AgregarExamenConsulta(int? page, string search, int idUsuario)
+        public ActionResult AgregarExamenConsulta(int? page, string search, int idUsuario, string usuario)
         {
             var pageNumber = page ?? 1;
             var examenes = new ExamenBl().GetExamenesByNombre(search);
@@ -1244,31 +1244,29 @@ namespace NetLab.Controllers
 
             ViewBag.search = search;
             ViewBag.idUsuario = idUsuario;
-
+            ViewBag.usuario = usuario;
             return PartialView("_AgregarExamenConsulta", pageOfExamenes);
         }
 
-        public ActionResult AgregarExamenesConsulta(int? page, int idUsuario, string[] examenes, string ddlTipoUsuario, string ddlEnfermedad, int TipoAcceso)
+        public ActionResult AgregarExamenesConsulta(int idUsuario, string usuario, string[] examenes, string ddlEnfermedad, int TipoAcceso, int idEstablecimiento)
         {
-            var idEstablecimiento = Request.Form["idEstablecimiento"];
-            //var usuario = _usuarioBl.GetUsuarioById(idUsuario);
-            //var idUsuarioLogueado = Logueado.idUsuario;
-            //new UsuarioEnfermedadExamenBl().InsertExamenByUsuario(usuario, examenes, idUsuarioLogueado, int.Parse(ddlTipoUsuario), int.Parse(ddlEnfermedad));
+            string Examen = string.Join("|", examenes);
+            var bl = new UsuarioEnfermedadExamenBl();
+            List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
+            listaExamen = bl.AgregarExamenesConsulta(idUsuario, Convert.ToInt32(ddlEnfermedad), Examen, TipoAcceso, idEstablecimiento, Logueado.idUsuario);
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return View("UsuarioConsultaExamen", listaExamen);
+        }
 
-            //var pageNumber = page ?? 1;
-            //var examen = new ExamenBl().GetExamenesByNombre("");
-
-            //var pageOfExamenes = examen.ToPagedList(pageNumber, GetSetting<int>(PageSize1));
-
-            //ViewBag.search = "";
-            //ViewBag.idUsuario = idUsuario;
-            //usuario.idTipoUsuario = int.Parse(ddlTipoUsuario);
-            //var model = new UsuarioEnfermedadExamenViewModels
-            //{
-            //    Usuario = usuario,
-            //    Examenes = new UsuarioEnfermedadExamenBl().GetExamenByUsuarioId(idUsuario)
-            //};
-            return View("UsuarioConsultaExamen");
+        public ActionResult EliminarExamenConsulta(int idUsuario, string usuario, System.Guid idExamen, int idEstablecimiento)
+        {
+            var bl = new UsuarioEnfermedadExamenBl();
+            List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
+            listaExamen = bl.UpdateUsuarioExamenConsulta(idUsuario, idExamen, idEstablecimiento, Logueado.idUsuario);
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return View("UsuarioConsultaExamen", listaExamen);
         }
         #endregion
 

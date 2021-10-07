@@ -12,7 +12,7 @@
 <br />
 <fieldset>
     <div class="div-row">
-        @Html.ActionLink("+ Agregar Exámenes", "AgregarExamenConsulta", new { idUsuario },new { id = "openDialog", @class = "btn btn-primary" })
+        @Html.ActionLink("+ Agregar Exámenes", "AgregarExamenConsulta", new { idUsuario, usuario },new { id = "openDialog", @class = "btn btn-primary" })
         <br />
     </div>
 </fieldset>
@@ -39,7 +39,7 @@
                     <td>@Html.DisplayFor(modelItem => item.Establecimiento)</td>
                     <td>@Html.DisplayFor(modelItem => item.TipoAcceso)</td>
                     <td class="text-center" style="width:20px">
-                        @Html.ActionLink(" ", "EliminarExamen", new { item.idExamen, item.idEstablecimiento, idUsuario }, new { @class = "btn btn-default btn-block fa fa-trash confirmDialog" })
+                        @Html.ActionLink(" ", "EliminarExamenConsulta", new { item.idExamen, item.idEstablecimiento, idUsuario, usuario }, new { @class = "btn btn-default btn-block fa fa-trash confirmDialog" })
                     </td>
                 </tr>
             }

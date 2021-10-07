@@ -89,5 +89,65 @@ namespace DataLayer
 
             return listaExamen;
         }
+
+        public List<ExamenConsulta> AgregarExamenesConsulta(int idUsuario, int Enfermedad, string Examenes, int tipoAcceso, int idEstablecimiento, int IdUsuarioRegistro)
+        {
+            var objCommand = GetSqlCommand("pNLI_InsertUsuarioConsultaExamen");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            InputParameterAdd.Int(objCommand, "idEnfermedad", Enfermedad);
+            InputParameterAdd.Varchar(objCommand, "idExamen", Examenes);
+            InputParameterAdd.Int(objCommand, "idTipoAcceso", tipoAcceso);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Int(objCommand, "idUsuarioRegistro", IdUsuarioRegistro);
+            DataTable dataExamen = Execute(objCommand);
+            if (dataExamen.Rows.Count == 0)
+                return null;
+
+            List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
+            foreach (DataRow row in dataExamen.Rows)
+            {
+                ExamenConsulta examen = new ExamenConsulta
+                {
+                    idExamen = Converter.GetGuid(row, "idExamen"),
+                    Examen = Converter.GetString(row, "Examen"),
+                    Enfermedad = Converter.GetString(row, "Enfermedad"),
+                    idEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
+                    Establecimiento = Converter.GetString(row, "Establecimiento"),
+                    TipoAcceso = Converter.GetString(row, "TipoAcceso")
+                };
+                listaExamen.Add(examen);
+            }
+
+            return listaExamen;
+        }
+
+        public List<ExamenConsulta> UpdateUsuarioExamenConsulta(int idUsuario, System.Guid idExamen, int idEstablecimiento, int idUsuarioEdicion)
+        {
+            var objCommand = GetSqlCommand("pNLU_UpdateUsuarioConsultaExamen");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Int(objCommand, "idUsuarioEdicion", idUsuarioEdicion);
+            DataTable dataExamen = Execute(objCommand);
+            if (dataExamen.Rows.Count == 0)
+                return null;
+
+            List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
+            foreach (DataRow row in dataExamen.Rows)
+            {
+                ExamenConsulta examen = new ExamenConsulta
+                {
+                    idExamen = Converter.GetGuid(row, "idExamen"),
+                    Examen = Converter.GetString(row, "Examen"),
+                    Enfermedad = Converter.GetString(row, "Enfermedad"),
+                    idEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
+                    Establecimiento = Converter.GetString(row, "Establecimiento"),
+                    TipoAcceso = Converter.GetString(row, "TipoAcceso")
+                };
+                listaExamen.Add(examen);
+            }
+
+            return listaExamen;
+        }
     }
 }
