@@ -58,7 +58,7 @@ function agregarEventosPopupSolicitante() {
             jAlert("Seleccione Centro de Trabajo", "Alerta!");
             return null;
         }
-        $.get(URL_BASE + "Orden/ValidarCodigoColegio?codigoColegio=" + codigoColegio, function (data) {
+        $.get(URL_BASE + "Orden/ValidarCodigoColegio?codigoColegio=" + codigoColegio +"&idEstablecimiento=" + laboratorio, function (data) {
             if (data == "True") {
                 jAlert("Código Colegio ya está registrado", "Alerta!");
                 return null;

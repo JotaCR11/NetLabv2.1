@@ -49,4 +49,19 @@ namespace Model
         public string Examen { get; set; }
         public string Plataforma { get; set; }
     }
+
+    public class ExamenConsulta : General
+    {
+        public Guid idExamen { get; set; }
+        public string Examen { get; set; }
+        public int idEnfermedad { get; set; }
+        public string Enfermedad { get; set; }
+        public int idEstablecimiento { get; set; }
+        public string Establecimiento { get; set; }
+        public int idTipoAcceso { get; set; }
+        public string TipoAcceso { get; set; }
+        public List<Enfermedad> listaEnfermedad { get; set; }
+        public List<Examen> listaExamen { get; set; }
+        //public List<Establecimiento> listaEstablecimiento { get; set; }
+    }
 }

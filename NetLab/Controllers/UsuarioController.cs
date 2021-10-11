@@ -1239,7 +1239,54 @@ namespace NetLab.Controllers
                 return View("Error");
             }
         }
+
+        [HttpGet]
+        public ActionResult UsuarioConsultaExamen(int idUsuario, string usuario)
+        {
+            var listaExamenConsulta = new List<ExamenConsulta>();
+            var bl = new UsuarioEnfermedadExamenBl();
+            listaExamenConsulta = bl.ListaExamenConsultaUsuario(idUsuario);
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return View(listaExamenConsulta);
+        }
+
+        public ActionResult AgregarExamenConsulta(int? page, string search, int idUsuario, string usuario)
+        {
+            var pageNumber = page ?? 1;
+            var examenes = new ExamenBl().GetExamenesByNombre(search);
+            var pageOfExamenes = examenes.ToPagedList(pageNumber, GetSetting<int>(PageSize1));
+
+            ViewBag.search = search;
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return PartialView("_AgregarExamenConsulta", pageOfExamenes);
+        }
+
+        public ActionResult AgregarExamenesConsulta(int idUsuario, string usuario, string[] examenes, string ddlEnfermedad, int TipoAcceso, int idEstablecimiento)
+        {
+            string Examen = "";
+            Examen = (string.IsNullOrEmpty(ddlEnfermedad)) ? string.Join("|", examenes): Examen;
+            var bl = new UsuarioEnfermedadExamenBl();
+            List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
+            listaExamen = bl.AgregarExamenesConsulta(idUsuario, Convert.ToInt32(ddlEnfermedad), Examen, TipoAcceso, idEstablecimiento, Logueado.idUsuario);
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return View("UsuarioConsultaExamen", listaExamen);
+        }
+
+        public ActionResult EliminarExamenConsulta(int idUsuario, string usuario, System.Guid idExamen, int idEstablecimiento)
+        {
+            var bl = new UsuarioEnfermedadExamenBl();
+            List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
+            listaExamen = bl.UpdateUsuarioExamenConsulta(idUsuario, idExamen, idEstablecimiento, Logueado.idUsuario);
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return View("UsuarioConsultaExamen", listaExamen);
+        }
         #endregion
+
+
 
         #region Gestion Usuarios
         public ActionResult ValidarSolicitudUsuario(string fechaDesde, string fechaHasta, string nroDocumento, string nombre, string apePaterno, string apeMaterno, string estado)

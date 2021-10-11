@@ -91,8 +91,8 @@ namespace DataLayer
                     NroDocumento = Converter.GetString(row, PacienteDal.NRO_DOCUMENTO),
                     DireccionReniec = Converter.GetString(row, PacienteDal.DIRECCION_RENIEC) ?? string.Empty,
                     listaDetalleTipoDocumento = new ListaDetalle { Glosa = Converter.GetString(row, "glosaTipoDocumento") },
-                    UbigeoReniec = new Ubigeo { Id = Converter.GetString(row, PacienteDal.ID_UBIGEO_RENIEC) ?? string.Empty }
-                    //NombrePais = Converter.GetString(row, "paisnombre")
+                    UbigeoReniec = new Ubigeo { Id = Converter.GetString(row, PacienteDal.ID_UBIGEO_RENIEC) ?? string.Empty },
+                    NombrePais = Converter.GetString(row, "paisnombre")
                 };
                 pacienteList.Add(paciente);
             }
@@ -252,9 +252,9 @@ namespace DataLayer
                     edadAnios = Converter.GetInt(row, "Edad"),
                     edadMeses = Converter.GetInt(row, PacienteDal.EDAD_MESES),
                     mcaDatoTutor = Converter.GetInt(row, PacienteDal.mcaDatoTutor),
-                    EstatusE = Converter.GetInt(row, "estatusE")
-                    //idPais = Converter.GetInt(row, PacienteDal.PAIS),
-                    //NombrePais = Converter.GetString(row, "paisnombre")
+                    EstatusE = Converter.GetInt(row, "estatusE"),
+                    idPais = Converter.GetInt(row, PacienteDal.PAIS),
+                    NombrePais = Converter.GetString(row, "paisnombre")
                 };
             }
             return paciente;
@@ -292,7 +292,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, PacienteDal.ESTATUS, paciente.estatus);
             InputParameterAdd.Int(objCommand, PacienteDal.ID_USUARIO_REGISTRO, paciente.IdUsuarioRegistro);
             InputParameterAdd.Int(objCommand, PacienteDal.mcaDatoTutor, paciente.mcaDatoTutor);
-            //InputParameterAdd.Int(objCommand, PacienteDal.PAIS, paciente.idPais);
+            InputParameterAdd.Int(objCommand, PacienteDal.PAIS, paciente.idPais);
             OutputParameterAdd.UniqueIdentifier(objCommand, "newIdPaciente");
             ExecuteNonQuery(objCommand);
             return (Guid)objCommand.Parameters["@newIdPaciente"].Value;
@@ -330,6 +330,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, PacienteDal.ESTADO, 1);
             InputParameterAdd.Int(objCommand, PacienteDal.ESTATUS, paciente.estatus);
             InputParameterAdd.Int(objCommand, PacienteDal.ID_USUARIO_EDICION, paciente.IdUsuarioEdicion);
+            InputParameterAdd.Int(objCommand, PacienteDal.PAIS, paciente.idPais);
             ExecuteNonQuery(objCommand);
         }
 

@@ -56,6 +56,9 @@
     <Reference Include="AutoMapper, Version=7.0.1.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
       <HintPath>..\packages\AutoMapper.7.0.1\lib\net45\AutoMapper.dll</HintPath>
     </Reference>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.6.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\packages\BouncyCastle.1.8.6.1\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
     <Reference Include="ClosedXML, Version=0.80.0.0, Culture=neutral, PublicKeyToken=fd1eb21b62ae805b, processorArchitecture=MSIL">
       <HintPath>..\packages\ClosedXML.0.80.1\lib\net40-client\ClosedXML.dll</HintPath>
       <Private>True</Private>
@@ -74,6 +77,9 @@
     <Reference Include="idautomation.aztecservercontrol, Version=2009.0.0.0, Culture=neutral, PublicKeyToken=73d52f3f4f2e98a9">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\ReferenciasGlobales\idautomation.aztecservercontrol.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.2, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.2\lib\itextsharp.dll</HintPath>
     </Reference>
     <Reference Include="LumenWorks.Framework.IO, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5ad3ea2f85776344, processorArchitecture=MSIL">
       <HintPath>..\packages\LumenWorksCsvReader.4.0.0\lib\net45\LumenWorks.Framework.IO.dll</HintPath>
@@ -1557,6 +1563,8 @@
     <Content Include="Views\InventarioMTV\_ConfirmarFechaRecojoDatoCourier.cshtml" />
     <Content Include="Views\Examen\ExamenPlataforma.cshtml" />
     <Content Include="Views\PEED\Covid\RecepcionarPanelCovid.cshtml" />
+    <Content Include="Views\Usuario\UsuarioConsultaExamen.cshtml" />
+    <Content Include="Views\Usuario\_AgregarExamenConsulta.cshtml" />
     <Content Include="Views\InventarioMTV\_ObservacionSolicitudMTV.cshtml" />
     <Content Include="Views\InventarioMTV\ModeloFOR_CNSP_059.cshtml" />
     <Content Include="Views\Usuario\Historial\_HistorialDatos.cshtml" />
