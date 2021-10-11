@@ -9,6 +9,7 @@
     <button class="btn btn-primary" type="submit" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
 }
 <br />
+<input type="hidden" id="form" value="1" />
 @using (Html.BeginForm("AgregarExamenesConsulta", "Usuario", new { ViewBag.idUsuario, ViewBag.usuario, ViewBag.ddlTipoUsuario, ViewBag.TipoAcceso }, FormMethod.Post, new { @id = "formAgregarExamen" }))
 {
     @Html.AntiForgeryToken()

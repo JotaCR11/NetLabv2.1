@@ -1265,7 +1265,8 @@ namespace NetLab.Controllers
 
         public ActionResult AgregarExamenesConsulta(int idUsuario, string usuario, string[] examenes, string ddlEnfermedad, int TipoAcceso, int idEstablecimiento)
         {
-            string Examen = string.Join("|", examenes);
+            string Examen = "";
+            Examen = (string.IsNullOrEmpty(ddlEnfermedad)) ? string.Join("|", examenes): Examen;
             var bl = new UsuarioEnfermedadExamenBl();
             List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
             listaExamen = bl.AgregarExamenesConsulta(idUsuario, Convert.ToInt32(ddlEnfermedad), Examen, TipoAcceso, idEstablecimiento, Logueado.idUsuario);

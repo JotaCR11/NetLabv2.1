@@ -9,7 +9,7 @@ function createNewHandler() {
             autoOpen: false,
             resizable: false,
             height: 'auto',
-            width: 700,
+            width: 600,
             position: {
                 my: "center top",
                 at: ("center top++" + (window.innerHeight * .1)),
@@ -71,11 +71,17 @@ $(document).ready(function () {
 
 
 $('#dialog-edit').on('click', '#btnGuardarExamen', function (e) {
+    var idEstablecimiento = $('#idEstablecimiento').val();
+    var form = $('#form').val();
+    if (idEstablecimiento == '' && form == 1) {
+        jAlert('Debe seleccionar un Establecimiento antes de agregar Exámenes', 'Aviso');
+        return false;
+    }
+
     $('#formAgregarExamen').submit();
 });
 
 $("body").on("submit", "#formAgregarExamenUsuario", function (e) {
-
     var ok = false;
     $('#ExamenTable tr')
         .each(function () {
