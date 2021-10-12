@@ -27,16 +27,16 @@
     </legend>
     <div class="row">
         @*@Html.Label("Tipo Usuario:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
-    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
-        @Html.DropDownList("ddlTipoUsuario", new List<SelectListItem>
-                        {
-                        //new SelectListItem{ Text="Seleccionar", Value = "0" , Selected = true },
-                        new SelectListItem{ Text="Procesamiento", Value = "1"},
-                        new SelectListItem{ Text="Consulta", Value = "2" },
-                        new SelectListItem{ Text="Verificación", Value = "4" },
-                        new SelectListItem{ Text="Mixto", Value = "3" }
-                        }, (string)ViewBag.ddlTipoUsuario, new { @class = "form-control cmbxBusqueda" })
-    </div>*@
+            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                @Html.DropDownList("ddlTipoUsuario", new List<SelectListItem>
+                                {
+                                //new SelectListItem{ Text="Seleccionar", Value = "0" , Selected = true },
+                                new SelectListItem{ Text="Procesamiento", Value = "1"},
+                                new SelectListItem{ Text="Consulta", Value = "2" },
+                                new SelectListItem{ Text="Verificación", Value = "4" },
+                                new SelectListItem{ Text="Mixto", Value = "3" }
+                                }, (string)ViewBag.ddlTipoUsuario, new { @class = "form-control cmbxBusqueda" })
+            </div>*@
         <p>
             @Html.ActionLink("+ Agregar Exámenes", "AgregarExamen", new { Model.Usuario.idUsuario },
                                                                     new { id = "openDialog", @class = "btn btn-primary" })
@@ -79,7 +79,7 @@
                     <td>
                         @Html.DisplayFor(modelItem => item.nombre)
                     </td>
-                    
+
                     <td class="text-center">@tipo</td>
                     <td class="text-center" style="width:20px">
                         @Html.ActionLink(" ", "EliminarExamen", new { item.idExamen, Model.Usuario.idUsuario }, new { @class = "btn btn-default btn-block fa fa-trash confirmDialog" })
@@ -97,6 +97,82 @@ else
 {
     @Html.EmptyTable()
 }
+
+
+<div class="clearfix">
+    <a class="btn btn-default fa fa-history verhistorialexamen" href="#">Ver Historial</a>
+</div>
+<div id="tablahistorialexamen" class="clearfix" style="display:none;">
+    @if (Model.Historial != null && Model.Historial.Any())
+    {
+        <div class="col-xs-6">
+            <table class="table table-sm table-striped caption-top">
+                <caption>Exámenes Agregados</caption>
+                <thead>
+                    <tr>
+                        <td>Examen</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Historial)
+                    {
+                        <tr class="info">
+                            <td>Fecha: @item.FechaCambio - Usuario: @item.NombreUsuario</td>
+                        </tr>
+                        if (item.Agregados.Any())
+                        {
+                            foreach (var agregado in item.Agregados)
+                            {
+                                <tr>
+                                    <td>@agregado</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td>No hay exámenes agregados para esta fecha</td></tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-xs-6">
+            <table class="table table-sm table-striped caption-top">
+                <caption>Exámenes Removidos</caption>
+                <thead>
+                    <tr>
+                        <td>Examen</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Historial)
+                    {
+                        <tr class="info">
+                            <td>Fecha: @item.FechaCambio - Usuario: @item.NombreUsuario</td>
+                        </tr>
+                        if (item.Removidos.Any())
+                        {
+                            foreach (var r in item.Removidos)
+                            {
+                                <tr>
+                                    <td>@r</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td>No hay exámenes removidos para esta fecha</td></tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">No existen datos para mostrar.</div>
+    }
+</div>
 <br />
 <div>
     @*opcion para retroceder a pagina anterior de historial*@
@@ -118,6 +194,20 @@ else
 </div>
 <div id="dialog-edit" style="display: none">
 </div>
+
+<script>
+    $(document).ready(function () {
+        $(".verhistorialexamen").click(function (e) {
+            e.preventDefault();
+            var x = document.getElementById("tablahistorialexamen");
+            if (x.style.display === "none") {
+                x.style.display = "block";
+            } else {
+                x.style.display = "none";
+            }
+        });
+    });
+</script>
 @section Scripts
 {
     @Scripts.Render("~/bundles/jqueryval")

@@ -661,6 +661,13 @@ namespace NetLab.Controllers
                     Roles = roles
                 };
 
+                //primera opcion: jalar directo el historial y ponerlo en una tabla oculta
+                //segunda opcion: cargar historial por ajax al darle click en Mostrar historial
+
+                //primera opcion:
+                UsuarioBl _usuario = new UsuarioBl();
+                model.Historial = _usuario.ObtenerHistorialdeUsuarioRol(id);
+
                 return View("UsuarioRol", model);
             }
             catch (Exception)
@@ -770,6 +777,9 @@ namespace NetLab.Controllers
                     Usuario = usuario,
                     Areas = areas
                 };
+
+                UsuarioBl _usuario = new UsuarioBl();
+                model.Historial = _usuario.ObtenerHistorialdeUsuarioAreaProcesamiento(id);
 
                 return View("UsuarioAreaProcesamiento", model);
             }
@@ -885,6 +895,8 @@ namespace NetLab.Controllers
                         establecimientos, pageNumber, pageSize, totalCount).GetMetaData()
                 };
 
+                UsuarioBl _usuario = new UsuarioBl();
+                model.Historial = _usuario.ObtenerHistorialdeUsuarioEstablecimiento(idUsuario);
                 return View("UsuarioEstablecimiento", model);
             }
             catch (Exception)
@@ -1123,6 +1135,9 @@ namespace NetLab.Controllers
                     Examenes = examenes
                 };
 
+                UsuarioBl _usuario = new UsuarioBl();
+                model.Historial = _usuario.ObtenerHistorialdeUsuarioExamen(id);
+
                 return View("UsuarioEnfermedadExamen", model);
             }
             catch (Exception)
@@ -1224,7 +1239,54 @@ namespace NetLab.Controllers
                 return View("Error");
             }
         }
+
+        [HttpGet]
+        public ActionResult UsuarioConsultaExamen(int idUsuario, string usuario)
+        {
+            var listaExamenConsulta = new List<ExamenConsulta>();
+            var bl = new UsuarioEnfermedadExamenBl();
+            listaExamenConsulta = bl.ListaExamenConsultaUsuario(idUsuario);
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return View(listaExamenConsulta);
+        }
+
+        public ActionResult AgregarExamenConsulta(int? page, string search, int idUsuario, string usuario)
+        {
+            var pageNumber = page ?? 1;
+            var examenes = new ExamenBl().GetExamenesByNombre(search);
+            var pageOfExamenes = examenes.ToPagedList(pageNumber, GetSetting<int>(PageSize1));
+
+            ViewBag.search = search;
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return PartialView("_AgregarExamenConsulta", pageOfExamenes);
+        }
+
+        public ActionResult AgregarExamenesConsulta(int idUsuario, string usuario, string[] examenes, int ddlEnfermedad, int TipoAcceso, int idEstablecimiento)
+        {
+            string Examen = "";
+            Examen = (ddlEnfermedad == 0) ? string.Join("|", examenes): Examen;
+            var bl = new UsuarioEnfermedadExamenBl();
+            List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
+            listaExamen = bl.AgregarExamenesConsulta(idUsuario, Convert.ToInt32(ddlEnfermedad), Examen, TipoAcceso, idEstablecimiento, Logueado.idUsuario);
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return View("UsuarioConsultaExamen", listaExamen);
+        }
+
+        public ActionResult EliminarExamenConsulta(int idUsuario, string usuario, System.Guid idExamen, int idEstablecimiento)
+        {
+            var bl = new UsuarioEnfermedadExamenBl();
+            List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
+            listaExamen = bl.UpdateUsuarioExamenConsulta(idUsuario, idExamen, idEstablecimiento, Logueado.idUsuario);
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return View("UsuarioConsultaExamen", listaExamen);
+        }
         #endregion
+
+
 
         #region Gestion Usuarios
         public ActionResult ValidarSolicitudUsuario(string fechaDesde, string fechaHasta, string nroDocumento, string nombre, string apePaterno, string apeMaterno, string estado)
@@ -1327,6 +1389,23 @@ namespace NetLab.Controllers
             };
         }
         #endregion
-        
+
+        public ActionResult InactivarUsuario(int idUsuario, string login, int motivo, string otromotivo)
+        {
+            UsuarioBl _usuario = new UsuarioBl();
+            _usuario.InactivarUsuario(idUsuario, motivo, otromotivo, Logueado.idUsuario);
+            int page = 1;
+            return RedirectToAction("Index", new { page, login });
+        }
+
+        #region Historial
+        public ActionResult ObtenerHistorialDeUsuario(int idUsuario)
+        {
+            UsuarioBl _usuario = new UsuarioBl();
+            var historial = _usuario.ObtenerHistorialDeUsuario(idUsuario);
+
+            return PartialView("Historial/_HistorialDatos", historial);
+        }
+        #endregion
     }
 }

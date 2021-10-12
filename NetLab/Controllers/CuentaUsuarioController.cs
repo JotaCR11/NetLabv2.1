@@ -79,10 +79,9 @@ namespace NetLab.Controllers
 
         public JsonResult GetEstablecimientos(string Prefix)
         {
-            var establecimientoBl = new EstablecimientoDal();
-            var establecimientoList = new List<Establecimiento>();
-            establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, 0);
-            return Json(establecimientoList, JsonRequestBehavior.AllowGet);
+            var establecimientoList = App_Code.StaticCache.ObtenerLaboratorios();
+            var laboratorioEnumerable = establecimientoList.Where(x => x.NombreEstablecimiento.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower()));
+            return Json(laboratorioEnumerable, JsonRequestBehavior.AllowGet);
         }
 
         public JsonResult GetExamenesByIdEnfermedadAgrupado(int idEnfermedad)

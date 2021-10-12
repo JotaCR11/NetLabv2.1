@@ -60,23 +60,28 @@ function confirmDeleteHandler() {
         return false;
     });
 }
+
 $(document).ready(function () {
 
     createNewHandler();
 
     confirmDeleteHandler();
-
 });
-
 
 
 
 $('#dialog-edit').on('click', '#btnGuardarExamen', function (e) {
+    var idEstablecimiento = $('#idEstablecimiento').val();
+    var form = $('#form').val();
+    if (idEstablecimiento == '' && form == 1) {
+        jAlert('Debe seleccionar un Establecimiento antes de agregar Exámenes', 'Aviso');
+        return false;
+    }
+
     $('#formAgregarExamen').submit();
 });
 
 $("body").on("submit", "#formAgregarExamenUsuario", function (e) {
-
     var ok = false;
     $('#ExamenTable tr')
         .each(function () {
@@ -118,4 +123,3 @@ $("body").on("submit", "#formAgregarExamenUsuario", function (e) {
     e.preventDefault();
     return false;
 });
-

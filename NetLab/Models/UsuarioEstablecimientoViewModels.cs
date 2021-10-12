@@ -17,6 +17,7 @@ namespace NetLab.Models
 
         public List<Institucion> Instituciones { get; set; }
         public int CodigoInstitucion { get; set; }
+        public List<HistUsuarioItemAgrupado> Historial { get; set; }
 
         public IEnumerable<SelectListItem> SelectInstituciones
         {

@@ -9,5 +9,7 @@ namespace NetLab.Models
     {
         public Model.Usuario Usuario { get; set; }
         public List<Model.Rol> Roles { get; set; }
+        //primera opcion
+        public List<HistUsuarioRolAgrupado> Historial { get; set; }
     }
 }

@@ -26,7 +26,8 @@
 <br />
 <h3 class="text-info">Usuario: </h3>
 <h3>@Model.Usuario.login</h3>
-<br /><br />
+<br />
+<br />
 @using (Html.BeginForm("AsignarEstablecimiento", "Usuario", FormMethod.Post, new { id = "frmEstablecimientos" }))
 {
     @Html.AntiForgeryToken()
@@ -133,7 +134,8 @@
             <button id="btnEliminarTodos" type="submit" name="Submit" value="DeleteAll" class="btn btn-default rigthMenuItem"><i class="fa fa-trash" aria-hidden="true"></i> Eliminar Todos</button>
             <button id="btnEliminar" type="submit" name="Submit" value="Delete" class="btn btn-default rigthMenuItem col-md-2"><i class="fa fa-trash-o" aria-hidden="true"></i> Eliminar Seleccionados</button>
         </div>
-        <br />        <br />
+        <br />
+        <br />
         <table class="table table-responsive" id="mydata">
             <thead>
                 <tr>
@@ -187,13 +189,82 @@
     {
         @Html.EmptyTable()
     }
-    if (Model != null)
-    {
-        //Alexander Buchelli - inicio - fecha 7/12/18 -Se comento el boton de selector de pagina
 
-    @*@Html.PagedListPager(new StaticPagedList<UsuarioEstablecimiento>(Model.Establecimientos, Model.PagingMetaData),
-        page => Url.Action("Establecimientos", new { Model.Usuario.idUsuario, page }))*@
-    }
+
+    <div class="clearfix">
+        <a class="btn btn-default fa fa-history verhistorialeess" href="#">Ver Historial</a>
+    </div>
+    <div id="tablahistorialeess" class="clearfix" style="display:none;">
+        @if (Model.Historial != null && Model.Historial.Any())
+        {
+            <div class="col-xs-6">
+                <table class="table table-sm table-striped caption-top">
+                    <caption>Establecimientos Agregados</caption>
+                    <thead>
+                        <tr>
+                            <td>Establecimiento</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Historial)
+                        {
+                            <tr class="info">
+                                <td>Fecha: @item.FechaCambio - Usuario: @item.NombreUsuario</td>
+                            </tr>
+                            if (item.Agregados.Any())
+                            {
+                                foreach (var agregado in item.Agregados)
+                                {
+                                    <tr>
+                                        <td>@agregado</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td>No hay establecimientos agregados para esta fecha</td></tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-xs-6">
+                <table class="table table-sm table-striped caption-top">
+                    <caption>Establecimientos Removidos</caption>
+                    <thead>
+                        <tr>
+                            <td>Establecimiento</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Historial)
+                        {
+                            <tr class="info">
+                                <td>Fecha: @item.FechaCambio - Usuario: @item.NombreUsuario</td>
+                            </tr>
+                            if (item.Removidos.Any())
+                            {
+                                foreach (var r in item.Removidos)
+                                {
+                                    <tr>
+                                        <td>@r</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td>No hay establecimientos removidos para esta fecha</td></tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-danger">No existen datos para mostrar.</div>
+        }
+    </div>
 }
 <br />
 <div>
@@ -206,6 +277,19 @@
 
 
 </div>
+<script>
+    $(document).ready(function () {
+        $(".verhistorialeess").click(function (e) {
+            e.preventDefault();
+            var x = document.getElementById("tablahistorialeess");
+            if (x.style.display === "none") {
+                x.style.display = "block";
+            } else {
+                x.style.display = "none";
+            }
+        });
+    });
+</script>
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/Scripts/App/NetLab.js")

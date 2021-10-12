@@ -91,7 +91,7 @@ namespace NetLab.Controllers
 
             foreach (var s in solicitantes)
             {
-                var text = string.Format("{0} - {1} {2} {3}", s.codigoColegio, s.apellidoPaterno, s.apellidoMaterno, s.Nombres);
+                var text = string.Format("{0} - {1} {2} {3} - {4}", s.codigoColegio, s.apellidoPaterno, s.apellidoMaterno, s.Nombres);
 
                 resultado += "{\"id\":\"" + s.idSolicitante + "\",\"text\":\"" + text + "\"},";
                 existeDatos = true;

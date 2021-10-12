@@ -91,7 +91,7 @@
 }
 
 @if (Model != null && Model.TotalItemCount > 0)
-            {
+{
     <table class="table">
         <tr>
             <th>
@@ -118,9 +118,12 @@
             <th>Roles</th>
             <th>Áreas</th>
             <th>Exámenes</th>
+            <th>Exámenes Consulta</th>
             <th>EESS/LAB</th>
             <th>Editar</th>
             <th>Resetear</th>
+            <th>Historial</th>
+            <th>Inactivar</th>
         </tr>
 
         @foreach (var item in Model)
@@ -170,6 +173,9 @@
                     @Html.ActionLink(" ", "Examenes", new { id = item.idUsuario }, new { @class = "btn btn-default btn-block fa fa-flask", @title = "Asignación de Exámenes" })
                 </td>
                 <td>
+                    @Html.ActionLink(" ", "UsuarioConsultaExamen", new { idUsuario = item.idUsuario, usuario = (item.nombres + " " + item.apellidoPaterno + " " + item.apellidoMaterno) }, new { @class = "btn btn-default btn-block fa fa-flask", @title = "Asignación de Exámenes para consulta" })
+                </td>
+                <td>
                     @Html.ActionLink(" ", "Establecimientos", new { item.idUsuario }, new { @class = "btn btn-default btn-block fa fa-hospital-o", @title = "Asignación de EESS/LAB" })
                 </td>
                 <td>
@@ -185,10 +191,21 @@
                    //ViewBag.apellidoMaterno,
                    //ViewBag.apellidoPaterno,
                    //ViewBag.dni,
-                   item.login,item.nombres,item.apellidoMaterno,item.apellidoPaterno, item.documentoIdentidad,item.correo
+                   item.login,
+                        item.nombres,
+                        item.apellidoMaterno,
+                        item.apellidoPaterno,
+                        item.documentoIdentidad,
+                        item.correo
                    /* }, new { @class = "resetDialog", @title = "Resetear Contraseña" })*/
 
                }, new { @class = "btn btn-default btn-block fa fa-repeat resetDialog", @title = "Resetear Contraseña" })
+                </td>
+                <td>
+                    <a class="btn btn-default btn-block fa fa-history mostrarhistorial" href="" title="Ver Historial" data-idusuario="@item.idUsuario"></a>
+                </td>
+                <td>
+                    @Html.ActionLink(" ", "InactivarUsuario", null, new { @class = "btn btn-default btn-block fa fa-ban inactivarDialog", @title = "Inactivar Usuario", data_idusuario = item.idUsuario, data_login = item.login })
                 </td>
             </tr>
         }
@@ -202,9 +219,8 @@ else
 }
 
 @if (Model != null)
-            {
+{
     @Html.PagedListPager(Model, page => Url.Action("Index", new { page, ViewBag.search }))
-
 }
 
 <div id="dialog-confirm" style="display: none">
@@ -213,21 +229,38 @@ else
         ¿ Está seguro de eliminar el registro seleccionado ?
     </p>
 </div>
-<div id="dialog-reset" style="display: none">
+<div id="dialog-reset" style="display: none;">
     <p>
         <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
         ¿ Está seguro de resetear la contraseña ?
     </p>
 </div>
-<div id="dialog-edit" style="display: none">
+<div id="dialog-edit" style="display: none;">
+</div>
+<div id="dialog-inactivar" style="display:none;">
+    <p>Por favor seleccionar el motivo de inactivación</p>
+    <p id="msjeseleccionar" style="color:red; display:none;">Debe seleccionar un motivo para continuar. Si selecciona "Otro", ingresar el motivo en la caja de texto</p>
+    <div>
+        @Html.DropDownList("motivoinact", new List<SelectListItem>
+        {
+        new SelectListItem{ Text="Solicitud de jefe inmediato", Value = "1" },
+        new SelectListItem{ Text="Renuncia o despido", Value = "2" },
+        new SelectListItem{ Text="Cierre de servicio de EESS", Value = "3" },
+        new SelectListItem{ Text="Mal uso de la información", Value = "4" },
+        new SelectListItem{ Text="Otro", Value = "0" }
+        }, new { @id = "motivoinact" })
+
+        <input type="text" id="otromotivoinact" style="display:none;" />
+    </div>
 </div>
 
-
+<div id="HistorialUsuario" class="table-responsive">
+</div>
 @section Scripts {
     @Scripts.Render("~/Scripts/App/NetLab.js?updated=1")
     @Scripts.Render("~/Scripts/App/Usuario.js?updated=01")
 
-@Scripts.Render("~/Scripts/App/UsuarioExamen.js?updated=01")
+    @Scripts.Render("~/Scripts/App/UsuarioExamen.js?updated=01")
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
 }
 
