@@ -1,93 +1,88 @@
-﻿@*@model Model.GestionPersonal.PersonalExperienciaLaboral*@
+﻿@model Model.GestionPersonal.Personal
 
-@using (Html.BeginForm()) 
+@using (Html.BeginForm())
 {
     @Html.AntiForgeryToken()
-    
-    <div class="form-horizontal">
-        <h4>PersonalExperienciaLaboral</h4>
-        <hr />
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-        
-        @*<div class="form-group">
-            @Html.LabelFor(model => model.nombreInstitucion, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.nombreInstitucion, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.nombreInstitucion, "", new { @class = "text-danger" })
+    <div class="form-group">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                @Html.Label("Nombre Institución:", htmlAttributes: new { @class = "control-label col-md-2" })
+                <input type="text" id="nombreInstitucionExp" name="nombreInstitucionExp" class="form-control col-sm-12" required />
             </div>
         </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.cargoInstitucion, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.cargoInstitucion, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.cargoInstitucion, "", new { @class = "text-danger" })
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                @Html.Label("Cargo Institución:", htmlAttributes: new { @class = "control-label col-md-2" })
+                <input type="text" id="cargoInstitucion" name="cargoInstitucion" class="form-control col-sm-12" required />
             </div>
         </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.inicioMesAnio, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.inicioMesAnio, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.inicioMesAnio, "", new { @class = "text-danger" })
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                @Html.Label("Actividad Específica:", htmlAttributes: new { @class = "control-label col-md-2" })
+                <input type="text" id="actividadEspecifica" name="actividadEspecifica" class="form-control col-sm-12" required />
             </div>
         </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.finMesAnio, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.finMesAnio, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.finMesAnio, "", new { @class = "text-danger" })
+        <br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-2">
+                @Html.Label("Inicio:", htmlAttributes: new { @class = "control-label col-sm-3" })
+                <select id="monthInicioExp" name="monthInicioExp">
+                    <option selected>ENERO</option>
+                    <option>FEBRERO</option>
+                    <option>MARZO</option>
+                    <option>ABRIL</option>
+                    <option>MAYO</option>
+                    <option>JUNIO</option>
+                    <option>JULIO</option>
+                    <option>AGOSTO</option>
+                    <option>SEPTIEMBRE</option>
+                    <option>OCTUBRE</option>
+                    <option>NOVIEMBRE</option>
+                    <option>DICIEMBRE</option>
+                </select>
+                -
+                <select id="yearSelectInicioExp" name="yearSelectInicioExp">
+                </select>
             </div>
-        </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.actividadEspecifica, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
+            <div class="col-xs-12 col-sm-2">
+                @Html.Label("Fin:", htmlAttributes: new { @class = "control-label col-sm-2" })
+                <select id="monthFinExp" name="monthFinExp">
+                    <option selected>ENERO</option>
+                    <option>FEBRERO</option>
+                    <option>MARZO</option>
+                    <option>ABRIL</option>
+                    <option>MAYO</option>
+                    <option>JUNIO</option>
+                    <option>JULIO</option>
+                    <option>AGOSTO</option>
+                    <option>SEPTIEMBRE</option>
+                    <option>OCTUBRE</option>
+                    <option>NOVIEMBRE</option>
+                    <option>DICIEMBRE</option>
+                </select>
+                -
+                <select id="yearSelectFinExp" name="yearSelectFinExp">
+                </select>
+            </div>
+
+            <div class="col-xs-12 col-sm-6 text-right">
+                @Html.Label("Adjuntar:", htmlAttributes: new { @class = "control-label col-sm-2" })
                 <input type="file" id="imgArchivoExperiencia" name="imgArchivoExperiencia" />
             </div>
-        </div>*@
-
-        <table id="dtOrden" class="table table-responsive table-bordered">
-            <thead>
-                <tr>
-                    <th>
-                        Nombre de la Institución
-                    </th>
-                    <th>
-                        Cargo en la Institución
-                    </th>
-                    <th>
-                        Inicio(MMAA)
-                    </th>
-                    <th>
-                        Fin(MMAA)
-                    </th>
-                    <th>
-                        Descargar Archivo
-                    </th>
-                </tr>
-            </thead>
-            @*@foreach (var item in Model)
-        {*@
-            <tr>
-
-                <td>
-                </td>
-                <td>
-                </td>
-                <td>
-                </td>
-                <td>
-                </td>
-                <td>
-                </td>
-            </tr>
-            @*}*@
-        </table>
+            <div class="col-xs-12 col-sm-2 text-left">
+                <button type="button" class="btn-success btn-xs" onclick="Experiencia()">
+                    <span class="glyphicon glyphicon-plus-sign">  AGREGAR</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="form-group" id="ArchivoPersonalExperienciaLaboral">
+        @Html.Partial("_ArchivoPersonalExperienciaLaboral", Model.personalExperienciaLaboralList)
     </div>
 }
 
-<div>
-    @Html.ActionLink("Back to List", "Index")
-</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+

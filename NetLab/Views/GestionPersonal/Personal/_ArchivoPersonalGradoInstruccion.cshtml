@@ -1,0 +1,74 @@
+﻿@model List<Model.GestionPersonal.PersonalGradoInstruccion>
+@{
+    Layout = null;
+}
+<table class="table table-responsive table-bordered">
+    <thead>
+        <tr>
+            <th>
+                Quitar
+            </th>
+            <th>
+                Titulo Obtenido
+            </th>
+            <th>
+                Especialidad
+            </th>
+            <th>
+                Nombre Institución
+            </th>
+            <th>
+                Ciudad/Pais
+            </th>
+            <th>
+                Inicio(MMAA)
+            </th>
+            <th>
+                Fin(MMAA)
+            </th>
+            <th>
+                Horas Lectivas-Academicas
+            </th>
+            <th>
+                Descargar Archivo
+            </th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td style="text-align:center">
+                <button type="button" class="btn btn-primary btn-xs" onclick="EliminarGrado('@item.idPersonalGradoInstruccion','@item.nombreArchivo');">
+                    <span class="glyphicon glyphicon-trash"></span>
+                </button>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.conceptoNivelAcademico)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.especialidad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.nombreInstitucion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ciudadPais)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.inicioMesAnio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.finMesAnio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.horasLectivas)
+            </td>
+            <td>
+                <a href="@(Url.Action("DescargarArchivo", "GestionPersonal", new { ruta = item.rutaArchivo, filename = item.nombreArchivo }))" class="@("lnkForm")" target="_blank">
+                    <img src="~/img/imgPdf.gif" />
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>

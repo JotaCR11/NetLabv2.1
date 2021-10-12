@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace BusinessLayer.GestionPersonal
 {
-    public class GestionPersonalBl : IGestionPersonal
+    public class GestionPersonalBl  
     {
         public Personal getPersonalbyId(int idUsuario)
         {
@@ -35,14 +35,20 @@ namespace BusinessLayer.GestionPersonal
             }
         }
 
-        public PersonalConocimiento insertPersonalConocimiento(PersonalConocimiento oPersonalConocimiento)
+        public List<PersonalConocimiento> insertPersonalConocimiento(PersonalConocimiento oPersonalConocimiento)
         {
             using (var GestionPersonalDal = new GestionPersonalDal())
             {
                 return GestionPersonalDal.insertPersonalConocimiento(oPersonalConocimiento);
             }
         }
-
+        public List<PersonalConocimiento> EliminarPersonalConocimiento(string idPersonalConocimiento, string idPersonal)
+        {
+            using (var GestionPersonalDal = new GestionPersonalDal())
+            {
+                return GestionPersonalDal.EliminarPersonalConocimiento(idPersonalConocimiento, idPersonal);
+            }
+        }
         public PersonalConocimiento UpdatePersonalConocimientobyId(PersonalConocimiento oPersonalConocimiento)
         {
             using (var GestionPersonalDal = new GestionPersonalDal())
@@ -51,14 +57,12 @@ namespace BusinessLayer.GestionPersonal
             }
         }
 
-        public string Adjuntararchivo(Archivo oArchivo, int tipo)
+        public List<PersonalGradoInstruccion> insertPersonalGradoInstruccion(PersonalGradoInstruccion oPersonalGradoInstruccion)
         {
-            throw new NotImplementedException();
-        }
-
-        public PersonalConocimiento insertPersonalConocimiento(PersonalGradoInstruccion oPersonalGradoInstruccion)
-        {
-            throw new NotImplementedException();
+            using (var GestionPersonalDal = new GestionPersonalDal())
+            {
+                return GestionPersonalDal.insertPersonalGrado(oPersonalGradoInstruccion);
+            }
         }
         public List<ArchivoPersonal> AdjuntarArchivoPersonal(ArchivoPersonal oArchivo)
         {
@@ -79,6 +83,27 @@ namespace BusinessLayer.GestionPersonal
             using (var GestionPersonalDal = new GestionPersonalDal())
             {
                 return GestionPersonalDal.EliminarArchivoPersonal(idArchivo);
+            }
+        }
+        public List<PersonalExperienciaLaboral> insertPersonalExperiencia(PersonalExperienciaLaboral oPersonalExperienciaLaboral)
+        {
+            using (var GestionPersonalDal = new GestionPersonalDal())
+            {
+                return GestionPersonalDal.insertPersonalExperiencia(oPersonalExperienciaLaboral);
+            }
+        }
+        public List<PersonalExperienciaLaboral> EliminarPersonalExperiencia(string idPersonalExperiencia, string idPersonal)
+        {
+            using (var GestionPersonalDal = new GestionPersonalDal())
+            {
+                return GestionPersonalDal.EliminarPersonalExperiencia(idPersonalExperiencia, idPersonal);
+            }
+        }
+        public List<PersonalGradoInstruccion> EliminarPersonalGrado(string idPersonalGradoInstruccion, string idPersonal)
+        {
+            using (var GestionPersonalDal = new GestionPersonalDal())
+            {
+                return GestionPersonalDal.EliminarPersonalGrado(idPersonalGradoInstruccion, idPersonal);
             }
         }
     }
