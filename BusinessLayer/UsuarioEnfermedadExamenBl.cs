@@ -112,11 +112,11 @@ namespace BusinessLayer
             }
         }
 
-        public List<ExamenConsulta> UpdateUsuarioExamenConsulta(int idUsuario, System.Guid idExamen, int idEstablecimiento, int idUsuarioEdicion)
+        public List<ExamenConsulta> UpdateUsuarioExamenConsulta(int idUsuario, string ids, int idUsuarioEdicion)
         {
             using (var examenDal = new UsuarioExamenDal())
             {
-                return examenDal.UpdateUsuarioExamenConsulta(idUsuario,idExamen,idEstablecimiento,idUsuarioEdicion);
+                return examenDal.UpdateUsuarioExamenConsulta(idUsuario,ids,idUsuarioEdicion);
             }
         }
 

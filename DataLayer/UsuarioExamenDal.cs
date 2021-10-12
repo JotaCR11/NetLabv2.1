@@ -82,7 +82,8 @@ namespace DataLayer
                     Enfermedad = Converter.GetString(row, "Enfermedad"),
                     idEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
                     Establecimiento = Converter.GetString(row, "Establecimiento"),
-                    TipoAcceso = Converter.GetString(row, "TipoAcceso")
+                    TipoAcceso = Converter.GetString(row, "TipoAcceso"),
+                    idUsuarioConsultaExamen = Converter.GetInt(row, "id")
                 };
                 listaExamen.Add(examen);
             }
@@ -113,7 +114,8 @@ namespace DataLayer
                     Enfermedad = Converter.GetString(row, "Enfermedad"),
                     idEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
                     Establecimiento = Converter.GetString(row, "Establecimiento"),
-                    TipoAcceso = Converter.GetString(row, "TipoAcceso")
+                    TipoAcceso = Converter.GetString(row, "TipoAcceso"),
+                    idUsuarioConsultaExamen = Converter.GetInt(row, "id")
                 };
                 listaExamen.Add(examen);
             }
@@ -121,12 +123,11 @@ namespace DataLayer
             return listaExamen;
         }
 
-        public List<ExamenConsulta> UpdateUsuarioExamenConsulta(int idUsuario, System.Guid idExamen, int idEstablecimiento, int idUsuarioEdicion)
+        public List<ExamenConsulta> UpdateUsuarioExamenConsulta(int idUsuario, string ids, int idUsuarioEdicion)
         {
             var objCommand = GetSqlCommand("pNLU_UpdateUsuarioConsultaExamen");
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
-            InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
-            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Varchar(objCommand, "ids", ids);
             InputParameterAdd.Int(objCommand, "idUsuarioEdicion", idUsuarioEdicion);
             DataTable dataExamen = Execute(objCommand);
             if (dataExamen.Rows.Count == 0)
@@ -142,7 +143,8 @@ namespace DataLayer
                     Enfermedad = Converter.GetString(row, "Enfermedad"),
                     idEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
                     Establecimiento = Converter.GetString(row, "Establecimiento"),
-                    TipoAcceso = Converter.GetString(row, "TipoAcceso")
+                    TipoAcceso = Converter.GetString(row, "TipoAcceso"),
+                    idUsuarioConsultaExamen = Converter.GetInt(row, "id")
                 };
                 listaExamen.Add(examen);
             }
@@ -169,7 +171,8 @@ namespace DataLayer
                     Enfermedad = Converter.GetString(row, "Enfermedad"),
                     idEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
                     Establecimiento = Converter.GetString(row, "Establecimiento"),
-                    TipoAcceso = Converter.GetString(row, "TipoAcceso")
+                    TipoAcceso = Converter.GetString(row, "TipoAcceso"),
+                    idUsuarioConsultaExamen = Converter.GetInt(row, "id")
                 };
                 listaExamen.Add(examen);
             }

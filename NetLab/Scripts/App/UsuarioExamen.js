@@ -127,3 +127,32 @@ $("body").on("submit", "#formAgregarExamenUsuario", function (e) {
 $("#chkSeleccionar").change(function () {
     $("input[name='chkEliminar']").prop("checked", $(this).prop("checked"));
 });
+
+$("#btnEliminar").on("click", function (e) {
+    var idUsuario = $('#idUsuario').val();
+    var usuario = $('#usuario').val();
+    var selectedElements = [];
+
+    $.each($("input[name='chkEliminar']:checked"), function () {
+        selectedElements.push($(this).val());
+    });
+    var ids = selectedElements.toString();
+
+    if (selectedElements.length === 0) {
+        e.preventDefault();
+        jAlert("Debe seleccionar al menos un examen/establecimiento", "Aviso");
+        return false;
+    } else {
+        jAlert("¿Está seguro de eliminar los exámenes/establecimientos seleccionados?", "Alerta", function () {
+            window.location = URL_BASE + "Usuario/EliminarExamenConsulta?idUsuario=" + idUsuario + '&usuario=' + usuario + '&ids=' + ids;
+        });
+    }
+});
+
+$("#btnEliminarTodos").on("click", function (e) {
+    var idUsuario = $('#idUsuario').val();
+    var usuario = $('#usuario').val();
+    jAlert("¿Está seguro de eliminar todos los exámenes/establecimientos del usuario?", "Alerta", function () {
+        window.location = URL_BASE + "Usuario/EliminarTotalExamen?idUsuario=" + idUsuario + '&usuario=' + usuario;
+    });
+});

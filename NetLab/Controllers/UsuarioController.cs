@@ -276,7 +276,7 @@ namespace NetLab.Controllers
                 usuario.IdUsuarioRegistro = Logueado.idUsuario;
                 usuario.estado = 1;
                 usuario.componente = int.Parse(componente);
-                usuario.idTipoUsuario = int.Parse(acceso);
+                //usuario.idTipoUsuario = int.Parse(acceso);
                 usuario.nAprobacion = int.Parse(nAprobacion);
 
                 var contenido = usuarioBl.InsertUsuario(usuario);
@@ -405,7 +405,7 @@ namespace NetLab.Controllers
                 Renovacion = (chkActivoR == "false" || chkActivoR == null) ? 0 : 1,
                 IdUsuarioEdicion = Logueado.idUsuario,
                 componente = int.Parse(componente),
-                idTipoUsuario = int.Parse(acceso),
+                //idTipoUsuario = int.Parse(acceso),
                 nAprobacion = int.Parse(nAprobacion),
                 //motivoInactividad = rechazo,
                 observaciones = observaciones
@@ -1275,11 +1275,11 @@ namespace NetLab.Controllers
             return View("UsuarioConsultaExamen", listaExamen);
         }
 
-        public ActionResult EliminarExamenConsulta(int idUsuario, string usuario, System.Guid idExamen, int idEstablecimiento)
+        public ActionResult EliminarExamenConsulta(int idUsuario, string usuario, string ids)
         {
             var bl = new UsuarioEnfermedadExamenBl();
             List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
-            listaExamen = bl.UpdateUsuarioExamenConsulta(idUsuario, idExamen, idEstablecimiento, Logueado.idUsuario);
+            listaExamen = bl.UpdateUsuarioExamenConsulta(idUsuario, ids, Logueado.idUsuario);
             ViewBag.idUsuario = idUsuario;
             ViewBag.usuario = usuario;
             return View("UsuarioConsultaExamen", listaExamen);

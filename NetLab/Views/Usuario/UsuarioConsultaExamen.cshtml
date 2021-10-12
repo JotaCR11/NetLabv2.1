@@ -7,6 +7,8 @@
     string usuario = ViewBag.usuario;
 }
 
+<input type="hidden" id="idUsuario" value="@idUsuario" />
+<input type="hidden" id="usuario" value="@usuario" />
 <h2 class="text-primary">Exámenes de Consulta para el Usuario:</h2>
 <h2> @usuario </h2>
 <br />
@@ -50,19 +52,21 @@
                         @Html.ActionLink(" ", "EliminarExamenConsulta", new { item.idExamen, item.idEstablecimiento, idUsuario, usuario }, new { @class = "btn btn-default btn-block fa fa-trash confirmDialog" })
                     </td>*@
                     <td class="text-center">
-                        <input type="checkbox" name="chkEliminar" value="@item.idExamen +'|'+ @item.idEstablecimiento +'|'+ @idUsuario +'|'+ @usuario" />
+                        <input type="checkbox" name="chkEliminar" value="@item.idUsuarioConsultaExamen" />
                     </td>
                 </tr>
             }
         </table>
     }
 }
-
+<div>
+    <a class="btn btn-default" href="javascript:window.history.back();">&laquo; Retroceder</a>
+</div>
 <div id="dialog-confirm" style="display: none">
-    <p>
+    @*<p>
         <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
         ¿ Está seguro de eliminar el registro seleccionado ?
-    </p>
+    </p>*@
 </div>
 <div id="dialog-edit" style="display: none">
 </div>
