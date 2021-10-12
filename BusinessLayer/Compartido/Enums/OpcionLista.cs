@@ -26,6 +26,8 @@
         nAprobacion = 22,
         MotivoInactividad = 23,
         estadoCivil = 100,
-        Nacionalidad = 200  
+        Nacionalidad = 200, 
+        tipoParticipacion= 300,
+        conceptoNivelAcademico = 301
     }
 }

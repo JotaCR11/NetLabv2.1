@@ -54,6 +54,26 @@ namespace NetLab.Controllers
 
             ViewBag.nacionalidadList = nacionalidadList;
 
+            var tipoParticipacionList = new List<SelectListItem>();
+            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.tipoParticipacion).ListaDetalle)
+                tipoParticipacionList.Add(new SelectListItem
+                {
+                    Text = itemDetalle.Glosa,
+                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
+                });
+
+            ViewBag.tipoParticipacionList = tipoParticipacionList;
+
+            var conceptoNivelAcademicoList = new List<SelectListItem>();
+            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.conceptoNivelAcademico).ListaDetalle)
+                conceptoNivelAcademicoList.Add(new SelectListItem
+                {
+                    Text = itemDetalle.Glosa,
+                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
+                });
+
+            ViewBag.conceptoNivelAcademicoList = conceptoNivelAcademicoList;
+
             var Personal = new Personal();
             Personal = _GestionPersonalBl.getPersonalbyId(Logueado.idUsuario);
             if (Personal.Ubigeo == null)
@@ -66,10 +86,8 @@ namespace NetLab.Controllers
             return View(Personal);
         }
         [HttpPost]
-        public ActionResult RegistrarPersonal(string nombres, string apellidoPaterno, string apellidoMaterno, string estadoCivil, string nacionalidad, string nroDocumento, string nroRuc, string direccionActual, string nroTelefonofijo, string nroTelefonoCelular, string email, string ActualDepartamento, string ActualProvincia, string ActualDistrito, HttpPostedFileBase imgArchivoPersonal)
+        public ActionResult RegistrarPersonal(string nombres, string apellidoPaterno, string apellidoMaterno, string estadoCivil, string nacionalidad, string nroDocumento, string nroRuc, string direccionActual, string nroTelefonofijo, string nroTelefonoCelular, string email, string ActualDepartamento, string ActualProvincia, string ActualDistrito)
         {
-            //UploadFile(imgArchivoPersonal);
-
             var oPersonal = new Personal()
             {
                 nombres = nombres,
@@ -77,11 +95,14 @@ namespace NetLab.Controllers
                 apellidoMaterno = apellidoMaterno,
                 nroDocumento = nroDocumento,
                 nroRuc = nroRuc,
+                estadoCivil = int.Parse(estadoCivil),
+                nacionalidad = nacionalidad,
                 direccionActual = direccionActual,
                 nroTelefonoCelular = nroTelefonoCelular,
                 nroTelefonoFijo = nroTelefonofijo,
                 email = email,
-                codigoUbigeo = ActualDepartamento + ActualProvincia + ActualDistrito
+                codigoUbigeo = ActualDepartamento + ActualProvincia + ActualDistrito,
+                IdUsuarioRegistro = Logueado.idUsuario
             };
             _GestionPersonalBl.insertPersonalDatoPersonal(oPersonal);
 
@@ -112,9 +133,9 @@ namespace NetLab.Controllers
                 listaArchivo = _GestionPersonalBl.AdjuntarArchivoPersonal(xArchivoPersonal);
             }
             return PartialView("_ArchivoPersonal", listaArchivo);
-         
+
         }
-        public FilePathResult DescargarArchivo(string ruta,string filename)
+        public FilePathResult DescargarArchivo(string ruta, string filename)
         {
             //if (impersonateValidUser(userName, dominio, password))
             //{
@@ -125,18 +146,19 @@ namespace NetLab.Controllers
         }
         [HttpPost]
         public ActionResult EliminarArchivo(string idarchivo, string nombreArchivo)
-        {            
+        {
             var serverPath = "D:\\ArchivosPersonal\\" + Logueado.login;
-            
+
             if (Directory.Exists(serverPath))
-            {                
+            {
                 if (System.IO.File.Exists(serverPath + "\\" + nombreArchivo))
                 {
-                    System.IO.File.Delete(Path.Combine(serverPath, nombreArchivo));                    
-                }                
-            }         
+                    System.IO.File.Delete(Path.Combine(serverPath, nombreArchivo));
+                }
+            }
             return PartialView("_ArchivoPersonal", _GestionPersonalBl.EliminarArchivoPersonal(idarchivo));
         }
+
         #region Impersonate
         public const int LOGON32_LOGON_INTERACTIVE = 2;
         public const int LOGON32_PROVIDER_DEFAULT = 0;
@@ -190,6 +212,151 @@ namespace NetLab.Controllers
             return false;
         }
         #endregion
+        #region Conocimientos
+        [HttpPost]
+        public ActionResult RegsitrarConocimientoPersonal(HttpPostedFileBase imgArchivoConocimiento, string idPersonal, string nombreCurso, string nombreInstitucion, string inicio, string fin, string tipoParticipacion)
+        {
+            var serverPath = "D:\\ArchivosPersonal\\Conocimientos\\" + Logueado.login;
 
+            var fileName = "";
+            var listaPersonalConocimiento = new List<PersonalConocimiento>();
+            if (imgArchivoConocimiento.ContentLength > 0)
+            {
+                if (!Directory.Exists(serverPath))
+                {
+                    Directory.CreateDirectory(serverPath);
+                }
+                fileName = Path.GetFileName(imgArchivoConocimiento.FileName);
+                var path = Path.Combine(serverPath, fileName);
+                imgArchivoConocimiento.SaveAs(path);
+                var xPersonalConocimiento = new PersonalConocimiento()
+                {
+                    IdPersonal = Guid.Parse(idPersonal),
+                    nombreCurso = nombreCurso,
+                    nombreInstitucion = nombreInstitucion,
+                    inicioMesAnio = inicio,
+                    finMesAnio = fin,
+                    tipoParticipacion = tipoParticipacion,
+                    nombreArchivo = fileName,
+                    rutaArchivo = path,
+                    IdUsuarioRegistro = Logueado.idUsuario
+                };
+                listaPersonalConocimiento = _GestionPersonalBl.insertPersonalConocimiento(xPersonalConocimiento);
+            }
+            return PartialView("_ArchivoPersonalConocimiento", listaPersonalConocimiento);
+
+        }
+        [HttpPost]
+        public ActionResult EliminarConocimientoPersonal(string idPersonalConocimiento, string nombreArchivo, string idPersonal)
+        {
+            var serverPath = "D:\\ArchivosPersonal\\Conocimientos\\" + Logueado.login;
+            if (Directory.Exists(serverPath))
+            {
+                if (System.IO.File.Exists(serverPath + "\\" + nombreArchivo))
+                {
+                    System.IO.File.Delete(Path.Combine(serverPath, nombreArchivo));
+                }
+            }
+            return PartialView("_ArchivoPersonalConocimiento", _GestionPersonalBl.EliminarPersonalConocimiento(idPersonalConocimiento, idPersonal));
+        }
+        #endregion
+        #region Experiencia
+        [HttpPost]
+        public ActionResult RegsitrarExperienciaPersonal(HttpPostedFileBase imgArchivoExperiencia, string idPersonal, string nombreInstitucion, string cargoInstitucion, string inicio, string fin, string actividadEspecifica)
+        {
+            var serverPath = "D:\\ArchivosPersonal\\ExperienciaLaboral\\" + Logueado.login;
+
+            var fileName = ""; 
+            var listPersonalExperienciaLaboral = new List<PersonalExperienciaLaboral>();
+            if (imgArchivoExperiencia.ContentLength > 0)
+            {
+                if (!Directory.Exists(serverPath))
+                {
+                    Directory.CreateDirectory(serverPath);
+                }
+                fileName = Path.GetFileName(imgArchivoExperiencia.FileName);
+                var path = Path.Combine(serverPath, fileName);
+                imgArchivoExperiencia.SaveAs(path);
+                var xPersonalExperienciaLaboral = new PersonalExperienciaLaboral()
+                {
+                    IdPersonal = Guid.Parse(idPersonal),
+                    nombreInstitucion = nombreInstitucion,
+                    cargoInstitucion = cargoInstitucion,
+                    inicioMesAnio = inicio,
+                    finMesAnio = fin,
+                    actividadEspecifica = actividadEspecifica,
+                    nombreArchivo = fileName,
+                    rutaArchivo = path,
+                    IdUsuarioRegistro = Logueado.idUsuario
+                };
+                listPersonalExperienciaLaboral = _GestionPersonalBl.insertPersonalExperiencia(xPersonalExperienciaLaboral);
+            }
+            return PartialView("_ArchivoPersonalExperienciaLaboral", listPersonalExperienciaLaboral);
+
+        }
+        [HttpPost]
+        public ActionResult EliminarExperienciaPersonal(string idPersonalExperiencia, string nombreArchivo, string idPersonal)
+        {
+            var serverPath = "D:\\ArchivosPersonal\\ExperienciaLaboral\\" + Logueado.login;
+            if (Directory.Exists(serverPath))
+            {
+                if (System.IO.File.Exists(serverPath + "\\" + nombreArchivo))
+                {
+                    System.IO.File.Delete(Path.Combine(serverPath, nombreArchivo));
+                }
+            }
+            return PartialView("_ArchivoPersonalExperienciaLaboral", _GestionPersonalBl.EliminarPersonalExperiencia(idPersonalExperiencia, idPersonal));
+        }
+        #endregion
+        #region Grado
+        [HttpPost]
+        public ActionResult RegsitrarGradoPersonal(HttpPostedFileBase imgArchivoGrado, string idPersonal, string nombreInstitucion, string especialidad, string inicio, string fin, string tituloObtenido,string ciudadPais, string horasLectivas)
+        {
+            var serverPath = "D:\\ArchivosPersonal\\FormacionAcademica\\" + Logueado.login;
+
+            var fileName = "";
+            var listPersonalGradoInstruccion = new List<PersonalGradoInstruccion>();
+            if (imgArchivoGrado.ContentLength > 0)
+            {
+                if (!Directory.Exists(serverPath))
+                {
+                    Directory.CreateDirectory(serverPath);
+                }
+                fileName = Path.GetFileName(imgArchivoGrado.FileName);
+                var path = Path.Combine(serverPath, fileName);
+                imgArchivoGrado.SaveAs(path);
+                var xPersonalGradoInstruccion = new PersonalGradoInstruccion()
+                {
+                    IdPersonal = Guid.Parse(idPersonal),
+                    nombreInstitucion = nombreInstitucion,
+                    idconceptoNivelAcademico = int.Parse(tituloObtenido),
+                    especialidad = especialidad,
+                    inicioMesAnio = inicio,
+                    finMesAnio = fin,
+                    ciudadPais = ciudadPais,
+                    horasLectivas = decimal.Parse(horasLectivas),
+                    nombreArchivo = fileName,
+                    rutaArchivo = path,
+                    IdUsuarioRegistro = Logueado.idUsuario
+                };
+                listPersonalGradoInstruccion = _GestionPersonalBl.insertPersonalGradoInstruccion(xPersonalGradoInstruccion);
+            }
+            return PartialView("_ArchivoPersonalGradoInstruccion", listPersonalGradoInstruccion);
+            
+        }
+        [HttpPost]
+        public ActionResult EliminarGradoPersonal(string idPersonalGradoInstruccion, string nombreArchivo, string idPersonal)
+        {
+            var serverPath = "D:\\ArchivosPersonal\\FormacionAcademica\\" + Logueado.login;
+            if (Directory.Exists(serverPath))
+            {
+                if (System.IO.File.Exists(serverPath + "\\" + nombreArchivo))
+                {
+                    System.IO.File.Delete(Path.Combine(serverPath, nombreArchivo));
+                }
+            }
+            return PartialView("_ArchivoPersonalGradoInstruccion", _GestionPersonalBl.EliminarPersonalGrado(idPersonalGradoInstruccion, idPersonal));
+        }
+        #endregion
     }
 }

@@ -1,0 +1,62 @@
+﻿@model List<Model.GestionPersonal.PersonalExperienciaLaboral>
+@{
+    Layout = null;
+}
+
+<table id="dtPersonalExperiencia" class="table table-responsive table-bordered">
+    <thead>
+        <tr>
+            <th>
+                Quitar
+            </th>
+            <th>
+                Nombre de la Institución
+            </th>
+            <th>
+                Cargo en la Institución
+            </th>
+            <th>
+                Actividad Específica
+            </th>
+            <th>
+                Inicio(MMAA)
+            </th>
+            <th>
+                Fin(MMAA)
+            </th>
+            <th>
+                Descargar Archivo
+            </th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                <button type="button" class="btn btn-primary btn-xs" onclick="EliminarExperienciaPersonal('@item.idPersonalExperienciaLaboral','@item.nombreArchivo');">
+                    <span class="glyphicon glyphicon-trash"></span>
+                </button>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.nombreInstitucion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.cargoInstitucion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.actividadEspecifica)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.inicioMesAnio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.finMesAnio)
+            </td>
+            <td>
+                <a href="@(Url.Action("DescargarArchivo", "GestionPersonal", new { ruta = item.rutaArchivo, filename = item.nombreArchivo }))" class="@("lnkForm")" target="_blank">
+                    <img src="~/img/imgPdf.gif" />
+                </a>
+            </td>
+        </tr>
+    }
+</table>

@@ -5,6 +5,7 @@
 }
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 <link rel="stylesheet" href="~/Content/sumoselect.css">
+<input type="hidden" id="hddidPersonal" value="@Model.idPersonal" />
 <div class="panel-group" id="accordion">
     <div class="panel panel-primary">
         <div class="panel-heading">
@@ -24,19 +25,13 @@
         <div class="panel-heading">
             <h4 class="panel-title">
                 <a data-toggle="collapse" href="#CONOCIMIENTO">
-                    CONOCIMIENTOS
+                    CONCIMIENTOS
                 </a>
             </h4>
         </div>
         <div id="CONOCIMIENTO" class="panel-collapse collapse">
             <div class="panel-body">
-                <div>
-                    <button type="button" class="btn btn-success" onclick="Conocimientos()" data-toggle="modal"
-                            data-target="#AddConocimiento">
-                        AGREGAR CONOCIMIENTOS
-                    </button>
-                </div>
-                @Html.Partial("_Conocimientos", null)
+                @Html.Partial("_Conocimientos", Model)
             </div>
         </div>
     </div>
@@ -44,19 +39,13 @@
         <div class="panel-heading">
             <h4 class="panel-title">
                 <a data-toggle="collapse" href="#EXPERIENCIA">
-                    EXPERIENCIA
+                    EXPERIENCIA LABORAL
                 </a>
             </h4>
         </div>
         <div id="EXPERIENCIA" class="panel-collapse collapse">
             <div class="panel-body">
-                <div>
-                    <button type="button" class="btn btn-success" onclick="Conocimientos()" data-toggle="modal"
-                            data-target="#AddExperiencia">
-                        AGREGAR EXPERIENCIA LABORAL
-                    </button>
-                </div>
-                @Html.Partial("_ExperienciaLaboral", null)
+                @Html.Partial("_ExperienciaLaboral", Model)
             </div>
         </div>
     </div>
@@ -64,19 +53,13 @@
         <div class="panel-heading">
             <h4 class="panel-title">
                 <a data-toggle="collapse" href="#GRADOINSTRUCCION">
-                    GRADO DE INSTRUCCIÓN
+                    FORMACIÓN ACADEMICA
                 </a>
             </h4>
         </div>
         <div id="GRADOINSTRUCCION" class="panel-collapse collapse">
             <div class="panel-body">
-                <div>
-                    <button type="button" class="btn btn-success" onclick="Conocimientos()" data-toggle="modal"
-                            data-target="#AddInstruccion">
-                        AGREGAR GRADO DE INSTRUCCION
-                    </button>
-                </div>
-                @Html.Partial("_GradoInstruccion", null)
+                @Html.Partial("_GradoInstruccion", Model)
             </div>
         </div>
     </div>
@@ -89,6 +72,17 @@
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
     <script type="text/javascript">
+
+        $(document).ready(function () {
+            populateYears('yearSelectInicio', 0, 15);
+            populateYears('yearSelectFin', 0, 15);
+
+            populateYears('yearSelectInicioExp', 0, 15);
+            populateYears('yearSelectFinExp', 0, 15);
+
+            populateYears('yearSelectInicioGrado', 0, 15);
+            populateYears('yearSelectFinGrado', 0, 15);
+        });
         function AgregarArchivoPersonal(idPersonal) {
             var data = new FormData();
             var files = $('#imgArchivoPersonal')[0].files[0];
@@ -118,6 +112,187 @@
                 url: URL_BASE + "GestionPersonal/EliminarArchivo?idarchivo=" + idArchivoPersonal + '&nombreArchivo=' + nombreArchivo,
                 success: function (result) {
                     $('#ArchivoPersonal').html(result);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+        function populateYears(target, min, max) {
+            if (!target) {
+                return false;
+            }
+            else {
+                var date = new Date();
+                var year = date.getFullYear();
+                var min = min || 0,
+                    max = max || min + 100;
+
+                var select = document.getElementById(target);
+                for (var i = min; i <= max; i++) {
+                    var opt = document.createElement('option');
+                    opt.value = i;
+                    opt.text = year - i;
+                    select.appendChild(opt);
+                }
+            }
+        }
+
+        function Conocimientos() {
+            var inicioAnio = yearSelectInicioExp.options[yearSelectInicio.selectedIndex].text;
+            var finAnio = yearSelectFinExp.options[yearSelectFin.selectedIndex].text;
+            var data = new FormData();
+            var files = $('#imgArchivoConocimiento')[0].files[0];
+            var nombrecurso = $('#nombreCurso').val();
+            var nombreInstitucion = $('#nombreInstitucion').val();
+            var inicio = $('#monthInicio').val() + '-' + inicioAnio;
+            var fin = $('#monthFin').val() + '-' + finAnio;
+            var tipoParticipacion = $('#tipoParticipacion').val();
+            var idPersonal = $('#hddidPersonal').val();
+
+            data.append('imgArchivoConocimiento', files);
+            data.append('idPersonal', idPersonal);
+            data.append('nombreCurso', nombrecurso);
+            data.append('nombreInstitucion', nombreInstitucion);
+            data.append('inicio', inicio);
+            data.append('fin', fin);
+            data.append('tipoParticipacion', tipoParticipacion);
+
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "GestionPersonal/RegsitrarConocimientoPersonal",
+                enctype: 'multipart/form-data',
+                data: data,
+                contentType: false,
+                processData: false,
+                success: function (result) {
+                    $('#ArchivoPersonalConocimiento').html(result);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+        function EliminarConocimientoPersonal(idPersonalConocimiento, nombreArchivo) {
+
+            var idPersonal = $('#hddidPersonal').val();
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "GestionPersonal/EliminarConocimientoPersonal?idPersonalConocimiento=" + idPersonalConocimiento + '&nombreArchivo=' + nombreArchivo + '&idPersonal=' + idPersonal,
+                success: function (result) {
+                    $('#ArchivoPersonalConocimiento').html(result);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+
+        function Experiencia() {
+            var inicioAnio = yearSelectInicioExp.options[yearSelectInicioExp.selectedIndex].text;
+            var finAnio = yearSelectFinExp.options[yearSelectFinExp.selectedIndex].text;
+
+            var data = new FormData();
+            var files = $('#imgArchivoExperiencia')[0].files[0];
+            var nombreInstitucion = $('#nombreInstitucionExp').val();
+            var cargoInstitucion = $('#cargoInstitucion').val();
+            var inicio = $('#monthInicioExp').val() + '-' + inicioAnio;
+            var fin = $('#monthFinExp').val() + '-' + finAnio;
+            var actividadEspecifica = $('#actividadEspecifica').val();
+            var idPersonal = $('#hddidPersonal').val();
+
+            data.append('imgArchivoExperiencia', files);
+            data.append('idPersonal', idPersonal);
+            data.append('nombreInstitucion', nombreInstitucion );
+            data.append('cargoInstitucion', cargoInstitucion);
+            data.append('inicio', inicio);
+            data.append('fin', fin);
+            data.append('actividadEspecifica', actividadEspecifica);
+
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "GestionPersonal/RegsitrarExperienciaPersonal",
+                enctype: 'multipart/form-data',
+                data: data,
+                contentType: false,
+                processData: false,
+                success: function (result) {
+                    $('#ArchivoPersonalExperienciaLaboral').html(result);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+        function EliminarExperienciaPersonal(idPersonalExperienciaLaboral, nombreArchivo) {
+
+            var idPersonal = $('#hddidPersonal').val();
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "GestionPersonal/EliminarExperienciaPersonal?idPersonalExperiencia=" + idPersonalExperienciaLaboral + '&nombreArchivo=' + nombreArchivo + '&idPersonal=' + idPersonal,
+                success: function (result) {
+                    $('#ArchivoPersonalExperienciaLaboral').html(result);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+
+        function Grado() {
+            var inicioAnio = yearSelectInicioGrado.options[yearSelectInicioGrado.selectedIndex].text;
+            var finAnio = yearSelectFinGrado.options[yearSelectFinGrado.selectedIndex].text;
+
+            var data = new FormData();
+            var files = $('#imgArchivoGrado')[0].files[0];
+            var nombreInstitucion = $('#nombreInstitucionGrado').val();
+            var especialidad = $('#especialidad').val();
+            var tituloObtenido = $('#titulo').val();
+            var ciudadPais = $('#ciudad').val() + '-' + $('#pais').val();
+            var horasLectivas = $('#horaslectivas').val();
+            var inicio = $('#monthInicioGrado').val() + '-' + inicioAnio;
+            var fin = $('#monthFinGrado').val() + '-' + finAnio;
+            var idPersonal = $('#hddidPersonal').val();
+
+            data.append('imgArchivoGrado', files);
+            data.append('nombreInstitucion', nombreInstitucion);
+            data.append('especialidad', especialidad);
+            data.append('tituloObtenido', tituloObtenido);
+            data.append('ciudadPais', ciudadPais);
+            data.append('horasLectivas', horasLectivas);
+            data.append('inicio', inicio);
+            data.append('fin', fin);
+            data.append('idPersonal', idPersonal);
+
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "GestionPersonal/RegsitrarGradoPersonal",
+                enctype: 'multipart/form-data',
+                data: data,
+                contentType: false,
+                processData: false,
+                success: function (result) {
+                    $('#ArchivoPersonalGrado').html(result);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+        function EliminarGrado(idPersonalGradoInstruccion, nombreArchivo) {
+
+            var idPersonal = $('#hddidPersonal').val();
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "GestionPersonal/EliminarGradoPersonal?idPersonalGradoInstruccion=" + idPersonalGradoInstruccion + '&nombreArchivo=' + nombreArchivo + '&idPersonal=' + idPersonal,
+                success: function (result) {
+                    $('#ArchivoPersonalGrado').html(result);
                 },
                 error: function (XMLHttpRequest, textStatus, errorThrown) {
                     console.log(XMLHttpRequest);

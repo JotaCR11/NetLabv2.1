@@ -11,7 +11,6 @@ namespace Model.GestionPersonal
     public class Personal : General
     {
         public Guid idPersonal { get; set; }
-        public Guid idArchivoPersonal { get; set; }
         [Display(Name = "Nombres:")]
         public string nombres { get; set; }
         [Display(Name = "Apellido Paterno:")]
@@ -48,13 +47,18 @@ namespace Model.GestionPersonal
     public class PersonalGradoInstruccion : General
     {
         public Guid idPersonalGradoInstruccion { get; set; }
-        public Guid idArchivoGradoInstruccion { get; set; }
         public Guid IdPersonal { get; set; }
-        public string grado { get; set; }
+        public string conceptoNivelAcademico { get; set; }
+        public int idconceptoNivelAcademico { get; set; }
+        public int idespecialidad { get; set; }
+        public string especialidad { get; set; }
         public string nombreInstitucion { get; set; }
         public string inicioMesAnio { get; set; }
         public string finMesAnio { get; set; }
-        public string nivelAcademico { get; set; }
+        public string ciudadPais { get; set; }
+        public decimal horasLectivas { get; set; }
+        public string nombreArchivo { get; set; }
+        public string rutaArchivo { get; set; }
 
         public Archivo Archivo { get; set; }
     }
@@ -62,28 +66,27 @@ namespace Model.GestionPersonal
     public class PersonalExperienciaLaboral : General
     {
         public Guid idPersonalExperienciaLaboral { get; set; }
-        public Guid idArchivoExperienciaLaboral { get; set; }
         public Guid IdPersonal { get; set; }
         public string nombreInstitucion { get; set; }
         public string cargoInstitucion { get; set; }
         public string inicioMesAnio { get; set; }
         public string finMesAnio { get; set; }
         public string actividadEspecifica { get; set; }
+        public string nombreArchivo { get; set; }
+        public string rutaArchivo { get; set; }
 
-        public Archivo Archivo { get; set; }
     }
     [Serializable]
     public class PersonalConocimiento : General
     {
         public Guid idPersonalConocimiento { get; set; }
-        public Guid idArchivoConocimiento { get; set; }
         public Guid IdPersonal { get; set; }
         public string nombreCurso { get; set; }
         public string nombreInstitucion { get; set; }
         public string inicioMesAnio { get; set; }
         public string finMesAnio { get; set; }
         public string tipoParticipacion { get; set; }
-
-        public Archivo Archivo { get; set; }
+        public string nombreArchivo { get; set; }
+        public string rutaArchivo { get; set; }
     }
 }
