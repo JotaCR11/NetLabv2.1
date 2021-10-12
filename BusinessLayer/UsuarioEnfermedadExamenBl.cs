@@ -119,5 +119,13 @@ namespace BusinessLayer
                 return examenDal.UpdateUsuarioExamenConsulta(idUsuario,idExamen,idEstablecimiento,idUsuarioEdicion);
             }
         }
+
+        public List<ExamenConsulta> EliminarTotalExamenUsuario(int idUsuario, int idUsuarioEdicion)
+        {
+            using (var examenDal = new UsuarioExamenDal())
+            {
+                return examenDal.EliminarTotalExamenUsuario(idUsuario, idUsuarioEdicion);
+            }
+        }
     }
 }

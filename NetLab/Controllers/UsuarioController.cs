@@ -1284,6 +1284,16 @@ namespace NetLab.Controllers
             ViewBag.usuario = usuario;
             return View("UsuarioConsultaExamen", listaExamen);
         }
+
+        public ActionResult EliminarTotalExamen(int idUsuario, string usuario)
+        {
+            var bl = new UsuarioEnfermedadExamenBl();
+            List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
+            listaExamen = bl.EliminarTotalExamenUsuario(idUsuario, Logueado.idUsuario);
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return View("UsuarioConsultaExamen", listaExamen);
+        }
         #endregion
 
 

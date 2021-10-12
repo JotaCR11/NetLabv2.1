@@ -149,5 +149,32 @@ namespace DataLayer
 
             return listaExamen;
         }
+
+        public List<ExamenConsulta> EliminarTotalExamenUsuario(int idUsuario, int idUsuarioEdicion)
+        {
+            var objCommand = GetSqlCommand("pNLU_UpdateAllExamenes");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            InputParameterAdd.Int(objCommand, "idUsuarioEdicion", idUsuarioEdicion);
+            DataTable dataExamen = Execute(objCommand);
+            if (dataExamen.Rows.Count == 0)
+                return null;
+
+            List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
+            foreach (DataRow row in dataExamen.Rows)
+            {
+                ExamenConsulta examen = new ExamenConsulta
+                {
+                    idExamen = Converter.GetGuid(row, "idExamen"),
+                    Examen = Converter.GetString(row, "Examen"),
+                    Enfermedad = Converter.GetString(row, "Enfermedad"),
+                    idEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
+                    Establecimiento = Converter.GetString(row, "Establecimiento"),
+                    TipoAcceso = Converter.GetString(row, "TipoAcceso")
+                };
+                listaExamen.Add(examen);
+            }
+
+            return listaExamen;
+        }
     }
 }

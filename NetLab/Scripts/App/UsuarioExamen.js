@@ -123,3 +123,7 @@ $("body").on("submit", "#formAgregarExamenUsuario", function (e) {
     e.preventDefault();
     return false;
 });
+
+$("#chkSeleccionar").change(function () {
+    $("input[name='chkEliminar']").prop("checked", $(this).prop("checked"));
+});
