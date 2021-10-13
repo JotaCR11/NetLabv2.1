@@ -1571,7 +1571,6 @@
     <Content Include="Views\Usuario\_AgregarExamenConsulta.cshtml" />
     <Content Include="Views\InventarioMTV\_ObservacionSolicitudMTV.cshtml" />
     <Content Include="Views\InventarioMTV\ModeloFOR_CNSP_059.cshtml" />
-    <Content Include="Views\PEED\_ResultadosAnteriores.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ArchivoPersonal.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_Conocimientos.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ArchivoPersonalConocimiento.cshtml" />
