@@ -1234,5 +1234,69 @@ namespace NetLab.Controllers
             ciudadList = bl.GetCiudadProcedencia(Prefix);
             return Json(ciudadList, JsonRequestBehavior.AllowGet);
         }
+
+        public ActionResult ConsultaExternaResultadoPacienteEsSalud(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
+        {
+            if (string.IsNullOrWhiteSpace(NroDocumento) && string.IsNullOrWhiteSpace(nombre) && string.IsNullOrWhiteSpace(apellidoPaterno) && string.IsNullOrWhiteSpace(apellidoMaterno))
+            {
+                return View();
+            }
+
+            PacienteBl pacienteBL = new PacienteBl();
+            List<Paciente> pacienteList = new List<Paciente>();
+            NroDocumento = NroDocumento.Trim();
+            pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuarioEsSaluld(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+            if (!pacienteList.Any() && tipoDocumento == 1 && NroDocumento.Length == 8)
+            {
+                //Buscar si existe en tabla kobos
+                if (pacienteBL.BuscarPacientePorNroDocumentoEnPRK(NroDocumento))
+                {
+                    var pacienteDal = new PacienteDal();
+                    var reniec = pacienteDal.EstadoReniec();
+                    if (reniec)
+                    {
+                        //buscar paciente por reniec
+                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento });
+                        if (reneicpaciente != null)
+                        {
+                            //registrar paciente
+                            reneicpaciente.TipoDocumento = 1;//DNI
+                            reneicpaciente.tipoSeguroSalud = 0;
+                            reneicpaciente.estatus = 1;
+                            reneicpaciente.IdUsuarioRegistro = Logueado.idUsuario;
+                            reneicpaciente.UbigeoActual = reneicpaciente.UbigeoReniec;
+                            var nuevoPaciente = pacienteBL.InsertPaciente(reneicpaciente);
+                            if (nuevoPaciente != Guid.Empty)
+                            {
+                                //realizar nueva busqueda
+                                pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuarioEsSaluld(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                            }
+                        }
+                    }
+                }
+            }
+            var pageNumber = page ?? 1;
+            var tipoPage = 1;
+            const int numRegPorPagima = 1000;
+            var pageOfPacientes = pacienteList.ToPagedList(pageNumber, numRegPorPagima);
+            ViewBag.notFound = "No se encontraron resultados";
+            //ViewBag.NroDocumento = NroDocumento;
+            ViewBag.tipo = tipoPage;
+            return View(pageOfPacientes);
+        }
+
+        public ActionResult ResultadosConsultaExternaPacienteEsSalud(int? page, Guid idPaciente, int? tipo)
+        {
+            PacienteBl pacienteBL = new PacienteBl();
+            List<Paciente> pacienteList = new List<Paciente>();
+            pacienteList = pacienteBL.ResultadosConsultaExternaPacienteEsSalud(idPaciente, Logueado.idUsuario);
+            var pageNumber = page ?? 1;
+            var tipoPage = (tipo != 1) ? 0 : tipo;
+            const int numRegPorPagima = 1000;
+            var pageOfPacientes = pacienteList.ToPagedList(pageNumber, numRegPorPagima);
+            ViewBag.notFound = "No se encontraron resultados";
+            ViewBag.tipo = tipoPage;
+            return PartialView("_Busqueda", pageOfPacientes);
+        }
     }
 }

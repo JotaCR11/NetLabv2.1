@@ -1552,12 +1552,10 @@
     <Content Include="Views\PEED\Covid\_ReporteConstanciaCovid.cshtml" />
     <Content Include="Views\PEED\Covid\_GenOpciones.cshtml" />
     <Content Include="Views\PEED\Covid\_OtrosDatosPanelEvaluado.cshtml" />
-
     <Content Include="Views\GestionPersonal\Personal\Personal.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ExperienciaLaboral.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_DatosPersonales.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_GradoInstruccion.cshtml" />
-
     <Content Include="Views\InventarioMTV\_ConfirmaFechaRecojoMTV.cshtml" />
     <Content Include="Views\InventarioMTV\_RegistroSalidaMTV.cshtml" />
     <Content Include="Views\Indicador\IndicadorRechazoCodificacion.cshtml" />
@@ -1573,16 +1571,14 @@
     <Content Include="Views\Usuario\_AgregarExamenConsulta.cshtml" />
     <Content Include="Views\InventarioMTV\_ObservacionSolicitudMTV.cshtml" />
     <Content Include="Views\InventarioMTV\ModeloFOR_CNSP_059.cshtml" />
-    
     <Content Include="Views\PEED\_ResultadosAnteriores.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ArchivoPersonal.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_Conocimientos.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ArchivoPersonalConocimiento.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ArchivoPersonalExperienciaLaboral.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ArchivoPersonalGradoInstruccion.cshtml" />
-
-    
     <Content Include="Views\Usuario\Historial\_HistorialDatos.cshtml" />
+    <Content Include="Views\Paciente\ConsultaResultadosEssalud.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
