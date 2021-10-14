@@ -431,14 +431,17 @@ else
 
         <div id="direccionActualFieldSet1" class="div-row">
 
-            @*@if (@funcion == "Edit" && Model.estatus == 0)
+            @if (@funcion == "Edit" && Model.estatus == 0)
             {
                 <div class="div-row">
                     @Html.Label("País:", new { @class = "-label col-xs-12 col-sm-7 col-md-2 col-lg-1" })
-                    <div class="-label col-xs-12 col-sm-2 col-md-2 col-lg-1">
+                    <div class="ui-autocomplete1 col-md-2">
                         @Html.EditorFor(model => model.NombrePais, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength" } })
                         @Html.HiddenFor(model => model.idPais)
                     </div>
+                </div>
+                <div class="obligatorio">
+                    <span>*</span>
                 </div>
                 <br /><br /><br />
             }
@@ -451,8 +454,11 @@ else
                         @Html.Hidden("idPais", (int)Model.idPais)
                     </div>
                 </div>
+                <div class="obligatorio">
+                    <span>*</span>
+                </div>
                 <br /><br /><br />
-            }*@
+            }
 
             @Html.LabelFor(model => model.UbigeoActual.Departamento, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
             <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">

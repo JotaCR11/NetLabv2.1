@@ -36,6 +36,13 @@ function TipoDocumentoChange()
         {
              $("#NroDocumento").val("");
         }*/
+        if (tipo == 1) {
+            $("#idPais").val(89);
+            $("#NombrePais").val('PERU');
+        } else {
+            $("#idPais").val(0);
+            $("#NombrePais").val('');
+        }
 
     }
     else if ($("#TipoDocumento").val() == 4) {
@@ -85,8 +92,6 @@ function TipoDocumentoChange()
         $("#divSinDocumento").hide();
         $("#DivTutorsinDatos").hide();
     }
-
-
 }
 
 function TipoDocumentoSetUp()
@@ -146,13 +151,6 @@ function getTodayStringDate(today) {
 $(document).ready(function () {
 
     $("#btnGuardar").click(function () {
-        debugger;
-        var idPais = $("#idPais").val();
-        if (idPais == '0') {
-            jAlert("Debe ingresar el país del paciente.");
-            return false;
-        }
-
         var telefonoFijoValido = $.trim($("#TelefonoFijo").val());
 
         if (telefonoFijoValido.length !== 0 && telefonoFijoValido.length !== 9) {
@@ -183,6 +181,12 @@ $(document).ready(function () {
         var tipoDocumento = $("#TipoDocumento").val();
         var nacimiento = $("#FechaNacimiento").val();
         //Juan Muga - validar fecha de nacimiento
+
+        var idPais = $("#idPais").val();
+        if (idPais == '0' && tipoDocumento != 1) {
+            jAlert("Debe ingresar el país del paciente.");
+            return false;
+        }
 
         if (tipoDocumento == 7 && nacimiento == "") {
             return true;
