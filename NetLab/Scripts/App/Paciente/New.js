@@ -36,6 +36,10 @@ function TipoDocumentoChange()
         {
              $("#NroDocumento").val("");
         }*/
+        if (tipo == 1) {
+            $("#idPais").val(89);
+            $("#NombrePais").val('PERU');
+        }
 
     }
     else if ($("#TipoDocumento").val() == 4) {
@@ -85,8 +89,6 @@ function TipoDocumentoChange()
         $("#divSinDocumento").hide();
         $("#DivTutorsinDatos").hide();
     }
-
-
 }
 
 function TipoDocumentoSetUp()
@@ -178,7 +180,7 @@ $(document).ready(function () {
         //Juan Muga - validar fecha de nacimiento
 
         var idPais = $("#idPais").val();
-        if (idPais == '0' || tipoDocumento != 1) {
+        if (idPais == '0' && tipoDocumento != 1) {
             jAlert("Debe ingresar el país del paciente.");
             return false;
         }
