@@ -39,6 +39,9 @@ function TipoDocumentoChange()
         if (tipo == 1) {
             $("#idPais").val(89);
             $("#NombrePais").val('PERU');
+        } else {
+            $("#idPais").val(0);
+            $("#NombrePais").val('');
         }
 
     }
