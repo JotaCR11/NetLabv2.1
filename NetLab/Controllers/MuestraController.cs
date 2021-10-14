@@ -30,9 +30,8 @@ namespace NetLab.Controllers
         /// Modificación: Se agregaron comentarios.
         /// </summary>
         /// <returns></returns>
-        public ActionResult GenerarCodigo()
+        public ActionResult GenerarCodigo(string inventario = null)
         {
-            ;
             ViewBag.isPost = false;
             ViewBag.idExtablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
 
@@ -66,9 +65,10 @@ namespace NetLab.Controllers
             //    muestraBl.GeneraCodigosMuestra(cantidad, idEstablecimiento, idUsuario, string.IsNullOrEmpty(chkcodigoLineal) ? 0 : 1);
             //}
             var usanuevageneracionmasiva = GetSetting<bool>("usanuevageneracionmasiva");
+            int Mtv = int.Parse(string.IsNullOrWhiteSpace(inventario)? "0":inventario);
             if (usanuevageneracionmasiva)
             {
-                muestraBl.GenerarCodigosMasivo(cantidad, idEstablecimiento, idUsuario, string.IsNullOrEmpty(chkcodigoLineal) ? 0 : 1);
+                muestraBl.GenerarCodigosMasivo(cantidad, idEstablecimiento, idUsuario, string.IsNullOrEmpty(chkcodigoLineal) ? 0 : 1, Mtv);
             }
             else
             {
@@ -172,17 +172,17 @@ namespace NetLab.Controllers
             this.Session["GCM_Establecimiento"] = null;
             this.Session["GCM_Duplicados"] = null;
             this.Session["GCM_ListaCodigos"] = null;
-            return View("ImprimirGenerados",lista);
+            return View("ImprimirGenerados", lista);
         }
-            /// <summary>
-            /// Descripción: Controlador para imprimir los codigos de muestra por EESS.
-            /// Author: Terceros.
-            /// Fecha Creacion: 01/01/2017
-            /// Fecha Modificación: 02/02/2017.
-            /// Modificación: Se agregaron comentarios.
-            /// </summary>
-            /// <returns></returns>
-            public ActionResult ImprimirGenerados()
+        /// <summary>
+        /// Descripción: Controlador para imprimir los codigos de muestra por EESS.
+        /// Author: Terceros.
+        /// Fecha Creacion: 01/01/2017
+        /// Fecha Modificación: 02/02/2017.
+        /// Modificación: Se agregaron comentarios.
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult ImprimirGenerados()
         {
             MuestraDal dal = new MuestraDal();
 
@@ -249,7 +249,7 @@ namespace NetLab.Controllers
                     {
                         duplicados = (int)this.Session["GCM_Duplicados"];
                     }
-                    
+
                     if (duplicados < 1) duplicados = 1;
 
                     string columna = varCodigoBarra2 != null && varCodigoBarra2 == "on" ? "codigoLineal" : "codificacion";
@@ -316,7 +316,7 @@ namespace NetLab.Controllers
                 }
 
             }
-            
+
             ViewBag.lista = lista;
             ViewBag.tipo = tipo;
             //ViewBag.codigoBarras = codigoBarras;
@@ -386,7 +386,7 @@ namespace NetLab.Controllers
                     {
                         duplicados = int.Parse(Request["txtCantidad"].ToString());
                     }
-                    else if(Session["GCM_Duplicados"] != null)
+                    else if (Session["GCM_Duplicados"] != null)
                     {
                         duplicados = (int)Session["GCM_Duplicados"];
                     }
@@ -407,8 +407,8 @@ namespace NetLab.Controllers
                     tipo = "B";
                 }
 
-                idEstablecimiento = Request["idEstablecimiento"]!=""?int.Parse(Request["idEstablecimiento"].ToString()):0;
-                string solicitud = Request["txtNumSolicitud"] == null ? "": Request["txtNumSolicitud"].ToString();
+                idEstablecimiento = Request["idEstablecimiento"] != "" ? int.Parse(Request["idEstablecimiento"].ToString()) : 0;
+                string solicitud = Request["txtNumSolicitud"] == null ? "" : Request["txtNumSolicitud"].ToString();
                 string desde = Request["txtDesde"].ToString();
                 string hasta = Request["txtHasta"].ToString();
                 if (solicitud != "")
@@ -567,7 +567,7 @@ namespace NetLab.Controllers
                     });
                 });
             }
-            
+
             Session["establecimientoList"] = establecimientoList;
 
             return Json(establecimientoList, JsonRequestBehavior.AllowGet);
@@ -587,7 +587,7 @@ namespace NetLab.Controllers
         {
             List<MuestraCodificacion> lista = new List<MuestraCodificacion>();
             var muestraBl = new MuestraBl();
-            lista = muestraBl.ConsultaCodigosMuestraEstado(inicio,fin, idEstablecimiento);
+            lista = muestraBl.ConsultaCodigosMuestraEstado(inicio, fin, idEstablecimiento);
             var lista2 = lista.ToPagedList(1, 1000);
             return PartialView("_EstadoCodigoMuestra", lista2);
         }
@@ -717,9 +717,9 @@ namespace NetLab.Controllers
                         codigo = code[i].ToString(),
                         url = urlTemp,
                         cantidad = 1,
-                        Tipo = "Q" 
+                        Tipo = "Q"
                     });
-                }  
+                }
             }
             return View("ImprimirGenerados", lista);
         }
@@ -768,7 +768,7 @@ namespace NetLab.Controllers
                                             {
                                                 int codlineal = 0;
                                                 //Si es codigo lineal, revisar cuantos digitos tiene para llenarlo con cero
-                                                if(int.TryParse(svalue, out codlineal))
+                                                if (int.TryParse(svalue, out codlineal))
                                                 {
                                                     tipo = 1;
                                                     if (svalue.Length != 12)

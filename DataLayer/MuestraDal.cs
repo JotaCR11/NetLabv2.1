@@ -308,7 +308,7 @@ namespace DataLayer
             return objCommand.ExecuteScalar().ToString();
         }
 
-        public void GenerarCodigosMasivo(int cantidad, int idEstablecimiento, int idUsuario, int icodigoLineal)
+        public void GenerarCodigosMasivo(int cantidad, int idEstablecimiento, int idUsuario, int icodigoLineal, int inventario)
         {
             /*
              * var codificacion = ObtenerCodificacion(idEstablecimiento);
@@ -324,6 +324,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idUsuarioRegistro", idUsuario);
             InputParameterAdd.Int(objCommand, "icodigoLineal", icodigoLineal);
             InputParameterAdd.Int(objCommand, "cantidad", cantidad);
+            InputParameterAdd.Int(objCommand, "Mtv", inventario);
 
             ExecuteNonQuery(objCommand);
         }

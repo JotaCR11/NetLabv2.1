@@ -1578,6 +1578,7 @@
     <Content Include="Views\GestionPersonal\Personal\_ArchivoPersonalGradoInstruccion.cshtml" />
     <Content Include="Views\Usuario\Historial\_HistorialDatos.cshtml" />
     <Content Include="Views\Paciente\ConsultaResultadosEssalud.cshtml" />
+    <Content Include="Views\InventarioMTV\GenerarCodigoMuestraMTV.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

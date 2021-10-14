@@ -67,10 +67,10 @@ namespace BusinessLayer
             return dal.CodificacionByCodigo(codigo, idEstablecimiento);
         }
 
-        public void GenerarCodigosMasivo(int cantidad, int idEstablecimiento, int idUsuario, int icodigoLineal)
+        public void GenerarCodigosMasivo(int cantidad, int idEstablecimiento, int idUsuario, int icodigoLineal, int inventario)
         {
             var dal = new MuestraDal();
-            dal.GenerarCodigosMasivo(cantidad, idEstablecimiento, idUsuario, icodigoLineal);
+            dal.GenerarCodigosMasivo(cantidad, idEstablecimiento, idUsuario, icodigoLineal, inventario);
         }
 
         public List<CodigosGenerados> GenerarCodigosMasivoRetorno(int cantidad, int idEstablecimiento, int idUsuario)
