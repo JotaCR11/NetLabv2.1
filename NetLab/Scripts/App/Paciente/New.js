@@ -54,13 +54,16 @@ function TipoDocumentoChange()
             "los últimos 2 dígitos deben indicar el número de hijo.");
         $("#divSinDocumento").show();
         $("#DivTutorsinDatos").show();
+        $("#idPais").val(89);
+        $("#NombrePais").val('PERU');
         
     }
     else if ($("#TipoDocumento").val() == 7) {
         $("#spanSinDocumento").text("El número de documento para un Adulto sin identificar se genera automáticamente, con la fecha actual.");
         $("#divSinDocumento").show();
         $("#DivTutorsinDatos").hide();
-
+        $("#idPais").val(89);
+        $("#NombrePais").val('PERU');
 
         var d = new Date();
 
@@ -87,10 +90,14 @@ function TipoDocumentoChange()
         $("#NroDocumento").val("");
         $("#divSinDocumento").hide();
         $("#DivTutorsinDatos").hide()
+        $("#idPais").val(0);
+        $("#NombrePais").val('');
     } else {
         $('#NroDocumento').attr('readonly', true);
         $("#divSinDocumento").hide();
         $("#DivTutorsinDatos").hide();
+        $("#idPais").val(0);
+        $("#NombrePais").val('');
     }
 }
 
