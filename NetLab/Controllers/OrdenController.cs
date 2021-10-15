@@ -309,15 +309,15 @@ namespace NetLab.Controllers
             laboratorioList = string.IsNullOrWhiteSpace(Prefix) ? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, 1);
 
-            if (ExamenVA.ToUpper() == "VALIDADOR" || ExamenVA.ToUpper() == "ROMINS")
+            if (ExamenVA.ToUpper() == "VALIDADOR" || ExamenVA.ToUpper() == "RomIns")
             {
                 Session["tipoRegistro"] = TipoRegistroOrden.SOLO_ORDEN;
                 var ClasificacionEESS = EstablecimientoSeleccionado.clasificacion.ToString();
                 if (ClasificacionEESS.TrimEnd().ToString().Contains("LAB INS"))
                 {
-                    Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns == 1 || p.IdEstablecimiento == 21701 || p.IdEstablecimiento == 991).ToList();
+                    Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns == 1 || p.IdEstablecimiento == 21701).ToList();
 
-                    laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1 || p.IdEstablecimiento == 21701 || p.IdEstablecimiento == 991).ToList();
+                    laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1 || p.IdEstablecimiento == 21701).ToList();
 
                 }
                 else
@@ -366,8 +366,8 @@ namespace NetLab.Controllers
             }
             else
             {
-                Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns > 1).ToList();
-                laboratorioList = laboratorioList.FindAll(p => p.IdLabIns > 1).ToList();
+                Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns > 1 || p.IdEstablecimiento == 991).ToList();
+                laboratorioList = laboratorioList.FindAll(p => p.IdLabIns > 1 || p.IdEstablecimiento == 991).ToList();
             }
 
             return Json(laboratorioList, JsonRequestBehavior.AllowGet);
