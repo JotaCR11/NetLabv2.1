@@ -435,8 +435,8 @@ else
             {
                 <div class="div-row">
                     @Html.Label("País:", new { @class = "-label col-xs-12 col-sm-7 col-md-2 col-lg-1" })
-                    <div class="ui-autocomplete1 col-md-2">
-                        @Html.EditorFor(model => model.NombrePais, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength" } })
+                    <div class="ui-autocomplete1 col-md-3">
+                        @Html.EditorFor(model => model.NombrePais, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength", placeholder = "Seleccione el país del paciente" } })
                         @Html.HiddenFor(model => model.idPais)
                     </div>
                 </div>
@@ -449,8 +449,8 @@ else
             {
                 <div class="div-row">
                     @Html.Label("País:", new { @class = "-label col-xs-12 col-sm-7 col-md-2 col-lg-1" })
-                    <div class="ui-autocomplete1 col-md-2">
-                        @Html.TextBox("NombrePais", (string)Model.NombrePais, new { @class = "form-control" })
+                    <div class="ui-autocomplete1 col-md-3">
+                        @Html.TextBox("NombrePais", (string)Model.NombrePais, new { @class = "form-control", placeholder = "Seleccione el país del paciente" })
                         @Html.Hidden("idPais", (int)Model.idPais)
                     </div>
                 </div>

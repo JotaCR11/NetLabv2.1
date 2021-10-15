@@ -184,7 +184,7 @@ $(document).ready(function () {
 
         var idPais = $("#idPais").val();
         if (idPais == '0' && tipoDocumento != 1) {
-            jAlert("Debe ingresar el país del paciente.");
+            jAlert("Debe seleccionar el país del paciente.");
             return false;
         }
 
