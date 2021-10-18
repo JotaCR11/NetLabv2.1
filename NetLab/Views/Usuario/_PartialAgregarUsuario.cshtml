@@ -119,10 +119,10 @@
                 <div class="control-width" style="display:flex">
                     @Html.DropDownList("componente", Model.Componente.SelectList, new { @class = "form-control cmbTipo", id = "cmbComponente", name = "cmbComponente" })
                 </div>
-                @*@Html.Label("Tipo Acceso:", new { @class = "label-width" })
+                @Html.Label("Tipo Acceso:", new { @class = "label-width" })
                 <div class="control-width" style="display:flex">
                     @Html.DropDownList("acceso", Model.Acceso.SelectList, new { @class = "form-control cmbTipo", id = "cmbAcceso", name = "cmbAcceso" })
-                </div>*@
+                </div>
                 @Html.Label("Nivel Aprobación:", new { @class = "label-width" })
                 <div class="control-width" style="display:flex">
                     @Html.DropDownList("nAprobacion", Model.NivelAprobacion.SelectList, new { @class = "form-control cmbTipo", id = "cmbnAprobacion", name = "cmbnAprobacion" })
