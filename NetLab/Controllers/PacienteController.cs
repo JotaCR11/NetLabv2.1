@@ -1241,7 +1241,7 @@ namespace NetLab.Controllers
         {
             if (string.IsNullOrWhiteSpace(NroDocumento) && string.IsNullOrWhiteSpace(nombre) && string.IsNullOrWhiteSpace(apellidoPaterno) && string.IsNullOrWhiteSpace(apellidoMaterno))
             {
-                return View();
+                return View("ConsultaResultadosEssalud");
             }
 
             PacienteBl pacienteBL = new PacienteBl();
@@ -1284,7 +1284,7 @@ namespace NetLab.Controllers
             ViewBag.notFound = "No se encontraron resultados";
             //ViewBag.NroDocumento = NroDocumento;
             ViewBag.tipo = tipoPage;
-            return View(pageOfPacientes);
+            return View("ConsultaResultadosEssalud",pageOfPacientes);
         }
 
         public ActionResult ResultadosConsultaExternaPacienteEsSalud(int? page, Guid idPaciente, int? tipo)
