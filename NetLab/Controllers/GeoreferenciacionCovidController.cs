@@ -19,7 +19,7 @@ namespace NetLab.Controllers
         }
         public ActionResult DashBoardPBI()
         {
-           return Redirect("https://app.powerbi.com/view?r=eyJrIjoiNmFmZGYzNDUtYThmYi00NjY1LThhNjctZDZiNzg2NjQ1OTUxIiwidCI6ImI0NzYxY2VlLTlkYWQtNDc3MS05ZjQ3LTVmYjc4Y2MxYjRhYSIsImMiOjR9&pageName=ReportSection8a96ff7b3ffb6a65de9d");
+           return Redirect("https://app.powerbi.com/view?r=eyJrIjoiNTc4ZjI1NzYtNWM0Zi00NGNiLWI0NTQtNjgyMTc5YjI4NGQyIiwidCI6ImI0NzYxY2VlLTlkYWQtNDc3MS05ZjQ3LTVmYjc4Y2MxYjRhYSIsImMiOjR9");
         }
     }
 }
