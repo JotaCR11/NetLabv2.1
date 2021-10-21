@@ -276,7 +276,7 @@ namespace NetLab.Controllers
                 usuario.IdUsuarioRegistro = Logueado.idUsuario;
                 usuario.estado = 1;
                 usuario.componente = int.Parse(componente);
-                //usuario.idTipoUsuario = int.Parse(acceso);
+                usuario.idTipoUsuario = int.Parse(acceso);
                 usuario.nAprobacion = int.Parse(nAprobacion);
 
                 var contenido = usuarioBl.InsertUsuario(usuario);
@@ -405,7 +405,7 @@ namespace NetLab.Controllers
                 Renovacion = (chkActivoR == "false" || chkActivoR == null) ? 0 : 1,
                 IdUsuarioEdicion = Logueado.idUsuario,
                 componente = int.Parse(componente),
-                //idTipoUsuario = int.Parse(acceso),
+                idTipoUsuario = int.Parse(acceso),
                 nAprobacion = int.Parse(nAprobacion),
                 //motivoInactividad = rechazo,
                 observaciones = observaciones
