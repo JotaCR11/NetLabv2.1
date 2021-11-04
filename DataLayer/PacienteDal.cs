@@ -916,7 +916,8 @@ namespace DataLayer
                 InputParameterAdd.Int(objCommand, "idDroga", solicitud.drogas.idDroga);
                 InputParameterAdd.Int(objCommand, "valor", (int)solicitud.drogas.valor);
                 InputParameterAdd.Int(objCommand, "idUsuario", solicitud.Solicitante.idSolicitante);
-                
+                InputParameterAdd.Varchar(objCommand, "gestante", solicitud.Gestante);
+
 
                 //if (solicitud.tipoNetlab == 1)
                 //{
@@ -933,7 +934,7 @@ namespace DataLayer
                 //        InputParameterAdd.Varchar(objCommand, "resultado", solicitud.ResultadoCD4);
                 //    }
                 //}
-                
+
                 ExecuteNonQuery(objCommand);
 
             }
@@ -957,6 +958,7 @@ namespace DataLayer
                 InputParameterAdd.Varchar(objCommand, "CodigoMuestra", solicitud.CodigoCD4);
                 InputParameterAdd.Varchar(objCommand, "fechaResultado", solicitud.FechaResultadoCD4);
                 InputParameterAdd.Varchar(objCommand, "resultado", solicitud.ResultadoCD4);
+                InputParameterAdd.Varchar(objCommand, "gestante", solicitud.Gestante);
 
                 ExecuteNonQuery(objCommand);
 

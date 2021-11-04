@@ -9,6 +9,19 @@
 {
     <fieldset class="form">
         <legend class="form">Datos Clínicos</legend>
+
+        @if (Model.Paciente.generoNombre == "Femenino")
+        {
+            <div class="div-row">
+                @Html.LabelFor(model => model.Gestante, new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
+                <div class="col-xs-12 col-sm-3 col-md-2 col-lg-2">
+                    <input class="gestante" name="gestante" type="radio" value="No" checked="checked" /> No &nbsp;&nbsp;
+                    <input class="gestante" name="gestante" type="radio" value="Si" /> Si
+                </div>
+            </div>
+            <br /><br />
+        }
+
         <div class="div-row">
             @if (tipo == 2)
             {
