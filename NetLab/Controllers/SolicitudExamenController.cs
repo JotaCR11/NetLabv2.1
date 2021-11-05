@@ -235,6 +235,7 @@ namespace NetLab.Controllers
             solicitud.pResultado = paciente[16].ToString();
             solicitud.pFechaResultado = paciente[17].ToString();
             solicitud.fechaSolicitud = paciente[18].ToString();
+            solicitud.Gestante = paciente[19].ToString();
             solicitud.CodigoCD4 = solicitud.CodigoCV;
             solicitud.ResultadoCD4 = solicitud.pResultado;
             solicitud.FechaResultadoCD4 = solicitud.pFechaResultado;
