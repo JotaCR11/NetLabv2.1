@@ -22,6 +22,19 @@
     <input type="hidden" name="drogasarray" id="drogasarray" />
     <fieldset class="default">
         <legend class="default">IV. Datos Clínicos</legend>
+
+        @if (Model.Paciente.generoNombre == "Femenino")
+        {
+            <div class="div-row">
+                @Html.LabelFor(model => model.Gestante, new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
+                <div class="col-xs-12 col-sm-3 col-md-2 col-lg-2">
+                    <input class="gestante" name="gestante" type="radio" value="No" checked="checked" /> No &nbsp;&nbsp;
+                    <input class="gestante" name="gestante" type="radio" value="Si" /> Si
+                </div>
+            </div>
+            <br /><br />
+        }
+
         <div class="div-row">
             @Html.Label("Criterios para uso de la prueba de Genotipificación de VIH", new { @class = "-label- col-xs-12 col-sm-12 col-md-1 col-lg-9" })
         </div>
@@ -94,7 +107,7 @@
                     <br /><br />
                     <input type="hidden" value="@Model.ResultadoCD4" id="ResultadoCD4" />
                     <input type="hidden" value="@Model.FechaResultadoCD4" id="FechaResultadoCD4" />
-                    <input type="hidden" value="@Model.CodigoCD4" id="CodigoCD4" name="CodigoOrden"/>
+                    <input type="hidden" value="@Model.CodigoCD4" id="CodigoCD4" name="CodigoOrden" />
                 </div>
             </div>
             <div class="row">
