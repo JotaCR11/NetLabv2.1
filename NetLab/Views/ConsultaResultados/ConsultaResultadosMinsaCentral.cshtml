@@ -1,0 +1,252 @@
+﻿@model PagedList.IPagedList<Model.Paciente>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("ConsultaExternaResultadoMinsaCentral", "ConsultaResultados", FormMethod.Get))
+{
+    <fieldset class="default">
+        <legend class="default">
+            CONSULTA RESULTADOS MINSA - SEDE CENTRAL.
+        </legend>
+        <div id="dvBusquedaUsuario">
+            <div class="form-group">
+                <div>
+                    @Html.Label("Tipo de Documento:", new { @class = "-label col-xs-6 col-sm-3 col-md-2 col-lg-1" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.DropDownList("tipoDocumento", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control input-sm" })
+                    @*@Html.DropDownList("tipoDocumento", new List<SelectListItem>
+                            {
+                            new SelectListItem{ Text="Ninguno", Value = "0", Selected = true },
+                            new SelectListItem{ Text="DNI", Value = "1" },
+                            new SelectListItem{ Text="Carnet de Extranjeria", Value = "2" },
+                            new SelectListItem{ Text="Pasaporte", Value = "3" },
+                            new SelectListItem{ Text="Menor sin identificar", Value = "4" },
+                            new SelectListItem{ Text="Adulto sin identificar", Value = "7" },
+                            new SelectListItem{ Text="Cedula de identidad", Value = "8" },
+                            new SelectListItem{ Text="Carné de Solicitante de Refugio", Value = "9" },
+                            new SelectListItem{ Text="Permiso Temporal de Permanencia", Value = "10" }
+                            }, new { @class = "form-control cmbxBusqueda" })*@
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                    @Html.Label("Documento:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-2" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.TextBox("nroDocumento", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                </div>
+            </div>
+            <br /><br /><br />
+            <div class="form-group">
+                <div>
+                    @Html.Label("Apellido Paterno:", new { @class = "-label col-xs-6 col-sm-3  col-md-2 col-lg-1" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.TextBox("apellidoPaterno", "", new { @class = "form-control input-sm keypresssearch", autocomplete = "off" })
+                </div>
+                <div>
+                    @Html.Label("Apellido Materno:", new { @class = "-label col-xs-6 col-sm-3  col-md-3 col-lg-1" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.TextBox("apellidoMaterno", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                </div>
+                <div>
+                    @Html.Label("Nombre:", new { @class = "-label col-xs-6 col-sm-3  col-md-3 col-lg-1" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.TextBox("nombre", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                    <span>
+                        <img src="~/img/001_76.png" title="La búsqueda por apellidos o nombres debe ser por el dato exacto." />
+                    </span>
+                </div>
+            </div><br /><br />
+            <div class="form-group">
+                <center>
+                    <button class="btn btn-primary" id="btnConsultarPaciente" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                </center>
+            </div>
+        </div>
+    </fieldset>
+}
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+@if (Model != null)
+{
+    if (Model.TotalItemCount > 0)
+    {
+        <table id="dtPaciente">
+            <thead>
+                <tr>
+                    <th>
+                        Tipo de Documento
+                    </th>
+                    <th>
+                        Número de Documento
+                    </th>
+                    <th>
+                        Apellido Paterno
+                    </th>
+                    <th>
+                        Apellido Materno
+                    </th>
+                    <th>
+                        Nombres
+                    </th>
+                    <th>Historial de Exámenes del Paciente</th>
+                    <th>Información de Prueba Rápida</th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr data-pruebarapida="@item.TienePruebaRapidaSiscovid">
+                    <td>
+                        @Html.DisplayFor(modelItem => item.tipoDocumentoNombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NroDocumento)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ApellidoPaterno)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ApellidoMaterno)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombres)
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-default btn-block fa fa-user-md" data-target="#HisClinica"
+                                onclick="ShowHisClinico('@item.IdPaciente')"></button>
+                    </td>
+                    @if (item.TienePruebaRapidaSiscovid > 0)
+                    {
+                        <td>
+                            <button type="button" class="btn btn-default btn-block fa fa-medkit" data-target="#InfoPruebaRapida"
+                                    onclick="MostrarPruebaRapida('@item.NroDocumento')"></button>
+                        </td>
+                    }
+                    else
+                    {
+                        <td>No registra Prueba Rápida SISCOVID</td>
+                    }
+                </tr>
+            }
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-danger">No se encuentran registros del paciente en el sistema.</div>
+    }
+
+}
+
+
+<div id="HisClinica" class="table-responsive">
+    @Html.Hidden("tipoPage")
+    @if (Model != null && Model.Count > 0)
+    {
+        if (Model[0].Enfermedad != null)
+        {
+            @Html.Partial("_Busqueda", (Model.Paciente)ViewBag.Paciente)
+        }
+
+    }
+
+</div>
+<div id="InfoPruebaRapida" class="table-responsive">
+    @*<div class="alert alert-danger">@ViewBag.notFound</div>*@
+    @Html.Hidden("tipoPage")
+</div>
+<br />
+<div id="HisNetLab1" class="table-responsive">
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+            function ShowHisClinico(idPaciente) {
+                debugger;
+                $.ajax({
+                    type: "POST",
+                    cache: false,
+                    url: URL_BASE + "Paciente/ResultadosConsultaExternaPacienteMINSA",
+                    data: { page: 1, idPaciente: idPaciente, tipo: 1 },
+                    success: function (result) {
+                        /*Cambio el valor del scroll X Y a 100% para que no se mueva el header*/
+                        $('#HisClinica').html(result);
+                        $('#dtPacienteBusqueda').DataTable({
+                            "scrollY": "500px",
+                            "scrollX": "100%",
+                            "scrollCollapse": true
+                        });
+                        $('.dataTables_length').addClass('bs-select');
+                    }
+                });
+                console.log("entro");
+
+                return false;
+            }
+
+            function MostrarPruebaRapida(NroDocumento) {
+                $.ajax({
+                    type: "POST",
+                    cache: false,
+                    url: URL_BASE + "Paciente/MostrarPruebaRapidaSiscovidPaciente",
+                    data: { nroDocumento: NroDocumento },
+                    success: function (result) {
+                        $('#InfoPruebaRapida').html(result);
+                        $('.dataTables_length').addClass('bs-select');
+                    }
+                });
+                console.log("entro");
+
+                return false;
+            }
+
+            $(document).ready(function () {
+
+                $('#dtPaciente').DataTable({
+                    "scrollCollapse": true
+                });
+                $('.dataTables_length').addClass('bs-select');
+                validarfiltrosbusqueda();
+                $(".keypresssearch").keyup(function () {
+                    validarfiltrosbusqueda();
+                });
+                $("#tipoDocumento").change(function () {
+                    validarfiltrosbusqueda();
+                });
+                //$(document).on('input', '.keypresssearch', function () {
+                //    validarfiltrosbusqueda();
+                //});
+            });
+
+            function validarfiltrosbusqueda() {
+                var tipoDocumento = $("#tipoDocumento").val();
+                var nd = $("#nroDocumento").val();
+                var ap = $("#apellidoPaterno").val();
+                var am = $("#apellidoMaterno").val();
+                var nm = $("#nombre").val();
+                var disabled = true;
+                if (tipoDocumento == 1 && nd.trim().length == 8) {
+                    disabled = false;
+                }
+                if (ap.trim().length > 2 || am.trim().length > 2 || nm.trim().length > 2) {
+                    disabled = false;
+                }
+                if (tipoDocumento != 1 && nd.trim().length > 3) {
+                    disabled = false;
+                }
+
+                $('#btnConsultarPaciente').prop('disabled', disabled);
+            }
+    </script>
+
+}
+
