@@ -142,17 +142,20 @@
         <label><b>IV. DATOS CLINICOS</b></label>
         <div class="block">
             <div class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;">
-                
-                <div>
-                    <div class="row">
-                        <div class="column2">
-                            <div class="row">
-                                <span><b>Gestante: </b></span><label>@Model.Gestante</label>
+
+                @if (Model.Paciente.generoNombre == "Femenino")
+                {
+                    <div>
+                        <div class="row">
+                            <div class="column2">
+                                <div class="row">
+                                    <span><b>Gestante: </b></span><label>@Model.Gestante</label>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                
+                }
+
                 <div>
                     <div class="row">
                         <div class="column2">
