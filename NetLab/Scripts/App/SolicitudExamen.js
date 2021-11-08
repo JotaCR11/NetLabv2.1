@@ -18,7 +18,7 @@
             $("#divCD4").css("display", "none");
             $("#otros").css("display", "block");
         } else if (valor == '1'){
-            $("#divCargaViral").css("display", "none");
+            $("#divCargaViral_1").css("display", "block");
             $("#divCD4").css("display", "none");
             $("#otros").css("display", "none");
         }
