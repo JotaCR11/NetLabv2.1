@@ -7,10 +7,11 @@
 @{
     Layout = null;
     var Texto = "";
-    int sars = 0; 
+    int sars = 0;
     int panelsars = 0;
     string mensajeobservacion = string.Empty;
     string mensajeResultadoSars = string.Empty;
+    string mensajeobservacionSecuenciacion = string.Empty;
     int bSars = 0;
     int bSarsPanel = 0;
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
@@ -30,6 +31,13 @@
     }
 
     int idhla = (ViewBag.idhla == Model.Examenes[0].idExamen) ? 1 : 0;
+
+    int Secuenciacion = String.IsNullOrWhiteSpace(ViewBag.Secuenciacion)? 0 : 1;
+
+    if (Secuenciacion > 0)
+    {
+        mensajeobservacionSecuenciacion = "Solo para fines de investigación en el marco de la vigilancia genómica.";
+    }
 
     if (System.Configuration.ConfigurationManager.AppSettings["useConnectionProd"] == "true")
     {
@@ -96,9 +104,9 @@
                     </div>
                     <div>
                         @*@if (Model.Laboratorio.IdDisa != "0 ")
-                            {
-                            <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
-                            }*@
+                        {
+                        <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
+                        }*@
                         @if (Model.Laboratorio.CodigoInstitucion == 12)
                         {
                             if (Model.Laboratorio.CodigoUnico == "00011875")
@@ -115,17 +123,17 @@
                             }
 
                             @*if (Model.Laboratorio.IdDisa != "6 ")
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                                }
-                                else if (Model.Laboratorio.CodigoUnico == "00011875")
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                                }
-                                else
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
-                                }*@
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                            }
+                            else if (Model.Laboratorio.CodigoUnico == "00011875")
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                            }
+                            else
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
+                            }*@
                         }
                         else if (Model.Laboratorio.CodigoInstitucion == 17)
                         {
@@ -703,12 +711,12 @@
                 }
 
                 @*<div style="text-align:left; padding-left:10px;padding-right:10px;">
-                        INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
-                        <br />
-                        FECHA DE PRUEBA RÁPIDA: 30/03/2020
-                        <br />
-                        RESULTADO: IgG REACTIVO
-                    </div>*@
+                    INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
+                    <br />
+                    FECHA DE PRUEBA RÁPIDA: 30/03/2020
+                    <br />
+                    RESULTADO: IgG REACTIVO
+                </div>*@
             </div><br /><br /><br />
             if (!string.IsNullOrWhiteSpace(mensajeobservacion))
             {
@@ -716,23 +724,33 @@
                     <p style="font-weight:bold;">@mensajeobservacion</p>
                 </div><br />
             }
+            if (!string.IsNullOrWhiteSpace(mensajeobservacionSecuenciacion))
+            {
+                <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
+                    <p style="font-weight:bold;">@mensajeobservacionSecuenciacion</p>
+                </div><br />
+            }
         }
 
         @*<br />
-              <br />
-            <div class="block">
-              <div class="column2-right">
-              <div class="column2-right">
-              <div>
-              <span style="font-size:small">Lab. Verificador: </span>@Model.Orden.EstablecimientoDestino
-              </div>
-              </div>
-              </div>
-              </div>*@
+          <br />
+        <div class="block">
+          <div class="column2-right">
+          <div class="column2-right">
+          <div>
+          <span style="font-size:small">Lab. Verificador: </span>@Model.Orden.EstablecimientoDestino
+          </div>
+          </div>
+          </div>
+          </div>*@
         @*<div style="height: 50px"></div>*@
         <div class="block">
             <div class="column2-left" style="margin-top: 25px !important;">
                 <div class="row">
+                    <span><b>cargo </b></span><label>nombresUsuario</label>
+                    <span><b>Verificador por: </b></span><label>Verificador</label>
+                    <br /><br />
+                    <span><b>Análisis Realizado por: </b></span><label>Analista</label>
                     @if (Model.CargoUsuarioEstablecimiento != null)
                     {
                         <span><b>@Model.CargoUsuarioEstablecimiento.cargo </b></span><label>@Model.CargoUsuarioEstablecimiento.nombresUsuario</label>

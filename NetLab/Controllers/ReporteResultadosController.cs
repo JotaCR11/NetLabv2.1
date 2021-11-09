@@ -53,6 +53,7 @@ namespace NetLab.Controllers
             string idexamengeno = ConfigurationManager.AppSettings["idexamengeno"];
             string idGenoIntegresa = ConfigurationManager.AppSettings["idGenoIntegresa"];
             string idTropismo = ConfigurationManager.AppSettings["idTropismo"];
+            string idSecuenciacionGenomica = ConfigurationManager.AppSettings["idSecuenciacionGenomica"];
             Guid idExamenGeno = Guid.Parse(idexamengeno);
             string lineacorte = string.Empty;
             try
@@ -126,6 +127,8 @@ namespace NetLab.Controllers
                 }
 
                 ViewBag.idhla = idhla;
+                ViewBag.Secuenciacion = examenes.Where(x => x.idExamen.ToString().ToUpper() == idSecuenciacionGenomica).Count();
+                
                 return new ViewAsPdf(vista, model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
