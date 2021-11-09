@@ -43,7 +43,7 @@ $("body #dialog-edit, body #IngresarResultados").on("click", ".irIngresarResulta
 });
 function IngresarResultadoClick(idOrden, idOrdenExamen, idArea) {
     debugger;
-    $('#SeleccionarAP').modal('hide');
+    //$('#SeleccionarAP').modal('hide');
     $.ajax({
         type: "GET",
         cache: false,
@@ -91,9 +91,9 @@ function verDetalle() {
             crearVista(data);
             mostrarOpciones();
 
-            if ($("name='metodo[]'").attr("disabled") == false) {
-                $("#lnkRegistrarResultados").show();
-            }
+            //if ($("name='metodo[]'").attr("disabled") == false) {
+                //$("#lnkRegistrarResultados").show();
+            //}
 
         }
     });
@@ -102,6 +102,10 @@ function verDetalle() {
 function getBool(val){ 
     var num = +val;
     return !isNaN(num) ? !!num : !!String(val).toLowerCase().replace(!!0,'');
+}
+function CargarDTresultado() {
+    console.log("CargarDTresultado", "1234");
+    $("#fechaResultado").setDatePickerWithMaxValue();
 }
 $(document).ready(function () {
     debugger;
@@ -112,22 +116,6 @@ $(document).ready(function () {
                 'Registro Prueba Rápida', function (r) {
                     debugger;
                     if (r) {
-                        //$('#ListaUsuarios').modal('show');
-                        //$.ajax({
-                        //    url: URL_BASE + "Orden/UsuariosResponsablePruebaRapida?idOrden=" + IdOrden,
-                        //    type: "POST",
-                        //    dataType: "json",
-                        //    contentType: "application/json; charset=utf-8",
-                        //    success: function (response) {
-                        //        var len = response.length;
-                        //        $("#selUsuarios").empty();
-                        //        for (var i = 0; i < len; i++) {
-                        //            var id = response[i]['idUsuario'];
-                        //            var name = response[i]['nombres'];
-                        //            $("#selUsuarios").append("<option value='" + id + "'>" + name + "</option>");
-                        //        }
-                        //    },
-                        //});
                         $.ajax({
                             url: URL_BASE + "Orden/RecepcionEESSandRecepcionLab",
                             cache: false,
@@ -137,10 +125,12 @@ $(document).ready(function () {
                                 debugger;
                                 var idOrdenExamen = response;
                                 if (idOrdenExamen != null || idOrdenExamen != undefined) {
-                                    $('#SeleccionarAP').modal('show');
-                                    SeleccionarAPClick(idOrdenExamen, 1);
+                                    //$('#SeleccionarAP').modal('show');
+                                    $('#IngresarResultado').modal('show');
+                                    var idArea = 1;//PAra traer mas de un examen cambiar a -1
+                                    //SeleccionarAPClick(idOrdenExamen, 1);
+                                    IngresarResultadoClick(IdOrden, idOrdenExamen, idArea)
                                 }
-
                             },
                         });
                     };
@@ -267,7 +257,7 @@ $(document).ready(function () {
         if (ok) {
             $(".resultadoAnalito").each(function () {
                 if ($(this)[0].className.indexOf("k-datepicker") < 0) {
-                    var valorRes = $(this).val();
+                    var valorRes = $(this).val(); 
                     if (valorRes.length === 0) {
                         ok = false;
                     }

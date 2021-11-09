@@ -22,8 +22,7 @@
                     </td>
                     <td>
                         @*@Html.ActionLink(" Seleccionar", "IngresarResultados", new { }, new { @class = "btn btn btn-default btn-xs fa fa-check-square irIngresarResultados", idarea = item.IdAreaProcesamiento, idorden = Model.idOrden, idExamen = Model.idExamen })*@
-                        <button type="button" class="btn btn-success" onclick="IngresarResultadoClick('@Model.idOrden', '@Model.idOrdenExamen','@item.IdAreaProcesamiento')" data-toggle="modal"
-                                data-target="#IngresarResultado">
+                        <button type="button" class="btn btn-success" onclick="IngresarResultadoClick('@Model.idOrden', '@Model.idOrdenExamen','@item.IdAreaProcesamiento')" data-toggle="modal" data-target="#IngresarResultado">
                             Seleccionar
                         </button>
 
