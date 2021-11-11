@@ -125,9 +125,13 @@ namespace NetLab.Controllers
                     ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
                 }
+                else if (examenes.Count() > 0)
+                {
+                    vista = "ReporteVariosResultados";
+                }
 
                 ViewBag.idhla = idhla;
-                ViewBag.Secuenciacion = examenes.Where(x => x.idExamen.ToString().ToUpper() == idSecuenciacionGenomica).Count();
+                ViewBag.Secuenciacion = examenes.Where(x => x.idExamen.ToString().ToUpper() == idSecuenciacionGenomica).Count(); 
                 
                 return new ViewAsPdf(vista, model)
                 {
