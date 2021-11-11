@@ -27,7 +27,7 @@
 
     int idhla = (ViewBag.idhla == Model.Examenes[0].idExamen) ? 1 : 0;
 
-    int Secuenciacion = String.IsNullOrWhiteSpace(ViewBag.Secuenciacion) ? 0 : 1;
+    int Secuenciacion = 0;// String.IsNullOrWhiteSpace(ViewBag.Secuenciacion) ? 0 : 1;
 
     if (Secuenciacion > 0)
     {
@@ -358,7 +358,7 @@
                 if (rows.Any())
                 {
                     <div class="block">
-                        <table style="width: 900px">
+                        <table style="width: 900px;">
                             <tr style="background-color: lightgray">
                                 <th style="border-right-style: hidden">
                                     TIPO DE MUESTRA PRIMARIA:
@@ -387,7 +387,7 @@
                                 @{
                                     if (ocultaComponente != 1)
                                     {
-                                        <th width="100px">COMPONENTE</th>
+                                        <th width="100px">COMPONENTE/ANALITO</th>
                                     }
                                     if (ocultaMetodo > 0)
                                     {
@@ -404,6 +404,9 @@
                                     {
                                         <th>INTERPRETACIÓN</th>
                                     }
+                                    <th>Observaciones</th>
+                                    <th width="300px">ANALISTA</th>
+                                    <th width="300px">VERIFICADOR</th>
                                 }
                             </tr>
                             @foreach (var row in rows.Distinct())
@@ -647,6 +650,9 @@
                                                 </td>
                                             }
                                         }
+                                        <td>@Texto</td>
+                                        <td>@row.Analista</td>
+                                        <td>@row.Verificador</td>
                                     </tr>
                                 }
                             }
