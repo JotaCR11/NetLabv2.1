@@ -1,48 +1,17 @@
 ﻿@model NetLab.Models.Reportes.ReporteResultadoViewModels
 @{
     Layout = null;
-    var Texto = "";
-    int sars = 0;
-    int panelsars = 0;
-    string mensajeobservacion = string.Empty;
-    string mensajeResultadoSars = string.Empty;
-    string mensajeobservacionSecuenciacion = string.Empty;
-    int bSars = 0;
-    int bSarsPanel = 0;
+    var Texto = "";    
+    string mensajeobservacion = string.Empty;   
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
     {
         mensajeobservacion = ViewBag.MensajeObservacion;
-    }
-
-    if (Model.Orden.control == 1)
-    {
-        mensajeobservacion = "Cualquier consulta técnica adicional llamar al Área de Genotipificación de VIH, 7480000 anexo 1586.";
     }
 
     int inacal = 0;
     if (Model.Orden.Inacal == 1 && Model.Examenes[0].Inacal == 1)
     {
         inacal = 1;
-    }
-
-    int idhla = (ViewBag.idhla == Model.Examenes[0].idExamen) ? 1 : 0;
-
-    int Secuenciacion = 0;// String.IsNullOrWhiteSpace(ViewBag.Secuenciacion) ? 0 : 1;
-
-    if (Secuenciacion > 0)
-    {
-        mensajeobservacionSecuenciacion = "Solo para fines de investigación en el marco de la vigilancia genómica.";
-    }
-
-    if (System.Configuration.ConfigurationManager.AppSettings["useConnectionProd"] == "true")
-    {
-        sars = 2672;
-        panelsars = 2690;
-    }
-    if (System.Configuration.ConfigurationManager.AppSettings["useConnectionQA"] == "true")
-    {
-        sars = 2663;
-        panelsars = 2937;
     }
 }
 <!DOCTYPE html>
@@ -116,19 +85,6 @@
                             {
                                 <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
                             }
-
-                            @*if (Model.Laboratorio.IdDisa != "6 ")
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                                }
-                                else if (Model.Laboratorio.CodigoUnico == "00011875")
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                                }
-                                else
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
-                                }*@
                         }
                         else if (Model.Laboratorio.CodigoInstitucion == 17)
                         {
@@ -404,7 +360,6 @@
                                     {
                                         <th>INTERPRETACIÓN</th>
                                     }
-                                    <th>Observaciones</th>
                                     <th width="300px">ANALISTA</th>
                                     <th width="300px">VERIFICADOR</th>
                                 }
@@ -650,7 +605,6 @@
                                                 </td>
                                             }
                                         }
-                                        <td>@Texto</td>
                                         <td>@row.Analista</td>
                                         <td>@row.Verificador</td>
                                     </tr>

@@ -1582,7 +1582,7 @@
     <Content Include="Views\InventarioMTV\GenerarCodigoMuestraMTV.cshtml" />
     <Content Include="Views\GeoreferenciacionCovid\GeoreferenciacionCovid19.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaResultadosMinsaCentral.cshtml" />
-    <Content Include="Views\ReporteResultados\ReporteVariosResultados.cshtml" />
+    <Content Include="Views\ReporteResultados\ReporteResultadosDiabetes.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

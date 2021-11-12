@@ -127,7 +127,7 @@ namespace NetLab.Controllers
                 }
                 else if (examenes.Count() > 0)
                 {
-                    vista = "ReporteVariosResultados";
+                    vista = "ReporteResultadosDiabetes";
                 }
 
                 ViewBag.idhla = idhla;
