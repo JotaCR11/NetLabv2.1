@@ -758,6 +758,7 @@ namespace NetLab.Controllers
                             reneicpaciente.estatus = 1;
                             reneicpaciente.IdUsuarioRegistro = Logueado.idUsuario;
                             reneicpaciente.UbigeoActual = reneicpaciente.UbigeoReniec;
+                            reneicpaciente.idPais = 89; // Pais Perú
                             var nuevoPaciente = paciente.InsertPaciente(reneicpaciente);
                             if (nuevoPaciente != Guid.Empty)
                             {
@@ -1121,6 +1122,7 @@ namespace NetLab.Controllers
                             reneicpaciente.estatus = 1;
                             reneicpaciente.IdUsuarioRegistro = Logueado.idUsuario;
                             reneicpaciente.UbigeoActual = reneicpaciente.UbigeoReniec;
+                            reneicpaciente.idPais = 89; //pais Perú
                             var nuevoPaciente = pacienteBL.InsertPaciente(reneicpaciente);
                             if (nuevoPaciente != Guid.Empty)
                             {

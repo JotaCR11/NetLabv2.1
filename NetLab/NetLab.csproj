@@ -205,6 +205,7 @@
     <Compile Include="Controllers\DisaMantController.cs" />
     <Compile Include="Controllers\EESSController.cs" />
     <Compile Include="Controllers\ExternoController.cs" />
+    <Compile Include="Controllers\GeoreferenciacionCovidController.cs" />
     <Compile Include="Controllers\GestionPersonal\GestionPersonalController.cs" />
     <Compile Include="Controllers\IndicadorController.cs" />
     <Compile Include="Controllers\InstitucionController.cs" />
@@ -1571,7 +1572,6 @@
     <Content Include="Views\Usuario\_AgregarExamenConsulta.cshtml" />
     <Content Include="Views\InventarioMTV\_ObservacionSolicitudMTV.cshtml" />
     <Content Include="Views\InventarioMTV\ModeloFOR_CNSP_059.cshtml" />
-    <Content Include="Views\PEED\_ResultadosAnteriores.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ArchivoPersonal.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_Conocimientos.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ArchivoPersonalConocimiento.cshtml" />
@@ -1580,6 +1580,8 @@
     <Content Include="Views\Usuario\Historial\_HistorialDatos.cshtml" />
     <Content Include="Views\Paciente\ConsultaResultadosEssalud.cshtml" />
     <Content Include="Views\InventarioMTV\GenerarCodigoMuestraMTV.cshtml" />
+    <Content Include="Views\GeoreferenciacionCovid\GeoreferenciacionCovid19.cshtml" />
+    <Content Include="Views\ConsultaResultados\ConsultaResultadosMinsaCentral.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

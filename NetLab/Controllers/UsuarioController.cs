@@ -1275,11 +1275,21 @@ namespace NetLab.Controllers
             return View("UsuarioConsultaExamen", listaExamen);
         }
 
-        public ActionResult EliminarExamenConsulta(int idUsuario, string usuario, System.Guid idExamen, int idEstablecimiento)
+        public ActionResult EliminarExamenConsulta(int idUsuario, string usuario, string ids)
         {
             var bl = new UsuarioEnfermedadExamenBl();
             List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
-            listaExamen = bl.UpdateUsuarioExamenConsulta(idUsuario, idExamen, idEstablecimiento, Logueado.idUsuario);
+            listaExamen = bl.UpdateUsuarioExamenConsulta(idUsuario, ids, Logueado.idUsuario);
+            ViewBag.idUsuario = idUsuario;
+            ViewBag.usuario = usuario;
+            return View("UsuarioConsultaExamen", listaExamen);
+        }
+
+        public ActionResult EliminarTotalExamen(int idUsuario, string usuario)
+        {
+            var bl = new UsuarioEnfermedadExamenBl();
+            List<ExamenConsulta> listaExamen = new List<ExamenConsulta>();
+            listaExamen = bl.EliminarTotalExamenUsuario(idUsuario, Logueado.idUsuario);
             ViewBag.idUsuario = idUsuario;
             ViewBag.usuario = usuario;
             return View("UsuarioConsultaExamen", listaExamen);

@@ -188,7 +188,6 @@
                 </div>
                 @Html.Label("Tipo Acceso:", new { @class = "label-width" })
                 <div class="control-width" style="display:flex">
-                    @*@Html.DropDownList("acceso", Model.Acceso.SelectList, new { @class = "form-control cmbTipo", id = "cmbAcceso", name = "cmbAcceso" })*@
                     @Html.DropDownListFor(model => model.Usuario.idTipoUsuario, Model.Acceso.SelectList, new { @class = "form-control cmbTipo", id = "idTipoUsuario" })
                 </div>
                 @Html.Label("Nivel Aprobación:", new { @class = "label-width" })

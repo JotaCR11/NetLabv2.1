@@ -901,7 +901,7 @@ namespace DataLayer
                 InputParameterAdd.Guid(objCommand, "idPaciente", solicitud.Paciente.IdPaciente);
                 InputParameterAdd.Int(objCommand, "idCriterio", solicitud.Criterio);
                 InputParameterAdd.Int(objCommand, "idEstablecimiento", solicitud.Establecimiento.IdEstablecimiento);
-                if (solicitud.Criterio == 2)
+                if (solicitud.Criterio == 1 || solicitud.Criterio == 2)
                 {
                     InputParameterAdd.Varchar(objCommand, "CodigoMuestra", solicitud.CodigoCV);
                     InputParameterAdd.Varchar(objCommand, "fechaResultado", solicitud.pFechaResultado);
@@ -916,7 +916,8 @@ namespace DataLayer
                 InputParameterAdd.Int(objCommand, "idDroga", solicitud.drogas.idDroga);
                 InputParameterAdd.Int(objCommand, "valor", (int)solicitud.drogas.valor);
                 InputParameterAdd.Int(objCommand, "idUsuario", solicitud.Solicitante.idSolicitante);
-                
+                InputParameterAdd.Varchar(objCommand, "gestante", solicitud.Gestante);
+
 
                 //if (solicitud.tipoNetlab == 1)
                 //{
@@ -933,7 +934,7 @@ namespace DataLayer
                 //        InputParameterAdd.Varchar(objCommand, "resultado", solicitud.ResultadoCD4);
                 //    }
                 //}
-                
+
                 ExecuteNonQuery(objCommand);
 
             }
@@ -957,6 +958,7 @@ namespace DataLayer
                 InputParameterAdd.Varchar(objCommand, "CodigoMuestra", solicitud.CodigoCD4);
                 InputParameterAdd.Varchar(objCommand, "fechaResultado", solicitud.FechaResultadoCD4);
                 InputParameterAdd.Varchar(objCommand, "resultado", solicitud.ResultadoCD4);
+                InputParameterAdd.Varchar(objCommand, "gestante", solicitud.Gestante);
 
                 ExecuteNonQuery(objCommand);
 

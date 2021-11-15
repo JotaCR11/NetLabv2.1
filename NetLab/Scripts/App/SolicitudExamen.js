@@ -1,5 +1,6 @@
 ﻿$(document).ready(function () {
     debugger;
+    $("#divCargaViral_1").css("display", "none");
     $("#divCargaViral").css("display", "none");
     $("#divCD4").css("display", "none");
     $("#otros").css("display", "none");
@@ -7,17 +8,21 @@
         var valor = $(this).val();
         if (valor == '2') {
             $("#divCargaViral").css("display", "block");
+            $("#divCargaViral_1").css("display", "none");
             $("#divCD4").css("display", "none");
             $("#otros").css("display", "none");
         } else if (valor == '3') {
             $("#divCargaViral").css("display", "none");
+            $("#divCargaViral_1").css("display", "none");
             $("#divCD4").css("display", "block");
             $("#otros").css("display", "none");
         } else if (valor == '4') {
             $("#divCargaViral").css("display", "none");
+            $("#divCargaViral_1").css("display", "none");
             $("#divCD4").css("display", "none");
             $("#otros").css("display", "block");
         } else if (valor == '1'){
+            $("#divCargaViral_1").css("display", "block");
             $("#divCargaViral").css("display", "none");
             $("#divCD4").css("display", "none");
             $("#otros").css("display", "none");
@@ -105,12 +110,12 @@
             return false;
         }
 
-        if (criterio == 2) {
+        if (criterio == 1 || criterio == 2) {
             var resulCv = $('#resultadoCV').val();
             var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
             //var resulCv = resultado.replace(/[<,>.' 'A-Z/-]/gi, '');
             if (resulCv < 1000) {
-                jAlert("La CV debe ser ≥1000 para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
+                jAlert("La Carga Viral debe ser ≥1000 para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
                 return false;
             }
             //var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
