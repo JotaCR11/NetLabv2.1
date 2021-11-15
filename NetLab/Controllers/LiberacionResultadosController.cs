@@ -6,6 +6,7 @@ using PagedList;
 using System.Linq;
 using BusinessLayer.Interfaces;
 using Model;
+using System.Collections.Generic;
 
 namespace NetLab.Controllers
 {
@@ -25,8 +26,8 @@ namespace NetLab.Controllers
             
             ViewBag.IsSearch = false;
             //return Index(1, "", "1", null, null, "", "", "","0",Logueado.idUsuario);
-            return Index(1, "1", null, null, "", "", "", "0",1);
-            //return View();
+            //return Index(1, "1", null, null, "", "", "", "0",1);
+            return View(new List<ValidaResult>());
         }
 
         /// <summary>
