@@ -366,7 +366,14 @@
                             {
                                 if (nrosecuencia > 1)
                                 {
-                                    //idOrdenResultadoAnalito = row.idOrdenResultadoAnalito;
+                                    if (row.idOrdenResultadoAnalito == idOrdenResultadoAnalito && row.NroSecuencia != nrosecuencia)
+                                    {
+                                        viewReport = false;
+                                    }
+                                    else
+                                    {
+                                        viewReport = true;
+                                    }
 
                                     if (row.NroSecuencia > 1)
                                     {
@@ -376,11 +383,11 @@
                                             if (row.idOrdenResultadoAnalito == rows[i].idOrdenResultadoAnalito && row.NroSecuencia == rows[i].NroSecuencia + 1)
                                             {
                                                 numeroInforme = rows[i].nroInforme;
-                                                
+                                                idOrdenResultadoAnalito = row.idOrdenResultadoAnalito;
                                             }
 
                                         }
-                                        Texto = "Este informe reemplaza al Informe Nro: " + numeroInforme + ", donde se realizó el cambio de resultado solicitado.";
+                                        Texto = row.nombreExamen + ": Este informe reemplaza al Informe Nro: " + numeroInforme + ", donde se realizó el cambio de resultado solicitado.";
                                     }
                                 }
 
