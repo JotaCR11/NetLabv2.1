@@ -366,14 +366,17 @@
                             {
                                 if (nrosecuencia > 1)
                                 {
+                                    //idOrdenResultadoAnalito = row.idOrdenResultadoAnalito;
+
                                     if (row.NroSecuencia > 1)
                                     {
-                                        idOrdenResultadoAnalito = row.idOrdenResultadoAnalito;
+
                                         for (int i = 0; i < rows.Count; i++)
                                         {
-                                            if (idOrdenResultadoAnalito == rows[i].idOrdenResultadoAnalito && row.NroSecuencia == rows[i].NroSecuencia + 1)
+                                            if (row.idOrdenResultadoAnalito == rows[i].idOrdenResultadoAnalito && row.NroSecuencia == rows[i].NroSecuencia + 1)
                                             {
                                                 numeroInforme = rows[i].nroInforme;
+                                                
                                             }
 
                                         }
