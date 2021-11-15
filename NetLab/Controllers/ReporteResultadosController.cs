@@ -122,7 +122,7 @@ namespace NetLab.Controllers
                 string vista = "Index";
                 if(examenes.Any(x=> x.idExamen.Trim().ToUpper() == idexamengeno || x.idExamen.Trim().ToUpper() == idGenoIntegresa))
                 {
-                    ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
+                    //ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
                 }
                 else if (examenes.Count() > 0)
@@ -334,8 +334,12 @@ namespace NetLab.Controllers
                 string vista = "Index";
                 if (examenes.Any(x => x.idExamen.Trim().ToUpper() == idexamengeno || x.idExamen.Trim().ToUpper() == idGenoIntegresa))
                 {
-                    ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
+                    //ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
+                }
+                else if (examenes.Count() > 0)
+                {
+                    vista = "ReporteResultadosDiabetes";
                 }
 
                 return new ViewAsPdf(vista, model)
@@ -524,7 +528,12 @@ namespace NetLab.Controllers
                                                        "--footer-font-size \"10\" ", footer);
 
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
-                return new ViewAsPdf("Index", model)
+                string vista = "Index";
+                if (examenes.Count() > 0)
+                {
+                    vista = "ReporteResultadosDiabetes";
+                }
+                return new ViewAsPdf(vista, model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
                     PageSize = Size.A4,

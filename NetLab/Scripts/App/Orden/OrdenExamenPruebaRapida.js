@@ -127,7 +127,7 @@ $(document).ready(function () {
                                 if (idOrdenExamen != null || idOrdenExamen != undefined) {
                                     //$('#SeleccionarAP').modal('show');
                                     $('#IngresarResultado').modal('show');
-                                    var idArea = 1;//PAra traer mas de un examen cambiar a -1
+                                    var idArea = -1;//PAra traer mas de un examen cambiar a -1
                                     //SeleccionarAPClick(idOrdenExamen, 1);
                                     IngresarResultadoClick(IdOrden, idOrdenExamen, idArea)
                                 }

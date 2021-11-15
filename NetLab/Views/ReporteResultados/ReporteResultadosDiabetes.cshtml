@@ -285,11 +285,7 @@
             int contador = 0;
             int interpretacion = 0;
             int ocultaMetodo = 0;
-            int ocultaComponente = 0;
-            if (Model.Laboratorio.IdLaboratorio == 995)
-            {
-                ocultaComponente = 1;
-            }
+
             if (examenes.Any())
             {
                 for (int i = 0; i < examenes.Count; i++)
@@ -311,6 +307,11 @@
                 var rows = examenes.Where(e => string.Equals(e.TipodeMuestra, muestras.tipodeMuestra, StringComparison.CurrentCultureIgnoreCase)).ToList();
 
                 int nrosecuencia = 0;
+                nrosecuencia = rows.OrderByDescending(x => x.NroSecuencia).FirstOrDefault().NroSecuencia;
+                var idOrdenResultadoAnalito ="";
+                Boolean viewReport = true;
+                int numeroInforme = 0;
+
                 if (rows.Any())
                 {
                     <div class="block">
@@ -341,17 +342,14 @@
                                 <th width="85px">FECHA DE RESULTADO </th>
                                 <th width="100px">ANÁLISIS</th>
                                 @{
-                                    if (ocultaComponente != 1)
-                                    {
-                                        <th width="100px">COMPONENTE/ANALITO</th>
-                                    }
+                                    <th width="100px">COMPONENTE/ANALITO</th>
                                     if (ocultaMetodo > 0)
                                     {
                                         <th width="100px">METODO</th>
                                     }
 
                                     <th width="300px">RESULTADOS</th>
-
+                                    <th>Unidad</th>
                                     if (contador > 0)
                                     {
                                         <th>VALORES DE REFERENCIA</th>
@@ -366,19 +364,24 @@
                             </tr>
                             @foreach (var row in rows.Distinct())
                             {
-                                nrosecuencia = rows.OrderByDescending(x => x.NroSecuencia).FirstOrDefault().NroSecuencia;
-                                foreach (var item in rows.Distinct())
+                                if (nrosecuencia > 1)
                                 {
-                                    if (item.NroSecuencia != nrosecuencia)
+                                    if (row.NroSecuencia > 1)
                                     {
-                                        if (item.nroInforme != 0)
+                                        idOrdenResultadoAnalito = row.idOrdenResultadoAnalito;
+                                        for (int i = 0; i < rows.Count; i++)
                                         {
-                                            Texto = "Este informe reemplaza al Informe Nro: " + item.nroInforme + ", donde se realizó el cambio de resultado solicitado.";
+                                            if (idOrdenResultadoAnalito == rows[i].idOrdenResultadoAnalito && row.NroSecuencia == rows[i].NroSecuencia + 1)
+                                            {
+                                                numeroInforme = rows[i].nroInforme;
+                                            }
+
                                         }
+                                        Texto = "Este informe reemplaza al Informe Nro: " + numeroInforme + ", donde se realizó el cambio de resultado solicitado.";
                                     }
                                 }
 
-                                if (row.NroSecuencia == nrosecuencia)
+                                if (viewReport)
                                 {
                                     <tr>
                                         <td>
@@ -389,11 +392,7 @@
                                         </td>
 
                                         @{
-                                            if (ocultaComponente != 1)
-                                            {
-                                                <td> @row.Componente</td>
-                                            }
-
+                                            <td> @row.Componente</td>
                                         }
 
                                         @{
@@ -542,11 +541,6 @@
                                                                             </div>
                                                                             @*<br />*@
                                                                         }
-                                                                        if (ValOpcion3.IdAnalitoOpcionResultado == sars)
-                                                                        {
-                                                                            mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion3.Glosa.ToString();
-                                                                            bSars = 1;
-                                                                        }
                                                                         foreach (var ValOpcion4 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
                                                                         {
 
@@ -572,11 +566,6 @@
                                                                                         </p>
                                                                                     </div>
                                                                                 }
-                                                                                if (ValOpcion5.IdAnalitoOpcionResultado == panelsars)
-                                                                                {
-                                                                                    mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion5.Glosa.ToString();
-                                                                                    bSarsPanel = 1;
-                                                                                }
                                                                             }
                                                                         }
                                                                         <br />
@@ -591,6 +580,7 @@
                                                 }
                                             }
                                         </td>
+                                        <td>@row.unidad</td>
                                         @{
                                             if (contador > 0)
                                             {
@@ -619,17 +609,6 @@
         }
         <br />
         @{
-            if (Model.Orden.control == 1 && idhla == 1)
-            {
-                <div class="block" style="border: 1px solid #000000;height:60px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
-                    <div style="text-align:left; padding-left:10px;padding-right:10px;">
-                        La hipersensibilidad al abacavir está mediadainmunológicamente, impulsada por la presentación convencional del antígeno MHC-I y la activación de HLA-B*5701.
-                        Este procedimiento no descartala presencia de otros alelos raros, asociados con la hipersensibilidad al abacavir. Un resultado negativo para HLA-B*5701 no
-                        excluye el desarrollo de hipersensibilidad al abacavir y no tiene la intención de sustituir el tratamiento clínico en los regímenes que contienen abacavir.
-                    </div>
-                </div>
-                <br /><br /><br />
-            }
             if (!String.IsNullOrEmpty(Texto))
             {
                 <div class="block" style="border: 1px solid #000000;height:60px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
@@ -652,18 +631,7 @@
             <div class="block" style="border: 1px solid #000000;height:60px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
                 Observaciones:
                 <br />
-                @if (String.IsNullOrEmpty(Model.Orden.Observaciones) && string.IsNullOrWhiteSpace(mensajeResultadoSars))
-                {
-                    <div style="text-align:left; padding-left:10px;padding-right:10px;">-</div>
-                }
-                else
-                {
-                    <div style="text-align:left; padding-left:10px;padding-right:10px;">@Model.Orden.Observaciones</div>
-                }
-                @if (!string.IsNullOrWhiteSpace(mensajeResultadoSars))
-                {
-                    <div style="text-align:left; padding-left:10px;padding-right:10px;">@mensajeResultadoSars</div>
-                }
+                <div style="text-align:left; padding-left:10px;padding-right:10px;">@Model.Orden.Observaciones</div>
 
                 @*<div style="text-align:left; padding-left:10px;padding-right:10px;">
                         INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
@@ -677,12 +645,6 @@
             {
                 <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
                     <p style="font-weight:bold;">@mensajeobservacion</p>
-                </div><br />
-            }
-            if (!string.IsNullOrWhiteSpace(mensajeobservacionSecuenciacion))
-            {
-                <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
-                    <p style="font-weight:bold;">@mensajeobservacionSecuenciacion</p>
                 </div><br />
             }
         }
@@ -742,40 +704,7 @@
             </div>
             <div class="column2-left" style="margin-top: 25px !important;"></div>
         </div>
-        @if (bSars == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
-        {
-            <div style="height: 220px"></div>
-            <div class="block" style="text-align: left;padding-left: 10px;padding-right: 10px;">
-                <b>Método de ensayo:</b>
-                <br />
-                La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
-                El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
-                <br />
-                Un resultado POSITIVO indica la presencia de material genético del virus SARS-CoV-2 en la muestra procesada.
-                Un resultado NEGATIVO indica ausencia de material genético de SARS-CoV-2 en la muestra procesada.
-                El valor de cycle threshold (CT) hace referencia al ciclo en el cual existe una señal detectable, según plataforma de análisis;
-                se informa valores de CT como dato referencial para fines que convenga.
-            </div>
-        }
-        @if (bSarsPanel == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
-        {
-            <div style="height: 88px"></div>
-            <div class="block" style="text-align:left; padding-left:10px;padding-right:10px;">
-                @*<div class="block" style="text-align:left">*@
-                <b>Método de ensayo:</b>
-                <br />
-                La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
-                El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
-                <br />
-                Un resultado POSITIVO indica la presencia de material genético del virus SARS-CoV-2 en la muestra procesada.
-                Un resultado NEGATIVO indica ausencia de material genético de SARS-CoV-2 en la muestra procesada.
-                El valor de cycle threshold (CT) hace referencia al ciclo en el cual existe una señal detectable, según plataforma de análisis;
-                se informa valores de CT como dato referencial para fines que convenga.
-            </div>
-        }
     </div>
-
-
 </body>
 </html>
 
