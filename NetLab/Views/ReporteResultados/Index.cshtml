@@ -32,7 +32,11 @@
 
     int idhla = (ViewBag.idhla == Model.Examenes[0].idExamen) ? 1 : 0;
 
-    int Secuenciacion = ViewBag.Secuenciacion;
+    int Secuenciacion = 0;
+    if (ViewBag.Secuenciacion != null)
+    {
+        Secuenciacion = ViewBag.Secuenciacion;
+    }
 
     if (Secuenciacion > 0)
     {
