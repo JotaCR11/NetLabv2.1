@@ -1,4 +1,4 @@
-﻿
+﻿@model Model.InventarioMTV.DespachoMTV
 @{
     Layout = null;
 }
@@ -8,30 +8,30 @@
 <html>
 <head>
     <meta name="viewport" content="width=device-width" />
-    <title>ModeloFOR_CNSP_059</title>
+    <title>FOR_CNSP_059</title>
     <link rel="stylesheet" type="text/css" href="~/Content/resultados.css" />
 </head>
 <body>
     <div id="header" class="block">
-        <div class="block" style="border: 1px solid #000000;margin-bottom:10px;width:100%;">
-            <div class="column-left" style="width:28%">
+        <div class="block" style="border: 1px solid #000000;margin-bottom:10px;width:100%">
+            <div class="column-left" style="width: 28%; border-right: 1px solid #000000">
                 <div>
                     <img src="~/img/Logo INS - Blanco Negro.png" class="LogoRegional" />
                 </div>
             </div>
-            <div class="column-center2" style="margin-top: 15px !important; width: 38%">
+            <div class="column-center2" style="margin-top: 15px !important;width: 40%">
                 <div>
-                    <span style="font-size:large;text-transform:uppercase;font-family:Arial">FORMULARIO</span>
-                    <br />                    <br />                    <br />
+                    <span style="font-size: large; text-transform: uppercase; font-family: Arial">FORMULARIO</span>
+                    <br />                    <br /><br />
                     <span style="font-size:large;text-transform: uppercase;font-family: Arial">
-                        SALIDA DE MATERIALES POR LA PUERTA DEL  PATIO DE DESCARGA DEL LABORATORIO DE MICROBIOLOGÍA Y BIOMEDICINA
+                        SALIDA DE MATERIALES POR LA PUERTA DEL PATIO DE DESCARGA DEL LABORATORIO DE MICROBIOLOGÍA Y BIOMEDICINA
                     </span>
                 </div>
             </div>
-            <div class="column-right" style="width:32%">
+            <div class="column-right" style="width:30%">
                 <div>
                     <span style="font-size:large;text-transform:uppercase;font-family:Arial">FOR-CNSP-059</span><br />
-                    <span style="font-size:large;text-transform:uppercase;font-family:Arial">Edición Nº 02</span>
+                    <span style="font-size: large; text-transform: uppercase; font-family: Arial">Edición Nº 02</span>
                 </div>
             </div>
         </div>
@@ -41,44 +41,122 @@
     <br />
     <br />
     <div class="block">
-        <table width="100%">
+        <table width="900px">
             <tr>
-                <td style="font-size:small;text-transform:uppercase;font-family:Arial">Nombre del remitente</td>
-                <td colspan="4" style="font-size:small;text-transform:uppercase;font-family:Arial">qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq</td>
+                <td width="40%" class="fila">Nombre del remitente</td>
+                <td width="60%" class="fila">BLGO. JOSEPH HUAYRA NIQUEN</td>
             </tr>
             <tr>
-                <td style="font-size: small;text-transform: uppercase;font-family: Arial">
+                <td width="40%" class="fila">
                     Laboratorio del remitente
                 </td>
-                <td colspan="4" style="font-size:small;text-transform:uppercase;font-family:Arial">ADASDASDqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq</td>
+                <td width="60%" class="fila">LABORATORIO DE VIRUS RESPIRATORIO-CNSP</td>
             </tr>
             <tr>
-                <td style="font-size: small;text-transform: uppercase;font-family: Arial">
+                <td width="40%" class="fila">
                     Destinatario y/o lugar donde entregar
                 </td>
-                <td colspan="4" style="font-size:small;text-transform:uppercase;font-family:Arial">ASDASDASDASD</td>
+                <td width="60%" class="fila">@Model.Establecimiento</td>
             </tr>
             <tr>
-                <td style="font-size: small;text-transform: uppercase;font-family: Arial" ; width="40%">
+                <td width="40%" class="fila">
                     N° de documento de referencia para el envío de materiales y/ equipos
                 </td>
-                <td colspan="4" style="font-size:small;text-transform:uppercase;font-family:Arial">qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq</td>
+                <td width="60%" class="fila"></td>
             </tr>
             <tr>
-                <td colspan="5" style="text-align:center;font-size: medium;text-transform: uppercase;font-family: Arial">
-                    <span><b>Señalar el tipo de material a salir </b></span> <br />
-                    <span>(marcar con un aspa donde corresponda)</span>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="4" style="text-align:center;font-size: medium;text-transform: uppercase;font-family: Arial">
-                    <br />Insumos de laboratorio:  <span style="border: 1px solid #000000;margin-bottom: 10px;"><b>&nbsp;&nbsp;&nbsp;&nbsp;X&nbsp;&nbsp;&nbsp;&nbsp;</b></span>
-                </td>
-                <td colspan="1" style="text-align:center;font-size: medium;text-transform: uppercase;font-family: Arial">
-                    <br />Otros: <span style="border: 1px solid #000000;margin-bottom: 10px;height: 250px; color:white"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+                <td colspan="5" class="fila" style="text-align:center">
+                    <span><b><br />Señalar el tipo de material a salir </b></span> <br />
+                    <span>(marcar con un aspa donde corresponda)<br /></span>
                 </td>
             </tr>
         </table>
+        <div class="block">
+            <table width="900px">
+                <tr>
+                    <td class="fila" style="text-align: center"> <br />Insumos de laboratorio:  <span class="fila3"><b>&nbsp;&nbsp;&nbsp;&nbsp;X&nbsp;&nbsp;&nbsp;&nbsp;</b></span></td>
+                    <td class="fila" style="text-align: center"><br />Otros: <span class="fila3">  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br /></span></td>
+                </tr>
+            </table>
+
+            <table style="width: 900px">
+
+                <tr>
+                    <td class="fila" style="text-align:center; width: 70%" colspan="5"><b><br />Detallar Contenido del Material<br /></b></td>
+                    <td class="fila" style="text-align:center; width: 30%"><b><br />Cantidad/Unidad de Medida<br /></b></td>
+                </tr>
+                <tr>
+                    <td class="fila" style="width:70%" colspan="5">DISPOSABLE SPECIMEN COLLECTION TUBE, LOTE @Model.nroLoteMTV FECHA VCTO. @Model.fecVctoLote OC: @Model.nroOrdenCompra</td>
+                    <td class="fila" style="text-align: right; width: 30%">@Model.cantidadSolicitadoMtv UNIDADES</td>
+                </tr>
+                <tr>
+                    <td class="fila" style="width:70%" colspan="5"><br /><br /></td>
+                    <td class="fila" style="width:30%"><br /><br /></td>
+                </tr>
+                <tr>
+                    <td class="fila" style="width:70%" colspan="5"><br /><br /></td>
+                    <td class="fila" style="width:30%"><br /><br /></td>
+                </tr>
+                <tr>
+                    <td class="fila" style="width:70%" colspan="5"><br /><br /></td>
+                    <td class="fila" style="width:30%"><br /><br /></td>
+                </tr>
+                <tr>
+                    <td class="fila" style="width:70%" colspan="5"><br /><br /></td>
+                    <td class="fila" style="width:30%"><br /><br /></td>
+                </tr>
+                <tr>
+                    <td class="fila" style="width:70%" colspan="5"><br /><br /></td>
+                    <td class="fila" style="width:30%"><br /><br /></td>
+                </tr>
+                <tr>
+                    <td class="fila" style="width:70%" colspan="5"><br /><br /></td>
+                    <td class="fila" style="width:30%"><br /><br /></td>
+                </tr>
+                <tr>
+                    <td class="fila" style="width:70%" colspan="5"><br /><br /></td>
+                    <td class="fila" style="width:30%"><br /><br /></td>
+                </tr>
+                <tr>
+                    <td class="fila" style="width:70%" colspan="5"><br /><br /></td>
+                    <td class="fila" style="width:30%"><br /><br /></td>
+                </tr>
+                <tr>
+                    <td class="fila" style="width:70%" colspan="5"><br /><br /></td>
+                    <td class="fila" style="width:30%"><br /><br /></td>
+                </tr>
+                <tr>
+                    <td class="fila" style="width:70%" colspan="5" rowspan="2">LOS MEDIOS DE TRANSPORTE VIRAL, SERÁN UTILIZADOS EN TOMA DE MUESTRAS DE CASOS SOSPECHOSOS DE COVID 19, SEGÚN NORMATIVAS VIGENTES.</td>
+                    <td class="fila" style="width:30%"><br /><br /></td>
+                </tr>
+                <tr>
+                    <td class="fila" style="width:30%"><br /><br /></td>
+                </tr>
+            </table>
+            <table style="width: 900px">
+                <tr>
+                    <td style="text-align:center;width:50%" class="fila"><b>Fecha de Entrega del Material</b></td>
+                    <td style="text-align:center;width:50%" class="fila"><b>Nro de Guía del envío</b></td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;width:50%" class="fila">@Model.fechaRecojo</td>
+                    <td style="text-align:center;width:50%" class="fila">@Model.nroGuiaEnvio</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;width:50%" class="fila"><br /><br /><br /><br /><br /><br /><br /><br />FIRMA</td>
+                    <td style="text-align:center;width:50%" class="fila"><br /><br /><br /><br /><br /><br /><br /><br />FIRMA</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;width:50%" class="fila"><b>BLGO. JOSEPH HUAYRA NIQUEN</b></td>
+                    <td style="text-align:center;width:50%" class="fila"><b>BLGO. EVER CORDOVA DIAZ</b></td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;width:50%" class="fila"><b>Remitente y/o responsable del laboratorio</b></td>
+                    <td style="text-align:center;width:50%" class="fila"><b>Responsable del envío del material</b></td>
+                </tr>
+            </table>
+        </div>
+
     </div>
 </body>
 </html>
@@ -97,9 +175,10 @@
     }
 
     .column-right {
-        height: 100px;
+        height: 150px;
         line-height: 50px;
         margin-left: 3px;
+        border-left: 1px solid #000000;
     }
 
     .column-inacal {
@@ -146,5 +225,29 @@
         display: block;
         clear: both;
         page-break-after: always;
+    }
+
+    .fila {
+        border-spacing: 20px;
+        font-size: medium;
+        text-transform: uppercase;
+        font-family: Arial;
+    }
+
+    .fila2 {
+        border: 1px solid #000000;
+        margin-bottom: 10px;
+        height: 250px;
+        color: white;
+    }
+
+    .fila3 {
+        border: 1px solid #000000;
+        /*margin-bottom: 10px;*/
+    }
+
+    .fila4 {
+        border: 1px solid #000000;
+        margin-bottom: 10px;
     }
 </style>

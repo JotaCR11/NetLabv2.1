@@ -70,11 +70,11 @@ namespace BusinessLayer.Inventario
             }
         }
        
-        public void DespachoSolicitudMTV(SolicitudMTV solicitudMtv)
+        public void DespachoSolicitudMTV(DespachoMTV despachoMtv)
         {
             using (var InventarioDal = new InventarioDal())
             {
-                InventarioDal.DespachoSolicitudMTV(solicitudMtv);
+                InventarioDal.DespachoSolicitudMTV(despachoMtv);
             }
         }
 

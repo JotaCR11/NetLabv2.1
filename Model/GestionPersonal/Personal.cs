@@ -42,6 +42,7 @@ namespace Model.GestionPersonal
         public List<PersonalConocimiento> personalConocimientoList { get; set; }
         public List<PersonalExperienciaLaboral> personalExperienciaLaboralList { get; set; }
         public List<PersonalGradoInstruccion> personalGradoInstruccionList { get; set; }
+
     }
     [Serializable]
     public class PersonalGradoInstruccion : General
@@ -88,5 +89,42 @@ namespace Model.GestionPersonal
         public string tipoParticipacion { get; set; }
         public string nombreArchivo { get; set; }
         public string rutaArchivo { get; set; }
+    }
+    [Serializable]
+    public class Induccion : General
+    {
+        public Guid idPersonalInduccion { get; set; }
+        public Guid idPersonal { get; set; }
+        public int presentacionDG { get; set; }
+        public int presentacionResponsableCapaCNSP { get; set; }
+        public int presentacionResponsableCapaUGC { get; set; }
+        public int presentacionResponsableBioseguridad { get; set; }
+        public int presentacionResponsableDefCivil { get; set; }
+        public int presentacionResponsableSaludOcupa { get; set; }
+        public int presentacionResponsableLabAreaUnidad { get; set; }
+    }
+
+    [Serializable]
+    public class BandejaInduccion : General
+    {
+        public Guid idPersonalInduccion { get; set; }
+        public Guid idPersonal { get; set; }
+        public int presentacionDG { get; set; }
+        public int presentacionResponsableCapaCNSP { get; set; }
+        public int presentacionResponsableCapaUGC { get; set; }
+        public int presentacionResponsableBioseguridad { get; set; }
+        public int presentacionResponsableDefCivil { get; set; }
+        public int presentacionResponsableSaludOcupa { get; set; }
+        public int presentacionResponsableLabAreaUnidad { get; set; }
+
+        public int estadoLegajo { get; set; }
+        public int pConocimiento { get; set; }
+        public int pEntrenamiento { get; set; }
+        public int pEvaluacion { get; set; }
+        public int pExperienciaLaboral { get; set; }
+        public int pGradoInstruccion { get; set; }
+
+        public Personal xPersonal { get;set; }
+        public virtual List<BandejaInduccion> personalList { get; set; }
     }
 }
