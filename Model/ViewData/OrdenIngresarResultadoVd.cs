@@ -130,7 +130,7 @@ namespace Model.ViewData
 
         /*agregado YRCA*/
 
-        public string ConEdad { get; set; }
+        public string ConEdad { get; set; } 
         public string ConSexo { get; set; }
         public string ConDireccionPaciente { get; set; }
 
@@ -143,16 +143,16 @@ namespace Model.ViewData
         public Guid idOrdenExamen { get; set; }
         public string Telefono { get; set; }
         public string FormatoSolicitud { get; set; }
-        public TipoEstablecimiento TipoEESSTomaMuestra { get; set; }
+        public string TipoEESSTomaMuestra { get; set; }
         public string NombreEESSTipoMuestra { get; set; }
         public string LugarTomaMuestra
         {
-            get
-            {
-                var tipomuestra = TipoEESSTomaMuestra == TipoEstablecimiento.EmpresaMinera ? "Empresa Minera" : (TipoEESSTomaMuestra == TipoEstablecimiento.EmpresaVarios?"Empresa":TipoEESSTomaMuestra.ToString());
-                return TipoEESSTomaMuestra == TipoEstablecimiento.SinSeleccion ? string.Empty : string.Format("{0} {1}", tipomuestra, NombreEESSTipoMuestra);
-            }
-            set { }
+            get;
+            //{
+            //var tipomuestra = TipoEESSTomaMuestra == TipoEstablecimiento.EmpresaMinera ? "Empresa Minera" : (TipoEESSTomaMuestra == TipoEstablecimiento.EmpresaVarios?"Empresa":TipoEESSTomaMuestra.ToString());
+            //return TipoEESSTomaMuestra == TipoEstablecimiento.SinSeleccion ? string.Empty : string.Format("{0} {1}", tipomuestra, NombreEESSTipoMuestra);
+            //}
+            set;// { }
         }
 
         public OrdenIngresarResultadoVd()

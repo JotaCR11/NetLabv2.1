@@ -320,12 +320,13 @@ namespace NetLab.Controllers
                 dtExportData.Columns.Remove("tipoExamen");
                 dtExportData.Columns.Remove("FechaSiembraCultivo");
                 dtExportData.Columns.Remove("ConInstitucionOrigen");
-
-                dtExportData.TableName = "Registros";
                 dtExportData.Columns.Remove("ConFechaHoraRecepcionInsRom");
                 dtExportData.Columns.Remove("ConHoraRecepcionROM");
-                dtExportData.Columns.Remove("TipoEESSTomaMuestra");
-                dtExportData.Columns.Remove("NombreEESSTipoMuestra");
+                dtExportData.Columns.Remove("FormatoSolicitud");
+                dtExportData.Columns.Remove("LugarTomaMuestra");
+                dtExportData.Columns.Remove("numeroSolicitud");
+
+                dtExportData.TableName = "Registros";
                 switch (tipoUsuario)
                 {
                     case 1:
@@ -390,6 +391,8 @@ namespace NetLab.Controllers
                         dtExportData.Columns[22].ColumnName = "Edad";
                         dtExportData.Columns[23].ColumnName = "Direccion de Paciente";
                         dtExportData.Columns[24].ColumnName = "Telefono";
+                        dtExportData.Columns[25].ColumnName = "Lugar Toma Muestra";
+                        dtExportData.Columns[26].ColumnName = "Direccion de Toma de Muestra";
                         break;
 
                     case 5:
@@ -445,6 +448,8 @@ namespace NetLab.Controllers
                         dtExportData.Columns[45].ColumnName = "Genero";
                         dtExportData.Columns[46].ColumnName = "Direccion de Paciente";
                         dtExportData.Columns[47].ColumnName = "Telefono";
+                        dtExportData.Columns[48].ColumnName = "Lugar Toma Muestra";
+                        dtExportData.Columns[49].ColumnName = "Direccion de Toma de Muestra";
                         break;
                     case 67:
 
@@ -507,6 +512,8 @@ namespace NetLab.Controllers
                         dtExportData.Columns[18].ColumnName = "Edad";
                         dtExportData.Columns[19].ColumnName = "Sexo";
                         dtExportData.Columns[20].ColumnName = "Telefono";
+                        dtExportData.Columns[21].ColumnName = "Lugar Toma Muestra";
+                        dtExportData.Columns[22].ColumnName = "Direccion de Toma de Muestra";
                         break;
                     default:
                         dtExportData.Columns[0].ColumnName = "Fecha Solicitud";
@@ -550,6 +557,8 @@ namespace NetLab.Controllers
                         dtExportData.Columns[38].ColumnName = "Genero";
                         dtExportData.Columns[39].ColumnName = "Direccion de Paciente";
                         dtExportData.Columns[40].ColumnName = "Telefono";
+                        dtExportData.Columns[41].ColumnName = "Lugar Toma Muestra";
+                        dtExportData.Columns[42].ColumnName = "Direccion de Toma de Muestra";
                         break;
                 }
 

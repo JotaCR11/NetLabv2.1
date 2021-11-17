@@ -1403,6 +1403,8 @@ namespace NetLab.Controllers
 
                         lista.Add(analito);
                         //Registrar y Finalizar resultado
+                        ordenBl.RegistrarResultadosOrdenAnalito(lista, Logueado.idUsuario);
+
                     }
                     LstJsonRes.Clear();
                 }

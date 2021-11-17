@@ -32,7 +32,11 @@
 
     int idhla = (ViewBag.idhla == Model.Examenes[0].idExamen) ? 1 : 0;
 
-    int Secuenciacion = String.IsNullOrWhiteSpace(ViewBag.Secuenciacion)? 0 : 1;
+    int Secuenciacion = 0;
+    if (ViewBag.Secuenciacion != null)
+    {
+        Secuenciacion = ViewBag.Secuenciacion;
+    }
 
     if (Secuenciacion > 0)
     {
@@ -746,11 +750,7 @@
         @*<div style="height: 50px"></div>*@
         <div class="block">
             <div class="column2-left" style="margin-top: 25px !important;">
-                <div class="row">
-                    @*<span><b>cargo </b></span><label>nombresUsuario</label>
-                    <span><b>Verificador por: </b></span><label>Verificador</label>
-                    <br /><br />
-                    <span><b>Análisis Realizado por: </b></span><label>Analista</label>*@
+
                     @if (Model.CargoUsuarioEstablecimiento != null)
                     {
                         <span><b>@Model.CargoUsuarioEstablecimiento.cargo </b></span><label>@Model.CargoUsuarioEstablecimiento.nombresUsuario</label>
