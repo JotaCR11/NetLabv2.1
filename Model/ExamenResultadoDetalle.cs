@@ -38,6 +38,7 @@ namespace Model
         public string idExamen { get; set; }
         public string unidad { get; set; }
         public string idOrdenResultadoAnalito { get; set; }
+        public string idEnfermedad { get; set; }
     }
 
     [Serializable]

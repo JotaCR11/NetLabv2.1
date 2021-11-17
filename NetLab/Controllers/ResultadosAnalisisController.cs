@@ -586,20 +586,25 @@ namespace NetLab.Controllers
         /// <returns></returns>
         [HttpPost]
         public ActionResult RegistroResultados(Guid idOrden, Guid[] resultados, Guid[] idOrdenResultadoAnalito, Guid[] idAnalito,
-            string[] resultado, string[] observacion, int[] metodo, Guid[] ordenExamen, int[] estatusOrdenExamen, int ListaPlataforma)
+            string[] resultado, string[] observacion, int[] metodo, Guid[] ordenExamen, int[] estatusOrdenExamen, int[] ListaPlataforma)
         {
             // List<Models.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Models.AnalitoValues>>(Request.Form["jsonvalues"]);
             List<Model.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(Request.Form["jsonvalues"]);
             List<ObservacionesValues> deserializedObservaciones = JsonConvert.DeserializeObject<List<ObservacionesValues>>(Request.Form["observacionesjsonvalues"]);
-            DateTime? fecharesultado = null;
+            //DateTime? fecharesultado = null;
             //bool idEESSNaval = EstablecimientoSeleccionado.IdEstablecimiento == 12127;
             //if (idEESSNaval)
             //{
             //    fecharesultado = DateTime.Parse(Request.Form["fechaResultado"]);
             //}
-
+            var deserializedObjectList = new List<List<Model.AnalitoValues>>();
+            deserializedObject.ForEach(item =>
+            {
+                deserializedObjectList.Add(new List<Model.AnalitoValues>() { item });
+            });
             List<AnalitoOpcionResultado> resul = null;
-            string convResultado = "";
+            //string _convResultado = "";
+            List<string> convResultado = new List<string>();
             string interpretacion = "";
 
             if (deserializedObject == null || !deserializedObject.Any())
@@ -608,9 +613,13 @@ namespace NetLab.Controllers
             }
             else
             {
-                resul = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(deserializedObject);
-                convResultado = new OrdenDal().RetornaResultado(resul);
-                interpretacion = InterpretacionResultado(ordenExamen, resul);
+                for (int i = 0; i < deserializedObjectList.Count; i++)
+                {
+                    resul = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(deserializedObjectList[i]);
+                    string _convResultado = new OrdenDal().RetornaResultado(resul);
+                    convResultado.Add(_convResultado);
+                    //interpretacion = InterpretacionResultado(ordenExamen, resul);
+                }    
             }
 
             var ordenBl = new IngresoResultadosBl();
@@ -634,7 +643,7 @@ namespace NetLab.Controllers
                     var ordenResultadoAnalito = ordenBl.GetOrdenResultadoAnalito(ordenExamen[i]);
 
                     var lista = new List<OrdenResultadoAnalito>();
-                    foreach (var item in deserializedObject.GroupBy(x => x.IdOrdenResultadoAnalito))
+                    foreach (var item in deserializedObjectList[i].GroupBy(x => x.IdOrdenResultadoAnalito))
                     {
                         string serializedObject = JsonConvert.SerializeObject(item.ToList());
 
@@ -644,9 +653,9 @@ namespace NetLab.Controllers
                             resultado = serializedObject,
                             idExamenMetodo = idExamenMetodo,
                             observacion = deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent : string.Empty,
-                            convResultado = convResultado,
+                            convResultado = convResultado[i],
                             interpretacion = interpretacion,
-                            Plataforma = ListaPlataforma
+                            Plataforma = ListaPlataforma[i]
                         };
 
                         //if (idEESSNaval)
@@ -675,7 +684,7 @@ namespace NetLab.Controllers
                                 idOrdenResultadoAnalisis = ordenResultadoAnalito[0],
                                 idAnalisis = item.idAnalitoCabeceraVariable,
                                 idSecuencia = 1,
-                                convResultado = (item.idAnalitoCabeceraVariable == 1 || item.idAnalitoCabeceraVariable == 2) ? convResultado : item.Glosa
+                                convResultado = (item.idAnalitoCabeceraVariable == 1 || item.idAnalitoCabeceraVariable == 2) ? convResultado[i] : item.Glosa
                             };
                             detalle.Add(analitoDetalle);
                         }

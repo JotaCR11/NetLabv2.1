@@ -125,7 +125,7 @@ namespace NetLab.Controllers
                     //ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
                 }
-                else if (examenes.Count() > 0)
+                else if (examenes.FirstOrDefault().idEnfermedad == "1005684" || examenes.FirstOrDefault().idEnfermedad == "1005685")
                 {
                     vista = "ReporteResultadosDiabetes";
                 }
@@ -337,7 +337,7 @@ namespace NetLab.Controllers
                     //ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
                 }
-                else if (examenes.Count() > 0)
+                else if (examenes.FirstOrDefault().idEnfermedad == "1005684" || examenes.FirstOrDefault().idEnfermedad == "1005685")
                 {
                     vista = "ReporteResultadosDiabetes";
                 }
@@ -529,10 +529,6 @@ namespace NetLab.Controllers
 
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
                 string vista = "Index";
-                if (examenes.Count() > 0)
-                {
-                    vista = "ReporteResultadosDiabetes";
-                }
                 return new ViewAsPdf(vista, model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",

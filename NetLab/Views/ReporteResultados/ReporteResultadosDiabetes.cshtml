@@ -411,7 +411,7 @@
                                                 <td> @row.metodo</td>
                                             }
                                         }
-                                        <td align="left">
+                                        <td align="center">
                                             @{
                                                 string GlosaPadre = "";
                                                 var CodigoParent = "";
@@ -651,12 +651,12 @@
                         RESULTADO: IgG REACTIVO
                     </div>*@
             </div><br /><br /><br />
-            if (!string.IsNullOrWhiteSpace(mensajeobservacion))
+            @*if (!string.IsNullOrWhiteSpace(mensajeobservacion))
             {
                 <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
                     <p style="font-weight:bold;">@mensajeobservacion</p>
                 </div><br />
-            }
+            }*@
         }
 
         @*<br />
@@ -674,22 +674,22 @@
         <div class="block">
             <div class="column2-left" style="margin-top: 25px !important;">
                 <div class="row">
-                    @if (Model.CargoUsuarioEstablecimiento != null)
+                    @*@if (Model.CargoUsuarioEstablecimiento != null)
                     {
                         <span><b>@Model.CargoUsuarioEstablecimiento.cargo </b></span><label>@Model.CargoUsuarioEstablecimiento.nombresUsuario</label>
                     }
-                    <br /><br />
+                    <br /><br />*@
 
-                    @if (Model.Examenes.FirstOrDefault().iPruebaRapida == 1)
+                    @if (Model.Examenes.Where(x=>x.iPruebaRapida==1).Count()>0)
                     {
                         <span><b>Prueba realizada por: </b></span><label>@Model.Examenes.FirstOrDefault().EjecutorPr</label>
                     }
-                    else
+                    @*else
                     {
                         <span><b>Verificador por: </b></span><label>@Model.Examenes.FirstOrDefault().Verificador</label>
                         <br /><br />
                         <span><b>Análisis Realizado por: </b></span><label>@Model.Examenes.FirstOrDefault().Analista</label>
-                    }
+                    }*@
 
                 </div>
             </div>
