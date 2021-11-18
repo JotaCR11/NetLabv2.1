@@ -1803,6 +1803,18 @@ namespace DataLayer
                                 obj.Telefono = reader["celular1"].ToString();
                                 obj.TipoEESSTomaMuestra = reader["TipoEESSTomaMuestra"].ToString();
                                 obj.NombreEESSTipoMuestra = reader["NombreEESSTipoMuestra"].ToString();
+                                obj.DepReniecPaciente = reader["DepPacReniec"].ToString();
+                                obj.ProvReniecPaciente = reader["ProvPacReniec"].ToString();
+                                obj.DistReniecPaciente = reader["DistPacReniec"].ToString();
+
+                                obj.DepActualPaciente = reader["DepPacActual"].ToString();
+                                obj.ProvActualPaciente = reader["ProvPacActual"].ToString();
+                                obj.DistActualPaciente = reader["DistPacActual"].ToString();
+
+                                obj.celular2 = reader["celular2"].ToString();
+                                obj.telefono= reader["telefonoFijo"].ToString();
+
+                                obj.direccionReniec = reader["DireccionReniecPaciente"].ToString();
                                 listaOrdenes.Add(obj);
                             }
                         }
