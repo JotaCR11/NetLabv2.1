@@ -605,7 +605,8 @@ namespace NetLab.Controllers
             List<AnalitoOpcionResultado> resul = null;
             //string _convResultado = "";
             List<string> convResultado = new List<string>();
-            string interpretacion = "";
+            //string interpretacion = "";
+            List<string> interpretacion = new List<string>();
 
             if (deserializedObject == null || !deserializedObject.Any())
             {
@@ -618,7 +619,8 @@ namespace NetLab.Controllers
                     resul = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(deserializedObjectList[i]);
                     string _convResultado = new OrdenDal().RetornaResultado(resul);
                     convResultado.Add(_convResultado);
-                    //interpretacion = InterpretacionResultado(ordenExamen, resul);
+                    string _interpretacion = InterpretacionResultado(ordenExamen, resul);
+                    interpretacion.Add(_interpretacion);
                 }    
             }
 
@@ -654,7 +656,7 @@ namespace NetLab.Controllers
                             idExamenMetodo = idExamenMetodo,
                             observacion = deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent : string.Empty,
                             convResultado = convResultado[i],
-                            interpretacion = interpretacion,
+                            interpretacion = interpretacion[i],
                             Plataforma = ListaPlataforma[i]
                         };
 
