@@ -1,0 +1,115 @@
+﻿@model Model.GestionPersonal.BandejaInduccion
+@{
+    ViewBag.Title = "Inducción";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+
+
+@using (Html.BeginForm("InduccionPersonal", "GestionPersonal", FormMethod.Post))
+{
+    <fieldset class="default">
+        <legend class="default">Registro de Inducción de Personal</legend>
+        <div id="dvBusquedaUsuario2">
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Fecha Inicio:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.TextBox("fecIni", (string)ViewBag.fecIni, new { @class = "form-control cmbxBusqueda ValidateLength" })
+                    </div>
+                    @Html.Label("Fecha Fin:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.TextBox("fecFin", (string)ViewBag.fecFin, new { @class = "form-control cmbxBusqueda ValidateLength" })
+                    </div>
+                    @Html.Label("Nro Documento:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.TextBox("nroDocumento", (string)ViewBag.nroDocumento, new { @class = "form-control ValidateLength" })
+                    </div>
+                </div>
+            </div>
+            99999999
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Apellido Paterno:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.TextBox("ApePat", (string)ViewBag.ApePat, new { @class = "form-control cmbxBusqueda ValidateLength" })
+                    </div>
+                    @Html.Label("Apellido Materno:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.TextBox("ApeMat", (string)ViewBag.ApeMat, new { @class = "form-control cmbxBusqueda ValidateLength" })
+                    </div>
+                    @Html.Label("Nombres:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.TextBox("Nombres", (string)ViewBag.Nombres, new { @class = "form-control cmbxBusqueda ValidateLength" })
+                    </div>
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-md-offset-5 col-lg-3 col-lg-offset-5">
+                        <br />
+                        <button class="btn btn-primary" id="btnBuscarPersonal" value="Buscar" type="submit"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                    </div><br /><br />
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <br />
+}
+@foreach (var item in Model.personalList)
+{
+    <thead>
+        <tr>
+            <th>Todos<input type="checkbox" name="chkAll" id="chkAll" /></th>
+            <th>
+                Nombres
+            </th>
+            <th>
+                Apellido Paterno
+            </th>
+            <th>
+                Apellido Materno
+            </th>
+            <th>
+                Estado Legajo
+            </th>
+            <th>
+                Asignar Personal
+            </th>
+            <th>
+                Descargar Archivo
+            </th>
+        </tr>
+    </thead>
+    <tr>
+        <td style="text-align:center">
+            <input type="checkbox" class="chckbxPersonalIds" id="chckbxPersonalIds" name="chckbxPersonalIds" value="@item.idPersonal" />
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.xPersonal.nombres)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.xPersonal.apellidoPaterno)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.xPersonal.apellidoPaterno)
+        </td>
+        <td>
+            @if (item.estadoLegajo == 0)
+            {
+                <span>@Html.Raw("INCOMPLETO")</span>
+            }
+            else
+            {
+                <span>@Html.Raw("COMPLETO")</span>
+            }
+        </td>
+        <td>
+            <a href="@(Url.Action("AsignarAreaLab", "GestionPersonal", new { idPersonal = item.idPersonal, estadoLegajo = item.estadoLegajo }))" class="@("lnkForm")" target="_blank">
+                <img src="~/img/imgPdf.gif" />
+            </a>
+        </td>
+        <td>
+            <a href="@(Url.Action("DescargarPdfInduccion", "GestionPersonal", new { idPersonal = item.idPersonal, estadoLegajo = item.estadoLegajo  }))" class="@("lnkForm")" target="_blank">
+                <img src="~/img/imgPdf.gif" />
+            </a>
+        </td>
+    </tr>
+}

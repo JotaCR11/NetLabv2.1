@@ -154,19 +154,22 @@ namespace DataLayer.InventarioMTV
                 throw (ex);
             }
         }
-        public void DespachoSolicitudMTV(SolicitudMTV solicitudMtv)
+        public void DespachoSolicitudMTV(DespachoMTV despachoMtv)
         {
-            var objCommand = GetSqlCommand("pNLU_solicitudMTVRecojo");
+            //nuevo SP para desapacho
+            var objCommand = GetSqlCommand("pNLU_DespachoSolicitudMTVRecojo");
 
-            InputParameterAdd.Guid(objCommand, "idSolicitudMtv", solicitudMtv.idSolicitudMTV);
-            InputParameterAdd.VarBinary(objCommand, "imgDocumentoIdentidadRecojo", solicitudMtv.imgDocumentoIdentidadRecojo);
-            InputParameterAdd.DateTime(objCommand, "fechaRecojo", DateTime.Parse(solicitudMtv.fechaRecojo));
-            InputParameterAdd.DateTime(objCommand, "fecVctoLote", DateTime.Parse(solicitudMtv.fecVctoLote));
-            InputParameterAdd.Varchar(objCommand, "nroOficio", solicitudMtv.nroOficio);
-            InputParameterAdd.Varchar(objCommand, "nroGuiaEnvio", solicitudMtv.nroGuiaEnvio);
-            InputParameterAdd.Varchar(objCommand, "nroOrdenCompra", solicitudMtv.nroOrdenCompra);
-            InputParameterAdd.Varchar(objCommand, "nroPecosa", solicitudMtv.nroPecosa);
-
+            InputParameterAdd.Guid(objCommand, "idSolicitudMtv", despachoMtv.idSolicitudMTV);
+            InputParameterAdd.VarBinary(objCommand, "imgDocumentoIdentidadRecojo", despachoMtv.imgDocumentoIdentidadRecojo);
+            InputParameterAdd.DateTime(objCommand, "fechaRecojo", DateTime.Parse(despachoMtv.fechaRecojo));
+            InputParameterAdd.DateTime(objCommand, "fecVctoLote", DateTime.Parse(despachoMtv.fecVctoLote));
+            InputParameterAdd.Varchar(objCommand, "nroOficio", despachoMtv.nroOficio);
+            InputParameterAdd.Varchar(objCommand, "nroGuiaEnvio", despachoMtv.nroGuiaEnvio);
+            InputParameterAdd.Varchar(objCommand, "nroOrdenCompra", despachoMtv.nroOrdenCompra);
+            InputParameterAdd.Varchar(objCommand, "nroPecosa", despachoMtv.nroPecosa);
+            InputParameterAdd.Varchar(objCommand, "nroLoteMTV", despachoMtv.nroLoteMTV);
+            InputParameterAdd.Varchar(objCommand, "NroDocCourier", despachoMtv.NroDocCourier);
+            
             try
             {
                 ExecuteNonQuery(objCommand);
@@ -181,7 +184,7 @@ namespace DataLayer.InventarioMTV
             var objCommand = GetSqlCommand("pNLS_SeguimientoMtv");
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
             InputParameterAdd.Varchar(objCommand, "codigoSolicitud", NroSolicitud);
-            return objCommand.ExecuteScalar().ToString(); ;
+            return objCommand.ExecuteScalar().ToString();
         }
         public List<EstablecimientoMTV> EstablecimientoMTV(string nombre)
         {

@@ -33,6 +33,23 @@ namespace Model.InventarioMTV
         public string institucionPersonalRecojo { get; set; }
         public string datosPersonalRecojo { get; set; }
         public string nroDocumentoIdentidadPersonalRecojo { get; set; }
+
+        
+    }
+    public class DespachoMTV : General
+    {
+        public Guid idDistribucionMTV { get; set; }
+        public Guid idSolicitudMTV { get; set; }
+        public string nroOficio { get; set; }
+        public string nroGuiaEnvio { get; set; }
+        public string fecVctoLote { get; set; }
+        public string nroOrdenCompra { get; set; }
+        public string nroPecosa { get; set; }
+        public string nroLoteMTV { get; set; }
+        public string cantidadAsignadoMtv { get; set; }
+        public byte[] imgDocumentoIdentidadRecojo { get; set; }
+        public string fechaRecojo { get; set; }
+        public string NroDocCourier { get; set; }
     }
     public class SolicitudMTV : General
     {
@@ -55,12 +72,7 @@ namespace Model.InventarioMTV
 
         public int Pecosa { get; set; }
 
-        public string nroOficio { get; set; }
-        public string nroGuiaEnvio { get; set; }
-        public string fecVctoLote { get; set; }
-        public string nroOrdenCompra { get; set; }
-        public string nroPecosa { get; set; }
-        public string nroLoteMTV { get; set; }
+        
     }
     public class ObservacionMTV: General
     {
