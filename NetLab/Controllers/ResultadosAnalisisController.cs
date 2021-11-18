@@ -597,16 +597,9 @@ namespace NetLab.Controllers
             //{
             //    fecharesultado = DateTime.Parse(Request.Form["fechaResultado"]);
             //}
-            var deserializedObjectList = new List<List<Model.AnalitoValues>>();
-            deserializedObject.ForEach(item =>
-            {
-                deserializedObjectList.Add(new List<Model.AnalitoValues>() { item });
-            });
             List<AnalitoOpcionResultado> resul = null;
-            //string _convResultado = "";
-            List<string> convResultado = new List<string>();
-            //string interpretacion = "";
-            List<string> interpretacion = new List<string>();
+            string convResultado = "";
+            string interpretacion = "";
 
             if (deserializedObject == null || !deserializedObject.Any())
             {
@@ -614,14 +607,9 @@ namespace NetLab.Controllers
             }
             else
             {
-                for (int i = 0; i < deserializedObjectList.Count; i++)
-                {
-                    resul = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(deserializedObjectList[i]);
-                    string _convResultado = new OrdenDal().RetornaResultado(resul);
-                    convResultado.Add(_convResultado);
-                    string _interpretacion = InterpretacionResultado(ordenExamen, resul);
-                    interpretacion.Add(_interpretacion);
-                }    
+                resul = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(deserializedObject);
+                convResultado = new OrdenDal().RetornaResultado(resul);
+                interpretacion = InterpretacionResultado(ordenExamen, resul);
             }
 
             var ordenBl = new IngresoResultadosBl();
@@ -645,7 +633,7 @@ namespace NetLab.Controllers
                     var ordenResultadoAnalito = ordenBl.GetOrdenResultadoAnalito(ordenExamen[i]);
 
                     var lista = new List<OrdenResultadoAnalito>();
-                    foreach (var item in deserializedObjectList[i].GroupBy(x => x.IdOrdenResultadoAnalito))
+                    foreach (var item in deserializedObject.GroupBy(x => x.IdOrdenResultadoAnalito))
                     {
                         string serializedObject = JsonConvert.SerializeObject(item.ToList());
 
@@ -655,8 +643,8 @@ namespace NetLab.Controllers
                             resultado = serializedObject,
                             idExamenMetodo = idExamenMetodo,
                             observacion = deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent : string.Empty,
-                            convResultado = convResultado[i],
-                            interpretacion = interpretacion[i],
+                            convResultado = convResultado,
+                            interpretacion = interpretacion,
                             Plataforma = ListaPlataforma[i]
                         };
 
@@ -686,7 +674,7 @@ namespace NetLab.Controllers
                                 idOrdenResultadoAnalisis = ordenResultadoAnalito[0],
                                 idAnalisis = item.idAnalitoCabeceraVariable,
                                 idSecuencia = 1,
-                                convResultado = (item.idAnalitoCabeceraVariable == 1 || item.idAnalitoCabeceraVariable == 2) ? convResultado[i] : item.Glosa
+                                convResultado = (item.idAnalitoCabeceraVariable == 1 || item.idAnalitoCabeceraVariable == 2) ? convResultado : item.Glosa
                             };
                             detalle.Add(analitoDetalle);
                         }
