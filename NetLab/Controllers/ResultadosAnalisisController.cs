@@ -591,6 +591,13 @@ namespace NetLab.Controllers
             // List<Models.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Models.AnalitoValues>>(Request.Form["jsonvalues"]);
             List<Model.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(Request.Form["jsonvalues"]);
             List<ObservacionesValues> deserializedObservaciones = JsonConvert.DeserializeObject<List<ObservacionesValues>>(Request.Form["observacionesjsonvalues"]);
+
+            List<MetodoPlataformaValues> metodoPlataforma = new List<MetodoPlataformaValues>();
+            metodoPlataforma.ForEach(item =>
+            {
+                metodoPlataforma.Add(new MetodoPlataformaValues() { idOrdenExamen=item.idOrdenExamen,Metodo=item.Metodo,Plataforma=item.Plataforma});
+            });
+
             //DateTime? fecharesultado = null;
             //bool idEESSNaval = EstablecimientoSeleccionado.IdEstablecimiento == 12127;
             //if (idEESSNaval)
@@ -626,6 +633,7 @@ namespace NetLab.Controllers
                     if (!resultados.Contains(ordenExamen[i])) continue;
 
                     var idExamenMetodo = 0;
+                    var idPlataforma = 0;
 
                     if (metodo != null && metodo[disabledCount - 1] > -1)
                         idExamenMetodo = metodo[disabledCount - 1];
@@ -634,7 +642,7 @@ namespace NetLab.Controllers
 
                     var lista = new List<OrdenResultadoAnalito>();
                     foreach (var item in deserializedObject.GroupBy(x => x.IdOrdenResultadoAnalito))
-                    {
+                    {                           
                         string serializedObject = JsonConvert.SerializeObject(item.ToList());
 
                         var analito = new OrdenResultadoAnalito
@@ -645,7 +653,7 @@ namespace NetLab.Controllers
                             observacion = deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent : string.Empty,
                             convResultado = convResultado,
                             interpretacion = interpretacion,
-                            Plataforma = ListaPlataforma[i]
+                            Plataforma = idPlataforma
                         };
 
                         //if (idEESSNaval)
@@ -657,7 +665,6 @@ namespace NetLab.Controllers
                         {
                             analito.observacion = deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent;
                         }
-
                         lista.Add(analito);
                     }
                     ordenBl.RegistrarResultadosOrdenAnalito(lista, Logueado.idUsuario);
@@ -1835,6 +1842,60 @@ namespace NetLab.Controllers
             return false;
         }
         #endregion
+
+        [HttpPost]
+        public ActionResult RegistroResultadosPR(Guid idOrden, Guid[] resultados, Guid[] idOrdenResultadoAnalito, Guid[] idAnalito,
+            string[] resultado, string[] observacion, int[] metodo, Guid[] ordenExamen, int[] estatusOrdenExamen, int[] ListaPlataforma)
+        {
+            List<Model.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(Request.Form["jsonvalues"]);
+            List<ObservacionesValues> deserializedObservaciones = JsonConvert.DeserializeObject<List<ObservacionesValues>>(Request.Form["observacionesjsonvalues"]);
+            string convResultado = "";
+            string interpretacion = "";
+
+            if (deserializedObject == null || !deserializedObject.Any())
+            {
+                return PartialView("Blank");
+            }
+
+            var ordenBl = new IngresoResultadosBl();
+            var detalleAnalitoBl = new DetalleAnalitoBl();
+
+            var disabledCount = 0;
+            var idExamenMetodo = 0;
+            var idPlataforma = 0;
+
+            var lista = new List<OrdenResultadoAnalito>();
+            foreach (var item in deserializedObject.GroupBy(x => x.IdOrdenResultadoAnalito))
+            {
+                disabledCount = disabledCount + 1;
+                if (metodo != null && metodo[disabledCount - 1] > -1)
+                {
+                    idExamenMetodo = metodo[disabledCount - 1];
+                    idPlataforma = ListaPlataforma[disabledCount - 1];
+                }
+                    
+                string serializedObject = JsonConvert.SerializeObject(item.ToList());
+
+                var analito = new OrdenResultadoAnalito
+                {
+                    idOrdenResultadoAnalisis = item.Key,
+                    resultado = serializedObject,
+                    idExamenMetodo = idExamenMetodo,
+                    observacion = deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent : string.Empty,
+                    convResultado = convResultado,
+                    interpretacion = interpretacion,
+                    Plataforma = idPlataforma
+                };
+
+                if (deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key))
+                {
+                    analito.observacion = deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent;
+                }
+                lista.Add(analito);
+            }
+            ordenBl.RegistrarResultadosOrdenAnalito(lista, Logueado.idUsuario);
+            return PartialView("Blank");
+        }
     }
 
 }
