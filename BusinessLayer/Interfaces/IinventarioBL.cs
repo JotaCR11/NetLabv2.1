@@ -25,5 +25,6 @@ namespace BusinessLayer.Interfaces
         List<MonitoreoMTV> MonitoreoInventarioMTV(string Establecimiento, DateTime fechaDesde, DateTime fechaHasta);
         //
         void RegistrarObservacionMTV(ObservacionMTV ObservacionMTV);
+        DespachoMTV FOR059_DespachoMTV(Guid idSolicitudMtv);
     }
 }

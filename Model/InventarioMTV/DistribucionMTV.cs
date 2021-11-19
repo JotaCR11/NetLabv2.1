@@ -47,9 +47,11 @@ namespace Model.InventarioMTV
         public string nroPecosa { get; set; }
         public string nroLoteMTV { get; set; }
         public string cantidadAsignadoMtv { get; set; }
+        public string cantidadSolicitadoMtv { get; set; }
         public byte[] imgDocumentoIdentidadRecojo { get; set; }
         public string fechaRecojo { get; set; }
         public string NroDocCourier { get; set; }
+        public string Establecimiento { get; set; }
     }
     public class SolicitudMTV : General
     {
