@@ -350,16 +350,6 @@ namespace NetLab.Controllers
 
         public ActionResult ImprimirSalidaFor059Pdf(string idSolicitudMTV)
         {
-
-            //var lab = _laboratorioBl.GetLaboratorioById(EstablecimientoSeleccionado.IdEstablecimiento);
-            //GetClientLogo(lab.IdLaboratorio);
-            //var reporteSolictudMtv = new SolicitudPDF
-            //{
-            //    laboratorio = lab,
-            //    UsuarioRegistro = Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno,
-            //    NroMtvSolicitado = canitdadSolicitudMTV
-            //};
-            var Solicitud = _IinventarioBL.getSolicitudMTV(Guid.Parse(idSolicitudMTV));
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--print-media-type " +
                                                       "--header-spacing \"0\" " +
@@ -367,11 +357,11 @@ namespace NetLab.Controllers
                                                       "--footer-spacing \"10\" " +
                                                       "--footer-line  " +
                                                       "--footer-font-size \"10\" ", footer);
-            return new ViewAsPdf("ModeloFOR_CNSP_059", Solicitud)
+            return new ViewAsPdf("ModeloFOR_CNSP_059", _IinventarioBL.FOR059_DespachoMTV(Guid.Parse(idSolicitudMTV)))
             {
                 CustomSwitches = customSwitches,
                 PageSize = Rotativa.Options.Size.A4,
-                FileName = "FOR-CNSP-059Ed.02.pdf",
+                FileName = "FOR-CNSP-059.pdf",
                 PageOrientation = Orientation.Portrait,
                 PageMargins = new Margins(10, 20, 20, 20)
             };

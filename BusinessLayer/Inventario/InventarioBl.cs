@@ -108,5 +108,12 @@ namespace BusinessLayer.Inventario
                 InventarioDal.RegistrarObservacionMTV(ObservacionMTV);
             }
         }
+        public DespachoMTV FOR059_DespachoMTV(Guid idSolicitudMtv)
+        {
+            using (var InventarioDal = new InventarioDal())
+            {
+                return InventarioDal.FOR059_DespachoMTV(idSolicitudMtv);
+            }
+        }
     }
 }

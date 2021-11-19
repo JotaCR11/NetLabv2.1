@@ -231,5 +231,26 @@ namespace DataLayer.InventarioMTV
                 throw (ex);
             }
         }
+        public DespachoMTV FOR059_DespachoMTV(Guid idSolicitudMtv)
+        {
+            var objCommand = GetSqlCommand("pNLS_FOR059_DespachoMTV");
+
+            InputParameterAdd.Guid(objCommand, "idSolicitudMtv", idSolicitudMtv);
+
+            return Execute(objCommand).AsEnumerable().Select(row => new DespachoMTV()
+            {
+                cantidadSolicitadoMtv = Converter.GetString(row, "cantidadSolicitudMTV"),
+                nroOficio = Converter.GetString(row, "nroOficio"),
+                nroGuiaEnvio = Converter.GetString(row, "nroGuiaEnvio"),
+                fecVctoLote = Converter.GetString(row, "fecVctoLote"),
+                nroOrdenCompra = Converter.GetString(row, "nroOrdenCompra"),
+                nroPecosa = Converter.GetString(row, "nroPecosa"),
+                nroLoteMTV = Converter.GetString(row, "nroLoteMTV"),
+                cantidadAsignadoMtv = Converter.GetString(row, "cantidadAsignadoMtv"),
+                fechaRecojo = Converter.GetString(row, "fechaRecojo"),
+                NroDocCourier = Converter.GetString(row, "NroDocCourier"),
+                Establecimiento = Converter.GetString(row, "establecimiento"),
+            }).ToList().FirstOrDefault();
+        }
     }
 }
