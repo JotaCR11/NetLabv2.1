@@ -154,7 +154,7 @@
                         <td>
                             @if (examen.Plataformas.Count > 0)
                             {
-                                <select id="ListaPlataforma" name="ListaPlataforma" class="form-control ListaPlataforma" @disable>
+                                <select id="ListaPlataforma" name="ListaPlataforma[]" class="form-control ListaPlataforma" data-ora="@examen.idOrdenResultadoAnalito" @disable>
                                     <option value="-1">Seleccione</option>
                                     @foreach (var plataforma in examen.Plataformas)
                                     {

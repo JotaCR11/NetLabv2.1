@@ -408,18 +408,19 @@ $(document).ready(function () {
             //    jAlert("Por favor, llene todos los resultados.", "Alerta!");
             //}
         });
-        //debugger;
+        debugger;
         $.each(document.getElementsByClassName("observacion"), function (i, item) {
             observaciones.push({ "IdOrdenResultadoAnalito": item.dataset.idordenresultadoanalito, "ObservacionContent": item.value });
         });
-        //console.log("metodo:", document.getElementsByClassName("metodoplataforma"));
+
         $.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
             //console.log(item.id, $("tr." + item.id + " .ListaPlataforma"));
             //console.log("plataforma: ", $("tr." + item.id + " #ListaPlataforma").val());
-            console.log("test: ", $("tr." + item.value));
-            metodos.push({ "IdOrdenResultadoAnalito": item.id, "Metodo": item.value, "Plataforma": $("tr." + item.value + " .ListaPlataforma").val() });
+            //console.log("test: ", $("tr." + item.value));
+            //console.log("item.id: ", item.id);
+            //console.log($("select[data-ora='" + item.id + "']").val());
+            metodos.push({ "IdOrdenResultadoAnalito": item.id, "Metodo": item.value, "Plataforma": $("select[data-ora='" + item.id + "']").val() });
         });
-        return false;
         $.each(document.getElementsByClassName("classInputtext"), function (i, item) {
             if (item.dataset.optid == 4036 || item.dataset.optid == 4043 || item.dataset.optid == 4040) {
                 if (Number.isNaN(Number.parseFloat(item.value))) {
@@ -546,6 +547,15 @@ $(document).ready(function () {
             observaciones.push({ "IdOrdenResultadoAnalito": item.dataset.idordenresultadoanalito, "ObservacionContent": item.value });
         });
 
+        $.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
+            //console.log(item.id, $("tr." + item.id + " .ListaPlataforma"));
+            //console.log("plataforma: ", $("tr." + item.id + " #ListaPlataforma").val());
+            //console.log("test: ", $("tr." + item.value));
+            //console.log("item.id: ", item.id);
+            //console.log($("select[data-ora='" + item.id + "']").val());
+            metodos.push({ "IdOrdenResultadoAnalito": item.id, "Metodo": item.value, "Plataforma": $("select[data-ora='" + item.id + "']").val() });
+        });
+
         $.each(document.getElementsByClassName("classInputtext"), function (i, item) {
             if (item.dataset.optid == 4036 || item.dataset.optid == 4043 || item.dataset.optid == 4040) {
                 if (Number.isNaN(Number.parseFloat(item.value))) {
@@ -596,6 +606,7 @@ $(document).ready(function () {
 
         document.getElementById("jsonvalues").value = JSON.stringify(jsonvalues);
         document.getElementById("observacionesjsonvalues").value = JSON.stringify(observaciones);
+        document.getElementById("metodosjsonvalues").value = JSON.stringify(metodos);
         console.log(observaciones);
 
         var ok = false;

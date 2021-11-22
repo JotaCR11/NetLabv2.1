@@ -191,7 +191,10 @@ $(document).ready(function () {
         });
 
         $.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
-            metodos.push({ "idOrdenExamen": item.id, "Metodo": item.value, "Plataforma": $("tr." + item.id + " ListaPlataforma").val() });
+            //console.log("test: ", $("tr." + item.value));
+            //console.log("item.id: ", item.id);
+            //console.log($("select[data-ora='" + item.id + "']").val());
+            metodos.push({ "IdOrdenResultadoAnalito": item.id, "Metodo": item.value, "Plataforma": $("select[data-ora='" + item.id + "']").val() });
         });
 
         $.each(document.getElementsByClassName("classInputtext"), function (i, item) {
