@@ -486,6 +486,264 @@
         <br /><br /><br />
         @if (Model.Examenes.Count > 5)
         {
+
+            if (inacal == 1)
+            {
+                <div id="header" class="block">
+                    <div class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
+                        <div class="column-inacal" style="padding-left:30px;padding-top:20px;float:left;">
+                            <h2><b>LABORATORIO ACREDITADO POR EL ORGANISMO DE ACREDITACIÓN</b></h2>
+                            <h2><b>INACAL - DA CON REGISTRO N° LClin - 003</b></h2>
+                        </div>
+                        <div class="column-right" style="padding-top:15px;float:right;">
+                            <img src="~/img/LogoInacal.jpg" />
+                        </div>
+                    </div>
+                </div>
+            }
+            <div id="header" class="block">
+                <div class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
+                    <div class="column-left" style="width:30%">
+                        @if (Model.Laboratorio.LogoRegional != null && Model.Laboratorio.Estado == 1)
+                        {
+                            <img src="@ViewBag.ImageLogReg" class="LogoRegional" />
+                        }
+
+                    </div>
+                    <div class="column-center" style="margin-top: 15px !important;width:38%">
+                        <div>
+                            @if (Model.Laboratorio.UbigeoLaboratorio != null && Model.Laboratorio.CodigoInstitucion == 12)
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">GOBIERNO REGIONAL DE @Model.Laboratorio.UbigeoLaboratorio.Departamento</span>
+                            }
+                            else if (Model.Laboratorio.CodigoInstitucion == 20)
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">@Model.Laboratorio.nombreInstitucion</span>
+                                <br />
+                                <span style="font-size:small;text-transform:uppercase">ORGANISMO PÚBLICO EJECUTOR DEL SECTOR SALUD</span>
+                                <br />
+                                <span style="font-size:small;font-style:italic">"Investigar para proteger la salud"</span>
+                            }
+                            else
+                            {
+                                <span>&nbsp;</span>
+                            }
+                        </div>
+                        <div>
+                            @*@if (Model.Laboratorio.IdDisa != "0 ")
+                            {
+                            <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
+                            }*@
+                            @if (Model.Laboratorio.CodigoInstitucion == 12)
+                            {
+                                if (Model.Laboratorio.CodigoUnico == "00011875")
+                                {
+                                    <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                                }
+                                else if (Model.Laboratorio.IdDisa != "6 ")
+                                {
+                                    <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                                }
+                                else
+                                {
+                                    <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
+                                }
+                            }
+                            else if (Model.Laboratorio.CodigoInstitucion == 17)
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">LABORATORIO PRIVADO</span>
+                            }
+
+                            else if (Model.Laboratorio.IdDisa != "0 " && Model.Laboratorio.CodigoUnico != "00008720" && Model.Laboratorio.CodigoUnico != "00008265" && Model.Laboratorio.CodigoUnico != "00008652")
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">@Model.Laboratorio.nombreDisa</span>
+                            }
+                            else if (Model.Laboratorio.CodigoUnico == "00008720" || Model.Laboratorio.CodigoUnico == "00008265" && Model.Laboratorio.CodigoUnico != "00008652")
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">SEGURO SOCIAL DE SALUD - ESSALUD</span>
+                            }
+
+                        </div>
+                        <div>
+                            @if (Model.Laboratorio.CodigoInstitucion == 20)
+                            {
+                                <span style="font-size:small">CENTRO NACIONAL DE SALUD PUBLICA</span>
+                            }
+                            else if (Model.Laboratorio.IdRed == "0 ")
+                            {
+                                <span>&nbsp;</span>
+                            }
+                            else if (Model.Laboratorio.CodigoInstitucion == 13)
+                            {
+                                <span style="font-size:medium">@Model.Laboratorio.nombreRed </span>
+                            }
+                            else
+                            {
+                                <span style="font-size:medium">RED DE SALUD @Model.Laboratorio.nombreRed </span>
+                            }
+                        </div>
+                        <div>
+                            <span style="font-size:small">@Model.Laboratorio.Nombre</span>
+                            @if (Model.Laboratorio.CodigoUnico == "00018522" && Model.Laboratorio.Estado == 0)
+                            {
+                                <br /><span style="font-size:small">RAZON SOCIAL: UNILABS PATHOLOGY DIAGNOSTICS SERVICES S.A.C.</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="column-right" style="width:30%">
+                        @if (Model.Laboratorio.Logo != null && Model.Laboratorio.Estado == 1)
+                        {
+                            <img src="@ViewBag.ImageData" class="LogoInstitucional" />
+                        }
+
+                    </div>
+                </div>
+                <div>
+                    <span style="font-size:small">INFORME DE RESULTADO N° @Model.Orden.NumeroInforme</span>
+                </div>
+                <br />
+            </div>
+            <div class="block">
+                <div class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;">
+                    <div>
+                        <div class="row">
+                            <div class="column2">
+                                <div class="row">
+                                    <span><b>IDENTIFICACIÓN DEL PACIENTE: </b></span><label>@Model.Orden.nombrePaciente</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row">
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>TIPO DOCUMENTO: </b></span><label>@Model.Orden.TipoDocumento</label>
+                                </div>
+                            </div>
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>NRO DOCUMENTO: </b></span><label>@Model.Orden.DocIdentidad</label>
+                                </div>
+                            </div>
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>EDAD: </b></span><label>@Model.Orden.Edad</label>
+                                </div>
+                            </div>
+                            <div class="column2-right">
+                                <div class="row">
+                                    <span><b>SEXO: </b></span><span>@Model.Orden.Sexo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row">
+                            <div class="column2-right">
+                                <div class="row">
+                                    @if (!string.IsNullOrWhiteSpace(Model.Orden.Telefono))
+                                    {
+                                        <span><b>TELEFONO: </b></span><span>@Model.Orden.Telefono</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="column2-right">
+                                <div class="row">
+                                    <span><b>CÓDIGO DE ORDEN: </b></span><span>@Model.Orden.codigoOrden</span>
+                                </div>
+                            </div>
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>DIRECCIÓN/UBICACIÓN: </b></span><label>@Model.Orden.Direccion</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="block" style="border: 1px solid #000000; border-radius: 10px 10px 10px 10px;">
+                    <div>
+                        <div class="row">
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>SOLICITANTE: </b></span><label>@Model.Orden.Solicitante</label>
+                                </div>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(Model.Orden.DocIdentidadSol))
+                            {
+                                <div class="column2-right">
+                                    <div class="row">
+                                        <span><b>DNI: </b></span><label>@Model.Orden.DocIdentidadSol</label>
+                                    </div>
+                                </div>
+                            }
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>IPRESS: </b></span><label>@Model.Orden.EstablecimientoSolicitante</label>
+                                </div>
+                            </div>
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>UBICACIÓN: </b></span><label>@Model.Orden.Ubicacion</label>
+                                </div>
+                            </div>
+                            <div class="column2-right">
+                                <div class="row">
+                                    <span><b>DOCUMENTO DE REFERENCIA: </b></span><label>@Model.Orden.NroOficio</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br /><br />
+                <div class="block" style="border: 1px solid #000000; border-radius: 10px 10px 10px 10px;">
+                    <div>
+                        @if (Model.Orden.FechaIngresoInsRom != null && Model.Laboratorio.clasificacion == "LAB INS")
+                        {
+                            <div class="row">
+                                <div class="column2">
+                                    <div class="row">
+                                        <span><b>FECHA INGRESO MUESTRA INS ROM: </b></span><label>@Model.Orden.FechaIngresoInsRom</label>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="row">
+                                <div class="column2">
+                                    <div class="row">
+                                        <span><b>FECHA INGRESO MUESTRA EN RECEPCIÓN: </b></span><label>@Model.Orden.FechaIngresoInsRom</label>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        <div class="row">
+                            <div class="column2">
+                                <div class="row">
+                                    <span><b>LUGAR TOMA DE MUESTRA: </b></span><label>@Model.Orden.Establecimiento</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="column2">
+                                <div class="row">
+                                    <span><b>UBICACIÓN: </b></span><label>@Model.Orden.DireccionActual</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <br />
+            <br />
+
+
+
             var examen_2 = Model.Examenes.Skip(5).Take(Model.Examenes.Count).ToList();
 
             foreach (var muestras in Model.Muestras)
