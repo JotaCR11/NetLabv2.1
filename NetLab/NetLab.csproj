@@ -1580,6 +1580,7 @@
     <Content Include="Views\InventarioMTV\GenerarCodigoMuestraMTV.cshtml" />
     <Content Include="Views\GeoreferenciacionCovid\GeoreferenciacionCovid19.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaResultadosMinsaCentral.cshtml" />
+    <Content Include="Views\ReporteResultados\ReporteResultadosDiabetes.cshtml" />
     <Content Include="Views\GestionPersonal\Induccion\Induccion.cshtml" />
     <Content Include="Views\GeoreferenciacionCovid\GeoreferenciacionCovid19.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaResultadosMinsaCentral.cshtml" />

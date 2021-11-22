@@ -122,12 +122,16 @@ namespace NetLab.Controllers
                 string vista = "Index";
                 if(examenes.Any(x=> x.idExamen.Trim().ToUpper() == idexamengeno || x.idExamen.Trim().ToUpper() == idGenoIntegresa))
                 {
-                    ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
+                    //ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
+                }
+                else if (examenes.FirstOrDefault().idEnfermedad == "1005684" || examenes.FirstOrDefault().idEnfermedad == "1005685")
+                {
+                    vista = "ReporteResultadosDiabetes";
                 }
 
                 ViewBag.idhla = idhla;
-                ViewBag.Secuenciacion = examenes.Where(x => x.idExamen.ToString().ToUpper() == idSecuenciacionGenomica).Count();
+                ViewBag.Secuenciacion = examenes.Where(x => x.idExamen.ToString().ToUpper() == idSecuenciacionGenomica).Count(); 
                 
                 return new ViewAsPdf(vista, model)
                 {
@@ -330,8 +334,12 @@ namespace NetLab.Controllers
                 string vista = "Index";
                 if (examenes.Any(x => x.idExamen.Trim().ToUpper() == idexamengeno || x.idExamen.Trim().ToUpper() == idGenoIntegresa))
                 {
-                    ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
+                    //ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
+                }
+                else if (examenes.FirstOrDefault().idEnfermedad == "1005684" || examenes.FirstOrDefault().idEnfermedad == "1005685")
+                {
+                    vista = "ReporteResultadosDiabetes";
                 }
 
                 return new ViewAsPdf(vista, model)
@@ -520,7 +528,8 @@ namespace NetLab.Controllers
                                                        "--footer-font-size \"10\" ", footer);
 
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
-                return new ViewAsPdf("Index", model)
+                string vista = "Index";
+                return new ViewAsPdf(vista, model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
                     PageSize = Size.A4,

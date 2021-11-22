@@ -127,7 +127,7 @@ $(document).ready(function () {
                                 if (idOrdenExamen != null || idOrdenExamen != undefined) {
                                     //$('#SeleccionarAP').modal('show');
                                     $('#IngresarResultado').modal('show');
-                                    var idArea = 1;//PAra traer mas de un examen cambiar a -1
+                                    var idArea = -1;//PAra traer mas de un examen cambiar a -1
                                     //SeleccionarAPClick(idOrdenExamen, 1);
                                     IngresarResultadoClick(IdOrden, idOrdenExamen, idArea)
                                 }
@@ -164,6 +164,7 @@ $(document).ready(function () {
         var jsonvalues = [];
         var selectItemValues = [];
         var observaciones = [];
+        var metodos = [];
         var val1 = 0;
         var val2 = 0;
         var res = 0;
@@ -188,6 +189,14 @@ $(document).ready(function () {
         $.each(document.getElementsByClassName("observacion"), function (i, item) {
             observaciones.push({ "IdOrdenResultadoAnalito": item.dataset.idordenresultadoanalito, "ObservacionContent": item.value });
         });
+
+        $.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
+            //console.log("test: ", $("tr." + item.value));
+            //console.log("item.id: ", item.id);
+            //console.log($("select[data-ora='" + item.id + "']").val());
+            metodos.push({ "IdOrdenResultadoAnalito": item.id, "Metodo": item.value, "Plataforma": $("select[data-ora='" + item.id + "']").val() });
+        });
+
         $.each(document.getElementsByClassName("classInputtext"), function (i, item) {
             if (item.dataset.optid == 4036 || item.dataset.optid == 4043 || item.dataset.optid == 4040) {
                 if (Number.isNaN(Number.parseFloat(item.value))) {
@@ -246,6 +255,7 @@ $(document).ready(function () {
 
         document.getElementById("jsonvalues").value = JSON.stringify(jsonvalues);
         document.getElementById("observacionesjsonvalues").value = JSON.stringify(observaciones);
+        document.getElementById("metodosjsonvalues").value = JSON.stringify(metodos);
         console.log(observaciones);
 
         var ok = false;

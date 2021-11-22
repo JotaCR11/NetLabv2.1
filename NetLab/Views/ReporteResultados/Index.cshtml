@@ -339,6 +339,7 @@
             int interpretacion = 0;
             int ocultaMetodo = 0;
             int ocultaComponente = 0;
+            int unidad = 0;
             if (Model.Laboratorio.IdLaboratorio == 995)
             {
                 ocultaComponente = 1;
@@ -358,6 +359,10 @@
                     if (!string.IsNullOrEmpty(examenes[i].metodo))
                     {
                         ocultaMetodo++;
+                    }
+                    if (!string.IsNullOrEmpty(examenes[i].unidad))
+                    {
+                        unidad++;
                     }
                 }
 
@@ -404,6 +409,11 @@
                                     }
 
                                     <th width="300px">RESULTADOS</th>
+
+                                    if (unidad > 0)
+                                    {
+                                        <th>UNIDAD</th>
+                                    }
 
                                     if (contador > 0)
                                     {
@@ -643,6 +653,10 @@
                                             }
                                         </td>
                                         @{
+                                            if (unidad > 0)
+                                            {
+                                                <td>@row.unidad</td>
+                                            }
                                             if (contador > 0)
                                             {
                                                 <td>
@@ -750,7 +764,7 @@
         @*<div style="height: 50px"></div>*@
         <div class="block">
             <div class="column2-left" style="margin-top: 25px !important;">
-                <div class="row">                   
+
                     @if (Model.CargoUsuarioEstablecimiento != null)
                     {
                         <span><b>@Model.CargoUsuarioEstablecimiento.cargo </b></span><label>@Model.CargoUsuarioEstablecimiento.nombresUsuario</label>
