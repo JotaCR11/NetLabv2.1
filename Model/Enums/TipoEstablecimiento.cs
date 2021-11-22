@@ -18,6 +18,8 @@ namespace Enums
         EmpresaVarios=6,
         Domicilio = 7,
         Colegio = 8,
-        Otro =10
+        Otro =10,
+        PlanTayta = 11,
+        OperacionPirca = 12
     }
 }

@@ -365,14 +365,12 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="QR\WFCodBar.aspx.cs">
       <DependentUpon>WFCodBar.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="QR\WFCodBar.aspx.designer.cs">
       <DependentUpon>WFCodBar.aspx</DependentUpon>
     </Compile>
     <Compile Include="QR\WFCodBarra.aspx.cs">
       <DependentUpon>WFCodBarra.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="QR\WFCodBarra.aspx.designer.cs">
       <DependentUpon>WFCodBarra.aspx</DependentUpon>
@@ -1583,6 +1581,10 @@
     <Content Include="Views\GeoreferenciacionCovid\GeoreferenciacionCovid19.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaResultadosMinsaCentral.cshtml" />
     <Content Include="Views\ReporteResultados\ReporteResultadosDiabetes.cshtml" />
+    <Content Include="Views\GestionPersonal\Induccion\Induccion.cshtml" />
+    <Content Include="Views\GeoreferenciacionCovid\GeoreferenciacionCovid19.cshtml" />
+    <Content Include="Views\ConsultaResultados\ConsultaResultadosMinsaCentral.cshtml" />
+    <Content Include="Views\GestionPersonal\Induccion\_RegistrarInduccion.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
@@ -1592,7 +1594,6 @@
     <Folder Include="ImprimirCodigosExcel\" />
     <Folder Include="Views\ActualizaEstado\" />
     <Folder Include="Views\GestionPersonal\Evaluacion\" />
-    <Folder Include="Views\GestionPersonal\Induccion\" />
     <Folder Include="Views\GestionPersonal\Programacion\" />
     <Folder Include="Views\OrdenNuevo\" />
     <Folder Include="Views\Recepcion\" />

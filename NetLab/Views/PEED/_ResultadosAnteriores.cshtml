@@ -1,0 +1,36 @@
+﻿@using Core.Modelo;
+@model List<VMPEED.ResulatdoAnterior>
+<div class="table-responsive">
+    <table class="table" id="tblArchivos">
+        <thead>
+            <tr>
+                <th>Descargar</th>
+                <th>Archivo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <a href="@(Url.Action("DescargarArchivoResultadoAnterior", "PEED", new { ruta = item.ruta, file = item.nombreArchivo }))" class="@("lnkForm")" target="_blank">
+                                <img src="~/img/imgPdf.gif" />
+                            </a>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.nombreArchivo)
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6">No existen archivos.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

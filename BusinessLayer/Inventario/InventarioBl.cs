@@ -70,11 +70,11 @@ namespace BusinessLayer.Inventario
             }
         }
        
-        public void DespachoSolicitudMTV(SolicitudMTV solicitudMtv)
+        public void DespachoSolicitudMTV(DespachoMTV despachoMtv)
         {
             using (var InventarioDal = new InventarioDal())
             {
-                InventarioDal.DespachoSolicitudMTV(solicitudMtv);
+                InventarioDal.DespachoSolicitudMTV(despachoMtv);
             }
         }
 
@@ -106,6 +106,13 @@ namespace BusinessLayer.Inventario
             using (var InventarioDal = new InventarioDal())
             {
                 InventarioDal.RegistrarObservacionMTV(ObservacionMTV);
+            }
+        }
+        public DespachoMTV FOR059_DespachoMTV(Guid idSolicitudMtv)
+        {
+            using (var InventarioDal = new InventarioDal())
+            {
+                return InventarioDal.FOR059_DespachoMTV(idSolicitudMtv);
             }
         }
     }
