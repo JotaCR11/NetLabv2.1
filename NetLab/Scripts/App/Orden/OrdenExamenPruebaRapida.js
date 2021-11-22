@@ -191,7 +191,7 @@ $(document).ready(function () {
         });
 
         $.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
-            metodos.push({ "idOrdenExamen": item.id, "Metodo": item.value, "Plataforma": $("tr." + item.id + " .ListaPlataforma").val() });
+            metodos.push({ "idOrdenExamen": item.id, "Metodo": item.value, "Plataforma": $("tr." + item.id + " ListaPlataforma").val() });
         });
 
         $.each(document.getElementsByClassName("classInputtext"), function (i, item) {

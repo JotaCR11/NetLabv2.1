@@ -415,10 +415,11 @@ $(document).ready(function () {
         //console.log("metodo:", document.getElementsByClassName("metodoplataforma"));
         $.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
             //console.log(item.id, $("tr." + item.id + " .ListaPlataforma"));
-            //console.log("plataforma: ", $("tr." + item.id + " .ListaPlataforma").val());
-            metodos.push({ "idOrdenExamen": item.id, "Metodo": item.value, "Plataforma": $("tr." + item.id + " .ListaPlataforma").val() });
+            //console.log("plataforma: ", $("tr." + item.id + " #ListaPlataforma").val());
+            console.log("test: ", $("tr." + item.value));
+            metodos.push({ "IdOrdenResultadoAnalito": item.id, "Metodo": item.value, "Plataforma": $("tr." + item.value + " .ListaPlataforma").val() });
         });
-
+        return false;
         $.each(document.getElementsByClassName("classInputtext"), function (i, item) {
             if (item.dataset.optid == 4036 || item.dataset.optid == 4043 || item.dataset.optid == 4040) {
                 if (Number.isNaN(Number.parseFloat(item.value))) {

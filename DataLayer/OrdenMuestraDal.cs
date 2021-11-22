@@ -1784,7 +1784,8 @@ namespace DataLayer
                         IdExamenMetodo = -1,
                         NombreEnfermedad = row["nombreEnfermedad"].ToString(),
                         estatusE = Converter.GetInt(row, "estatusE"),
-                        idPlataforma = Converter.GetInt(row, "idPlataforma")
+                        idPlataforma = Converter.GetInt(row, "idPlataforma"),
+                        idOrdenResultadoAnalito = Converter.GetGuid(row, "idOrdenResultadoAnalito")
                     };
 
                     if (row["idExamenMetodo"].ToString() != "")

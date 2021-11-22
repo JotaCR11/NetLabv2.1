@@ -50,7 +50,7 @@ namespace NetLab.Models
     [Serializable]
     public class MetodoPlataformaValues
     {
-        public Guid idOrdenExamen { get; set; }
+        public Guid IdOrdenResultadoAnalito { get; set; }
         public int Metodo { get; set; }
         public int Plataforma { get; set; }
     }

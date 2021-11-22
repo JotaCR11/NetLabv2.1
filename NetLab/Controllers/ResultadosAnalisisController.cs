@@ -617,13 +617,13 @@ namespace NetLab.Controllers
             var ordenBl = new IngresoResultadosBl();
             var detalleAnalitoBl = new DetalleAnalitoBl();
 
-            var disabledCount = 0;
+            //var disabledCount = 0;
 
             for (var i = 0; i < ordenExamen.Length; i++)
             {
                 if (!(estatusOrdenExamen[i] == 10 || estatusOrdenExamen[i] == 11))
                 {
-                    disabledCount = disabledCount + 1;
+                    //disabledCount = disabledCount + 1;
 
                     if (!resultados.Contains(ordenExamen[i])) continue;
 
@@ -644,11 +644,11 @@ namespace NetLab.Controllers
                         {
                             idOrdenResultadoAnalisis = item.Key,
                             resultado = serializedObject,
-                            idExamenMetodo = deserializedMetodos.Any(x => x.idOrdenExamen == ordenExamen[i]) ? deserializedMetodos.First(x => x.idOrdenExamen == ordenExamen[i]).Metodo : 0,
+                            idExamenMetodo = deserializedMetodos.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Metodo : 0,
                             observacion = deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent : string.Empty,
                             convResultado = convResultado,
                             interpretacion = interpretacion,
-                            Plataforma = deserializedMetodos.Any(x => x.idOrdenExamen == ordenExamen[i]) ? deserializedMetodos.First(x => x.idOrdenExamen == ordenExamen[i]).Plataforma : 0
+                            Plataforma = deserializedMetodos.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Plataforma : 0
                         };
 
                         //if (idEESSNaval)
@@ -660,12 +660,10 @@ namespace NetLab.Controllers
                         {
                             analito.observacion = deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent;
                         }
-                        if (deserializedMetodos.Any(x => x.idOrdenExamen == ordenExamen[i]))
+                        if (deserializedMetodos.Any(x => x.IdOrdenResultadoAnalito == item.Key))
                         {
-                            //analito.idExamenMetodo = deserializedMetodos.Find(x => x.idOrdenExamen == ordenExamen[i]).Metodo;
-                            //analito.Plataforma = deserializedMetodos.Find(x => x.idOrdenExamen == ordenExamen[i]).Plataforma;
-                            analito.idExamenMetodo = deserializedMetodos[i].Metodo;
-                            analito.Plataforma = deserializedMetodos[i].Plataforma;
+                            analito.idExamenMetodo = deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Metodo;
+                            analito.Plataforma = deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Plataforma;
                         }
                         lista.Add(analito);
                     }

@@ -67,7 +67,8 @@ namespace DataLayer.DalConverter
                 idExamen = GetString(row,"idExamen"),
                 unidad = GetString(row,"Unidad"),
                 idOrdenResultadoAnalito = GetString(row, "idOrdenResultadoAnalito"),
-                idEnfermedad = GetString(row,"idEnfermedad")
+                idEnfermedad = GetString(row,"idEnfermedad"),
+                convResultado = GetString(row,"convResultado")
             };
         }
 
