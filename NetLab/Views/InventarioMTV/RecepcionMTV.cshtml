@@ -345,7 +345,7 @@ else
             var NroMtvAsignado = $("#hddNroMtvAsignado").val();
             var NroMtvObservacion = $("#cantidadAfectadoMtv").val();
             var diferencia = NroMtvAsignado - NroMtvObservacion;
-            var x = $("#glosa").val().trim.length;
+            var x = $("#glosa").val().trim().length;
             console.log(diferencia);
             if (diferencia < 0 || NroMtvObservacion <= 0) {
                 alert("Error: No se puede observar " + NroMtvObservacion + " Mtv's.");

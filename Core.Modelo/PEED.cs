@@ -514,5 +514,11 @@ namespace Core.Modelo
             public string EvaluadoCtControlInternoEn { get; set; }
             public string EvaluadoCtControlInternoEx { get; set; }
         }
+        public class ResulatdoAnterior
+        {
+            public string nombreArchivo { get; set; }
+            public string ruta { get; set; }
+            public virtual List<ResulatdoAnterior> LstResulatdoAnterior { get; set; }
+        }
     }
 }

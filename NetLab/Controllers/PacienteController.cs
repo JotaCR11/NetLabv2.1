@@ -758,6 +758,7 @@ namespace NetLab.Controllers
                             reneicpaciente.estatus = 1;
                             reneicpaciente.IdUsuarioRegistro = Logueado.idUsuario;
                             reneicpaciente.UbigeoActual = reneicpaciente.UbigeoReniec;
+                            reneicpaciente.idPais = 89; // Pais Perú
                             var nuevoPaciente = paciente.InsertPaciente(reneicpaciente);
                             if (nuevoPaciente != Guid.Empty)
                             {
@@ -1121,6 +1122,7 @@ namespace NetLab.Controllers
                             reneicpaciente.estatus = 1;
                             reneicpaciente.IdUsuarioRegistro = Logueado.idUsuario;
                             reneicpaciente.UbigeoActual = reneicpaciente.UbigeoReniec;
+                            reneicpaciente.idPais = 89; //pais Perú
                             var nuevoPaciente = pacienteBL.InsertPaciente(reneicpaciente);
                             if (nuevoPaciente != Guid.Empty)
                             {
@@ -1290,6 +1292,19 @@ namespace NetLab.Controllers
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
             pacienteList = pacienteBL.ResultadosConsultaExternaPacienteEsSalud(idPaciente, Logueado.idUsuario);
+            var pageNumber = page ?? 1;
+            var tipoPage = (tipo != 1) ? 0 : tipo;
+            const int numRegPorPagima = 1000;
+            var pageOfPacientes = pacienteList.ToPagedList(pageNumber, numRegPorPagima);
+            ViewBag.notFound = "No se encontraron resultados";
+            ViewBag.tipo = tipoPage;
+            return PartialView("_Busqueda", pageOfPacientes);
+        }
+        public ActionResult ResultadosConsultaExternaPacienteMINSA(int? page, Guid idPaciente, int? tipo)
+        {
+            PacienteBl pacienteBL = new PacienteBl();
+            List<Paciente> pacienteList = new List<Paciente>();
+            pacienteList = pacienteBL.ResultadosConsultaExternaPacienteMINSA(idPaciente, Logueado.idUsuario);
             var pageNumber = page ?? 1;
             var tipoPage = (tipo != 1) ? 0 : tipo;
             const int numRegPorPagima = 1000;

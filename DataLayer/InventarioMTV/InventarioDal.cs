@@ -154,19 +154,22 @@ namespace DataLayer.InventarioMTV
                 throw (ex);
             }
         }
-        public void DespachoSolicitudMTV(SolicitudMTV solicitudMtv)
+        public void DespachoSolicitudMTV(DespachoMTV despachoMtv)
         {
-            var objCommand = GetSqlCommand("pNLU_solicitudMTVRecojo");
+            //nuevo SP para desapacho
+            var objCommand = GetSqlCommand("pNLU_DespachoSolicitudMTVRecojo");
 
-            InputParameterAdd.Guid(objCommand, "idSolicitudMtv", solicitudMtv.idSolicitudMTV);
-            InputParameterAdd.VarBinary(objCommand, "imgDocumentoIdentidadRecojo", solicitudMtv.imgDocumentoIdentidadRecojo);
-            InputParameterAdd.DateTime(objCommand, "fechaRecojo", DateTime.Parse(solicitudMtv.fechaRecojo));
-            InputParameterAdd.DateTime(objCommand, "fecVctoLote", DateTime.Parse(solicitudMtv.fecVctoLote));
-            InputParameterAdd.Varchar(objCommand, "nroOficio", solicitudMtv.nroOficio);
-            InputParameterAdd.Varchar(objCommand, "nroGuiaEnvio", solicitudMtv.nroGuiaEnvio);
-            InputParameterAdd.Varchar(objCommand, "nroOrdenCompra", solicitudMtv.nroOrdenCompra);
-            InputParameterAdd.Varchar(objCommand, "nroPecosa", solicitudMtv.nroPecosa);
-
+            InputParameterAdd.Guid(objCommand, "idSolicitudMtv", despachoMtv.idSolicitudMTV);
+            InputParameterAdd.VarBinary(objCommand, "imgDocumentoIdentidadRecojo", despachoMtv.imgDocumentoIdentidadRecojo);
+            InputParameterAdd.DateTime(objCommand, "fechaRecojo", DateTime.Parse(despachoMtv.fechaRecojo));
+            InputParameterAdd.DateTime(objCommand, "fecVctoLote", DateTime.Parse(despachoMtv.fecVctoLote));
+            InputParameterAdd.Varchar(objCommand, "nroOficio", despachoMtv.nroOficio);
+            InputParameterAdd.Varchar(objCommand, "nroGuiaEnvio", despachoMtv.nroGuiaEnvio);
+            InputParameterAdd.Varchar(objCommand, "nroOrdenCompra", despachoMtv.nroOrdenCompra);
+            InputParameterAdd.Varchar(objCommand, "nroPecosa", despachoMtv.nroPecosa);
+            InputParameterAdd.Varchar(objCommand, "nroLoteMTV", despachoMtv.nroLoteMTV);
+            InputParameterAdd.Varchar(objCommand, "NroDocCourier", despachoMtv.NroDocCourier);
+            
             try
             {
                 ExecuteNonQuery(objCommand);
@@ -181,7 +184,7 @@ namespace DataLayer.InventarioMTV
             var objCommand = GetSqlCommand("pNLS_SeguimientoMtv");
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
             InputParameterAdd.Varchar(objCommand, "codigoSolicitud", NroSolicitud);
-            return objCommand.ExecuteScalar().ToString(); ;
+            return objCommand.ExecuteScalar().ToString();
         }
         public List<EstablecimientoMTV> EstablecimientoMTV(string nombre)
         {
@@ -227,6 +230,27 @@ namespace DataLayer.InventarioMTV
             {
                 throw (ex);
             }
+        }
+        public DespachoMTV FOR059_DespachoMTV(Guid idSolicitudMtv)
+        {
+            var objCommand = GetSqlCommand("pNLS_FOR059_DespachoMTV");
+
+            InputParameterAdd.Guid(objCommand, "idSolicitudMtv", idSolicitudMtv);
+
+            return Execute(objCommand).AsEnumerable().Select(row => new DespachoMTV()
+            {
+                cantidadSolicitadoMtv = Converter.GetString(row, "cantidadSolicitudMTV"),
+                nroOficio = Converter.GetString(row, "nroOficio"),
+                nroGuiaEnvio = Converter.GetString(row, "nroGuiaEnvio"),
+                fecVctoLote = Converter.GetString(row, "fecVctoLote"),
+                nroOrdenCompra = Converter.GetString(row, "nroOrdenCompra"),
+                nroPecosa = Converter.GetString(row, "nroPecosa"),
+                nroLoteMTV = Converter.GetString(row, "nroLoteMTV"),
+                cantidadAsignadoMtv = Converter.GetString(row, "cantidadAsignadoMtv"),
+                fechaRecojo = Converter.GetString(row, "fechaRecojo"),
+                NroDocCourier = Converter.GetString(row, "NroDocCourier"),
+                Establecimiento = Converter.GetString(row, "establecimiento"),
+            }).ToList().FirstOrDefault();
         }
     }
 }

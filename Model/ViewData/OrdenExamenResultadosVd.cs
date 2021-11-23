@@ -20,5 +20,6 @@ namespace Model.ViewData
         public string Examen { get; set; }
         public List<ExamenPlataforma> Plataformas { get; set; }
         public int idPlataforma { get; set; }
+        public Guid idOrdenResultadoAnalito { get; set; }
     }
 }

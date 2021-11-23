@@ -9,7 +9,11 @@
 <h2 class="text-primary" id="titulovista">Registro de Resultados</h2>
 @if (Covid == 0)
 {
-    <button id="btnIngles" class="btn btn-default btn-sm" onclick="LenguajeIngles();">English</button><button id="btnEspanol" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanol();">Español</button>
+    <button id="btnIngles" class="btn btn-default btn-sm" onclick="LenguajeIngles();">English</button>
+    <button id="btnEspanol" class="btn btn-default btn-sm hidden" onclick="LenguajeEspanol();">Español</button>
+
+    <button id="btnVerResultadosAnteriores" class="btn btn-default btn-sm" onclick="resultadoAnterior();" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Ver Resultados Anteriores</button>
+
 }
 
 
@@ -19,16 +23,17 @@
             <span>Listado de Evaluaciones</span>
         </legend>
         @*<div>
-            <div class="prtesteval">
-                <div class="form-group">
-                    <label for="nombreevaluacion">Nombre Evaluación</label>
-                    <input type="text" class="form-control" id="nombrefiltro" placeholder="Ingrese nombre" />
+                <div class="prtesteval">
+                    <div class="form-group">
+                        <label for="nombreevaluacion">Nombre Evaluación</label>
+                        <input type="text" class="form-control" id="nombrefiltro" placeholder="Ingrese nombre" />
+                    </div>
+                    <button type="button" id="buscarevaluaciones" class="btn btn-primary">Buscar</button>
                 </div>
-                <button type="button" id="buscarevaluaciones" class="btn btn-primary">Buscar</button>
-            </div>
-        </div>*@
+            </div>*@
     </fieldset>
     <div id="divevaluaciones" style="padding-top:25px;"></div>
+    <div id="divevaluacionesAnteriores" style="padding-top:25px;"></div>
 </div>
 
 <div id="divpaneles"></div>
@@ -79,14 +84,14 @@
             $("#btnIngles").addClass("hidden");
             $("#btnEspanol").removeClass("hidden");
 
-            $('td.tbEstadoEvaluacion').each(function () {                
+            $('td.tbEstadoEvaluacion').each(function () {
                 let textoAuxiliar = $(this)[0].innerText;
                 if (textoAuxiliar == "Finalizado") {
                     $(this)[0].innerText = "Finalized";
                 }
                 if (textoAuxiliar == "Registrado") {
                     $(this)[0].innerText = "Registered";
-                }               
+                }
             });
         }
         function LenguajeEspanol() {
@@ -107,6 +112,17 @@
                 }
                 if (textoAuxiliar == "Registered") {
                     $(this)[0].innerText = "Registrado";
+                }
+            });
+        }
+        function resultadoAnterior() {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerEvaluacionesAnteriores",
+                type: 'GET',
+                contentType: 'application/json',
+                success: function (response) {
+                    $("#divevaluacionesAnteriores").html(response);
+                    $("#divevaluacionesAnteriores").show();
                 }
             });
         }

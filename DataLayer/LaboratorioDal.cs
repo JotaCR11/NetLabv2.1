@@ -341,7 +341,8 @@ namespace DataLayer
                         Direccion = Converter.GetString(row, "direccion"),
                         clasificacion = Converter.GetString(row, "clasificacion"),
                         IdLabIns = Converter.GetIntNullable(row, "idLabIns"),
-                        Peec = Converter.GetIntNullable(row, "peec")
+                        Peec = Converter.GetIntNullable(row, "peec"),
+                        ruta = Converter.GetString(row, "ruta")
                     }).ToList();
         }
     }

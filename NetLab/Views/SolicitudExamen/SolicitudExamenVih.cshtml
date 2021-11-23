@@ -2,20 +2,24 @@
 
 @{
     var TipoSolicitud = Model.tipoSolicitud;
+    string examen = "";
 
-    ViewBag.Title = (TipoSolicitud == 1) ? "Solicitud de Examen de Genotipificación" : "Solicitud de Examen de Tropismo";
+    if (TipoSolicitud == 1)
+    {
+        ViewBag.Title = "Solicitud de Examen de Genotipificación";
+        examen = "GENOTIFICACIÓN";
+    }
+    else if (TipoSolicitud == 2)
+    {
+        ViewBag.Title = "Solicitud de Examen de Tropismo";
+        examen = "TROPISMO";
+    }
+    else
+    {
+        ViewBag.Title = "Solicitud de Examen de HLA";
+        examen = "HLA";
+    }
     Layout = "~/Views/Shared/_Layout.cshtml";
-    string examen = (TipoSolicitud == 1) ? "GENOTIFICACIÓN" : "TROPISMO";
-
-    //string classDatePicker = "form-control datepickerDesde datePickerWidth dateOnly";
-    //ViewBag.IsSearch = true;
-    //if (!ViewBag.IsSearch)
-    //{
-    //    classDatePicker = classDatePicker + " inFechaRec1";
-    //}
-    //var fechaGeno = DateTime.Now;
-    //var fechaTropismo = DateTime.Now;
-    //var fechaObtencion = DateTime.Now;
 }
 <link rel="stylesheet" href="~/Content/chosen.css">
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">

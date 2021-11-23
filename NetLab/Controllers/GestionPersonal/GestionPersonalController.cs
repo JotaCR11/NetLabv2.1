@@ -358,5 +358,11 @@ namespace NetLab.Controllers
             return PartialView("_ArchivoPersonalGradoInstruccion", _GestionPersonalBl.EliminarPersonalGrado(idPersonalGradoInstruccion, idPersonal));
         }
         #endregion
+
+        public ActionResult InduccionPersonal()
+        {
+
+            return View("Induccion");
+        }
     }
 }

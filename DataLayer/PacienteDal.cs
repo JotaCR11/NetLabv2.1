@@ -901,7 +901,7 @@ namespace DataLayer
                 InputParameterAdd.Guid(objCommand, "idPaciente", solicitud.Paciente.IdPaciente);
                 InputParameterAdd.Int(objCommand, "idCriterio", solicitud.Criterio);
                 InputParameterAdd.Int(objCommand, "idEstablecimiento", solicitud.Establecimiento.IdEstablecimiento);
-                if (solicitud.Criterio == 2)
+                if (solicitud.Criterio == 1 || solicitud.Criterio == 2)
                 {
                     InputParameterAdd.Varchar(objCommand, "CodigoMuestra", solicitud.CodigoCV);
                     InputParameterAdd.Varchar(objCommand, "fechaResultado", solicitud.pFechaResultado);
@@ -916,7 +916,8 @@ namespace DataLayer
                 InputParameterAdd.Int(objCommand, "idDroga", solicitud.drogas.idDroga);
                 InputParameterAdd.Int(objCommand, "valor", (int)solicitud.drogas.valor);
                 InputParameterAdd.Int(objCommand, "idUsuario", solicitud.Solicitante.idSolicitante);
-                
+                InputParameterAdd.Varchar(objCommand, "gestante", solicitud.Gestante);
+
 
                 //if (solicitud.tipoNetlab == 1)
                 //{
@@ -933,7 +934,7 @@ namespace DataLayer
                 //        InputParameterAdd.Varchar(objCommand, "resultado", solicitud.ResultadoCD4);
                 //    }
                 //}
-                
+
                 ExecuteNonQuery(objCommand);
 
             }
@@ -957,6 +958,7 @@ namespace DataLayer
                 InputParameterAdd.Varchar(objCommand, "CodigoMuestra", solicitud.CodigoCD4);
                 InputParameterAdd.Varchar(objCommand, "fechaResultado", solicitud.FechaResultadoCD4);
                 InputParameterAdd.Varchar(objCommand, "resultado", solicitud.ResultadoCD4);
+                InputParameterAdd.Varchar(objCommand, "gestante", solicitud.Gestante);
 
                 ExecuteNonQuery(objCommand);
 
@@ -1757,7 +1759,115 @@ namespace DataLayer
             }
             return listaPaciente;
         }
-
+        public List<Paciente> ResultadosConsultaExternaPacienteMINSA(Guid idPaciente, int idUsuario)
+        {
+            var listaPaciente = new List<Paciente>();
+            var cnn = ConfigurationManager.AppSettings["cnn"];
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_ConsultaPacienteMinsaCentral", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@idPaciente", System.Data.SqlDbType.UniqueIdentifier)).Value = idPaciente;
+                    comando.Parameters.Add(new SqlParameter("@idUsuario", System.Data.SqlDbType.Int)).Value = idUsuario;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Paciente();
+                                obj.Enfermedad = reader["Enfermedad"].ToString();
+                                obj.FechaObtencion = (DateTime)reader["FechaObtencion"];
+                                obj.FechaValidacion = reader["FechaValidado"].ToString();
+                                obj.idExamen = reader["idExamen"].ToString();
+                                obj.Examen = reader["Examen"].ToString();
+                                obj.Componente = reader["Componente"].ToString();
+                                obj.Resultado = reader["Resultado"].ToString();
+                                obj.EESSOrigen = reader["EstablecimientoOrigen"].ToString();
+                                obj.EstablecimientoDestino = reader["EstablecimientoDestino"].ToString();
+                                obj.EstadoResultado = reader["EstatusResultado"].ToString();
+                                obj.idOrden = (Guid)reader["idOrden"];
+                                obj.idEstablecimiento = (int)reader["idLaboratorioDestino"];
+                                obj.EstatusE = (int)reader["EstatusE"];
+                                obj.CodigoOrden = reader["Orden"].ToString();
+                                obj.NroOficio = reader["NroOficio"].ToString();
+                                obj.CriteriosRechazo = reader["CriterioRechazo"].ToString();
+                                obj.TienePruebaRapidaSiscovid = (int)reader["iPruebaRapida"];
+                                obj.FechaRecepROM = reader["FechaRecepcionROM"].ToString();
+                                listaPaciente.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaPaciente;
+        }
+        public List<Paciente> BuscarHistorialPacientePorUsuarioMINSA(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
+        {
+            var listaPaciente = new List<Paciente>();
+            var cnn = ConfigurationManager.AppSettings["cnn"];
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_BuscarHistorialPacientePorUsuarioMINSA", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@idUsuario", System.Data.SqlDbType.VarChar)).Value = idUsuario;
+                    comando.Parameters.Add(new SqlParameter("@tipoDocumento", System.Data.SqlDbType.VarChar)).Value = tipoDocumento;
+                    comando.Parameters.Add(new SqlParameter("@nroDocumento", System.Data.SqlDbType.VarChar)).Value = nroDocumento;
+                    comando.Parameters.Add(new SqlParameter("@nombre", System.Data.SqlDbType.VarChar)).Value = nombre;
+                    comando.Parameters.Add(new SqlParameter("@apePaterno", System.Data.SqlDbType.VarChar)).Value = apellidoPaterno;
+                    comando.Parameters.Add(new SqlParameter("@apeMaterno", System.Data.SqlDbType.VarChar)).Value = apellidoMaterno;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Paciente();
+                                obj.IdPaciente = (Guid)reader["idPaciente"];
+                                obj.ApellidoPaterno = reader["apellidoPaterno"].ToString();
+                                obj.ApellidoMaterno = reader["apellidoMaterno"].ToString();
+                                obj.Nombres = reader["nombres"].ToString();
+                                obj.tipoDocumentoNombre = reader["glosaTipoDocumento"].ToString();
+                                obj.NroDocumento = reader["nroDocumento"].ToString();
+                                obj.TienePruebaRapidaSiscovid = (int)reader["TienePruebaRapidaSiscovid"];
+                                listaPaciente.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaPaciente;
+        }
     }
 }
 

@@ -186,10 +186,10 @@
                     @*@Html.DropDownList("componente", Model.Componente.SelectList, new { @class = "form-control cmbTipo"})*@
                     @Html.DropDownListFor(m => m.Usuario.componente, Model.Componente.SelectList, new { @class = "form-control cmbTipo", id = "componente" })
                 </div>
-                @*@Html.Label("Tipo Acceso:", new { @class = "label-width" })
+                @Html.Label("Tipo Acceso:", new { @class = "label-width" })
                 <div class="control-width" style="display:flex">
                     @Html.DropDownListFor(model => model.Usuario.idTipoUsuario, Model.Acceso.SelectList, new { @class = "form-control cmbTipo", id = "idTipoUsuario" })
-                </div>*@
+                </div>
                 @Html.Label("Nivel Aprobación:", new { @class = "label-width" })
                 <div class="control-width" style="display:flex">
                     @*@Html.DropDownList("nAprobacion", Model.NivelAprobacion.SelectList, new { @class = "form-control cmbTipo", id = "cmbnAprobacion", name = "cmbnAprobacion" })*@
