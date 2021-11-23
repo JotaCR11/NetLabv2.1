@@ -526,6 +526,7 @@ $(document).ready(function () {
         var jsonvalues = [];
         var selectItemValues = [];
         var observaciones = [];
+        var metodos = [];
         $.each(document.getElementsByClassName("classSelect"), function (i, item) {
             if (!item.value) {
                 jAlert("Por favor, llene todos los resultados.", "Alerta!");
