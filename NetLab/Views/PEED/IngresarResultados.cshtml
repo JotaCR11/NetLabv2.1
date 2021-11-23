@@ -1,6 +1,6 @@
 ﻿@using Core.Comun;
 @{
-    bool ingresoResultados = ViewBag.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado;
+    bool ingresoResultados = ViewBag.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado || ViewBag.EstadoEvaluacion == Enums.EstadoEvaluacion.Recepcionado;
     ViewBag.Title = "PEED - Ingreso Resultados";
     int IdPanelLaboratorio = ViewBag.IdPanelLaboratorio;
     int IdPanel = ViewBag.IdPanel;
