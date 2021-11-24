@@ -471,7 +471,7 @@ namespace NetLab.Controllers
                     //                   
                     try
                     {
-                        new NetLab.Extensions.Request.SendRquest().EnviarResultados(idOrdenR.ToString());
+                        //new NetLab.Extensions.Request.SendRquest().EnviarResultados(idOrdenR.ToString());
                     }
                     catch (Exception)
                     {
@@ -488,7 +488,19 @@ namespace NetLab.Controllers
                         string asunto = "Rechazo de muestra Neltab v2";
                         string contenido = "Estimado(a) usuario: " + usuario.Nombre + "\n" + "Se rechazó la muestra con Código de Orden N° " + usuario.codigoOrden +
                                            ", para mayor detalle revisar la bandeja de Muestras Rechazadas en Netlabv2";
-                        correo.EnviarCorreo(destinatario, asunto, contenido);
+
+                        //ugc2cnsp@gmail.com
+                        //evalencia@ins.gob.pe
+                        if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
+                        {
+                            correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com");
+                            correo.EnviarCorreo("evalencia@ins.gob.pe", "Copia - "+asunto, contenido + ". Correo enviado al usuario: " + usuario.Nombre);
+                        }
+                        else
+                        {
+                            correo.EnviarCorreo(destinatario, asunto, contenido);
+                        }
+                        
 
                         if (usuario.Celular != null || usuario.Celular != "")
                         {
