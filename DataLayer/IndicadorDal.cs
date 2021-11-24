@@ -34,7 +34,7 @@ namespace DataLayer
                     mes = Converter.GetString(row, "mes"),
                     nroOportuno = Converter.GetInt(row, "nroOportuno"),
                     porcOportunidad = Converter.GetString(row, "porcOportunidad"),
-                    tiempoCatalogo = Converter.GetInt(row, "tiempoCatalogo")
+                    tiempoCatalogo = Converter.GetString(row, "tiempoCatalogo")
                 };
                 OportunidadResultadoList.Add(OportunidadResultado);
             }
@@ -58,7 +58,7 @@ namespace DataLayer
                     mes = Converter.GetString(row, "mes"),
                     nroOportuno = Converter.GetInt(row, "nroOportuno"),
                     porcOportunidad = Converter.GetString(row, "porcOportunidad"),
-                    tiempoCatalogo = Converter.GetInt(row, "tiempoCatalogo")
+                    tiempoCatalogo = Converter.GetString(row, "tiempoCatalogo")
                 };
                 OportunidadResultadoList.Add(OportunidadResultado);
             }

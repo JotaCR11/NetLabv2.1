@@ -15,7 +15,7 @@ namespace Model.ViewData
         public string mes { get; set; }
         public int nroOportuno { get; set; }
         public string porcOportunidad { get; set; }
-        public int tiempoCatalogo { get; set; }
+        public string tiempoCatalogo { get; set; }
     }
     [Serializable]
     public class RechazosINS
