@@ -2686,6 +2686,28 @@ namespace NetLab.Controllers
                             }
                         }
 
+                        if (mxRechazo)
+                        {
+                            var usuario2 = new OrdenMuestraBl().ConsultaDatosUsuario(orden.idOrden);
+                            //orden.usuario = new Usuario();
+                            //orden.usuario = usuario2;
+                            var correo = new EnvioCorreo();
+                            string destinatario = usuario2.Correo;
+                            string asunto = "Rechazo de muestra Neltab v2";
+                            string contenido = "Estimado(a) usuario: " + usuario2.Nombre + "\n" + "Se rechazó un examen con Código de Orden N° " + orden.codigoOrden + ", para mayor detalle revisar la bandeja de Muestras Rechazadas en Netlabv2";
+
+                            //ugc2cnsp@gmail.com
+                            //evalencia@ins.gob.pe
+                            if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
+                            {
+                                correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com");
+                                correo.EnviarCorreo("evalencia@ins.gob.pe", "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario2.Nombre);
+                            }
+                            else
+                            {
+                                correo.EnviarCorreo(destinatario, asunto, contenido);
+                            }
+                        }
 
                         if (chkActualizarUbicacion)
                         {
@@ -2800,17 +2822,28 @@ namespace NetLab.Controllers
                         //Autor : Marcos Mejia 
                         //Descricpion : Envio de correo a UTM informando rechazo.
                         //Fecha: 25/09/2018
-                        //if (mxRechazo)
-                        //{
-                        //    var usuario = ordenMuestraBl.ConsultaDatosUsuario(ordenSession.codigoOrden);
-                        //    orden.usuario = new Usuario();
-                        //    orden.usuario = usuario;
-                        //    var correo = new EnvioCorreo();
-                        //    string destinatario = orden.usuario.correo;
-                        //    string asunto = "Rechazo de muestra Neltab v2";
-                        //    string contenido = "Estimado(a) usuario: " + orden.usuario.nombres + "\n" + "Se rechazó un examen con Código de Orden N° " + usuario.cargo + ", para mayor detalle revisar la bandeja de Muestras Rechazadas en Netlabv2";
-                        //    correo.EnviarCorreo(destinatario, asunto, contenido);
-                        //}
+                        if (mxRechazo)
+                        {
+                            var usuario2 = new OrdenMuestraBl().ConsultaDatosUsuario(ordenSession.idOrden);
+                            //orden.usuario = new Usuario();
+                            //orden.usuario = usuario2;
+                            var correo = new EnvioCorreo();
+                            string destinatario = usuario2.Correo;
+                            string asunto = "Rechazo de muestra Neltab v2";
+                            string contenido = "Estimado(a) usuario: " + usuario2.Nombre + "\n" + "Se rechazó un examen con Código de Orden N° " + ordenSession.codigoOrden + ", para mayor detalle revisar la bandeja de Muestras Rechazadas en Netlabv2";
+
+                            //ugc2cnsp@gmail.com
+                            //evalencia@ins.gob.pe
+                            if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
+                            {
+                                correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com");
+                                correo.EnviarCorreo("evalencia@ins.gob.pe", "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario2.Nombre);
+                            }
+                            else
+                            {
+                                correo.EnviarCorreo(destinatario, asunto, contenido);
+                            }
+                        }
 
                         if (result)
                         {
