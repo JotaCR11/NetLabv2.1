@@ -516,7 +516,7 @@ namespace NetLab.Controllers
         }
         public JsonResult ObtenerTodosPaneles(string nrocodigo)
         {
-            var paneles = _repoPEED.ObtenerTodosPaneles(nrocodigo);
+            var paneles = _repoPEED.ObtenerTodosPaneles(EstablecimientoSeleccionado.IdEstablecimiento, nrocodigo);
             //var test = JsonConvert.SerializeObject(paneles);
             var test = paneles.Select(x => new { id = x.Item1, text = x.Item2, nrocodigo = x.Item3 }).ToList();
             return Json(test, JsonRequestBehavior.AllowGet);
