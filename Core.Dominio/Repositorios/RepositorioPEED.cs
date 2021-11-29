@@ -802,8 +802,8 @@ namespace Core.Dominio.Repositorios
             ////Sumatoria Diagonal
             decimal vsSumDiagonal = vsNN + vsNP + vsPN + vsPP;
 
-            decimal p0EVS = Math.Round((vsNN + vsPP) / vsSumDiagonal, 4);
-            decimal p1EVS = Math.Round(((vsNN + vsNP) / vsSumDiagonal), 4) * Math.Round(((vsNN + vsPN) / vsSumDiagonal), 4) + Math.Round(((vsPN + vsPP) / vsSumDiagonal), 4) * Math.Round(((vsNP + vsPP) / vsSumDiagonal), 4);
+            decimal p0EVS = vsSumDiagonal == 0 ? 0 : Math.Round((vsNN + vsPP) / vsSumDiagonal, 4);
+            decimal p1EVS = vsSumDiagonal == 0 ? 0 : Math.Round(((vsNN + vsNP) / vsSumDiagonal), 4) * Math.Round(((vsNN + vsPN) / vsSumDiagonal), 4) + Math.Round(((vsPN + vsPP) / vsSumDiagonal), 4) * Math.Round(((vsNP + vsPP) / vsSumDiagonal), 4);
 
             concordancia.EstadioKVSexual = Math.Round((p0EVS - p1EVS) / (1 - p1EVS), 1);
 
@@ -819,8 +819,8 @@ namespace Core.Dominio.Repositorios
             ////Sumatoria Diagonal
             decimal faSumDiagonal = faNN + faNP + faPN + faPP;
 
-            decimal p0EFA = Math.Round((faNN + faPP) / faSumDiagonal, 4);
-            decimal p1EFA = Math.Round(((faNN + faNP) / faSumDiagonal), 4) * Math.Round(((faNN + faPN) / faSumDiagonal), 4) + Math.Round(((faPN + faPP) / faSumDiagonal), 4) * Math.Round(((faNP + faPP) / faSumDiagonal), 4);
+            decimal p0EFA = faSumDiagonal == 0 ? 0 : Math.Round((faNN + faPP) / faSumDiagonal, 4);
+            decimal p1EFA = faSumDiagonal == 0 ? 0 : Math.Round(((faNN + faNP) / faSumDiagonal), 4) * Math.Round(((faNN + faPN) / faSumDiagonal), 4) + Math.Round(((faPN + faPP) / faSumDiagonal), 4) * Math.Round(((faNP + faPP) / faSumDiagonal), 4);
 
             concordancia.EstadioKFAsexual = 1 - p1EFA == 0 ? 0 : Math.Round((p0EFA - p1EFA) / (1 - p1EFA), 1);
 
@@ -836,8 +836,8 @@ namespace Core.Dominio.Repositorios
             ////Sumatoria Diagonal
             decimal fsSumDiagonal = fsNN + fsNP + fsPN + fsPP;
 
-            decimal p0EFS = Math.Round((fsNN + fsPP) / fsSumDiagonal, 4);
-            decimal p1EFS = Math.Round(((fsNN + fsNP) / fsSumDiagonal), 4) * Math.Round(((fsNN + fsPN) / fsSumDiagonal), 4) + Math.Round(((fsPN + fsPP) / fsSumDiagonal), 4) * Math.Round(((fsNP + fsPP) / fsSumDiagonal), 4);
+            decimal p0EFS = fsSumDiagonal == 0 ? 0 : Math.Round((fsNN + fsPP) / fsSumDiagonal, 4);
+            decimal p1EFS = fsSumDiagonal == 0 ? 0 : Math.Round(((fsNN + fsNP) / fsSumDiagonal), 4) * Math.Round(((fsNN + fsPN) / fsSumDiagonal), 4) + Math.Round(((fsPN + fsPP) / fsSumDiagonal), 4) * Math.Round(((fsNP + fsPP) / fsSumDiagonal), 4);
 
             concordancia.EstadioKFSexual = Math.Round((p0EFS - p1EFS) / (1 - p1EFS), 1);
 
@@ -854,14 +854,14 @@ namespace Core.Dominio.Repositorios
                 return paneles;
             }
         }
-        public List<Tuple<int, string, string>> ObtenerTodosPaneles(string nroCodigo)
+        public List<Tuple<int, string, string>> ObtenerTodosPaneles(int establecimientoseleccionado, string nroCodigo)
         {
             var paneles = new List<PEEDPanel>();
             using (var db = DBContext.GetInstance())
             {
                 paneles = db.Query<PEEDPanel>()
                          .Include(x => x.Evaluacion)
-                         .Where(x => x.NroCodigo.ToLower().Contains(nroCodigo.ToLower()) && x.Estado == 1 && x.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
+                         .Where(x => x.Evaluacion.IdLaboratorioEvaluador == establecimientoseleccionado && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower()) && x.Estado == 1 && x.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
                          //.Distinct(x => x.NroCodigo)
                          .ToList();
             }

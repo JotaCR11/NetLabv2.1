@@ -16,12 +16,14 @@ namespace Core.Modelo
         public string Direccion { get; set; }
         public int IdLaboratorio { get; set; }
         public string Clasificacion { get; set; }
+        public int? Peec { get; set; }
         [Ignore]
         public bool PEECNacional
         {
             get
             {
-                return Clasificacion == "PEECNACIONAL";
+                //return Clasificacion == "PEECNACIONAL";
+                return Peec.HasValue && (Peec.Value == 1 || Peec.Value == 3);
             }
         }
         [Ignore]
@@ -29,7 +31,8 @@ namespace Core.Modelo
         {
             get
             {
-                return Clasificacion == "PEECINTERNACIONAL";
+                //return Clasificacion == "PEECINTERNACIONAL";
+                return Peec.HasValue && Peec.Value == 2;
             }
         }
     }
