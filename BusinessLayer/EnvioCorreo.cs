@@ -28,7 +28,10 @@ namespace BusinessLayer
                 //}
                 
                 msg.To.Add(Destinatario);
-                msg.CC.Add(ccDestinatario);
+                if (!string.IsNullOrEmpty(ccDestinatario))
+                {
+                    msg.CC.Add(ccDestinatario);
+                }
                 msg.Bcc.Add(correo);
                 msg.Subject = Asunto;
                 msg.Body = Contenido;
