@@ -32,7 +32,7 @@
         <br />
         }
 
-        @if (Model.Count() > 0)
+        @if (Model != null && Model.Count() > 0)
         {
             <a href="@(Url.Action("ExportExcel", "Reporte", new { examen }, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" style="height:25px" /> Descargar Excel</a><br />
             <a href="@(Url.Action("ExportarReportePDF", "Reporte", Request.Url.Scheme))" target="_blank" class="lnkForm"><img src="~/img/imgPdf.gif" /> Exportar PDF</a><br /><br />
@@ -40,43 +40,23 @@
             <table id="dtReporte">
                 <thead>
                     <tr>
-                        <th>
-                            CODIGO ORDEN
-                        </th>
-                        <th>
-                            CODIGO MUESTRA
-                        </th>
-                        <th>
-                            MUESTRA
-                        </th>
-                        <th>
-                            PACIENTE
-                        </th>
-                        <th>
-                            ESTABLECIMIENTO ORIGEN
-                        </th>
-                        <th>
-                            ESTABLECIMIENTO DESTINO
-                        </th>
-                        <th>
-                            FECHA SOLICITUD
-                        </th>
-                        <th>
-                            FECHA REGISTRO
-                        </th>
-                        <th>
-                            FECHA OBTENCION MUESTRA
-                        </th>
-                        <th>
-                            FECHA RECEPCION
-                        </th>
-                        <th>
-                            ENFERMEDAD
-                        </th>
-                        <th>
-                            EXAMEN
-                        </th>
-
+                        <th>CODIGO ORDEN</th>
+                        <th>CODIGO MUESTRA</th>
+                        <th>TIPO DE MUESTRA</th>
+                        <th>OFICIO</th>
+                        <th>PACIENTE</th>
+                        <th>DOCUMENTO IDENTIDAD</th>
+                        <th>EDAD</th>
+                        <th>SEXO</th>
+                        <th>ESTABLECIMIENTO ORIGEN</th>
+                        <th>ESTABLECIMIENTO DESTINO</th>
+                        <th>FECHA SOLICITUD</th>
+                        <th>FECHA REGISTRO</th>
+                        <th>FECHA OBTENCION MUESTRA</th>
+                        <th>FECHA RECEPCION</th>
+                        <th>ENFERMEDAD</th>
+                        <th>EXAMEN</th>
+                        <th>OBSERVACIONES</th>
                     </tr>
                 </thead>
                 @foreach (var item in Model)
@@ -92,7 +72,19 @@
                             @Html.DisplayFor(modelItem => item.Muestra)
                         </td>
                         <td>
+                            @Html.DisplayFor(modelItem => item.nroOficio)
+                        </td>
+                        <td>
                             @Html.DisplayFor(modelItem => item.Paciente)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DocIdentidad)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.edad)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.sexoPaciente)
                         </td>
                         <td>
                             @Html.DisplayFor(modelItem => item.nombreEstablecimientoOrigen)
@@ -117,6 +109,9 @@
                         </td>
                         <td>
                             @Html.DisplayFor(modelItem => item.nombreExamen)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.observaciones)
                         </td>
 
                     </tr>

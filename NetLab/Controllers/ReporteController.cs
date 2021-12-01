@@ -760,15 +760,20 @@ namespace NetLab.Controllers
                         dtExportData.Columns[0].ColumnName = "CODIGO ORDEN";
                         dtExportData.Columns[1].ColumnName = "CODIGO MUESTRA";
                         dtExportData.Columns[2].ColumnName = "TIPO DE MUESTRA";
-                        dtExportData.Columns[3].ColumnName = "PACIENTE";
-                        dtExportData.Columns[4].ColumnName = "ESTABLECIMIENTO ORIGEN";
-                        dtExportData.Columns[5].ColumnName = "ESTABLECIMIENTO DESTINO";
-                        dtExportData.Columns[6].ColumnName = "FECHA SOLICITUD";
-                        dtExportData.Columns[7].ColumnName = "FECHA REGISTRO";
-                        dtExportData.Columns[8].ColumnName = "FECHA OBTENCION MUESTRA";
-                        dtExportData.Columns[9].ColumnName = "FECHA RECEPCION";
-                        dtExportData.Columns[10].ColumnName = "ENFERMEDAD";
-                        dtExportData.Columns[11].ColumnName = "EXAMEN";
+                        dtExportData.Columns[3].ColumnName = "OFICIO";
+                        dtExportData.Columns[4].ColumnName = "PACIENTE";
+                        dtExportData.Columns[5].ColumnName = "DOCUMENTO IDENTIDAD";
+                        dtExportData.Columns[6].ColumnName = "EDAD";
+                        dtExportData.Columns[7].ColumnName = "SEXO";
+                        dtExportData.Columns[8].ColumnName = "ESTABLECIMIENTO ORIGEN";
+                        dtExportData.Columns[9].ColumnName = "ESTABLECIMIENTO DESTINO";
+                        dtExportData.Columns[10].ColumnName = "FECHA SOLICITUD";
+                        dtExportData.Columns[11].ColumnName = "FECHA REGISTRO";
+                        dtExportData.Columns[12].ColumnName = "FECHA OBTENCION MUESTRA";
+                        dtExportData.Columns[13].ColumnName = "FECHA RECEPCION";
+                        dtExportData.Columns[14].ColumnName = "ENFERMEDAD";
+                        dtExportData.Columns[15].ColumnName = "EXAMEN";
+                        dtExportData.Columns[16].ColumnName = "OBSERVACIONES";
                         break;
 
                 }
@@ -905,15 +910,13 @@ namespace NetLab.Controllers
         }
 
         /*yrca*/
-
-
-        public ActionResult GetReporteProductividad()
+        public ActionResult GetReporteProductividad(string fechaDesde, string fechaHasta)
         {
             //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             Session["reporteROM"] = null;
-            var fecha = Request.Form["fechaDesde"];
-            DateTime fechafinaux = Request.Form["fechaHasta"] == null ? DateTime.Today : Convert.ToDateTime(Request.Form["fechaHasta"]);
-            DateTime fechainicioaux = Request.Form["fechaDesde"] == null ? fechafinaux.AddDays(-1) : Convert.ToDateTime(Request.Form["fechaDesde"]);
+            //var fecha = Request.Form["fechaDesde"];
+            DateTime fechafinaux = fechaHasta == null ? DateTime.Today : Convert.ToDateTime(fechaHasta);
+            DateTime fechainicioaux = fechaDesde == null ? fechafinaux.AddDays(-1) : Convert.ToDateTime(fechaDesde);
             ReporteBl bl = new ReporteBl();
             ReporteRequest request = new ReporteRequest();
             request.FechaFin = fechafinaux;
@@ -921,6 +924,8 @@ namespace NetLab.Controllers
             request.IdUsuario = Logueado.idUsuario;
             List<reporteProductividadRom> reporte = bl.GenerarReporteROM(request);
             Session["reporteROM"] = reporte;
+            ViewBag.fechaDesde = fechaDesde;
+            ViewBag.fechaHasta = fechaHasta;
             return View(reporte);
         }
 

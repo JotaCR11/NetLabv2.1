@@ -384,13 +384,16 @@
                                         {
                                             <th>INTERPRETACIÓN</th>
                                         }
-                                        <th width="300px">ANALISTA</th>
-                                        <th width="300px">VERIFICADOR</th>
+                                        <th width="100px">ANALISTA</th>
+                                        <th width="100px">VERIFICADOR</th>
                                     }
                                 </tr>
                                 @foreach (var row in rows.Distinct())
                                 {
-                                    observaciones += row.nombreExamen + ": " + row.Observacion + "| ";
+                                    if (!string.IsNullOrEmpty(row.Observacion))
+                                    {
+                                        observaciones += row.nombreExamen + ": " + row.Observacion + "| ";
+                                    }
                                     if (nrosecuencia > 1)
                                     {
                                         if (row.idOrdenResultadoAnalito == idOrdenResultadoAnalito && row.NroSecuencia != nrosecuencia)
@@ -479,16 +482,16 @@
                 }
                 //if (Model.Examenes.Count == 1)
                 //{
-                <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
+                <!--<div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
                     Valores de decisión clínica:
-                    <br />No aplica
+                    <br />No aplica-->
                     @*<div style="text-align:left; padding-left:10px;padding-right:10px;">@Model.Orden.Observaciones</div>*@
-                </div><br /><br /><br />
+                <!--</div><br /><br /><br />
                 <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
                     Rango de Referencia:
-                    <br />No aplica
+                    <br />No aplica-->
                     @*<div style="text-align:left; padding-left:10px;padding-right:10px;">@Model.Orden.Observaciones</div>*@
-                </div><br /><br /><br />
+                <!--</div><br /><br /><br />-->
                 <div class="block" style="border: 1px solid #000000;height:60px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
                     Observaciones:
                     <br />

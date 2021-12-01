@@ -163,7 +163,11 @@ namespace Model.ReportesDTO
         public string codigoOrden { get; set; }
         public string codigoMuestra { get; set; }
         public string Muestra { get; set; }
+        public string nroOficio { get; set; }
         public string Paciente { get; set; }
+        public string DocIdentidad { get; set; }
+        public int edad { get; set; }
+        public string sexoPaciente { get; set; }
         public string nombreEstablecimientoOrigen { get; set; }
         public string nombreDestino { get; set; }
         public string fechaSolicitud { get; set; }
@@ -172,6 +176,7 @@ namespace Model.ReportesDTO
         public string fechaRecepcion { get; set; }
         public string Enfermedad { get; set; }
         public string nombreExamen { get; set; }
+        public string observaciones { get; set; }
 
     }
 
