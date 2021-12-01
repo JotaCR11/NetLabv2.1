@@ -425,7 +425,12 @@ namespace DataLayer
                     fechaRecepcion = Converter.GetString(row, "fechaRecepcion"),
                     Enfermedad = Converter.GetString(row, "Enfermedad"),
                     nombreDestino = Converter.GetString(row, "EstablecimientoDestino"),
-                    nombreExamen = Converter.GetString(row, "Examen")
+                    nombreExamen = Converter.GetString(row, "Examen"),
+                    DocIdentidad = Converter.GetString(row, "DocIdentidad"),
+                    edad = Converter.GetInt(row, "edad"),
+                    sexoPaciente = Converter.GetString(row, "SexoPaciente"),
+                    nroOficio = Converter.GetString(row, "nroOficio"),
+                    observaciones = Converter.GetString(row, "observacion")
                 };
                 result.Add(item);
             }

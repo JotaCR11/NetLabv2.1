@@ -32,43 +32,23 @@
         <table>
             <thead>
                 <tr style="height:80px;">
-                    <th>
-                        CODIGO ORDEN
-                    </th>
-                    <th>
-                        CODIGO MUESTRA
-                    </th>
-                    <th>
-                        MUESTRA
-                    </th>
-                    <th>
-                        PACIENTE
-                    </th>
-                    <th>
-                        ESTABLECIMIENTO ORIGEN
-                    </th>
-                    <th>
-                        ESTABLECIMIENTO DESTINO
-                    </th>
-                    <th>
-                        FECHA SOLICITUD
-                    </th>
-                    <th>
-                        FECHA REGISTRO
-                    </th>
-                    <th>
-                        FECHA OBTENCION MUESTRA
-                    </th>
-                    <th>
-                        FECHA RECEPCION
-                    </th>
-                    <th>
-                        ENFERMEDAD
-                    </th>
-                    <th>
-                        EXAMEN
-                    </th>
-
+                    <th>CODIGO ORDEN</th>
+                    <th>CODIGO MUESTRA</th>
+                    <th>TIPO DE MUESTRA</th>
+                    <th>OFICIO</th>
+                    <th>PACIENTE</th>
+                    <th>DOCUMENTO IDENTIDAD</th>
+                    <th>EDAD</th>
+                    <th>SEXO</th>
+                    <th>ESTABLECIMIENTO ORIGEN</th>
+                    <th>ESTABLECIMIENTO DESTINO</th>
+                    <th>FECHA SOLICITUD</th>
+                    <th>FECHA REGISTRO</th>
+                    <th>FECHA OBTENCION MUESTRA</th>
+                    <th>FECHA RECEPCION</th>
+                    <th>ENFERMEDAD</th>
+                    <th>EXAMEN</th>
+                    <th>OBSERVACIONES</th>
                 </tr>
             </thead>
                 @foreach (var item in Model)
@@ -84,9 +64,20 @@
                             @Html.DisplayFor(modelItem => item.Muestra)
                         </td>
                         <td>
+                            @Html.DisplayFor(modelItem => item.nroOficio)
+                        </td>
+                        <td>
                             @Html.DisplayFor(modelItem => item.Paciente)
                         </td>
-                        
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DocIdentidad)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.edad)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.sexoPaciente)
+                        </td>
                         <td>
                             @Html.DisplayFor(modelItem => item.nombreEstablecimientoOrigen)
                         </td>
@@ -111,7 +102,9 @@
                         <td>
                             @Html.DisplayFor(modelItem => item.nombreExamen)
                         </td>
-
+                        <td>
+                            @Html.DisplayFor(modelItem => item.observaciones)
+                        </td>
                     </tr>
                 }
 
