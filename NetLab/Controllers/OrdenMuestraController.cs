@@ -1638,47 +1638,62 @@ namespace NetLab.Controllers
         public ActionResult ExportarResultadosExcel()
         {
             List<OrdenRecepcionVd> lista = new List<OrdenRecepcionVd>();
+            string estado = "Enviada por digitador de orden";
+            var x = new List<OrdenRecepcionMuestraExcel>();
             if (this.Session["ordenesRecepcion"] != null)
             {
                 lista = (List<OrdenRecepcionVd>)this.Session["ordenesRecepcion"];
+                for (int i = 0; i < lista.Count; i++)
+                {
+                    var Newlista = new OrdenRecepcionMuestraExcel();
+                    Newlista.tipoOrden = lista[i].tipoOrden;
+                    Newlista.nroOficio = lista[i].nroOficio;
+                    Newlista.nombreEstablecimiento = lista[i].nombreEstablecimiento;
+                    Newlista.codigoOrden = lista[i].codigo;
+                    Newlista.codigoMuestra = lista[i].codigoMuestra;
+                    Newlista.tipoDocumento = lista[i].tipoDocumento;
+                    Newlista.nroDocPaciente = lista[i].nroDocPaciente;
+                    Newlista.nombrePaciente = lista[i].nombrePaciente;
+                    Newlista.Edad = lista[i].Edad;
+                    Newlista.nombreGenero = lista[i].nombreGenero;
+                    Newlista.enfermedad = lista[i].enfermedad;
+                    Newlista.examen = lista[i].examen;
+                    Newlista.tipoMuestra = lista[i].tipoMuestra;
+                    Newlista.fechaHoraColeccion = lista[i].fechaHoraColeccion;
+                    Newlista.fechaRecepcion = lista[i].fechaRecepcion;
+                    if (lista[i].EXISTE_PENDIENTE == 1)
+                    {
+                        Newlista.EstadoExamen = estado;
+                    }
+                    if (lista[i].EXISTE_RECIBIDO == 1)
+                    {
+                        Newlista.EstadoExamen = "Enviada por Recepción";
+                    }
+                    //Newlista.EstadoExamen = lista[i].EstadoExamen;
+
+                    x.Add(Newlista);
+                }
             }
 
             DataTable dtlista = new DataTable("dtlista");
-            dtlista = ConvertToDataTable(lista);
-            dtlista.Columns.Remove("idOrden");
-            dtlista.Columns.Remove("nroDocumento");
-            dtlista.Columns.Remove("estadoOrden");
-            dtlista.Columns.Remove("fechaRegistro");
-            dtlista.Columns.Remove("fechaRegistroStr");
-            dtlista.Columns.Remove("EXISTE_PENDIENTE");
-            dtlista.Columns.Remove("EXISTE_REFERENCIADO");
-            dtlista.Columns.Remove("EXISTE_RECIBIDO");
-            dtlista.Columns.Remove("EXISTE_ORDENRECHAZO");
-            dtlista.Columns.Remove("EXISTE_RECHAZOLAB");
-            dtlista.Columns.Remove("genero");
-
-            dtlista.Columns.Remove("fechaSolicitud");
-            dtlista.Columns.Remove("paciente");
-            dtlista.Columns.Remove("nombreEstablecimientoDestino");
-            dtlista.Columns.Remove("fechaColeccion");
-            dtlista.Columns.Remove("examen");
-            dtlista.Columns.Remove("criterioRechazo");
-            dtlista.Columns.Remove("codigoMuestra");
-            dtlista.Columns.Remove("EstadoRechazo");
-            dtlista.Columns.Remove("usuario");
-
+            dtlista = ConvertToDataTable(x);
             dtlista.TableName = "Exportación Recepción";
-            dtlista.Columns[0].ColumnName = "Codigo Orden";
+            dtlista.Columns[0].ColumnName = "Tipo Orden Persona";
             dtlista.Columns[1].ColumnName = "Documento Referencia";
-            dtlista.Columns[2].ColumnName = "Tipo de Orden";
-            dtlista.Columns[3].ColumnName = "Nro. Documento";
-            dtlista.Columns[4].ColumnName = "Nro. Documento Cepa";
-            dtlista.Columns[5].ColumnName = "Nro. Documento Animal";
-            dtlista.Columns[6].ColumnName = "Establecimiento";
-            dtlista.Columns[7].ColumnName = "Fecha Solicitud";
-            dtlista.Columns[8].ColumnName = "Genero";
-            dtlista.Columns[9].ColumnName = "Tipo de Documento";
-            dtlista.Columns[10].ColumnName = "Fecha Nacimiento";
+            dtlista.Columns[2].ColumnName = "Establecimiento origen";
+            dtlista.Columns[3].ColumnName = "Codigo de orden";
+            dtlista.Columns[4].ColumnName = "Codigo de muestra";
+            dtlista.Columns[5].ColumnName = "Tipo de documento";
+            dtlista.Columns[6].ColumnName = "Nro Documento";
+            dtlista.Columns[7].ColumnName = "Nombre Paciente";
+            dtlista.Columns[8].ColumnName = "Edad";
+            dtlista.Columns[9].ColumnName = "Sexo";
+            dtlista.Columns[10].ColumnName = "Enfermedad";
+            dtlista.Columns[11].ColumnName = "Examen";
+            dtlista.Columns[12].ColumnName = "Tipo Muestra";
+            dtlista.Columns[13].ColumnName = "Fecha de Obtencion Muestra";
+            dtlista.Columns[14].ColumnName = "Fecha de Recepcion en EESS";
+            dtlista.Columns[15].ColumnName = "Estado de examen";
 
             using (XLWorkbook wb = new XLWorkbook())
             {
