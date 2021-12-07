@@ -60,7 +60,8 @@ namespace DataLayer
             {
                 //pNLS_OrdenMuestraByEstablecimiento
                 //pNLS_OrdenMuestraByEstablecimientoAndPaciente
-                using (SqlCommand comando = new SqlCommand("pNLS_OrdenMuestraByEstablecimientoAndPaciente", conexion))
+                //using (SqlCommand comando = new SqlCommand("pNLS_OrdenMuestraByEstablecimientoAndPaciente", conexion))
+                using (SqlCommand comando = new SqlCommand("pNLS_OrdenMuestraByEstablecimientoAndPacienteNuevo2", conexion))
                 {
                     conexion.Open();
                     comando.CommandType = System.Data.CommandType.StoredProcedure;
@@ -258,6 +259,14 @@ namespace DataLayer
                     ordenRecepcion.codigoMuestra = row["codificacion"].ToString();
                 else
                     ordenRecepcion.codigoMuestra = "";
+
+                ordenRecepcion.nombrePaciente = row["Paciente"].ToString();
+                ordenRecepcion.Edad = int.Parse(row["Edad"].ToString());
+                ordenRecepcion.examen = row["examen"].ToString();
+                ordenRecepcion.tipoMuestra = row["tipoMuestra"].ToString();
+                ordenRecepcion.fechaColeccion = row["fechaObtencion"].ToString();
+                ordenRecepcion.fechaRecepcion = row["fechaRecepcion"].ToString();
+                ordenRecepcion.EstadoExamen = row["EstadoMuestra"].ToString();
 
                 listaOrdenes.Add(ordenRecepcion);
             }

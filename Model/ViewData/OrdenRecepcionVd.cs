@@ -85,5 +85,28 @@ namespace Model.ViewData
         public string idOrdenMaterial { get; set; }
         public int idTipoMuestra { get; set; }
         public Guid idExamen { get; set; }
+        public string nombrePaciente { get; set; }
+        public int Edad { get; set; }
+        public string fechaRecepcion { get; set; }
+        public string EstadoExamen { get; set; }
+    }
+    public class OrdenRecepcionMuestraExcel
+    {
+        public string tipoOrden { get; set; }
+        public string nroOficio { get; set; }
+        public string nombreEstablecimiento { get; set; }
+        public string codigoOrden { get; set; }
+        public string codigoMuestra { get; set; }
+        public string tipoDocumento { get; set; }
+        public string nroDocPaciente { get; set; }
+        public string nombrePaciente { get; set; }
+        public int Edad { get; set; }
+        public string nombreGenero { get; set; }
+        public string enfermedad { get; set; }
+        public string examen { get; set; }
+        public string tipoMuestra { get; set; }
+        public string fechaHoraColeccion { get; set; }
+        public string fechaRecepcion { get; set; }
+        public string EstadoExamen { get; set; }
     }
 }
