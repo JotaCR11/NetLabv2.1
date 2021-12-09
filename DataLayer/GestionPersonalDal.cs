@@ -378,5 +378,38 @@ namespace DataLayer
                         rutaArchivo = Converter.GetString(row, "rutaArchivo")
                     }).ToList();
         }
+
+        public List<BandejaInduccion> GetBandejaInduccions(string nroDocumento, string apePat, string apeMat, string nombres, DateTime? fechaInicio, DateTime? fechaFin)
+        {
+            var objCommand = GetSqlCommand("PNLS_InduccionPersonal");
+            InputParameterAdd.Varchar(objCommand, "nroDocumento", nroDocumento);
+            InputParameterAdd.Varchar(objCommand, "apePat", apePat);
+            InputParameterAdd.Varchar(objCommand, "apeMat", apeMat);
+            InputParameterAdd.Varchar(objCommand, "nombres", nombres);
+            InputParameterAdd.DateTime(objCommand, "fechaInicio", fechaInicio);
+            InputParameterAdd.DateTime(objCommand, "fechaFin", fechaFin);
+
+            var personalList = new List<BandejaInduccion>();
+            var dataTable = Execute(objCommand);
+            var bandeja = from DataRow row in dataTable.Rows
+                          select new BandejaInduccion
+                          {
+                              idPersonalInduccion = Converter.GetGuid(row, "idPersonalInduccion"),
+                              idPersonal = Converter.GetGuid(row, "idPersonal"),
+                              estatus = Converter.GetInt(row, "estatus"),
+                              pConocimiento = Converter.GetInt(row, "pConocimiento"),
+                              pEntrenamiento = Converter.GetInt(row, "pEntrenamiento"),
+                              pEvaluacion = Converter.GetInt(row, "pEvaluacion"),
+                              pExperienciaLaboral = Converter.GetInt(row, "pExperienciaLaboral"),
+                              pGradoInstruccion = Converter.GetInt(row, "pGradoInstruccion"),
+                              datosPersonal = Converter.GetString(row, "DatosPersonal"),
+                              ResponsableCNSP = Converter.GetString(row, "ResponsableCNSP"),
+                              EstablecimientoActivEspecifica = Converter.GetString(row, "EstablecimientoActivEspecifica"),
+                              ResponsableActividades = Converter.GetString(row, "ResponsableActividades"),
+
+                          };
+            personalList = bandeja.ToList();
+            return personalList;
+        }
     }
 }

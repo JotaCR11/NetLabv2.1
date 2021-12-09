@@ -28,6 +28,7 @@
         estadoCivil = 100,
         Nacionalidad = 200, 
         tipoParticipacion= 300,
-        conceptoNivelAcademico = 301
+        conceptoNivelAcademico = 301,
+        componenteINS = 302
     }
 }

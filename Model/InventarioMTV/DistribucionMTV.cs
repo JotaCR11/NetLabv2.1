@@ -65,7 +65,7 @@ namespace Model.InventarioMTV
         public byte[] imgDocumentoIdentidadRecojo { get; set; }
         public byte[] imgSolicitudRecojo { get; set; }
         public string fechaRecojo { get; set; }
-        public byte[] imgSolicitud { get; set; }
+        public string imgSolicitud { get; set; }
         public string Usuario { get; set; }
 
         public string institucionPersonalRecojo { get; set; }

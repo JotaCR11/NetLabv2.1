@@ -1,6 +1,8 @@
-﻿using BusinessLayer.Compartido;
+﻿using BusinessLayer;
+using BusinessLayer.Compartido;
 using BusinessLayer.Compartido.Enums;
 using BusinessLayer.GestionPersonal;
+using Model;
 using Model.GestionPersonal;
 using NetLab.Helpers;
 using System;
@@ -12,6 +14,7 @@ using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Web;
 using System.Web.Mvc;
+using NetLab.App_Code;
 
 namespace NetLab.Controllers
 {
@@ -266,7 +269,7 @@ namespace NetLab.Controllers
         {
             var serverPath = "D:\\ArchivosPersonal\\ExperienciaLaboral\\" + Logueado.login;
 
-            var fileName = ""; 
+            var fileName = "";
             var listPersonalExperienciaLaboral = new List<PersonalExperienciaLaboral>();
             if (imgArchivoExperiencia.ContentLength > 0)
             {
@@ -310,7 +313,7 @@ namespace NetLab.Controllers
         #endregion
         #region Grado
         [HttpPost]
-        public ActionResult RegsitrarGradoPersonal(HttpPostedFileBase imgArchivoGrado, string idPersonal, string nombreInstitucion, string especialidad, string inicio, string fin, string tituloObtenido,string ciudadPais, string horasLectivas)
+        public ActionResult RegsitrarGradoPersonal(HttpPostedFileBase imgArchivoGrado, string idPersonal, string nombreInstitucion, string especialidad, string inicio, string fin, string tituloObtenido, string ciudadPais, string horasLectivas)
         {
             var serverPath = "D:\\ArchivosPersonal\\FormacionAcademica\\" + Logueado.login;
 
@@ -342,7 +345,7 @@ namespace NetLab.Controllers
                 listPersonalGradoInstruccion = _GestionPersonalBl.insertPersonalGradoInstruccion(xPersonalGradoInstruccion);
             }
             return PartialView("_ArchivoPersonalGradoInstruccion", listPersonalGradoInstruccion);
-            
+
         }
         [HttpPost]
         public ActionResult EliminarGradoPersonal(string idPersonalGradoInstruccion, string nombreArchivo, string idPersonal)
@@ -359,10 +362,24 @@ namespace NetLab.Controllers
         }
         #endregion
 
-        public ActionResult InduccionPersonal()
+        public ActionResult Induccion()
         {
+            var PersonalInduccion = _GestionPersonalBl.GetBandejaInduccions(null, null, null, null, null, null);
+            var bandejaInduccion = new BandejaInduccion();
+            bandejaInduccion.personalList = PersonalInduccion;
+            return View("Induccion/Induccion", bandejaInduccion);
+        }
 
-            return View("Induccion");
+        public JsonResult GetEstablecimientoActivEspecificas(string Prefix)
+        {
+            var listaEstablecimientos = new List<Establecimiento>();
+
+            var laboratorioBl = new LaboratorioBl();
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            //Falta agregar valor para la gestion de personal
+            laboratorioList = string.IsNullOrWhiteSpace(Prefix) ? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
+
+            return Json(laboratorioList, JsonRequestBehavior.AllowGet);
         }
     }
 }

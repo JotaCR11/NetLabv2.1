@@ -13,6 +13,7 @@ using Rotativa.Options;
 using System.Globalization;
 using System.Collections.Generic;
 using System.Web;
+using System.IO;
 
 namespace NetLab.Controllers
 {
@@ -82,25 +83,33 @@ namespace NetLab.Controllers
             return View(inventarioMTV);
         }
         [HttpPost]
-        public ActionResult CrearSolicitudMTV(string codigoSolicitud, string canitdadSolicitudMTV, string PECOSA)
+        public ActionResult CrearSolicitudMTV(HttpPostedFileBase imgSolicitud, string codigoSolicitud, string canitdadSolicitudMTV, string PECOSA)
         {
-            byte[] img = null;
-            if (Request.Files["imgSolicitud"] != null && Request.Files["imgSolicitud"].ContentLength > 0)
-            {
-                img = FileHelpers.GetBytes(Request.Files["imgSolicitud"]);
-            }
+            var serverPath = "D:\\InventarioMTV";
+            var fileName = "";
 
-            var oSolicitudMTV = new SolicitudMTV()
+            if (imgSolicitud.ContentLength > 0)
             {
-                codigoSolicitudMTV = codigoSolicitud,
-                cantidadSolicitadoMtv = int.Parse(canitdadSolicitudMTV),
-                fechaEnvioSolicitudMTV = DateTime.Now,
-                idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento,
-                IdUsuarioRegistro = Logueado.idUsuario,
-                imgSolicitud = img,
-                Pecosa = PECOSA == "on" ? 1 : 0
-            };
-            _IinventarioBL.RegistrarSolicitudMTV(oSolicitudMTV);
+                if (!Directory.Exists(serverPath))
+                {
+                    Directory.CreateDirectory(serverPath);
+                }
+                fileName = Path.GetFileName(imgSolicitud.FileName);
+                var path = Path.Combine(serverPath, fileName);
+                imgSolicitud.SaveAs(path);
+                var oSolicitudMTV = new SolicitudMTV()
+                {
+                    codigoSolicitudMTV = codigoSolicitud,
+                    cantidadSolicitadoMtv = int.Parse(canitdadSolicitudMTV),
+                    fechaEnvioSolicitudMTV = DateTime.Now,
+                    idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento,
+                    IdUsuarioRegistro = Logueado.idUsuario,
+                    imgSolicitud = path,
+                    Pecosa = PECOSA == "on" ? 1 : 0
+                };
+                _IinventarioBL.RegistrarSolicitudMTV(oSolicitudMTV);
+            }
+            
 
             return RedirectToAction("RecepcionMTV");
         }
@@ -164,7 +173,7 @@ namespace NetLab.Controllers
         }
 
         [HttpPost]
-        public ActionResult RegistarDespacho(string hddidSolicitudMTV, string fechaDespachoMTV,string nroOficio, string nroGuiaEnvio, string nroLoteAsignaMTV, string ordenCompra, string nroPecosa, string fechaVencimiento,string NroDocCourier)
+        public ActionResult RegistarDespacho(string hddidSolicitudMTV, string fechaDespachoMTV, string nroOficio, string nroGuiaEnvio, string nroLoteAsignaMTV, string ordenCompra, string nroPecosa, string fechaVencimiento, string NroDocCourier)
         {
             DespachoViewModels model = new DespachoViewModels();
 
