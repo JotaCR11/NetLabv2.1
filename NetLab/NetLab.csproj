@@ -1584,6 +1584,7 @@
     <Content Include="Views\GeoreferenciacionCovid\GeoreferenciacionCovid19.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaResultadosMinsaCentral.cshtml" />
     <Content Include="Views\GestionPersonal\Induccion\_RegistrarInduccion.cshtml" />
+    <Content Include="Views\PEED\_ResultadosAnteriores.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

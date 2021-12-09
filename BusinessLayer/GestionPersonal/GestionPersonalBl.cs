@@ -106,5 +106,13 @@ namespace BusinessLayer.GestionPersonal
                 return GestionPersonalDal.EliminarPersonalGrado(idPersonalGradoInstruccion, idPersonal);
             }
         }
+
+        public List<BandejaInduccion> GetBandejaInduccions(string nroDocumento, string apePat, string apeMat, string nombres, DateTime? fechaInicio, DateTime? fechaFin)
+        {
+            using (var GestionPersonalDal = new GestionPersonalDal())
+            {
+                return GestionPersonalDal.GetBandejaInduccions( nroDocumento,  apePat,  apeMat,  nombres,  fechaInicio,  fechaFin);
+            }
+        }
     }
 }
