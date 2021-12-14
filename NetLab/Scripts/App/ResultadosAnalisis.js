@@ -2224,9 +2224,12 @@ function IngresarCodigos() {
 }
 $(".ficha").click(function (e) {
     e.preventDefault();
+    debugger;
     var ficha = $(this).data('file');
     var clase = '.DescargarFicha' + ficha;
-    debugger;
+    var periodo = $('#periodo').val() + '\\';
+    ficha = periodo + ficha;
+
     $.ajax(
         {
             type: "GET",
