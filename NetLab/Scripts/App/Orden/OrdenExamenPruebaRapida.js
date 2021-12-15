@@ -628,7 +628,8 @@ function crearVista(rpta) {
     }
 
     document.getElementById("divDetalle").innerHTML = contenido;
-
+    console.log("camposhijos: ", camposHijos);
+    debugger;
     if (camposHijos.length > 0) {
         crearDetalles(camposPadre, camposHijos)
     }
