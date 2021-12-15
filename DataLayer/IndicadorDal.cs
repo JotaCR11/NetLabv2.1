@@ -46,6 +46,7 @@ namespace DataLayer
             InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
             InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
             InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
+            InputParameterAdd.Int(objCommand, "idLaboratorio", idLaboratorio);
             DataTable dataTable = Execute(objCommand);
             List<Model.ViewData.OportunidadResultado> OportunidadResultadoList = new List<Model.ViewData.OportunidadResultado>();
 
