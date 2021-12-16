@@ -284,13 +284,14 @@
                         <a href="#" data-file="@item.codigoMuestra" class="lnkForm ficha">
                             <img src="~/img/imgPdf.gif" />
                         </a>
-                        <a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = @item.fechaColeccion.ToString("MMyyyy") + "\\" + item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>
+                        @*<a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = @item.fechaColeccion.ToString("MMyyyy") + "\\" + item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>*@
+                        <a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>
                     </td>
 
                     <td>
                         @*@item.fechaSolicitud.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)*@
                         @item.fechaColeccion.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)
-                        <input type="hidden" id="periodo" name="periodo" value="@item.fechaColeccion.ToString("MMyyyy")" />
+                        @*<input type="hidden" id="periodo" name="periodo" value="@item.fechaColeccion.ToString("MMyyyy")" />*@
                     </td>
                     <td>
                         <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','Index','ResultadosAnalisis','@item.codigoOrden')" data-toggle="modal"

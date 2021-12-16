@@ -2227,8 +2227,8 @@ $(".ficha").click(function (e) {
     debugger;
     var ficha = $(this).data('file');
     var clase = '.DescargarFicha' + ficha;
-    var periodo = $('#periodo').val() + '\\';
-    ficha = periodo + ficha;
+    //var periodo = $('#periodo').val() + '\\';
+    //ficha = periodo + ficha;
 
     $.ajax(
         {
