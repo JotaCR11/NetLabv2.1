@@ -1090,14 +1090,14 @@ namespace NetLab.Controllers
         /// </summary>
         /// <param name="datos"></param>
         /// <returns></returns>
-        public string RecepcionMuestrasMasivo(string datos)
+        public string RecepcionMuestrasMasivo(string datos, string nroOficio, string hddDatoEESSEnvio2, string fechaRecepcion, string horaRecepcion)
         {
             string rpta = "";
             var ordenMuestraBl = new OrdenMuestraBl();
             int idUsuario = Logueado.idUsuario;
             if (datos != null)
             {
-                if (ordenMuestraBl.RecepcionarMuestrasMasivo(datos, idUsuario, EstablecimientoSeleccionado.IdEstablecimiento))
+                if (ordenMuestraBl.RecepcionarMuestrasMasivo(datos, idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, nroOficio, hddDatoEESSEnvio2, fechaRecepcion, horaRecepcion))
                 {
 
                     rpta = "ok";

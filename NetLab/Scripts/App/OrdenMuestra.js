@@ -1250,11 +1250,14 @@ $("#btnRecepcionMasiva").click(function (e) {
 
     if (data != '') {
         jConfirm("Desea Recepcionar las Muestras seleccionadas?", "Recepcion masiva", function (rpta) {
+            debugger;
             if (rpta) {
+                $("#ValidacionMasiva").modal('show');  
                 data = data.slice(0, -1);
-                RecepcionMasivaMuestras(data)
+                $('#data').html(data);
+                //RecepcionMasivaMuestras(data)
             }
-        })
+        });
     }
     else {
         alert('Debes seleccionar al menos una muestra.');
@@ -1265,12 +1268,17 @@ $("#btnRecepcionMasiva").click(function (e) {
 });
 
 
-function RecepcionMasivaMuestras(data) {
-    //debugger;
-    var datos = "?datos=" + data;
+function RecepcionMasivaMuestras() {
+    debugger;
+    //var datos = "?datos=" + data;
+    var datos = "?datos=" + $('#data').html();
+    var nroOficio = "&nroOficio=" + $('#nroOficio').val();
+    var hddDatoEESSEnvio2 = "&hddDatoEESSEnvio2=" + $('#hddDatoEESSEnvio2').val();
+    var fechaRecepcion = "&fechaRecepcion=" + $('#fechaRecepcion').val();
+    var horaRecepcion = "&horaRecepcion=" + $('#horaRecepcion').val();
     $.ajax(
            {
-               url: URL_BASE + "OrdenMuestra/RecepcionMuestrasMasivo" + datos,
+            url: URL_BASE + "OrdenMuestra/RecepcionMuestrasMasivo" + datos + nroOficio + hddDatoEESSEnvio2 + fechaRecepcion + horaRecepcion,
                cache: false,
                method: "GET"
            }).done(function (msg) {
