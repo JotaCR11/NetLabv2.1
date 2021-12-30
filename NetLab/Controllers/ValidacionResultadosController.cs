@@ -551,18 +551,18 @@ namespace NetLab.Controllers
             {
                 IngresoResultadosBl ordenBl = new IngresoResultadosBl();
                 ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol);
-                var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
+                //var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
                 //if (liberador.Celular != "")
                 //{
                 //    var sendSms = new EnvioCorreo();
                 //    string send = sendSms.NewSendAlertaPaciente(liberador.Celular, liberador.mensaje);
                 //}
-                var send = new EnvioCorreo();
-                string asunto = "Solicitud de Edición de Resultado";
-                string contenido = "";
-                contenido += "Estimado(a) " + liberador.Nombre + ", tiene una solicitud de edición de resultado con código de muestra ";
-                contenido += liberador.codigoMuestra + " para el examen " + liberador.Establecimiento;
-                send.EnviarCorreo(liberador.Correo, asunto, contenido);
+                //var send = new EnvioCorreo();
+                //string asunto = "Solicitud de Edición de Resultado";
+                //string contenido = "";
+                //contenido += "Estimado(a) " + liberador.Nombre + ", tiene una solicitud de edición de resultado con código de muestra ";
+                //contenido += liberador.codigoMuestra + " para el examen " + liberador.Establecimiento;
+                //send.EnviarCorreo(liberador.Correo, asunto, contenido);
             }
             catch (Exception ex)
             {

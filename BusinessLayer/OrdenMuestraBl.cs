@@ -180,7 +180,7 @@ namespace BusinessLayer
         /// </summary>
         /// <param name="datos"></param>
 
-        public bool RecepcionarMuestrasMasivo(string datos, int idUsuario, int idEstablecimiento)
+        public bool RecepcionarMuestrasMasivo(string datos, int idUsuario, int idEstablecimiento, string nroOficio, string hddDatoEESSEnvio2, string fechaRecepcion, string horaRecepcion)
         {
 
             bool strOk = false;
@@ -188,7 +188,7 @@ namespace BusinessLayer
             ordenMuestraDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
             try
             {
-                ordenMuestraDal.RecepcionarMuestrasMasivo(datos, idUsuario, idEstablecimiento);
+                ordenMuestraDal.RecepcionarMuestrasMasivo(datos, idUsuario, idEstablecimiento, nroOficio, hddDatoEESSEnvio2, fechaRecepcion, horaRecepcion);
                 ordenMuestraDal.Commit();
                 strOk = true;
             }
