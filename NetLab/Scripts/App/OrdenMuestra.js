@@ -1252,7 +1252,11 @@ $("#btnRecepcionMasiva").click(function (e) {
         jConfirm("Desea Recepcionar las Muestras seleccionadas?", "Recepcion masiva", function (rpta) {
             debugger;
             if (rpta) {
-                $("#ValidacionMasiva").modal('show');  
+                $("#ValidacionMasivaINS").modal('show');
+                if ($('#idEstablecimiento').val() == 991) {
+                    $("#labins").css("display", "block");
+                }
+                  
                 data = data.slice(0, -1);
                 $('#data').html(data);
                 //RecepcionMasivaMuestras(data)
@@ -1272,13 +1276,18 @@ function RecepcionMasivaMuestras() {
     debugger;
     //var datos = "?datos=" + data;
     var datos = "?datos=" + $('#data').html();
-    var nroOficio = "&nroOficio=" + $('#nroOficio').val();
+    var nroOficio = "&nroOficio=" + $('#nroOficio2').val();
     var hddDatoEESSEnvio2 = "&hddDatoEESSEnvio2=" + $('#hddDatoEESSEnvio2').val();
     var fechaRecepcion = "&fechaRecepcion=" + $('#fechaRecepcion').val();
     var horaRecepcion = "&horaRecepcion=" + $('#horaRecepcion').val();
+    var idLabINS = "&idLaboratorio=" + $('#hddDatoEESSEnvioINS').val();
+    if ($('#hddDatoEESSEnvioINS').val() == '' && $('#idEstablecimiento').val() == 991) {
+        jAlert('Ingrese Laboratorio a derivar', 'Alerta');
+        return false;
+    }
     $.ajax(
            {
-            url: URL_BASE + "OrdenMuestra/RecepcionMuestrasMasivo" + datos + nroOficio + hddDatoEESSEnvio2 + fechaRecepcion + horaRecepcion,
+            url: URL_BASE + "OrdenMuestra/RecepcionMuestrasMasivo" + datos + nroOficio + hddDatoEESSEnvio2 + fechaRecepcion + horaRecepcion + idLabINS,
                cache: false,
                method: "GET"
            }).done(function (msg) {
