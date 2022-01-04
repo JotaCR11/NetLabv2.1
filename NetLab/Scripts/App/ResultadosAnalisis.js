@@ -1067,37 +1067,54 @@ function verDetalle() {
     var selectedElements = [];
     var idPlataforma = $('#ListaPlataforma').val();
     var estatusE = $('#estatusE').val();
+    var metodos = [];
+    $.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
+        metodos.push({ "Metodo": item.value });
+    });
+    var mensajeValidacion = "Por favor seleccione: \n";
+    var ok = true;
 
+    if (metodos[0].Metodo == -1 && estatusE < 9) {
+        mensajeValidacion = mensajeValidacion + ' - Metodo de procesamiento.'
+        ok = false;
+    }
+        
     if (idPlataforma == -1 && estatusE < 9) {
-        jAlert('Seleccione Plataforma de procesamiento', 'Alerta!');
-        $("#resultados").attr('checked', false);
-        return false;
+        mensajeValidacion = mensajeValidacion + '\n- Plataforma de procesamiento.'
+        ok = false;
     }
 
-    $.each($("input[name='resultados']:checked"), function () {
-        selectedElements.push($(this).val());
-    });
+    if (ok) {
+        $.each($("input[name='resultados']:checked"), function () {
+            selectedElements.push($(this).val());
+        });
 
-    $.ajax({
-        type: "POST",
-        cache: false,
-        url: URL_BASE + "ResultadosAnalisis/ListarDetalle",
-        data: JSON.stringify({ idOrdenExamen: selectedElements, idPlataforma: idPlataforma }),
-        contentType: "application/json; charset=utf-8",
-        success: function (data) {
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: URL_BASE + "ResultadosAnalisis/ListarDetalle",
+            data: JSON.stringify({ idOrdenExamen: selectedElements, idPlataforma: idPlataforma }),
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
 
-            crearVista(data);
-            mostrarOpciones();
-            //document.getElementById("ListaPlataforma").disabled = true;
+                crearVista(data);
+                mostrarOpciones();
+                //document.getElementById("ListaPlataforma").disabled = true;
 
-            if ($("input[name='metodo[]']").attr("disabled") == false) {
-                $("#lnkRegistrarResultados").show();
+                if ($("input[name='metodo[]']").attr("disabled") == false) {
+                    $("#lnkRegistrarResultados").show();
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                console.log(XMLHttpRequest);
             }
-        },
-        error: function (XMLHttpRequest, textStatus, errorThrown) {
-            console.log(XMLHttpRequest);
-        }
-    });
+        });
+    }
+    else {
+        jAlert(mensajeValidacion, 'Alerta!');
+        $("#resultados").attr('checked', false);
+        return false;
+    }   
 }
 //Autor : Juan Muga
 //Fecha Creacion: 21/08/2018
