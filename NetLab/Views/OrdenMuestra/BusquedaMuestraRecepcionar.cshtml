@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 <link rel="stylesheet" href="~/Content/sumoselect.css">
 <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+<input type="hidden" id="idEstablecimiento" value="@ViewBag.idEstablecimiento" />
 @using (Html.BeginForm("BusquedaMuestraRecepcionar", "OrdenMuestra", FormMethod.Post))
 {
     <fieldset class="default">
@@ -352,7 +353,7 @@ else
         </div>
     </div>
 </div>
-<div class="modal Adapterscreen-modal fade" id="ValidacionMasiva" tabindex="-1" role="dialog" aria-hidden="true">
+<div class="modal Adapterscreen-modal fade" id="ValidacionMasivaINS" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content" role="document">
 
@@ -369,7 +370,7 @@ else
                         <span>Nro Oficio / Documento:</span>
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-8">
-                        <input type="text" id="nroOficio" class="form-control" />
+                        <input type="text" id="nroOficio2" class="form-control" />
                     </div>
                 </div><br /><br /><br />
                 <div class="div-row">
@@ -396,6 +397,15 @@ else
                     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
                         @Html.TextBox("horaRecepcion", "", new { @id = "horaRecepcion", @class = "hourPickerWidth", name = "horaRecepcion" })
                     </div>
+                </div><br /><br /><br />
+                <div class="div-row" id="labins" style="display:none">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                        <span>Derivar a Laboratorio INS:</span>
+                    </div>
+                    <div class="ui-autocomplete1 col-xs-12 col-sm-12 col-md-12 col-lg-8">
+                        @Html.TextBox("CodigoUnicoINS", (string)ViewBag.nombreEstablecimientoEnvio, new { @class = "form-control" })
+                        @Html.Hidden("hddDatoEESSEnvioINS", (string)ViewBag.idEstablecimientoEnvio)
+                    </div><span>*</span>
                 </div>
             </div>
             <div id="data" style="display:none"></div>
@@ -409,6 +419,7 @@ else
         </div>
     </div>
 </div>
+
 <div id="dialog-edit" style="display: none">
 </div>
 
@@ -471,6 +482,29 @@ else
                 e.preventDefault();
                 $("#hddDatoEESSEnvio2").val(i.item.value);
                 $("#CodigoUnicoEnvio2").val(i.item.label);
+                //$("body .ui-front").css("z-index", "9999 !important");
+            },
+            minLength: 3
+        });
+
+        $("#CodigoUnicoINS").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Orden/GetLaboratoriosNew?prefix=" + request.term + "&ExamenVA=VALIDADOR",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.Nombre, value: item.IdEstablecimiento };
+                        }))
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#hddDatoEESSEnvioINS").val(i.item.value);
+                $("#CodigoUnicoINS").val(i.item.label);
                 //$("body .ui-front").css("z-index", "9999 !important");
             },
             minLength: 3

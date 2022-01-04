@@ -265,6 +265,7 @@ namespace DataLayer
                 ordenRecepcion.examen = row["examen"].ToString();
                 ordenRecepcion.tipoMuestra = row["tipoMuestra"].ToString();
                 ordenRecepcion.fechaColeccion = row["fechaObtencion"].ToString();
+                ordenRecepcion.fechaHoraColeccion = row["horaColeccion"].ToString();
                 ordenRecepcion.fechaRecepcion = row["fechaRecepcion"].ToString();
                 ordenRecepcion.EstadoExamen = row["EstadoMuestra"].ToString();
 
@@ -1006,7 +1007,7 @@ namespace DataLayer
         /// <param name="listaMuestras"></param>
         /// <param name="idOrden"></param>
         /// <param name="registroResultados"></param>
-        public void RecepcionarMuestrasMasivo(string datos, int idUsuario, int idEstablecimiento, string nroOficio, string hddDatoEESSEnvio2, string fechaRecepcion, string horaRecepcion)
+        public void RecepcionarMuestrasMasivo(string datos, int idUsuario, int idEstablecimiento, string nroOficio, string hddDatoEESSEnvio2, string fechaRecepcion, string horaRecepcion, string idLaboratorio)
         {
 
             var objCommands = GetSqlCommand("pNLU_RecepcionarOrdenMuestraMasiva");
@@ -1017,6 +1018,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommands, "idEstablecimientoEnvio", hddDatoEESSEnvio2);
             InputParameterAdd.Varchar(objCommands, "fechaRecepcion", fechaRecepcion);
             InputParameterAdd.Varchar(objCommands, "horaRecepcion", horaRecepcion);
+            InputParameterAdd.Varchar(objCommands, "idLaboratorio", idLaboratorio); 
 
             ExecuteNonQuery(objCommands);
 
