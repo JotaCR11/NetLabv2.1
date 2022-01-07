@@ -31,6 +31,7 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult SearchRecepcion(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string mensajeregistro = "")
         {
+            Session["orden2"] = null;
             ViewBag.RegistroOrdenRecepcion = 1;
             var actionResult = Busqueda(page, tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno);
 
@@ -67,6 +68,7 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno)
         {
+            Session["orden2"] = null;
             if (Session["RegistroOrdenRecepcion"] != null)
             {
                 ViewBag.RegistroOrdenRecepcion = Session["RegistroOrdenRecepcion"];

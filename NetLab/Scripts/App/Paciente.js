@@ -45,9 +45,7 @@ $(document).ready(function () {
             }
         });
     }
-
-    
-
+        
     $("#btnBuscar").on("click", function () {
 
         var nroDocumento = $.trim($("#nroDocumento").val());
