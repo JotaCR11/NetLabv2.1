@@ -477,20 +477,23 @@ $(document).ready(function () {
                                                 if (r) {
                                                     //var xarchivo = $('#Archivo').val();
                                                     if (valcodigoOrden == "") {
-                                                        jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
+                                                        jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
                                                             if (r) {
-                                                                jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
-                                                                    if (q) {
-                                                                        $("#GuardarFinalizar").val('1');
+                                                                //$("#GuardarFinalizar").val('1');
                                                                         dpUI.loading.start("Registrando Orden ...");
-
                                                                         $("#frmOrden").submit();
-                                                                    } else {
-                                                                        dpUI.loading.start("Creando Orden ...");
+                                                                //jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
+                                                                //    if (q) {
+                                                                //        $("#GuardarFinalizar").val('1');
+                                                                //        dpUI.loading.start("Registrando Orden ...");
 
-                                                                        $("#frmOrden").submit();
-                                                                    }
-                                                                });
+                                                                //        $("#frmOrden").submit();
+                                                                //    } else {
+                                                                //        dpUI.loading.start("Creando Orden ...");
+
+                                                                //        $("#frmOrden").submit();
+                                                                //    }
+                                                                //});
                                                             }
 
                                                             if (valcodigoOrden != "") {
@@ -506,20 +509,23 @@ $(document).ready(function () {
                                         } else {
                                             //var xarchivo = $('#Archivo').val();
                                             if (valcodigoOrden == "") {
-                                                jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
+                                                jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
                                                     if (r) {
-                                                        jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
-                                                            if (q) {
-                                                                $("#GuardarFinalizar").val('1');
-                                                                dpUI.loading.start("Registrando Orden ...");
+                                                        //$("#GuardarFinalizar").val('1');
+                                                        dpUI.loading.start("Registrando Orden ...");
+                                                        $("#frmOrden").submit();
+                                                                //jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
+                                                                //    if (q) {
+                                                                //        $("#GuardarFinalizar").val('1');
+                                                                //        dpUI.loading.start("Registrando Orden ...");
 
-                                                                $("#frmOrden").submit();
-                                                            } else {
-                                                                dpUI.loading.start("Creando Orden ...");
+                                                                //        $("#frmOrden").submit();
+                                                                //    } else {
+                                                                //        dpUI.loading.start("Creando Orden ...");
 
-                                                                $("#frmOrden").submit();
-                                                            }
-                                                        });
+                                                                //        $("#frmOrden").submit();
+                                                                //    }
+                                                                //});
                                                     }
 
                                                     if (valcodigoOrden != "") {
@@ -555,18 +561,21 @@ $(document).ready(function () {
                                             if (valcodigoOrden == "") {
                                                 jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
                                                     if (r) {
-                                                        jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
-                                                            if (q) {
-                                                                $("#GuardarFinalizar").val('1');
-                                                                dpUI.loading.start("Registrando Orden ...");
+                                                        //$("#GuardarFinalizar").val('1');
+                                                        dpUI.loading.start("Registrando Orden ...");
+                                                        $("#frmOrden").submit();
+                                                                //jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
+                                                                //    if (q) {
+                                                                //        $("#GuardarFinalizar").val('1');
+                                                                //        dpUI.loading.start("Registrando Orden ...");
 
-                                                                $("#frmOrden").submit();
-                                                            } else {
-                                                                dpUI.loading.start("Creando Orden ...");
+                                                                //        $("#frmOrden").submit();
+                                                                //    } else {
+                                                                //        dpUI.loading.start("Creando Orden ...");
 
-                                                                $("#frmOrden").submit();
-                                                            }
-                                                        });
+                                                                //        $("#frmOrden").submit();
+                                                                //    }
+                                                                //});
                                                     }
 
                                                     if (valcodigoOrden != "") {
@@ -584,18 +593,21 @@ $(document).ready(function () {
                                     if (valcodigoOrden == "") {
                                         jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
                                             if (r) {
-                                                jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
-                                                    if (q) {
-                                                        $("#GuardarFinalizar").val('1');
-                                                        dpUI.loading.start("Registrando Orden ...");
+                                                //$("#GuardarFinalizar").val('1');
+                                                dpUI.loading.start("Registrando Orden ...");
+                                                $("#frmOrden").submit();
+                                                                //jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
+                                                                //    if (q) {
+                                                                //        $("#GuardarFinalizar").val('1');
+                                                                //        dpUI.loading.start("Registrando Orden ...");
 
-                                                        $("#frmOrden").submit();
-                                                    } else {
-                                                        dpUI.loading.start("Creando Orden ...");
+                                                                //        $("#frmOrden").submit();
+                                                                //    } else {
+                                                                //        dpUI.loading.start("Creando Orden ...");
 
-                                                        $("#frmOrden").submit();
-                                                    }
-                                                });
+                                                                //        $("#frmOrden").submit();
+                                                                //    }
+                                                                //});
                                             }
 
                                             if (valcodigoOrden != "") {

@@ -1032,17 +1032,17 @@ function verDetalleVerificador() {
     var selectedElements = [];
     var idPlataforma = $('#ListaPlataforma').val();
 
-    var metodos = [];
-    $.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
-        metodos.push({ "Metodo": item.value });
-    });
+    //var metodos = [];
+    //$.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
+    //    metodos.push({ "Metodo": item.value });
+    //});
     var mensajeValidacion = "Por favor seleccione: \n";
     var ok = true;
 
-    if (metodos[0].Metodo == -1) {
-        mensajeValidacion = mensajeValidacion + ' - Metodo de procesamiento.'
-        ok = false;
-    }
+    //if (metodos[0].Metodo == -1) {
+    //    mensajeValidacion = mensajeValidacion + ' - Metodo de procesamiento.'
+    //    ok = false;
+    //}
 
     if (idPlataforma == -1) {
         mensajeValidacion = mensajeValidacion + '\n- Plataforma de procesamiento.'
