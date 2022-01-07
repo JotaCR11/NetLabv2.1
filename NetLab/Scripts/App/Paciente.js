@@ -34,11 +34,19 @@ function selectorPlantilla(element) {
 
 
 $(document).ready(function () {
+    debugger;
     var textoRegistro = $("#textoRegistro").val();
     
     if (textoRegistro != undefined) {
-        jAlert(textoRegistro, "¡Información!")
+        //jAlert(textoRegistro, "¡Información!")
+        jConfirm(textoRegistro + ", ¿Desea imprimir la ficha?", 'Confirmar Registro', function (r) {
+            if (r) {
+                window.open("/Orden/PrintFicha", '_blank');
+            }
+        });
     }
+
+    
 
     $("#btnBuscar").on("click", function () {
 
