@@ -38,20 +38,21 @@ $(document).ready(function () {
     var textoRegistro = $("#textoRegistro").val();
     var ficha = $("#ficha").val();
 
-    if (textoRegistro != undefined && ficha == '1') {
-        //jAlert(textoRegistro, "¡Información!")
-        jConfirm(textoRegistro + ", ¿Desea imprimir la ficha?", 'Confirmar Registro', function (r) {
-            if (r) {
-                window.open("/Orden/PrintFicha", '_blank');
-            } else {
-                window.location.href = 'Orden/DelSessionOrdenFicha';
-            }
-        });
+    if (textoRegistro != undefined) {
+        if (ficha == '1') {
+            //jAlert(textoRegistro, "¡Información!")
+            jConfirm(textoRegistro + ", ¿Desea imprimir la ficha?", 'Confirmar Registro', function (r) {
+                if (r) {
+                    window.open("/Orden/PrintFicha", '_blank');
+                } else {
+                    window.location.href = 'Orden/DelSessionOrdenFicha';
+                }
+            });
+        } else {
+            jAlert(textoRegistro, "¡Información!")
+        }
     }
-    else if (textoRegistro != undefined && ficha == '0'){
-        jAlert(textoRegistro, "¡Información!")
-    }
-        
+            
     $("#btnBuscar").on("click", function () {
 
         var nroDocumento = $.trim($("#nroDocumento").val());

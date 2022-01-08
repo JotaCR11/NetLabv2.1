@@ -56,7 +56,7 @@ namespace NetLab.Controllers
             List<int> crearNuevaOrden = ids.Split(',').Select(Int32.Parse).ToList();
             ViewBag.CrearNuevaOrden = permitirTodos || (!permitirTodos && crearNuevaOrden.Any(x => x == Logueado.idUsuario));
             ViewBag.MostrarPlantillas = true;
-            ViewBag.ficha = ficha;
+            ViewBag.ficha = (ficha)?"1":"0";
             return actionResult;
         }
         /// <summary>
@@ -108,6 +108,7 @@ namespace NetLab.Controllers
             }
 
             ViewBag.MostrarPlantillas = false;
+            ViewBag.ficha = (ficha) ? "1" : "0";
             return actionResult;
         }
         /// <summary>
