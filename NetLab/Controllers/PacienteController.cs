@@ -31,7 +31,13 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult SearchRecepcion(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string mensajeregistro = "")
         {
-            Session["orden2"] = null;
+            var fichaDal = new PacienteDal();
+            var ficha = fichaDal.EstadoDescargaFicha();
+            if (!ficha)
+            {
+                Session["orden2"] = null;
+            }
+            
             ViewBag.RegistroOrdenRecepcion = 1;
             var actionResult = Busqueda(page, tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno);
 
@@ -50,6 +56,7 @@ namespace NetLab.Controllers
             List<int> crearNuevaOrden = ids.Split(',').Select(Int32.Parse).ToList();
             ViewBag.CrearNuevaOrden = permitirTodos || (!permitirTodos && crearNuevaOrden.Any(x => x == Logueado.idUsuario));
             ViewBag.MostrarPlantillas = true;
+            ViewBag.ficha = ficha;
             return actionResult;
         }
         /// <summary>
@@ -68,7 +75,13 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno)
         {
-            Session["orden2"] = null;
+            var fichaDal = new PacienteDal();
+            var ficha = fichaDal.EstadoDescargaFicha();
+            if (!ficha)
+            {
+                Session["orden2"] = null;
+            }
+
             if (Session["RegistroOrdenRecepcion"] != null)
             {
                 ViewBag.RegistroOrdenRecepcion = Session["RegistroOrdenRecepcion"];

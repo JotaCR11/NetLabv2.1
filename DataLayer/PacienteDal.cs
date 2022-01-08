@@ -423,7 +423,8 @@ namespace DataLayer
                     CriteriosRechazo = Converter.GetString(row, "CriterioRechazo"),
                     TienePruebaRapidaSiscovid = Converter.GetInt(row, "TienePruebaRapidaSiscovid"),
                     FechaRecepROM = Converter.GetString(row, "fechaRecepcionRom"),
-                    idExamenAgrupado = Converter.GetInt(row, "idExamenAgrupado")
+                    idExamenAgrupado = Converter.GetInt(row, "idExamenAgrupado"),
+                    EstadoDescargaFicha = Converter.GetString(row, "EstadoFicha")
                 };
                 pacienteList.Add(paciente);
             }
@@ -1868,6 +1869,15 @@ namespace DataLayer
                 }
             }
             return listaPaciente;
+        }
+
+        public Boolean EstadoDescargaFicha()
+        {
+            Boolean estado = true;
+            var objCommand = GetSqlCommand("pNLS_ConsultaEstadoDescargaFicha");
+            var ficha = objCommand.ExecuteScalar();
+            estado = (Boolean)ficha;
+            return estado;
         }
     }
 }

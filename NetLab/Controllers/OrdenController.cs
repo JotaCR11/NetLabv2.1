@@ -3742,8 +3742,13 @@ namespace NetLab.Controllers
         public ActionResult PrintFicha()
         {
             var orden = (Orden)Session["orden2"];
-            Session["orden2"] = null;
+            DelSessionOrdenFicha();
             return new ViewAsPdf("ImprimirOrden", orden);
+        }
+
+        public void DelSessionOrdenFicha()
+        {
+            Session["orden2"] = null;
         }
     }
 }

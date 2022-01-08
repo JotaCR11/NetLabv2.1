@@ -95,7 +95,7 @@
                 @if (tipo == 0)
                 {
                     <td>
-                        @if (item.idExamenAgrupado == 19)
+                        @if (item.idExamenAgrupado == 19 && item.EstadoDescargaFicha == "1")
                         {
                             <a href="@(Url.Action( "ImprimirOrden", "Orden", new { idorden = item.idOrden }))" target="_blank" class="lnkForm">
                                 <img src="~/img/imgPdf.gif" />
