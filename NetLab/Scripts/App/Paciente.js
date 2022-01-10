@@ -45,7 +45,13 @@ $(document).ready(function () {
                 if (r) {
                     window.open("/Orden/PrintFicha", '_blank');
                 } else {
-                    window.location.href = 'Orden/DelSessionOrdenFicha';
+                    $.ajax({
+                        type: "POST",
+                        cache: false,
+                        url: URL_BASE + "Orden/DelSessionOrdenFicha",
+                        success: function (result) {                            
+                        }
+                    });
                 }
             });
         } else {
