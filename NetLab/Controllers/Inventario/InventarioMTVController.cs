@@ -85,11 +85,12 @@ namespace NetLab.Controllers
         [HttpPost]
         public ActionResult CrearSolicitudMTV(HttpPostedFileBase imgSolicitud, string codigoSolicitud, string canitdadSolicitudMTV, string PECOSA)
         {
+            //CAmbiar Ruta con la del servidor
             var serverPath = "D:\\InventarioMTV";
             var fileName = "";
 
             if (imgSolicitud.ContentLength > 0)
-            {
+            { 
                 if (!Directory.Exists(serverPath))
                 {
                     Directory.CreateDirectory(serverPath);

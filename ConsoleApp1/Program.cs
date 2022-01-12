@@ -11,28 +11,40 @@ namespace FichasNetLab
     {
         static void Main(string[] args)
         {
-            string fileNameExtemsion = ".PDF";
-            string sourcePath = @"\\10.120.12.60\reposit$\";
-            string targetPath = @"D:\fichas";
-            string[] Files = { "06733AAIDH" };
-            foreach (var item in Files)
-            {
-                string sourceFile = Path.Combine(sourcePath, item + fileNameExtemsion);
-                if (File.Exists(sourceFile))
-                {
-                    string destFile = Path.Combine(targetPath, item + fileNameExtemsion);
+            //string fileNameExtemsion = ".PDF";
+            //string sourcePath = @"\\10.120.12.60\reposit$\";
+            //string targetPath = @"D:\fichas";
+            //string[] Files = { "06733AAIDH" };
+            //foreach (var item in Files)
+            //{
+            //    string sourceFile = Path.Combine(sourcePath, item + fileNameExtemsion);
+            //    if (File.Exists(sourceFile))
+            //    {
+            //        string destFile = Path.Combine(targetPath, item + fileNameExtemsion);
 
-                    FileInfo fi = new FileInfo(sourceFile);
-                    fi.CopyTo(destFile, true);
-                    Console.WriteLine("copiado: " + destFile);
-                }
-                else
-                {
-                    Console.WriteLine("Source path does not exist!");
-                }
-            }
+            //        FileInfo fi = new FileInfo(sourceFile);
+            //        fi.CopyTo(destFile, true);
+            //        Console.WriteLine("copiado: " + destFile);
+            //    }
+            //    else
+            //    {
+            //        Console.WriteLine("Source path does not exist!");
+            //    }
+            //}
 
+            var str = "";
+            string dir = "D:\\PEED MALARIA CERTIFICADOS\\Resultados Anteriores PEEC MALARIA\\Internacionales\\SURINAM\\";
+            string dest = "D:\\PEED MALARIA CERTIFICADOS\\bkp\\";
+            //string[] files = Directory.GetFiles(dir);
+            //foreach (string file in files)
+            //    Console.WriteLine(file + " nombre: " + (Path.GetFileName(file)));
 
+            //File.Copy(dest, destFile, true);
+            //File.Delete(rutaArchivoResultado);
+            string sourceFile = System.IO.Path.Combine(dir, "SUR 4Ronda.pdf");
+            string destFile = System.IO.Path.Combine(dest, "SUR 4Ronda.pdf");
+
+            File.Move(sourceFile, destFile);
             //var str = "";
             //string dir = "D:\\PEED MALARIA CERTIFICADOS\\Resultados Anteriores PEEC MALARIA\\Internacionales\\SURINAM\\";
             //try
@@ -40,7 +52,7 @@ namespace FichasNetLab
             //    foreach (string f in Directory.GetFiles(dir))
             //    {
             //        str = (Path.GetFileName(f)) + "\r\n";
-            //        Console.WriteLine(dir+str);
+            //        Console.WriteLine(dir + str);
             //    }
 
             //}

@@ -379,7 +379,7 @@ namespace DataLayer
                     }).ToList();
         }
 
-        public List<BandejaInduccion> GetBandejaInduccions(string nroDocumento, string apePat, string apeMat, string nombres, DateTime? fechaInicio, DateTime? fechaFin)
+        public List<BandejaInduccion> GetBandejaInduccions(string nroDocumento, string apePat, string apeMat, string nombres, DateTime? fechaInicio, DateTime? fechaFin, int idEstablecimientoLogin)
         {
             var objCommand = GetSqlCommand("PNLS_InduccionPersonal");
             InputParameterAdd.Varchar(objCommand, "nroDocumento", nroDocumento);
@@ -388,6 +388,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "nombres", nombres);
             InputParameterAdd.DateTime(objCommand, "fechaInicio", fechaInicio);
             InputParameterAdd.DateTime(objCommand, "fechaFin", fechaFin);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimientoLogin);
 
             var personalList = new List<BandejaInduccion>();
             var dataTable = Execute(objCommand);
@@ -406,10 +407,27 @@ namespace DataLayer
                               ResponsableCNSP = Converter.GetString(row, "ResponsableCNSP"),
                               EstablecimientoActivEspecifica = Converter.GetString(row, "EstablecimientoActivEspecifica"),
                               ResponsableActividades = Converter.GetString(row, "ResponsableActividades"),
-
+                              tipo = Converter.GetInt(row, "tipo")
                           };
             personalList = bandeja.ToList();
             return personalList;
+        }
+        public string updatePersonalInduccion(Induccion oInduccion)
+        {
+            var objCommand = GetSqlCommand("pnlU_InduccionPersonal");
+            InputParameterAdd.Int(objCommand, "idUsuario", oInduccion.idUsuarioInduccion);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", oInduccion.idEstablecimiento);
+            InputParameterAdd.Varchar(objCommand, "dato", oInduccion.idsPersonalInduccion);
+            ExecuteNonQuery(objCommand);
+            return "ok";
+        }
+        public string updatePersonalInduccionEspecifica(Induccion oInduccion)
+        {
+            var objCommand = GetSqlCommand("pnlU_InduccionEspecificaPersonal");
+            InputParameterAdd.Int(objCommand, "idUsuario", oInduccion.idUsuarioInduccion);
+            InputParameterAdd.Varchar(objCommand, "dato", oInduccion.idsPersonalInduccion);
+            ExecuteNonQuery(objCommand);
+            return "ok";
         }
     }
 }
