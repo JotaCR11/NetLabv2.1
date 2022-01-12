@@ -1212,5 +1212,13 @@ namespace BusinessLayer
                 return ordenDal.ObtenerFechasOrdenesValidadasCovid(idpaciente, dtIngresoINS);
             }
         }
+
+        public Boolean ObtenerEstadoValidacionCrearOrden()
+        {
+            using (var dal = new OrdenDal())
+            {
+                return dal.ObtenerEstadoValidacionCrearOrden();
+            }
+        }
     }
 }

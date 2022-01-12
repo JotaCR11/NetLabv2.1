@@ -56,7 +56,7 @@
     @Html.Hidden("procPaciente")
     @Html.Hidden("dniEjecutorPr")
     @Html.Hidden("ejecutorPr")
-
+    @Html.Hidden("validarfechas", (int)ViewBag.ActivoValidaciones)
     <input type="hidden" id="hdnsolicitante" name="hdnsolicitante" value="@ViewBag.SolicitanteNombre" />
     <input type="hidden" id="hdnsolicitanteid" name="hdnsolicitanteid" value="@Model.solicitante" />
     @if (string.IsNullOrWhiteSpace(Model.codigoOrden))

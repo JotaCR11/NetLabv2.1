@@ -1379,6 +1379,16 @@ namespace NetLab.Controllers
                 ViewBag.Solicitantes = solicitanteListItem;
             }
 
+            try
+            {
+                var ordenbl = new OrdenBl();
+                ViewBag.ActivoValidaciones = ordenbl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ActivoValidaciones = 1;
+            }
+
             return View(orden);
             //return View(nuevaOrden);
         }

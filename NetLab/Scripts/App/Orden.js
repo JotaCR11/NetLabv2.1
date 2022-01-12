@@ -406,180 +406,224 @@ $(document).ready(function () {
         $("#vfrdivid").hide();
         $("#vfrfodivid").hide();
         $("#vfrfadivid").hide();
-        $.ajax({
-            url: URL_BASE + "Orden/ValidarFechas",//luego puede cambiar a Orden/Validaciones y obtener todas las validaciones en un array...
-            type: 'GET',
-            contentType: 'application/json',
-            dataType: "json",
-            data: { idpaciente: $("#idPaciente").val(), tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val(), horaIngresoINS: $('[name="HoraIngresoINS"]').val() },
-            success: function (respdatos) {
-                console.log("respuesta Orden/ValidarFechas :", respdatos);
-                if (respdatos.val1) {//validacion fecha recepcion rom < 48hrs
-                    $("#vfrdivid").show();
-                    //jAlert('Fecha Recepción no debe ser menor a 48 horas previas.', 'Alerta');
-                    //return false;
-                }
-
-                if (respdatos.val2) {//validacion fecha recepcion vs fecha obtencion(examen)
-                    $("#vfrfodivid").show();
-                    //jAlert('Fecha Recepción y la Fecha de Obtención no deben diferenciarse por más de 48 horas.', 'Alerta');
-                    //return false;
-                }
-
-                if (respdatos.val3) {//validacion fecha recepcion vs fecha obtencion(examen)
-                    $("#vfrfadivid").show();
-                    //jAlert('Fecha Recepción no debe ser menor a 48 horas respecto a la fecha actual.', 'Alerta');
-                    //return false;
-                }
-
-                if (respdatos.val4) {//validacion fecha recepcion vs fecha obtencion(examen)
-                    $("#vfrfafuturadivid").show();
-                    //jAlert('Fecha Recepción no debe ser menor a 48 horas respecto a la fecha actual.', 'Alerta');
-                    //return false;
-                }
-
-                if (respdatos.val5) {//
-                    $("#vfvalidadadivid").show();
-                    //jAlert('Fecha Recepción no debe ser menor a 48 horas respecto a la fecha actual.', 'Alerta');
-                    //return false;
-                }
-
-                if (respdatos.val1 || respdatos.val2 || respdatos.val3 || respdatos.val4) {
-                    var msjes = "";
-                    if (respdatos.val1) {
-                        msjes = "La fecha de obtención no debe ser mayor a 24 horas respecto a la fecha actual.";
+        if ($("#validarfechas").val() == 1 || $("#validarfechas").val() == "1") {
+            $.ajax({
+                url: URL_BASE + "Orden/ValidarFechas",//luego puede cambiar a Orden/Validaciones y obtener todas las validaciones en un array...
+                type: 'GET',
+                contentType: 'application/json',
+                dataType: "json",
+                data: { idpaciente: $("#idPaciente").val(), tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val(), horaIngresoINS: $('[name="HoraIngresoINS"]').val() },
+                success: function (respdatos) {
+                    console.log("respuesta Orden/ValidarFechas :", respdatos);
+                    if (respdatos.val1) {//validacion fecha recepcion rom < 48hrs
+                        $("#vfrdivid").show();
+                        //jAlert('Fecha Recepción no debe ser menor a 48 horas previas.', 'Alerta');
+                        //return false;
                     }
-                    if (respdatos.val2) {
-                        msjes = msjes + "\n" + "La fecha de obtención y la fecha de ingreso ROM-INS no deben tener una diferencia mayor a 24 horas.";
+
+                    if (respdatos.val2) {//validacion fecha recepcion vs fecha obtencion(examen)
+                        $("#vfrfodivid").show();
+                        //jAlert('Fecha Recepción y la Fecha de Obtención no deben diferenciarse por más de 48 horas.', 'Alerta');
+                        //return false;
                     }
-                    if (respdatos.val3) {
-                        msjes = msjes + "\n" + "La fecha de ingreso ROM-INS no deben tener una diferencia mayor a 24 horas respecto a la fecha actual.";
+
+                    if (respdatos.val3) {//validacion fecha recepcion vs fecha obtencion(examen)
+                        $("#vfrfadivid").show();
+                        //jAlert('Fecha Recepción no debe ser menor a 48 horas respecto a la fecha actual.', 'Alerta');
+                        //return false;
                     }
-                    if (respdatos.val4) {
-                        msjes = msjes + "\n" + "La fecha de ingreso ROM-INS no debe ser mayor a la fecha actual.";
+
+                    if (respdatos.val4) {//validacion fecha recepcion vs fecha obtencion(examen)
+                        $("#vfrfafuturadivid").show();
+                        //jAlert('Fecha Recepción no debe ser menor a 48 horas respecto a la fecha actual.', 'Alerta');
+                        //return false;
                     }
-                    //if (respdatos.val5) {
-                    //    msjes = msjes + "\n" + "";
-                    //}
 
-                    jConfirm(msjes + '\n ¿Está seguro de continuar con la recepción?', 'Desea continuar', function (r) {
-                        if (r) {
-                            if (ok) {
-                                $.ajax({
-                                    url: URL_BASE + "Orden/ValidarFechasAlertas",//luego puede cambiar a Orden/Validaciones y obtener todas las validaciones en un array...
-                                    type: 'GET',
-                                    contentType: 'application/json',
-                                    dataType: "json",
-                                    data: { idpaciente: $("#idPaciente").val(), tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val(), horaIngresoINS: $('[name="HoraIngresoINS"]').val() },
-                                    success: function (respdatos) {
-                                        if (respdatos.val5) {
-                                            jConfirm('¿El paciente tiene registrado un examen previo, desea continuar?', 'Alerta duplicidad', function (r) {
-                                                if (r) {
-                                                    //var xarchivo = $('#Archivo').val();
-                                                    if (valcodigoOrden == "") {
-                                                        jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
-                                                            if (r) {
-                                                                jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
-                                                                    if (q) {
-                                                                        $("#GuardarFinalizar").val('1');
-                                                                        dpUI.loading.start("Registrando Orden ...");
+                    if (respdatos.val5) {//
+                        $("#vfvalidadadivid").show();
+                        //jAlert('Fecha Recepción no debe ser menor a 48 horas respecto a la fecha actual.', 'Alerta');
+                        //return false;
+                    }
 
-                                                                        $("#frmOrden").submit();
-                                                                    } else {
-                                                                        dpUI.loading.start("Creando Orden ...");
-
-                                                                        $("#frmOrden").submit();
-                                                                    }
-                                                                });
-                                                            }
-
-                                                            if (valcodigoOrden != "") {
-                                                                dpUI.loading.start("Creando Orden ...");
-                                                                $("#frmOrden").submit();
-                                                            }
-                                                        });
-                                                    }
-                                                } else {
-                                                    return false;
-                                                }
-                                            });
-                                        } else {
-                                            //var xarchivo = $('#Archivo').val();
-                                            if (valcodigoOrden == "") {
-                                                jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
-                                                    if (r) {
-                                                        jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
-                                                            if (q) {
-                                                                $("#GuardarFinalizar").val('1');
-                                                                dpUI.loading.start("Registrando Orden ...");
-
-                                                                $("#frmOrden").submit();
-                                                            } else {
-                                                                dpUI.loading.start("Creando Orden ...");
-
-                                                                $("#frmOrden").submit();
-                                                            }
-                                                        });
-                                                    }
-
-                                                    if (valcodigoOrden != "") {
-                                                        dpUI.loading.start("Creando Orden ...");
-                                                        $("#frmOrden").submit();
-                                                    }
-                                                });
-                                            }
-                                        }
-                                    }
-                                });
-                            }
-                        } else {
-                            //jAlert('Revisa los mensajes de validación para continuar.', 'Alerta');//jAlert('Fecha Recepción y la Fecha de Obtención no deben diferenciarse por más de 48 horas.', 'Alerta');
-                            //return false;
-                            return false;
+                    if (respdatos.val1 || respdatos.val2 || respdatos.val3 || respdatos.val4) {
+                        var msjes = "";
+                        if (respdatos.val1) {
+                            msjes = "La fecha de obtención no debe ser mayor a 24 horas respecto a la fecha actual.";
                         }
-                    });
-                }
-                else {
-                    if (ok) {
-                        $.ajax({
-                            url: URL_BASE + "Orden/ValidarFechasAlertas",//luego puede cambiar a Orden/Validaciones y obtener todas las validaciones en un array...
-                            type: 'GET',
-                            contentType: 'application/json',
-                            dataType: "json",
-                            data: { idpaciente: $("#idPaciente").val(), tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val(), horaIngresoINS: $('[name="HoraIngresoINS"]').val() },
-                            success: function (respdatos) {
-                                if (respdatos.val5) {
-                                    jConfirm('¿El paciente tiene registrado un examen previo, desea continuar?', 'Alerta duplicidad', function (r) {
-                                        if (r) {
-                                            //var xarchivo = $('#Archivo').val();
-                                            if (valcodigoOrden == "") {
-                                                jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
+                        if (respdatos.val2) {
+                            msjes = msjes + "\n" + "La fecha de obtención y la fecha de ingreso ROM-INS no deben tener una diferencia mayor a 24 horas.";
+                        }
+                        if (respdatos.val3) {
+                            msjes = msjes + "\n" + "La fecha de ingreso ROM-INS no deben tener una diferencia mayor a 24 horas respecto a la fecha actual.";
+                        }
+                        if (respdatos.val4) {
+                            msjes = msjes + "\n" + "La fecha de ingreso ROM-INS no debe ser mayor a la fecha actual.";
+                        }
+                        //if (respdatos.val5) {
+                        //    msjes = msjes + "\n" + "";
+                        //}
+
+                        jConfirm(msjes + '\n ¿Está seguro de continuar con la recepción?', 'Desea continuar', function (r) {
+                            if (r) {
+                                if (ok) {
+                                    $.ajax({
+                                        url: URL_BASE + "Orden/ValidarFechasAlertas",//luego puede cambiar a Orden/Validaciones y obtener todas las validaciones en un array...
+                                        type: 'GET',
+                                        contentType: 'application/json',
+                                        dataType: "json",
+                                        data: { idpaciente: $("#idPaciente").val(), tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val(), horaIngresoINS: $('[name="HoraIngresoINS"]').val() },
+                                        success: function (respdatos) {
+                                            if (respdatos.val5) {
+                                                jConfirm('¿El paciente tiene registrado un examen previo, desea continuar?', 'Alerta duplicidad', function (r) {
                                                     if (r) {
-                                                        jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
-                                                            if (q) {
-                                                                $("#GuardarFinalizar").val('1');
-                                                                dpUI.loading.start("Registrando Orden ...");
+                                                        //var xarchivo = $('#Archivo').val();
+                                                        if (valcodigoOrden == "") {
+                                                            jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
+                                                                if (r) {
+                                                                    jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
+                                                                        if (q) {
+                                                                            $("#GuardarFinalizar").val('1');
+                                                                            dpUI.loading.start("Registrando Orden ...");
 
-                                                                $("#frmOrden").submit();
-                                                            } else {
-                                                                dpUI.loading.start("Creando Orden ...");
+                                                                            $("#frmOrden").submit();
+                                                                        } else {
+                                                                            dpUI.loading.start("Creando Orden ...");
 
-                                                                $("#frmOrden").submit();
-                                                            }
-                                                        });
-                                                    }
+                                                                            $("#frmOrden").submit();
+                                                                        }
+                                                                    });
+                                                                }
 
-                                                    if (valcodigoOrden != "") {
-                                                        dpUI.loading.start("Creando Orden ...");
-                                                        $("#frmOrden").submit();
+                                                                if (valcodigoOrden != "") {
+                                                                    dpUI.loading.start("Creando Orden ...");
+                                                                    $("#frmOrden").submit();
+                                                                }
+                                                            });
+                                                        }
+                                                    } else {
+                                                        return false;
                                                     }
                                                 });
+                                            } else {
+                                                //var xarchivo = $('#Archivo').val();
+                                                if (valcodigoOrden == "") {
+                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
+                                                        if (r) {
+                                                            jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
+                                                                if (q) {
+                                                                    $("#GuardarFinalizar").val('1');
+                                                                    dpUI.loading.start("Registrando Orden ...");
+
+                                                                    $("#frmOrden").submit();
+                                                                } else {
+                                                                    dpUI.loading.start("Creando Orden ...");
+
+                                                                    $("#frmOrden").submit();
+                                                                }
+                                                            });
+                                                        }
+
+                                                        if (valcodigoOrden != "") {
+                                                            dpUI.loading.start("Creando Orden ...");
+                                                            $("#frmOrden").submit();
+                                                        }
+                                                    });
+                                                }
                                             }
-                                        } else {
-                                            return false;
                                         }
                                     });
-                                } else {
+                                }
+                            } else {
+                                //jAlert('Revisa los mensajes de validación para continuar.', 'Alerta');//jAlert('Fecha Recepción y la Fecha de Obtención no deben diferenciarse por más de 48 horas.', 'Alerta');
+                                //return false;
+                                return false;
+                            }
+                        });
+                    }
+                    else {
+                        if (ok) {
+                            $.ajax({
+                                url: URL_BASE + "Orden/ValidarFechasAlertas",//luego puede cambiar a Orden/Validaciones y obtener todas las validaciones en un array...
+                                type: 'GET',
+                                contentType: 'application/json',
+                                dataType: "json",
+                                data: { idpaciente: $("#idPaciente").val(), tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val(), horaIngresoINS: $('[name="HoraIngresoINS"]').val() },
+                                success: function (respdatos) {
+                                    if (respdatos.val5) {
+                                        jConfirm('¿El paciente tiene registrado un examen previo, desea continuar?', 'Alerta duplicidad', function (r) {
+                                            if (r) {
+                                                //var xarchivo = $('#Archivo').val();
+                                                if (valcodigoOrden == "") {
+                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
+                                                        if (r) {
+                                                            jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
+                                                                if (q) {
+                                                                    $("#GuardarFinalizar").val('1');
+                                                                    dpUI.loading.start("Registrando Orden ...");
+
+                                                                    $("#frmOrden").submit();
+                                                                } else {
+                                                                    dpUI.loading.start("Creando Orden ...");
+
+                                                                    $("#frmOrden").submit();
+                                                                }
+                                                            });
+                                                        }
+
+                                                        if (valcodigoOrden != "") {
+                                                            dpUI.loading.start("Creando Orden ...");
+                                                            $("#frmOrden").submit();
+                                                        }
+                                                    });
+                                                }
+                                            } else {
+                                                return false;
+                                            }
+                                        });
+                                    } else {
+                                        //var xarchivo = $('#Archivo').val();
+                                        if (valcodigoOrden == "") {
+                                            jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
+                                                if (r) {
+                                                    jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
+                                                        if (q) {
+                                                            $("#GuardarFinalizar").val('1');
+                                                            dpUI.loading.start("Registrando Orden ...");
+
+                                                            $("#frmOrden").submit();
+                                                        } else {
+                                                            dpUI.loading.start("Creando Orden ...");
+
+                                                            $("#frmOrden").submit();
+                                                        }
+                                                    });
+                                                }
+
+                                                if (valcodigoOrden != "") {
+                                                    dpUI.loading.start("Creando Orden ...");
+                                                    $("#frmOrden").submit();
+                                                }
+                                            });
+                                        }
+                                    }
+                                }
+                            });
+                        }
+                    }
+                }
+            });
+        } else {
+            if (ok) {
+                $.ajax({
+                    url: URL_BASE + "Orden/ValidarFechasAlertas",//luego puede cambiar a Orden/Validaciones y obtener todas las validaciones en un array...
+                    type: 'GET',
+                    contentType: 'application/json',
+                    dataType: "json",
+                    data: { idpaciente: $("#idPaciente").val(), tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val(), horaIngresoINS: $('[name="HoraIngresoINS"]').val() },
+                    success: function (respdatos) {
+                        if (respdatos.val5) {
+                            jConfirm('¿El paciente tiene registrado un examen previo, desea continuar?', 'Alerta duplicidad', function (r) {
+                                if (r) {
                                     //var xarchivo = $('#Archivo').val();
                                     if (valcodigoOrden == "") {
                                         jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
@@ -604,13 +648,40 @@ $(document).ready(function () {
                                             }
                                         });
                                     }
+                                } else {
+                                    return false;
                                 }
+                            });
+                        } else {
+                            //var xarchivo = $('#Archivo').val();
+                            if (valcodigoOrden == "") {
+                                jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
+                                    if (r) {
+                                        jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
+                                            if (q) {
+                                                $("#GuardarFinalizar").val('1');
+                                                dpUI.loading.start("Registrando Orden ...");
+
+                                                $("#frmOrden").submit();
+                                            } else {
+                                                dpUI.loading.start("Creando Orden ...");
+
+                                                $("#frmOrden").submit();
+                                            }
+                                        });
+                                    }
+
+                                    if (valcodigoOrden != "") {
+                                        dpUI.loading.start("Creando Orden ...");
+                                        $("#frmOrden").submit();
+                                    }
+                                });
                             }
-                        });
+                        }
                     }
-                }
+                });
             }
-        });
+        }
 
         return ok;
     });

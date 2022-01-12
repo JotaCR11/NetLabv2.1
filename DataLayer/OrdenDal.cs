@@ -3595,5 +3595,14 @@ namespace DataLayer
 
             return !string.IsNullOrWhiteSpace(respuesta) && respuesta != "0";
         }
+
+        public Boolean ObtenerEstadoValidacionCrearOrden()
+        {
+            Boolean estado = true;
+            var objCommand = GetSqlCommand("pNLS_ConsultaEstadoValidacionOrden");
+            var validacionorden = objCommand.ExecuteScalar();
+            estado = (Boolean)validacionorden;
+            return estado;
+        }
     }
 }
