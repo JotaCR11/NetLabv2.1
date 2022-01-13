@@ -217,7 +217,7 @@
                     <td>
                         @if (item.EXISTE_PENDIENTE == 1)
                         {
-                            <input type='checkbox' name='id' id="chkSelect" value='@item.idOrden' />
+                            <input type='checkbox' name='id' id="chkSelect" value='@item.idOrden,@item.codigoMuestra,@item.fechaColeccion,@item.fechaHoraColeccion' />
                         }
                     </td>
                     @*<td style="text-align:center"> <img src="~/img/001_31.png" style="cursor:pointer" CodigoOrden="@item.idOrden" /></td>*@
@@ -442,7 +442,7 @@ else
             });
             $('.dataTables_length').addClass('bs-select');
         });
-
+        
         window.onload = function () {
             $(".datepickerMaxValue").setDatePickerWithMaxValue();
             $('.selMotivoRechazo').change(function () {
@@ -452,6 +452,15 @@ else
                 multipleWidth: 300
             });
             //$("#tblDatosRecepcion .inFechaRec2").datepicker();
+
+            var fecha = new Date();
+            var mes = fecha.getMonth() + 1;
+            var dia = fecha.getDate();
+            var anio = fecha.getFullYear();
+            if (dia < 10)
+                dia = '0' + dia;
+            if (mes < 10)
+                mes = '0' + mes
             $("#horaRecepcion").timeEntry({ show24Hours: true });
             $("#fechaRecepcion").val(dia + "/" + mes + "/" + anio);
 
