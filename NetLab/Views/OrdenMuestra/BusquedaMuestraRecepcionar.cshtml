@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="~/Content/sumoselect.css">
 <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
 <input type="hidden" id="idEstablecimiento" value="@ViewBag.idEstablecimiento" />
+<input type="hidden" id="ActivoValidaciones" value="@ViewBag.ActivoValidaciones" />
 @using (Html.BeginForm("BusquedaMuestraRecepcionar", "OrdenMuestra", FormMethod.Post))
 {
     <fieldset class="default">
@@ -174,7 +175,7 @@
                     </th>
                     @*<th></th>*@
                     <th>
-                        Fecha de Solicitud
+                        Fecha Toma de Muestra
                     </th>
                     <th>
                         Código de Orden
@@ -221,9 +222,10 @@
                         }
                     </td>
                     @*<td style="text-align:center"> <img src="~/img/001_31.png" style="cursor:pointer" CodigoOrden="@item.idOrden" /></td>*@
-                    <td>
-                        @Html.DisplayFor(modelItem => item.fechaSolicitudStr)
-                    </td>
+                <td>
+                    @*@Html.DisplayFor(modelItem => item.fechaSolicitudStr)*@
+                    @item.fechaColeccion - @item.fechaHoraColeccion
+                </td>
                     <td>
                         <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','BusquedaMuestraRecepcionar','OrdenMuestra','@item.codigo')" data-toggle="modal"
                                 data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="BusquedaMuestraRecepcionar" data-Controlador="OrdenMuestra" data-Codigo="@item.codigo">

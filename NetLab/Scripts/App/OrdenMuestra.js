@@ -1266,8 +1266,6 @@ $("#btnRecepcionMasiva").click(function (e) {
         alert('Debes seleccionar al menos una muestra.');
         return false;
     }
-
-
 });
 
 function RecepcionMasivaMuestras() {
@@ -1279,12 +1277,17 @@ function RecepcionMasivaMuestras() {
     var horaRecepcion = $('#horaRecepcion').val();
     var idLabINS = $('#hddDatoEESSEnvioINS').val();
     var EstabLogueo = $('#idEstablecimiento').val();
+    var ActivoValidaciones = $('#ActivoValidaciones').val();
 
     if (idLabINS == '' && EstabLogueo == 991) {
         jAlert('Ingrese Laboratorio a derivar', 'Alerta');
         return false;
     }
-    var ok = ValidaFechaColeccion(data, fechaRecepcion, horaRecepcion);
+    var ok = true;
+    if (ActivoValidaciones == 1) {
+        ok = ValidaFechaColeccion(data, fechaRecepcion, horaRecepcion);
+    }
+    
     if (ok) {
         var variables = "?datos=" + data + "&nroOficio=" + nroOficio + "&hddDatoEESSEnvio2=" + hddDatoEESSEnvio2;
         variables += "&fechaRecepcion=" + fechaRecepcion + "&horaRecepcion=" + horaRecepcion + "&idLaboratorio=" + idLabINS;
