@@ -182,6 +182,8 @@ namespace NetLab.Controllers
             Session["ordenesRecepcion"] = null;
             Session["ordenesRecepcion"] = ordenesRecepcion;
             ViewBag.idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento;
+            var ordenbl = new OrdenBl();
+            ViewBag.ActivoValidaciones = ordenbl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
             return View(pageOfOrdenMuestra);
         }
         /// <summary>
