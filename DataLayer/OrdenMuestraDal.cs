@@ -3131,5 +3131,14 @@ namespace DataLayer
 
             return orden;
         }
+
+        public Boolean ObtenerEstadoValidacionRecepcionMasiva()
+        {
+            Boolean estado = true;
+            var objCommand = GetSqlCommand("pNLS_ConsultaEstadoValidacionRecepcionMasiva");
+            var validacionorden = objCommand.ExecuteScalar();
+            estado = (Boolean)validacionorden;
+            return estado;
+        }
     }
 }

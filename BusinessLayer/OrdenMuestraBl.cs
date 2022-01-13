@@ -854,5 +854,13 @@ namespace BusinessLayer
                 return ordenMuestraDal.RechazarExamenParaRechazoEnRom(idOrden, idUsuario);
             }
         }
+
+        public Boolean ObtenerEstadoValidacionRecepcionMasiva()
+        {
+            using (var dal = new OrdenMuestraDal())
+            {
+                return dal.ObtenerEstadoValidacionRecepcionMasiva();
+            }
+        }
     }
 }
