@@ -35,6 +35,7 @@
 <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
 <input type="hidden" id="idEstablecimiento" value="@ViewBag.idEstablecimiento" />
 <input type="hidden" id="ActivoValidaciones" value="@ViewBag.ActivoValidaciones" />
+<input type="hidden" id="idordenseleccionados" name="idordenseleccionados" />
 @using (Html.BeginForm("BusquedaMuestraRecepcionar", "OrdenMuestra", FormMethod.Post))
 {
     <fieldset class="default">
@@ -218,7 +219,7 @@
                     <td>
                         @if (item.EXISTE_PENDIENTE == 1)
                         {
-                            <input type='checkbox' name='id' id="chkSelect" value='@item.idOrden,@item.codigoMuestra,@item.fechaColeccion,@item.fechaHoraColeccion' />
+                            <input type='checkbox' name='id' id="chkSelect" data-idOrden="@item.idOrden" value='@item.idOrden,@item.codigoMuestra,@item.fechaColeccion,@item.fechaHoraColeccion' />
                         }
                     </td>
                     @*<td style="text-align:center"> <img src="~/img/001_31.png" style="cursor:pointer" CodigoOrden="@item.idOrden" /></td>*@
