@@ -2114,7 +2114,7 @@ namespace NetLab.Controllers
                 //LoadSolicitantes();
                 CargaUbigeoEstablecimiento();
                 string codificacionFinalizar = string.Empty;
-                var guardarfinalizar = Request.Form["GuardarFinalizar"];
+                //var guardarfinalizar = Request.Form["GuardarFinalizar"];
                 //orden.file = (Request.Form["Archivo"]!="")? Convert.FromBase64String(Request.Form["Archivo"]):null;
 
                 //var _procedencia = Request.Form["procPaciente"];
