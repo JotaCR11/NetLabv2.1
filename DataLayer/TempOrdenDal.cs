@@ -98,15 +98,21 @@ namespace DataLayer
         //    ExecuteNonQuery(objCommand);
         //}
 
-        public string InsertPreRecepcion(int tipoValidacion, Guid idPaciente, string codificacion, int idusuario, string rechazo, string DrvLaboratorio)
+        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion)
         {
-            var objCommand = GetSqlCommand("pNLI_MuestraPreRecepcion");
-            InputParameterAdd.Int(objCommand, "tipoValidacion", tipoValidacion);
+            var objCommand = GetSqlCommand("pNLI_MuestraRecepcionCovid");
+            InputParameterAdd.Int(objCommand, "idTipoMuestra", idTipoMuestra);
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
             InputParameterAdd.Varchar(objCommand, "codificacion", codificacion);
             InputParameterAdd.Int(objCommand, "idusuario", idusuario);
-            InputParameterAdd.Varchar(objCommand, "rechazo", rechazo);
-            InputParameterAdd.Varchar(objCommand, "DrvLaboratorio", DrvLaboratorio);
+            InputParameterAdd.Varchar(objCommand, "nroOficio", nroOficio);
+            InputParameterAdd.Varchar(objCommand, "observacion", observacion);
+            InputParameterAdd.Int(objCommand, "idEstablecimientoEnvio", idEstablecimientoEnvio);
+            InputParameterAdd.Int(objCommand, "idEstablecimientoOrigen", idEstablecimientoOrigen);
+
+            InputParameterAdd.Varchar(objCommand, "fechaRecepcionRomINS", fechaRecepcionRomINS.Substring(0,10).ToString());
+            InputParameterAdd.Varchar(objCommand, "fechaObtencion", fechaObtencion.Substring(0, 10).ToString());
+            InputParameterAdd.Varchar(objCommand, "fechaIniSintomas", string.IsNullOrEmpty(fechaIniSintomas)? null: fechaIniSintomas.Substring(0, 10).ToString());
             return objCommand.ExecuteScalar().ToString();
         }
     }

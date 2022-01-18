@@ -116,7 +116,7 @@ namespace NetLab.Controllers
             string valor = "";
             try
             {
-                valor = new TempOrdenBl().InsertPreRecepcion(tipoValidacion, idPaciente, codificacion, Logueado.idUsuario, rechazo, DrvLaboratorio);
+                //valor = new TempOrdenBl().InsertPreRecepcion(tipoValidacion, idPaciente, codificacion, Logueado.idUsuario, rechazo, DrvLaboratorio);
                 res = (valor == "0") ? "No se pudo recepcionar la muestra, código de muestra ya fue utilizado en una orden." : res;
             }
             catch (Exception ex)

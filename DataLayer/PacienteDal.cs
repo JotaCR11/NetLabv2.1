@@ -1870,7 +1870,18 @@ namespace DataLayer
             }
             return listaPaciente;
         }
-
+        public void UpdatePacienteCovid(Paciente paciente)
+        {
+            var objCommand = GetSqlCommand("pNLU_PacienteDireccionActualCovid");
+            InputParameterAdd.Guid(objCommand, PacienteDal.ID_PACIENTE, paciente.IdPaciente);
+            InputParameterAdd.Varchar(objCommand, PacienteDal.ID_UBIGEO_ACTUAL, paciente.UbigeoActual == null? null: paciente.UbigeoActual.Id);
+            InputParameterAdd.Varchar(objCommand, PacienteDal.DIRECCION_ACTUAL, paciente.DireccionActual);
+            InputParameterAdd.Varchar(objCommand, PacienteDal.CELULAR_1, paciente.Celular1);
+            InputParameterAdd.Int(objCommand, PacienteDal.TIPO_SEGURO_SALUD, paciente.tipoSeguroSalud == -1? null: paciente.tipoSeguroSalud);
+            InputParameterAdd.Varchar(objCommand, PacienteDal.OTRO_SEGURO_SALUD, paciente.otroSeguroSalud);
+            InputParameterAdd.Int(objCommand, PacienteDal.ID_USUARIO_EDICION, paciente.IdUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+        }
         public Boolean EstadoDescargaFicha()
         {
             Boolean estado = true;
