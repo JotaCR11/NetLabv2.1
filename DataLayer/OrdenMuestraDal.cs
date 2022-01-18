@@ -265,6 +265,7 @@ namespace DataLayer
                 ordenRecepcion.examen = row["examen"].ToString();
                 ordenRecepcion.tipoMuestra = row["tipoMuestra"].ToString();
                 ordenRecepcion.fechaColeccion = row["fechaObtencion"].ToString();
+                ordenRecepcion.fechaHoraColeccion = row["horaColeccion"].ToString();
                 ordenRecepcion.fechaRecepcion = row["fechaRecepcion"].ToString();
                 ordenRecepcion.EstadoExamen = row["EstadoMuestra"].ToString();
 
@@ -1006,13 +1007,18 @@ namespace DataLayer
         /// <param name="listaMuestras"></param>
         /// <param name="idOrden"></param>
         /// <param name="registroResultados"></param>
-        public void RecepcionarMuestrasMasivo(string datos, int idUsuario, int idEstablecimiento)
+        public void RecepcionarMuestrasMasivo(string datos, int idUsuario, int idEstablecimiento, string nroOficio, string hddDatoEESSEnvio2, string fechaRecepcion, string horaRecepcion, string idLaboratorio)
         {
 
             var objCommands = GetSqlCommand("pNLU_RecepcionarOrdenMuestraMasiva");
             InputParameterAdd.Varchar(objCommands, "Lista", datos);
             InputParameterAdd.Int(objCommands, "idUsuario", idUsuario);
             InputParameterAdd.Int(objCommands, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Varchar(objCommands, "nroOficio", nroOficio);
+            InputParameterAdd.Varchar(objCommands, "idEstablecimientoEnvio", hddDatoEESSEnvio2);
+            InputParameterAdd.Varchar(objCommands, "fechaRecepcion", fechaRecepcion);
+            InputParameterAdd.Varchar(objCommands, "horaRecepcion", horaRecepcion);
+            InputParameterAdd.Varchar(objCommands, "idLaboratorio", idLaboratorio); 
 
             ExecuteNonQuery(objCommands);
 
@@ -3124,6 +3130,15 @@ namespace DataLayer
             }
 
             return orden;
+        }
+
+        public Boolean ObtenerEstadoValidacionRecepcionMasiva()
+        {
+            Boolean estado = true;
+            var objCommand = GetSqlCommand("pNLS_ConsultaEstadoValidacionRecepcionMasiva");
+            var validacionorden = objCommand.ExecuteScalar();
+            estado = (Boolean)validacionorden;
+            return estado;
         }
     }
 }

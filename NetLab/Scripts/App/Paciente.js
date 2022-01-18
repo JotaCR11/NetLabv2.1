@@ -34,12 +34,31 @@ function selectorPlantilla(element) {
 
 
 $(document).ready(function () {
+    debugger;
     var textoRegistro = $("#textoRegistro").val();
-    
-    if (textoRegistro != undefined) {
-        jAlert(textoRegistro, "¡Información!")
-    }
+    var ficha = $("#ficha").val();
 
+    if (textoRegistro != undefined) {
+        if (ficha == '1') {
+            //jAlert(textoRegistro, "¡Información!")
+            jConfirm(textoRegistro + ", ¿Desea imprimir la ficha?", 'Confirmar Registro', function (r) {
+                if (r) {
+                    window.open("/Orden/PrintFicha", '_blank');
+                } else {
+                    $.ajax({
+                        type: "POST",
+                        cache: false,
+                        url: URL_BASE + "Orden/DelSessionOrdenFicha",
+                        success: function (result) {                            
+                        }
+                    });
+                }
+            });
+        } else {
+            jAlert(textoRegistro, "¡Información!")
+        }
+    }
+            
     $("#btnBuscar").on("click", function () {
 
         var nroDocumento = $.trim($("#nroDocumento").val());

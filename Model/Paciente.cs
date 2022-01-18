@@ -182,6 +182,8 @@ namespace Model
         public Boolean EstadoReniec { get; set; }
         public List<ViewData.EnfermedadResultados> listResultado { get; set; }
         public string FechaRecepROM { get; set; }
+        public int idExamenAgrupado { get; set; }
+        public string EstadoDescargaFicha { get; set; }
     }
 
     [Serializable]

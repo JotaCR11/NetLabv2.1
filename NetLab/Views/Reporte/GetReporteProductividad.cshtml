@@ -8,27 +8,28 @@
 }
 @using (Html.BeginForm("GetReporteProductividad", "Reporte", FormMethod.Post, new { id = "frmConsultaProductividadRom" }))
 {
-<fieldset class="default">
-    <legend class="default">
-        REPORTE PRODUCTIVIDAD ROM
-    </legend>
-    <div class="form-group">
+    <input type="hidden" id="page" name="page" value="1" />
+    <fieldset class="default">
+        <legend class="default">
+            REPORTE PRODUCTIVIDAD ROM
+        </legend>
+        <div class="form-group">
 
-        @Html.Label("Fecha Desde: ", new { @class = "control -label col-md-2" })
-        <div class="col-md-2">
-            @*@Html.TextBox("fechaDesde", DateTime.Now.AddMonths(-1), new { @id = "fechaDesde", @class = "form-control datepickerDesde datePickerWidth inFechaRec1 dateOnly datepickerMaxValue", autocomplete = "off" })*@
-            @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { @id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
+            @Html.Label("Fecha Desde: ", new { @class = "control -label col-md-2" })
+            <div class="col-md-2">
+                @*@Html.TextBox("fechaDesde", DateTime.Now.AddMonths(-1), new { @id = "fechaDesde", @class = "form-control datepickerDesde datePickerWidth inFechaRec1 dateOnly datepickerMaxValue", autocomplete = "off" })*@
+                @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { @id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
+            </div>
+            @Html.Label("Fecha Hasta: ", new { @class = "control -label col-md-2" })
+            <div class="col-md-2">
+                @*@Html.TextBox("fechaHasta", DateTime.Now, new { @id = "fechaHasta", @class = "form-control datepickerHasta datePickerWidth inFechaRec1 dateOnly datepickerMaxValue", autocomplete = "off" })*@
+                @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { @id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
+            </div>
+            <div>
+                <button class="btn btn-primary" id="btnBuscarProdRom" type="submit">Buscar</button>
+            </div>
         </div>
-        @Html.Label("Fecha Hasta: ", new { @class = "control -label col-md-2" })
-        <div class="col-md-2">
-            @*@Html.TextBox("fechaHasta", DateTime.Now, new { @id = "fechaHasta", @class = "form-control datepickerHasta datePickerWidth inFechaRec1 dateOnly datepickerMaxValue", autocomplete = "off" })*@
-            @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { @id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
-        </div>
-        <div>
-            <button class="btn btn-primary" id="btnBuscarProdRom" type="submit">Buscar</button>
-        </div>
-    </div>
-</fieldset>
+    </fieldset>
         <br />
         }
 

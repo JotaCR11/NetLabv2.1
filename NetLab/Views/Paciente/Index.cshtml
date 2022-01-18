@@ -37,6 +37,7 @@
 @if (!string.IsNullOrEmpty(ViewBag.textoRegistro))
 {
     <input type="hidden" value="@ViewBag.textoRegistro" id="textoRegistro" />
+    <input type="hidden" value="@ViewBag.ficha" id="ficha" />
 }
 @using (Html.BeginForm(funcion, "Paciente", FormMethod.Get))
 {
@@ -190,7 +191,7 @@
                 else
                 {
                     <td>
-                    @Html.ActionLink(" ", "New", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
+                        @Html.ActionLink(" ", "New", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
                     </td>
                     @*if (ViewBag.CrearNuevaOrden)
                         {
@@ -198,17 +199,17 @@
                             @Html.ActionLink(" Nuevo", "Crear", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "-1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
                         </td>
                         }*@
-                if (ViewBag.MostrarPlantillas)
-                {
-                    if (ViewBag.CrearNuevaOrden)
+                    if (ViewBag.MostrarPlantillas)
                     {
-                        @Html.ActionLink(" Recepción", "MostrarPlantillas", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty }, new { @class = "btn btn-default btn-block fa fa-file-archive-o", style = "font-size: 13px", onclick = "selectorPlantilla(this); return false;" })
-                    }
-                    else
-                    {
-                        <td>
-                            @Html.ActionLink("  ", "ShowSelectorPlantilla", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno }, new { @class = "btn btn-default btn-block fa fa-file-archive-o", style = "font-size: 13px", onclick = "selectorPlantilla(this); return false; " })
-                        </td>
+                        if (ViewBag.CrearNuevaOrden)
+                        {
+                            @Html.ActionLink(" Recepción", "MostrarPlantillas", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty }, new { @class = "btn btn-default btn-block fa fa-file-archive-o", style = "font-size: 13px", onclick = "selectorPlantilla(this); return false;" })
+                        }
+                        else
+                        {
+                            <td>
+                                @Html.ActionLink("  ", "ShowSelectorPlantilla", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno }, new { @class = "btn btn-default btn-block fa fa-file-archive-o", style = "font-size: 13px", onclick = "selectorPlantilla(this); return false; " })
+                            </td>
                         }
                     }
                 }
