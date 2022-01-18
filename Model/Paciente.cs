@@ -192,4 +192,28 @@ namespace Model
         public int idCiudad { get; set; }
         public string NombreCiudad { get; set; }
     }
+    [Serializable]
+    public class PacienteCovid
+    {
+        public Guid IdPaciente { get; set; }
+        public string ApellidoPaterno { get; set; }
+        public string ApellidoMaterno { get; set; }
+        public string Nombres { get; set; }
+        public string FechaNacimiento { get; set; }
+        public int? TipoDocumento { get; set; }
+
+        public string tipoDocumen { get; set; }
+        public string NroDocumento { get; set; }
+        public int? Genero { get; set; }
+        public Ubigeo UbigeoReniec { get; set; }
+        public string DireccionReniec { get; set; }
+        public string Celular1 { get; set; }
+        public int? tipoSeguroSalud { get; set; }
+        public string tipoSeguro { get; set; }
+        public String otroSeguroSalud { get; set; }
+        public string tipoDocumentoNombre { get; set; }
+        public string generoNombre { get; set; }
+        public int idPais { get; set; }
+        public string NombrePais { get; set; }
+    }
 }

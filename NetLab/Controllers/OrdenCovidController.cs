@@ -1,0 +1,186 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using BusinessLayer;
+using BusinessLayer.Compartido;
+using BusinessLayer.Compartido.Enums;
+using Model;
+using NetLab.Models;
+using NetLab.Models.Shared;
+using Model.Temp;
+using Newtonsoft.Json;
+using DataLayer;
+using BusinessLayer.Interfaces;
+
+namespace NetLab.Controllers
+{
+    public class OrdenCovidController : ParentController
+    {
+        // GET: OrdenCovid
+        public ActionResult Index()
+        {
+            var listaBl = new ListaBl();
+            var tipoDocumentoList = new List<SelectListItem>();
+
+            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
+                tipoDocumentoList.Add(new SelectListItem
+                {
+                    Text = itemDetalle.Glosa,
+                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
+                });
+
+            //ViewBag.tipoDocumentoList = tipoDocumentoList;
+            ITipoMuestraBl tipoMuestraBl = new TipoMuestraBl();
+
+            List<SelectListItem> tipoMuestraListTmp = new List<SelectListItem>();
+
+            foreach (TipoMuestra tipoMuestra in tipoMuestraBl.GetTiposMuestraByIdExamen(Guid.Parse("C5F591F3-C858-42CA-8CC8-32B42972F13B")))
+                tipoMuestraListTmp.Add(new SelectListItem { Text = tipoMuestra.nombre, Value = Convert.ToString(tipoMuestra.idTipoMuestra) });
+            ViewBag.TipoMuestra = tipoMuestraListTmp;
+
+            var prerecepcion = new MuestraPreRecepcion();
+            prerecepcion.tipoDocumentoList = tipoDocumentoList;
+
+            List<SelectListItem> generoList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.GeneroPersona).ListaDetalle)
+                generoList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.generoList = generoList;
+
+            List<SelectListItem> seguroList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoSeguroSalud).ListaDetalle)
+                seguroList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.seguroList = seguroList;
+
+            prerecepcion.UbigeoActual = new Model.Ubigeo();
+            prerecepcion.UbigeoActual.Id = "      ";
+
+            var pacienteDal = new PacienteDal();
+            prerecepcion.EstadoReniec = pacienteDal.EstadoReniec();
+            return View(prerecepcion);
+        }
+        public JsonResult ValidarPersona(int tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombres, int reniec)
+        {
+            var pacienteBl = new PacienteBl();
+            var paciente = new Paciente();
+            int res = 0;
+            paciente.NroDocumento = nroDocumento;
+            List<Paciente> pacienteList = pacienteBl.GetPacientesByTipoNroDocumento(tipoDocumento, paciente.NroDocumento);
+            if (!pacienteList.Any())
+            {
+                paciente.TipoDocumento = tipoDocumento;
+                paciente.ApellidoPaterno = apellidoPaterno;
+                paciente.ApellidoMaterno = apellidoMaterno;
+                paciente.Nombres = nombres;
+
+                if (paciente.TipoDocumento == 1 && reniec == 1)
+                {
+                    var reniecPaciente = pacienteBl.getReniec(paciente);
+                    if (reniecPaciente != null)//si existe en reniec
+                    {
+                        reniecPaciente.IdUsuarioRegistro = Logueado.idUsuario;
+                        reniecPaciente.TipoDocumento = 1;
+                        reniecPaciente.UbigeoActual = new Model.Ubigeo { Id = reniecPaciente.UbigeoReniec.Id };
+                        reniecPaciente.IdPaciente = pacienteBl.InsertPaciente(reniecPaciente);
+                        paciente = pacienteBl.getPacienteById(reniecPaciente.IdPaciente);
+                        res = 1;
+                    }
+                }
+                //else
+                //{
+                //if (paciente != null)
+                //{
+                //    paciente.IdUsuarioRegistro = Logueado.idUsuario;
+                //paciente.UbigeoActual = new Model.Ubigeo();
+                //paciente.UbigeoActual.Id = "140134";
+                //paciente.UbigeoReniec = new Model.Ubigeo();
+                //paciente.UbigeoReniec.Id = "140134";
+                //paciente.Genero = 1;
+                //paciente.UbigeoReniec = new Model.Ubigeo();
+                //paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
+                //    res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
+                //}
+                //}
+            }
+            else
+            {
+                paciente = pacienteBl.getPacienteById(pacienteList.FirstOrDefault().IdPaciente);
+                res = 1;
+            }
+            var pacienteCovid = new PacienteCovid();
+            if (res == 1)
+            {
+                pacienteCovid.IdPaciente = paciente.IdPaciente;
+                pacienteCovid.ApellidoMaterno = paciente.ApellidoMaterno;
+                pacienteCovid.ApellidoPaterno = paciente.ApellidoPaterno;
+                pacienteCovid.Nombres = paciente.Nombres;
+                pacienteCovid.FechaNacimiento = paciente.FechaNacimiento.Value.ToString("yyyy-MM-dd");
+                pacienteCovid.UbigeoReniec = paciente.UbigeoReniec;
+                pacienteCovid.Celular1 = String.IsNullOrWhiteSpace(paciente.Celular1) ? String.IsNullOrWhiteSpace(paciente.Celular2) ? "" : paciente.Celular2 : paciente.Celular1;
+                pacienteCovid.DireccionReniec = paciente.DireccionReniec;
+                pacienteCovid.tipoSeguro = paciente.tipoSeguro;
+                pacienteCovid.generoNombre = paciente.generoNombre;
+                pacienteCovid.Genero = paciente.Genero;
+                pacienteCovid.tipoDocumentoNombre = paciente.tipoDocumentoNombre;
+                pacienteCovid.otroSeguroSalud = paciente.otroSeguroSalud;
+                pacienteCovid.idPais = paciente.idPais;
+                pacienteCovid.NombrePais = paciente.NombrePais;
+            }
+            return Json(pacienteCovid, JsonRequestBehavior.AllowGet);
+        }
+        public string save(int idTipoMuestra, Guid idPaciente, string codificacion, string nroOficio, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRom, string fechaIniSintomas, string fechaMuestra, string observacion, string Departamento, string Provincia, string Distrito, string nombres, string ApellidoPaterno, string ApellidoMaterno, string direccion, string idPais, string nroDocumento, string tipoDocumento, string seguro, string otroseguro, string celular, string fechaNacimiento, string genero)
+        {
+            string valor = "";
+            try
+            {
+                var paciente = new Paciente();
+                if (idPaciente == Guid.Empty)
+                {
+                    paciente.Nombres = nombres;
+                    paciente.ApellidoMaterno = ApellidoMaterno;
+                    paciente.ApellidoPaterno = ApellidoPaterno;
+                    paciente.UbigeoActual = new Model.Ubigeo() { Departamento = Departamento, Provincia = Provincia, Distrito = Distrito };
+                    paciente.UbigeoReniec = new Model.Ubigeo() { Departamento = Departamento, Provincia = Provincia, Distrito = Distrito };
+                    paciente.DireccionActual = direccion;
+                    paciente.DireccionReniec = direccion;
+                    paciente.idPais = int.Parse(idPais);
+                    paciente.TipoDocumento = int.Parse(tipoDocumento);
+                    paciente.FechaNacimiento = DateTime.Parse(fechaNacimiento);
+                    paciente.tipoSeguroSalud = int.Parse(seguro);
+                    paciente.otroSeguroSalud = otroseguro;
+                    paciente.Celular1 = celular;
+                    paciente.NroDocumento= nroDocumento;
+                    paciente.Genero = int.Parse(genero);
+
+                    idPaciente = new PacienteBl().InsertPaciente(paciente);
+                    //
+                }
+                else
+                {
+                    paciente.IdPaciente = idPaciente;
+                    if (!string.IsNullOrWhiteSpace(Departamento) && !string.IsNullOrWhiteSpace(Provincia) && !string.IsNullOrWhiteSpace(Distrito) && !string.IsNullOrWhiteSpace(direccion))
+                    {
+                        paciente.UbigeoActual = new Model.Ubigeo() { Departamento = Departamento, Provincia = Provincia, Distrito = Distrito };
+                        paciente.DireccionActual = direccion;
+                    }
+                    paciente.idPais = int.Parse(idPais);
+                    paciente.tipoSeguroSalud = string.IsNullOrWhiteSpace(seguro) ? -1 : int.Parse(seguro.ToString());
+                    paciente.otroSeguroSalud = otroseguro;
+                    paciente.Celular1 = celular;
+
+                    new PacienteBl().UpdatePacienteCovid(paciente);
+
+                }
+                valor = new TempOrdenBl().InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, Logueado.idUsuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra);
+            }
+            catch (Exception ex)
+            {
+                valor = ex.Message;
+            }
+            return valor;
+        }
+    }
+}

@@ -410,7 +410,13 @@ namespace BusinessLayer
                 pacienteDal.UpdateDatosPaciente(paciente);
             }
         }
-
+        public void UpdatePacienteCovid(Paciente paciente)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                pacienteDal.UpdatePacienteCovid(paciente);
+            }
+        }
         /// <summary>
         /// Descripción: Obtiene datos del paciente filtrado por NroDocumento.
         /// Author: Terceros.

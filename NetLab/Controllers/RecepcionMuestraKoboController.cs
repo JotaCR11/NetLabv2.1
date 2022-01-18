@@ -71,7 +71,6 @@ namespace NetLab.Controllers
                 table.Rows.Add(row);
             }
             return table;
-
         }
         public ActionResult VerSolicitante()
         {
