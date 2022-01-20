@@ -164,7 +164,7 @@ namespace NetLab.Controllers
         }
 
         [HttpPost]
-        public ActionResult RegistarDespacho(string hddidSolicitudMTV, string fechaDespachoMTV,string nroOficio, string nroGuiaEnvio, string nroLoteAsignaMTV, string ordenCompra, string nroPecosa, string fechaVencimiento)
+        public ActionResult RegistarDespacho(string hddidSolicitudMTV, string fechaDespachoMTV,string nroOficio, string nroGuiaEnvio, string nroLoteAsignaMTV, string ordenCompra, string nroPecosa, string fechaVencimiento,string NroDocCourier)
         {
             DespachoViewModels model = new DespachoViewModels();
 
@@ -183,7 +183,7 @@ namespace NetLab.Controllers
             //};
             var imgNroDoc = model.InsertarimgDocumentoIdentidadRecojo;
 
-            var SolicitudMtv = new SolicitudMTV
+            var DespachoMTV = new DespachoMTV
             {
                 imgDocumentoIdentidadRecojo = imgNroDoc,
                 idSolicitudMTV = Guid.Parse(hddidSolicitudMTV),
@@ -193,10 +193,11 @@ namespace NetLab.Controllers
                 fecVctoLote = fechaVencimiento,
                 nroOrdenCompra = ordenCompra,
                 nroPecosa = nroPecosa,
-                nroLoteMTV = nroLoteAsignaMTV
+                nroLoteMTV = nroLoteAsignaMTV,
+                NroDocCourier = NroDocCourier
             };
-            _IinventarioBL.DespachoSolicitudMTV(SolicitudMtv);
-            return RedirectToAction("Index");
+            _IinventarioBL.DespachoSolicitudMTV(DespachoMTV);
+            return ImprimirSalidaFor059Pdf(DespachoMTV.idSolicitudMTV.ToString());
         }
         public ActionResult Seguimiento(string NroSolictud)
         {
@@ -347,18 +348,8 @@ namespace NetLab.Controllers
             return View("RecepcionMTV");
         }
 
-        public ActionResult ImprimirSalidaFor059Pdf()
+        public ActionResult ImprimirSalidaFor059Pdf(string idSolicitudMTV)
         {
-
-            //var lab = _laboratorioBl.GetLaboratorioById(EstablecimientoSeleccionado.IdEstablecimiento);
-            //GetClientLogo(lab.IdLaboratorio);
-            //var reporteSolictudMtv = new SolicitudPDF
-            //{
-            //    laboratorio = lab,
-            //    UsuarioRegistro = Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno,
-            //    NroMtvSolicitado = canitdadSolicitudMTV
-            //};
-
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--print-media-type " +
                                                       "--header-spacing \"0\" " +
@@ -366,11 +357,11 @@ namespace NetLab.Controllers
                                                       "--footer-spacing \"10\" " +
                                                       "--footer-line  " +
                                                       "--footer-font-size \"10\" ", footer);
-            return new ViewAsPdf("ModeloFOR_CNSP_059", null)
+            return new ViewAsPdf("ModeloFOR_CNSP_059", _IinventarioBL.FOR059_DespachoMTV(Guid.Parse(idSolicitudMTV)))
             {
                 CustomSwitches = customSwitches,
                 PageSize = Rotativa.Options.Size.A4,
-                FileName = "FOR-CNSP-059 Ed. 02.pdf",
+                FileName = "FOR-CNSP-059.pdf",
                 PageOrientation = Orientation.Portrait,
                 PageMargins = new Margins(10, 20, 20, 20)
             };

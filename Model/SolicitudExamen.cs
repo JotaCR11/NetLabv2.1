@@ -28,6 +28,7 @@ namespace Model
         public int estado { get; set; }
         public int tipoNetlab { get; set; }
         public string codificacion { get; set; }
+        public string Gestante { get; set; }
     }
 
     [Serializable]

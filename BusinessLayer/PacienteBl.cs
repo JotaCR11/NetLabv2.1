@@ -524,6 +524,13 @@ namespace BusinessLayer
                 return pacienteDal.ObtenerHistorialPacientePorUsuarioEsSalud(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, idUsuario);
             }
         }
+        public List<Paciente> BuscarHistorialPacientePorUsuarioMINSA(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.BuscarHistorialPacientePorUsuarioMINSA(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, idUsuario);
+            }
+        }
         /// <summary>
         /// Descripción: Busca historial de los pacientes NetLab v2.0.
         /// Author: Jose Chavez
@@ -727,6 +734,13 @@ namespace BusinessLayer
             using (var pacienteDal = new PacienteDal())
             {
                 return pacienteDal.ResultadosConsultaExternaPacienteEsSalud(idPaciente, idUsuario);
+            }
+        }
+        public List<Paciente> ResultadosConsultaExternaPacienteMINSA(Guid idPaciente, int idUsuario)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.ResultadosConsultaExternaPacienteMINSA(idPaciente, idUsuario);
             }
         }
     }

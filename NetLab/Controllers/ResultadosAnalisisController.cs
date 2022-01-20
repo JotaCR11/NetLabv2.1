@@ -586,18 +586,19 @@ namespace NetLab.Controllers
         /// <returns></returns>
         [HttpPost]
         public ActionResult RegistroResultados(Guid idOrden, Guid[] resultados, Guid[] idOrdenResultadoAnalito, Guid[] idAnalito,
-            string[] resultado, string[] observacion, int[] metodo, Guid[] ordenExamen, int[] estatusOrdenExamen, int ListaPlataforma)
+            string[] resultado, string[] observacion, int[] metodo, Guid[] ordenExamen, int[] estatusOrdenExamen, int[] ListaPlataforma)
         {
             // List<Models.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Models.AnalitoValues>>(Request.Form["jsonvalues"]);
             List<Model.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(Request.Form["jsonvalues"]);
             List<ObservacionesValues> deserializedObservaciones = JsonConvert.DeserializeObject<List<ObservacionesValues>>(Request.Form["observacionesjsonvalues"]);
-            DateTime? fecharesultado = null;
+            List<MetodoPlataformaValues> deserializedMetodos = JsonConvert.DeserializeObject<List<MetodoPlataformaValues>>(Request.Form["metodosjsonvalues"]);
+                       
+            //DateTime? fecharesultado = null;
             //bool idEESSNaval = EstablecimientoSeleccionado.IdEstablecimiento == 12127;
             //if (idEESSNaval)
             //{
             //    fecharesultado = DateTime.Parse(Request.Form["fechaResultado"]);
             //}
-
             List<AnalitoOpcionResultado> resul = null;
             string convResultado = "";
             string interpretacion = "";
@@ -616,37 +617,38 @@ namespace NetLab.Controllers
             var ordenBl = new IngresoResultadosBl();
             var detalleAnalitoBl = new DetalleAnalitoBl();
 
-            var disabledCount = 0;
+            //var disabledCount = 0;
 
             for (var i = 0; i < ordenExamen.Length; i++)
             {
                 if (!(estatusOrdenExamen[i] == 10 || estatusOrdenExamen[i] == 11))
                 {
-                    disabledCount = disabledCount + 1;
+                    //disabledCount = disabledCount + 1;
 
                     if (!resultados.Contains(ordenExamen[i])) continue;
 
-                    var idExamenMetodo = 0;
+                    //var idExamenMetodo = 0;
+                    //var idPlataforma = 0;
 
-                    if (metodo != null && metodo[disabledCount - 1] > -1)
-                        idExamenMetodo = metodo[disabledCount - 1];
+                    //if (metodo != null && metodo[disabledCount - 1] > -1)
+                    //    idExamenMetodo = metodo[disabledCount - 1];
 
                     var ordenResultadoAnalito = ordenBl.GetOrdenResultadoAnalito(ordenExamen[i]);
 
                     var lista = new List<OrdenResultadoAnalito>();
                     foreach (var item in deserializedObject.GroupBy(x => x.IdOrdenResultadoAnalito))
-                    {
+                    {                           
                         string serializedObject = JsonConvert.SerializeObject(item.ToList());
 
                         var analito = new OrdenResultadoAnalito
                         {
                             idOrdenResultadoAnalisis = item.Key,
                             resultado = serializedObject,
-                            idExamenMetodo = idExamenMetodo,
+                            idExamenMetodo = deserializedMetodos.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Metodo : 0,
                             observacion = deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent : string.Empty,
                             convResultado = convResultado,
                             interpretacion = interpretacion,
-                            Plataforma = ListaPlataforma
+                            Plataforma = deserializedMetodos.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Plataforma : 0
                         };
 
                         //if (idEESSNaval)
@@ -658,7 +660,11 @@ namespace NetLab.Controllers
                         {
                             analito.observacion = deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent;
                         }
-
+                        if (deserializedMetodos.Any(x => x.IdOrdenResultadoAnalito == item.Key))
+                        {
+                            analito.idExamenMetodo = deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Metodo;
+                            analito.Plataforma = deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Plataforma;
+                        }
                         lista.Add(analito);
                     }
                     ordenBl.RegistrarResultadosOrdenAnalito(lista, Logueado.idUsuario);
@@ -1379,13 +1385,13 @@ namespace NetLab.Controllers
                     //var res = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(LstJsonRes);
                     foreach (var item2 in LstJsonRes.GroupBy(x => x.IdOrdenResultadoAnalito))
                     {
-                        //string serializedObject = JsonConvert.SerializeObject(item2.ToList());
+                        string serializedObject = JsonConvert.SerializeObject(item2.ToList());
                         //List<Model.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(item);
 
                         var analito = new OrdenResultadoAnalito
                         {
                             idOrdenResultadoAnalisis = item2.Key,
-                            resultado = JsonConvert.SerializeObject(item2.ToList()),
+                            resultado = serializedObject,
                             idExamenMetodo = 550,//,549
                             observacion = "",
                             convResultado = "",//new OrdenDal().RetornaResultado(new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(LstJsonRes)),
@@ -1395,6 +1401,7 @@ namespace NetLab.Controllers
                         lista.Add(analito);
                         //Registrar y Finalizar resultado
                         ordenBl.RegistrarResultadosOrdenAnalito(lista, Logueado.idUsuario);
+
                     }
                     LstJsonRes.Clear();
                 }
@@ -1835,6 +1842,7 @@ namespace NetLab.Controllers
             return false;
         }
         #endregion
+
     }
 
 }

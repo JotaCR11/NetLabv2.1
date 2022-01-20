@@ -1801,8 +1801,20 @@ namespace DataLayer
                                 obj.ConComponente = reader["Componente"] == DBNull.Value ? "" : reader["Componente"].ToString();
                                 //obj.ConFechAddExamen = reader["FechaAgregarExamenLAB"] == DBNull.Value ? "" : reader["FechaAgregarExamenLAB"].ToString();
                                 obj.Telefono = reader["celular1"].ToString();
-                                obj.TipoEESSTomaMuestra = reader["TipoEESSTomaMuestra"] == DBNull.Value ? TipoEstablecimiento.SinSeleccion : (TipoEstablecimiento)((int)reader["TipoEESSTomaMuestra"]);
+                                obj.TipoEESSTomaMuestra = reader["TipoEESSTomaMuestra"].ToString();
                                 obj.NombreEESSTipoMuestra = reader["NombreEESSTipoMuestra"].ToString();
+                                obj.DepReniecPaciente = reader["DepPacReniec"].ToString();
+                                obj.ProvReniecPaciente = reader["ProvPacReniec"].ToString();
+                                obj.DistReniecPaciente = reader["DistPacReniec"].ToString();
+
+                                obj.DepActualPaciente = reader["DepPacActual"].ToString();
+                                obj.ProvActualPaciente = reader["ProvPacActual"].ToString();
+                                obj.DistActualPaciente = reader["DistPacActual"].ToString();
+
+                                obj.celular2 = reader["celular2"].ToString();
+                                obj.telefono= reader["telefonoFijo"].ToString();
+
+                                obj.direccionReniec = reader["DireccionReniecPaciente"].ToString();
                                 listaOrdenes.Add(obj);
                             }
                         }
@@ -1991,6 +2003,7 @@ namespace DataLayer
         /// Autor: Juan Muga
         /// Descripcion: Actualización de la orden para las Pruebas Rápidas
         /// Fecha: 20/11/2017
+        /// Modificar para que traiga todos los examenes de prueba rapida de la orden
         /// </summary>
         /// <param name="idOrden"></param>
         /// <param name="idUsuario"></param>
@@ -2005,7 +2018,6 @@ namespace DataLayer
                 OutputParameterAdd.UniqueIdentifier(objCommand, "idordenExamen");
                 ExecuteNonQuery(objCommand);
                 idOrdenExamen = (Guid)objCommand.Parameters["@idordenExamen"].Value;
-
             }
             catch (Exception ex)
             {

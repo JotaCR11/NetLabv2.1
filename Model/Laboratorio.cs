@@ -15,7 +15,8 @@ namespace Model
         public string clasificacion { get; set; }
         public int? IdLabIns { get; set; }
         public int? Peec { get; set; }
-    }
+        public string ruta { get; set; } // Ruta de archivo de resultados anteriores PEEC MALARIA
+    } 
 
     [Serializable]
     public class Laboratorio : General

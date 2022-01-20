@@ -36,6 +36,10 @@ namespace Model
         public string Plataforma { get; set; }
         public int Inacal { get; set; }
         public string idExamen { get; set; }
+        public string unidad { get; set; }
+        public string idOrdenResultadoAnalito { get; set; }
+        public string idEnfermedad { get; set; }
+        public string convResultado { get; set; }
     }
 
     [Serializable]

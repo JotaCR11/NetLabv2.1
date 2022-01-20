@@ -237,7 +237,7 @@ namespace DataLayer
                 InputParameterAdd.Int(objCommand, "idProfesion", usuario.profesion);
                 InputParameterAdd.Int(objCommand, "tipo", usuario.tipo);
                 InputParameterAdd.Int(objCommand, "componente", usuario.componente);
-                //InputParameterAdd.Int(objCommand, "tipoUsuario", usuario.idTipoUsuario);
+                InputParameterAdd.Int(objCommand, "tipoUsuario", usuario.idTipoUsuario);
                 InputParameterAdd.Int(objCommand, "nAprobacion", usuario.nAprobacion);
                 InputParameterAdd.VarBinary(objCommand, "firmadigital", usuario.firmaDigital);
                 InputParameterAdd.Varchar(objCommand, "contrasenia", usuario.login);
@@ -307,7 +307,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "Estado", usuario.estado);
             InputParameterAdd.Int(objCommand, "Renovacion", usuario.Renovacion);
             InputParameterAdd.Int(objCommand, "componente", usuario.componente);
-            //InputParameterAdd.Int(objCommand, "tipoUsuario", usuario.idTipoUsuario);
+            InputParameterAdd.Int(objCommand, "tipoUsuario", usuario.idTipoUsuario);
             InputParameterAdd.Int(objCommand, "nAprobacion", usuario.nAprobacion);
 
             ExecuteNonQuery(objCommand);

@@ -1,7 +1,6 @@
 ﻿@using Core.Modelo;
 @using Core.Comun;
 @model List<PEED.PEEDPanelLaboratorio>
-
 <div class="table-responsive">
     <table class="table" id="tblevaluaciones">
         <thead>
@@ -34,13 +33,12 @@
                     {
                         @*@Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })*@
                         @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
-
                         @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
                         @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Constancia" })
                         @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
-                    }
-                </td>
-            </tr>
+                      }
+                        </td>
+                    </tr>
                 }
             }
             else

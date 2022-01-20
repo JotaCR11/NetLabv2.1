@@ -130,7 +130,7 @@ namespace Model.ViewData
 
         /*agregado YRCA*/
 
-        public string ConEdad { get; set; }
+        public string ConEdad { get; set; } 
         public string ConSexo { get; set; }
         public string ConDireccionPaciente { get; set; }
 
@@ -143,16 +143,16 @@ namespace Model.ViewData
         public Guid idOrdenExamen { get; set; }
         public string Telefono { get; set; }
         public string FormatoSolicitud { get; set; }
-        public TipoEstablecimiento TipoEESSTomaMuestra { get; set; }
+        public string TipoEESSTomaMuestra { get; set; }
         public string NombreEESSTipoMuestra { get; set; }
         public string LugarTomaMuestra
         {
-            get
-            {
-                var tipomuestra = TipoEESSTomaMuestra == TipoEstablecimiento.EmpresaMinera ? "Empresa Minera" : (TipoEESSTomaMuestra == TipoEstablecimiento.EmpresaVarios?"Empresa":TipoEESSTomaMuestra.ToString());
-                return TipoEESSTomaMuestra == TipoEstablecimiento.SinSeleccion ? string.Empty : string.Format("{0} {1}", tipomuestra, NombreEESSTipoMuestra);
-            }
-            set { }
+            get;
+            //{
+            //var tipomuestra = TipoEESSTomaMuestra == TipoEstablecimiento.EmpresaMinera ? "Empresa Minera" : (TipoEESSTomaMuestra == TipoEstablecimiento.EmpresaVarios?"Empresa":TipoEESSTomaMuestra.ToString());
+            //return TipoEESSTomaMuestra == TipoEstablecimiento.SinSeleccion ? string.Empty : string.Format("{0} {1}", tipomuestra, NombreEESSTipoMuestra);
+            //}
+            set;// { }
         }
 
         public OrdenIngresarResultadoVd()
@@ -161,6 +161,15 @@ namespace Model.ViewData
             muestrasValidar = new List<MuestraResultadoVd>();
         }
         public string numeroSolicitud { get; set; }
+        public string DepReniecPaciente { get; set; }
+        public string ProvReniecPaciente { get; set; }
+        public string DistReniecPaciente { get; set; }
+        public string DepActualPaciente { get; set; }
+        public string ProvActualPaciente { get; set; }
+        public string DistActualPaciente { get; set; }
+        public string celular2 { get; set; }
+        public string telefono { get; set; }
+        public string direccionReniec { get; set; }
     }
 
     [Serializable]
@@ -208,5 +217,45 @@ namespace Model.ViewData
         public Guid idOrdenExamen { get; set; }
         public int idLaboratorioDestino { get; set; }
         public int idPruebaRapidaKobo { get; set; }
+    }
+    [Serializable]
+    public class ConsultaEnfermedadResultados
+    {
+        public string ConFechaSolicitud { get; set; }
+        public string codigoOrden { get; set; }
+        public string codigoMuestra { get; set; }
+        public string nroOficio { get; set; }
+        public string ConDepartamentoOrigen { get; set; }
+        public string ConProvinciaOrigen { get; set; }
+        public string ConDistritoOrigen { get; set; }
+        public string ConDisaOrigen { get; set; }
+        public string ConRedOrigen { get; set; }
+        public string ConMicroRedOrigen { get; set; }
+        public string ConEstablecimientoSolicitante { get; set; }
+        public string ConDepartamentoDestino { get; set; }
+        public string ConProvinciaDestino { get; set; }
+        public string ConDistritoDestino { get; set; }
+        public string ConDisaDestino { get; set; }
+        public string ConRedDestino { get; set; }
+        public string ConMicroRedDestino { get; set; }
+        public string nombreEstablecimiento { get; set; }
+        public string nroDocumento { get; set; }
+        public string ConfechaNacimiento { get; set; }
+        public string nombrePaciente { get; set; }
+        public int EdadAnios { get; set; }
+        public string direccionPaciente { get; set; }
+        public string ConSexo { get; set; }
+        public string ConTipoMuestra { get; set; }
+        public string nombreEnfermedad { get; set; }
+        public string nombreExamen { get; set; }
+        public string ConComponente { get; set; }
+        public DateTime fechaRegistro { get; set; }
+        public string ConFechaHoraColeccion { get; set; }
+        public string ConFechaHoraRecepcionROM { get; set; }
+        public string ConFechaHoraRecepcionLAB { get; set; }
+        public string ConFechaHoravalidado { get; set; }
+        public string ConMuestraConforme { get; set; }
+        public string criteriosRechazo { get; set; }
+        public string ConnResultado { get; set; }
     }
 }

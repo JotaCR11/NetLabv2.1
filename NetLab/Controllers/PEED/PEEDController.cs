@@ -9,9 +9,12 @@ using Rotativa.Options;
 
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Security.Principal;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Mvc.Html;
@@ -24,6 +27,9 @@ namespace NetLab.Controllers
     public class PEEDController : ParentController
     {
         private IRepositorioPEED _repoPEED;
+        string userName = ConfigurationManager.AppSettings["usuario"];
+        string password = ConfigurationManager.AppSettings["password"];
+        string dominio = ConfigurationManager.AppSettings["dominio"];
         public PEEDController(IRepositorioPEED repoPEED)
         {
             _repoPEED = repoPEED;
@@ -558,11 +564,11 @@ namespace NetLab.Controllers
                 //clasificacion == "LAB INS" = 3
                 var laboratorioEnumerable = laboratorioList.Where(x => x.Peec.HasValue || x.IdEstablecimiento == 995);
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower()));
-                
+
                 var d = "";
                 foreach (var item in laboratorioList)
                 {
-                      d = item.NombreEstablecimiento == "LABORATORIO DE SALUD PUBLICA TACNA" ? item.NombreEstablecimiento:"NO";
+                    d = item.NombreEstablecimiento == "LABORATORIO DE SALUD PUBLICA TACNA" ? item.NombreEstablecimiento : "NO";
                 }
 
 
@@ -737,7 +743,7 @@ namespace NetLab.Controllers
             {
                 ViewBag.Fecha = string.Empty;
             }
-            
+
             ViewBag.Evaluacion = panelLab.Panel.Evaluacion.Nombre;
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
@@ -791,7 +797,7 @@ namespace NetLab.Controllers
             var seleccionados = new List<int>();
             if (gen1 > -1) seleccionados.Add(gen1);
 
-            if (gen2.HasValue && gen2.Value>-1) seleccionados.Add(gen2.Value);
+            if (gen2.HasValue && gen2.Value > -1) seleccionados.Add(gen2.Value);
 
             ViewBag.genes = seleccionados;
             ViewData["nombre"] = nombre;
@@ -819,5 +825,93 @@ namespace NetLab.Controllers
             _repoPEED.RecepcionarPanelCovid(panellabrecepcion);
             return RedirectToAction("RegistroEvaluacion", new { param1 = 1 });
         }
+        public ActionResult ObtenerEvaluacionesAnteriores()
+        {
+            //Pendiente
+            //Revisar trabajo con la ruta del servidor desde el ambiente QA
+            var rutaServidor = ConfigurationManager.AppSettings["rutaFichas"];
+            List<VMPEED.ResulatdoAnterior> listaArchivos = new List<VMPEED.ResulatdoAnterior>();
+
+            var EstablecimientoPeed = StaticCache.ObtenerLaboratorios().Where(x => x.IdEstablecimiento == EstablecimientoSeleccionado.IdEstablecimiento).FirstOrDefault();
+
+            if (impersonateValidUser(userName, dominio, password))
+            {
+                foreach (string f in Directory.GetFiles(rutaServidor + EstablecimientoPeed.ruta))
+                {
+                    var archivo = new VMPEED.ResulatdoAnterior();
+                    archivo.ruta = EstablecimientoPeed.ruta;
+                    archivo.nombreArchivo = Path.GetFileName(f);
+                    listaArchivos.Add(archivo);
+                }
+            }
+
+            return PartialView("_ResultadosAnteriores", listaArchivos);
+        }
+
+        public ActionResult DescargarArchivoResultadoAnterior(string ruta, string file)
+        {
+            string rutaServidor = ConfigurationManager.AppSettings["rutaFichas"];
+            string rutaDescarga = "";
+            if (impersonateValidUser(userName, dominio, password))
+            {
+                rutaDescarga = rutaServidor + ruta + file;
+
+            }
+            return File(System.IO.File.ReadAllBytes(rutaDescarga), System.Net.Mime.MediaTypeNames.Application.Octet, file);
+        }
+
+        #region Impersonate
+        public const int LOGON32_LOGON_INTERACTIVE = 2;
+        public const int LOGON32_PROVIDER_DEFAULT = 0;
+        WindowsImpersonationContext impersonationContext;
+
+        [DllImport("advapi32.dll")]
+        public static extern int LogonUserA(String lpszUserName,
+            String lpszDomain,
+            String lpszPassword,
+            int dwLogonType,
+            int dwLogonProvider,
+            ref IntPtr phToken);
+        [DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        public static extern int DuplicateToken(IntPtr hToken,
+            int impersonationLevel,
+            ref IntPtr hNewToken);
+
+        [DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        public static extern bool RevertToSelf();
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Auto)]
+        public static extern bool CloseHandle(IntPtr handle);
+        public bool impersonateValidUser(String userName, String domain, String password)
+        {
+            WindowsIdentity tempWindowsIdentity;
+            IntPtr token = IntPtr.Zero;
+            IntPtr tokenDuplicate = IntPtr.Zero;
+
+            if (RevertToSelf())
+            {
+                if (LogonUserA(userName, domain, password, LOGON32_LOGON_INTERACTIVE,
+                    LOGON32_PROVIDER_DEFAULT, ref token) != 0)
+                {
+                    if (DuplicateToken(token, 2, ref tokenDuplicate) != 0)
+                    {
+                        tempWindowsIdentity = new WindowsIdentity(tokenDuplicate);
+                        impersonationContext = tempWindowsIdentity.Impersonate();
+                        if (impersonationContext != null)
+                        {
+                            CloseHandle(token);
+                            CloseHandle(tokenDuplicate);
+                            return true;
+                        }
+                    }
+                }
+            }
+            if (token != IntPtr.Zero)
+                CloseHandle(token);
+            if (tokenDuplicate != IntPtr.Zero)
+                CloseHandle(tokenDuplicate);
+            return false;
+        }
+        #endregion
     }
 }

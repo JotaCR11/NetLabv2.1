@@ -1709,6 +1709,7 @@ namespace DataLayer
         /// Fecha Creacion: 01/01/2017
         /// Fecha Modificación: 02/02/2017.
         /// Modificación: Se agregaron comentarios.
+        /// revisar para que traigas los examenes prueba rapida de diabetes de la orden
         /// </summary>
         /// <param name="idOrden"></param>
         /// <param name="idAreaProcesamiento"></param>
@@ -1784,7 +1785,8 @@ namespace DataLayer
                         IdExamenMetodo = -1,
                         NombreEnfermedad = row["nombreEnfermedad"].ToString(),
                         estatusE = Converter.GetInt(row, "estatusE"),
-                        idPlataforma = Converter.GetInt(row, "idPlataforma")
+                        idPlataforma = Converter.GetInt(row, "idPlataforma"),
+                        idOrdenResultadoAnalito = Converter.GetGuid(row, "idOrdenResultadoAnalito")
                     };
 
                     if (row["idExamenMetodo"].ToString() != "")
