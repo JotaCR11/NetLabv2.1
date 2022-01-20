@@ -1379,6 +1379,16 @@ namespace NetLab.Controllers
                 ViewBag.Solicitantes = solicitanteListItem;
             }
 
+            try
+            {
+                var ordenbl = new OrdenBl();
+                ViewBag.ActivoValidaciones = ordenbl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ActivoValidaciones = 1;
+            }
+
             return View(orden);
             //return View(nuevaOrden);
         }
@@ -2639,7 +2649,8 @@ namespace NetLab.Controllers
                             return View("New", orden);
                         }
 
-                        orden.estatus = 0;
+                        //orden.estatus = 0;
+                        orden.estatus = 1;
                         string vista = "New";
                         int pr = 0;
                         foreach (var item in ordenExamenListAgregados)
@@ -2650,20 +2661,28 @@ namespace NetLab.Controllers
                             }
                         }
                         lineaDeCorte = "antes de if (guardarfinalizar == 1)";
-                        if (guardarfinalizar == "1" && pr == 0)
+                        //if (guardarfinalizar == "1" && pr == 0)
+                        //{
+                        //    orden.estatus = 1;
+                        //    vista = (tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION) ? "SearchRecepcion" : "Index";
+                        //}
+                        //else if (guardarfinalizar == "1" && pr == 1)
+                        //{
+                        //    orden.estatus = 1;
+                        //    vista = "Show";
+                        //}
+                        if (pr == 0)
                         {
-                            orden.estatus = 1;
                             vista = (tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION) ? "SearchRecepcion" : "Index";
                         }
-                        else if (guardarfinalizar == "1" && pr == 1)
+                        else
                         {
-                            orden.estatus = 1;
                             vista = "Show";
                         }
 
                         lineaDeCorte = "antes de ordenBl.InsertOrden(orden, tipoRegistro)";
 
-                        Session["orden"] = orden;
+                        //Session["orden"] = orden;
                         ordenBl.InsertOrden(orden, tipoRegistro);
                         //ordenBl.ProcesarOrden(orden, tipoRegistro);
                         Session["orden"] = orden;
@@ -2723,12 +2742,15 @@ namespace NetLab.Controllers
                         lineaDeCorte = string.Format("Pasó InsertOrden(orden) - IdOrden creado: {0} - antes de LoadNombreSolicitante(orden.solicitante) - orden.solicitante: {1}", orden.idOrden, orden.solicitante);
                         LoadNombreSolicitante(orden.solicitante);
 
-                        if (guardarfinalizar == "1" && pr == 0)
+                        //if (guardarfinalizar == "1" && pr == 0)
+                        if (pr == 0)
                         {
                             TempData["shortMessage"] = ViewBag.textoRegistro;
                             lineaDeCorte = "Orden creada, se llama a DelSessionOrden para limpiar session";
+                            Session["orden2"] = orden;
                             DelSessionOrden();
                             return RedirectToAction(vista, "Paciente");
+                            //return new ViewAsPdf("ImprimirOrden", orden);
                         }
                         else
                         {
@@ -3725,6 +3747,18 @@ namespace NetLab.Controllers
             {
                 throw ex;
             }
+        }
+
+        public ActionResult PrintFicha()
+        {
+            var orden = (Orden)Session["orden2"];
+            DelSessionOrdenFicha();
+            return new ViewAsPdf("ImprimirOrden", orden);
+        }
+
+        public void DelSessionOrdenFicha()
+        {
+            Session["orden2"] = null;
         }
     }
 }

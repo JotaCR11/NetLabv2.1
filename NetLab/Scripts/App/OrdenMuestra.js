@@ -1247,48 +1247,74 @@ $("#btnRecepcionMasiva").click(function (e) {
         }
 
     });
-
     if (data != '') {
         jConfirm("Desea Recepcionar las Muestras seleccionadas?", "Recepcion masiva", function (rpta) {
+            debugger;
             if (rpta) {
+                $("#ValidacionMasivaINS").modal('show');
+                if ($('#idEstablecimiento').val() == 991) {
+                    $("#labins").css("display", "block");
+                }
+                  
                 data = data.slice(0, -1);
-                RecepcionMasivaMuestras(data)
+                $('#data').html(data);
+                //RecepcionMasivaMuestras(data);
             }
-        })
+        });
     }
     else {
         alert('Debes seleccionar al menos una muestra.');
         return false;
     }
-
-
 });
 
+function RecepcionMasivaMuestras() {
+    //var datos = "?datos=" + data;
+    var data = $('#data').html();
+    var nroOficio = $('#nroOficio2').val();
+    var hddDatoEESSEnvio2 = $('#hddDatoEESSEnvio2').val();
+    var fechaRecepcion = $('#fechaRecepcion').val();
+    var horaRecepcion = $('#horaRecepcion').val();
+    var idLabINS = $('#hddDatoEESSEnvioINS').val();
+    var EstabLogueo = $('#idEstablecimiento').val();
+    var ActivoValidaciones = $('#ActivoValidaciones').val();
 
-function RecepcionMasivaMuestras(data) {
-    //debugger;
-    var datos = "?datos=" + data;
-    $.ajax(
-           {
-               url: URL_BASE + "OrdenMuestra/RecepcionMuestrasMasivo" + datos,
-               cache: false,
-               method: "GET"
-           }).done(function (msg) {
-               //debugger;
-               if (msg == "ok") {
-                   jAlert("Las ordenes fueron recepcionadas correctamente", "Aviso", function () {
-                       iBuscarClick();
-                   });
-               } else {
-                   jAlert("No se pudo recepcionar las muestras, revise los datos.", "Error")
-               }
+    if (idLabINS == '' && EstabLogueo == 991) {
+        jAlert('Ingrese Laboratorio a derivar', 'Alerta');
+        return false;
+    }
+    var ok = true;
+    if (ActivoValidaciones == 1) {
+        ok = ValidaFechaColeccion(data, fechaRecepcion, horaRecepcion);
+    }
+    
+    if (ok) {
+        var variables = "?datos=" + data + "&nroOficio=" + nroOficio + "&hddDatoEESSEnvio2=" + hddDatoEESSEnvio2;
+        variables += "&fechaRecepcion=" + fechaRecepcion + "&horaRecepcion=" + horaRecepcion + "&idLaboratorio=" + idLabINS;
 
-           }).fail(function () {
-               //debugger;
-               jAlert("Se produjo un error de Conexión.", "Error")
-           })
+        $.ajax(
+            {
+                url: URL_BASE + "OrdenMuestra/RecepcionMuestrasMasivo" + variables,
+                cache: false,
+                method: "GET"
+            }).done(function (msg) {
+                //debugger;
+                if (msg == "ok") {
+                    jAlert("Las ordenes fueron recepcionadas correctamente", "Aviso", function () {
+                        iBuscarClick();
+                    });
+                } else {
+                    jAlert("No se pudo recepcionar las muestras, revise los datos.", "Error")
+                }
 
+            }).fail(function () {
+                //debugger;
+                jAlert("Se produjo un error de Conexión.", "Error")
+            });
+    }
+    
 }
+
 function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion, idOrdenMaterial) {
     debugger;
     $.ajax({
@@ -1870,4 +1896,67 @@ function RechazarMuestraClick(idOrden, idExamen) {
             console.log(XMLHttpRequest);
         }
     });
+}
+
+function ValidaFechaColeccion(data, fechaRecepcion,horaRecepcion) {
+    debugger;
+    var lista = [];
+    var ListaCodMuestra = '';
+    lista = data.split('|');
+    var ok = true;
+    for (var i = 0; i < lista.length; i++) {
+        var fila = lista[i].split(',');
+        var codificacion = fila[1];
+        var fechaColeccion = fila[2];
+        var fechaHoraColeccion = fila[3];
+        var minutosFecha = restaFechasMinutos(fechaColeccion, fechaRecepcion);
+        var minutosHora = restaHorasMinutos(fechaHoraColeccion, horaRecepcion);
+        var tiempo = minutosFecha + minutosHora;
+        if (tiempo > 1440) {
+            ListaCodMuestra += codificacion + ', ';
+        }
+        if (tiempo < 0) {
+            jAlert('La fecha de recepción para el código ' + codificacion + ' no puede ser menor a la fecha de toma de muestra', 'Alerta');
+            ok = false;
+        }
+    }
+
+    if (ListaCodMuestra != '') {
+        jAlert('Para el/los código(s) ' + ListaCodMuestra + ' la(s) fecha(s) de recepción no debe ser mayor a 24 horas respecto a la fecha de obtención de la muestra. Recepcione esa(s) muestra(s) de manera individual.', 'Alerta');
+        ok = false;
+    }
+    return ok;
+}
+
+restaFechasMinutos = function (f1, f2) {
+    var aFecha1 = f1.split('/');
+    var aFecha2 = f2.split('/');
+    var fFecha1 = Date.UTC(aFecha1[2], aFecha1[1] - 1, aFecha1[0]);
+    var fFecha2 = Date.UTC(aFecha2[2], aFecha2[1] - 1, aFecha2[0]);
+    var dif = fFecha2 - fFecha1;
+    var minutos = Math.floor(dif / (1000 * 60));
+    return minutos;
+}
+
+restaHorasMinutos = function (h1,h2) {
+    var inicioMinutos = parseInt(h1.substr(3, 2));
+    var inicioHoras = parseInt(h1.substr(0, 2));
+
+    var finMinutos = parseInt(h2.substr(3, 2));
+    var finHoras = parseInt(h2.substr(0, 2));
+
+    var transcurridoMinutos = finMinutos - inicioMinutos;
+    var transcurridoHoras = finHoras - inicioHoras;
+
+    if (transcurridoMinutos < 0) {
+        transcurridoHoras--;
+        transcurridoMinutos = 60 + transcurridoMinutos;
+    }
+
+    var horas = transcurridoHoras * 60;
+    var minutos = transcurridoMinutos;
+
+    var totalMinutos = horas + minutos;
+
+    return totalMinutos;
 }

@@ -14,6 +14,7 @@
     string mensajeobservacionSecuenciacion = string.Empty;
     int bSars = 0;
     int bSarsPanel = 0;
+    string alineado = "left";
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
     {
         mensajeobservacion = ViewBag.MensajeObservacion;
@@ -52,6 +53,10 @@
     {
         sars = 2663;
         panelsars = 2937;
+    }
+    if (Model.Examenes.FirstOrDefault().idEnfermedad == "1005684")
+    {
+        alineado = "center";
     }
 }
 <!DOCTYPE html>
@@ -463,7 +468,7 @@
                                                 <td> @row.metodo</td>
                                             }
                                         }
-                                        <td align="left">
+                                        <td align=@alineado>
                                             @{
                                                 string GlosaPadre = "";
                                                 var CodigoParent = "";
@@ -702,16 +707,20 @@
             }
             //if (Model.Examenes.Count == 1)
             //{
-            <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
-                Valores de decisión clínica:
-                <br />No aplica
-                @*<div style="text-align:left; padding-left:10px;padding-right:10px;">@Model.Orden.Observaciones</div>*@
-            </div><br /><br /><br />
-            <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
-                Rango de Referencia:
-                <br />No aplica
-                @*<div style="text-align:left; padding-left:10px;padding-right:10px;">@Model.Orden.Observaciones</div>*@
-            </div><br /><br /><br />
+            if (Model.Examenes.FirstOrDefault().idEnfermedad != "1005684")
+            {
+                <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
+                    Valores de decisión clínica:
+                    <br />No aplica
+                    @*<div style="text-align:left; padding-left:10px;padding-right:10px;">@Model.Orden.Observaciones</div>*@
+                </div><br /><br /><br />
+                <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
+                    Rango de Referencia:
+                    <br />No aplica
+                    @*<div style="text-align:left; padding-left:10px;padding-right:10px;">@Model.Orden.Observaciones</div>*@
+                </div><br /><br /><br />
+            }
+
             <div class="block" style="border: 1px solid #000000;height:60px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
                 Observaciones:
                 <br />
@@ -765,42 +774,42 @@
         <div class="block">
             <div class="column2-left" style="margin-top: 25px !important;">
 
-                    @if (Model.CargoUsuarioEstablecimiento != null)
-                    {
-                        <span><b>@Model.CargoUsuarioEstablecimiento.cargo </b></span><label>@Model.CargoUsuarioEstablecimiento.nombresUsuario</label>
-                    }
-                    <br /><br />
+                @if (Model.CargoUsuarioEstablecimiento != null)
+                {
+                    <span><b>@Model.CargoUsuarioEstablecimiento.cargo </b></span><label>@Model.CargoUsuarioEstablecimiento.nombresUsuario</label>
+                }
+                <br /><br />
 
-                    @if (Model.Examenes.FirstOrDefault().iPruebaRapida == 1)
+                @if (Model.Examenes.FirstOrDefault().iPruebaRapida == 1)
+                {
+                    <span><b>Prueba realizada por: </b></span><label>@Model.Examenes.FirstOrDefault().EjecutorPr</label>
+                }
+                else
+                {
+                    <span><b>Verificador por: </b></span><label>@Model.Examenes.FirstOrDefault().Verificador</label>
+                    <br /><br />
+                    <span><b>Análisis Realizado por: </b></span><label>@Model.Examenes.FirstOrDefault().Analista</label>
+                }
+
+            </div>
+        </div>
+
+        <div class="column2-right" style="margin-top: 25px !important;">
+            <div class="row">
+                <div style="display: inline-block">
+                    @if (Model.Laboratorio.CodigoUnico == "00008720")
                     {
-                        <span><b>Prueba realizada por: </b></span><label>@Model.Examenes.FirstOrDefault().EjecutorPr</label>
+                        <img src="@ViewBag.ImageSello" alt="" width="200" height="100" />
                     }
                     else
                     {
-                        <span><b>Verificador por: </b></span><label>@Model.Examenes.FirstOrDefault().Verificador</label>
-                        <br /><br />
-                        <span><b>Análisis Realizado por: </b></span><label>@Model.Examenes.FirstOrDefault().Analista</label>
+                        <img src="@ViewBag.ImageSello" alt="" width="100" height="100" />
                     }
-
                 </div>
             </div>
-
-            <div class="column2-right" style="margin-top: 25px !important;">
-                <div class="row">
-                    <div style="display: inline-block">
-                        @if (Model.Laboratorio.CodigoUnico == "00008720")
-                        {
-                            <img src="@ViewBag.ImageSello" alt="" width="200" height="100" />
-                        }
-                        else
-                        {
-                            <img src="@ViewBag.ImageSello" alt="" width="100" height="100" />
-                        }
-                    </div>
-                </div>
-            </div>
-            <div class="column2-left" style="margin-top: 25px !important;"></div>
         </div>
+        <div class="column2-left" style="margin-top: 25px !important;"></div>
+    </div>
         @if (bSars == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
         {
             <div style="height: 220px"></div>

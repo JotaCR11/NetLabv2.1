@@ -33,6 +33,8 @@
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 <link rel="stylesheet" href="~/Content/sumoselect.css">
 <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+<input type="hidden" id="idEstablecimiento" value="@ViewBag.idEstablecimiento" />
+<input type="hidden" id="ActivoValidaciones" value="@ViewBag.ActivoValidaciones" />
 @using (Html.BeginForm("BusquedaMuestraRecepcionar", "OrdenMuestra", FormMethod.Post))
 {
     <fieldset class="default">
@@ -173,7 +175,7 @@
                     </th>
                     @*<th></th>*@
                     <th>
-                        Fecha de Solicitud
+                        Fecha Toma de Muestra
                     </th>
                     <th>
                         Código de Orden
@@ -216,13 +218,14 @@
                     <td>
                         @if (item.EXISTE_PENDIENTE == 1)
                         {
-                            <input type='checkbox' name='id' id="chkSelect" value='@item.idOrden' />
+                            <input type='checkbox' name='id' id="chkSelect" value='@item.idOrden,@item.codigoMuestra,@item.fechaColeccion,@item.fechaHoraColeccion' />
                         }
                     </td>
                     @*<td style="text-align:center"> <img src="~/img/001_31.png" style="cursor:pointer" CodigoOrden="@item.idOrden" /></td>*@
-                    <td>
-                        @Html.DisplayFor(modelItem => item.fechaSolicitudStr)
-                    </td>
+                <td>
+                    @*@Html.DisplayFor(modelItem => item.fechaSolicitudStr)*@
+                    @item.fechaColeccion - @item.fechaHoraColeccion
+                </td>
                     <td>
                         <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','BusquedaMuestraRecepcionar','OrdenMuestra','@item.codigo')" data-toggle="modal"
                                 data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="BusquedaMuestraRecepcionar" data-Controlador="OrdenMuestra" data-Codigo="@item.codigo">
@@ -352,6 +355,73 @@ else
         </div>
     </div>
 </div>
+<div class="modal Adapterscreen-modal fade" id="ValidacionMasivaINS" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" role="document">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+
+            <!-- Modal body -->
+            <div id="DataValidacionMasiva" class="modal-body">
+                <div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                        <span>Nro Oficio / Documento:</span>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-8">
+                        <input type="text" id="nroOficio2" class="form-control" />
+                    </div>
+                </div><br /><br /><br />
+                <div class="div-row">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                        <span>Establecimiento Envío:</span>
+                    </div>
+                    <div class="ui-autocomplete1 col-xs-12 col-sm-12 col-md-12 col-lg-8">
+                        @Html.TextBox("CodigoUnicoEnvio2", (string)ViewBag.nombreEstablecimientoEnvio, new { @class = "form-control" })
+                        @Html.Hidden("hddDatoEESSEnvio2", (string)ViewBag.idEstablecimientoEnvio)
+                    </div>
+                </div><br /><br /><br />
+                <div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                        <span>Fecha Recepción:</span>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("fechaRecepcion", "", new { @id = "fechaRecepcion", @class = "form-control input-sm datepickerMaxValue dateOnly", name = "fechaRecepcion", Style = "width: 105px;", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                    </div>
+                </div><br /><br /><br />
+                <div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                        <span>Hora Recepción:</span>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                        @Html.TextBox("horaRecepcion", "", new { @id = "horaRecepcion", @class = "hourPickerWidth", name = "horaRecepcion" })
+                    </div>
+                </div><br /><br /><br />
+                <div class="div-row" id="labins" style="display:none">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                        <span>Derivar a Laboratorio INS:</span>
+                    </div>
+                    <div class="ui-autocomplete1 col-xs-12 col-sm-12 col-md-12 col-lg-8">
+                        @Html.TextBox("CodigoUnicoINS", (string)ViewBag.nombreEstablecimientoEnvio, new { @class = "form-control" })
+                        @Html.Hidden("hddDatoEESSEnvioINS", (string)ViewBag.idEstablecimientoEnvio)
+                    </div><span>*</span>
+                </div>
+            </div>
+            <div id="data" style="display:none"></div>
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="RecepcionMasivaMuestras();">Validar Masivo</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
 <div id="dialog-edit" style="display: none">
 </div>
 
@@ -374,6 +444,83 @@ else
             });
             $('.dataTables_length').addClass('bs-select');
         });
+        
+        window.onload = function () {
+            $(".datepickerMaxValue").setDatePickerWithMaxValue();
+            $('.selMotivoRechazo').change(function () {
+            }).multipleSelect({
+                width: '98%',
+                multiple: true,
+                multipleWidth: 300
+            });
+            //$("#tblDatosRecepcion .inFechaRec2").datepicker();
+
+            var fecha = new Date();
+            var mes = fecha.getMonth() + 1;
+            var dia = fecha.getDate();
+            var anio = fecha.getFullYear();
+            if (dia < 10)
+                dia = '0' + dia;
+            if (mes < 10)
+                mes = '0' + mes
+            $("#horaRecepcion").timeEntry({ show24Hours: true });
+            $("#fechaRecepcion").val(dia + "/" + mes + "/" + anio);
+
+            myDate = new Date();
+            var hora = (myDate.getHours() >= 10) ? myDate.getHours() : "0" + myDate.getHours();
+            var minutos = (myDate.getMinutes() >= 10) ? myDate.getMinutes() : "0" + myDate.getMinutes();
+
+            $("#horaRecepcion").val(hora + ":" + minutos);
+        }
+
+        $("#CodigoUnicoEnvio2").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Orden/GetEstablecimientosNew",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    data: "{ 'prefix': '" + request.term + "'," + "  'Departamento': " + null + "," + "  'Provincia': " + null + "," + "  'Distrito': " + null + "" + "}",
+                    success: function (data) {
+                        //debugger;
+                        response($.map(data, function (item) {
+                            return { label: item.Nombre, value: item.IdEstablecimiento };
+                        }));
+                    }
+                });
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#hddDatoEESSEnvio2").val(i.item.value);
+                $("#CodigoUnicoEnvio2").val(i.item.label);
+                //$("body .ui-front").css("z-index", "9999 !important");
+            },
+            minLength: 3
+        });
+
+        $("#CodigoUnicoINS").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Orden/GetLaboratoriosNew?prefix=" + request.term + "&ExamenVA=VALIDADOR",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.Nombre, value: item.IdEstablecimiento };
+                        }))
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#hddDatoEESSEnvioINS").val(i.item.value);
+                $("#CodigoUnicoINS").val(i.item.label);
+                //$("body .ui-front").css("z-index", "9999 !important");
+            },
+            minLength: 3
+        });
+   
     </script>
 }
 
@@ -411,7 +558,10 @@ else
         height: 26px;
     }
 
-
+    .hourPickerWidth {
+        text-align: center;
+        width: 70px !important;
+    }
     /*.radioButtonWidthReg{
         width: 180px !important;
     }
@@ -440,6 +590,9 @@ else
                     .SumoSelect > .optWrapper > .options {
                         max-height: 145px;
                     }*/
+    .ui-autocomplete{
+        z-index: 9999 !important;
+    }
 </style>
 
 @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>*@

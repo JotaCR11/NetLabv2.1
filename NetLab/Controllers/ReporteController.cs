@@ -910,23 +910,29 @@ namespace NetLab.Controllers
         }
 
         /*yrca*/
-        public ActionResult GetReporteProductividad(string fechaDesde, string fechaHasta)
+        public ActionResult GetReporteProductividad(int? page,string fechaDesde, string fechaHasta)
         {
             //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             Session["reporteROM"] = null;
-            //var fecha = Request.Form["fechaDesde"];
-            DateTime fechafinaux = fechaHasta == null ? DateTime.Today : Convert.ToDateTime(fechaHasta);
-            DateTime fechainicioaux = fechaDesde == null ? fechafinaux.AddDays(-1) : Convert.ToDateTime(fechaDesde);
-            ReporteBl bl = new ReporteBl();
-            ReporteRequest request = new ReporteRequest();
-            request.FechaFin = fechafinaux;
-            request.FechaInicio = fechainicioaux;
-            request.IdUsuario = Logueado.idUsuario;
-            List<reporteProductividadRom> reporte = bl.GenerarReporteROM(request);
-            Session["reporteROM"] = reporte;
-            ViewBag.fechaDesde = fechaDesde;
-            ViewBag.fechaHasta = fechaHasta;
-            return View(reporte);
+            if (page == null)
+            {
+                return View("GetReporteProductividad");
+            }
+            else
+            {
+                DateTime fechafinaux = fechaHasta == null ? DateTime.Today : Convert.ToDateTime(fechaHasta);
+                DateTime fechainicioaux = fechaDesde == null ? fechafinaux.AddDays(-1) : Convert.ToDateTime(fechaDesde);
+                ReporteBl bl = new ReporteBl();
+                ReporteRequest request = new ReporteRequest();
+                request.FechaFin = fechafinaux;
+                request.FechaInicio = fechainicioaux;
+                request.IdUsuario = Logueado.idUsuario;
+                List<reporteProductividadRom> reporte = bl.GenerarReporteROM(request);
+                Session["reporteROM"] = reporte;
+                ViewBag.fechaDesde = fechaDesde;
+                ViewBag.fechaHasta = fechaHasta;
+                return View(reporte);
+            }
         }
 
         public ActionResult ExportarReportePDF()
