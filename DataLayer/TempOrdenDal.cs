@@ -98,21 +98,22 @@ namespace DataLayer
         //    ExecuteNonQuery(objCommand);
         //}
 
-        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion)
+        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud)
         {
             var objCommand = GetSqlCommand("pNLI_MuestraRecepcionCovid");
-            InputParameterAdd.Int(objCommand, "idTipoMuestra", idTipoMuestra);
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
             InputParameterAdd.Varchar(objCommand, "codificacion", codificacion);
             InputParameterAdd.Int(objCommand, "idusuario", idusuario);
-            InputParameterAdd.Varchar(objCommand, "nroOficio", nroOficio);
-            InputParameterAdd.Varchar(objCommand, "observacion", observacion);
             InputParameterAdd.Int(objCommand, "idEstablecimientoEnvio", idEstablecimientoEnvio);
             InputParameterAdd.Int(objCommand, "idEstablecimientoOrigen", idEstablecimientoOrigen);
-
             InputParameterAdd.Varchar(objCommand, "fechaRecepcionRomINS", fechaRecepcionRomINS.Substring(0,10).ToString());
             InputParameterAdd.Varchar(objCommand, "fechaObtencion", fechaObtencion.Substring(0, 10).ToString());
             InputParameterAdd.Varchar(objCommand, "fechaIniSintomas", string.IsNullOrEmpty(fechaIniSintomas)? null: fechaIniSintomas.Substring(0, 10).ToString());
+            InputParameterAdd.Varchar(objCommand, "nroOficio", nroOficio);
+            InputParameterAdd.Varchar(objCommand, "observacion", observacion);
+            InputParameterAdd.Int(objCommand, "idTipoMuestra", idTipoMuestra);
+            InputParameterAdd.Varchar(objCommand, "fechasolicitud", fechasolicitud);
+
             return objCommand.ExecuteScalar().ToString();
         }
     }

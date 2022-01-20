@@ -18,18 +18,19 @@
 
             @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
 
-            <div class="col-md-2">
-                <input class="form-control" type="text" name="nroDocumento" id="nroDocumento" required>
-                @Html.Hidden("idPaciente")
+        <div class="col-md-2">
+            <input class="form-control" type="text" name="nroDocumento" id="nroDocumento" required>
+            @Html.Hidden("idPaciente")
+            
+        <input type="hidden" id="hddValidacion" name="hddValidacion" value="" />
+            <button type="button" class="btn alert-success" id="btnValidar" title="Validar datos">
+                <span class="glyphicon glyphicon-check"></span>
+            </button>
+            <button type="button" class="btn alert-danger" id="btnLimpiar" title="Limpiar datos">
+                <span class="glyphicon glyphicon-erase"></span>
+            </button>
 
-                <button type="button" class="btn alert-success" id="btnValidar" title="Validar datos">
-                    <span class="glyphicon glyphicon-check"></span>
-                </button>
-                <button type="button" class="btn alert-danger" id="btnLimpiar" title="Limpiar datos">
-                    <span class="glyphicon glyphicon-erase"></span>
-                </button>
-
-            </div>
+        </div>
 
             @Html.LabelFor(model => model.fechaNacimiento, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-2">
@@ -216,8 +217,16 @@
             </div>
         </div>
         <div class="form-group">
+            @Html.Label("Fecha de Solicitud:", new { @class = "control-label col-md-2" })
+            <div class="date-form">
+                <div class="col-sm-2">
+                    <div class="input-group">
+                        <input type="date" id="FechaSolicitud" name="FechaSolicitud" class="form-control max-today" required />
+                    </div>
+                </div>
+            </div>
             @Html.Label("Establecimiento Origen:", htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="ui-autocomplete1 col-sm-10">
+            <div class="ui-autocomplete1 col-sm-6">
                 @Html.TextBox("CodigoUnicoOrigen", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control", required = "required" })
                 @Html.Hidden("hddDatoEESSOrigen", (string)ViewBag.idEstablecimiento)
             </div>
@@ -320,7 +329,23 @@
                             message: 'Formato dd/mm/yyyy'
                         }
                     }
-                }
+                },FechaSolicitud: {
+                    validators: {
+                        notEmpty: {
+                            enable: true,
+                            message: 'Campo obligatorio.'
+                        },
+                        date: {
+                            format: 'MM/DD/YYYY',
+                            message: 'Formato dd/mm/yyyy'
+                        },
+                        stringLength: {
+                            max: 10,
+                            minlength: 10,
+                            message: 'The Pay Date must be 10 characters long'
+                        }
+                    }
+                },
             }
         });
 
@@ -452,6 +477,7 @@
             $("#divEditarPaciente").css("display", "none");
         });
         $("#btnValidar").click(function () {
+            debugger;
             var reniec = $('#reniec').val();
             var dni = $('#nroDocumento').val();
             var tipoDocumento = $('#tipoDocumento').val();
@@ -472,49 +498,52 @@
                 data: { tipoDocumento: tipoDocumento, nroDocumento: dni, apellidoPaterno: apePate, apellidoMaterno: apeMater, nombres: nombre, reniec: reniec },
                 success: function (response) {
                     if (response != null) {
-                        var Nombre = response.Nombres;
-                        var Paterno = response.ApellidoPaterno;
-                        var Materno = response.ApellidoMaterno;
-                        var fechaNacimiento = response.FechaNacimiento;
-                        var idPaciente = response.IdPaciente;
-                        $('#idPaciente').val(idPaciente);
-                        $('#nombres').val(Nombre);
-                        $('#apePaterno').val(Paterno);
-                        $('#apeMaterno').val(Materno);
-                        $('#fechaNacimiento').val(fechaNacimiento);
+                        if (response.IdPaciente != undefined) {
+                            $('#hddValidacion').val('1');
+                            var Nombre = response.Nombres;
+                            var Paterno = response.ApellidoPaterno;
+                            var Materno = response.ApellidoMaterno;
+                            var fechaNacimiento = response.FechaNacimiento;
+                            var idPaciente = response.IdPaciente;
+                            $('#idPaciente').val(idPaciente);
+                            $('#nombres').val(Nombre);
+                            $('#apePaterno').val(Paterno);
+                            $('#apeMaterno').val(Materno);
+                            $('#fechaNacimiento').val(fechaNacimiento);
 
-                        $('#lblSeguro').text(response.tipoSeguro);
-                        $('#lblcelular').text(response.Celular1);
-                        $('#lblPaisReniec').text(response.NombrePais);
-                        $('#lblDepartamentoReniec').text(response.UbigeoReniec.Departamento);
-                        $('#lblProvinciaReniec').text(response.UbigeoReniec.Provincia);
-                        $('#lblDistritoReniec').text(response.UbigeoReniec.Distrito);
-                        $('#lblDireccionReniec').text(response.DireccionReniec);
+                            $('#lblSeguro').text(response.tipoSeguro);
+                            $('#lblcelular').text(response.Celular1);
+                            $('#lblPaisReniec').text(response.NombrePais);
+                            $('#lblDepartamentoReniec').text(response.UbigeoReniec.Departamento);
+                            $('#lblProvinciaReniec').text(response.UbigeoReniec.Provincia);
+                            $('#lblDistritoReniec').text(response.UbigeoReniec.Distrito);
+                            $('#lblDireccionReniec').text(response.DireccionReniec);
 
-                        $('#nroDocumento').attr('readonly', true);
-                        $('#nombres').attr('readonly', true);
-                        $('#apePaterno').attr('readonly', true);
-                        $('#apeMaterno').attr('readonly', true);
-                        $('#fechaNacimiento').attr('readonly', true);
-                        $('#tipoDocumento').prop('disabled', 'disabled');
-                        $('#nroDocumento').attr('readonly', true);
-                        $("#btnLimpiar").attr('readonly', false);
-                        $("#btnValidar").attr('readonly', true);
+                            $('#nroDocumento').attr('readonly', true);
+                            $('#nombres').attr('readonly', true);
+                            $('#apePaterno').attr('readonly', true);
+                            $('#apeMaterno').attr('readonly', true);
+                            $('#fechaNacimiento').attr('readonly', true);
+                            $('#tipoDocumento').prop('disabled', 'disabled');
+                            $('#nroDocumento').attr('readonly', true);
+                            $("#btnLimpiar").attr('readonly', false);
+                            $("#btnValidar").attr('readonly', true);
 
-                        if (response.Genero == 1) {
-                            $('#lblGenero').text("MASCULINO");
-                        } if (response.Genero == 2) {
-                            $('#lblGenero').text("FEMENINO");
-                        }
-                        if (tipoDocumento == 1) {
-                            $("#idPais").val(89);
-                            $("#NombrePais").val('PERU');
-                        } else {
-                            $("#idPais").val(0);
-                            $("#NombrePais").val('');
-                        }
-                        $("#divReniec").css("display", "block");
+                            if (response.Genero == 1) {
+                                $('#lblGenero').text("MASCULINO");
+                            } if (response.Genero == 2) {
+                                $('#lblGenero').text("FEMENINO");
+                            }
+                            if (tipoDocumento == 1) {
+                                $("#idPais").val(89);
+                                $("#NombrePais").val('PERU');
+                            } else {
+                                $("#idPais").val(0);
+                                $("#NombrePais").val('');
+                            }
+                            $("#divReniec").css("display", "block");
                         //$("divDatosGenerales").css("display", "block");
+                        }                        
                     }
                 },
             });
@@ -524,7 +553,7 @@
             var isvalidate = $("#FormPreRecepcion")[0].checkValidity();
             if (isvalidate) {
                 event.preventDefault();
-
+                debugger;
                 var reniec = $('#reniec').val();
                 var dni = $('#nroDocumento').val();
                 var tipoDocumento = $('#tipoDocumento').val();
@@ -552,18 +581,20 @@
                     return false;
                 }
                 if (tipoDocumento != 1 || reniec == 0) {
-                    if ($('#ActualDepartamento').val() == '' || $('#ActualProvincia').val() == '' || $('#ActualDistrito').val() == '') {
-                        alert('Datos del paciente insuficientes, por favor completar la ubigeo del paciente.');
-                        return false;
-                    }
-                    if ($('#NombrePais').val() == '' || $('#direccion').val() == '') {
-                        alert('Datos del paciente insuficientes, por favor completar Pais y/o la Dirección del paciente.');
-                        return false;
-                    }
-                    if ($('#Sexo').val() == '' || $('#tipoSeguroSalud').val() == '') {
-                        alert('Datos del paciente insuficientes, por favor completar Seguro y/o el Genero del paciente.');
-                        return false;
-                    }
+                    if ($('#hddValidacion').val() == '') {
+                        if ($('#ActualDepartamento').val() == '' || $('#ActualProvincia').val() == '' || $('#ActualDistrito').val() == '') {
+                            alert('Datos del paciente insuficientes, por favor completar la ubigeo del paciente.');
+                            return false;
+                        }
+                        if ($('#NombrePais').val() == '' || $('#direccion').val() == '') {
+                            alert('Datos del paciente insuficientes, por favor completar Pais y/o la Dirección del paciente.');
+                            return false;
+                        }
+                        if ($('#Sexo').val() == '' || $('#tipoSeguroSalud').val() == '') {
+                            alert('Datos del paciente insuficientes, por favor completar Seguro y/o el Genero del paciente.');
+                            return false;
+                        }
+                    }    
                 }
                 $.ajax({
                     url: URL_BASE + "OrdenCovid/save",
@@ -577,10 +608,10 @@
                         ApellidoMaterno: $('#apeMaterno').val(),
                         direccion: $('#direccion').val(), idPais: $("#idPais").val(), nroDocumento: $('#nroDocumento').val(), tipoDocumento: tipoDocumento,
                         seguro: $('#tipoSeguroSalud').val(), otroseguro: $('#otroSeguroSalud').val(),
-                        celular: $('#celular').val(), fechaNacimiento: fecNac, genero: $('#Sexo').val()
+                        celular: $('#celular').val(), fechaNacimiento: fecNac, genero: $('#Sexo').val(), fechasolicitud: $('#FechaSolicitud').val()
                     },
                     success: function (response) {
-                        alert(response);
+
                         $('#idPaciente').val("");
                         $('#nombres').val("");
                         $('#apePaterno').val("");
@@ -610,8 +641,20 @@
                         $('#nroDocumento').val('');
                         $('#codificacion').val('');
 
+                        $("#idPais").val(0);
+                        $("#NombrePais").val('');
+
+                        $('#tipoSeguroSalud').val('');
+                        $('#otroSeguroSalud').val('');
+                        $('#celular').val('');
+                        $('#ActualDepartamento').val('');
+                        $('#ActualProvincia').val('');
+                        $('#ActualDistrito').val('');
+                        $('#direccion').val('');
+
                         $("#divReniec").css("display", "none");
                         $("#divEditarPaciente").css("display", "none");
+                        alert(response);
                     },
                 });
             }

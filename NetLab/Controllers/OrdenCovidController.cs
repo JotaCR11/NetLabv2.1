@@ -131,7 +131,7 @@ namespace NetLab.Controllers
             }
             return Json(pacienteCovid, JsonRequestBehavior.AllowGet);
         }
-        public string save(int idTipoMuestra, Guid idPaciente, string codificacion, string nroOficio, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRom, string fechaIniSintomas, string fechaMuestra, string observacion, string Departamento, string Provincia, string Distrito, string nombres, string ApellidoPaterno, string ApellidoMaterno, string direccion, string idPais, string nroDocumento, string tipoDocumento, string seguro, string otroseguro, string celular, string fechaNacimiento, string genero)
+        public string save(int idTipoMuestra, Guid idPaciente, string codificacion, string nroOficio, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRom, string fechaIniSintomas, string fechaMuestra, string observacion, string Departamento, string Provincia, string Distrito, string nombres, string ApellidoPaterno, string ApellidoMaterno, string direccion, string idPais, string nroDocumento, string tipoDocumento, string seguro, string otroseguro, string celular, string fechaNacimiento, string genero, string fechasolicitud)
         {
             string valor = "";
             try
@@ -167,14 +167,14 @@ namespace NetLab.Controllers
                         paciente.DireccionActual = direccion;
                     }
                     paciente.idPais = int.Parse(idPais);
-                    paciente.tipoSeguroSalud = string.IsNullOrWhiteSpace(seguro) ? -1 : int.Parse(seguro.ToString());
+                    paciente.tipoSeguroSalud = string.IsNullOrWhiteSpace(seguro) ? 0 : int.Parse(seguro.ToString());
                     paciente.otroSeguroSalud = otroseguro;
                     paciente.Celular1 = celular;
 
                     new PacienteBl().UpdatePacienteCovid(paciente);
 
                 }
-                valor = new TempOrdenBl().InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, Logueado.idUsuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra);
+                valor = new TempOrdenBl().InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, Logueado.idUsuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra,fechasolicitud);
             }
             catch (Exception ex)
             {
