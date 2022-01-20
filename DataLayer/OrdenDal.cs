@@ -14,6 +14,7 @@ using System.Net;
 using System.IO;
 using Utilitario;
 using Enums;
+using DataLayer.Area.DatoClinico;
 
 namespace DataLayer
 {
@@ -1007,8 +1008,11 @@ namespace DataLayer
                 orden.ordenMaterialList.Add(ordenMaterial);
             }
             #endregion
-            #region DatosClinicos
 
+            #region DatosClinicos
+            var ordenexamen = orden.ordenExamenList.FirstOrDefault();
+            var listaCategoriaDatos = GetCategoriaByEnfermedad(ordenexamen.Enfermedad.idEnfermedad, orden.idProyecto, ordenexamen.Examen.idExamen.ToString());
+            
             int idListaDato = 0;
             List<ListaDato> listaDatoList = new List<ListaDato>();
 
@@ -1090,6 +1094,34 @@ namespace DataLayer
                 ordenDatoClinico.Dato.Prefijo = Converter.GetString(row, "prefijo");
                 categoriaDato.OrdenDatoClinicoList.Add(ordenDatoClinico);
             }
+
+            List<OrdenDatoClinico> todosODC = new List<OrdenDatoClinico>();
+            foreach (var item in listaCategoriaDatos.SelectMany(x=> x.OrdenDatoClinicoList))
+            {
+                var odc = new OrdenDatoClinico
+                {
+                    Enfermedad = enfermedad,
+                    Dato = new Dato
+                    {
+                        IdDato = item.Dato.IdDato,
+                        IdListaDato = item.Dato.IdListaDato,
+                        IdTipo = item.Dato.IdTipo,
+                        ListaDato = item.Dato.ListaDato,
+                        Prefijo = item.Dato.Prefijo
+                    }
+                };
+
+                if (categoriaDato.OrdenDatoClinicoList.Any(x=> x.Dato.IdDato == odc.Dato.IdDato))
+                {
+                    var i = categoriaDato.OrdenDatoClinicoList.First(x => x.Dato.IdDato == odc.Dato.IdDato);
+                    odc.noPrecisa = i.noPrecisa;
+                    odc.ValorString = i.ValorString;
+                }
+
+                todosODC.Add(odc);
+            }
+
+            categoriaDato.OrdenDatoClinicoList = todosODC;
 
             #endregion
 
@@ -3616,5 +3648,94 @@ namespace DataLayer
             estado = (Boolean)validacionorden;
             return estado;
         }
+
+        #region DatoClinicoBL
+        public List<CategoriaDato> GetCategoriaByEnfermedad(int idEnfermedad, int idProyecto, string idExamen)
+        {
+            using (var datoClinicoDal = new DatoClinicoDal())
+            {
+                var categorias = datoClinicoDal.GetCategoriaByEnfermedad(idEnfermedad);
+
+                return GetCategoriasTop(categorias).Select(cat => CreateCategoria(categorias, cat, idEnfermedad, idProyecto, idExamen)).ToList();
+            }
+        }
+        private static IEnumerable<CategoriaDato> GetCategoriasTop(IEnumerable<CategoriaDato> categorias)
+        {
+            return categorias.Where(cat => cat.IdCategoriaDatoPadre == null);
+        }
+
+        private static IEnumerable<CategoriaDato> GetSubCategorias(IEnumerable<CategoriaDato> categorias, int idCategoriaPadre)
+        {
+            return categorias.Where(cat => cat.IdCategoriaDatoPadre == idCategoriaPadre);
+        }
+
+        private static CategoriaDato CreateCategoria(IEnumerable<CategoriaDato> categorias, CategoriaDato categoria, int idEnfermedad, int idProyecto, string idExamen)
+        {
+            var idCategoriaDatoPadre = categoria.IdCategoriaDatoPadre;
+            var idCategoria = categoria.IdCategoriaDato;
+            var nombre = categoria.Nombre;
+            var descripcion = categoria.Descripcion;
+            var visible = categoria.Visible;
+            var orientacion = categoria.Orientacion;
+            var categoriaDatos = categorias as IList<CategoriaDato> ?? categorias.ToList();
+            var subCategorias = GetSubCategorias(categoriaDatos, idCategoria).Select(cat => CreateCategoria(categoriaDatos, cat, idEnfermedad, idProyecto, idExamen)).ToList();
+            var datos = GetDatos(subCategorias, idCategoria, idEnfermedad, idExamen);
+
+
+            return new CategoriaDato
+            {
+                IdCategoriaDatoPadre = idCategoriaDatoPadre,
+                IdCategoriaDato = idCategoria,
+                Nombre = nombre,
+                Descripcion = descripcion,
+                Visible = visible,
+                Orientacion = orientacion,
+                SubCategorias = subCategorias,
+                OrdenDatoClinicoList = datos != null ? datos.Where(x => x.Dato.idProyecto == idProyecto || x.Dato.idProyecto == 0).ToList() : null
+            };
+        }
+
+        private static List<OrdenDatoClinico> GetDatos(IEnumerable<CategoriaDato> subCategorias, int idCategoria, int idEnfermedad, string idExamen)
+        {
+            if (subCategorias.Any()) return null;
+
+            using (var datoClinicoDal = new DatoClinicoDal())
+            {
+                var datos = datoClinicoDal.GetDatoByCategoria(idCategoria, idExamen);
+
+                datos.ForEach(d => d.ListaDato = GetLista(d.IdListaDato));
+
+                List<OrdenDatoClinico> ordenDatoClinicoList = new List<OrdenDatoClinico>();
+                foreach (Dato dato in datos)
+                {
+                    var noPrceisa = (dato.Prefijo.Contains("Escala de Glasgow"));
+
+                    OrdenDatoClinico ordenDatoClinico = new OrdenDatoClinico();
+                    ordenDatoClinico.idCategoriaDato = idCategoria;
+                    ordenDatoClinico.Dato = dato;
+                    ordenDatoClinico.noPrecisa = noPrceisa;
+                    ordenDatoClinico.Enfermedad = new Enfermedad();
+                    ordenDatoClinico.Enfermedad.idEnfermedad = idEnfermedad;
+
+                    ordenDatoClinicoList.Add(ordenDatoClinico);
+                }
+
+                return ordenDatoClinicoList;
+            }
+        }
+
+        private static ListaDato GetLista(int? idListaDato)
+        {
+            if (!idListaDato.HasValue) return null;
+
+            using (var listaDatoDal = new ListaDatoDal())
+            {
+                var lista = listaDatoDal.GetListaDatoById(idListaDato.Value);
+                lista.Opciones = listaDatoDal.GetOpcionDatoByLista(idListaDato.Value);
+
+                return lista;
+            }
+        }
+        #endregion
     }
 }
