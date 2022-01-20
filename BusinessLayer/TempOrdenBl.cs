@@ -87,11 +87,27 @@ namespace BusinessLayer
 
         //}
 
-        public string InsertPreRecepcion(int tipoValidacion, Guid idPaciente, string codificacion, int idusuario, string rechazo, string DrvLaboratorio)
+        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud)
         {
             using (var TempordenDal = new TempOrdenDal())
             {
-                return TempordenDal.InsertPreRecepcion(tipoValidacion, idPaciente, codificacion, idusuario,rechazo, DrvLaboratorio);
+                string res = "";
+
+                string valor= TempordenDal.InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, idusuario,nroOficio, observacion,idEstablecimientoEnvio,idEstablecimientoOrigen,fechaRecepcionRomINS,fechaIniSintomas,fechaObtencion, fechasolicitud);
+
+                if (valor == "0")
+                {
+                    res = "No se pudo recepcionar la muestra, código de muestra ya fue utilizado en una orden.";
+                }
+                if (valor == "1")
+                {
+                    res = "Registro Correcto.";
+                }
+                if (valor == "-1")
+                {
+                    res = "Error no controlado, por favor comunicarse con soporte NetLabv2.";
+                }
+                return res;
             }
         }
     }

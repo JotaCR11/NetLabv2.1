@@ -2114,7 +2114,7 @@ namespace NetLab.Controllers
                 //LoadSolicitantes();
                 CargaUbigeoEstablecimiento();
                 string codificacionFinalizar = string.Empty;
-                var guardarfinalizar = Request.Form["GuardarFinalizar"];
+                //var guardarfinalizar = Request.Form["GuardarFinalizar"];
                 //orden.file = (Request.Form["Archivo"]!="")? Convert.FromBase64String(Request.Form["Archivo"]):null;
 
                 //var _procedencia = Request.Form["procPaciente"];
@@ -2649,7 +2649,8 @@ namespace NetLab.Controllers
                             return View("New", orden);
                         }
 
-                        orden.estatus = 0;
+                        //orden.estatus = 0;
+                        orden.estatus = 1;
                         string vista = "New";
                         int pr = 0;
                         foreach (var item in ordenExamenListAgregados)
@@ -2660,20 +2661,28 @@ namespace NetLab.Controllers
                             }
                         }
                         lineaDeCorte = "antes de if (guardarfinalizar == 1)";
-                        if (guardarfinalizar == "1" && pr == 0)
+                        //if (guardarfinalizar == "1" && pr == 0)
+                        //{
+                        //    orden.estatus = 1;
+                        //    vista = (tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION) ? "SearchRecepcion" : "Index";
+                        //}
+                        //else if (guardarfinalizar == "1" && pr == 1)
+                        //{
+                        //    orden.estatus = 1;
+                        //    vista = "Show";
+                        //}
+                        if (pr == 0)
                         {
-                            orden.estatus = 1;
                             vista = (tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION) ? "SearchRecepcion" : "Index";
                         }
-                        else if (guardarfinalizar == "1" && pr == 1)
+                        else
                         {
-                            orden.estatus = 1;
                             vista = "Show";
                         }
 
                         lineaDeCorte = "antes de ordenBl.InsertOrden(orden, tipoRegistro)";
 
-                        Session["orden"] = orden;
+                        //Session["orden"] = orden;
                         ordenBl.InsertOrden(orden, tipoRegistro);
                         //ordenBl.ProcesarOrden(orden, tipoRegistro);
                         Session["orden"] = orden;
@@ -2696,6 +2705,28 @@ namespace NetLab.Controllers
                             }
                         }
 
+                        if (mxRechazo)
+                        {
+                            var usuario2 = new OrdenMuestraBl().ConsultaDatosUsuario(orden.idOrden);
+                            //orden.usuario = new Usuario();
+                            //orden.usuario = usuario2;
+                            var correo = new EnvioCorreo();
+                            string destinatario = usuario2.Correo;
+                            string asunto = "Rechazo de muestra Neltab v2";
+                            string contenido = "Estimado(a) usuario: " + usuario2.Nombre + "\n" + "Se rechazó un examen con Código de Orden N° " + orden.codigoOrden + ", para mayor detalle revisar la bandeja de Muestras Rechazadas en Netlabv2";
+
+                            //ugc2cnsp@gmail.com
+                            //evalencia@ins.gob.pe
+                            if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
+                            {
+                                correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com");
+                                correo.EnviarCorreo("evalencia@ins.gob.pe", "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario2.Nombre);
+                            }
+                            else
+                            {
+                                correo.EnviarCorreo(destinatario, asunto, contenido);
+                            }
+                        }
 
                         if (chkActualizarUbicacion)
                         {
@@ -2711,12 +2742,15 @@ namespace NetLab.Controllers
                         lineaDeCorte = string.Format("Pasó InsertOrden(orden) - IdOrden creado: {0} - antes de LoadNombreSolicitante(orden.solicitante) - orden.solicitante: {1}", orden.idOrden, orden.solicitante);
                         LoadNombreSolicitante(orden.solicitante);
 
-                        if (guardarfinalizar == "1" && pr == 0)
+                        //if (guardarfinalizar == "1" && pr == 0)
+                        if (pr == 0)
                         {
                             TempData["shortMessage"] = ViewBag.textoRegistro;
                             lineaDeCorte = "Orden creada, se llama a DelSessionOrden para limpiar session";
+                            Session["orden2"] = orden;
                             DelSessionOrden();
                             return RedirectToAction(vista, "Paciente");
+                            //return new ViewAsPdf("ImprimirOrden", orden);
                         }
                         else
                         {
@@ -2810,17 +2844,28 @@ namespace NetLab.Controllers
                         //Autor : Marcos Mejia 
                         //Descricpion : Envio de correo a UTM informando rechazo.
                         //Fecha: 25/09/2018
-                        //if (mxRechazo)
-                        //{
-                        //    var usuario = ordenMuestraBl.ConsultaDatosUsuario(ordenSession.codigoOrden);
-                        //    orden.usuario = new Usuario();
-                        //    orden.usuario = usuario;
-                        //    var correo = new EnvioCorreo();
-                        //    string destinatario = orden.usuario.correo;
-                        //    string asunto = "Rechazo de muestra Neltab v2";
-                        //    string contenido = "Estimado(a) usuario: " + orden.usuario.nombres + "\n" + "Se rechazó un examen con Código de Orden N° " + usuario.cargo + ", para mayor detalle revisar la bandeja de Muestras Rechazadas en Netlabv2";
-                        //    correo.EnviarCorreo(destinatario, asunto, contenido);
-                        //}
+                        if (mxRechazo)
+                        {
+                            var usuario2 = new OrdenMuestraBl().ConsultaDatosUsuario(ordenSession.idOrden);
+                            //orden.usuario = new Usuario();
+                            //orden.usuario = usuario2;
+                            var correo = new EnvioCorreo();
+                            string destinatario = usuario2.Correo;
+                            string asunto = "Rechazo de muestra Neltab v2";
+                            string contenido = "Estimado(a) usuario: " + usuario2.Nombre + "\n" + "Se rechazó un examen con Código de Orden N° " + ordenSession.codigoOrden + ", para mayor detalle revisar la bandeja de Muestras Rechazadas en Netlabv2";
+
+                            //ugc2cnsp@gmail.com
+                            //evalencia@ins.gob.pe
+                            if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
+                            {
+                                correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com");
+                                correo.EnviarCorreo("evalencia@ins.gob.pe", "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario2.Nombre);
+                            }
+                            else
+                            {
+                                correo.EnviarCorreo(destinatario, asunto, contenido);
+                            }
+                        }
 
                         if (result)
                         {
@@ -3702,6 +3747,18 @@ namespace NetLab.Controllers
             {
                 throw ex;
             }
+        }
+
+        public ActionResult PrintFicha()
+        {
+            var orden = (Orden)Session["orden2"];
+            DelSessionOrdenFicha();
+            return new ViewAsPdf("ImprimirOrden", orden);
+        }
+
+        public void DelSessionOrdenFicha()
+        {
+            Session["orden2"] = null;
         }
     }
 }

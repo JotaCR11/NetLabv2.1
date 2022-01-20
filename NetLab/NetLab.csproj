@@ -215,6 +215,7 @@
     <Compile Include="Controllers\MicroRedController.cs" />
     <Compile Include="Controllers\MuestraCodificacionController.cs" />
     <Compile Include="Controllers\MuestrasOdkCollectController.cs" />
+    <Compile Include="Controllers\OrdenCovidController.cs" />
     <Compile Include="Controllers\OrdenMuestraController.cs" />
     <Compile Include="Controllers\OrdenNuevoController.cs" />
     <Compile Include="Controllers\PEED\PEEDController.cs" />
@@ -365,12 +366,14 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="QR\WFCodBar.aspx.cs">
       <DependentUpon>WFCodBar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="QR\WFCodBar.aspx.designer.cs">
       <DependentUpon>WFCodBar.aspx</DependentUpon>
     </Compile>
     <Compile Include="QR\WFCodBarra.aspx.cs">
       <DependentUpon>WFCodBarra.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="QR\WFCodBarra.aspx.designer.cs">
       <DependentUpon>WFCodBarra.aspx</DependentUpon>
@@ -1584,7 +1587,9 @@
     <Content Include="Views\GestionPersonal\Induccion\Induccion.cshtml" />
     <Content Include="Views\GeoreferenciacionCovid\GeoreferenciacionCovid19.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaResultadosMinsaCentral.cshtml" />
-    <Content Include="Views\GestionPersonal\Induccion\_RegistrarInduccion.cshtml" />
+    <Content Include="Views\PEED\_ResultadosAnteriores.cshtml" />
+    <Content Include="Views\GestionPersonal\Induccion\ModeloFOR_CNSP_008.cshtml" />
+    <Content Include="Views\OrdenCovid\Index.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

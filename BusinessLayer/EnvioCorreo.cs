@@ -26,9 +26,12 @@ namespace BusinessLayer
                 //{
                 //    Destinatario = "Sistema de Resultados de Laboratorio <netlab@ins.gob.pe>";
                 //}
-
+                
                 msg.To.Add(Destinatario);
-                //msg.CC.Add(ccDestinatario);
+                if (!string.IsNullOrEmpty(ccDestinatario))
+                {
+                    msg.CC.Add(ccDestinatario);
+                }
                 msg.Bcc.Add(correo);
                 msg.Subject = Asunto;
                 msg.Body = Contenido;
@@ -45,7 +48,7 @@ namespace BusinessLayer
             }
         }
 
-        public async Task SendEmail(string toEmailAddress, string emailSubject, string emailMessage)
+        public async Task SendEmail(string toEmailAddress, string emailSubject, string emailMessage, string CC)
         {
             try
             {
@@ -56,6 +59,7 @@ namespace BusinessLayer
                 server = ConfigurationManager.AppSettings["ServidorCorreo"];
                 message.From = new System.Net.Mail.MailAddress(correo);
                 message.To.Add(toEmailAddress);
+                message.CC.Add(CC);
                 message.Bcc.Add(correo);
                 message.Subject = emailSubject;
                 message.Body = emailMessage;

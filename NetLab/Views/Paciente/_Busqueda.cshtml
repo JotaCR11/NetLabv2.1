@@ -25,6 +25,9 @@
                 @if (tipo == 0)
                 {
                     <th>
+                        Ficha
+                    </th>
+                    <th>
                         Nro Oficio
                     </th>
                 }
@@ -91,6 +94,14 @@
                 }
                 @if (tipo == 0)
                 {
+                    <td>
+                        @if (item.idExamenAgrupado == 19 && item.EstadoDescargaFicha == "1")
+                        {
+                            <a href="@(Url.Action( "ImprimirOrden", "Orden", new { idorden = item.idOrden }))" target="_blank" class="lnkForm">
+                                <img src="~/img/imgPdf.gif" />
+                            </a>
+                        }
+                    </td>
                     <td>
                         @Html.DisplayFor(modelItem => item.NroOficio)
                     </td>

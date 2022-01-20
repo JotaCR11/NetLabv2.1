@@ -801,8 +801,7 @@ namespace Core.Dominio.Repositorios
 
             ////Sumatoria Diagonal
             decimal vsSumDiagonal = vsNN + vsNP + vsPN + vsPP;
-
-            decimal p0EVS = vsSumDiagonal == 0? 0: Math.Round((vsNN + vsPP) / vsSumDiagonal, 4);
+            decimal p0EVS = vsSumDiagonal == 0 ? 0 : Math.Round((vsNN + vsPP) / vsSumDiagonal, 4);
             decimal p1EVS = vsSumDiagonal == 0 ? 0 : Math.Round(((vsNN + vsNP) / vsSumDiagonal), 4) * Math.Round(((vsNN + vsPN) / vsSumDiagonal), 4) + Math.Round(((vsPN + vsPP) / vsSumDiagonal), 4) * Math.Round(((vsNP + vsPP) / vsSumDiagonal), 4);
 
             concordancia.EstadioKVSexual = Math.Round((p0EVS - p1EVS) / (1 - p1EVS), 1);
@@ -835,8 +834,7 @@ namespace Core.Dominio.Repositorios
 
             ////Sumatoria Diagonal
             decimal fsSumDiagonal = fsNN + fsNP + fsPN + fsPP;
-
-            decimal p0EFS = fsSumDiagonal==0? 0: Math.Round((fsNN + fsPP) / fsSumDiagonal, 4);
+            decimal p0EFS = fsSumDiagonal == 0 ? 0 : Math.Round((fsNN + fsPP) / fsSumDiagonal, 4);
             decimal p1EFS = fsSumDiagonal == 0 ? 0 : Math.Round(((fsNN + fsNP) / fsSumDiagonal), 4) * Math.Round(((fsNN + fsPN) / fsSumDiagonal), 4) + Math.Round(((fsPN + fsPP) / fsSumDiagonal), 4) * Math.Round(((fsNP + fsPP) / fsSumDiagonal), 4);
 
             concordancia.EstadioKFSexual = Math.Round((p0EFS - p1EFS) / (1 - p1EFS), 1);

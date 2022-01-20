@@ -1032,37 +1032,50 @@ function verDetalleVerificador() {
     var selectedElements = [];
     var idPlataforma = $('#ListaPlataforma').val();
 
-    //var nombreLocal = $('#nombreLocal').val();
-    //var validaLabo = false;
-    //if (nombreLocal == 'INS VIRUS RESPIRATORIO' || nombreLocal == 'HOSPITAL NACIONAL ALBERTO SABOGAL SOLOGUREN DE LA RED ASISTENCIAL SABOGAL') {
-    //    validaLabo = true;
+    //var metodos = [];
+    //$.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
+    //    metodos.push({ "Metodo": item.value });
+    //});
+    var mensajeValidacion = "Por favor seleccione: \n";
+    var ok = true;
+
+    //if (metodos[0].Metodo == -1) {
+    //    mensajeValidacion = mensajeValidacion + ' - Metodo de procesamiento.'
+    //    ok = false;
     //}
 
     if (idPlataforma == -1) {
-        jAlert('Seleccione Plataforma de procesamiento', 'Alerta!');
+        mensajeValidacion = mensajeValidacion + '\n- Plataforma de procesamiento.'
+        ok = false;
+    }
+
+    if (ok) {
+        $.each($("input[name='resultados']:checked"), function () {
+            selectedElements.push($(this).val());
+        });
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: URL_BASE + "ResultadosAnalisis/ListarDetalle",
+            data: JSON.stringify({ idOrdenExamen: selectedElements, idPlataforma: idPlataforma }),
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                //$("#divDetalle").html(data);
+                crearVista(data);
+                mostrarOpciones();
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                console.log(XMLHttpRequest);
+            }
+        });
+    }
+    else{
+        jAlert(mensajeValidacion, 'Alerta!');
         $("#resultados").attr('checked', false);
         return false;
     }
-
-    $.each($("input[name='resultados']:checked"), function () {
-        selectedElements.push($(this).val());
-    });
-
-    $.ajax({
-        type: "POST",
-        cache: false,
-        url: URL_BASE + "ResultadosAnalisis/ListarDetalle",
-        data: JSON.stringify({ idOrdenExamen: selectedElements, idPlataforma: idPlataforma }),
-        contentType: "application/json; charset=utf-8",
-        success: function (data) {
-            //$("#divDetalle").html(data);
-            crearVista(data);
-            mostrarOpciones();
-        },
-        error: function (XMLHttpRequest, textStatus, errorThrown) {
-            console.log(XMLHttpRequest);
-        }
-    });
+    
 }
 $("#dialog-edit").on("click", "#CerrarPopUpIngresoResultados", function () {
     $(this).closest(".ui-dialog").find(".ui-dialog-titlebar-close").click();

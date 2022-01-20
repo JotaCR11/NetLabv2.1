@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace BusinessLayer.GestionPersonal
 {
-    public class GestionPersonalBl  
+    public class GestionPersonalBl
     {
         public Personal getPersonalbyId(int idUsuario)
         {
@@ -104,6 +104,28 @@ namespace BusinessLayer.GestionPersonal
             using (var GestionPersonalDal = new GestionPersonalDal())
             {
                 return GestionPersonalDal.EliminarPersonalGrado(idPersonalGradoInstruccion, idPersonal);
+            }
+        }
+
+        public List<BandejaInduccion> GetBandejaInduccions(string nroDocumento, string apePat, string apeMat, string nombres, DateTime? fechaInicio, DateTime? fechaFin, int idEstablecimientoLogin)
+        {
+            using (var GestionPersonalDal = new GestionPersonalDal())
+            {
+                return GestionPersonalDal.GetBandejaInduccions(nroDocumento, apePat, apeMat, nombres, fechaInicio, fechaFin, idEstablecimientoLogin);
+            }
+        }
+        public string updatePersonalInduccion(Induccion oInduccion)
+        {
+            using (var GestionPersonalDal = new GestionPersonalDal())
+            {
+                return GestionPersonalDal.updatePersonalInduccion(oInduccion);
+            }
+        }
+        public string updatePersonalInduccionEspecifica(Induccion oInduccion)
+        {
+            using (var GestionPersonalDal = new GestionPersonalDal())
+            {
+                return GestionPersonalDal.updatePersonalInduccionEspecifica(oInduccion);
             }
         }
     }

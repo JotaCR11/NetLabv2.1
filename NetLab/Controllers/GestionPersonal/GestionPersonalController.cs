@@ -1,6 +1,8 @@
-﻿using BusinessLayer.Compartido;
+﻿using BusinessLayer;
+using BusinessLayer.Compartido;
 using BusinessLayer.Compartido.Enums;
 using BusinessLayer.GestionPersonal;
+using Model;
 using Model.GestionPersonal;
 using NetLab.Helpers;
 using System;
@@ -12,6 +14,7 @@ using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Web;
 using System.Web.Mvc;
+using NetLab.App_Code;
 
 namespace NetLab.Controllers
 {
@@ -266,7 +269,7 @@ namespace NetLab.Controllers
         {
             var serverPath = "D:\\ArchivosPersonal\\ExperienciaLaboral\\" + Logueado.login;
 
-            var fileName = ""; 
+            var fileName = "";
             var listPersonalExperienciaLaboral = new List<PersonalExperienciaLaboral>();
             if (imgArchivoExperiencia.ContentLength > 0)
             {
@@ -310,7 +313,7 @@ namespace NetLab.Controllers
         #endregion
         #region Grado
         [HttpPost]
-        public ActionResult RegsitrarGradoPersonal(HttpPostedFileBase imgArchivoGrado, string idPersonal, string nombreInstitucion, string especialidad, string inicio, string fin, string tituloObtenido,string ciudadPais, string horasLectivas)
+        public ActionResult RegsitrarGradoPersonal(HttpPostedFileBase imgArchivoGrado, string idPersonal, string nombreInstitucion, string especialidad, string inicio, string fin, string tituloObtenido, string ciudadPais, string horasLectivas)
         {
             var serverPath = "D:\\ArchivosPersonal\\FormacionAcademica\\" + Logueado.login;
 
@@ -342,7 +345,7 @@ namespace NetLab.Controllers
                 listPersonalGradoInstruccion = _GestionPersonalBl.insertPersonalGradoInstruccion(xPersonalGradoInstruccion);
             }
             return PartialView("_ArchivoPersonalGradoInstruccion", listPersonalGradoInstruccion);
-            
+
         }
         [HttpPost]
         public ActionResult EliminarGradoPersonal(string idPersonalGradoInstruccion, string nombreArchivo, string idPersonal)
@@ -359,10 +362,55 @@ namespace NetLab.Controllers
         }
         #endregion
 
-        public ActionResult InduccionPersonal()
+        public ActionResult Induccion()
         {
+            int tipo = 2;
+            var PersonalInduccion = new List<BandejaInduccion>();
+            //Responsable de comenzar la induccion            
+            //Inactiva el boton de finalizar Proceso de induccin
+            //Tipo = 1
+            //Responsable de las aactividades especificas
+            //Activa el boton de finalizar Proceso de induccin
+            //SOlo estatus > 0 y quue pertenezzca al establecimiento asignado
+            // tipo = 2
 
-            return View("Induccion");
+            ViewBag.tipo = tipo.ToString();
+            PersonalInduccion = _GestionPersonalBl.GetBandejaInduccions(null, null, null, null, null, null, EstablecimientoSeleccionado.IdEstablecimiento).Where(x => x.tipo == tipo).ToList();
+            var bandejaInduccion = new BandejaInduccion();
+            bandejaInduccion.personalList = PersonalInduccion;
+            return View("Induccion/Induccion", bandejaInduccion);
+        }
+        public JsonResult GetEstablecimientoActivEspecificas(string Prefix)
+        {            
+            var listaEstablecimientos = new List<Establecimiento>();
+                    
+            var laboratorioBl = new LaboratorioBl();
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            //Falta agregar valor para la gestion de personal
+            laboratorioList = string.IsNullOrWhiteSpace(Prefix) ? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
+
+            return Json(laboratorioList, JsonRequestBehavior.AllowGet);
+        }
+
+        public string AsignarPersonal(string datos, int idEstablecimiento)
+        {
+            var xInduccion = new Induccion()
+            {
+                idUsuarioInduccion = Logueado.idUsuario,
+                idEstablecimiento = idEstablecimiento,
+                idsPersonalInduccion = datos
+            };
+            
+            return _GestionPersonalBl.updatePersonalInduccion(xInduccion);
+        }
+        public string FinalizarProcesoInduccionPersonal(string idInduccionPersonal)
+        {
+            var xInduccion = new Induccion()
+            {
+                idUsuarioInduccion = Logueado.idUsuario,
+                idPersonalInduccion = Guid.Parse(idInduccionPersonal)
+            };
+            return _GestionPersonalBl.updatePersonalInduccionEspecifica(xInduccion);
         }
     }
 }

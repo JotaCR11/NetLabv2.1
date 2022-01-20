@@ -4,6 +4,7 @@ using Model.ReportesDTO;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -401,33 +402,61 @@ namespace DataLayer
             return result;
         }
 
-        /* YRCA*/
         public List<reporteProductividadRom> GenerarReporteROM(ReporteRequest request)
         {
             List<reporteProductividadRom> result = new List<reporteProductividadRom>();
-            var objCommand = GetSqlCommand("pNLS_ConsultaProductividadROM");
-            InputParameterAdd.DateTime(objCommand, "fechasinicio", request.FechaInicio);
-            InputParameterAdd.DateTime(objCommand, "Fechafin", request.FechaFin);
-            InputParameterAdd.Int(objCommand, "idusuario", request.IdUsuario);//analista
-            DataTable dataTable = Execute(objCommand);
-            foreach (DataRow row in dataTable.Rows)
+            var cnn = System.Configuration.ConfigurationManager.AppSettings["cnn"];
+            using (System.Data.SqlClient.SqlConnection conexion = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
             {
-                reporteProductividadRom item = new reporteProductividadRom
+                using (SqlCommand comando = new SqlCommand("pNLS_ConsultaProductividadROM", conexion))
                 {
-                    codigoMuestra = Converter.GetString(row, "CodMuestra"),
-                    Muestra = Converter.GetString(row, "Muestra"),
-                    Paciente = Converter.GetString(row, "Paciente"),
-                    codigoOrden = Converter.GetString(row, "codigoOrden"),
-                    nombreEstablecimientoOrigen = Converter.GetString(row, "EstablecimientoOrigen"),
-                    fechaSolicitud = Converter.GetString(row, "fechaSolicitud"),
-                    fechaRegistro = Converter.GetDateTime(row, "fechaRegistro"),
-                    fechaColeccion = Converter.GetString(row, "FechaTomaMuestra"),
-                    fechaRecepcion = Converter.GetString(row, "fechaRecepcion"),
-                    Enfermedad = Converter.GetString(row, "Enfermedad"),
-                    nombreDestino = Converter.GetString(row, "EstablecimientoDestino"),
-                    nombreExamen = Converter.GetString(row, "Examen")
-                };
-                result.Add(item);
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@fechasinicio", System.Data.SqlDbType.DateTime)).Value = request.FechaInicio;
+                    comando.Parameters.Add(new SqlParameter("@Fechafin", System.Data.SqlDbType.DateTime)).Value = request.FechaFin;
+                    comando.Parameters.Add(new SqlParameter("@idusuario", System.Data.SqlDbType.Int)).Value = request.IdUsuario;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new reporteProductividadRom();
+                                obj.codigoMuestra = reader["CodMuestra"].ToString();
+                                obj.Muestra = reader["Muestra"].ToString();
+                                obj.Paciente = reader["Paciente"].ToString();
+                                obj.codigoOrden = reader["codigoOrden"].ToString();
+                                obj.nombreEstablecimientoOrigen = reader["EstablecimientoOrigen"].ToString();
+                                obj.fechaSolicitud = reader["fechaSolicitud"].ToString();
+                                obj.fechaRegistro = (DateTime)reader["fechaRegistro"];
+                                obj.fechaColeccion = reader["FechaTomaMuestra"].ToString();
+                                obj.fechaRecepcion = reader["fechaRecepcion"].ToString();
+                                obj.Enfermedad = reader["Enfermedad"].ToString();
+                                obj.nombreDestino = reader["EstablecimientoDestino"].ToString();
+                                obj.nombreExamen = reader["Examen"].ToString();
+                                obj.DocIdentidad = reader["DocIdentidad"].ToString();
+                                obj.edad = (int)reader["edad"];
+                                obj.sexoPaciente = reader["SexoPaciente"].ToString();
+                                obj.nroOficio = reader["nroOficio"].ToString();
+                                obj.observaciones = reader["observacion"].ToString();
+                                result.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
             }
             return result;
         }

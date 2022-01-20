@@ -90,41 +90,37 @@ namespace Model.GestionPersonal
         public string nombreArchivo { get; set; }
         public string rutaArchivo { get; set; }
     }
-    [Serializable]
-    public class Induccion : General
-    {
-        public Guid idPersonalInduccion { get; set; }
-        public Guid idPersonal { get; set; }
-        public int presentacionDG { get; set; }
-        public int presentacionResponsableCapaCNSP { get; set; }
-        public int presentacionResponsableCapaUGC { get; set; }
-        public int presentacionResponsableBioseguridad { get; set; }
-        public int presentacionResponsableDefCivil { get; set; }
-        public int presentacionResponsableSaludOcupa { get; set; }
-        public int presentacionResponsableLabAreaUnidad { get; set; }
-    }
+    
 
     [Serializable]
     public class BandejaInduccion : General
     {
         public Guid idPersonalInduccion { get; set; }
         public Guid idPersonal { get; set; }
-        public int presentacionDG { get; set; }
-        public int presentacionResponsableCapaCNSP { get; set; }
-        public int presentacionResponsableCapaUGC { get; set; }
-        public int presentacionResponsableBioseguridad { get; set; }
-        public int presentacionResponsableDefCivil { get; set; }
-        public int presentacionResponsableSaludOcupa { get; set; }
-        public int presentacionResponsableLabAreaUnidad { get; set; }
 
-        public int estadoLegajo { get; set; }
+        public int estatus { get; set; }
         public int pConocimiento { get; set; }
         public int pEntrenamiento { get; set; }
         public int pEvaluacion { get; set; }
         public int pExperienciaLaboral { get; set; }
         public int pGradoInstruccion { get; set; }
 
-        public Personal xPersonal { get;set; }
+        public string datosPersonal { get;set; }
+        public DateTime? fechaActividadesGenerales { get; set; }
+        public DateTime? fechaActivEspecificas { get; set; }
+        public string ResponsableCNSP { get; set; }
+        public string ResponsableActividades { get; set; }
+        public string EstablecimientoActivEspecifica { get; set; }
+        public int idEstablecimientoActivEspecificas { get; set; }
+        public int tipo { get; set; }
         public virtual List<BandejaInduccion> personalList { get; set; }
+    }
+   [Serializable]
+   public class Induccion : General
+    {
+        public int idUsuarioInduccion { get; set; }
+        public int idEstablecimiento { get; set; }
+        public string idsPersonalInduccion { get; set; }
+        public Guid idPersonalInduccion { get; set; }
     }
 }

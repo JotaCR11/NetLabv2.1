@@ -2,33 +2,33 @@
 @{
     ViewBag.Title = "Inducción";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    var classDatePicker = "form-control datepickerDesde datePickerWidth";
+    var tipo = ViewBag.tipo;
 }
+
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 <link rel="stylesheet" href="~/Content/sumoselect.css">
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
 
 
 @using (Html.BeginForm("InduccionPersonal", "GestionPersonal", FormMethod.Post))
 {
     <fieldset class="default">
-        <legend class="default">Registro de Inducción de Personal</legend>
+        <legend class="default">Busqueda de Personal para Inducción</legend>
         <div id="dvBusquedaUsuario2">
             <div class="form-group">
                 <div class="row">
-                    @Html.Label("Fecha Inicio:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    @Html.Label("Fecha Desde:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
                     <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
-                        @Html.TextBox("fecIni", (string)ViewBag.fecIni, new { @class = "form-control cmbxBusqueda ValidateLength" })
+                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
                     </div>
-                    @Html.Label("Fecha Fin:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    @Html.Label("Fecha Hasta:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
                     <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
-                        @Html.TextBox("fecFin", (string)ViewBag.fecFin, new { @class = "form-control cmbxBusqueda ValidateLength" })
+                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
                     </div>
-                    @Html.Label("Nro Documento:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
-                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
-                        @Html.TextBox("nroDocumento", (string)ViewBag.nroDocumento, new { @class = "form-control ValidateLength" })
-                    </div>
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3"></div>
                 </div>
             </div>
-            99999999
             <div class="form-group">
                 <div class="row">
                     @Html.Label("Apellido Paterno:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
@@ -39,77 +39,372 @@
                     <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
                         @Html.TextBox("ApeMat", (string)ViewBag.ApeMat, new { @class = "form-control cmbxBusqueda ValidateLength" })
                     </div>
+                    <br /><br />
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
                     @Html.Label("Nombres:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
                     <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
                         @Html.TextBox("Nombres", (string)ViewBag.Nombres, new { @class = "form-control cmbxBusqueda ValidateLength" })
                     </div>
-                    <div class="col-xs-12 col-sm-8 col-md-3 col-md-offset-5 col-lg-3 col-lg-offset-5">
-                        <br />
-                        <button class="btn btn-primary" id="btnBuscarPersonal" value="Buscar" type="submit"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
-                    </div><br /><br />
+
+                    @Html.Label("Nro Documento:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.TextBox("nroDocumento", (string)ViewBag.nroDocumento, new { @class = "form-control ValidateLength" })
+                    </div>
                 </div>
             </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        <button class="btn btn-primary" id="btnBuscarPersonal" value="Buscar" type="submit"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                    </div>
+                    @if (tipo == "1")
+                    {
+                        <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                            <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#SeleccionarAreaOficina">
+                                Asignar Lab/Area/Unidad
+                            </button>
+                        </div>
+                    }
+                    @if (tipo == "2")
+                    {
+                        <button type="button" class="btn btn-danger" id="btnFinalizarProcesoInduccionPersonal">
+                            Finalizar Proceso Inducción
+                        </button>
+                    }
+                </div>
+            </div>
+
         </div>
     </fieldset>
     <br />
 }
-@foreach (var item in Model.personalList)
-{
-    <thead>
-        <tr>
-            <th>Todos<input type="checkbox" name="chkAll" id="chkAll" /></th>
-            <th>
-                Nombres
-            </th>
-            <th>
-                Apellido Paterno
-            </th>
-            <th>
-                Apellido Materno
-            </th>
-            <th>
-                Estado Legajo
-            </th>
-            <th>
-                Asignar Personal
-            </th>
-            <th>
-                Descargar Archivo
-            </th>
-        </tr>
-    </thead>
-    <tr>
-        <td style="text-align:center">
-            <input type="checkbox" class="chckbxPersonalIds" id="chckbxPersonalIds" name="chckbxPersonalIds" value="@item.idPersonal" />
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.xPersonal.nombres)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.xPersonal.apellidoPaterno)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.xPersonal.apellidoPaterno)
-        </td>
-        <td>
-            @if (item.estadoLegajo == 0)
+<div id="divtable" class="table-responsive">
+    <table class="table table-bordered" id="dtInduccion">
+        <thead>
+            <tr>
+                <th>Todos<input type="checkbox" name="chkAll" id="chkAll" /></th>
+                <th>
+                    Personal
+                </th>
+                <th>
+                    Estado Legajo
+                </th>
+                <th>
+                    Estado Inducción
+                </th>
+                <th>
+                    Detalle Inducción
+                </th>
+                <th>
+                    Lab./Area Asignado
+                </th>
+                <th>
+                    Descargar Archivo
+                </th>
+            </tr>
+        </thead>
+        <tbody style="text-align:center">
+            @foreach (var item in Model.personalList)
             {
-                <span>@Html.Raw("INCOMPLETO")</span>
+                <tr>
+                    <td style="text-align:center">
+                        @if (item.estatus == 0 || item.estatus == 1)
+                        {
+                            <input type="checkbox" class="chckbxPersonalIds" id="chckbxPersonalIds" name="chckbxPersonalIds" value="@item.idPersonalInduccion" />
+                        }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.datosPersonal)
+                    </td>
+                    <td>
+                        @if (item.pConocimiento == 0 || item.pGradoInstruccion == 0 || item.pExperienciaLaboral == 0)
+                        {
+                            <button type="button" class="btn btn-danger">
+                                Registro Incompleto
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="button" class="btn btn-success">
+                                Registro Finalizado
+                            </button>
+                        }
+                    </td>
+                    <td>
+                        @if (item.estatus == 0)
+                        {
+                            <span>@Html.Raw("Sin Inducción")</span>
+                        }
+                        @if (item.estatus == 1)
+                        {
+                            <span>@Html.Raw("Inducción Iniciada")</span>
+                        }
+                        @if (item.estatus == 2)
+                        {
+                            <span>@Html.Raw("Inducción Finalizada")</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.estatus == 0)
+                        {
+                            <span>@Html.Raw("Pendiente de Asignar a Lab./Area/Unidad.")</span>
+                        }
+                        @if (item.estatus == 1)
+                        {
+                            <span>@Html.Raw("Asignado a Lab./Area/Unidad")</span>
+                        }
+                        @if (item.estatus == 2)
+                        {
+                            <span>@Html.Raw("Finalizado en Lab./Area/Unidad")</span>
+                        }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.EstablecimientoActivEspecifica)
+                    </td>
+                    <td>
+                        @if (item.estatus == 2)
+                        {
+                            <a href="@(Url.Action("DescargarPdfInduccion", "GestionPersonal", new { idPersonalInduccion = item.idPersonalInduccion}))" class="@("lnkForm")" target="_blank">
+                                <img src="~/img/imgPdf.gif" />
+                            </a>
+                        }
+                    </td>
+                </tr>
             }
-            else
-            {
-                <span>@Html.Raw("COMPLETO")</span>
+        </tbody>
+    </table>
+</div>
+<div class="modal Fullerscreen-modal fade" id="SeleccionarAreaOficina" tabindex="-1" role="dialog" aria-hidden="true">
+    @*style="overflow-x: auto; display: block;"*@
+    <div class="modal-dialog">
+        <div class="modal-content modal-dialog-centered" role="document">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h3 class="modal-title">NetLab - Instituto Nacional de Salud</h3>
+            </div>
+
+            <!-- Modal body -->
+            <div id="DatoSeleccionarAreaOficina" class="modal-body">
+                <div class="form-horizontal">
+                    <div class="div-row">
+                        @Html.Label("Laboratorio/Area/Unidad:", new { @class = "-label- col-xs-12 col-sm-3 col-md-1 col-lg-3" })
+
+                        <div id="autocompletedividComponenteINS" class="div-row" style="z-index:9999 !important;">
+                            @Html.TextBox("EstablecimientoActivEspecificas", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control" })
+                            @Html.HiddenFor(model => model.idEstablecimientoActivEspecificas)
+                        </div>
+
+                    </div>
+                    <div class="div-row">
+
+                    </div>
+                </div>
+            </div>
+            <br />
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="btnAsignarArea" value="Asignar"> <span class="glyphicon glyphicon-check"></span> Asignar</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/App/NetLab.js")
+    <script type="text/javascript">
+        var myDate = new Date();
+
+        var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+        var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+        var anio = myDate.getFullYear();
+
+        function getDate() {
+            var myDate = new Date();
+
+            var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+            var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+            var anio = myDate.getFullYear();
+
+            return [dia, mes, anio].join("/");
+        }
+        function getTime() {
+            var today = new Date();
+            var h = today.getHours();
+            var m = today.getMinutes();
+            return [h, m].join(":");
+        }
+        function getFechaActual() {
+            var fecha = new Date(); //Fecha actual
+            var mes = fecha.getMonth() + 1; //obteniendo mes
+            var dia = fecha.getDate(); //obteniendo dia
+            var anio = fecha.getFullYear(); //obteniendo año
+            if (dia < 10)
+                dia = '0' + dia; //agrega cero si el menor de 10
+            if (mes < 10)
+                mes = '0' + mes //agrega cero si el menor de 10
+            var hora = fecha.getHours();
+            var minuto = fecha.getMinutes();
+            var segungo = fecha.getSeconds();
+            var fechaActual = dia + "/" + mes + "/" + anio + " " + hora + ":" + minuto + ":" + segungo;
+            return fechaActual;
+        }
+        $(document).ready(function () {
+            $('#dtInduccion').DataTable({
+                "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+            });
+            $('.dataTables_length').addClass('bs-select');
+
+            if ($("#datepickerDesde").val() == "") {
+                var modDateYesterday = new Date(myDate - 86400000);
+                var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+                var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+                var anioY = modDateYesterday.getFullYear();
+                $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
+
+                $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
             }
-        </td>
-        <td>
-            <a href="@(Url.Action("AsignarAreaLab", "GestionPersonal", new { idPersonal = item.idPersonal, estadoLegajo = item.estadoLegajo }))" class="@("lnkForm")" target="_blank">
-                <img src="~/img/imgPdf.gif" />
-            </a>
-        </td>
-        <td>
-            <a href="@(Url.Action("DescargarPdfInduccion", "GestionPersonal", new { idPersonal = item.idPersonal, estadoLegajo = item.estadoLegajo  }))" class="@("lnkForm")" target="_blank">
-                <img src="~/img/imgPdf.gif" />
-            </a>
-        </td>
-    </tr>
+
+            $("#datepickerDesde").kendoDatePicker({
+                culture: "es-PE"
+            });
+            $("#datepickerHasta").kendoDatePicker({
+                culture: "es-PE"
+            });
+        });
+        $("#EstablecimientoActivEspecificas").autocomplete({
+            appendTo: $("#SeleccionarAreaOficina"),
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "GestionPersonal/GetEstablecimientoActivEspecificas?prefix=" + request.term,
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        console.log("this: ", this);
+                        console.log(" data: ", data);
+                        response($.map(data, function (item) {
+                            return { label: item.Nombre, value: item.IdEstablecimiento };
+                        }))
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#EstablecimientoActivEspecificas").val(i.item.label);
+                $("#idEstablecimientoActivEspecificas").val(i.item.value);
+                //
+            },
+            minLength: 2
+        });
+        $('#chkAll').click(function (e) {
+            var table = $('table#dtInduccion');
+            $('td input:checkbox#chckbxPersonalIds', table).prop('checked', this.checked);
+        });
+        $("#btnAsignarArea").click(function (e) {
+            e.preventDefault();
+            debugger;
+            var data = '';
+            $('input[type=checkbox]').each(function () {
+                if (this.checked) {
+                    if (this.id != "chkAll") {
+                        data += $(this).val() + '|';
+                    }
+                }
+            });
+
+            if (data != '') {
+                jConfirm("Desea realizar la asignación?", "Asignación", function (rpta) {
+                    if (rpta) {
+                        data = data.slice(0, -1);
+
+                        var datos = "?datos=" + data + "&idEstablecimiento=" + $("#idEstablecimientoActivEspecificas").val();
+                        console.log(data);
+                        $.ajax(
+                            {
+                                url: URL_BASE + "GestionPersonal/AsignarPersonal" + datos,
+                                cache: false,
+                                method: "GET"
+                            }).done(function (msg) {
+                                if (msg == "ok") {
+                                    jAlert("El personal fue asignado correctamente.", "Aviso", function () {
+                                        location.reload();
+                                    });
+                                } else {
+                                    jAlert("No se pudo asignar el personal, revise los datos.", "Error")
+                                }
+                            }).fail(function () {
+                                jAlert("Se produjo un error de Conexión.", "Error")
+                            })
+                    }
+                })
+            }
+            else {
+                alert('Debes seleccionar al menos un personal.');
+                return false;
+            }
+
+        });
+        $("#btnFinalizarProcesoInduccionPersonal").click(function (e) {
+            e.preventDefault();
+
+            var data = '';
+            $('input[type=checkbox]').each(function () {
+                if (this.checked) {
+                    if (this.id != "chkAll") {
+                        data += $(this).val() + '|';
+                    }
+                }
+            });
+
+            if (data != '') {
+                jConfirm("Desea finalizar el proceso de inducción?", "Inducción", function (rpta) {
+                    if (rpta) {
+                        data = data.slice(0, -1);
+                        var datos = "?datos=" + data;
+                        console.log(data);
+                        $.ajax(
+                            {
+                                url: URL_BASE + "GestionPersonal/FinalizarProcesoInduccionPersonal" + datos,
+                                cache: false,
+                                method: "GET"
+                            }).done(function (msg) {
+                                if (msg == "ok") {
+                                    jAlert("El personal fue asignado correctamente.", "Aviso", function () {
+                                        location.reload();
+                                    });
+                                } else {
+                                    jAlert("No se pudo finalizar el proceso de inducción del personal, revise los datos.", "Error")
+                                }
+                            }).fail(function () {
+                                jAlert("Se produjo un error de Conexión.", "Error")
+                            })
+                    }
+                })
+            }
+            else {
+                alert('Debes seleccionar al menos un personal.');
+                return false;
+            }
+        });
+    </script>
 }
+<style type="text/css" media="all">
+    .datePickerWidth {
+        width: 100px !important;
+    }
+
+    .divWidth {
+        width: 260px !important;
+    }
+
+    .lnkForm img {
+        height: 26px;
+    }
+</style>

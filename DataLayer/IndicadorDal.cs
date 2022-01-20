@@ -34,7 +34,7 @@ namespace DataLayer
                     mes = Converter.GetString(row, "mes"),
                     nroOportuno = Converter.GetInt(row, "nroOportuno"),
                     porcOportunidad = Converter.GetString(row, "porcOportunidad"),
-                    tiempoCatalogo = Converter.GetInt(row, "tiempoCatalogo")
+                    tiempoCatalogo = Converter.GetString(row, "tiempoCatalogo")
                 };
                 OportunidadResultadoList.Add(OportunidadResultado);
             }
@@ -46,6 +46,7 @@ namespace DataLayer
             InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
             InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
             InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
+            InputParameterAdd.Int(objCommand, "idLaboratorio", idLaboratorio);
             DataTable dataTable = Execute(objCommand);
             List<Model.ViewData.OportunidadResultado> OportunidadResultadoList = new List<Model.ViewData.OportunidadResultado>();
 
@@ -58,7 +59,7 @@ namespace DataLayer
                     mes = Converter.GetString(row, "mes"),
                     nroOportuno = Converter.GetInt(row, "nroOportuno"),
                     porcOportunidad = Converter.GetString(row, "porcOportunidad"),
-                    tiempoCatalogo = Converter.GetInt(row, "tiempoCatalogo")
+                    tiempoCatalogo = Converter.GetString(row, "tiempoCatalogo")
                 };
                 OportunidadResultadoList.Add(OportunidadResultado);
             }

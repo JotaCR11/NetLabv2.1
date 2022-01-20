@@ -628,7 +628,8 @@ function crearVista(rpta) {
     }
 
     document.getElementById("divDetalle").innerHTML = contenido;
-
+    console.log("camposhijos: ", camposHijos);
+    debugger;
     if (camposHijos.length > 0) {
         crearDetalles(camposPadre, camposHijos)
     }
@@ -726,4 +727,320 @@ function SeleccionarAPClick(idOrdenExamen, pr) {
         }
     });
 }
+
+
+
+
+$("body #dialog-edit, body #IngresarResultado").on("change", ".classSelect", function (test) {
+
+    var IdOrdenExamen = $(this).closest('.rowResultados').data("idordenexamen");
+    //var x = $(this).find("option[value=" + $(this).val() + "]").attr('selected', true);
+
+    //if ($(this).val() == "") {
+    var childelements = [];
+    if ($(this).data("padre") && $(this).data("padre") == "1") {//padre
+        childelements = $("[id*=" + IdOrdenExamen + "hijosde" + "]");
+    }
+    else {
+        childelements = $(this).closest("#" + IdOrdenExamen + "hijosde" + $(this).attr("id")).find("[id*=" + IdOrdenExamen + "hijosde" + "]");
+    }
+
+    $.each(childelements, function (i, item) {
+        item.innerHTML = "";
+    });
+    //}
+    //else {
+    $(this).find("option[value!=" + $(this).val() + "]").removeAttr('selected');
+    $(this).find("option[value=" + $(this).val() + "]").attr('selected', true);
+    var idOrdenResultadoAnalito = $(this).data("idordenresultadoanalito");
+    var campoSeleccionado = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == $(this).val().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
+    //console.log(campoSeleccionado);
+    //debugger;
+    //var campoSeleccionado = campos.filter(v=> v.IdAnalitoOpcionResultado.toString().trim() == $(this).val().trim() && v. == $(this).data("idordenexamen"))[0];
+    var campoPadre = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == campoSeleccionado.IdAnalitoOpcionResultado.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
+
+    var todosloshijos = campos.filter(v => v.IdAnalitoOpcionParent.toString().trim() == campoPadre.IdAnalitoOpcionParent.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
+
+    $.each(todosloshijos, function (i, item) {
+        if (item.IdAnalitoOpcionResultado.toString().trim() != campoSeleccionado.IdAnalitoOpcionResultado.toString().trim()) {
+            var divId = "hijosde" + item.IdAnalitoOpcionResultado.toString().trim();
+            divId = divId.trim();
+            if (document.getElementById(divId)) {
+                document.getElementById(divId).innerHTML = "";
+            }
+        }
+    });
+
+    CargarHijos(IdOrdenExamen, campoSeleccionado.IdAnalitoOpcionParent.trim(), campoSeleccionado.IdAnalitoOpcionResultado.toString().trim(),
+        campoSeleccionado.Tipo, campoPadre.Glosa, campoPadre.Tipo,
+        idOrdenResultadoAnalito);
+    //}
+});
+
+$("body #dialog-edit, body #IngresarResultado").on("click", ".classCheckbox", function () {
+    var IdOrdenExamen = $(this).closest('.rowResultados').data("idordenexamen");
+    var idOrdenResultadoAnalito = $(this).data("idordenresultadoanalito");
+    var campoSeleccionado = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == $(this).data('optid') && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
+    var campoPadre = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == campoSeleccionado.IdAnalitoOpcionResultado.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
+    debugger;
+    if ($(this).is(':checked')) {
+        $(this).attr("checked", "checked");
+
+        CargarHijos(IdOrdenExamen, campoSeleccionado.IdAnalitoOpcionParent.trim(), campoSeleccionado.IdAnalitoOpcionResultado.toString().trim(), campoSeleccionado.Tipo, campoPadre.Glosa, campoPadre.Tipo, idOrdenResultadoAnalito);
+    } else {
+        var divid = IdOrdenExamen + "hijosde" + campoSeleccionado.IdAnalitoOpcionResultado.toString().trim();
+        divid = divid.trim();
+        document.getElementById(divid).innerHTML = "";
+    }
+});
+
+function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, idOrdenResultadoAnalito) {
+    var seleccionadoHijos = campos.filter(v => v.IdAnalitoOpcionParent.toString().trim() == id && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
+
+    var nRegistros = lista.length;
+    var dato = [];
+    for (var i = 0; i < nRegistros; i++) {
+        if (lista[i]["Resultado"]) {
+            var iitem = JSON.parse(lista[i]["Resultado"]);
+            iitem.forEach(function (auxitem) {
+                if (auxitem.IdOrdenExamen.toLowerCase() == IdOrdenExamen.toLowerCase()) {
+                    dato.push(auxitem);
+                }
+            });
+        }
+    }
+    var nuevoDivId = "hijosde" + id;
+    nuevoDivId = nuevoDivId.trim();
+    var fireChangeEvent = false;
+    var selectedValues = [];
+    var selectedIds = [];
+    var contenidoHtml = "";
+    var triggerDatepicker = false;
+    contenidoHtml += "<div ";
+    contenidoHtml += "id='contenedorHijos";
+    contenidoHtml += id;
+    contenidoHtml += "'>";
+    //alert("cargas hijos");
+    if (seleccionadoHijos.length > 0) {
+        //if (tipo != 6) {//Para que no aparezca la glosa cuando la opcion es combo seleccion
+        //    contenidoHtml += "<h5>" + glosaPadre + "</h5><br/>";
+        //}
+        contenidoHtml += "<div style='padding-left:20px;'>";
+        if (tipo == 1 || tipo == 4) {
+            var inputType = tipo == 1 ? "text" : "number";
+            seleccionadoHijos.forEach(function (item) {
+                var filteredItem = dato.filter(v => v.Id == item.IdAnalitoOpcionResultado && v.IdOrdenExamen.toLowerCase() == IdOrdenExamen.toLowerCase() && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
+                if (filteredItem && filteredItem.length > 0) {
+                    selectedValues.push({ "Id": filteredItem[0].Id, "Value": filteredItem[0].Value });
+                }
+                debugger;
+                if (item.Glosa.trim().length > 0) {
+                    contenidoHtml += "<label>" + item.Glosa + "</label><br/>";
+                }
+                //contenidoHtml += "<label>" + item.Glosa + "</label><br/>";
+                contenidoHtml += "<input type='" + inputType + "' name='text" + item.IdAnalitoOpcionResultado + "' class='classInput" + inputType + "' data-optid='";
+                contenidoHtml += item.IdAnalitoOpcionResultado;
+                contenidoHtml += "' data-analitoid='";
+                contenidoHtml += item.IdAnalito;
+                contenidoHtml += "' data-idordenexamen='";
+                contenidoHtml += IdOrdenExamen + "' data-idordenresultadoanalito='" + idOrdenResultadoAnalito;
+                if (filteredItem && filteredItem.length > 0) {
+                    contenidoHtml += "' value='";
+                    contenidoHtml += filteredItem[0].Value;
+                }
+                contenidoHtml += "' /><br/>";
+                contenidoHtml += "<div id='" + IdOrdenExamen + "hijosde" + item.IdAnalitoOpcionResultado + "'></div>";
+            });
+        }
+        else if (tipo == 2) {
+            triggerDatepicker = true;
+            seleccionadoHijos.forEach(function (item) {
+                var filteredItem = dato.filter(v => v.Id == item.IdAnalitoOpcionResultado.toString());
+                if (filteredItem && filteredItem.length > 0) {
+                    selectedValues.push({ "Id": filteredItem[0].Id, "Value": filteredItem[0].Value });
+                }
+                contenidoHtml += "<label>" + item.Glosa + "</label><br/>";
+                contenidoHtml += "<input type='input' name='textboxdate" + item.IdAnalitoOpcionResultado + "' class='classInputdate' data-optid='";
+                contenidoHtml += item.IdAnalitoOpcionResultado;
+                contenidoHtml += "' data-analitoid='";
+                contenidoHtml += item.IdAnalito;
+                contenidoHtml += "' data-idordenexamen='";
+                contenidoHtml += IdOrdenExamen + "' data-idordenresultadoanalito='" + idOrdenResultadoAnalito;
+                if (filteredItem && filteredItem.length > 0) {
+                    contenidoHtml += "' value='";
+                    contenidoHtml += filteredItem[0].Value;
+                }
+                contenidoHtml += "' /><br/>";
+                contenidoHtml += "<div id='" + IdOrdenExamen + "hijosde" + item.IdAnalitoOpcionResultado + "'></div>";
+            });
+        }
+        else if (tipo == 3) {
+            debugger;
+            fireChangeEvent = true;
+            seleccionadoHijos.forEach(function (item) {
+                //var x = item.IdAnalitoOpcionResultado;
+                if (dato.filter(v => v.Id == item.IdAnalitoOpcionResultado && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito) && dato.filter(v => v.Id == item.IdAnalitoOpcionResultado && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito).length > 0) {
+                    fireChangeEvent = true;
+                    selectedValues.push(item.IdAnalitoOpcionResultado);
+                    //selectedValues.push({ "objId": id, "objValue": item.IdAnalitoOpcionResultado, "idordenresultadoanalito": idOrdenResultadoAnalito });
+                }
+
+                contenidoHtml += "<input type='checkbox' name='chkbx" + item.IdAnalitoOpcionResultado + "' style='padding-left:5px;' class='classCheckbox " + idOrdenResultadoAnalito + "' data-optid='";
+                contenidoHtml += item.IdAnalitoOpcionResultado;
+                contenidoHtml += "' data-analitoid='";
+                contenidoHtml += item.IdAnalito;
+                contenidoHtml += "' data-idordenexamen='";
+                contenidoHtml += IdOrdenExamen + "' data-idordenresultadoanalito='" + idOrdenResultadoAnalito;
+                contenidoHtml += "'  />";
+                if (item.Glosa.trim().length > 0) {
+                    contenidoHtml += "<label>" + item.Glosa + "</label><br/>";
+                }
+
+                //agregar el div de los hijos debajo por cada padre y no todos a la vez al final
+                contenidoHtml += "<div id='" + IdOrdenExamen + "hijosde" + item.IdAnalitoOpcionResultado + "'></div>";
+            });
+
+            //seleccionadoHijos.forEach(function (item) {
+            //    //contenidoHtml += "<div id='" + IdOrdenExamen + "chckbxcontenedorHijos" + item.IdAnalitoOpcionResultado + "'></div>";
+            //    contenidoHtml += "<div id='" + IdOrdenExamen + "hijosde" + item.IdAnalitoOpcionResultado + "'></div>";
+            //});
+        }
+        else if (tipo == 5) {
+            seleccionadoHijos.forEach(function (item) {
+                var filteredItem = dato.filter(v => v.Id == item.IdAnalitoOpcionResultado);
+                if (filteredItem && filteredItem.length > 0) {
+                    selectedValues.push({ "Id": filteredItem[0].Id, "Value": filteredItem[0].Value });
+                }
+                contenidoHtml += "<label>" + item.Glosa + "</label><br/>";
+                contenidoHtml += "<textarea cols='10' rows='5' name='textbox" + item.IdAnalitoOpcionResultado + "' class='classTextarea' data-optid='";
+                contenidoHtml += item.IdAnalitoOpcionResultado;
+                contenidoHtml += "' data-analitoid='";
+                contenidoHtml += item.IdAnalito;
+                contenidoHtml += "' data-idordenexamen='";
+                contenidoHtml += IdOrdenExamen + "' data-idordenresultadoanalito='" + idOrdenResultadoAnalito;
+                if (filteredItem && filteredItem.length > 0) {
+                    contenidoHtml += "' value='";
+                    contenidoHtml += filteredItem[0].Value;
+                }
+                contenidoHtml += "' ></textarea><br/>";
+                contenidoHtml += "<div id='" + IdOrdenExamen + "hijosde" + item.IdAnalitoOpcionResultado + "'></div>";
+            });
+
+        }
+        else if (tipo == 6) {
+            contenidoHtml += "<select name='resultado' class='form-control resultadoAnalito classSelect " + idOrdenResultadoAnalito + "' id='";
+            contenidoHtml += id;
+            contenidoHtml += "' data-analitoid='";
+            var comboidanalito = '';
+            if (seleccionadoHijos.length > 0) {
+                comboidanalito = seleccionadoHijos[0].IdAnalito;
+            }
+            contenidoHtml += comboidanalito;
+            contenidoHtml += "' data-idordenexamen='";
+            contenidoHtml += IdOrdenExamen + "' data-idordenresultadoanalito='" + idOrdenResultadoAnalito;
+            contenidoHtml += "'>";
+            contenidoHtml += "<option value=''>Seleccione</option>";
+            if (seleccionadoHijos.length > 0) {
+                fireChangeEvent = true;
+                selectedValues.push({ "objId": id, "objValue": seleccionadoHijos[0].IdAnalitoOpcionResultado, "idordenresultadoanalito": idOrdenResultadoAnalito });
+                //contenidoHtml += "<option value='";
+                //contenidoHtml += seleccionadoHijos[0].IdAnalitoOpcionResultado;
+                //contenidoHtml += "' selected>";
+                //contenidoHtml += seleccionadoHijos[0].Glosa;
+                //contenidoHtml += "</option>";
+                //} else {
+            }
+            seleccionadoHijos.forEach(function (item) {
+                if (dato.filter(v => v.Value == item.IdAnalitoOpcionResultado) && dato.filter(v => v.Value == item.IdAnalitoOpcionResultado).length > 0) {
+                    fireChangeEvent = true;
+                    selectedIds.push(id);
+                    selectedValues.push({ "objId": id, "objValue": item.IdAnalitoOpcionResultado, "idordenresultadoanalito": idOrdenResultadoAnalito });
+                }
+                contenidoHtml += "<option value='";
+                contenidoHtml += item.IdAnalitoOpcionResultado;
+                if (seleccionadoHijos[0].IdAnalitoOpcionResultado == item.IdAnalitoOpcionResultado) {
+                    contenidoHtml += "' selected>";
+                } else {
+                    contenidoHtml += "'>";
+                }
+
+                contenidoHtml += item.Glosa;
+                contenidoHtml += "</option>";
+            });
+            //}
+            contenidoHtml += "</select>";
+            contenidoHtml += "</br>";
+            seleccionadoHijos.forEach(function (item) {
+                contenidoHtml += "<div id='" + IdOrdenExamen + "hijosde" + item.IdAnalitoOpcionResultado + "'></div>";
+            });
+        }
+
+        contenidoHtml += "</div>";
+    } else {
+        if ($("#" + idPadre).hasClass("divPadre")) {
+            var childElementsPrincipal = campos.filter(v => v.IdAnalitoOpcionParent.toString().trim() == idPadre && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
+
+            $.each(childElementsPrincipal, function (i, item) {
+                $("#" + IdOrdenExamen + "hijosde" + item.IdAnalitoOpcionResultado)[0].innerHTML = "";
+            });
+        } else {
+            var childelements = $("#" + IdOrdenExamen + "hijosde" + id).closest("#" + IdOrdenExamen + "hijosde" + idPadre).find("[id*=" + IdOrdenExamen + "hijosde" + "]");
+            //Juan Muga prueba checkbox quita las demas opciones seleccionadas
+            //$.each(childelements, function (i, item) {
+            //    item.innerHTML = "";
+            //});
+        }
+    }
+
+    contenidoHtml += "</div>";
+    //Revisar para que solo cargue el ultimo seleccionados
+    //seleccionadoHijos.forEach(function (item) {
+    //    contenidoHtml += "<div id='" + IdOrdenExamen + "hijosde";
+    //    contenidoHtml += item.IdAnalitoOpcionResultado;
+    //    contenidoHtml += "'></div>";
+    //});
+
+    var selectHijos = IdOrdenExamen + "hijosde" + id;
+
+    document.getElementById(selectHijos).innerHTML = contenidoHtml;
+
+    if (triggerDatepicker) {
+        $(".classInputdate").setDefaultDatePicker();
+    }
+
+    if (fireChangeEvent) {
+        if (tipo == 1 || tipo == 4) {
+            var classname = tipo == 1 ? "classInputtext" : "classInputnumber";
+            $.each(document.getElementsByClassName(classname), function (i, item) {
+                var itemFiltered = selectedValues.filter(v => v.Id == item.dataset.optid);
+                if (itemFiltered && itemFiltered.length > 0) {
+                    $(this).val(itemFiltered[0].Value);
+                }
+            });
+        }
+        else if (tipo == 3) {
+            var itemsParaClick = [];
+            $.each(document.getElementsByClassName("classCheckbox " + idOrdenResultadoAnalito), function (i, item) {
+                var itemFiltered = selectedValues.filter(v => v == item.dataset.optid && item.dataset.idordenresultadoanalito == idOrdenResultadoAnalito && item.dataset.idordenexamen == IdOrdenExamen);
+                if (itemFiltered && itemFiltered.length > 0) {
+                    itemsParaClick.push(item);
+                    //$(item).trigger("click");
+                }
+            });
+            if (itemsParaClick.length > 0) {
+                $.each(itemsParaClick, function (i, item) {
+                    $(item).trigger("click");
+                });
+            }
+        }
+        else if (tipo == 6) {
+            $.each(selectedValues, function (key, item) {
+                var selector = "#" + item.objId + ".classSelect." + idOrdenResultadoAnalito;
+                $(selector).val(item.objValue).change();
+            });
+        }
+    }
+}
+
+
 //

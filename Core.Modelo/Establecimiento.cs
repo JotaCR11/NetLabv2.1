@@ -31,8 +31,8 @@ namespace Core.Modelo
         {
             get
             {
-                return Peec.HasValue && Peec.Value == 2;
                 //return Clasificacion == "PEECINTERNACIONAL";
+                return Peec.HasValue && Peec.Value == 2;
             }
         }
     }

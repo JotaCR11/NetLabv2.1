@@ -27,7 +27,7 @@ function BuscarResultados() {
         return false;
     }
     if (dFechas >= 31) {
-        jAlert("La diferencia entre fechas no deben ser mayor a un mes", "Alerta");
+        jAlert("La búsqueda no debe ser mayor a un mes", "Alerta");
         return false;
     }
     window.location = URL_BASE + "ConsultaResultados/GetConsultaResultadosRecepcionINS?idEnfermedad=" + idEnfermedad + "&fechaDesde=" + fechaDesde + "&fechaHasta=" + fechaHasta;
@@ -81,7 +81,7 @@ $("#ExportarExcel").click(function (e) {
         return false;
     }
     if (dFechas >= 31) {
-        jAlert("La diferencia entre fechas no deben ser mayor a un mes", "Alerta");
+        jAlert("La búsqueda no debe ser mayor a un mes", "Alerta");
         return false;
     }
     $("#frmConsultaLabDestino").submit();
@@ -119,7 +119,7 @@ $("#btnBuscarProdRom").click(function (e) {
     var fechaHasta = $('#datepickerHasta').val();
     var dFechas = restaFechas(fechaDesde, fechaHasta);  
     if (dFechas >= 31) {
-        jAlert("La diferencia entre fechas no deben ser mayor a un mes", "Alerta");
+        jAlert("La búsqueda no debe ser mayor a un mes", "Alerta");
         return false;
     }
     $("#frmConsultaProductividadRom").submit();
@@ -399,4 +399,17 @@ $(document).ready(function () {
         }, { placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias" });
     });
 
+});
+
+$("#btnBuscar").click(function (e) {
+    debugger;
+    e.preventDefault();
+    var fechaDesde = $('#datepickerDesde').val();
+    var fechaHasta = $('#datepickerHasta').val();
+    var dFechas = restaFechas(fechaDesde, fechaHasta);
+    if (dFechas >= 31) {
+        jAlert("La búsqueda no debe ser mayor a un mes", "Alerta");
+        return false;
+    }
+    $("#frmInstituciones").submit();
 });

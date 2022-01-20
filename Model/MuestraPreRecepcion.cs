@@ -54,5 +54,8 @@ namespace Model
         public DateTime? FechaInicioSintomas { get; set; }
         [Display(Name = "Fecha Nacimiento:")]
         public DateTime fechaNacimiento { get; set; }
+        public int idPais { get; set; }
+        public string NombrePais { get; set; }
+        public string otroSeguroSalud { get; set; }
     }
 }

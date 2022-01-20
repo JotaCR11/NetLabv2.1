@@ -129,9 +129,9 @@
                 @Html.LabelFor(model => model.nroOficio, new { @class = "-label- col-xs-12 col-sm-2 col-md-2 col-lg-2" })
                 <div class="col-xs-12 col-sm-2 col-md-2 col-lg-2">
                     @if (Model.nroOficio == null || Model.nroOficio.Equals(""))
-                    { <span>No Precisa</span>                    }
+                    {<span>No Precisa</span> }
                     else
-                    { <span>@Html.Raw((String)Model.nroOficio)</span> }
+                    { <span>@Html.Raw((String)Model.nroOficio)</span>}
                 </div>
             </div>
             <br /><br />
@@ -188,18 +188,18 @@
         </fieldset>
 
         <fieldset class="default">
-                <legend class="default">Materiales</legend>
-                <div id="dvTblMaterial" class="table-responsive div-row-width">
-                    @if (ViewBag.referenciar != null && ViewBag.referenciar == 1)
-                    {
-                        @Html.Partial("_TblMaterialReferenciar", (List<Model.OrdenMaterial>)Model.ordenMaterialList)
-                    }
-                    else
-                    {
-                        @Html.Partial("_TblMaterialNoEdit", (List<Model.OrdenMaterial>)Model.ordenMaterialList)
-                    }
-                </div>
-            </fieldset>
+            <legend class="default">Materiales</legend>
+            <div id="dvTblMaterial" class="table-responsive div-row-width">
+                @if (ViewBag.referenciar != null && ViewBag.referenciar == 1)
+                {
+                    @Html.Partial("_TblMaterialReferenciar", (List<Model.OrdenMaterial>)Model.ordenMaterialList)
+                }
+                else
+                {
+                    @Html.Partial("_TblMaterialNoEdit", (List<Model.OrdenMaterial>)Model.ordenMaterialList)
+                }
+            </div>
+        </fieldset>
 
 
         <fieldset class="default">
@@ -215,7 +215,7 @@
                 <legend class="form">Datos del personal que realiza la prueba rápida</legend>
 
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                   
+
                     @Html.Label("Ejecutor de Prueba Rápida", new { @class = "-label- col-xs-12 col-sm-1 col-md-1 col-lg-1" })
                     <div class="col-xs-12 col-sm-2 col-md-3 col-lg-3">
                         <span>@Html.Raw(Model.dniEjecutor) - @Html.Raw(Model.ejecutorPr)</span>
@@ -253,13 +253,15 @@
             }*@
 
     }
-</div><br /><br />
+</div>
+<br />
+<br />
 <center>
     @*<a href="@Url.Action("ImprimirOrden", "Orden")" data-idorden="@Model.idOrden" class="btn btn-primary" target="_blank">
-        <span class="glyphicon glyphicon-print" aria-hidden="true"></span> Imprimir
-    </a>*@
+            <span class="glyphicon glyphicon-print" aria-hidden="true"></span> Imprimir
+        </a>*@
 
-    @Html.ActionLink("Imprimir", "ImprimirOrden", "Orden", new { idorden = Model.idOrden }, new { @class = "btn btn-primary" , target = "_blank" })
+    @Html.ActionLink("Imprimir", "ImprimirOrden", "Orden", new { idorden = Model.idOrden }, new { @class = "btn btn-primary", target = "_blank" })
 
 
 </center>
@@ -316,8 +318,8 @@
             <br />
             <!-- Modal footer-->
             @*<div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
-            </div>*@
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+                </div>*@
 
         </div>
     </div>
@@ -339,8 +341,8 @@
             <br />
             <!-- Modal footer-->
             @*<div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
-            </div>*@
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+                </div>*@
 
         </div>
     </div>
@@ -360,14 +362,15 @@
 @section Scripts {
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
     @Scripts.Render("~/Scripts/App/Orden.js")
-    @Scripts.Render("~/Scripts/App/Orden/OrdenExamenPruebaRapida.js")
+    @*@Scripts.Render("~/Scripts/App/Orden/OrdenExamenPruebaRapida.js")*@
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/OrdenExamenPruebaRapida.js?v={0}", new Random().Next(0, 999))))
 
     @*@Scripts.Render("~/Scripts/App/ResultadosAnalisis.js?updated=2")*@
 
     @*@if (ViewBag.referenciar != null && ViewBag.referenciar == 1)
-    {
-        @Scripts.Render("~/Scripts/App/Orden/OrdenReferencia.js")
-    }*@
+        {
+            @Scripts.Render("~/Scripts/App/Orden/OrdenReferencia.js")
+        }*@
 
 }
 @*Autor:Juan Muga

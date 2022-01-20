@@ -255,11 +255,12 @@ else
             });
         }
         function AsignaDistribucionMTV(cantidadMTV) {
+            debugger;
             if ($("#nroAsignaMTV").val().length == 0) {
                 alert("Error: El Nro de MTV son obligatorios");
             }
-            else if ($("#nroAsignaMTV").val() > cantidadMTV || $("#nroAsignaMTV").val() == 0) {
-                alert("Error: Nro MTV no es válido, el valor debe ser mayor a 0 y menor a la cantidad de MTV solicitada.");
+            else if ($("#nroAsignaMTV").val() < cantidadMTV || $("#nroAsignaMTV").val() == 0) {
+                alert("Error: Nro MTV no es válido, el valor debe ser mayor a 0 y menor a " + $("#nroAsignaMTV").val() + " MTV solicitados.");
             }
             else {
                 $.ajax({
