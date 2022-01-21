@@ -1227,7 +1227,32 @@ namespace DataLayer
 
             ExecuteNonQuery(objCommand);
         }
+
+        public List<UsuarioEESSPEEC> ObtenerUsuarioEESSPEEC(int idUsuario)
+        {
+            var resultado = new List<UsuarioEESSPEEC>();
+            var objCommand = GetSqlCommand("pNLS_UsuarioEESSPEECPorIdUsuario");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+
+            DataTable dataUsuarios = Execute(objCommand);
+
+            if (dataUsuarios.Rows.Count == 0)
+                return resultado;
+
+            for (int i = 0; i < dataUsuarios.Rows.Count; i++)
+            {
+                var row = dataUsuarios.Rows[i];
+                var usuario = new UsuarioEESSPEEC();
+                usuario.Administrador = Converter.GetBool(row, "Administrador");
+                usuario.IdEstablecimiento = Converter.GetInt(row, "IdEstablecimiento");
+                usuario.IdUsuario = Converter.GetInt(row, "IdUsuario");
+                usuario.Peec = Converter.GetInt(row, "Peec");
+                usuario.Evaluador = Converter.GetBool(row, "Evaluador");
+
+                resultado.Add(usuario);
+            }
+
+            return resultado;
+        }
     }
-
 }
-

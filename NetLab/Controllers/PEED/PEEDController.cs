@@ -215,7 +215,7 @@ namespace NetLab.Controllers
             return RedirectToAction("ObtenerLaboratoriosPorPanel", new { idPanel = idPanel });
         }
 
-        public ActionResult PanelLaboratorio()
+        public ActionResult PanelLaboratorio(int param1)
         {
             var ordenamientoSelectListItem = Enum.GetValues(typeof(Ordenamiento)).Cast<Ordenamiento>().Select(v => new SelectListItem
             {
@@ -224,7 +224,7 @@ namespace NetLab.Controllers
             }).ToList();
 
             ViewBag.Ordenamiento = ordenamientoSelectListItem;
-
+            ViewBag.TipoPeec = param1;//malaria: 1, covid: 3
             return View();
         }
         [HttpPost]
@@ -246,12 +246,14 @@ namespace NetLab.Controllers
             return RedirectToAction("ObtenerTodosPanelLaboratorio");
 
         }
-        public ActionResult ObtenerTodosPanelLaboratorio()
+        public ActionResult ObtenerTodosPanelLaboratorio(int tipopeec)
         {
             //EstablecimientoSeleccionado.IdEstablecimiento
             ViewBag.UsuarioSoloInternacional = Logueado.idUsuario == 3725;
-            var items = _repoPEED.ObtenerTodosPanelLaboratorio(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
+            var permisos = (List<Model.UsuarioEESSPEEC>)Session["permisosUsuarioEESSPEEC"];
+            var items = _repoPEED.ObtenerTodosPanelLaboratorio(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, tipopeec, permisos);
             ViewBag.Enfermedad = EstablecimientoSeleccionado.IdEstablecimiento;//(PEEDEnfermedad)EstablecimientoSeleccionado.IdEstablecimiento;
+            ViewBag.TipoPeec = tipopeec;//malaria: 1, covid: 3
             //Para diferenciar si es peec covid
             ViewBag.PEECCovid = EstablecimientoSeleccionado.IdEstablecimiento == 995;
             return PartialView("_PanelLaboratorio_Todos", items);
@@ -371,7 +373,7 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100);
             string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100);
             string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100);
@@ -390,7 +392,7 @@ namespace NetLab.Controllers
 
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
             string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
             string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
@@ -423,7 +425,7 @@ namespace NetLab.Controllers
 
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
             ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
@@ -448,7 +450,7 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100);
             string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100);
             string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100);
@@ -462,7 +464,7 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
             string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
             string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
@@ -490,7 +492,7 @@ namespace NetLab.Controllers
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
             ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
@@ -513,7 +515,7 @@ namespace NetLab.Controllers
         public ActionResult VerConstancia(int idPanel)
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
@@ -781,8 +783,9 @@ namespace NetLab.Controllers
             return RedirectToAction("Material", new { idPanel = Convert.ToInt32(panelId) });
         }
 
-        public ActionResult VerPaneles()
+        public ActionResult VerPaneles(int param1)
         {
+            ViewBag.TipoPeec = param1;
             return View();
         }
 

@@ -366,12 +366,71 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public List<PEEDPanelLaboratorio> ObtenerTodosPanelLaboratorio(int usuarioLogueado, int idEstablecimientoSeleccionado)
+        public List<PEEDPanelLaboratorio> ObtenerTodosPanelLaboratorio(int usuarioLogueado, int idEstablecimientoSeleccionado, int tipopeec, List<Model.UsuarioEESSPEEC> permisos)
+        {
+            //si es administrador del tipo de peec, va a mostrar todos los laboratorios evaluados por su establecimientoSeleccionado
+            //si no es administrador del tipo de peec, SOLO mostrar como laboratorio evaluado = establecimientoSeleccionado
+            var admin = permisos.Any(x => x.IdUsuario == usuarioLogueado && x.Peec == tipopeec && x.Administrador);
+            //if (tipopeec == 1)//malaria
+            //{
+
+            //}
+            //else if(tipopeec == 3)//covid
+            //{
+
+            //}
+            //var listaPecc = permisos.Where(x => x.IdUsuario == usuarioLogueado && x.IdEstablecimiento == idEstablecimientoSeleccionado).ToList();
+            //var listaEESS = permisos.Where(x => x.IdUsuario == usuarioLogueado).Select(x => x.IdEstablecimiento).ToList();
+
+            //if (listaPecc.Any())
+            //{
+            using (var db = DBContext.GetInstance())
+            {
+                var query = db.Query<PEEDPanelLaboratorio>()
+                                          .Include(x => x.LaboratorioEvaluado)
+                                          .Include(x => x.Panel)
+                                          .Include(x => x.Panel.Evaluacion)
+                                          .Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
+                                          .Where(x => (admin && x.Panel.Evaluacion.IdLaboratorioEvaluador == idEstablecimientoSeleccionado) || (!admin && x.IdLaboratorioEvaluado == idEstablecimientoSeleccionado))
+                                          .Where(x => (tipopeec == 1 && x.Panel.Evaluacion.IdEnfermedad == 1005682) || (tipopeec == 3 && x.Panel.Evaluacion.IdEnfermedad == 1005680))
+                                          .OrderBy(x => x.Panel.IdEvaluacion)
+                                          .OrderBy(x => x.IdPanel).ToList();
+
+                return query;
+            }
+            //}
+        }
+        public List<PEEDPanelLaboratorio> ObtenerTodosPanelLaboratorio2(int usuarioLogueado, int idEstablecimientoSeleccionado, int tipopeec, List<Model.UsuarioEESSPEEC> permisos)
         {
             using (var db = DBContext.GetInstance())
             {
-                if (idEstablecimientoSeleccionado == 995)
+                var listaPecc = permisos.Where(x => x.IdUsuario == usuarioLogueado && x.IdEstablecimiento == idEstablecimientoSeleccionado).Select(x => x.Peec).ToList();
+                if (idEstablecimientoSeleccionado == 995)//virus respiratorio
                 {
+                    //si permisos tiene solo peec 1 o 2, mostrar peec malaria(actualmente no tiene ninguno), si permisos tiene peec 3, mostrar peec covid
+                    if(permisos.Any(x=> x.IdUsuario == usuarioLogueado && x.IdEstablecimiento == idEstablecimientoSeleccionado))
+                    {
+                        if (listaPecc.Any(x => x == 1) && listaPecc.Any(x => x == 2) && listaPecc.Any(x => x == 3))
+                        {
+                            var query = db.Query<PEEDPanelLaboratorio>()
+                                          .Include(x => x.LaboratorioEvaluado)
+                                          .Include(x => x.Panel)
+                                          .Include(x => x.Panel.Evaluacion)
+                                          .Where(x => x.Panel.Evaluacion.IdLaboratorioEvaluador == 995 && x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
+                                          .OrderBy(x => x.Panel.IdEvaluacion)
+                                          .OrderBy(x => x.IdPanel);
+                        }
+                        else if(listaPecc.Any(x => x == 1) && listaPecc.Any(x => x == 2))//malaria
+                        {
+                            var query = db.Query<PEEDPanelLaboratorio>()
+                                          .Include(x => x.LaboratorioEvaluado)
+                                          .Include(x => x.Panel)
+                                          .Include(x => x.Panel.Evaluacion)
+                                          .Where(x => x.Panel.Evaluacion.IdLaboratorioEvaluador == 995 && x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
+                                          .OrderBy(x => x.Panel.IdEvaluacion)
+                                          .OrderBy(x => x.IdPanel);
+                        }
+                    }
                     var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Include(x => x.Panel.Evaluacion).Where(x => x.Panel.Evaluacion.IdLaboratorioEvaluador == 995 && x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
                     return items;
                 }
@@ -392,6 +451,7 @@ namespace Core.Dominio.Repositorios
                         //x.Panel.Evaluacion.EstablecimientoEvaluador
                         if (verTodosEESS == 0)//ver INS y Honduras
                         {
+                            //si permisos tiene peec 1 o 2, entonces trae todo peec malaria, si permisos tiene peec 3, trae todo peec covid, 
                             var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Include(x => x.Panel.Evaluacion).Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
                             return items;
                         }
