@@ -4,7 +4,7 @@
 }
 
 <h2>Paneles</h2>
-
+@Html.Hidden("tipopeec", (int)ViewBag.TipoPeec)
 <div style="padding-top:10px;padding-bottom:10px;">
     @*<h2 class="text-primary">Paneles</h2>*@
     <div id="divlaboratorios" style="padding-top:25px;"></div>
@@ -20,6 +20,10 @@
         $.ajax({
             url: URL_BASE + "PEED/ObtenerTodosPanelLaboratorio",
             type: 'GET',
+            cache: false,
+            data: {
+                tipopeec: $("#tipopeec").val()
+            },
             contentType: 'application/json',
             success: function (response) {
                 $("#divlaboratorios").html(response);

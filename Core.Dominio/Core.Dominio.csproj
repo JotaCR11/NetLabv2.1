@@ -75,6 +75,10 @@
       <Project>{012366c0-2edb-4af6-807b-c319a40e20d4}</Project>
       <Name>Core.Persistencia</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Model\Model.csproj">
+      <Project>{2e588952-5389-42e5-8ed8-c42b9e38f6d7}</Project>
+      <Name>Model</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

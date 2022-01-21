@@ -11,6 +11,7 @@
     @Html.Hidden("IdLaboratorioEvaluado")
     @Html.Hidden("IdPanel")
     @Html.Hidden("NroCodigo")
+    @Html.Hidden("tipopeec", (int)ViewBag.TipoPeec)
     <div class="row">
         <div class="col-xs-12 col-md-1">
             @Html.Label("Código Panel:")
@@ -160,6 +161,10 @@
             $.ajax({
                 url: URL_BASE + "PEED/ObtenerTodosPanelLaboratorio",
                 type: 'GET',
+                cache: false,
+                data: {
+                    tipopeec: $("#tipopeec").val()
+                },
                 contentType: 'application/json',
                 success: function (response) {
                     $("#divlaboratorios").html(response);
