@@ -13,22 +13,21 @@ namespace NetLab.Controllers
     public class SolicitanteController : ParentController
     {
         // GET: Solicitante
-        public ActionResult Index(string solicitante)
+        public ActionResult Index(string CodigoColegio, string Nombre, string ApePat, string ApeMat)
         {
-            //if(solicitante != null)
-            //{
-            //    SolicitanteBl result = new SolicitanteBl();
-            //    List<OrdenSolicitante> sol = result.BuscarSolicitante(solicitante);
-            //    return View("Index", sol);
-            //}
-            //else
-            //{
-            //    return View();
-            //}
-
-            SolicitanteBl result = new SolicitanteBl();
-            List<OrdenSolicitante> sol = result.BuscarSolicitante(solicitante);
-            return View("Index", sol);
+            if (CodigoColegio != null)
+            {
+                SolicitanteBl result = new SolicitanteBl();
+                List<OrdenSolicitante> solicitante = result.BuscarSolicitante(CodigoColegio, Nombre, ApePat, ApeMat);
+                return View("Index", solicitante);
+            }
+            else
+            {
+                return View();
+            }
+            //SolicitanteBl result = new SolicitanteBl();
+            //List<OrdenSolicitante> sol = result.BuscarSolicitante(solicitante);
+            //return View("Index", sol);
         }
 
         public ActionResult ShowPopupSolicitante()

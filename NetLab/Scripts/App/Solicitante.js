@@ -192,13 +192,14 @@ $(document).ready(function () {
 
 });
 
-//function AddSolicitante() {
-//    $.ajax({
-//        type: "POST",
-//        cache: false,
-//        url: URL_BASE + "Solicitante/ShowPopupSolicitante",
-//        success: function (result) {
-//            $('#DataAddSolicitante').html(result);
-//        }
-//    });
-//}
+function AddSolicitante() {
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "Solicitante/ShowPopupSolicitante",
+        success: function (result) {
+            //$("#AddSolicitante").css("display", "block");
+            $('#DataAddSolicitante').html(result);
+        }
+    });
+}

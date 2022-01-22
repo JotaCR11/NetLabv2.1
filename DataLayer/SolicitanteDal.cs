@@ -102,12 +102,14 @@ namespace DataLayer
             return result;
         }
 
-        public List<OrdenSolicitante> BuscarSolicitante(string cadena)
+        public List<OrdenSolicitante> BuscarSolicitante(string CodigoColegio, string Nombre, string ApePat, string ApeMat)
         {
             List<OrdenSolicitante> result = new List<OrdenSolicitante>();
-            var objCommand = GetSqlCommand("pNLM_MantenedorSolicitante");
-            InputParameterAdd.Int(objCommand, "iOperacion", 1);
-            InputParameterAdd.Varchar(objCommand, "cadena", cadena);
+            var objCommand = GetSqlCommand("pNLS_GetSolicitanteMantenedor");
+            InputParameterAdd.Varchar(objCommand, "CodigoColegio", CodigoColegio);
+            InputParameterAdd.Varchar(objCommand, "Nombres", Nombre);
+            InputParameterAdd.Varchar(objCommand, "ApePat", ApePat);
+            InputParameterAdd.Varchar(objCommand, "ApeMat", ApeMat);
             DataTable dataTable = Execute(objCommand);
             if (dataTable != null)
             {
@@ -119,7 +121,8 @@ namespace DataLayer
                         idSolicitante = Converter.GetInt(row, "IdSolicitnte"),
                         CodigoUnico = Converter.GetString(row, "CodigoColegio"),
                         Nombres = Converter.GetString(row, "Nombres"),
-                        Establecimiento = Converter.GetString(row, "Establecimiento")
+                        Establecimiento = Converter.GetString(row, "Establecimiento"),
+                        estado = Converter.GetInt(row,"estado")
                     };
                     result.Add(solicitante);
                 }

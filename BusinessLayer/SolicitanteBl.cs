@@ -57,11 +57,11 @@ namespace BusinessLayer
             }
         }
 
-        public List<OrdenSolicitante> BuscarSolicitante(string cadena)
+        public List<OrdenSolicitante> BuscarSolicitante(string CodigoColegio, string Nombre, string ApePat, string ApeMat)
         {
             using (var solicitante = new SolicitanteDal())
             {
-                return solicitante.BuscarSolicitante(cadena);
+                return solicitante.BuscarSolicitante(CodigoColegio, Nombre, ApePat, ApeMat);
             }
         }
 
