@@ -3576,7 +3576,16 @@ namespace NetLab.Controllers
             ordenSession.observacion = string.IsNullOrEmpty(orden.observacion) ? "" : orden.observacion.TrimEnd();
             ordenSession.nroOficio = orden.nroOficio;
             ordenSession.IdUsuarioEdicion = Logueado.idUsuario;
-            ordenSession.solicitante = orden.solicitante;
+            int solicitanteid = 0;
+            if(int.TryParse(orden.solicitante, out solicitanteid))
+            {
+                ordenSession.solicitante = orden.solicitante;
+            }
+            else
+            {
+                ordenSession.solicitante = (string)null;
+            }
+            
             ordenSession.fechaIngresoINS = orden.fechaIngresoINS;
             ordenSession.fechaReevaluacionFicha = orden.fechaReevaluacionFicha;
             ordenSession.fechaSolicitud = orden.fechaSolicitud;
