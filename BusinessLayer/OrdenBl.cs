@@ -344,6 +344,14 @@ namespace BusinessLayer
                             ordenDatoClinico.IdUsuarioEdicion = orden.IdUsuarioEdicion;
                             ordenDatoClinico.estatus = orden.estatus;
                             ordenDatoClinico.Enfermedad = new Enfermedad { idEnfermedad = enfermedad.idEnfermedad };
+
+                            string v = string.Empty;
+                            var array = ordenDatoClinico.ValorString.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                            if (array.Length > 0)
+                            {
+                                ordenDatoClinico.ValorString = array[0];
+                            }
+
                             ordenDal.InsertOrdenDatoClinicoEdicion(ordenDatoClinico);
                         }
 
