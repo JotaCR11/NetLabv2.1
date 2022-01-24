@@ -45,7 +45,7 @@ namespace NetLab.Controllers
                 Profesion = new Models.Shared.ListaDetalleViewModels { Data = profesiones.ListaDetalle }
             };
 
-            return View("_FormPopupSolicitante", solicitantevm);
+            return PartialView("_FormPopupSolicitante", solicitantevm);
         }
 
         public ActionResult Edit(int idSolicitante)

@@ -27,6 +27,7 @@
 function createNewHandler() {
     $(document).on("click", "#openDialogSolicitante", function (e) {
         e.preventDefault();
+        debugger;
         var url = $(this).attr("href");
         $("#dialog-open").dialog({
             title: "Nuevo Solicitante",
@@ -203,3 +204,4 @@ function AddSolicitante() {
         }
     });
 }
+

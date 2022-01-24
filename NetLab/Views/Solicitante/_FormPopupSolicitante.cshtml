@@ -76,7 +76,7 @@
         <div class="div-rowSol">
             @Html.Label("Centro de Trabajo:", new { @class = "label-width" })
             <div class="control-widthLong" style="display:flex">
-                @Html.TextBox("CodigoUnico", "", new { @class = "form-control" })
+                @Html.TextBox("CodigoUnicoSolicitante", "", new { @class = "form-control" })
                 @Html.Hidden("hddDato", (string)ViewBag.CodigoUnico)
             </div>
         </div>
@@ -99,8 +99,8 @@
     </div>
 </div>
 
-@*<script type="text/javascript">
-    $("#CodigoUnico").autocomplete({
+<script type="text/javascript">
+    $("#CodigoUnicoSolicitante").autocomplete({
         source: function (request, response) {
             $.ajax({
                 url: "/Catalogo/GetEESS",
@@ -119,11 +119,11 @@
         select: function (e, i) {
             e.preventDefault();
             $("#hddDato").val(i.item.value);
-            $("#CodigoUnico").val(i.item.label);
+            $("#CodigoUnicoSolicitante").val(i.item.label);
         },
         minLength: 1
     });
-</script>*@
+</script>
 
 @section Scripts {
     @Scripts.Render("~/Scripts/App/Solicitante.js")
@@ -138,13 +138,13 @@
         text-align: left;
     }
 
-    .cmbDatos {
+/*    .cmbDatos {
         width: 200px !important;
-    }
+    }*/
 
-    .txtDatos {
+/*    .txtDatos {
         width: 200px !important;
-    }
+    }*/
 
     .cmbTipo {
         width: 200px !important;
@@ -163,10 +163,10 @@
         width: 680px;
     }
     /*width: 780px;*/
-    .control-width3 {
+/*    .control-width3 {
         width: 160px;
         display: flex;
-    }
+    }*/
 
     .label-width3 {
         padding-left: 10px;
@@ -174,12 +174,12 @@
         width: 30px;
     }
 
-    .div-rowBTN {
+/*    .div-rowBTN {
         display: flex;
         padding-left: 10px;
         height: 25px;
         width: 750px;
-    }
+    }*/
 
     .label-width {
         text-align: left;
@@ -198,9 +198,9 @@
         width: 80px;
     }
 
-    .control-widthEL {
+/*    .control-widthEL {
         width: 100px;
-    }
+    }*/
 
     .control-width {
         width: 130px;
@@ -215,18 +215,18 @@
         width: 470px;
         display: flex;
     }
-    .control-width3 {
+/*    .control-width3 {
         width: 140px;
         display: flex;
-    }
+    }*/
 
-    .widthBtn1 {
+/*    .widthBtn1 {
         width: 90px;
-    }
+    }*/
 
-    .widthBtn2 {
+/*    .widthBtn2 {
         width: 210px;
-    }
+    }*/
 
     /*#tabs {
         width: 780px;
