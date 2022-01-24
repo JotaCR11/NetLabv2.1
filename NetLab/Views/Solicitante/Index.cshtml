@@ -7,8 +7,6 @@
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 @*<link rel="stylesheet" href="~/Content/multiple-select.css" />*@
 
-@*@using (Html.BeginForm("Index", "Solicitante", FormMethod.Get))
-{*@
     <fieldset class="default">
         <legend class="default">
             SOLICITANTES
@@ -40,12 +38,11 @@
         <div class="form-group">
             <div class="col-xs-12 col-sm-8 col-md-3 col-lg-4">
             </div>
-            <button class="btn btn-primary" type="submit" id="btnBuscarSolicitantes" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+            <button class="btn btn-primary" type="submit" onclick="BuscarSolicitante();" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
             <button class="btn btn-primary fa fa-plus-square-o" data-toggle="modal" data-target="#AddSolicitante" onclick="AddSolicitante()"> <span class="fa fa-list-ol"></span> Agregar</button>
             @*@Html.ActionLink("Agregar", "ShowPopupSolicitante", new { }, new { id = "openDialogSolicitante", @class = "btn btn-primary fa fa-plus-square-o" })*@
         </div>
     </fieldset>
-@*}*@
 <br />
 <br />
 @if (Model != null)
@@ -57,6 +54,9 @@
                 <tr>
                     <th>
                         Colegiatura
+                    </th>
+                    <th>
+                        Profesión
                     </th>
                     <th>
                         Solicitante
@@ -77,6 +77,9 @@
                         @Html.DisplayFor(modelItem => item.CodigoUnico)
                     </td>
                     <td>
+                        @Html.DisplayFor(modelItem => item.profesion)
+                    </td>
+                    <td>
                         @Html.DisplayFor(modelItem => item.Nombres)
                     </td>
                     <td>
@@ -93,7 +96,8 @@
                         }
                     </td>
                     <td>
-                        @Html.ActionLink(" ", "Edit", new { idSolicitante = item.idSolicitante }, new { id = "editDialog", @class = "btn btn-default btn-block fa fa-pencil-square-o editDialog" })
+                        @*@Html.ActionLink(" ", "Edit", new { idSolicitante = item.idSolicitante }, new { id = "editDialog", @class = "btn btn-default btn-block fa fa-pencil-square-o editDialog" })*@
+                        <button type="button" class="btn btn-default btn-block fa fa-pencil-square-o editDialog" data-toggle="modal" data-target="#EditSolicitante" onclick="EditSolicitante('@item.idSolicitante')"></button>
                     </td>
                 </tr>
             }
@@ -107,24 +111,36 @@
 }
 
 <div class="modal Fullerscreen-modal fade" id="AddSolicitante" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog" style="width:35%;">
-            <div class="modal-content modal-dialog-centered" role="document">
-                <!-- Modal body -->
-                <div id="DataAddSolicitante" class="modal-body">  
-                </div>
-                <br /><br /><br />
-                <!-- Modal footer-->
+    <div class="modal-dialog" style="width:35%;">
+        <div class="modal-content modal-dialog-centered" role="document">
+            <!-- Modal body -->
+            <div id="DataAddSolicitante" class="modal-body">
             </div>
+            <br /><br /><br />
+            <!-- Modal footer-->
         </div>
     </div>
+</div>
+
+<div class="modal Fullerscreen-modal fade" id="EditSolicitante" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" style="width:35%;">
+        <div class="modal-content modal-dialog-centered" role="document">
+            <!-- Modal body -->
+            <div id="DataEditSolicitante" class="modal-body">
+            </div>
+            <br /><br /><br />
+            <!-- Modal footer-->
+        </div>
+    </div>
+</div>
 
 
 @*<div id="dialog-open" style="display: none">
-</div>*@
-<div id="dialog-edit" style="display: none">
+    </div>*@
+@*<div id="dialog-edit" style="display: none">
 </div>
 <div id="divTblMultiple" style="display: none">
-</div>
+</div>*@
 
 @section Scripts {
     @Scripts.Render("~/Scripts/App/Solicitante.js")
@@ -144,3 +160,8 @@
 
 
 </script>
+<style type="text/css" media="all">
+    .ui-autocomplete {
+        z-index: 9999 !important;
+    }
+</style>

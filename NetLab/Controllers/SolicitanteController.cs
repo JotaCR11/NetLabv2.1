@@ -13,21 +13,16 @@ namespace NetLab.Controllers
     public class SolicitanteController : ParentController
     {
         // GET: Solicitante
-        public ActionResult Index(string CodigoColegio, string Nombre, string ApePat, string ApeMat)
+        public ActionResult Index()
         {
-            if (CodigoColegio != null)
-            {
-                SolicitanteBl result = new SolicitanteBl();
-                List<OrdenSolicitante> solicitante = result.BuscarSolicitante(CodigoColegio, Nombre, ApePat, ApeMat);
-                return View("Index", solicitante);
-            }
-            else
-            {
-                return View();
-            }
-            //SolicitanteBl result = new SolicitanteBl();
-            //List<OrdenSolicitante> sol = result.BuscarSolicitante(solicitante);
-            //return View("Index", sol);
+            return View();
+        }
+
+        public ActionResult BuscarSolicitante(string CodigoColegio, string Nombre, string ApePat, string ApeMat)
+        {
+            SolicitanteBl result = new SolicitanteBl();
+            List<OrdenSolicitante> solicitante = result.BuscarSolicitante(CodigoColegio, Nombre, ApePat, ApeMat);
+            return View("Index", solicitante);
         }
 
         public ActionResult ShowPopupSolicitante()
@@ -59,16 +54,16 @@ namespace NetLab.Controllers
                 Solicitante = sol,
                 Profesion = new Models.Shared.ListaDetalleViewModels { Data = profesiones.ListaDetalle }
             };
-            return View("_FormEditarSolicitante", solicitantevm);
+            return PartialView("_FormEditarSolicitante", solicitantevm);
         }
 
-        public ActionResult UpdateSolicitante(int id,string codigoColegio,string Nombre,string ApePat,string ApeMat,string Correo,string dni,string telefono, int profesion, string idEstablecimiento)
+        public void UpdateSolicitante(int id,string codigoColegio,string Nombre,string ApePat,string ApeMat,string Correo,string dni,string telefono, int profesion, string idEstablecimiento, string NewIdEstablecimiento)
         {
             try
             {
                 SolicitanteBl result = new SolicitanteBl();
-                result.UpdateSolicitante(id,codigoColegio,Nombre,ApePat,ApeMat,Correo,dni,telefono,profesion,Convert.ToInt32(idEstablecimiento),Logueado.idUsuario);
-                return RedirectToAction("Index");
+                result.UpdateSolicitante(id,codigoColegio,Nombre,ApePat,ApeMat,Correo,dni,telefono,profesion,Convert.ToInt32(idEstablecimiento), Convert.ToInt32(NewIdEstablecimiento), Logueado.idUsuario);
+                //return RedirectToAction("Index");
             }
             catch (Exception ex)
             {

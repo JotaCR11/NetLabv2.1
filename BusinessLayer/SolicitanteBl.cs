@@ -74,11 +74,11 @@ namespace BusinessLayer
         }
 
         public void UpdateSolicitante(int id, string codigoColegio, string Nombre, string ApePat, string ApeMat, 
-            string Correo, string dni, string telefono, int profesion,int idEstablecimiento, int idUsuario)
+            string Correo, string dni, string telefono, int profesion,int idEstablecimiento, int NewIdEstablecimiento, int idUsuario)
         {
             using (var _solicitante = new SolicitanteDal())
             {
-                _solicitante.UpdateSolicitante(id, codigoColegio, Nombre, ApePat, ApeMat, Correo, dni, telefono,profesion,idEstablecimiento,idUsuario);
+                _solicitante.UpdateSolicitante(id, codigoColegio, Nombre, ApePat, ApeMat, Correo, dni, telefono,profesion,idEstablecimiento, NewIdEstablecimiento, idUsuario);
             }
         }
     }
