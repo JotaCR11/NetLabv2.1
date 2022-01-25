@@ -9,6 +9,15 @@
     <hr />
     <div class="form-group">
         <div class="div-rowSol">
+            @Html.Label("Activo:", new { @class = "label-width" })
+            <div class="control-width" style="display:flex">
+                @(Model.Solicitante.estado == 1 ? Html.CheckBox("chkActivo", true) : Html.CheckBox("chkActivo", false))
+                <input type="hidden" id="estado" name="estado" value="@Model.Solicitante.estado" />
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="div-rowSol">
             @Html.Label("DNI:", new { @class = "label-width" })
             <div class="control-width" style="display:flex">
                 @Html.EditorFor(model => model.Solicitante.Dni, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength lettersOnly", @id = "Dni" } })
@@ -103,26 +112,26 @@
         <div class="div-rowSol">
             @Html.Label("Nuevo Centro de Trabajo:", new { @class = "label-width" })
             <div class="control-widthLong" style="display:flex">
-                @Html.TextBox("CodigoUnicoSolicitanteEdit", "", new { @class = "form-control" })
+                @Html.TextBox("CodigoUnicoEdit", "", new { @class = "form-control" })
                 @Html.Hidden("hddDato", (string)ViewBag.CodigoUnico)
             </div>
         </div>
     </div>
-    <hr />
-    <div class="divRow" style="align-content:center">
+    @*<hr />*@
+    <!--<div class="divRow" style="align-content:center">
         <div style="clear: both; float: left; width:200px;" class="labelPopup">&nbsp;</div>
         <div class="controlPopup" style="float: left">
-            <label id="btnEditSolicitante" class="btn btn-default btn-sm" text-center"><span class="glyphicon glyphicon-ok "></span> Actualizar</label>
+            <button id="btnEditSolicitante" class="btn btn-default btn-sm" text-center" onclick="ActualizarSolicitante();"><span class="glyphicon glyphicon-ok "></span> Actualizar</button>
         </div>
-        <div style="float: left">
+        <div style="float: left">-->
             @*@Html.ActionLink("Cancelar", "Index", new { }, new { @class = "glyphicon glyphicon-remove" })*@
-            <button type="button" class="btn btn-default btn-sm" text-center" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
+            <!--<button type="button" class="btn btn-default btn-sm" text-center" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
         </div>
-    </div>
+    </div>-->
 </div>
 
 <script type="text/javascript">
-    $("#CodigoUnico").autocomplete({
+    $("#CodigoUnicoEdit").autocomplete({
         source: function (request, response) {
             $.ajax({
                 url: "/Catalogo/GetEESS",
@@ -141,7 +150,7 @@
         select: function (e, i) {
             e.preventDefault();
             $("#hddDato").val(i.item.value);
-            $("#CodigoUnico").val(i.item.label);
+            $("#CodigoUnicoEdit").val(i.item.label);
         },
         minLength: 1
     });

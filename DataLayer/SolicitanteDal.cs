@@ -153,12 +153,14 @@ namespace DataLayer
                 Establecimiento = Converter.GetString(row, "Establecimiento"),
                 idProfesion = Converter.GetInt(row, "idProfesion"),
                 telefonoContacto = Converter.GetString(row, "Telefono"),
-                idEstablecimiento = Converter.GetInt(row, "idEstablecimiento")
+                idEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
+                estado = Converter.GetInt(row, "estado")
             };
         }
 
         public void UpdateSolicitante(int id, string codigoColegio, string Nombre, string ApePat, string ApeMat, 
-            string Correo, string dni, string telefono, int profesion, int idEstablecimiento,int NewIdEstablecimiento, int idUsuario)
+            string Correo, string dni, string telefono, int profesion, int idEstablecimiento,int NewIdEstablecimiento, 
+            int idUsuario, int estado)
         {
             var objCommand = GetSqlCommand("pNLU_UpdateSolicitanteMantenedor");
             InputParameterAdd.Int(objCommand, "idSolicitante", id);
@@ -173,6 +175,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
             InputParameterAdd.Int(objCommand, "NewIdEstablecimiento", NewIdEstablecimiento);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            InputParameterAdd.Int(objCommand, "estado", estado);
             ExecuteNonQuery(objCommand);
         }
     }

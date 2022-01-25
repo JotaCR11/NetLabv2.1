@@ -76,27 +76,27 @@
         <div class="div-rowSol">
             @Html.Label("Centro de Trabajo:", new { @class = "label-width" })
             <div class="control-widthLong" style="display:flex">
-                @Html.TextBox("CodigoUnicoSolicitante", "", new { @class = "form-control" })
+                @Html.TextBox("CodigoUnico", "", new { @class = "form-control" })
                 @Html.Hidden("hddDato", (string)ViewBag.CodigoUnico)
             </div>
         </div>
     </div>
-    <hr />
+    @*<hr />*@
 
 
-    <div class="divRow" style="align-content:center">
+    <!--<div class="divRow" style="align-content:center">
         <div style="clear: both; float: left; width:200px;" class="labelPopup">&nbsp;</div>
         <div class="controlPopup" style="float: left">
 
             <button id="btnAgregarSolicitante" class="btn btn-default btn-sm" text-center"><span class="glyphicon glyphicon-ok "></span> Agregar</button>
             
         </div>
-        <div style="float: left" >
+        <div style="float: left" >-->
             @*@Html.ActionLink("Cancelar", "Index", new { }, new { @class = "glyphicon glyphicon-remove" })*@
-            <button type="button" class="btn btn-default btn-sm" text-center" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
+            <!--<button type="button" class="btn btn-default btn-sm" text-center" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
         </div>
 
-    </div>
+    </div>-->
 </div>
 
 <script type="text/javascript">

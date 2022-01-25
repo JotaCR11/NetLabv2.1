@@ -92,101 +92,101 @@ function editNewHandler() {
 
 $(document).ready(function () {
 
-    $("#btnAgregarSolicitante").click(function () {
-        debugger;
-        var Dni = $("#Dni").val();
-        var codigoColegio = $("#codigoColegio").val();
-        var apellidoPaterno = $("#apellidoPaterno").val();
-        var apellidoMaterno = $("#apellidoMaterno").val();
-        var Nombre = $("#Nombres").val();
-        var correo = $("#correo").val();
-        var idProfesion = $("#cmbProfesion").val();
-        var telefonoContacto = $("#telefono").val();
-        var idEstablecimiento = $("#hddDato").val();
-        var ok = true;
-        var mensajeValidacion = "Por favor ingresar los siguientes campos: \n";
+    //$("#btnAgregarSolicitante").click(function () {
+    //    debugger;
+    //    var Dni = $("#Dni").val();
+    //    var codigoColegio = $("#codigoColegio").val();
+    //    var apellidoPaterno = $("#apellidoPaterno").val();
+    //    var apellidoMaterno = $("#apellidoMaterno").val();
+    //    var Nombre = $("#Nombres").val();
+    //    var correo = $("#correo").val();
+    //    var idProfesion = $("#cmbProfesion").val();
+    //    var telefonoContacto = $("#telefono").val();
+    //    var idEstablecimiento = $("#hddDato").val();
+    //    var ok = true;
+    //    var mensajeValidacion = "Por favor ingresar los siguientes campos: \n";
 
-        if (apellidoPaterno == undefined || apellidoPaterno == "") {
-            mensajeValidacion = mensajeValidacion + "\n- Apellido Paterno";
-            ok = false;
-        }
+    //    if (apellidoPaterno == undefined || apellidoPaterno == "") {
+    //        mensajeValidacion = mensajeValidacion + "\n- Apellido Paterno";
+    //        ok = false;
+    //    }
 
-        if (apellidoMaterno == undefined || apellidoMaterno == "" ) {
-            mensajeValidacion = mensajeValidacion + "\n- Apellido Materno";
-            ok = false;
-        }
+    //    if (apellidoMaterno == undefined || apellidoMaterno == "" ) {
+    //        mensajeValidacion = mensajeValidacion + "\n- Apellido Materno";
+    //        ok = false;
+    //    }
 
-        if (Nombre == undefined || Nombre == "" || Nombre == 0) {
-            mensajeValidacion = mensajeValidacion + "\n- Nombre";
-            ok = false;
-        }
-        if (idEstablecimiento == undefined || idEstablecimiento == "" || idEstablecimiento == 0) {
-            mensajeValidacion = mensajeValidacion + "\n- Centro de trabajo";
-            ok = false;
-        }
+    //    if (Nombre == undefined || Nombre == "" || Nombre == 0) {
+    //        mensajeValidacion = mensajeValidacion + "\n- Nombre";
+    //        ok = false;
+    //    }
+    //    if (idEstablecimiento == undefined || idEstablecimiento == "" || idEstablecimiento == 0) {
+    //        mensajeValidacion = mensajeValidacion + "\n- Centro de trabajo";
+    //        ok = false;
+    //    }
 
-        if (ok) {
-            $.ajax(
-                {
-                    url: URL_BASE + "Orden/AddSolicitante",
-                    type: "POST",
-                    data: JSON.stringify({
-                        DNI: Dni, codigoColegio: codigoColegio, ApePat: apellidoPaterno, ApeMat: apellidoMaterno, Nombre: Nombre,
-                        Correo: correo, profesion: idProfesion, laboratorio: idEstablecimiento, telefono: telefonoContacto
-                    }),
-                    contentType: "application/json; charset=utf-8",
-                    success: function (result) {
-                        if (result == 0) {
-                            jAlert("Se registró el Solicitante satisfactoriamente", "¡Alerta!", function () {
-                                location.reload(true);
-                            });
-                        }
-                        else {
-                            jAlert("El Solicitante ya existe", "¡Alerta!")
-                        }
-                    }
-                }
-            );
-        }
-    });
+    //    if (ok) {
+    //        $.ajax(
+    //            {
+    //                url: URL_BASE + "Orden/AddSolicitante",
+    //                type: "POST",
+    //                data: JSON.stringify({
+    //                    DNI: Dni, codigoColegio: codigoColegio, ApePat: apellidoPaterno, ApeMat: apellidoMaterno, Nombre: Nombre,
+    //                    Correo: correo, profesion: idProfesion, laboratorio: idEstablecimiento, telefono: telefonoContacto
+    //                }),
+    //                contentType: "application/json; charset=utf-8",
+    //                success: function (result) {
+    //                    if (result == 0) {
+    //                        jAlert("Se registró el Solicitante satisfactoriamente", "¡Alerta!", function () {
+    //                            location.reload(true);
+    //                        });
+    //                    }
+    //                    else {
+    //                        jAlert("El Solicitante ya existe", "¡Alerta!")
+    //                    }
+    //                }
+    //            }
+    //        );
+    //    }
+    //});
 
-    $("#btnEditSolicitante").click(function () {
-        debugger;
-        id = $('#hdnIdSolicitante').val();
-        dni = $('#Dni').val();
-        codigoColegio = $("#CodigoUnico").val();
-        ApePat = $('#apellidoPaterno').val();
-        ApeMat = $('#apellidoMaterno').val();
-        Nombre = $('#Nombres').val();
-        Correo = $('#correo').val();
-        telefono = $('#telefonoContacto').val();
-        profesion = $('#cmbProfesion').val();
-        idEstablecimiento = $('#hdnIdEstablecimiento').val();
-        laboratorio = ($('#hddDato').val() == "") ? solicitante.idEstablecimiento : $('#hddDato').val();
+    //$("#btnEditSolicitante").click(function () {
+    //    debugger;
+    //    id = $('#hdnIdSolicitante').val();
+    //    dni = $('#Dni').val();
+    //    codigoColegio = $("#CodigoUnico").val();
+    //    ApePat = $('#apellidoPaterno').val();
+    //    ApeMat = $('#apellidoMaterno').val();
+    //    Nombre = $('#Nombres').val();
+    //    Correo = $('#correo').val();
+    //    telefono = $('#telefonoContacto').val();
+    //    profesion = $('#cmbProfesion').val();
+    //    idEstablecimiento = $('#hdnIdEstablecimiento').val();
+    //    laboratorio = ($('#hddDato').val() == "") ? solicitante.idEstablecimiento : $('#hddDato').val();
+    //    var chkActivo = $('input:checkbox[id=chkActivo]:checked').val();
 
+    //    $.ajax({
+    //        type: "POST",
+    //        cache: false,
+    //        url: URL_BASE + "Solicitante/UpdateSolicitante",
+    //        data: {
+    //            id: id, codigoColegio: codigoColegio, Nombre: Nombre, ApePat: ApePat, ApeMat: ApeMat,
+    //            Correo: Correo, dni: dni, telefono: telefono, profesion: profesion,
+    //            idEstablecimiento: idEstablecimiento, NewIdEstablecimiento: laboratorio.trim(), estado:chkActivo
+    //        },
+    //        success: function () {
+    //            jAlert("Se editó el Solicitante satisfactoriamente", "¡Alerta!", function () {
+    //                location.reload(true);
+    //            });
+    //        }
+    //    });
 
-        $.ajax({
-            type: "POST",
-            cache: false,
-            url: URL_BASE + "Solicitante/UpdateSolicitante",
-            data: {
-                id: id, codigoColegio: codigoColegio, Nombre: Nombre, ApePat: ApePat, ApeMat: ApeMat,
-                Correo: Correo, dni: dni, telefono: telefono, profesion: profesion,
-                idEstablecimiento: idEstablecimiento, NewIdEstablecimiento: laboratorio.trim()
-            },
-            success: function () {
-                jAlert("Se editó el Solicitante satisfactoriamente", "¡Alerta!", function () {
-                    location.reload(true);
-                });
-            }
-        });
+    //    e.preventDefault();
+    //    return false;
+    //});
 
-        e.preventDefault();
-        return false;
-    });
-
-    createNewHandler();
-    editNewHandler();
+    //createNewHandler();
+    //editNewHandler();
 
     
 
@@ -221,4 +221,95 @@ function EditSolicitante(idSolicitante) {
             $('#DataEditSolicitante').html(result);
         }
     });
+}
+
+function ActualizarSolicitante() {
+    debugger;
+    var id = $('#hdnIdSolicitante').val();
+    var dni = $('#Dni').val();
+    var codigoColegio = $("#CodigoUnico").val();
+    var ApePat = $('#apellidoPaterno').val();
+    var ApeMat = $('#apellidoMaterno').val();
+    var Nombre = $('#Nombres').val();
+    var Correo = $('#correo').val();
+    var telefono = $('#telefonoContacto').val();
+    var profesion = $('#cmbProfesion').val();
+    var idEstablecimiento = $('#hdnIdEstablecimiento').val();
+    var laboratorio = ($('#hddDato').val() == "") ? idEstablecimiento : $('#hddDato').val();
+    var chkActivo = $('input:checkbox[id=chkActivo]:checked').val();
+    var estado = (chkActivo == 'true') ? 1 : 0;
+
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "Solicitante/UpdateSolicitante",
+        data: {
+            id: id, codigoColegio: codigoColegio, Nombre: Nombre, ApePat: ApePat, ApeMat: ApeMat,
+            Correo: Correo, dni: dni, telefono: telefono, profesion: profesion,
+            idEstablecimiento: idEstablecimiento, NewIdEstablecimiento: laboratorio.trim(), estado: estado
+        },
+        success: function () {
+            jAlert("Se editó el Solicitante satisfactoriamente", "¡Alerta!", function () {
+                location.reload(true);
+            });
+        }
+    });
+}
+
+function AgregarSolicitante() {
+    debugger;
+    var Dni = $("#Dni").val();
+    var codigoColegio = $("#codigoColegio").val();
+    var apellidoPaterno = $("#apellidoPaterno").val();
+    var apellidoMaterno = $("#apellidoMaterno").val();
+    var Nombre = $("#Nombres").val();
+    var correo = $("#correo").val();
+    var idProfesion = $("#cmbProfesion").val();
+    var telefonoContacto = $("#telefono").val();
+    var idEstablecimiento = $("#hddDato").val();
+    var ok = true;
+    var mensajeValidacion = "Por favor ingresar los siguientes campos: \n";
+
+    if (apellidoPaterno == undefined || apellidoPaterno == "") {
+        mensajeValidacion = mensajeValidacion + "\n- Apellido Paterno";
+        ok = false;
+    }
+
+    if (apellidoMaterno == undefined || apellidoMaterno == "") {
+        mensajeValidacion = mensajeValidacion + "\n- Apellido Materno";
+        ok = false;
+    }
+
+    if (Nombre == undefined || Nombre == "" || Nombre == 0) {
+        mensajeValidacion = mensajeValidacion + "\n- Nombre";
+        ok = false;
+    }
+    if (idEstablecimiento == undefined || idEstablecimiento == "" || idEstablecimiento == 0) {
+        mensajeValidacion = mensajeValidacion + "\n- Centro de trabajo";
+        ok = false;
+    }
+
+    if (ok) {
+        $.ajax(
+            {
+                url: URL_BASE + "Orden/AddSolicitante",
+                type: "POST",
+                data: JSON.stringify({
+                    DNI: Dni, codigoColegio: codigoColegio, ApePat: apellidoPaterno, ApeMat: apellidoMaterno, Nombre: Nombre,
+                    Correo: correo, profesion: idProfesion, laboratorio: idEstablecimiento, telefono: telefonoContacto
+                }),
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
+                    if (result == 0) {
+                        jAlert("Se registró el Solicitante satisfactoriamente", "¡Alerta!", function () {
+                            location.reload(true);
+                        });
+                    }
+                    else {
+                        jAlert("El Solicitante ya existe", "¡Alerta!")
+                    }
+                }
+            }
+        );
+    }
 }

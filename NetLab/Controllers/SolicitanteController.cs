@@ -57,12 +57,12 @@ namespace NetLab.Controllers
             return PartialView("_FormEditarSolicitante", solicitantevm);
         }
 
-        public void UpdateSolicitante(int id,string codigoColegio,string Nombre,string ApePat,string ApeMat,string Correo,string dni,string telefono, int profesion, string idEstablecimiento, string NewIdEstablecimiento)
+        public void UpdateSolicitante(int id,string codigoColegio,string Nombre,string ApePat,string ApeMat,string Correo,string dni,string telefono, int profesion, string idEstablecimiento, string NewIdEstablecimiento, int estado)
         {
             try
             {
                 SolicitanteBl result = new SolicitanteBl();
-                result.UpdateSolicitante(id,codigoColegio,Nombre,ApePat,ApeMat,Correo,dni,telefono,profesion,Convert.ToInt32(idEstablecimiento), Convert.ToInt32(NewIdEstablecimiento), Logueado.idUsuario);
+                result.UpdateSolicitante(id,codigoColegio,Nombre,ApePat,ApeMat,Correo,dni,telefono,profesion,Convert.ToInt32(idEstablecimiento), Convert.ToInt32(NewIdEstablecimiento), Logueado.idUsuario,estado);
                 //return RedirectToAction("Index");
             }
             catch (Exception ex)
