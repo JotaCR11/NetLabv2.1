@@ -50,58 +50,31 @@
 }
 @if (Model != null && Model.Count() > 0)
 {
+<div class="table-responsive">
     <table id="dtOrdenIngresada" class="table">
         <thead>
             <tr>
-                <th>
-                    Estado Orden
-                </th>
-                <th>
-                    Código Orden
-                </th>
-                <th>
-                    Código Muestra
-                </th>
-                <th>
-                    Nro Oficio
-                </th>
-                <th>
-                    Paciente
-                </th>
-                <th>
-                    Sexo
-                </th>
-                <th>
-                    Fecha Nacimiento
-                </th>
-                <th>
-                    Edad
-                </th>
-                <th>
-                    Tipo Muestra
-                </th>
-                <th>
-                    Enfermedad
-                </th>
-                <th>
-                    Examen
-                </th>
-                <th>
-                    Resultado
-                </th>
-                <th>
-                    Criterio Rechazo Lab
-                </th>
-                <th>
-                    Observación
-                </th>
-                <th></th>
+                <th scope="col">Estado Orden</th>
+                <th scope="col">Código Orden</th>
+                <th scope="col">Código Muestra</th>
+                <th scope="col">Nro. Oficio</th>
+                <th scope="col">Paciente</th>
+                <th scope="col">Sexo</th>
+                <th scope="col">Fecha Nacimiento</th>
+                <th scope="col">Edad</th>
+                <th scope="col">Tipo Muestra</th>
+                <th scope="col">Enfermedad</th>
+                <th scope="col">Examen</th>
+                <th scope="col">Resultado</th>
+                <th scope="col">Criterio Rechazo Lab</th>
+                <th scope="col">Observación</th>
+                <th scope="col"></th>
             </tr>
         </thead>
         @foreach (var item in Model)
         {
             <tr>
-                <td>
+                <td scope="row">
                     @Html.DisplayFor(modelItem => item.estadoOrdenResultado)
                 </td>
                 <td>
@@ -173,6 +146,7 @@
         }
 
     </table>
+</div>
 }
 else
 {
@@ -272,12 +246,13 @@ else
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/PopupAgregarExamen.js?updated={0}", new Random().Next(0, 999))))
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
     @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden.js?updated={0}", new Random().Next(0, 999))))*@
-    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @*@Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")*@
     <script type="text/javascript">
         $(document).ready(function () {
             $('#dtOrdenIngresada').DataTable({
-                "scrollY": "500px",
-                "scrollX": true
+                //"scrollY": "500px",
+                //"scrollX": true
+                //"scrollCollapse": true
             });
             $('.dataTables_length').addClass('bs-select');
 

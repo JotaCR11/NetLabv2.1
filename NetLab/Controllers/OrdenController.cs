@@ -163,6 +163,7 @@ namespace NetLab.Controllers
             {
                 //ViewBag.SolicitanteId = solicitanteSeleccionado.FirstOrDefault().Value;
                 orden.solicitante = (string)Session["SolicitanteSeleccionadoId"];
+                ViewBag.SolicitanteId = (string)Session["SolicitanteSeleccionadoId"];
                 ViewBag.SolicitanteNombre = (string)Session["SolicitanteSeleccionadoNombre"];
                 var solicitanteListItem = new List<SelectListItem>();
                 solicitanteListItem.Add(new SelectListItem { Value = orden.solicitante, Text = ViewBag.SolicitanteNombre });
@@ -1373,6 +1374,7 @@ namespace NetLab.Controllers
             {
                 //ViewBag.SolicitanteId = solicitanteSeleccionado.FirstOrDefault().Value;
                 orden.solicitante = (string)Session["SolicitanteSeleccionadoId"];
+                ViewBag.SolicitanteId = (string)Session["SolicitanteSeleccionadoId"];
                 ViewBag.SolicitanteNombre = (string)Session["SolicitanteSeleccionadoNombre"];
                 var solicitanteListItem = new List<SelectListItem>();
                 solicitanteListItem.Add(new SelectListItem { Value = orden.solicitante, Text = ViewBag.SolicitanteNombre });
@@ -2065,6 +2067,7 @@ namespace NetLab.Controllers
                             orden.codigoOrden = string.Empty;
                             Session["solicitante"] = orden.solicitante;
                             //orden.solicitante = (string)Session["SolicitanteSeleccionadoId"];
+                            ViewBag.SolicitanteId = (string)Session["SolicitanteSeleccionadoId"];
                             ViewBag.SolicitanteNombre = (string)Session["SolicitanteSeleccionadoNombre"];
 
                             var solicitanteListItem = new List<SelectListItem>();
@@ -2665,6 +2668,7 @@ namespace NetLab.Controllers
                             {
                                 //ViewBag.SolicitanteId = solicitanteSeleccionado.FirstOrDefault().Value;
                                 orden.solicitante = (string)Session["SolicitanteSeleccionadoId"];
+                                ViewBag.SolicitanteId = (string)Session["SolicitanteSeleccionadoId"];
                                 ViewBag.SolicitanteNombre = (string)Session["SolicitanteSeleccionadoNombre"];
                                 var solicitanteListItem = new List<SelectListItem>();
                                 solicitanteListItem.Add(new SelectListItem { Value = orden.solicitante, Text = ViewBag.SolicitanteNombre });
@@ -3349,6 +3353,7 @@ namespace NetLab.Controllers
 
             ViewBag.tipoDocumentoList = tipoDocumentoList;
             var solicitanteListItem = new List<SelectListItem>();
+            ViewBag.SolicitanteId = orden.solicitante;
             solicitanteListItem.Add(new SelectListItem { Value = orden.solicitante, Text = ViewBag.SolicitanteNombre });
             ViewBag.Solicitantes = solicitanteListItem;
             return PartialView("_ShowOrden", orden);

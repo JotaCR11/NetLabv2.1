@@ -1,9 +1,13 @@
 ﻿@*JRCR-REQ02*@
-@if (ViewBag.Solicitantes != null)
+@*@if (ViewBag.Solicitantes != null)
 {
     @Html.DropDownList("solicitante", new SelectList(ViewBag.Solicitantes, "Value", "Text"), new { @class = "form-control input-sm" })
 }
 else
 {
     @Html.DropDownList("solicitante", new SelectList(new List<SelectListItem>(), "Value", "Text"), new { @class = "form-control input-sm" })
-}
+}*@
+<div class="ui-autocomplete1">
+    @Html.TextBox("SolicitanteTextbox", (string)ViewBag.SolicitanteNombre, new { @class = "form-control", placeholder = "Seleccione el Solicitante" })
+    @Html.Hidden("solicitante", (string)ViewBag.SolicitanteId)
+</div>

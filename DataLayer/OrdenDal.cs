@@ -1092,6 +1092,7 @@ namespace DataLayer
                 }
 
                 ordenDatoClinico.Dato.Prefijo = Converter.GetString(row, "prefijo");
+                ordenDatoClinico.idCategoriaDato = categoriaDato.IdCategoriaDato;
                 categoriaDato.OrdenDatoClinicoList.Add(ordenDatoClinico);
             }
 
@@ -1111,17 +1112,18 @@ namespace DataLayer
                     }
                 };
 
-                if (categoriaDato.OrdenDatoClinicoList.Any(x=> x.Dato.IdDato == odc.Dato.IdDato))
+                if (categoriaDato != null && categoriaDato.OrdenDatoClinicoList.Any() && categoriaDato.OrdenDatoClinicoList.Any(x=> x.Dato.IdDato == odc.Dato.IdDato))
                 {
                     var i = categoriaDato.OrdenDatoClinicoList.First(x => x.Dato.IdDato == odc.Dato.IdDato);
                     odc.noPrecisa = i.noPrecisa;
                     odc.ValorString = i.ValorString;
+                    odc.idCategoriaDato = categoriaDato.IdCategoriaDato;
                 }
 
                 todosODC.Add(odc);
             }
 
-            categoriaDato.OrdenDatoClinicoList = todosODC;
+            if(categoriaDato != null) categoriaDato.OrdenDatoClinicoList = todosODC;
 
             #endregion
 
