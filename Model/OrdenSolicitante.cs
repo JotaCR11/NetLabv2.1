@@ -35,5 +35,6 @@ namespace Model
         public Ubigeo UbigeoReniec { get; set; }
 
         public int estatus { get; set; }
+        public string profesion { get; set; }
     }
 }
