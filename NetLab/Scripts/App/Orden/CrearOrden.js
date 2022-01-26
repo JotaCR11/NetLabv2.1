@@ -1,18 +1,41 @@
 ﻿function LoadSolicitantes() {
-    //alert("load solicitantes");
-    $("#solicitante").ajaxChosen({
-        dataType: "json",
-        type: "GET",
-        //minTermLength: 3,
-        afterTypeDelay: 300,
-        cache: false,
-        url: URL_BASE + "Solicitante/GetSolicitantes"
-    }, {
-        loadingImg: URL_BASE + "Content/images/loading.gif"
-    }, {
-        placeholder_text_single: "Seleccione el Solicitante", no_results_text: "No existen coincidencias"
-    }).change(function () {
-        //alert($("#solicitante").val());
+    ////alert("load solicitantes");
+    //$("#solicitante").ajaxChosen({
+    //    dataType: "json",
+    //    type: "GET",
+    //    minTermLength: 3,
+    //    afterTypeDelay: 300,
+    //    cache: false,
+    //    url: URL_BASE + "Solicitante/GetSolicitantes"
+    //}, {
+    //    loadingImg: URL_BASE + "Content/images/loading.gif"
+    //}, {
+    //    placeholder_text_single: "Seleccione el Solicitante", no_results_text: "No existen coincidencias"
+    //}).change(function () {
+    //    //alert($("#solicitante").val());
+    //});
+
+    $("#SolicitanteTextbox").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: URL_BASE + "Solicitante/GetSolicitantes2",
+                type: "POST",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                data: "{ 'prefix': '" + request.term + "' }",
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: item.text, value: item.id };
+                    }));
+                }
+            });
+        },
+        select: function (e, i) {
+            e.preventDefault();
+            $("#solicitante").val(i.item.value);
+            $("#SolicitanteTextbox").val(i.item.label);
+        },
+        minLength: 3
     });
 }
 

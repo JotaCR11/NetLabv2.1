@@ -76,8 +76,8 @@ namespace NetLab
                       ));
 
             bundles.Add(new StyleBundle("~/Content/css").Include(
-                      "~/Content/jquery-ui.css",
                       "~/Content/bootstrap.css",
+                      "~/Content/jquery-ui.css",
                       "~/Content/site.css",
                       "~/Content/chosen.css",
                       "~/Content/jquery.timeentry.css",

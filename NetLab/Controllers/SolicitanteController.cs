@@ -105,6 +105,35 @@ namespace NetLab.Controllers
             return resultado;
         }
 
+        public JsonResult GetSolicitantes2(string Prefix)
+        {
+            //var data = Request.Params["data[q]"];
+
+            List<OrdenSolicitante> solicitantes = new List<OrdenSolicitante>();
+            SolicitanteBl solicitanteBL = new SolicitanteBl();
+            solicitantes = solicitanteBL.GetListaSolicitante(Prefix);
+
+            //var resultado = "{\"q\":\"" + data + "\",\"results\":[";
+
+            //var existeDatos = false;
+
+            //foreach (var s in solicitantes)
+            //{
+            //    var text = string.Format("{0} - {1} {2} {3}", s.codigoColegio, s.apellidoPaterno, s.apellidoMaterno, s.Nombres);
+
+            //    resultado += "{\"id\":\"" + s.idSolicitante + "\",\"text\":\"" + text + "\"},";
+            //    existeDatos = true;
+            //}
+
+            //if (existeDatos)
+            //    resultado = resultado.Substring(0, resultado.Length - 1) + "]}";
+            //else
+            //    resultado = resultado.Substring(0, resultado.Length) + "]}";
+            var resultado = solicitantes.Select(x => new { id = x.idSolicitante, text = string.Format("{0} - {1} {2} {3}", x.codigoColegio, x.apellidoPaterno, x.apellidoMaterno, x.Nombres) }).ToList();
+
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+
         public PartialViewResult LoadSolicitante()
         {
             return PartialView("_Solicitante");

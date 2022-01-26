@@ -663,5 +663,16 @@ namespace BusinessLayer
 
             return dict;
         }
+
+        public List<UsuarioEESSPEEC> ObtenerUsuarioEESSPEEC(int idUsuario)
+        {
+            var resultado = new List<UsuarioEESSPEEC>();
+            using (var dal = new UsuarioDal())
+            {
+                resultado = dal.ObtenerUsuarioEESSPEEC(idUsuario);
+            }
+
+            return resultado;
+        }
     }
 }
