@@ -19,7 +19,7 @@
 
     @Styles.Render("~/Content/cssHeader")
     @Styles.Render("~/Content/telerik/css")
-    @Scripts.Render("~/bundles/modernizr")
+    @*@Scripts.Render("~/bundles/modernizr")*@
     @Styles.Render("~/Content/animate.css")
     @Styles.Render("~/Content/datatables.min.css")
     @Styles.Render("~/Content/TablaCSS.css")
@@ -30,8 +30,9 @@
         <script src="~/Scripts/jquery-ui-1.12.1.js"></script>*@
     <script type="text/javascript" src="@Url.Content("~/Scripts/jquery-1.12.4.min.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/Scripts/jquery-migrate-1.4.1.min.js")"></script>
-    <script type="text/javascript" src="@Url.Content("~/Scripts/jquery-ui.min.js")"></script>
     @Scripts.Render("~/bundles/bootstrap")
+    <script type="text/javascript" src="@Url.Content("~/Scripts/jquery-ui.js")"></script>
+
     @*@Scripts.Render("~/bundles/jquery-local")*@
     @*<script src="~/Scripts/pace.js"></script>*@
 
