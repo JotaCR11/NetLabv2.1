@@ -510,7 +510,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                                     $('#tableOrdenMuestra').append(tbodyOrdenMuestra);
                                     //Juan Muga
                                     var idMuestra = $(msg).find("#idMuestra").val();
-                                    $("#fechaMuestra" + idMuestra).kendoDatePicker({ culture: "es-PE" });
+                                    $("#fechaMuestra" + idMuestra).setDatePickerWithMaxValue();//.kendoDatePicker({ culture: "es-PE" });
                                     $("#horaMuestra" + idMuestra).timeEntry({ show24Hours: true });
                                     agregarEventosOrdenMuestra();
                                 }
