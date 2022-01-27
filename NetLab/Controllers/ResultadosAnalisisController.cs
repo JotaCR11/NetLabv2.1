@@ -49,7 +49,6 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult Index(string codigoOrden = null, string estadoResultado = null)
         {
-            ;
             //ViewBag.IsSearch = false;
             //return View();
 
@@ -57,9 +56,23 @@ namespace NetLab.Controllers
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
             //return View();
 
-            return Index(1, "1","0", ViewBag.fechaDesde, ViewBag.fechaHasta, "", "", "", codigoOrden, string.IsNullOrEmpty(codigoOrden) ? estadoResultado : "0", "", "", "");
+            //return Index(1, "1","0", ViewBag.fechaDesde, ViewBag.fechaHasta, "", "", "", codigoOrden, string.IsNullOrEmpty(codigoOrden) ? estadoResultado : "0", "", "", "");
+            ViewBag.IsSearch = true;
+            ViewBag.TotalRegistros = 0;
+            ViewBag.MostrarMensaje = false;
 
-
+            ViewBag.page = 1;
+            ViewBag.esFechaRegistro = "1";
+            ViewBag.fechaDesde = string.Empty;
+            ViewBag.fechaHasta = string.Empty;
+            ViewBag.nroDocumento = string.Empty;
+            ViewBag.nroOficio = string.Empty;
+            ViewBag.codigoOrden = codigoOrden;
+            ViewBag.codigoMuestra = null;
+            ViewBag.ExamenFiltro = string.Empty;
+            ViewBag.idExamenFiltro = string.Empty;
+            ViewBag.EESSSeleccionado = EstablecimientoSeleccionado.IdEstablecimiento;
+            return View(new List<OrdenIngresarResultadoVd>());
         }
         /// <summary>
         /// Descripción: Action del controlador para ejecutar la busqueda de los ordenes listas para:
@@ -1400,8 +1413,7 @@ namespace NetLab.Controllers
 
                         lista.Add(analito);
                         //Registrar y Finalizar resultado
-                        //ordenBl.RegistrarResultadosOrdenAnalito(lista, Logueado.idUsuario);
-
+                        ordenBl.RegistrarResultadosOrdenAnalito(lista, Logueado.idUsuario);
                     }
                     LstJsonRes.Clear();
                 }
