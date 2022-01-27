@@ -34,8 +34,8 @@ namespace NetLab.Controllers
             var FechaDesde = DateTime.Parse(DateTime.Now.ToDefaultDateFormatString()).AddDays(-1).ToShortDateString().ToString();
             var FechaHasta = DateTime.Parse(DateTime.Now.ToDefaultDateFormatString()).ToShortDateString().ToString();
 
-            var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
-            ViewBag.MotivosLiberacion = lista;
+            //var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
+            //ViewBag.MotivosLiberacion = lista;
             //return Index(1, "1", FechaDesde, FechaHasta, "", "", "", "0", "10", "","", "");
             ViewBag.IsSearch = false;
             ViewBag.enfermedades = string.Empty;
@@ -120,8 +120,8 @@ namespace NetLab.Controllers
             ViewBag.ExamenFiltro = ExamenFiltro;
             ViewBag.idExamenFiltro = hdnExamen;
             Session["validaciones"] = validaciones;
-            var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
-            ViewBag.MotivosLiberacion = lista;
+            //var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
+            //ViewBag.MotivosLiberacion = lista;
             return View(validaciones.Take(maximaCantidadFilas).ToList());
             //return View(validaciones);
         }
@@ -560,13 +560,13 @@ namespace NetLab.Controllers
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        public ActionResult SolicitaAUVerificador(Guid id, int estatusSol, string motivo, string otromotivo, string comentarioadicional)
+        public ActionResult SolicitaAUVerificador(Guid id, int estatusSol)
         {
             try
             {
-                var motivoarray = JsonConvert.DeserializeObject<List<int>>(motivo);
+                //var motivoarray = JsonConvert.DeserializeObject<List<int>>(motivo);
                 IngresoResultadosBl ordenBl = new IngresoResultadosBl();
-                ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol, motivoarray, otromotivo, comentarioadicional);
+                ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol);
                 var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
 
                 //if (liberador.Celular != "")
