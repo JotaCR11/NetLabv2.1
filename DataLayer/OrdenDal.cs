@@ -1828,7 +1828,7 @@ namespace DataLayer
                                 obj.ConEdad = reader["EdadPaciente"].ToString();
                                 obj.ConSexo = reader["SexoPaciente"].ToString();
                                 obj.ConDireccionPaciente = reader["DireccionPaciente"].ToString();
-                                obj.ConMotivo = reader["Motivo"].ToString();
+                                //obj.ConMotivo = reader["Motivo"].ToString();
 
                                 obj.ConComponente = reader["Componente"] == DBNull.Value ? "" : reader["Componente"].ToString();
                                 //obj.ConFechAddExamen = reader["FechaAgregarExamenLAB"] == DBNull.Value ? "" : reader["FechaAgregarExamenLAB"].ToString();
