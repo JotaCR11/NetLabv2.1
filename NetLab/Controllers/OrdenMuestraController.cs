@@ -86,7 +86,8 @@ namespace NetLab.Controllers
             string apellidomaterno = string.IsNullOrWhiteSpace(ViewBag.apellidomaterno) ? "" : ViewBag.apellidomaterno;
             string nombres = string.IsNullOrWhiteSpace(ViewBag.nombres) ? "" : ViewBag.nombres;
             //Se agregaron filtros de paciente(dni, ap.paterno, ap.materno, nombres)
-            return BusquedaMuestraRecepcionar(1, "1", ViewBag.fechaDesde, ViewBag.fechaHasta, string.IsNullOrEmpty(codigoOrden) ? "" : codigoOrden, "", string.IsNullOrEmpty(codigoOrden) ? "1" : "0", null, "", nrodocumento, apellidopaterno, apellidomaterno, nombres);
+            //return BusquedaMuestraRecepcionar(1, "1", ViewBag.fechaDesde, ViewBag.fechaHasta, string.IsNullOrEmpty(codigoOrden) ? "" : codigoOrden, "", string.IsNullOrEmpty(codigoOrden) ? "1" : "0", null, "", nrodocumento, apellidopaterno, apellidomaterno, nombres);
+            return View(new List<OrdenRecepcionVd>().ToPagedList(1, 1));
         }
         /// <summary>
         /// Descripción: Controlador para realizar la busqueda de Muestras para recepcionar

@@ -21,6 +21,7 @@ using System.Net.Http;
 using Utilitario;
 using System.Diagnostics;
 using System.Configuration;
+using Model.Enums;
 
 namespace NetLab.Controllers
 {
@@ -30,10 +31,22 @@ namespace NetLab.Controllers
 
         public ActionResult Index()
         {
-            ;
             var FechaDesde = DateTime.Parse(DateTime.Now.ToDefaultDateFormatString()).AddDays(-1).ToShortDateString().ToString();
             var FechaHasta = DateTime.Parse(DateTime.Now.ToDefaultDateFormatString()).ToShortDateString().ToString();
-            return Index(1, "1", FechaDesde, FechaHasta, "", "", "", "0", "10", "","", "");
+
+            var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
+            ViewBag.MotivosLiberacion = lista;
+            //return Index(1, "1", FechaDesde, FechaHasta, "", "", "", "0", "10", "","", "");
+            ViewBag.IsSearch = false;
+            ViewBag.enfermedades = string.Empty;
+            ViewBag.examen = string.Empty;
+            ViewBag.TotalRegistros = 0;
+            ViewBag.MostrarMensaje = false;
+
+            ViewBag.ExamenFiltro = string.Empty;
+            ViewBag.idExamenFiltro = string.Empty;
+            Session["validaciones"] = new List<ValidaResult>();
+            return View(new List<ValidaResult>());
         }
        
         /// <summary>
@@ -107,6 +120,8 @@ namespace NetLab.Controllers
             ViewBag.ExamenFiltro = ExamenFiltro;
             ViewBag.idExamenFiltro = hdnExamen;
             Session["validaciones"] = validaciones;
+            var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
+            ViewBag.MotivosLiberacion = lista;
             return View(validaciones.Take(maximaCantidadFilas).ToList());
             //return View(validaciones);
         }
@@ -545,24 +560,29 @@ namespace NetLab.Controllers
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        public ActionResult SolicitaAUVerificador(Guid id, int estatusSol)
-        {            
+        public ActionResult SolicitaAUVerificador(Guid id, int estatusSol, string motivo, string otromotivo, string comentarioadicional)
+        {
             try
             {
+                var motivoarray = JsonConvert.DeserializeObject<List<int>>(motivo);
                 IngresoResultadosBl ordenBl = new IngresoResultadosBl();
-                ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol);
-                //var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
+                ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol, motivoarray, otromotivo, comentarioadicional);
+                var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
+
                 //if (liberador.Celular != "")
                 //{
                 //    var sendSms = new EnvioCorreo();
                 //    string send = sendSms.NewSendAlertaPaciente(liberador.Celular, liberador.mensaje);
                 //}
-                //var send = new EnvioCorreo();
-                //string asunto = "Solicitud de Edición de Resultado";
-                //string contenido = "";
-                //contenido += "Estimado(a) " + liberador.Nombre + ", tiene una solicitud de edición de resultado con código de muestra ";
-                //contenido += liberador.codigoMuestra + " para el examen " + liberador.Establecimiento;
-                //send.EnviarCorreo(liberador.Correo, asunto, contenido);
+                if (liberador != null)
+                {
+                    var send = new EnvioCorreo();
+                    string asunto = "Solicitud de Edición de Resultado";
+                    string contenido = "";
+                    contenido += "Estimado(a) " + liberador.Nombre + ", tiene una solicitud de edición de resultado con código de muestra ";
+                    contenido += liberador.codigoMuestra + " para el examen " + liberador.Establecimiento;
+                    send.EnviarCorreo(liberador.Correo, asunto, contenido);
+                }
             }
             catch (Exception ex)
             {
