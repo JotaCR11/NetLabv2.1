@@ -388,7 +388,7 @@ namespace NetLab.Controllers
                         dtExportData.Columns[18].ColumnName = "Fecha Verificación";
                         dtExportData.Columns[19].ColumnName = "Hora Verificación";
                         dtExportData.Columns[20].ColumnName = "Estatus Resultado";
-                        dtExportData.Columns[21].ColumnName = "Motivo";
+                        //dtExportData.Columns[21].ColumnName = "Motivo";
                         dtExportData.Columns[22].ColumnName = "Edad";
                         dtExportData.Columns[23].ColumnName = "Direccion de Paciente";
                         dtExportData.Columns[24].ColumnName = "Celular 1";
@@ -454,7 +454,7 @@ namespace NetLab.Controllers
                         dtExportData.Columns[41].ColumnName = "Hora Registro Recepcion Muestra";
 
                         dtExportData.Columns[42].ColumnName = "Estatus Resultados";
-                        dtExportData.Columns[43].ColumnName = "Motivo";
+                        //dtExportData.Columns[43].ColumnName = "Motivo";
                         dtExportData.Columns[44].ColumnName = "Edad";
                         dtExportData.Columns[45].ColumnName = "Genero";
                         dtExportData.Columns[46].ColumnName = "Direccion de Paciente";
@@ -529,7 +529,7 @@ namespace NetLab.Controllers
                         dtExportData.Columns[14].ColumnName = "Fecha Verificación";
                         dtExportData.Columns[15].ColumnName = "Hora Verificación";
                         dtExportData.Columns[16].ColumnName = "Estatus Resultado";
-                        dtExportData.Columns[17].ColumnName = "Motivo";
+                        //dtExportData.Columns[17].ColumnName = "Motivo";
                         dtExportData.Columns[18].ColumnName = "Edad";
                         dtExportData.Columns[19].ColumnName = "Sexo";
                         dtExportData.Columns[20].ColumnName = "Celular 1";
@@ -582,7 +582,7 @@ namespace NetLab.Controllers
                         dtExportData.Columns[33].ColumnName = "Fecha Recepción LAB";
                         dtExportData.Columns[34].ColumnName = "Fecha Verificación";
                         dtExportData.Columns[35].ColumnName = "Estatus Resultados";
-                        dtExportData.Columns[36].ColumnName = "Motivo";
+                        //dtExportData.Columns[36].ColumnName = "Motivo";
                         dtExportData.Columns[37].ColumnName = "edad";
                         dtExportData.Columns[38].ColumnName = "Genero";
                         dtExportData.Columns[39].ColumnName = "Direccion de Paciente";
@@ -1738,7 +1738,7 @@ namespace NetLab.Controllers
                 dtExportData.Columns[24].ColumnName = "Fecha Verificación";
                 dtExportData.Columns[25].ColumnName = "Fecha Registro de Orden";
                 dtExportData.Columns[26].ColumnName = "Estatus Resultados";
-                dtExportData.Columns[27].ColumnName = "Motivo";
+                //dtExportData.Columns[27].ColumnName = "Motivo";
                 dtExportData.Columns[28].ColumnName = "Edad";
                 dtExportData.Columns[29].ColumnName = "Genero";
 

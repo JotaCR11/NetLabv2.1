@@ -82,7 +82,7 @@ namespace Model
         public String ocupacion { get; set; }
 
         [Display(Name = "Tipo Seguro de Salud:")]
-        [Required(ErrorMessage = "Se requiere Tipo de Seguro de Salud")]
+        //[Required(ErrorMessage = "Se requiere Tipo de Seguro de Salud")]
         public int? tipoSeguroSalud { get; set; }
 
         public string tipoSeguro { get; set; }

@@ -3,7 +3,19 @@
 
 @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 <input type="hidden" id="hdnIdSolicitante" name="hdnIdSolicitante" value="@Model.Solicitante.idSolicitante" />
+<input type="hidden" id="hdnIdEstablecimiento" name="hdnIdEstablecimiento" value="@Model.Solicitante.idEstablecimiento" />
 <div class="form-group">
+    <h4>Solicitante</h4>
+    <hr />
+    <div class="form-group">
+        <div class="div-rowSol">
+            @Html.Label("Activo:", new { @class = "label-width" })
+            <div class="control-width" style="display:flex">
+                @(Model.Solicitante.estado == 1 ? Html.CheckBox("chkActivo", true) : Html.CheckBox("chkActivo", false))
+                <input type="hidden" id="estado" name="estado" value="@Model.Solicitante.estado" />
+            </div>
+        </div>
+    </div>
     <div class="form-group">
         <div class="div-rowSol">
             @Html.Label("DNI:", new { @class = "label-width" })
@@ -76,14 +88,14 @@
     </div>
 
     @*<div class="form-group">
-        <div class="div-rowSol">
-            @Html.Label("Centro de Trabajo Actual:", new { @class = "label-width" })
-            <div class="control-widthLong" style="display:flex">
-                @Html.TextBox("CodigoUnico", "", new { @class = "form-control" })
-                @Html.Hidden("hddDato", (string)ViewBag.CodigoUnico)
+            <div class="div-rowSol">
+                @Html.Label("Centro de Trabajo Actual:", new { @class = "label-width" })
+                <div class="control-widthLong" style="display:flex">
+                    @Html.TextBox("CodigoUnico", "", new { @class = "form-control" })
+                    @Html.Hidden("hddDato", (string)ViewBag.CodigoUnico)
+                </div>
             </div>
-        </div>
-    </div>*@
+        </div>*@
 
     <div class="form-group">
         <div class="div-rowSol">
@@ -92,30 +104,57 @@
                 @Html.LabelForModel(Model.Solicitante.Establecimiento)
             </div>
             <div style="display:none">
-                @Html.EditorFor(model => model.Solicitante.idEstablecimiento, new { htmlAttributes = new { @class = "form-control ValidateLength lettersOnly", id = "idEstablecimiento" } })
+                @Html.EditorFor(model => model.Solicitante.Establecimiento, new { htmlAttributes = new { @class = "form-control ValidateLength lettersOnly", id = "idEstablecimiento" } })
             </div>
         </div>
     </div>
-    @*<div class="form-group">
-            <div class="div-rowSol">
-                @Html.Label("Centro de Trabajo:", new { @class = "label-width" })
-                <div class="control-widthLong" style="display:flex">
-                    @Html.TextBox("CodigoUnico", "", new { @class = "form-control" })
-                    @Html.Hidden("hddDato", (string)ViewBag.CodigoUnico)
-                </div>
+    <div class="form-group">
+        <div class="div-rowSol">
+            @Html.Label("Nuevo Centro de Trabajo:", new { @class = "label-width" })
+            <div class="control-widthLong" style="display:flex">
+                @Html.TextBox("CodigoUnicoEdit", "", new { @class = "form-control" })
+                @Html.Hidden("hddDato", (string)ViewBag.CodigoUnico)
             </div>
-        </div>*@
-
-
-
-    <hr />
-    <div class="divRow" style="align-content:center">
+        </div>
+    </div>
+    @*<hr />*@
+    <!--<div class="divRow" style="align-content:center">
         <div style="clear: both; float: left; width:200px;" class="labelPopup">&nbsp;</div>
         <div class="controlPopup" style="float: left">
-            <label id="btnEditSolicitante" class="btn btn-default btn-sm" text-center"><span class="glyphicon glyphicon-ok "></span> Actualizar</label>
+            <button id="btnEditSolicitante" class="btn btn-default btn-sm" text-center" onclick="ActualizarSolicitante();"><span class="glyphicon glyphicon-ok "></span> Actualizar</button>
         </div>
-    </div>
+        <div style="float: left">-->
+            @*@Html.ActionLink("Cancelar", "Index", new { }, new { @class = "glyphicon glyphicon-remove" })*@
+            <!--<button type="button" class="btn btn-default btn-sm" text-center" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
+        </div>
+    </div>-->
 </div>
+
+<script type="text/javascript">
+    $("#CodigoUnicoEdit").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: "/Catalogo/GetEESS",
+                type: "POST",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                data: "{ 'prefix': '" + request.term + "'}",
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        //
+                        return { label: item.Nombre, value: item.IdEstablecimiento };
+                    }))
+                }
+            })
+        },
+        select: function (e, i) {
+            e.preventDefault();
+            $("#hddDato").val(i.item.value);
+            $("#CodigoUnicoEdit").val(i.item.label);
+        },
+        minLength: 1
+    });
+</script>
 
 @section Scripts {
     @Scripts.Render("~/Scripts/App/Solicitante.js")

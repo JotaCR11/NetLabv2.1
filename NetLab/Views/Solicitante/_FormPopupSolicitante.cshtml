@@ -81,25 +81,25 @@
             </div>
         </div>
     </div>
-    <hr />
+    @*<hr />*@
 
 
-    <div class="divRow" style="align-content:center">
+    <!--<div class="divRow" style="align-content:center">
         <div style="clear: both; float: left; width:200px;" class="labelPopup">&nbsp;</div>
         <div class="controlPopup" style="float: left">
 
             <button id="btnAgregarSolicitante" class="btn btn-default btn-sm" text-center"><span class="glyphicon glyphicon-ok "></span> Agregar</button>
             
         </div>
-        <div style="float: left" class="btn btn-default btn-sm">
-            
-            @Html.ActionLink("Cancelar", "Index", new { }, new { @class = "glyphicon glyphicon-remove" })
+        <div style="float: left" >-->
+            @*@Html.ActionLink("Cancelar", "Index", new { }, new { @class = "glyphicon glyphicon-remove" })*@
+            <!--<button type="button" class="btn btn-default btn-sm" text-center" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
         </div>
 
-    </div>
+    </div>-->
 </div>
 
-@*<script type="text/javascript">
+<script type="text/javascript">
     $("#CodigoUnico").autocomplete({
         source: function (request, response) {
             $.ajax({
@@ -123,7 +123,7 @@
         },
         minLength: 1
     });
-</script>*@
+</script>
 
 @section Scripts {
     @Scripts.Render("~/Scripts/App/Solicitante.js")
@@ -138,13 +138,13 @@
         text-align: left;
     }
 
-    .cmbDatos {
+/*    .cmbDatos {
         width: 200px !important;
-    }
+    }*/
 
-    .txtDatos {
+/*    .txtDatos {
         width: 200px !important;
-    }
+    }*/
 
     .cmbTipo {
         width: 200px !important;
@@ -163,10 +163,10 @@
         width: 680px;
     }
     /*width: 780px;*/
-    .control-width3 {
+/*    .control-width3 {
         width: 160px;
         display: flex;
-    }
+    }*/
 
     .label-width3 {
         padding-left: 10px;
@@ -174,12 +174,12 @@
         width: 30px;
     }
 
-    .div-rowBTN {
+/*    .div-rowBTN {
         display: flex;
         padding-left: 10px;
         height: 25px;
         width: 750px;
-    }
+    }*/
 
     .label-width {
         text-align: left;
@@ -198,9 +198,9 @@
         width: 80px;
     }
 
-    .control-widthEL {
+/*    .control-widthEL {
         width: 100px;
-    }
+    }*/
 
     .control-width {
         width: 130px;
@@ -215,18 +215,18 @@
         width: 470px;
         display: flex;
     }
-    .control-width3 {
+/*    .control-width3 {
         width: 140px;
         display: flex;
-    }
+    }*/
 
-    .widthBtn1 {
+/*    .widthBtn1 {
         width: 90px;
-    }
+    }*/
 
-    .widthBtn2 {
+/*    .widthBtn2 {
         width: 210px;
-    }
+    }*/
 
     /*#tabs {
         width: 780px;

@@ -102,12 +102,14 @@ namespace DataLayer
             return result;
         }
 
-        public List<OrdenSolicitante> BuscarSolicitante(string cadena)
+        public List<OrdenSolicitante> BuscarSolicitante(string CodigoColegio, string Nombre, string ApePat, string ApeMat)
         {
             List<OrdenSolicitante> result = new List<OrdenSolicitante>();
-            var objCommand = GetSqlCommand("pNLM_MantenedorSolicitante");
-            InputParameterAdd.Int(objCommand, "iOperacion", 1);
-            InputParameterAdd.Varchar(objCommand, "cadena", cadena);
+            var objCommand = GetSqlCommand("pNLS_GetSolicitanteMantenedor");
+            InputParameterAdd.Varchar(objCommand, "CodigoColegio", CodigoColegio);
+            InputParameterAdd.Varchar(objCommand, "Nombres", Nombre);
+            InputParameterAdd.Varchar(objCommand, "ApePat", ApePat);
+            InputParameterAdd.Varchar(objCommand, "ApeMat", ApeMat);
             DataTable dataTable = Execute(objCommand);
             if (dataTable != null)
             {
@@ -119,7 +121,9 @@ namespace DataLayer
                         idSolicitante = Converter.GetInt(row, "IdSolicitnte"),
                         CodigoUnico = Converter.GetString(row, "CodigoColegio"),
                         Nombres = Converter.GetString(row, "Nombres"),
-                        Establecimiento = Converter.GetString(row, "Establecimiento")
+                        Establecimiento = Converter.GetString(row, "Establecimiento"),
+                        profesion = Converter.GetString(row, "profesion"),
+                        estado = Converter.GetInt(row,"estado")
                     };
                     result.Add(solicitante);
                 }
@@ -129,10 +133,8 @@ namespace DataLayer
 
         public OrdenSolicitante ListarSolicitante(int idSolicitante)
         {
-            var objCommand = GetSqlCommand("pNLM_MantenedorSolicitante");
-            InputParameterAdd.Int(objCommand, "iOperacion", 3);
+            var objCommand = GetSqlCommand("pNLS_GetSolicitantePorIdMantenedor");
             InputParameterAdd.Int(objCommand, "idSolicitante", idSolicitante);
-
             DataTable dataTable = Execute(objCommand);
             if (dataTable.Rows.Count == 0)
                 return null;
@@ -148,18 +150,19 @@ namespace DataLayer
                 apellidoMaterno = Converter.GetString(row, "ApeMat"),
                 correo = Converter.GetString(row, "Correo"),
                 Dni = Converter.GetString(row, "numeroDNI"),
-                Establecimiento = Converter.GetString(row, "nombre"),
+                Establecimiento = Converter.GetString(row, "Establecimiento"),
                 idProfesion = Converter.GetInt(row, "idProfesion"),
                 telefonoContacto = Converter.GetString(row, "Telefono"),
-                idEstablecimiento = Converter.GetInt(row, "idEstablecimiento")
+                idEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
+                estado = Converter.GetInt(row, "estado")
             };
         }
 
         public void UpdateSolicitante(int id, string codigoColegio, string Nombre, string ApePat, string ApeMat, 
-            string Correo, string dni, string telefono, int profesion, int idEstablecimiento, int idUsuario)
+            string Correo, string dni, string telefono, int profesion, int idEstablecimiento,int NewIdEstablecimiento, 
+            int idUsuario, int estado)
         {
-            var objCommand = GetSqlCommand("pNLM_MantenedorSolicitante");
-            InputParameterAdd.Int(objCommand, "iOperacion", 2);
+            var objCommand = GetSqlCommand("pNLU_UpdateSolicitanteMantenedor");
             InputParameterAdd.Int(objCommand, "idSolicitante", id);
             InputParameterAdd.Varchar(objCommand, "CodigoColegio", codigoColegio);
             InputParameterAdd.Varchar(objCommand, "Nombres", Nombre);
@@ -170,7 +173,9 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idProfesion", profesion);
             InputParameterAdd.Varchar(objCommand, "Telefono", telefono);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Int(objCommand, "NewIdEstablecimiento", NewIdEstablecimiento);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            InputParameterAdd.Int(objCommand, "estado", estado);
             ExecuteNonQuery(objCommand);
         }
     }
