@@ -82,6 +82,13 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno)
         {
+            var usuarioBl = new UsuarioBl();
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 1))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Paciente-1-Index");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             var fichaDal = new PacienteDal();
             var ficha = fichaDal.EstadoDescargaFicha();
             if (!ficha)
