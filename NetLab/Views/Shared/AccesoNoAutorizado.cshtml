@@ -1,0 +1,17 @@
+﻿
+@{
+    ViewBag.Title = "Acceso No Autorizado";
+}
+
+<div class="alert alert-danger">
+    <h1>
+        <i class="fa fa-ban"></i>
+        Estimado usuario, no cuentas con los permisos para acceder a esta ventana:
+        @Html.ActionLink("Continuar", "Logout", "Login")
+    </h1>
+    @*<div style="clear:both;"></div>
+    <h1>
+        <i class="fa fa-ban"></i>
+        Para volver al inicio: @Html.ActionLink("Click Aquí", "Index", "Home")
+    </h1>*@
+</div>

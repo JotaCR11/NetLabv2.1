@@ -149,7 +149,8 @@ function VerOrden(idOrden, Origen, Controlador) {
             $('#DataVerOrden2').html(result);
 
             $(".datepickerMaxValue").setDatePickerWithMaxValue();
-            LoadSolicitantesSearch();
+            //LoadSolicitantesSearch();
+            LoadSolicitantes();
             $(function () {
                 $("#tabs").tabs();
                 var hdnsolicitante = $("body #hdnsolicitante").val();

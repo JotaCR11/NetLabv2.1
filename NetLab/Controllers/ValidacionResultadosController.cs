@@ -31,6 +31,13 @@ namespace NetLab.Controllers
 
         public ActionResult Index()
         {
+            var usuarioBl = new UsuarioBl();
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 4))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-4-Index");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             var FechaDesde = DateTime.Parse(DateTime.Now.ToDefaultDateFormatString()).AddDays(-1).ToShortDateString().ToString();
             var FechaHasta = DateTime.Parse(DateTime.Now.ToDefaultDateFormatString()).ToShortDateString().ToString();
 
@@ -69,61 +76,72 @@ namespace NetLab.Controllers
         [HttpPost]
         public ActionResult Index(int? page, string esFechaRegistro, string fechaDesde, string fechaHasta, string nroDocumento, string nroOficio, string codigoOrden, string tipoOrden, string estadoResultado, string idEnfermedadFiltro, string hdnExamen, string ExamenFiltro)
         {
-            Session["validaciones"] = null;
-            ViewBag.IsSearch = true;
-
-            var fechaDesdeA = new DateTime();
-            var fechaHastaA = new DateTime();
-            var fechaRegistro = 0;
-            ViewBag.enfermedades = idEnfermedadFiltro;
-            ViewBag.examen = ExamenFiltro;
-            var fechaDesdeCriteria = fechaDesde ?? DateTime.Now.ToDefaultDateFormatString();
-            var fechaHastaCriteria = fechaHasta ?? DateTime.Now.ToDefaultDateFormatString();
-            if (!fechaDesdeCriteria.Equals(""))
-                fechaDesdeA = DateTime.ParseExact(fechaDesdeCriteria, "dd/MM/yyyy", CultureInfo.InvariantCulture);
-            if (!fechaHastaCriteria.Equals(""))
-                fechaHastaA = DateTime.ParseExact(fechaHastaCriteria, "dd/MM/yyyy", CultureInfo.InvariantCulture);
-
-            var fechaRegistroTmp = esFechaRegistro ?? string.Empty;
-            if (!fechaRegistroTmp.Equals(""))
-                fechaRegistro = int.Parse(fechaRegistroTmp);
-            else if (fechaDesdeCriteria.Equals("") || fechaHastaCriteria.Equals(""))
-                fechaRegistro = 0;
-            else if (!fechaDesdeCriteria.Equals("") && !fechaHastaCriteria.Equals(""))
+            try
             {
-                if (fechaDesdeA == fechaHastaA)
+                Session["validaciones"] = null;
+                ViewBag.IsSearch = true;
+
+                var fechaDesdeA = new DateTime();
+                var fechaHastaA = new DateTime();
+                var fechaRegistro = 0;
+                ViewBag.enfermedades = idEnfermedadFiltro;
+                ViewBag.examen = ExamenFiltro;
+                var fechaDesdeCriteria = fechaDesde ?? DateTime.Now.ToDefaultDateFormatString();
+                var fechaHastaCriteria = fechaHasta ?? DateTime.Now.ToDefaultDateFormatString();
+                if (!fechaDesdeCriteria.Equals(""))
+                    fechaDesdeA = DateTime.ParseExact(fechaDesdeCriteria, "dd/MM/yyyy", CultureInfo.InvariantCulture);
+                if (!fechaHastaCriteria.Equals(""))
+                    fechaHastaA = DateTime.ParseExact(fechaHastaCriteria, "dd/MM/yyyy", CultureInfo.InvariantCulture);
+
+                var fechaRegistroTmp = esFechaRegistro ?? string.Empty;
+                if (!fechaRegistroTmp.Equals(""))
+                    fechaRegistro = int.Parse(fechaRegistroTmp);
+                else if (fechaDesdeCriteria.Equals("") || fechaHastaCriteria.Equals(""))
+                    fechaRegistro = 0;
+                else if (!fechaDesdeCriteria.Equals("") && !fechaHastaCriteria.Equals(""))
                 {
-                    fechaHastaA.AddDays(1);
+                    if (fechaDesdeA == fechaHastaA)
+                    {
+                        fechaHastaA.AddDays(1);
+                    }
                 }
+
+                var codigoOrdenF = codigoOrden ?? string.Empty;
+                var nroOficioA = nroOficio ?? string.Empty;
+                var nroDocumentoA = nroDocumento ?? string.Empty;
+
+                var sEnfermedad = String.IsNullOrEmpty(idEnfermedadFiltro) || idEnfermedadFiltro == "" ? "0" : idEnfermedadFiltro;
+                var sExamen = String.IsNullOrEmpty(hdnExamen) || hdnExamen == "" ? Guid.Empty : Guid.Parse(hdnExamen);
+
+                var validaResultBl = new ValidaResultBl();
+                var validaciones = validaResultBl.GetValidaciones(Logueado.idUsuario, fechaRegistro, codigoOrdenF,
+                    fechaDesdeA, fechaHastaA, nroOficioA, nroDocumentoA, EstablecimientoSeleccionado.IdEstablecimiento, int.Parse(estadoResultado), int.Parse(sEnfermedad), sExamen);
+
+                if (validaciones == null)
+                {
+                    validaciones = new List<ValidaResult>();
+                }
+
+                ViewBag.TotalRegistros = validaciones == null ? 0 : validaciones.Count;
+                int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? validaciones.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
+
+                ViewBag.MostrarMensaje = validaciones.Count > maximaCantidadFilas;
+
+                ViewBag.ExamenFiltro = ExamenFiltro;
+                ViewBag.idExamenFiltro = hdnExamen;
+                Session["validaciones"] = validaciones;
+                // var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
+                // ViewBag.MotivosLiberacion = lista;
+                return View(validaciones.Take(maximaCantidadFilas).ToList());
+                //return View(validaciones);
             }
-
-            var codigoOrdenF = codigoOrden ?? string.Empty;
-            var nroOficioA = nroOficio ?? string.Empty;
-            var nroDocumentoA = nroDocumento ?? string.Empty;
-
-            var sEnfermedad = String.IsNullOrEmpty(idEnfermedadFiltro) || idEnfermedadFiltro == "" ? "0" : idEnfermedadFiltro;
-            var sExamen = String.IsNullOrEmpty(hdnExamen) || hdnExamen == "" ? Guid.Empty : Guid.Parse(hdnExamen);
-
-            var validaResultBl = new ValidaResultBl();
-            var validaciones = validaResultBl.GetValidaciones(Logueado.idUsuario, fechaRegistro, codigoOrdenF,
-                fechaDesdeA, fechaHastaA, nroOficioA, nroDocumentoA, EstablecimientoSeleccionado.IdEstablecimiento, int.Parse(estadoResultado), int.Parse(sEnfermedad), sExamen);
-
-            if(validaciones == null) {
-                validaciones = new List<ValidaResult>();
+            catch (Exception ex)
+            {
+                string test = ex.Message;
+                var usuariobl = new UsuarioBl();
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-4-Index2");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
-            
-            ViewBag.TotalRegistros = validaciones == null ? 0 : validaciones.Count;
-            int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? validaciones.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
-
-            ViewBag.MostrarMensaje = validaciones.Count > maximaCantidadFilas;
-
-            ViewBag.ExamenFiltro = ExamenFiltro;
-            ViewBag.idExamenFiltro = hdnExamen;
-            Session["validaciones"] = validaciones;
-            //var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
-            //ViewBag.MotivosLiberacion = lista;
-            return View(validaciones.Take(maximaCantidadFilas).ToList());
-            //return View(validaciones);
         }
 
         /// <summary>
@@ -565,8 +583,8 @@ namespace NetLab.Controllers
             try
             {
                 //var motivoarray = JsonConvert.DeserializeObject<List<int>>(motivo);
-                IngresoResultadosBl ordenBl = new IngresoResultadosBl();
-                ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol);
+                //IngresoResultadosBl ordenBl = new IngresoResultadosBl();
+                //ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol);
                 var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
 
                 //if (liberador.Celular != "")

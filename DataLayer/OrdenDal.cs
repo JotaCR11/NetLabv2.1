@@ -1101,7 +1101,7 @@ namespace DataLayer
             {
                 var odc = new OrdenDatoClinico
                 {
-                    Enfermedad = enfermedad,
+                    Enfermedad = enfermedad ?? item.Enfermedad,
                     Dato = new Dato
                     {
                         IdDato = item.Dato.IdDato,
@@ -1109,7 +1109,8 @@ namespace DataLayer
                         IdTipo = item.Dato.IdTipo,
                         ListaDato = item.Dato.ListaDato,
                         Prefijo = item.Dato.Prefijo
-                    }
+                    },
+                    idCategoriaDato = item.idCategoriaDato
                 };
 
                 if (categoriaDato != null && categoriaDato.OrdenDatoClinicoList.Any() && categoriaDato.OrdenDatoClinicoList.Any(x=> x.Dato.IdDato == odc.Dato.IdDato))
@@ -1123,7 +1124,37 @@ namespace DataLayer
                 todosODC.Add(odc);
             }
 
-            if(categoriaDato != null) categoriaDato.OrdenDatoClinicoList = todosODC;
+            if (categoriaDato != null)
+            {
+                categoriaDato.OrdenDatoClinicoList = todosODC;
+            }
+            else
+            {
+                orden.enfermedadList = todosODC.Select(x => x.Enfermedad).GroupBy(g=> g.idEnfermedad).Select(x=> x.First()).ToList();
+
+                orden.enfermedadList.ForEach(x =>
+                {
+                    var objCommandenf = GetSqlCommand("pNLS_NombreEnfermedadPorId");
+                    InputParameterAdd.Int(objCommandenf, "idenfermedad", x.idEnfermedad);
+                    DataTable dataTable = Execute(objCommandenf);
+                    foreach (DataRow row in dataTable.Rows)
+                    {
+                        x.nombre = Converter.GetString(row, "nombre");
+                    }
+
+                    x.categoriaDatoList = listaCategoriaDatos.Where(cd => cd.OrdenDatoClinicoList.Select(s => s.Enfermedad.idEnfermedad).Contains(x.idEnfermedad)).ToList();
+                });
+
+                orden.enfermedadList.SelectMany(x => x.categoriaDatoList).ToList().ForEach(cd =>
+                 {
+                     cd.OrdenDatoClinicoList = todosODC.Where(x => x.idCategoriaDato == cd.IdCategoriaDato).ToList();
+                 });
+
+                //categoriaDato = new CategoriaDato
+                //{
+                //    OrdenDatoClinicoList = todosODC
+                //};
+            }
 
             #endregion
 
@@ -3704,7 +3735,7 @@ namespace DataLayer
             using (var datoClinicoDal = new DatoClinicoDal())
             {
                 var datos = datoClinicoDal.GetDatoByCategoria(idCategoria, idExamen);
-
+                
                 datos.ForEach(d => d.ListaDato = GetLista(d.IdListaDato));
 
                 List<OrdenDatoClinico> ordenDatoClinicoList = new List<OrdenDatoClinico>();
@@ -3718,7 +3749,6 @@ namespace DataLayer
                     ordenDatoClinico.noPrecisa = noPrceisa;
                     ordenDatoClinico.Enfermedad = new Enfermedad();
                     ordenDatoClinico.Enfermedad.idEnfermedad = idEnfermedad;
-
                     ordenDatoClinicoList.Add(ordenDatoClinico);
                 }
 

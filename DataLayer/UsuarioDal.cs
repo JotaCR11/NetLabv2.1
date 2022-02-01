@@ -1254,5 +1254,25 @@ namespace DataLayer
 
             return resultado;
         }
+
+        public bool VerificarUsuarioActivoPorBandeja(int idusuario, int tipoacceso)
+        {
+            var objCommand = GetSqlCommand("pNLS_VerificarUsuarioActivoPorBandeja");
+            InputParameterAdd.Int(objCommand, "idusuario", idusuario);
+            InputParameterAdd.Int(objCommand, "tipoacceso", tipoacceso);
+
+            var dataTable = Execute(objCommand);
+
+            return dataTable.Rows.Count == 0 ? false : !(Converter.GetInt(dataTable.Rows[0], "acceso") == 0);
+        }
+
+        public Usuario RegistrarIntentoAccesoLog(int idusuario, string datoadicional)
+        {
+            var objCommand = GetSqlCommand("pNLI_RegistrarIntentoAccesoLog");
+            InputParameterAdd.Int(objCommand, "idUsuario", idusuario);
+            InputParameterAdd.Varchar(objCommand, "datoadicional", datoadicional);
+
+            return UsuarioConvertTo.Usuario(Execute(objCommand));
+        }
     }
 }

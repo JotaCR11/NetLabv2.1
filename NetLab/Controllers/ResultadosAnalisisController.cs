@@ -49,6 +49,13 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult Index(string codigoOrden = null, string estadoResultado = null)
         {
+            var usuarioBl = new UsuarioBl();
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 3))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             //ViewBag.IsSearch = false;
             //return View();
 
@@ -97,68 +104,78 @@ namespace NetLab.Controllers
         [HttpPost]
         public ActionResult Index(int? page, string esFechaRegistro, string esFechaRegistroRom,string fechaDesde, string fechaHasta, string nroDocumento, string nroOficio, string codigoOrden, string codigoMuestra, string estadoResultado, string idEnfermedadFiltro, string hdnExamen, string ExamenFiltro)
         {
-            Session["ordenes"] = null;
-            ViewBag.IsSearch = true;
-
-            var fechaDesdeA = new DateTime();
-            var fechaHastaA = new DateTime();
-            var estadoResultadoF = 0;
-
-            if (estadoResultado != null)
-                estadoResultadoF = int.Parse(estadoResultado);
-
-
-            //obtener idEstablecimiento            
-            var idEstablecimientoLogin = EstablecimientoSeleccionado.IdEstablecimiento;
-
-            var fechaDesdeCriteria = fechaDesde ?? string.Empty;
-            var fechaHastaCriteria = fechaHasta ?? string.Empty;
-
-            if (!fechaDesdeCriteria.Equals(""))
-                fechaDesdeA = DateTime.Parse(fechaDesdeCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
-            if (!fechaHastaCriteria.Equals(""))
-                fechaHastaA = DateTime.Parse(fechaHastaCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
-
-            var sEnfermedad = "0";
-            var sExamen = String.IsNullOrEmpty(hdnExamen) ? Guid.Empty : Guid.Parse(hdnExamen);
-            esFechaRegistro = string.IsNullOrEmpty(esFechaRegistro) ? "0" : esFechaRegistro;
-            var tipo = int.Parse(esFechaRegistro);
-
-            if (ExamenesByUsuario == null) return View();
-
-            var ordenBl = new IngresoResultadosBl();
-
-            var ordenes = ordenBl.GetOrdenMuestraResultadosByUser(
-                tipo, idEstablecimientoLogin, Logueado.idUsuario, nroDocumento, fechaDesdeA, fechaHastaA,
-                nroOficio, codigoOrden, codigoMuestra, estadoResultadoF, int.Parse(sEnfermedad), sExamen);
-
-            Session["ordenes"] = ordenes;
-
-            if (ordenes == null) return View();
-
-            ViewBag.TotalRegistros = ordenes.Count;
-            int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? ordenes.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
-
-            ViewBag.MostrarMensaje = ordenes.Count > maximaCantidadFilas;
-
-            ViewBag.page = page;
-            ViewBag.esFechaRegistro = esFechaRegistro;
-            ViewBag.fechaDesde = fechaDesde;
-            ViewBag.fechaHasta = fechaHasta;
-            ViewBag.nroDocumento = nroDocumento;
-            ViewBag.nroOficio = nroOficio;
-            ViewBag.codigoOrden = codigoOrden;
-            ViewBag.codigoMuestra = codigoMuestra;
-            ViewBag.ExamenFiltro = ExamenFiltro;
-            ViewBag.idExamenFiltro = hdnExamen;
-            ViewBag.EESSSeleccionado = idEstablecimientoLogin;
-            if (!string.IsNullOrEmpty(codigoOrden))
+            try
             {
-                ViewBag.estadoResultado = string.IsNullOrEmpty(codigoOrden) ? estadoResultadoF.ToString() : estadoResultado.ToString();
-            }
+                Session["ordenes"] = null;
+                ViewBag.IsSearch = true;
 
-            //return View(ordenes.Take(maximaCantidadFilas).ToList());
-            return View(ordenes);
+                var fechaDesdeA = new DateTime();
+                var fechaHastaA = new DateTime();
+                var estadoResultadoF = 0;
+
+                if (estadoResultado != null)
+                    estadoResultadoF = int.Parse(estadoResultado);
+
+
+                //obtener idEstablecimiento            
+                var idEstablecimientoLogin = EstablecimientoSeleccionado.IdEstablecimiento;
+
+                var fechaDesdeCriteria = fechaDesde ?? string.Empty;
+                var fechaHastaCriteria = fechaHasta ?? string.Empty;
+
+                if (!fechaDesdeCriteria.Equals(""))
+                    fechaDesdeA = DateTime.Parse(fechaDesdeCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+                if (!fechaHastaCriteria.Equals(""))
+                    fechaHastaA = DateTime.Parse(fechaHastaCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+
+                var sEnfermedad = "0";
+                var sExamen = String.IsNullOrEmpty(hdnExamen) ? Guid.Empty : Guid.Parse(hdnExamen);
+                esFechaRegistro = string.IsNullOrEmpty(esFechaRegistro) ? "0" : esFechaRegistro;
+                var tipo = int.Parse(esFechaRegistro);
+
+                if (ExamenesByUsuario == null) return View();
+
+                var ordenBl = new IngresoResultadosBl();
+
+                var ordenes = ordenBl.GetOrdenMuestraResultadosByUser(
+                    tipo, idEstablecimientoLogin, Logueado.idUsuario, nroDocumento, fechaDesdeA, fechaHastaA,
+                    nroOficio, codigoOrden, codigoMuestra, estadoResultadoF, int.Parse(sEnfermedad), sExamen);
+
+                Session["ordenes"] = ordenes;
+
+                if (ordenes == null) return View();
+
+                ViewBag.TotalRegistros = ordenes.Count;
+                int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? ordenes.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
+
+                ViewBag.MostrarMensaje = ordenes.Count > maximaCantidadFilas;
+
+                ViewBag.page = page;
+                ViewBag.esFechaRegistro = esFechaRegistro;
+                ViewBag.fechaDesde = fechaDesde;
+                ViewBag.fechaHasta = fechaHasta;
+                ViewBag.nroDocumento = nroDocumento;
+                ViewBag.nroOficio = nroOficio;
+                ViewBag.codigoOrden = codigoOrden;
+                ViewBag.codigoMuestra = codigoMuestra;
+                ViewBag.ExamenFiltro = ExamenFiltro;
+                ViewBag.idExamenFiltro = hdnExamen;
+                ViewBag.EESSSeleccionado = idEstablecimientoLogin;
+                if (!string.IsNullOrEmpty(codigoOrden))
+                {
+                    ViewBag.estadoResultado = string.IsNullOrEmpty(codigoOrden) ? estadoResultadoF.ToString() : estadoResultado.ToString();
+                }
+
+                //return View(ordenes.Take(maximaCantidadFilas).ToList());
+                return View(ordenes);
+            }
+            catch (Exception ex)
+            {
+                string test = ex.Message;
+                var usuariobl = new UsuarioBl();
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index2");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
         }
         /// <summary>
         /// Descripción: Action para obtener informacion de las muestras de la orden seleccionada.

@@ -674,5 +674,21 @@ namespace BusinessLayer
 
             return resultado;
         }
+
+        public bool VerificarUsuarioActivoPorBandeja(int idusuario, int tipoacceso)
+        {
+            using (var dal = new UsuarioDal())
+            {
+                return dal.VerificarUsuarioActivoPorBandeja(idusuario, tipoacceso);
+            }
+        }
+
+        public void RegistrarIntentoAccesoLog(int usuario, string datoadicional)
+        {
+            using (var dal = new UsuarioDal())
+            {
+                dal.RegistrarIntentoAccesoLog(usuario, datoadicional);
+            }
+        }
     }
 }

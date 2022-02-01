@@ -43,7 +43,7 @@
 
 @*<script src="~/Scripts/jquery.autocomplete.multiselect.js"></script>*@
 <link rel="stylesheet" href="~/Content/chosen.css">
-<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+@*<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">*@
 @using (Html.BeginForm("EditOrden", "Orden", FormMethod.Post, new { id = "frmOrden" }))
 {
     <input type="hidden" name="idOrden" value=@Html.Raw(Model.idOrden) />
