@@ -1947,20 +1947,25 @@ namespace DataLayer
         /// <param name="idOrdenMuestraRecepcion"></param>
         /// <param name="idUsuario"></param>
         /// /// <param name="estatusSol"></param>
-        public void SolicitaNvoIngresoResultados(Guid idOrdenExamen, int idUsuario, int estatusSol, List<int> motivo, string otromotivo, string comentarioadicional)
+        public void SolicitaNvoIngresoResultados(Guid idOrdenExamen, int idUsuario, int estatusSol)//, List<int> motivo, string otromotivo, string comentarioadicional)
         {
-            var objCommand = GetSqlCommand("pNLU_OrdenSolicitaIngresoResultados_v2");//pNLU_OrdenSolicitaIngresoResultados
+            //var objCommand = GetSqlCommand("pNLU_OrdenSolicitaIngresoResultados_v2");//pNLU_OrdenSolicitaIngresoResultados
+            //InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            //InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            //InputParameterAdd.Int(objCommand, "estatusSol", estatusSol);
+            ////InputParameterAdd.Int(objCommand, "lrmotivo", motivo);
+            //SqlParameter tvparam = objCommand.Parameters.AddWithValue("@lrmotivos", new MotivoLiberacionDataRecord(motivo));
+            //// these next lines are important to map the C# DataTable object to the correct SQL User Defined Type
+            //tvparam.SqlDbType = SqlDbType.Structured;
+            //tvparam.TypeName = "dbo.IdMotivoLR";
+            //InputParameterAdd.Varchar(objCommand, "lrotromotivo", otromotivo);
+            //InputParameterAdd.Varchar(objCommand, "lrcomentarioadicional", comentarioadicional);
+
+            //ExecuteNonQuery(objCommand);
+            var objCommand = GetSqlCommand("pNLU_OrdenSolicitaIngresoResultados");
             InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             InputParameterAdd.Int(objCommand, "estatusSol", estatusSol);
-            //InputParameterAdd.Int(objCommand, "lrmotivo", motivo);
-            SqlParameter tvparam = objCommand.Parameters.AddWithValue("@lrmotivos", new MotivoLiberacionDataRecord(motivo));
-            // these next lines are important to map the C# DataTable object to the correct SQL User Defined Type
-            tvparam.SqlDbType = SqlDbType.Structured;
-            tvparam.TypeName = "dbo.IdMotivoLR";
-            InputParameterAdd.Varchar(objCommand, "lrotromotivo", otromotivo);
-            InputParameterAdd.Varchar(objCommand, "lrcomentarioadicional", comentarioadicional);
-
             ExecuteNonQuery(objCommand);
         }
 

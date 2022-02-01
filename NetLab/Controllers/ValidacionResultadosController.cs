@@ -596,8 +596,8 @@ namespace NetLab.Controllers
             try
             {
                 //var motivoarray = JsonConvert.DeserializeObject<List<int>>(motivo);
-                //IngresoResultadosBl ordenBl = new IngresoResultadosBl();
-                //ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol);
+                IngresoResultadosBl ordenBl = new IngresoResultadosBl();
+                ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol);
                 var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
 
                 //if (liberador.Celular != "")
