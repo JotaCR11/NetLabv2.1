@@ -110,7 +110,7 @@ namespace NetLab.Controllers
         public ActionResult Index(int? page, string esFechaRegistro, string esFechaRegistroRom,string fechaDesde, string fechaHasta, string nroDocumento, string nroOficio, string codigoOrden, string codigoMuestra, string estadoResultado, string idEnfermedadFiltro, string hdnExamen, string ExamenFiltro)
         {
             var usuarioBl = new UsuarioBl();
-            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
             {
                 usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
