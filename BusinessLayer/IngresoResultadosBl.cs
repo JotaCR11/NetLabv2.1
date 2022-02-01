@@ -302,10 +302,10 @@ namespace BusinessLayer
         /// <returns></returns>
         public void SolicitaIngresoNvoResultados(Guid idOrdenExamen, int idUsuario, int estatusSol)
         {
-            using (var ordenMuestraDal = new OrdenMuestraDal())
-            {
-                ordenMuestraDal.SolicitaNvoIngresoResultados(idOrdenExamen, idUsuario, estatusSol);
-            }
+            //using (var ordenMuestraDal = new OrdenMuestraDal())
+            //{
+            //    ordenMuestraDal.SolicitaNvoIngresoResultados(idOrdenExamen, idUsuario, estatusSol);
+            //}
         }
 
         /// <summary>
