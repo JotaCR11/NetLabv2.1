@@ -31,6 +31,13 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult SearchRecepcion(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string mensajeregistro = "")
         {
+            var usuarioBl = new UsuarioBl();
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 1))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Paciente-1-SearchRecepcion");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             var fichaDal = new PacienteDal();
             var ficha = fichaDal.EstadoDescargaFicha();
             if (!ficha)

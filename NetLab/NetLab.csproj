@@ -1590,6 +1590,7 @@
     <Content Include="Views\PEED\_ResultadosAnteriores.cshtml" />
     <Content Include="Views\GestionPersonal\Induccion\ModeloFOR_CNSP_008.cshtml" />
     <Content Include="Views\OrdenCovid\Index.cshtml" />
+    <Content Include="Views\Shared\AccesoNoAutorizado.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
