@@ -81,5 +81,17 @@ namespace BusinessLayer
                 _solicitante.UpdateSolicitante(id, codigoColegio, Nombre, ApePat, ApeMat, Correo, dni, telefono,profesion,idEstablecimiento, NewIdEstablecimiento, idUsuario,estado);
             }
         }
+
+        public int AgregarSolicitante(int codigoColegio, string Nombre, string ApePat, string ApeMat,
+            string Correo, string dni, string telefono, int profesion, int idEstablecimiento, int idUsuario)
+        {
+            int valor = 0;
+            using (var SolicitanteDal = new SolicitanteDal())
+            {
+                valor = SolicitanteDal.AgregarSolicitante(codigoColegio, Nombre, ApePat, ApeMat, Correo, dni, 
+                    telefono, profesion, idEstablecimiento, idUsuario);
+            }
+            return valor;
+        }
     }
 }

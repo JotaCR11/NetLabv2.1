@@ -292,11 +292,11 @@ function AgregarSolicitante() {
     if (ok) {
         $.ajax(
             {
-                url: URL_BASE + "Orden/AddSolicitante",
+                url: URL_BASE + "Solicitante/AgregarSolicitante",
                 type: "POST",
                 data: JSON.stringify({
-                    DNI: Dni, codigoColegio: codigoColegio, ApePat: apellidoPaterno, ApeMat: apellidoMaterno, Nombre: Nombre,
-                    Correo: correo, profesion: idProfesion, laboratorio: idEstablecimiento, telefono: telefonoContacto
+                    codigoColegio: codigoColegio, Nombre: Nombre, ApePat: apellidoPaterno, ApeMat: apellidoMaterno,
+                    Correo: correo, DNI: Dni, telefono: telefonoContacto, profesion: idProfesion, laboratorio: idEstablecimiento
                 }),
                 contentType: "application/json; charset=utf-8",
                 success: function (result) {
@@ -311,5 +311,8 @@ function AgregarSolicitante() {
                 }
             }
         );
+    }
+    else {
+        jAlert(mensajeValidacion,'Alerta');
     }
 }
