@@ -95,7 +95,7 @@ namespace NetLab.Controllers
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
-            if(!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x=> x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            if(!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x=> x.URL.ToLower().Contains("paciente/index")))
             {
                 usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Paciente-1-Index-SessionPermisos");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
