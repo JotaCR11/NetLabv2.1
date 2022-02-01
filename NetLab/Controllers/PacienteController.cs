@@ -38,6 +38,12 @@ namespace NetLab.Controllers
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s=> s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Paciente-1-SearchRecepcion-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             var fichaDal = new PacienteDal();
             var ficha = fichaDal.EstadoDescargaFicha();
             if (!ficha)
@@ -86,6 +92,12 @@ namespace NetLab.Controllers
             if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 1))
             {
                 usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Paciente-1-Index");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            if(!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x=> x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Paciente-1-Index-SessionPermisos");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
