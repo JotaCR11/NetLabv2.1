@@ -153,11 +153,11 @@ function ActualizarSolicitante() {
         mensajeValidacion = mensajeValidacion + "\n- Nombre";
         ok = false;
     }
-    if (correo != "" && !validateEmail(correo)) {
+    if (Correo != "" && !validateEmail(correo)) {
         mensajeValidacion = mensajeValidacion + "\n- Correo ingresado es inválido";
         ok = false;
     }
-    if (idProfesion == 0) {
+    if (profesion == 0) {
         mensajeValidacion = mensajeValidacion + "\n- Profesión del solicitante";
         ok = false;
     }
