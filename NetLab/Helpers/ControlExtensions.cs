@@ -110,8 +110,8 @@ namespace NetLab.Helpers
             var idControl = "valueDato" + ordenDato.Enfermedad.idEnfermedad + ordenDato.Dato.IdDato;
             //Juan Muga habilitar ingreso de fecha manualmente - agregar clase dateOnly
             var html = !ordenDato.noPrecisa ? 
-                $"<input type = \"text\" id = \"{idControl}\" name = \"{idControl}\" value = \"{ordenDato.ValorString}\" placeholder = \"dd/mm/aaaa\" class=\"datepickerExtension dateOnly form-control\" onchange=\"return OnFechaInicioSintomasChange({idControl});\" autocomplete=\"off\" / >"
-                : $"<input type = \"text\" disabled=\"disabled\" id = {idControl} name = \"{idControl}\" value = \"{ordenDato.ValorString}\" placeholder = \"dd/mm/aaaa\" class=\"datepickerExtension dateOnly form-control\"  autocomplete=\"off\" />";
+                $"<input type = \"text\" id = \"{idControl}\" name = \"{idControl}\" value = \"{ordenDato.ValorString}\" placeholder = \"dd/mm/aaaa\" class=\"datepickerExtension  form-control\" onchange=\"return OnFechaInicioSintomasChange({idControl});\" autocomplete=\"off\" / >"
+                : $"<input type = \"text\" disabled=\"disabled\" id = {idControl} name = \"{idControl}\" value = \"{ordenDato.ValorString}\" placeholder = \"dd/mm/aaaa\" class=\"datepickerExtension  form-control\"  autocomplete=\"off\" />";
 
             return new MvcHtmlString(html);
         }
