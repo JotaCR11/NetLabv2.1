@@ -153,7 +153,7 @@ $(".nvoOpcionResultado").on("click", function (e) {
         autoOpen: false,
         resizable: false,
         draggable: true,
-        height: 200,
+        height: 350,
         width: 500,
         show: { effect: "drop", direction: "up" },
         modal: true,
