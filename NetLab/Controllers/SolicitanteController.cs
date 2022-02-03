@@ -132,5 +132,14 @@ namespace NetLab.Controllers
         {
             return PartialView("_Solicitante");
         }
+
+        public int AgregarSolicitante(int codigoColegio, string Nombre, string ApePat, string ApeMat,
+            string Correo, string dni, string telefono, int profesion, int idEstablecimiento)
+        {
+            int valor = 0;
+            SolicitanteBl result = new SolicitanteBl();
+            result.AgregarSolicitante(codigoColegio, Nombre, ApePat, ApeMat, Correo, dni, telefono, profesion, idEstablecimiento, Logueado.idUsuario);
+            return valor;
+        }
     }
 }

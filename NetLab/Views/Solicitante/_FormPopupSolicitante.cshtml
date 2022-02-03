@@ -11,43 +11,43 @@
         <div class="div-rowSol">
             @Html.Label("DNI:", new { @class = "label-width" })
             <div class="control-width" style="display:flex">
-                @Html.Editor("Dni", new { htmlAttributes = new { @class = "form-control ValidateLength simpleNumbersOnly" } })
+                @Html.Editor("Dni", new { htmlAttributes = new { @class = "form-control", @maxlength = "8", @onkeypress = "return isNumberKey(event)" } })
                 @Html.ValidationMessageFor(model => model.Solicitante.Dni, "", new { @class = "text-danger" })
                 @*<div class="obligatorio">
-                    <span>*</span>
-                </div>*@
+                        <span>*</span>
+                    </div>*@
             </div>
             <div class="label-width3"></div>
             @Html.Label("Código Profesional:", new { @class = "label-width2" })
             <div class="control-width2" style="display:flex">
-                @Html.Editor("codigoColegio", new { htmlAttributes = new { @class = "form-control ValidateLength simpleNumbersOnly" } })
+                @Html.Editor("codigoColegio", new { htmlAttributes = new { @class = "form-control", @onkeypress = "return isNumberKey(event)" } })
                 @Html.ValidationMessageFor(model => model.Solicitante.codigoColegio, "", new { @class = "text-danger" })
             </div>
             @*<div class="obligatorio">
-                <span>*</span>
-            </div>*@
+                    <span>*</span>
+                </div>*@
         </div>
     </div>
     <div class="form-group">
         <div class="div-rowSol">
             @Html.Label("Apellido Paterno:", new { @class = "label-width" })
             <div class="control-width" style="display: flex">
-                @Html.EditorFor(model => model.apellidoPaterno, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength lettersOnly" } })
+                @Html.EditorFor(model => model.apellidoPaterno, new { htmlAttributes = new { @class = "form-control" , @onkeypress = "return ValidaSoloLetras(event)" } })
                 @Html.ValidationMessageFor(model => model.apellidoPaterno, "", new { @class = "text-danger" })
             </div>
             <div class="label-width3"></div>
             @Html.Label("Apellido Materno:", new { @class = "label-width2" })
             <div class="control-width2" style="display: flex">
-                @Html.EditorFor(model => model.apellidoMaterno, new { htmlAttributes = new { @class = "form-control ValidateLength lettersOnly" } })
+                @Html.EditorFor(model => model.apellidoMaterno, new { htmlAttributes = new { @class = "form-control", @onkeypress = "return ValidaSoloLetras(event)" } })
                 @Html.ValidationMessageFor(model => model.apellidoMaterno, "", new { @class = "text-danger" })
             </div>
-        </div>        
+        </div>
     </div>
     <div class="form-group">
         <div class="div-rowSol">
             @Html.Label("Nombres:", new { @class = "label-width" })
             <div class="control-width" style="display: flex">
-                @Html.EditorFor(model => model.Nombres, new { htmlAttributes = new { @class = "form-control ValidateLength lettersOnly" } })
+                @Html.EditorFor(model => model.Nombres, new { htmlAttributes = new { @class = "form-control", @onkeypress = "return ValidaSoloLetras(event)" } })
                 @Html.ValidationMessageFor(model => model.Nombres, "", new { @class = "text-danger" })
             </div>
             <div class="label-width3"></div>
@@ -67,7 +67,7 @@
             <div class="label-width3"></div>
             @Html.Label("Telefono:", new { @class = "label-width2" })
             <div class="control-width2" style="display:flex">
-                @Html.Editor("telefono", new { htmlAttributes = new { @class = "form-control ValidateLength simpleNumbersOnly" } })
+                @Html.Editor("telefono", new { htmlAttributes = new { @class = "form-control", @maxlength = "9", @onkeypress = "return isNumberKey(event)" } })
                 @Html.ValidationMessageFor(model => model.Solicitante.telefonoContacto, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -89,11 +89,11 @@
         <div class="controlPopup" style="float: left">
 
             <button id="btnAgregarSolicitante" class="btn btn-default btn-sm" text-center"><span class="glyphicon glyphicon-ok "></span> Agregar</button>
-            
+
         </div>
         <div style="float: left" >-->
-            @*@Html.ActionLink("Cancelar", "Index", new { }, new { @class = "glyphicon glyphicon-remove" })*@
-            <!--<button type="button" class="btn btn-default btn-sm" text-center" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
+    @*@Html.ActionLink("Cancelar", "Index", new { }, new { @class = "glyphicon glyphicon-remove" })*@
+    <!--<button type="button" class="btn btn-default btn-sm" text-center" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
         </div>
 
     </div>-->
@@ -129,7 +129,7 @@
     @Scripts.Render("~/Scripts/App/Solicitante.js")
 }
 
- 
+
 
 <style type="text/css" media="all">
     .labelPopup {
@@ -138,11 +138,11 @@
         text-align: left;
     }
 
-/*    .cmbDatos {
+    /*    .cmbDatos {
         width: 200px !important;
     }*/
 
-/*    .txtDatos {
+    /*    .txtDatos {
         width: 200px !important;
     }*/
 
@@ -163,7 +163,7 @@
         width: 680px;
     }
     /*width: 780px;*/
-/*    .control-width3 {
+    /*    .control-width3 {
         width: 160px;
         display: flex;
     }*/
@@ -174,7 +174,7 @@
         width: 30px;
     }
 
-/*    .div-rowBTN {
+    /*    .div-rowBTN {
         display: flex;
         padding-left: 10px;
         height: 25px;
@@ -198,7 +198,7 @@
         width: 80px;
     }
 
-/*    .control-widthEL {
+    /*    .control-widthEL {
         width: 100px;
     }*/
 
@@ -211,20 +211,21 @@
         width: 140px;
         display: flex;
     }
-    .control-widthLong{
+
+    .control-widthLong {
         width: 470px;
         display: flex;
     }
-/*    .control-width3 {
+    /*    .control-width3 {
         width: 140px;
         display: flex;
     }*/
 
-/*    .widthBtn1 {
+    /*    .widthBtn1 {
         width: 90px;
     }*/
 
-/*    .widthBtn2 {
+    /*    .widthBtn2 {
         width: 210px;
     }*/
 

@@ -20,13 +20,13 @@
         <div class="div-rowSol">
             @Html.Label("DNI:", new { @class = "label-width" })
             <div class="control-width" style="display:flex">
-                @Html.EditorFor(model => model.Solicitante.Dni, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength lettersOnly", @id = "Dni" } })
+                @Html.EditorFor(model => model.Solicitante.Dni, new { htmlAttributes = new { @class = "form-control", @id = "Dni", @maxlength = "8", @onkeypress = "return isNumberKey(event)" }})
                 @Html.ValidationMessageFor(model => model.Solicitante.Dni, "", new { @class = "text-danger" })
             </div>
             <div class="label-width3"></div>
             @Html.Label("Código Profesional:", new { @class = "label-width2" })
             <div class="control-width2" style="display:flex">
-                @Html.EditorFor(model => model.Solicitante.CodigoUnico, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength lettersOnly", @id = "CodigoUnico" } })
+                @Html.EditorFor(model => model.Solicitante.CodigoUnico, new { htmlAttributes = new { @class = "form-control", @id = "CodigoUnico", @onkeypress = "return isNumberKey(event)" } })
                 @Html.ValidationMessageFor(model => model.Solicitante.CodigoUnico, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -35,13 +35,13 @@
         <div class="div-rowSol">
             @Html.Label("Apellido Paterno:", new { @class = "label-width" })
             <div class="control-width" style="display: flex">
-                @Html.EditorFor(model => model.Solicitante.apellidoPaterno, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength lettersOnly", @id = "apellidoPaterno" } })
+                @Html.EditorFor(model => model.Solicitante.apellidoPaterno, new { htmlAttributes = new { @class = "form-control", @id = "apellidoPaterno", @onkeypress = "return ValidaSoloLetras(event)" } })
                 @Html.ValidationMessageFor(model => model.Solicitante.apellidoPaterno, "", new { @class = "text-danger" })
             </div>
             <div class="label-width3"></div>
             @Html.Label("Apellido Materno:", new { @class = "label-width2" })
             <div class="control-width2" style="display: flex">
-                @Html.EditorFor(model => model.Solicitante.apellidoMaterno, new { htmlAttributes = new { @class = "form-control ValidateLength lettersOnly", @id = "apellidoMaterno" } })
+                @Html.EditorFor(model => model.Solicitante.apellidoMaterno, new { htmlAttributes = new { @class = "form-control", @id = "apellidoMaterno", @onkeypress = "return ValidaSoloLetras(event)" } })
                 @Html.ValidationMessageFor(model => model.Solicitante.apellidoMaterno, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -50,13 +50,13 @@
         <div class="div-rowSol">
             @Html.Label("Nombres:", new { @class = "label-width" })
             <div class="control-width" style="display: flex">
-                @Html.EditorFor(model => model.Solicitante.Nombres, new { htmlAttributes = new { @class = "form-control ValidateLength lettersOnly", @id = "Nombres" } })
+                @Html.EditorFor(model => model.Solicitante.Nombres, new { htmlAttributes = new { @class = "form-control", @id = "Nombres", @onkeypress = "return ValidaSoloLetras(event)" } })
                 @Html.ValidationMessageFor(model => model.Solicitante.Nombres, "", new { @class = "text-danger" })
             </div>
             <div class="label-width3"></div>
             @Html.Label("Correo:", new { @class = "label-width2" })
             <div class="control-width2" style="display:flex">
-                @Html.EditorFor(model => model.Solicitante.correo, new { htmlAttributes = new { @class = "form-control ValidateLength lettersOnly", @id = "correo" } })
+                @Html.EditorFor(model => model.Solicitante.correo, new { htmlAttributes = new { @class = "form-control ValidateLength", @id = "correo" } })
                 @Html.ValidationMessageFor(model => model.Solicitante.correo, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -81,7 +81,7 @@
             <div class="label-width3"></div>
             @Html.Label("Telefono:", new { @class = "label-width2" })
             <div class="control-width2" style="display:flex">
-                @Html.EditorFor(model => model.Solicitante.telefonoContacto, new { htmlAttributes = new { @class = "form-control ValidateLength lettersOnly", @id = "telefonoContacto" } })
+                @Html.EditorFor(model => model.Solicitante.telefonoContacto, new { htmlAttributes = new { @class = "form-control", @id = "telefonoContacto", @maxlength = "9", @onkeypress = "return isNumberKey(event)" } })
                 @Html.ValidationMessageFor(model => model.Solicitante.telefonoContacto, "", new { @class = "text-danger" })
             </div>
         </div>
