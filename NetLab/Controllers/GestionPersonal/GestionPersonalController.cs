@@ -405,10 +405,11 @@ namespace NetLab.Controllers
         }
         public string FinalizarProcesoInduccionPersonal(string idInduccionPersonal)
         {
+            //no funciona
             var xInduccion = new Induccion()
             {
                 idUsuarioInduccion = Logueado.idUsuario,
-                idPersonalInduccion = Guid.Parse(idInduccionPersonal)
+                idsPersonalInduccion = idInduccionPersonal
             };
             return _GestionPersonalBl.updatePersonalInduccionEspecifica(xInduccion);
         }
