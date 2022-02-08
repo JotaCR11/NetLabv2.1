@@ -371,6 +371,7 @@ namespace Core.Dominio.Repositorios
             //si es administrador del tipo de peec, va a mostrar todos los laboratorios evaluados por su establecimientoSeleccionado
             //si no es administrador del tipo de peec, SOLO mostrar como laboratorio evaluado = establecimientoSeleccionado
             var admin = permisos.Any(x => x.IdUsuario == usuarioLogueado && x.Peec == tipopeec && x.Administrador);
+            var eessAdmin = permisos.Where(x => x.IdUsuario == usuarioLogueado && x.Administrador).Select(x => x.IdEstablecimiento).ToList();
             //if (tipopeec == 1)//malaria
             //{
 
@@ -391,7 +392,7 @@ namespace Core.Dominio.Repositorios
                                           .Include(x => x.Panel)
                                           .Include(x => x.Panel.Evaluacion)
                                           .Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
-                                          .Where(x => (admin && x.Panel.Evaluacion.IdLaboratorioEvaluador == idEstablecimientoSeleccionado) || (!admin && x.IdLaboratorioEvaluado == idEstablecimientoSeleccionado))
+                                          .Where(x => (admin && eessAdmin.Contains(x.Panel.Evaluacion.IdLaboratorioEvaluador)) || (!admin && x.IdLaboratorioEvaluado == idEstablecimientoSeleccionado))
                                           .Where(x => (tipopeec == 1 && x.Panel.Evaluacion.IdEnfermedad == 1005682) || (tipopeec == 3 && x.Panel.Evaluacion.IdEnfermedad == 1005680))
                                           .OrderBy(x => x.Panel.IdEvaluacion)
                                           .OrderBy(x => x.IdPanel).ToList();

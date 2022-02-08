@@ -32,7 +32,7 @@
                 <td class="texto">@Html.DisplayFor(modelItem => item.TipoMuestra.nombre)
                 @Html.Hidden("idMuestra", idMuestra)</td>
                 @*Juan Muga - permitir ingreso manual en datepicker - sacar onkeydown="return false;"*@
-                <td style="text-align: center; vertical-align: middle">@Html.TextBox("fechaMuestra" + idMuestra, item.fechaColeccionToString, new { @class = "datepickerTelerik dateOnly form-control input-sm", style = "max-width:120px", autocomplete = "off" })</td>
+                <td style="text-align: center; vertical-align: middle">@Html.TextBox("fechaMuestra" + idMuestra, item.fechaColeccionToString, new { @class = "dateOnly form-control input-sm", style = "max-width:120px", autocomplete = "off" })</td>
                 <td style="text-align: center; vertical-align: middle">@Html.TextBox("horaMuestra" + idMuestra, item.horaColeccionToString, new { @class = "timepicker form-control input-sm", style = "max-width:80px" })</td>
                 @*JRCR-REQ01*@
              @*<td>
