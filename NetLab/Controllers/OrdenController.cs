@@ -676,8 +676,9 @@ namespace NetLab.Controllers
             //Si la enfermedad NO existe en la lista de agregados se agrega => SE AGREGA
             if (enfermedadListAgregados.FirstOrDefault(x => x.idEnfermedad == idEnfermedad) == null)
             {
-                var datoClinicoBl = new DatoClinicoBl();
-                var categoriaDatoList = datoClinicoBl.GetCategoriaByEnfermedad(idEnfermedad, IdProyecto, idExamen);
+                //var datoClinicoBl = new DatoClinicoBl();
+                //var categoriaDatoList = datoClinicoBl.GetCategoriaByEnfermedad(idEnfermedad, IdProyecto, idExamen);
+                var categoriaDatoList = ObtenerListaCategoriaDato(idEnfermedad, IdProyecto, idExamen);
 
                 if (enfermedad != null)
                 {
@@ -3890,6 +3891,38 @@ namespace NetLab.Controllers
         public void DelSessionOrdenFicha()
         {
             Session["orden2"] = null;
+        }
+
+        public List<CategoriaDato> ObtenerListaCategoriaDato(int idenfermedad, int idProyecto, string idExamen)
+        {
+            var resultados = new List<CategoriaDato>();
+            string nombreSession = string.Format("ListaCategoriaDatoEnf{0}Proy{1}Exam{2}", idenfermedad, idProyecto, idExamen);
+            if (Session[nombreSession] != null)
+            {
+                if (((List<CategoriaDato>)Session[nombreSession]).Any())
+                {
+                    resultados = (List<CategoriaDato>)Session[nombreSession];
+                }
+                else
+                {
+                    resultados = CargarListaCategoriaDato(idenfermedad, idProyecto, idExamen);
+                }
+            }
+            else
+            {
+                resultados = CargarListaCategoriaDato(idenfermedad, idProyecto, idExamen);
+            }
+
+            Session[nombreSession] = resultados;
+            return resultados;
+        }
+
+        public List<CategoriaDato> CargarListaCategoriaDato(int idenfermedad, int idProyecto, string idExamen)
+        {
+            var resultados = new List<CategoriaDato>();
+            var datoClinicoBl = new DatoClinicoBl();
+            resultados = datoClinicoBl.GetCategoriaByEnfermedad(idenfermedad, idProyecto, idExamen);
+            return resultados;
         }
     }
 }
