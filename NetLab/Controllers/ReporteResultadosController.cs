@@ -114,8 +114,16 @@ namespace NetLab.Controllers
                     Laboratorio = laboratorioUsuario,
                     Muestras = muestras,
                     Examenes = examenes,
-                    CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
-                };
+                    CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento,
+                    urlQr = Url.Content("~") + "QR/WFCodBar.aspx?barcode=" + ordenResultado.DocIdentidad +
+                    "&MODE=" + 1 +
+                    "&PFMT=" + 0 +
+                    "&IR=" + 20 +
+                    "&X=" + "0.300" +
+                    "&Left_Margin=" + "0.05" +
+                    "&Top_Margin=" + "0.05" +
+                    "&FORMAT=" + "GIF"
+            };
 
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
 
@@ -129,7 +137,7 @@ namespace NetLab.Controllers
                 {
                     vista = "ReporteResultadosDiabetes";
                 }
-
+                
                 ViewBag.idhla = idhla;
                 ViewBag.Secuenciacion = examenes.Where(x => x.idExamen.ToString().ToUpper() == idSecuenciacionGenomica).Count(); 
                 

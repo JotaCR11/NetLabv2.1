@@ -841,7 +841,15 @@
                 se informa valores de CT como dato referencial para fines que convenga.
             </div>
         }
-    </div>
+        @if (Model.Examenes.FirstOrDefault().idExamenAgrupado == 19)
+        {
+            <div class="divqr">
+                <div class="column-right" style="width:100%">
+                    <img src=@Model.urlQr />
+                </div>
+            </div>
+        }
+    
 
 
 </body>
@@ -903,5 +911,10 @@
         display: block;
         clear: both;
         page-break-after: always;
+    }
+
+    .divqr {
+        position: relative;
+        top: 4px !important;
     }
 </style>
