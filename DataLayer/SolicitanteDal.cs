@@ -185,8 +185,8 @@ namespace DataLayer
             int valor = 0;
             var objCommand = GetSqlCommand("pNLI_SolicitanteMantenedor");
             InputParameterAdd.Int(objCommand, "codigoColegio", codigoColegio);
-            InputParameterAdd.Varchar(objCommand, "ApeMat", ApePat);
-            InputParameterAdd.Varchar(objCommand, "ApePat", ApeMat);
+            InputParameterAdd.Varchar(objCommand, "ApeMat", ApeMat);
+            InputParameterAdd.Varchar(objCommand, "ApePat", ApePat);
             InputParameterAdd.Varchar(objCommand, "Nombres", Nombre);
             InputParameterAdd.Varchar(objCommand, "Correo", Correo);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);

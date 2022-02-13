@@ -134,11 +134,11 @@ namespace NetLab.Controllers
         }
 
         public int AgregarSolicitante(int codigoColegio, string Nombre, string ApePat, string ApeMat,
-            string Correo, string dni, string telefono, int profesion, int idEstablecimiento)
+            string Correo, string Dni, string telefono, int profesion, int laboratorio)
         {
             int valor = 0;
             SolicitanteBl result = new SolicitanteBl();
-            result.AgregarSolicitante(codigoColegio, Nombre, ApePat, ApeMat, Correo, dni, telefono, profesion, idEstablecimiento, Logueado.idUsuario);
+            valor = result.AgregarSolicitante(codigoColegio, Nombre, ApePat, ApeMat, Correo, Dni, telefono, profesion, laboratorio, Logueado.idUsuario);
             return valor;
         }
     }
