@@ -119,7 +119,7 @@ namespace NetLab.Controllers
                     "&MODE=" + 1 +
                     "&PFMT=" + 0 +
                     "&IR=" + 20 +
-                    "&X=" + "0.300" +
+                    "&X=" + "1.00" +
                     "&Left_Margin=" + "0.05" +
                     "&Top_Margin=" + "0.05" +
                     "&FORMAT=" + "GIF"
