@@ -47,8 +47,8 @@ namespace NetLab.Controllers
             var FechaDesde = DateTime.Parse(DateTime.Now.ToDefaultDateFormatString()).AddDays(-1).ToShortDateString().ToString();
             var FechaHasta = DateTime.Parse(DateTime.Now.ToDefaultDateFormatString()).ToShortDateString().ToString();
 
-            //var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
-            //ViewBag.MotivosLiberacion = lista;
+            var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
+            ViewBag.MotivosLiberacion = lista;
             //return Index(1, "1", FechaDesde, FechaHasta, "", "", "", "0", "10", "","", "");
             ViewBag.IsSearch = false;
             ViewBag.enfermedades = string.Empty;
@@ -143,8 +143,8 @@ namespace NetLab.Controllers
                 ViewBag.ExamenFiltro = ExamenFiltro;
                 ViewBag.idExamenFiltro = hdnExamen;
                 Session["validaciones"] = validaciones;
-                // var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
-                // ViewBag.MotivosLiberacion = lista;
+                var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
+                ViewBag.MotivosLiberacion = lista;
                 return View(validaciones.Take(maximaCantidadFilas).ToList());
                 //return View(validaciones);
             }
@@ -591,13 +591,13 @@ namespace NetLab.Controllers
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        public ActionResult SolicitaAUVerificador(Guid id, int estatusSol)
+        public ActionResult SolicitaAUVerificador(Guid id, int estatusSol, string motivo, string otromotivo, string comentarioadicional)
         {
             try
             {
-                //var motivoarray = JsonConvert.DeserializeObject<List<int>>(motivo);
+                var motivoarray = JsonConvert.DeserializeObject<List<int>>(motivo);
                 IngresoResultadosBl ordenBl = new IngresoResultadosBl();
-                ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol);
+                ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol, motivoarray, otromotivo, comentarioadicional);
                 var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
 
                 //if (liberador.Celular != "")
@@ -915,6 +915,20 @@ namespace NetLab.Controllers
             watch.Stop();
             new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", $" - Masivo - fin validacion - {comentarioList.Count} - tiempo transcurrido: {watch.ElapsedMilliseconds} ms ", infoData);
             return rpta;
+        }
+
+        public ActionResult EditarEESSOrigen(Guid id)
+        {
+            var bl = new IngresoResultadosBl();
+            var orden = bl.DatosOrden(id);
+
+            return PartialView("_EditarEESSOrigen", orden);
+        }
+
+        [HttpPost]
+        public ActionResult GuardarNuevoEESSOrigen(Guid ordenId, int establecimientoId)
+        {
+            return new EmptyResult();
         }
     }
 }

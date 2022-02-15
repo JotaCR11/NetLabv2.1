@@ -856,6 +856,8 @@ $(document).ready(function () {
     if (event.keyCode === 13) {
         iBuscarClick();
     }
+
+    
 });
 function HPacienteClick(NroDocumento) {
     debugger;

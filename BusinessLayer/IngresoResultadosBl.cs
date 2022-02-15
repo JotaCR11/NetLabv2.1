@@ -300,11 +300,11 @@ namespace BusinessLayer
         /// <param name="idUsuario"></param>
         /// /// <param name="estatusSol"></param>
         /// <returns></returns>
-        public void SolicitaIngresoNvoResultados(Guid idOrdenExamen, int idUsuario, int estatusSol)
+        public void SolicitaIngresoNvoResultados(Guid idOrdenExamen, int idUsuario, int estatusSol, List<int> motivo, string otromotivo, string comentarioadicional)
         {
             using (var ordenMuestraDal = new OrdenMuestraDal())
             {
-                ordenMuestraDal.SolicitaNvoIngresoResultados(idOrdenExamen, idUsuario, estatusSol);
+                ordenMuestraDal.SolicitaNvoIngresoResultados(idOrdenExamen, idUsuario, estatusSol, motivo, otromotivo, comentarioadicional);
             }
         }
 
