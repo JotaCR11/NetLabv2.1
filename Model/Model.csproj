@@ -77,6 +77,7 @@
     <Compile Include="DisaMant.cs" />
     <Compile Include="DTO\InsumoDTO.cs" />
     <Compile Include="Enums\EnumHelper.cs" />
+    <Compile Include="Enums\MotivoLiberacion.cs" />
     <Compile Include="Enums\ReporteEnums.cs" />
     <Compile Include="Enums\SolicitudExamenEnums.cs" />
     <Compile Include="Enums\TipoEstablecimiento.cs" />
@@ -204,6 +205,7 @@
     <Compile Include="ViewData\ExamenVd.cs" />
     <Compile Include="ViewData\OportunidadResultado.cs" />
     <Compile Include="ViewData\OrdenExamenResultadosVd.cs" />
+    <Compile Include="ViewData\OrdenLiberacionVd.cs" />
     <Compile Include="ViewData\OrdenMaterialVd.cs" />
     <Compile Include="ViewData\OrdenRecepcionDetalleVd.cs" />
     <Compile Include="ViewData\OrdenRecepcionVd.cs" />

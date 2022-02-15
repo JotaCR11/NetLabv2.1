@@ -1,0 +1,149 @@
+﻿@using System.Globalization
+@model Model.ViewData.OrdenIngresarResultadoVd
+
+@Html.HiddenFor(x=> x.idOrden)
+<h4 class="center">Orden de Análisis N° @Model.codigoOrden</h4>
+<div class="cont-line">
+    <div style="text-align: center;">
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Proyecto</label><br />
+                <span>@Model.nombreProyecto</span>
+            </div>
+        </div>
+
+        
+        <!--Establecimiento-->
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Fecha de Solicitud</label><br />
+                <span>@Model.fechaRegistro.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cont-line">
+    <div style="text-align: center;">
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Tipo - Nro. Documento</label><br />
+                <span>@Model.tipoDocumento @Model.nroDocumento</span>
+            </div>
+        </div>
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Nombres y Apellidos Paciente</label><br />
+                <span>@Model.nombrePaciente</span>
+            </div>
+        </div>
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Edad</label><br />
+                <span>@Model.edadPaciente</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cont-line">
+    <div style="text-align: center;">
+        <div class="col-xs-12 col-md-6 headerRegRes">
+            <div class="form-group">
+                <label>EESS/LAB de Origen</label><br />
+                <div class="col-xs-12 col-md-10">
+                    @*<input class="form-control autocomplete obligatorio-select" id="CodigoUnicoOrigen" name="CodigoUnicoOrigen" value="@Model.nombreEstablecimiento" placeholder="Seleccione el Establecimiento de origen" />*@
+                    @Html.TextBox("establecimientoorigenid-au", Model.nombreEstablecimiento, new { @class = "form-control" })
+                    @Html.Hidden("nuevoEESSOrigenId")
+                    @Html.HiddenFor(x => x.idEstablecimiento)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="linksForm" style="clear:both;">
+    <button class="btn btn-info" id="btnGuardarEditEESSOrigen"><span class="glyphicon glyphicon-floppy-disk"></span> Grabar </button>
+    <button class="btn btn-default" id="btnCerrarEditEESSOrigen"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
+</div>
+
+@section Scripts {
+    @*@Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")*@
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("body #establecimientoorigenid-au").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "Orden/GetEstablecimientosNew",
+                        type: 'GET',
+                        contentType: 'application/json',
+                        dataType: "json",
+                        //data: JSON.stringify({
+                        //    nombre: request.term
+                        //}),
+                        data: { Prefix: request.term },
+                        success: function (respdatos) {
+                            console.log("test: ", respdatos);
+                            response($.map(respdatos, function (item) {
+                                return { label: item.Nombre, value: item.IdEstablecimiento };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    //e.preventDefault();
+                    if ($("#idEstablecimiento").val() != i.item.value) {
+                        $("#nuevoEESSOrigenId").val(i.item.value);
+                        $("#establecimientoorigenid-au").val(i.item.label);
+                    }
+                },
+                minLength: 3
+            });
+
+            //$("#CodigoUnicoOrigen").autocomplete({
+            //    source: function (request, response) {
+            //        $.ajax({
+            //            url: URL_BASE + "Orden/GetEstablecimientosNew",
+            //            type: "POST",
+            //            dataType: "json",
+            //            contentType: "application/json; charset=utf-8",
+            //            data: "{ 'prefix': '" + request.term + "'}",
+            //            success: function (data) {
+            //                response($.map(data, function (item) {
+            //                    return { label: item.Nombre, value: item.IdEstablecimiento };
+            //                }))
+            //            }
+            //        })
+            //    },
+            //    select: function (e, i) {
+            //        e.preventDefault();
+            //        $("#hddDatoEESSOrigen").val(i.item.value);
+            //        $("#CodigoUnicoOrigen").val(i.item.label);
+            //        $("#idEstablecimientoFrecuente option:selected").prop("selected", false);
+            //    },
+            //    minLength: 3
+            //});
+
+            $("#btnGuardarEditEESSOrigen").click(function (e) {
+                e.preventDefault();
+                $("#btnGuardarEditEESSOrigen").prop("disabled", "disabled");
+                if ($("#idEstablecimiento").val() != $("#nuevoEESSOrigenId").val() && $("#nuevoEESSOrigenId").val() && $("#nuevoEESSOrigenId").val() != 0) {
+                    $.ajax({
+                        url: "/ValidacionResultados/GuardarNuevoEESSOrigen",
+                        type: "POST",
+                        cache: false,
+                        //data: JSON.stringify({}),
+                        data: {
+                            ordenId: $("#idOrden").val(),
+                            establecimientoId: $("#nuevoEESSOrigenId").val()
+                        },
+                        success: function (response) {
+                            $("#btnGuardarEditEESSOrigen").removeAttr("disabled");
+                            $("#btnBuscar.btnbuscarindex").click();
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}
