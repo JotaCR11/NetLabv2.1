@@ -178,5 +178,26 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "estado", estado);
             ExecuteNonQuery(objCommand);
         }
+
+        public int AgregarSolicitante(int codigoColegio, string Nombre, string ApePat, string ApeMat,
+            string Correo, string dni, string telefono, int profesion, int idEstablecimiento, int idUsuario)
+        {
+            int valor = 0;
+            var objCommand = GetSqlCommand("pNLI_SolicitanteMantenedor");
+            InputParameterAdd.Int(objCommand, "codigoColegio", codigoColegio);
+            InputParameterAdd.Varchar(objCommand, "ApeMat", ApeMat);
+            InputParameterAdd.Varchar(objCommand, "ApePat", ApePat);
+            InputParameterAdd.Varchar(objCommand, "Nombres", Nombre);
+            InputParameterAdd.Varchar(objCommand, "Correo", Correo);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Varchar(objCommand, "numeroDni", dni);
+            InputParameterAdd.Int(objCommand, "profesion", profesion);
+            InputParameterAdd.Varchar(objCommand, "telefono", telefono);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            OutputParameterAdd.Int(objCommand, "valor");
+            ExecuteNonQuery(objCommand);
+            valor = (int)objCommand.Parameters["@valor"].Value;
+            return valor;
+        }
     }
 }
