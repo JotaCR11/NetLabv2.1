@@ -1,7 +1,7 @@
 ﻿@using System.Globalization
 @model Model.ViewData.OrdenIngresarResultadoVd
 
-@Html.HiddenFor(x=> x.idOrden)
+@Html.HiddenFor(x => x.idOrden)
 <h4 class="center">Orden de Análisis N° @Model.codigoOrden</h4>
 <div class="cont-line">
     <div style="text-align: center;">
@@ -11,8 +11,12 @@
                 <span>@Model.nombreProyecto</span>
             </div>
         </div>
-
-        
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>EESS/LAB de Origen</label><br />
+                <span>@Model.nombreEstablecimiento</span>
+            </div>
+        </div>
         <!--Establecimiento-->
         <div class="block-line headerRegRes">
             <div class="form-group">
@@ -45,22 +49,21 @@
     </div>
 </div>
 <div class="cont-line">
-    <div style="text-align: center;">
-        <div class="col-xs-12 col-md-6 headerRegRes">
+    <div style="text-align: left;">
+        <div class="col-xs-12 col-md-12 headerRegRes">
             <div class="form-group">
-                <label>EESS/LAB de Origen</label><br />
-                <div class="col-xs-12 col-md-10">
-                    @*<input class="form-control autocomplete obligatorio-select" id="CodigoUnicoOrigen" name="CodigoUnicoOrigen" value="@Model.nombreEstablecimiento" placeholder="Seleccione el Establecimiento de origen" />*@
-                    @Html.TextBox("establecimientoorigenid-au", Model.nombreEstablecimiento, new { @class = "form-control" })
+                <label>EESS/LAB de Origen Nuevo</label><br />
+                <div class="ui-autocomplete1 col-md-10">
+                    @Html.TextBox("CodigoUnicoEdit", "", new { @class = "form-control" })
                     @Html.Hidden("nuevoEESSOrigenId")
                     @Html.HiddenFor(x => x.idEstablecimiento)
                 </div>
-            </div>
+            </div><br /><br />
         </div>
     </div>
 </div>
 
-<div class="linksForm" style="clear:both;">
+<div class="linksForm" style="clear:both; text-align:center">
     <button class="btn btn-info" id="btnGuardarEditEESSOrigen"><span class="glyphicon glyphicon-floppy-disk"></span> Grabar </button>
     <button class="btn btn-default" id="btnCerrarEditEESSOrigen"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
 </div>
@@ -68,37 +71,35 @@
 @section Scripts {
     @*@Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")*@
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
-
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/ValidacionResultados.js?updated={0}", new Random().Next(0, 999))))
     <script type="text/javascript">
         $(document).ready(function () {
-            $("body #establecimientoorigenid-au").autocomplete({
-                source: function (request, response) {
-                    $.ajax({
-                        url: URL_BASE + "Orden/GetEstablecimientosNew",
-                        type: 'GET',
-                        contentType: 'application/json',
-                        dataType: "json",
-                        //data: JSON.stringify({
-                        //    nombre: request.term
-                        //}),
-                        data: { Prefix: request.term },
-                        success: function (respdatos) {
-                            console.log("test: ", respdatos);
-                            response($.map(respdatos, function (item) {
-                                return { label: item.Nombre, value: item.IdEstablecimiento };
-                            }));
-                        }
-                    });
-                },
-                select: function (e, i) {
-                    //e.preventDefault();
-                    if ($("#idEstablecimiento").val() != i.item.value) {
-                        $("#nuevoEESSOrigenId").val(i.item.value);
-                        $("#establecimientoorigenid-au").val(i.item.label);
-                    }
-                },
-                minLength: 3
-            });
+            //$("CodigoUnicoOrigen2").autocomplete({
+            //    source: function (request, response) {
+            //        $.ajax({
+            //            url: URL_BASE + "Orden/GetLaboratoriosNew?prefix=" + request.term + "&ExamenVA=RomINS",
+            //            type: "POST",
+            //            dataType: "json",
+            //            contentType: "application/json; charset=utf-8",
+            //            success: function (data) {
+            //                console.log("this: ", this);
+            //                console.log("data: ", data);
+            //                response($.map(data, function (item) {
+            //                    return { label: item.Nombre, value: item.IdEstablecimiento };
+            //                }))
+            //            }
+            //        });
+            //    },
+            //    appendTo: "#autocompletedividEstablecimiento",
+            //    select: function (e, i) {
+            //        console.log(222);
+            //        e.preventDefault();
+            //        $("#nuevoEESSOrigenId").val(i.item.value);
+            //        $("#CodigoUnicoOrigen2").val(i.item.label);
+            //        //
+            //    },
+            //    minLength: 3
+            //});
 
             //$("#CodigoUnicoOrigen").autocomplete({
             //    source: function (request, response) {

@@ -902,6 +902,62 @@ $(document).ready(function () {
     //    }, { placeholder_text_single: "Seleccionar el Examen", no_results_text: "No existen coincidencias" });
     //});
     confirmDeleteHandler();
+
+    $(".btneditareessorigen").on("click", function (e) {
+        debugger;
+        e.preventDefault();
+        var url = $(this).attr("href");
+
+        $("#dialog-edit").dialog({
+            title: "REditar Establecimiento de Origens",
+            autoOpen: false,
+            resizable: false,
+            height: 'auto',
+            width: 1000,
+            position: {
+                my: "center top",
+                at: ("center top++" + (window.innerHeight * .1)),
+                collision: "none"
+            },
+            //fluid: true,
+            show: { effect: "drop", direction: "up" },
+            modal: true,
+            draggable: true,
+            open: function () {
+                $(this).load(url, function () {
+                    
+                    $("#CodigoUnicoEdit").autocomplete({
+                        source: function (request, response) {
+                            $.ajax({
+                                url: URL_BASE + "Orden/GetEstablecimientosNew",
+                                type: "POST",
+                                dataType: "json",
+                                contentType: "application/json; charset=utf-8",
+                                data: "{ 'prefix': '" + request.term + "'," + "'tipo': 1, 'Departamento': null, 'Provincia': null, 'Distrito': null }",
+                                success: function (data) {
+                                    response($.map(data, function (item) {
+                                        return { label: item.Nombre, value: item.IdEstablecimiento };
+                                    }));
+                                }
+                            });
+                        },
+                        select: function (e, i) {
+                            e.preventDefault();
+                            $("#nuevoEESSOrigenId").val(i.item.value);
+                            $("#CodigoUnicoEdit").val(i.item.label);
+                        },
+                        minLength: 3
+                    });
+                });
+            },
+            close: function () {
+                closeEditForm();
+            }
+        });
+
+        $("#dialog-edit").dialog("open");
+        return false;
+    });
 });
 
 function iBuscarClick() {
