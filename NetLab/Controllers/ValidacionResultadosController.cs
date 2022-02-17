@@ -925,9 +925,11 @@ namespace NetLab.Controllers
             return PartialView("_EditarEESSOrigen", orden);
         }
 
-        [HttpPost]
+        //[HttpPost]
         public ActionResult GuardarNuevoEESSOrigen(Guid ordenId, int establecimientoId)
         {
+            var bl = new OrdenBl();
+            bl.UpdateEESSorigenOrden(ordenId, establecimientoId, Logueado.idUsuario);
             return new EmptyResult();
         }
     }

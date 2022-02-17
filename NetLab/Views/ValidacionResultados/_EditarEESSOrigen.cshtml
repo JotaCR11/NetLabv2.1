@@ -64,7 +64,7 @@
 </div>
 
 <div class="linksForm" style="clear:both; text-align:center">
-    <button class="btn btn-info" id="btnGuardarEditEESSOrigen"><span class="glyphicon glyphicon-floppy-disk"></span> Grabar </button>
+    <button class="btn btn-info" id="btnGuardarEditEESSOrigen" onclick="GuardarEditEESSOrigen();"><span class="glyphicon glyphicon-floppy-disk"></span> Grabar </button>
     <button class="btn btn-default" id="btnCerrarEditEESSOrigen"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
 </div>
 
@@ -124,27 +124,6 @@
             //    },
             //    minLength: 3
             //});
-
-            $("#btnGuardarEditEESSOrigen").click(function (e) {
-                e.preventDefault();
-                $("#btnGuardarEditEESSOrigen").prop("disabled", "disabled");
-                if ($("#idEstablecimiento").val() != $("#nuevoEESSOrigenId").val() && $("#nuevoEESSOrigenId").val() && $("#nuevoEESSOrigenId").val() != 0) {
-                    $.ajax({
-                        url: "/ValidacionResultados/GuardarNuevoEESSOrigen",
-                        type: "POST",
-                        cache: false,
-                        //data: JSON.stringify({}),
-                        data: {
-                            ordenId: $("#idOrden").val(),
-                            establecimientoId: $("#nuevoEESSOrigenId").val()
-                        },
-                        success: function (response) {
-                            $("#btnGuardarEditEESSOrigen").removeAttr("disabled");
-                            $("#btnBuscar.btnbuscarindex").click();
-                        }
-                    });
-                }
-            });
         });
     </script>
 }

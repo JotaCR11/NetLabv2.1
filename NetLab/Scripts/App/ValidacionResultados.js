@@ -1577,34 +1577,55 @@ function CargarDTvalidacion() {
     $("#fechaValidacion").setDatePickerWithMaxValue();
 }
 
-$(".btneditareessorigen").on("click", function (e) {
-    e.preventDefault();
-    var url = $(this).attr("href");
+//$(".btneditareessorigen").on("click", function (e) {
+//    e.preventDefault();
+//    var url = $(this).attr("href");
 
-    $("#dialog-editeessorigen").dialog({
-        title: "Editar EESS Origen",
-        autoOpen: false,
-        resizable: false,
-        height: 'auto',
-        width: 1200,
-        position: {
-            my: "center top",
-            at: ("center top++" + (window.innerHeight * .1)),
-            collision: "none"
-        },
-        show: { effect: "drop", direction: "up" },
-        modal: true,
-        draggable: true,
-        open: function () {
-            $(this).load(url);
-            activeEdit = this;
-        },
-        close: function () {
-            $(this).dialog("close");
-        }
-    });
+//    $("#dialog-editeessorigen").dialog({
+//        title: "Editar EESS Origen",
+//        autoOpen: false,
+//        resizable: false,
+//        height: 'auto',
+//        width: 1200,
+//        position: {
+//            my: "center top",
+//            at: ("center top++" + (window.innerHeight * .1)),
+//            collision: "none"
+//        },
+//        show: { effect: "drop", direction: "up" },
+//        modal: true,
+//        draggable: true,
+//        open: function () {
+//            $(this).load(url);
+//            activeEdit = this;
+//        },
+//        close: function () {
+//            $(this).dialog("close");
+//        }
+//    });
 
-    //$("#dialog-edit").on('dialogclose', function () { alert(4); });
-    $("#dialog-editeessorigen").dialog("open");
-    return false;
-});
+//    //$("#dialog-edit").on('dialogclose', function () { alert(4); });
+//    $("#dialog-editeessorigen").dialog("open");
+//    return false;
+//});
+
+function GuardarEditEESSOrigen() {
+    debugger;
+    $("#btnGuardarEditEESSOrigen").prop("disabled", "disabled");
+    if ($("#idEstablecimiento").val() != $("#nuevoEESSOrigenId").val() && $("#nuevoEESSOrigenId").val() && $("#nuevoEESSOrigenId").val() != 0) {
+        $.ajax({
+            url: "/ValidacionResultados/GuardarNuevoEESSOrigen",
+            type: "POST",
+            cache: false,
+            //data: JSON.stringify({}),
+            data: {
+                ordenId: $("#idOrden").val(),
+                establecimientoId: $("#nuevoEESSOrigenId").val()
+            },
+            success: function (response) {
+                $("#btnGuardarEditEESSOrigen").removeAttr("disabled");
+                $("#btnBuscar.btnbuscarindex").click();
+            }
+        });
+    }
+}
