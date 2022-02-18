@@ -1609,23 +1609,37 @@ function CargarDTvalidacion() {
 //    return false;
 //});
 
-function GuardarEditEESSOrigen() {
+function GuardarEditEESSOrigen(idOrden,idOrdenExamen) {
     debugger;
     $("#btnGuardarEditEESSOrigen").prop("disabled", "disabled");
-    if ($("#idEstablecimiento").val() != $("#nuevoEESSOrigenId").val() && $("#nuevoEESSOrigenId").val() && $("#nuevoEESSOrigenId").val() != 0) {
-        $.ajax({
-            url: "/ValidacionResultados/GuardarNuevoEESSOrigen",
-            type: "POST",
-            cache: false,
-            //data: JSON.stringify({}),
-            data: {
-                ordenId: $("#idOrden").val(),
-                establecimientoId: $("#nuevoEESSOrigenId").val()
-            },
-            success: function (response) {
-                $("#btnGuardarEditEESSOrigen").removeAttr("disabled");
-                $("#btnBuscar.btnbuscarindex").click();
-            }
-        });
+    var idEstablecimiento = $("#idEstablecimiento").val();
+    var newIdEstablecimiento = $("#nuevoEESSOrigenId").val();
+
+    if (idEstablecimiento == newIdEstablecimiento) {
+        jAlert('Debe seleccionar un Establecimiento diferente al actual', 'Alerta');
+        return false;
     }
+    if (newIdEstablecimiento == 0 || newIdEstablecimiento == '') {
+        jAlert('Debe seleccionar un Establecimiento', 'Alerta');
+        return false;
+    }
+    
+    $.ajax({
+        url: "/ValidacionResultados/GuardarNuevoEESSOrigen",
+        type: "POST",
+        cache: false,
+        //data: JSON.stringify({}),
+        data: {
+            idOrden: idOrden,
+            idOrdenExamen: idOrdenExamen,
+            idEstablecimiento: $("#nuevoEESSOrigenId").val()
+        },
+        success: function (response) {
+            jAlert("Se editó el Establecimiento de Origen satisfactoriamente", "¡Alerta!", function () {
+                $("#btnGuardarEditEESSOrigen").removeAttr("disabled");
+                location.reload(true);
+            });
+            //$("#btnBuscar.btnbuscarindex").click();
+        }
+    });
 }

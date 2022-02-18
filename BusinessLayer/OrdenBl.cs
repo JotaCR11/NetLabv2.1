@@ -1229,11 +1229,11 @@ namespace BusinessLayer
             }
         }
 
-        public void UpdateEESSorigenOrden(Guid idOrden, int idEstablecimiento, int idUsuario)
+        public void UpdateEESSorigenOrden(Guid idOrden, Guid idOrdenExamen, int idEstablecimiento, int idUsuario)
         {
             using (var ordendal = new OrdenDal())
             {
-                ordendal.UpdateEESSorigenOrden(idOrden, idEstablecimiento, idUsuario);
+                ordendal.UpdateEESSorigenOrden(idOrden,idOrdenExamen, idEstablecimiento, idUsuario);
             }
         }
     }
