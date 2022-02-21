@@ -123,7 +123,7 @@ namespace NetLab.Controllers
             //    resultado = resultado.Substring(0, resultado.Length - 1) + "]}";
             //else
             //    resultado = resultado.Substring(0, resultado.Length) + "]}";
-            var resultado = solicitantes.Select(x => new { id = x.idSolicitante, text = string.Format("{0} - {1} {2} {3}", x.codigoColegio, x.apellidoPaterno, x.apellidoMaterno, x.Nombres) }).ToList();
+            var resultado = solicitantes.Select(x => new { id = x.idSolicitante, text = string.Format("{0} - {1} {2} {3} - {4}", x.codigoColegio, x.apellidoPaterno, x.apellidoMaterno, x.Nombres, x.Establecimiento) }).ToList();
 
             return Json(resultado, JsonRequestBehavior.AllowGet);
         }
