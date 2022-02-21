@@ -1604,6 +1604,7 @@
     <Content Include="Views\GestionPersonal\Induccion\ModeloFOR_CNSP_008.cshtml" />
     <Content Include="Views\OrdenCovid\Index.cshtml" />
     <Content Include="Views\Shared\AccesoNoAutorizado.cshtml" />
+    <Content Include="Views\ValidacionResultados\_EditarEESSOrigen.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

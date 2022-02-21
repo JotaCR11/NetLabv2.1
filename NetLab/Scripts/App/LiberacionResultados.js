@@ -158,3 +158,30 @@ $(document).ready(function () {
 function iBuscarClick() {
     document.getElementById("btnBuscar").click();
 }
+
+$("#btnLiberacionMasiva").click(function (e) {
+    e.preventDefault();
+    //('input[name="chckbxids"]:checked').each...
+    //$("#find-table input:checkbox:checked")
+    var ordenExamenIds = $("#tblliberacion input:checkbox:checked").map(function () {
+        return $(this).val();
+    }).get(); // <----
+    console.log("ordenExamenIds: ", ordenExamenIds);
+    console.log("Ids count", ordenExamenIds.length);
+    if (ordenExamenIds.length == 0) {
+        alert("Debe seleccionar al menos una orden");
+        return false;
+    } else {
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: URL_BASE + "LiberacionResultados/LiberarMasivo",
+            data: JSON.stringify({ ordenexamenids: ordenExamenIds }),
+            contentType: "application/json; charset=utf-8",
+            success: function () {
+                jAlert("Los resultados fueron liberados correctamente", "Aviso");
+                iBuscarClick();
+            }
+        });
+    }
+});

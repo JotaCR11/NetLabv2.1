@@ -65,6 +65,11 @@ namespace Model
         public string celular { get; set; }
         public string ExamenComun { get; set; }
         public DateTime fechaColeccion { get; set; }
+        public string MotivosLiberacion { get; set; }
+        public int IdMotivo { get; set; }
+        public string MotivosObservacion { get; set; }
+        public int ModificaEESSOrigen { get; set; }
+        public int ModificaResultado { get; set; }
     }
     [Serializable]
     public class ValidaResultadoMasivo

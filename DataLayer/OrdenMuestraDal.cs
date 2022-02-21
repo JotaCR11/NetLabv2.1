@@ -1947,26 +1947,26 @@ namespace DataLayer
         /// <param name="idOrdenMuestraRecepcion"></param>
         /// <param name="idUsuario"></param>
         /// /// <param name="estatusSol"></param>
-        public void SolicitaNvoIngresoResultados(Guid idOrdenExamen, int idUsuario, int estatusSol)//, List<int> motivo, string otromotivo, string comentarioadicional)
+        public void SolicitaNvoIngresoResultados(Guid idOrdenExamen, int idUsuario, int estatusSol, List<int> motivo, string otromotivo, string comentarioadicional)
         {
-            //var objCommand = GetSqlCommand("pNLU_OrdenSolicitaIngresoResultados_v2");//pNLU_OrdenSolicitaIngresoResultados
-            //InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
-            //InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
-            //InputParameterAdd.Int(objCommand, "estatusSol", estatusSol);
-            ////InputParameterAdd.Int(objCommand, "lrmotivo", motivo);
-            //SqlParameter tvparam = objCommand.Parameters.AddWithValue("@lrmotivos", new MotivoLiberacionDataRecord(motivo));
-            //// these next lines are important to map the C# DataTable object to the correct SQL User Defined Type
-            //tvparam.SqlDbType = SqlDbType.Structured;
-            //tvparam.TypeName = "dbo.IdMotivoLR";
-            //InputParameterAdd.Varchar(objCommand, "lrotromotivo", otromotivo);
-            //InputParameterAdd.Varchar(objCommand, "lrcomentarioadicional", comentarioadicional);
-
-            //ExecuteNonQuery(objCommand);
-            var objCommand = GetSqlCommand("pNLU_OrdenSolicitaIngresoResultados");
+            var objCommand = GetSqlCommand("pNLU_OrdenSolicitaIngresoResultados_v2");//pNLU_OrdenSolicitaIngresoResultados
             InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             InputParameterAdd.Int(objCommand, "estatusSol", estatusSol);
+            //InputParameterAdd.Int(objCommand, "lrmotivo", motivo);
+            SqlParameter tvparam = objCommand.Parameters.AddWithValue("@lrmotivos", new MotivoLiberacionDataRecord(motivo));
+            // these next lines are important to map the C# DataTable object to the correct SQL User Defined Type
+            tvparam.SqlDbType = SqlDbType.Structured;
+            tvparam.TypeName = "dbo.IdMotivoLR";
+            InputParameterAdd.Varchar(objCommand, "lrotromotivo", otromotivo);
+            InputParameterAdd.Varchar(objCommand, "lrcomentarioadicional", comentarioadicional);
+
             ExecuteNonQuery(objCommand);
+            //var objCommand = GetSqlCommand("pNLU_OrdenSolicitaIngresoResultados");
+            //InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            //InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            //InputParameterAdd.Int(objCommand, "estatusSol", estatusSol);
+            //ExecuteNonQuery(objCommand);
         }
 
         /// <summary>
@@ -3016,6 +3016,44 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "otromotivo", otromotivo);
             InputParameterAdd.Varchar(objCommand, "comentarioadicional", comentarioadicional);
             ExecuteNonQuery(objCommand);
+        }
+
+        public OrdenIngresarResultadoVd ObtenerDatosOrden(Guid idOrden)
+        {
+            var objCommand = GetSqlCommand("pNLS_DatosOrden");
+            InputParameterAdd.Guid(objCommand, "IdOrden", idOrden);
+
+            var dataOrdenMuestraMaterial = Execute(objCommand);
+
+            if (dataOrdenMuestraMaterial.Rows.Count == 0)
+                return null;
+
+            var orden = new OrdenIngresarResultadoVd();
+
+            for (var i = 0; i < dataOrdenMuestraMaterial.Rows.Count; i++)
+            {
+                var row = dataOrdenMuestraMaterial.Rows[i];
+
+                if (i != 0) continue;
+
+                orden.codigoOrden = row["codigoOrden"].ToString();
+                orden.nroOficio = row["nroOficio"].ToString();
+                orden.nroDocumento = row["nroDocumento"].ToString();
+                orden.nombrePaciente = row["nombrePaciente"] + " " + row["apellidoPaterno"] + " " + row["apellidoMaterno"];
+                orden.nombreEstablecimiento = row["nombreEstablecimiento"].ToString();
+                orden.idEstablecimiento = int.Parse(row["idEstablecimiento"].ToString());
+                orden.idOrden = Converter.GetGuid(row, "idOrden");
+                orden.codigoPaciente = row["codificacion"].ToString();
+                //orden.fechaNacimiento = DateTime.Parse(row["fechaNacimiento"].ToString());
+                orden.fechaNacimiento = (row["fechaNacimiento"]).ToString() != "" ? DateTime.Parse(row["fechaNacimiento"].ToString()) : DateTime.Parse("01/01/0001");
+                orden.fechaRegistro = DateTime.Parse(row["fechaRegistroOrden"].ToString());
+                orden.nombreProyecto = row["nombreProyecto"].ToString();
+                orden.Genero = int.Parse(row["genero"].ToString());
+                orden.edadPaciente = row["Edad"].ToString();
+
+            }
+
+            return orden;
         }
     }
 

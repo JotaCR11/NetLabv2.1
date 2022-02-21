@@ -3630,6 +3630,16 @@ namespace DataLayer
             return estado;
         }
 
+        public void UpdateEESSorigenOrden(Guid idOrden, Guid idOrdenExamen, int idEstablecimiento, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLU_UpdateEESSorigenOrden");
+            InputParameterAdd.Guid(objCommand, "idOrden", idOrden);
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            ExecuteNonQuery(objCommand);
+        }
+
         #region DatoClinicoBL
         public List<CategoriaDato> GetCategoriaByEnfermedad(int idEnfermedad, int idProyecto, string idExamen)
         {
