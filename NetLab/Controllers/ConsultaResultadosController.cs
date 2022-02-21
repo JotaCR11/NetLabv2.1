@@ -1561,29 +1561,13 @@ namespace NetLab.Controllers
             return View();
         }
 
-        [AllowAnonymous]
-        public ActionResult ObtenerDatosNominalesCovid(int esFechaRegistro, string fechaDesde, string fechaHasta, string codigoMuestra, string codigoOrden, string nroOficio)
+        public ActionResult ObtenerDatosNominalesCovid(int esFechaRegistro, string fechaDesde, string fechaHasta)
         {
             try
             {
                 ViewBag.IsSearch = true;
-                initFormData();
 
-                if (codigoMuestra == "")
-                {
-                    codigoMuestra = " ";
-                }
-                if (codigoOrden == "")
-                {
-                    codigoOrden = " ";
-                }
-
-                if (string.IsNullOrWhiteSpace(nroOficio))
-                {
-                    nroOficio = " ";
-                }
-
-                DateTime fechaDesdeA = DateTime.Parse("2016-01-01 00:00:00");
+                DateTime fechaDesdeA = DateTime.Parse("2022-01-01 00:00:00");
                 DateTime fechaHastaA = DateTime.Now;
 
                 var fechaDesdeCriteria = fechaDesde ?? string.Empty;
@@ -1594,23 +1578,21 @@ namespace NetLab.Controllers
                     fechaHastaA = DateTime.ParseExact(fechaHastaCriteria + " 23:59:59", "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
 
                 ConsultaResultadosBl ordenBl = new ConsultaResultadosBl();
-                List<OrdenIngresarResultadoVd> ordenes = new List<OrdenIngresarResultadoVd>();
 
-                ordenes = ordenBl.ObtenerDatosNominalesCovidPorUsuario(Logueado.idUsuario, esFechaRegistro, fechaDesde, fechaHasta, codigoMuestra, codigoOrden, nroOficio);
+                List<ConsultaDatosOCI> ordenes = new List<ConsultaDatosOCI>();
+
+                ordenes = ordenBl.ObtenerDatosNominalesCovidPorUsuario(Logueado.idUsuario, esFechaRegistro, fechaDesde, fechaHasta);
 
                 ViewBag.OrdenesList = ordenes;
 
-                Session["CER_OrdenesDatosNominales"] = ordenes;
+                Session["DatosNominalesCovid_OCI"] = ordenes;
 
-                ViewBag.tipoUsuario = Convert.ToString(Logueado.tipo);
-                ViewBag.TotalOrdenes = ordenes.Count;
-                int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]) ? ordenes.Count : int.Parse(ConfigurationManager.AppSettings["ConsultaOnlineVistaMaxRows"]);
-                return View("DatosNominalesCovid", ordenes.Take(maximaCantidadFilas));
+                return View("DatosNominalesCovid", ordenes);
             }
             catch (Exception ex)
             {
-                string datos = string.Format("Logueado.idUsuario:{0}, esFechaRegistro:{1}, fechaDesde:{2}, fechaHasta:{3}, codigoMuestra:{4}, codigoOrden:{5}, nroOficio:{6}.", Logueado.idUsuario, esFechaRegistro, fechaDesde, fechaHasta, codigoMuestra, codigoOrden, nroOficio);
-                new bsPage().LogError(ex, "LogNetLab", datos, " COnsultaResultadosController - ObtenerDatosNominalesCovid ");
+                string datos = string.Format("Logueado.idUsuario:{0}, esFechaRegistro:{1}, fechaDesde:{2}, fechaHasta:{3}.", Logueado.idUsuario, esFechaRegistro, fechaDesde, fechaHasta);
+                new bsPage().LogError(ex, "LogNetLab", datos, " ConsultaResultadosController - ObtenerDatosNominalesCovid ");
                 throw ex;
             }
         }
@@ -1619,128 +1601,45 @@ namespace NetLab.Controllers
         {
             try
             {
-                List<OrdenIngresarResultadoVd> ordenes = new List<OrdenIngresarResultadoVd>();
+                if (this.Session["DatosNominalesCovid_OCI"] == null) return View();
 
-                if (this.Session["CER_OrdenesDatosNominales"] != null)
+                List<ConsultaDatosOCI> ordenes = new List<ConsultaDatosOCI>();
+
+                if (this.Session["DatosNominalesCovid_OCI"] != null)
                 {
-                    ordenes = (List<OrdenIngresarResultadoVd>)this.Session["CER_OrdenesDatosNominales"];
+                    ordenes = (List<ConsultaDatosOCI>)this.Session["DatosNominalesCovid_OCI"];
                 }
 
                 DataTable dtExportData = new DataTable("dtExportData");
                 dtExportData = ConvertToDataTable(ordenes);
 
-                dtExportData.Columns.Remove("idOrden");
-                dtExportData.Columns.Remove("idPaciente");
-                dtExportData.Columns.Remove("idAnimal");
-                dtExportData.Columns.Remove("idCBS");
-                dtExportData.Columns.Remove("nombreEstablecimiento");
-                dtExportData.Columns.Remove("nroOficio");
-                dtExportData.Columns.Remove("codigoOrden");
-                dtExportData.Columns.Remove("nroDocumento");
-                dtExportData.Columns.Remove("tipoOrden");
-                dtExportData.Columns.Remove("idEstablecimiento");
-                dtExportData.Columns.Remove("estadoOrden");
-                dtExportData.Columns.Remove("fechaNacimiento");
-                dtExportData.Columns.Remove("fechaRegistro");
-                dtExportData.Columns.Remove("fechaSolicitud");
-                dtExportData.Columns.Remove("nombrePaciente");
-                dtExportData.Columns.Remove("edadPaciente");
-                dtExportData.Columns.Remove("edad");
-                dtExportData.Columns.Remove("nombreProyecto");
-                dtExportData.Columns.Remove("codigoPaciente");
-                dtExportData.Columns.Remove("EdadAnios");
-                dtExportData.Columns.Remove("Genero");
-                dtExportData.Columns.Remove("tipoDocumento");
-                dtExportData.Columns.Remove("nombreGenero");
-                dtExportData.Columns.Remove("idExamen");
-                dtExportData.Columns.Remove("nombreEnfermedad");
-                dtExportData.Columns.Remove("nombreExamen");
-                dtExportData.Columns.Remove("idLaboratorioProcesamiento");
-                dtExportData.Columns.Remove("codigoMuestra");
-                dtExportData.Columns.Remove("fechaRecepcion");
-                dtExportData.Columns.Remove("fechaColeccion");
-                dtExportData.Columns.Remove("metodoExamen");
-                dtExportData.Columns.Remove("status");
-                dtExportData.Columns.Remove("muestrasValidar");
-                dtExportData.Columns.Remove("muestrasPendientesRecepcion");
-                dtExportData.Columns.Remove("areas");
-                dtExportData.Columns.Remove("step");
-                dtExportData.Columns.Remove("ingresado");
-                dtExportData.Columns.Remove("validado");
-                dtExportData.Columns.Remove("liberado");
-                dtExportData.Columns.Remove("statusP");
-                dtExportData.Columns.Remove("conformeProceso");
-                dtExportData.Columns.Remove("estatusE");
-                dtExportData.Columns.Remove("ordenInfoListnew");
-                dtExportData.Columns.Remove("resultadosList");
-                dtExportData.Columns.Remove("MuestraConforme");
-                dtExportData.Columns.Remove("flagResultado");
-                dtExportData.Columns.Remove("conformeP");
-                dtExportData.Columns.Remove("UbigeoActual");
-                dtExportData.Columns.Remove("UbigeoReniec");
-                dtExportData.Columns.Remove("conEstatusE");
-                dtExportData.Columns.Remove("ConColor");
-                dtExportData.Columns.Remove("ConFechAddExamen");
-                dtExportData.Columns.Remove("error");
-                dtExportData.Columns.Remove("dias");
-                dtExportData.Columns.Remove("catalogo");
-                dtExportData.Columns.Remove("idOrdenExamen");
-                dtExportData.Columns.Remove("tipoExamen");
-                dtExportData.Columns.Remove("FechaSiembraCultivo");
-                dtExportData.Columns.Remove("ConDireccionPaciente");
-                dtExportData.Columns.Remove("Telefono");
-                dtExportData.Columns.Remove("ConnroOficio");
-                dtExportData.Columns.Remove("ConEstablecimientoLatitud");
-                dtExportData.Columns.Remove("ConEstablecimientoLongitud");
-                dtExportData.Columns.Remove("ConDocIdentidad");
-                dtExportData.Columns.Remove("ConnombrePaciente");
-                dtExportData.Columns.Remove("ConfechaNacimiento");
-                dtExportData.Columns.Remove("ConRedOrigen");
-                dtExportData.Columns.Remove("ConMicroRedOrigen");
-                dtExportData.Columns.Remove("ConDisaDestino");
-                dtExportData.Columns.Remove("ConRedDestino");
-                dtExportData.Columns.Remove("ConMicroRedDestino");
-                dtExportData.Columns.Remove("ConComponente");
-                dtExportData.Columns.Remove("ConHoraColeccion");
-                //dtExportData.Columns.Remove("ConFechaHoraRecepcionInsROM");
-                dtExportData.Columns.Remove("ConHoraRecepcionROM");
-                dtExportData.Columns.Remove("ConHoraRecepcionLab");
-                dtExportData.Columns.Remove("ConHoravalidado");
-                dtExportData.Columns.Remove("HoraRegistroOrden");
-                dtExportData.Columns.Remove("fechaRegistroRecepcionMuestra");
-                dtExportData.Columns.Remove("HoraRegistroRecepcionMuestra");
+                //dtExportData.Columns.Remove("fechaSolicitud");
+                //dtExportData.Columns.Remove("fechaColeccion");
+                //dtExportData.Columns.Remove("EstablecimientoOrigen");
+                //dtExportData.Columns.Remove("EstablecimientoDestino");
+                //dtExportData.Columns.Remove("TipoMuestra");
+                //dtExportData.Columns.Remove("nombreExamen");
+                //dtExportData.Columns.Remove("FechaRecepcionROM");
+                //dtExportData.Columns.Remove("codigoMuestra");
+                //dtExportData.Columns.Remove("FechaRecepcionLAB");
+                //dtExportData.Columns.Remove("fechaVerificacion");
+                //dtExportData.Columns.Remove("Resultado");
+                //dtExportData.Columns.Remove("Edad");
 
                 dtExportData.TableName = "Registros";
-                dtExportData.Columns[0].ColumnName = "Fecha Solicitud";
-                dtExportData.Columns[1].ColumnName = "Codigo Orden";
-                dtExportData.Columns[2].ColumnName = "Departamento EE.SS Origen";
-                dtExportData.Columns[3].ColumnName = "Provincia EE.SS Origen";
-                dtExportData.Columns[4].ColumnName = "Distrito EE.SS Origen";
-                dtExportData.Columns[5].ColumnName = "Disa EE.SS Origen";
-                dtExportData.Columns[6].ColumnName = "Institucion Origen";
-                dtExportData.Columns[7].ColumnName = "EE.SS Origen";
-                dtExportData.Columns[8].ColumnName = "Departamento EE.SS Destino";
-                dtExportData.Columns[9].ColumnName = "Provincia EE.SS Destino";
-                dtExportData.Columns[10].ColumnName = "Distrito EE.SS Destino";
-                dtExportData.Columns[11].ColumnName = "EE.SS Destino";
-                dtExportData.Columns[12].ColumnName = "Codigo Muestra";
-                dtExportData.Columns[13].ColumnName = "Tipo Muestra";
-                dtExportData.Columns[14].ColumnName = "Enfermedad";
-                dtExportData.Columns[15].ColumnName = "Nombre de Examen";
-                dtExportData.Columns[16].ColumnName = "Resultado";
-                dtExportData.Columns[17].ColumnName = "Muestra Conforme";
-                dtExportData.Columns[18].ColumnName = "Criterios de Rechazo";
-                dtExportData.Columns[19].ColumnName = "Observaciones de Rechazo";
-                dtExportData.Columns[20].ColumnName = "Fecha Colección";
-                dtExportData.Columns[21].ColumnName = "Fecha de Recepción ROM INS";
-                dtExportData.Columns[22].ColumnName = "Fecha de Recepción";
-                dtExportData.Columns[23].ColumnName = "Fecha Recepción LAB";
-                dtExportData.Columns[24].ColumnName = "Fecha Verificación";
-                dtExportData.Columns[25].ColumnName = "Fecha Registro de Orden";
-                dtExportData.Columns[26].ColumnName = "Estatus Resultados";
-                dtExportData.Columns[27].ColumnName = "Motivo";
-                dtExportData.Columns[28].ColumnName = "Edad";
-                dtExportData.Columns[29].ColumnName = "Genero";
+                dtExportData.Columns[0].ColumnName = "Fecha de solicitud de la muestra";
+                dtExportData.Columns[1].ColumnName = "Fecha de obtencion de la muestra";
+                dtExportData.Columns[2].ColumnName = "Establecimiento de Origen";
+                dtExportData.Columns[3].ColumnName = "Institucion que procesa la muestra - institucion de destino";
+                dtExportData.Columns[4].ColumnName = "Tipo de Muestra";
+                dtExportData.Columns[5].ColumnName = "Tipo de Examen";
+                dtExportData.Columns[6].ColumnName = "Fecha de recepción de muestra";
+                dtExportData.Columns[7].ColumnName = "Codigo de la Muestra";
+                dtExportData.Columns[8].ColumnName = "Fecha de recepción  laboratorio";
+                dtExportData.Columns[9].ColumnName = "Fecha de verificación";
+                dtExportData.Columns[10].ColumnName = "RESULTADO MEUSTRA /RECHAZO";
+                dtExportData.Columns[11].ColumnName = "Edad";
+
 
                 using (XLWorkbook wb = new XLWorkbook())
                 {
@@ -1796,7 +1695,7 @@ namespace NetLab.Controllers
                 var pacienteList = new List<Paciente>();
                 pacienteList = ListPacienteCoronavirus(0, documentoIdentidad, nombrePaciente, apePatPaciente, apeMatPaciente);
                 return View(pacienteList);
-            }            
+            }
         }
         [HttpPost]
         public ActionResult ConsultaResultadosCovid(Guid idPaciente)
@@ -1871,7 +1770,7 @@ namespace NetLab.Controllers
             ////return ExportarExcelResultados(dt);
             //return Json(resultado, JsonRequestBehavior.AllowGet);
         }
-        
+
         public ActionResult ConsultaExternaResultadoMinsaCentral(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
             ListaBl listaBl = new ListaBl();
@@ -1927,6 +1826,6 @@ namespace NetLab.Controllers
             ViewBag.tipo = tipoPage;
             return View("ConsultaResultadosMinsaCentral", pageOfPacientes);
         }
-        
+
     }
 }
