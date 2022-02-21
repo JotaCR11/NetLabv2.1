@@ -211,11 +211,11 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
 
         }
 
-        public List<OrdenIngresarResultadoVd> ObtenerDatosNominalesCovidPorUsuario(int idUsuario, int esFechaRegistro, string fechaDesde, string fechaHasta, string codigoMuestra, string codigoOrden, string nroOficio)
+        public List<ConsultaDatosOCI> ObtenerDatosNominalesCovidPorUsuario(int idUsuario, int esFechaRegistro, string fechaDesde, string fechaHasta)
         {
             using (var ordenDal = new OrdenDal())
             {
-                return ordenDal.ObtenerDatosNominalesCovidPorUsuario(idUsuario, esFechaRegistro, fechaDesde, fechaHasta, codigoMuestra, codigoOrden, nroOficio);
+                return ordenDal.ObtenerDatosNominalesCovidPorUsuarioOCI(idUsuario, esFechaRegistro, fechaDesde, fechaHasta);
             }
         }
 
