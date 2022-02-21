@@ -49,7 +49,7 @@
 
                 if (item.Dato.IdTipo == (int)Enums.TipoCampo.CHECKBOX)
                 {
-                @Html.Raw(item.ValorString.Equals("1") ? "Si" : "No")
+                @Html.Raw(!string.IsNullOrWhiteSpace(item.ValorString) && item.ValorString.Equals("1") ? "Si" : "No")
                 }
                 else if (item.Dato.IdTipo == (int)Enums.TipoCampo.COMBO)
                 {

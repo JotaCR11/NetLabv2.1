@@ -32,11 +32,11 @@ namespace BusinessLayer
                return SolicitanteDal.GetCodigoSolicitante(idSolicitante);
             }
         }
-        public bool GetCodigoSolicitantePorCodigo(string codigoColegio, int idEstablecimiento)
+        public bool GetCodigoSolicitantePorCodigo(string codigoColegio, int profesion)
         {
             using (var SolicitanteDal = new SolicitanteDal())
             {
-                return SolicitanteDal.GetCodigoSolicitantePorCodigo(codigoColegio,idEstablecimiento);
+                return SolicitanteDal.GetCodigoSolicitantePorCodigo(codigoColegio, profesion);
             }
         }
         public List<OrdenSolicitante> GetListaSolicitante(string textoBusqueda)
@@ -57,11 +57,11 @@ namespace BusinessLayer
             }
         }
 
-        public List<OrdenSolicitante> BuscarSolicitante(string cadena)
+        public List<OrdenSolicitante> BuscarSolicitante(string CodigoColegio, string Nombre, string ApePat, string ApeMat)
         {
             using (var solicitante = new SolicitanteDal())
             {
-                return solicitante.BuscarSolicitante(cadena);
+                return solicitante.BuscarSolicitante(CodigoColegio, Nombre, ApePat, ApeMat);
             }
         }
 
@@ -74,12 +74,24 @@ namespace BusinessLayer
         }
 
         public void UpdateSolicitante(int id, string codigoColegio, string Nombre, string ApePat, string ApeMat, 
-            string Correo, string dni, string telefono, int profesion,int idEstablecimiento, int idUsuario)
+            string Correo, string dni, string telefono, int profesion,int idEstablecimiento, int NewIdEstablecimiento, int idUsuario, int estado)
         {
             using (var _solicitante = new SolicitanteDal())
             {
-                _solicitante.UpdateSolicitante(id, codigoColegio, Nombre, ApePat, ApeMat, Correo, dni, telefono,profesion,idEstablecimiento,idUsuario);
+                _solicitante.UpdateSolicitante(id, codigoColegio, Nombre, ApePat, ApeMat, Correo, dni, telefono,profesion,idEstablecimiento, NewIdEstablecimiento, idUsuario,estado);
             }
+        }
+
+        public int AgregarSolicitante(int codigoColegio, string Nombre, string ApePat, string ApeMat,
+            string Correo, string dni, string telefono, int profesion, int idEstablecimiento, int idUsuario)
+        {
+            int valor = 0;
+            using (var SolicitanteDal = new SolicitanteDal())
+            {
+                valor = SolicitanteDal.AgregarSolicitante(codigoColegio, Nombre, ApePat, ApeMat, Correo, dni, 
+                    telefono, profesion, idEstablecimiento, idUsuario);
+            }
+            return valor;
         }
     }
 }

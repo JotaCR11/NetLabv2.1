@@ -163,6 +163,7 @@ namespace NetLab.Controllers
             {
                 //ViewBag.SolicitanteId = solicitanteSeleccionado.FirstOrDefault().Value;
                 orden.solicitante = (string)Session["SolicitanteSeleccionadoId"];
+                ViewBag.SolicitanteId = (string)Session["SolicitanteSeleccionadoId"];
                 ViewBag.SolicitanteNombre = (string)Session["SolicitanteSeleccionadoNombre"];
                 var solicitanteListItem = new List<SelectListItem>();
                 solicitanteListItem.Add(new SelectListItem { Value = orden.solicitante, Text = ViewBag.SolicitanteNombre });
@@ -675,8 +676,9 @@ namespace NetLab.Controllers
             //Si la enfermedad NO existe en la lista de agregados se agrega => SE AGREGA
             if (enfermedadListAgregados.FirstOrDefault(x => x.idEnfermedad == idEnfermedad) == null)
             {
-                var datoClinicoBl = new DatoClinicoBl();
-                var categoriaDatoList = datoClinicoBl.GetCategoriaByEnfermedad(idEnfermedad, IdProyecto, idExamen);
+                //var datoClinicoBl = new DatoClinicoBl();
+                //var categoriaDatoList = datoClinicoBl.GetCategoriaByEnfermedad(idEnfermedad, IdProyecto, idExamen);
+                var categoriaDatoList = ObtenerListaCategoriaDato(idEnfermedad, IdProyecto, idExamen);
 
                 if (enfermedad != null)
                 {
@@ -1373,6 +1375,7 @@ namespace NetLab.Controllers
             {
                 //ViewBag.SolicitanteId = solicitanteSeleccionado.FirstOrDefault().Value;
                 orden.solicitante = (string)Session["SolicitanteSeleccionadoId"];
+                ViewBag.SolicitanteId = (string)Session["SolicitanteSeleccionadoId"];
                 ViewBag.SolicitanteNombre = (string)Session["SolicitanteSeleccionadoNombre"];
                 var solicitanteListItem = new List<SelectListItem>();
                 solicitanteListItem.Add(new SelectListItem { Value = orden.solicitante, Text = ViewBag.SolicitanteNombre });
@@ -2065,6 +2068,7 @@ namespace NetLab.Controllers
                             orden.codigoOrden = string.Empty;
                             Session["solicitante"] = orden.solicitante;
                             //orden.solicitante = (string)Session["SolicitanteSeleccionadoId"];
+                            ViewBag.SolicitanteId = (string)Session["SolicitanteSeleccionadoId"];
                             ViewBag.SolicitanteNombre = (string)Session["SolicitanteSeleccionadoNombre"];
 
                             var solicitanteListItem = new List<SelectListItem>();
@@ -2114,7 +2118,7 @@ namespace NetLab.Controllers
                 //LoadSolicitantes();
                 CargaUbigeoEstablecimiento();
                 string codificacionFinalizar = string.Empty;
-                var guardarfinalizar = Request.Form["GuardarFinalizar"];
+                //var guardarfinalizar = Request.Form["GuardarFinalizar"];
                 //orden.file = (Request.Form["Archivo"]!="")? Convert.FromBase64String(Request.Form["Archivo"]):null;
 
                 //var _procedencia = Request.Form["procPaciente"];
@@ -2602,6 +2606,14 @@ namespace NetLab.Controllers
                             ViewBag.existeError = "S";
                             orden.codigoOrden = string.Empty;
                             codigoOrdenTmp = string.Empty;
+                            try
+                            {
+                                ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+                            }
+                            catch (Exception ex)
+                            {
+                                ViewBag.ActivoValidaciones = 1;
+                            }
                             return View("New", orden);
                         }
                         //Juan Muga - Fin - 01/10/2018
@@ -2611,6 +2623,14 @@ namespace NetLab.Controllers
                             ViewBag.existeError = "S";
                             orden.codigoOrden = string.Empty;
                             codigoOrdenTmp = string.Empty;
+                            try
+                            {
+                                ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+                            }
+                            catch (Exception ex)
+                            {
+                                ViewBag.ActivoValidaciones = 1;
+                            }
                             return View("New", orden);
                         }
                         //if (tipoRegistro == TipoRegistroOrden.SOLO_ORDEN_MUESTRA && ExisteCodigoMuestraVacio(ordenMuestraListAgregados))
@@ -2626,6 +2646,14 @@ namespace NetLab.Controllers
                             ViewBag.existeError = "S";
                             orden.codigoOrden = string.Empty;
                             codigoOrdenTmp = string.Empty;
+                            try
+                            {
+                                ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+                            }
+                            catch (Exception ex)
+                            {
+                                ViewBag.ActivoValidaciones = 1;
+                            }
                             return View("New", orden);
                         }
 
@@ -2641,10 +2669,20 @@ namespace NetLab.Controllers
                             {
                                 //ViewBag.SolicitanteId = solicitanteSeleccionado.FirstOrDefault().Value;
                                 orden.solicitante = (string)Session["SolicitanteSeleccionadoId"];
+                                ViewBag.SolicitanteId = (string)Session["SolicitanteSeleccionadoId"];
                                 ViewBag.SolicitanteNombre = (string)Session["SolicitanteSeleccionadoNombre"];
                                 var solicitanteListItem = new List<SelectListItem>();
                                 solicitanteListItem.Add(new SelectListItem { Value = orden.solicitante, Text = ViewBag.SolicitanteNombre });
                                 ViewBag.Solicitantes = solicitanteListItem;
+                            }
+
+                            try
+                            {
+                                ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+                            }
+                            catch (Exception ex)
+                            {
+                                ViewBag.ActivoValidaciones = 1;
                             }
                             return View("New", orden);
                         }
@@ -2755,6 +2793,15 @@ namespace NetLab.Controllers
                         else
                         {
                             //en que casos entraria aqui???
+                            try
+                            {
+                                ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+                            }
+                            catch (Exception ex)
+                            {
+                                ViewBag.ActivoValidaciones = 1;
+                            }
+
                             return View(vista, orden);
                         }
                     }
@@ -2788,6 +2835,14 @@ namespace NetLab.Controllers
                         if (!string.IsNullOrEmpty(ValidacionDatoClinico))
                         {
                             ViewBag.textoRegistro = ValidacionDatoClinico;
+                            try
+                            {
+                                ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+                            }
+                            catch (Exception ex)
+                            {
+                                ViewBag.ActivoValidaciones = 1;
+                            }
                             return View("New", orden);
                         }
                         //Juan Muga - Fin - 01/10/2018
@@ -2795,6 +2850,14 @@ namespace NetLab.Controllers
                         {
                             ViewBag.textoRegistro = "Ingrese el código de muestra en todos los tipos de muestra";
                             ViewBag.existeError = "S";
+                            try
+                            {
+                                ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+                            }
+                            catch (Exception ex)
+                            {
+                                ViewBag.ActivoValidaciones = 1;
+                            }
                             return View("New", ordenSession);
                         }
 
@@ -2803,6 +2866,14 @@ namespace NetLab.Controllers
                         {
                             ViewBag.textoRegistro = "La orden contiene código(s) de muestra inválido(s).";
                             ViewBag.existeError = "S";
+                            try
+                            {
+                                ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+                            }
+                            catch (Exception ex)
+                            {
+                                ViewBag.ActivoValidaciones = 1;
+                            }
                             return View("New", ordenSession);
                         }
                         else
@@ -2822,12 +2893,28 @@ namespace NetLab.Controllers
                                 {
                                     ViewBag.textoRegistro = "Ingrese el código de muestra en todos los tipos de muestra";
                                     ViewBag.existeError = "S";
+                                    try
+                                    {
+                                        ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        ViewBag.ActivoValidaciones = 1;
+                                    }
                                     return View("New", ordenSession);
                                 }
                                 if (ordenSession.ordenMuestraList.Any(x => ValidaCodificacion(x.MuestraCodificacion.codificacion, ordenSession.idEstablecimiento, x.ordenExamenList, tipoRegistro)))
                                 {
                                     ViewBag.textoRegistro = "La orden contiene código(s) de muestra inválido(s).";
                                     ViewBag.existeError = "S";
+                                    try
+                                    {
+                                        ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        ViewBag.ActivoValidaciones = 1;
+                                    }
                                     return View("New", ordenSession);
                                 }
                                 //ordenSession.ordenMuestraList.First().MuestraCodificacion.codificacion = codificacionFinalizar;
@@ -2882,6 +2969,15 @@ namespace NetLab.Controllers
                         else
                         {
                             ViewBag.textoRegistro = ordenBl.ErrorMessage;
+                            try
+                            {
+                                ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+                            }
+                            catch (Exception ex)
+                            {
+                                ViewBag.ActivoValidaciones = 1;
+                            }
+
                             return View("New", ordenSession);
                         }
 
@@ -2904,6 +3000,16 @@ namespace NetLab.Controllers
                 if (orden != null && orden.Paciente != null)
                 {
                     idpaciente = orden.Paciente.IdPaciente.ToString();
+                }
+
+                try
+                {
+                    var ordenBl = new OrdenBl();
+                    ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionCrearOrden() ? 1 : 0;
+                }
+                catch (Exception exx)
+                {
+                    ViewBag.ActivoValidaciones = 1;
                 }
 
                 string stringObj = string.Format(" - idpaciente: {0} - idUsuario: {1} - idEstablecimiento: {2}", idpaciente, ((Usuario)Session["UsuarioLogin"]).idUsuario, idEstablecimiento);
@@ -2993,9 +3099,9 @@ namespace NetLab.Controllers
             return PartialView("_Solicitante");
         }
 
-        public bool ValidarCodigoColegio(string codigoColegio, int idEstablecimiento)
+        public bool ValidarCodigoColegio(string codigoColegio, int profesion)
         {
-            return new SolicitanteBl().GetCodigoSolicitantePorCodigo(codigoColegio, idEstablecimiento);
+            return new SolicitanteBl().GetCodigoSolicitantePorCodigo(codigoColegio, profesion);
         }
 
         //private void LoadSolicitantes()
@@ -3248,6 +3354,7 @@ namespace NetLab.Controllers
 
             ViewBag.tipoDocumentoList = tipoDocumentoList;
             var solicitanteListItem = new List<SelectListItem>();
+            ViewBag.SolicitanteId = orden.solicitante;
             solicitanteListItem.Add(new SelectListItem { Value = orden.solicitante, Text = ViewBag.SolicitanteNombre });
             ViewBag.Solicitantes = solicitanteListItem;
             return PartialView("_ShowOrden", orden);
@@ -3393,7 +3500,23 @@ namespace NetLab.Controllers
 
 
                         var formValue = Request.Form["valueDato" + id];
-                        var checkNoPrecisaBoolean = Convert.ToBoolean(Request.Form["checkNoPrecisa" + id]);
+                        var checkNoPrecisaBoolean = false;
+                        string valorCheckNoPrecisa = Request.Form["checkNoPrecisa" + id];
+                        if (!string.IsNullOrWhiteSpace(valorCheckNoPrecisa))
+                        {
+                            var vcnpArray = valorCheckNoPrecisa.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                            string checkNoPrecisaValue = string.Empty;
+                            if (vcnpArray.Length == 1)
+                            {
+                                checkNoPrecisaValue = valorCheckNoPrecisa;
+                            }
+                            else
+                            {
+                                checkNoPrecisaValue = vcnpArray[0];
+                            }
+
+                            Boolean.TryParse(checkNoPrecisaValue, out checkNoPrecisaBoolean);
+                        }
 
                         if ((int)Enums.TipoCampo.CHECKBOX == ordenDatoClinico.Dato.IdTipo
                             || (int)Enums.TipoCampo.COMBO == ordenDatoClinico.Dato.IdTipo)
@@ -3459,7 +3582,16 @@ namespace NetLab.Controllers
             ordenSession.observacion = string.IsNullOrEmpty(orden.observacion) ? "" : orden.observacion.TrimEnd();
             ordenSession.nroOficio = orden.nroOficio;
             ordenSession.IdUsuarioEdicion = Logueado.idUsuario;
-            ordenSession.solicitante = orden.solicitante;
+            int solicitanteid = 0;
+            if(int.TryParse(orden.solicitante, out solicitanteid))
+            {
+                ordenSession.solicitante = orden.solicitante;
+            }
+            else
+            {
+                ordenSession.solicitante = (string)null;
+            }
+            
             ordenSession.fechaIngresoINS = orden.fechaIngresoINS;
             ordenSession.fechaReevaluacionFicha = orden.fechaReevaluacionFicha;
             ordenSession.fechaSolicitud = orden.fechaSolicitud;
@@ -3759,6 +3891,38 @@ namespace NetLab.Controllers
         public void DelSessionOrdenFicha()
         {
             Session["orden2"] = null;
+        }
+
+        public List<CategoriaDato> ObtenerListaCategoriaDato(int idenfermedad, int idProyecto, string idExamen)
+        {
+            var resultados = new List<CategoriaDato>();
+            string nombreSession = string.Format("ListaCategoriaDatoEnf{0}Proy{1}Exam{2}", idenfermedad, idProyecto, idExamen);
+            if (Session[nombreSession] != null)
+            {
+                if (((List<CategoriaDato>)Session[nombreSession]).Any())
+                {
+                    resultados = (List<CategoriaDato>)Session[nombreSession];
+                }
+                else
+                {
+                    resultados = CargarListaCategoriaDato(idenfermedad, idProyecto, idExamen);
+                }
+            }
+            else
+            {
+                resultados = CargarListaCategoriaDato(idenfermedad, idProyecto, idExamen);
+            }
+
+            Session[nombreSession] = resultados;
+            return resultados;
+        }
+
+        public List<CategoriaDato> CargarListaCategoriaDato(int idenfermedad, int idProyecto, string idExamen)
+        {
+            var resultados = new List<CategoriaDato>();
+            var datoClinicoBl = new DatoClinicoBl();
+            resultados = datoClinicoBl.GetCategoriaByEnfermedad(idenfermedad, idProyecto, idExamen);
+            return resultados;
         }
     }
 }

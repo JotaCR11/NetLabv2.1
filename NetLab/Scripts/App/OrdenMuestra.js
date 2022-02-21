@@ -944,7 +944,7 @@ $(".btnShowPopupEnfermedadExamen").on("click", function (e) {
         autoOpen: false,
         resizable: false,
         draggable: true,
-        height: 300,
+        height: 350,
         width: 500,
         show: { effect: "drop", direction: "up" },
         modal: true,
@@ -1238,15 +1238,19 @@ $("#btnRecepcionMasiva").click(function (e) {
     e.preventDefault();
 
     var data = '';
+    var dataIdOrden = '';
     $('input[type=checkbox]').each(function () {
         //debugger;
         if (this.checked) {
             if (this.id != "chkAll") {
                 data += $(this).val() + '|';
+                console.log("thi2s: ", $(this));
+                dataIdOrden += $(this).data('idorden') + '|';
             }
         }
-
     });
+    console.log("idorden: ", dataIdOrden);
+    
     if (data != '') {
         jConfirm("Desea Recepcionar las Muestras seleccionadas?", "Recepcion masiva", function (rpta) {
             debugger;
@@ -1259,6 +1263,8 @@ $("#btnRecepcionMasiva").click(function (e) {
                 data = data.slice(0, -1);
                 $('#data').html(data);
                 //RecepcionMasivaMuestras(data);
+                dataIdOrden = dataIdOrden.slice(0, -1);
+                $("#idordenseleccionados").val(dataIdOrden);
             }
         });
     }
@@ -1271,6 +1277,7 @@ $("#btnRecepcionMasiva").click(function (e) {
 function RecepcionMasivaMuestras() {
     //var datos = "?datos=" + data;
     var data = $('#data').html();
+    var idOrden = $("#idordenseleccionados").val();
     var nroOficio = $('#nroOficio2').val();
     var hddDatoEESSEnvio2 = $('#hddDatoEESSEnvio2').val();
     var fechaRecepcion = $('#fechaRecepcion').val();
@@ -1289,7 +1296,7 @@ function RecepcionMasivaMuestras() {
     }
     
     if (ok) {
-        var variables = "?datos=" + data + "&nroOficio=" + nroOficio + "&hddDatoEESSEnvio2=" + hddDatoEESSEnvio2;
+        var variables = "?datos=" + idOrden + "&nroOficio=" + nroOficio + "&hddDatoEESSEnvio2=" + hddDatoEESSEnvio2;
         variables += "&fechaRecepcion=" + fechaRecepcion + "&horaRecepcion=" + horaRecepcion + "&idLaboratorio=" + idLabINS;
 
         $.ajax(
@@ -1370,20 +1377,43 @@ function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion,
                 }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias" }
                );
             });
-            $("#solicitante").ajaxChosen({
-                dataType: "json",
-                type: "GET",
-                //minTermLength: 3,
-                afterTypeDelay: 300,
-                cache: false,
-                url: URL_BASE + "Solicitante/GetSolicitantes"
-            }, {
-                loadingImg: URL_BASE + "Content/images/loading.gif"
-            }, {
-                placeholder_text_single: "Seleccione el Solicitante", no_results_text: "No existen coincidencias"
-            }).change(function () {
-                //alert($("#solicitante").val());
+            //$("#solicitante").ajaxChosen({
+            //    dataType: "json",
+            //    type: "GET",
+            //    //minTermLength: 3,
+            //    afterTypeDelay: 300,
+            //    cache: false,
+            //    url: URL_BASE + "Solicitante/GetSolicitantes"
+            //}, {
+            //    loadingImg: URL_BASE + "Content/images/loading.gif"
+            //}, {
+            //    placeholder_text_single: "Seleccione el Solicitante", no_results_text: "No existen coincidencias"
+            //}).change(function () {
+            //    //alert($("#solicitante").val());
+            //});
+            $("body #SolicitanteTextbox").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "Solicitante/GetSolicitantes2",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        data: "{ 'prefix': '" + request.term + "' }",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item.text, value: item.id };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#solicitante").val(i.item.value);
+                    $("#SolicitanteTextbox").val(i.item.label);
+                },
+                minLength: 3
             });
+            
             function ValidaFecha(fecha, hora, tipoFecha, tipoValidacion) {
                 var resultado = ValidacionDeHora(fecha, hora);
 
@@ -1594,20 +1624,44 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
                 }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias" }
                );
             });
-            $("#solicitante").ajaxChosen({
-                dataType: "json",
-                type: "GET",
-                //minTermLength: 3,
-                afterTypeDelay: 300,
-                cache: false,
-                url: URL_BASE + "Solicitante/GetSolicitantes"
-            }, {
-                loadingImg: URL_BASE + "Content/images/loading.gif"
-            }, {
-                placeholder_text_single: "Seleccione el Solicitante", no_results_text: "No existen coincidencias"
-            }).change(function () {
-                //alert($("#solicitante").val());
+            //$("#solicitante").ajaxChosen({
+            //    dataType: "json",
+            //    type: "GET",
+            //    //minTermLength: 3,
+            //    afterTypeDelay: 300,
+            //    cache: false,
+            //    url: URL_BASE + "Solicitante/GetSolicitantes"
+            //}, {
+            //    loadingImg: URL_BASE + "Content/images/loading.gif"
+            //}, {
+            //    placeholder_text_single: "Seleccione el Solicitante", no_results_text: "No existen coincidencias"
+            //}).change(function () {
+            //    //alert($("#solicitante").val());
+            //});
+            console.log("#SolicitanteTextbox: ", $("#SolicitanteTextbox"));
+            $("#DataVerOrden2 #SolicitanteTextbox").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "Solicitante/GetSolicitantes2",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        data: "{ 'prefix': '" + request.term + "' }",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item.text, value: item.id };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#solicitante").val(i.item.value);
+                    $("#SolicitanteTextbox").val(i.item.label);
+                },
+                minLength: 3
             });
+            console.log("return");
             var DatoRechazo = [];
             var availableTags = [{ "value": "Error en Registro de Paciente", "data": "1" }, { "value": "Error en Registro de Establecimiento Origen", "data": "2" }];
             function split(val) {

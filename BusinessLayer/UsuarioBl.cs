@@ -663,5 +663,32 @@ namespace BusinessLayer
 
             return dict;
         }
+
+        public List<UsuarioEESSPEEC> ObtenerUsuarioEESSPEEC(int idUsuario)
+        {
+            var resultado = new List<UsuarioEESSPEEC>();
+            using (var dal = new UsuarioDal())
+            {
+                resultado = dal.ObtenerUsuarioEESSPEEC(idUsuario);
+            }
+
+            return resultado;
+        }
+
+        public bool VerificarUsuarioActivoPorBandeja(int idusuario, int tipoacceso)
+        {
+            using (var dal = new UsuarioDal())
+            {
+                return dal.VerificarUsuarioActivoPorBandeja(idusuario, tipoacceso);
+            }
+        }
+
+        public void RegistrarIntentoAccesoLog(int usuario, string datoadicional)
+        {
+            using (var dal = new UsuarioDal())
+            {
+                dal.RegistrarIntentoAccesoLog(usuario, datoadicional);
+            }
+        }
     }
 }

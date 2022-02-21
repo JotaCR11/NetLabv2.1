@@ -316,7 +316,7 @@ namespace NetLab.Controllers
                 dtExportData.Columns.Remove("dias");
                 dtExportData.Columns.Remove("catalogo");
                 dtExportData.Columns.Remove("idOrdenExamen");
-                //dtExportData.Columns.Remove("ConMotivo");
+                dtExportData.Columns.Remove("ConMotivo");
                 dtExportData.Columns.Remove("tipoExamen");
                 dtExportData.Columns.Remove("FechaSiembraCultivo");
                 dtExportData.Columns.Remove("ConInstitucionOrigen");
@@ -388,22 +388,22 @@ namespace NetLab.Controllers
                         dtExportData.Columns[18].ColumnName = "Fecha Verificación";
                         dtExportData.Columns[19].ColumnName = "Hora Verificación";
                         dtExportData.Columns[20].ColumnName = "Estatus Resultado";
-                        dtExportData.Columns[21].ColumnName = "Motivo";
-                        dtExportData.Columns[22].ColumnName = "Edad";
-                        dtExportData.Columns[23].ColumnName = "Direccion de Paciente";
-                        dtExportData.Columns[24].ColumnName = "Celular 1";
-                        dtExportData.Columns[25].ColumnName = "Lugar Toma Muestra";
-                        dtExportData.Columns[26].ColumnName = "Direccion de Toma de Muestra";
+                        //dtExportData.Columns[21].ColumnName = "Motivo";
+                        dtExportData.Columns[21].ColumnName = "Edad";
+                        dtExportData.Columns[22].ColumnName = "Direccion de Paciente";
+                        dtExportData.Columns[23].ColumnName = "Celular 1";
+                        dtExportData.Columns[24].ColumnName = "Lugar Toma Muestra";
+                        dtExportData.Columns[25].ColumnName = "Direccion de Toma de Muestra";
 
-                        dtExportData.Columns[27].ColumnName = "Departamento Reniec Paciente";
-                        dtExportData.Columns[28].ColumnName = "Provincia Reniec Paciente";
-                        dtExportData.Columns[29].ColumnName = "Distrito Reniec Paciente";
-                        dtExportData.Columns[30].ColumnName = "Departamento Actual Paciente";
-                        dtExportData.Columns[31].ColumnName = "Provincia Actual Paciente";
-                        dtExportData.Columns[32].ColumnName = "Distrito Actual Paciente";
-                        dtExportData.Columns[33].ColumnName = "Celular 2";
-                        dtExportData.Columns[34].ColumnName = "Telefono";
-                        dtExportData.Columns[35].ColumnName = "Direccion Reniec Paciente";
+                        dtExportData.Columns[26].ColumnName = "Departamento Reniec Paciente";
+                        dtExportData.Columns[27].ColumnName = "Provincia Reniec Paciente";
+                        dtExportData.Columns[28].ColumnName = "Distrito Reniec Paciente";
+                        dtExportData.Columns[29].ColumnName = "Departamento Actual Paciente";
+                        dtExportData.Columns[30].ColumnName = "Provincia Actual Paciente";
+                        dtExportData.Columns[31].ColumnName = "Distrito Actual Paciente";
+                        dtExportData.Columns[32].ColumnName = "Celular 2";
+                        dtExportData.Columns[33].ColumnName = "Telefono";
+                        dtExportData.Columns[34].ColumnName = "Direccion Reniec Paciente";
                         break;
 
                     case 5:
@@ -454,23 +454,23 @@ namespace NetLab.Controllers
                         dtExportData.Columns[41].ColumnName = "Hora Registro Recepcion Muestra";
 
                         dtExportData.Columns[42].ColumnName = "Estatus Resultados";
-                        dtExportData.Columns[43].ColumnName = "Motivo";
-                        dtExportData.Columns[44].ColumnName = "Edad";
-                        dtExportData.Columns[45].ColumnName = "Genero";
-                        dtExportData.Columns[46].ColumnName = "Direccion de Paciente";
-                        dtExportData.Columns[47].ColumnName = "Celular 1";
-                        dtExportData.Columns[48].ColumnName = "Lugar Toma Muestra";
-                        dtExportData.Columns[49].ColumnName = "Direccion de Toma de Muestra";
+                        //dtExportData.Columns[43].ColumnName = "Motivo";
+                        dtExportData.Columns[43].ColumnName = "Edad";
+                        dtExportData.Columns[44].ColumnName = "Genero";
+                        dtExportData.Columns[45].ColumnName = "Direccion de Paciente";
+                        dtExportData.Columns[46].ColumnName = "Celular 1";
+                        dtExportData.Columns[47].ColumnName = "Lugar Toma Muestra";
+                        dtExportData.Columns[48].ColumnName = "Direccion de Toma de Muestra";
 
-                        dtExportData.Columns[50].ColumnName = "Departamento Reniec Paciente";
-                        dtExportData.Columns[51].ColumnName = "Provincia Reniec Paciente";
-                        dtExportData.Columns[52].ColumnName = "Distrito Reniec Paciente";
-                        dtExportData.Columns[53].ColumnName = "Departamento Actual Paciente";
-                        dtExportData.Columns[54].ColumnName = "Provincia Actual Paciente";
-                        dtExportData.Columns[55].ColumnName = "Distrito Actual Paciente";
-                        dtExportData.Columns[56].ColumnName = "Celular 2";
-                        dtExportData.Columns[57].ColumnName = "Telefono";
-                        dtExportData.Columns[58].ColumnName = "Direccion Reniec Paciente";
+                        dtExportData.Columns[49].ColumnName = "Departamento Reniec Paciente";
+                        dtExportData.Columns[50].ColumnName = "Provincia Reniec Paciente";
+                        dtExportData.Columns[51].ColumnName = "Distrito Reniec Paciente";
+                        dtExportData.Columns[52].ColumnName = "Departamento Actual Paciente";
+                        dtExportData.Columns[53].ColumnName = "Provincia Actual Paciente";
+                        dtExportData.Columns[54].ColumnName = "Distrito Actual Paciente";
+                        dtExportData.Columns[55].ColumnName = "Celular 2";
+                        dtExportData.Columns[56].ColumnName = "Telefono";
+                        dtExportData.Columns[57].ColumnName = "Direccion Reniec Paciente";
                         break;
                     case 67:
 
@@ -529,21 +529,21 @@ namespace NetLab.Controllers
                         dtExportData.Columns[14].ColumnName = "Fecha Verificación";
                         dtExportData.Columns[15].ColumnName = "Hora Verificación";
                         dtExportData.Columns[16].ColumnName = "Estatus Resultado";
-                        dtExportData.Columns[17].ColumnName = "Motivo";
-                        dtExportData.Columns[18].ColumnName = "Edad";
-                        dtExportData.Columns[19].ColumnName = "Sexo";
-                        dtExportData.Columns[20].ColumnName = "Celular 1";
-                        dtExportData.Columns[21].ColumnName = "Lugar Toma Muestra";
-                        dtExportData.Columns[22].ColumnName = "Direccion de Toma de Muestra";
-                        dtExportData.Columns[23].ColumnName = "Departamento Reniec Paciente";
-                        dtExportData.Columns[24].ColumnName = "Provincia Reniec Paciente";
-                        dtExportData.Columns[25].ColumnName = "Distrito Reniec Paciente";
-                        dtExportData.Columns[26].ColumnName = "Departamento Actual Paciente";
-                        dtExportData.Columns[27].ColumnName = "Provincia Actual Paciente";
-                        dtExportData.Columns[28].ColumnName = "Distrito Actual Paciente";
-                        dtExportData.Columns[29].ColumnName = "Celular 2";
-                        dtExportData.Columns[30].ColumnName = "Telefono";
-                        dtExportData.Columns[31].ColumnName = "Direccion Reniec Paciente";
+                        //dtExportData.Columns[17].ColumnName = "Motivo";
+                        dtExportData.Columns[17].ColumnName = "Edad";
+                        dtExportData.Columns[18].ColumnName = "Sexo";
+                        dtExportData.Columns[19].ColumnName = "Celular 1";
+                        dtExportData.Columns[20].ColumnName = "Lugar Toma Muestra";
+                        dtExportData.Columns[21].ColumnName = "Direccion de Toma de Muestra";
+                        dtExportData.Columns[22].ColumnName = "Departamento Reniec Paciente";
+                        dtExportData.Columns[23].ColumnName = "Provincia Reniec Paciente";
+                        dtExportData.Columns[24].ColumnName = "Distrito Reniec Paciente";
+                        dtExportData.Columns[25].ColumnName = "Departamento Actual Paciente";
+                        dtExportData.Columns[26].ColumnName = "Provincia Actual Paciente";
+                        dtExportData.Columns[27].ColumnName = "Distrito Actual Paciente";
+                        dtExportData.Columns[28].ColumnName = "Celular 2";
+                        dtExportData.Columns[29].ColumnName = "Telefono";
+                        dtExportData.Columns[30].ColumnName = "Direccion Reniec Paciente";
                         break;
                     default:
                         dtExportData.Columns[0].ColumnName = "Fecha Solicitud";
@@ -582,22 +582,22 @@ namespace NetLab.Controllers
                         dtExportData.Columns[33].ColumnName = "Fecha Recepción LAB";
                         dtExportData.Columns[34].ColumnName = "Fecha Verificación";
                         dtExportData.Columns[35].ColumnName = "Estatus Resultados";
-                        dtExportData.Columns[36].ColumnName = "Motivo";
-                        dtExportData.Columns[37].ColumnName = "edad";
-                        dtExportData.Columns[38].ColumnName = "Genero";
-                        dtExportData.Columns[39].ColumnName = "Direccion de Paciente";
-                        dtExportData.Columns[40].ColumnName = "Celular 1";
-                        dtExportData.Columns[41].ColumnName = "Lugar Toma Muestra";
-                        dtExportData.Columns[42].ColumnName = "Direccion de Toma de Muestra";
-                        dtExportData.Columns[43].ColumnName = "Departamento Reniec Paciente";
-                        dtExportData.Columns[44].ColumnName = "Provincia Reniec Paciente";
-                        dtExportData.Columns[45].ColumnName = "Distrito Reniec Paciente";
-                        dtExportData.Columns[46].ColumnName = "Departamento Actual Paciente";
-                        dtExportData.Columns[47].ColumnName = "Provincia Actual Paciente";
-                        dtExportData.Columns[48].ColumnName = "Distrito Actual Paciente";
-                        dtExportData.Columns[49].ColumnName = "Celular 2";
-                        dtExportData.Columns[50].ColumnName = "Telefono";
-                        dtExportData.Columns[51].ColumnName = "Direccion Reniec Paciente";
+                        //dtExportData.Columns[36].ColumnName = "Motivo";
+                        dtExportData.Columns[36].ColumnName = "edad";
+                        dtExportData.Columns[37].ColumnName = "Genero";
+                        dtExportData.Columns[38].ColumnName = "Direccion de Paciente";
+                        dtExportData.Columns[39].ColumnName = "Celular 1";
+                        dtExportData.Columns[40].ColumnName = "Lugar Toma Muestra";
+                        dtExportData.Columns[41].ColumnName = "Direccion de Toma de Muestra";
+                        dtExportData.Columns[42].ColumnName = "Departamento Reniec Paciente";
+                        dtExportData.Columns[43].ColumnName = "Provincia Reniec Paciente";
+                        dtExportData.Columns[44].ColumnName = "Distrito Reniec Paciente";
+                        dtExportData.Columns[45].ColumnName = "Departamento Actual Paciente";
+                        dtExportData.Columns[46].ColumnName = "Provincia Actual Paciente";
+                        dtExportData.Columns[47].ColumnName = "Distrito Actual Paciente";
+                        dtExportData.Columns[48].ColumnName = "Celular 2";
+                        dtExportData.Columns[49].ColumnName = "Telefono";
+                        dtExportData.Columns[50].ColumnName = "Direccion Reniec Paciente";
                         break;
                 }
 
@@ -1639,8 +1639,6 @@ namespace NetLab.Controllers
                 dtExportData.Columns[9].ColumnName = "Fecha de verificación";
                 dtExportData.Columns[10].ColumnName = "RESULTADO MEUSTRA /RECHAZO";
                 dtExportData.Columns[11].ColumnName = "Edad";
-
-
                 using (XLWorkbook wb = new XLWorkbook())
                 {
                     wb.Worksheets.Add(dtExportData);

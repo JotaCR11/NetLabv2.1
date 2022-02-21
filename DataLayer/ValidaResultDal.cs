@@ -3,6 +3,7 @@ using Framework.DAL.Settings.Implementations;
 using System.Collections.Generic;
 using System;
 using Model;
+using System.Linq;
 
 namespace DataLayer
 {
@@ -89,6 +90,11 @@ namespace DataLayer
                 };
 
                 listaValidaciones.Add(vr);
+            }
+
+            if (listaValidaciones.Any() && listaValidaciones.Count == 1 && listaValidaciones.First().genero == -99)
+            {
+                throw new AccessViolationException("Sin acceso");
             }
 
             return listaValidaciones; 

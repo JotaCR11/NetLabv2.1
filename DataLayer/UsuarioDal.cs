@@ -1227,7 +1227,52 @@ namespace DataLayer
 
             ExecuteNonQuery(objCommand);
         }
+
+        public List<UsuarioEESSPEEC> ObtenerUsuarioEESSPEEC(int idUsuario)
+        {
+            var resultado = new List<UsuarioEESSPEEC>();
+            var objCommand = GetSqlCommand("pNLS_UsuarioEESSPEECPorIdUsuario");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+
+            DataTable dataUsuarios = Execute(objCommand);
+
+            if (dataUsuarios.Rows.Count == 0)
+                return resultado;
+
+            for (int i = 0; i < dataUsuarios.Rows.Count; i++)
+            {
+                var row = dataUsuarios.Rows[i];
+                var usuario = new UsuarioEESSPEEC();
+                usuario.Administrador = Converter.GetBool(row, "Administrador");
+                usuario.IdEstablecimiento = Converter.GetInt(row, "IdEstablecimiento");
+                usuario.IdUsuario = Converter.GetInt(row, "IdUsuario");
+                usuario.Peec = Converter.GetInt(row, "Peec");
+                usuario.Evaluador = Converter.GetBool(row, "Evaluador");
+
+                resultado.Add(usuario);
+            }
+
+            return resultado;
+        }
+
+        public bool VerificarUsuarioActivoPorBandeja(int idusuario, int tipoacceso)
+        {
+            var objCommand = GetSqlCommand("pNLS_VerificarUsuarioActivoPorBandeja");
+            InputParameterAdd.Int(objCommand, "idusuario", idusuario);
+            InputParameterAdd.Int(objCommand, "tipoacceso", tipoacceso);
+
+            var dataTable = Execute(objCommand);
+
+            return dataTable.Rows.Count == 0 ? false : !(Converter.GetInt(dataTable.Rows[0], "acceso") == 0);
+        }
+
+        public Usuario RegistrarIntentoAccesoLog(int idusuario, string datoadicional)
+        {
+            var objCommand = GetSqlCommand("pNLI_RegistrarIntentoAccesoLog");
+            InputParameterAdd.Int(objCommand, "idUsuario", idusuario);
+            InputParameterAdd.Varchar(objCommand, "datoadicional", datoadicional);
+
+            return UsuarioConvertTo.Usuario(Execute(objCommand));
+        }
     }
-
 }
-

@@ -31,6 +31,19 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult SearchRecepcion(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string mensajeregistro = "")
         {
+            var usuarioBl = new UsuarioBl();
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 1))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Paciente-1-SearchRecepcion");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s=> s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Paciente-1-SearchRecepcion-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             var fichaDal = new PacienteDal();
             var ficha = fichaDal.EstadoDescargaFicha();
             if (!ficha)
@@ -75,6 +88,20 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno)
         {
+            var usuarioBl = new UsuarioBl();
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 1))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Paciente-1-Index");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            var permisos = (List<Menu>)Session["menuData"];
+            if (!permisos.SelectMany(s => s.hijos).Any(x=> x.URL.ToLower().Contains("paciente/index")) && !permisos.SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("paciente/searchrecepcion")))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Paciente-1-Index-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             var fichaDal = new PacienteDal();
             var ficha = fichaDal.EstadoDescargaFicha();
             if (!ficha)

@@ -20,7 +20,7 @@
     }
 </style>
 <input id="usuariosolointer" name="usuariosolointer" type="hidden" value="@((bool)ViewBag.UsuarioSoloInternacional? 1:0)" />
-@if (ViewBag.Enfermedad == 995)
+@if (ViewBag.TipoPeec == 3)
 {
 
 
@@ -85,7 +85,7 @@
         </table>
     </div>
 }
-else
+else if (ViewBag.TipoPeec == 1)
 {
     if (!(bool)ViewBag.UsuarioSoloInternacional)
     {
@@ -96,8 +96,8 @@ else
 
         <div class="tab-content">
 
-            @if (nacionales.Any())
-            {
+            @*@if (nacionales.Any())
+            {*@
                 <div id="divnacional" class="table-responsive tab-pane fade in active">
                     <table class="table" id="tbllabsasignadosnacional">
                         <thead>
@@ -152,9 +152,9 @@ else
                         </tbody>
                     </table>
                 </div>
-            }
+            @*}
             @if (internacionales.Any())
-            {
+            {*@
                 <div id="divinternacional" class="table-responsive tab-pane fade">
                     <table class="table" id="tbllabsasignadosinternacional">
                         <thead>
@@ -209,7 +209,7 @@ else
                         </tbody>
                     </table>
                 </div>
-            }
+            @*}*@
         </div>
     }
     else

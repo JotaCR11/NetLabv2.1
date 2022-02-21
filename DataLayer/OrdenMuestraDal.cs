@@ -10,6 +10,8 @@ using System.Data.SqlClient;
 using System.Configuration;
 using System.Globalization;
 using Utilitario;
+using Microsoft.SqlServer.Server;
+using System.Collections;
 
 namespace DataLayer
 {
@@ -272,165 +274,11 @@ namespace DataLayer
                 listaOrdenes.Add(ordenRecepcion);
             }
 
-            //using (SqlConnection conexion = new SqlConnection("Data Source=INSSQL2_3\\S2K8R204;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=$N3tlabv2$*; MultipleActiveResultSets=False;Persist Security Info=false;Connect Timeout=9000"))
-            //{
-            //    using (SqlCommand comando = new SqlCommand("pNLS_OrdenMuestraByEstablecimiento", conexion))
-            //    {
-            //        conexion.Open();
-            //        comando.CommandType = System.Data.CommandType.StoredProcedure;
-            //        //comando.BeginExecuteNonQuery();
-            //        comando.Parameters.Add(new SqlParameter("@FechaSolicitud", System.Data.SqlDbType.Int)).Value = fechaSolicitud;
-            //        comando.Parameters.Add(new SqlParameter("@IdUsuarioLogueado", System.Data.SqlDbType.Int)).Value = idUsuarioLogueado;
-            //        comando.Parameters.Add(new SqlParameter("@CodigoOrden", System.Data.SqlDbType.VarChar)).Value = codigoOrden;
-            //        comando.Parameters.Add(new SqlParameter("@FechaDesde", System.Data.SqlDbType.DateTime)).Value = fechaDesde;
-            //        comando.Parameters.Add(new SqlParameter("@FechaHasta", System.Data.SqlDbType.DateTime)).Value = fechaHasta;
-            //        comando.Parameters.Add(new SqlParameter("@NroOficio", System.Data.SqlDbType.VarChar)).Value = nroOficio;
-            //        comando.Parameters.Add(new SqlParameter("@TipoOrden", System.Data.SqlDbType.Int)).Value = tipoOrden;
-            //        comando.Parameters.Add(new SqlParameter("@Estatus", System.Data.SqlDbType.Int)).Value = estadoOrden;
-            //        comando.Parameters.Add(new SqlParameter("@IdMuestra", System.Data.SqlDbType.VarChar)).Value = idMuestra;
-            //        comando.Parameters.Add(new SqlParameter("@IdLaboratorio", System.Data.SqlDbType.Int)).Value = idLaboratorio;
-            //        comando.CommandTimeout = 0;
-            //        try
-            //        {
-            //            SqlDataReader reader = comando.ExecuteReader();
-            //            if (reader.HasRows)
-            //            {
-            //                while (reader.Read())
-            //                {
-            //                    var obj = new OrdenRecepcionVd();
-            //                    obj.idOrden = (Guid)reader["idOrden"];
-            //                    obj.codigo = reader["codigoOrden"].ToString();
-            //                    obj.nroOficio = reader["nroOficio"].ToString();
+            if (listaOrdenes.Any() && listaOrdenes.Count == 1 && listaOrdenes.First().genero == -99)
+            {
+                throw new AccessViolationException("Sin acceso");
+            }
 
-            //                    if (tipoOrden != 0)
-            //                    {
-            //                        if (reader["nroOficio"].ToString() != null)
-            //                        {
-            //                            obj.nroOficio = reader["nroOficio"].ToString();
-            //                        }
-            //                        switch (tipoOrden)
-            //                        {
-            //                            case 1:
-            //                                obj.tipoOrden = "Persona";
-            //                                break;
-            //                            case 2:
-            //                                obj.tipoOrden = "Animal";
-            //                                break;
-            //                            case 3:
-            //                                obj.tipoOrden = "Cepa/Banco Sangre";
-            //                                break;
-            //                        }
-            //                    }
-            //                    else
-            //                    {
-            //                        if (reader["nroDocPaciente"].ToString() != null)
-            //                            obj.nroDocPaciente = reader["nroDocPaciente"].ToString();
-            //                        else
-            //                            obj.nroDocPaciente = "";
-
-            //                        if (reader["nroDocAnimal"].ToString() != null)
-            //                            obj.nroDocAnimal = reader["nroDocAnimal"].ToString();
-            //                        else
-            //                            obj.nroDocAnimal = "";
-
-            //                        if (reader["nroDocCepaBanco"].ToString() != null)
-            //                            obj.nroDocCepaBanco = reader["nroDocCepaBanco"].ToString();
-            //                        else
-            //                            obj.nroDocCepaBanco = "";
-            //                        if (obj.nroDocPaciente != "")
-            //                        {
-            //                            obj.tipoOrden = "Persona";
-            //                            obj.nroDocumento = obj.nroDocPaciente;
-            //                        }
-            //                        else if (obj.nroDocAnimal != "")
-            //                        {
-            //                            obj.tipoOrden = "Animal";
-            //                            obj.nroDocumento = obj.nroDocAnimal;
-            //                        }
-            //                        else if (obj.nroDocCepaBanco != "")
-            //                        {
-            //                            obj.tipoOrden = "Cepa/Banco Sangre";
-            //                            obj.nroDocumento = obj.nroDocCepaBanco;
-            //                        }
-            //                    }
-
-            //                    if (reader["estadoOrden"].ToString() != null)
-            //                        obj.estadoOrden = (int)reader["estadoOrden"];
-            //                    else
-            //                        obj.estadoOrden = 0;
-
-            //                    if (reader["fechaSolicitud"].ToString() != null)
-            //                    {
-            //                        obj.fechaSolicitud = (DateTime)reader["fechaSolicitud"];
-            //                        obj.fechaSolicitudStr = obj.fechaSolicitud.ToShortDateString();
-            //                    }
-            //                    else
-            //                        obj.fechaSolicitud = new DateTime();
-
-            //                    if (reader["nombreEstablecimiento"].ToString() != null)
-            //                    {
-            //                        obj.nombreEstablecimiento = reader["nombreEstablecimiento"].ToString();
-            //                    }
-            //                    else
-            //                        obj.nombreEstablecimiento = "";
-
-            //                    if (reader["EXISTE_RECIBIDO"].ToString() != "")
-            //                        obj.EXISTE_RECIBIDO = (int)reader["EXISTE_RECIBIDO"];
-            //                    else
-            //                        obj.EXISTE_RECIBIDO = 0;
-
-            //                    if (reader["EXISTE_REFERENCIADO"].ToString() != "")
-            //                        obj.EXISTE_REFERENCIADO = (int)reader["EXISTE_REFERENCIADO"];
-            //                    else
-            //                        obj.EXISTE_REFERENCIADO = 0;
-
-            //                    if (reader["EXISTE_RECHAZOLAB"].ToString() != "")
-            //                        obj.EXISTE_RECHAZOLAB = (int)reader["EXISTE_RECHAZOLAB"];
-            //                    else
-            //                        obj.EXISTE_RECHAZOLAB = 0;
-
-            //                    if (reader["EXISTE_PENDIENTE"].ToString() != "")
-            //                        obj.EXISTE_PENDIENTE = (int)reader["EXISTE_PENDIENTE"];
-            //                    else
-            //                        obj.EXISTE_PENDIENTE = 0;
-
-            //                    if (reader["genero"].ToString() != null)
-            //                        obj.genero = (int)reader["genero"];
-            //                    else
-            //                        obj.genero = 1;
-
-            //                    if (reader["nombreGenero"].ToString() != null)
-            //                        obj.nombreGenero = reader["nombreGenero"].ToString();
-            //                    else
-            //                        obj.nombreGenero = "";
-
-            //                    if (reader["tipoDocumento"].ToString() != null)
-            //                        obj.tipoDocumento = reader["tipoDocumento"].ToString();
-            //                    else
-            //                        obj.tipoDocumento = "";
-
-            //                    if (reader["fechaNacimiento"].ToString() != null)
-            //                        obj.fechaNacimiento = (DateTime)reader["fechaNacimiento"];
-            //                    else
-            //                        obj.fechaNacimiento = null;
-            //                    listaOrdenes.Add(obj);
-            //                }
-            //            }
-            //        }
-            //        catch (Exception ex)
-            //        {
-            //            conexion.Close();
-            //            conexion.Dispose();
-            //            throw ex;
-            //        }
-            //        finally
-            //        {
-            //            conexion.Close();
-            //            conexion.Dispose();
-            //        }
-
-            //    }
-            //}
             return listaOrdenes;
         }
         /// <summary>
@@ -526,6 +374,11 @@ namespace DataLayer
                 }
 
                 listaOrdenes.Add(item);
+            }
+
+            if(listaOrdenes.Any() && listaOrdenes.Count == 1 && listaOrdenes.First().idEstablecimiento == -99)
+            {
+                throw new AccessViolationException("Sin acceso");
             }
 
             return listaOrdenes;
@@ -2094,15 +1947,28 @@ namespace DataLayer
         /// <param name="idOrdenMuestraRecepcion"></param>
         /// <param name="idUsuario"></param>
         /// /// <param name="estatusSol"></param>
-        public void SolicitaNvoIngresoResultados(Guid idOrdenExamen, int idUsuario, int estatusSol)
+        public void SolicitaNvoIngresoResultados(Guid idOrdenExamen, int idUsuario, int estatusSol)//, List<int> motivo, string otromotivo, string comentarioadicional)
         {
+            //var objCommand = GetSqlCommand("pNLU_OrdenSolicitaIngresoResultados_v2");//pNLU_OrdenSolicitaIngresoResultados
+            //InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            //InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            //InputParameterAdd.Int(objCommand, "estatusSol", estatusSol);
+            ////InputParameterAdd.Int(objCommand, "lrmotivo", motivo);
+            //SqlParameter tvparam = objCommand.Parameters.AddWithValue("@lrmotivos", new MotivoLiberacionDataRecord(motivo));
+            //// these next lines are important to map the C# DataTable object to the correct SQL User Defined Type
+            //tvparam.SqlDbType = SqlDbType.Structured;
+            //tvparam.TypeName = "dbo.IdMotivoLR";
+            //InputParameterAdd.Varchar(objCommand, "lrotromotivo", otromotivo);
+            //InputParameterAdd.Varchar(objCommand, "lrcomentarioadicional", comentarioadicional);
+
+            //ExecuteNonQuery(objCommand);
             var objCommand = GetSqlCommand("pNLU_OrdenSolicitaIngresoResultados");
             InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             InputParameterAdd.Int(objCommand, "estatusSol", estatusSol);
-
             ExecuteNonQuery(objCommand);
         }
+
         /// <summary>
         /// Descripción: Permite obtener información de los materiales ingresados para una orden para el detalle.
         /// Author: Juan Muga.
@@ -3139,6 +3005,52 @@ namespace DataLayer
             var validacionorden = objCommand.ExecuteScalar();
             estado = (Boolean)validacionorden;
             return estado;
+        }
+
+        public void RegistrarSolicitudLiberacion(Guid idOrdenExamen, int idUsuario, int motivo, string otromotivo, string comentarioadicional)
+        {
+            var objCommand = GetSqlCommand("pNLI_RegistrarSolicitudLiberacion");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            InputParameterAdd.Int(objCommand, "motivo", motivo);
+            InputParameterAdd.Varchar(objCommand, "otromotivo", otromotivo);
+            InputParameterAdd.Varchar(objCommand, "comentarioadicional", comentarioadicional);
+            ExecuteNonQuery(objCommand);
+        }
+    }
+
+    public class MotivoLiberacionDataRecord : IEnumerable<SqlDataRecord>
+    {
+        List<int> lista;
+        public MotivoLiberacionDataRecord(List<int> _lista)
+        {
+            lista = _lista;
+        }
+        public IEnumerator<SqlDataRecord> GetEnumerator()
+        {
+            SqlMetaData[] columnStructure = new SqlMetaData[1];
+            columnStructure[0] = new SqlMetaData("Id", SqlDbType.Int);
+            try
+            {
+                List<SqlDataRecord> result = new List<SqlDataRecord>();
+
+                foreach (var x in lista)
+                {
+                    SqlDataRecord dataRecord = new SqlDataRecord(columnStructure);
+                    dataRecord.SetInt32(0, x);
+                    yield return dataRecord; //result.Add(dataRecord);
+                }
+
+                //return result;
+            }
+            // no catch block allowed due to the "yield" command
+            finally
+            {
+            }
+        }
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
         }
     }
 }

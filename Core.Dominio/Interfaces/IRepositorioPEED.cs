@@ -47,7 +47,7 @@ namespace Core.Dominio.Interfaces
         List<PEEDPanel> ObtenerTodosPaneles();
         //string VerificarAsignarPanelLab(int idPanel, int laboratorioevaluado, int ordenamiento);
         string VerificarAsignarPanelLab(int idPanel, string nroCodigo, int laboratorioevaluado, int ordenamiento);
-        List<PEEDPanelLaboratorio> ObtenerTodosPanelLaboratorio(int usuarioLogueado, int idEstablecimientoSeleccionado);
+        List<PEEDPanelLaboratorio> ObtenerTodosPanelLaboratorio(int usuarioLogueado, int idEstablecimientoSeleccionado, int tipopeec, List<Model.UsuarioEESSPEEC> permisos);
         void EliminarAsignacionPanelLaboratorioPorId(int idPanelLaboratorio);
         List<Tuple<int, string, string>> ObtenerTodosPaneles(int establecimientoseleccionado, string nroCodigo);
         PEEDPanelLaboratorioMaterial ObtenerSiguienteMaterialPorIdAnteriorEvaluado(int idMaterial);

@@ -740,8 +740,8 @@
 
         selectAllText: 'Seleccionar Todos',
         allSelected: 'Todos Seleccionados',
-        countSelected: '# of % selected',
-        noMatchesFound: 'No matches found',
+        countSelected: '# de % seleccionados',
+        noMatchesFound: 'No hay coincidencias',
 
         styler: function () {
             return false;

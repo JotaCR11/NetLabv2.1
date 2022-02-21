@@ -408,7 +408,7 @@ function ValidateTextboxLength(event, newvalue) {
             lengthToCompare = 40;
             break;
         case "DireccionActual":
-            lengthToCompare = 50;
+            lengthToCompare = 200;
             break;
         case "FechaNacimiento":
             lengthToCompare = 10;

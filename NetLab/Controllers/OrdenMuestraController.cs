@@ -78,6 +78,19 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult BusquedaMuestraRecepcionar(string codigoOrden = null)
         {
+            var usuarioBl = new UsuarioBl();
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 2))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-2-BusquedaMuestraRecepcionar");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-2-BusquedaMuestraRecepcionar-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
             //return View();
@@ -86,7 +99,8 @@ namespace NetLab.Controllers
             string apellidomaterno = string.IsNullOrWhiteSpace(ViewBag.apellidomaterno) ? "" : ViewBag.apellidomaterno;
             string nombres = string.IsNullOrWhiteSpace(ViewBag.nombres) ? "" : ViewBag.nombres;
             //Se agregaron filtros de paciente(dni, ap.paterno, ap.materno, nombres)
-            return BusquedaMuestraRecepcionar(1, "1", ViewBag.fechaDesde, ViewBag.fechaHasta, string.IsNullOrEmpty(codigoOrden) ? "" : codigoOrden, "", string.IsNullOrEmpty(codigoOrden) ? "1" : "0", null, "", nrodocumento, apellidopaterno, apellidomaterno, nombres);
+            //return BusquedaMuestraRecepcionar(1, "1", ViewBag.fechaDesde, ViewBag.fechaHasta, string.IsNullOrEmpty(codigoOrden) ? "" : codigoOrden, "", string.IsNullOrEmpty(codigoOrden) ? "1" : "0", null, "", nrodocumento, apellidopaterno, apellidomaterno, nombres);
+            return View(new List<OrdenRecepcionVd>().ToPagedList(1, 1));
         }
         /// <summary>
         /// Descripción: Controlador para realizar la busqueda de Muestras para recepcionar
@@ -110,6 +124,13 @@ namespace NetLab.Controllers
         public ActionResult BusquedaMuestraRecepcionar(int? page, string esFechaRegistro, string fechaDesde, string fechaHasta, string codigoOrden,
                                                         string nroOficio, string estadoOrden, string tipoOrden, string idMuestra, string nroDocumento, string apellidopaterno, string apellidomaterno, string nombres)
         {
+            var usuarioBl = new UsuarioBl();
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-2-BusquedaMuestraRecepcionar-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             var estadoOrdenF = 0;
             var tipoOrdenF = 0;
 
@@ -157,33 +178,43 @@ namespace NetLab.Controllers
             apellidomaterno = string.IsNullOrWhiteSpace(apellidomaterno) ? "" : apellidomaterno;
             nombres = string.IsNullOrWhiteSpace(nombres) ? "" : nombres;
             //Se agregaron filtros de paciente(dni, ap.paterno, ap.materno, nombres)
-            var ordenesRecepcion = ordenBl.GetOrdenMuestraByEstablecimiento(estadoOrdenF, fechaRegistro, Logueado.idUsuario, codigoOrdenF, fechaDesdeA, fechaHastaA, nroOficioA, tipoOrdenF, idMuestraF, idLaboratorio, nroDocumento, apellidopaterno, apellidomaterno, nombres);
+            try
+            {
+                var ordenesRecepcion = ordenBl.GetOrdenMuestraByEstablecimiento(estadoOrdenF, fechaRegistro, Logueado.idUsuario, codigoOrdenF, fechaDesdeA, fechaHastaA, nroOficioA, tipoOrdenF, idMuestraF, idLaboratorio, nroDocumento, apellidopaterno, apellidomaterno, nombres);
 
-            if (ordenesRecepcion == null) return View();
+                if (ordenesRecepcion == null) return View();
 
-            ViewBag.TotalRegistros = ordenesRecepcion.Count;
-            int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? ordenesRecepcion.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
+                ViewBag.TotalRegistros = ordenesRecepcion.Count;
+                int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? ordenesRecepcion.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
 
-            ViewBag.MostrarMensaje = ordenesRecepcion.Count > maximaCantidadFilas;
-            var pageOfOrdenMuestra = ordenesRecepcion.ToPagedList(pageNumber, maximaCantidadFilas);
+                ViewBag.MostrarMensaje = ordenesRecepcion.Count > maximaCantidadFilas;
+                var pageOfOrdenMuestra = ordenesRecepcion.ToPagedList(pageNumber, maximaCantidadFilas);
 
-            ViewBag.recepcionado = estadoOrdenF;
-            ViewBag.estadoOrden = string.IsNullOrEmpty(estadoOrden) ? "1" : "0";
-            //var ordenMuestraBL = new OrdenMuestraBl();
+                ViewBag.recepcionado = estadoOrdenF;
+                ViewBag.estadoOrden = string.IsNullOrEmpty(estadoOrden) ? "1" : "0";
+                //var ordenMuestraBL = new OrdenMuestraBl();
 
-            //List<OrdenRecepcionDetalleVd> OrdenDetalle = null;
+                //List<OrdenRecepcionDetalleVd> OrdenDetalle = null;
 
-            //if (ordenesRecepcion.Count() > 0)
-            //{
-            //    OrdenDetalle = ordenMuestraBL.MuestrasByOrdenDetalle(idLaboratorio);
-            //}
+                //if (ordenesRecepcion.Count() > 0)
+                //{
+                //    OrdenDetalle = ordenMuestraBL.MuestrasByOrdenDetalle(idLaboratorio);
+                //}
 
-            //this.Session["OrdenDetalle"] = OrdenDetalle;
-            Session["ordenesRecepcion"] = null;
-            Session["ordenesRecepcion"] = ordenesRecepcion;
-            ViewBag.idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento;
-            ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionRecepcionMasiva() ? 1 : 0;
-            return View(pageOfOrdenMuestra);
+                //this.Session["OrdenDetalle"] = OrdenDetalle;
+                Session["ordenesRecepcion"] = null;
+                Session["ordenesRecepcion"] = ordenesRecepcion;
+                ViewBag.idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento;
+                ViewBag.ActivoValidaciones = ordenBl.ObtenerEstadoValidacionRecepcionMasiva() ? 1 : 0;
+                return View(pageOfOrdenMuestra);
+            }
+            catch (Exception ex)
+            {
+                string test = ex.Message;
+                var usuariobl = new UsuarioBl();
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-2-BusquedaMuestraRecepcionar");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
         }
         /// <summary>
         /// Descripción: Controlador  para mostrar la informacion de las muestras a recepcionar.
@@ -909,6 +940,19 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult BusquedaMuestraReferenciar()
         {
+            var usuarioBl = new UsuarioBl();
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 2))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestraReferenciar");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestraReferenciar-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
 
@@ -936,6 +980,13 @@ namespace NetLab.Controllers
         public ActionResult BusquedaMuestraReferenciar(int? page, string esFechaRegistro, string fechaDesde, string fechaHasta, string codigoOrden,
                                                         string nroOficio, string estadoOrden, string tipoOrden, string idMuestra)
         {
+            var usuarioBl = new UsuarioBl();
+
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestraReferenciar-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
             var estadoOrdenF = 0;
             var tipoOrdenF = 0;
 
@@ -977,20 +1028,29 @@ namespace NetLab.Controllers
             var idMuestraF = idMuestra.Trim();
             var nroOficioA = nroOficio.Trim();
             var idLaboratorio = EstablecimientoSeleccionado?.IdEstablecimiento ?? 0;
+            try
+            {
+                var ordenBl = new OrdenMuestraBl();
+                var ordenesRecepcion = ordenBl.GetOrdenMuestraByEstablecimiento(3, fechaRegistro, Logueado.idUsuario, codigoOrdenF, fechaDesdeA, fechaHastaA, nroOficioA, tipoOrdenF, idMuestraF, idLaboratorio, string.Empty, string.Empty, string.Empty, string.Empty);
 
-            var ordenBl = new OrdenMuestraBl();
-            var ordenesRecepcion = ordenBl.GetOrdenMuestraByEstablecimiento(3, fechaRegistro, Logueado.idUsuario, codigoOrdenF, fechaDesdeA, fechaHastaA, nroOficioA, tipoOrdenF, idMuestraF, idLaboratorio, string.Empty, string.Empty, string.Empty, string.Empty);
+                if (ordenesRecepcion == null) return View();
 
-            if (ordenesRecepcion == null) return View();
+                var pageOfOrdenMuestra = ordenesRecepcion.ToPagedList(pageNumber, 60);
 
-            var pageOfOrdenMuestra = ordenesRecepcion.ToPagedList(pageNumber, 60);
+                ViewBag.recepcionado = estadoOrdenF;
 
-            ViewBag.recepcionado = estadoOrdenF;
+                var OrdenDetalleRef = ordenBl.DetalleOrdenReferencia(fechaRegistro, codigoOrden, fechaDesdeA, fechaHastaA, nroOficio, idMuestra, idLaboratorio);
+                this.Session["OrdenDetalleRef"] = OrdenDetalleRef;
 
-            var OrdenDetalleRef = ordenBl.DetalleOrdenReferencia(fechaRegistro, codigoOrden, fechaDesdeA, fechaHastaA, nroOficio, idMuestra, idLaboratorio);
-            this.Session["OrdenDetalleRef"] = OrdenDetalleRef;
-
-            return View(pageOfOrdenMuestra);
+                return View(pageOfOrdenMuestra);
+            }
+            catch (Exception ex)
+            {
+                string test = ex.Message;
+                var usuariobl = new UsuarioBl();
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestraReferenciar");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
         }
 
         /// <summary>
@@ -1118,6 +1178,13 @@ namespace NetLab.Controllers
 
         public ActionResult BusquedaMuestraRechazar()
         {
+            var usuarioBl = new UsuarioBl();
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestraRechazar-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
             //return View();
@@ -1129,6 +1196,13 @@ namespace NetLab.Controllers
         public ActionResult BusquedaMuestraRechazar(int? page, string esFechaRegistro, string fechaDesde, string fechaHasta, string codigoOrden,
                                                         string nroOficio, string estadoOrden, string tipoOrden, string idMuestra)
         {
+            var usuarioBl = new UsuarioBl();
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestraRechazar2-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             Session["CER_Ordenes"] = null;
             var estadoOrdenF = 0;
             var tipoOrdenF = 0;
@@ -1499,6 +1573,13 @@ namespace NetLab.Controllers
         [HttpPost]
         public ActionResult BusquedaMuestrasIngresadas(string codigoOrden, string nroOficio, string codigoMuestra)
         {
+            var usuarioBl = new UsuarioBl();
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestrasIngresadas-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             if (string.IsNullOrEmpty(codigoOrden) && string.IsNullOrEmpty(nroOficio) && string.IsNullOrEmpty(codigoMuestra))
             {
                 return View();
@@ -1515,7 +1596,14 @@ namespace NetLab.Controllers
         }
         public ActionResult BusquedaMuestrasIngresadas()
         {
-            return BusquedaMuestrasIngresadas("", "", "");
+            var usuarioBl = new UsuarioBl();
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestrasIngresadas2-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            return View(new List<OrdenRecepcionVd>());
         }
         //public PartialViewResult LoadSolicitante()
         //{
