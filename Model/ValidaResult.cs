@@ -68,7 +68,8 @@ namespace Model
         public string MotivosLiberacion { get; set; }
         public int IdMotivo { get; set; }
         public string MotivosObservacion { get; set; }
-        public bool ModificaEESSOrigen { get; set; }
+        public int ModificaEESSOrigen { get; set; }
+        public int ModificaResultado { get; set; }
     }
     [Serializable]
     public class ValidaResultadoMasivo

@@ -88,7 +88,8 @@ namespace DataLayer
                     NomLab = row["codigoExamen"].ToString(),
                     ExamenComun = row["descripcion"].ToString(),
                     fechaColeccion = DateTime.Parse(row["fechaColeccion"].ToString()),
-                    ModificaEESSOrigen = int.Parse(row["Modifica_eessorigen"].ToString()) == 1,
+                    ModificaEESSOrigen = int.Parse(row["ModificaEESSOrigen"].ToString()),
+                    ModificaResultado = int.Parse(row["ModificaResultado"].ToString())
                 };
 
                 listaValidaciones.Add(vr);
@@ -193,7 +194,9 @@ namespace DataLayer
                     IdMotivo = item.IdMotivo,
                     MotivosLiberacion = string.Join(",", grupo.Select(x => x.IdMotivo == 0 ? string.Empty : EnumExtensionMethods.GetDescription((MotivoLiberacion)x.IdMotivo))),
                     MotivosObservacion = item.MotivosObservacion,
-                    ModificaEESSOrigen = grupo.Any(x=> x.IdMotivo == (int)MotivoLiberacion.EESSOrigen)
+                    //ModificaEESSOrigen = grupo.Any(x=> x.IdMotivo == (int)MotivoLiberacion.EESSOrigen)
+                    ModificaEESSOrigen = item.ModificaEESSOrigen,
+                    ModificaResultado = item.ModificaResultado
                 });
             }
 

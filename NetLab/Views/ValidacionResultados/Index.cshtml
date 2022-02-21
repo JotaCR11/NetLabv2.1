@@ -291,7 +291,7 @@
                                     </button>
                                 </td>
                                 <td>
-                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 0)
+                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 0 && item.ModificaResultado == 0 && item.ModificaEESSOrigen == 0)
                                     {
                                         @*@Html.ActionLink("Solicita Cambio de Resultado", "SolicitaAUVerificador", new { id = item.idOrdenExamen, estatusSol = 1 }, new { @class = "btn btn-warning confirmDialog", id = item.idOrden })*@
                                         <button type="button" class="btn btn-warning" onclick="SolicitarLiberacionResultado('@item.idOrdenExamen')">
@@ -305,13 +305,13 @@
                                         <a href="#" class="btn btn-danger" onclick="SolicitudPendiente();">Autorizacion Pendiente</a>
                                     }
 
-                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 2)
+                                    @if (item.EXISTE_VALIDADO == 1 && item.ModificaResultado == 2)
                                     {
                                         @Html.ActionLink("Nuevo/Editar Resultado", "SeleccionarAPVerificador", new { id = item.idOrdenExamen }, new { @class = "btn btn-success btn-block ingresarResultados", id = "lnkIR_" + item.idOrden, item.idOrden })
                                     }
-                                    @if (item.ModificaEESSOrigen)
+                                    @if (item.ModificaEESSOrigen == 2)
                                     {
-                                        @Html.ActionLink("Editar EESS Origen", "EditarEESSOrigen", new { id = item.idOrden }, new { @class = "btn btn-info btn-block btneditareessorigen" })
+                                        @Html.ActionLink("Editar EESS Origen", "EditarEESSOrigen", new { idOrden = item.idOrden, idOrdenExamen= item.idOrdenExamen }, new { @class = "btn btn-info btn-block btneditareessorigen" })
                                         @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
                                     }
                                 </td>

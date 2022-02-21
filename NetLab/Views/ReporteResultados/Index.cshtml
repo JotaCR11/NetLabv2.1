@@ -809,17 +809,6 @@
             </div>
         </div>
         <div class="column2-left" style="margin-top: 25px !important;"></div>
-        <br /><br /><br />
-        <br /><br /><br />
-        <div>
-            @if (Model.Examenes.FirstOrDefault().idExamenAgrupado == 19)
-            {
-                <div class="column-left"></div>
-                <div class="column-right" style="margin-top: 25px !important;">
-                    <img src=@Model.urlQr />
-                </div>
-            }
-        </div>
 
     </div>
         @if (bSars == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
@@ -913,10 +902,5 @@
         display: block;
         clear: both;
         page-break-after: always;
-    }
-
-    .divqr {
-        position: relative;
-        top: 4px !important;
     }
 </style>
