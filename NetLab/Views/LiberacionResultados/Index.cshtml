@@ -191,16 +191,8 @@
             <td>
                 @Html.DisplayFor(modelItem => item.fechaRegistro)
             </td>
-            @if (item.SOLICITA_INGRESO == 1)
-            {
                 <td>@item.MotivosLiberacion</td>
                 <td>@item.MotivosObservacion</td>
-            }
-            else
-            {
-                <td></td>
-                <td></td>
-            }
             <td>
 
                 @if (item.SOLICITA_INGRESO == 1)
