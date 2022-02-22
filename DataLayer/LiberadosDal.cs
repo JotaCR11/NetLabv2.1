@@ -124,7 +124,7 @@ namespace DataLayer
 
         public void LiberarMasivo(string ordenexamenIds, int idUsuario)
         {
-            var objCommand = GetSqlCommand("pNLU_OrdenSolicitaIngresoResultados");
+            var objCommand = GetSqlCommand("pNLU_OrdenSolicitaIngresoResultadosMasivo");
             InputParameterAdd.Varchar(objCommand, "IdOrdenExamen", ordenexamenIds);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             ExecuteNonQuery(objCommand);
