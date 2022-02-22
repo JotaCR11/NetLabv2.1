@@ -291,7 +291,7 @@
                                     </button>
                                 </td>
                                 <td>
-                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 0 && item.ModificaResultado == 0 && !Model.Any(x=>x.ModificaEESSOrigen > 0))
+                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 0 && item.ModificaResultado == 0 && x.idOrden == item.idOrden && !Model.Any(x=>x.ModificaEESSOrigen > 0))
                                     {
                                         @*@Html.ActionLink("Solicita Cambio de Resultado", "SolicitaAUVerificador", new { id = item.idOrdenExamen, estatusSol = 1 }, new { @class = "btn btn-warning confirmDialog", id = item.idOrden })*@
                                         <button type="button" class="btn btn-warning" onclick="SolicitarLiberacionResultado('@item.idOrdenExamen')">
@@ -307,7 +307,7 @@
 
                                     @if (item.EXISTE_VALIDADO == 1 && item.ModificaResultado == 2)
                                     {
-                                        @Html.ActionLink("Nuevo/Editar Resultado", "SeleccionarAPVerificador", new { id = item.idOrdenExamen }, new { @class = "btn btn-success btn-block ingresarResultados", id = "lnkIR_" + item.idOrden, item.idOrden })
+                                        @Html.ActionLink("Editar Resultado", "SeleccionarAPVerificador", new { id = item.idOrdenExamen }, new { @class = "btn btn-success btn-block ingresarResultados", id = "lnkIR_" + item.idOrden, item.idOrden })
                                     }
                                     @if (item.ModificaEESSOrigen == 2)
                                     {
@@ -481,77 +481,11 @@ else
                     multiple: true,
                     multipleWidth: 300
                 });
-
-            //$("body #btneditareessorigen").click(function(e) {
-            //    e.preventDefault();
-            //    var idorden = $(this).data("idorden");
-            //    console.log("idorden: ", idorden);
-            //    var url = URL_BASE + "ValidacionResultados/EditarEESSOrigen/" + idorden;
-            //    console.log("url: ", url);
-            //    $("#dialog-editeessorigen").dialog({
-            //        title: "Editar Establecimiento de Origen",
-            //        autoOpen: false,
-            //        resizable: false,
-            //        height: 'auto',
-            //        width: 1200,
-            //        position: {
-            //            my: "center top",
-            //            at: ("center top++" + (window.innerHeight * .1)),
-            //            collision: "none"
-            //        },
-            //        show: { effect: "drop", direction: "up" },
-            //        modal: true,
-            //        draggable: true,
-            //        open: function () {
-            //            console.log("popup editar eess origen");
-            //            $(this).load(url);
-            //            //activeEdit = this;
-            //        },
-            //        close: function () {
-            //            $(this).dialog("close");
-            //        }
-            //    });
-
-            //    //$("#dialog-edit").on('dialogclose', function () { alert(4); });
-            //    $("#dialog-editeessorigen").dialog("open");
-            //    //return false;
-            //});
-
-            //$("body #establecimientoorigenid-au").autocomplete({
-            //    source: function (request, response) {
-            //        $.ajax({
-            //            url: URL_BASE + "Orden/GetEstablecimientosNew",
-            //            type: 'GET',
-            //            contentType: 'application/json',
-            //            dataType: "json",
-            //            //data: JSON.stringify({
-            //            //    nombre: request.term
-            //            //}),
-            //            data: { Prefix: request.term },
-            //            success: function (respdatos) {
-            //                console.log("test: ", respdatos);
-            //                response($.map(respdatos, function (item) {
-            //                    return { label: item.Nombre, value: item.IdEstablecimiento };
-            //                }));
-            //            }
-            //        });
-            //    },
-            //    select: function (e, i) {
-            //        //e.preventDefault();
-            //        if ($("#idEstablecimiento").val() != i.item.value) {
-            //            $("#nuevoEESSOrigenId").val(i.item.value);
-            //            $("#establecimientoorigenid-au").val(i.item.label);
-            //        }
-            //    },
-            //    minLength: 3
-            //});
         });
 
         $('#chkAll').click(function (e) {
             //e.preventDefault();
             var table = $('table#dtResultadosVerificar');
-            //console.log("table", table);
-            //console.log("this.checked", this.checked);
             $('td input:checkbox#chckbxordenexamenids', table).prop('checked', this.checked);
             $("td input:radio.rdbtnconforme", table).prop('checked', this.checked);
         });
@@ -562,7 +496,6 @@ else
         });
 
         function HPacienteVerificadorClick(NroDocumento) {
-            //debugger;
             $.ajax({
                 type: "POST",
                 cache: false,
@@ -580,10 +513,6 @@ else
             });
         }
         function ValidarResultadosClick(id, idordenexamen, tipoValidacion) {
-            //alert('1');
-            //alert(id);
-            //alert(tipoValidacion);
-            //alert($('#PorValidar').val());
             $.ajax({
                 type: "POST",
                 cache: false,
@@ -598,10 +527,6 @@ else
             });
         }
         function ImprimirResultadosClick(id, idordenexamen, tipoValidacion) {
-            //alert('1');
-            //alert(id);
-            //alert(tipoValidacion);
-            //alert($('#PorValidar').val());
             $.ajax({
                 type: "POST",
                 cache: false,
