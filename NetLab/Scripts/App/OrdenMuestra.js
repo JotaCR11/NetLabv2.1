@@ -1661,6 +1661,10 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
                 },
                 minLength: 3
             });
+            $("#SolicitanteTextbox").click(function () {
+                document.getElementById("SolicitanteTextbox").value = "";
+                $("#solicitante").val('');
+            });
             console.log("return");
             var DatoRechazo = [];
             var availableTags = [{ "value": "Error en Registro de Paciente", "data": "1" }, { "value": "Error en Registro de Establecimiento Origen", "data": "2" }];
