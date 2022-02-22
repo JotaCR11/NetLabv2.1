@@ -902,6 +902,62 @@ $(document).ready(function () {
     //    }, { placeholder_text_single: "Seleccionar el Examen", no_results_text: "No existen coincidencias" });
     //});
     confirmDeleteHandler();
+
+    $(".btneditareessorigen").on("click", function (e) {
+        debugger;
+        e.preventDefault();
+        var url = $(this).attr("href");
+
+        $("#dialog-edit").dialog({
+            title: "REditar Establecimiento de Origens",
+            autoOpen: false,
+            resizable: false,
+            height: 'auto',
+            width: 1000,
+            position: {
+                my: "center top",
+                at: ("center top++" + (window.innerHeight * .1)),
+                collision: "none"
+            },
+            //fluid: true,
+            show: { effect: "drop", direction: "up" },
+            modal: true,
+            draggable: true,
+            open: function () {
+                $(this).load(url, function () {
+                    
+                    $("#CodigoUnicoEdit").autocomplete({
+                        source: function (request, response) {
+                            $.ajax({
+                                url: URL_BASE + "Orden/GetEstablecimientosNew",
+                                type: "POST",
+                                dataType: "json",
+                                contentType: "application/json; charset=utf-8",
+                                data: "{ 'prefix': '" + request.term + "'," + "'tipo': 1, 'Departamento': null, 'Provincia': null, 'Distrito': null }",
+                                success: function (data) {
+                                    response($.map(data, function (item) {
+                                        return { label: item.Nombre, value: item.IdEstablecimiento };
+                                    }));
+                                }
+                            });
+                        },
+                        select: function (e, i) {
+                            e.preventDefault();
+                            $("#nuevoEESSOrigenId").val(i.item.value);
+                            $("#CodigoUnicoEdit").val(i.item.label);
+                        },
+                        minLength: 3
+                    });
+                });
+            },
+            close: function () {
+                closeEditForm();
+            }
+        });
+
+        $("#dialog-edit").dialog("open");
+        return false;
+    });
 });
 
 function iBuscarClick() {
@@ -1521,34 +1577,69 @@ function CargarDTvalidacion() {
     $("#fechaValidacion").setDatePickerWithMaxValue();
 }
 
-$(".btneditareessorigen").on("click", function (e) {
-    e.preventDefault();
-    var url = $(this).attr("href");
+//$(".btneditareessorigen").on("click", function (e) {
+//    e.preventDefault();
+//    var url = $(this).attr("href");
 
-    $("#dialog-editeessorigen").dialog({
-        title: "Editar EESS Origen",
-        autoOpen: false,
-        resizable: false,
-        height: 'auto',
-        width: 1200,
-        position: {
-            my: "center top",
-            at: ("center top++" + (window.innerHeight * .1)),
-            collision: "none"
+//    $("#dialog-editeessorigen").dialog({
+//        title: "Editar EESS Origen",
+//        autoOpen: false,
+//        resizable: false,
+//        height: 'auto',
+//        width: 1200,
+//        position: {
+//            my: "center top",
+//            at: ("center top++" + (window.innerHeight * .1)),
+//            collision: "none"
+//        },
+//        show: { effect: "drop", direction: "up" },
+//        modal: true,
+//        draggable: true,
+//        open: function () {
+//            $(this).load(url);
+//            activeEdit = this;
+//        },
+//        close: function () {
+//            $(this).dialog("close");
+//        }
+//    });
+
+//    //$("#dialog-edit").on('dialogclose', function () { alert(4); });
+//    $("#dialog-editeessorigen").dialog("open");
+//    return false;
+//});
+
+function GuardarEditEESSOrigen(idOrden,idOrdenExamen) {
+    debugger;
+    $("#btnGuardarEditEESSOrigen").prop("disabled", "disabled");
+    var idEstablecimiento = $("#idEstablecimiento").val();
+    var newIdEstablecimiento = $("#nuevoEESSOrigenId").val();
+
+    if (idEstablecimiento == newIdEstablecimiento) {
+        jAlert('Debe seleccionar un Establecimiento diferente al actual', 'Alerta');
+        return false;
+    }
+    if (newIdEstablecimiento == 0 || newIdEstablecimiento == '') {
+        jAlert('Debe seleccionar un Establecimiento', 'Alerta');
+        return false;
+    }
+    
+    $.ajax({
+        url: "/ValidacionResultados/GuardarNuevoEESSOrigen",
+        type: "POST",
+        cache: false,
+        //data: JSON.stringify({}),
+        data: {
+            idOrden: idOrden,
+            idOrdenExamen: idOrdenExamen,
+            idEstablecimiento: $("#nuevoEESSOrigenId").val()
         },
-        show: { effect: "drop", direction: "up" },
-        modal: true,
-        draggable: true,
-        open: function () {
-            $(this).load(url);
-            activeEdit = this;
-        },
-        close: function () {
-            $(this).dialog("close");
+        success: function (response) {
+            jAlert("Se editó el Establecimiento de Origen satisfactoriamente", "¡Alerta!", function () {
+                $("#btnGuardarEditEESSOrigen").removeAttr("disabled");
+                location.reload(true);
+            });
+            //$("#btnBuscar.btnbuscarindex").click();
         }
     });
-
-    //$("#dialog-edit").on('dialogclose', function () { alert(4); });
-    $("#dialog-editeessorigen").dialog("open");
-    return false;
-});
+}

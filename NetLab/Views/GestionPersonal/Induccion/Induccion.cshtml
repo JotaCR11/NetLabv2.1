@@ -353,7 +353,7 @@
         });
         $("#btnFinalizarProcesoInduccionPersonal").click(function (e) {
             e.preventDefault();
-
+            debugger;
             var data = '';
             $('input[type=checkbox]').each(function () {
                 if (this.checked) {
@@ -367,7 +367,7 @@
                 jConfirm("Desea finalizar el proceso de inducción?", "Inducción", function (rpta) {
                     if (rpta) {
                         data = data.slice(0, -1);
-                        var datos = "?datos=" + data;
+                        var datos = "?idInduccionPersonal=" + data;
                         console.log(data);
                         $.ajax(
                             {

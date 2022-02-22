@@ -1228,5 +1228,13 @@ namespace BusinessLayer
                 return dal.ObtenerEstadoValidacionCrearOrden();
             }
         }
+
+        public void UpdateEESSorigenOrden(Guid idOrden, Guid idOrdenExamen, int idEstablecimiento, int idUsuario)
+        {
+            using (var ordendal = new OrdenDal())
+            {
+                ordendal.UpdateEESSorigenOrden(idOrden,idOrdenExamen, idEstablecimiento, idUsuario);
+            }
+        }
     }
 }

@@ -200,7 +200,7 @@ namespace NetLab.Controllers
                 {
                     vista = "ReporteResultadosDiabetes";
                 }
-
+                
                 ViewBag.idhla = idhla;
                 ViewBag.Secuenciacion = examenes.Where(x => x.idExamen.ToString().ToUpper() == idSecuenciacionGenomica).Count(); 
                 

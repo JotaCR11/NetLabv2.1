@@ -917,17 +917,19 @@ namespace NetLab.Controllers
             return rpta;
         }
 
-        public ActionResult EditarEESSOrigen(Guid id)
+        public ActionResult EditarEESSOrigen(Guid idOrden, Guid idOrdenExamen)
         {
             var bl = new IngresoResultadosBl();
-            var orden = bl.DatosOrden(id);
-
+            var orden = bl.DatosOrden(idOrden);
+            orden.idOrdenExamen = idOrdenExamen;
             return PartialView("_EditarEESSOrigen", orden);
         }
 
-        [HttpPost]
-        public ActionResult GuardarNuevoEESSOrigen(Guid ordenId, int establecimientoId)
+        //[HttpPost]
+        public ActionResult GuardarNuevoEESSOrigen(Guid idOrden, Guid idOrdenExamen, int idEstablecimiento)
         {
+            var bl = new OrdenBl();
+            bl.UpdateEESSorigenOrden(idOrden, idOrdenExamen, idEstablecimiento, Logueado.idUsuario);
             return new EmptyResult();
         }
     }

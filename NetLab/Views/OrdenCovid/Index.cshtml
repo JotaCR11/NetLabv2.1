@@ -40,16 +40,16 @@
         <div class="form-group">
             @Html.LabelFor(model => model.apePaterno, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-2">
-                <input class="form-control" type="text" id="apePaterno" name="apePaterno">
+                <input class="form-control" type="text" id="apePaterno" name="apePaterno" autocomplete="off">
 
             </div>
             @Html.LabelFor(model => model.apeMaterno, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-2">
-                <input class="form-control" type="text" id="apeMaterno" name="apeMaterno">
+                <input class="form-control" type="text" id="apeMaterno" name="apeMaterno" autocomplete="off">
             </div>
             @Html.LabelFor(model => model.nombres, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-2">
-                <input class="form-control" type="text" id="nombres" name="nombres">
+                <input class="form-control" type="text" id="nombres" name="nombres" autocomplete="off">
             </div>
         </div>
         <fieldset class="default" id="divReniec" style="display:none">
@@ -137,12 +137,12 @@
             <div class="form-group">
                 @Html.Label("PAIS:", new { @class = "control-label col-md-2" })
                 <div class="col-md-2">
-                    <input type="text" id="NombrePais" placeholder="Seleccione el país" />
+                    <input type="text" id="NombrePais" placeholder="Seleccione el país" autocomplete="off"/>
                     @Html.Hidden("idPais", (int)Model.idPais)
                 </div>
                 @Html.Label("DIRECCION:", new { @class = "control-label col-md-2" })
                 <div class="col-md-6">
-                    <input class="form-control" type="text" id="direccion" name="direccion">
+                    <input class="form-control" type="text" id="direccion" name="direccion" autocomplete="off">
                 </div>
 
             </div>
@@ -273,7 +273,7 @@
     }
 </form>
 @section Scripts{
-    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Setup.js?updated={0}", new Random().Next(0, 999))))
+    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Setup.js?updated={0}", new Random().Next(0, 999))))*@
     @Scripts.Render("~/Scripts/bootstrapValidator.min.js")
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
@@ -387,6 +387,10 @@
                         }))
                     }
                 })
+            },
+            open: function () {
+                $(this).autocomplete('widget').css('z-index', 100);
+                return false;
             },
             select: function (e, i) {
                 e.preventDefault();

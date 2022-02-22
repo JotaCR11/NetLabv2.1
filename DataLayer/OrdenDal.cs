@@ -3192,20 +3192,9 @@ namespace DataLayer
             return ListOrdenMuestraLinealkobo;
         }
 
-        public List<OrdenIngresarResultadoVd> ObtenerDatosNominalesCovidPorUsuario(int idUsuario, int esFechaRegistro, string fechaDesde, string fechaHasta, string codigoMuestra, string codigoOrden, string nroOficio)
+        public List<ConsultaDatosOCI> ObtenerDatosNominalesCovidPorUsuarioOCI(int idUsuario, int tipofecha, string fechaDesde, string fechaHasta)
         {
-            //IPHostEntry host;
-            //string localIP = "";
-            //host = Dns.GetHostEntry(Dns.GetHostName());
-            //foreach (IPAddress ip in host.AddressList)
-            //{
-            //    if (ip.AddressFamily.ToString() == "InterNetwork")
-            //    {
-            //        localIP = ip.ToString();
-            //    }
-            //}
-            //localIP = GetIPAddress();
-            var listaOrdenes = new List<OrdenIngresarResultadoVd>();
+            var listaOrdenes = new List<ConsultaDatosOCI>();
             var cnn = "";
             foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
             {
@@ -3222,14 +3211,10 @@ namespace DataLayer
                     conexion.Open();
                     comando.CommandType = System.Data.CommandType.StoredProcedure;
                     //comando.BeginExecuteNonQuery();
-                    comando.Parameters.Add(new SqlParameter("@TipoFecha", System.Data.SqlDbType.Int)).Value = esFechaRegistro;
+                    comando.Parameters.Add(new SqlParameter("@TipoFecha", System.Data.SqlDbType.Int)).Value = tipofecha;
                     comando.Parameters.Add(new SqlParameter("@FechaDesde", System.Data.SqlDbType.VarChar)).Value = fechaDesde;
                     comando.Parameters.Add(new SqlParameter("@FechaHasta", System.Data.SqlDbType.VarChar)).Value = fechaHasta;
-                    comando.Parameters.Add(new SqlParameter("@CodigoOrden", System.Data.SqlDbType.VarChar)).Value = codigoOrden;
-                    comando.Parameters.Add(new SqlParameter("@CodigoMuestra", System.Data.SqlDbType.VarChar)).Value = codigoMuestra;
-                    comando.Parameters.Add(new SqlParameter("@NroOficio", System.Data.SqlDbType.VarChar)).Value = nroOficio;
-                    comando.Parameters.Add(new SqlParameter("@IdUsuario", System.Data.SqlDbType.VarChar)).Value = idUsuario;
-                    //comando.Parameters.Add(new SqlParameter("@localIP", System.Data.SqlDbType.VarChar)).Value = localIP;
+                    comando.Parameters.Add(new SqlParameter("@IdUsuario", System.Data.SqlDbType.Int)).Value = idUsuario;
                     comando.CommandTimeout = 0;
                     try
                     {
@@ -3238,57 +3223,20 @@ namespace DataLayer
                         {
                             while (reader.Read())
                             {
-                                var obj = new OrdenIngresarResultadoVd();
-                                obj.ConFechaSolicitud = reader["FechaSolicitud"].ToString();
-                                obj.fechaRegistroOrden = reader["fechaRegistroOrden"].ToString();
-                                obj.ConcodigoOrden = reader["codigoOrden"].ToString();
-                                //obj.ConnroOficio = reader["nroOficio"].ToString();
-                                obj.ConEstablecimientoSolicitante = reader["EstablecimientoSolicitante"].ToString();
-                                //obj.ConEstablecimientoLatitud = reader["Latitud"].ToString();
-                                //obj.ConEstablecimientoLongitud = reader["Longitud"].ToString();
-                                obj.ConEESS_LAB_Destino = reader["EESS_LAB_Destino"].ToString();
-                                obj.tipoDocumento = reader["tipoDocumento"].ToString();
-                                //obj.ConDocIdentidad = reader["DocIdentidad"].ToString();
-                                //obj.ConfechaNacimiento = reader["fechaNacimiento"].ToString();
-                                //obj.ConnombrePaciente = reader["nombrePaciente"].ToString();
-                                obj.ConID_Muestra = reader["ID_Muestra"].ToString();
-                                obj.ConTipoMuestra = reader["TipoMuestra"].ToString();
-                                obj.ConEnfermedad = reader["Enfermedad"].ToString();
-                                obj.ConnombreExamen = reader["nombreExamen"].ToString();
-                                obj.ConnResultado = reader["convResultado"] == DBNull.Value ? "" : reader["convResultado"].ToString();
-                                obj.ConFechaHoraColeccion = reader["FechaHoraColeccion"] == DBNull.Value ? "" : reader["FechaHoraColeccion"].ToString();
-                                obj.ConFechaHoraRecepcionInsROM = reader["fechaRecepcionRomINS"] == DBNull.Value ? "" : reader["fechaRecepcionRomINS"].ToString();
-                                obj.ConFechaHoraRecepcionROM = reader["FechaHoraRecepcionROM"] == DBNull.Value ? "" : reader["FechaHoraRecepcionROM"].ToString();
-                                obj.ConFechaHoraRecepcionLAB = reader["FechaHoraRecepcionLAB"] == DBNull.Value ? "" : reader["FechaHoraRecepcionLAB"].ToString();
-                                obj.ConMuestraConforme = reader["MuestraConforme"] == DBNull.Value ? "" : reader["MuestraConforme"].ToString();
-                                obj.criteriosRechazo = reader["CriteriosRechazo"].ToString();
-                                obj.ObservacionRechazo = reader["ObservacionRechazo"].ToString();
-                                obj.ConFechaHoravalidado = reader["FechaHoraValidado"] == DBNull.Value ? "" : reader["FechaHoraValidado"].ToString();
-                                obj.ConEstatusResultado = reader["EstatusResultado"] == DBNull.Value ? "" : reader["EstatusResultado"].ToString();
-                                obj.ConEstatusE = reader["EstatusE"].ToString();
-                                obj.idOrden = (Guid)reader["idorden"];
-                                obj.idEstablecimiento = (int)reader["idEstablecimientoDestino"];
-                                obj.idExamen = (Guid)reader["idOrdenExamen"];
-                                obj.ConDepartamentoOrigen = reader["EESSDepOrigen"].ToString();
-                                obj.ConProvinciaOrigen = reader["EESSProvOrigen"].ToString();
-                                obj.ConDistritoOrigen = reader["EESSDistOrigen"].ToString();
-                                obj.ConDisaOrigen = reader["EESSDisaOrigen"].ToString();
-                                obj.ConRedOrigen = reader["EESSRedOrigen"].ToString();
-                                obj.ConMicroRedOrigen = reader["EESSMicroRedOrigen"].ToString();
-                                obj.ConInstitucionOrigen = reader["nombreInstitucion"].ToString();
-                                obj.ConDepartamentoDestino = reader["EESSDepDestino"].ToString();
-                                obj.ConProvinciaDestino = reader["EESSProvDestino"].ToString();
-                                obj.ConDistritoDestino = reader["EESSDistDestino"].ToString();
-                                obj.ConDisaDestino = reader["EESSDisaDestino"].ToString();
-                                obj.ConRedDestino = reader["EESSRedDestino"].ToString();
-                                obj.ConMicroRedDestino = reader["EESSMicroRedDestino"].ToString();
-                                obj.ConEdad = reader["EdadPaciente"].ToString();
-                                obj.ConSexo = reader["SexoPaciente"].ToString();
-                                //obj.ConDireccionPaciente = reader["DireccionPaciente"].ToString();
-                                obj.ConMotivo = reader["Motivo"].ToString();
+                                var obj = new ConsultaDatosOCI();                                
 
-                                obj.ConComponente = reader["Componente"] == DBNull.Value ? "" : reader["Componente"].ToString();
-                                //obj.Telefono = reader["celular1"].ToString();
+                                obj.fechaColeccion = reader["fechaColeccion"] == DBNull.Value ? "" : Convert.ToDateTime(reader["fechaColeccion"]).ToShortDateString();
+                                obj.fechaSolicitud = reader["fechaSolicitud"] == DBNull.Value ? "" : Convert.ToDateTime(reader["fechaSolicitud"]).ToShortDateString();
+                                obj.EstablecimientoOrigen = reader["EstablecimientoOrigen"] == DBNull.Value ? "" : reader["EstablecimientoOrigen"].ToString();
+                                obj.EstablecimientoDestino = reader["EstablecimientoDestino"] == DBNull.Value ? "" : reader["EstablecimientoDestino"].ToString();
+                                obj.TipoMuestra = reader["TipoMuestra"] == DBNull.Value ? "" : reader["TipoMuestra"].ToString();
+                                obj.nombreExamen = reader["nombreExamen"] == DBNull.Value ? "" : reader["nombreExamen"].ToString();
+                                obj.FechaRecepcionROM = reader["FechaRecepcionROM"] == DBNull.Value || reader["FechaRecepcionROM"].ToString()  == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaRecepcionROM"]).ToShortDateString();
+                                obj.codigoMuestra = reader["codigoMuestra"] == DBNull.Value ? "" : reader["codigoMuestra"].ToString();
+                                obj.FechaRecepcionLAB = reader["FechaRecepcionLAB"] == DBNull.Value || reader["FechaRecepcionLAB"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaRecepcionLAB"]).ToShortDateString();
+                                obj.fechaVerificacion = reader["fechaVerificacion"] == DBNull.Value || reader["fechaVerificacion"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["fechaVerificacion"]).ToShortDateString();
+                                obj.Resultado = reader["Resultado"] == DBNull.Value ? "" : reader["Resultado"].ToString();
+                                obj.Edad = reader["Edad"] == DBNull.Value ? "" : reader["Edad"].ToString();
                                 listaOrdenes.Add(obj);
                             }
                         }
@@ -3680,6 +3628,16 @@ namespace DataLayer
             var validacionorden = objCommand.ExecuteScalar();
             estado = (Boolean)validacionorden;
             return estado;
+        }
+
+        public void UpdateEESSorigenOrden(Guid idOrden, Guid idOrdenExamen, int idEstablecimiento, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLU_UpdateEESSorigenOrden");
+            InputParameterAdd.Guid(objCommand, "idOrden", idOrden);
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            ExecuteNonQuery(objCommand);
         }
 
         #region DatoClinicoBL
