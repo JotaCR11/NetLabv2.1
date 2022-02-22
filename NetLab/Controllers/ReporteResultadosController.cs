@@ -308,7 +308,7 @@ namespace NetLab.Controllers
                 PrintCabeceraPaciente = PrintCabeceraPaciente + "&Telefono=" + model.Orden.Telefono;
                 PrintCabeceraPaciente = PrintCabeceraPaciente + "&codigoOrden=" + model.Orden.codigoOrden;
 
-                Session["PrintCabeceraPaciente"] = "Juan Muga";
+                //Session["PrintCabeceraPaciente"] = "Juan Muga";
                 #endregion
                 //string header = Server.MapPath("~/Views/ReporteResultados/PrintHeader.html");//Path of PrintHeader.html FileUrl.Action("PrintHeader","ReporteResultados",model)
                 string header = Server.MapPath("~/Views/ReporteResultados/PrintHeader.html");
