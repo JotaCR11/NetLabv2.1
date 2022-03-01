@@ -1637,7 +1637,7 @@ namespace NetLab.Controllers
                 dtExportData.Columns[7].ColumnName = "Codigo de la Muestra";
                 dtExportData.Columns[8].ColumnName = "Fecha de recepción  laboratorio";
                 dtExportData.Columns[9].ColumnName = "Fecha de verificación";
-                dtExportData.Columns[10].ColumnName = "RESULTADO MEUSTRA /RECHAZO";
+                dtExportData.Columns[10].ColumnName = "RESULTADO MUESTRA /RECHAZO";
                 dtExportData.Columns[11].ColumnName = "Edad";
                 using (XLWorkbook wb = new XLWorkbook())
                 {
