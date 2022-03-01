@@ -52,14 +52,21 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, string search)
         {
-            var pageNumber = page ?? 1;
+            if (page == null)
+            {
+                return View();
+            }
+            else
+            {
+                var pageNumber = page ?? 1;
 
-            var laboratorios = _laboratorioBl.GetLaboratoriosByNombre(search);
-            var pageOfLaboratorios = laboratorios.ToPagedList(pageNumber, GetSetting<int>(PageSize));
+                var laboratorios = _laboratorioBl.GetLaboratoriosByNombre(search);
+                var pageOfLaboratorios = laboratorios.ToPagedList(pageNumber, GetSetting<int>(PageSize));
 
-            ViewBag.search = search;
+                ViewBag.search = search;
 
-            return View(pageOfLaboratorios);
+                return View(pageOfLaboratorios);
+            }    
         }
         /// <summary>
         /// Descripción: Controlador para mostrar la pantalla de busqueda y los agregar Establecimientos por examen.

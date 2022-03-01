@@ -272,8 +272,9 @@
             <div class="col-md-7">
                 @Html.DropDownList("tipo", new List<SelectListItem>
                           {
-                            new SelectListItem{ Text="Establecimiento", Value = "1" , Selected = true},
-                            new SelectListItem{ Text="Laboratorio", Value = "2" }
+                            new SelectListItem{ Text="Unidad Tomadora de Muestra", Value = "2", Selected = true},
+                            new SelectListItem{ Text="Unidad Administrarivo", Value = "3" },
+                            new SelectListItem{ Text="Unidad INS", Value = "1" }
 
                           }, new { @class = "form-control cmbxBusqueda" })
             </div>
