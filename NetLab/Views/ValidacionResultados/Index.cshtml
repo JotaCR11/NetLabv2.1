@@ -291,7 +291,7 @@
                                     </button>
                                 </td>
                                 <td>
-                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 0 && item.ModificaResultado == 0 && !Model.Any(x=> x.idOrden == item.idOrden && x.ModificaEESSOrigen > 0))
+                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 0 && item.ModificaResultado == 0 && !Model.Any(x => x.idOrden == item.idOrden && x.ModificaEESSOrigen > 0))
                                     {
                                         @*@Html.ActionLink("Solicita Cambio de Resultado", "SolicitaAUVerificador", new { id = item.idOrdenExamen, estatusSol = 1 }, new { @class = "btn btn-warning confirmDialog", id = item.idOrden })*@
                                         <button type="button" class="btn btn-warning" onclick="SolicitarLiberacionResultado('@item.idOrdenExamen')">
@@ -495,7 +495,6 @@ else
         });
 
         function HPacienteVerificadorClick(NroDocumento) {
-            //debugger;
             $.ajax({
                 type: "POST",
                 cache: false,

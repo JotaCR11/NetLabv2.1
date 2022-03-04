@@ -153,7 +153,7 @@ function ActualizarSolicitante() {
         mensajeValidacion = mensajeValidacion + "\n- Nombre";
         ok = false;
     }
-    if (Correo != "" && !validateEmail(correo)) {
+    if (Correo != "" && !validateEmail(Correo)) {
         mensajeValidacion = mensajeValidacion + "\n- Correo ingresado es inválido";
         ok = false;
     }

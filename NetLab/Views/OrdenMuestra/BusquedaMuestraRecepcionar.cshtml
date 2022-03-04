@@ -204,6 +204,9 @@
                         @*Fecha Nacimiento*@
                     </th>
                     <th>
+                        Tipo de Muestra
+                    </th>
+                    <th>
                         Estado
                     </th>
                     @*<th>
@@ -258,6 +261,7 @@
         }*@
                         @Html.Raw(item.enfermedad)
                     </td>
+                    <td>@Html.Raw(item.tipoMuestra)</td>
                     <td>
                         @*En Proceso*@
                         @if (item.EXISTE_RECHAZOLAB == 1)
