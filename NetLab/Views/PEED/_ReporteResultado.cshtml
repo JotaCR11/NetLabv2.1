@@ -1,5 +1,6 @@
 ﻿@using Core.Modelo;
-@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>, List<PEED.PEEDPanelLaboratorioMaterial>>
+@*@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDResultados>, List<PEED.PEEDPanelLaboratorioMaterial>>*@
+@model PEED.PEEDResultadoCabecera
 @{
     Layout = null;
     //ViewBag.Dataset = Model;
@@ -60,17 +61,17 @@
                     <div class="page-header" style="text-align: left !important; clear: both !important;">
                         <div class="div-row">
                             @Html.Label("Laboratorio:", new { @class = " col-md-2 col-xs-2 " })
-                            <div class="col-md-4 col-xs-4"><span>@Model.Item1.LaboratorioEvaluado</span></div>
+                            <div class="col-md-4 col-xs-4"><span>@Model.LaboratorioEvaluado</span></div>
                             @Html.Label("Fecha de Recepción:", new { @class = " col-md-2 col-xs-2 " })
-                            <div class="col-md-4 col-xs-4"><span>@Model.Item1.FechaRecepcion</span></div>
+                            <div class="col-md-4 col-xs-4"><span>@Model.FechaRecepcion</span></div>
                         </div>
                     </div>
                     <div class="page-header" style="text-align: left !important; clear: both !important;">
                         <div class="div-row">
                             @Html.Label("Código de Panel:", new { @class = " col-md-2 col-xs-2" })
-                            <div class="col-md-4 col-xs-4"><span>@Model.Item1.PanelCodigo</span></div>
+                            <div class="col-md-4 col-xs-4"><span>@Model.PanelCodigo</span></div>
                             @Html.Label("Fecha de Proceso:", new { @class = " col-md-2 col-xs-2 " })
-                            <div class="col-md-4 col-xs-4"><span>@Model.Item1.FechaFinalizacionEvaluado</span></div>
+                            <div class="col-md-4 col-xs-4"><span>@Model.FechaFinalizacionEvaluado</span></div>
                         </div>
                     </div>
                 </div>
@@ -95,106 +96,104 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @for (int i = 0; i < 20; i++)
-                                    {
-                                        var item3 = Model.Item3[i];
-                                        var item2 = Model.Item2[i];
+                                      @foreach (var item in Model.Lista.OrderBy(x=> x.Orden))
+                                      {
                                         <tr>
-                                            <td>@item2.NroCodigo</td>
+                                            <td>@item.NroCodigo</td>
                                             <td>
-                                                @if (item3.EspecieFEvaluado)
+                                                @if (item.EspecieFEvaluado)
                                                 {
                                                     <span class="text-primary"><text style="font-style:italic;">P. falciparum</text></span><br />
                                                 }
-                                                @if (item3.EspecieVEvaluado)
+                                                @if (item.EspecieVEvaluado)
                                                 {
                                                     <span class="text-success"><text style="font-style:italic;">P. vivax</text></span><br />
                                                 }
-                                                @if (item3.EspecieNegativoEvaluado)
+                                                @if (item.EspecieNegativoEvaluado)
                                                 {
                                                     <span>Negativo</span>
                                                 }
                                             </td>
                                             <td>
-                                                @if (item3.EspecieFEvaluado)
+                                                @if (item.EspecieFEvaluado)
                                                 {
-                                                    if (item3.EstadioFSEvaluado)
+                                                    if (item.EstadioFSEvaluado)
                                                     {
                                                         <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
                                                     }
-                                                    if (item3.EstadioFAEvaluado)
+                                                    if (item.EstadioFAEvaluado)
                                                     {
                                                         <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
                                                     }
                                                 }
-                                                @if (item3.EspecieVEvaluado)
+                                                @if (item.EspecieVEvaluado)
                                                 {
-                                                    if (item3.EstadioVSEvaluado)
+                                                    if (item.EstadioVSEvaluado)
                                                     {
                                                         <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
                                                     }
-                                                    if (item3.EstadioVAEvaluado)
+                                                    if (item.EstadioVAEvaluado)
                                                     {
                                                         <span class="text-success" title="Vivax Asexuado">Asexuado</span>
                                                     }
                                                 }
                                             </td>
                                             <td>
-                                                @if (item3.DensidadFAEvaluado > 0)
+                                                @if (item.DensidadFAEvaluado > 0)
                                                 {
-                                                    <span class="text-primary" title="DENSIDAD FALCIPARUM">@item3.DensidadFAEvaluado</span><br />
+                                                    <span class="text-primary" title="DENSIDAD FALCIPARUM">@item.DensidadFAEvaluado</span><br />
                                                 }
-                                                @if (item3.DensidadVAEvaluado > 0)
+                                                @if (item.DensidadVAEvaluado > 0)
                                                 {
-                                                    <span class="text-success" title="DENSIDAD VIVAX">@item3.DensidadVAEvaluado</span><br />
+                                                    <span class="text-success" title="DENSIDAD VIVAX">@item.DensidadVAEvaluado</span><br />
                                                 }
                                             </td>
                                             <td>
-                                                @if (item3.MaterialEvaluador.EspecieF)
+                                                @if (item.EvaluadorEspecieF)
                                                 {
                                                     <span class="text-primary"><text style="font-style:italic;">P. falciparum</text></span><br />
                                                 }
-                                                @if (item3.MaterialEvaluador.EspecieV)
+                                                @if (item.EvaluadorEspecieV)
                                                 {
                                                     <span class="text-success"><text style="font-style:italic;">P. vivax</text></span><br />
                                                 }
-                                                @if (item3.MaterialEvaluador.EspecieNegativo)
+                                                @if (item.EvaluadorEspecieNegativo)
                                                 {
                                                     <span>Negativo</span>
                                                 }
                                             </td>
                                             <td>
-                                                @if (item3.MaterialEvaluador.EspecieF)
+                                                @if (item.EvaluadorEspecieF)
                                                 {
-                                                    if (item3.MaterialEvaluador.EstadioFS)
+                                                    if (item.EvaluadorEstadioFS)
                                                     {
                                                         <span class="text-primary" title="Falciparum Sexuado">Sexuado</span><br />
                                                     }
-                                                    if (item3.MaterialEvaluador.EstadioFA)
+                                                    if (item.EvaluadorEstadioFA)
                                                     {
                                                         <span class="text-primary" title="Falciparum Asexuado">Asexuado</span><br />
                                                     }
                                                 }
-                                                @if (item3.MaterialEvaluador.EspecieV)
+                                                @if (item.EvaluadorEspecieV)
                                                 {
-                                                    if (item3.MaterialEvaluador.EstadioVS)
+                                                    if (item.EvaluadorEstadioVS)
                                                     {
                                                         <span class="text-success" title="Vivax Sexuado">Sexuado</span><br />
                                                     }
-                                                    if (item3.MaterialEvaluador.EstadioVA)
+                                                    if (item.EvaluadorEstadioVA)
                                                     {
                                                         <span class="text-success" title="Vivax Asexuado">Asexuado</span>
                                                     }
                                                 }
                                             </td>
                                             <td>
-                                                @if (item3.MaterialEvaluador.DensidadFA > 0)
+                                                @if (item.EvaluadorDensidadFA > 0)
                                                 {
-                                                    <span class="text-primary" title="DENSIDAD FALCIPARUM">@item3.MaterialEvaluador.DensidadFA</span><br />
+                                                    <span class="text-primary" title="DENSIDAD FALCIPARUM">@item.EvaluadorDensidadFA</span><br />
                                                 }
-                                                @if (item3.MaterialEvaluador.DensidadVA > 0)
+                                                @if (item.EvaluadorDensidadVA > 0)
                                                 {
-                                                    <span class="text-success" title="DENSIDAD VIVAX">@item3.MaterialEvaluador.DensidadVA</span><br />
+                                                    <span class="text-success" title="DENSIDAD VIVAX">@item.EvaluadorDensidadVA</span><br />
                                                 }
                                             </td>
                                         </tr>
@@ -223,10 +222,10 @@
                                     </tr>
                                 </thead>
                                 <tr>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.Resultado * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.Especie * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.Estadio * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.Densidad * 100) %</td>
+                                    <td>@Model.ConcordanciaResultado</td>
+                                    <td>@Model.ConcordanciaEspecie</td>
+                                    <td>@Model.ConcordanciaEstadio</td>
+                                    <td>@Model.ConcordanciaDensidad</td>
                                 </tr>
                             </table>
                         </div>
@@ -253,15 +252,15 @@
                                     </tr>
                                 </thead>
                                 <tr>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPN * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.ResultadoVPP * 100) %</td>
-                                    <td>@Model.Item1.ResultadoKappa</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.PVVPN * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.PVVPP * 100) %</td>
-                                    <td>@Model.Item1.PVKappa</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.PFVPN * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.PFVPP * 100) %</td>
-                                    <td>@Model.Item1.PFKappa</td>
+                                    <td>@Model.ResultadoVPN</td>
+                                    <td>@Model.ResultadoVPP</td>
+                                    <td>@Model.ResultadoKappa</td>
+                                    <td>@Model.PVVPN</td>
+                                    <td>@Model.PVVPP</td>
+                                    <td>@Model.PVKappa</td>
+                                    <td>@Model.PFVPN/td>
+                                    <td>@Model.PFVPP</td>
+                                    <td>@Model.PFKappa</td>
                                 </tr>
                             </table>
                         </div>
@@ -295,18 +294,14 @@
                                     </tr>
                                 </thead>
                                 <tr>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPN * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioVAsexualVPP * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPN * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioVSexualVPP * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPN * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioFAsexualVPP * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPN * 100) %</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioFSexualVPP * 100) %</td>
-                                    @*<td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual * 100) %</td>
-                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVSexual * 100) %</td>
-                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFAsexual * 100) %</td>
-                                <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFSexual * 100) %</td>*@
+                                    <td>@Model.EstadioVAsexualVPN</td>
+                                    <td>@Model.EstadioVAsexualVPP</td>
+                                    <td>@Model.EstadioVSexualVPN</td>
+                                    <td>@Model.EstadioVSexualVPP</td>
+                                    <td>@Model.EstadioFAsexualVPN</td>
+                                    <td>@Model.EstadioFAsexualVPP</td>
+                                    <td>@Model.EstadioFSexualVPN</td>
+                                    <td>@Model.EstadioFSexualVPP</td>
                                 </tr>
                             </table>
                         </div>
@@ -328,10 +323,10 @@
                                     </tr>
                                 </thead>
                                 <tr>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioKVAsexual)</td>
-                                    <td>@string.Format("{0:0.#}", Model.Item1.EstadioKVSexual)</td>
-                                    <td>@string.Format("{0:0.##}", Model.Item1.EstadioKFAsexual)</td>
-                                    <td>@string.Format("{0:0.#}", Model.Item1.EstadioKFSexual)</td>
+                                    <td>@string.Format("{0:0.##}", Model.EstadioKVAsexual)</td>
+                                    <td>@string.Format("{0:0.#}", Model.EstadioKVSexual)</td>
+                                    <td>@string.Format("{0:0.##}", Model.EstadioKFAsexual)</td>
+                                    <td>@string.Format("{0:0.#}", Model.EstadioKFSexual)</td>
                                 </tr>
                             </table>
                         </div>
@@ -503,7 +498,7 @@
                             <span>--------------------------------------------------------------</span><br />
                             @*<span>Blgo. Carlos Arturo Bartra More</span><br />
                         <span>Responsable</span><br />*@
-                            <span>@Model.Item1.LaboratorioEvaluado</span>
+                            <span>@Model.LaboratorioEvaluado</span>
                         </div>
                     </div>
                 </div>

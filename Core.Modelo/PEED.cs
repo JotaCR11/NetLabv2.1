@@ -336,6 +336,98 @@ namespace Core.Modelo
                 Gen3Evaluado = Gen1Evaluado == GenOpciones.RdRp ? (Gen2Evaluado == GenOpciones.S ? GenOpciones.ORF : GenOpciones.S) : Gen3Evaluado;
             }
         }
+
+        [PrimaryKey("IdCabecera", AutoIncrement = true)]
+        public class PEEDResultadoCabecera
+        {
+            public int IdCabecera { get; set; }
+            public int IdPanelLaboratorio { get; set; }
+            public bool LabInternacional { get; set; }
+            public string LaboratorioEvaluado { get; set; }
+            public string FechaRecepcion { get; set; }
+            public string PanelCodigo { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            //
+            //string.Format("{0:0.##}", Model.Item1.Resultado * 100) %
+            public string ConcordanciaResultado { get; set; }
+            public string ConcordanciaEspecie { get; set; }
+            public string ConcordanciaEstadio { get; set; }
+            public string ConcordanciaDensidad { get; set; }
+            //
+            //string.Format("{0:0.##}", Model.Item1.ResultadoVPN * 100) %
+            public string ResultadoVPN { get; set; }
+            public string ResultadoVPP { get; set; }
+            public decimal ResultadoKappa { get; set; }
+            public string PVVPN { get; set; }
+            public string PVVPP { get; set; }
+            public decimal PVKappa { get; set; }
+            public string PFVPN { get; set; }
+            public string PFVPP { get; set; }
+            public decimal PFKappa { get; set; }
+            //
+            public string EstadioVAsexualVPN { get; set; }
+            public string EstadioVAsexualVPP { get; set; }
+            public string EstadioVSexualVPN { get; set; }
+            public string EstadioVSexualVPP { get; set; }
+            public string EstadioFAsexualVPN { get; set; }
+            public string EstadioFAsexualVPP { get; set; }
+            public string EstadioFSexualVPN { get; set; }
+            public string EstadioFSexualVPP { get; set; }
+            public string EstadioKVAsexual { get; set; }
+            public string EstadioKVSexual { get; set; }
+            public string EstadioKFAsexual { get; set; }
+            public string EstadioKFSexual { get; set; }
+            //
+            public string LaboratorioEvaluadoCodigo { get; set; }
+            //
+            //var datos = new[] { cr, ce, cet, cd }
+            //string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".")
+            public string Item1ResultadoCR { get; set; }
+            public string Item1EspecieCE { get; set; }
+            public string Item1EstadioCET { get; set; }
+            public string Item1DensidadCD { get; set; }
+            //0: inactivo, 1: activo, 2: solicitó cambio(una vez aprobada solicitud, este registro pasa a 0)
+            public int Estado { get; set; }
+            public List<PEEDResultadosLista> Lista { get; set; }
+        }
+
+        [PrimaryKey("IdLista", AutoIncrement = true)]
+        public class PEEDResultadosLista
+        {
+            public int Orden { get; set; }
+            public int IdLista { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdCabecera", ReferenceMemberName = "IdCabecera")]
+            public PEEDResultadoCabecera Cabecera { get; set; }
+            [ForeignKey("IdCabecera")]
+            public int IdCabecera { get; set; }
+            public int IdPeedPanelLaboratorio { get; set; }
+            public string NroCodigo { get; set; }
+            public bool EspecieFEvaluado { get; set; }
+            public bool EspecieVEvaluado { get; set; }
+            public bool EspecieNegativoEvaluado { get; set; }
+            public bool EstadioFSEvaluado { get; set; }
+            public bool EstadioFAEvaluado { get; set; }
+            public bool EstadioVSEvaluado { get; set; }
+            public bool EstadioVAEvaluado { get; set; }
+            public int DensidadFAEvaluado { get; set; }
+            public int DensidadVAEvaluado { get; set; }
+            public bool EvaluadorEspecieF { get; set; }
+            public bool EvaluadorEspecieV { get; set; }
+            public bool EvaluadorEspecieNegativo { get; set; }
+            public bool EvaluadorEstadioFS { get; set; }
+            public bool EvaluadorEstadioFA { get; set; }
+            public bool EvaluadorEstadioVS { get; set; }
+            public bool EvaluadorEstadioVA { get; set; }
+            public int EvaluadorDensidadFA { get; set; }
+            public int EvaluadorDensidadVA { get; set; }
+            //
+            //0: inactivo, 1: activo, 2: solicitó cambio(una vez aprobada solicitud, este registro pasa a 0)
+            public int Estado { get; set; }
+            public PEEDResultadosLista()
+            {
+                Estado = 1;
+            }
+        }
     }
 
     public class VMPEED
@@ -467,6 +559,7 @@ namespace Core.Modelo
             public string Analista { get; set; }
             public string ResponsableLabDiagnostico { get; set; }
             public string ResponsableLabReferenciaRegional { get; set; }
+            public int Peec { get; set; }
         }
         public class PEEDPanel : PEED.PEEDPanel
         {
