@@ -658,6 +658,28 @@ namespace Core.Dominio.Repositorios
             }
         }
 
+        public PEEDResultadoCabecera ObtenerResultados(int idPanelLaboratorio)
+        {
+            //Buscar en BD si ya existe registro con estado = 1
+            var resultado = new PEEDResultadoCabecera();
+            using (var db = DBContext.GetInstance())
+            {
+                var items = db.Query<PEEDResultadoCabecera>().Include(x => x.Lista).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1);
+
+                //si existe, retornar esos valores
+                if (items.Any()) resultado = items.First();
+            }
+            
+            //si no existe, generar resultados, guardarlos en BD(estado = 1) y retornar
+            if (resultado.IdPanelLaboratorio == 0)
+            {
+                var tuple = ObtenerResultadosDePanel(idPanelLaboratorio);
+                resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple);
+            }
+
+            return resultado;
+        }
+
         public Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>> ObtenerResultadosDePanel(int idPanelLaboratorio)
         {
             var materiales = new List<PEEDPanelLaboratorioMaterial>();
@@ -670,6 +692,7 @@ namespace Core.Dominio.Repositorios
             string analista = string.Empty;
             string resp1 = string.Empty;
             string resp2 = string.Empty;
+            int peec = 0;
             using (var db = DBContext.GetInstance())
             {
                 var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
@@ -685,6 +708,7 @@ namespace Core.Dominio.Repositorios
                 analista = panelLaboratorio.Analista;
                 resp1 = panelLaboratorio.ResponsableLabDiagnostico;
                 resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
+                peec = db.SingleById<Establecimiento>(panelLaboratorio.IdLaboratorioEvaluado).Peec ?? 0;
             }
 
             materiales.ForEach(material =>
@@ -903,6 +927,7 @@ namespace Core.Dominio.Repositorios
             concordancia.Analista = analista;
             concordancia.ResponsableLabDiagnostico = resp1;
             concordancia.ResponsableLabReferenciaRegional = resp2;
+            concordancia.Peec = peec;
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>>(concordancia, resultados, materiales);
         }
         public List<PEEDPanel> ObtenerTodosPaneles()
@@ -1503,6 +1528,86 @@ namespace Core.Dominio.Repositorios
             decimal porcentajeconcordancia = Math.Round(100 - Convert.ToDecimal(falsoPositivo + falsoNegativo) * 100 / 10, 2);
 
             return porcentajeconcordancia;
+        }
+        private PEEDResultadoCabecera RegistrarResultadosReporte(int idPanelLaboratorio, Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>> model)
+        {
+            var lista = new List<PEEDResultadosLista>();
+            for (int i = 0; i < 20; i++)
+            {
+                var item3 = model.Item3[i];
+                var item2 = model.Item2[i];
+                lista.Add(new PEEDResultadosLista
+                {
+                    Orden = i+1,
+                    NroCodigo = item2.NroCodigo,
+                    EspecieFEvaluado = item3.EspecieFEvaluado,
+                    EspecieVEvaluado = item3.EspecieVEvaluado,
+                    EspecieNegativoEvaluado = item3.EspecieNegativoEvaluado,
+                    EstadioFSEvaluado = item3.EstadioFSEvaluado,
+                    EstadioFAEvaluado = item3.EstadioFAEvaluado,
+                    EstadioVSEvaluado = item3.EstadioVSEvaluado,
+                    EstadioVAEvaluado = item3.EstadioVAEvaluado,
+                    DensidadFAEvaluado = item3.DensidadFAEvaluado,
+                    DensidadVAEvaluado = item3.DensidadVAEvaluado,
+                    EvaluadorEspecieF = item3.MaterialEvaluador.EspecieF,
+                    EvaluadorEspecieV = item3.MaterialEvaluador.EspecieV,
+                    EvaluadorEspecieNegativo = item3.MaterialEvaluador.EspecieNegativo,
+                    EvaluadorEstadioFS = item3.MaterialEvaluador.EstadioFS,
+                    EvaluadorEstadioFA = item3.MaterialEvaluador.EstadioFA,
+                    EvaluadorEstadioVS = item3.MaterialEvaluador.EstadioVS,
+                    EvaluadorEstadioVA = item3.MaterialEvaluador.EstadioVA,
+                    EvaluadorDensidadFA = item3.MaterialEvaluador.DensidadFA,
+                    EvaluadorDensidadVA = item3.MaterialEvaluador.DensidadVA
+                });
+            }
+
+            var rrcabecera = new PEEDResultadoCabecera
+            {
+                IdPanelLaboratorio = idPanelLaboratorio,
+                LabInternacional = model.Item1.Peec == 2,
+                LaboratorioEvaluado = model.Item1.LaboratorioEvaluado,
+                FechaRecepcion = model.Item1.FechaRecepcion,
+                PanelCodigo = model.Item1.PanelCodigo,
+                FechaFinalizacionEvaluado = model.Item1.FechaFinalizacionEvaluado,
+                Lista = lista,
+                ConcordanciaResultado = string.Format("{0:0.##} %", model.Item1.Resultado * 100),
+                ConcordanciaEspecie = string.Format("{0:0.##} %", model.Item1.Especie * 100),
+                ConcordanciaEstadio = string.Format("{0:0.##} %", model.Item1.Estadio * 100),
+                ConcordanciaDensidad = string.Format("{0:0.##} %", model.Item1.Densidad * 100),
+                ResultadoVPN = string.Format("{0:0.##} %", model.Item1.ResultadoVPN * 100),
+                ResultadoVPP = string.Format("{0:0.##} %", model.Item1.ResultadoVPP * 100),
+                ResultadoKappa = model.Item1.ResultadoKappa,
+                PVVPN = string.Format("{0:0.##} %", model.Item1.PVVPN * 100),
+                PVVPP = string.Format("{0:0.##} %", model.Item1.PVVPP * 100),
+                PVKappa = model.Item1.PVKappa,
+                PFVPN = string.Format("{0:0.##} %", model.Item1.PFVPN * 100),
+                PFVPP = string.Format("{0:0.##} %", model.Item1.PFVPP * 100),
+                PFKappa = model.Item1.PFKappa,
+                EstadioVAsexualVPN = string.Format("{0:0.##} %", model.Item1.EstadioVAsexualVPN * 100),
+                EstadioVAsexualVPP = string.Format("{0:0.##} %", model.Item1.EstadioVAsexualVPP * 100),
+                EstadioVSexualVPN = string.Format("{0:0.##} %", model.Item1.EstadioVSexualVPN * 100),
+                EstadioVSexualVPP = string.Format("{0:0.##} %", model.Item1.EstadioVSexualVPP * 100),
+                EstadioFAsexualVPN = string.Format("{0:0.##} %", model.Item1.EstadioFAsexualVPN * 100),
+                EstadioFAsexualVPP = string.Format("{0:0.##} %", model.Item1.EstadioFAsexualVPP * 100),
+                EstadioFSexualVPN = string.Format("{0:0.##} %", model.Item1.EstadioFSexualVPN * 100),
+                EstadioFSexualVPP = string.Format("{0:0.##} %", model.Item1.EstadioFSexualVPP * 100),
+                EstadioKVAsexual = string.Format("{0:0.##}", model.Item1.EstadioKVAsexual),
+                EstadioKVSexual = string.Format("{0:0.##}", model.Item1.EstadioKVSexual),
+                EstadioKFAsexual = string.Format("{0:0.##}", model.Item1.EstadioKFAsexual),
+                EstadioKFSexual = string.Format("{0:0.##}", model.Item1.EstadioKFSexual),
+                Item1ResultadoCR = string.Format("{0:0.##}", model.Item1.Resultado * 100).Replace(",", "."),
+                Item1EspecieCE = string.Format("{0:0.##}", model.Item1.Especie * 100).Replace(",", "."),
+                Item1EstadioCET = string.Format("{0:0.##}", model.Item1.Estadio * 100).Replace(",", "."),
+                Item1DensidadCD = string.Format("{0:0.##}", model.Item1.Densidad * 100).Replace(",", "."),
+                LaboratorioEvaluadoCodigo = model.Item1.LaboratorioEvaluadoCodigo
+            };
+
+            using (var db = DBContext.GetInstance())
+            {
+                db.Insert(rrcabecera);
+            }
+
+            return rrcabecera;
         }
     }
 }
