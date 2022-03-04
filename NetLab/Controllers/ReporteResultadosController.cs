@@ -21,6 +21,7 @@ using iTextSharp.xmp.impl;
 using Core.Dominio.Validacion;
 using Core.Modelo;
 using System.Collections.Generic;
+using System.Text;
 /*****************************/
 //using iTextSharp.text;
 //using iTextSharp.text.pdf;
@@ -140,7 +141,8 @@ namespace NetLab.Controllers
                         PacienteDocumento = $"{ordenResultado.TipoDocumento} {ordenResultado.DocIdentidad}",
                         PacienteNombres = ordenResultado.nombrePaciente,
                         FechaObtencion = muestra.FechaHoraColeccion,
-                        FechaResultado = fecharesultado
+                        FechaResultado = fecharesultado,
+                        Resultado = ObtenerResultadoString(examenes.FirstOrDefault())
                     };
 
                     _repoValidacion.RegistrarCodigoVerificacion(item);
@@ -151,7 +153,8 @@ namespace NetLab.Controllers
                 }
 
                 //var newguid = Guid.NewGuid();
-                string url = @"https://localhost:44340/validacion/" + HttpUtility.UrlEncode(Encriptacion.Encriptar(codigoVerificacion.ToString()));
+                string baseurl = ConfigurationManager.AppSettings["securereportbaseurl"].ToString();
+                string url = baseurl + HttpUtility.UrlEncode(Encriptacion.Encriptar(codigoVerificacion.ToString()));
                 QRCodeGenerator qrGenerator = new QRCodeGenerator();
                 QRCodeData qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
                 QRCode qrCode = new QRCode(qrCodeData);
@@ -755,13 +758,25 @@ namespace NetLab.Controllers
             }
         }
 
-        /*
         private string ObtenerResultadoString(ExamenResultadoDetalle row)
         {
-            string resultado = string.Empty; 
+            StringBuilder resultado = new StringBuilder();
             string GlosaPadre = "";
             var CodigoParent = "";
             var printPadre = 0;
+            int sars = 0;
+            int panelsars = 0;
+            if (ConfigurationManager.AppSettings["useConnectionProd"] == "true")
+            {
+                sars = 2672;
+                panelsars = 2690;
+            }
+            if (ConfigurationManager.AppSettings["useConnectionQA"] == "true")
+            {
+                sars = 2663;
+                panelsars = 2937;
+            }
+
             foreach (var opcion in row.ListJsResultados.OrderBy(a => a.IdAnalitoOpcionParent).ToList())
             {
                 if (opcion.Tipo == 2 || opcion.Tipo == 5)
@@ -774,30 +789,21 @@ namespace NetLab.Controllers
                         {
                             if (!string.IsNullOrEmpty(opcion.GlosaParent))
                             {
-                                                                    < div >
-                                                                        < u >
-                                                                            @Html.DisplayFor(modelItem => opcion.GlosaParent)
-                                                                        </ u >
+                                resultado.AppendFormat("{0}{1}", opcion.GlosaParent, Environment.NewLine);
+                            }
 
-                                                                    </ div >
-                                                                }
                             printPadre++;
                         }
 
                         string IdAnalitoOpcionParent = opcion.IdAnalitoOpcionParent;
-                                                            < br />
-                                                            foreach (var ValOpcion in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
+                        foreach (var ValOpcion in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
                         {
                             foreach (var ValOpcion2 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion.IdAnalitoOpcionResultado.ToString()).ToList())
                             {
                                 if (ValOpcion2.visible)
                                 {
-                                                                        < div style = "display:inline-block; width:auto;" >
-
-                                                                             @Html.DisplayFor(modelItem => ValOpcion2.Glosa):
-
-                                                                        </ div >
-                                                                    }
+                                    resultado.AppendFormat("{0}: ", ValOpcion2.Glosa);
+                                }
 
                                 foreach (var ValOpcion3 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
                                 {
@@ -805,36 +811,19 @@ namespace NetLab.Controllers
                                     {
                                         if (!String.IsNullOrEmpty(ValOpcion3.Glosa))
                                         {
-                                                                                < div style = "display:inline-block; width:auto;" >
- 
-                                                                                     < p >
-                                                                                        : @Html.DisplayFor(modelItem => ValOpcion3.Glosa)
-                                                </ p >
-
-                                            </ div >
-
-                                            < br />
-                                                                            }
+                                            resultado.AppendFormat(": {0}{1}", ValOpcion3.Glosa, Environment.NewLine);
+                                        }
                                     }
 
                                     foreach (var ValOpcion4 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
                                     {
                                         if (!String.IsNullOrEmpty(ValOpcion4.Glosa) && ValOpcion4.visible)
                                         {
-                                                                                < div style = "display:inline-block; width:auto;" >
- 
-                                                                                     < p >
-                                                                                         -@Html.DisplayFor(modelItem => ValOpcion4.Glosa)
-                                                                                     </ p >
- 
-                                                                                 </ div >
- 
-                                                                                 < br />
-                                                                            }
+                                            resultado.AppendFormat("-{0}{1}", ValOpcion4.Glosa, Environment.NewLine);
+                                        }
                                     }
                                 }
                             }
-
                         }
                     }
                 }
@@ -845,28 +834,22 @@ namespace NetLab.Controllers
                     if (CodigoParent != opcion.IdAnalitoOpcionParent && (!string.IsNullOrWhiteSpace(opcion.IdAnalitoOpcionParent) && opcion.IdAnalito != Guid.Empty && opcion.IdAnalito != null && opcion.IdAnalitoOpcionParent.ToString().ToUpper() == opcion.IdAnalito.ToString().ToUpper()))
                     //if(GlosaPadre.Length == 0)
                     {
-
                         CodigoParent = opcion.IdAnalitoOpcionParent;
                         if (printPadre == 0)
                         {
                             if (!string.IsNullOrEmpty(opcion.GlosaParent.ToString().TrimEnd()))
                             {
-                                                                    < div >
+                                resultado.Append(opcion.GlosaParent);
+                            }
 
-                                                                        < u >
-                                                                            @Html.DisplayFor(modelItem => opcion.GlosaParent)
-                                                                        </ u >
-
-                                                                    </ div >
-                                                                }
                             printPadre++;
                         }
 
                         string IdAnalitoOpcionParent = opcion.IdAnalitoOpcionParent;
                         if (!string.IsNullOrEmpty(opcion.GlosaParent.ToString().TrimEnd()))
                         {
-                                                                < br />
-                                                            }
+                            resultado.AppendLine();
+                        }
 
                         foreach (var ValOpcion in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
                         {
@@ -877,88 +860,60 @@ namespace NetLab.Controllers
                                 {
                                     if (ValOpcion2.visible)
                                     {
-                                                                            < div style = "display:inline-block; width:auto;" >
-                                                                                 @Html.DisplayFor(modelItem => ValOpcion2.Glosa)
-                                                                             </ div >
-                                                                        }
+                                        resultado.Append(ValOpcion2.Glosa);
+                                    }
                                 }
                                 else
                                 {
                                     if (ValOpcion2.visible)
                                     {
-                                                                            < div style = "display:inline-block; width:auto;" >
-                                                                                 @Html.DisplayFor(modelItem => ValOpcion2.GlosaParent): @Html.DisplayFor(modelItem => ValOpcion2.Glosa)
-                                                                             </ div >
-                                                                        }
+                                        resultado.AppendFormat(" {0}: {1}", ValOpcion2.GlosaParent, ValOpcion2.Glosa);
+                                    }
                                 }
-                                                                    @*< br /> *@
-                                                                    foreach (var ValOpcion3 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
+
+                                foreach (var ValOpcion3 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
                                 {
                                     if (!String.IsNullOrEmpty(ValOpcion3.Glosa) && ValOpcion3.visible)
                                     {
-                                                                            < div style = "display:inline-block; width:auto;" >
- 
-                                                                                 < p >
-                                                                                    : @Html.DisplayFor(modelItem => ValOpcion3.Glosa)
-                                            </ p >
+                                        resultado.AppendFormat(" : {0}", ValOpcion3.Glosa);
+                                    }
 
-                                        </ div >
-                                                                            @*< br /> *@
-                                                                        }
                                     if (ValOpcion3.IdAnalitoOpcionResultado == sars)
                                     {
-                                        mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion3.Glosa.ToString();
-                                        bSars = 1;
+                                        //mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion3.Glosa.ToString();
+                                        //bSars = 1;
                                     }
+
                                     foreach (var ValOpcion4 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
                                     {
-
                                         if (!String.IsNullOrEmpty(ValOpcion4.Glosa) && ValOpcion4.visible)
                                         {
-                                                                                < div style = "display:inline-block; width:auto;" >
- 
-                                                                                     < p >
-                                                                                         -@Html.DisplayFor(modelItem => ValOpcion4.Glosa)
-                                                                                     </ p >
- 
-                                                                                 </ div >
-
-                                                                                @*< br /> *@
-                                                                            }
-
+                                            resultado.AppendFormat(" - {0}", ValOpcion4.Glosa);
+                                        }
 
                                         foreach (var ValOpcion5 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion4.IdAnalitoOpcionResultado.ToString()).ToList())
                                         {
                                             if (!String.IsNullOrEmpty(ValOpcion5.Glosa) && ValOpcion5.visible)
                                             {
-                                                                                    < div style = "display:inline-block; width:auto;" >
- 
-                                                                                         < p >
-                                                                                             -@Html.DisplayFor(modelItem => ValOpcion5.Glosa)
-                                                                                         </ p >
- 
-                                                                                     </ div >
-                                                                                }
+                                                resultado.AppendFormat(" - {0}", ValOpcion5.Glosa);
+                                            }
+
                                             if (ValOpcion5.IdAnalitoOpcionResultado == panelsars)
                                             {
-                                                mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion5.Glosa.ToString();
-                                                bSarsPanel = 1;
+                                                //mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion5.Glosa.ToString();
+                                                //bSarsPanel = 1;
                                             }
                                         }
                                     }
-                                                                        < br />
-                                                                    }
-                                                                    < br />
-                                                                }
-
+                                    resultado.AppendLine();
+                                }
+                            }
                         }
                     }
-
                 }
             }
 
-            return resultado;
+            return resultado.ToString();
         }
-        */
     }
 }
