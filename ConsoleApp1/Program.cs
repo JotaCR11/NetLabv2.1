@@ -82,32 +82,32 @@ namespace FichasNetLab
             //        Console.WriteLine("Source path does not exist!");
             //    }
             //}
-            foreach (string f in Directory.GetFiles(sourcePath))
-            {
-                var str = (Path.GetFileName(f));
-                //Directory.CreateDirectory(sourcePathLog);
-                if (!Directory.Exists(sourcePathLog))
-                {
-                    Directory.CreateDirectory(sourcePathLog);
-                }
-                string filepath = sourcePathLog + "ServiceLog_" + DateTime.Now.Date.ToShortDateString().Replace('/', '_') + ".txt";
-                if (!File.Exists(filepath))
-                {
-                    // Create a file to write to.   
-                    using (StreamWriter sw = File.CreateText(filepath))
-                    {
-                        sw.WriteLine(str);
-                    }
-                }
-                else
-                {
-                    using (StreamWriter sw = File.AppendText(filepath))
-                    {
-                        sw.WriteLine(str);
-                    }
-                }
-                Console.WriteLine(str);
-            }
+            //foreach (string f in Directory.GetFiles(sourcePath))
+            //{
+            //    var str = (Path.GetFileName(f));
+            //    //Directory.CreateDirectory(sourcePathLog);
+            //    if (!Directory.Exists(sourcePathLog))
+            //    {
+            //        Directory.CreateDirectory(sourcePathLog);
+            //    }
+            //    string filepath = sourcePathLog + "ServiceLog_" + DateTime.Now.Date.ToShortDateString().Replace('/', '_') + ".txt";
+            //    if (!File.Exists(filepath))
+            //    {
+            //        // Create a file to write to.   
+            //        using (StreamWriter sw = File.CreateText(filepath))
+            //        {
+            //            sw.WriteLine(str);
+            //        }
+            //    }
+            //    else
+            //    {
+            //        using (StreamWriter sw = File.AppendText(filepath))
+            //        {
+            //            sw.WriteLine(str);
+            //        }
+            //    }
+            //    Console.WriteLine(str);
+            //}
             //var str = "";
             //string dir = "D:\\PEED MALARIA CERTIFICADOS\\Resultados Anteriores PEEC MALARIA\\Internacionales\\SURINAM\\";
             //string dest = "D:\\PEED MALARIA CERTIFICADOS\\bkp\\";
