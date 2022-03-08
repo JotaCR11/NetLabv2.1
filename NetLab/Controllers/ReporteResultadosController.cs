@@ -59,6 +59,73 @@ namespace NetLab.Controllers
         /// <param name="idLaboratorio"></param>
         /// <param name="idexamen"></param>
         /// <returns></returns>
+        
+        private string GenerarCodigoValidacionQR(string idexamen, OrdenResultado ordenResultado, MuestraResultado muestra, List<ExamenResultadoDetalle> examenlist)
+        {
+            //prueba
+            //buscar si existe informe en tabla de nueva BD, nroInforme + IdOrdenExamen
+            Guid ordenexamenID = Guid.Empty;
+            if (!Guid.TryParse(idexamen, out ordenexamenID))
+            {
+                //exception
+                return string.Empty;
+            }
+
+            var codigoVerificacion = _repoValidacion.ObtenerCodigoVerificacionPorInformeOrdenExamen(ordenResultado.NumeroInforme);
+            //Si no existe, generar guid y registrar en nueva BD
+            if (codigoVerificacion == Guid.Empty)//no existe
+            {
+                codigoVerificacion = Guid.NewGuid();
+                //REVISAR
+                //Por ahora solo se esta tomando el primer item de cada lista.
+                //var muestra = muestras.First();
+                //var examenlist = examenes.Where(x => x.TipodeMuestra == muestra.tipodeMuestra);
+                string fecharesultado = string.Empty;
+                if (examenlist.Any())
+                {
+                    fecharesultado = examenlist.First().FechaHoraEmision;
+                }
+
+                var item = new ReporteResultadosDescargados
+                {
+                    CodigoVerificacion = codigoVerificacion,
+                    ContadorLectura = 0,
+                    Estado = 1,
+                    FechaRegistro = DateTime.Now,
+                    NroInforme = ordenResultado.NumeroInforme,
+                    PacienteDocumento = $"{ordenResultado.TipoDocumento} {ordenResultado.DocIdentidad}",
+                    PacienteNombres = ordenResultado.nombrePaciente,
+                    FechaObtencion = muestra.FechaHoraColeccion,
+                    FechaResultado = fecharesultado,
+                    Resultado = ObtenerResultadoString(examenlist.FirstOrDefault())//(examenes.FirstOrDefault())
+                };
+
+                _repoValidacion.RegistrarCodigoVerificacion(item);
+            }
+            else//Si existe, obtener guid y usar eso
+            {
+
+            }
+
+            //var newguid = Guid.NewGuid();
+            string baseurl = ConfigurationManager.AppSettings["securereportbaseurl"].ToString();
+            string url = baseurl + HttpUtility.UrlEncode(Encriptacion.Encriptar(codigoVerificacion.ToString()));
+            QRCodeGenerator qrGenerator = new QRCodeGenerator();
+            QRCodeData qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
+            QRCode qrCode = new QRCode(qrCodeData);
+            Bitmap logoinicial = new Bitmap($"{AppDomain.CurrentDomain.BaseDirectory}/img/logoinsbnqr.png");
+            //Bitmap logo = new Bitmap(logoinicial, logoinicial.Width*40, logoinicial.Height*40);
+            //Bitmap qrCodeImage = qrCode.GetGraphic(20);
+            Bitmap qrCodeImage = qrCode.GetGraphic(20, Color.Black, Color.Transparent, logoinicial, iconSizePercent: 35);
+            string qrbase64 = string.Empty;
+            using (var stream = new MemoryStream())
+            {
+                qrCodeImage.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+                qrbase64 = Convert.ToBase64String(stream.ToArray());
+            }
+
+            return qrbase64;
+        }
         public ActionResult ImprimirResultadosBusqueda(Guid idOrden, int idLaboratorio, string idexamen)
         {
             string idhla = ConfigurationManager.AppSettings["idhla"];
@@ -107,66 +174,73 @@ namespace NetLab.Controllers
                     GetClientSello(laboratorioUsuario.IdLaboratorio);
                 }
 
-                //prueba
-                //buscar si existe informe en tabla de nueva BD, nroInforme + IdOrdenExamen
-                Guid ordenexamenID = Guid.Empty;
-                if (!Guid.TryParse(idexamen, out ordenexamenID))
-                {
-                    //exception
-                    return new EmptyResult();
-                }
-
-                var codigoVerificacion = _repoValidacion.ObtenerCodigoVerificacionPorInformeOrdenExamen(ordenResultado.NumeroInforme);
-                //Si no existe, generar guid y registrar en nueva BD
-                if (codigoVerificacion == Guid.Empty)//no existe
-                {
-                    codigoVerificacion = Guid.NewGuid();
-                    //REVISAR
-                    //Por ahora solo se esta tomando el primer item de cada lista.
-                    var muestra = muestras.First();
-                    var examenlist = examenes.Where(x => x.TipodeMuestra == muestra.tipodeMuestra);
-                    string fecharesultado = string.Empty;
-                    if (examenlist.Any())
-                    {
-                        fecharesultado = examenlist.First().FechaHoraEmision;
-                    }
-
-                    var item = new ReporteResultadosDescargados
-                    {
-                        CodigoVerificacion = codigoVerificacion,
-                        ContadorLectura = 0,
-                        Estado = 1,
-                        FechaRegistro = DateTime.Now,
-                        NroInforme = ordenResultado.NumeroInforme,
-                        PacienteDocumento = $"{ordenResultado.TipoDocumento} {ordenResultado.DocIdentidad}",
-                        PacienteNombres = ordenResultado.nombrePaciente,
-                        FechaObtencion = muestra.FechaHoraColeccion,
-                        FechaResultado = fecharesultado,
-                        Resultado = ObtenerResultadoString(examenes.FirstOrDefault())
-                    };
-
-                    _repoValidacion.RegistrarCodigoVerificacion(item);
-                }
-                else//Si existe, obtener guid y usar eso
-                {
-
-                }
-
-                //var newguid = Guid.NewGuid();
-                string baseurl = ConfigurationManager.AppSettings["securereportbaseurl"].ToString();
-                string url = baseurl + HttpUtility.UrlEncode(Encriptacion.Encriptar(codigoVerificacion.ToString()));
-                QRCodeGenerator qrGenerator = new QRCodeGenerator();
-                QRCodeData qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
-                QRCode qrCode = new QRCode(qrCodeData);
-                Bitmap logo = new Bitmap($"{AppDomain.CurrentDomain.BaseDirectory}/img/logoinsbnqr.png");
-                //Bitmap qrCodeImage = qrCode.GetGraphic(20);
-                Bitmap qrCodeImage = qrCode.GetGraphic(20, Color.Black, Color.Transparent, logo);
                 string qrbase64 = string.Empty;
-                using (var stream = new MemoryStream())
+                var fechaEmisionExamen = examenes.FirstOrDefault().FechaEmision;
+                if (fechaEmisionExamen > new DateTime(2022, 01, 08))
                 {
-                    qrCodeImage.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
-                    qrbase64 = Convert.ToBase64String(stream.ToArray());
+                    var muestra = muestras.First();
+                    qrbase64 = GenerarCodigoValidacionQR(idexamen, ordenResultado, muestra, examenes);
                 }
+                ////prueba
+                ////buscar si existe informe en tabla de nueva BD, nroInforme + IdOrdenExamen
+                //Guid ordenexamenID = Guid.Empty;
+                //if (!Guid.TryParse(idexamen, out ordenexamenID))
+                //{
+                //    //exception
+                //    return new EmptyResult();
+                //}
+
+                //var codigoVerificacion = _repoValidacion.ObtenerCodigoVerificacionPorInformeOrdenExamen(ordenResultado.NumeroInforme);
+                ////Si no existe, generar guid y registrar en nueva BD
+                //if (codigoVerificacion == Guid.Empty)//no existe
+                //{
+                //    codigoVerificacion = Guid.NewGuid();
+                //    //REVISAR
+                //    //Por ahora solo se esta tomando el primer item de cada lista.
+                //    var muestra = muestras.First();
+                //    var examenlist = examenes.Where(x => x.TipodeMuestra == muestra.tipodeMuestra);
+                //    string fecharesultado = string.Empty;
+                //    if (examenlist.Any())
+                //    {
+                //        fecharesultado = examenlist.First().FechaHoraEmision;
+                //    }
+
+                //    var item = new ReporteResultadosDescargados
+                //    {
+                //        CodigoVerificacion = codigoVerificacion,
+                //        ContadorLectura = 0,
+                //        Estado = 1,
+                //        FechaRegistro = DateTime.Now,
+                //        NroInforme = ordenResultado.NumeroInforme,
+                //        PacienteDocumento = $"{ordenResultado.TipoDocumento} {ordenResultado.DocIdentidad}",
+                //        PacienteNombres = ordenResultado.nombrePaciente,
+                //        FechaObtencion = muestra.FechaHoraColeccion,
+                //        FechaResultado = fecharesultado,
+                //        Resultado = ObtenerResultadoString(examenes.FirstOrDefault())
+                //    };
+
+                //    _repoValidacion.RegistrarCodigoVerificacion(item);
+                //}
+                //else//Si existe, obtener guid y usar eso
+                //{
+
+                //}
+
+                ////var newguid = Guid.NewGuid();
+                //string baseurl = ConfigurationManager.AppSettings["securereportbaseurl"].ToString();
+                //string url = baseurl + HttpUtility.UrlEncode(Encriptacion.Encriptar(codigoVerificacion.ToString()));
+                //QRCodeGenerator qrGenerator = new QRCodeGenerator();
+                //QRCodeData qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
+                //QRCode qrCode = new QRCode(qrCodeData);
+                //Bitmap logo = new Bitmap($"{AppDomain.CurrentDomain.BaseDirectory}/img/logoinsbnqr.png");
+                ////Bitmap qrCodeImage = qrCode.GetGraphic(20);
+                //Bitmap qrCodeImage = qrCode.GetGraphic(20, Color.Black, Color.Transparent, logo);
+                //string qrbase64 = string.Empty;
+                //using (var stream = new MemoryStream())
+                //{
+                //    qrCodeImage.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+                //    qrbase64 = Convert.ToBase64String(stream.ToArray());
+                //}
 
                 string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
                 lineacorte = string.Format(" - footer: {0} - ", footer);
@@ -317,13 +391,22 @@ namespace NetLab.Controllers
                     ViewBag.ImageLogReg = imageDataURL;
                 }
 
+                string qrbase64 = string.Empty;
+                var fechaEmisionExamen = examenes.FirstOrDefault().FechaEmision;
+                if (fechaEmisionExamen > new DateTime(2022, 01, 08))
+                {
+                    var muestra = muestras.First();
+                    qrbase64 = GenerarCodigoValidacionQR(idOrdenExamen, ordenResultado, muestra, examenes);
+                }
+
                 var model = new ReporteResultadoViewModels
                 {
                     Orden = ordenResultado,
                     Laboratorio = laboratorioUsuario,
                     Muestras = muestras,
                     Examenes = examenes,
-                    CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
+                    CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento,
+                    QRValidacion = qrbase64
                 };
                 var PrintCabeceraEESS = "";
                 var PrintCabeceraPaciente = "";
@@ -345,7 +428,7 @@ namespace NetLab.Controllers
                     PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion1=GOBIERNO REGIONAL DE " + model.Laboratorio.UbigeoLaboratorio.Departamento;
                     PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion2=ORGANISMO PÚBLICO EJECUTOR DEL SECTOR SALUD";
                     PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion3=Investigar para proteger la salud";
-                    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion4=CENTRO NACIONAL DE SALUD PUBLICA";
+                    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion4=CENTRO NACIONAL DE SALUD PÚBLICA";
                 }
                 else
                 {
