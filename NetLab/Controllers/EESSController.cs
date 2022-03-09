@@ -386,6 +386,11 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult NuevoEESS(int? page, string search)
         {
+            var bl = new LaboratorioBl();
+            var institucion = bl.GetInstituciones();
+            ViewBag.Instituciones = institucion;
+            var ubigeo = bl.GetUbigeoEstablecimiento();
+            ViewBag.ubigeo = ubigeo;
             //ViewBag.page = page;
             //ViewBag.search = search;
 
@@ -433,7 +438,7 @@ namespace NetLab.Controllers
 
             //ViewBag.laboratorios = laboratorios;
             //ViewBag.instituciones = instituciones;
-            
+
             //ViewBag.Locales = new Local
             //{
             //    IdInstitucion = 0,
