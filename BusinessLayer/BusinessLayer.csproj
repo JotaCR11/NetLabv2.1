@@ -37,7 +37,11 @@
     <Reference Include="ExcelDataReader">
       <HintPath>..\ReferenciasGlobales\ExcelDataReader.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.CSharp" />
     <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL" />
+    <Reference Include="NPoco, Version=4.0.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPoco.4.0.3\lib\net45\NPoco.dll</HintPath>
+    </Reference>
     <Reference Include="RestSharp">
       <HintPath>..\ReferenciasGlobales\RestSharp.dll</HintPath>
     </Reference>
@@ -46,6 +50,7 @@
     <Reference Include="System.Core" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Web" />
     <Reference Include="System.Xml" />
     <Reference Include="WebGrease">
@@ -183,6 +188,14 @@
     <Compile Include="ValidaResultBl.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Core.Modelo\Core.Modelo.csproj">
+      <Project>{20ce2f9b-71ba-4368-b895-4ecfd41987e4}</Project>
+      <Name>Core.Modelo</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Persistencia\Core.Persistencia.csproj">
+      <Project>{012366C0-2EDB-4AF6-807B-C319A40E20D4}</Project>
+      <Name>Core.Persistencia</Name>
+    </ProjectReference>
     <ProjectReference Include="..\DataLayer\DataLayer.csproj">
       <Project>{a7c12f64-a37d-468d-a3aa-47bb91d79168}</Project>
       <Name>DataLayer</Name>
