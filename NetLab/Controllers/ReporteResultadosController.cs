@@ -9,9 +9,19 @@ using Newtonsoft.Json;
 using Rotativa.Options;
 using System.IO;
 using Model;
+using NetLab.Helpers;
 using Utilitario;
 using System.Configuration;
 using System.Linq;
+using System.Web;
+using QRCoder;
+using System.Drawing;
+using Size = Rotativa.Options.Size;
+using iTextSharp.xmp.impl;
+using Core.Dominio.Validacion;
+using Core.Modelo;
+using System.Collections.Generic;
+using System.Text;
 /*****************************/
 //using iTextSharp.text;
 //using iTextSharp.text.pdf;
@@ -26,14 +36,16 @@ namespace NetLab.Controllers
 
         private readonly IReporteResultadosBl _reporteResultadosBl;
         private readonly ILaboratorioBl _laboratorioBl;
+        private IRepositorioValidacion _repoValidacion;
 
-        public ReporteResultadosController(ILaboratorioBl laboratorioBl, IReporteResultadosBl reporteResultadosBl)
+        public ReporteResultadosController(ILaboratorioBl laboratorioBl, IReporteResultadosBl reporteResultadosBl, IRepositorioValidacion repoValidacion)
         {
             _laboratorioBl = laboratorioBl;
             _reporteResultadosBl = reporteResultadosBl;
+            _repoValidacion = repoValidacion;
         }
 
-        public ReporteResultadosController() : this(new LaboratorioBl(), new ReporteResultadosBl())
+        public ReporteResultadosController() : this(new LaboratorioBl(), new ReporteResultadosBl(), new RepositorioValidacion())
         {
         }
         /// <summary>
@@ -94,7 +106,68 @@ namespace NetLab.Controllers
                     lineacorte = " - antes de GetClientSello - ";
                     GetClientSello(laboratorioUsuario.IdLaboratorio);
                 }
-                
+
+                //prueba
+                //buscar si existe informe en tabla de nueva BD, nroInforme + IdOrdenExamen
+                Guid ordenexamenID = Guid.Empty;
+                if (!Guid.TryParse(idexamen, out ordenexamenID))
+                {
+                    //exception
+                    return new EmptyResult();
+                }
+
+                var codigoVerificacion = _repoValidacion.ObtenerCodigoVerificacionPorInformeOrdenExamen(ordenResultado.NumeroInforme);
+                //Si no existe, generar guid y registrar en nueva BD
+                if (codigoVerificacion == Guid.Empty)//no existe
+                {
+                    codigoVerificacion = Guid.NewGuid();
+                    //REVISAR
+                    //Por ahora solo se esta tomando el primer item de cada lista.
+                    var muestra = muestras.First();
+                    var examenlist = examenes.Where(x => x.TipodeMuestra == muestra.tipodeMuestra);
+                    string fecharesultado = string.Empty;
+                    if (examenlist.Any())
+                    {
+                        fecharesultado = examenlist.First().FechaHoraEmision;
+                    }
+
+                    var item = new ReporteResultadosDescargados
+                    {
+                        CodigoVerificacion = codigoVerificacion,
+                        ContadorLectura = 0,
+                        Estado = 1,
+                        FechaRegistro = DateTime.Now,
+                        NroInforme = ordenResultado.NumeroInforme,
+                        PacienteDocumento = $"{ordenResultado.TipoDocumento} {ordenResultado.DocIdentidad}",
+                        PacienteNombres = ordenResultado.nombrePaciente,
+                        FechaObtencion = muestra.FechaHoraColeccion,
+                        FechaResultado = fecharesultado,
+                        Resultado = ObtenerResultadoString(examenes.FirstOrDefault())
+                    };
+
+                    _repoValidacion.RegistrarCodigoVerificacion(item);
+                }
+                else//Si existe, obtener guid y usar eso
+                {
+
+                }
+
+                //var newguid = Guid.NewGuid();
+                string baseurl = ConfigurationManager.AppSettings["securereportbaseurl"].ToString();
+                string url = baseurl + HttpUtility.UrlEncode(Encriptacion.Encriptar(codigoVerificacion.ToString()));
+                QRCodeGenerator qrGenerator = new QRCodeGenerator();
+                QRCodeData qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
+                QRCode qrCode = new QRCode(qrCodeData);
+                Bitmap logo = new Bitmap($"{AppDomain.CurrentDomain.BaseDirectory}/img/logoinsbnqr.png");
+                //Bitmap qrCodeImage = qrCode.GetGraphic(20);
+                Bitmap qrCodeImage = qrCode.GetGraphic(20, Color.Black, Color.Transparent, logo);
+                string qrbase64 = string.Empty;
+                using (var stream = new MemoryStream())
+                {
+                    qrCodeImage.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+                    qrbase64 = Convert.ToBase64String(stream.ToArray());
+                }
+
                 string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
                 lineacorte = string.Format(" - footer: {0} - ", footer);
                 string customSwitches = string.Format("--print-media-type " +
@@ -115,15 +188,8 @@ namespace NetLab.Controllers
                     Muestras = muestras,
                     Examenes = examenes,
                     CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento,
-                    urlQr = Url.Content("~") + "QR/WFCodBar.aspx?barcode=" + ordenResultado.DocIdentidad +
-                    "&MODE=" + 1 +
-                    "&PFMT=" + 0 +
-                    "&IR=" + 20 +
-                    "&X=" + "1.00" +
-                    "&Left_Margin=" + "0.05" +
-                    "&Top_Margin=" + "0.05" +
-                    "&FORMAT=" + "GIF"
-            };
+                    QRValidacion = qrbase64
+                };
 
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
 
@@ -690,6 +756,164 @@ namespace NetLab.Controllers
                 //new bsPage().LogError(ex, "LogNetLab", lineacorte, " ImprimirResultadosBusqueda - Post ");
                 throw ex;
             }
+        }
+
+        private string ObtenerResultadoString(ExamenResultadoDetalle row)
+        {
+            StringBuilder resultado = new StringBuilder();
+            string GlosaPadre = "";
+            var CodigoParent = "";
+            var printPadre = 0;
+            int sars = 0;
+            int panelsars = 0;
+            if (ConfigurationManager.AppSettings["useConnectionProd"] == "true")
+            {
+                sars = 2672;
+                panelsars = 2690;
+            }
+            if (ConfigurationManager.AppSettings["useConnectionQA"] == "true")
+            {
+                sars = 2663;
+                panelsars = 2937;
+            }
+
+            foreach (var opcion in row.ListJsResultados.OrderBy(a => a.IdAnalitoOpcionParent).ToList())
+            {
+                if (opcion.Tipo == 2 || opcion.Tipo == 5)
+                {
+                    if (CodigoParent != opcion.IdAnalitoOpcionParent && (!string.IsNullOrWhiteSpace(opcion.IdAnalitoOpcionParent) && opcion.IdAnalitoOpcionParent.ToString() == opcion.IdAnalitoOpcionParent.ToString().ToUpper()))
+                    {
+                        GlosaPadre = opcion.GlosaParent;
+                        CodigoParent = opcion.IdAnalitoOpcionParent;
+                        if (printPadre == 0)
+                        {
+                            if (!string.IsNullOrEmpty(opcion.GlosaParent))
+                            {
+                                resultado.AppendFormat("{0}{1}", opcion.GlosaParent, Environment.NewLine);
+                            }
+
+                            printPadre++;
+                        }
+
+                        string IdAnalitoOpcionParent = opcion.IdAnalitoOpcionParent;
+                        foreach (var ValOpcion in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
+                        {
+                            foreach (var ValOpcion2 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion.IdAnalitoOpcionResultado.ToString()).ToList())
+                            {
+                                if (ValOpcion2.visible)
+                                {
+                                    resultado.AppendFormat("{0}: ", ValOpcion2.Glosa);
+                                }
+
+                                foreach (var ValOpcion3 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
+                                {
+                                    if (ValOpcion3.visible)
+                                    {
+                                        if (!String.IsNullOrEmpty(ValOpcion3.Glosa))
+                                        {
+                                            resultado.AppendFormat(": {0}{1}", ValOpcion3.Glosa, Environment.NewLine);
+                                        }
+                                    }
+
+                                    foreach (var ValOpcion4 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
+                                    {
+                                        if (!String.IsNullOrEmpty(ValOpcion4.Glosa) && ValOpcion4.visible)
+                                        {
+                                            resultado.AppendFormat("-{0}{1}", ValOpcion4.Glosa, Environment.NewLine);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    GlosaPadre = opcion.GlosaParent;
+
+                    if (CodigoParent != opcion.IdAnalitoOpcionParent && (!string.IsNullOrWhiteSpace(opcion.IdAnalitoOpcionParent) && opcion.IdAnalito != Guid.Empty && opcion.IdAnalito != null && opcion.IdAnalitoOpcionParent.ToString().ToUpper() == opcion.IdAnalito.ToString().ToUpper()))
+                    //if(GlosaPadre.Length == 0)
+                    {
+                        CodigoParent = opcion.IdAnalitoOpcionParent;
+                        if (printPadre == 0)
+                        {
+                            if (!string.IsNullOrEmpty(opcion.GlosaParent.ToString().TrimEnd()))
+                            {
+                                resultado.Append(opcion.GlosaParent);
+                            }
+
+                            printPadre++;
+                        }
+
+                        string IdAnalitoOpcionParent = opcion.IdAnalitoOpcionParent;
+                        if (!string.IsNullOrEmpty(opcion.GlosaParent.ToString().TrimEnd()))
+                        {
+                            resultado.AppendLine();
+                        }
+
+                        foreach (var ValOpcion in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
+                        {
+                            foreach (var ValOpcion2 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion.IdAnalitoOpcionResultado.ToString()).ToList())
+                            {
+
+                                if (ValOpcion2.GlosaParent == opcion.GlosaParent)
+                                {
+                                    if (ValOpcion2.visible)
+                                    {
+                                        resultado.Append(ValOpcion2.Glosa);
+                                    }
+                                }
+                                else
+                                {
+                                    if (ValOpcion2.visible)
+                                    {
+                                        resultado.AppendFormat(" {0}: {1}", ValOpcion2.GlosaParent, ValOpcion2.Glosa);
+                                    }
+                                }
+
+                                foreach (var ValOpcion3 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
+                                {
+                                    if (!String.IsNullOrEmpty(ValOpcion3.Glosa) && ValOpcion3.visible)
+                                    {
+                                        resultado.AppendFormat(" : {0}", ValOpcion3.Glosa);
+                                    }
+
+                                    if (ValOpcion3.IdAnalitoOpcionResultado == sars)
+                                    {
+                                        //mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion3.Glosa.ToString();
+                                        //bSars = 1;
+                                    }
+
+                                    foreach (var ValOpcion4 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
+                                    {
+                                        if (!String.IsNullOrEmpty(ValOpcion4.Glosa) && ValOpcion4.visible)
+                                        {
+                                            resultado.AppendFormat(" - {0}", ValOpcion4.Glosa);
+                                        }
+
+                                        foreach (var ValOpcion5 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion4.IdAnalitoOpcionResultado.ToString()).ToList())
+                                        {
+                                            if (!String.IsNullOrEmpty(ValOpcion5.Glosa) && ValOpcion5.visible)
+                                            {
+                                                resultado.AppendFormat(" - {0}", ValOpcion5.Glosa);
+                                            }
+
+                                            if (ValOpcion5.IdAnalitoOpcionResultado == panelsars)
+                                            {
+                                                //mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion5.Glosa.ToString();
+                                                //bSarsPanel = 1;
+                                            }
+                                        }
+                                    }
+                                    resultado.AppendLine();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            return resultado.ToString();
         }
     }
 }
