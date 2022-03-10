@@ -9,11 +9,15 @@
 
 @{
     ViewBag.Title = "EESS/LAB";
+    var ubigeo = (List<Core.Modelo.Ubigeo>)ViewBag.ubigeo;
+    var departamento = ubigeo.Where(x => x.idUbigeo.EndsWith("0000")).ToList();
+    
 }
 
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 <link rel="stylesheet" href="~/Content/sumoselect.css">
 <link rel="stylesheet" href="~/Content/chosen.css">
+
 <fieldset class="default">
     <legend class="default">Crear EESS/LAB</legend>
     <div class="form-group">
@@ -22,35 +26,48 @@
             @Html.TextBox("CodigoUnico", "", new { @id = "CodigoUnico", @class = "form-control cmbxBusqueda" })
         </div>
     </div>
+    <br />
     <div class="form-group">
         @Html.Label("Nombre:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-1" })
         <div class="col-xs-12 col-sm-8 col-md-3 col-lg-4">
             @Html.TextBox("Nombre", "", new { @id = "Nombre", @class = "form-control cmbxBusqueda", @onkeypress = "return ValidaSoloLetras(event)" })
         </div>
     </div>
+    <br />
     <div class="form-group">
         @Html.Label("Clasificacion:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-1" })
         <div class="col-xs-12 col-sm-8 col-md-3 col-lg-4">
             @Html.TextBox("Clasificacion", "", new { @id = "Clasificacion", @class = "form-control cmbxBusqueda", @onkeypress = "return ValidaSoloLetras(event)" })
         </div>
     </div>
+    <br />
     <div class="form-group">
         @Html.Label("Departamento:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-1" })
         <div class="col-xs-12 col-sm-8 col-md-3 col-lg-4">
             <select id="Departamento" name="Departamento" class="form-control">
                 <option value="0">Seleccione Departamento</option>
-                @*@foreach (Core.Modelo.Ubigeo item in (List<Ubigeo>)ViewBag.ubigeo)
+                @foreach (Core.Modelo.Ubigeo item in departamento)
                 {
-                    <option value="@">@item.nombreInstitucion</option>
-                }*@
+                    <option value="@item.idUbigeo.Substring(1,2)">@item.descripcion </option>
+                }
+            </select>
+        </div>
+    </div>
+    <br />
+    <div class="form-group">
+        @Html.Label("Provincia:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-1" })
+        <div class="col-xs-12 col-sm-8 col-md-3 col-lg-4">
+            <select id="Provincia" name="Provincia" class="form-control">
+                <option value="0">Seleccione Provincia</option>
+                
             </select>
         </div>
     </div>
     <br />
     <input type="hidden" id="hdnInstitucion" name="hdnInstitucion" value="0" />
     <div class="form-group">
-        <label for="selInstituciones" class="col-md-2 control-label"> SUB SECTOR:</label>
-        <div class="col-md-6" id="divddlinstituciones">
+        <label for="selInstituciones" class="col-md-1 control-label"> SUB SECTOR:</label>
+        <div class="col-md-3" id="divddlinstituciones">
             <select id="selInstituciones" name="selInstituciones" class="form-control">
                 <option value="0">Seleccione una Institución</option>
                 @foreach (Institucion item in (List<Institucion>)ViewBag.Instituciones)
@@ -97,163 +114,13 @@
     @Scripts.Render("~/Scripts/App/NetLab.js")
     @Scripts.Render("~/Scripts/App/Laboratorio.js")
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
-    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Dropdownlists.js?updated={0}", new Random().Next(0, 999))))
+    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Dropdownlists.js?updated={0}", new Random().Next(0, 999))))*@
     <script type="text/javascript">
-
-        $(document).ready(function () {
-
-            $("#selEstablecimiento").chosen({ placeholder_text_single: "----Todos----", no_results_text: "No existen coincidencias" });
-            $("#seldisa").chosen({ placeholder_text_single: "----Todos----", no_results_text: "No existen coincidencias" });
-            $("#selInstituciones").chosen({ placeholder_text_single: "----Todos----", no_results_text: "No existen coincidencias" });
-            $("#selRed").chosen({ placeholder_text_single: "----Todos----", no_results_text: "No existen coincidencias" });
-            $("#selmicrored").chosen({ placeholder_text_single: "----Todos----", no_results_text: "No existen coincidencias" });
-
-        //    $('#btnEstablecimiento').click(function () {
-        //        debugger;
-        //        var selected = $('#selEstablecimiento').val();
-        //        $('#hdnEstablecimiento').val(selected);
-
-        //        selected = $('#selRed').val();
-        //        $('#hdnRed').val(selected);
-
-        //        selected = $('#seldisa').val();
-        //        $('#hdnDisa').val(selected);
-
-        //        selected = $('#selInstituciones').val();
-        //        $('#hdnInstitucion').val(selected);
-
-        //        selected = $('#selmicrored').val();
-        //        $('#hdnMicroRed').val(selected);
-
-        //        $('#hdnTipo').val('Establecimientos');
-
-        //        $('#frmInstituciones').submit();
-        //    });
-
-        //    $('#selInstituciones').change(function () {
-        //        debugger;
-        //        var selected = $('#selInstituciones').val();
-        //        $('#hdnInstitucion').val(selected);
-
-        //        $('#hdnTipo').val('Instituciones');
-        //        $('#frmInstituciones').submit();
-        //    });
-
-        //    $('#seldisa').change(function () {
-        //        debugger;
-        //        var selected = $('#seldisa').val();
-        //        $('#hdnDisa').val(selected);
-
-        //        selected = $('#selInstituciones').val();
-        //        $('#hdnInstitucion').val(selected);
-
-        //        $('#hdnTipo').val('Disa');
-        //        $('#frmInstituciones').submit();
-        //    });
-
-        //    $('#selRed').change(function () {
-        //        debugger;
-        //        var selected = $('#selRed').val();
-        //        $('#hdnRed').val(selected);
-
-        //        selected = $('#seldisa').val();
-        //        $('#hdnDisa').val(selected);
-
-        //        selected = $('#selInstituciones').val();
-        //        $('#hdnInstitucion').val(selected);
-
-        //        $('#hdnTipo').val('Red');
-        //        $('#frmInstituciones').submit();
-        //    });
-
-        //    $('#selmicrored').change(function () {
-        //        debugger;
-        //        var selected = $('#selRed').val();
-        //        $('#hdnRed').val(selected);
-
-        //        selected = $('#seldisa').val();
-        //        $('#hdnDisa').val(selected);
-
-        //        selected = $('#selInstituciones').val();
-        //        $('#hdnInstitucion').val(selected);
-
-        //        selected = $('#selmicrored').val();
-        //        $('#hdnMicroRed').val(selected);
-
-        //        $('#hdnTipo').val('MicroRed');
-        //        $('#frmInstituciones').submit();
-        //    });
-        //});
-
-        function validarCampos() {
-
-
-            var statesAvailable = @Html.Raw(@ViewBag.nombreList);
-
-            var ok = true;
-            debugger;
-
-            var codigoUnico = $('#codigoUnico').val();
-
-            var nombreEstablecimiento = $('#nombreEstablecimiento').val();
-
-            var selInstitucion = $('#selInstituciones').val();
-
-            var selDisa = $('#seldisa').val();
-
-            var selRed = $('#selRed').val();
-
-            var selMicroRed = $('#selmicrored').val();
-
-
-            if (statesAvailable.includes(codigoUnico)) {
-
-                jAlert("Ya existe EESS/LAB con el codigo Unico Ingresado", "Aviso");
-                ok = false;
-
-            }
-            if (codigoUnico=="") {
-                jAlert("Ingrese el codigo Unico", "Aviso");
-                ok = false;
-            }
-
-            if (nombreEstablecimiento == "") {
-                jAlert("Ingrese un nombre de Establecimiento", "Aviso");
-                ok = false;
-            }
-
-
-            if (selInstitucion === null || selInstitucion === "0") {
-                jAlert("Seleccione un Sub Sector", "Aviso");
-                ok = false;
-            }
-
-
-            if (selDisa === null || selDisa == "-" || selDisa == "") {
-                jAlert("Seleccione una Disa", "Aviso");
-                ok = false;
-            }
-
-            if (selRed === null || selRed == "-" || selRed == "") {
-                jAlert("Seleccione una red", "Aviso");
-                ok = false;
-            }
-
-            if (selMicroRed === null || selMicroRed == "-" || selMicroRed == "") {
-                jAlert("Seleccione una MicroRed", "Aviso");
-                ok = false;
-            }
-
-            if (ok) {
-                $('#hdnDisa').val(selDisa);
-                $('#hdnRed').val(selRed);
-                $('#hdnMicroRed').val(selMicroRed);
-                $("#btnCrear").addClass("hidden");
-                jAlert("Datos Ingresados Satisfactoriamente", "Aviso");
-            }
-            return ok;
+        window.onload = function () {
 
         }
+
+        
 
     </script>
 

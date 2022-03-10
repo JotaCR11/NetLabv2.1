@@ -114,15 +114,7 @@ namespace NetLab.Controllers
                     Laboratorio = laboratorioUsuario,
                     Muestras = muestras,
                     Examenes = examenes,
-                    CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento,
-                    urlQr = Url.Content("~") + "QR/WFCodBar.aspx?barcode=" + ordenResultado.DocIdentidad +
-                    "&MODE=" + 1 +
-                    "&PFMT=" + 0 +
-                    "&IR=" + 20 +
-                    "&X=" + "1.00" +
-                    "&Left_Margin=" + "0.05" +
-                    "&Top_Margin=" + "0.05" +
-                    "&FORMAT=" + "GIF"
+                    CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
             };
 
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
