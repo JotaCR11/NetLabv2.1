@@ -664,10 +664,13 @@ namespace Core.Dominio.Repositorios
             var resultado = new PEEDResultadoCabecera();
             using (var db = DBContext.GetInstance())
             {
-                var items = db.Query<PEEDResultadoCabecera>().Include(x => x.Lista).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1);
+                var panellab = db.SingleById<PEEDPanelLaboratorio>(idPanelLaboratorio);
+                var items = db.Fetch<PEEDResultadoCabecera>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1);
 
                 //si existe, retornar esos valores
                 if (items.Any()) resultado = items.First();
+
+                resultado.Lista = db.Fetch<PEEDResultadosLista>().Where(x => x.IdCabecera == resultado.IdCabecera && x.Estado == 1).ToList();
             }
             
             //si no existe, generar resultados, guardarlos en BD(estado = 1) y retornar
@@ -1532,34 +1535,6 @@ namespace Core.Dominio.Repositorios
         private PEEDResultadoCabecera RegistrarResultadosReporte(int idPanelLaboratorio, Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>> model)
         {
             var lista = new List<PEEDResultadosLista>();
-            for (int i = 0; i < 20; i++)
-            {
-                var item3 = model.Item3[i];
-                var item2 = model.Item2[i];
-                lista.Add(new PEEDResultadosLista
-                {
-                    Orden = i+1,
-                    NroCodigo = item2.NroCodigo,
-                    EspecieFEvaluado = item3.EspecieFEvaluado,
-                    EspecieVEvaluado = item3.EspecieVEvaluado,
-                    EspecieNegativoEvaluado = item3.EspecieNegativoEvaluado,
-                    EstadioFSEvaluado = item3.EstadioFSEvaluado,
-                    EstadioFAEvaluado = item3.EstadioFAEvaluado,
-                    EstadioVSEvaluado = item3.EstadioVSEvaluado,
-                    EstadioVAEvaluado = item3.EstadioVAEvaluado,
-                    DensidadFAEvaluado = item3.DensidadFAEvaluado,
-                    DensidadVAEvaluado = item3.DensidadVAEvaluado,
-                    EvaluadorEspecieF = item3.MaterialEvaluador.EspecieF,
-                    EvaluadorEspecieV = item3.MaterialEvaluador.EspecieV,
-                    EvaluadorEspecieNegativo = item3.MaterialEvaluador.EspecieNegativo,
-                    EvaluadorEstadioFS = item3.MaterialEvaluador.EstadioFS,
-                    EvaluadorEstadioFA = item3.MaterialEvaluador.EstadioFA,
-                    EvaluadorEstadioVS = item3.MaterialEvaluador.EstadioVS,
-                    EvaluadorEstadioVA = item3.MaterialEvaluador.EstadioVA,
-                    EvaluadorDensidadFA = item3.MaterialEvaluador.DensidadFA,
-                    EvaluadorDensidadVA = item3.MaterialEvaluador.DensidadVA
-                });
-            }
 
             var rrcabecera = new PEEDResultadoCabecera
             {
@@ -1599,12 +1574,46 @@ namespace Core.Dominio.Repositorios
                 Item1EspecieCE = string.Format("{0:0.##}", model.Item1.Especie * 100).Replace(",", "."),
                 Item1EstadioCET = string.Format("{0:0.##}", model.Item1.Estadio * 100).Replace(",", "."),
                 Item1DensidadCD = string.Format("{0:0.##}", model.Item1.Densidad * 100).Replace(",", "."),
-                LaboratorioEvaluadoCodigo = model.Item1.LaboratorioEvaluadoCodigo
+                LaboratorioEvaluadoCodigo = model.Item1.LaboratorioEvaluadoCodigo,
+                Estado = 1
             };
+
+            for (int i = 0; i < 20; i++)
+            {
+                var item3 = model.Item3[i];
+                var item2 = model.Item2[i];
+                lista.Add(new PEEDResultadosLista
+                {
+                    Orden = i + 1,
+                    NroCodigo = item2.NroCodigo,
+                    EspecieFEvaluado = item3.EspecieFEvaluado,
+                    EspecieVEvaluado = item3.EspecieVEvaluado,
+                    EspecieNegativoEvaluado = item3.EspecieNegativoEvaluado,
+                    EstadioFSEvaluado = item3.EstadioFSEvaluado,
+                    EstadioFAEvaluado = item3.EstadioFAEvaluado,
+                    EstadioVSEvaluado = item3.EstadioVSEvaluado,
+                    EstadioVAEvaluado = item3.EstadioVAEvaluado,
+                    DensidadFAEvaluado = item3.DensidadFAEvaluado,
+                    DensidadVAEvaluado = item3.DensidadVAEvaluado,
+                    EvaluadorEspecieF = item3.MaterialEvaluador.EspecieF,
+                    EvaluadorEspecieV = item3.MaterialEvaluador.EspecieV,
+                    EvaluadorEspecieNegativo = item3.MaterialEvaluador.EspecieNegativo,
+                    EvaluadorEstadioFS = item3.MaterialEvaluador.EstadioFS,
+                    EvaluadorEstadioFA = item3.MaterialEvaluador.EstadioFA,
+                    EvaluadorEstadioVS = item3.MaterialEvaluador.EstadioVS,
+                    EvaluadorEstadioVA = item3.MaterialEvaluador.EstadioVA,
+                    EvaluadorDensidadFA = item3.MaterialEvaluador.DensidadFA,
+                    EvaluadorDensidadVA = item3.MaterialEvaluador.DensidadVA,
+                    Estado = 1
+                });
+            }
 
             using (var db = DBContext.GetInstance())
             {
                 db.Insert(rrcabecera);
+
+                lista.ForEach(item => { item.IdCabecera = rrcabecera.IdCabecera; });
+                db.InsertBatch(lista);
             }
 
             return rrcabecera;

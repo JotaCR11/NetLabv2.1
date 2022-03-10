@@ -389,6 +389,10 @@ namespace Core.Modelo
             //0: inactivo, 1: activo, 2: solicitó cambio(una vez aprobada solicitud, este registro pasa a 0)
             public int Estado { get; set; }
             public List<PEEDResultadosLista> Lista { get; set; }
+            public PEEDResultadoCabecera()
+            {
+                Lista = new List<PEEDResultadosLista>();
+            }
         }
 
         [PrimaryKey("IdLista", AutoIncrement = true)]
