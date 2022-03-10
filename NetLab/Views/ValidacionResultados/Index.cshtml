@@ -484,7 +484,6 @@ else
         });
 
         $('#chkAll').click(function (e) {
-            //e.preventDefault();
             var table = $('table#dtResultadosVerificar');
             $('td input:checkbox#chckbxordenexamenids', table).prop('checked', this.checked);
             $("td input:radio.rdbtnconforme", table).prop('checked', this.checked);
