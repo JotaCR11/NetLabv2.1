@@ -32,16 +32,24 @@ namespace Core.Modelo
             public string NroCodigo { get; set; }
             public bool EspecieF { get; set; }//Falciparum
             public bool EspecieV { get; set; }//Vivax
+            public bool EspecieM { get; set; }//Malariae
+            public bool EspecieX { get; set; }//4ta especie - no definido
             public bool EspecieNegativo { get; set; }
             public double EspeciePeso { get; set; }
             public bool EstadioFS { get; set; }//Falciparum-Sexuado
             public bool EstadioFA { get; set; }//Falciparum-Asexuado
             public bool EstadioVS { get; set; }//Vivax-Sexuado
             public bool EstadioVA { get; set; }//Vivax-Asexuado
+            public bool EstadioMS { get; set; }//Malariae-Sexuado
+            public bool EstadioMA { get; set; }//Malariae-Asexuado
+            public bool EstadioXS { get; set; }//X-Sexuado
+            public bool EstadioXA { get; set; }//X-Asexuado
             public bool EstadioNegativo { get; set; }
             public double EstadioPeso { get; set; }
             public int DensidadFA { get; set; }//Falciparum-Asexuado
             public int DensidadVA { get; set; }//Vivax-Asexuado
+            public int DensidadMA { get; set; }//Malariae-Asexuado
+            public int DensidadXA { get; set; }//X-Asexuado
             public double DensidadPeso { get; set; }
             public int Estado { get; set; }
             public int Orden { get; set; }
@@ -75,14 +83,22 @@ namespace Core.Modelo
             public int Orden { get; set; }
             public bool EspecieFEvaluado { get; set; }//Falciparum
             public bool EspecieVEvaluado { get; set; }//Vivax
+            public bool EspecieMEvaluado { get; set; }//Malariae
+            public bool EspecieXEvaluado { get; set; }//X
             public bool EspecieNegativoEvaluado { get; set; }
             public bool EstadioFSEvaluado { get; set; }//Falciparum-Sexuado
             public bool EstadioFAEvaluado { get; set; }//Falciparum-Asexuado
             public bool EstadioVSEvaluado { get; set; }//Vivax-Sexuado
             public bool EstadioVAEvaluado { get; set; }//Vivax-Asexuado
+            public bool EstadioMSEvaluado { get; set; }//Malariae-Sexuado
+            public bool EstadioMAEvaluado { get; set; }//Malariae-Asexuado
+            public bool EstadioXSEvaluado { get; set; }//X-Sexuado
+            public bool EstadioXAEvaluado { get; set; }//X-Asexuado
             public bool EstadioNegativoEvaluado { get; set; }
             public int DensidadFAEvaluado { get; set; }//Falciparum-Asexuado
             public int DensidadVAEvaluado { get; set; }//Vivax-Asexuado
+            public int DensidadMAEvaluado { get; set; }//Vivax-Asexuado
+            public int DensidadXAEvaluado { get; set; }//Vivax-Asexuado
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
             [Ignore]
@@ -388,6 +404,7 @@ namespace Core.Modelo
             public string Item1DensidadCD { get; set; }
             //0: inactivo, 1: activo, 2: solicitó cambio(una vez aprobada solicitud, este registro pasa a 0)
             public int Estado { get; set; }
+            public int Version { get; set; }
             public List<PEEDResultadosLista> Lista { get; set; }
             public PEEDResultadoCabecera()
             {
@@ -467,6 +484,10 @@ namespace Core.Modelo
             public string CEtVS { get; set; }
             public string CEtFA { get; set; }
             public string CEtFS { get; set; }
+            public string CEtMA { get; set; }
+            public string CEtMS { get; set; }
+            public string CEtXA { get; set; }
+            public string CEtXS { get; set; }
             public decimal? CEtValor
             {
                 get
@@ -484,9 +505,61 @@ namespace Core.Modelo
                 }
                 set { }
             }
+            public int CEtSumaPNNP
+            {
+                get
+                {
+                    if (ResultadoMatch != "PP") return 0;
+
+                    int valor = 0;
+                    if (CEtVA == "PN" || CEtVA == "NP") valor++;
+                    if (CEtVS == "PN" || CEtVS == "NP") valor++;
+                    if (CEtFA == "PN" || CEtFA == "NP") valor++;
+                    if (CEtFS == "PN" || CEtFS == "NP") valor++;
+                    if (CEtMA == "PN" || CEtMA == "NP") valor++;
+                    if (CEtMS == "PN" || CEtMS == "NP") valor++;
+                    if (CEtXA == "PN" || CEtXA == "NP") valor++;
+                    if (CEtXS == "PN" || CEtXS == "NP") valor++;
+
+                    return valor;
+                }
+                set { }
+            }
+            public int CEtSumaPP
+            {
+                get
+                {
+                    if (ResultadoMatch != "PP") return 0;
+
+                    int valor = 0;
+                    if (CEtVA == "PP") valor++;
+                    if (CEtVS == "PP") valor++;
+                    if (CEtFA == "PP") valor++;
+                    if (CEtFS == "PP") valor++;
+                    if (CEtMA == "PP") valor++;
+                    if (CEtMS == "PP") valor++;
+                    if (CEtXA == "PP") valor++;
+                    if (CEtXS == "PP") valor++;
+
+                    return valor;
+                }
+                set { }
+            }
+            public decimal CEtPromedio
+            {
+                get
+                {
+                    if (CEtSumaPNNP + CEtSumaPP == 0) return 0;
+
+                    return Math.Round(Convert.ToDecimal(CEtSumaPP / (CEtSumaPNNP + CEtSumaPP)), 4);
+                }
+                set { }
+            }
             //Seccion Especie
             public string EspeciePV { get; set; }
             public string EspeciePF { get; set; }
+            public string EspeciePM { get; set; }
+            public string EspeciePX { get; set; }
             public decimal? EspecieValor
             {
                 get
@@ -503,9 +576,53 @@ namespace Core.Modelo
                 }
                 set { }
             }
+            public int EspecieSumaPNNP
+            {
+                get
+                {
+                    if (ResultadoMatch != "PP") return 0;
+
+                    int valor = 0;
+                    if (EspeciePV == "PN" || EspeciePV == "NP") valor++;
+                    if (EspeciePF == "PN" || EspeciePF == "NP") valor++;
+                    if (EspeciePM == "PN" || EspeciePM == "NP") valor++;
+                    if (EspeciePX == "PN" || EspeciePX == "NP") valor++;
+
+                    return valor;
+                }
+                set { }
+            }
+            public int EspecieSumaPP
+            {
+                get
+                {
+                    if (ResultadoMatch != "PP") return 0;
+
+                    int valor = 0;
+                    if (EspeciePV == "PP") valor++;
+                    if (EspeciePF == "PP") valor++;
+                    if (EspeciePM == "PP") valor++;
+                    if (EspeciePX == "PP") valor++;
+
+                    return valor;
+                }
+                set { }
+            }
+            public decimal EspeciePromedio
+            {
+                get
+                {
+                    if (EspecieSumaPNNP + EspecieSumaPP == 0) return 0;
+
+                    return Math.Round(Convert.ToDecimal(EspecieSumaPP / (EspecieSumaPNNP + EspecieSumaPP)), 4);
+                }
+                set { }
+            }
             //Seccion Concordancia Densidad
             public decimal? DensidadPV { get; set; }
             public decimal? DensidadPF { get; set; }
+            public decimal? DensidadPM { get; set; }
+            public decimal? DensidadPX { get; set; }
             public decimal? DensidadValor
             {
                 get
