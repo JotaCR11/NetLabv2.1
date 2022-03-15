@@ -52,14 +52,21 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, string search)
         {
-            var pageNumber = page ?? 1;
+            if (page == null)
+            {
+                return View();
+            }
+            else
+            {
+                var pageNumber = page ?? 1;
 
-            var laboratorios = _laboratorioBl.GetLaboratoriosByNombre(search);
-            var pageOfLaboratorios = laboratorios.ToPagedList(pageNumber, GetSetting<int>(PageSize));
+                var laboratorios = _laboratorioBl.GetLaboratoriosByNombre(search);
+                var pageOfLaboratorios = laboratorios.ToPagedList(pageNumber, GetSetting<int>(PageSize));
 
-            ViewBag.search = search;
+                ViewBag.search = search;
 
-            return View(pageOfLaboratorios);
+                return View(pageOfLaboratorios);
+            }    
         }
         /// <summary>
         /// Descripción: Controlador para mostrar la pantalla de busqueda y los agregar Establecimientos por examen.
@@ -379,67 +386,72 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult NuevoEESS(int? page, string search)
         {
-            ViewBag.page = page;
-            ViewBag.search = search;
+            var bl = new LaboratorioBl();
+            var institucion = bl.GetInstituciones();
+            ViewBag.Instituciones = institucion;
+            var ubigeo = bl.GetUbigeoEstablecimiento();
+            ViewBag.ubigeo = ubigeo;
+            //ViewBag.page = page;
+            //ViewBag.search = search;
 
-            var dal = new UsuarioDal();
-            //Institucion-DISA-RED-MICRORED-EE.SS_LAB
-            var laboratorios = dal.getLaboratoriosUsuario(Logueado.idUsuario);
-
-
-            ArrayList codigosList = new ArrayList();
-
-            var laboratoriosAll = _laboratorioBl.GetLaboratoriosByNombre("");
-
-
-            foreach (var item in laboratoriosAll)
-            {
-                codigosList.Add(item.CodigoUnico);
-            }
+            //var dal = new UsuarioDal();
+            ////Institucion-DISA-RED-MICRORED-EE.SS_LAB
+            //var laboratorios = dal.getLaboratoriosUsuario(Logueado.idUsuario);
 
 
-            ViewBag.nombreList = JsonConvert.SerializeObject(codigosList);
+            //ArrayList codigosList = new ArrayList();
+
+            //var laboratoriosAll = _laboratorioBl.GetLaboratoriosByNombre("");
 
 
-            var local = new Local
-            {
-                IdUsuario = Logueado.idUsuario,
-                TipoLocal = TipoLocal.Institucion
-            };
-
-            var localBl = new LocalBl();
-            var institucion = localBl.GetInstituciones(local);
+            //foreach (var item in laboratoriosAll)
+            //{
+            //    codigosList.Add(item.CodigoUnico);
+            //}
 
 
-            Session["LaboratoriosLogin"] = laboratorios;
-            Session["Instituciones"] = institucion;
+            //ViewBag.nombreList = JsonConvert.SerializeObject(codigosList);
 
 
-            var instituciones = (List<Institucion>)Session["Instituciones"];
+            //var local = new Local
+            //{
+            //    IdUsuario = Logueado.idUsuario,
+            //    TipoLocal = TipoLocal.Institucion
+            //};
 
-            instituciones?.Insert(0, new Institucion
-            {
-                IdInstitucion = "0",
-                nombreInstitucion = "Seleccione un Sub Sector",
-                codigoInstitucion = 0
-            });
+            //var localBl = new LocalBl();
+            //var institucion = localBl.GetInstituciones(local);
 
-            ViewBag.laboratorios = laboratorios;
-            ViewBag.instituciones = instituciones;
-            
-            ViewBag.Locales = new Local
-            {
-                IdInstitucion = 0,
-                IdEstablecimiento = 0,
-                IdRed = "0",
-                IdDisa = "0",
-                IdMicroRed = "0"
-            };
 
-            Laboratorio LaboratorioUbigeo = new Laboratorio();
-            LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
-            LaboratorioUbigeo.UbigeoLaboratorio.Id = "      ";
-            ViewBag.LabUbigeo = LaboratorioUbigeo;
+            //Session["LaboratoriosLogin"] = laboratorios;
+            //Session["Instituciones"] = institucion;
+
+
+            //var instituciones = (List<Institucion>)Session["Instituciones"];
+
+            //instituciones?.Insert(0, new Institucion
+            //{
+            //    IdInstitucion = "0",
+            //    nombreInstitucion = "Seleccione un Sub Sector",
+            //    codigoInstitucion = 0
+            //});
+
+            //ViewBag.laboratorios = laboratorios;
+            //ViewBag.instituciones = instituciones;
+
+            //ViewBag.Locales = new Local
+            //{
+            //    IdInstitucion = 0,
+            //    IdEstablecimiento = 0,
+            //    IdRed = "0",
+            //    IdDisa = "0",
+            //    IdMicroRed = "0"
+            //};
+
+            //Laboratorio LaboratorioUbigeo = new Laboratorio();
+            //LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
+            //LaboratorioUbigeo.UbigeoLaboratorio.Id = "      ";
+            //ViewBag.LabUbigeo = LaboratorioUbigeo;
 
             return View("NuevoEESS");
         }

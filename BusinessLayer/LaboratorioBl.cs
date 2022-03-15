@@ -4,6 +4,7 @@ using DataLayer;
 using Model;
 using System;
 using System.Linq;
+using Core.Persistencia;
 
 namespace BusinessLayer
 {
@@ -257,6 +258,22 @@ namespace BusinessLayer
             using (var laboratorioDal = new LaboratorioDal())
             {
                 return laboratorioDal.GetLaboratoriossStaticCache();
+            }
+        }
+
+        public List<Institucion> GetInstituciones()
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<Institucion>().Where(x => x.estado == 1).ToList();
+            }
+        }
+
+        public List<Core.Modelo.Ubigeo> GetUbigeoEstablecimiento()
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<Core.Modelo.Ubigeo>().Where(x => x.estado == 1).ToList(); ;
             }
         }
     }

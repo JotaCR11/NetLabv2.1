@@ -265,6 +265,7 @@ namespace NetLab.Controllers
                     QRValidacion = qrbase64
                 };
 
+
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
 
                 string vista = "Index";

@@ -32,11 +32,11 @@ namespace BusinessLayer
                return SolicitanteDal.GetCodigoSolicitante(idSolicitante);
             }
         }
-        public bool GetCodigoSolicitantePorCodigo(string codigoColegio, int profesion)
+        public bool GetCodigoSolicitantePorCodigo(string codigoColegio, int profesion, int idEstablecimiento)
         {
             using (var SolicitanteDal = new SolicitanteDal())
             {
-                return SolicitanteDal.GetCodigoSolicitantePorCodigo(codigoColegio, profesion);
+                return SolicitanteDal.GetCodigoSolicitantePorCodigo(codigoColegio, profesion, idEstablecimiento);
             }
         }
         public List<OrdenSolicitante> GetListaSolicitante(string textoBusqueda)
