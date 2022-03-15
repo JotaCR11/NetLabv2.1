@@ -700,7 +700,7 @@ namespace Core.Dominio.Repositorios
                 }
                 else
                 {
-                    var tuple = ObtenerResultadosDePanel(idPanelLaboratorio);
+                    var tuple = ObtenerResultadosDePanel_v2(idPanelLaboratorio);
                     resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple, 2);
                 }
             }
@@ -708,6 +708,7 @@ namespace Core.Dominio.Repositorios
             return resultado;
         }
 
+        //Version Inicial
         public Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>> ObtenerResultadosDePanel(int idPanelLaboratorio)
         {
             var materiales = new List<PEEDPanelLaboratorioMaterial>();
@@ -1030,33 +1031,66 @@ namespace Core.Dominio.Repositorios
                 {
                     if (material.MaterialEvaluador.DensidadVA == 0)
                     {
-                        item.DensidadPV = material.DensidadVAEvaluado == 0 ? 0.5m : 0;
+                        item.DensidadPV = material.DensidadVAEvaluado == 0 ? (decimal?)null : 0;
                     }
                     else
                     {
                         if (material.MaterialEvaluador.DensidadVA >= 1 && material.MaterialEvaluador.DensidadVA <= 50)
                         {
-                            item.DensidadPV = material.DensidadVAEvaluado >= 1 && material.DensidadVAEvaluado <= 75 ? 0.5m : 0;
+                            item.DensidadPV = material.DensidadVAEvaluado >= 1 && material.DensidadVAEvaluado <= 75 ? 1 : 0;
                         }
                         else
                         {
-                            item.DensidadPV = material.DensidadVAEvaluado <= (material.MaterialEvaluador.DensidadVA * 1.25) && material.DensidadVAEvaluado >= material.MaterialEvaluador.DensidadVA * 0.75 ? 0.5m : 0;
+                            item.DensidadPV = material.DensidadVAEvaluado <= (material.MaterialEvaluador.DensidadVA * 1.25) && material.DensidadVAEvaluado >= material.MaterialEvaluador.DensidadVA * 0.75 ? 1 : 0;
                         }
                     }
 
                     if (material.MaterialEvaluador.DensidadFA == 0)
                     {
-                        item.DensidadPF = material.DensidadFAEvaluado == 0 ? 0.5m : 0;
+                        item.DensidadPF = material.DensidadFAEvaluado == 0 ? (decimal?)null : 0;
                     }
                     else
                     {
                         if (material.MaterialEvaluador.DensidadFA >= 1 && material.MaterialEvaluador.DensidadFA <= 50)
                         {
-                            item.DensidadPF = material.DensidadFAEvaluado >= 1 && material.DensidadFAEvaluado <= 75 ? 0.5m : 0;
+                            item.DensidadPF = material.DensidadFAEvaluado >= 1 && material.DensidadFAEvaluado <= 75 ? 1 : 0;
                         }
                         else
                         {
-                            item.DensidadPF = material.DensidadFAEvaluado <= (material.MaterialEvaluador.DensidadFA * 1.25) && material.DensidadFAEvaluado >= material.MaterialEvaluador.DensidadFA * 0.75 ? 0.5m : 0;
+                            item.DensidadPF = material.DensidadFAEvaluado <= (material.MaterialEvaluador.DensidadFA * 1.25) && material.DensidadFAEvaluado >= material.MaterialEvaluador.DensidadFA * 0.75 ? 1 : 0;
+                        }
+                    }
+
+                    //Malariae
+                    if (material.MaterialEvaluador.DensidadMA == 0)
+                    {
+                        item.DensidadPM = material.DensidadMAEvaluado == 0 ? (decimal?)null : 0;
+                    }
+                    else
+                    {
+                        if (material.MaterialEvaluador.DensidadMA >= 1 && material.MaterialEvaluador.DensidadMA <= 50)
+                        {
+                            item.DensidadPM = material.DensidadMAEvaluado >= 1 && material.DensidadMAEvaluado <= 75 ? 1 : 0;
+                        }
+                        else
+                        {
+                            item.DensidadPV = material.DensidadMAEvaluado <= (material.MaterialEvaluador.DensidadMA * 1.25) && material.DensidadMAEvaluado >= material.MaterialEvaluador.DensidadMA * 0.75 ? 1 : 0;
+                        }
+                    }
+                    //4TO
+                    if (material.MaterialEvaluador.DensidadXA == 0)
+                    {
+                        item.DensidadPF = material.DensidadXAEvaluado == 0 ? (decimal?)null : 0;
+                    }
+                    else
+                    {
+                        if (material.MaterialEvaluador.DensidadXA >= 1 && material.MaterialEvaluador.DensidadXA <= 50)
+                        {
+                            item.DensidadPF = material.DensidadXAEvaluado >= 1 && material.DensidadXAEvaluado <= 75 ? 1 : 0;
+                        }
+                        else
+                        {
+                            item.DensidadPF = material.DensidadXAEvaluado <= (material.MaterialEvaluador.DensidadXA * 1.25) && material.DensidadXAEvaluado >= material.MaterialEvaluador.DensidadXA * 0.75 ? 1 : 0;
                         }
                     }
                 }
@@ -1099,7 +1133,7 @@ namespace Core.Dominio.Repositorios
 
             concordancia.ResultadoVPN = resultadoNN + resultadoNP == 0 ? 0 : Math.Round(resultadoNN / (resultadoNN + resultadoNP), 4);
             concordancia.ResultadoVPP = resultadoPN + resultadoPP == 0 ? 0 : Math.Round(resultadoPP / (resultadoPN + resultadoPP), 4);
-            concordancia.ResultadoKappa = Math.Round((p0 - p1) / (1 - p1), 1);
+            concordancia.ResultadoKappa = p1 == 1 ? 0 : Math.Round((p0 - p1) / (1 - p1), 1);
 
             //Concordancia P.Vivax
             decimal resultadoPVNN = resultados.Count(x => x.EspeciePV == "NN");
@@ -1123,7 +1157,7 @@ namespace Core.Dominio.Repositorios
 
             concordancia.PVVPN = resultadoPVNN + resultadoPVNP == 0 ? 0 : Math.Round(resultadoPVNN / (resultadoPVNN + resultadoPVNP), 4);
             concordancia.PVVPP = resultadoPVPN + resultadoPVPP == 0 ? 0 : Math.Round(resultadoPVPP / (resultadoPVPN + resultadoPVPP), 4);
-            concordancia.PVKappa = Math.Round((pPV0 - pPV1) / (1 - pPV1), 1);
+            concordancia.PVKappa = pPV1 == 1 ? 0 : Math.Round((pPV0 - pPV1) / (1 - pPV1), 1);
 
             //Concordancia P.Falciparum
             decimal resultadoPFNN = resultados.Count(x => x.EspeciePF == "NN");
@@ -1147,7 +1181,55 @@ namespace Core.Dominio.Repositorios
 
             concordancia.PFVPN = resultadoPFNN + resultadoPFNP == 0 ? 0 : Math.Round(resultadoPFNN / (resultadoPFNN + resultadoPFNP), 4);
             concordancia.PFVPP = resultadoPFPN + resultadoPFPP == 0 ? 0 : Math.Round(resultadoPFPP / (resultadoPFPN + resultadoPFPP), 4);
-            concordancia.PFKappa = Math.Round((pPF0 - pPF1) / (1 - pPF1), 1);
+            concordancia.PFKappa = pPF1 == 1 ? 0 : Math.Round((pPF0 - pPF1) / (1 - pPF1), 1);
+
+            //Concordancia P.Malariae
+            decimal resultadoPMNN = resultados.Count(x => x.EspeciePM == "NN");
+            decimal resultadoPMNP = resultados.Count(x => x.EspeciePM == "NP");
+            decimal resultadoPMPN = resultados.Count(x => x.EspeciePM == "PN");
+            decimal resultadoPMPP = resultados.Count(x => x.EspeciePM == "PP");
+
+            ////Sumatorias Horizontales
+            decimal resultadoSumPMNNNPH = resultadoPMNN + resultadoPMNP;
+            decimal resultadoSumPMPNPPH = resultadoPMPN + resultadoPMPP;
+
+            ////Sumatorias Verticales
+            decimal resultadoSumPMNNNPM = resultadoPMNN + resultadoPMPN;
+            decimal resultadoSumPMPNPPM = resultadoPMNP + resultadoPMPP;
+
+            ////Sumatoria Diagonal
+            decimal resultadoSumPMPNPPD = resultadoSumPMNNNPM + resultadoSumPMPNPPM;
+
+            decimal pPM0 = resultadoSumPMPNPPD == 0 ? 0 : Math.Round((resultadoPMNN + resultadoPMPP) / resultadoSumPMPNPPD, 4);
+            decimal pPM1 = resultadoSumPMPNPPD == 0 ? 0 : Math.Round((resultadoSumPMNNNPH / resultadoSumPMPNPPD), 4) * Math.Round((resultadoSumPMNNNPM / resultadoSumPMPNPPD), 4) + Math.Round((resultadoSumPMPNPPH / resultadoSumPMPNPPD), 4) * Math.Round((resultadoSumPMPNPPM / resultadoSumPMPNPPD), 4);
+
+            concordancia.PMVPN = resultadoPMNN + resultadoPMNP == 0 ? 0 : Math.Round(resultadoPMNN / (resultadoPMNN + resultadoPMNP), 4);
+            concordancia.PMVPP = resultadoPMPN + resultadoPMPP == 0 ? 0 : Math.Round(resultadoPMPP / (resultadoPMPN + resultadoPMPP), 4);
+            concordancia.PMKappa = pPM1 == 1 ? 0 : Math.Round((pPM0 - pPM1) / (1 - pPM1), 1);
+
+            //Concordancia P.X
+            decimal resultadoPXNN = resultados.Count(x => x.EspeciePX == "NN");
+            decimal resultadoPXNP = resultados.Count(x => x.EspeciePX == "NP");
+            decimal resultadoPXPN = resultados.Count(x => x.EspeciePX == "PN");
+            decimal resultadoPXPP = resultados.Count(x => x.EspeciePX == "PP");
+
+            ////Sumatorias Horizontales
+            decimal resultadoSumPXNNNPH = resultadoPXNN + resultadoPXNP;
+            decimal resultadoSumPXPNPPH = resultadoPXPN + resultadoPXPP;
+
+            ////Sumatorias Verticales
+            decimal resultadoSumPXNNNPV = resultadoPXNN + resultadoPXPN;
+            decimal resultadoSumPXPNPPV = resultadoPXNP + resultadoPXPP;
+
+            ////Sumatoria Diagonal
+            decimal resultadoSumPXPNPPD = resultadoSumPXNNNPV + resultadoSumPXPNPPV;
+
+            decimal pPX0 = resultadoSumPXPNPPD == 0 ? 0 : Math.Round((resultadoPXNN + resultadoPXPP) / resultadoSumPXPNPPD, 4);
+            decimal pPX1 = resultadoSumPXPNPPD == 0 ? 0 : Math.Round((resultadoSumPXNNNPH / resultadoSumPXPNPPD), 4) * Math.Round((resultadoSumPXNNNPV / resultadoSumPXPNPPD), 4) + Math.Round((resultadoSumPXPNPPH / resultadoSumPXPNPPD), 4) * Math.Round((resultadoSumPXPNPPV / resultadoSumPXPNPPD), 4);
+
+            concordancia.PXVPN = resultadoPXNN + resultadoPXNP == 0 ? 0 : Math.Round(resultadoPXNN / (resultadoPXNN + resultadoPXNP), 4);
+            concordancia.PXVPP = resultadoPXPN + resultadoPXPP == 0 ? 0 : Math.Round(resultadoPXPP / (resultadoPXPN + resultadoPXPP), 4);
+            concordancia.PXKappa = pPX1 == 1 ? 0 : Math.Round((pPX0 - pPX1) / (1 - pPX1), 1);
 
             //////////////////////////////Estadio
 
@@ -1166,7 +1248,7 @@ namespace Core.Dominio.Repositorios
             decimal p0EVA = vaSumDiagonal == 0 ? 0 : Math.Round((vaNN + vaPP) / vaSumDiagonal, 4);
             decimal p1EVA = vaSumDiagonal == 0 ? 0 : Math.Round(((vaNN + vaNP) / vaSumDiagonal), 4) * Math.Round(((vaNN + vaPN) / vaSumDiagonal), 4) + Math.Round(((vaPN + vaPP) / vaSumDiagonal), 4) * Math.Round(((vaNP + vaPP) / vaSumDiagonal), 4);
 
-            concordancia.EstadioKVAsexual = Math.Round((p0EVA - p1EVA) / (1 - p1EVA), 1);
+            concordancia.EstadioKVAsexual = p1EVA == 1 ? 0 : Math.Round((p0EVA - p1EVA) / (1 - p1EVA), 1);
 
             // Vivax Sexuado
             decimal vsNN = resultados.Count(x => x.CEtVS == "NN");
@@ -1182,7 +1264,7 @@ namespace Core.Dominio.Repositorios
             decimal p0EVS = vsSumDiagonal == 0 ? 0 : Math.Round((vsNN + vsPP) / vsSumDiagonal, 4);
             decimal p1EVS = vsSumDiagonal == 0 ? 0 : Math.Round(((vsNN + vsNP) / vsSumDiagonal), 4) * Math.Round(((vsNN + vsPN) / vsSumDiagonal), 4) + Math.Round(((vsPN + vsPP) / vsSumDiagonal), 4) * Math.Round(((vsNP + vsPP) / vsSumDiagonal), 4);
 
-            concordancia.EstadioKVSexual = Math.Round((p0EVS - p1EVS) / (1 - p1EVS), 1);
+            concordancia.EstadioKVSexual = p1EVS == 1 ? 0 : Math.Round((p0EVS - p1EVS) / (1 - p1EVS), 1);
 
             // Falciparum Asexuado
             decimal faNN = resultados.Count(x => x.CEtFA == "NN");
@@ -1215,8 +1297,74 @@ namespace Core.Dominio.Repositorios
             decimal p0EFS = fsSumDiagonal == 0 ? 0 : Math.Round((fsNN + fsPP) / fsSumDiagonal, 4);
             decimal p1EFS = fsSumDiagonal == 0 ? 0 : Math.Round(((fsNN + fsNP) / fsSumDiagonal), 4) * Math.Round(((fsNN + fsPN) / fsSumDiagonal), 4) + Math.Round(((fsPN + fsPP) / fsSumDiagonal), 4) * Math.Round(((fsNP + fsPP) / fsSumDiagonal), 4);
 
-            concordancia.EstadioKFSexual = Math.Round((p0EFS - p1EFS) / (1 - p1EFS), 1);
+            concordancia.EstadioKFSexual = p1EFS == 1 ? 0 : Math.Round((p0EFS - p1EFS) / (1 - p1EFS), 1);
 
+            // Malariae Asexuado
+            decimal maNN = resultados.Count(x => x.CEtMA == "NN");
+            decimal maNP = resultados.Count(x => x.CEtMA == "NP");
+            decimal maPN = resultados.Count(x => x.CEtMA == "PN");
+            decimal maPP = resultados.Count(x => x.CEtMA == "PP");
+
+            concordancia.EstadioMAsexualVPN = maNN + maNP == 0 ? 0 : Math.Round(maNN / (maNN + maNP), 4);
+            concordancia.EstadioMAsexualVPP = maPN + maPP == 0 ? 0 : Math.Round(maPP / (maPN + maPP), 4);
+
+            ////Sumatoria Diagonal
+            decimal maSumDiagonal = maNN + maNP + maPN + maPP;
+
+            decimal p0EMA = maSumDiagonal == 0 ? 0 : Math.Round((maNN + maPP) / maSumDiagonal, 4);
+            decimal p1EMA = maSumDiagonal == 0 ? 0 : Math.Round(((maNN + maNP) / maSumDiagonal), 4) * Math.Round(((maNN + maPN) / maSumDiagonal), 4) + Math.Round(((maPN + maPP) / maSumDiagonal), 4) * Math.Round(((maNP + maPP) / maSumDiagonal), 4);
+
+            concordancia.EstadioKMAsexual = p1EMA == 1 ? 0 : Math.Round((p0EMA - p1EMA) / (1 - p1EMA), 1);
+
+            // Malariae Sexuado
+            decimal msNN = resultados.Count(x => x.CEtMS == "NN");
+            decimal msNP = resultados.Count(x => x.CEtMS == "NP");
+            decimal msPN = resultados.Count(x => x.CEtMS == "PN");
+            decimal msPP = resultados.Count(x => x.CEtMS == "PP");
+
+            concordancia.EstadioMSexualVPN = msNN + msNP == 0 ? 0 : Math.Round(msNN / (msNN + msNP), 4);
+            concordancia.EstadioMSexualVPP = msPN + msPP == 0 ? 0 : Math.Round(msPP / (msPN + msPP), 4);
+
+            ////Sumatoria Diagonal
+            decimal msSumDiagonal = msNN + msNP + msPN + msPP;
+            decimal p0EMS = msSumDiagonal == 0 ? 0 : Math.Round((msNN + msPP) / msSumDiagonal, 4);
+            decimal p1EMS = msSumDiagonal == 0 ? 0 : Math.Round(((msNN + msNP) / msSumDiagonal), 4) * Math.Round(((msNN + msPN) / msSumDiagonal), 4) + Math.Round(((msPN + msPP) / msSumDiagonal), 4) * Math.Round(((msNP + msPP) / msSumDiagonal), 4);
+
+            concordancia.EstadioKMSexual = p1EMS == 1 ? 0 : Math.Round((p0EMS - p1EMS) / (1 - p1EMS), 1);
+
+            // X Asexuado
+            decimal xaNN = resultados.Count(x => x.CEtXA == "NN");
+            decimal xaNP = resultados.Count(x => x.CEtXA == "NP");
+            decimal xaPN = resultados.Count(x => x.CEtXA == "PN");
+            decimal xaPP = resultados.Count(x => x.CEtXA == "PP");
+
+            concordancia.EstadioXAsexualVPN = xaNN + xaNP == 0 ? 0 : Math.Round(xaNN / (xaNN + xaNP), 4);
+            concordancia.EstadioXAsexualVPP = xaPN + xaPP == 0 ? 0 : Math.Round(xaPP / (xaPN + xaPP), 4);
+
+            ////Sumatoria Diagonal
+            decimal xaSumDiagonal = xaNN + xaNP + xaPN + xaPP;
+
+            decimal p0EXA = xaSumDiagonal == 0 ? 0 : Math.Round((xaNN + xaPP) / xaSumDiagonal, 4);
+            decimal p1EXA = xaSumDiagonal == 0 ? 0 : Math.Round(((xaNN + xaNP) / xaSumDiagonal), 4) * Math.Round(((xaNN + xaPN) / xaSumDiagonal), 4) + Math.Round(((xaPN + xaPP) / xaSumDiagonal), 4) * Math.Round(((xaNP + xaPP) / xaSumDiagonal), 4);
+
+            concordancia.EstadioKXAsexual = p1EXA == 1 ? 0 : Math.Round((p0EXA - p1EXA) / (1 - p1EXA), 1);
+
+            // X Sexuado
+            decimal xsNN = resultados.Count(x => x.CEtXS == "NN");
+            decimal xsNP = resultados.Count(x => x.CEtXS == "NP");
+            decimal xsPN = resultados.Count(x => x.CEtXS == "PN");
+            decimal xsPP = resultados.Count(x => x.CEtXS == "PP");
+
+            concordancia.EstadioXSexualVPN = xsNN + xsNP == 0 ? 0 : Math.Round(xsNN / (xsNN + xsNP), 4);
+            concordancia.EstadioXSexualVPP = xsPN + xsPP == 0 ? 0 : Math.Round(xsPP / (xsPN + xsPP), 4);
+
+            ////Sumatoria Diagonal
+            decimal xsSumDiagonal = xsNN + xsNP + xsPN + xsPP;
+            decimal p0EXS = xsSumDiagonal == 0 ? 0 : Math.Round((xsNN + xsPP) / xsSumDiagonal, 4);
+            decimal p1EXS = xsSumDiagonal == 0 ? 0 : Math.Round(((xsNN + xsNP) / xsSumDiagonal), 4) * Math.Round(((xsNN + xsPN) / xsSumDiagonal), 4) + Math.Round(((xsPN + xsPP) / xsSumDiagonal), 4) * Math.Round(((xsNP + xsPP) / xsSumDiagonal), 4);
+
+            concordancia.EstadioKXSexual = p1EXS == 1 ? 0 : Math.Round((p0EXS - p1EXS) / (1 - p1EXS), 1);
+            /////
             concordancia.Analista = analista;
             concordancia.ResponsableLabDiagnostico = resp1;
             concordancia.ResponsableLabReferenciaRegional = resp2;
@@ -1848,6 +1996,12 @@ namespace Core.Dominio.Repositorios
                 PFVPN = string.Format("{0:0.##} %", model.Item1.PFVPN * 100),
                 PFVPP = string.Format("{0:0.##} %", model.Item1.PFVPP * 100),
                 PFKappa = model.Item1.PFKappa,
+                PMVPN = string.Format("{0:0.##} %", model.Item1.PMVPN * 100),
+                PMVPP = string.Format("{0:0.##} %", model.Item1.PMVPP * 100),
+                PMKappa = model.Item1.PMKappa,
+                PXVPN = string.Format("{0:0.##} %", model.Item1.PXVPN * 100),
+                PXVPP = string.Format("{0:0.##} %", model.Item1.PXVPP * 100),
+                PXKappa = model.Item1.PXKappa,
                 EstadioVAsexualVPN = string.Format("{0:0.##} %", model.Item1.EstadioVAsexualVPN * 100),
                 EstadioVAsexualVPP = string.Format("{0:0.##} %", model.Item1.EstadioVAsexualVPP * 100),
                 EstadioVSexualVPN = string.Format("{0:0.##} %", model.Item1.EstadioVSexualVPN * 100),
@@ -1856,10 +2010,24 @@ namespace Core.Dominio.Repositorios
                 EstadioFAsexualVPP = string.Format("{0:0.##} %", model.Item1.EstadioFAsexualVPP * 100),
                 EstadioFSexualVPN = string.Format("{0:0.##} %", model.Item1.EstadioFSexualVPN * 100),
                 EstadioFSexualVPP = string.Format("{0:0.##} %", model.Item1.EstadioFSexualVPP * 100),
+                EstadioMAsexualVPN = string.Format("{0:0.##} %", model.Item1.EstadioMAsexualVPN * 100),
+                EstadioMAsexualVPP = string.Format("{0:0.##} %", model.Item1.EstadioMAsexualVPP * 100),
+                EstadioMSexualVPN = string.Format("{0:0.##} %", model.Item1.EstadioMSexualVPN * 100),
+                EstadioMSexualVPP = string.Format("{0:0.##} %", model.Item1.EstadioMSexualVPP * 100),
+                EstadioXAsexualVPN = string.Format("{0:0.##} %", model.Item1.EstadioXAsexualVPN * 100),
+                EstadioXAsexualVPP = string.Format("{0:0.##} %", model.Item1.EstadioXAsexualVPP * 100),
+                EstadioXSexualVPN = string.Format("{0:0.##} %", model.Item1.EstadioXSexualVPN * 100),
+                EstadioXSexualVPP = string.Format("{0:0.##} %", model.Item1.EstadioXSexualVPP * 100),
+                //Kappa
                 EstadioKVAsexual = string.Format("{0:0.##}", model.Item1.EstadioKVAsexual),
                 EstadioKVSexual = string.Format("{0:0.##}", model.Item1.EstadioKVSexual),
                 EstadioKFAsexual = string.Format("{0:0.##}", model.Item1.EstadioKFAsexual),
                 EstadioKFSexual = string.Format("{0:0.##}", model.Item1.EstadioKFSexual),
+                EstadioKMAsexual = string.Format("{0:0.##}", model.Item1.EstadioKMAsexual),
+                EstadioKMSexual = string.Format("{0:0.##}", model.Item1.EstadioKMSexual),
+                EstadioKXAsexual = string.Format("{0:0.##}", model.Item1.EstadioKXAsexual),
+                EstadioKXSexual = string.Format("{0:0.##}", model.Item1.EstadioKXSexual),
+                //
                 Item1ResultadoCR = string.Format("{0:0.##}", model.Item1.Resultado * 100).Replace(",", "."),
                 Item1EspecieCE = string.Format("{0:0.##}", model.Item1.Especie * 100).Replace(",", "."),
                 Item1EstadioCET = string.Format("{0:0.##}", model.Item1.Estadio * 100).Replace(",", "."),
@@ -1877,24 +2045,46 @@ namespace Core.Dominio.Repositorios
                 {
                     Orden = i + 1,
                     NroCodigo = item2.NroCodigo,
-                    EspecieFEvaluado = item3.EspecieFEvaluado,
+                    //Especie Evaluado
                     EspecieVEvaluado = item3.EspecieVEvaluado,
+                    EspecieFEvaluado = item3.EspecieFEvaluado,
+                    EspecieMEvaluado = item3.EspecieMEvaluado,
+                    EspecieXEvaluado = item3.EspecieXEvaluado,
                     EspecieNegativoEvaluado = item3.EspecieNegativoEvaluado,
-                    EstadioFSEvaluado = item3.EstadioFSEvaluado,
-                    EstadioFAEvaluado = item3.EstadioFAEvaluado,
+                    //Estadio Evaluado
                     EstadioVSEvaluado = item3.EstadioVSEvaluado,
                     EstadioVAEvaluado = item3.EstadioVAEvaluado,
-                    DensidadFAEvaluado = item3.DensidadFAEvaluado,
+                    EstadioFSEvaluado = item3.EstadioFSEvaluado,
+                    EstadioFAEvaluado = item3.EstadioFAEvaluado,
+                    EstadioMSEvaluado = item3.EstadioMSEvaluado,
+                    EstadioMAEvaluado = item3.EstadioMAEvaluado,
+                    EstadioXSEvaluado = item3.EstadioXSEvaluado,
+                    EstadioXAEvaluado = item3.EstadioXAEvaluado,
+                    //Densidad Evaluado
                     DensidadVAEvaluado = item3.DensidadVAEvaluado,
-                    EvaluadorEspecieF = item3.MaterialEvaluador.EspecieF,
+                    DensidadFAEvaluado = item3.DensidadFAEvaluado,
+                    DensidadMAEvaluado = item3.DensidadMAEvaluado,
+                    DensidadXAEvaluado = item3.DensidadXAEvaluado,
+                    //Especie Evaluador
                     EvaluadorEspecieV = item3.MaterialEvaluador.EspecieV,
+                    EvaluadorEspecieF = item3.MaterialEvaluador.EspecieF,
+                    EvaluadorEspecieM = item3.MaterialEvaluador.EspecieM,
+                    EvaluadorEspecieX = item3.MaterialEvaluador.EspecieX,
                     EvaluadorEspecieNegativo = item3.MaterialEvaluador.EspecieNegativo,
-                    EvaluadorEstadioFS = item3.MaterialEvaluador.EstadioFS,
-                    EvaluadorEstadioFA = item3.MaterialEvaluador.EstadioFA,
+                    //Estadio Evaluador
                     EvaluadorEstadioVS = item3.MaterialEvaluador.EstadioVS,
                     EvaluadorEstadioVA = item3.MaterialEvaluador.EstadioVA,
-                    EvaluadorDensidadFA = item3.MaterialEvaluador.DensidadFA,
+                    EvaluadorEstadioFS = item3.MaterialEvaluador.EstadioFS,
+                    EvaluadorEstadioFA = item3.MaterialEvaluador.EstadioFA,
+                    EvaluadorEstadioMS = item3.MaterialEvaluador.EstadioMS,
+                    EvaluadorEstadioMA = item3.MaterialEvaluador.EstadioMA,
+                    EvaluadorEstadioXS = item3.MaterialEvaluador.EstadioXS,
+                    EvaluadorEstadioXA = item3.MaterialEvaluador.EstadioXA,
+                    //Densidad  Evaluador
                     EvaluadorDensidadVA = item3.MaterialEvaluador.DensidadVA,
+                    EvaluadorDensidadFA = item3.MaterialEvaluador.DensidadFA,
+                    EvaluadorDensidadMA = item3.MaterialEvaluador.DensidadMA,
+                    EvaluadorDensidadXA = item3.MaterialEvaluador.DensidadXA,
                     Estado = 1
                 });
             }

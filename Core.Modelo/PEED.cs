@@ -380,6 +380,12 @@ namespace Core.Modelo
             public string PFVPN { get; set; }
             public string PFVPP { get; set; }
             public decimal PFKappa { get; set; }
+            public string PMVPN { get; set; }
+            public string PMVPP { get; set; }
+            public decimal PMKappa { get; set; }
+            public string PXVPN { get; set; }
+            public string PXVPP { get; set; }
+            public decimal PXKappa { get; set; }
             //
             public string EstadioVAsexualVPN { get; set; }
             public string EstadioVAsexualVPP { get; set; }
@@ -389,10 +395,23 @@ namespace Core.Modelo
             public string EstadioFAsexualVPP { get; set; }
             public string EstadioFSexualVPN { get; set; }
             public string EstadioFSexualVPP { get; set; }
+            public string EstadioMAsexualVPN { get; set; }
+            public string EstadioMAsexualVPP { get; set; }
+            public string EstadioMSexualVPN { get; set; }
+            public string EstadioMSexualVPP { get; set; }
+            public string EstadioXAsexualVPN { get; set; }
+            public string EstadioXAsexualVPP { get; set; }
+            public string EstadioXSexualVPN { get; set; }
+            public string EstadioXSexualVPP { get; set; }
+            //Kappa
             public string EstadioKVAsexual { get; set; }
             public string EstadioKVSexual { get; set; }
             public string EstadioKFAsexual { get; set; }
             public string EstadioKFSexual { get; set; }
+            public string EstadioKMAsexual { get; set; }
+            public string EstadioKMSexual { get; set; }
+            public string EstadioKXAsexual { get; set; }
+            public string EstadioKXSexual { get; set; }
             //
             public string LaboratorioEvaluadoCodigo { get; set; }
             //
@@ -423,24 +442,46 @@ namespace Core.Modelo
             public int IdCabecera { get; set; }
             public int IdPeedPanelLaboratorio { get; set; }
             public string NroCodigo { get; set; }
-            public bool EspecieFEvaluado { get; set; }
+            //Evaluado Especie
             public bool EspecieVEvaluado { get; set; }
+            public bool EspecieFEvaluado { get; set; }
+            public bool EspecieMEvaluado { get; set; }
+            public bool EspecieXEvaluado { get; set; }
             public bool EspecieNegativoEvaluado { get; set; }
-            public bool EstadioFSEvaluado { get; set; }
-            public bool EstadioFAEvaluado { get; set; }
+            //Evaluado Estadio
             public bool EstadioVSEvaluado { get; set; }
             public bool EstadioVAEvaluado { get; set; }
-            public int DensidadFAEvaluado { get; set; }
+            public bool EstadioFSEvaluado { get; set; }
+            public bool EstadioFAEvaluado { get; set; }
+            public bool EstadioMSEvaluado { get; set; }
+            public bool EstadioMAEvaluado { get; set; }
+            public bool EstadioXSEvaluado { get; set; }
+            public bool EstadioXAEvaluado { get; set; }
+            //Evaluado Densidad
             public int DensidadVAEvaluado { get; set; }
-            public bool EvaluadorEspecieF { get; set; }
+            public int DensidadFAEvaluado { get; set; }
+            public int DensidadMAEvaluado { get; set; }
+            public int DensidadXAEvaluado { get; set; }
+            //Evaluador Especie
             public bool EvaluadorEspecieV { get; set; }
+            public bool EvaluadorEspecieF { get; set; }
+            public bool EvaluadorEspecieM { get; set; }
+            public bool EvaluadorEspecieX { get; set; }
             public bool EvaluadorEspecieNegativo { get; set; }
-            public bool EvaluadorEstadioFS { get; set; }
-            public bool EvaluadorEstadioFA { get; set; }
+            //Evaluador Estadio
             public bool EvaluadorEstadioVS { get; set; }
             public bool EvaluadorEstadioVA { get; set; }
-            public int EvaluadorDensidadFA { get; set; }
+            public bool EvaluadorEstadioFS { get; set; }
+            public bool EvaluadorEstadioFA { get; set; }
+            public bool EvaluadorEstadioMS { get; set; }
+            public bool EvaluadorEstadioMA { get; set; }
+            public bool EvaluadorEstadioXS { get; set; }
+            public bool EvaluadorEstadioXA { get; set; }
+            //Evaluador Densidad
             public int EvaluadorDensidadVA { get; set; }
+            public int EvaluadorDensidadFA { get; set; }
+            public int EvaluadorDensidadMA { get; set; }
+            public int EvaluadorDensidadXA { get; set; }
             //
             //0: inactivo, 1: activo, 2: solicitó cambio(una vez aprobada solicitud, este registro pasa a 0)
             public int Estado { get; set; }
@@ -627,7 +668,7 @@ namespace Core.Modelo
             {
                 get
                 {
-                    if (ResultadoMatch == "PP") return (DensidadPV.HasValue ? DensidadPV.Value : 0) + (DensidadPF.HasValue ? DensidadPF.Value : 0);
+                    if (ResultadoMatch == "PP") return (DensidadPV.HasValue ? DensidadPV.Value : 0) + (DensidadPF.HasValue ? DensidadPF.Value : 0) + (DensidadPM.HasValue ? DensidadPM.Value : 0) + (DensidadPX.HasValue ? DensidadPX.Value : 0);
 
                     return null;
                 }
@@ -655,6 +696,12 @@ namespace Core.Modelo
             public decimal PFVPN { get; set; }//P. Falciparum VPN
             public decimal PFVPP { get; set; }
             public decimal PFKappa { get; set; }
+            public decimal PMVPN { get; set; }//P. Malariae VPN
+            public decimal PMVPP { get; set; }
+            public decimal PMKappa { get; set; }
+            public decimal PXVPN { get; set; }//P. X VPN
+            public decimal PXVPP { get; set; }
+            public decimal PXKappa { get; set; }
             public decimal EstadioVAsexualVPN { get; set; }//Estadio Vivax Sexuado VPN
             public decimal EstadioVAsexualVPP { get; set; }
             public decimal EstadioVSexualVPN { get; set; }
@@ -663,10 +710,22 @@ namespace Core.Modelo
             public decimal EstadioFAsexualVPP { get; set; }
             public decimal EstadioFSexualVPN { get; set; }
             public decimal EstadioFSexualVPP { get; set; }
+            public decimal EstadioMAsexualVPN { get; set; }//Estadio Malariae Sexuado VPN
+            public decimal EstadioMAsexualVPP { get; set; }
+            public decimal EstadioMSexualVPN { get; set; }
+            public decimal EstadioMSexualVPP { get; set; }
+            public decimal EstadioXAsexualVPN { get; set; }//Estadio X Sexuado VPN
+            public decimal EstadioXAsexualVPP { get; set; }
+            public decimal EstadioXSexualVPN { get; set; }
+            public decimal EstadioXSexualVPP { get; set; }
             public decimal EstadioKVAsexual { get; set; }//Estadio Kappa P.Vivax Asexual
             public decimal EstadioKVSexual { get; set; }
             public decimal EstadioKFAsexual { get; set; }//Estadio Kappa P.Falciparum Asexual
             public decimal EstadioKFSexual { get; set; }
+            public decimal EstadioKMAsexual { get; set; }//Estadio Kappa P.Malariae Asexual
+            public decimal EstadioKMSexual { get; set; }
+            public decimal EstadioKXAsexual { get; set; }//Estadio Kappa P.X Asexual
+            public decimal EstadioKXSexual { get; set; }
             //Fecha cuando evaluador finaliza el panel y queda listo para que evaluado ingrese sus resultados
             public string FechaRecepcion { get; set; }
             public string FechaFinalizacionEvaluado { get; set; }
