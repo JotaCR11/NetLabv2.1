@@ -107,7 +107,7 @@ namespace NetLab.Controllers
         /// <param name="estadoResultado"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult Index(int? page, string esFechaRegistro, string esFechaRegistroRom,string fechaDesde, string fechaHasta, string nroDocumento, string nroOficio, string codigoOrden, string codigoMuestra, string estadoResultado, string idEnfermedadFiltro, string hdnExamen, string ExamenFiltro)
+        public ActionResult Index(int? page, string esFechaRegistro, string esFechaRegistroRom, string fechaDesde, string fechaHasta, string nroDocumento, string nroOficio, string codigoOrden, string codigoMuestra, string estadoResultado, string idEnfermedadFiltro, string hdnExamen, string ExamenFiltro)
         {
             var usuarioBl = new UsuarioBl();
             if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
@@ -634,7 +634,7 @@ namespace NetLab.Controllers
             List<Model.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(Request.Form["jsonvalues"]);
             List<ObservacionesValues> deserializedObservaciones = JsonConvert.DeserializeObject<List<ObservacionesValues>>(Request.Form["observacionesjsonvalues"]);
             List<MetodoPlataformaValues> deserializedMetodos = JsonConvert.DeserializeObject<List<MetodoPlataformaValues>>(Request.Form["metodosjsonvalues"]);
-                       
+
             //DateTime? fecharesultado = null;
             //bool idEESSNaval = EstablecimientoSeleccionado.IdEstablecimiento == 12127;
             //if (idEESSNaval)
@@ -679,7 +679,7 @@ namespace NetLab.Controllers
 
                     var lista = new List<OrdenResultadoAnalito>();
                     foreach (var item in deserializedObject.GroupBy(x => x.IdOrdenResultadoAnalito))
-                    {                           
+                    {
                         string serializedObject = JsonConvert.SerializeObject(item.ToList());
 
                         var analito = new OrdenResultadoAnalito
@@ -748,7 +748,7 @@ namespace NetLab.Controllers
             var genero = int.Parse(Session["idGenero"].ToString());
 
             var detalleanalitoBl = new DetalleAnalitoBl();
-            var detalle = detalleanalitoBl.GetAnalitoByOrdenExamenAndGenero(idOrdenExamen, genero,idPlataforma);
+            var detalle = detalleanalitoBl.GetAnalitoByOrdenExamenAndGenero(idOrdenExamen, genero, idPlataforma);
             Session["ListaDetalles"] = detalle;
             //return PartialView("DetalleResultadoAnalisis", detalle);
             return Json(JsonConvert.SerializeObject(detalle));
@@ -1188,7 +1188,7 @@ namespace NetLab.Controllers
         {
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
-            pacienteList = pacienteBL.GetDatosPacienteByNroDocumento(NroDocumento,Logueado.idUsuario);
+            pacienteList = pacienteBL.GetDatosPacienteByNroDocumento(NroDocumento, Logueado.idUsuario);
             var pageNumber = page ?? 1;
             const int numRegPorPagima = 10;
             var pageOfPacientes = pacienteList.ToPagedList(pageNumber, numRegPorPagima);
@@ -1467,11 +1467,11 @@ namespace NetLab.Controllers
                 });
                 LstJsonRes.Clear();
             }
-            
+
 
             return ListaReturn;
         }
-                
+
         public List<CitometriaResultadoMasivo> convertDataTableString(DataTable dataTable)
         {
             int codUsuario = Logueado.idUsuario;
@@ -1484,7 +1484,7 @@ namespace NetLab.Controllers
                 for (int i = 0; i < rowsCount; i++)
                 {
                     DataRow row = dataTable.Rows[i];
-                    
+
                     string codMuestra = row.ItemArray[7].ToString();
                     int cont = codMuestra.Length;
                     string cd4 = row.ItemArray[85].ToString();
@@ -1559,7 +1559,7 @@ namespace NetLab.Controllers
             //data = data.substring(0, data.length - 1);
             return ListaCitometria;
         }
-        
+
         #endregion
         private string GetUserIP()
         {
@@ -1632,7 +1632,7 @@ namespace NetLab.Controllers
             {
                 if (Convert.ToInt32(row["estatusE"].ToString()) >= 10)
                 {
-                   row["status"] = "Resultado Ingresado";
+                    row["status"] = "Resultado Ingresado";
                 }
                 else if (Convert.ToInt32(row["estatusE"].ToString()) < 10 && row["conformeP"].ToString() == "1")
                 {
@@ -1884,6 +1884,253 @@ namespace NetLab.Controllers
         }
         #endregion
 
-    }
+        [HttpPost]
+        public ActionResult RecepcionValidacion(int? page, string esFechaRegistro, string esFechaRegistroRom, string fechaDesde, string fechaHasta, string nroDocumento, string nroOficio, string codigoOrden, string codigoMuestra, string estadoResultado, string idEnfermedadFiltro, string hdnExamen, string ExamenFiltro)
+        {
+            var usuarioBl = new UsuarioBl();
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
 
+            try
+            {
+                Session["ordenes"] = null;
+                ViewBag.IsSearch = true;
+
+                var fechaDesdeA = new DateTime();
+                var fechaHastaA = new DateTime();
+                var estadoResultadoF = 0;
+
+                if (estadoResultado != null)
+                    estadoResultadoF = int.Parse(estadoResultado);
+
+
+                //obtener idEstablecimiento            
+                var idEstablecimientoLogin = EstablecimientoSeleccionado.IdEstablecimiento;
+
+                var fechaDesdeCriteria = fechaDesde ?? string.Empty;
+                var fechaHastaCriteria = fechaHasta ?? string.Empty;
+
+                if (!fechaDesdeCriteria.Equals(""))
+                    fechaDesdeA = DateTime.Parse(fechaDesdeCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+                if (!fechaHastaCriteria.Equals(""))
+                    fechaHastaA = DateTime.Parse(fechaHastaCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+
+                var sEnfermedad = "0";
+                var sExamen = String.IsNullOrEmpty(hdnExamen) ? Guid.Empty : Guid.Parse(hdnExamen);
+                esFechaRegistro = string.IsNullOrEmpty(esFechaRegistro) ? "0" : esFechaRegistro;
+                var tipo = int.Parse(esFechaRegistro);
+
+                if (ExamenesByUsuario == null) return View();
+
+                var ordenBl = new IngresoResultadosBl();
+
+                var ordenes = ordenBl.GetOrdenMuestraResultadosByUser(
+                    tipo, idEstablecimientoLogin, Logueado.idUsuario, nroDocumento, fechaDesdeA, fechaHastaA,
+                    nroOficio, codigoOrden, codigoMuestra, estadoResultadoF, int.Parse(sEnfermedad), sExamen);
+
+                Session["ordenes"] = ordenes;
+
+                if (ordenes == null) return View();
+
+                ViewBag.TotalRegistros = ordenes.Count;
+                int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? ordenes.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
+
+                ViewBag.MostrarMensaje = ordenes.Count > maximaCantidadFilas;
+
+                ViewBag.page = page;
+                ViewBag.esFechaRegistro = esFechaRegistro;
+                ViewBag.fechaDesde = fechaDesde;
+                ViewBag.fechaHasta = fechaHasta;
+                ViewBag.nroDocumento = nroDocumento;
+                ViewBag.nroOficio = nroOficio;
+                ViewBag.codigoOrden = codigoOrden;
+                ViewBag.codigoMuestra = codigoMuestra;
+                ViewBag.ExamenFiltro = ExamenFiltro;
+                ViewBag.idExamenFiltro = hdnExamen;
+                ViewBag.EESSSeleccionado = idEstablecimientoLogin;
+                if (!string.IsNullOrEmpty(codigoOrden))
+                {
+                    ViewBag.estadoResultado = string.IsNullOrEmpty(codigoOrden) ? estadoResultadoF.ToString() : estadoResultado.ToString();
+                }
+
+                //return View(ordenes.Take(maximaCantidadFilas).ToList());
+                return View("RecepcionValidaciónMuestras", ordenes);
+            }
+            catch (Exception ex)
+            {
+                string test = ex.Message;
+                var usuariobl = new UsuarioBl();
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index2");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+        }
+        public ActionResult RecepcionValidacion(string codigoOrden = null, string estadoResultado = null)
+        {
+            var usuarioBl = new UsuarioBl();
+
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 3))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            //ViewBag.IsSearch = false;
+            //return View();
+
+            ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
+            ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
+            //return View();
+
+            //return Index(1, "1","0", ViewBag.fechaDesde, ViewBag.fechaHasta, "", "", "", codigoOrden, string.IsNullOrEmpty(codigoOrden) ? estadoResultado : "0", "", "", "");
+            ViewBag.IsSearch = true;
+            ViewBag.TotalRegistros = 0;
+            ViewBag.MostrarMensaje = false;
+
+            ViewBag.page = 1;
+            ViewBag.esFechaRegistro = "1";
+            ViewBag.fechaDesde = string.Empty;
+            ViewBag.fechaHasta = string.Empty;
+            ViewBag.nroDocumento = string.Empty;
+            ViewBag.nroOficio = string.Empty;
+            ViewBag.codigoOrden = codigoOrden;
+            ViewBag.codigoMuestra = null;
+            ViewBag.ExamenFiltro = string.Empty;
+            ViewBag.idExamenFiltro = string.Empty;
+            ViewBag.EESSSeleccionado = EstablecimientoSeleccionado.IdEstablecimiento;
+            return View("RecepcionValidaciónMuestras", new List<OrdenIngresarResultadoVd>());
+        }
+
+        [HttpPost]
+        public ActionResult RegistroRestultadoAnalistas(int? page, string esFechaRegistro, string esFechaRegistroRom, string fechaDesde, string fechaHasta, string nroDocumento, string nroOficio, string codigoOrden, string codigoMuestra, string estadoResultado, string idEnfermedadFiltro, string hdnExamen, string ExamenFiltro)
+        {
+            var usuarioBl = new UsuarioBl();
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            try
+            {
+                Session["ordenes"] = null;
+                ViewBag.IsSearch = true;
+
+                var fechaDesdeA = new DateTime();
+                var fechaHastaA = new DateTime();
+                var estadoResultadoF = 0;
+
+                if (estadoResultado != null)
+                    estadoResultadoF = int.Parse(estadoResultado);
+
+
+                //obtener idEstablecimiento            
+                var idEstablecimientoLogin = EstablecimientoSeleccionado.IdEstablecimiento;
+
+                var fechaDesdeCriteria = fechaDesde ?? string.Empty;
+                var fechaHastaCriteria = fechaHasta ?? string.Empty;
+
+                if (!fechaDesdeCriteria.Equals(""))
+                    fechaDesdeA = DateTime.Parse(fechaDesdeCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+                if (!fechaHastaCriteria.Equals(""))
+                    fechaHastaA = DateTime.Parse(fechaHastaCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+
+                var sEnfermedad = "0";
+                var sExamen = String.IsNullOrEmpty(hdnExamen) ? Guid.Empty : Guid.Parse(hdnExamen);
+                esFechaRegistro = string.IsNullOrEmpty(esFechaRegistro) ? "0" : esFechaRegistro;
+                var tipo = int.Parse(esFechaRegistro);
+
+                if (ExamenesByUsuario == null) return View();
+
+                var ordenBl = new IngresoResultadosBl();
+
+                var ordenes = ordenBl.GetOrdenMuestraResultadosByUser(
+                    tipo, idEstablecimientoLogin, Logueado.idUsuario, nroDocumento, fechaDesdeA, fechaHastaA,
+                    nroOficio, codigoOrden, codigoMuestra, estadoResultadoF, int.Parse(sEnfermedad), sExamen);
+
+                Session["ordenes"] = ordenes;
+
+                if (ordenes == null) return View();
+
+                ViewBag.TotalRegistros = ordenes.Count;
+                int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? ordenes.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
+
+                ViewBag.MostrarMensaje = ordenes.Count > maximaCantidadFilas;
+
+                ViewBag.page = page;
+                ViewBag.esFechaRegistro = esFechaRegistro;
+                ViewBag.fechaDesde = fechaDesde;
+                ViewBag.fechaHasta = fechaHasta;
+                ViewBag.nroDocumento = nroDocumento;
+                ViewBag.nroOficio = nroOficio;
+                ViewBag.codigoOrden = codigoOrden;
+                ViewBag.codigoMuestra = codigoMuestra;
+                ViewBag.ExamenFiltro = ExamenFiltro;
+                ViewBag.idExamenFiltro = hdnExamen;
+                ViewBag.EESSSeleccionado = idEstablecimientoLogin;
+                if (!string.IsNullOrEmpty(codigoOrden))
+                {
+                    ViewBag.estadoResultado = string.IsNullOrEmpty(codigoOrden) ? estadoResultadoF.ToString() : estadoResultado.ToString();
+                }
+
+                //return View(ordenes.Take(maximaCantidadFilas).ToList());
+                return View("RegistroResultadoAnalista", ordenes);
+            }
+            catch (Exception ex)
+            {
+                string test = ex.Message;
+                var usuariobl = new UsuarioBl();
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index2");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+        }
+        public ActionResult RegistroRestultadoAnalistas(string codigoOrden = null, string estadoResultado = null)
+        {
+            var usuarioBl = new UsuarioBl();
+
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 3))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+
+            ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
+            ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
+            //return View();
+
+            //return Index(1, "1","0", ViewBag.fechaDesde, ViewBag.fechaHasta, "", "", "", codigoOrden, string.IsNullOrEmpty(codigoOrden) ? estadoResultado : "0", "", "", "");
+            ViewBag.IsSearch = true;
+            ViewBag.TotalRegistros = 0;
+            ViewBag.MostrarMensaje = false;
+
+            ViewBag.page = 1;
+            ViewBag.esFechaRegistro = "1";
+            ViewBag.fechaDesde = string.Empty;
+            ViewBag.fechaHasta = string.Empty;
+            ViewBag.nroDocumento = string.Empty;
+            ViewBag.nroOficio = string.Empty;
+            ViewBag.codigoOrden = codigoOrden;
+            ViewBag.codigoMuestra = null;
+            ViewBag.ExamenFiltro = string.Empty;
+            ViewBag.idExamenFiltro = string.Empty;
+            ViewBag.EESSSeleccionado = EstablecimientoSeleccionado.IdEstablecimiento;
+            return View("RegistroResultadoAnalista", new List<OrdenIngresarResultadoVd>());
+        }
+
+    }
 }
