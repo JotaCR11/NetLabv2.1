@@ -388,9 +388,10 @@ namespace NetLab.Controllers
         {
             var bl = new LaboratorioBl();
             var institucion = bl.GetInstituciones();
+            var disa = bl.GetDISA();
             ViewBag.Instituciones = institucion;
-            var ubigeo = bl.GetUbigeoEstablecimiento();
-            ViewBag.ubigeo = ubigeo;
+            ViewBag.Disa = disa;
+
             //ViewBag.page = page;
             //ViewBag.search = search;
 
@@ -448,10 +449,10 @@ namespace NetLab.Controllers
             //    IdMicroRed = "0"
             //};
 
-            //Laboratorio LaboratorioUbigeo = new Laboratorio();
-            //LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
-            //LaboratorioUbigeo.UbigeoLaboratorio.Id = "      ";
-            //ViewBag.LabUbigeo = LaboratorioUbigeo;
+            Laboratorio LaboratorioUbigeo = new Laboratorio();
+            LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
+            LaboratorioUbigeo.UbigeoLaboratorio.Id = "      ";
+            ViewBag.LabUbigeo = LaboratorioUbigeo;
 
             return View("NuevoEESS");
         }
