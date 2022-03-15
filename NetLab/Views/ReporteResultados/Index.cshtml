@@ -258,6 +258,8 @@
                         </div>
                     </div>
                 </div>
+                @if (!string.IsNullOrWhiteSpace(Model.QRValidacion))
+                {
                 <div style="float:right;">
                     <div class="row">
                         <div style="float:right; padding-right: 10px; padding-top:10px;">
@@ -265,6 +267,7 @@
                         </div>
                     </div>
                 </div>
+                }
             </div>
 
             <div class="block" style="border: 1px solid #000000; border-radius: 10px 10px 10px 10px;">
