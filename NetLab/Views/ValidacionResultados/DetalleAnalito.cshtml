@@ -24,6 +24,10 @@
                         <th class="rowExamen2">Observaciones</th>
                         <th class="rowExamen">Unidad</th>
                         <th class="rowExamen">Valor Normal / Referencia</th>
+                        @if (ViewBag.EESSSeleccionado == 996 && Model.First().visible == 1)
+                        {
+                            <th class="rowExamen">Mostrar Resultado</th>
+                        }
                     </tr>
                 </thead>
 
@@ -223,6 +227,12 @@
                             <td>
                                 @Html.DisplayFor(modelItem => item.ValorReferencia)
                             </td>
+                            @if (ViewBag.EESSSeleccionado == 996 && item.visible == 1)
+                            {
+                                <td style="text-align:center">
+                                    <input type="checkbox" value="1" name="chkVisible" id="chkVisible" checked="checked">
+                                </td>
+                            }
                         </tr>
 
                     }

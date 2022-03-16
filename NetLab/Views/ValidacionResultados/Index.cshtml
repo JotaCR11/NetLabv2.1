@@ -258,6 +258,15 @@
                                                 <label type="text" class="form-control radioButtonWidth">No es Conforme</label>
                                             </div>
                                         </div>
+                                        if (item.Visible == 1)
+                                        {
+                                            <br />
+                                            <div>
+                                                <input type="checkbox" value='@item.idOrdenExamen' name='@item.CodigoOrden' id="chkVisible">
+                                                <label type="text">Mostrar Resultado</label>
+                                            </div>
+                                        }
+
                                     }
                                     else
                                     {
@@ -539,6 +548,12 @@ else
                 }
             });
         }
+
+        $('#chkVisible').change(function () {
+            debugger;
+            var codigo = document.getElementsByName('chkVisible').values;
+        });
+
     </script>
 }
 <style type="text/css" media="all">

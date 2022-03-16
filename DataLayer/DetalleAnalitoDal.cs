@@ -102,7 +102,8 @@ namespace DataLayer
                         },
                         codigoOpcion = Converter.GetString(row, "codigoOrden"),
                         Enfermedad = Converter.GetString(row, "Enfermedad"),
-                        idSecuencia = dataTable.Rows.Count
+                        idSecuencia = dataTable.Rows.Count,
+                        visible = Converter.GetInt(row, "Visible")
                     }).ToList();
         }
 

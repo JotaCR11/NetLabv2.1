@@ -49,6 +49,7 @@ namespace Model
 
         public Paciente paciente { get; set; }
         public OrdenSolicitante solicitante { get; set; }
+        public int visible { get; set; }
 
     }
     /// <summary>
