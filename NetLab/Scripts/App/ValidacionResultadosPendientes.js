@@ -23,13 +23,18 @@
     var ok = true;
     var deferred = [];
     var idOrden = $("#CodigoOrdenEnvioRespuesta").val();
+    debugger;
+    var ResultadoVisible = 0;
+    if ($("#chkVisible").is(":checked")) {
+        ResultadoVisible = 1;
+    }
 
     $.each($("input[name='resultados']:checked"), function () {
         var testdt = kendo.toString($("#fechaValidacion").val(), "dd/MM/yyyy");
         deferred.push($.ajax({
             type: "POST",
             cache: false,
-            url: URL_BASE + "ValidacionResultados/Update?idOrdenExamen=" + $(this).val() + "&comentario=" + comentario + "&esconforme=" + esconforme + "&idOrden=" + idOrden, //
+            url: URL_BASE + "ValidacionResultados/Update?idOrdenExamen=" + $(this).val() + "&comentario=" + comentario + "&esconforme=" + esconforme + "&idOrden=" + idOrden + "&ResultadoVisible=" + ResultadoVisible, //
             //+ "&fechavalidacionstring=" + testdt,//$("#fechaValidacion").val(),
             data: $(this).serialize(),
             failure: function () {
@@ -140,3 +145,10 @@
     }
     return false;
 }
+
+$("#chkVisible").click(function (e) {
+    e.preventDefault();
+    debugger;
+    var codigo = document.getElementsByName("chkVisible");
+    var x = codigo;
+});

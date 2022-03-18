@@ -151,13 +151,14 @@ namespace DataLayer
         /// <param name="comentario"></param>
         /// <param name="esConforme"></param>
         /// <param name="idUsuario"></param>
-        public void UpdateResultado(Guid idOrdenExamen, string comentario, int esConforme, int idUsuario, DateTime? fechavalidacion = null)
+        public void UpdateResultado(Guid idOrdenExamen, string comentario, int esConforme, int idUsuario, string ResultadoVisible)
         {
             var objCommand = GetSqlCommand("pNLU_ResultadosValidados");
             InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
             InputParameterAdd.Varchar(objCommand, "comentario", comentario);
             InputParameterAdd.Int(objCommand, "esConforme", esConforme);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            InputParameterAdd.Varchar(objCommand, "ResultadoVisible", ResultadoVisible);
             //InputParameterAdd.DateTime(objCommand, "fechavalidado", fechavalidacion);
             ExecuteNonQuery(objCommand);
         }

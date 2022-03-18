@@ -24,7 +24,7 @@
                         <th class="rowExamen2">Observaciones</th>
                         <th class="rowExamen">Unidad</th>
                         <th class="rowExamen">Valor Normal / Referencia</th>
-                        @if (ViewBag.EESSSeleccionado == 996 && Model.First().visible == 1)
+                        @if (ViewBag.EESSSeleccionado == 996 && Model.First().ChkMostrarOcultar > 0)
                         {
                             <th class="rowExamen">Mostrar Resultado</th>
                         }
@@ -34,206 +34,216 @@
                 <tbody>
                     @foreach (var item in Model)
                     {
-                        <tr>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.Examen)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.Analito)
-                            </td>
-                            <td>
-                                @{
-                                    string GlosaPadre = "";
-                                    var CodigoParent = "0";
-                                    var printPadre = 0;
-                                    List<Model.AnalitoValues> ResultValues = (Newtonsoft.Json.JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(item.Resultado));
-                                    if (item.ListJsResultados.Count() == 0)
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Examen)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Analito)
+                        </td>
+                        <td>
+                            @{
+                                string GlosaPadre = "";
+                                var CodigoParent = "0";
+                                var printPadre = 0;
+                                List<Model.AnalitoValues> ResultValues = (Newtonsoft.Json.JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(item.Resultado));
+                                if (item.ListJsResultados.Count() == 0)
+                                {
+                                    if (ResultValues != null)
                                     {
-                                        if (ResultValues != null)
-                                        {
-                                            <div>
-                                                <b>
-                                                    <u>
-                                                        @Html.DisplayFor(modelItem => ResultValues.FirstOrDefault().Value)
-                                                    </u>
-                                                </b>
-                                            </div>
-                                        }
+                                        <div>
+                                            <b>
+                                                <u>
+                                                    @Html.DisplayFor(modelItem => ResultValues.FirstOrDefault().Value)
+                                                </u>
+                                            </b>
+                                        </div>
                                     }
-                                    else
+                                }
+                                else
+                                {
+                                    foreach (var opcion in item.ListJsResultados.OrderBy(a => a.IdAnalitoOpcionParent).ToList())
                                     {
-                                        foreach (var opcion in item.ListJsResultados.OrderBy(a => a.IdAnalitoOpcionParent).ToList())
+                                        if (opcion.Tipo == 2 || opcion.Tipo == 5)
                                         {
-                                            if (opcion.Tipo == 2 || opcion.Tipo == 5)
+                                            if (CodigoParent != opcion.IdAnalitoOpcionParent && opcion.IdAnalitoOpcionParent.ToString() == opcion.IdAnalitoOpcionParent.ToString().ToUpper())
                                             {
-                                                if (CodigoParent != opcion.IdAnalitoOpcionParent && opcion.IdAnalitoOpcionParent.ToString() == opcion.IdAnalitoOpcionParent.ToString().ToUpper())
+                                                GlosaPadre = opcion.GlosaParent;
+                                                CodigoParent = opcion.IdAnalitoOpcionParent;
+                                                if (printPadre == 0)
                                                 {
-                                                    GlosaPadre = opcion.GlosaParent;
-                                                    CodigoParent = opcion.IdAnalitoOpcionParent;
-                                                    if (printPadre == 0)
+                                                    <div>
+                                                        <b>
+                                                            <u>
+                                                                @Html.DisplayFor(modelItem => opcion.GlosaParent)
+                                                            </u>
+                                                        </b>
+                                                    </div>
+                                                    printPadre++;
+                                                }
+
+                                                string IdAnalitoOpcionParent = opcion.IdAnalitoOpcionParent;
+                                                <br />
+                                                foreach (var ValOpcion in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
+                                                {
+                                                    foreach (var ValOpcion2 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion.IdAnalitoOpcionResultado.ToString()).ToList())
                                                     {
-                                                        <div>
+                                                        <div style="display:inline-block; width:auto;">
                                                             <b>
-                                                                <u>
-                                                                    @Html.DisplayFor(modelItem => opcion.GlosaParent)
-                                                                </u>
+                                                                @Html.DisplayFor(modelItem => ValOpcion2.Glosa):
                                                             </b>
                                                         </div>
-                                                        printPadre++;
-                                                    }
-
-                                                    string IdAnalitoOpcionParent = opcion.IdAnalitoOpcionParent;
-                                                    <br />
-                                                    foreach (var ValOpcion in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
-                                                    {
-                                                        foreach (var ValOpcion2 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                        foreach (var ValOpcion3 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
                                                         {
-                                                            <div style="display:inline-block; width:auto;">
-                                                                <b>
-                                                                    @Html.DisplayFor(modelItem => ValOpcion2.Glosa):
-                                                                </b>
-                                                            </div>
-                                                            foreach (var ValOpcion3 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                            if (!String.IsNullOrEmpty(ValOpcion3.Glosa))
                                                             {
-                                                                if (!String.IsNullOrEmpty(ValOpcion3.Glosa))
+                                                                <div style="display:inline-block; width:auto;">
+                                                                    <p>
+                                                                        : @Html.DisplayFor(modelItem => ValOpcion3.Glosa)
+                                                                    </p>
+                                                                </div>
+                                                                <br />
+                                                            }
+                                                            foreach (var ValOpcion4 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                            {
+                                                                if (!String.IsNullOrEmpty(ValOpcion4.Glosa))
                                                                 {
                                                                     <div style="display:inline-block; width:auto;">
                                                                         <p>
-                                                                            : @Html.DisplayFor(modelItem => ValOpcion3.Glosa)
+                                                                            -  @Html.DisplayFor(modelItem => ValOpcion4.Glosa)
                                                                         </p>
                                                                     </div>
                                                                     <br />
                                                                 }
-                                                                foreach (var ValOpcion4 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
-                                                                {
-                                                                    if (!String.IsNullOrEmpty(ValOpcion4.Glosa))
-                                                                    {
-                                                                        <div style="display:inline-block; width:auto;">
-                                                                            <p>
-                                                                                -  @Html.DisplayFor(modelItem => ValOpcion4.Glosa)
-                                                                            </p>
-                                                                        </div>
-                                                                        <br />
-                                                                    }
-                                                                }
                                                             }
                                                         }
-
                                                     }
+
                                                 }
                                             }
-                                            else
+                                        }
+                                        else
+                                        {
+                                            GlosaPadre = opcion.GlosaParent;
+
+                                            if (CodigoParent != opcion.IdAnalitoOpcionParent && opcion.IdAnalitoOpcionParent.ToString().ToUpper() == opcion.IdAnalito.ToString().ToUpper())
+                                            //if(GlosaPadre.Length == 0)
                                             {
-                                                GlosaPadre = opcion.GlosaParent;
 
-                                                if (CodigoParent != opcion.IdAnalitoOpcionParent && opcion.IdAnalitoOpcionParent.ToString().ToUpper() == opcion.IdAnalito.ToString().ToUpper())
-                                                //if(GlosaPadre.Length == 0)
+                                                CodigoParent = opcion.IdAnalitoOpcionParent;
+                                                if (printPadre == 0)
                                                 {
+                                                    <div>
+                                                        <b>
+                                                            <u>
+                                                                @Html.DisplayFor(modelItem => opcion.GlosaParent)
+                                                            </u>
+                                                        </b>
+                                                    </div>
+                                                    printPadre++;
+                                                }
 
-                                                    CodigoParent = opcion.IdAnalitoOpcionParent;
-                                                    if (printPadre == 0)
+                                                string IdAnalitoOpcionParent = opcion.IdAnalitoOpcionParent;
+                                                <br />
+                                                foreach (var ValOpcion in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
+                                                {
+                                                    foreach (var ValOpcion2 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion.IdAnalitoOpcionResultado.ToString()).ToList())
                                                     {
-                                                        <div>
-                                                            <b>
-                                                                <u>
-                                                                    @Html.DisplayFor(modelItem => opcion.GlosaParent)
-                                                                </u>
-                                                            </b>
-                                                        </div>
-                                                        printPadre++;
-                                                    }
-
-                                                    string IdAnalitoOpcionParent = opcion.IdAnalitoOpcionParent;
-                                                    <br />
-                                                    foreach (var ValOpcion in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
-                                                    {
-                                                        foreach (var ValOpcion2 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                        if (ValOpcion2.GlosaParent == opcion.GlosaParent)
                                                         {
-                                                            if (ValOpcion2.GlosaParent == opcion.GlosaParent)
+                                                            <div style="display:inline-block; width:auto;">
+                                                                <b>
+                                                                    @Html.DisplayFor(modelItem => ValOpcion2.Glosa)
+                                                                </b>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div style="display:inline-block; width:auto;">
+                                                                <b>
+                                                                    @Html.DisplayFor(modelItem => ValOpcion2.GlosaParent) : @Html.DisplayFor(modelItem => ValOpcion2.Glosa)
+                                                                </b>
+                                                            </div>
+                                                        }
+                                                        @*<br />*@
+                                                        foreach (var ValOpcion3 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                        {
+                                                            if (!String.IsNullOrEmpty(ValOpcion3.Glosa))
                                                             {
                                                                 <div style="display:inline-block; width:auto;">
-                                                                    <b>
-                                                                        @Html.DisplayFor(modelItem => ValOpcion2.Glosa)
-                                                                    </b>
+                                                                    <p>
+                                                                        : @Html.DisplayFor(modelItem => ValOpcion3.Glosa)
+                                                                    </p>
                                                                 </div>
+                                                                @*<br />*@
                                                             }
-                                                            else
+
+                                                            foreach (var ValOpcion4 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
                                                             {
-                                                                <div style="display:inline-block; width:auto;">
-                                                                    <b>
-                                                                        @Html.DisplayFor(modelItem => ValOpcion2.GlosaParent) : @Html.DisplayFor(modelItem => ValOpcion2.Glosa)
-                                                                    </b>
-                                                                </div>
-                                                            }
-                                                            @*<br />*@
-                                                            foreach (var ValOpcion3 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
-                                                            {
-                                                                if (!String.IsNullOrEmpty(ValOpcion3.Glosa))
+                                                                if (!String.IsNullOrEmpty(ValOpcion4.Glosa))
                                                                 {
                                                                     <div style="display:inline-block; width:auto;">
                                                                         <p>
-                                                                            : @Html.DisplayFor(modelItem => ValOpcion3.Glosa)
+                                                                            -  @Html.DisplayFor(modelItem => ValOpcion4.Glosa)
                                                                         </p>
                                                                     </div>
                                                                     @*<br />*@
                                                                 }
-
-                                                                foreach (var ValOpcion4 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                                foreach (var ValOpcion5 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion4.IdAnalitoOpcionResultado.ToString()).ToList())
                                                                 {
-                                                                    if (!String.IsNullOrEmpty(ValOpcion4.Glosa))
+                                                                    if (!String.IsNullOrEmpty(ValOpcion5.Glosa))
                                                                     {
                                                                         <div style="display:inline-block; width:auto;">
                                                                             <p>
-                                                                                -  @Html.DisplayFor(modelItem => ValOpcion4.Glosa)
+                                                                                -  @Html.DisplayFor(modelItem => ValOpcion5.Glosa)
                                                                             </p>
                                                                         </div>
-                                                                        @*<br />*@
-                                                                    }
-                                                                    foreach (var ValOpcion5 in item.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion4.IdAnalitoOpcionResultado.ToString()).ToList())
-                                                                    {
-                                                                        if (!String.IsNullOrEmpty(ValOpcion5.Glosa))
-                                                                        {
-                                                                            <div style="display:inline-block; width:auto;">
-                                                                                <p>
-                                                                                    -  @Html.DisplayFor(modelItem => ValOpcion5.Glosa)
-                                                                                </p>
-                                                                            </div>
-                                                                        }
                                                                     }
                                                                 }
-                                                                <br />
                                                             }
+                                                            <br />
                                                         }
-
                                                     }
+
                                                 }
                                             }
                                         }
                                     }
                                 }
-                            </td>
-                            @*@if (ViewBag.EESSSeleccionado == 12127)
-                            {
-                                <td>
-                                    @Html.TextBox("fechaValidacion", (string)ViewBag.fechaValidacion, "{0:dd/MM/yyyy}", new { id = "fechaValidacion", @class = "form-control fechaValidacion", autocomplete = "off" })
-                                </td>
-                            }*@
-                            <td>
-                                @Html.DisplayFor(modelItem => item.Observacion)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.Unidad)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.ValorReferencia)
-                            </td>
-                            @if (ViewBag.EESSSeleccionado == 996 && item.visible == 1)
-                            {
-                                <td style="text-align:center">
-                                    <input type="checkbox" value="1" name="chkVisible" id="chkVisible" checked="checked">
-                                </td>
                             }
-                        </tr>
+                        </td>
+                        @*@if (ViewBag.EESSSeleccionado == 12127)
+        {
+            <td>
+                @Html.TextBox("fechaValidacion", (string)ViewBag.fechaValidacion, "{0:dd/MM/yyyy}", new { id = "fechaValidacion", @class = "form-control fechaValidacion", autocomplete = "off" })
+            </td>
+        }*@
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Observacion)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Unidad)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ValorReferencia)
+                        </td>
+                        @if (ViewBag.EESSSeleccionado == 996 && item.ChkMostrarOcultar > 0)
+                        {
+                            var disable = "";
+                            if (item.MostrarResultado == 1)
+                            {
+                                disable = "checked disabled";
+                            }
+                            else
+                            {
+                                disable = "disabled";
+                            }
+                            <td style="text-align:center">
+                                <input type="checkbox" name="chkVisible" id="chkVisible" @disable>
+                            </td>
+                        }
+                        
+                    </tr>
 
                     }
 

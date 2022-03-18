@@ -261,8 +261,8 @@
                                         if (item.Visible == 1)
                                         {
                                             <br />
-                                            <div>
-                                                <input type="checkbox" value='@item.idOrdenExamen' name='@item.CodigoOrden' id="chkVisible">
+                                            <div id="MostrarResultado">
+                                                <input type="checkbox" value='@item.idOrdenExamen' name="chkVisible" id="chkVisible">
                                                 <label type="text">Mostrar Resultado</label>
                                             </div>
                                         }
@@ -549,10 +549,6 @@ else
             });
         }
 
-        $('#chkVisible').change(function () {
-            debugger;
-            var codigo = document.getElementsByName('chkVisible').values;
-        });
 
     </script>
 }
