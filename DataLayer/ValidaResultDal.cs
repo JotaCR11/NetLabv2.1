@@ -89,8 +89,7 @@ namespace DataLayer
                     ExamenComun = row["descripcion"].ToString(),
                     fechaColeccion = DateTime.Parse(row["fechaColeccion"].ToString()),
                     ModificaEESSOrigen = int.Parse(row["ModificaEESSOrigen"].ToString()),
-                    ModificaResultado = int.Parse(row["ModificaResultado"].ToString()),
-                    Visible = int.Parse(row["Visible"].ToString())
+                    ModificaResultado = int.Parse(row["ModificaResultado"].ToString())
                 };
 
                 listaValidaciones.Add(vr);

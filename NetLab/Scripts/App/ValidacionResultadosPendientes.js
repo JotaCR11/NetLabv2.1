@@ -145,10 +145,3 @@
     }
     return false;
 }
-
-$("#chkVisible").click(function (e) {
-    e.preventDefault();
-    debugger;
-    var codigo = document.getElementsByName("chkVisible");
-    var x = codigo;
-});
