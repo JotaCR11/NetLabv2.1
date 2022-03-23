@@ -53,9 +53,9 @@ namespace Model
         public DateTime fechaIngreso {get;set;}//] [datetime] NULL,
 
         [Display(Name = "Fecha Ultima Acceso:")]
-        [DataType(DataType.DateTime)]
-        [DisplayFormat(DataFormatString = "{0:dd-MM-yyyy}", ApplyFormatInEditMode = true)]
-        public DateTime fechaUltimoAcceso {get;set;}//] [datetime] NULL,
+        [DataType(DataType.DateTime)]        
+        [DisplayFormat(DataFormatString = "{0:dd-MM-yyyy HH:mm:ss}", ApplyFormatInEditMode = true, NullDisplayText = "Sin dato.")]
+        public DateTime? fechaUltimoAcceso {get;set;}//] [datetime] NULL,
 
         [Display(Name = "Fecha Caducidad:")]
         [DataType(DataType.DateTime)]
