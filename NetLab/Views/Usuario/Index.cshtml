@@ -94,27 +94,13 @@
 {
     <table class="table">
         <tr>
-            <th>
-                Login
-            </th>
-            <th>
-                Apellido Paterno
-            </th>
-            <th>
-                Apellido Materno
-            </th>
-            <th>
-                Nombres
-            </th>
-            <th>
-                Iniciales
-            </th>
-            <th>
-                RNE
-            </th>
-            <th>
-                Estado
-            </th>
+            <th>Login</th>
+            <th>Apellido Paterno</th>
+            <th>Apellido Materno</th>
+            <th>Nombres</th>
+            <th>RNE</th>
+            <th>Fecha Último Acceso</th>
+            <th>Estado</th>
             <th>Roles</th>
             <th>Áreas</th>
             <th>Exámenes</th>
@@ -129,29 +115,14 @@
         @foreach (var item in Model)
         {
             <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.login)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.apellidoPaterno)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.apellidoMaterno)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.nombres)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.iniciales)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.RNE)
-                </td>
+                <td>@Html.DisplayFor(modelItem => item.login)</td>
+                <td>@Html.DisplayFor(modelItem => item.apellidoPaterno)</td>
+                <td>@Html.DisplayFor(modelItem => item.apellidoMaterno)</td>
+                <td>@Html.DisplayFor(modelItem => item.nombres)</td>
+                <td>@Html.DisplayFor(modelItem => item.RNE)</td>
+                <td>@Html.DisplayFor(modelItem => item.fechaUltimoAcceso)</td>
                 <td class="center">
                     @*@(item.estado == 1 ? Html.Label("Activo") : Html.Label("Inactivo"))*@
-
-
-
                     @if (item.estado == 1)
                     {
                         <p style="color:#006f03;">Activo</p>
@@ -160,8 +131,6 @@
                     {
                         <p style="color:rgb(255,0,0);">Inactivo</p>
                     }
-
-
                 </td>
                 <td>
                     @Html.ActionLink(" ", "Roles", new { id = item.idUsuario }, new { @class = "btn btn-default btn-block fa fa-list-alt", @title = "Asignación de Roles" })
@@ -210,8 +179,6 @@
             </tr>
         }
     </table>
-
-
 }
 else
 {
@@ -263,7 +230,4 @@ else
     @Scripts.Render("~/Scripts/App/UsuarioExamen.js?updated=01")
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
 }
-
-
-
 @*Alexander Buchelli - fin*@

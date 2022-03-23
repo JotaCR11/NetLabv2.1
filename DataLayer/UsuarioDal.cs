@@ -375,6 +375,8 @@ namespace DataLayer
                 usuario.cargo = row["cargo"].ToString();
                 usuario.profesion = int.Parse(row["idprofesion"].ToString());
                 usuario.componente = int.Parse(row["idcomponente"].ToString());
+                if (!row.IsNull("fechaUltimoAcceso"))
+                    usuario.fechaUltimoAcceso = Converter.GetDateTimeNullable(row, "fechaUltimoAcceso");
                 listaUsuarios.Add(usuario);
             }
 
