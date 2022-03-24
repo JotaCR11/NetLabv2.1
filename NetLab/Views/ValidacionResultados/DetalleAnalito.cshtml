@@ -26,7 +26,7 @@
                         <th class="rowExamen">Valor Normal / Referencia</th>
                         @if (ViewBag.EESSSeleccionado == 996 && Model.First().ChkMostrarOcultar > 0)
                         {
-                            <th class="rowExamen">Mostrar Resultado</th>
+                            <th class="rowExamen">Ocultar Resultado</th>
                         }
                     </tr>
                 </thead>
@@ -230,13 +230,16 @@
                         @if (ViewBag.EESSSeleccionado == 996 && item.ChkMostrarOcultar > 0)
                         {
                             var disable = "";
-                            if (item.MostrarResultado == 1)
+                            if (item.ChkMostrarOcultar == 2)
                             {
-                                disable = "checked disabled";
-                            }
-                            else
-                            {
-                                disable = "disabled";
+                                if (item.OcultaResultado == 1)
+                                {
+                                    disable = "checked disabled";
+                                }
+                                else
+                                {
+                                    disable = "disabled";
+                                }
                             }
                             <td style="text-align:center">
                                 <input type="checkbox" name="chkVisible" id="chkVisible" @disable>

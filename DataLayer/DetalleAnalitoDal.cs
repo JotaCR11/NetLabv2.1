@@ -104,7 +104,7 @@ namespace DataLayer
                         Enfermedad = Converter.GetString(row, "Enfermedad"),
                         idSecuencia = dataTable.Rows.Count,
                         ChkMostrarOcultar = Converter.GetInt(row, "Visible"),
-                        MostrarResultado = Converter.GetInt(row, "ResultadoVisible")
+                        OcultaResultado = Converter.GetInt(row, "OcultaResultado")
                     }).ToList();
         }
 

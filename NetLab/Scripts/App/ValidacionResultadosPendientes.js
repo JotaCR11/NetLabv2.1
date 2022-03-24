@@ -24,9 +24,9 @@
     var deferred = [];
     var idOrden = $("#CodigoOrdenEnvioRespuesta").val();
     debugger;
-    var ResultadoVisible = 0;
+    var OcultaResultado = '';
     if ($("#chkVisible").is(":checked")) {
-        ResultadoVisible = 1;
+        OcultaResultado = 1;
     }
 
     $.each($("input[name='resultados']:checked"), function () {
@@ -34,7 +34,7 @@
         deferred.push($.ajax({
             type: "POST",
             cache: false,
-            url: URL_BASE + "ValidacionResultados/Update?idOrdenExamen=" + $(this).val() + "&comentario=" + comentario + "&esconforme=" + esconforme + "&idOrden=" + idOrden + "&ResultadoVisible=" + ResultadoVisible, //
+            url: URL_BASE + "ValidacionResultados/Update?idOrdenExamen=" + $(this).val() + "&comentario=" + comentario + "&esconforme=" + esconforme + "&idOrden=" + idOrden + "&OcultaResultado=" + OcultaResultado, //
             //+ "&fechavalidacionstring=" + testdt,//$("#fechaValidacion").val(),
             data: $(this).serialize(),
             failure: function () {

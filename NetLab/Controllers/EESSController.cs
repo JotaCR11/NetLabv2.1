@@ -52,7 +52,7 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, string search)
         {
-            if (page == null)
+            if (page == null && string.IsNullOrEmpty(search))
             {
                 return View();
             }
@@ -440,14 +440,14 @@ namespace NetLab.Controllers
             //ViewBag.laboratorios = laboratorios;
             //ViewBag.instituciones = instituciones;
 
-            //ViewBag.Locales = new Local
-            //{
-            //    IdInstitucion = 0,
-            //    IdEstablecimiento = 0,
-            //    IdRed = "0",
-            //    IdDisa = "0",
-            //    IdMicroRed = "0"
-            //};
+            ViewBag.Locales = new Local
+            {
+                IdInstitucion = 0,
+                IdEstablecimiento = 0,
+                IdRed = "0",
+                IdDisa = "0",
+                IdMicroRed = "0"
+            };
 
             Laboratorio LaboratorioUbigeo = new Laboratorio();
             LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
