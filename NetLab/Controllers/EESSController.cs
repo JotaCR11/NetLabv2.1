@@ -52,7 +52,7 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, string search)
         {
-            if (page == null)
+            if (page == null && string.IsNullOrEmpty(search))
             {
                 return View();
             }
@@ -388,9 +388,10 @@ namespace NetLab.Controllers
         {
             var bl = new LaboratorioBl();
             var institucion = bl.GetInstituciones();
+            var disa = bl.GetDISA();
             ViewBag.Instituciones = institucion;
-            var ubigeo = bl.GetUbigeoEstablecimiento();
-            ViewBag.ubigeo = ubigeo;
+            ViewBag.Disa = disa;
+
             //ViewBag.page = page;
             //ViewBag.search = search;
 
@@ -439,19 +440,19 @@ namespace NetLab.Controllers
             //ViewBag.laboratorios = laboratorios;
             //ViewBag.instituciones = instituciones;
 
-            //ViewBag.Locales = new Local
-            //{
-            //    IdInstitucion = 0,
-            //    IdEstablecimiento = 0,
-            //    IdRed = "0",
-            //    IdDisa = "0",
-            //    IdMicroRed = "0"
-            //};
+            ViewBag.Locales = new Local
+            {
+                IdInstitucion = 0,
+                IdEstablecimiento = 0,
+                IdRed = "0",
+                IdDisa = "0",
+                IdMicroRed = "0"
+            };
 
-            //Laboratorio LaboratorioUbigeo = new Laboratorio();
-            //LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
-            //LaboratorioUbigeo.UbigeoLaboratorio.Id = "      ";
-            //ViewBag.LabUbigeo = LaboratorioUbigeo;
+            Laboratorio LaboratorioUbigeo = new Laboratorio();
+            LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
+            LaboratorioUbigeo.UbigeoLaboratorio.Id = "      ";
+            ViewBag.LabUbigeo = LaboratorioUbigeo;
 
             return View("NuevoEESS");
         }

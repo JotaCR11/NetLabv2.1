@@ -71,7 +71,8 @@ namespace DataLayer.DalConverter
                 horaColeccionStr = GetDateTime(row, "horaColeccion").ToString("HH:mm"),
                 horaRecepcionStr = GetDateTime(row, "horaRecepcion").ToString("HH:mm"),
                 horaRecepcionPStr = GetDateTime(row, "horaRecepcionP").ToString("HH:mm"),
-                estiloColor = GetInt(row, "conforme") == 1 ? "background-color:#ccc" : "background-color:#fff"
+                estiloColor = GetInt(row, "conforme") == 1 ? "background-color:#ccc" : "background-color:#fff",
+                OcultaResultado = GetInt(row, "OcultaResultado")
             };
         }
     }

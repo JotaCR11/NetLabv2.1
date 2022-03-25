@@ -226,7 +226,7 @@ namespace NetLab.Controllers
         /// <param name="comentario"></param>
         /// <param name="esConforme"></param>
         /// <returns></returns>
-        public ActionResult Update(Guid idOrdenExamen, string comentario, int esConforme, string idOrden, string fechavalidacionstring)
+        public ActionResult Update(Guid idOrdenExamen, string comentario, int esConforme, string idOrden, string fechavalidacionstring, string OcultaResultado)
         {
             string corte = string.Empty;
             var resultadoBl = new ResultadosBl();
@@ -237,7 +237,7 @@ namespace NetLab.Controllers
             //    fechavalidacion = new DateTime(dtArray[2], dtArray[1], dtArray[0]);
             //}
 
-            resultadoBl.UpdateDatosResultados(idOrdenExamen, comentario, esConforme, Logueado.idUsuario);//, fechavalidacion);
+            resultadoBl.UpdateDatosResultados(idOrdenExamen, comentario, esConforme, Logueado.idUsuario, OcultaResultado);//, fechavalidacion);
             corte = "despues de resultadoBl.UpdateDatosResultados";
             string infoData = string.Format("idOrdenExamen: {0} - comentario: {1} - esConforme: {2} - idOrden: {3} - idUsuario: {4} - ", idOrdenExamen, comentario, esConforme, idOrden, Logueado.idUsuario);
             new bsPage().LogInfoValidacionResultados("ValidacionResultados.Update", "despues de resultadoBl.UpdateDatosResultados", infoData);

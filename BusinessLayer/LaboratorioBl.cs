@@ -269,11 +269,11 @@ namespace BusinessLayer
             }
         }
 
-        public List<Core.Modelo.Ubigeo> GetUbigeoEstablecimiento()
+        public List<Core.Modelo.Disa> GetDISA()
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.Query<Core.Modelo.Ubigeo>().Where(x => x.estado == 1).ToList(); ;
+                return db.Query<Core.Modelo.Disa>().Where(x => x.estado == 1).ToList(); 
             }
         }
     }
