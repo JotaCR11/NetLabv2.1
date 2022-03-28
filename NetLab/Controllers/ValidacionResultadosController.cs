@@ -85,7 +85,7 @@ namespace NetLab.Controllers
             var usuarioBl = new UsuarioBl();
             if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("validacionresultados/index")))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-1-Index-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-1-Index-SessionPermisos-post");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
@@ -152,7 +152,7 @@ namespace NetLab.Controllers
             {
                 string test = ex.Message;
                 var usuariobl = new UsuarioBl();
-                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-4-Index2");
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-4-Index-post");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
         }
