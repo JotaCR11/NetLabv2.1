@@ -389,8 +389,12 @@ namespace NetLab.Controllers
             var bl = new LaboratorioBl();
             var institucion = bl.GetInstituciones();
             var disa = bl.GetDISA();
+            //var red = bl.GetRed();
+            //var microred = bl.GetMicroRed();
             ViewBag.Instituciones = institucion;
             ViewBag.Disa = disa;
+            //ViewBag.Red = red;
+            //ViewBag.Microred = microred;
 
             //ViewBag.page = page;
             //ViewBag.search = search;
@@ -1038,6 +1042,47 @@ namespace NetLab.Controllers
             StaticCache.RecargarLaboratorios();
 
             return new EmptyResult();
+        }
+
+        public ActionResult ObtenerRedes(int idDisa)
+        {
+            var bl = new LaboratorioBl();
+            var redes = bl.GetRed(idDisa);
+            var resultado = new List<Model.Red>();
+            redes.ForEach(item =>
+            {
+                resultado.Add(new Red
+                {
+                    IdRed = item.idRed.ToString(),
+                    NombreRed = item.nombreRed
+                });
+            });
+                //ViewBag.red = red;
+            //String ubigeo = Convert.ToString(Session["ubigeo"]);
+            //Laboratorio LaboratorioUbigeo = new Laboratorio();
+            //LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
+            //LaboratorioUbigeo.UbigeoLaboratorio.Id = ubigeo;
+            //ViewBag.LabUbigeo = LaboratorioUbigeo;
+            return PartialView("_ddlRed", resultado);
+        }
+
+        public ActionResult ObtenerMicroredes(int idDisa, int idRed)
+        {
+            var bl = new LaboratorioBl();
+            var microredes = bl.GetMicroRed(idDisa, idRed);
+            var resultado = new List<Model.MicroRed>();
+            microredes.ForEach(x =>
+            {
+                resultado.Add(new MicroRed { IdMicroRed = x.idMicroRed.ToString(), NombreMicroRed = x.nombreMicroRed });
+            });
+
+            //ViewBag.red = red;
+            //String ubigeo = Convert.ToString(Session["ubigeo"]);
+            //Laboratorio LaboratorioUbigeo = new Laboratorio();
+            //LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
+            //LaboratorioUbigeo.UbigeoLaboratorio.Id = ubigeo;
+            //ViewBag.LabUbigeo = LaboratorioUbigeo;
+            return PartialView("_ddlMicroRed", resultado);
         }
     }
 }

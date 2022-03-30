@@ -99,7 +99,7 @@ function agregarcombosPopup() {
     });
 
     $('#seldisa').change(function () {
-
+        debugger;
         var selected = $('#seldisa').val();
         $('#hdnDisa').val(selected);
 
@@ -188,7 +188,56 @@ function submitValidation() {
     return validateFile("Logo", "divFileLogo") && validateFile("Sello", "divFileSello");
 }
 
+function validarCampos() {
+    debugger;
+    var codigoUnico = $('#codigoUnico').val();
+}
 $(document).ready(function () {
     openExistingHandler();
    // editExistingHandler();
+    $('#seldisa').change(function () {
+        //debugger;
+        //var _r
+        //ed = document.getElementById("idred").value;
+        $("#ddlRed").html($("#redinicial").html());
+        $("#ddlmicrored").html($("#microredinicial").html());
+        console.log("disa seleccionado: ", $("#seldisa").val());
+        ObtenerRedes($("#seldisa").val());
+        CambiarRed();
+        //var hdnInstitucion = $('#selInstituciones').val();
+        //var hdnDisa = $('#seldisa').val();
+        //window.location = URL_BASE + "EESS/GetRed?idDisa=" + hdnDisa;
+    });
 });
+
+function ObtenerRedes(iddisa) {
+    $.ajax({
+        url: URL_BASE + "EESS/ObtenerRedes",
+        type: 'GET',
+        contentType: 'application/json',
+        data: { idDisa: iddisa },
+        success: function (response) {
+            $("#ddlred").html(response);
+            CambiarRed();
+        }
+    });
+}
+
+function CambiarRed() {
+    $("#selRed").change(function () {
+        console.log("red seleccionado: ", $("#selRed").val());
+        ObtenerMicroredes($("#selRed").val());
+    });
+}
+
+function ObtenerMicroredes(idred) {
+    $.ajax({
+        url: URL_BASE + "EESS/ObtenerMicroredes",
+        type: 'GET',
+        contentType: 'application/json',
+        data: { idDisa: $("#seldisa").val(), idRed: idred },
+        success: function (response) {
+            $("#ddlmicrored").html(response);
+        }
+    });
+}

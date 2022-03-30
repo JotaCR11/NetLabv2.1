@@ -3,23 +3,35 @@
     Fecha Creacion: 01/01/2017
     Fecha Modificación: 02/02/2017.
     Modificación: Se agregaron comentarios.*@
-@model NetLab.Models.LaboratorioViewModels
 
 @using Model;
+@model Establecimiento
+
 
 @{
     ViewBag.Title = "EESS/LAB";
     var labModel = ViewBag.LabUbigeo as Laboratorio;
-    var redes = ViewBag.redes as List<Red>;
-    var microredes = ViewBag.microredes as List<MicroRed>;
+    var redes = ViewBag.red as List<Core.Modelo.Red>;
+    var microredes = ViewBag.Microred as List<MicroRed>;
     var localModel = ViewBag.Locales as Local;
     var laboratorio = ViewBag.laboratorio;
 }
 
+<input hidden="hidden" id="idred" value="@redes" />
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 <link rel="stylesheet" href="~/Content/sumoselect.css">
 <link rel="stylesheet" href="~/Content/chosen.css">
 
+<div id="redinicial" style="display:none;">
+    <select id="selRedi" name="selRedi" class="form-control">
+        <option value="-1">Seleccione una Red</option>
+    </select>
+</div>
+<div id="microredinicial" style="display:none;">
+    <select id="selmicroredi" name="selmicroredi" class="form-control">
+        <option value="-1">Seleccione una Micro Red</option>
+    </select>
+</div>
 <fieldset class="default">
     <legend class="default">Crear EESS/LAB</legend>
     <div class="form-group">
@@ -45,15 +57,15 @@
     <br />
     <div class="form-group">
         @Html.Label("Departamento:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-1" })
-        <div class="col-xs-12 col-sm-8 col-md-3 col-lg-4">
+        <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
             @Html.Action("GetDepartamentos", "Ubigeo",
                      new
                      {
-                         departamentoSelectId = "ActualDepartamentoEESS",
-                         provinciaSelectId = "ActualProvinciaEESS",
-                         distritoSelectId = "ActualDistritoEESS",
-                         provinciaDivId = "dvProvinciasEESS",
-                         distritoDivId = "dvDistritosEESS",
+                         departamentoSelectId = "ActualDepartamento",
+                         provinciaSelectId = "ActualProvincia",
+                         distritoSelectId = "ActualDistrito",
+                         provinciaDivId = "dvProvincias",
+                         distritoDivId = "dvDistritos",
                          selectedValue = labModel.UbigeoLaboratorio.Id.Substring(0, 2)
                      })
         </div>
@@ -61,14 +73,14 @@
     <br />
     <div class="form-group">
         @Html.Label("Provincia:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-1" })
-        <div id="dvProvinciasEESS" class="col-xs-12 col-sm-8 col-md-3 col-lg-4">
+        <div id="dvProvincias" class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
             @Html.Action("GetProvinciasPorDepartamento", "Ubigeo",
                      new
                      {
-                         departamentoSelectId = "ActualDepartamentoEESS",
-                         provinciaSelectId = "ActualProvinciaEESS",
-                         distritoSelectId = "ActualDistritoEESS",
-                         distritoDivId = "dvDistritosEESS",
+                         departamentoSelectId = "ActualDepartamento",
+                         provinciaSelectId = "ActualProvincia",
+                         distritoSelectId = "ActualDistrito",
+                         distritoDivId = "dvDistritos",
                          codigoDepartamento = labModel.UbigeoLaboratorio.Id.Substring(0, 2),
                          selectedValue = labModel.UbigeoLaboratorio.Id.Substring(2, 2)
                      })
@@ -77,14 +89,14 @@
     <br />
     <div class="form-group">
         @Html.Label("Distrito:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-1" })
-        <div id="dvDistritosEESS" class="col-xs-12 col-sm-8 col-md-3 col-lg-4">
+        <div id="dvDistritos" class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
             @Html.Action("GetDistritosPorProvincia", "Ubigeo", new
-                        {
-                            distritoSelectId = "ActualDistritoEESS",
-                            codigoDepartamento = labModel.UbigeoLaboratorio.Id.Substring(0, 2),
-                            codigoProvincia = labModel.UbigeoLaboratorio.Id.Substring(2, 2),
-                            selectedValue = labModel.UbigeoLaboratorio.Id.Substring(4, 2)
-                        })
+                   {
+                       distritoSelectId = "ActualDistrito",
+                       codigoDepartamento = labModel.UbigeoLaboratorio.Id.Substring(0, 2),
+                       codigoProvincia = labModel.UbigeoLaboratorio.Id.Substring(2, 2),
+                       selectedValue = labModel.UbigeoLaboratorio.Id.Substring(4, 2)
+                   })
         </div>
     </div>
     <br />
@@ -100,7 +112,7 @@
         <label for="selInstituciones" class="col-md-1 control-label"> SUB SECTOR:</label>
         <div class="col-md-3" id="divddlinstituciones">
             <select id="selInstituciones" name="selInstituciones" class="form-control">
-                <option value="0">Seleccione una Institución</option>
+                <option value="-1"> - Seleccione una Institución - </option>
                 @foreach (Institucion item in (List<Institucion>)ViewBag.Instituciones)
                 {
                     <option value="@item.codigoInstitucion">@item.nombreInstitucion</option>
@@ -113,8 +125,8 @@
     <div class="form-group">
         <label for="seldisa" class="col-md-1 control-label"> DISA/DIRESA/GERESA:</label>
         <div class="col-md-3" id="divddldisa">
-            <select id="seldisas" name="seldisas" class="form-control">
-                <option value="0">Seleccione una Disa</option>
+            <select id="seldisa" name="seldisa" class="form-control">
+                <option value="-1"> - Seleccione una Disa - </option>
                 @foreach (Core.Modelo.Disa item in (List<Core.Modelo.Disa>)ViewBag.Disa)
                 {
                     <option value="@item.idDisa">@item.nombreDisa</option>
@@ -126,65 +138,29 @@
     <input type="hidden" id="hdnRed" name="hdnRed" value="0" />
     <div class="form-group">
         <label for="selRed" class="col-md-1 control-label"> RED:</label>
-        <div class="col-md-7">
-            @if (redes != null && redes.Count > 0)
-            {
-                <select id="selRed" name="selRed" class="form-control">
-                    @foreach (var item in redes)
-                    {
-                        if ((item.IdRed + item.IdDISA) == localModel.IdRed)
-                        {
-                            <option value="@(item.IdRed + item.IdDISA)" selected="selected"> @item.NombreRed</option>
-                        }
-                        else
-                        {
-                            <option value="@(item.IdRed + item.IdDISA)"> @item.NombreRed</option>
-                        }
-                    }
-                </select>
-            }
-            else
-            {
-                <select id="selRed" name="selRed" class="form-control"></select>
-            }
-
+        <div id="ddlred" class="col-md-3">
+            <select id="selRed" name="selRed" class="form-control">
+                <option value="-1"> - Seleccione una Red - </option>
+            </select>
         </div>
     </div>
     <br />
     <input type="hidden" id="hdnMicroRed" name="hdnMicroRed" value="0" />
     <div class="form-group">
         <label for="selmicrored" class="col-md-1 control-label"> MICRO RED:</label>
-        <div class="col-md-7">
-            @if (microredes != null && microredes.Any())
-            {
-                <select id="selmicrored" name="selmicrored" class="form-control">
-                    @foreach (var item in microredes)
-                    {
-                        if ((item.IdMicroRed + item.IdRed + item.IdDISA) == localModel.IdMicroRed)
-                        {
-                            <option value="@(item.IdMicroRed + item.IdRed + item.IdDISA)" selected="selected"> @item.NombreMicroRed</option>
-                        }
-                        else
-                        {
-                            <option value="@(item.IdMicroRed + item.IdRed + item.IdDISA)"> @item.NombreMicroRed</option>
-                        }
-                    }
-                </select>
-            }
-            else
-            {
-                <select id="selmicrored" name="selmicrored" class="form-control"></select>
-            }
-
+        <div id="ddlmicrored" class="col-md-3">
+            <select id="selmicrored" name="selmicrored" class="form-control">
+                <option value="-1"> - Seleccione una Micro Red - </option>
+            </select>
         </div>
     </div>
     <br />
     <div class="form-group">
         @Html.Label("Categoría:", new { @class = "control-label col-md-1" })
-        <div class="col-md-7">
+        <div class="col-md-2">
             @Html.DropDownList("categoria", new List<SelectListItem>
                       {
-                        new SelectListItem{ Text="SIN CATEGORIA", Value = "0" , Selected = true},
+                        new SelectListItem{ Text=" - Sin Categoría - ", Value = "0" , Selected = true},
                         new SelectListItem{ Text="I-1", Value = "1" },
                         new SelectListItem{ Text="I-2", Value = "2" },
                         new SelectListItem{ Text="I-3", Value = "3" },
@@ -222,7 +198,7 @@
     <br />
     <div class="form-group">
         @Html.Label("Tipo:", new { @class = "control-label col-md-1" })
-        <div class="col-md-7">
+        <div class="col-md-2">
             @Html.DropDownList("idLaboratorio", new List<SelectListItem>
                       {
                         new SelectListItem{ Text="Unidad Tomadora de Muestra", Value = "2", Selected = true},
@@ -230,6 +206,34 @@
                         new SelectListItem{ Text="Unidad INS", Value = "1" }
 
                       }, new { @class = "form-control cmbxBusqueda" })
+        </div>
+    </div>
+    <br />
+    <div class="form-group">
+        @Html.Label("Logo Regional", new { @class = "control-label col-md-1" })
+        <div class="col-md-3 divFileLogo">
+            <input type="file" id="LogoRegional" name="LogoRegional" accept=".jpg, .png" />
+        </div>
+    </div>
+    <br />
+    <div class="form-group">
+        @Html.Label("Logo", new { @class = "control-label col-md-1" })
+        <div class="col-md-3 divFileLogo">
+            <input type="file" id="Logo" name="Logo" accept=".jpg, .png" />
+        </div>
+    </div>
+    <br />
+    <div class="form-group">
+        @Html.Label("Sello", new { @class = "control-label col-md-1" })
+        <div class="col-md-3 divFileSello">
+            <input type="file" id="Sello" name="Sello" accept=".jpg, .png" />
+        </div>
+    </div>
+    <br />
+    <div class="form-group">
+        <div class="col-md-offset-4 col-md-7">
+            <button type="button" class="btn btn-primary" onclick="validarCampos()">Grabar</button>
+            @Html.ActionLink("Retroceder", "Index", new { ViewBag.page, ViewBag.search }, new { @class = "btn-link" })
         </div>
     </div>
 </fieldset>
@@ -241,17 +245,16 @@
     @Scripts.Render("~/Scripts/App/Laboratorio.js")
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
 
-
     <link rel='stylesheet' href='~/Content/dpLoading-2.x-min.css' />
     <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
     <script src='~/Scripts/dpLoading-2.x-min.js'></script>
-    <link rel="stylesheet" href="~/Content/chosen.css">
+    @*<link rel="stylesheet" href="~/Content/chosen.css">*@
 }
 
 
 
-<style>
-    .form-control {
-        width: 350px !important;
-    }
-</style>
+@*<style>
+        .form-control {
+            width: 350px !important;
+        }
+    </style>*@
