@@ -17,6 +17,8 @@ using System.Web;
 using System.Collections;
 using Newtonsoft.Json;
 using NetLab.Helpers;
+using System.IO;
+using System.Text;
 
 namespace NetLab.Controllers
 {
@@ -444,14 +446,14 @@ namespace NetLab.Controllers
             //ViewBag.laboratorios = laboratorios;
             //ViewBag.instituciones = instituciones;
 
-            ViewBag.Locales = new Local
-            {
-                IdInstitucion = 0,
-                IdEstablecimiento = 0,
-                IdRed = "0",
-                IdDisa = "0",
-                IdMicroRed = "0"
-            };
+            //ViewBag.Locales = new Local
+            //{
+            //    IdInstitucion = 0,
+            //    IdEstablecimiento = 0,
+            //    IdRed = "0",
+            //    IdDisa = "0",
+            //    IdMicroRed = "0"
+            //};
 
             Laboratorio LaboratorioUbigeo = new Laboratorio();
             LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
@@ -1084,5 +1086,28 @@ namespace NetLab.Controllers
             //ViewBag.LabUbigeo = LaboratorioUbigeo;
             return PartialView("_ddlMicroRed", resultado);
         }
+
+        public void SaveFileFolder(string archivo, string nombreArchivo)
+        {
+            // Convert Base64 String to byte[]
+            byte[] imageBytes = Convert.FromBase64String(archivo);
+            MemoryStream ms = new MemoryStream(imageBytes, 0, imageBytes.Length);
+            // Convert byte[] to Image
+            ms.Write(imageBytes, 0, imageBytes.Length);
+            System.Drawing.Image image = System.Drawing.Image.FromStream(ms, true);
+            string filePath = "E:/PruebaSaveLogos/pic1.png";
+            image.Save(filePath, System.Drawing.Imaging.ImageFormat.Png);
+        }
+
+        public ActionResult RegistrarEESS(string CodigoUnico, string Nombre, string clasificacion, string ubigeo,
+            string Direccion, string CodigoInstitucion, string CodigoDisa, string CodigoRed, string CodigoMicroRed,
+            string CodigoCategoria, string Latitud, string Longitud, string IdLabIns, string LogoRegional, string Logo, 
+            string Sello)
+        {
+
+            return View();
+        }
+
+        
     }
 }

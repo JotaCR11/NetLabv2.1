@@ -188,9 +188,94 @@ function submitValidation() {
     return validateFile("Logo", "divFileLogo") && validateFile("Sello", "divFileSello");
 }
 
-function validarCampos() {
+function GrabarDatosEess() {
     debugger;
-    var codigoUnico = $('#codigoUnico').val();
+    var Establecimiento = new Object();
+    Establecimiento.CodigoUnico = $('#CodigoUnico').val().trim();
+    Establecimiento.Nombre = $('#Nombre').val().trim();
+    Establecimiento.clasificacion = $('#Clasificacion').val().trim();
+    var ActualDepartamento = $('#ActualDepartamento').val();
+    var ActualProvincia = $('#ActualProvincia').val();
+    var ActualDistrito = $('#ActualDistrito').val();
+    Establecimiento.ubigeo = ActualDepartamento + ActualProvincia + ActualDistrito;
+    Establecimiento.Direccion = $('#Direccion').val().trim();
+    Establecimiento.CodigoInstitucion = $('#selInstituciones').val();
+    Establecimiento.CodigoDisa = $('#seldisa').val();
+    Establecimiento.CodigoRed = $('#selRed').val();
+    Establecimiento.CodigoMicroRed = $('#selmicrored').val();
+    Establecimiento.CodigoCategoria = $('#categoria').val();
+    Establecimiento.Latitud = $('#latitud').val().trim();
+    Establecimiento.Longitud = $('#longitud').val().trim();
+    Establecimiento.IdLabIns = $('#idLaboratorio').val();
+    Establecimiento.LogoRegional = $('#base64LogoRegional').val();
+    Establecimiento.Logo = $('#base64Logo').val();
+    Establecimiento.Sello = $('#base64Sello').val();
+    var ok = true;
+    var mensajeValidacion = "Por favor ingresar los siguientes campos: \n";
+    if (Establecimiento.CodigoUnico.length < 8) {
+        mensajeValidacion = mensajeValidacion + " - Código Renipress debe tener 8 dígitos."
+        ok = false;
+    }
+    if (Establecimiento.Nombre == '' || Establecimiento.Nombre == undefined) {
+        mensajeValidacion = mensajeValidacion + "\n - Código Renipress debe tener 8 dígitos."
+        ok = false;
+    }
+    if (Establecimiento.ubigeo.length < 6) {
+        mensajeValidacion = mensajeValidacion + "\n - Seleccione correctamente el ubigeo."
+        ok = false;
+    }
+    if (Establecimiento.CodigoInstitucion == -1) {
+        mensajeValidacion = mensajeValidacion + "\n - Seleccione la institución del EESS."
+        ok = false;
+    }
+    if (Establecimiento.CodigoDisa == -1) {
+        mensajeValidacion = mensajeValidacion + "\n - Seleccione la disa del EESS."
+        ok = false;
+    }
+    if (Establecimiento.CodigoRed == -1) {
+        mensajeValidacion = mensajeValidacion + "\n - Seleccione la red del EESS."
+        ok = false;
+    }
+    if (Establecimiento.CodigoMicroRed == -1) {
+        mensajeValidacion = mensajeValidacion + "\n - Seleccione la microred del EESS."
+        ok = false;
+    }
+
+    if (ok) {
+        //window.location = URL_BASE + "EESS/RegistrarEESS?establecimiento=" + Establecimiento;
+        $.ajax({
+            url: URL_BASE + "EESS/RegistrarEESS",
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                        CodigoUnico: Establecimiento.CodigoUnico,
+                        Nombre: Establecimiento.Nombre,
+                        clasificacion: Establecimiento.clasificacion,
+                        ubigeo: Establecimiento.ubigeo,
+                        Direccion: Establecimiento.Direccion,
+                        CodigoInstitucion: Establecimiento.CodigoInstitucion,
+                        CodigoDisa: Establecimiento.CodigoDisa,
+                        CodigoRed: Establecimiento.CodigoRed,
+                        CodigoMicroRed: Establecimiento.CodigoMicroRed,
+                        CodigoCategoria: Establecimiento.CodigoCategoria,
+                        Latitud: Establecimiento.Latitud,
+                        Longitud: Establecimiento.Longitud,
+                        IdLabIns: Establecimiento.IdLabIns,
+                        LogoRegional: Establecimiento.LogoRegional,
+                        Logo: Establecimiento.Logo,
+                        Sello: Establecimiento.Sello
+            }),
+            success: function (response) {
+                if (response > 0) {
+                    
+                }
+            }
+        });
+
+    }
+    else {
+        jAlert(mensajeValidacion, 'Error');
+    }
 }
 $(document).ready(function () {
     openExistingHandler();
@@ -208,6 +293,70 @@ $(document).ready(function () {
         //var hdnDisa = $('#seldisa').val();
         //window.location = URL_BASE + "EESS/GetRed?idDisa=" + hdnDisa;
     });
+
+    document.getElementById('LogoRegional').addEventListener('change', GetBase64LogoRegional, false);
+    document.getElementById('Logo').addEventListener('change', GetBase64Logo, false);
+    document.getElementById('Sello').addEventListener('change', GetBase64Sello, false);
+
+    function GetBase64LogoRegional(evt) {
+        debugger;
+        var f = evt.target.files[0]; // FileList object
+        var reader = new FileReader();
+        // Closure to capture the file information.
+        reader.onload = (function (theFile) {
+            return function (e) {
+                var binaryData = e.target.result;
+                //Converting Binary Data to base 64
+                var base64String = window.btoa(binaryData);
+                //showing file converted to base64
+                document.getElementById('base64LogoRegional').value = base64String;
+                //alert('File converted to base64 successfuly!\nCheck in Textarea');
+            };
+        })(f);
+        // Read in the image file as a data URL.
+        reader.readAsBinaryString(f);
+        //NameFile = f.name;
+    }
+
+    function GetBase64Logo(evt) {
+        debugger;
+        var f = evt.target.files[0]; // FileList object
+        var reader = new FileReader();
+        // Closure to capture the file information.
+        reader.onload = (function (theFile) {
+            return function (e) {
+                var binaryData = e.target.result;
+                //Converting Binary Data to base 64
+                var base64String = window.btoa(binaryData);
+                //showing file converted to base64
+                document.getElementById('base64Logo').value = base64String;
+                //alert('File converted to base64 successfuly!\nCheck in Textarea');
+            };
+        })(f);
+        // Read in the image file as a data URL.
+        reader.readAsBinaryString(f);
+        //NameFile = f.name;
+    }
+
+    function GetBase64Sello(evt) {
+        debugger;
+        var f = evt.target.files[0]; // FileList object
+        var reader = new FileReader();
+        // Closure to capture the file information.
+        reader.onload = (function (theFile) {
+            return function (e) {
+                var binaryData = e.target.result;
+                //Converting Binary Data to base 64
+                var base64String = window.btoa(binaryData);
+                //showing file converted to base64
+                document.getElementById('base64Sello').value = base64String;
+                //alert('File converted to base64 successfuly!\nCheck in Textarea');
+            };
+        })(f);
+        // Read in the image file as a data URL.
+        reader.readAsBinaryString(f);
+        //NameFile = f.name;
+    }
 });
 
 function ObtenerRedes(iddisa) {

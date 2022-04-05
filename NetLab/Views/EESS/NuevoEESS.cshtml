@@ -11,13 +11,13 @@
 @{
     ViewBag.Title = "EESS/LAB";
     var labModel = ViewBag.LabUbigeo as Laboratorio;
-    var redes = ViewBag.red as List<Core.Modelo.Red>;
-    var microredes = ViewBag.Microred as List<MicroRed>;
-    var localModel = ViewBag.Locales as Local;
-    var laboratorio = ViewBag.laboratorio;
+    //var redes = ViewBag.red as List<Core.Modelo.Red>;
+    //var microredes = ViewBag.Microred as List<MicroRed>;
+    //var localModel = ViewBag.Locales as Local;
+    //var laboratorio = ViewBag.laboratorio;
 }
 
-<input hidden="hidden" id="idred" value="@redes" />
+@*<input hidden="hidden" id="idred" value="@redes" />*@
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 <link rel="stylesheet" href="~/Content/sumoselect.css">
 <link rel="stylesheet" href="~/Content/chosen.css">
@@ -37,14 +37,14 @@
     <div class="form-group">
         @Html.Label("Código Unico:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-1" })
         <div class="col-xs-12 col-sm-8 col-md-3 col-lg-1">
-            @Html.TextBox("CodigoUnico", "", new { @id = "CodigoUnico", @class = "form-control cmbxBusqueda" })
+            @Html.TextBox("CodigoUnico", "", new { @id = "CodigoUnico", maxlength = 8, @class = "form-control cmbxBusqueda" })
         </div>
     </div>
     <br />
     <div class="form-group">
         @Html.Label("Nombre:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-1" })
         <div class="col-xs-12 col-sm-8 col-md-3 col-lg-4">
-            @Html.TextBox("Nombre", "", new { @id = "Nombre", @class = "form-control cmbxBusqueda", @onkeypress = "return ValidaSoloLetras(event)" })
+            @Html.TextBox("Nombre", "", new { @id = "Nombre", @class = "form-control cmbxBusqueda" })
         </div>
     </div>
     <br />
@@ -212,27 +212,30 @@
     <div class="form-group">
         @Html.Label("Logo Regional", new { @class = "control-label col-md-1" })
         <div class="col-md-3 divFileLogo">
-            <input type="file" id="LogoRegional" name="LogoRegional" accept=".jpg, .png" />
+            <input type="file" id="LogoRegional" name="LogoRegional" accept=".png" />
+            <textarea id="base64LogoRegional" rows="1" style="display:none"></textarea>
         </div>
     </div>
     <br />
     <div class="form-group">
         @Html.Label("Logo", new { @class = "control-label col-md-1" })
         <div class="col-md-3 divFileLogo">
-            <input type="file" id="Logo" name="Logo" accept=".jpg, .png" />
+            <input type="file" id="Logo" name="Logo" accept=".png" />
+            <textarea id="base64Logo" rows="1" style="display:none"></textarea>
         </div>
     </div>
     <br />
     <div class="form-group">
         @Html.Label("Sello", new { @class = "control-label col-md-1" })
         <div class="col-md-3 divFileSello">
-            <input type="file" id="Sello" name="Sello" accept=".jpg, .png" />
+            <input type="file" id="Sello" name="Sello" accept=".png" />
+            <textarea id="base64Sello" rows="1" style="display:none"></textarea>
         </div>
     </div>
     <br />
     <div class="form-group">
         <div class="col-md-offset-4 col-md-7">
-            <button type="button" class="btn btn-primary" onclick="validarCampos()">Grabar</button>
+            <button type="button" class="btn btn-primary" onclick="GrabarDatosEess()">Grabar</button>
             @Html.ActionLink("Retroceder", "Index", new { ViewBag.page, ViewBag.search }, new { @class = "btn-link" })
         </div>
     </div>
@@ -241,7 +244,7 @@
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
-    @Scripts.Render("~/Scripts/App/NetLab.js")
+    @*@Scripts.Render("~/Scripts/App/NetLab.js")*@
     @Scripts.Render("~/Scripts/App/Laboratorio.js")
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
 
