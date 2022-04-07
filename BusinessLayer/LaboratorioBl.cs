@@ -294,5 +294,13 @@ namespace BusinessLayer
                 //return db.Query<Core.Modelo.MicroRed>().Where(x => x.estado == 1).ToList();
             }
         }
+
+        public int InsertEstablecimiento(Laboratorio laboratorio)
+        {
+            using (var laboratorioDal = new LaboratorioDal())
+            {
+                return laboratorioDal.InsertEstablecimiento(laboratorio);
+            }
+        }
     }
 }

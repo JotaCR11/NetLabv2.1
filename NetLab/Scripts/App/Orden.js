@@ -462,7 +462,6 @@ $(document).ready(function () {
                         //if (respdatos.val5) {
                         //    msjes = msjes + "\n" + "";
                         //}
-
                         jConfirm(msjes + '\n ¿Está seguro de continuar con la recepción?', 'Desea continuar', function (r) {
                             if (r) {
                                 if (ok) {
@@ -558,7 +557,9 @@ $(document).ready(function () {
                                             if (r) {
                                                 //var xarchivo = $('#Archivo').val();
                                                 if (valcodigoOrden == "") {
-                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
+
+                                                    var codigoMuestra = respdatos.codigoMuestra;
+                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?, del codigo ' + codigoMuestra, 'Confirmar Registro', function (r) {
                                                         if (r) {
                                                             dpUI.loading.start("Registrando Orden ...");
                                                             $("#frmOrden").submit();
@@ -620,7 +621,8 @@ $(document).ready(function () {
                     }
                 }
             });
-        } else {
+        }
+        else {
             if (ok) {
                 $.ajax({
                     url: URL_BASE + "Orden/ValidarFechasAlertas",//luego puede cambiar a Orden/Validaciones y obtener todas las validaciones en un array...
@@ -633,8 +635,10 @@ $(document).ready(function () {
                             jConfirm('¿El paciente tiene registrado un examen previo, desea continuar?', 'Alerta duplicidad', function (r) {
                                 if (r) {
                                     //var xarchivo = $('#Archivo').val();
+                                    var xmensaje = '¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?';
+                                    xmensaje = xmensaje + 'Codigo Muetsra: ';
                                     if (valcodigoOrden == "") {
-                                        jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
+                                        jConfirm(xmensaje, 'Confirmar Registro', function (r) {
                                             if (r) {
                                                 dpUI.loading.start("Registrando Orden ...");
                                                 $("#frmOrden").submit();

@@ -1087,27 +1087,77 @@ namespace NetLab.Controllers
             return PartialView("_ddlMicroRed", resultado);
         }
 
-        public void SaveFileFolder(string archivo, string nombreArchivo)
+        public void SaveFileFolder(byte[] imageBytes, int idEstablecimiento, string nombreArchivo)
         {
+            string rutaLogosEESS = System.Configuration.ConfigurationManager.AppSettings["rutaLogosEESS"];
             // Convert Base64 String to byte[]
-            byte[] imageBytes = Convert.FromBase64String(archivo);
+            //byte[] imageBytes = Convert.FromBase64String(archivo);
             MemoryStream ms = new MemoryStream(imageBytes, 0, imageBytes.Length);
             // Convert byte[] to Image
             ms.Write(imageBytes, 0, imageBytes.Length);
             System.Drawing.Image image = System.Drawing.Image.FromStream(ms, true);
-            string filePath = "E:/PruebaSaveLogos/pic1.png";
+            string filePath = rutaLogosEESS + idEstablecimiento.ToString() + "\"" + nombreArchivo + ".png"; 
             image.Save(filePath, System.Drawing.Imaging.ImageFormat.Png);
         }
 
-        public ActionResult RegistrarEESS(string CodigoUnico, string Nombre, string clasificacion, string ubigeo,
+        public int RegistrarEESS(string CodigoUnico, string Nombre, string clasificacion, string ubigeo,
             string Direccion, string CodigoInstitucion, string CodigoDisa, string CodigoRed, string CodigoMicroRed,
             string CodigoCategoria, string Latitud, string Longitud, string IdLabIns, string LogoRegional, string Logo, 
             string Sello)
         {
+            try
+            {
+                var Lab = new Laboratorio
+                {
+                    CodigoInstitucion = int.Parse(CodigoInstitucion),
+                    CodigoUnico = CodigoUnico,
+                    Nombre = Nombre,
+                    clasificacion = clasificacion,
+                    Ubigeo = ubigeo,
+                    Direccion = Direccion,
+                    IdDisa = CodigoDisa.Trim(),
+                    IdRed = CodigoRed.Trim(),
+                    IdMicroRed = CodigoMicroRed.Trim(),
+                    IdCategoria = int.Parse(CodigoCategoria),
+                    Latitud = Latitud,
+                    Longitud = Longitud,
+                    IdLabIns = int.Parse(IdLabIns)
+                };
+                Lab.IdLaboratorio = _laboratorioBl.InsertEstablecimiento(Lab);
 
-            return View();
+                if (Lab.IdLaboratorio > 0)
+                {
+                    if (!string.IsNullOrEmpty(LogoRegional))
+                    {
+                        Lab.LogoRegional = Convert.FromBase64String(LogoRegional);
+                        SaveFileFolder(Lab.LogoRegional, Lab.IdLaboratorio, "LogoRegional");
+                    }
+                    if (!string.IsNullOrEmpty(Logo))
+                    {
+                        Lab.LogoRegional = Convert.FromBase64String(Logo);
+                        SaveFileFolder(Lab.Logo, Lab.IdLaboratorio, "Logo");
+                    }
+                    if (!string.IsNullOrEmpty(Sello))
+                    {
+                        Lab.LogoRegional = Convert.FromBase64String(Sello);
+                        SaveFileFolder(Lab.Sello, Lab.IdLaboratorio, "Sello");
+                    }
+                }
+
+                return Lab.IdLaboratorio;
+                //int page = 1;
+                //string search = "";
+                //ViewBag.ocultaBoton = 1;
+                ////Actualizar lista estatica de establecimientos
+                //StaticCache.RecargarLaboratorios();
+                //return RedirectToAction("NuevoEESS", new { page, search });
+            }
+            catch (Exception ex)
+            {
+                var res = ex.Message;
+                return 0;
+                //return View("Error");
+            }
         }
-
-        
     }
 }
