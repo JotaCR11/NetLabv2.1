@@ -268,5 +268,52 @@ namespace DataLayer.Reportes
 
             return OrdenResultadoConvertTo.Orden(Execute(objCommand));
         }
+
+        #region ReportePdfMasio
+        public List<Orden> ListaOrdenesPrintSeroprevalencia(string idDisa)
+        {
+            var listaOrden = new List<Orden>();
+            var objCommand = GetSqlCommand("pNLS_ListaOrdenesPrintSeroprevalencia");
+            InputParameterAdd.Varchar(objCommand, "idDisa", idDisa);
+            var dataTable = Execute(objCommand);
+            if (dataTable != null)
+            {
+                foreach (System.Data.DataRow row in dataTable.Rows)
+                {
+                    Orden orden = new Orden
+                    {
+                        idOrden = Converter.GetGuid(row, "idOrden")
+                    };
+                    listaOrden.Add(orden);
+                }
+            }
+            return listaOrden;
+        }
+        public OrdenResultado GetOrdenResultado_v2(Guid idOrden, int idLaboratorioDestino, string idOrdenExamen, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLS_ReportexOrden_DatosOrden_v2");
+            InputParameterAdd.Guid(objCommand, "idOrden", idOrden);
+            InputParameterAdd.Int(objCommand, "idLaboratorioDestino", idLaboratorioDestino);
+            InputParameterAdd.Varchar(objCommand, "idOrdenExamen", idOrdenExamen);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            return OrdenResultadoConvertTo.Orden(Execute(objCommand));
+        }
+        public List<MuestraResultado> GetMuestrasbyIdOrden_v2(Guid idOrden, int idLaboratorioDestino, string idOrdenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLS_ReportexOrden_DatosMuestra_v2");
+            InputParameterAdd.Guid(objCommand, "idOrden", idOrden);
+            InputParameterAdd.Int(objCommand, "idLaboratorioDestino", idLaboratorioDestino);
+            InputParameterAdd.Varchar(objCommand, "idOrdenExamen", idOrdenExamen);
+            return MuestraResultadoConvertTo.Muestras(Execute(objCommand));
+        }
+        public List<ExamenResultadoDetalle> GetExamenDetalle_v2(Guid idOrden, int idLaboratorioDestino, string idOrdenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLS_ReportexOrden_DatosExamenes_v2");
+            InputParameterAdd.Guid(objCommand, "idOrden", idOrden);
+            InputParameterAdd.Int(objCommand, "idLaboratorioDestino", idLaboratorioDestino);
+            InputParameterAdd.Varchar(objCommand, "idOrdenExamen", idOrdenExamen);
+            return ExamenResultadoDetalleConvertTo.DetalleExamenes(Execute(objCommand));
+        }
+        #endregion
     }
 }
