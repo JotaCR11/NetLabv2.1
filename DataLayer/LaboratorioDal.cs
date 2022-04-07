@@ -345,6 +345,18 @@ namespace DataLayer
                         ruta = Converter.GetString(row, "ruta")
                     }).ToList();
         }
+
+
+        #region ReportePdfMasivo
+        public Laboratorio GetLaboratorioById_v2(int id, string idOrdenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLS_LaboratorioById_v2");
+            InputParameterAdd.Int(objCommand, "idLaboratorio", id);
+            InputParameterAdd.Varchar(objCommand, "idOrdenExamen", idOrdenExamen);
+
+            return LaboratorioConvertTo.Laboratorio(Execute(objCommand));
+        }
+        #endregion
     }
 }
 
