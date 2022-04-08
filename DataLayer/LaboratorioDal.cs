@@ -346,6 +346,27 @@ namespace DataLayer
                     }).ToList();
         }
 
+        public int InsertEstablecimiento(Laboratorio laboratorio)
+        {
+            var objCommand = GetSqlCommand("pNLI_Establecimiento");
+            InputParameterAdd.Int(objCommand, "codigoInstitucion", laboratorio.CodigoInstitucion);
+            InputParameterAdd.Varchar(objCommand, "codigoUnico", laboratorio.CodigoUnico);
+            InputParameterAdd.Varchar(objCommand, "nombre", laboratorio.Nombre);
+            InputParameterAdd.Varchar(objCommand, "clasificacion", laboratorio.clasificacion);
+            InputParameterAdd.Varchar(objCommand, "ubigueo", laboratorio.Ubigeo);
+            InputParameterAdd.Varchar(objCommand, "direccion", laboratorio.Direccion);
+            InputParameterAdd.Varchar(objCommand, "idDisa", laboratorio.IdDisa);
+            InputParameterAdd.Varchar(objCommand, "idRed", laboratorio.IdRed);
+            InputParameterAdd.Varchar(objCommand, "idMicroRed", laboratorio.IdMicroRed);
+            InputParameterAdd.Int(objCommand, "idCategoria", laboratorio.IdCategoria);
+            InputParameterAdd.Varchar(objCommand, "Latitud", laboratorio.Latitud);
+            InputParameterAdd.Varchar(objCommand, "Longitud", laboratorio.Longitud);
+            InputParameterAdd.Int(objCommand, "idLaboratorio", laboratorio.IdLabIns);
+            InputParameterAdd.Int(objCommand, "idUsuario", laboratorio.IdUsuarioRegistro);
+            OutputParameterAdd.Int(objCommand, "idEstablecimiento");
+            ExecuteNonQuery(objCommand);
+            return (int)objCommand.Parameters["@idEstablecimiento"].Value;
+        }
 
         #region ReportePdfMasivo
         public Laboratorio GetLaboratorioById_v2(int id, string idOrdenExamen)

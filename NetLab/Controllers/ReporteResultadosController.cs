@@ -1053,7 +1053,7 @@ namespace NetLab.Controllers
                         PageMargins = new Margins(10, 10, 30, 10),
                         CustomSwitches = customSwitches
                     };
-                    string fullPath = "D:\\PDFSeroprevalencia\\LaLibertad\\" + "Reporte-" + model.Orden.codigoOrden + ".pdf";
+                    string fullPath = "C:\\Users\\mmejia\\Documents\\PDFSeroprevalencia\\Extra\\" + "Reporte-" + model.Orden.codigoOrden + ".pdf";
                     byte[] applicationPDFData = reporte.BuildPdf(ControllerContext);
                     using (var fileStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write))
                     {
