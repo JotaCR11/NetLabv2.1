@@ -1806,9 +1806,19 @@ namespace NetLab.Controllers
         public ActionResult VerArchivo(string file)
         {
             string ruta = "";
+            string[] Rutas = {@"\\10.120.12.60\reposit$\",@"\\10.120.12.60\Reposit202101\",@"\\10.120.12.60\Reposit202102\",@"\\10.120.12.60\Reposit202103\",
+             @"\\10.120.12.60\Reposit202104\",@"\\10.120.12.60\Reposit202105\",@"\\10.120.12.60\Reposit202106\",@"\\10.120.12.60\Reposit202107\",
+             @"\\10.120.12.60\Reposit202108\",@"\\10.120.12.60\Reposit202109\",@"\\10.120.12.60\Reposit202110\",@"\\10.120.12.60\Reposit202111\",
+              @"\\10.120.12.60\Reposit202112\",@"\\10.120.12.60\Reposit202201\",@"\\10.120.12.60\Reposit202202\",@"\\10.120.12.60\Reposit202203\"};
             if (impersonateValidUser(userName, dominio, password))
             {
-                ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + file.Trim() + ".pdf";
+                foreach (var itemRuta in Rutas)
+                {
+                    if (System.IO.File.Exists(Path.Combine(itemRuta, file + ".pdf")))
+                    {
+                        ruta = Path.Combine(itemRuta, file + ".pdf");
+                    }
+                }
             }
             //string ruta = @"E:\APP\" + file + ".pdf";
             //string[] files = Directory.GetFiles(@"E:\APP", "*pdf*");
