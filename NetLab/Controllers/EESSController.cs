@@ -1090,21 +1090,30 @@ namespace NetLab.Controllers
         public void SaveFileFolder(byte[] imageBytes, int idEstablecimiento, string nombreArchivo)
         {
             string rutaLogosEESS = System.Configuration.ConfigurationManager.AppSettings["rutaLogosEESS"];
-            // Convert Base64 String to byte[]
-            //byte[] imageBytes = Convert.FromBase64String(archivo);
             MemoryStream ms = new MemoryStream(imageBytes, 0, imageBytes.Length);
             // Convert byte[] to Image
             ms.Write(imageBytes, 0, imageBytes.Length);
             System.Drawing.Image image = System.Drawing.Image.FromStream(ms, true);
-            string filePath = rutaLogosEESS + idEstablecimiento.ToString() + "\"" + nombreArchivo + ".png"; 
+            string directory = rutaLogosEESS + idEstablecimiento.ToString();
+            if (!Directory.Exists(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+            string filePath = directory + "\\" + nombreArchivo + ".png";
             image.Save(filePath, System.Drawing.Imaging.ImageFormat.Png);
         }
 
+        /***********************************************
+         * valor=0: No se registró el Establecimiento.
+         * valor=1: Se registró el Establecimiento sin logos.
+         * valor=2: Registr completo del Establecimiento.
+         * ********************************************/
         public int RegistrarEESS(string CodigoUnico, string Nombre, string clasificacion, string ubigeo,
             string Direccion, string CodigoInstitucion, string CodigoDisa, string CodigoRed, string CodigoMicroRed,
             string CodigoCategoria, string Latitud, string Longitud, string IdLabIns, string LogoRegional, string Logo, 
             string Sello)
         {
+            int valor = 0;
             try
             {
                 var Lab = new Laboratorio
@@ -1121,12 +1130,13 @@ namespace NetLab.Controllers
                     IdCategoria = int.Parse(CodigoCategoria),
                     Latitud = Latitud,
                     Longitud = Longitud,
-                    IdLabIns = int.Parse(IdLabIns)
+                    IdLabIns = int.Parse(IdLabIns),
+                    IdUsuarioRegistro = Logueado.idUsuario
                 };
                 Lab.IdLaboratorio = _laboratorioBl.InsertEstablecimiento(Lab);
-
                 if (Lab.IdLaboratorio > 0)
                 {
+                    valor = 1;
                     if (!string.IsNullOrEmpty(LogoRegional))
                     {
                         Lab.LogoRegional = Convert.FromBase64String(LogoRegional);
@@ -1134,17 +1144,17 @@ namespace NetLab.Controllers
                     }
                     if (!string.IsNullOrEmpty(Logo))
                     {
-                        Lab.LogoRegional = Convert.FromBase64String(Logo);
+                        Lab.Logo = Convert.FromBase64String(Logo);
                         SaveFileFolder(Lab.Logo, Lab.IdLaboratorio, "Logo");
                     }
                     if (!string.IsNullOrEmpty(Sello))
                     {
-                        Lab.LogoRegional = Convert.FromBase64String(Sello);
+                        Lab.Sello = Convert.FromBase64String(Sello);
                         SaveFileFolder(Lab.Sello, Lab.IdLaboratorio, "Sello");
                     }
+                    valor = 2;
                 }
-
-                return Lab.IdLaboratorio;
+                return valor;
                 //int page = 1;
                 //string search = "";
                 //ViewBag.ocultaBoton = 1;
@@ -1154,9 +1164,8 @@ namespace NetLab.Controllers
             }
             catch (Exception ex)
             {
-                var res = ex.Message;
-                return 0;
-                //return View("Error");
+                new Utilitario.bsPage().LogError(ex, "LogNetLab");
+                return valor;
             }
         }
     }

@@ -636,7 +636,7 @@ $(document).ready(function () {
                                 if (r) {
                                     //var xarchivo = $('#Archivo').val();
                                     var xmensaje = '¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?';
-                                    xmensaje = xmensaje + 'Codigo Muetsra: ';
+                                    //xmensaje = xmensaje + 'Codigo Muetsra: ';
                                     if (valcodigoOrden == "") {
                                         jConfirm(xmensaje, 'Confirmar Registro', function (r) {
                                             if (r) {

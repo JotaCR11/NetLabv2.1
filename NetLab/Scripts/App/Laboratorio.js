@@ -266,8 +266,16 @@ function GrabarDatosEess() {
                         Sello: Establecimiento.Sello
             }),
             success: function (response) {
-                if (response > 0) {
-                    
+                if (response == 2) {
+                    jAlert("Se registró el establecimiento satisfactoriamente.", "¡Alerta!", function () {
+                        location.reload(true);
+                    });
+                } else if (response == 1) {
+                    jAlert("Hubo un error en el registro de los logos y/o sello del establecimiento.", "Error", function () {
+                        location.reload(true);
+                    });
+                } else {
+                    jAlert("No se pudo registrar el establecimiento, revise los datos.", "Error");
                 }
             }
         });
