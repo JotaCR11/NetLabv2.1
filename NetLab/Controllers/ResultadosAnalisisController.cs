@@ -1805,7 +1805,23 @@ namespace NetLab.Controllers
 
         public ActionResult VerArchivo(string file)
         {
-            string ruta = "";
+            string ruta = Session[file].ToString();
+            if (string.IsNullOrEmpty(ruta))
+            {
+                ruta = retornaRutaFicha(file);
+            }
+            
+            byte[] fileBytes = System.IO.File.ReadAllBytes(ruta);
+            string fileName = file.Trim() + ".pdf";
+            return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, fileName);
+        }
+
+        public bool ValidaFicha(string ficha)
+        {
+            return String.IsNullOrEmpty(retornaRutaFicha(ficha)) ? false : true;            
+        }
+        public string retornaRutaFicha(string Ficha) {
+            string ruta = string.Empty;
             string[] Rutas = {@"\\10.120.12.60\reposit$\",@"\\10.120.12.60\Reposit202101\",@"\\10.120.12.60\Reposit202102\",@"\\10.120.12.60\Reposit202103\",
              @"\\10.120.12.60\Reposit202104\",@"\\10.120.12.60\Reposit202105\",@"\\10.120.12.60\Reposit202106\",@"\\10.120.12.60\Reposit202107\",
              @"\\10.120.12.60\Reposit202108\",@"\\10.120.12.60\Reposit202109\",@"\\10.120.12.60\Reposit202110\",@"\\10.120.12.60\Reposit202111\",
@@ -1814,32 +1830,16 @@ namespace NetLab.Controllers
             {
                 foreach (var itemRuta in Rutas)
                 {
-                    if (System.IO.File.Exists(Path.Combine(itemRuta, file + ".pdf")))
+                    if (System.IO.File.Exists(Path.Combine(itemRuta, Ficha + ".pdf")))
                     {
-                        ruta = Path.Combine(itemRuta, file + ".pdf");
+                        ruta = Path.Combine(itemRuta, Ficha + ".pdf");
+                        Session[Ficha] = ruta;
+                        break;
                     }
                 }
             }
-            //string ruta = @"E:\APP\" + file + ".pdf";
-            //string[] files = Directory.GetFiles(@"E:\APP", "*pdf*");
-            //var IsExistsQS = (from num in files
-            //                  select num).Contains(ruta);
-            byte[] fileBytes = System.IO.File.ReadAllBytes(ruta);
-            string fileName = file.Trim() + ".pdf";
-            return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, fileName);
+            return ruta;
         }
-
-        public bool ValidaFicha(string ficha)
-        {
-            bool x = false;
-            if (impersonateValidUser(userName, dominio, password))
-            {
-                string ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + ficha.Trim() + ".pdf";
-                x = System.IO.File.Exists(ruta);
-            }
-            return x;
-        }
-
         #region Impersonate
         public const int LOGON32_LOGON_INTERACTIVE = 2;
         public const int LOGON32_PROVIDER_DEFAULT = 0;
