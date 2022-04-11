@@ -1806,10 +1806,13 @@ namespace NetLab.Controllers
         public ActionResult VerArchivo(string file)
         {
             string ruta = Session[file].ToString();
-            if (string.IsNullOrEmpty(ruta))
+            if (impersonateValidUser(userName, dominio, password))
             {
-                ruta = retornaRutaFicha(file);
-            }
+                if (string.IsNullOrEmpty(ruta))
+                {
+                    ruta = retornaRutaFicha(file);
+                }
+            }           
             
             byte[] fileBytes = System.IO.File.ReadAllBytes(ruta);
             string fileName = file.Trim() + ".pdf";
