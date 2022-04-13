@@ -129,6 +129,7 @@ namespace NetLab.Controllers
             ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
             ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
             ViewBag.FechaFinalizacion = panelLab.FechaFinalizacion;
+            ViewBag.Version = panelLab.Panel.Version;
             return View();
         }
 
@@ -335,9 +336,10 @@ namespace NetLab.Controllers
             return RedirectToAction("ObtenerMateriales", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
         }
 
-        public ActionResult CargarEditarMaterialEvaluado(int idPanelLaboratorioMaterial)
+        public ActionResult CargarEditarMaterialEvaluado(int idPanelLaboratorioMaterial, int version)
         {
             var material = _repoPEED.ObtenerMaterialEvaluadoPorId(idPanelLaboratorioMaterial);
+            material.Version = version;
             return PartialView("_Editar_Material_Evaluado", material);
         }
 
@@ -568,7 +570,7 @@ namespace NetLab.Controllers
 
             return Json(existePanel, JsonRequestBehavior.AllowGet);
         }
-        public ActionResult CargarSiguienteEditarMaterialEvaluado(int idMaterial)
+        public ActionResult CargarSiguienteEditarMaterialEvaluado(int idMaterial, int version)
         {
             var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnteriorEvaluado(idMaterial);
             if (material.IdPanelLaboratorioMaterial == 0)
@@ -576,11 +578,13 @@ namespace NetLab.Controllers
                 return Json(0, JsonRequestBehavior.AllowGet);
             }
 
+            material.Version = version;
             return PartialView("_Editar_Material_Evaluado", material);
         }
-        public ActionResult CargarPrimerEditarMaterialEvaluado(int idPanelLaboratorio)
+        public ActionResult CargarPrimerEditarMaterialEvaluado(int idPanelLaboratorio, int version)
         {
             var material = _repoPEED.ObtenerPrimerMaterialEvaluado(idPanelLaboratorio);
+            material.Version = version;
             return PartialView("_Editar_Material_Evaluado", material);
         }
         public ActionResult CargarPrimerEditarMaterial(int idPanel, int version)

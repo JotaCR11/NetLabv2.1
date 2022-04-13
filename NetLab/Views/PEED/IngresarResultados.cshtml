@@ -409,8 +409,8 @@
                         DensidadPesoEvaluado: $("#DensidadPesoEvaluado").val(),
                         DensidadFAEvaluado: $("#DensidadFAEvaluado").val(),
                         DensidadVAEvaluado: $("#DensidadVAEvaluado").val(),
-                        DensidadMA: $("#DensidadMAEvaluado").val(),
-                        DensidadXA: $("#DensidadXAEvaluado").val(),
+                        DensidadMAEvaluado: $("#DensidadMAEvaluado").val(),
+                        DensidadXAEvaluado: $("#DensidadXAEvaluado").val(),
                     },
                     success: function (response) {
                         $("#divmateriales").html(response);
@@ -475,7 +475,9 @@
                     AgregarMaterial();
                     CancelarCrearMaterial();
                     ScrollearHastaArriba();
-                    IniciarValores();
+                    setTimeout(function () {
+                        IniciarValores();
+                    }, 500);
                 }
             });
         }

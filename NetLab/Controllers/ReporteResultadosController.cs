@@ -121,7 +121,7 @@ namespace NetLab.Controllers
             using (var stream = new MemoryStream())
             {
                 qrCodeImage.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
-                qrbase64 = Convert.ToBase64String(stream.ToArray());
+                //qrbase64 = Convert.ToBase64String(stream.ToArray());
             }
 
             return qrbase64;
@@ -179,7 +179,7 @@ namespace NetLab.Controllers
                 if (fechaEmisionExamen > new DateTime(2022, 01, 08))
                 {
                     var muestra = muestras.First();
-                    qrbase64 = GenerarCodigoValidacionQR(idexamen, ordenResultado, muestra, examenes);
+                    //qrbase64 = GenerarCodigoValidacionQR(idexamen, ordenResultado, muestra, examenes);
                 }
                 ////prueba
                 ////buscar si existe informe en tabla de nueva BD, nroInforme + IdOrdenExamen
