@@ -53,6 +53,8 @@ namespace Core.Modelo
             public double DensidadPeso { get; set; }
             public int Estado { get; set; }
             public int Orden { get; set; }
+            [Ignore]
+            public int Version { get; set; }
         }
 
         [PrimaryKey("IdLaboratorio", AutoIncrement = true)]
@@ -103,6 +105,8 @@ namespace Core.Modelo
             public int UsuarioRegistroEvaluado { get; set; }
             [Ignore]
             public int IdPanel { get; set; }
+            [Ignore]
+            public int Version { get; set; }
         }
 
         [PrimaryKey("IdPanelLaboratorio", AutoIncrement = true)]
@@ -233,6 +237,9 @@ namespace Core.Modelo
 
             public string NroCodigo { get; set; }
             public int Ordenamiento { get; set; }
+            public int Version { get; set; }
+            public bool Malariae { get; set; }
+            public bool Ovale { get; set; }
             [Ignore]
             public string OrdenamientoString
             {

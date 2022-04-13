@@ -49,6 +49,40 @@
                                             </text>
                                         </label>
                                     </div>
+                                    @if (Model.Version == 2)
+                                    {
+                                        <div class="form-check col-xs-qw col-md-10">
+                                            @if (Model.EspecieM)
+                                            {
+                                                <input class="form-check-input" type="checkbox" value="" id="EspecieM" name="EspecieM" checked onclick="ValidarEspecie();">
+                                            }
+                                            else
+                                            {
+                                                <input class="form-check-input" type="checkbox" value="" id="EspecieM" name="EspecieM" onclick="ValidarEspecie();">
+                                            }
+                                            <label class="form-check-label" for="EspecieM">
+                                                <text style="font-style:italic;">
+                                                    P. malariae
+                                                </text>
+                                            </label>
+                                        </div>
+                                        <div class="form-check col-xs-qw col-md-10">
+                                            @if (Model.EspecieX)
+                                            {
+                                                <input class="form-check-input" type="checkbox" value="" id="EspecieX" name="EspecieX" checked onclick="ValidarEspecie();">
+                                            }
+                                            else
+                                            {
+                                                <input class="form-check-input" type="checkbox" value="" id="EspecieX" name="EspecieX" onclick="ValidarEspecie();">
+                                            }
+
+                                            <label class="form-check-label" for="EspecieX">
+                                                <text style="font-style:italic;">
+                                                    P. ovale
+                                                </text>
+                                            </label>
+                                        </div>
+                                    }
                                     <div class="form-check col-xs-qw col-md-10">
                                         @if (Model.EspecieNegativo)
                                         {
@@ -140,6 +174,65 @@
                                             PV. Asexuado
                                         </label>
                                     </div>
+                                    @if (Model.Version == 2)
+                                    {
+                                        <div class="divMalariae form-check col-xs-qw col-md-10 hidden">
+                                            @if (Model.EstadioMS)
+                                            {
+                                                <input class="form-check-input" type="checkbox" value="" id="EstadioMS" name="EstadioMS" onclick="ValidacionEstadio();" checked>
+                                            }
+                                            else
+                                            {
+                                                <input class="form-check-input" type="checkbox" value="" id="EstadioMS" name="EstadioMS" onclick="ValidacionEstadio();">
+                                            }
+
+                                            <label class="form-check-label" for="EstadioMS">
+                                                PM. Sexuado
+                                            </label>
+                                        </div>
+                                        <div class="divMalariae form-check col-xs-qw col-md-10 hidden">
+                                            @if (Model.EstadioMA)
+                                            {
+                                                <input class="form-check-input" type="checkbox" value="" id="EstadioMA" name="EstadioMA" onclick="ValidacionEstadio();" checked>
+                                            }
+                                            else
+                                            {
+                                                <input class="form-check-input" type="checkbox" value="" id="EstadioMA" name="EstadioMA" onclick="ValidacionEstadio();">
+                                            }
+
+                                            <label class="form-check-label" for="EstadioMA">
+                                                PM. Asexuado
+                                            </label>
+                                        </div>
+                                        <div class="divOvale form-check col-xs-qw col-md-10 hidden">
+                                            @if (Model.EstadioXS)
+                                            {
+                                                <input class="form-check-input" type="checkbox" value="" id="EstadioXS" name="EstadioXS" checked onclick="ValidacionEstadio();">
+                                            }
+                                            else
+                                            {
+                                                <input class="form-check-input" type="checkbox" value="" id="EstadioXS" name="EstadioXS" onclick="ValidacionEstadio();">
+                                            }
+
+                                            <label class="form-check-label" for="EstadioXS">
+                                                PO. Sexuado
+                                            </label>
+                                        </div>
+                                        <div class="divOvale form-check col-xs-qw col-md-10 hidden">
+                                            @if (Model.EstadioXA)
+                                            {
+                                                <input class="form-check-input" type="checkbox" value="" id="EstadioXA" name="EstadioXA" onclick="ValidacionEstadio();" checked>
+                                            }
+                                            else
+                                            {
+                                                <input class="form-check-input" type="checkbox" value="" id="EstadioXA" name="EstadioXA" onclick="ValidacionEstadio();">
+                                            }
+
+                                            <label class="form-check-label" for="EstadioXA">
+                                                PO. Asexuado
+                                            </label>
+                                        </div>
+                                    }
                                 </div>
                             </div>
                         </fieldset>
@@ -177,6 +270,25 @@
                                         <input type="number" class="form-control" id="DensidadVA" name="DensidadVA" value="@Model.DensidadVA" min="0" />
                                     </div>
                                 </div>
+                                @if (Model.Version == 2)
+                                {
+                                    <div class="densidadma row22 hidden" style="clear:both;">
+                                        <div class="col-xs-6 col-md-4">
+                                            @Html.Label("PM. Totales", "PM. Totales")
+                                        </div>
+                                        <div class="col-xs-6 col-md-8">
+                                            <input type="number" class="form-control" id="DensidadMA" name="DensidadMA" value="@Model.DensidadMA" min="0" />
+                                        </div>
+                                    </div>
+                                    <div class="densidadxa row22 hidden" style="clear:both;">
+                                        <div class="col-xs-6 col-md-4">
+                                            @Html.Label("PO. Totales", "PO. Totales")
+                                        </div>
+                                        <div class="col-xs-6 col-md-8">
+                                            <input type="number" class="form-control" id="DensidadXA" name="DensidadXA" value="@Model.DensidadXA" min="0" />
+                                        </div>
+                                    </div>
+                                }
                             </div>
                         </fieldset>
                         @*<div style="padding-top:10px;">

@@ -554,7 +554,8 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                return db.SingleById<PEEDMaterial>(idMaterial);
+                var material = db.SingleById<PEEDMaterial>(idMaterial);
+                return material;
             }
         }
         public PEEDMaterial ObtenerSiguienteMaterialPorIdAnterior(int idMaterial)
@@ -577,7 +578,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0 and EspecieF = 0 and EspecieV = 0 and EspecieM = 0 and EspecieNegativo = 0", idPanel);
+                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0 and EspecieF = 0 and EspecieV = 0 and EspecieNegativo = 0", idPanel);
                 return materiales.Any();
             }
         }
@@ -586,11 +587,25 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var materiales = db.Fetch<PEEDPanelLaboratorioMaterial>(" where IdPanelLaboratorio = @0 and EspecieFEvaluado = 0 and EspecieVEvaluado = 0  and EspecieMEvaluado = 0 and EspecieXEvaluado = 0  and EspecieNegativoEvaluado = 0", idPanel);
+                var materiales = db.Fetch<PEEDPanelLaboratorioMaterial>(" where IdPanelLaboratorio = @0 and EspecieFEvaluado = 0 and EspecieVEvaluado = 0 and EspecieNegativoEvaluado = 0", idPanel);
                 return materiales.Any();
             }
         }
+        public Dictionary<string, string> ObtenerMaterialesMalariaeOvale(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var resultado = new Dictionary<string, string>();
+                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0 and EspecieM = 1 or EspecieX = 1", idPanel);
+                materiales.ForEach(x =>
+                {
+                    var especie = x.EspecieM && x.EspecieX ? "P. malariae - P. ovale" : x.EspecieM ? "P. malariae" : "P. ovale";
+                    resultado.Add(x.NroCodigo, especie);
+                });
 
+                return resultado;
+            }
+        }
         #endregion
         //EVALUADO
         public List<PEEDPanelLaboratorioMaterial> ObtenerMaterialesEvaluado(int idPanelLaboratorio)
