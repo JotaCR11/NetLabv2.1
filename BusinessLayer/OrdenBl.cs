@@ -1236,5 +1236,13 @@ namespace BusinessLayer
                 ordendal.UpdateEESSorigenOrden(idOrden,idOrdenExamen, idEstablecimiento, idUsuario);
             }
         }
+
+        public string GetCodigoMuestraLineal(string codigos)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.GetCodigoMuestraLineal(codigos);
+            }
+        }
     }
 }

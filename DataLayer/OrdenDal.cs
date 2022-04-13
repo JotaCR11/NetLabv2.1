@@ -1011,7 +1011,7 @@ namespace DataLayer
 
             #region DatosClinicos
             var ordenexamen = orden.ordenExamenList.FirstOrDefault();
-            var listaCategoriaDatos = GetCategoriaByEnfermedad(ordenexamen.Enfermedad.idEnfermedad, orden.idProyecto, ordenexamen.Examen.idExamen.ToString());
+            var listaCategoriaDatos = GetCategoriaByEnfermedad(ordenexamen.Enfermedad.idEnfermedad, orden.Proyecto.IdProyecto, ordenexamen.Examen.idExamen.ToString());
             
             int idListaDato = 0;
             List<ListaDato> listaDatoList = new List<ListaDato>();
@@ -3683,6 +3683,7 @@ namespace DataLayer
                 Orientacion = orientacion,
                 SubCategorias = subCategorias,
                 OrdenDatoClinicoList = datos != null ? datos.Where(x => x.Dato.idProyecto == idProyecto || x.Dato.idProyecto == 0).ToList() : null
+                //OrdenDatoClinicoList = datos != null ? datos.Where(x => x.Dato.idProyecto == idProyecto).ToList() : null
             };
         }
 
@@ -3727,5 +3728,13 @@ namespace DataLayer
             }
         }
         #endregion
+        public string GetCodigoMuestraLineal(string codigos)
+        {
+            var objCommand = GetSqlCommand("GetCodigoMuestraLineal");
+            InputParameterAdd.Varchar(objCommand, "codigos", codigos);
+            string respuesta = objCommand.ExecuteScalar().ToString();
+
+            return respuesta;
+        }
     }
 }

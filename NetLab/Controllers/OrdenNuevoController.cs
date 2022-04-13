@@ -405,7 +405,7 @@ namespace NetLab.Controllers
             return Json(new { val1 = validacion1, val2 = validacion2, val3 = validacion3, val4 = validacion4 }, JsonRequestBehavior.AllowGet);
         }
 
-        public JsonResult ValidarFechasAlertas(Guid idpaciente, int tipoRegistro, string fechaIngresoINS, string horaIngresoINS)
+        public JsonResult ValidarFechasAlertas(Guid idpaciente, int tipoRegistro, string fechaIngresoINS, string horaIngresoINS, string codigos)
         {
             DateTime dtIngresoINS = DateTime.Today;
             if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS) && !string.IsNullOrWhiteSpace(horaIngresoINS))
@@ -414,16 +414,16 @@ namespace NetLab.Controllers
                 var hora = horaIngresoINS.Split(':');
                 dtIngresoINS = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);
             }
-
+            var ordenBL = new OrdenBl();
             bool validacion5 = false;//validar fechavalidada segun resultado(positivo/negativo) vs fecha ingreso rom
             if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS) && !string.IsNullOrWhiteSpace(horaIngresoINS))
             {
-                var ordenBL = new OrdenBl();
                 validacion5 = ordenBL.ObtenerFechasOrdenesValidadasCovid(idpaciente, dtIngresoINS);
 
             }
+            string xCodigo = ordenBL.GetCodigoMuestraLineal(codigos);
 
-            return Json(new { val5 = validacion5 }, JsonRequestBehavior.AllowGet);
+            return Json(new { val5 = validacion5, cod = xCodigo }, JsonRequestBehavior.AllowGet);
         }
     }
 }
