@@ -351,6 +351,10 @@
 
 <script type="text/javascript">
     $(function () {
+        ValidarEspecie();
+        ValidacionEstadio();
+        ValidarExpecieNegativo();
+
         $("#DensidadVAEvaluado").keyup(function () {
             if ($(this).val() < 0) {
                 $("#DensidadVAEvaluado").val(0);
