@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 
 namespace Core.Modelo
 {
-    public class Ubigeo
+    public class Disa
     {
-        public string idUbigeo { get; set; }
-        public string descripcion { get; set; }
+        public int idDisa { get; set; }
+        public string nombreDisa { get; set; }
         public int estado { get; set; }
     }
 }

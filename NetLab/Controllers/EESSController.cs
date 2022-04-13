@@ -17,6 +17,8 @@ using System.Web;
 using System.Collections;
 using Newtonsoft.Json;
 using NetLab.Helpers;
+using System.IO;
+using System.Text;
 
 namespace NetLab.Controllers
 {
@@ -52,7 +54,7 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, string search)
         {
-            if (page == null)
+            if (page == null && string.IsNullOrEmpty(search))
             {
                 return View();
             }
@@ -388,9 +390,14 @@ namespace NetLab.Controllers
         {
             var bl = new LaboratorioBl();
             var institucion = bl.GetInstituciones();
+            var disa = bl.GetDISA();
+            //var red = bl.GetRed();
+            //var microred = bl.GetMicroRed();
             ViewBag.Instituciones = institucion;
-            var ubigeo = bl.GetUbigeoEstablecimiento();
-            ViewBag.ubigeo = ubigeo;
+            ViewBag.Disa = disa;
+            //ViewBag.Red = red;
+            //ViewBag.Microred = microred;
+
             //ViewBag.page = page;
             //ViewBag.search = search;
 
@@ -448,10 +455,10 @@ namespace NetLab.Controllers
             //    IdMicroRed = "0"
             //};
 
-            //Laboratorio LaboratorioUbigeo = new Laboratorio();
-            //LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
-            //LaboratorioUbigeo.UbigeoLaboratorio.Id = "      ";
-            //ViewBag.LabUbigeo = LaboratorioUbigeo;
+            Laboratorio LaboratorioUbigeo = new Laboratorio();
+            LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
+            LaboratorioUbigeo.UbigeoLaboratorio.Id = "      ";
+            ViewBag.LabUbigeo = LaboratorioUbigeo;
 
             return View("NuevoEESS");
         }
@@ -1037,6 +1044,129 @@ namespace NetLab.Controllers
             StaticCache.RecargarLaboratorios();
 
             return new EmptyResult();
+        }
+
+        public ActionResult ObtenerRedes(int idDisa)
+        {
+            var bl = new LaboratorioBl();
+            var redes = bl.GetRed(idDisa);
+            var resultado = new List<Model.Red>();
+            redes.ForEach(item =>
+            {
+                resultado.Add(new Red
+                {
+                    IdRed = item.idRed.ToString(),
+                    NombreRed = item.nombreRed
+                });
+            });
+                //ViewBag.red = red;
+            //String ubigeo = Convert.ToString(Session["ubigeo"]);
+            //Laboratorio LaboratorioUbigeo = new Laboratorio();
+            //LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
+            //LaboratorioUbigeo.UbigeoLaboratorio.Id = ubigeo;
+            //ViewBag.LabUbigeo = LaboratorioUbigeo;
+            return PartialView("_ddlRed", resultado);
+        }
+
+        public ActionResult ObtenerMicroredes(int idDisa, int idRed)
+        {
+            var bl = new LaboratorioBl();
+            var microredes = bl.GetMicroRed(idDisa, idRed);
+            var resultado = new List<Model.MicroRed>();
+            microredes.ForEach(x =>
+            {
+                resultado.Add(new MicroRed { IdMicroRed = x.idMicroRed.ToString(), NombreMicroRed = x.nombreMicroRed });
+            });
+
+            //ViewBag.red = red;
+            //String ubigeo = Convert.ToString(Session["ubigeo"]);
+            //Laboratorio LaboratorioUbigeo = new Laboratorio();
+            //LaboratorioUbigeo.UbigeoLaboratorio = new Ubigeo();
+            //LaboratorioUbigeo.UbigeoLaboratorio.Id = ubigeo;
+            //ViewBag.LabUbigeo = LaboratorioUbigeo;
+            return PartialView("_ddlMicroRed", resultado);
+        }
+
+        public void SaveFileFolder(byte[] imageBytes, int idEstablecimiento, string nombreArchivo)
+        {
+            string rutaLogosEESS = System.Configuration.ConfigurationManager.AppSettings["rutaLogosEESS"];
+            MemoryStream ms = new MemoryStream(imageBytes, 0, imageBytes.Length);
+            // Convert byte[] to Image
+            ms.Write(imageBytes, 0, imageBytes.Length);
+            System.Drawing.Image image = System.Drawing.Image.FromStream(ms, true);
+            string directory = rutaLogosEESS + idEstablecimiento.ToString();
+            if (!Directory.Exists(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+            string filePath = directory + "\\" + nombreArchivo + ".png";
+            image.Save(filePath, System.Drawing.Imaging.ImageFormat.Png);
+        }
+
+        /***********************************************
+         * valor=0: No se registró el Establecimiento.
+         * valor=1: Se registró el Establecimiento sin logos.
+         * valor=2: Registr completo del Establecimiento.
+         * ********************************************/
+        public int RegistrarEESS(string CodigoUnico, string Nombre, string clasificacion, string ubigeo,
+            string Direccion, string CodigoInstitucion, string CodigoDisa, string CodigoRed, string CodigoMicroRed,
+            string CodigoCategoria, string Latitud, string Longitud, string IdLabIns, string LogoRegional, string Logo, 
+            string Sello)
+        {
+            int valor = 0;
+            try
+            {
+                var Lab = new Laboratorio
+                {
+                    CodigoInstitucion = int.Parse(CodigoInstitucion),
+                    CodigoUnico = CodigoUnico,
+                    Nombre = Nombre,
+                    clasificacion = clasificacion,
+                    Ubigeo = ubigeo,
+                    Direccion = Direccion,
+                    IdDisa = CodigoDisa.Trim(),
+                    IdRed = CodigoRed.Trim(),
+                    IdMicroRed = CodigoMicroRed.Trim(),
+                    IdCategoria = int.Parse(CodigoCategoria),
+                    Latitud = Latitud,
+                    Longitud = Longitud,
+                    IdLabIns = int.Parse(IdLabIns),
+                    IdUsuarioRegistro = Logueado.idUsuario
+                };
+                Lab.IdLaboratorio = _laboratorioBl.InsertEstablecimiento(Lab);
+                if (Lab.IdLaboratorio > 0)
+                {
+                    valor = 1;
+                    if (!string.IsNullOrEmpty(LogoRegional))
+                    {
+                        Lab.LogoRegional = Convert.FromBase64String(LogoRegional);
+                        SaveFileFolder(Lab.LogoRegional, Lab.IdLaboratorio, "LogoRegional");
+                    }
+                    if (!string.IsNullOrEmpty(Logo))
+                    {
+                        Lab.Logo = Convert.FromBase64String(Logo);
+                        SaveFileFolder(Lab.Logo, Lab.IdLaboratorio, "Logo");
+                    }
+                    if (!string.IsNullOrEmpty(Sello))
+                    {
+                        Lab.Sello = Convert.FromBase64String(Sello);
+                        SaveFileFolder(Lab.Sello, Lab.IdLaboratorio, "Sello");
+                    }
+                    valor = 2;
+                }
+                return valor;
+                //int page = 1;
+                //string search = "";
+                //ViewBag.ocultaBoton = 1;
+                ////Actualizar lista estatica de establecimientos
+                //StaticCache.RecargarLaboratorios();
+                //return RedirectToAction("NuevoEESS", new { page, search });
+            }
+            catch (Exception ex)
+            {
+                new Utilitario.bsPage().LogError(ex, "LogNetLab");
+                return valor;
+            }
         }
     }
 }

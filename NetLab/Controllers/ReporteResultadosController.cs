@@ -999,5 +999,69 @@ namespace NetLab.Controllers
 
             return resultado.ToString();
         }
+        #region DescargaMasivaPDFSeroprevalencia
+        public void DescargaResultadosPDFMasivo(string idDisa)
+        {
+            var laboratorio = new DataLayer.LaboratorioDal();
+            var reporteResultado = new DataLayer.Reportes.ReporteResultadoDal();
+            var laboratorioUsuario = laboratorio.GetLaboratorioById_v2(995, "");
+            var listaOrden = reporteResultado.ListaOrdenesPrintSeroprevalencia(idDisa);
+            if (listaOrden != null && listaOrden.Count > 0)
+            {
+                for (int i = 0; i < listaOrden.Count; i++)
+                {
+                    var ordenResultado = reporteResultado.GetOrdenResultado_v2(listaOrden[i].idOrden, 995, "", 190);
+                    var muestras = reporteResultado.GetMuestrasbyIdOrden_v2(listaOrden[i].idOrden, 995, "");
+                    var examenes = reporteResultado.GetExamenDetalle_v2(listaOrden[i].idOrden, 995, "");
+                    var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(995, examenes.First().FechaHoraEmision);
+
+                    if (laboratorioUsuario.LogoRegional != null)
+                    {
+                        GetClientLogoReg(laboratorioUsuario.IdLaboratorio);
+                    }
+                    if (laboratorioUsuario.Logo != null)
+                    {
+                        GetClientLogo(laboratorioUsuario.IdLaboratorio);
+                    }
+                    if (laboratorioUsuario.Sello != null)
+                    {
+                        GetClientSello(laboratorioUsuario.IdLaboratorio);
+                    }
+                    string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+                    string customSwitches = string.Format("--print-media-type " +
+                                                          "--header-spacing \"0\" " +
+                                                          "--footer-html \"{0}\" " +
+                                                          "--footer-spacing \"10\" " +
+                                                          "--footer-line  " +
+                                                          "--footer-font-size \"10\" ", footer);
+                    ordenResultado.control = 0;
+
+                    var model = new ReporteResultadoViewModels
+                    {
+                        Orden = ordenResultado,
+                        Laboratorio = laboratorioUsuario,
+                        Muestras = muestras,
+                        Examenes = examenes,
+                        CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
+                    };
+
+                    var reporte = new ViewAsPdf("Index", model)
+                    {
+                        FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
+                        PageSize = Size.A4,
+                        PageOrientation = Orientation.Portrait,
+                        PageMargins = new Margins(10, 10, 30, 10),
+                        CustomSwitches = customSwitches
+                    };
+                    string fullPath = "C:\\Users\\mmejia\\Documents\\PDFSeroprevalencia\\Extra\\" + "Reporte-" + model.Orden.codigoOrden + ".pdf";
+                    byte[] applicationPDFData = reporte.BuildPdf(ControllerContext);
+                    using (var fileStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write))
+                    {
+                        fileStream.Write(applicationPDFData, 0, applicationPDFData.Length);
+                    }
+                }
+            }      
+        }
+        #endregion
     }
 }

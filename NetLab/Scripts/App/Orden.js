@@ -224,7 +224,7 @@ $(document).ready(function () {
 
     ///INICIO Evento Guardar Orden
     $("#btnGuardar").on("click", function (e) {
-        //debugger;
+        debugger;
         e.preventDefault();
         var procedencia =[];
         //$(".id").parent("tr").find(".id").each(function () {
@@ -414,6 +414,7 @@ $(document).ready(function () {
                 dataType: "json",
                 data: { idpaciente: $("#idPaciente").val(), tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val(), horaIngresoINS: $('[name="HoraIngresoINS"]').val() },
                 success: function (respdatos) {
+                    debugger;
                     console.log("respuesta Orden/ValidarFechas :", respdatos);
                     if (respdatos.val1) {//validacion fecha recepcion rom < 48hrs
                         $("#vfrdivid").show();
@@ -462,10 +463,10 @@ $(document).ready(function () {
                         //if (respdatos.val5) {
                         //    msjes = msjes + "\n" + "";
                         //}
-
                         jConfirm(msjes + '\n ¿Está seguro de continuar con la recepción?', 'Desea continuar', function (r) {
                             if (r) {
                                 if (ok) {
+                                    debugger;
                                     $.ajax({
                                         url: URL_BASE + "Orden/ValidarFechasAlertas",//luego puede cambiar a Orden/Validaciones y obtener todas las validaciones en un array...
                                         type: 'GET',
@@ -473,8 +474,18 @@ $(document).ready(function () {
                                         dataType: "json",
                                         data: { idpaciente: $("#idPaciente").val(), tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val(), horaIngresoINS: $('[name="HoraIngresoINS"]').val() },
                                         success: function (respdatos) {
-                                            if (respdatos.val5) {
-                                                jConfirm('¿El paciente tiene registrado un examen previo, desea continuar?', 'Alerta duplicidad', function (r) {
+                                            debugger;
+                                            var respuesta = "";
+                                            var c = false;
+                                            if (respdatos.val5 == 1) {
+                                                respuesta = "El paciente tiene un examen POSITIVO con 7 días de anterioridad, desea continuar?";
+                                                c = true;
+                                            } if (respdatos.val5 == 2) {
+                                                respuesta = "El paciente tiene un examen NEGATIVO con 3 días de anterioridad, desea continuar?";
+                                                c = true;
+                                            }
+                                            if (c) {
+                                                jConfirm(respuesta, 'Alerta duplicidad', function (r) {
                                                     if (r) {
                                                         //var xarchivo = $('#Archivo').val();
                                                         if (valcodigoOrden == "") {
@@ -553,12 +564,24 @@ $(document).ready(function () {
                                 dataType: "json",
                                 data: { idpaciente: $("#idPaciente").val(), tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val(), horaIngresoINS: $('[name="HoraIngresoINS"]').val() },
                                 success: function (respdatos) {
-                                    if (respdatos.val5) {
-                                        jConfirm('¿El paciente tiene registrado un examen previo, desea continuar?', 'Alerta duplicidad', function (r) {
+                                    debugger;
+                                    var respuesta = "";
+                                    var c = false;
+                                    if (respdatos.val5 == 1) {
+                                        respuesta = "El paciente tiene un examen POSITIVO con 7 días de anterioridad, desea continuar?";
+                                        c = true;
+                                    } if (respdatos.val5 == 2) {
+                                        respuesta = "El paciente tiene un examen NEGATIVO con 3 días de anterioridad, desea continuar?";
+                                        c = true;
+                                    }
+                                    if (c) {
+                                        jConfirm(respuesta, 'Alerta duplicidad', function (r) {
                                             if (r) {
                                                 //var xarchivo = $('#Archivo').val();
                                                 if (valcodigoOrden == "") {
-                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
+
+                                                    var codigoMuestra = respdatos.codigoMuestra;
+                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?, del codigo ' + codigoMuestra, 'Confirmar Registro', function (r) {
                                                         if (r) {
                                                             dpUI.loading.start("Registrando Orden ...");
                                                             $("#frmOrden").submit();
@@ -620,7 +643,8 @@ $(document).ready(function () {
                     }
                 }
             });
-        } else {
+        }
+        else {
             if (ok) {
                 $.ajax({
                     url: URL_BASE + "Orden/ValidarFechasAlertas",//luego puede cambiar a Orden/Validaciones y obtener todas las validaciones en un array...
@@ -629,12 +653,23 @@ $(document).ready(function () {
                     dataType: "json",
                     data: { idpaciente: $("#idPaciente").val(), tipoRegistro: $("#tipoRegistro").val(), fechaIngresoINS: $('[name="fechaIngresoINS"]').val(), horaIngresoINS: $('[name="HoraIngresoINS"]').val() },
                     success: function (respdatos) {
-                        if (respdatos.val5) {
-                            jConfirm('¿El paciente tiene registrado un examen previo, desea continuar?', 'Alerta duplicidad', function (r) {
+                        var respuesta = "";
+                        var c = false;
+                        if (respdatos.val5 == 1) {
+                            respuesta = "El paciente tiene un examen POSITIVO con 7 días de anterioridad, desea continuar?";
+                            c = true;
+                        } if (respdatos.val5 == 2) {
+                            respuesta = "El paciente tiene un examen NEGATIVO con 3 días de anterioridad, desea continuar?";
+                            c = true;
+                        }
+                        if (c) {
+                            jConfirm(respuesta, 'Alerta duplicidad', function (r) {
                                 if (r) {
                                     //var xarchivo = $('#Archivo').val();
+                                    var xmensaje = '¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?';
+                                    //xmensaje = xmensaje + 'Codigo Muetsra: ';
                                     if (valcodigoOrden == "") {
-                                        jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
+                                        jConfirm(xmensaje, 'Confirmar Registro', function (r) {
                                             if (r) {
                                                 dpUI.loading.start("Registrando Orden ...");
                                                 $("#frmOrden").submit();

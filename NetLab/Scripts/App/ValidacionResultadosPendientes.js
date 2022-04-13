@@ -23,13 +23,18 @@
     var ok = true;
     var deferred = [];
     var idOrden = $("#CodigoOrdenEnvioRespuesta").val();
+    debugger;
+    var OcultaResultado = '';
+    if ($("#chkVisible").is(":checked")) {
+        OcultaResultado = 1;
+    }
 
     $.each($("input[name='resultados']:checked"), function () {
         var testdt = kendo.toString($("#fechaValidacion").val(), "dd/MM/yyyy");
         deferred.push($.ajax({
             type: "POST",
             cache: false,
-            url: URL_BASE + "ValidacionResultados/Update?idOrdenExamen=" + $(this).val() + "&comentario=" + comentario + "&esconforme=" + esconforme + "&idOrden=" + idOrden, //
+            url: URL_BASE + "ValidacionResultados/Update?idOrdenExamen=" + $(this).val() + "&comentario=" + comentario + "&esconforme=" + esconforme + "&idOrden=" + idOrden + "&OcultaResultado=" + OcultaResultado, //
             //+ "&fechavalidacionstring=" + testdt,//$("#fechaValidacion").val(),
             data: $(this).serialize(),
             failure: function () {

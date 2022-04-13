@@ -49,11 +49,12 @@
   <ItemGroup>
     <Compile Include="Enfermedad.cs" />
     <Compile Include="Establecimiento.cs" />
+    <Compile Include="MicroRed.cs" />
     <Compile Include="PEED.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Ubigeo.cs" />
+    <Compile Include="Disa.cs" />
+    <Compile Include="Red.cs" />
     <Compile Include="ReporteResultadosDescargados.cs" />
-
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

@@ -185,7 +185,7 @@ namespace NetLab.Controllers
             {
                 string test = ex.Message;
                 var usuariobl = new UsuarioBl();
-                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index2");
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index-catch");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
         }
@@ -1805,15 +1805,15 @@ namespace NetLab.Controllers
 
         public ActionResult VerArchivo(string file)
         {
-            string ruta = "";
+            string ruta = Session[file].ToString();
             if (impersonateValidUser(userName, dominio, password))
             {
-                ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + file.Trim() + ".pdf";
-            }
-            //string ruta = @"E:\APP\" + file + ".pdf";
-            //string[] files = Directory.GetFiles(@"E:\APP", "*pdf*");
-            //var IsExistsQS = (from num in files
-            //                  select num).Contains(ruta);
+                if (string.IsNullOrEmpty(ruta))
+                {
+                    ruta = retornaRutaFicha(file);
+                }
+            }           
+            
             byte[] fileBytes = System.IO.File.ReadAllBytes(ruta);
             string fileName = file.Trim() + ".pdf";
             return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, fileName);
@@ -1821,15 +1821,28 @@ namespace NetLab.Controllers
 
         public bool ValidaFicha(string ficha)
         {
-            bool x = false;
+            return String.IsNullOrEmpty(retornaRutaFicha(ficha)) ? false : true;            
+        }
+        public string retornaRutaFicha(string Ficha) {
+            string ruta = string.Empty;
+            string[] Rutas = {@"\\10.120.12.60\reposit$\",@"\\10.120.12.60\Reposit202101\",@"\\10.120.12.60\Reposit202102\",@"\\10.120.12.60\Reposit202103\",
+             @"\\10.120.12.60\Reposit202104\",@"\\10.120.12.60\Reposit202105\",@"\\10.120.12.60\Reposit202106\",@"\\10.120.12.60\Reposit202107\",
+             @"\\10.120.12.60\Reposit202108\",@"\\10.120.12.60\Reposit202109\",@"\\10.120.12.60\Reposit202110\",@"\\10.120.12.60\Reposit202111\",
+              @"\\10.120.12.60\Reposit202112\",@"\\10.120.12.60\Reposit202201\",@"\\10.120.12.60\Reposit202202\",@"\\10.120.12.60\Reposit202203\"};
             if (impersonateValidUser(userName, dominio, password))
             {
-                string ruta = System.Configuration.ConfigurationManager.AppSettings["rutaFichas"] + ficha.Trim() + ".pdf";
-                x = System.IO.File.Exists(ruta);
+                foreach (var itemRuta in Rutas)
+                {
+                    if (System.IO.File.Exists(Path.Combine(itemRuta, Ficha + ".pdf")))
+                    {
+                        ruta = Path.Combine(itemRuta, Ficha + ".pdf");
+                        Session[Ficha] = ruta;
+                        break;
+                    }
+                }
             }
-            return x;
+            return ruta;
         }
-
         #region Impersonate
         public const int LOGON32_LOGON_INTERACTIVE = 2;
         public const int LOGON32_PROVIDER_DEFAULT = 0;
@@ -1888,9 +1901,9 @@ namespace NetLab.Controllers
         public ActionResult RecepcionValidacion(int? page, string esFechaRegistro, string esFechaRegistroRom, string fechaDesde, string fechaHasta, string nroDocumento, string nroOficio, string codigoOrden, string codigoMuestra, string estadoResultado, string idEnfermedadFiltro, string hdnExamen, string ExamenFiltro)
         {
             var usuarioBl = new UsuarioBl();
-            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/recepcionvalidacion")))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-RecepcionValidacion-SessionPermisos-post");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
@@ -1963,7 +1976,7 @@ namespace NetLab.Controllers
             {
                 string test = ex.Message;
                 var usuariobl = new UsuarioBl();
-                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index2");
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-RecepcionValidacion-post");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
         }
@@ -1973,13 +1986,13 @@ namespace NetLab.Controllers
 
             if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 3))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-RecepcionValidacion");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
-            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/recepcionvalidacion")))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-RecepcionValidacion-SessionPermisos-get");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
@@ -2015,7 +2028,7 @@ namespace NetLab.Controllers
             var usuarioBl = new UsuarioBl();
             if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-RegistroRestultadoAnalistas-SessionPermisos");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
@@ -2088,7 +2101,7 @@ namespace NetLab.Controllers
             {
                 string test = ex.Message;
                 var usuariobl = new UsuarioBl();
-                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index2");
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-RegistroRestultadoAnalistas-catch");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
         }
@@ -2098,13 +2111,13 @@ namespace NetLab.Controllers
 
             if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 3))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-RegistroRestultadoAnalistas");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
             if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-RegistroRestultadoAnalistas-SessionPermisos");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
