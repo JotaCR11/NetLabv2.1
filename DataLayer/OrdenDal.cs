@@ -1126,7 +1126,7 @@ namespace DataLayer
 
             if (categoriaDato != null)
             {
-                categoriaDato.OrdenDatoClinicoList = todosODC;
+                categoriaDato.OrdenDatoClinicoList = todosODC.Where(x => x.idCategoriaDato == categoriaDato.IdCategoriaDato).ToList();//todosODC;
             }
             else
             {
