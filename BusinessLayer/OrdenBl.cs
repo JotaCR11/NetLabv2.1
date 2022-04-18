@@ -1213,7 +1213,7 @@ namespace BusinessLayer
             return orden;
         }
 
-        public bool ObtenerFechasOrdenesValidadasCovid(Guid idpaciente, DateTime dtIngresoINS)
+        public int ObtenerFechasOrdenesValidadasCovid(Guid idpaciente, string dtIngresoINS)
         {
             using (var ordenDal = new OrdenDal())
             {
