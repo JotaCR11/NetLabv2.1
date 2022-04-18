@@ -21,5 +21,6 @@ namespace BusinessLayer.Interfaces
         List<UsuarioLaboratorio> GetUsuarioLaboratorioByUser(int idUsuario);
 
         List<LaboratorioVMSelect> GetLaboratoriossStaticCache();
+        int InsertEstablecimiento(Laboratorio laboratorio);
     }
 }

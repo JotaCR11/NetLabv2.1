@@ -47,8 +47,8 @@ namespace NetLab.Controllers
             var FechaDesde = DateTime.Parse(DateTime.Now.ToDefaultDateFormatString()).AddDays(-1).ToShortDateString().ToString();
             var FechaHasta = DateTime.Parse(DateTime.Now.ToDefaultDateFormatString()).ToShortDateString().ToString();
 
-            //var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
-            //ViewBag.MotivosLiberacion = lista;
+            var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
+            ViewBag.MotivosLiberacion = lista;
             //return Index(1, "1", FechaDesde, FechaHasta, "", "", "", "0", "10", "","", "");
             ViewBag.IsSearch = false;
             ViewBag.enfermedades = string.Empty;
@@ -85,7 +85,7 @@ namespace NetLab.Controllers
             var usuarioBl = new UsuarioBl();
             if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("validacionresultados/index")))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-1-Index-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-1-Index-SessionPermisos-post");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
@@ -143,8 +143,8 @@ namespace NetLab.Controllers
                 ViewBag.ExamenFiltro = ExamenFiltro;
                 ViewBag.idExamenFiltro = hdnExamen;
                 Session["validaciones"] = validaciones;
-                // var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
-                // ViewBag.MotivosLiberacion = lista;
+                var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
+                ViewBag.MotivosLiberacion = lista;
                 return View(validaciones.Take(maximaCantidadFilas).ToList());
                 //return View(validaciones);
             }
@@ -152,7 +152,7 @@ namespace NetLab.Controllers
             {
                 string test = ex.Message;
                 var usuariobl = new UsuarioBl();
-                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-4-Index2");
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-4-Index-post");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
         }
@@ -226,7 +226,7 @@ namespace NetLab.Controllers
         /// <param name="comentario"></param>
         /// <param name="esConforme"></param>
         /// <returns></returns>
-        public ActionResult Update(Guid idOrdenExamen, string comentario, int esConforme, string idOrden, string fechavalidacionstring)
+        public ActionResult Update(Guid idOrdenExamen, string comentario, int esConforme, string idOrden, string fechavalidacionstring, string OcultaResultado)
         {
             string corte = string.Empty;
             var resultadoBl = new ResultadosBl();
@@ -237,7 +237,7 @@ namespace NetLab.Controllers
             //    fechavalidacion = new DateTime(dtArray[2], dtArray[1], dtArray[0]);
             //}
 
-            resultadoBl.UpdateDatosResultados(idOrdenExamen, comentario, esConforme, Logueado.idUsuario);//, fechavalidacion);
+            resultadoBl.UpdateDatosResultados(idOrdenExamen, comentario, esConforme, Logueado.idUsuario, OcultaResultado);//, fechavalidacion);
             corte = "despues de resultadoBl.UpdateDatosResultados";
             string infoData = string.Format("idOrdenExamen: {0} - comentario: {1} - esConforme: {2} - idOrden: {3} - idUsuario: {4} - ", idOrdenExamen, comentario, esConforme, idOrden, Logueado.idUsuario);
             new bsPage().LogInfoValidacionResultados("ValidacionResultados.Update", "despues de resultadoBl.UpdateDatosResultados", infoData);
@@ -591,13 +591,13 @@ namespace NetLab.Controllers
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        public ActionResult SolicitaAUVerificador(Guid id, int estatusSol)
+        public ActionResult SolicitaAUVerificador(Guid id, int estatusSol, string motivo, string otromotivo, string comentarioadicional)
         {
             try
             {
-                //var motivoarray = JsonConvert.DeserializeObject<List<int>>(motivo);
+                var motivoarray = JsonConvert.DeserializeObject<List<int>>(motivo);
                 IngresoResultadosBl ordenBl = new IngresoResultadosBl();
-                ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol);
+                ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol, motivoarray, otromotivo, comentarioadicional);
                 var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
 
                 //if (liberador.Celular != "")
@@ -915,6 +915,22 @@ namespace NetLab.Controllers
             watch.Stop();
             new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", $" - Masivo - fin validacion - {comentarioList.Count} - tiempo transcurrido: {watch.ElapsedMilliseconds} ms ", infoData);
             return rpta;
+        }
+
+        public ActionResult EditarEESSOrigen(Guid idOrden, Guid idOrdenExamen)
+        {
+            var bl = new IngresoResultadosBl();
+            var orden = bl.DatosOrden(idOrden);
+            orden.idOrdenExamen = idOrdenExamen;
+            return PartialView("_EditarEESSOrigen", orden);
+        }
+
+        //[HttpPost]
+        public ActionResult GuardarNuevoEESSOrigen(Guid idOrden, Guid idOrdenExamen, int idEstablecimiento)
+        {
+            var bl = new OrdenBl();
+            bl.UpdateEESSorigenOrden(idOrden, idOrdenExamen, idEstablecimiento, Logueado.idUsuario);
+            return new EmptyResult();
         }
     }
 }

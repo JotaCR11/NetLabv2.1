@@ -15,6 +15,7 @@
     int bSars = 0;
     int bSarsPanel = 0;
     string alineado = "left";
+    string ObsNroMx = "";
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
     {
         mensajeobservacion = ViewBag.MensajeObservacion;
@@ -201,60 +202,73 @@
         <div class="block">
             <div class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;">
                 <div>
-                    <div class="row">
-                        <div class="column2">
-                            <div class="row">
-                                <span><b>IDENTIFICACIÓN DEL PACIENTE: </b></span><label>@Model.Orden.nombrePaciente</label>
+                @*<div style="float:left;">*@
+                    <div>
+                        <div class="row">
+                            <div class="column2">
+                                <div class="row">
+                                    <span><b>IDENTIFICACIÓN DEL PACIENTE: </b></span><label>@Model.Orden.nombrePaciente</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row">
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>TIPO DOCUMENTO: </b></span><label>@Model.Orden.TipoDocumento</label>
+                                </div>
+                            </div>
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>NRO DOCUMENTO: </b></span><label>@Model.Orden.DocIdentidad</label>
+                                </div>
+                            </div>
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>EDAD: </b></span><label>@Model.Orden.Edad</label>
+                                </div>
+                            </div>
+                            <div class="column2-right">
+                                <div class="row">
+                                    <span><b>SEXO: </b></span><span>@Model.Orden.Sexo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row">
+                            <div class="column2-right">
+                                <div class="row">
+                                    @if (!string.IsNullOrWhiteSpace(Model.Orden.Telefono))
+                                    {
+                                        <span><b>TELEFONO: </b></span><span>@Model.Orden.Telefono</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="column2-right">
+                                <div class="row">
+                                    <span><b>CÓDIGO DE ORDEN: </b></span><span>@Model.Orden.codigoOrden</span>
+                                </div>
+                            </div>
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>DIRECCIÓN/UBICACIÓN: </b></span><label>@Model.Orden.Direccion</label>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div>
+                @if (!string.IsNullOrWhiteSpace(Model.QRValidacion))
+                {
+                <div style="float:right;">
                     <div class="row">
-                        <div class="column2-left">
-                            <div class="row">
-                                <span><b>TIPO DOCUMENTO: </b></span><label>@Model.Orden.TipoDocumento</label>
-                            </div>
-                        </div>
-                        <div class="column2-left">
-                            <div class="row">
-                                <span><b>NRO DOCUMENTO: </b></span><label>@Model.Orden.DocIdentidad</label>
-                            </div>
-                        </div>
-                        <div class="column2-left">
-                            <div class="row">
-                                <span><b>EDAD: </b></span><label>@Model.Orden.Edad</label>
-                            </div>
-                        </div>
-                        <div class="column2-right">
-                            <div class="row">
-                                <span><b>SEXO: </b></span><span>@Model.Orden.Sexo</span>
-                            </div>
+                        <div style="float:right; padding-right: 10px; padding-top:10px;">
+                            <img src="data:image/png;base64, @Model.QRValidacion" width="125" height="125" />
                         </div>
                     </div>
                 </div>
-                <div>
-                    <div class="row">
-                        <div class="column2-right">
-                            <div class="row">
-                                @if (!string.IsNullOrWhiteSpace(Model.Orden.Telefono))
-                                {
-                                    <span><b>TELEFONO: </b></span><span>@Model.Orden.Telefono</span>
-                                }
-                            </div>
-                        </div>
-                        <div class="column2-right">
-                            <div class="row">
-                                <span><b>CÓDIGO DE ORDEN: </b></span><span>@Model.Orden.codigoOrden</span>
-                            </div>
-                        </div>
-                        <div class="column2-left">
-                            <div class="row">
-                                <span><b>DIRECCIÓN/UBICACIÓN: </b></span><label>@Model.Orden.Direccion</label>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                }
             </div>
 
             <div class="block" style="border: 1px solid #000000; border-radius: 10px 10px 10px 10px;">
@@ -368,6 +382,10 @@
                     if (!string.IsNullOrEmpty(examenes[i].unidad))
                     {
                         unidad++;
+                    }
+                    if (!string.IsNullOrEmpty(examenes[i].NroMuestra))
+                    {
+                        ObsNroMx = examenes[i].NroMuestra + " para el examen " + examenes[i].nombreExamen;
                     }
                 }
 
@@ -698,13 +716,6 @@
                 </div>
                 <br /><br /><br />
             }
-            if (!String.IsNullOrEmpty(Texto))
-            {
-                <div class="block" style="border: 1px solid #000000;height:60px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
-                    <div style="text-align:left; padding-left:10px;padding-right:10px;">@Texto</div>
-                </div>
-                <br /><br /><br />
-            }
             //if (Model.Examenes.Count == 1)
             //{
             if (Model.Examenes.FirstOrDefault().idEnfermedad != "1005684")
@@ -724,6 +735,10 @@
             <div class="block" style="border: 1px solid #000000;height:60px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
                 Observaciones:
                 <br />
+                @if (!string.IsNullOrWhiteSpace(Texto))
+                {
+                    <div style="text-align:left; padding-left:10px;padding-right:10px;">@Texto</div>
+                }
                 @if (String.IsNullOrEmpty(Model.Orden.Observaciones) && string.IsNullOrWhiteSpace(mensajeResultadoSars))
                 {
                     <div style="text-align:left; padding-left:10px;padding-right:10px;">-</div>
@@ -735,6 +750,10 @@
                 @if (!string.IsNullOrWhiteSpace(mensajeResultadoSars))
                 {
                     <div style="text-align:left; padding-left:10px;padding-right:10px;">@mensajeResultadoSars</div>
+                }
+                @if (!string.IsNullOrWhiteSpace(ObsNroMx))
+                {
+                    <div style="text-align:left; padding-left:10px;padding-right:10px;">@ObsNroMx</div>
                 }
 
                 @*<div style="text-align:left; padding-left:10px;padding-right:10px;">
@@ -809,6 +828,7 @@
             </div>
         </div>
         <div class="column2-left" style="margin-top: 25px !important;"></div>
+
     </div>
         @if (bSars == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
         {
@@ -841,9 +861,7 @@
                 se informa valores de CT como dato referencial para fines que convenga.
             </div>
         }
-    </div>
-
-
+        
 </body>
 </html>
 

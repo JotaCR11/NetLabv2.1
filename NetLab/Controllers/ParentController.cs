@@ -74,6 +74,8 @@ namespace NetLab.Controllers
                     EstablecimientosUsuario = Session["EstablecimientosLogin"] as List<Establecimiento>;
                     ViewBag.nombreUsuario = Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno;
                     ViewBag.establecimientosUsuario = EstablecimientosUsuario;
+                    //var diasCaducar = (Logueado.fechaCaducidad - DateTime.Today).Days;
+                    //ViewBag.MensajeCaducidad = diasCaducar > 0 ? $"Quedan {diasCaducar} día(s) para caducar su usuario." : diasCaducar == 0 ? $"Hoy vence su usuario. Realizar proceso de renovación." : $"Su usuario ya caducó. Que haces aquí?";
                 }
                 else
                 {

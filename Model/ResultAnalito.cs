@@ -49,6 +49,8 @@ namespace Model
 
         public Paciente paciente { get; set; }
         public OrdenSolicitante solicitante { get; set; }
+        public int ChkMostrarOcultar { get; set; }
+        public int OcultaResultado { get; set; }
 
     }
     /// <summary>

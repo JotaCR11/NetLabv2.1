@@ -32,19 +32,29 @@ namespace Core.Modelo
             public string NroCodigo { get; set; }
             public bool EspecieF { get; set; }//Falciparum
             public bool EspecieV { get; set; }//Vivax
+            public bool EspecieM { get; set; }//Malariae
+            public bool EspecieX { get; set; }//4ta especie - no definido
             public bool EspecieNegativo { get; set; }
             public double EspeciePeso { get; set; }
             public bool EstadioFS { get; set; }//Falciparum-Sexuado
             public bool EstadioFA { get; set; }//Falciparum-Asexuado
             public bool EstadioVS { get; set; }//Vivax-Sexuado
             public bool EstadioVA { get; set; }//Vivax-Asexuado
+            public bool EstadioMS { get; set; }//Malariae-Sexuado
+            public bool EstadioMA { get; set; }//Malariae-Asexuado
+            public bool EstadioXS { get; set; }//X-Sexuado
+            public bool EstadioXA { get; set; }//X-Asexuado
             public bool EstadioNegativo { get; set; }
             public double EstadioPeso { get; set; }
             public int DensidadFA { get; set; }//Falciparum-Asexuado
             public int DensidadVA { get; set; }//Vivax-Asexuado
+            public int DensidadMA { get; set; }//Malariae-Asexuado
+            public int DensidadXA { get; set; }//X-Asexuado
             public double DensidadPeso { get; set; }
             public int Estado { get; set; }
             public int Orden { get; set; }
+            [Ignore]
+            public int Version { get; set; }
         }
 
         [PrimaryKey("IdLaboratorio", AutoIncrement = true)]
@@ -75,18 +85,28 @@ namespace Core.Modelo
             public int Orden { get; set; }
             public bool EspecieFEvaluado { get; set; }//Falciparum
             public bool EspecieVEvaluado { get; set; }//Vivax
+            public bool EspecieMEvaluado { get; set; }//Malariae
+            public bool EspecieXEvaluado { get; set; }//X
             public bool EspecieNegativoEvaluado { get; set; }
             public bool EstadioFSEvaluado { get; set; }//Falciparum-Sexuado
             public bool EstadioFAEvaluado { get; set; }//Falciparum-Asexuado
             public bool EstadioVSEvaluado { get; set; }//Vivax-Sexuado
             public bool EstadioVAEvaluado { get; set; }//Vivax-Asexuado
+            public bool EstadioMSEvaluado { get; set; }//Malariae-Sexuado
+            public bool EstadioMAEvaluado { get; set; }//Malariae-Asexuado
+            public bool EstadioXSEvaluado { get; set; }//X-Sexuado
+            public bool EstadioXAEvaluado { get; set; }//X-Asexuado
             public bool EstadioNegativoEvaluado { get; set; }
             public int DensidadFAEvaluado { get; set; }//Falciparum-Asexuado
             public int DensidadVAEvaluado { get; set; }//Vivax-Asexuado
+            public int DensidadMAEvaluado { get; set; }//Vivax-Asexuado
+            public int DensidadXAEvaluado { get; set; }//Vivax-Asexuado
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
             [Ignore]
             public int IdPanel { get; set; }
+            [Ignore]
+            public int Version { get; set; }
         }
 
         [PrimaryKey("IdPanelLaboratorio", AutoIncrement = true)]
@@ -217,6 +237,9 @@ namespace Core.Modelo
 
             public string NroCodigo { get; set; }
             public int Ordenamiento { get; set; }
+            public int Version { get; set; }
+            public bool Malariae { get; set; }
+            public bool Ovale { get; set; }
             [Ignore]
             public string OrdenamientoString
             {
@@ -336,6 +359,144 @@ namespace Core.Modelo
                 Gen3Evaluado = Gen1Evaluado == GenOpciones.RdRp ? (Gen2Evaluado == GenOpciones.S ? GenOpciones.ORF : GenOpciones.S) : Gen3Evaluado;
             }
         }
+
+        [PrimaryKey("IdCabecera", AutoIncrement = true)]
+        public class PEEDResultadoCabecera
+        {
+            public int IdCabecera { get; set; }
+            public int IdPanelLaboratorio { get; set; }
+            public bool LabInternacional { get; set; }
+            public string LaboratorioEvaluado { get; set; }
+            public string FechaRecepcion { get; set; }
+            public string PanelCodigo { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            //
+            //string.Format("{0:0.##}", Model.Item1.Resultado * 100) %
+            public string ConcordanciaResultado { get; set; }
+            public string ConcordanciaEspecie { get; set; }
+            public string ConcordanciaEstadio { get; set; }
+            public string ConcordanciaDensidad { get; set; }
+            //
+            //string.Format("{0:0.##}", Model.Item1.ResultadoVPN * 100) %
+            public string ResultadoVPN { get; set; }
+            public string ResultadoVPP { get; set; }
+            public decimal ResultadoKappa { get; set; }
+            public string PVVPN { get; set; }
+            public string PVVPP { get; set; }
+            public decimal PVKappa { get; set; }
+            public string PFVPN { get; set; }
+            public string PFVPP { get; set; }
+            public decimal PFKappa { get; set; }
+            public string PMVPN { get; set; }
+            public string PMVPP { get; set; }
+            public decimal PMKappa { get; set; }
+            public string PXVPN { get; set; }
+            public string PXVPP { get; set; }
+            public decimal PXKappa { get; set; }
+            //
+            public string EstadioVAsexualVPN { get; set; }
+            public string EstadioVAsexualVPP { get; set; }
+            public string EstadioVSexualVPN { get; set; }
+            public string EstadioVSexualVPP { get; set; }
+            public string EstadioFAsexualVPN { get; set; }
+            public string EstadioFAsexualVPP { get; set; }
+            public string EstadioFSexualVPN { get; set; }
+            public string EstadioFSexualVPP { get; set; }
+            public string EstadioMAsexualVPN { get; set; }
+            public string EstadioMAsexualVPP { get; set; }
+            public string EstadioMSexualVPN { get; set; }
+            public string EstadioMSexualVPP { get; set; }
+            public string EstadioXAsexualVPN { get; set; }
+            public string EstadioXAsexualVPP { get; set; }
+            public string EstadioXSexualVPN { get; set; }
+            public string EstadioXSexualVPP { get; set; }
+            //Kappa
+            public string EstadioKVAsexual { get; set; }
+            public string EstadioKVSexual { get; set; }
+            public string EstadioKFAsexual { get; set; }
+            public string EstadioKFSexual { get; set; }
+            public string EstadioKMAsexual { get; set; }
+            public string EstadioKMSexual { get; set; }
+            public string EstadioKXAsexual { get; set; }
+            public string EstadioKXSexual { get; set; }
+            //
+            public string LaboratorioEvaluadoCodigo { get; set; }
+            //
+            //var datos = new[] { cr, ce, cet, cd }
+            //string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".")
+            public string Item1ResultadoCR { get; set; }
+            public string Item1EspecieCE { get; set; }
+            public string Item1EstadioCET { get; set; }
+            public string Item1DensidadCD { get; set; }
+            //0: inactivo, 1: activo, 2: solicitó cambio(una vez aprobada solicitud, este registro pasa a 0)
+            public int Estado { get; set; }
+            public int Version { get; set; }
+            public List<PEEDResultadosLista> Lista { get; set; }
+            public PEEDResultadoCabecera()
+            {
+                Lista = new List<PEEDResultadosLista>();
+            }
+        }
+
+        [PrimaryKey("IdLista", AutoIncrement = true)]
+        public class PEEDResultadosLista
+        {
+            public int Orden { get; set; }
+            public int IdLista { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdCabecera", ReferenceMemberName = "IdCabecera")]
+            public PEEDResultadoCabecera Cabecera { get; set; }
+            [ForeignKey("IdCabecera")]
+            public int IdCabecera { get; set; }
+            public int IdPeedPanelLaboratorio { get; set; }
+            public string NroCodigo { get; set; }
+            //Evaluado Especie
+            public bool EspecieVEvaluado { get; set; }
+            public bool EspecieFEvaluado { get; set; }
+            public bool EspecieMEvaluado { get; set; }
+            public bool EspecieXEvaluado { get; set; }
+            public bool EspecieNegativoEvaluado { get; set; }
+            //Evaluado Estadio
+            public bool EstadioVSEvaluado { get; set; }
+            public bool EstadioVAEvaluado { get; set; }
+            public bool EstadioFSEvaluado { get; set; }
+            public bool EstadioFAEvaluado { get; set; }
+            public bool EstadioMSEvaluado { get; set; }
+            public bool EstadioMAEvaluado { get; set; }
+            public bool EstadioXSEvaluado { get; set; }
+            public bool EstadioXAEvaluado { get; set; }
+            //Evaluado Densidad
+            public int DensidadVAEvaluado { get; set; }
+            public int DensidadFAEvaluado { get; set; }
+            public int DensidadMAEvaluado { get; set; }
+            public int DensidadXAEvaluado { get; set; }
+            //Evaluador Especie
+            public bool EvaluadorEspecieV { get; set; }
+            public bool EvaluadorEspecieF { get; set; }
+            public bool EvaluadorEspecieM { get; set; }
+            public bool EvaluadorEspecieX { get; set; }
+            public bool EvaluadorEspecieNegativo { get; set; }
+            //Evaluador Estadio
+            public bool EvaluadorEstadioVS { get; set; }
+            public bool EvaluadorEstadioVA { get; set; }
+            public bool EvaluadorEstadioFS { get; set; }
+            public bool EvaluadorEstadioFA { get; set; }
+            public bool EvaluadorEstadioMS { get; set; }
+            public bool EvaluadorEstadioMA { get; set; }
+            public bool EvaluadorEstadioXS { get; set; }
+            public bool EvaluadorEstadioXA { get; set; }
+            //Evaluador Densidad
+            public int EvaluadorDensidadVA { get; set; }
+            public int EvaluadorDensidadFA { get; set; }
+            public int EvaluadorDensidadMA { get; set; }
+            public int EvaluadorDensidadXA { get; set; }
+            //
+            //0: inactivo, 1: activo, 2: solicitó cambio(una vez aprobada solicitud, este registro pasa a 0)
+            public int Estado { get; set; }
+            public PEEDResultadosLista()
+            {
+                Estado = 1;
+            }
+        }
     }
 
     public class VMPEED
@@ -371,6 +532,10 @@ namespace Core.Modelo
             public string CEtVS { get; set; }
             public string CEtFA { get; set; }
             public string CEtFS { get; set; }
+            public string CEtMA { get; set; }
+            public string CEtMS { get; set; }
+            public string CEtXA { get; set; }
+            public string CEtXS { get; set; }
             public decimal? CEtValor
             {
                 get
@@ -388,9 +553,61 @@ namespace Core.Modelo
                 }
                 set { }
             }
+            public int CEtSumaPNNP
+            {
+                get
+                {
+                    if (ResultadoMatch != "PP") return 0;
+
+                    int valor = 0;
+                    if (CEtVA == "PN" || CEtVA == "NP") valor++;
+                    if (CEtVS == "PN" || CEtVS == "NP") valor++;
+                    if (CEtFA == "PN" || CEtFA == "NP") valor++;
+                    if (CEtFS == "PN" || CEtFS == "NP") valor++;
+                    if (CEtMA == "PN" || CEtMA == "NP") valor++;
+                    if (CEtMS == "PN" || CEtMS == "NP") valor++;
+                    if (CEtXA == "PN" || CEtXA == "NP") valor++;
+                    if (CEtXS == "PN" || CEtXS == "NP") valor++;
+
+                    return valor;
+                }
+                set { }
+            }
+            public int CEtSumaPP
+            {
+                get
+                {
+                    if (ResultadoMatch != "PP") return 0;
+
+                    int valor = 0;
+                    if (CEtVA == "PP") valor++;
+                    if (CEtVS == "PP") valor++;
+                    if (CEtFA == "PP") valor++;
+                    if (CEtFS == "PP") valor++;
+                    if (CEtMA == "PP") valor++;
+                    if (CEtMS == "PP") valor++;
+                    if (CEtXA == "PP") valor++;
+                    if (CEtXS == "PP") valor++;
+
+                    return valor;
+                }
+                set { }
+            }
+            public decimal CEtPromedio
+            {
+                get
+                {
+                    if (CEtSumaPNNP + CEtSumaPP == 0) return 0;
+
+                    return Math.Round(Convert.ToDecimal(CEtSumaPP / (CEtSumaPNNP + CEtSumaPP)), 4);
+                }
+                set { }
+            }
             //Seccion Especie
             public string EspeciePV { get; set; }
             public string EspeciePF { get; set; }
+            public string EspeciePM { get; set; }
+            public string EspeciePX { get; set; }
             public decimal? EspecieValor
             {
                 get
@@ -407,14 +624,58 @@ namespace Core.Modelo
                 }
                 set { }
             }
+            public int EspecieSumaPNNP
+            {
+                get
+                {
+                    if (ResultadoMatch != "PP") return 0;
+
+                    int valor = 0;
+                    if (EspeciePV == "PN" || EspeciePV == "NP") valor++;
+                    if (EspeciePF == "PN" || EspeciePF == "NP") valor++;
+                    if (EspeciePM == "PN" || EspeciePM == "NP") valor++;
+                    if (EspeciePX == "PN" || EspeciePX == "NP") valor++;
+
+                    return valor;
+                }
+                set { }
+            }
+            public int EspecieSumaPP
+            {
+                get
+                {
+                    if (ResultadoMatch != "PP") return 0;
+
+                    int valor = 0;
+                    if (EspeciePV == "PP") valor++;
+                    if (EspeciePF == "PP") valor++;
+                    if (EspeciePM == "PP") valor++;
+                    if (EspeciePX == "PP") valor++;
+
+                    return valor;
+                }
+                set { }
+            }
+            public decimal EspeciePromedio
+            {
+                get
+                {
+                    if (EspecieSumaPNNP + EspecieSumaPP == 0) return 0;
+
+                    return Math.Round(Convert.ToDecimal(EspecieSumaPP / (EspecieSumaPNNP + EspecieSumaPP)), 4);
+                }
+                set { }
+            }
             //Seccion Concordancia Densidad
             public decimal? DensidadPV { get; set; }
             public decimal? DensidadPF { get; set; }
+            public decimal? DensidadPM { get; set; }
+            public decimal? DensidadPX { get; set; }
             public decimal? DensidadValor
             {
                 get
                 {
-                    if (ResultadoMatch == "PP") return (DensidadPV.HasValue ? DensidadPV.Value : 0) + (DensidadPF.HasValue ? DensidadPF.Value : 0);
+                    if (ResultadoMatch == "PP") return (DensidadPV.HasValue ? DensidadPV.Value : 0) + (DensidadPF.HasValue ? DensidadPF.Value : 0) + (DensidadPM.HasValue ? DensidadPM.Value : 0) + (DensidadPX.HasValue ? DensidadPX.Value : 0);
 
                     return null;
                 }
@@ -442,6 +703,12 @@ namespace Core.Modelo
             public decimal PFVPN { get; set; }//P. Falciparum VPN
             public decimal PFVPP { get; set; }
             public decimal PFKappa { get; set; }
+            public decimal PMVPN { get; set; }//P. Malariae VPN
+            public decimal PMVPP { get; set; }
+            public decimal PMKappa { get; set; }
+            public decimal PXVPN { get; set; }//P. X VPN
+            public decimal PXVPP { get; set; }
+            public decimal PXKappa { get; set; }
             public decimal EstadioVAsexualVPN { get; set; }//Estadio Vivax Sexuado VPN
             public decimal EstadioVAsexualVPP { get; set; }
             public decimal EstadioVSexualVPN { get; set; }
@@ -450,10 +717,22 @@ namespace Core.Modelo
             public decimal EstadioFAsexualVPP { get; set; }
             public decimal EstadioFSexualVPN { get; set; }
             public decimal EstadioFSexualVPP { get; set; }
+            public decimal EstadioMAsexualVPN { get; set; }//Estadio Malariae Sexuado VPN
+            public decimal EstadioMAsexualVPP { get; set; }
+            public decimal EstadioMSexualVPN { get; set; }
+            public decimal EstadioMSexualVPP { get; set; }
+            public decimal EstadioXAsexualVPN { get; set; }//Estadio X Sexuado VPN
+            public decimal EstadioXAsexualVPP { get; set; }
+            public decimal EstadioXSexualVPN { get; set; }
+            public decimal EstadioXSexualVPP { get; set; }
             public decimal EstadioKVAsexual { get; set; }//Estadio Kappa P.Vivax Asexual
             public decimal EstadioKVSexual { get; set; }
             public decimal EstadioKFAsexual { get; set; }//Estadio Kappa P.Falciparum Asexual
             public decimal EstadioKFSexual { get; set; }
+            public decimal EstadioKMAsexual { get; set; }//Estadio Kappa P.Malariae Asexual
+            public decimal EstadioKMSexual { get; set; }
+            public decimal EstadioKXAsexual { get; set; }//Estadio Kappa P.X Asexual
+            public decimal EstadioKXSexual { get; set; }
             //Fecha cuando evaluador finaliza el panel y queda listo para que evaluado ingrese sus resultados
             public string FechaRecepcion { get; set; }
             public string FechaFinalizacionEvaluado { get; set; }
@@ -467,6 +746,7 @@ namespace Core.Modelo
             public string Analista { get; set; }
             public string ResponsableLabDiagnostico { get; set; }
             public string ResponsableLabReferenciaRegional { get; set; }
+            public int Peec { get; set; }
         }
         public class PEEDPanel : PEED.PEEDPanel
         {

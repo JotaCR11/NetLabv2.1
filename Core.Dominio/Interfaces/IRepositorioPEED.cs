@@ -35,6 +35,8 @@ namespace Core.Dominio.Interfaces
         PEEDMaterial ObtenerSiguienteMaterialPorIdAnterior(int idMaterial);
         bool VerificarIngresoResultados(int idPanel);
         bool VerificarIngresoResultadosEvaluado(int idPanel);
+        Dictionary<string, string> ObtenerMaterialesMalariaeOvale(int idPanel);
+        PEEDResultadoCabecera ObtenerResultados(int idPanelLaboratorio);
         Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>> ObtenerResultadosDePanel(int idPanelLaboratorio);
         List<PEEDPanelLaboratorio> ObtenerLaboratoriosEvaluadosPorPanel(int idPanel);
         void AsignarLaboratorioAPanel(VMPEED.PEEDPanelLaboratorioVM panelLab);

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System;
 using Model;
 using System.Linq;
+using Model.Enums;
 
 namespace DataLayer
 {
@@ -86,7 +87,9 @@ namespace DataLayer
                     codigoMuestra = row["codigoMuestra"].ToString(),
                     NomLab = row["codigoExamen"].ToString(),
                     ExamenComun = row["descripcion"].ToString(),
-                    fechaColeccion = DateTime.Parse(row["fechaColeccion"].ToString())
+                    fechaColeccion = DateTime.Parse(row["fechaColeccion"].ToString()),
+                    ModificaEESSOrigen = int.Parse(row["ModificaEESSOrigen"].ToString()),
+                    ModificaResultado = int.Parse(row["ModificaResultado"].ToString())
                 };
 
                 listaValidaciones.Add(vr);
@@ -120,7 +123,7 @@ namespace DataLayer
         {
             var listaValidaciones = new List<ValidaResult>();
 
-            var objCommand = GetSqlCommand("pNLS_ValidacionesSolicitudes");
+            var objCommand = GetSqlCommand("pNLS_ValidacionesSolicitudes_v2");
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             InputParameterAdd.Int(objCommand, "fechaSolicitud", fechaSolicitud);
             InputParameterAdd.DateTime(objCommand, "FechaDesde", fechaDesde);
@@ -159,12 +162,45 @@ namespace DataLayer
                     SOLICITA_INGRESO = int.Parse(row["estatusSol"].ToString()),
                     NombreExamen = row["NombreExamen"].ToString(),
                     idOrdenExamen = row["idOrdenExamen"].ToString(),
+                    IdMotivo = int.Parse(row["IdMotivo"].ToString()),
+                    MotivosObservacion = row["LRComentarioAdicional"].ToString()
                 };
 
                 listaValidaciones.Add(vr);
             }
 
-            return listaValidaciones;
+
+            var resultado = new List<ValidaResult>();
+            foreach (var grupo in listaValidaciones.GroupBy(x => x.idOrdenExamen))
+            {
+                var item = grupo.First();
+                resultado.Add(new ValidaResult
+                {
+                    Establecimiento = item.Establecimiento,
+                    CodigoOrden = item.CodigoOrden,
+                    nroDocumento = item.nroDocumento,
+                    tipoDocumento = item.tipoDocumento,
+                    fechaRegistro = item.fechaRegistro,
+                    idOrden = item.idOrden,
+                    fechaSolicitud = item.fechaSolicitud,
+                    genero = item.genero,
+                    fechaNacimiento = item.fechaNacimiento,
+                    nroOficio = item.nroOficio,
+                    EXISTE_PENDIENTE = item.EXISTE_PENDIENTE,
+                    EXISTE_VALIDADO = item.EXISTE_VALIDADO,
+                    SOLICITA_INGRESO = item.SOLICITA_INGRESO,
+                    NombreExamen = item.NombreExamen,
+                    idOrdenExamen = item.idOrdenExamen,
+                    IdMotivo = item.IdMotivo,
+                    MotivosLiberacion = string.Join(",", grupo.Select(x => x.IdMotivo == 0 ? string.Empty : EnumExtensionMethods.GetDescription((MotivoLiberacion)x.IdMotivo))),
+                    MotivosObservacion = item.MotivosObservacion,
+                    //ModificaEESSOrigen = grupo.Any(x=> x.IdMotivo == (int)MotivoLiberacion.EESSOrigen)
+                    ModificaEESSOrigen = item.ModificaEESSOrigen,
+                    ModificaResultado = item.ModificaResultado
+                });
+            }
+
+            return resultado;
         }
     }
 }

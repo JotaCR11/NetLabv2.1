@@ -37,6 +37,11 @@
         },
         minLength: 3
     });
+
+    $("#SolicitanteTextbox").click(function () {
+        document.getElementById("SolicitanteTextbox").value = "";
+        $("#solicitante").val('');
+    });
 }
 
 $(document).ready(function () {

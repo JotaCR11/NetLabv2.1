@@ -185,7 +185,7 @@ namespace NetLab.Controllers
             {
                 string test = ex.Message;
                 var usuariobl = new UsuarioBl();
-                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index2");
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index-catch");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
         }
@@ -1901,9 +1901,9 @@ namespace NetLab.Controllers
         public ActionResult RecepcionValidacion(int? page, string esFechaRegistro, string esFechaRegistroRom, string fechaDesde, string fechaHasta, string nroDocumento, string nroOficio, string codigoOrden, string codigoMuestra, string estadoResultado, string idEnfermedadFiltro, string hdnExamen, string ExamenFiltro)
         {
             var usuarioBl = new UsuarioBl();
-            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/recepcionvalidacion")))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-RecepcionValidacion-SessionPermisos-post");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
@@ -1976,7 +1976,7 @@ namespace NetLab.Controllers
             {
                 string test = ex.Message;
                 var usuariobl = new UsuarioBl();
-                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index2");
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-RecepcionValidacion-post");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
         }
@@ -1986,13 +1986,13 @@ namespace NetLab.Controllers
 
             if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 3))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-RecepcionValidacion");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
-            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/recepcionvalidacion")))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-RecepcionValidacion-SessionPermisos-get");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
@@ -2028,7 +2028,7 @@ namespace NetLab.Controllers
             var usuarioBl = new UsuarioBl();
             if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-RegistroRestultadoAnalistas-SessionPermisos");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
@@ -2101,7 +2101,7 @@ namespace NetLab.Controllers
             {
                 string test = ex.Message;
                 var usuariobl = new UsuarioBl();
-                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index2");
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-RegistroRestultadoAnalistas-catch");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
         }
@@ -2111,13 +2111,13 @@ namespace NetLab.Controllers
 
             if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 3))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-RegistroRestultadoAnalistas");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
             if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-RegistroRestultadoAnalistas-SessionPermisos");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 

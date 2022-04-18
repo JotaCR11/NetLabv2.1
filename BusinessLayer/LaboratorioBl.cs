@@ -4,6 +4,7 @@ using DataLayer;
 using Model;
 using System;
 using System.Linq;
+using Core.Persistencia;
 
 namespace BusinessLayer
 {
@@ -257,6 +258,48 @@ namespace BusinessLayer
             using (var laboratorioDal = new LaboratorioDal())
             {
                 return laboratorioDal.GetLaboratoriossStaticCache();
+            }
+        }
+
+        public List<Institucion> GetInstituciones()
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<Institucion>().Where(x => x.estado == 1).OrderBy(y=>y.nombreInstitucion).ToList();
+            }
+        }
+
+        public List<Core.Modelo.Disa> GetDISA()
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<Core.Modelo.Disa>().Where(x => x.estado == 1).OrderBy(y=>y.nombreDisa).ToList(); 
+            }
+        }
+
+        public List<Core.Modelo.Red> GetRed(int idDisa)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<Core.Modelo.Red>().Where(x => x.estado == 1 && x.idDisa == idDisa).OrderBy(y => y.nombreRed).ToList();
+                //return db.Query<Core.Modelo.Red>().Where(x => x.estado == 1).ToList();
+            }
+        }
+
+        public List<Core.Modelo.MicroRed> GetMicroRed(int idDisa, int idRed)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<Core.Modelo.MicroRed>().Where(x => x.estado == 1 && x.idDisa == idDisa && x.idRed == idRed).OrderBy(y => y.nombreMicroRed).ToList();
+                //return db.Query<Core.Modelo.MicroRed>().Where(x => x.estado == 1).ToList();
+            }
+        }
+
+        public int InsertEstablecimiento(Laboratorio laboratorio)
+        {
+            using (var laboratorioDal = new LaboratorioDal())
+            {
+                return laboratorioDal.InsertEstablecimiento(laboratorio);
             }
         }
     }

@@ -15,6 +15,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
+using System.Text;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Mvc.Html;
@@ -128,6 +129,7 @@ namespace NetLab.Controllers
             ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
             ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
             ViewBag.FechaFinalizacion = panelLab.FechaFinalizacion;
+            ViewBag.Version = panelLab.Panel.Version;
             return View();
         }
 
@@ -249,9 +251,20 @@ namespace NetLab.Controllers
         public ActionResult ObtenerTodosPanelLaboratorio(int tipopeec)
         {
             //EstablecimientoSeleccionado.IdEstablecimiento
-            ViewBag.UsuarioSoloInternacional = Logueado.idUsuario == 3725;
+            var usuariointernacionales = GetSetting<string>("peedmalariausuariointernacional");
+            List<int> idsUsuariointernacionales = usuariointernacionales.Split(',').Select(Int32.Parse).ToList();
+            ViewBag.UsuarioSoloInternacional = idsUsuariointernacionales.Any(x => x == Logueado.idUsuario);// Logueado.idUsuario == 3725 || Logueado.idUsuario == 3724 || Logueado.idUsuario == 5642 || Logueado.idUsuario == 5643;
             var permisos = (List<Model.UsuarioEESSPEEC>)Session["permisosUsuarioEESSPEEC"];
             var items = _repoPEED.ObtenerTodosPanelLaboratorio(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, tipopeec, permisos);
+            //Cambiar nombre para ins - malaria
+            items.ForEach(i =>
+            {
+                if (i.IdLaboratorioEvaluado == 977)
+                {
+                    i.LaboratorioEvaluado.Nombre = "Instituto Nacional de Salud - Perú";
+                }
+            });
+
             ViewBag.Enfermedad = EstablecimientoSeleccionado.IdEstablecimiento;//(PEEDEnfermedad)EstablecimientoSeleccionado.IdEstablecimiento;
             ViewBag.TipoPeec = tipopeec;//malaria: 1, covid: 3
             //Para diferenciar si es peec covid
@@ -275,6 +288,7 @@ namespace NetLab.Controllers
             ViewBag.IdEvaluacion = panel.IdEvaluacion;
             ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
             ViewBag.IdEstablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
+            ViewBag.Version = panel.Version;
             var evaluacion = _repoPEED.ObtenerEvaluacionPorId(panel.IdEvaluacion);
             ViewBag.MostrarImportacion = evaluacion.IdEnfermedad == 1005682;//solo para malaria por ahora
             return View();
@@ -308,9 +322,10 @@ namespace NetLab.Controllers
             return PartialView("_Crear_Material", new PEEDMaterial { IdPanel = idPanel });
         }
 
-        public ActionResult CargarEditarMaterial(int idMaterial)
+        public ActionResult CargarEditarMaterial(int idMaterial, int version)
         {
             var material = _repoPEED.ObtenerMaterialPorId(idMaterial);
+            material.Version = version;
             return PartialView("_Editar_Material", material);
         }
 
@@ -321,9 +336,10 @@ namespace NetLab.Controllers
             return RedirectToAction("ObtenerMateriales", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
         }
 
-        public ActionResult CargarEditarMaterialEvaluado(int idPanelLaboratorioMaterial)
+        public ActionResult CargarEditarMaterialEvaluado(int idPanelLaboratorioMaterial, int version)
         {
             var material = _repoPEED.ObtenerMaterialEvaluadoPorId(idPanelLaboratorioMaterial);
+            material.Version = version;
             return PartialView("_Editar_Material_Evaluado", material);
         }
 
@@ -342,14 +358,16 @@ namespace NetLab.Controllers
             return PartialView("_Materiales_Evaluado", lista);
         }
 
-        public ActionResult CargarSiguienteEditarMaterial(int idMaterial)
+        public ActionResult CargarSiguienteEditarMaterial(int idMaterial, int version)
         {
             var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnterior(idMaterial);
+            
             if (material.IdMaterial == 0)
             {
                 return Json(0, JsonRequestBehavior.AllowGet);
             }
 
+            material.Version = version;
             return PartialView("_Editar_Material", material);
         }
 
@@ -357,7 +375,23 @@ namespace NetLab.Controllers
         public JsonResult VerificarExisteMaterialSinResultado(int idPanel)
         {
             var resultado = _repoPEED.VerificarIngresoResultados(idPanel);
-            return Json(resultado, JsonRequestBehavior.AllowGet);
+            var materiales = new Dictionary<string, string>();
+            string stringMateriales = string.Empty;
+            if (!resultado)
+            {
+                materiales = _repoPEED.ObtenerMaterialesMalariaeOvale(idPanel);
+                StringBuilder sb = new StringBuilder();
+                sb.Append("¿Se ha seleccionado la especie: ");
+                foreach (var item in materiales)
+                {
+                    sb.AppendFormat("{0} en la lámina N° {1}", item.Value, item.Key);
+                }
+
+                sb.Append(", desea confirmar y continuar?");
+                stringMateriales = sb.ToString();
+            }
+
+            return Json(new { resultado = resultado, resulmateriales = materiales.Any(), materiales = stringMateriales }, JsonRequestBehavior.AllowGet);
         }
 
         //Usuario Evaluado
@@ -390,13 +424,14 @@ namespace NetLab.Controllers
                 return RedirectToAction("DescargarReporteCovid", new { idPanel = idPanel });
             }
 
-            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
-            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
-            string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
-            string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
-            string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
-            string cd = string.Format("{0:0.##}", resultado.Item1.Densidad * 100).Replace(",", ".");
+            //var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+            var resultado = _repoPEED.ObtenerResultados(idPanel);
+            //var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabInternacional = resultado.LabInternacional;//panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            string cr = resultado.Item1ResultadoCR;//string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
+            string ce = resultado.Item1EspecieCE;//string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
+            string cet = resultado.Item1EstadioCET; //string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
+            string cd = resultado.Item1DensidadCD;//string.Format("{0:0.##}", resultado.Item1.Densidad * 100).Replace(",", ".");
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
@@ -409,7 +444,7 @@ namespace NetLab.Controllers
 
             return new ViewAsPdf("_ReporteResultado", resultado)
             {
-                FileName = string.Format("Reporte-PEEC-Malaria-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+                FileName = string.Format("Reporte-PEEC-Malaria-{0}-{1}.pdf", resultado.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
                 PageSize = Size.A4,
                 PageOrientation = Orientation.Portrait,
                 PageMargins = new Margins(2, 10, 30, 10),
@@ -535,7 +570,7 @@ namespace NetLab.Controllers
 
             return Json(existePanel, JsonRequestBehavior.AllowGet);
         }
-        public ActionResult CargarSiguienteEditarMaterialEvaluado(int idMaterial)
+        public ActionResult CargarSiguienteEditarMaterialEvaluado(int idMaterial, int version)
         {
             var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnteriorEvaluado(idMaterial);
             if (material.IdPanelLaboratorioMaterial == 0)
@@ -543,16 +578,19 @@ namespace NetLab.Controllers
                 return Json(0, JsonRequestBehavior.AllowGet);
             }
 
+            material.Version = version;
             return PartialView("_Editar_Material_Evaluado", material);
         }
-        public ActionResult CargarPrimerEditarMaterialEvaluado(int idPanelLaboratorio)
+        public ActionResult CargarPrimerEditarMaterialEvaluado(int idPanelLaboratorio, int version)
         {
             var material = _repoPEED.ObtenerPrimerMaterialEvaluado(idPanelLaboratorio);
+            material.Version = version;
             return PartialView("_Editar_Material_Evaluado", material);
         }
-        public ActionResult CargarPrimerEditarMaterial(int idPanel)
+        public ActionResult CargarPrimerEditarMaterial(int idPanel, int version)
         {
             var material = _repoPEED.ObtenerPrimerMaterial(idPanel);
+            material.Version = version;
             return PartialView("_Editar_Material", material);
         }
         public JsonResult GetEstablecimientosMalaria(string nombre)
@@ -830,8 +868,6 @@ namespace NetLab.Controllers
         }
         public ActionResult ObtenerEvaluacionesAnteriores()
         {
-            //Pendiente
-            //Revisar trabajo con la ruta del servidor desde el ambiente QA
             var rutaServidor = ConfigurationManager.AppSettings["rutaFichas"];
             List<VMPEED.ResulatdoAnterior> listaArchivos = new List<VMPEED.ResulatdoAnterior>();
 
@@ -839,10 +875,10 @@ namespace NetLab.Controllers
 
             if (impersonateValidUser(userName, dominio, password))
             {
-                foreach (string f in Directory.GetFiles(rutaServidor + EstablecimientoPeed.ruta))
+                foreach (string f in Directory.GetFiles(rutaServidor + EstablecimientoPeed.ruta, "*", SearchOption.AllDirectories))
                 {
                     var archivo = new VMPEED.ResulatdoAnterior();
-                    archivo.ruta = EstablecimientoPeed.ruta;
+                    archivo.ruta = f.Replace(rutaServidor, string.Empty).Replace(Path.GetFileName(f), string.Empty);
                     archivo.nombreArchivo = Path.GetFileName(f);
                     listaArchivos.Add(archivo);
                 }
