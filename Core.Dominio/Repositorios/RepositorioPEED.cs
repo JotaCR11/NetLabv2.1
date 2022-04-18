@@ -587,7 +587,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var materiales = db.Fetch<PEEDPanelLaboratorioMaterial>(" where IdPanelLaboratorio = @0 and EspecieFEvaluado = 0 and EspecieVEvaluado = 0 and EspecieNegativoEvaluado = 0", idPanel);
+                var materiales = db.Fetch<PEEDPanelLaboratorioMaterial>(" where IdPanelLaboratorio = @0 and EspecieFEvaluado = 0 and EspecieVEvaluado = 0 and EspecieNegativoEvaluado = 0 and EspecieMEvaluado = 0 and EspecieXEvaluado = 0", idPanel);
                 return materiales.Any();
             }
         }
@@ -700,15 +700,17 @@ namespace Core.Dominio.Repositorios
                 var items = db.Fetch<PEEDResultadoCabecera>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1);
 
                 //si existe, retornar esos valores
-                if (items.Any()) resultado = items.First();
-
-                resultado.Lista = db.Fetch<PEEDResultadosLista>().Where(x => x.IdCabecera == resultado.IdCabecera && x.Estado == 1).ToList();
+                if (items.Any())
+                {
+                    resultado = items.First();
+                    resultado.Lista = db.Fetch<PEEDResultadosLista>().Where(x => x.IdCabecera == resultado.IdCabecera && x.Estado == 1).ToList();
+                }
             }
             
             //si no existe, generar resultados, guardarlos en BD(estado = 1) y retornar
             if (resultado.IdPanelLaboratorio == 0)
             {
-                if (panellab.FechaRegistro.HasValue && panellab.FechaRegistro.Value.Year < 2022)
+                if (panellab.FechaRegistro.HasValue && panellab.FechaRegistro.Value.Year < 2022 && panellab.FechaRegistro.Value.Month < 4)
                 {
                     var tuple = ObtenerResultadosDePanel(idPanelLaboratorio);
                     resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple);
