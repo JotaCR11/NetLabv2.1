@@ -1011,7 +1011,7 @@ namespace DataLayer
 
             #region DatosClinicos
             var ordenexamen = orden.ordenExamenList.FirstOrDefault();
-            var listaCategoriaDatos = GetCategoriaByEnfermedad(ordenexamen.Enfermedad.idEnfermedad, orden.idProyecto, ordenexamen.Examen.idExamen.ToString());
+            var listaCategoriaDatos = GetCategoriaByEnfermedad(ordenexamen.Enfermedad.idEnfermedad, orden.Proyecto.IdProyecto, ordenexamen.Examen.idExamen.ToString());
             
             int idListaDato = 0;
             List<ListaDato> listaDatoList = new List<ListaDato>();
@@ -1126,7 +1126,7 @@ namespace DataLayer
 
             if (categoriaDato != null)
             {
-                categoriaDato.OrdenDatoClinicoList = todosODC;
+                categoriaDato.OrdenDatoClinicoList = todosODC.Where(x => x.idCategoriaDato == categoriaDato.IdCategoriaDato).ToList();//todosODC;
             }
             else
             {
@@ -3610,15 +3610,15 @@ namespace DataLayer
 
             return orden;
         }
-        public bool ObtenerFechasOrdenesValidadasCovid(Guid idpaciente, DateTime dtIngresoINS)
+        public int ObtenerFechasOrdenesValidadasCovid(Guid idpaciente, string dtIngresoINS)
         {
             List<DateTime> LstDato = new List<DateTime>();
             var objCommand = GetSqlCommand("pNLS_FechasOrdenesValidadasCovid");
             InputParameterAdd.Guid(objCommand, "idpaciente", idpaciente);
-            InputParameterAdd.DateTime(objCommand, "fechaingresorom", dtIngresoINS);
+            InputParameterAdd.Varchar(objCommand, "fechaingresorom", dtIngresoINS);
             string respuesta = objCommand.ExecuteScalar().ToString();
 
-            return !string.IsNullOrWhiteSpace(respuesta) && respuesta != "0";
+            return int.Parse(respuesta);
         }
 
         public Boolean ObtenerEstadoValidacionCrearOrden()
@@ -3683,6 +3683,7 @@ namespace DataLayer
                 Orientacion = orientacion,
                 SubCategorias = subCategorias,
                 OrdenDatoClinicoList = datos != null ? datos.Where(x => x.Dato.idProyecto == idProyecto || x.Dato.idProyecto == 0).ToList() : null
+                //OrdenDatoClinicoList = datos != null ? datos.Where(x => x.Dato.idProyecto == idProyecto).ToList() : null
             };
         }
 
@@ -3727,5 +3728,13 @@ namespace DataLayer
             }
         }
         #endregion
+        public string GetCodigoMuestraLineal(string codigos)
+        {
+            var objCommand = GetSqlCommand("GetCodigoMuestraLineal");
+            InputParameterAdd.Varchar(objCommand, "codigos", codigos);
+            string respuesta = objCommand.ExecuteScalar().ToString();
+
+            return respuesta;
+        }
     }
 }

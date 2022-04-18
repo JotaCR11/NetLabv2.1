@@ -390,22 +390,19 @@ namespace NetLab.Controllers
                      if (!validacion3 && (Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION)
                      {
                          validacion3 = (DateTime.Today - dtIngresoINS).TotalHours > 24;
-                     }
+                     }         
                  }
              });
 
             if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS) && !string.IsNullOrWhiteSpace(horaIngresoINS))
             {
                 validacion4 = dtIngresoINS > ahora;
-                //var ordenBL = new OrdenBl();
-                //validacion5 = ordenBL.ObtenerFechasOrdenesValidadasCovid(idpaciente, dtIngresoINS);
-                
             }
 
             return Json(new { val1 = validacion1, val2 = validacion2, val3 = validacion3, val4 = validacion4 }, JsonRequestBehavior.AllowGet);
         }
 
-        public JsonResult ValidarFechasAlertas(Guid idpaciente, int tipoRegistro, string fechaIngresoINS, string horaIngresoINS)
+        public JsonResult ValidarFechasAlertas(Guid idpaciente, int tipoRegistro, string fechaIngresoINS, string horaIngresoINS, string codigos)
         {
             DateTime dtIngresoINS = DateTime.Today;
             if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS) && !string.IsNullOrWhiteSpace(horaIngresoINS))
@@ -415,15 +412,15 @@ namespace NetLab.Controllers
                 dtIngresoINS = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);
             }
 
-            bool validacion5 = false;//validar fechavalidada segun resultado(positivo/negativo) vs fecha ingreso rom
+            int validacion5 = 0;//validar fechavalidada segun resultado(positivo/negativo) vs fecha ingreso rom
             if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS) && !string.IsNullOrWhiteSpace(horaIngresoINS))
             {
-                var ordenBL = new OrdenBl();
-                validacion5 = ordenBL.ObtenerFechasOrdenesValidadasCovid(idpaciente, dtIngresoINS);
+                validacion5 = new OrdenBl().ObtenerFechasOrdenesValidadasCovid(idpaciente, dtIngresoINS.ToShortDateString());
 
             }
+            string xCodigo = ordenBL.GetCodigoMuestraLineal(codigos);
 
-            return Json(new { val5 = validacion5 }, JsonRequestBehavior.AllowGet);
+            return Json(new { val5 = validacion5, cod = xCodigo }, JsonRequestBehavior.AllowGet);
         }
     }
 }
