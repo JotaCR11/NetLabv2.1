@@ -1213,7 +1213,7 @@ namespace BusinessLayer
             return orden;
         }
 
-        public bool ObtenerFechasOrdenesValidadasCovid(Guid idpaciente, DateTime dtIngresoINS)
+        public int ObtenerFechasOrdenesValidadasCovid(Guid idpaciente, string dtIngresoINS)
         {
             using (var ordenDal = new OrdenDal())
             {
@@ -1234,6 +1234,14 @@ namespace BusinessLayer
             using (var ordendal = new OrdenDal())
             {
                 ordendal.UpdateEESSorigenOrden(idOrden,idOrdenExamen, idEstablecimiento, idUsuario);
+            }
+        }
+
+        public string GetCodigoMuestraLineal(string codigos)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.GetCodigoMuestraLineal(codigos);
             }
         }
     }

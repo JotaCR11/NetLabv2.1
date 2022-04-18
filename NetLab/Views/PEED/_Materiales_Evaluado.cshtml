@@ -28,6 +28,14 @@
                             {
                                 <span class="text-success"><text style="font-style:italic;">P. vivax</text></span><br />
                             }
+                            @if (item.EspecieMEvaluado)
+                            {
+                                <span class="text-info" style="color:darkorange !important;"><text style="font-style:italic;">P. malariae</text></span><br />
+                            }
+                            @if (item.EspecieXEvaluado)
+                            {
+                                <span class="text-warning"><text style="font-style:italic;">P. ovale</text></span><br />
+                            }
                             @if (item.EspecieNegativoEvaluado)
                             {
                                 <span>Negativo</span>
@@ -53,7 +61,29 @@
                                 }
                                 if (item.EstadioVAEvaluado)
                                 {
-                                    <span class="text-success" title="Vivax Asexuado">Asexuado</span>
+                                    <span class="text-success" title="Vivax Asexuado">Asexuado</span><br />
+                                }
+                            }
+                            @if (item.EspecieMEvaluado)
+                            {
+                                if (item.EstadioMSEvaluado)
+                                {
+                                    <span class="text-info" style="color:darkorange !important;" title="Malariae Sexuado">Sexuado</span><br />
+                                }
+                                if (item.EstadioMAEvaluado)
+                                {
+                                    <span class="text-info" style="color:darkorange !important;" title="Malariae Asexuado">Asexuado</span><br />
+                                }
+                            }
+                            @if (item.EspecieXEvaluado)
+                            {
+                                if (item.EstadioXSEvaluado)
+                                {
+                                    <span class="text-warning" title="Ovale Sexuado">Sexuado</span><br />
+                                }
+                                if (item.EstadioXAEvaluado)
+                                {
+                                    <span class="text-warning" title="Ovale Asexuado">Asexuado</span><br />
                                 }
                             }
                         </td>
@@ -65,6 +95,14 @@
                             @if (item.DensidadVAEvaluado > 0)
                             {
                                 <span class="text-success" title="DENSIDAD VIVAX">@item.DensidadVAEvaluado</span><br />
+                            }
+                            @if (item.DensidadMAEvaluado > 0)
+                            {
+                                <span class="text-info" style="color:darkorange !important;" title="DENSIDAD MALARIAE">@item.DensidadMAEvaluado</span><br />
+                            }
+                            @if (item.DensidadXAEvaluado > 0)
+                            {
+                                <span class="text-warning" title="DENSIDAD OVALE">@item.DensidadXAEvaluado</span><br />
                             }
                         </td>
                         <td>
