@@ -46,11 +46,11 @@ namespace BusinessLayer
         /// <param name="tipoDocumento"></param>
         /// <param name="nroDocumento"></param>
         /// <returns></returns>
-        public List<Paciente> getPacientes(int pagina, int numRegPorPagima, int tipoDocumento, String nroDocumento, String apellidoPaterno, String apellidoMaterno)
+        public List<Paciente> getPacientes(int pagina, int numRegPorPagima, int tipoDocumento, String nroDocumento, String apellidoPaterno, String apellidoMaterno, int idUsuario)
         {
             using (var pacienteDal = new PacienteDal())
             {
-                var pacienteList = pacienteDal.GetPacientes(pagina, numRegPorPagima, tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno);
+                var pacienteList = pacienteDal.GetPacientes(pagina, numRegPorPagima, tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, idUsuario);
                 return pacienteList;
             }
         }
