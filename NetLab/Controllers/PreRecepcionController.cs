@@ -16,6 +16,19 @@ namespace NetLab.Controllers
         // GET: PreRecepcion
         public ActionResult Index()
         {
+            var usuarioBl = new UsuarioBl();
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 1))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "PreRecepcion-1-Index");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("prerecepcion/index")))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "PreRecepcion-1-Index-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             var listaBl = new ListaBl();
             var tipoDocumentoList = new List<SelectListItem>();
 
