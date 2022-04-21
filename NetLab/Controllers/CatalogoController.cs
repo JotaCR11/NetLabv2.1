@@ -25,6 +25,19 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, string search, int? busqueda)
         {
+            var usuarioBl = new UsuarioBl();
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 1))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Catalogo-1-Index");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("catalogo/index")))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Catalogo-1-Index-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             if ((page == null) && (search == null) && (busqueda == null))
                 return View();
             else
