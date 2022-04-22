@@ -302,5 +302,21 @@ namespace BusinessLayer
                 return laboratorioDal.InsertEstablecimiento(laboratorio);
             }
         }
+
+        public List<Core.Modelo.Establecimiento> CargarLogoRegional()
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<Core.Modelo.Establecimiento>().ToList();
+            }
+        }
+
+        public Core.Modelo.Establecimiento GetEstablecimientoId(int idEstablecimiento)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<Core.Modelo.Establecimiento>().Where(x => x.IdEstablecimiento == idEstablecimiento).FirstOrDefault();
+            }
+        }
     }
 }

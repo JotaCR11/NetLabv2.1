@@ -3736,5 +3736,60 @@ namespace DataLayer
 
             return respuesta;
         }
+
+        #region DatosNominalesNetlab1
+        public List<Enfermedad> GetEnfermedadesNet1()
+        {
+            var enfermedad = new List<Enfermedad>();
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1Bk"].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("usp_GetListaEnfermedades", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Enfermedad();
+                                obj.idEnfermedad = (int)reader["icodenfermedad"];
+                                obj.nombre = reader["sNombreEnfermedad"].ToString();
+                                enfermedad.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return enfermedad;
+        }
+        public DataTable BaseNetlab1(int iCodEnfermedad)
+        {
+            DataTable table = new DataTable();
+            using (var con = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1Bk"].ConnectionString))
+            using (var cmd = new SqlCommand("pNLS_DescargaBasexEnfermedadNetlabv1", con))
+            using (var da = new SqlDataAdapter(cmd))
+            {
+                cmd.Parameters.Add(new SqlParameter("@iCodEnfermedad", System.Data.SqlDbType.Int)).Value = iCodEnfermedad;
+                cmd.CommandType = CommandType.StoredProcedure;
+                da.Fill(table);
+            }
+            return table;
+        }
+        #endregion
     }
 }

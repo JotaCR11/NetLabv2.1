@@ -177,36 +177,53 @@ namespace NetLab.Controllers
         /// <param name="search"></param>
         /// <returns></returns>
         [HttpGet]
-        public ActionResult EditarLaboratorio(int id, int? page, string search)
+        public ActionResult EditarLaboratorio(int id)
         {
-            var laboratorio = _laboratorioBl.GetLaboratorioById(id);
+            var bl = new LaboratorioBl();
+            var laboratorio = bl.GetEstablecimientoId(id);
+            var institucion = bl.GetInstituciones();
+            var disa = bl.GetDISA();
+            var redes = bl.GetRed(laboratorio.idDisa);
+            var microredes = bl.GetMicroRed(laboratorio.idDisa, laboratorio.idRed);
+            //var red = bl.GetRed();
+            //var microred = bl.GetMicroRed();
+            ViewBag.Instituciones = institucion;
+            ViewBag.Disa = disa;
+            ViewBag.Red = redes;
+            ViewBag.Microred = microredes;
 
-            var model = new LaboratorioViewModels
-            {
-                Laboratorio = laboratorio
-            };
+            string rutaLogosEESS = System.Configuration.ConfigurationManager.AppSettings["rutaLogosEESS"];
+            string directory = rutaLogosEESS + id.ToString();
+            var files = Directory.GetFiles(directory);
+            //var laboratorio = _laboratorioBl.GetLaboratorioById(id);
 
-            ViewBag.page = page;
-            ViewBag.search = search;
-            ViewBag.codigoUnico = model.Laboratorio.CodigoUnico;
-            
-            @ViewBag.institucion = model.Laboratorio.nombreInstitucion;
-            @ViewBag.disa = model.Laboratorio.nombreDisa;
-            @ViewBag.red = model.Laboratorio.nombreRed;
-            @ViewBag.microred = model.Laboratorio.nombreMicroRED;
+            //var model = new LaboratorioViewModels
+            //{
+            //    Laboratorio = laboratorio
+            //};
 
-            Session["nombreInstitucion"] = model.Laboratorio.nombreInstitucion;
-            Session["nombreDisa"] = model.Laboratorio.nombreDisa;
-            Session["nombreRed"] = model.Laboratorio.nombreRed;
-            Session["nombreMicroRED"] = model.Laboratorio.nombreMicroRED;
-            Session["nombreDepartamento"] = model.Laboratorio.UbigeoLaboratorio.Departamento;
+            //ViewBag.page = page;
+            //ViewBag.search = search;
+            //ViewBag.codigoUnico = model.Laboratorio.CodigoUnico;
 
-            ViewBag.tipo = model.Laboratorio.tipo;
+            //@ViewBag.institucion = model.Laboratorio.nombreInstitucion;
+            //@ViewBag.disa = model.Laboratorio.nombreDisa;
+            //@ViewBag.red = model.Laboratorio.nombreRed;
+            //@ViewBag.microred = model.Laboratorio.nombreMicroRED;
 
-            ViewBag.categoria = model.Laboratorio.IdCategoria;
+            //Session["nombreInstitucion"] = model.Laboratorio.nombreInstitucion;
+            //Session["nombreDisa"] = model.Laboratorio.nombreDisa;
+            //Session["nombreRed"] = model.Laboratorio.nombreRed;
+            //Session["nombreMicroRED"] = model.Laboratorio.nombreMicroRED;
+            //Session["nombreDepartamento"] = model.Laboratorio.UbigeoLaboratorio.Departamento;
+
+            //ViewBag.tipo = model.Laboratorio.tipo;
+
+            //ViewBag.categoria = model.Laboratorio.IdCategoria;
 
             // return PartialView("_EditarLaboratorio", model);
-            return View("_EditarLaboratorio", model);
+            //return View("_EditarLaboratorio", model);
+            return View("_EditarLaboratorio", laboratorio);
         }
         /// <summary>
         /// Descripción: Controlador para realizar la edicion de los Establecimientos.
@@ -1154,18 +1171,43 @@ namespace NetLab.Controllers
                     }
                     valor = 2;
                 }
+                if (valor > 0)
+                {
+                    //Actualizar lista estatica de establecimientos
+                    StaticCache.RecargarLaboratorios();
+                }
                 return valor;
                 //int page = 1;
                 //string search = "";
                 //ViewBag.ocultaBoton = 1;
-                ////Actualizar lista estatica de establecimientos
-                //StaticCache.RecargarLaboratorios();
+
                 //return RedirectToAction("NuevoEESS", new { page, search });
             }
             catch (Exception ex)
             {
                 new Utilitario.bsPage().LogError(ex, "LogNetLab");
                 return valor;
+            }
+        }
+
+        public void CargarLogoRegional()
+        {
+            var bl = new LaboratorioBl();
+            var establecimiento = bl.CargarLogoRegional();
+            for (int i = 0; i < establecimiento.Count; i++)
+            {
+                if (establecimiento[i].logoReg !=null && establecimiento[i].logoReg.Length > 0)
+                {
+                    SaveFileFolder(establecimiento[i].logoReg, establecimiento[i].IdEstablecimiento, "LogoRegional");
+                }
+                if (establecimiento[i].logo != null && establecimiento[i].logo.Length > 0)
+                {
+                    SaveFileFolder(establecimiento[i].logo, establecimiento[i].IdEstablecimiento, "Logo");
+                }
+                if (establecimiento[i].sello != null && establecimiento[i].sello.Length > 0)
+                {
+                    SaveFileFolder(establecimiento[i].sello, establecimiento[i].IdEstablecimiento, "Sello");
+                }
             }
         }
     }
