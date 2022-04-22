@@ -597,7 +597,7 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 var resultado = new Dictionary<string, string>();
-                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0 and EspecieM = 1 or EspecieX = 1", idPanel);
+                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0 and (EspecieM = 1 or EspecieX = 1)", idPanel);
                 materiales.ForEach(x =>
                 {
                     var especie = x.EspecieM && x.EspecieX ? "P. malariae - P. ovale" : x.EspecieM ? "P. malariae" : "P. ovale";
