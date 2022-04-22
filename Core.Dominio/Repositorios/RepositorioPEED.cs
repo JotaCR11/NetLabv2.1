@@ -164,6 +164,7 @@ namespace Core.Dominio.Repositorios
                 panel.FechaRegistro = DateTime.Now;
                 panel.Estado = 1;
                 panel.EstadoEvaluacion = EstadoEvaluacion.Registrado;
+                panel.Version = 2;
                 db.Insert(panel);
                 //List<PEEDMaterial> materiales = new List<PEEDMaterial>();
                 //for (int i = 1; i < 21; i++)
@@ -1091,23 +1092,23 @@ namespace Core.Dominio.Repositorios
                         }
                         else
                         {
-                            item.DensidadPV = material.DensidadMAEvaluado <= (material.MaterialEvaluador.DensidadMA * 1.25) && material.DensidadMAEvaluado >= material.MaterialEvaluador.DensidadMA * 0.75 ? 1 : 0;
+                            item.DensidadPM = material.DensidadMAEvaluado <= (material.MaterialEvaluador.DensidadMA * 1.25) && material.DensidadMAEvaluado >= material.MaterialEvaluador.DensidadMA * 0.75 ? 1 : 0;
                         }
                     }
                     //4TO
                     if (material.MaterialEvaluador.DensidadXA == 0)
                     {
-                        item.DensidadPF = material.DensidadXAEvaluado == 0 ? (decimal?)null : 0;
+                        item.DensidadPX = material.DensidadXAEvaluado == 0 ? (decimal?)null : 0;
                     }
                     else
                     {
                         if (material.MaterialEvaluador.DensidadXA >= 1 && material.MaterialEvaluador.DensidadXA <= 50)
                         {
-                            item.DensidadPF = material.DensidadXAEvaluado >= 1 && material.DensidadXAEvaluado <= 75 ? 1 : 0;
+                            item.DensidadPX = material.DensidadXAEvaluado >= 1 && material.DensidadXAEvaluado <= 75 ? 1 : 0;
                         }
                         else
                         {
-                            item.DensidadPF = material.DensidadXAEvaluado <= (material.MaterialEvaluador.DensidadXA * 1.25) && material.DensidadXAEvaluado >= material.MaterialEvaluador.DensidadXA * 0.75 ? 1 : 0;
+                            item.DensidadPX = material.DensidadXAEvaluado <= (material.MaterialEvaluador.DensidadXA * 1.25) && material.DensidadXAEvaluado >= material.MaterialEvaluador.DensidadXA * 0.75 ? 1 : 0;
                         }
                     }
                 }
