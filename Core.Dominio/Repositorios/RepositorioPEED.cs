@@ -579,8 +579,10 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0 and EspecieF = 0 and EspecieV = 0 and EspecieNegativo = 0", idPanel);
-                return materiales.Any();
+                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0", idPanel); // and EspecieF = 0 and EspecieV = 0 and EspecieNegativo = 0", idPanel);
+                return materiales.Any(x => !x.EspecieF && !x.EspecieV && !x.EspecieNegativo && !x.EspecieM && !x.EspecieX);
+
+                    //return materiales.Any();
             }
         }
         //true: si existen materiales pendientes de ingresar resultados - UsuarioEvaluado
@@ -1045,6 +1047,8 @@ namespace Core.Dominio.Repositorios
                     (material.MaterialEvaluador.EstadioXA || material.MaterialEvaluador.EstadioXS ? "NP" : "NN")
                 };
 
+                //var test = Math.Round(Convert.ToDecimal(Convert.ToDecimal(item.EspecieSumaPP) / (Convert.ToDecimal(item.EspecieSumaPNNP) + Convert.ToDecimal(item.EspecieSumaPP))), 4);
+
                 if (item.ResultadoMatch == "PP")
                 {
                     if (material.MaterialEvaluador.DensidadVA == 0)
@@ -1116,6 +1120,7 @@ namespace Core.Dominio.Repositorios
                 resultados.Add(item);
             });
 
+            
             //Concordancia
             VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
             concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;
@@ -1124,8 +1129,8 @@ namespace Core.Dominio.Repositorios
             concordancia.LaboratorioEvaluado = labEvaluado;
             concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
             concordancia.Resultado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.ResultadoValor ? 1 : 0)) / 20, 4);
-            concordancia.Estadio = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.CEtValor.HasValue ? x.CEtValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
-            concordancia.Especie = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.EspecieValor.HasValue ? x.EspecieValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
+            concordancia.Estadio = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.CEtPromedio)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
+            concordancia.Especie = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.EspeciePromedio)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
             concordancia.Densidad = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.DensidadValor.HasValue ? x.DensidadValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
             //
 
