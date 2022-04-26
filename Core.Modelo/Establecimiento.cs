@@ -35,5 +35,17 @@ namespace Core.Modelo
                 return Peec.HasValue && Peec.Value == 2;
             }
         }
+        public byte[] logoReg { get; set; }
+        public byte[] logo { get; set; }
+        public byte[] sello { get; set; }
+        public string ubigeo { get; set; }
+        public int codigoInstitucion { get; set; }
+        public int idDisa { get; set; }
+        public int idRed { get; set; }
+        public int idMicroRed { get; set; }
+        public string Latitud { get; set; }
+        public string Longitud { get; set; }
+        public int idCategoria { get; set; }
+        public int estado { get; set; }
     }
 }
