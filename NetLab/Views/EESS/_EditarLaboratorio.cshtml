@@ -11,9 +11,24 @@
 <fieldset class="default">
     <legend class="default">Editar EESS/LAB</legend>
     <div class="form-group">
+        @Html.Label("Activo:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-1" })
+        <div class="col-xs-12 col-sm-8 col-md-3 col-lg-1">
+            @if (Model.estado == 1)
+            {
+                <input type="checkbox" id="estado" value="1"  checked/>
+            }
+            else
+            { 
+                <input type="checkbox" id="estado" value="0" />
+            }
+        </div>
+    </div>
+    <br />
+    <div class="form-group">
         @Html.Label("Código Unico:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-1" })
         <div class="col-xs-12 col-sm-8 col-md-3 col-lg-1">
             @Html.Label(Model.CodigoUnico)
+            <input hidden="hidden" id="CodigoUnico" value="@Model.CodigoUnico" />
         </div>
     </div>
     <br />
@@ -21,6 +36,7 @@
         @Html.Label("Nombre:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-1" })
         <div class="col-xs-12 col-sm-8 col-md-3 col-lg-4">
             @Html.Label(Model.Nombre)
+            <input hidden="hidden" id="Nombre" value="@Model.Nombre" />
         </div>
     </div>
     <br />
@@ -224,14 +240,16 @@
     <br />
     <div class="form-group">
         @Html.Label("Logo Regional", new { @class = "control-label col-md-1" })
-        @if (ViewBag.LogoRegional != null)
-        {
-            <img src="/Netlabv2/PruebaSaveLogos/983/LogoRegional.png" />
-        }
         <div class="col-md-3 divFileLogo">
             <input type="file" id="LogoRegional" name="LogoRegional" accept=".png" />
             <textarea id="base64LogoRegional" rows="1" style="display:none"></textarea>
         </div>
+        <br />
+        @if (@ViewBag.LogoRegional != "")
+        {
+            <img src="@ViewBag.LogoRegional" />
+        }
+
     </div>
     <br />
     <div class="form-group">
@@ -240,6 +258,11 @@
             <input type="file" id="Logo" name="Logo" accept=".png" />
             <textarea id="base64Logo" rows="1" style="display:none"></textarea>
         </div>
+        <br />
+        @if (@ViewBag.Logo != "")
+        {
+            <img src="@ViewBag.Logo" />
+        }
     </div>
     <br />
     <div class="form-group">
@@ -248,8 +271,19 @@
             <input type="file" id="Sello" name="Sello" accept=".png" />
             <textarea id="base64Sello" rows="1" style="display:none"></textarea>
         </div>
+        <br />
+        @if (@ViewBag.Sello != "")
+        {
+            <img src="@ViewBag.Sello" width="100" height="100" />
+        }
     </div>
     <br />
+    <div class="form-group">
+        <div class="col-md-offset-4 col-md-7">
+            <button type="button" class="btn btn-primary" onclick="EditarDatosEess('@Model.IdEstablecimiento')">Editar</button>
+            @Html.ActionLink("Retroceder", "Index", new { ViewBag.page, ViewBag.search }, new { @class = "btn-link" })
+        </div>
+    </div>
 </fieldset>
 
 @section Scripts {

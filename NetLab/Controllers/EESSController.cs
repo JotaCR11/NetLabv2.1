@@ -192,15 +192,9 @@ namespace NetLab.Controllers
             ViewBag.Red = redes;
             ViewBag.Microred = microredes;
 
-            string rutaLogosEESS = System.Configuration.ConfigurationManager.AppSettings["rutaLogosEESS"];
-            string directory = rutaLogosEESS + id.ToString();
-            var files = Directory.GetFiles(directory);
-            //var laboratorio = _laboratorioBl.GetLaboratorioById(id);
-
-            //var model = new LaboratorioViewModels
-            //{
-            //    Laboratorio = laboratorio
-            //};
+            ViewBag.LogoRegional = GetImageEESS(id, "LogoRegional.png");
+            ViewBag.Logo = GetImageEESS(id, "Logo.png");
+            ViewBag.Sello = GetImageEESS(id, "Sello.png");
 
             //ViewBag.page = page;
             //ViewBag.search = search;
@@ -1208,6 +1202,74 @@ namespace NetLab.Controllers
                 {
                     SaveFileFolder(establecimiento[i].sello, establecimiento[i].IdEstablecimiento, "Sello");
                 }
+            }
+        }
+        public string GetImageEESS(int id, string img)
+        {
+            string itemRuta = System.Configuration.ConfigurationManager.AppSettings["rutaLogosEESS"];
+            string ruta = "";
+            string imageDataURL = "";
+            if (System.IO.File.Exists(Path.Combine(itemRuta, id.ToString(), img)))
+            {
+                ruta = Path.Combine(itemRuta, id.ToString(), img);
+                byte[] fileBytes = System.IO.File.ReadAllBytes(ruta);
+                string imageBase64Data = Convert.ToBase64String(fileBytes);
+                imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+            }
+            return imageDataURL;
+        }
+
+        public int EditarEESS(string IdEstablecimiento, string CodigoUnico, string Nombre, string clasificacion, string ubigeo,
+            string Direccion, string CodigoInstitucion, string CodigoDisa, string CodigoRed, string CodigoMicroRed,
+            string CodigoCategoria, string Latitud, string Longitud, string IdLabIns, string LogoRegional, string Logo,
+            string Sello, string Estado)
+        {
+            int valor = 0;
+            try
+            {
+                var Lab = new Laboratorio
+                {
+                    IdLaboratorio = int.Parse(IdEstablecimiento),
+                    CodigoInstitucion = int.Parse(CodigoInstitucion),
+                    CodigoUnico = CodigoUnico,
+                    Nombre = Nombre,
+                    clasificacion = clasificacion,
+                    Ubigeo = ubigeo,
+                    Direccion = Direccion,
+                    IdDisa = CodigoDisa.Trim(),
+                    IdRed = CodigoRed.Trim(),
+                    IdMicroRed = CodigoMicroRed.Trim(),
+                    IdCategoria = int.Parse(CodigoCategoria),
+                    Latitud = Latitud,
+                    Longitud = Longitud,
+                    IdLabIns = int.Parse(IdLabIns),
+                    IdUsuarioEdicion = Logueado.idUsuario,
+                    Estado = Convert.ToInt32(Estado)
+                };
+                _laboratorioBl.UpdateEstablecimiento(Lab);
+                StaticCache.RecargarLaboratorios();
+                if (!string.IsNullOrEmpty(LogoRegional))
+                {
+                    Lab.LogoRegional = Convert.FromBase64String(LogoRegional);
+                    SaveFileFolder(Lab.LogoRegional, Lab.IdLaboratorio, "LogoRegional");
+                }
+                if (!string.IsNullOrEmpty(Logo))
+                {
+                    Lab.Logo = Convert.FromBase64String(Logo);
+                    SaveFileFolder(Lab.Logo, Lab.IdLaboratorio, "Logo");
+                }
+                if (!string.IsNullOrEmpty(Sello))
+                {
+                    Lab.Sello = Convert.FromBase64String(Sello);
+                    SaveFileFolder(Lab.Sello, Lab.IdLaboratorio, "Sello");
+                }
+                valor = 1;
+                return valor;
+            }
+            catch (Exception ex)
+            {
+                new Utilitario.bsPage().LogError(ex, "LogNetLab");
+                return valor;
             }
         }
     }

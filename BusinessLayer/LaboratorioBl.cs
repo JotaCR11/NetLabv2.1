@@ -318,5 +318,13 @@ namespace BusinessLayer
                 return db.Query<Core.Modelo.Establecimiento>().Where(x => x.IdEstablecimiento == idEstablecimiento).FirstOrDefault();
             }
         }
+
+        public void UpdateEstablecimiento(Laboratorio laboratorio)
+        {
+            using (var laboratorioDal = new LaboratorioDal())
+            {
+                laboratorioDal.UpdateEstablecimiento(laboratorio);
+            }
+        }
     }
 }

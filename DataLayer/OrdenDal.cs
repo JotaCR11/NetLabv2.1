@@ -3782,9 +3782,13 @@ namespace DataLayer
             DataTable table = new DataTable();
             using (var con = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1Bk"].ConnectionString))
             using (var cmd = new SqlCommand("pNLS_DescargaBasexEnfermedadNetlabv1", con))
+            //using (var con = new SqlConnection(ConfigurationManager.ConnectionStrings["DefaultConnectionProd"].ConnectionString))
+            //using (var cmd = new SqlCommand("pNLS_DescargaDatosArbovirosisArnold", con))
             using (var da = new SqlDataAdapter(cmd))
             {
-                cmd.Parameters.Add(new SqlParameter("@iCodEnfermedad", System.Data.SqlDbType.Int)).Value = iCodEnfermedad;
+                cmd.Parameters.Add(new SqlParameter("@idEnfermedad", System.Data.SqlDbType.Int)).Value = iCodEnfermedad;
+                cmd.Parameters.Add(new SqlParameter("@fechaInicio", System.Data.SqlDbType.Date)).Value = "01-01-2022";
+                cmd.Parameters.Add(new SqlParameter("@fechafin", System.Data.SqlDbType.Date)).Value = "26-04-2022";
                 cmd.CommandType = CommandType.StoredProcedure;
                 da.Fill(table);
             }

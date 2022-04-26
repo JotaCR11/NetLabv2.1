@@ -35,12 +35,14 @@ namespace FichasNetLab
             SqlConnection conn1 = new SqlConnection("Data Source=S2K17STD01;Initial Catalog=NetlabDiarioCNSP;user=usernetlabv2; password=n3tlab2016*; Persist Security Info=false;MultipleActiveResultSets=True; Connect Timeout=9000");
             SqlConnection conn2 = new SqlConnection("Data Source=200.123.21.193;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=$N3tlabv2$*; Persist Security Info=false;MultipleActiveResultSets=True; Connect Timeout=9000");
             SqlConnection conn3 = new SqlConnection("Data Source=200.123.21.198;Initial Catalog=Netlab_Consultas; user=userSisNetlab; password=$N3tlabv2$*; Persist Security Info=false;MultipleActiveResultSets=True; Connect Timeout=9000");
-
+            string sql = "delete from TblPruebaRegistro";
             var netlab = new List<netlab>
             {
                 new netlab{ version = 1, conexion = conn1, idEnfermedad = 13, stored = "pNLS_DescargaBasexEnfermedadNetlabv1" },
                 new netlab{ version = 2, conexion = conn2, idEnfermedad = 1005683, stored = "pNLS_DescargaDatosArbovirosisArnold" }
             };
+            SqlCommand cmd = new SqlCommand(sql, conn3);
+            cmd.ExecuteNonQuery();
 
             for (int i = 0; i < netlab.Count; i++)
             {

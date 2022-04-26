@@ -22,5 +22,6 @@ namespace BusinessLayer.Interfaces
 
         List<LaboratorioVMSelect> GetLaboratoriossStaticCache();
         int InsertEstablecimiento(Laboratorio laboratorio);
+        void UpdateEstablecimiento(Laboratorio laboratorio);
     }
 }

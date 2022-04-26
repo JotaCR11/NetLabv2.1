@@ -1837,7 +1837,7 @@ namespace NetLab.Controllers
                 {
                     if (dt.Rows.Count > 0)
                     {
-                        dt.TableName = "Datos Nominales";
+                        dt.TableName = "Datos Nominales2";
                         using (XLWorkbook wb = new XLWorkbook())
                         {
                             wb.Worksheets.Add(dt);
