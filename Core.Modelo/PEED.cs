@@ -676,10 +676,25 @@ namespace Core.Modelo
                 {
                     if (ResultadoMatch == "PP")
                     {
-                        var dvsuma = (DensidadPV.HasValue ? DensidadPV.Value : 0) + (DensidadPF.HasValue ? DensidadPF.Value : 0) + (DensidadPM.HasValue ? DensidadPM.Value : 0) + (DensidadPX.HasValue ? DensidadPX.Value : 0);
-                        //var dvconteo = (DensidadPV.HasValue ? 1 : 0) + (DensidadPF.HasValue ? 1 : 0) + (DensidadPM.HasValue ? 1 : 0) + (DensidadPX.HasValue ? 1 : 0);
+                        var dvsuma = (DensidadPV.HasValue ? DensidadPV.Value : 0) + (DensidadPF.HasValue ? DensidadPF.Value : 0);
 
                         return Math.Round(Convert.ToDecimal(dvsuma), 4);
+                    }
+
+                    return null;
+                }
+                set { }
+            }
+            public decimal? DensidadValorVersion2
+            {
+                get
+                {
+                    if (ResultadoMatch == "PP")
+                    {
+                        var dvsuma = (DensidadPV.HasValue ? DensidadPV.Value : 0) + (DensidadPF.HasValue ? DensidadPF.Value : 0) + (DensidadPM.HasValue ? DensidadPM.Value : 0) + (DensidadPX.HasValue ? DensidadPX.Value : 0);
+                        var dvconteo = (DensidadPV.HasValue ? 1 : 0) + (DensidadPF.HasValue ? 1 : 0) + (DensidadPM.HasValue ? 1 : 0) + (DensidadPX.HasValue ? 1 : 0);
+
+                        return Math.Round(Convert.ToDecimal(dvsuma) / Convert.ToDecimal(dvconteo), 4);
                     }
 
                     return null;

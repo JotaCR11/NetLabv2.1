@@ -713,7 +713,8 @@ namespace Core.Dominio.Repositorios
             //si no existe, generar resultados, guardarlos en BD(estado = 1) y retornar
             if (resultado.IdPanelLaboratorio == 0)
             {
-                if (panellab.FechaRegistro.HasValue && panellab.FechaRegistro.Value.Year <= 2022 && panellab.FechaRegistro.Value.Month < 4)
+                var fechalimite = new DateTime(2022, 4, 1);//colocar en webconfig, podria variar
+                if (panellab.FechaRegistro.HasValue && panellab.FechaRegistro.Value <= fechalimite)
                 {
                     var tuple = ObtenerResultadosDePanel(idPanelLaboratorio);
                     resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple);
@@ -1136,7 +1137,7 @@ namespace Core.Dominio.Repositorios
             concordancia.Resultado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.ResultadoValor ? 1 : 0)) / 20, 4);
             concordancia.Estadio = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.CEtPromedio)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
             concordancia.Especie = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.EspeciePromedio)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
-            concordancia.Densidad = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.DensidadValor.HasValue ? x.DensidadValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
+            concordancia.Densidad = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.DensidadValorVersion2.HasValue ? x.DensidadValorVersion2.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
             //
 
             //
