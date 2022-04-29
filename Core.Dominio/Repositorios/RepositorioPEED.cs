@@ -817,6 +817,11 @@ namespace Core.Dominio.Repositorios
                     }
                 }
 
+                //var dvsuma = (item.DensidadPV.HasValue ? item.DensidadPV.Value : 0) + (item.DensidadPF.HasValue ? item.DensidadPF.Value : 0) + (item.DensidadPM.HasValue ? item.DensidadPM.Value : 0) + (item.DensidadPX.HasValue ? item.DensidadPX.Value : 0);
+                //var dvconteo = (item.DensidadPV.HasValue ? 1 : 0) + (item.DensidadPF.HasValue ? 1 : 0) + (item.DensidadPM.HasValue ? 1 : 0) + (item.DensidadPX.HasValue ? 1 : 0);
+
+                //var testt =  Math.Round(Convert.ToDecimal(dvsuma) / Convert.ToDecimal(dvconteo), 4);
+
                 resultados.Add(item);
             });
 
