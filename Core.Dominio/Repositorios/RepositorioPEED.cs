@@ -713,7 +713,7 @@ namespace Core.Dominio.Repositorios
             //si no existe, generar resultados, guardarlos en BD(estado = 1) y retornar
             if (resultado.IdPanelLaboratorio == 0)
             {
-                if (panellab.FechaRegistro.HasValue && panellab.FechaRegistro.Value.Year < 2022 && panellab.FechaRegistro.Value.Month < 4)
+                if (panellab.FechaRegistro.HasValue && panellab.FechaRegistro.Value.Year <= 2022 && panellab.FechaRegistro.Value.Month < 4)
                 {
                     var tuple = ObtenerResultadosDePanel(idPanelLaboratorio);
                     resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple);
