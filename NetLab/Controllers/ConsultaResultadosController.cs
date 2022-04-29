@@ -1825,5 +1825,29 @@ namespace NetLab.Controllers
             return View("ConsultaResultadosMinsaCentral", pageOfPacientes);
         }
 
+        public void BaseNetlab1()
+        {
+            var dal = new OrdenDal();
+            var enfermedad = new List<Enfermedad>();
+            enfermedad = dal.GetEnfermedadesNet1();
+            for (int i = 0; i < enfermedad.Count; i++)
+            {
+                DataTable dt = dal.BaseNetlab1(enfermedad[i].idEnfermedad);
+                if (dt != null)
+                {
+                    if (dt.Rows.Count > 0)
+                    {
+                        dt.TableName = "Datos Nominales2";
+                        using (XLWorkbook wb = new XLWorkbook())
+                        {
+                            wb.Worksheets.Add(dt);
+                            wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                            wb.Style.Font.Bold = true;
+                            wb.SaveAs("E:\\PruebaExcel\\" + enfermedad[i].nombre.Trim() + ".xlsx");
+                        }
+                    }
+                }
+            }
+        }
     }
 }
