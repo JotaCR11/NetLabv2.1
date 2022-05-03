@@ -36,5 +36,7 @@ namespace Model
         public int IdLabIns { get; set; }
         public int idCategoria { get; set; }
         public string telefono { get; set; }
+
+        public string NombreDisa { get; set; }
     }
 }

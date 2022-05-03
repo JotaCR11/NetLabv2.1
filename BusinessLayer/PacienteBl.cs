@@ -76,7 +76,7 @@ namespace BusinessLayer
         /// <param name="nroDocumento"></param>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public List<Paciente> getPacientes(int pagina, int numRegPorPagima, int tipoDocumento, String nroDocumento, ref int flag)
+        public List<Paciente> getPacientes(int pagina, int numRegPorPagima, int tipoDocumento, String nroDocumento, ref int flag, int idUsuario)
         {
             using (var pacienteDal = new PacienteDal())
             {
@@ -89,7 +89,7 @@ namespace BusinessLayer
                 }
 
                 //Se busca el Paciente en BD
-                var pacienteList = pacienteDal.GetPacientes(pagina, numRegPorPagima, tipoDocumento, nroDocumento, "", "");
+                var pacienteList = pacienteDal.GetPacientes(pagina, numRegPorPagima, tipoDocumento, nroDocumento, "", "", idUsuario);
                 flag = 0;
                 var existeDiferencia = false;
                 if (pacienteList.Count == 1 && persona != null)
@@ -747,6 +747,13 @@ namespace BusinessLayer
             using (var pacienteDal = new PacienteDal())
             {
                 return pacienteDal.ResultadosConsultaExternaPacienteMINSA(idPaciente, idUsuario);
+            }
+        }
+        public List<Paciente> BuscarHistorialPacientePlanillaINS(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.BuscarHistorialPacientePlanillaINS(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, idUsuario);
             }
         }
     }

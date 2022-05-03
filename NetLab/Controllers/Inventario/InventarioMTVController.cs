@@ -14,6 +14,7 @@ using System.Globalization;
 using System.Collections.Generic;
 using System.Web;
 using System.IO;
+using System.Configuration;
 
 namespace NetLab.Controllers
 {
@@ -85,18 +86,19 @@ namespace NetLab.Controllers
         [HttpPost]
         public ActionResult CrearSolicitudMTV(HttpPostedFileBase imgSolicitud, string codigoSolicitud, string canitdadSolicitudMTV, string PECOSA)
         {
-            //CAmbiar Ruta con la del servidor
-            var serverPath = "D:\\InventarioMTV";
-            var fileName = "";
-
+            var rutaServidor = ConfigurationManager.AppSettings["rutaFichasDev"];
+            //Cambiar Ruta con la del servidor
+            var serverPath = rutaServidor + "\\ImgSolicitud\\";
+            var fileName = Guid.NewGuid();
+            var extension = imgSolicitud.FileName;
             if (imgSolicitud.ContentLength > 0)
             { 
                 if (!Directory.Exists(serverPath))
                 {
                     Directory.CreateDirectory(serverPath);
                 }
-                fileName = Path.GetFileName(imgSolicitud.FileName);
-                var path = Path.Combine(serverPath, fileName);
+                var path = Path.Combine(serverPath, fileName.ToString() + System.IO.Path.GetExtension(imgSolicitud.FileName));
+
                 imgSolicitud.SaveAs(path);
                 var oSolicitudMTV = new SolicitudMTV()
                 {
@@ -105,8 +107,9 @@ namespace NetLab.Controllers
                     fechaEnvioSolicitudMTV = DateTime.Now,
                     idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento,
                     IdUsuarioRegistro = Logueado.idUsuario,
-                    imgSolicitud = path,
-                    Pecosa = PECOSA == "on" ? 1 : 0
+                    imgSolicitud2 = fileName ,
+                    Pecosa = PECOSA == "on" ? 1 : 0,
+                    rutaImg = path
                 };
                 _IinventarioBL.RegistrarSolicitudMTV(oSolicitudMTV);
             }

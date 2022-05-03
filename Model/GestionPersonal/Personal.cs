@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.Mvc;
 
 namespace Model.GestionPersonal
 {
@@ -37,6 +38,14 @@ namespace Model.GestionPersonal
         public string nroTelefonoCelular { get; set; }
         [Display(Name = "Email:")]
         public string email { get; set; }
+        [Display(Name = "Profesión:")]
+        public int profesion { get; set; }
+
+        [Display(Name = "Fecha Ingreso:")]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
+        [Required]
+        [AllowHtml]
+        public DateTime fechaIngreso{ get; set; }
         public List<ArchivoPersonal> listaArchivoPersonal { get; set; }
         //
         public List<PersonalConocimiento> personalConocimientoList { get; set; }
@@ -122,5 +131,15 @@ namespace Model.GestionPersonal
         public int idEstablecimiento { get; set; }
         public string idsPersonalInduccion { get; set; }
         public Guid idPersonalInduccion { get; set; }
+    }
+    [Serializable]
+    public class InduccionPDF
+    {
+        public string NombrePersonal { get; set; }
+        public string Profesion { get; set; }
+        public string fechaIngreso { get; set; }
+        public string fechaActividadGeneral { get; set; }
+        public string fechaActividadEspecifica { get; set; }
+        public string aprobadoPor { get; set; }        
     }
 }
