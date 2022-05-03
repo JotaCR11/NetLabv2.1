@@ -1879,7 +1879,7 @@ namespace NetLab.Controllers
             ViewBag.notFound = "No se encontraron resultados";
             //ViewBag.NroDocumento = NroDocumento;
             ViewBag.tipo = tipoPage;
-            return View("ConsultaExternaResultadoPlanillaINS", pageOfPacientes);
+            return View("ConsultaExternaResultadoPlanillaINS", pageOfPacientes); 
         }
 
     }
