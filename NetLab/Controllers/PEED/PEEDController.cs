@@ -31,6 +31,7 @@ namespace NetLab.Controllers
         string userName = ConfigurationManager.AppSettings["usuario"];
         string password = ConfigurationManager.AppSettings["password"];
         string dominio = ConfigurationManager.AppSettings["dominio"];
+        bool nuevaversion = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["peedmalarianuevaversion"]) ? false : bool.Parse(ConfigurationManager.AppSettings["peedmalarianuevaversion"]);
         public PEEDController(IRepositorioPEED repoPEED)
         {
             _repoPEED = repoPEED;
@@ -183,7 +184,7 @@ namespace NetLab.Controllers
         {
             model.UsuarioRegistro = Logueado.idUsuario;
             model.EstadoEvaluacion = EstadoEvaluacion.Registrado;
-            _repoPEED.AgregarPanel(model, EstablecimientoSeleccionado.IdEstablecimiento);
+            _repoPEED.AgregarPanel(model, EstablecimientoSeleccionado.IdEstablecimiento, nuevaversion ? 2 : 1);
             return RedirectToAction("ObtenerPaneles", new { idEvaluacion = model.IdEvaluacion, inicial = true, filtro = string.Empty });
         }
 
@@ -406,7 +407,7 @@ namespace NetLab.Controllers
         public ActionResult VerReporteResultado(int idPanel)
         {
             //var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
-            var resultado = _repoPEED.ObtenerResultados(idPanel);
+            var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = resultado.Item1ResultadoCR;
@@ -426,7 +427,7 @@ namespace NetLab.Controllers
             }
 
             //var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
-            var resultado = _repoPEED.ObtenerResultados(idPanel);
+            var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
             //var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabInternacional = resultado.LabInternacional;//panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = resultado.Item1ResultadoCR;//string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
@@ -484,7 +485,7 @@ namespace NetLab.Controllers
 
         public ActionResult SeeResultsReport(int idPanel)
         {
-            var resultado = _repoPEED.ObtenerResultados(idPanel);
+            var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = resultado.Item1ResultadoCR;//string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
@@ -498,7 +499,7 @@ namespace NetLab.Controllers
         }
         public ActionResult DownloadResultsReport(int idPanel)
         {
-            var resultado = _repoPEED.ObtenerResultados(idPanel);
+            var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = resultado.Item1ResultadoCR;//string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");

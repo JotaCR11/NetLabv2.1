@@ -10,7 +10,7 @@ namespace Core.Dominio.Interfaces
     public interface IRepositorioPEED
     {
         void AgregarMaterial(PEEDMaterial material);
-        void AgregarPanel(PEEDPanel panel, int idEstablecimientoUsuario);
+        void AgregarPanel(PEEDPanel panel, int idEstablecimientoUsuario, int version);
         void AgregarEvaluacion(PEEDEvaluacion evaluacion);
 
         List<PEEDEvaluacion> ObtenerEvaluaciones(int idEstablecimientoUsuario);
@@ -36,7 +36,7 @@ namespace Core.Dominio.Interfaces
         bool VerificarIngresoResultados(int idPanel);
         bool VerificarIngresoResultadosEvaluado(int idPanel);
         Dictionary<string, string> ObtenerMaterialesMalariaeOvale(int idPanel);
-        PEEDResultadoCabecera ObtenerResultados(int idPanelLaboratorio);
+        PEEDResultadoCabecera ObtenerResultados(int idPanelLaboratorio, bool nuevaversion);
         Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>> ObtenerResultadosDePanel(int idPanelLaboratorio);
         List<PEEDPanelLaboratorio> ObtenerLaboratoriosEvaluadosPorPanel(int idPanel);
         void AsignarLaboratorioAPanel(VMPEED.PEEDPanelLaboratorioVM panelLab);
