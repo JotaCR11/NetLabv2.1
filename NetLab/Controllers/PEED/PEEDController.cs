@@ -405,13 +405,14 @@ namespace NetLab.Controllers
 
         public ActionResult VerReporteResultado(int idPanel)
         {
-            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+            //var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+            var resultado = _repoPEED.ObtenerResultados(idPanel);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
-            string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100);
-            string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100);
-            string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100);
-            string cd = string.Format("{0:0.##}", resultado.Item1.Densidad * 100);
+            string cr = resultado.Item1ResultadoCR;
+            string ce = resultado.Item1EspecieCE;
+            string cet = resultado.Item1EstadioCET;
+            string cd = resultado.Item1DensidadCD;
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;// JsonConvert.SerializeObject(datos);
@@ -483,13 +484,13 @@ namespace NetLab.Controllers
 
         public ActionResult SeeResultsReport(int idPanel)
         {
-            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+            var resultado = _repoPEED.ObtenerResultados(idPanel);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
-            string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100);
-            string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100);
-            string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100);
-            string cd = string.Format("{0:0.##}", resultado.Item1.Densidad * 100);
+            string cr = resultado.Item1ResultadoCR;//string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
+            string ce = resultado.Item1EspecieCE;//string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
+            string cet = resultado.Item1EstadioCET; //string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
+            string cd = resultado.Item1DensidadCD;//string.Format("{0:0.##}", resultado.Item1.Densidad * 100).Replace(",", ".");
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;// JsonConvert.SerializeObject(datos);
@@ -497,13 +498,13 @@ namespace NetLab.Controllers
         }
         public ActionResult DownloadResultsReport(int idPanel)
         {
-            var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
+            var resultado = _repoPEED.ObtenerResultados(idPanel);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
-            string cr = string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
-            string ce = string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
-            string cet = string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
-            string cd = string.Format("{0:0.##}", resultado.Item1.Densidad * 100).Replace(",", ".");
+            string cr = resultado.Item1ResultadoCR;//string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
+            string ce = resultado.Item1EspecieCE;//string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
+            string cet = resultado.Item1EstadioCET; //string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
+            string cd = resultado.Item1DensidadCD;//string.Format("{0:0.##}", resultado.Item1.Densidad * 100).Replace(",", ".");
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
@@ -516,7 +517,7 @@ namespace NetLab.Controllers
 
             return new ViewAsPdf("_ReporteResultadoEN", resultado)
             {
-                FileName = string.Format("Results-Report-EQAP-Malaria-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+                FileName = string.Format("Results-Report-EQAP-Malaria-{0}-{1}.pdf", resultado.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
                 PageSize = Size.A4,
                 PageOrientation = Orientation.Portrait,
                 PageMargins = new Margins(2, 10, 30, 10),

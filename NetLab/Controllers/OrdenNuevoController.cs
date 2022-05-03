@@ -418,7 +418,7 @@ namespace NetLab.Controllers
                 validacion5 = new OrdenBl().ObtenerFechasOrdenesValidadasCovid(idpaciente, dtIngresoINS.ToShortDateString());
 
             }
-            string xCodigo = ordenBL.GetCodigoMuestraLineal(codigos);
+            string xCodigo = new OrdenBl().GetCodigoMuestraLineal(codigos);
 
             return Json(new { val5 = validacion5, cod = xCodigo }, JsonRequestBehavior.AllowGet);
         }

@@ -177,36 +177,47 @@ namespace NetLab.Controllers
         /// <param name="search"></param>
         /// <returns></returns>
         [HttpGet]
-        public ActionResult EditarLaboratorio(int id, int? page, string search)
+        public ActionResult EditarLaboratorio(int id)
         {
-            var laboratorio = _laboratorioBl.GetLaboratorioById(id);
+            var bl = new LaboratorioBl();
+            var laboratorio = bl.GetEstablecimientoId(id);
+            var institucion = bl.GetInstituciones();
+            var disa = bl.GetDISA();
+            var redes = bl.GetRed(laboratorio.idDisa);
+            var microredes = bl.GetMicroRed(laboratorio.idDisa, laboratorio.idRed);
+            //var red = bl.GetRed();
+            //var microred = bl.GetMicroRed();
+            ViewBag.Instituciones = institucion;
+            ViewBag.Disa = disa;
+            ViewBag.Red = redes;
+            ViewBag.Microred = microredes;
 
-            var model = new LaboratorioViewModels
-            {
-                Laboratorio = laboratorio
-            };
+            ViewBag.LogoRegional = GetImageEESS(id, "LogoRegional.png");
+            ViewBag.Logo = GetImageEESS(id, "Logo.png");
+            ViewBag.Sello = GetImageEESS(id, "Sello.png");
 
-            ViewBag.page = page;
-            ViewBag.search = search;
-            ViewBag.codigoUnico = model.Laboratorio.CodigoUnico;
-            
-            @ViewBag.institucion = model.Laboratorio.nombreInstitucion;
-            @ViewBag.disa = model.Laboratorio.nombreDisa;
-            @ViewBag.red = model.Laboratorio.nombreRed;
-            @ViewBag.microred = model.Laboratorio.nombreMicroRED;
+            //ViewBag.page = page;
+            //ViewBag.search = search;
+            //ViewBag.codigoUnico = model.Laboratorio.CodigoUnico;
 
-            Session["nombreInstitucion"] = model.Laboratorio.nombreInstitucion;
-            Session["nombreDisa"] = model.Laboratorio.nombreDisa;
-            Session["nombreRed"] = model.Laboratorio.nombreRed;
-            Session["nombreMicroRED"] = model.Laboratorio.nombreMicroRED;
-            Session["nombreDepartamento"] = model.Laboratorio.UbigeoLaboratorio.Departamento;
+            //@ViewBag.institucion = model.Laboratorio.nombreInstitucion;
+            //@ViewBag.disa = model.Laboratorio.nombreDisa;
+            //@ViewBag.red = model.Laboratorio.nombreRed;
+            //@ViewBag.microred = model.Laboratorio.nombreMicroRED;
 
-            ViewBag.tipo = model.Laboratorio.tipo;
+            //Session["nombreInstitucion"] = model.Laboratorio.nombreInstitucion;
+            //Session["nombreDisa"] = model.Laboratorio.nombreDisa;
+            //Session["nombreRed"] = model.Laboratorio.nombreRed;
+            //Session["nombreMicroRED"] = model.Laboratorio.nombreMicroRED;
+            //Session["nombreDepartamento"] = model.Laboratorio.UbigeoLaboratorio.Departamento;
 
-            ViewBag.categoria = model.Laboratorio.IdCategoria;
+            //ViewBag.tipo = model.Laboratorio.tipo;
+
+            //ViewBag.categoria = model.Laboratorio.IdCategoria;
 
             // return PartialView("_EditarLaboratorio", model);
-            return View("_EditarLaboratorio", model);
+            //return View("_EditarLaboratorio", model);
+            return View("_EditarLaboratorio", laboratorio);
         }
         /// <summary>
         /// Descripción: Controlador para realizar la edicion de los Establecimientos.
@@ -1154,13 +1165,106 @@ namespace NetLab.Controllers
                     }
                     valor = 2;
                 }
+                if (valor > 0)
+                {
+                    //Actualizar lista estatica de establecimientos
+                    StaticCache.RecargarLaboratorios();
+                }
                 return valor;
                 //int page = 1;
                 //string search = "";
                 //ViewBag.ocultaBoton = 1;
-                ////Actualizar lista estatica de establecimientos
-                //StaticCache.RecargarLaboratorios();
+
                 //return RedirectToAction("NuevoEESS", new { page, search });
+            }
+            catch (Exception ex)
+            {
+                new Utilitario.bsPage().LogError(ex, "LogNetLab");
+                return valor;
+            }
+        }
+
+        public void CargarLogoRegional()
+        {
+            var bl = new LaboratorioBl();
+            var establecimiento = bl.CargarLogoRegional();
+            for (int i = 0; i < establecimiento.Count; i++)
+            {
+                if (establecimiento[i].logoReg !=null && establecimiento[i].logoReg.Length > 0)
+                {
+                    SaveFileFolder(establecimiento[i].logoReg, establecimiento[i].IdEstablecimiento, "LogoRegional");
+                }
+                if (establecimiento[i].logo != null && establecimiento[i].logo.Length > 0)
+                {
+                    SaveFileFolder(establecimiento[i].logo, establecimiento[i].IdEstablecimiento, "Logo");
+                }
+                if (establecimiento[i].sello != null && establecimiento[i].sello.Length > 0)
+                {
+                    SaveFileFolder(establecimiento[i].sello, establecimiento[i].IdEstablecimiento, "Sello");
+                }
+            }
+        }
+        public string GetImageEESS(int id, string img)
+        {
+            string itemRuta = System.Configuration.ConfigurationManager.AppSettings["rutaLogosEESS"];
+            string ruta = "";
+            string imageDataURL = "";
+            if (System.IO.File.Exists(Path.Combine(itemRuta, id.ToString(), img)))
+            {
+                ruta = Path.Combine(itemRuta, id.ToString(), img);
+                byte[] fileBytes = System.IO.File.ReadAllBytes(ruta);
+                string imageBase64Data = Convert.ToBase64String(fileBytes);
+                imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+            }
+            return imageDataURL;
+        }
+
+        public int EditarEESS(string IdEstablecimiento, string CodigoUnico, string Nombre, string clasificacion, string ubigeo,
+            string Direccion, string CodigoInstitucion, string CodigoDisa, string CodigoRed, string CodigoMicroRed,
+            string CodigoCategoria, string Latitud, string Longitud, string IdLabIns, string LogoRegional, string Logo,
+            string Sello, string Estado)
+        {
+            int valor = 0;
+            try
+            {
+                var Lab = new Laboratorio
+                {
+                    IdLaboratorio = int.Parse(IdEstablecimiento),
+                    CodigoInstitucion = int.Parse(CodigoInstitucion),
+                    CodigoUnico = CodigoUnico,
+                    Nombre = Nombre,
+                    clasificacion = clasificacion,
+                    Ubigeo = ubigeo,
+                    Direccion = Direccion,
+                    IdDisa = CodigoDisa.Trim(),
+                    IdRed = CodigoRed.Trim(),
+                    IdMicroRed = CodigoMicroRed.Trim(),
+                    IdCategoria = int.Parse(CodigoCategoria),
+                    Latitud = Latitud,
+                    Longitud = Longitud,
+                    IdLabIns = int.Parse(IdLabIns),
+                    IdUsuarioEdicion = Logueado.idUsuario,
+                    Estado = Convert.ToInt32(Estado)
+                };
+                _laboratorioBl.UpdateEstablecimiento(Lab);
+                StaticCache.RecargarLaboratorios();
+                if (!string.IsNullOrEmpty(LogoRegional))
+                {
+                    Lab.LogoRegional = Convert.FromBase64String(LogoRegional);
+                    SaveFileFolder(Lab.LogoRegional, Lab.IdLaboratorio, "LogoRegional");
+                }
+                if (!string.IsNullOrEmpty(Logo))
+                {
+                    Lab.Logo = Convert.FromBase64String(Logo);
+                    SaveFileFolder(Lab.Logo, Lab.IdLaboratorio, "Logo");
+                }
+                if (!string.IsNullOrEmpty(Sello))
+                {
+                    Lab.Sello = Convert.FromBase64String(Sello);
+                    SaveFileFolder(Lab.Sello, Lab.IdLaboratorio, "Sello");
+                }
+                valor = 1;
+                return valor;
             }
             catch (Exception ex)
             {
