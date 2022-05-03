@@ -156,5 +156,12 @@ namespace NetLab.Controllers
             }
             return View();
         }
+
+        public JsonResult LiberarMasivo(Guid[] ordenexamenids)
+        {
+            var bl = new LiberadosBl();
+            bl.LiberarMasivo(string.Join(",", ordenexamenids), Logueado.idUsuario);
+            return Json(1, JsonRequestBehavior.AllowGet);
+        }
     }
 }

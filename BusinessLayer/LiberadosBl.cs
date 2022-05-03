@@ -3,6 +3,7 @@ using DataLayer;
 using System.Collections.Generic;
 using System;
 using Model;
+using Model.ViewData;
 
 namespace BusinessLayer
 {
@@ -17,14 +18,12 @@ namespace BusinessLayer
         /// </summary>
         /// <param name="idOrden"></param>
         /// <returns></returns>
-        public Orden GetOrdenById(Guid idOrden)
+        public OrdenLiberacionVd GetOrdenById(Guid idOrden)
         {
-            Orden orden = null;
             using (var liberadoDal = new LiberadosDal())
             {
-                orden = liberadoDal.GetOrdenById(idOrden);
+                return liberadoDal.GetOrdenById(idOrden);
             }
-            return orden;
         }
         /// <summary>
         /// Descripción: ACtualiza los datos de la orden liberada.
@@ -42,6 +41,12 @@ namespace BusinessLayer
             }
         }
 
-
+        public void LiberarMasivo(string ordenexamenIds, int idUsuario)
+        {
+            using (LiberadosDal liberadosDal = new LiberadosDal())
+            {
+                liberadosDal.LiberarMasivo(ordenexamenIds, idUsuario);
+            }
+        }
     }
 }

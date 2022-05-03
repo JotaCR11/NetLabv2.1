@@ -12,6 +12,10 @@
     {
         nacionales = Model.Where(x => x.LaboratorioEvaluado.PEECNacional).ToList();
         internacionales = Model.Where(x => x.LaboratorioEvaluado.PEECInternacional).ToList();
+        if (ViewBag.UsuarioSoloInternacional)
+        {
+            internacionales.AddRange(nacionales);
+        }
     }
 }
 <style type="text/css">

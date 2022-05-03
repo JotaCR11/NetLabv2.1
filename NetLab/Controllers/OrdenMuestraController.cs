@@ -127,7 +127,7 @@ namespace NetLab.Controllers
             var usuarioBl = new UsuarioBl();
             if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-2-BusquedaMuestraRecepcionar-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-2-BusquedaMuestraRecepcionar-SessionPermisos-post");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
@@ -212,7 +212,7 @@ namespace NetLab.Controllers
             {
                 string test = ex.Message;
                 var usuariobl = new UsuarioBl();
-                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-2-BusquedaMuestraRecepcionar");
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-2-BusquedaMuestraRecepcionar-post-catch");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
         }
@@ -1048,7 +1048,7 @@ namespace NetLab.Controllers
             {
                 string test = ex.Message;
                 var usuariobl = new UsuarioBl();
-                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestraReferenciar");
+                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestraReferenciar-catch");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
         }
@@ -1199,7 +1199,7 @@ namespace NetLab.Controllers
             var usuarioBl = new UsuarioBl();
             if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestraRechazar2-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestraRechazar-SessionPermisos-post");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
@@ -1576,7 +1576,7 @@ namespace NetLab.Controllers
             var usuarioBl = new UsuarioBl();
             if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestrasIngresadas-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "OrdenMuestra-2-BusquedaMuestrasIngresadas-SessionPermisos-post");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 

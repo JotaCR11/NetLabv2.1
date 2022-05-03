@@ -86,6 +86,7 @@ namespace Model
         public int conforme { get; set; }
 
         public List<Metodo> Metodos { get; set; }
+        public int OcultaResultado { get; set; }
     }
 
     [Serializable]

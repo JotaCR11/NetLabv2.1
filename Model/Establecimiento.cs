@@ -38,5 +38,11 @@ namespace Model
         public string telefono { get; set; }
 
         public string NombreDisa { get; set; }
+
+        public string ubigeo { get; set; }
+        public string LogoRegional { get; set; }
+        public string Logo { get; set; }
+        public string Sello { get; set; }
     }
+
 }

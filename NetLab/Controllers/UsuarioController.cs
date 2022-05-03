@@ -185,9 +185,9 @@ namespace NetLab.Controllers
         {
             var usuarioBl = new UsuarioBl();
 
-            var existeDni = usuarioBl.ExisteDni(Request.Params["txtDni"]);
+            //var existeDni = usuarioBl.ExisteDni(Request.Params["txtDni"]);
 
-            if (existeDni) return "-1";
+            //if (existeDni) return "-1";
 
             var idNuevoUsuario = 0;
             var usuario = new Usuario();
@@ -241,9 +241,9 @@ namespace NetLab.Controllers
         {            
             var usuarioBl = new UsuarioBl();
 
-            var existeDni = usuarioBl.ExisteDni(Request.Params["txtDni"]);
+            //var existeDni = usuarioBl.ExisteDni(Request.Params["txtDni"]);
 
-            if (existeDni) return View("Index");
+            //if (existeDni) return View("Index");
 
             var idNuevoUsuario = 0;
             var usuario = new Usuario();

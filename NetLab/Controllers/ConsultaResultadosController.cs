@@ -1,4 +1,4 @@
-﻿using BusinessLayer;
+using BusinessLayer;
 using BusinessLayer.Compartido;
 using BusinessLayer.Interfaces;
 using ClosedXML.Excel;

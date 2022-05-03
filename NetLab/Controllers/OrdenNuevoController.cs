@@ -402,7 +402,7 @@ namespace NetLab.Controllers
             return Json(new { val1 = validacion1, val2 = validacion2, val3 = validacion3, val4 = validacion4 }, JsonRequestBehavior.AllowGet);
         }
 
-        public JsonResult ValidarFechasAlertas(Guid idpaciente, int tipoRegistro, string fechaIngresoINS, string horaIngresoINS)
+        public JsonResult ValidarFechasAlertas(Guid idpaciente, int tipoRegistro, string fechaIngresoINS, string horaIngresoINS, string codigos)
         {
             DateTime dtIngresoINS = DateTime.Today;
             if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS) && !string.IsNullOrWhiteSpace(horaIngresoINS))
@@ -418,8 +418,9 @@ namespace NetLab.Controllers
                 validacion5 = new OrdenBl().ObtenerFechasOrdenesValidadasCovid(idpaciente, dtIngresoINS.ToShortDateString());
 
             }
+            string xCodigo = ordenBL.GetCodigoMuestraLineal(codigos);
 
-            return Json(new { val5 = validacion5 }, JsonRequestBehavior.AllowGet);
+            return Json(new { val5 = validacion5, cod = xCodigo }, JsonRequestBehavior.AllowGet);
         }
     }
 }
