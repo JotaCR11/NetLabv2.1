@@ -19,14 +19,7 @@ namespace BusinessLayer
         public ReniecConsumer() : this(GetInstance())
         {
         }
-        /// <summary>
-        /// Descripción: Conecta a webservice de la reniec
-        /// Author: Terceros.
-        /// Fecha Creacion: 01/01/2017
-        /// Fecha Modificación: 02/02/2017.
-        /// Modificación: Se agregaron comentarios.
-        /// </summary>
-        /// <returns></returns>
+
         private static IReniecProxy GetInstance()
         {
             var useReniecService = WebConfig.GetSetting<bool>("useReniecService");
@@ -35,15 +28,6 @@ namespace BusinessLayer
 
             return new ReniecProxy();
         }
-        /// <summary>
-        /// Descripción: Conecta a webservice de la reniec
-        /// Author: Terceros.
-        /// Fecha Creacion: 01/01/2017
-        /// Fecha Modificación: 02/02/2017.
-        /// Modificación: Se agregaron comentarios.
-        /// </summary>
-        /// <param name="dni"></param>
-        /// <returns></returns>
         public Persona getReniec(string dni)
         {
             try
