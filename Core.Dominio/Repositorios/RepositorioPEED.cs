@@ -157,14 +157,14 @@ namespace Core.Dominio.Repositorios
 
         #region Panel
         //Solo se crea un registro en tabla PEEDPanel que servirá para crear las referencias
-        public void AgregarPanel(PEEDPanel panel, int idEstablecimientoUsuario)
+        public void AgregarPanel(PEEDPanel panel, int idEstablecimientoUsuario, int version)
         {
             using (var db = DBContext.GetInstance())
             {
                 panel.FechaRegistro = DateTime.Now;
                 panel.Estado = 1;
                 panel.EstadoEvaluacion = EstadoEvaluacion.Registrado;
-                panel.Version = 2;
+                panel.Version = version;
                 db.Insert(panel);
                 //List<PEEDMaterial> materiales = new List<PEEDMaterial>();
                 //for (int i = 1; i < 21; i++)
@@ -692,7 +692,7 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public PEEDResultadoCabecera ObtenerResultados(int idPanelLaboratorio)
+        public PEEDResultadoCabecera ObtenerResultados(int idPanelLaboratorio, bool nuevaversion)
         {
             //Buscar en BD si ya existe registro con estado = 1
             var resultado = new PEEDResultadoCabecera();
@@ -713,8 +713,9 @@ namespace Core.Dominio.Repositorios
             //si no existe, generar resultados, guardarlos en BD(estado = 1) y retornar
             if (resultado.IdPanelLaboratorio == 0)
             {
-                var fechalimite = new DateTime(2022, 4, 1);//colocar en webconfig, podria variar
-                if (panellab.FechaRegistro.HasValue && panellab.FechaRegistro.Value <= fechalimite)
+                //var fechalimite = new DateTime(2022, 4, 1);//colocar en webconfig, podria variar
+                //if (panellab.FechaRegistro.HasValue && panellab.FechaRegistro.Value <= fechalimite)
+                if(!nuevaversion)
                 {
                     var tuple = ObtenerResultadosDePanel(idPanelLaboratorio);
                     resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple);
