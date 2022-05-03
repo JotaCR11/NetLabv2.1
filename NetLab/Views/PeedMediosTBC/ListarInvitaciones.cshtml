@@ -1,0 +1,97 @@
+﻿@model IEnumerable<Model.PeedInvitacionMediosTBC>
+
+@{
+    ViewBag.Title = "ListarInvitaciones";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Listar Invitaciones</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Ronda
+            </th>
+            <th>
+                Fecha Invitacion
+            </th>
+            <th>
+                Tipo Evaluación de Medios
+            </th>
+            <th>
+                Enviar Medios
+            </th>
+            <th>
+                Finalizar Envío
+            </th>
+            <th>
+                Resultado
+            </th>
+        </tr>
+    </thead>
+    <tbody style="text-align:center">
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Ronda)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.fechaEnvioInvitacion)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Tipo)
+                </td>
+                <td>
+                    @Html.ActionLink( "  RegistrarMedios", "RegistrarMedios", new { idInvitacionMediosTBC = item.idInvitacionMediosTBC }, new { @class = "btn btn-info glyphicon glyphicon-plus-sign" })
+                </td>
+                <td>
+                    <button class="btn btn-danger" id="btnFinalizarrMedios" value="FinalizarMedios">
+                        <span class="glyphicon glyphicon-save"></span> Finalizar Envío
+                    </button>
+                </td>
+                <td>
+                    <button class="btn btn-success" id="btnResultadoMedios" value="ResultadosMedios"><span class="glyphicon glyphicon-print"></span> Visualizar Resultado</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div class="modal fade" data-spy="scroll" id="Medios" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" style="width:100%;">
+        <div class="modal-content modal-dialog-centered" role="document">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h3 class="modal-title">NetLab - Instituto Nacional de Salud</h3>
+            </div>
+
+            <!-- Modal body -->
+            <div id="DatoRonda" class="modal-body">
+
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<style type="text/css" media="all">
+    .Fullerscreen-modal .modal-dialog {
+        margin: 0;
+        margin-right: auto;
+        margin-left: auto;
+        width: 100%;
+    }
+
+    .cmbxBusqueda {
+        width: 230px !important;
+    }
+</style>

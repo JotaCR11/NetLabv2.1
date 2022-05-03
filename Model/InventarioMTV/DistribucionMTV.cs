@@ -67,14 +67,15 @@ namespace Model.InventarioMTV
         public string fechaRecojo { get; set; }
         public string imgSolicitud { get; set; }
         public string Usuario { get; set; }
+        public Guid imgSolicitud2 { get; set; }
 
         public string institucionPersonalRecojo { get; set; }
         public string datosPersonalRecojo { get; set; }
         public string nroDocumentoIdentidadPersonalRecojo { get; set; }
 
         public int Pecosa { get; set; }
+        public string rutaImg { get; set; }
 
-        
     }
     public class ObservacionMTV: General
     {

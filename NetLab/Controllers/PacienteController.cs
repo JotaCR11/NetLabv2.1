@@ -208,7 +208,7 @@ namespace NetLab.Controllers
 
             //Juan Muga
             //var pacienteList = pacienteBl.getPacientes(pageNumber, numRegPorPagima, tipoDocumentoCriteria, nroDocumentoCriteria);
-            var pacienteList = pacienteBl.getPacientes(pageNumber, numRegPorPagima, tipoDocumentoCriteria, nroDocumentoCriteria, apePaternoCriteria, apeMaternoCriteria);
+            var pacienteList = pacienteBl.getPacientes(pageNumber, numRegPorPagima, tipoDocumentoCriteria, nroDocumentoCriteria, apePaternoCriteria, apeMaternoCriteria, Logueado.idUsuario);
             //Fin
 
             var pageOfPacientes = pacienteList.ToPagedList(pageNumber, numRegPorPagima);

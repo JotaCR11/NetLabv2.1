@@ -225,6 +225,7 @@
     <Compile Include="Controllers\OrdenMuestraController.cs" />
     <Compile Include="Controllers\OrdenNuevoController.cs" />
     <Compile Include="Controllers\PEED\PEEDController.cs" />
+    <Compile Include="Controllers\PEED\PeedMediosTBCController.cs" />
     <Compile Include="Controllers\PreRecepcionController.cs" />
     <Compile Include="Controllers\ProcesoDesatendidoController.cs" />
     <Compile Include="Controllers\ReactivoController.cs" />
@@ -704,6 +705,7 @@
     <Content Include="img\diskette.png" />
     <Content Include="img\down.png" />
     <Content Include="img\en.gif" />
+    <Content Include="img\ErrorReniec.png" />
     <Content Include="img\es.gif" />
     <Content Include="img\excel_download.gif" />
     <Content Include="img\firma.png" />
@@ -1118,6 +1120,7 @@
     <Content Include="Scripts\telerik\messages\kendo.messages.es-ES.min.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Views\CuentaUsuario\SeguimientoEstadoSolicitud.cshtml" />
+    <Content Include="Views\GestionPersonal\Induccion\footer.html" />
     <Content Include="Views\GestionPersonal\Personal\Personal.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_ArchivoPersonal.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_Conocimientos.cshtml" />
@@ -1611,9 +1614,20 @@
     <Content Include="Views\GestionPersonal\Induccion\ModeloFOR_CNSP_008.cshtml" />
     <Content Include="Views\OrdenCovid\Index.cshtml" />
     <Content Include="Views\Shared\AccesoNoAutorizado.cshtml" />
+
+    <Content Include="Views\ResultadosAnalisis\RecepcionValidaciónMuestras.cshtml" />
+    <Content Include="Views\ResultadosAnalisis\RegistroResultadoAnalista.cshtml" />
+    <Content Include="Views\PeedMediosTBC\Index.cshtml" />
+    <Content Include="Views\PeedMediosTBC\_CrearRonda.cshtml" />
+    <Content Include="Views\PeedMediosTBC\ListarInvitaciones.cshtml" />
+    <Content Include="Views\PeedMediosTBC\_RegistrarEnvioMedios.cshtml" />
+    <Content Include="Views\GestionPersonal\Programacion\index.cshtml" />
+    <Content Include="Views\ConsultaResultados\ConsultaResultadosPlanillaINS.cshtml" />
+
     <Content Include="Views\ValidacionResultados\_EditarEESSOrigen.cshtml" />
     <Content Include="Views\ResultadosAnalisis\RecepcionValidaciónMuestras.cshtml" />
     <Content Include="Views\ResultadosAnalisis\RegistroResultadoAnalista.cshtml" />
+
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
@@ -1623,7 +1637,6 @@
     <Folder Include="ImprimirCodigosExcel\" />
     <Folder Include="Views\ActualizaEstado\" />
     <Folder Include="Views\GestionPersonal\Evaluacion\" />
-    <Folder Include="Views\GestionPersonal\Programacion\" />
     <Folder Include="Views\OrdenNuevo\" />
     <Folder Include="Views\Recepcion\" />
     <Folder Include="Views\UbigeoPaciente\" />

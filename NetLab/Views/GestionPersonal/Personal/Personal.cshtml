@@ -72,7 +72,7 @@
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
     <script type="text/javascript">
-
+        
         $(document).ready(function () {
             populateYears('yearSelectInicio', 0, 15);
             populateYears('yearSelectFin', 0, 15);
@@ -82,6 +82,12 @@
 
             populateYears('yearSelectInicioGrado', 0, 15);
             populateYears('yearSelectFinGrado', 0, 15);
+
+            if (!Modernizr.inputtypes.date) {
+                $('input[type=date]').datetimepicker({
+                    format: 'M/D/YYYY'
+                });
+            }
         });
         function AgregarArchivoPersonal(idPersonal) {
             var data = new FormData();

@@ -1825,29 +1825,58 @@ namespace NetLab.Controllers
             return View("ConsultaResultadosMinsaCentral", pageOfPacientes);
         }
 
-        public void BaseNetlab1()
+
+        public ActionResult ConsultaExternaResultadoPlanillaINS(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
-            var dal = new OrdenDal();
-            var enfermedad = new List<Enfermedad>();
-            enfermedad = dal.GetEnfermedadesNet1();
-            for (int i = 0; i < enfermedad.Count; i++)
+            ListaBl listaBl = new ListaBl();
+            List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle)
+                tipoDocumentoList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.tipoDocumentoList = tipoDocumentoList;
+
+            if (string.IsNullOrWhiteSpace(NroDocumento) && string.IsNullOrWhiteSpace(nombre) && string.IsNullOrWhiteSpace(apellidoPaterno) && string.IsNullOrWhiteSpace(apellidoMaterno))
             {
-                DataTable dt = dal.BaseNetlab1(enfermedad[i].idEnfermedad);
-                if (dt != null)
-                {
-                    if (dt.Rows.Count > 0)
-                    {
-                        dt.TableName = "Datos Nominales2";
-                        using (XLWorkbook wb = new XLWorkbook())
-                        {
-                            wb.Worksheets.Add(dt);
-                            wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
-                            wb.Style.Font.Bold = true;
-                            wb.SaveAs("E:\\PruebaExcel\\" + enfermedad[i].nombre.Trim() + ".xlsx");
-                        }
-                    }
-                }
+                return View("ConsultaExternaResultadoPlanillaINS");
             }
+
+            PacienteBl pacienteBL = new PacienteBl();
+            List<Paciente> pacienteList = new List<Paciente>();
+            NroDocumento = NroDocumento.Trim();
+            pacienteList = pacienteBL.BuscarHistorialPacientePlanillaINS(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+            if (!pacienteList.Any() && tipoDocumento == 1 && NroDocumento.Length == 8)
+            {
+                //Buscar si existe en tabla kobos
+                if (pacienteBL.BuscarPacientePorNroDocumentoEnPRK(NroDocumento))
+                {
+                    var pacienteDal = new PacienteDal();
+                    var reniec = pacienteDal.EstadoReniec();
+                    if (reniec)
+                    {
+                        //buscar paciente por reniec
+                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento });
+                        if (reneicpaciente != null)
+                        {
+                            //registrar paciente
+                            reneicpaciente.TipoDocumento = 1;//DNI
+                            reneicpaciente.tipoSeguroSalud = 0;
+                            reneicpaciente.estatus = 1;
+                            reneicpaciente.IdUsuarioRegistro = Logueado.idUsuario;
+                            reneicpaciente.UbigeoActual = reneicpaciente.UbigeoReniec;
+                            var nuevoPaciente = pacienteBL.InsertPaciente(reneicpaciente);
+                            if (nuevoPaciente != Guid.Empty)
+                            {
+                                //realizar nueva busqueda
+                                pacienteList = pacienteBL.BuscarHistorialPacientePlanillaINS(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                            }
+            var pageNumber = page ?? 1;
+            var tipoPage = 1;
+            const int numRegPorPagima = 1000;
+            var pageOfPacientes = pacienteList.ToPagedList(pageNumber, numRegPorPagima);
+            ViewBag.notFound = "No se encontraron resultados";
+            //ViewBag.NroDocumento = NroDocumento;
+            ViewBag.tipo = tipoPage;
+            return View("ConsultaExternaResultadoPlanillaINS", pageOfPacientes);
+        
         }
     }
 }

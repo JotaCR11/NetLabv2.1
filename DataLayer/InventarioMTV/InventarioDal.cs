@@ -95,8 +95,9 @@ namespace DataLayer.InventarioMTV
             InputParameterAdd.Varchar(objCommand, "codigoSolicitudMTV", oSolicitudMTV.codigoSolicitudMTV);
             InputParameterAdd.Int(objCommand, "idUsuario", oSolicitudMTV.IdUsuarioRegistro);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", oSolicitudMTV.idEstablecimiento);
-            InputParameterAdd.Varchar(objCommand, "imgSolicitud", oSolicitudMTV.imgSolicitud);
+            InputParameterAdd.Guid(objCommand, "imgSolicitud2", oSolicitudMTV.imgSolicitud2);
             InputParameterAdd.Int(objCommand, "pecosa", oSolicitudMTV.Pecosa);
+            InputParameterAdd.Varchar(objCommand, "rutaimgSolicitud2", oSolicitudMTV.rutaImg);
             try
             {
                 ExecuteNonQuery(objCommand);
