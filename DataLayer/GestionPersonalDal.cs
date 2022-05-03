@@ -44,6 +44,7 @@ namespace DataLayer
                 oPersonal.apellidoMaterno = Converter.GetString(item, "apellidoMaterno");
                 oPersonal.estadoCivil = Converter.GetInt(item, "estadoCivil");
                 oPersonal.nacionalidad = Converter.GetString(item, "nacionalidad");
+                oPersonal.profesion = Converter.GetInt(item, "profesion");
 
                 Model.Ubigeo oUbigeo = new Model.Ubigeo();
                 oUbigeo.Id = string.IsNullOrEmpty(Converter.GetString(item, "ubigeo")) ? "      " : Converter.GetString(item, "ubigeo");
@@ -55,6 +56,7 @@ namespace DataLayer
                 oPersonal.nroTelefonoFijo = Converter.GetString(item, "nroTelefonoFijo");
                 oPersonal.nroTelefonoCelular = Converter.GetString(item, "nroTelefonoCelular");
                 oPersonal.email = Converter.GetString(item, "email");
+                oPersonal.fechaIngreso = Converter.GetDateTime(item, "fechaIngreso");
             }
 
             oPersonal.listaArchivoPersonal = new List<ArchivoPersonal>();
@@ -136,6 +138,8 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "nroTelefonoFijo", oPaciente.nroTelefonoFijo);
             InputParameterAdd.Varchar(objCommand, "nroTelefonoCelular", oPaciente.nroTelefonoCelular);
             InputParameterAdd.Varchar(objCommand, "email", oPaciente.email);
+            InputParameterAdd.Int(objCommand, "profesion", oPaciente.profesion);
+            InputParameterAdd.Varchar(objCommand, "fechaIngreso", oPaciente.fechaIngreso.ToShortDateString());
             InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", oPaciente.IdUsuarioRegistro);
             ExecuteNonQuery(objCommand);
             return oPaciente;
@@ -156,6 +160,8 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "nroTelefonoFijo", oPaciente.nroTelefonoFijo);
             InputParameterAdd.Varchar(objCommand, "nroTelefonoCelular", oPaciente.nroTelefonoCelular);
             InputParameterAdd.Varchar(objCommand, "email", oPaciente.email);
+            InputParameterAdd.Int(objCommand, "profesion", oPaciente.profesion);
+            InputParameterAdd.Varchar(objCommand, "fechaIngreso", oPaciente.fechaIngreso.ToShortDateString());
             InputParameterAdd.Int(objCommand, "IdUsuarioEdicion", oPaciente.UsuarioRegistro.IdUsuarioEdicion);
             ExecuteNonQuery(objCommand);
             return oPaciente;

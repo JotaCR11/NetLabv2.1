@@ -1,0 +1,103 @@
+﻿@model IEnumerable<Model.GestionPersonal.Programacion>
+
+@{
+    ViewBag.Title = "index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.idLaboratorio)
+        </th>        
+        <th>
+            @Html.DisplayNameFor(model => model.codigoProgramacion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.anio)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.mes)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.tipoProgramacion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.objetivo)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Estado)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FechaRegistro)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IdUsuarioRegistro)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FechaEdicion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IdUsuarioEdicion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.EstadoDesc)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.EstadoCheck)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.idProgramacion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.idLaboratorio)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.idPersonalEntrenado)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.idPersonalEntrenador)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.idPersonalEvaluado)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.idPersonalEvaluador)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.idResponsableProgramacion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.codigoProgramacion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.anio)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.mes)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.tipoProgramacion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.objetivo)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+        </td>
+    </tr>
+}
+
+</table>

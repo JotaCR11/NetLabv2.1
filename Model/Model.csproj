@@ -121,6 +121,7 @@
     <Compile Include="ExcelDTO\ExcelDTO.cs" />
     <Compile Include="ExcelResultadoTbGenotype.cs" />
     <Compile Include="GestionPersonal\Archivo.cs" />
+    <Compile Include="GestionPersonal\Entrenamiento.cs" />
     <Compile Include="GestionPersonal\Personal.cs" />
     <Compile Include="Historial\HistUsuario.cs" />
     <Compile Include="IngresoResultadosPEEC.cs" />
@@ -139,6 +140,7 @@
     <Compile Include="OrdenResultado.cs" />
     <Compile Include="OrdenSolicitante.cs" />
     <Compile Include="ConfiguracionEvalControlCalidad.cs" />
+    <Compile Include="PeedMediosTBC.cs" />
     <Compile Include="PlantillaEnfermedadExamen.cs" />
     <Compile Include="PlantillaEstablecimiento.cs" />
     <Compile Include="PresentacionTipoMuestra.cs" />

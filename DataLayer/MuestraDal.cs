@@ -283,7 +283,7 @@ namespace DataLayer
 
         public List<MuestraCodificacion> ConsultaCodigosGenerados(string fechaDesde, string fechaHasta, string idEstablecimiento, string codigo, string estado, int laboratorio)
         {
-            var objCommand = GetSqlCommand("pNLS_ConsultaCodigosGenerados");
+            var objCommand = GetSqlCommand("pNLS_ConsultaCodigosGenerados2");
             InputParameterAdd.Varchar(objCommand, "fechaDesde", fechaDesde);
             InputParameterAdd.Varchar(objCommand, "fechaHasta", fechaHasta);
             InputParameterAdd.Varchar(objCommand, "idEstablecimiento", idEstablecimiento);

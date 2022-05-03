@@ -132,6 +132,7 @@
     <Compile Include="MuestraBl.cs" />
     <Compile Include="OrdenExamenBl.cs" />
     <Compile Include="Core\CoreBl.cs" />
+    <Compile Include="PeedMediosTBCBl.cs" />
     <Compile Include="PEED\ConfiguracionEvalControlCalidadBl.cs" />
     <Compile Include="PEED\ConfiguracionMaterialControlCalidadBl.cs" />
     <Compile Include="PEED\ConfiguracionPanelControlCalidadBl.cs" />

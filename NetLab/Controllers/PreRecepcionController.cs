@@ -79,7 +79,7 @@ namespace NetLab.Controllers
             var paciente = new Paciente();
             var res = "";
             paciente.NroDocumento = nroDocumento;
-            List<Paciente> pacienteList = pacienteBl.getPacientes(1, 1, tipoDocumento, paciente.NroDocumento, "", "");
+            List<Paciente> pacienteList = pacienteBl.getPacientes(1, 1, tipoDocumento, paciente.NroDocumento, "", "",Logueado.idUsuario);
             if (!pacienteList.Any())
             {
                 paciente.TipoDocumento = tipoDocumento;

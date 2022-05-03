@@ -15,6 +15,8 @@ using System.Security.Principal;
 using System.Web;
 using System.Web.Mvc;
 using NetLab.App_Code;
+using Rotativa;
+using Model.InventarioMTV;
 
 namespace NetLab.Controllers
 {
@@ -67,6 +69,16 @@ namespace NetLab.Controllers
 
             ViewBag.tipoParticipacionList = tipoParticipacionList;
 
+            var profesionList = new List<SelectListItem>();
+            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.Profesion).ListaDetalle)
+                profesionList.Add(new SelectListItem
+                {
+                    Text = itemDetalle.Glosa,
+                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
+                });
+
+            ViewBag.profesionList = profesionList;
+
             var conceptoNivelAcademicoList = new List<SelectListItem>();
             foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.conceptoNivelAcademico).ListaDetalle)
                 conceptoNivelAcademicoList.Add(new SelectListItem
@@ -89,8 +101,11 @@ namespace NetLab.Controllers
             return View(Personal);
         }
         [HttpPost]
-        public ActionResult RegistrarPersonal(string nombres, string apellidoPaterno, string apellidoMaterno, string estadoCivil, string nacionalidad, string nroDocumento, string nroRuc, string direccionActual, string nroTelefonofijo, string nroTelefonoCelular, string email, string ActualDepartamento, string ActualProvincia, string ActualDistrito)
+        public ActionResult RegistrarPersonal(string nombres, string apellidoPaterno, string apellidoMaterno, string estadoCivil, string nacionalidad, string nroDocumento, string nroRuc, string direccionActual, string nroTelefonofijo, string nroTelefonoCelular, string email, string ActualDepartamento, string ActualProvincia, string ActualDistrito, string profesion, string fechaIngreso)
         {
+            string xfechaIngreso = "";
+
+            xfechaIngreso = fechaIngreso.ToString();
             var oPersonal = new Personal()
             {
                 nombres = nombres,
@@ -105,7 +120,9 @@ namespace NetLab.Controllers
                 nroTelefonoFijo = nroTelefonofijo,
                 email = email,
                 codigoUbigeo = ActualDepartamento + ActualProvincia + ActualDistrito,
-                IdUsuarioRegistro = Logueado.idUsuario
+                IdUsuarioRegistro = Logueado.idUsuario,
+                fechaIngreso = DateTime.Parse(fechaIngreso),
+                profesion = int.Parse(profesion)
             };
             _GestionPersonalBl.insertPersonalDatoPersonal(oPersonal);
 
@@ -412,6 +429,29 @@ namespace NetLab.Controllers
                 idsPersonalInduccion = idInduccionPersonal
             };
             return _GestionPersonalBl.updatePersonalInduccionEspecifica(xInduccion);
+        }
+        //[HttpPost]
+        public ActionResult DescargarPdfInduccion(string idPersonalInduccion)
+        {
+            var model = new InduccionPDF();
+            string footer = Server.MapPath("~/Views/GestionPersonal/Induccion/footer.html");
+
+
+
+
+            string customSwitches = string.Format(  "--footer-html \"{0}\" " +
+                                                    "--footer-spacing \"10\" " +
+                                                    "--footer-line  " +
+                                                    "--footer-font-size \"10\" ", footer);
+
+            return new ViewAsPdf("ModeloFOR_CNSP_008", model)
+            {
+                FileName = "FOR-CNSP-008.pdf",
+                PageSize = Rotativa.Options.Size.A4,
+                PageOrientation = Rotativa.Options.Orientation.Portrait,
+                PageMargins = new Rotativa.Options.Margins(10, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
         }
     }
 }

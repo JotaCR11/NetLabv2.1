@@ -12,7 +12,7 @@ using PagedList;
 
 namespace NetLab.Controllers
 {
-    public class MuestrasOdkCollectController : Controller
+    public class MuestrasOdkCollectController : ParentController
     {
         // GET: MuestrasOdkCollect
         public ActionResult Index()
@@ -48,7 +48,7 @@ namespace NetLab.Controllers
                     {
                         case "dni":
                             tipoDocumento = 1;
-                            pacienteList = pacienteBl.getPacientes(1, 10000, tipoDocumento, item.nro_documento, "", "");
+                            pacienteList = pacienteBl.getPacientes(1, 10000, tipoDocumento, item.nro_documento, "", "",Logueado.idUsuario);
                             if (pacienteList.Count == 0)
                             {
                                 paciente.NroDocumento = item.nro_documento;
@@ -71,7 +71,7 @@ namespace NetLab.Controllers
                             break;
                         case "pasaporte":
                             tipoDocumento = 2;
-                            pacienteList = pacienteBl.getPacientes(1, 10000, tipoDocumento, item.nro_documento, "", "");
+                            pacienteList = pacienteBl.getPacientes(1, 10000, tipoDocumento, item.nro_documento, "", "",Logueado.idUsuario);
                             if (pacienteList.Count == 0)
                             {
                                 paciente.NroDocumento = item.nro_documento;
@@ -100,7 +100,7 @@ namespace NetLab.Controllers
                             break;
                         case "ce":
                             tipoDocumento = 3;
-                            pacienteList = pacienteBl.getPacientes(1, 10000, tipoDocumento, item.nro_documento, "", "");
+                            pacienteList = pacienteBl.getPacientes(1, 10000, tipoDocumento, item.nro_documento, "", "",Logueado.idUsuario);
                             if (pacienteList.Count == 0)
                             {
                                 paciente.NroDocumento = item.nro_documento;
