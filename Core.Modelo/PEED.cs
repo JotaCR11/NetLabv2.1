@@ -599,7 +599,7 @@ namespace Core.Modelo
                 {
                     if (CEtSumaPNNP + CEtSumaPP == 0) return 0;
 
-                    return Math.Round(Convert.ToDecimal(CEtSumaPP / (CEtSumaPNNP + CEtSumaPP)), 4);
+                    return Math.Round(Convert.ToDecimal(Convert.ToDecimal(CEtSumaPP) / (Convert.ToDecimal(CEtSumaPNNP) + Convert.ToDecimal(CEtSumaPP))), 4);
                 }
                 set { }
             }
@@ -661,8 +661,7 @@ namespace Core.Modelo
                 get
                 {
                     if (EspecieSumaPNNP + EspecieSumaPP == 0) return 0;
-
-                    return Math.Round(Convert.ToDecimal(EspecieSumaPP / (EspecieSumaPNNP + EspecieSumaPP)), 4);
+                    return Math.Round(Convert.ToDecimal(Convert.ToDecimal(EspecieSumaPP) / (Convert.ToDecimal(EspecieSumaPNNP) + Convert.ToDecimal(EspecieSumaPP))), 4);
                 }
                 set { }
             }
@@ -675,7 +674,28 @@ namespace Core.Modelo
             {
                 get
                 {
-                    if (ResultadoMatch == "PP") return (DensidadPV.HasValue ? DensidadPV.Value : 0) + (DensidadPF.HasValue ? DensidadPF.Value : 0) + (DensidadPM.HasValue ? DensidadPM.Value : 0) + (DensidadPX.HasValue ? DensidadPX.Value : 0);
+                    if (ResultadoMatch == "PP")
+                    {
+                        var dvsuma = (DensidadPV.HasValue ? DensidadPV.Value : 0) + (DensidadPF.HasValue ? DensidadPF.Value : 0);
+
+                        return Math.Round(Convert.ToDecimal(dvsuma), 4);
+                    }
+
+                    return null;
+                }
+                set { }
+            }
+            public decimal? DensidadValorVersion2
+            {
+                get
+                {
+                    if (ResultadoMatch == "PP")
+                    {
+                        var dvsuma = (DensidadPV.HasValue ? DensidadPV.Value : 0) + (DensidadPF.HasValue ? DensidadPF.Value : 0) + (DensidadPM.HasValue ? DensidadPM.Value : 0) + (DensidadPX.HasValue ? DensidadPX.Value : 0);
+                        var dvconteo = (DensidadPV.HasValue ? 1 : 0) + (DensidadPF.HasValue ? 1 : 0) + (DensidadPM.HasValue ? 1 : 0) + (DensidadPX.HasValue ? 1 : 0);
+
+                        return Math.Round(Convert.ToDecimal(dvsuma) / Convert.ToDecimal(dvconteo), 4);
+                    }
 
                     return null;
                 }

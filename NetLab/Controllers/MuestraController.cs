@@ -32,6 +32,19 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult GenerarCodigo(string inventario = null)
         {
+            var usuarioBl = new UsuarioBl();
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 1))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Muestra-1-GenerarCodigo");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("muestra/generarcodigo")))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Muestra-1-GenerarCodigo-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             ViewBag.isPost = false;
             ViewBag.idExtablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
 
@@ -491,7 +504,19 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult MostrarCodigo()
         {
-            ;
+            var usuarioBl = new UsuarioBl();
+            if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 1))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Muestra-1-MostrarCodigo");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("muestra/mostrarcodigo")))
+            {
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Muestra-1-MostrarCodigo-SessionPermisos");
+                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            }
+
             ViewBag.isPost = false;
             MuestraDal dal = new MuestraDal();
             ViewBag.idExtablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;

@@ -1868,10 +1868,6 @@ namespace NetLab.Controllers
                                 //realizar nueva busqueda
                                 pacienteList = pacienteBL.BuscarHistorialPacientePlanillaINS(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
                             }
-                        }
-                    }
-                }
-            }
             var pageNumber = page ?? 1;
             var tipoPage = 1;
             const int numRegPorPagima = 1000;
@@ -1879,8 +1875,8 @@ namespace NetLab.Controllers
             ViewBag.notFound = "No se encontraron resultados";
             //ViewBag.NroDocumento = NroDocumento;
             ViewBag.tipo = tipoPage;
-            return View("ConsultaExternaResultadoPlanillaINS", pageOfPacientes); 
+            return View("ConsultaExternaResultadoPlanillaINS", pageOfPacientes);
+        
         }
-
     }
 }

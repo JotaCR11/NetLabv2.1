@@ -44,5 +44,4 @@ namespace Model
         public string Logo { get; set; }
         public string Sello { get; set; }
     }
-
 }

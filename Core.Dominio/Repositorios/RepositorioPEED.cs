@@ -164,6 +164,7 @@ namespace Core.Dominio.Repositorios
                 panel.FechaRegistro = DateTime.Now;
                 panel.Estado = 1;
                 panel.EstadoEvaluacion = EstadoEvaluacion.Registrado;
+                panel.Version = 2;
                 db.Insert(panel);
                 //List<PEEDMaterial> materiales = new List<PEEDMaterial>();
                 //for (int i = 1; i < 21; i++)
@@ -578,8 +579,10 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0 and EspecieF = 0 and EspecieV = 0 and EspecieNegativo = 0", idPanel);
-                return materiales.Any();
+                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0", idPanel); // and EspecieF = 0 and EspecieV = 0 and EspecieNegativo = 0", idPanel);
+                return materiales.Any(x => !x.EspecieF && !x.EspecieV && !x.EspecieNegativo && !x.EspecieM && !x.EspecieX);
+
+                    //return materiales.Any();
             }
         }
         //true: si existen materiales pendientes de ingresar resultados - UsuarioEvaluado
@@ -587,7 +590,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var materiales = db.Fetch<PEEDPanelLaboratorioMaterial>(" where IdPanelLaboratorio = @0 and EspecieFEvaluado = 0 and EspecieVEvaluado = 0 and EspecieNegativoEvaluado = 0", idPanel);
+                var materiales = db.Fetch<PEEDPanelLaboratorioMaterial>(" where IdPanelLaboratorio = @0 and EspecieFEvaluado = 0 and EspecieVEvaluado = 0 and EspecieNegativoEvaluado = 0 and EspecieMEvaluado = 0 and EspecieXEvaluado = 0", idPanel);
                 return materiales.Any();
             }
         }
@@ -596,7 +599,7 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 var resultado = new Dictionary<string, string>();
-                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0 and EspecieM = 1 or EspecieX = 1", idPanel);
+                var materiales = db.Fetch<PEEDMaterial>(" where idPanel = @0 and (EspecieM = 1 or EspecieX = 1)", idPanel);
                 materiales.ForEach(x =>
                 {
                     var especie = x.EspecieM && x.EspecieX ? "P. malariae - P. ovale" : x.EspecieM ? "P. malariae" : "P. ovale";
@@ -700,15 +703,18 @@ namespace Core.Dominio.Repositorios
                 var items = db.Fetch<PEEDResultadoCabecera>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1);
 
                 //si existe, retornar esos valores
-                if (items.Any()) resultado = items.First();
-
-                resultado.Lista = db.Fetch<PEEDResultadosLista>().Where(x => x.IdCabecera == resultado.IdCabecera && x.Estado == 1).ToList();
+                if (items.Any())
+                {
+                    resultado = items.First();
+                    resultado.Lista = db.Fetch<PEEDResultadosLista>().Where(x => x.IdCabecera == resultado.IdCabecera && x.Estado == 1).ToList();
+                }
             }
             
             //si no existe, generar resultados, guardarlos en BD(estado = 1) y retornar
             if (resultado.IdPanelLaboratorio == 0)
             {
-                if (panellab.FechaRegistro.HasValue && panellab.FechaRegistro.Value.Year < 2022)
+                var fechalimite = new DateTime(2022, 4, 1);//colocar en webconfig, podria variar
+                if (panellab.FechaRegistro.HasValue && panellab.FechaRegistro.Value <= fechalimite)
                 {
                     var tuple = ObtenerResultadosDePanel(idPanelLaboratorio);
                     resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple);
@@ -811,6 +817,11 @@ namespace Core.Dominio.Repositorios
                         }
                     }
                 }
+
+                //var dvsuma = (item.DensidadPV.HasValue ? item.DensidadPV.Value : 0) + (item.DensidadPF.HasValue ? item.DensidadPF.Value : 0) + (item.DensidadPM.HasValue ? item.DensidadPM.Value : 0) + (item.DensidadPX.HasValue ? item.DensidadPX.Value : 0);
+                //var dvconteo = (item.DensidadPV.HasValue ? 1 : 0) + (item.DensidadPF.HasValue ? 1 : 0) + (item.DensidadPM.HasValue ? 1 : 0) + (item.DensidadPX.HasValue ? 1 : 0);
+
+                //var testt =  Math.Round(Convert.ToDecimal(dvsuma) / Convert.ToDecimal(dvconteo), 4);
 
                 resultados.Add(item);
             });
@@ -1042,6 +1053,8 @@ namespace Core.Dominio.Repositorios
                     (material.MaterialEvaluador.EstadioXA || material.MaterialEvaluador.EstadioXS ? "NP" : "NN")
                 };
 
+                //var test = Math.Round(Convert.ToDecimal(Convert.ToDecimal(item.EspecieSumaPP) / (Convert.ToDecimal(item.EspecieSumaPNNP) + Convert.ToDecimal(item.EspecieSumaPP))), 4);
+
                 if (item.ResultadoMatch == "PP")
                 {
                     if (material.MaterialEvaluador.DensidadVA == 0)
@@ -1089,23 +1102,23 @@ namespace Core.Dominio.Repositorios
                         }
                         else
                         {
-                            item.DensidadPV = material.DensidadMAEvaluado <= (material.MaterialEvaluador.DensidadMA * 1.25) && material.DensidadMAEvaluado >= material.MaterialEvaluador.DensidadMA * 0.75 ? 1 : 0;
+                            item.DensidadPM = material.DensidadMAEvaluado <= (material.MaterialEvaluador.DensidadMA * 1.25) && material.DensidadMAEvaluado >= material.MaterialEvaluador.DensidadMA * 0.75 ? 1 : 0;
                         }
                     }
                     //4TO
                     if (material.MaterialEvaluador.DensidadXA == 0)
                     {
-                        item.DensidadPF = material.DensidadXAEvaluado == 0 ? (decimal?)null : 0;
+                        item.DensidadPX = material.DensidadXAEvaluado == 0 ? (decimal?)null : 0;
                     }
                     else
                     {
                         if (material.MaterialEvaluador.DensidadXA >= 1 && material.MaterialEvaluador.DensidadXA <= 50)
                         {
-                            item.DensidadPF = material.DensidadXAEvaluado >= 1 && material.DensidadXAEvaluado <= 75 ? 1 : 0;
+                            item.DensidadPX = material.DensidadXAEvaluado >= 1 && material.DensidadXAEvaluado <= 75 ? 1 : 0;
                         }
                         else
                         {
-                            item.DensidadPF = material.DensidadXAEvaluado <= (material.MaterialEvaluador.DensidadXA * 1.25) && material.DensidadXAEvaluado >= material.MaterialEvaluador.DensidadXA * 0.75 ? 1 : 0;
+                            item.DensidadPX = material.DensidadXAEvaluado <= (material.MaterialEvaluador.DensidadXA * 1.25) && material.DensidadXAEvaluado >= material.MaterialEvaluador.DensidadXA * 0.75 ? 1 : 0;
                         }
                     }
                 }
@@ -1113,6 +1126,7 @@ namespace Core.Dominio.Repositorios
                 resultados.Add(item);
             });
 
+            
             //Concordancia
             VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
             concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;
@@ -1121,9 +1135,9 @@ namespace Core.Dominio.Repositorios
             concordancia.LaboratorioEvaluado = labEvaluado;
             concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
             concordancia.Resultado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.ResultadoValor ? 1 : 0)) / 20, 4);
-            concordancia.Estadio = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.CEtValor.HasValue ? x.CEtValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
-            concordancia.Especie = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.EspecieValor.HasValue ? x.EspecieValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
-            concordancia.Densidad = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.DensidadValor.HasValue ? x.DensidadValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
+            concordancia.Estadio = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.CEtPromedio)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
+            concordancia.Especie = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.EspeciePromedio)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
+            concordancia.Densidad = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.DensidadValorVersion2.HasValue ? x.DensidadValorVersion2.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
             //
 
             //

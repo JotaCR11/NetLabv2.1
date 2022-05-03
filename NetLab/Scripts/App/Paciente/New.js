@@ -85,20 +85,38 @@ function TipoDocumentoChange()
         //    var nroDocumento = (new Date()).getTime();
         //   jAlert("Se agregará el siguiente código como Nro de Documento: " + nroDocumento +", por favor tomar nota.");
         $("#NroDocumento").val(output);
-    } else if ($("#TipoDocumento").val() > 7) {
+    }
+    else if ($("#TipoDocumento").val() == 11) {
         $('#NroDocumento').attr('readonly', false);
         $("#NroDocumento").val("");
         $("#divSinDocumento").hide();
         $("#DivTutorsinDatos").hide()
-        $("#idPais").val(0);
-        $("#NombrePais").val('');
-    } else {
+        $("#idPais").val(95);
+        $("#NombrePais").val('VENEZUELA');
+    }
+    else if ($("#TipoDocumento").val() == 16) {
+        $('#NroDocumento').attr('readonly', false);
+        $("#NroDocumento").val("");
+        $("#divSinDocumento").hide();
+        $("#DivTutorsinDatos").hide()
+        $("#idPais").val(82);
+        $("#NombrePais").val('COLOMBIA');
+    }
+    else if ($("#TipoDocumento").val() == 0) {
         $('#NroDocumento').attr('readonly', true);
         $("#divSinDocumento").hide();
         $("#DivTutorsinDatos").hide();
         $("#idPais").val(0);
         $("#NombrePais").val('');
     }
+    else {
+        $('#NroDocumento').attr('readonly', false);
+        $("#NroDocumento").val("");
+        $("#divSinDocumento").hide();
+        $("#DivTutorsinDatos").hide()
+        $("#idPais").val(0);
+        $("#NombrePais").val('');
+    } 
 }
 
 function TipoDocumentoSetUp()
@@ -192,6 +210,14 @@ $(document).ready(function () {
         var idPais = $("#idPais").val();
         if (idPais == '0' && tipoDocumento != 1) {
             jAlert("Debe seleccionar el país del paciente.");
+            return false;
+        }
+        if (tipoDocumento == 11 && idPais != '95') {
+            jAlert("Para este tipo de documento, el país debe ser Venezuela.");
+            return false;
+        }
+        if (tipoDocumento == 16 && idPais != '82') {
+            jAlert("Para este tipo de documento, el país debe ser Colombia.");
             return false;
         }
 
