@@ -705,7 +705,6 @@
     <Content Include="img\diskette.png" />
     <Content Include="img\down.png" />
     <Content Include="img\en.gif" />
-    <Content Include="img\ErrorReniec.png" />
     <Content Include="img\es.gif" />
     <Content Include="img\excel_download.gif" />
     <Content Include="img\firma.png" />
@@ -1614,7 +1613,6 @@
     <Content Include="Views\GestionPersonal\Induccion\ModeloFOR_CNSP_008.cshtml" />
     <Content Include="Views\OrdenCovid\Index.cshtml" />
     <Content Include="Views\Shared\AccesoNoAutorizado.cshtml" />
-
     <Content Include="Views\ResultadosAnalisis\RecepcionValidaciónMuestras.cshtml" />
     <Content Include="Views\ResultadosAnalisis\RegistroResultadoAnalista.cshtml" />
     <Content Include="Views\PeedMediosTBC\Index.cshtml" />
@@ -1623,11 +1621,9 @@
     <Content Include="Views\PeedMediosTBC\_RegistrarEnvioMedios.cshtml" />
     <Content Include="Views\GestionPersonal\Programacion\index.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaResultadosPlanillaINS.cshtml" />
-
     <Content Include="Views\ValidacionResultados\_EditarEESSOrigen.cshtml" />
     <Content Include="Views\ResultadosAnalisis\RecepcionValidaciónMuestras.cshtml" />
     <Content Include="Views\ResultadosAnalisis\RegistroResultadoAnalista.cshtml" />
-
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
