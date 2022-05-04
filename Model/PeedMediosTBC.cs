@@ -48,6 +48,12 @@ namespace Model
         public string glutamato_marca { get; set; }
         [Display(Name = "¿Dónde lo adquiere?:")]
         public string glutamato_lugar { get; set; }
+
+        [Display(Name = "marca:")]
+        public string malaquita_marca { get; set; }
+        [Display(Name = "¿Dónde lo adquiere?:")]
+        public string malaquita_lugar { get; set; }
+
         [Display(Name = "marca:")]
         public string fosfato_marca { get; set; }
         [Display(Name = "¿Dónde lo adquiere?:")]
@@ -70,20 +76,20 @@ namespace Model
         public string huevo_lugar { get; set; }
         [Display(Name = "marca:")]
         public string autoclave_marca { get; set; }
-        [Display(Name = "¿Dónde lo adquiere?:")]
-        public string autoclave_lugar { get; set; }
+        [Display(Name = "Tiempo:")]
+        public string autoclave_tiempo { get; set; }
         [Display(Name = "Temmperatura:")]
         public string autoclave_temperatura { get; set; }
         [Display(Name = "marca:")]
         public string banio_marca { get; set; }
-        [Display(Name = "¿Dónde lo adquiere?:")]
-        public string banio_lugar { get; set; }
+        [Display(Name = "Tiempo:")]
+        public string banio_tiempo { get; set; }
         [Display(Name = "Temmperatura:")]
         public string banio_temperatura { get; set; }
         [Display(Name = "marca:")]
         public string otro_marca { get; set; }
-        [Display(Name = "¿Dónde lo adquiere?:")]
-        public string otro_lugar { get; set; }
+        [Display(Name = "Tiempo:")]
+        public string otro_tiempo { get; set; }
         [Display(Name = "Temmperatura:")]
         public string otro_temperatura { get; set; }
         [Display(Name = "marca:")]
@@ -114,8 +120,8 @@ namespace Model
         public string estufa_tiempo { get; set; }
         [Display(Name = "Temmperatura:")]
         public string estufa_temperatura { get; set; }
-        [Display(Name = "¿Dónde lo adquiere?:")]
-        public string otroCoa_lugar { get; set; }
+        [Display(Name = "Tiempo:")]
+        public string otroCoa_tiempo { get; set; }
         [Display(Name = "Temmperatura:")]
         public string otroCoa_temperatura { get; set; }
 
