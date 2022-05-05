@@ -114,9 +114,9 @@
                     </div>
                     <div>
                         @*@if (Model.Laboratorio.IdDisa != "0 ")
-                        {
-                        <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
-                        }*@
+                            {
+                            <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
+                            }*@
                         @if (Model.Laboratorio.CodigoInstitucion == 12)
                         {
                             if (Model.Laboratorio.CodigoUnico == "00011875")
@@ -133,17 +133,17 @@
                             }
 
                             @*if (Model.Laboratorio.IdDisa != "6 ")
-                            {
-                                <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                            }
-                            else if (Model.Laboratorio.CodigoUnico == "00011875")
-                            {
-                                <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                            }
-                            else
-                            {
-                                <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
-                            }*@
+                                {
+                                    <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                                }
+                                else if (Model.Laboratorio.CodigoUnico == "00011875")
+                                {
+                                    <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                                }
+                                else
+                                {
+                                    <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
+                                }*@
                         }
                         else if (Model.Laboratorio.CodigoInstitucion == 17)
                         {
@@ -202,75 +202,75 @@
         <div class="block">
             <div class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;">
                 <div>
-                <div style="float:left;">
-                    <div>
-                        <div class="row">
-                            <div class="column2">
-                                <div class="row">
-                                    <span><b>IDENTIFICACIÓN DEL PACIENTE: </b></span><label>@Model.Orden.nombrePaciente</label>
+                    <div style="float:left;">
+                        <div>
+                            <div class="row">
+                                <div class="column2">
+                                    <div class="row">
+                                        <span><b>IDENTIFICACIÓN DEL PACIENTE: </b></span><label>@Model.Orden.nombrePaciente</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row">
+                                <div class="column2-left">
+                                    <div class="row">
+                                        <span><b>TIPO DOCUMENTO: </b></span><label>@Model.Orden.TipoDocumento</label>
+                                    </div>
+                                </div>
+                                <div class="column2-left">
+                                    <div class="row">
+                                        <span><b>NRO DOCUMENTO: </b></span><label>@Model.Orden.DocIdentidad</label>
+                                    </div>
+                                </div>
+                                <div class="column2-left">
+                                    <div class="row">
+                                        <span><b>EDAD: </b></span><label>@Model.Orden.Edad</label>
+                                    </div>
+                                </div>
+                                <div class="column2-right">
+                                    <div class="row">
+                                        <span><b>SEXO: </b></span><span>@Model.Orden.Sexo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row">
+                                <div class="column2-right">
+                                    <div class="row">
+                                        @if (!string.IsNullOrWhiteSpace(Model.Orden.Telefono))
+                                        {
+                                            <span><b>TELEFONO: </b></span><span>@Model.Orden.Telefono</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="column2-right">
+                                    <div class="row">
+                                        <span><b>CÓDIGO DE ORDEN: </b></span><span>@Model.Orden.codigoOrden</span>
+                                    </div>
+                                </div>
+                                <div class="column2-left">
+                                    <div class="row">
+                                        <span><b>DIRECCIÓN/UBICACIÓN: </b></span><label>@Model.Orden.Direccion</label>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div>
-                        <div class="row">
-                            <div class="column2-left">
-                                <div class="row">
-                                    <span><b>TIPO DOCUMENTO: </b></span><label>@Model.Orden.TipoDocumento</label>
-                                </div>
-                            </div>
-                            <div class="column2-left">
-                                <div class="row">
-                                    <span><b>NRO DOCUMENTO: </b></span><label>@Model.Orden.DocIdentidad</label>
-                                </div>
-                            </div>
-                            <div class="column2-left">
-                                <div class="row">
-                                    <span><b>EDAD: </b></span><label>@Model.Orden.Edad</label>
-                                </div>
-                            </div>
-                            <div class="column2-right">
-                                <div class="row">
-                                    <span><b>SEXO: </b></span><span>@Model.Orden.Sexo</span>
+                    @if (!string.IsNullOrWhiteSpace(Model.QRValidacion))
+                    {
+                        <div style="float:right;">
+                            <div class="row">
+                                <div style="float:right; padding-right: 10px; padding-top:10px;">
+                                    <img src="data:image/png;base64, @Model.QRValidacion" width="125" height="125" />
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div>
-                        <div class="row">
-                            <div class="column2-right">
-                                <div class="row">
-                                    @if (!string.IsNullOrWhiteSpace(Model.Orden.Telefono))
-                                    {
-                                        <span><b>TELEFONO: </b></span><span>@Model.Orden.Telefono</span>
-                                    }
-                                </div>
-                            </div>
-                            <div class="column2-right">
-                                <div class="row">
-                                    <span><b>CÓDIGO DE ORDEN: </b></span><span>@Model.Orden.codigoOrden</span>
-                                </div>
-                            </div>
-                            <div class="column2-left">
-                                <div class="row">
-                                    <span><b>DIRECCIÓN/UBICACIÓN: </b></span><label>@Model.Orden.Direccion</label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    }
                 </div>
-                @if (!string.IsNullOrWhiteSpace(Model.QRValidacion))
-                {
-                <div style="float:right;">
-                    <div class="row">
-                        <div style="float:right; padding-right: 10px; padding-top:10px;">
-                            <img src="data:image/png;base64, @Model.QRValidacion" width="125" height="125" />
-                        </div>
-                    </div>
-                </div>
-                }
             </div>
-
             <div class="block" style="border: 1px solid #000000; border-radius: 10px 10px 10px 10px;">
                 <div>
                     <div class="row">
@@ -765,12 +765,12 @@
                 }
 
                 @*<div style="text-align:left; padding-left:10px;padding-right:10px;">
-                    INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
-                    <br />
-                    FECHA DE PRUEBA RÁPIDA: 30/03/2020
-                    <br />
-                    RESULTADO: IgG REACTIVO
-                </div>*@
+                        INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
+                        <br />
+                        FECHA DE PRUEBA RÁPIDA: 30/03/2020
+                        <br />
+                        RESULTADO: IgG REACTIVO
+                    </div>*@
             </div><br /><br /><br />
             if (!string.IsNullOrWhiteSpace(mensajeobservacion))
             {
@@ -787,16 +787,16 @@
         }
 
         @*<br />
-          <br />
-        <div class="block">
-          <div class="column2-right">
-          <div class="column2-right">
-          <div>
-          <span style="font-size:small">Lab. Verificador: </span>@Model.Orden.EstablecimientoDestino
-          </div>
-          </div>
-          </div>
-          </div>*@
+              <br />
+            <div class="block">
+              <div class="column2-right">
+              <div class="column2-right">
+              <div>
+              <span style="font-size:small">Lab. Verificador: </span>@Model.Orden.EstablecimientoDestino
+              </div>
+              </div>
+              </div>
+              </div>*@
         @*<div style="height: 50px"></div>*@
         <div class="block">
             <div class="column2-left" style="margin-top: 25px !important;">
@@ -838,38 +838,38 @@
         <div class="column2-left" style="margin-top: 25px !important;"></div>
 
     </div>
-        @if (bSars == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
-        {
-            <div style="height: 220px"></div>
-            <div class="block" style="text-align: left;padding-left: 10px;padding-right: 10px;">
-                <b>Método de ensayo:</b>
-                <br />
-                La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
-                El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
-                <br />
-                Un resultado POSITIVO indica la presencia de material genético del virus SARS-CoV-2 en la muestra procesada.
-                Un resultado NEGATIVO indica ausencia de material genético de SARS-CoV-2 en la muestra procesada.
-                El valor de cycle threshold (CT) hace referencia al ciclo en el cual existe una señal detectable, según plataforma de análisis;
-                se informa valores de CT como dato referencial para fines que convenga.
-            </div>
-        }
-        @if (bSarsPanel == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
-        {
-            <div style="height: 88px"></div>
-            <div class="block" style="text-align:left; padding-left:10px;padding-right:10px;">
-                @*<div class="block" style="text-align:left">*@
-                <b>Método de ensayo:</b>
-                <br />
-                La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
-                El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
-                <br />
-                Un resultado POSITIVO indica la presencia de material genético del virus SARS-CoV-2 en la muestra procesada.
-                Un resultado NEGATIVO indica ausencia de material genético de SARS-CoV-2 en la muestra procesada.
-                El valor de cycle threshold (CT) hace referencia al ciclo en el cual existe una señal detectable, según plataforma de análisis;
-                se informa valores de CT como dato referencial para fines que convenga.
-            </div>
-        }
-        
+    @if (bSars == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
+    {
+        <div style="height: 220px"></div>
+        <div class="block" style="text-align: left;padding-left: 10px;padding-right: 10px;">
+            <b>Método de ensayo:</b>
+            <br />
+            La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
+            El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
+            <br />
+            Un resultado POSITIVO indica la presencia de material genético del virus SARS-CoV-2 en la muestra procesada.
+            Un resultado NEGATIVO indica ausencia de material genético de SARS-CoV-2 en la muestra procesada.
+            El valor de cycle threshold (CT) hace referencia al ciclo en el cual existe una señal detectable, según plataforma de análisis;
+            se informa valores de CT como dato referencial para fines que convenga.
+        </div>
+    }
+    @if (bSarsPanel == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
+    {
+        <div style="height: 88px"></div>
+        <div class="block" style="text-align:left; padding-left:10px;padding-right:10px;">
+            @*<div class="block" style="text-align:left">*@
+            <b>Método de ensayo:</b>
+            <br />
+            La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
+            El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
+            <br />
+            Un resultado POSITIVO indica la presencia de material genético del virus SARS-CoV-2 en la muestra procesada.
+            Un resultado NEGATIVO indica ausencia de material genético de SARS-CoV-2 en la muestra procesada.
+            El valor de cycle threshold (CT) hace referencia al ciclo en el cual existe una señal detectable, según plataforma de análisis;
+            se informa valores de CT como dato referencial para fines que convenga.
+        </div>
+    }
+
 </body>
 </html>
 
