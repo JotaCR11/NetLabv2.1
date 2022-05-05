@@ -176,11 +176,11 @@ namespace NetLab.Controllers
 
                 string qrbase64 = string.Empty;
                 var fechaEmisionExamen = examenes.FirstOrDefault().FechaEmision;
-                //if (fechaEmisionExamen > new DateTime(2022, 01, 08))
-                //{
+                if (fechaEmisionExamen > new DateTime(2022, 05, 04))
+                {
                     var muestra = muestras.First();
                     qrbase64 = GenerarCodigoValidacionQR(idexamen, ordenResultado, muestra, examenes);
-                //}
+                }
                 ////prueba
                 ////buscar si existe informe en tabla de nueva BD, nroInforme + IdOrdenExamen
                 //Guid ordenexamenID = Guid.Empty;
@@ -401,7 +401,7 @@ namespace NetLab.Controllers
 
                 string qrbase64 = string.Empty;
                 var fechaEmisionExamen = examenes.FirstOrDefault().FechaEmision;
-                if (fechaEmisionExamen > new DateTime(2022, 01, 08))
+                if (fechaEmisionExamen > new DateTime(2022, 05, 04))
                 {
                     var muestra = muestras.First();
                     qrbase64 = GenerarCodigoValidacionQR(idOrdenExamen, ordenResultado, muestra, examenes);
