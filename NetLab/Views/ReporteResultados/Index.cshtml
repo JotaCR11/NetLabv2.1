@@ -397,22 +397,30 @@
                     <div class="block">
                         <table style="width: 900px">
                             <tr style="background-color: lightgray">
-                                <th style="border-right-style: hidden">
+                                <th style="border: none">
                                     TIPO DE MUESTRA PRIMARIA:
                                     <label>
                                         @Html.DisplayFor(modelItem => muestras.tipodeMuestra)
                                     </label>
                                 </th>
-                                <th style="border-right-style: hidden">
+                                <th style="border: none" rowspan="2">
                                     FECHA DE OBTENCIÓN:
                                     <label>
                                         @Html.DisplayFor(modelItem => muestras.FechaHoraColeccion)
                                     </label>
                                 </th>
-                                <th>
+                                <th style="border-left-style:hidden" rowspan="2">
                                     CÓDIGO DE MUESTRA:
                                     <label>
                                         @Html.DisplayFor(modelItem => muestras.codigomuestra)
+                                    </label>
+                                </th>
+                            </tr>
+                            <tr style="background-color: lightgray">
+                                <th style="border: none" align="left">
+                                    TIPO DE MUESTRA PROCESADA:
+                                    <label>
+                                        @Html.DisplayFor(modelItem => muestras.TipoMuestra)
                                     </label>
                                 </th>
                             </tr>
