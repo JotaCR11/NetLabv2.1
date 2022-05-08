@@ -53,13 +53,13 @@ namespace NetLab.Controllers
             var usuarioBl = new UsuarioBl();
             if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 5))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-4-Index");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "LiberacionResultados-5-Index");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
-            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("validacionresultados/index")))
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("liberacionresultados/index")))
             {
-                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-1-Index-SessionPermisos");
+                usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "LiberacionResultados-1-Index-SessionPermisos");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
