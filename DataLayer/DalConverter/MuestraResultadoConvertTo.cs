@@ -34,7 +34,7 @@ namespace DataLayer.DalConverter
         {
             return new MuestraResultado
             {
-                TipoMuestra = GetString(row, "nombre"),
+                TipoMuestra = GetString(row, "TipoMuestraProcesada"),
                 Remitente = GetString(row, "remitente"),
                 FechaColeccion = GetDateTime(row, "fechaColeccion"),
                 Receptor = GetString(row, "receptor"),
@@ -44,7 +44,7 @@ namespace DataLayer.DalConverter
                 FechaHoraColeccion = GetString(row, "FechaHoraColeccion"),
                 FechaHoraRecepcionROM = GetString(row, "FechaHoraRecepcionROM"),
                 FechaHoraRecepcionLAB = GetString(row, "FechaHoraRecepcionLAB"),
-                tipodeMuestra = GetString(row, "TipoMuestra")
+                tipodeMuestra = GetString(row, "TipoMuestraPrimaria")
             };
         }
     }

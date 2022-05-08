@@ -36,7 +36,7 @@ namespace DataLayer.DalConverter
             return new ExamenResultadoDetalle
             {
                 CodigoMuestra = GetString(row, "codificacion"),
-                TipoMuestra = GetString(row, "nombre"),
+                TipoMuestra = GetString(row, "TipoMuestraProcesada"),
                 Analito = GetString(row, "analito"),
                 Resultado = GetString(row, "resultado"),
                 ValorInferior = GetDecimal(row, "valorInferior"),
@@ -45,7 +45,7 @@ namespace DataLayer.DalConverter
                 FechaEmision = GetDateTime(row, "fechaValidado"),
                 Validador = GetString(row, "validador"),
                 Liberador = GetString(row, "liberador"),
-                TipodeMuestra = GetString(row, "TipoMuestra"),
+                TipodeMuestra = GetString(row, "TipoMuestraPrimaria"),
                 Enfermedad = GetString(row, "Enfermedad"),
                 nombreExamen = GetString(row, "nombreExamen"),
                 Componente = GetString(row, "Componente"),
