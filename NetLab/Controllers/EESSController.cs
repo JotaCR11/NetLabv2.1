@@ -1258,25 +1258,28 @@ namespace NetLab.Controllers
                     Longitud = Longitud,
                     IdLabIns = int.Parse(IdLabIns),
                     IdUsuarioEdicion = Logueado.idUsuario,
-                    Estado = Convert.ToInt32(Estado)
+                    Estado = Convert.ToInt32(Estado),
+                    LogoRegional = Convert.FromBase64String(LogoRegional),
+                    Logo = Convert.FromBase64String(Logo),
+                    Sello = Convert.FromBase64String(Sello)
                 };
                 _laboratorioBl.UpdateEstablecimiento(Lab);
                 StaticCache.RecargarLaboratorios();
-                if (!string.IsNullOrEmpty(LogoRegional))
-                {
-                    Lab.LogoRegional = Convert.FromBase64String(LogoRegional);
-                    SaveFileFolder(Lab.LogoRegional, Lab.IdLaboratorio, "LogoRegional");
-                }
-                if (!string.IsNullOrEmpty(Logo))
-                {
-                    Lab.Logo = Convert.FromBase64String(Logo);
-                    SaveFileFolder(Lab.Logo, Lab.IdLaboratorio, "Logo");
-                }
-                if (!string.IsNullOrEmpty(Sello))
-                {
-                    Lab.Sello = Convert.FromBase64String(Sello);
-                    SaveFileFolder(Lab.Sello, Lab.IdLaboratorio, "Sello");
-                }
+                //if (!string.IsNullOrEmpty(LogoRegional))
+                //{
+                //    Lab.LogoRegional = Convert.FromBase64String(LogoRegional);
+                //    SaveFileFolder(Lab.LogoRegional, Lab.IdLaboratorio, "LogoRegional");
+                //}
+                //if (!string.IsNullOrEmpty(Logo))
+                //{
+                //    Lab.Logo = Convert.FromBase64String(Logo);
+                //    SaveFileFolder(Lab.Logo, Lab.IdLaboratorio, "Logo");
+                //}
+                //if (!string.IsNullOrEmpty(Sello))
+                //{
+                //    Lab.Sello = Convert.FromBase64String(Sello);
+                //    SaveFileFolder(Lab.Sello, Lab.IdLaboratorio, "Sello");
+                //}
                 valor = 1;
                 return valor;
             }
