@@ -115,7 +115,7 @@
                       
                     </div>
                     <div class="form-group">
-                        <img src="~/img/comunicado_corte_13mayo.png" />
+                        <img class="comunicadoflash" src="~/img/comunicado_corte_13mayo.png" style="width: 100% !important;" />
                     </div>
                     @*<div class="btn-group">
                             <img src="~/img/ErrorReniec.png">
@@ -304,6 +304,14 @@
     .responsive {
         width: 100%;
         height: auto;
+    }
+
+    .comunicadoflash {
+      animation: blinker 1s linear infinite;
+    }
+
+    @@keyframes blinker {
+      10% { opacity: 0; }
     }
 </style>
 
