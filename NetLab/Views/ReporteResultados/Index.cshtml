@@ -416,14 +416,17 @@
                                     </label>
                                 </th>
                             </tr>
-                            <tr style="background-color: lightgray">
-                                <th style="border: none" align="left">
-                                    TIPO DE MUESTRA PROCESADA:
-                                    <label>
-                                        @Html.DisplayFor(modelItem => muestras.TipoMuestra)
-                                    </label>
-                                </th>
-                            </tr>
+                            @if (rows.FirstOrDefault().FechaEmision > new DateTime(2022, 05, 17))
+                            {
+                                <tr style="background-color: lightgray">
+                                    <th style="border: none" align="left">
+                                        TIPO DE MUESTRA PROCESADA:
+                                        <label>
+                                            @Html.DisplayFor(modelItem => muestras.TipoMuestra)
+                                        </label>
+                                    </th>
+                                </tr>
+                            }
                         </table>
                         <table style="width: 900px">
                             <tr style="background-color: lightgray">
