@@ -25,6 +25,9 @@ namespace Model
         public int? estatus { get; set; }
         public int? estado { get; set; }
         public string NombreUsuario { get; set; }//Usuario que hizo el cambio
+        public string MotivoInactivacion { get; set; }
+        public string NombreUsuarioInactivacion { get; set; }
+        public DateTime? FechaInactivacion { get; set; }
     }
 
     [Serializable]
