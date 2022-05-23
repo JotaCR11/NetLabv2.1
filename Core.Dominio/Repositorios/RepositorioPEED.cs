@@ -1844,6 +1844,8 @@ namespace Core.Dominio.Repositorios
                                 material.EspecieNegativo = valuelower == "n";
                                 material.EspecieV = valuelower.Contains("v");
                                 material.EspecieF = valuelower.Contains("f");
+                                material.EspecieM = valuelower.Contains("m");
+                                material.EspecieX = valuelower.Contains("o");
                             }
                             else if (keylower == "va")
                             {
@@ -1870,6 +1872,32 @@ namespace Core.Dominio.Repositorios
                             {
                                 int dfa = 0;
                                 material.DensidadFA = int.TryParse(valuelower, out dfa) ? dfa : 0;
+                            }
+                            else if (keylower == "ma")
+                            {
+                                material.EstadioMA = valuelower == "x";
+                            }
+                            else if (keylower == "ms")
+                            {
+                                material.EstadioMS = valuelower == "x";
+                            }
+                            else if (keylower.Contains("malar"))
+                            {
+                                int dma = 0;
+                                material.DensidadMA = int.TryParse(valuelower, out dma) ? dma : 0;
+                            }
+                            else if (keylower == "oa")
+                            {
+                                material.EstadioXA = valuelower == "x";
+                            }
+                            else if (keylower == "os")
+                            {
+                                material.EstadioXS = valuelower == "x";
+                            }
+                            else if (keylower.Contains("oval"))
+                            {
+                                int dxa = 0;
+                                material.DensidadXA = int.TryParse(valuelower, out dxa) ? dxa : 0;
                             }
                         }
                     }
@@ -1900,6 +1928,13 @@ namespace Core.Dominio.Repositorios
                     dbm.EstadioFA = nm.EstadioFA;
                     dbm.EstadioFS = nm.EstadioFS;
                     dbm.DensidadFA = nm.DensidadFA;
+                    //
+                    dbm.EstadioMA = nm.EstadioMA;
+                    dbm.EstadioMS = nm.EstadioMS;
+                    dbm.DensidadMA = nm.DensidadMA;
+                    dbm.EstadioXA = nm.EstadioXA;
+                    dbm.EstadioXS = nm.EstadioXS;
+                    dbm.DensidadXA = nm.DensidadXA;
                 });
 
                 using (var db = DBContext.GetInstance())
