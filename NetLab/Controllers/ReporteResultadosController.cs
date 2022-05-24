@@ -62,6 +62,15 @@ namespace NetLab.Controllers
         
         private string GenerarCodigoValidacionQR(string idexamen, OrdenResultado ordenResultado, MuestraResultado muestra, List<ExamenResultadoDetalle> examenlist)
         {
+            //agregar en web.config
+            //<add key="generarvalidacionqr" value="false" />
+            bool generarcodigovalidacionqr = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["generarvalidacionqr"]) ? false : bool.Parse(ConfigurationManager.AppSettings["generarvalidacionqr"]);
+
+            if (!generarcodigovalidacionqr)
+            {
+                return string.Empty;
+            }
+
             //prueba
             //buscar si existe informe en tabla de nueva BD, nroInforme + IdOrdenExamen
             Guid ordenexamenID = Guid.Empty;
