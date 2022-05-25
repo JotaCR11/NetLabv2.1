@@ -392,11 +392,11 @@
                         <th colspan="3"><text style="font-style:italic;">P. falciparum</text></th>
                         @if (Model.Version == 2)
                         {
-                            if (Model.Lista.Any(x => x.EvaluadorEspecieX))
+                            if (Model.Lista.Any(x => x.EvaluadorEspecieM))
                             {
                                 <th colspan="3"><text style="font-style:italic;">P. malariae</text></th>
                             }
-                            if (Model.Lista.Any(x => x.EvaluadorEspecieM))
+                            if (Model.Lista.Any(x => x.EvaluadorEspecieX))
                             {
                                 <th colspan="3"><text style="font-style:italic;">P. ovale</text></th>
                             }
@@ -414,13 +414,13 @@
                         <th>Kappa</th>
                         @if (Model.Version == 2)
                         {
-                            if (Model.Lista.Any(x => x.EvaluadorEspecieX))
+                            if (Model.Lista.Any(x => x.EvaluadorEspecieM))
                             {
                                 <th>VPN %</th>
                                 <th>VPP %</th>
                                 <th>Kappa</th>
                             }
-                            if (Model.Lista.Any(x => x.EvaluadorEspecieM))
+                            if (Model.Lista.Any(x => x.EvaluadorEspecieX))
                             {
                                 <th>VPN %</th>
                                 <th>VPP %</th>
@@ -441,13 +441,13 @@
                     <td>@Model.PFKappa</td>
                     @if (Model.Version == 2)
                     {
-                        if (Model.Lista.Any(x => x.EvaluadorEspecieX))
+                        if (Model.Lista.Any(x => x.EvaluadorEspecieM))
                         {
                             <td>@Model.PMVPN</td>
                             <td>@Model.PMVPP</td>
                             <td>@Model.PMKappa</td>
                         }
-                        if (Model.Lista.Any(x => x.EvaluadorEspecieM))
+                        if (Model.Lista.Any(x => x.EvaluadorEspecieX))
                         {
                             <td>@Model.PXVPN</td>
                             <td>@Model.PXVPP</td>
@@ -489,12 +489,12 @@
                         <th colspan="2"><text style="font-style:italic;">P. falciparum sexual</text></th>
                         @if (Model.Version == 2)
                         {
-                            if (Model.Lista.Any(x => x.EvaluadorEspecieX))
+                            if (Model.Lista.Any(x => x.EvaluadorEspecieM))
                             {
                                 <th colspan="2"><text style="font-style:italic;">P. malariae</text> asexual</th>
                                 <th colspan="2"><text style="font-style:italic;">P. malariae</text> sexual</th>
                             }
-                            if (Model.Lista.Any(x => x.EvaluadorEspecieM))
+                            if (Model.Lista.Any(x => x.EvaluadorEspecieX))
                             {
                                 <th colspan="2"><text style="font-style:italic;">P. ovale</text> asexual</th>
                                 <th colspan="2"><text style="font-style:italic;">P. ovale</text> sexual</th>
@@ -513,14 +513,14 @@
                         <th>VPP</th>
                         @if (Model.Version == 2)
                         {
-                            if (Model.Lista.Any(x => x.EvaluadorEspecieX))
+                            if (Model.Lista.Any(x => x.EvaluadorEspecieM))
                             {
                                 <th>VPN</th>
                                 <th>VPP</th>
                                 <th>VPN</th>
                                 <th>VPP</th>
                             }
-                            if (Model.Lista.Any(x => x.EvaluadorEspecieM))
+                            if (Model.Lista.Any(x => x.EvaluadorEspecieX))
                             {
                                 <th>VPN</th>
                                 <th>VPP</th>
@@ -545,14 +545,14 @@
                     <td>@Model.EstadioFSexualVPP</td>
                     @if (Model.Version == 2)
                     {
-                        if (Model.Lista.Any(x => x.EvaluadorEspecieX))
+                        if (Model.Lista.Any(x => x.EvaluadorEspecieM))
                         {
                             <td>@Model.EstadioMAsexualVPN</td>
                             <td>@Model.EstadioMAsexualVPP</td>
                             <td>@Model.EstadioMSexualVPN</td>
                             <td>@Model.EstadioMSexualVPP</td>
                         }
-                        if (Model.Lista.Any(x => x.EvaluadorEspecieM))
+                        if (Model.Lista.Any(x => x.EvaluadorEspecieX))
                         {
                             <td>@Model.EstadioXAsexualVPN</td>
                             <td>@Model.EstadioXAsexualVPP</td>
@@ -620,12 +620,12 @@
                         <th><text style="font-style:italic;">P. falciparum sexual</text></th>
                         @if (Model.Version == 2)
                         {
-                            if (Model.Lista.Any(x => x.EvaluadorEspecieX))
+                            if (Model.Lista.Any(x => x.EvaluadorEspecieM))
                             {
                                 <th><text style="font-style:italic;">P. malariae</text> asexual</th>
                                 <th><text style="font-style:italic;">P. malariae</text> sexual</th>
                             }
-                            if (Model.Lista.Any(x => x.EvaluadorEspecieM))
+                            if (Model.Lista.Any(x => x.EvaluadorEspecieX))
                             {
                                 <th><text style="font-style:italic;">P. ovale</text> asexual</th>
                                 <th><text style="font-style:italic;">P. ovale</text> sexual</th>
@@ -640,12 +640,12 @@
                     <td>@string.Format("{0:0.#}", Model.EstadioKFSexual)</td>
                     @if (Model.Version == 2)
                     {
-                        if (Model.Lista.Any(x => x.EvaluadorEspecieX))
+                        if (Model.Lista.Any(x => x.EvaluadorEspecieM))
                         {
                             <td>@string.Format("{0:0.##}", Model.EstadioKMAsexual)</td>
                             <td>@string.Format("{0:0.#}", Model.EstadioKMSexual)</td>
                         }
-                        if (Model.Lista.Any(x => x.EvaluadorEspecieM))
+                        if (Model.Lista.Any(x => x.EvaluadorEspecieX))
                         {
                             <td>@string.Format("{0:0.##}", Model.EstadioKXAsexual)</td>
                             <td>@string.Format("{0:0.#}", Model.EstadioKXSexual)</td>

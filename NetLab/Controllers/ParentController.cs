@@ -74,12 +74,16 @@ namespace NetLab.Controllers
                     EstablecimientosUsuario = Session["EstablecimientosLogin"] as List<Establecimiento>;
                     ViewBag.nombreUsuario = Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno;
                     ViewBag.establecimientosUsuario = EstablecimientosUsuario;
-					
+
                     //
-                    if (!new UsuarioDal().ObtenerUsuarioEESSPEEC(Logueado.idUsuario).Any())
+                    int categoriaUsuario = Session["UsuarioCategoriaSeleccionado"] == null ? 1 : (int)Session["UsuarioCategoriaSeleccionado"];
+                    if (categoriaUsuario == 2)
                     {
-                        Session.RemoveAll();
-                        RedirectToAction("Index", "Login");
+                        if (!new UsuarioDal().ObtenerUsuarioEESSPEEC(Logueado.idUsuario).Any())
+                        {
+                            Session.RemoveAll();
+                            RedirectToAction("Index", "Login");
+                        }
                     }
 					
                     //var diasCaducar = (Logueado.fechaCaducidad - DateTime.Today).Days;
