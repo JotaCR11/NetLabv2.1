@@ -89,7 +89,8 @@
                 <div class="column-left" style="width:30%">
                     @if (Model.Laboratorio.LogoRegional != null && Model.Laboratorio.Estado == 1)
                     {
-                        <img src="@ViewBag.ImageLogReg" class="LogoRegional" />
+                        @*<img src="@ViewBag.ImageLogReg" class="LogoRegional" />*@
+                        @*<img src="@ViewBag.LogoRegional" class="LogoRegional" />*@
                     }
 
                 </div>
@@ -416,6 +417,7 @@
                                     </label>
                                 </th>
                             </tr>
+
                             @if (rows.FirstOrDefault().FechaEmision > new DateTime(2022, 05, 17))
                             {
                                 <tr style="background-color: lightgray">
@@ -427,6 +429,7 @@
                                     </th>
                                 </tr>
                             }
+
                         </table>
                         <table style="width: 900px">
                             <tr style="background-color: lightgray">
