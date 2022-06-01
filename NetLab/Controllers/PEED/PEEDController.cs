@@ -292,6 +292,7 @@ namespace NetLab.Controllers
             ViewBag.Version = panel.Version;
             var evaluacion = _repoPEED.ObtenerEvaluacionPorId(panel.IdEvaluacion);
             ViewBag.MostrarImportacion = evaluacion.IdEnfermedad == 1005682;//solo para malaria por ahora
+            ViewBag.NuevaVersion = nuevaversion;
             return View();
         }
 
