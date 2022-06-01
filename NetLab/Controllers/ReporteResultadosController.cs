@@ -187,7 +187,7 @@ namespace NetLab.Controllers
                     lineacorte = " - antes de GetClientSello - ";
                     GetClientSello(laboratorioUsuario.IdLaboratorio);
                 }
-                var LogoRegional = GetImageEESS(idLaboratorio, "LogoRegional.png");
+                //var LogoRegional = GetImageEESS(idLaboratorio, "LogoRegional.png");
                 //ViewBag.Logo = GetImageEESS(idLaboratorio, "Logo.png");
                 //ViewBag.Sello = GetImageEESS(idLaboratorio, "Sello.png");
 
@@ -1023,7 +1023,7 @@ namespace NetLab.Controllers
 
             return resultado.ToString();
         }
-        public byte[] GetImageEESS(int id, string img)
+        public string GetImageEESS(int id, string img)
         {
             string ruta = "";
             string imageDataURL = "";
@@ -1036,11 +1036,11 @@ namespace NetLab.Controllers
                 {
                     ruta = Path.Combine(itemRuta, id.ToString(), img);
                     fileBytes = System.IO.File.ReadAllBytes(ruta);
-                    //string imageBase64Data = Convert.ToBase64String(fileBytes);
-                    //imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+                    string imageBase64Data = Convert.ToBase64String(fileBytes);
+                    imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
                 }
             }
-            return fileBytes;//imageDataURL;
+            return imageDataURL;
         }
         #region Impersonate
         public const int LOGON32_LOGON_INTERACTIVE = 2;
