@@ -1839,7 +1839,7 @@ namespace Core.Dominio.Repositorios
                             svalue = !string.IsNullOrEmpty(rowItem[key]) ? rowItem[key] : string.Empty;
                             string valuelower = svalue.ToLower();
                             string keylower = key.ToLower();
-                            if (keylower == "resultado")
+                            if (keylower.Contains("resultado"))
                             {
                                 material.EspecieNegativo = valuelower == "n";
                                 material.EspecieV = valuelower.Contains("v");
