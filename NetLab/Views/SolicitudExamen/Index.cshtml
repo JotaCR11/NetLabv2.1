@@ -79,7 +79,7 @@
 
 @if (Model != null && Model.Count > 0)
 {
-    <table id="dtPaciente">
+    <table class="table table-responsive table-bordered" id="dtPaciente">
         <thead>
             <tr>
                 <th width="150">
@@ -99,9 +99,10 @@
                 </th>
                 <th>Ver Historial</th>
                 <th>Ver Historial Netlab 1</th>
-                <th>Genotipificación</th>
+                @*<th>Genotipificación</th>
                 <th>Tropismo</th>
-                <th>HLA B*5701</th>
+                <th>HLA B*5701</th>*@
+                <th>Solicitud Examen</th>
             </tr>
         </thead>
         @foreach (var item in Model)
@@ -129,18 +130,13 @@
                     <button type="button" class="btn btn-default  btn-block fa fa-book" data-target="#HisNetLab1" onclick="ShowInformacionNetLabv1('@item.NroDocumento')"></button>
                 </td>
                 <td>
-                    @Html.ActionLink(" ", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
-                    @*<button class="btn btn-default btn-block fa fa-file-text-o" onclick="ValidaDatosExamen('@item.IdPaciente','1')" ></button>*@
-                </td>
-                <td>
-                    @Html.ActionLink(" ", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "2" }, new { @class = "historial btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
-                    @*<button class="btn btn-default btn-block fa fa-file-text-o" onclick="ValidaDatosExamen('@item.IdPaciente','2')"></button>*@
-                </td>
-                <td>
-                    @Html.ActionLink(" ", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "3" }, new { @class = "historial btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
-                    @*<button class="btn btn-default btn-block fa fa-file-text-o" onclick="ValidaDatosExamen('@item.IdPaciente','3')"></button>*@
-                </td>
-                
+                    @Html.ActionLink("Genotipificacion", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "1", solicitudVih = item.SolicitudVih }, new { @class = "btn btn-default", style = "font-size: 13px" })
+                    @if (item.SolicitudVih == 1)
+                    {
+                        @Html.ActionLink("Tropismo", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "2", solicitudVih = item.SolicitudVih }, new { @class = "historial btn btn-default", style = "font-size: 13px" })
+                        @Html.ActionLink("HLA B*5701", "SolicitudExamenVih", "SolicitudExamen", new { idPaciente = item.IdPaciente, tipoSolicitud = "3", solicitudVih = item.SolicitudVih }, new { @class = "historial btn btn-default", style = "font-size: 13px" })
+                    }
+                </td>                
             </tr>
         }
     </table>
@@ -163,7 +159,8 @@ else
     <script type="text/javascript">
         $(document).ready(function () {
             $('#dtPaciente').DataTable({
-                "scrollY": "600px",
+                //"scrollY": "100%,
+                //"scrollX": "100%",
                 "scrollCollapse": true,
             });
             $('.dataTables_length').addClass('bs-select');

@@ -33,9 +33,10 @@ namespace NetLab.Controllers
             
             //Busca al paciente en la base del netlab 2 con examenes de cv y cd4
             pacienteList = pacienteBL.ConsultaPacienteSolicitudVIH(tipoDocumentoCriteria, nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
+            pacienteList = pacienteList.Where(x => x.SolicitudVih > 0).ToList();
             if (!pacienteList.Any() && tipoDocumento == 1 && nroDocumento.Length == 8)
             {
-                //Buscar si existe en el paciente en Netlab 1 con pruebas de cv y cd4
+                //Buscar si existe el paciente en Netlab 1 con pruebas de cv y cd4
                 if (pacienteBL.ConsultaExistePacienteVIH(nroDocumento))
                 {
                     pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
@@ -60,7 +61,20 @@ namespace NetLab.Controllers
                                 if (nuevoPaciente != Guid.Empty)
                                 {
                                     //realizar nueva busqueda
-                                    pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                                    //pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                                    pacienteList = new List<Paciente>
+                                    {
+                                        new Paciente
+                                        {
+                                            IdPaciente = nuevoPaciente,
+                                            ApellidoPaterno = reneicpaciente.ApellidoPaterno,
+                                            ApellidoMaterno = reneicpaciente.ApellidoMaterno,
+                                            Nombres = reneicpaciente.Nombres,
+                                            tipoDocumentoNombre = "DNI",
+                                            NroDocumento = nroDocumento,
+                                            FechaNacimiento = reneicpaciente.FechaNacimiento
+                                        }
+                                    };
                                 }
                             }
                         }
@@ -70,11 +84,12 @@ namespace NetLab.Controllers
             return View(pacienteList);
         }
 
-        public ActionResult SolicitudExamenVih(string idPaciente, int tipoSolicitud)
+        public ActionResult SolicitudExamenVih(string idPaciente, int tipoSolicitud, int solicitudVih)
         {
             PacienteBl pacienteBl = new PacienteBl();
             SolicitudExamen solicitud = new SolicitudExamen();
             solicitud = pacienteBl.GetResultadoPacienteVIH(idPaciente, tipoSolicitud);
+            solicitud.Paciente.SolicitudVih = solicitudVih;
             var datoNetlab1 = pacienteBl.GetResultadoPacienteVIHNetLab1(solicitud.Paciente.tipoDocumentoNombre);
             if (Convert.ToDateTime(datoNetlab1.pFechaResultado) > Convert.ToDateTime(solicitud.pFechaResultado))
             {
