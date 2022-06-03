@@ -1929,6 +1929,8 @@ namespace Core.Dominio.Repositorios
                     dbm.EstadioFS = nm.EstadioFS;
                     dbm.DensidadFA = nm.DensidadFA;
                     //
+                    dbm.EspecieM = nm.EspecieM;
+                    dbm.EspecieX = nm.EspecieX;
                     dbm.EstadioMA = nm.EstadioMA;
                     dbm.EstadioMS = nm.EstadioMS;
                     dbm.DensidadMA = nm.DensidadMA;
