@@ -31,6 +31,16 @@
     {
         inacal = 1;
     }
+    string LugarTomaMuestra = string.Empty;
+    DateTime hoy = DateTime.Now;
+    if (inacal == 1 && Model.Examenes.FirstOrDefault().FechaEmision >= new DateTime(2022, 06, 03))
+    {
+        LugarTomaMuestra = Model.Orden.Establecimiento + " - No se encuentra al alcance de la acreditación.";
+    }
+    else
+    {
+        LugarTomaMuestra = Model.Orden.Establecimiento;
+    }
 
     int idhla = (ViewBag.idhla == Model.Examenes[0].idExamen) ? 1 : 0;
 
@@ -331,7 +341,8 @@
                     <div class="row">
                         <div class="column2">
                             <div class="row">
-                                <span><b>LUGAR TOMA DE MUESTRA: </b></span><label>@Model.Orden.Establecimiento</label>
+                                @*<span><b>LUGAR TOMA DE MUESTRA: </b></span><label>@Model.Orden.Establecimiento</label>*@
+                                <span><b>LUGAR TOMA DE MUESTRA: </b></span><label>@LugarTomaMuestra </label>
                             </div>
                         </div>
                     </div>
