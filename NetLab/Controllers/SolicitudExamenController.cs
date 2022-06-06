@@ -315,5 +315,32 @@ namespace NetLab.Controllers
             return resul;
         }
 
+        public ActionResult New(Boolean reniec)
+        {
+            ListaBl listaBl = new ListaBl();
+            //Obtiene lista de documentos
+            List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle)
+                tipoDocumentoList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.tipoDocumentoList = tipoDocumentoList;
+
+            List<SelectListItem> generoList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.GeneroPersona).ListaDetalle)
+                generoList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.generoList = generoList;
+
+            List<SelectListItem> seguroList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoSeguroSalud).ListaDetalle)
+                seguroList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.seguroList = seguroList;
+
+            Paciente paciente = new Paciente();
+            paciente.UbigeoActual = new Model.Ubigeo();
+            paciente.UbigeoActual.Id = "      ";
+            paciente.tipoSeguroSalud = null;
+            paciente.EstadoReniec = reniec;
+            return View("NuevoPaciente", paciente);
+        }
+
     }
 }

@@ -3,6 +3,8 @@
 @{
     ViewBag.Title = "Busqueda de Pacientes";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    var reniec = true;
+    int RegistroOrdenRecepcion = 1;
 }
 
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
@@ -70,6 +72,10 @@
         <div class="form-group">
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-5">
                 <button class="btn btn-primary" id="btnBuscar" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                <a href="@Url.Action("New", "SolicitudExamen", new {reniec})" class="btn btn-primary">
+                    <span class="fa fa-user-plus" aria-hidden="true"></span>
+                    Nuevo
+                </a>
             </div>
         </div>
     </fieldset>

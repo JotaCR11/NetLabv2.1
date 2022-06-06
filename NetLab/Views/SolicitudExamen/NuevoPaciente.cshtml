@@ -1,0 +1,283 @@
+﻿@model Model.Paciente
+@{
+    ViewBag.Title = "Agregar Paciente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>NuevoPaciente</title>
+</head>
+<body>
+    <div class="form-horizontal">
+        <h3 style="text-align:center">Agregar Paciente</h3>
+        <fieldset class="default">
+            <legend class="default">Datos Generales</legend>
+            <div class="div-row">
+                @Html.LabelFor(model => model.TipoDocumento, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    @Html.DropDownListFor(model => model.TipoDocumento, (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control" })
+                </div>
+                @Html.Label("Documento:", new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2" @*style="display:flex"*@>
+                    @Html.EditorFor(model => model.NroDocumento, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly", autocomplete = "off" } })
+                    <div class="obligatorio">
+                        <span>*</span>
+                    </div>
+                </div>
+                @Html.LabelFor(model => model.FechaNacimiento, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    @Html.TextBoxFor(model => model.FechaNacimiento, "{0:dd/MM/yyyy}", new { @class = "form-control datepicker input-sm ValidateLength dateOnly", autocomplete = "off", Style = "width: 105px;", placeholder = "dd/mm/yyyy" })
+                </div>
+                <div id="DivTutorsinDatos" style="display:none" class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    <div class="control-text text-info">
+                        ¿Sin datos del Tutor?
+                        <input type="checkbox" name="chkSinDatosTutor" id="chkSinDatosTutor" />
+                    </div>
+                </div>
+            </div>
+            <br /><br /><br />
+            <div class="div-row">
+                @Html.LabelFor(model => model.ApellidoPaterno, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    @Html.EditorFor(model => model.ApellidoPaterno, new { htmlAttributes = new { @class = "form-control input-sm ValidateLength lettersOnly" } })
+                    <div class="obligatorio">
+                        <span>*</span>
+                    </div>
+                </div>
+
+                @Html.LabelFor(model => model.ApellidoMaterno, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2" @*style="display:flex"*@>
+                    @Html.EditorFor(model => model.ApellidoMaterno, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength lettersOnly" } })
+                </div>
+
+                @Html.LabelFor(model => model.Nombres, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    @Html.EditorFor(model => model.Nombres, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength lettersOnly" } })
+                    <div class="obligatorio">
+                        <span>*</span>
+                    </div>
+                </div>
+                @Html.LabelFor(model => model.Genero, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    @Html.DropDownListFor(model => model.Genero, (List<SelectListItem>)ViewBag.generoList, new { @class = "form-control  input-sm" })
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="default">
+            <legend class="default">Dirección Actual de Residencia</legend>
+            <div class="div-row">
+                @Html.Label("País:", new { @class = "-label col-xs-12 col-sm-7 col-md-2 col-lg-1" })
+                <div class="ui-autocomplete1 col-md-3">
+                    @Html.TextBox("NombrePais", (string)Model.NombrePais, new { @class = "form-control", placeholder = "Seleccione el país del paciente" })
+                    @Html.Hidden("idPais", (int)Model.idPais)
+                </div>
+            </div>
+            <div class="obligatorio">
+                <span>*</span>
+            </div>
+            <br /><br />
+            @Html.LabelFor(model => model.UbigeoActual.Departamento, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+            <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
+                @Html.Action("GetDepartamentos", "UbigeoPaciente",
+                 new
+                 {
+                     departamentoSelectId = "ActualDepartamento",
+                     provinciaSelectId = "ActualProvincia",
+                     distritoSelectId = "ActualDistrito",
+                     provinciaDivId = "dvProvincias",
+                     distritoDivId = "dvDistritos",
+                     selectedValue = Model.UbigeoActual.Id.Substring(0, 2)
+                 })
+                <div class="obligatorio">
+                    <span>*</span>
+                </div>
+            </div>
+            @Html.LabelFor(model => model.UbigeoActual.Provincia, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+            <div id="dvProvincias" class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
+                @Html.Action("GetProvinciasPorDepartamento", "UbigeoPaciente",
+                 new
+                 {
+                     departamentoSelectId = "ActualDepartamento",
+                     provinciaSelectId = "ActualProvincia",
+                     distritoSelectId = "ActualDistrito",
+                     distritoDivId = "dvDistritos",
+                     codigoDepartamento = Model.UbigeoActual.Id.Substring(0, 2),
+                     selectedValue = Model.UbigeoActual.Id.Substring(2, 2)
+                 })
+                <div class="obligatorio">
+                    <span>*</span>
+                </div>
+            </div>
+            @Html.LabelFor(model => model.UbigeoActual.Distrito, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+            <div id="dvDistritos" class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3" @*style="display:flex"*@>
+                @Html.Action("GetDistritosPorProvincia", "UbigeoPaciente", new
+               {
+                   distritoSelectId = "ActualDistrito",
+                   codigoDepartamento = Model.UbigeoActual.Id.Substring(0, 2),
+                   codigoProvincia = Model.UbigeoActual.Id.Substring(2, 2),
+                   selectedValue = Model.UbigeoActual.Id.Substring(4, 2)
+               })
+                <div class="obligatorio">
+                    <span>*</span>
+                </div>
+            </div>
+            <br /><br /><br />
+            @Html.LabelFor(model => model.DireccionActual, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+            <div class="-label col-xs-12 col-sm-6 col-md-4 col-lg-8">
+                @Html.EditorFor(model => model.DireccionActual, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength" } })
+                <div class="obligatorio">
+                    <span>*</span>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="default">
+            <legend class="default">Datos de Contacto</legend>
+            <div class="div-row">
+                @Html.LabelFor(model => model.TelefonoFijo, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+                <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    @Html.EditorFor(model => model.TelefonoFijo, new { htmlAttributes = new { @class = "form-control  input-sm telefonoFijoValido" } })
+                </div>
+                @Html.LabelFor(model => model.Celular1, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+                <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    @Html.EditorFor(model => model.Celular1, new { htmlAttributes = new { @class = "form-control  input-sm celular1Valido" } })
+                </div>
+
+                @Html.LabelFor(model => model.Celular2, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+                <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    @Html.EditorFor(model => model.Celular2, new { htmlAttributes = new { @class = "form-control  input-sm celular2Valido" } })
+                </div>
+                @Html.LabelFor(model => model.correoElectronico, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+                <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    @Html.EditorFor(model => model.correoElectronico, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength" } })
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="default">
+            <legend class="default">Ocupación</legend>
+            <div class="div-row">
+                @Html.LabelFor(model => model.ocupacion, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
+                <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
+                    @Html.EditorFor(model => model.ocupacion, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength lettersOnly" } })
+                </div>
+                @Html.LabelFor(model => model.tipoSeguroSalud, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-2" })
+                <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-3">
+                    @Html.DropDownListFor(model => model.tipoSeguroSalud, (List<SelectListItem>)ViewBag.seguroList, "- Seleccione el Tipo de Seguro -", new { @class = "form-control  input-sm" })
+                </div>
+                <div class="-label col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    @Html.EditorFor(model => model.otroSeguroSalud, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength lettersOnly" } })
+                </div>
+                <div class="obligatorio">
+                    <span>*</span>
+                </div>
+            </div>
+        </fieldset>
+        <br />
+        <div class="form-group">
+            <button class="btn btn-primary col-md-4 col-md-offset-1" id="btnGuardar" value="Guardar"> <span class="fa fa-floppy-o "></span> Guardar</button>
+            <a class="btn btn-primary col-md-4 col-md-offset-1" href="javascript:window.history.back();">&laquo; Retroceder</a>
+        </div>
+    </div>
+</body>
+</html>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Paciente/New.js?updated={0}", new Random().Next(0, 999))))
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
+}
+
+<style type="text/css">
+    .obligatorio {
+        float: left;
+    }
+
+        .obligatorio span {
+            color: red;
+            margin-left: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+    fieldset.form {
+        border: 1px groove #ddd !important;
+        padding: 0 1.4em 0.4em 1.4em !important;
+        margin: 0 auto !important;
+        -webkit-box-shadow: 0px 0px 0px 0px #000;
+        box-shadow: 0px 0px 0px 0px #000;
+        max-width: 1230px;
+    }
+
+    legend.form {
+        font-size: 1.1em !important;
+        font-weight: bold !important;
+        text-align: left !important;
+        width: auto;
+        padding: 0 10px;
+        height: 15px;
+        border-bottom: none;
+    }
+
+    .control-width {
+        width: 130px;
+        display: flex;
+    }
+
+    .control-width2 {
+        width: 130px;
+        display: flex;
+    }
+
+    .control-width3 {
+        width: 160px;
+        display: flex;
+    }
+
+    .control-width4 {
+        width: 140px;
+        display: flex;
+    }
+
+    .control-departamento-width {
+        width: 280px;
+    }
+
+    .control-provincia-width {
+        width: 240px;
+    }
+
+    .control-distrito-width {
+        width: 225px;
+    }
+
+    .control-direccion-width {
+        width: 260px;
+    }
+
+    .control-telefono-width {
+        width: 80px;
+    }
+
+    .control-correo-width {
+        width: 180px;
+    }
+
+    .control-ocupacion-width {
+        width: 260px;
+    }
+
+    .control-tiposeguro-width {
+        width: 200px;
+    }
+
+    .control-otroseguro-width {
+        padding-left: 10px;
+        width: 260px;
+    }
+</style>
