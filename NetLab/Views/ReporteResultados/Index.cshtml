@@ -17,7 +17,6 @@
     string alineado = "left";
     string ObsNroMx = "";
     string LugarTomaMuestra = "";
-    DateTime hoy = DateTime.Now;
 
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
     {
@@ -34,8 +33,6 @@
     {
         inacal = 1;
     }
-    string LugarTomaMuestra = string.Empty;
-    DateTime hoy = DateTime.Now;
     if (inacal == 1 && Model.Examenes.FirstOrDefault().FechaEmision >= new DateTime(2022, 06, 03))
     {
         LugarTomaMuestra =  "LUGAR TOMA DE MUESTRA (No se encuentra al alcance de la acreditación.):";
@@ -72,14 +69,7 @@
     {
         alineado = "center";
     }
-    if (inacal == 1 && hoy.Subtract(DateTime.Parse("02/06/2022")).Days >= 0)
-    {
-        LugarTomaMuestra = Model.Orden.Establecimiento + " - No se encuentra al alcance de la acreditación.";
-    }
-    else
-    {
-        LugarTomaMuestra = Model.Orden.Establecimiento;
-    }
+    
 }
 <!DOCTYPE html>
 <html>
