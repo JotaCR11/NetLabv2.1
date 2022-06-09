@@ -1828,7 +1828,8 @@ namespace NetLab.Controllers
             string[] Rutas = {@"\\10.120.12.60\reposit$\",@"\\10.120.12.60\Reposit202101\",@"\\10.120.12.60\Reposit202102\",@"\\10.120.12.60\Reposit202103\",
              @"\\10.120.12.60\Reposit202104\",@"\\10.120.12.60\Reposit202105\",@"\\10.120.12.60\Reposit202106\",@"\\10.120.12.60\Reposit202107\",
              @"\\10.120.12.60\Reposit202108\",@"\\10.120.12.60\Reposit202109\",@"\\10.120.12.60\Reposit202110\",@"\\10.120.12.60\Reposit202111\",
-              @"\\10.120.12.60\Reposit202112\",@"\\10.120.12.60\Reposit202201\",@"\\10.120.12.60\Reposit202202\",@"\\10.120.12.60\Reposit202203\"};
+              @"\\10.120.12.60\Reposit202112\",@"\\10.120.12.60\Reposit202201\",@"\\10.120.12.60\Reposit202202\",@"\\10.120.12.60\Reposit202203\",
+            @"\\10.120.12.60\Reposit202204\",@"\\10.120.12.60\Reposit202205\"};
             if (impersonateValidUser(userName, dominio, password))
             {
                 foreach (var itemRuta in Rutas)

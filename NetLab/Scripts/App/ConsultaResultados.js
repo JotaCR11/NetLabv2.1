@@ -157,6 +157,14 @@ $(document).ready(function () {
         //se agrego para mostar mensaje de cargando y bloquear la pagina al dar un click y asi evitar que el usuario de multiples clicks    
        // dpUI.loading.start("Cargando ...");
 
+        var fechaDesde = $('#datepickerDesde').val();
+        var fechaHasta = $('#datepickerHasta').val();
+        var dFechas = restaFechas(fechaDesde, fechaHasta);
+        if (dFechas >= 31) {
+            jAlert("La búsqueda no debe ser mayor a un mes", "Alerta");
+            return false;
+        }
+
         var selected = $('#selEstablecimiento').val();
         $('#hdnEstablecimiento').val(selected);
 
