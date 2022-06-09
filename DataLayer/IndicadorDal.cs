@@ -262,5 +262,30 @@ namespace DataLayer
             RechazoCodificacion.ListaRechazoRanking = lis4;
             return RechazoCodificacion;
         }
+        public List<Model.ViewData.OportunidadResultado> GetOportunidadResultadoxEstablecimiento(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
+        {
+            var objCommand = GetSqlCommand("pNLS_OportunidadResultadobyEESS");
+            InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
+            InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
+            InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idLaboratorio);
+            DataTable dataTable = Execute(objCommand);
+            List<Model.ViewData.OportunidadResultado> OportunidadResultadoList = new List<Model.ViewData.OportunidadResultado>();
+
+            foreach (DataRow row in dataTable.Rows)
+            {
+                Model.ViewData.OportunidadResultado OportunidadResultado = new Model.ViewData.OportunidadResultado
+                {
+                    total = Converter.GetInt(row, "total"),
+                    anio = Converter.GetInt(row, "anio"),
+                    mes = Converter.GetString(row, "mes"),
+                    nroOportuno = Converter.GetInt(row, "nroOportuno"),
+                    porcOportunidad = Converter.GetString(row, "porcOportunidad"),
+                    tiempoCatalogo = Converter.GetString(row, "tiempoCatalogo")
+                };
+                OportunidadResultadoList.Add(OportunidadResultado);
+            }
+            return OportunidadResultadoList;
+        }
     }
 }
