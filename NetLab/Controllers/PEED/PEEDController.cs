@@ -292,6 +292,7 @@ namespace NetLab.Controllers
             ViewBag.Version = panel.Version;
             var evaluacion = _repoPEED.ObtenerEvaluacionPorId(panel.IdEvaluacion);
             ViewBag.MostrarImportacion = evaluacion.IdEnfermedad == 1005682;//solo para malaria por ahora
+            ViewBag.NuevaVersion = nuevaversion;
             return View();
         }
 
@@ -417,6 +418,7 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;// JsonConvert.SerializeObject(datos);
+            ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
             return View("ReporteResultado", resultado);
         }
         public ActionResult DescargarReporte(int idPanel)
@@ -437,6 +439,7 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
+            ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
@@ -495,6 +498,7 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;// JsonConvert.SerializeObject(datos);
+            ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
             return View("ReporteResultadoEN", resultado);
         }
         public ActionResult DownloadResultsReport(int idPanel)
@@ -509,6 +513,7 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
+            ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooterEN.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +

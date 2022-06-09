@@ -3,11 +3,13 @@
     int panelId = ViewBag.IdPanel;
     int panelfinalizado = ViewBag.Finalizado?1:0;
     int IdEstablecimientoUsuario = ViewBag.IdEstablecimientoUsuario;
+    bool nuevaversion = ViewBag.NuevaVersion;
 }
 <input type="hidden" id="panelId" name="panelId" value="@panelId" />
 <input type="hidden" id="panelfinalizado" name="panelfinalizado" value="@panelfinalizado" />
 <input type="hidden" id="IdEstablecimientoUsuario" name="IdEstablecimientoUsuario" value="@IdEstablecimientoUsuario" />
 <input type="hidden" id="versionpanel" name="versionpanel" value="@ViewBag.Version" />
+<input type="hidden" id="nuevaversion" name="nuevaversion" value="@nuevaversion" />
 
 <div class="hidden" style="padding-top:10px;padding-bottom:10px;">
     <h2 class="text-primary">Laboratorios</h2>
@@ -314,18 +316,18 @@
                 let contadorvalidador = 0;
                 var EspecieF = document.getElementById("EspecieF").checked;
                 var EspecieV = document.getElementById("EspecieV").checked;
-                var EspecieM = document.getElementById("EspecieM").checked;
-                var EspecieX = document.getElementById("EspecieX").checked;
+                var EspecieM = document.getElementById("EspecieM") == null ? false : document.getElementById("EspecieM").checked;
+                var EspecieX = document.getElementById("EspecieX") == null ? false :document.getElementById("EspecieX").checked;
                 var EspecieNegativo = document.getElementById("EspecieNegativo").checked;
                 //
                 var EstadioFS = document.getElementById("EstadioFS").checked;
                 var EstadioFA = document.getElementById("EstadioFA").checked;
                 var EstadioVS = document.getElementById("EstadioVS").checked;
                 var EstadioVA = document.getElementById("EstadioVA").checked;
-                var EstadioMS = document.getElementById("EstadioMS").checked;
-                var EstadioMA = document.getElementById("EstadioMA").checked;
-                var EstadioXS = document.getElementById("EstadioXS").checked;
-                var EstadioXA = document.getElementById("EstadioXA").checked;
+                var EstadioMS = document.getElementById("EstadioMS") == null ? false : document.getElementById("EstadioMS").checked;
+                var EstadioMA = document.getElementById("EstadioMA") == null ? false : document.getElementById("EstadioMA").checked;
+                var EstadioXS = document.getElementById("EstadioXS") == null ? false : document.getElementById("EstadioXS").checked;
+                var EstadioXA = document.getElementById("EstadioXA") == null ? false : document.getElementById("EstadioXA").checked;
 
                 if (EspecieF == false) {
                     contadorvalidador++;

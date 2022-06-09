@@ -1188,7 +1188,10 @@ namespace Core.Dominio.Repositorios
             concordancia.PVVPN = resultadoPVNN + resultadoPVNP == 0 ? 0 : Math.Round(resultadoPVNN / (resultadoPVNN + resultadoPVNP), 4);
             concordancia.PVVPP = resultadoPVPN + resultadoPVPP == 0 ? 0 : Math.Round(resultadoPVPP / (resultadoPVPN + resultadoPVPP), 4);
             concordancia.PVKappa = pPV1 == 1 ? 0 : Math.Round((pPV0 - pPV1) / (1 - pPV1), 1);
-
+            
+            //Concordancia por Especies
+            concordancia.ConcordanciaV = resultadoPVNN + resultadoPVPP == 0 || resultadoSumPVPNPPD == 0 ? 0 : Math.Round((resultadoPVNN + resultadoPVPP) / resultadoSumPVPNPPD, 4);
+            
             //Concordancia P.Falciparum
             decimal resultadoPFNN = resultados.Count(x => x.EspeciePF == "NN");
             decimal resultadoPFNP = resultados.Count(x => x.EspeciePF == "NP");
@@ -1212,7 +1215,10 @@ namespace Core.Dominio.Repositorios
             concordancia.PFVPN = resultadoPFNN + resultadoPFNP == 0 ? 0 : Math.Round(resultadoPFNN / (resultadoPFNN + resultadoPFNP), 4);
             concordancia.PFVPP = resultadoPFPN + resultadoPFPP == 0 ? 0 : Math.Round(resultadoPFPP / (resultadoPFPN + resultadoPFPP), 4);
             concordancia.PFKappa = pPF1 == 1 ? 0 : Math.Round((pPF0 - pPF1) / (1 - pPF1), 1);
-
+            
+            //Concordancia por Especies
+            concordancia.ConcordanciaF = resultadoPFNN + resultadoPFPP == 0 || resultadoSumPFPNPPD == 0 ? 0 : Math.Round((resultadoPFNN + resultadoPFPP) / resultadoSumPFPNPPD, 4);
+            
             //Concordancia P.Malariae
             decimal resultadoPMNN = resultados.Count(x => x.EspeciePM == "NN");
             decimal resultadoPMNP = resultados.Count(x => x.EspeciePM == "NP");
@@ -1237,6 +1243,9 @@ namespace Core.Dominio.Repositorios
             concordancia.PMVPP = resultadoPMPN + resultadoPMPP == 0 ? 0 : Math.Round(resultadoPMPP / (resultadoPMPN + resultadoPMPP), 4);
             concordancia.PMKappa = pPM1 == 1 ? 0 : Math.Round((pPM0 - pPM1) / (1 - pPM1), 1);
 
+            //Concordancia por Especies
+            concordancia.ConcordanciaM = resultadoPMNN + resultadoPMPP == 0 || resultadoSumPMPNPPD == 0 ? 0 : Math.Round((resultadoPMNN + resultadoPMPP) / resultadoSumPMPNPPD, 4);
+            
             //Concordancia P.X
             decimal resultadoPXNN = resultados.Count(x => x.EspeciePX == "NN");
             decimal resultadoPXNP = resultados.Count(x => x.EspeciePX == "NP");
@@ -1261,6 +1270,9 @@ namespace Core.Dominio.Repositorios
             concordancia.PXVPP = resultadoPXPN + resultadoPXPP == 0 ? 0 : Math.Round(resultadoPXPP / (resultadoPXPN + resultadoPXPP), 4);
             concordancia.PXKappa = pPX1 == 1 ? 0 : Math.Round((pPX0 - pPX1) / (1 - pPX1), 1);
 
+            //Concordancia por Especies
+            concordancia.ConcordanciaX = resultadoPXNN + resultadoPXPP == 0 || resultadoSumPXPNPPD == 0 ? 0 : Math.Round((resultadoPXNN + resultadoPXPP) / resultadoSumPXPNPPD, 4);
+            
             //////////////////////////////Estadio
 
             // Vivax Asexuado
@@ -1839,11 +1851,13 @@ namespace Core.Dominio.Repositorios
                             svalue = !string.IsNullOrEmpty(rowItem[key]) ? rowItem[key] : string.Empty;
                             string valuelower = svalue.ToLower();
                             string keylower = key.ToLower();
-                            if (keylower == "resultado")
+                            if (keylower.Contains("resultado"))
                             {
                                 material.EspecieNegativo = valuelower == "n";
                                 material.EspecieV = valuelower.Contains("v");
                                 material.EspecieF = valuelower.Contains("f");
+                                material.EspecieM = valuelower.Contains("m");
+                                material.EspecieX = valuelower.Contains("o");
                             }
                             else if (keylower == "va")
                             {
@@ -1870,6 +1884,32 @@ namespace Core.Dominio.Repositorios
                             {
                                 int dfa = 0;
                                 material.DensidadFA = int.TryParse(valuelower, out dfa) ? dfa : 0;
+                            }
+                            else if (keylower == "ma")
+                            {
+                                material.EstadioMA = valuelower == "x";
+                            }
+                            else if (keylower == "ms")
+                            {
+                                material.EstadioMS = valuelower == "x";
+                            }
+                            else if (keylower.Contains("malar"))
+                            {
+                                int dma = 0;
+                                material.DensidadMA = int.TryParse(valuelower, out dma) ? dma : 0;
+                            }
+                            else if (keylower == "oa")
+                            {
+                                material.EstadioXA = valuelower == "x";
+                            }
+                            else if (keylower == "os")
+                            {
+                                material.EstadioXS = valuelower == "x";
+                            }
+                            else if (keylower.Contains("oval"))
+                            {
+                                int dxa = 0;
+                                material.DensidadXA = int.TryParse(valuelower, out dxa) ? dxa : 0;
                             }
                         }
                     }
@@ -1900,6 +1940,15 @@ namespace Core.Dominio.Repositorios
                     dbm.EstadioFA = nm.EstadioFA;
                     dbm.EstadioFS = nm.EstadioFS;
                     dbm.DensidadFA = nm.DensidadFA;
+                    //
+                    dbm.EspecieM = nm.EspecieM;
+                    dbm.EspecieX = nm.EspecieX;
+                    dbm.EstadioMA = nm.EstadioMA;
+                    dbm.EstadioMS = nm.EstadioMS;
+                    dbm.DensidadMA = nm.DensidadMA;
+                    dbm.EstadioXA = nm.EstadioXA;
+                    dbm.EstadioXS = nm.EstadioXS;
+                    dbm.DensidadXA = nm.DensidadXA;
                 });
 
                 using (var db = DBContext.GetInstance())
@@ -2064,7 +2113,12 @@ namespace Core.Dominio.Repositorios
                 Item1DensidadCD = string.Format("{0:0.##}", model.Item1.Densidad * 100).Replace(",", "."),
                 LaboratorioEvaluadoCodigo = model.Item1.LaboratorioEvaluadoCodigo,
                 Estado = 1,
-                Version = version ?? 1
+                Version = version ?? 1,
+                //Concordancia Por Especies
+                ConcordanciaF = string.Format("{0:0.##}", model.Item1.ConcordanciaF * 100).Replace(",", "."),
+                ConcordanciaV = string.Format("{0:0.##}", model.Item1.ConcordanciaV * 100).Replace(",", "."),
+                ConcordanciaM = string.Format("{0:0.##}", model.Item1.ConcordanciaM * 100).Replace(",", "."),
+                ConcordanciaX = string.Format("{0:0.##}", model.Item1.ConcordanciaX * 100).Replace(",", ".")
             };
 
             for (int i = 0; i < 20; i++)

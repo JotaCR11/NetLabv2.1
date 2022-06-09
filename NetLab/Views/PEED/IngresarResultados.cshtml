@@ -290,18 +290,18 @@
                 let contadorvalidador = 0;
                 var EspecieF = document.getElementById("EspecieFEvaluado").checked;
                 var EspecieV = document.getElementById("EspecieVEvaluado").checked;
-                var EspecieM = document.getElementById("EspecieMEvaluado").checked;
-                var EspecieX = document.getElementById("EspecieXEvaluado").checked;
+                var EspecieM = document.getElementById("EspecieMEvaluado") == null ? false : document.getElementById("EspecieMEvaluado").checked;
+                var EspecieX = document.getElementById("EspecieXEvaluado") == null ? false : document.getElementById("EspecieXEvaluado").checked;
                 var EspecieNegativo = document.getElementById("EspecieNegativoEvaluado").checked;
                 //
                 var EstadioFS = document.getElementById("EstadioFSEvaluado").checked;
                 var EstadioFA = document.getElementById("EstadioFAEvaluado").checked;
                 var EstadioVS = document.getElementById("EstadioVSEvaluado").checked;
                 var EstadioVA = document.getElementById("EstadioVAEvaluado").checked;
-                var EstadioMS = document.getElementById("EstadioMSEvaluado").checked;
-                var EstadioMA = document.getElementById("EstadioMAEvaluado").checked;
-                var EstadioXS = document.getElementById("EstadioXSEvaluado").checked;
-                var EstadioXA = document.getElementById("EstadioXAEvaluado").checked;
+                var EstadioMS = document.getElementById("EstadioMSEvaluado") == null ? false : document.getElementById("EstadioMSEvaluado").checked;
+                var EstadioMA = document.getElementById("EstadioMAEvaluado") == null ? false : document.getElementById("EstadioMAEvaluado").checked;
+                var EstadioXS = document.getElementById("EstadioXSEvaluado") == null ? false : document.getElementById("EstadioXSEvaluado").checked;
+                var EstadioXA = document.getElementById("EstadioXAEvaluado") == null ? false : document.getElementById("EstadioXAEvaluado").checked;
 
                 if (EspecieF == false) {
                     contadorvalidador++;

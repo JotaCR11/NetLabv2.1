@@ -1170,7 +1170,20 @@ namespace NetLab.Controllers
                             if (nuevoPaciente != Guid.Empty)
                             {
                                 //realizar nueva busqueda
-                                pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                                //pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                                pacienteList = new List<Paciente>
+                                {
+                                    new Paciente
+                                    {
+                                        IdPaciente = nuevoPaciente,
+                                        ApellidoPaterno = reneicpaciente.ApellidoPaterno,
+                                        ApellidoMaterno = reneicpaciente.ApellidoMaterno,
+                                        Nombres = reneicpaciente.Nombres,
+                                        tipoDocumentoNombre = "DNI",
+                                        NroDocumento = NroDocumento,
+                                        TienePruebaRapidaSiscovid = 1
+                                    }
+                                };
                             }
                         }
                     }

@@ -1109,6 +1109,11 @@ namespace DataLayer
                 usuario.estatus = Converter.GetIntNullable(row, "estatus");
                 usuario.estado = Converter.GetIntNullable(row, "estado");
                 usuario.NombreUsuario = row["NombreUsuario"].ToString();
+                usuario.MotivoInactivacion = row["MotivoInactivacionString"].ToString();
+                usuario.NombreUsuarioInactivacion = row["NombreUsuarioInactivacion"].ToString();
+                if (!row.IsNull("FechaInactivacion"))
+                    usuario.FechaInactivacion = Converter.GetDateTime(row, "FechaInactivacion");
+
                 resultado.Add(usuario);
             }
 
