@@ -45,7 +45,7 @@ namespace BusinessLayer
         {
             using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
             {
-                PeedMediosTBCDal.InsertarEnvioMedios(xPeedEnvioMediosTBC);
+                //PeedMediosTBCDal.InsertarEnvioMedios(xPeedEnvioMediosTBC);
             }
         }
     }
