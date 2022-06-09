@@ -404,9 +404,7 @@
     <Content Include="bin\es\System.Web.WebPages.Razor.resources.dll" />
     <Content Include="bin\es\System.Web.WebPages.resources.dll" />-->
     <Content Include="bin\ExcelDataReader.dll" />
-    <Content Include="bin\ExcelDataReader.xml">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <Content Include="bin\ExcelDataReader.xml" />
     <Content Include="bin\Framework.DAL.dll" />
     <Content Include="bin\Framework.DAL.pdb" />
     <Content Include="bin\Framework.DAL.Settings.dll" />
