@@ -16,6 +16,9 @@
     int bSarsPanel = 0;
     string alineado = "left";
     string ObsNroMx = "";
+    string LugarTomaMuestra = "";
+    DateTime hoy = DateTime.Now;
+
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
     {
         mensajeobservacion = ViewBag.MensajeObservacion;
@@ -68,6 +71,14 @@
     if (Model.Examenes.FirstOrDefault().idEnfermedad == "1005684")
     {
         alineado = "center";
+    }
+    if (inacal == 1 && hoy.Subtract(DateTime.Parse("02/06/2022")).Days >= 0)
+    {
+        LugarTomaMuestra = Model.Orden.Establecimiento + " - No se encuentra al alcance de la acreditación.";
+    }
+    else
+    {
+        LugarTomaMuestra = Model.Orden.Establecimiento;
     }
 }
 <!DOCTYPE html>
