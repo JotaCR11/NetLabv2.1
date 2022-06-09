@@ -40,9 +40,9 @@ namespace Model
         public int nroTubos { get; set; }
         [Display(Name = "Fecha de Preparación:")]
         public DateTime fechaPreparacion { get; set; }
-        [Display(Name = "Fecha de Vencimiento::")]
+        [Display(Name = "Fecha de Vencimiento:")]
         public DateTime fechaVencimiento { get; set; }
-        [Display(Name = "Fecha de Envío:")]
+        [Display(Name = "Fecha de Envío      :")]
         public DateTime fechaEnvio { get; set; }
         [Display(Name = "marca:")]
         public string glutamato_marca { get; set; }
