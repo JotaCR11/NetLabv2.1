@@ -33,9 +33,9 @@
     {
         inacal = 1;
     }
-    if (inacal == 1 && Model.Examenes.FirstOrDefault().FechaEmision >= new DateTime(2022, 06, 03))
+    if (inacal == 1 && Model.Examenes.FirstOrDefault().FechaEmision >= new DateTime(2022, 06, 11))
     {
-        LugarTomaMuestra =  "LUGAR TOMA DE MUESTRA (No se encuentra al alcance de la acreditación.):";
+        LugarTomaMuestra =  "LUGAR TOMA DE MUESTRA (No se encuentra dentro del alcance de la acreditación.):";
     }
     else
     {
