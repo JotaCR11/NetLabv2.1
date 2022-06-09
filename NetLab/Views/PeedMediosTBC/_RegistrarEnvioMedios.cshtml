@@ -11,37 +11,44 @@
     @Html.AntiForgeryToken()
 
 <div class="form-horizontal">
-    <h4>Registro Medios</h4>
-    <hr />
+        
     @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-    DATOS GENERALES
-    <div class="form-group">
-        @Html.LabelFor(model => model.nroTubos, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-sm-2">
-            @Html.EditorFor(model => model.nroTubos)
-            @Html.ValidationMessageFor(model => model.nroTubos, "", new { @class = "text-danger" })
+    
+    <fieldset class="default">
+        <legend>1. DATOS GENERALES:</legend>
+        <div class="col-md-3">
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">@Html.LabelFor(model => model.nroTubos)</div>
+                    <input type="number" class="form-control" id="ca_Detalle" placeholder="NRO DE TUBOS" required>
+                </div>
+            </div>
         </div>
-
-        @Html.LabelFor(model => model.fechaPreparacion, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-2">
-            <input type="date" id="fechaPreparacion" name="fechaPreparacion" required />
+        <div class="col-md-3">
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">@Html.LabelFor(model => model.fechaPreparacion)</div>
+                    <input type="date" class="form-control" id="fechaPreparacion" placeholder="detalle" required>
+                </div>
+            </div>
         </div>
-        @Html.LabelFor(model => model.fechaVencimiento, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-2">
-            <input type="date" id="fechaVencimiento" name="fechaVencimiento" required />
+        <div class="col-md-3">
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">@Html.LabelFor(model => model.fechaEnvio)</div>
+                    <input type="date" class="form-control" id="fechaEnvio" placeholder="detalle" required>
+                </div>
+            </div>
         </div>
-    </div>
-
-    <div class="form-group">
-
-        @Html.LabelFor(model => model.fechaEnvio, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-2">
-            <input type="date" id="fechaEnvio" name="fechaEnvio" required />
-            @*@Html.EditorFor(model => model.feechaEnvio, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.feechaEnvio, "", new { @class = "text-danger" })*@
+        <div class="col-md-3">
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">@Html.LabelFor(model => model.fechaVencimiento)</div>
+                    <input type="date" class="form-control" id="fechaVencimiento" placeholder="detalle" required>
+                </div>
+            </div>
         </div>
-    </div>
-
+    </fieldset>
     <fieldset class="default">
         <legend>2.COMPONENTES DEL MEDIO DE CULTIVO (Marca según corresponda):</legend>
         <div class="row">
@@ -301,7 +308,7 @@
         <div class="row">
             <label>1. Balanza digital:</label>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-12">
             <div class="form-group">
                 <div class="input-group">
                     <div class="input-group-addon">@Html.LabelFor(model => model.balanzaDigital_marca)</div>
@@ -312,7 +319,7 @@
         <div class="row">
             <label>2. Balanza mecanica:</label>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-12">
             <div class="form-group">
                 <div class="input-group">
                     <div class="input-group-addon">@Html.LabelFor(model => model.balanzaMecanica_marca)</div>
@@ -326,7 +333,7 @@
         <div class="row">
             <label>1. Potenciometro:</label>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-12">
             <div class="form-group">
                 <div class="input-group">
                     <div class="input-group-addon">@Html.LabelFor(model => model.potenciometro_marca)</div>
@@ -337,18 +344,18 @@
         <div class="row">
             <label>2. Tiras medidoras de pH:</label>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-12">
             <div class="form-group">
                 <div class="input-group">
                     <div class="input-group-addon">@Html.LabelFor(model => model.tirasPH_marca)</div>
                     <input type="text" class="form-control" id="tirasPH_marca" placeholder="marca">
                 </div>
             </div>
-        </div>  
+        </div>
         <div class="row">
             <label>3. Valor de pH del medio:</label>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-12">
             <div class="form-group">
                 <div class="input-group">
                     <div class="input-group-addon">@Html.LabelFor(model => model.valorPH_marca)</div>
@@ -482,7 +489,8 @@
             <div class="form-group">
                 <div class="input-group">
                     <select class="form-control" id="ccMedioCultivo" required>
-                        <option value="Desarrollo"></option>
+                        <option>Seleccionar</option>
+                        <option>Desarrollo</option>
                         <option>Esterilidad</option>
                         <option>Sensibilidad</option>
                         <option>Consistencia</option>
@@ -502,16 +510,13 @@
 
     <fieldset class="default">
         <legend>8. CONDICIONES DE ALMACENAMIENTO:</legend>
-        <div class="row">
-            <label>
-                ¿De qué forma conserva los medios preparados?
-            </label>
-        </div>
         <div class="col-md-4">
             <div class="form-group">
+                @Html.LabelFor(model => model.ca_Conserva)
                 <div class="input-group">
-                    <select class="form-control" id="ca_Conserva" required>
-                        <option value="Temperatura Ambiente"></option>
+                    <select class="form-control" id="ca_Conserva">
+                        <option>Seleccionar</option>
+                        <option>Temperatura Ambiente</option>
                         <option>Refrigerador</option>
                         <option>Estufa</option>
                         <option>Freezer</option>
@@ -531,17 +536,12 @@
 
     <fieldset class="default">
         <legend>9. ABASTECIMIENTO DEL MEDIO:</legend>
-        <div class="row">
-            <label>
-                ¿Provee a algún laboratorio?
-            </label>
-        </div>
         <div class="col-md-4">
             <div class="form-group">
                 <div class="input-group">
                     <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" checked>
-                        <label class="form-check-label" for="flexSwitchCheckChecked">Checked switch checkbox input</label>
+                        <input class="form-check-input" type="checkbox" id="am_prevee" checked>
+                        <label class="form-check-label" for="flexSwitchCheckChecked">¿Provee a algún laboratorio?</label>
                     </div>
                 </div>
             </div>
@@ -549,62 +549,51 @@
         <div class="col-md-8">
             <div class="form-group">
                 <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.ca_Detalle)</div>
+                    <div class="input-group-addon">@Html.LabelFor(model => model.am_detalle)</div>
                     <input type="text" class="form-control" id="ca_Detalle" placeholder="detalle">
                 </div>
             </div>
         </div>
     </fieldset>
-    
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.am_prevee, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.am_prevee, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.am_prevee, "", new { @class = "text-danger" })
+    <fieldset class="default">
+        <legend>10. PERSONAL ENCARGADO DE LA PREPARACION DEL MEDIO:</legend>
+       
+        <div class="col-md-12">
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">@Html.LabelFor(model => model.per_NombreApellido)</div>
+                    <input type="text" class="form-control" id="per_NombreApellido" placeholder="Personal">
+                </div>
+            </div>
         </div>
-    </div>
+        <div class="row"></div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">@Html.LabelFor(model => model.per_telefono)</div>
+                    <input type="text" class="form-control" id="per_telefono" placeholder="Personal">
+                </div>
+            </div>
+        </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.am_detalle, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.am_detalle, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.am_detalle, "", new { @class = "text-danger" })
+        <div class="col-md-4">
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">@Html.LabelFor(model => model.per_cargo)</div>
+                    <input type="text" class="form-control" id="per_cargo" placeholder="Personal">
+                </div>
+            </div>
         </div>
-    </div>
-    10.PERSONAL ENCARGADO DE LA PREPARACION DEL MEDIO:
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.per_NombreApellido, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.per_NombreApellido, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.per_NombreApellido, "", new { @class = "text-danger" })
+        <div class="col-md-4">
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">@Html.LabelFor(model => model.per_mail)</div>
+                    <input type="text" class="form-control" id="per_mail" placeholder="Personal">
+                </div>
+            </div>
         </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.per_telefono, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.per_telefono, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.per_telefono, "", new { @class = "text-danger" })
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.per_cargo, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.per_cargo, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.per_cargo, "", new { @class = "text-danger" })
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.per_mail, htmlAttributes: new { @class = "control-label col-md-2" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.per_mail, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.per_mail, "", new { @class = "text-danger" })
-        </div>
-    </div>
+    </fieldset>
 
     <div class="form-group">
         <div class="col-md-offset-2 col-md-10">
