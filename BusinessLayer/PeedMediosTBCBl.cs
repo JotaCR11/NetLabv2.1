@@ -6,7 +6,7 @@ namespace BusinessLayer
 {
     public class PeedMediosTBCBl
     {
-        public string InsertarRonda(string nombre, int tipoEval, int idUsuario)
+        public string InsertarRonda(string nombre,int tipoEval, int idUsuario)
         {
             using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
             {
@@ -39,13 +39,6 @@ namespace BusinessLayer
             using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
             {
                 return PeedMediosTBCDal.obtenerInvitacionesPeedMediosTBC(idEstablecimiento);
-            }
-        }
-        public void InsertarEnvioMedios(PeedEnvioMediosTBC xPeedEnvioMediosTBC)
-        {
-            using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
-            {
-                PeedMediosTBCDal.InsertarEnvioMedios(xPeedEnvioMediosTBC);
             }
         }
     }

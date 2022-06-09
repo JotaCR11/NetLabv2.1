@@ -16,9 +16,6 @@
     int bSarsPanel = 0;
     string alineado = "left";
     string ObsNroMx = "";
-    string LugarTomaMuestra = "";
-    DateTime hoy = DateTime.Now;
-
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
     {
         mensajeobservacion = ViewBag.MensajeObservacion;
@@ -61,14 +58,6 @@
     if (Model.Examenes.FirstOrDefault().idEnfermedad == "1005684")
     {
         alineado = "center";
-    }
-    if (inacal == 1 && hoy.Subtract(DateTime.Parse("02/06/2022")).Days >= 0)
-    {
-        LugarTomaMuestra = Model.Orden.Establecimiento + " - No se encuentra al alcance de la acreditación.";
-    }
-    else
-    {
-        LugarTomaMuestra = Model.Orden.Establecimiento;
     }
 }
 <!DOCTYPE html>
@@ -125,9 +114,9 @@
                     </div>
                     <div>
                         @*@if (Model.Laboratorio.IdDisa != "0 ")
-                            {
-                            <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
-                            }*@
+                        {
+                        <span style="font-size:medium;text-transform:uppercase">DIRESA @Model.Laboratorio.nombreDisa</span>
+                        }*@
                         @if (Model.Laboratorio.CodigoInstitucion == 12)
                         {
                             if (Model.Laboratorio.CodigoUnico == "00011875")
@@ -144,17 +133,17 @@
                             }
 
                             @*if (Model.Laboratorio.IdDisa != "6 ")
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                                }
-                                else if (Model.Laboratorio.CodigoUnico == "00011875")
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                                }
-                                else
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
-                                }*@
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                            }
+                            else if (Model.Laboratorio.CodigoUnico == "00011875")
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
+                            }
+                            else
+                            {
+                                <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
+                            }*@
                         }
                         else if (Model.Laboratorio.CodigoInstitucion == 17)
                         {
@@ -213,7 +202,7 @@
         <div class="block">
             <div class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;">
                 <div>
-                    @*<div style="float:left;">*@
+                @*<div style="float:left;">*@
                     <div>
                         <div class="row">
                             <div class="column2">
@@ -272,13 +261,13 @@
                 </div>
                 @if (!string.IsNullOrWhiteSpace(Model.QRValidacion))
                 {
-                    <div style="float:right;">
-                        <div class="row">
-                            <div style="float:right; padding-right: 10px; padding-top:10px;">
-                                <img src="data:image/png;base64, @Model.QRValidacion" width="125" height="125" />
-                            </div>
+                <div style="float:right;">
+                    <div class="row">
+                        <div style="float:right; padding-right: 10px; padding-top:10px;">
+                            <img src="data:image/png;base64, @Model.QRValidacion" width="125" height="125" />
                         </div>
                     </div>
+                </div>
                 }
             </div>
 
@@ -342,7 +331,7 @@
                     <div class="row">
                         <div class="column2">
                             <div class="row">
-                                <span><b>LUGAR TOMA DE MUESTRA: </b></span><label>@LugarTomaMuestra </label>
+                                <span><b>LUGAR TOMA DE MUESTRA: </b></span><label>@Model.Orden.Establecimiento</label>
                             </div>
                         </div>
                     </div>
@@ -768,12 +757,12 @@
                 }
 
                 @*<div style="text-align:left; padding-left:10px;padding-right:10px;">
-                        INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
-                        <br />
-                        FECHA DE PRUEBA RÁPIDA: 30/03/2020
-                        <br />
-                        RESULTADO: IgG REACTIVO
-                    </div>*@
+                    INFORME ACTUALIZADO CON ANÁLISIS DE PRUEBA RÁPIDA  PARA LA DETECCIÓN DE ANTICUERPOS IgM e IgG DE COVID-19
+                    <br />
+                    FECHA DE PRUEBA RÁPIDA: 30/03/2020
+                    <br />
+                    RESULTADO: IgG REACTIVO
+                </div>*@
             </div><br /><br /><br />
             if (!string.IsNullOrWhiteSpace(mensajeobservacion))
             {
@@ -790,16 +779,16 @@
         }
 
         @*<br />
-              <br />
-            <div class="block">
-              <div class="column2-right">
-              <div class="column2-right">
-              <div>
-              <span style="font-size:small">Lab. Verificador: </span>@Model.Orden.EstablecimientoDestino
-              </div>
-              </div>
-              </div>
-              </div>*@
+          <br />
+        <div class="block">
+          <div class="column2-right">
+          <div class="column2-right">
+          <div>
+          <span style="font-size:small">Lab. Verificador: </span>@Model.Orden.EstablecimientoDestino
+          </div>
+          </div>
+          </div>
+          </div>*@
         @*<div style="height: 50px"></div>*@
         <div class="block">
             <div class="column2-left" style="margin-top: 25px !important;">
@@ -841,38 +830,38 @@
         <div class="column2-left" style="margin-top: 25px !important;"></div>
 
     </div>
-    @if (bSars == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
-    {
-        <div style="height: 220px"></div>
-        <div class="block" style="text-align: left;padding-left: 10px;padding-right: 10px;">
-            <b>Método de ensayo:</b>
-            <br />
-            La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
-            El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
-            <br />
-            Un resultado POSITIVO indica la presencia de material genético del virus SARS-CoV-2 en la muestra procesada.
-            Un resultado NEGATIVO indica ausencia de material genético de SARS-CoV-2 en la muestra procesada.
-            El valor de cycle threshold (CT) hace referencia al ciclo en el cual existe una señal detectable, según plataforma de análisis;
-            se informa valores de CT como dato referencial para fines que convenga.
-        </div>
-    }
-    @if (bSarsPanel == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
-    {
-        <div style="height: 88px"></div>
-        <div class="block" style="text-align:left; padding-left:10px;padding-right:10px;">
-            @*<div class="block" style="text-align:left">*@
-            <b>Método de ensayo:</b>
-            <br />
-            La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
-            El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
-            <br />
-            Un resultado POSITIVO indica la presencia de material genético del virus SARS-CoV-2 en la muestra procesada.
-            Un resultado NEGATIVO indica ausencia de material genético de SARS-CoV-2 en la muestra procesada.
-            El valor de cycle threshold (CT) hace referencia al ciclo en el cual existe una señal detectable, según plataforma de análisis;
-            se informa valores de CT como dato referencial para fines que convenga.
-        </div>
-    }
-
+        @if (bSars == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
+        {
+            <div style="height: 220px"></div>
+            <div class="block" style="text-align: left;padding-left: 10px;padding-right: 10px;">
+                <b>Método de ensayo:</b>
+                <br />
+                La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
+                El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
+                <br />
+                Un resultado POSITIVO indica la presencia de material genético del virus SARS-CoV-2 en la muestra procesada.
+                Un resultado NEGATIVO indica ausencia de material genético de SARS-CoV-2 en la muestra procesada.
+                El valor de cycle threshold (CT) hace referencia al ciclo en el cual existe una señal detectable, según plataforma de análisis;
+                se informa valores de CT como dato referencial para fines que convenga.
+            </div>
+        }
+        @if (bSarsPanel == 1 && Model.Laboratorio.Nombre == "INS VIRUS RESPIRATORIO")
+        {
+            <div style="height: 88px"></div>
+            <div class="block" style="text-align:left; padding-left:10px;padding-right:10px;">
+                @*<div class="block" style="text-align:left">*@
+                <b>Método de ensayo:</b>
+                <br />
+                La detección del genoma del virus SARS-CoV-2 se realiza por el método de ensayo cualitativo “RT-PCR multiplex en tiempo real”.
+                El método de ensayo se ejecuta en el Laboratorio de Diagnóstico Molecular de SARS-CoV-2 (COVID-19)-LRNVR-CNSP-INS.
+                <br />
+                Un resultado POSITIVO indica la presencia de material genético del virus SARS-CoV-2 en la muestra procesada.
+                Un resultado NEGATIVO indica ausencia de material genético de SARS-CoV-2 en la muestra procesada.
+                El valor de cycle threshold (CT) hace referencia al ciclo en el cual existe una señal detectable, según plataforma de análisis;
+                se informa valores de CT como dato referencial para fines que convenga.
+            </div>
+        }
+        
 </body>
 </html>
 
