@@ -278,8 +278,8 @@
                 </div>
             </div>
         </div>
-        <br />
-        <br />
+        @*<br />
+        <br />*@
         <div class="row">
             <div class="clearboth">
                 @*<div class="page-header">
@@ -305,7 +305,8 @@
                             </tr>
                         </table>
                     </div>
-
+                    @if (Model.Version == 2)
+                    {
                     <div class="table-responsive col-md-5 col-xs-12">
                         <table class="table table-bordered">
                             <thead>
@@ -368,6 +369,7 @@
                             </tr>
                         </table>
                     </div>
+                    }
                 </div>
 
                 <div class="table-responsive col-md-10 col-xs-12" style="padding-top:10px;">
