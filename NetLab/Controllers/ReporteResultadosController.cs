@@ -147,6 +147,7 @@ namespace NetLab.Controllers
             string idGenoIntegresa = ConfigurationManager.AppSettings["idGenoIntegresa"];
             string idTropismo = ConfigurationManager.AppSettings["idTropismo"];
             string idSecuenciacionGenomica = ConfigurationManager.AppSettings["idSecuenciacionGenomica"];
+            string idEnfNoTransmisibles = ConfigurationManager.AppSettings["idEnfNoTransmisibles"];
             Guid idExamenGeno = Guid.Parse(idexamengeno);
             string lineacorte = string.Empty;
             try
@@ -298,7 +299,7 @@ namespace NetLab.Controllers
                     //ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
                 }
-                else if (examenes.FirstOrDefault().idEnfermedad == "1005684" || examenes.FirstOrDefault().idEnfermedad == "1005685")
+                else if (examenes.FirstOrDefault().idEnfermedad == idEnfNoTransmisibles)
                 {
                     vista = "ReporteResultadosDiabetes";
                 }
@@ -371,6 +372,7 @@ namespace NetLab.Controllers
             string idGenoIntegresa = ConfigurationManager.AppSettings["idGenoIntegresa"];
             string idTropismo = ConfigurationManager.AppSettings["idTropismo"];
             string idSecuenciacionGenomica = ConfigurationManager.AppSettings["idSecuenciacionGenomica"];
+            string idEnfNoTransmisibles = ConfigurationManager.AppSettings["idEnfNoTransmisibles"];
             Guid idExamenGeno = Guid.Parse(idexamengeno);
             try
             {
@@ -520,7 +522,7 @@ namespace NetLab.Controllers
                     //ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
                 }
-                else if (examenes.FirstOrDefault().idEnfermedad == "1005684" || examenes.FirstOrDefault().idEnfermedad == "1005685")
+                else if (examenes.FirstOrDefault().idEnfermedad == idEnfNoTransmisibles)
                 {
                     vista = "ReporteResultadosDiabetes";
                 }

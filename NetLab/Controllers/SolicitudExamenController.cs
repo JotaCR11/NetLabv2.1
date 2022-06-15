@@ -18,27 +18,34 @@ namespace NetLab.Controllers
     public class SolicitudExamenController : ParentController
     {
         // GET: SolicitudExamen
-        public ActionResult Index(int? page, int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre)
+        public ActionResult Index(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre)
         {
             if (tipoDocumento == null)
             {
                 return View();
             }
-
             var tipoDocumentoCriteria = tipoDocumento ?? -1;
+            apellidoPaterno = (string.IsNullOrEmpty(apellidoPaterno)) ? "" : apellidoPaterno;
+            apellidoMaterno = (string.IsNullOrEmpty(apellidoMaterno)) ? "" : apellidoMaterno; 
+            nombre = (string.IsNullOrEmpty(nombre)) ? "" : nombre; 
 
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
+            List<Paciente> pacienteVihList = new List<Paciente>();
             nroDocumento = nroDocumento.Trim();
             
-            //Busca al paciente en la base del netlab 2 con examenes de cv y cd4
+            //Busca al paciente en la base del netlab 2 
             pacienteList = pacienteBL.ConsultaPacienteSolicitudVIH(tipoDocumentoCriteria, nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
-            if (!pacienteList.Any() && tipoDocumento == 1 && nroDocumento.Length == 8)
+
+            //Filtra a los pacientes con examenes de cv y cd4
+            pacienteVihList = (pacienteList.Any()) ? pacienteList.Where(x => x.SolicitudVih > 0).ToList() : pacienteVihList;
+            
+            if (!pacienteVihList.Any() && tipoDocumento == 1 && nroDocumento.Length == 8)
             {
-                //Buscar si existe en el paciente en Netlab 1 con pruebas de cv y cd4
+                //Buscar si existe el paciente en Netlab 1 con pruebas de cv y cd4
                 if (pacienteBL.ConsultaExistePacienteVIH(nroDocumento))
                 {
-                    pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                    //pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
                     if (!pacienteList.Any())
                     {
                         var pacienteDal = new PacienteDal();
@@ -60,21 +67,41 @@ namespace NetLab.Controllers
                                 if (nuevoPaciente != Guid.Empty)
                                 {
                                     //realizar nueva busqueda
-                                    pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                                    //pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+                                    pacienteVihList = new List<Paciente>
+                                    {
+                                        new Paciente
+                                        {
+                                            IdPaciente = nuevoPaciente,
+                                            ApellidoPaterno = reneicpaciente.ApellidoPaterno,
+                                            ApellidoMaterno = reneicpaciente.ApellidoMaterno,
+                                            Nombres = reneicpaciente.Nombres,
+                                            tipoDocumentoNombre = "DNI",
+                                            NroDocumento = nroDocumento,
+                                            FechaNacimiento = reneicpaciente.FechaNacimiento,
+                                            SolicitudVih = 1
+                                        }
+                                    };
                                 }
                             }
                         }
                     }
+                    else
+                    {
+                        pacienteVihList = pacienteList;
+                        pacienteVihList.ForEach(x => x.SolicitudVih = 1);
+                    }
                 }
             }
-            return View(pacienteList);
+            return View(pacienteVihList);
         }
 
-        public ActionResult SolicitudExamenVih(string idPaciente, int tipoSolicitud)
+        public ActionResult SolicitudExamenVih(string idPaciente, int tipoSolicitud, int solicitudVih)
         {
             PacienteBl pacienteBl = new PacienteBl();
             SolicitudExamen solicitud = new SolicitudExamen();
             solicitud = pacienteBl.GetResultadoPacienteVIH(idPaciente, tipoSolicitud);
+            solicitud.Paciente.SolicitudVih = solicitudVih;
             var datoNetlab1 = pacienteBl.GetResultadoPacienteVIHNetLab1(solicitud.Paciente.tipoDocumentoNombre);
             if (Convert.ToDateTime(datoNetlab1.pFechaResultado) > Convert.ToDateTime(solicitud.pFechaResultado))
             {
@@ -300,5 +327,32 @@ namespace NetLab.Controllers
             return resul;
         }
 
+        public ActionResult New(Boolean reniec)
+        {
+            ListaBl listaBl = new ListaBl();
+            //Obtiene lista de documentos
+            List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle)
+                tipoDocumentoList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+
+            ViewBag.tipoDocumentoList = tipoDocumentoList.Where(x=>x.Value != "7").ToList();
+
+            List<SelectListItem> generoList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.GeneroPersona).ListaDetalle)
+                generoList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.generoList = generoList;
+
+            List<SelectListItem> seguroList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoSeguroSalud).ListaDetalle)
+                seguroList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.seguroList = seguroList;
+
+            Paciente paciente = new Paciente();
+            paciente.UbigeoActual = new Model.Ubigeo();
+            paciente.UbigeoActual.Id = "      ";
+            paciente.tipoSeguroSalud = null;
+            paciente.EstadoReniec = reniec;
+            return View("NuevoPaciente", paciente);
+        }
     }
 }

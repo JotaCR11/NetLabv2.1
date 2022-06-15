@@ -1623,6 +1623,7 @@
     <Content Include="Views\ValidacionResultados\_EditarEESSOrigen.cshtml" />
     <Content Include="Views\ResultadosAnalisis\RecepcionValidaciónMuestras.cshtml" />
     <Content Include="Views\ResultadosAnalisis\RegistroResultadoAnalista.cshtml" />
+    <Content Include="Views\SolicitudExamen\NuevoPaciente.cshtml" />
     <Content Include="Views\Indicador\IndicadorOportunidadEstablecimiento.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />

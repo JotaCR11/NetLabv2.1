@@ -41,7 +41,7 @@
             </div>
             @Html.LabelFor(model => model.Paciente.FechaNacimiento, new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-1" })
             <div class="col-xs-12 col-sm-3 col-md-2 col-lg-1">
-                <span>@Html.Raw(Model.Paciente.FechaNacimiento)</span>
+                <span>@Html.Raw(Model.Paciente.FechaNacimiento.ToString().Substring(0,10))</span>
             </div>
             @Html.Label("Edad:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-1" })
             <div class="col-xs-12 col-sm-3 col-md-2 col-lg-1">

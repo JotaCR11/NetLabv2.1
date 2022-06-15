@@ -731,6 +731,7 @@ namespace DataLayer
                                 obj.tipoDocumentoNombre = reader["glosaTipoDocumento"].ToString();
                                 obj.NroDocumento = reader["nroDocumento"].ToString();
                                 obj.TienePruebaRapidaSiscovid = (int)reader["TienePruebaRapidaSiscovid"];
+                                obj.FechaNacimiento = (DateTime)reader["fechaNacimiento"];
                                 listaPaciente.Add(obj);
                             }
                         }
@@ -1479,6 +1480,7 @@ namespace DataLayer
                                 obj.Nombres = reader["nombres"].ToString();
                                 obj.tipoDocumentoNombre = reader["tipoDocumento"].ToString();
                                 obj.NroDocumento = reader["nroDocumento"].ToString();
+                                obj.SolicitudVih = (int)reader["SolicitudVih"];
                                 ListaPaciente.Add(obj);
                             }
                         }

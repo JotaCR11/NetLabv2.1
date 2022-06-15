@@ -470,7 +470,7 @@ namespace NetLab.Controllers
         /// <param name="RegistroOrdenRecepcion"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult New(Paciente paciente, String ActualDepartamento, String ActualProvincia, String ActualDistrito, String chckDireccionActual, int RegistroOrdenRecepcion, String chkSinDatosTutor)
+        public ActionResult New(int? page, Paciente paciente, String ActualDepartamento, String ActualProvincia, String ActualDistrito, String chckDireccionActual, int RegistroOrdenRecepcion, String chkSinDatosTutor)
         {
             //if (paciente.ApellidoPaterno == null && paciente.ApellidoMaterno == null)
             //{
@@ -514,7 +514,7 @@ namespace NetLab.Controllers
                 paciente.UbigeoReniec = ubigeoActual;
             }
             paciente.UbigeoActual = ubigeoActual;
-            paciente.IdUsuarioRegistro = ((Usuario)Session["UsuarioLogin"]).idUsuario;
+            paciente.IdUsuarioRegistro = Logueado.idUsuario;
 
             if (paciente.TipoDocumento == 1 && paciente.EstadoReniec)
             {
@@ -526,7 +526,15 @@ namespace NetLab.Controllers
             paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
 
             Session["RegistroOrdenRecepcion"] = RegistroOrdenRecepcion;
-            return RedirectToAction("Index", new { nroDocumento = paciente.NroDocumento, tipoDocumento = paciente.TipoDocumento });
+            if (page == 1)
+            {
+                return RedirectToAction("Index","SolicitudExamen", new { tipoDocumento = paciente.TipoDocumento, nroDocumento = paciente.NroDocumento });
+            }
+            else
+            {
+                return RedirectToAction("Index", new { nroDocumento = paciente.NroDocumento, tipoDocumento = paciente.TipoDocumento });
+            }
+            
 
             //return RedirectToAction("New", "Orden", new { idPaciente = paciente.IdPaciente, NroDocumento = paciente.NroDocumento, Nombre = paciente.Nombres + " " + paciente.ApellidoPaterno + " " + paciente.ApellidoMaterno, tipoRegistro = RegistroOrdenRecepcion });
 
