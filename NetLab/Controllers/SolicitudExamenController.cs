@@ -47,6 +47,7 @@ namespace NetLab.Controllers
                 {
                     //pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
                     pacienteVihList = pacienteList;
+
                     if (!pacienteVihList.Any())
                     {
                         var pacienteDal = new PacienteDal();
@@ -79,12 +80,17 @@ namespace NetLab.Controllers
                                             Nombres = reneicpaciente.Nombres,
                                             tipoDocumentoNombre = "DNI",
                                             NroDocumento = nroDocumento,
-                                            FechaNacimiento = reneicpaciente.FechaNacimiento
+                                            FechaNacimiento = reneicpaciente.FechaNacimiento,
+                                            SolicitudVih = 1
                                         }
                                     };
                                 }
                             }
                         }
+                    }
+                    else
+                    {
+                        //pacienteVihList.Where(S => S.SolicitudVih != 1).Select(S => { S.SolicitudVih == 1; return S; }).ToList();
                     }
                 }
             }

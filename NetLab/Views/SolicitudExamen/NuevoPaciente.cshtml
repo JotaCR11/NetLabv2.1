@@ -35,7 +35,7 @@
                     @Html.LabelFor(model => model.FechaNacimiento, new { @class = "-label col-xs-12 col-sm-6 col-md-2 col-lg-1" })
                     <div class="col-xs-12 col-sm-6 col-md-2 col-lg-1">
                         @*@Html.TextBoxFor(model => model.FechaNacimiento, "{0:dd/MM/yyyy}", new { @class = "form-control datepicker input-sm ValidateLength dateOnly", autocomplete = "off", Style = "width: 105px;", placeholder = "dd/mm/yyyy" })*@
-                        <input class="form-control" id="FechaNacimiento" type="text" name="FechaNacimiento" placeholder="dia/mes/año" autocomplete="off">
+                        <input class="form-control" id="FechaNacimiento" type="text" name="FechaNacimiento" maxlength="10" placeholder="dia/mes/año" autocomplete="off">
                     </div>
                     <div id="DivTutorsinDatos" style="display:none" class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
                         <div class="control-text text-info">
