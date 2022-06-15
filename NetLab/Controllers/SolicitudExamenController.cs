@@ -46,9 +46,7 @@ namespace NetLab.Controllers
                 if (pacienteBL.ConsultaExistePacienteVIH(nroDocumento))
                 {
                     //pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
-                    pacienteVihList = pacienteList;
-
-                    if (!pacienteVihList.Any())
+                    if (!pacienteList.Any())
                     {
                         var pacienteDal = new PacienteDal();
                         var reniec = pacienteDal.EstadoReniec();
@@ -90,7 +88,8 @@ namespace NetLab.Controllers
                     }
                     else
                     {
-                        //pacienteVihList.Where(S => S.SolicitudVih != 1).Select(S => { S.SolicitudVih == 1; return S; }).ToList();
+                        pacienteVihList = pacienteList;
+                        pacienteVihList.ForEach(x => x.SolicitudVih = 1);
                     }
                 }
             }

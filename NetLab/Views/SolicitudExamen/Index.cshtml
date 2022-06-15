@@ -72,10 +72,13 @@
         <div class="form-group">
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-5">
                 <button class="btn btn-primary" id="btnBuscar" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
-                <a href="@Url.Action("New", "SolicitudExamen", new {reniec})" class="btn btn-primary">
+                <a href="@Url.Action("New", "SolicitudExamen", new {reniec})" class="btn btn-primary"  title="Solo para pacientes menores de 18 años sin resultado de Carga viral ni Recuento de Linfocitos.">
                     <span class="fa fa-user-plus" aria-hidden="true"></span>
                     Nuevo
                 </a>
+                <span>
+                    <img src="~/img/001_76.png" title="Solo para pacientes menores de 18 años sin resultado de Carga viral ni Recuento de Linfocitos." />
+                </span>
             </div>
         </div>
     </fieldset>
