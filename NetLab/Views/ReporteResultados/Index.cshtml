@@ -16,6 +16,8 @@
     int bSarsPanel = 0;
     string alineado = "left";
     string ObsNroMx = "";
+    string LugarTomaMuestra = "";
+
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
     {
         mensajeobservacion = ViewBag.MensajeObservacion;
@@ -30,6 +32,14 @@
     if (Model.Orden.Inacal == 1 && Model.Examenes[0].Inacal == 1)
     {
         inacal = 1;
+    }
+    if (inacal == 1 && Model.Examenes.FirstOrDefault().FechaEmision >= new DateTime(2022, 06, 11))
+    {
+        LugarTomaMuestra =  "LUGAR TOMA DE MUESTRA (No se encuentra dentro del alcance de la acreditación.):";
+    }
+    else
+    {
+        LugarTomaMuestra = "LUGAR TOMA DE MUESTRA: ";
     }
 
     int idhla = (ViewBag.idhla == Model.Examenes[0].idExamen) ? 1 : 0;
@@ -59,6 +69,7 @@
     {
         alineado = "center";
     }
+    
 }
 <!DOCTYPE html>
 <html>
@@ -331,7 +342,8 @@
                     <div class="row">
                         <div class="column2">
                             <div class="row">
-                                <span><b>LUGAR TOMA DE MUESTRA: </b></span><label>@Model.Orden.Establecimiento</label>
+                                @*<span><b>LUGAR TOMA DE MUESTRA: </b></span><label>@Model.Orden.Establecimiento</label>*@
+                                <span><b>@LugarTomaMuestra </b></span><label>@Model.Orden.Establecimiento </label>
                             </div>
                         </div>
                     </div>

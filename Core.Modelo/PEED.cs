@@ -431,6 +431,11 @@ namespace Core.Modelo
             //0: inactivo, 1: activo, 2: solicitó cambio(una vez aprobada solicitud, este registro pasa a 0)
             public int Estado { get; set; }
             public int Version { get; set; }
+            //Concordancia por Especies
+            public string ConcordanciaF { get; set; }
+            public string ConcordanciaV { get; set; }
+            public string ConcordanciaM { get; set; }
+            public string ConcordanciaX { get; set; }
             public List<PEEDResultadosLista> Lista { get; set; }
             public PEEDResultadoCabecera()
             {
@@ -767,6 +772,10 @@ namespace Core.Modelo
             public string ResponsableLabDiagnostico { get; set; }
             public string ResponsableLabReferenciaRegional { get; set; }
             public int Peec { get; set; }
+            public decimal ConcordanciaF { get; set; }
+            public decimal ConcordanciaV { get; set; }
+            public decimal ConcordanciaM { get; set; }
+            public decimal ConcordanciaX { get; set; }
         }
         public class PEEDPanel : PEED.PEEDPanel
         {

@@ -418,6 +418,7 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;// JsonConvert.SerializeObject(datos);
+            ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
             return View("ReporteResultado", resultado);
         }
         public ActionResult DescargarReporte(int idPanel)
@@ -438,6 +439,7 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
+            ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
@@ -462,12 +464,13 @@ namespace NetLab.Controllers
             }
 
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            var fecha = panelLab.FechaFinalizacion.HasValue ? panelLab.FechaFinalizacion.Value : panelLab.FechaFinRegistro.Value;
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             CultureInfo ci = new CultureInfo("en-US");
-            ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
-            ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
-
+            ViewBag.FechaIngles = string.Format("{0} of {1}", fecha.ToString("MMMM", ci), fecha.Year);
+            ViewBag.Fecha = string.Format("{0} de {1}", fecha.ToString("MMMM"), fecha.Year);
+            ViewBag.EvaluacionNombre = panelLab.Panel.Evaluacion.Nombre;
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
@@ -496,6 +499,7 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;// JsonConvert.SerializeObject(datos);
+            ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
             return View("ReporteResultadoEN", resultado);
         }
         public ActionResult DownloadResultsReport(int idPanel)
@@ -510,6 +514,7 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
+            ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooterEN.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
@@ -529,12 +534,13 @@ namespace NetLab.Controllers
         public ActionResult DownloadCertificate(int idPanel)
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            var fecha = panelLab.FechaFinalizacion.HasValue ? panelLab.FechaFinalizacion.Value : panelLab.FechaFinRegistro.Value;
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             CultureInfo ci = new CultureInfo("en-US");
-            ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
-            ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
-
+            ViewBag.FechaIngles = string.Format("{0} of {1}", fecha.ToString("MMMM", ci), fecha.Year);
+            ViewBag.Fecha = string.Format("{0} de {1}", fecha.ToString("MMMM"), fecha.Year);
+            ViewBag.EvaluacionNombre = panelLab.Panel.Evaluacion.Nombre;
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooterEN.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
@@ -553,11 +559,13 @@ namespace NetLab.Controllers
         public ActionResult VerConstancia(int idPanel)
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            var fecha = panelLab.FechaFinalizacion.HasValue? panelLab.FechaFinalizacion.Value: panelLab.FechaFinRegistro.Value;
             ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             CultureInfo ci = new CultureInfo("en-US");
-            ViewBag.FechaIngles = string.Format("{0} of {1}", DateTime.Now.ToString("MMMM", ci), DateTime.Now.Year);
+            ViewBag.FechaIngles = string.Format("{0} of {1}", fecha.ToString("MMMM", ci), fecha.Year);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
-            ViewBag.Fecha = string.Format("{0} de {1}", DateTime.Now.ToString("MMMM"), DateTime.Now.Year);
+            ViewBag.Fecha = string.Format("{0} de {1}", fecha.ToString("MMMM"), fecha.Year);
+            ViewBag.EvaluacionNombre = panelLab.Panel.Evaluacion.Nombre;
             return View();
         }
         public JsonResult ObtenerTodosPaneles(string nrocodigo)

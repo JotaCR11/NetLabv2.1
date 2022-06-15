@@ -49,5 +49,12 @@ namespace BusinessLayer
                 return Indicador.GetRechazoDatosSolicitud(fechaDesdeA, fechaHastaA, idExamenAgrupado);
             }
         }
+        public List<Model.ViewData.OportunidadResultado> GetOportunidadResultadoxEstablecimiento(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
+        {
+            using (var Indicador = new IndicadorDal())
+            {
+                return Indicador.GetOportunidadResultadoxEstablecimiento(fechaDesde, fechaHasta, idExamenAgrupado, idLaboratorio);
+            }
+        }
     }
 }
