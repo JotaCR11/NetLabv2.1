@@ -173,24 +173,42 @@ namespace NetLab.Controllers
                 //var interpretacion = _reporteResultadosBl.GetInterpretacionExamen(resultados);
                 var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(idLaboratorio, examenes.First().FechaHoraEmision);
 
-                if (laboratorioUsuario.LogoRegional != null)
+                //if (laboratorioUsuario.LogoRegional != null)
+                //{
+                //    lineacorte = " - antes de GetClientLogoReg - ";
+                //    GetClientLogoReg(laboratorioUsuario.IdLaboratorio);
+                //}
+                //if (laboratorioUsuario.Logo != null)
+                //{
+                //    lineacorte = " - antes de GetClientLogo - ";
+                //    GetClientLogo(laboratorioUsuario.IdLaboratorio);
+                //}
+                //if (laboratorioUsuario.Sello != null)
+                //{
+                //    lineacorte = " - antes de GetClientSello - ";
+                //    GetClientSello(laboratorioUsuario.IdLaboratorio);
+                //}
+                string imageBase64Data = string.Empty;
+                string imageDataURL = string.Empty;
+                if (!String.IsNullOrEmpty(Convert.ToString(laboratorioUsuario.Logo)))
                 {
-                    lineacorte = " - antes de GetClientLogoReg - ";
-                    GetClientLogoReg(laboratorioUsuario.IdLaboratorio);
+                    imageBase64Data = Convert.ToBase64String(laboratorioUsuario.Logo);
+                    imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+                    ViewBag.ImageData = imageDataURL;
                 }
-                if (laboratorioUsuario.Logo != null)
+                if (!String.IsNullOrEmpty(Convert.ToString(laboratorioUsuario.Sello)))
                 {
-                    lineacorte = " - antes de GetClientLogo - ";
-                    GetClientLogo(laboratorioUsuario.IdLaboratorio);
+                    imageBase64Data = Convert.ToBase64String(laboratorioUsuario.Sello);
+                    imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+                    ViewBag.ImageSello = imageDataURL;
                 }
-                if (laboratorioUsuario.Sello != null)
+
+                if (!String.IsNullOrEmpty(Convert.ToString(laboratorioUsuario.LogoRegional)))
                 {
-                    lineacorte = " - antes de GetClientSello - ";
-                    GetClientSello(laboratorioUsuario.IdLaboratorio);
+                    imageBase64Data = Convert.ToBase64String(laboratorioUsuario.LogoRegional);
+                    imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+                    ViewBag.ImageLogReg = imageDataURL;
                 }
-                //var LogoRegional = GetImageEESS(idLaboratorio, "LogoRegional.png");
-                //ViewBag.Logo = GetImageEESS(idLaboratorio, "Logo.png");
-                //ViewBag.Sello = GetImageEESS(idLaboratorio, "Sello.png");
 
                 string qrbase64 = string.Empty;
                 var fechaEmisionExamen = examenes.FirstOrDefault().FechaEmision;
