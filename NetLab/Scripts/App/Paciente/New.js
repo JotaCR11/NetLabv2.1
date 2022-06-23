@@ -208,14 +208,14 @@ $(document).ready(function () {
         //Juan Muga - validar fecha de nacimiento
 
         //validacion edad desde registro paciente solicitud examen vih
-        var pagina = $("#page").val();
-        if (pagina == 1) {
-            var edad = calculaEdad(nacimiento);
-            if (edad >= 18) {
-                jAlert('El paciente debe ser menor de edad', '¡Alerta!');
-                return false;
-            }
-        }
+        //var pagina = $("#page").val();
+        //if (pagina == 1) {
+        //    var edad = calculaEdad(nacimiento);
+        //    if (edad >= 18) {
+        //        jAlert('El paciente debe ser menor de edad', '¡Alerta!');
+        //        return false;
+        //    }
+        //}
         
         var idPais = $("#idPais").val();
         if (idPais == '0' && tipoDocumento != 1) {
@@ -401,28 +401,28 @@ $(document).ready(function () {
     });
 });
 
-function calculaEdad(date) {
-    var myDate = new Date();
-    var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
-    var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
-    var anio = myDate.getFullYear();
+//function calculaEdad(date) {
+//    var myDate = new Date();
+//    var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+//    var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+//    var anio = myDate.getFullYear();
 
-    var fecha = date.split('/');
+//    var fecha = date.split('/');
 
-    var ddias = dia - fecha[0];
-    var dmes = mes - fecha[1];
-    var danio = anio - fecha[2];
+//    var ddias = dia - fecha[0];
+//    var dmes = mes - fecha[1];
+//    var danio = anio - fecha[2];
 
-    if (ddias < 0) {
-        dmes--;
-        ddias = 30 + ddias;
-    }
-    if (dmes < 0) {
-        danio--;
-        dmes = 12 + dmes;
-    }
-    return danio;
-}
+//    if (ddias < 0) {
+//        dmes--;
+//        ddias = 30 + ddias;
+//    }
+//    if (dmes < 0) {
+//        danio--;
+//        dmes = 12 + dmes;
+//    }
+//    return danio;
+//}
 
 function ValidateOnlyNumbers(value) {
     //if (value.match(/^[0-9]+$/) == null)

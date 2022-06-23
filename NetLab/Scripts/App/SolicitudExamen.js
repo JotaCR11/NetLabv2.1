@@ -1,5 +1,4 @@
 ﻿$(document).ready(function () {
-    debugger;
     $("#divCargaViral_1").css("display", "none");
     $("#divCargaViral").css("display", "none");
     $("#divCD4").css("display", "none");
@@ -10,18 +9,24 @@
             $("#divCargaViral").css("display", "block");
             $("#divCargaViral_1").css("display", "none");
             $("#divCD4").css("display", "none");
-            $("#otros").css("display", "none");
+            $("#divCVPCR").css("display", "none");
         } else if (valor == '3') {
             $("#divCargaViral").css("display", "none");
             $("#divCargaViral_1").css("display", "none");
             $("#divCD4").css("display", "block");
-            $("#otros").css("display", "none");
-        } else if (valor == '4') {
+            $("#divCVPCR").css("display", "none");
+        } else if (valor == '6') {
             $("#divCargaViral").css("display", "none");
             $("#divCargaViral_1").css("display", "none");
             $("#divCD4").css("display", "none");
-            $("#otros").css("display", "block");
-        } else if (valor == '1'){
+            $("#divCVPCR").css("display", "none");
+        } else if (valor == '7') {
+            $("#divCargaViral").css("display", "none");
+            $("#divCargaViral_1").css("display", "none");
+            $("#divCD4").css("display", "none");
+            $("#divCVPCR").css("display", "block");
+        }
+        else if (valor == '1') {
             $("#divCargaViral_1").css("display", "block");
             $("#divCargaViral").css("display", "none");
             $("#divCD4").css("display", "none");
@@ -39,19 +44,19 @@
         }
     });
 
-    var myDate = new Date();
-    var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
-    var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
-    var anio = myDate.getFullYear();
-
+    //var myDate = new Date();
+    //var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+    //var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+    //var anio = myDate.getFullYear();
+    var fechaHoy = ObtenerFechaHoy();
     if ($("#datepickerDesde").val() == "") {
         var modDateYesterday = new Date(myDate - 86400000);
         var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
         var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
         var anioY = modDateYesterday.getFullYear();
         $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
-
-        $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
+        $("#datepickerHasta").val(fechaHoy);
+        /*$("#datepickerHasta").val(dia + "/" + mes + "/" + anio);*/
     }
 
     $("#datepickerDesde").kendoDatePicker({
@@ -60,16 +65,6 @@
     $("#datepickerHasta").kendoDatePicker({
         culture: "es-PE"
     });
-
-    restaFechas = function (f1, f2) {
-        var aFecha1 = f1.split('/');
-        var aFecha2 = f2.split('/');
-        var fFecha1 = Date.UTC(aFecha1[2], aFecha1[1] - 1, aFecha1[0]);
-        var fFecha2 = Date.UTC(aFecha2[2], aFecha2[1] - 1, aFecha2[0]);
-        var dif = fFecha2 - fFecha1;
-        var dias = Math.floor(dif / (1000 * 60 * 60 * 24));
-        return dias;
-    }
 
     $("#btnEnviarGeno").on("click", function () {
         //debugger;
@@ -95,43 +90,66 @@
         $("#drogasarray").val(JSON.stringify(drogasArray));
 
         //pasar drogasArray como parametro en RegistroSolicitudGenotipificacion
-        debugger;
-
         var criterio = $(':radio[name=criterio]:checked').val();
-
-        var myDate = new Date();
-        var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
-        var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
-        var anio = myDate.getFullYear();
-        var fechaHoy = dia + '/' + mes + '/' + anio;
-
         if (criterio == 0 || criterio == undefined || criterio == '' || criterio == 4) {
             jAlert("Seleccione algún criterio para uso de la prueba de genotipificación", "Alerta");
             return false;
         }
-
-        if (criterio == 1 || criterio == 2) {
+        debugger;
+        var fechaHoy = ObtenerFechaHoy();
+        if (criterio == 1) {
             var resulCv = $('#resultadoCV').val();
             var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
             //var resulCv = resultado.replace(/[<,>.' 'A-Z/-]/gi, '');
             if (resulCv < 1000) {
-                jAlert("La Carga Viral debe ser ≥1000 para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
+                jAlert("La Carga Viral debe ser mayor a 1000 copias para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
                 return false;
             }
-            //var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
-            //if (dFechas > 30) {
-            //    jAlert("La fecha de la ultima Carga Viral es mayor a 30 días", "Alerta");
-            //    return false;
-            //} else if (dFechas > 90) {
-            //    jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
-            //    return false;
-            //}
+            if (resulCv == '' || resulCv == undefined || resulCv == null) {
+                jAlert("El paciente no cuenta con un resultado de carga viral", "Alerta");
+                return false;
+            }
+            var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
+            if (dFechas > 180) {
+                jAlert("La fecha de la ultima Carga Viral es mayor a 6 meses", "Alerta");
+                return false;
+            }
+        }
+        else if (criterio == 2) {
+            var resultadoCV = $('#resultadoCV').val();
+            var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
+            var resultadoCV2 = $('#resultadoCV2').val();
+            var FechaHoraEmisionCV2 = $('#FechaHoraEmisionCV2').val();
+
+            if (resultadoCV < 1000 || resultadoCV2 < 1000) {
+                jAlert("La Carga Viral debe ser mayor a 1000 copias para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
+                return false;
+            }
+            if (resultadoCV == '' || resultadoCV == undefined || resultadoCV == null || resultadoCV2 == '' || resultadoCV2 == undefined || resultadoCV2 == null) {
+                jAlert("El paciente no cuenta con un resultado de carga viral", "Alerta");
+                return false;
+            }
+            var dFechas = restaFechas(FechaHoraEmisionCV2, FechaHoraEmisionCV);
+            if (dFechas > 28) {
+                jAlert("La diferencia entre sus fechas de ambos resultados no debe exceder a 4 semanas", "Alerta");
+                return false;
+            }
+            var fechaHoy = ObtenerFechaHoy();
+            var dFechas2 = restaFechas(FechaHoraEmisionCV2, fechaHoy);
+            if (dFechas > 90) {
+                jAlert("La fecha del segundo resultado de carga viral debe estar comprendida dentro de los 3 primeros meses con respecto a la fecha de solicitud.", "Alerta");
+                return false;
+            }
         }
         else if (criterio == 3) {
             var ResultadoCD4 = $('#ResultadoCD4').val();
             var FechaResultadoCD4 = $('#FechaResultadoCD4').val();
             if (ResultadoCD4 < 100) {
                 jAlert("El CD4 debe ser ≥100 para solicitar la genotipificación a partir de ADN", "Alerta");
+                return false;
+            }
+            if (ResultadoCD4 == '' || ResultadoCD4 == undefined || ResultadoCD4 == null) {
+                jAlert("El paciente no cuenta con un resultado de CD4", "Alerta");
                 return false;
             }
             //var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
@@ -157,6 +175,14 @@
             var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
             if (dFechas < 180) {
                 jAlert("Fecha de Carga Viral es menor a 6 meses.", "Alerta");
+                return false;
+            }
+        }
+        else
+        {
+            var resultadoT = $('#resultadoT').val();
+            if (resultadoT == '' || resultadoT == undefined || resultadoT == null) {
+                jAlert("El paciente no cuenta con un resultado de carga viral o PCR", "Alerta");
                 return false;
             }
         }
@@ -222,17 +248,21 @@
         //        return false;
         //    }
         //}
-        var myDate = new Date();
-        var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
-        var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
-        var anio = myDate.getFullYear();
-        var fechaHoy = dia + '/' + mes + '/' + anio;
+        //var myDate = new Date();
+        //var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+        //var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+        //var anio = myDate.getFullYear();
+        var fechaHoy = ObtenerFechaHoy();
 
         if (idCriterio == '3') {
             var ResultadoCD4 = $('#ResultadoCD4').val();
             var FechaResultadoCD4 = $('#FechaResultadoCD4').val();
             if (ResultadoCD4 < 50) {
                 jAlert("El CD4 debe ser ≥50 para solicitar la prueba de Tropismo a partir de sangre total. Si el paciente presenta menos de 50 células deberá solicitar la prueba a partir de carga viral.", "Alerta");
+                return false;
+            }
+            if (ResultadoCD4 == '' || ResultadoCD4 == undefined || ResultadoCD4 == null) {
+                jAlert("El paciente no cuenta con un resultado de CD4", "Alerta");
                 return false;
             }
             var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
@@ -379,4 +409,22 @@ function ShowInformacionNetLabv1(NroDocumento) {
     console.log("entro");
 
     return false;
+}
+
+function ObtenerFechaHoy() {
+    var myDate = new Date();
+    var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+    var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+    var anio = myDate.getFullYear();
+    return dia + '/' + mes + '/' + anio;
+}
+
+function restaFechas(f1, f2) {
+    var aFecha1 = f1.split('/');
+    var aFecha2 = f2.split('/');
+    var fFecha1 = Date.UTC(aFecha1[2], aFecha1[1] - 1, aFecha1[0]);
+    var fFecha2 = Date.UTC(aFecha2[2], aFecha2[1] - 1, aFecha2[0]);
+    var dif = fFecha2 - fFecha1;
+    var dias = Math.floor(dif / (1000 * 60 * 60 * 24));
+    return dias;
 }
