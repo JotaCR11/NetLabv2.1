@@ -169,30 +169,61 @@
                 <div>
                     <div class="row">
                         <div class="column2-left">
-                            @if (Model.Criterio == 1 || Model.Criterio == 2)
+                            @if (Model.page != 1)
                             {
-                                <div class="div-row">
-                                    <span><b>CODIGO DE ORDEN: </b></span><span>@Model.CodigoCV</span>
-                                </div>
-                                <div class="div-row">
-                                    <span><b>RESULTADO: </b></span><span>@Model.pResultado</span>
-                                </div>
-                                <div class="div-row">
-                                    <span><b>FECHA: </b></span><span>@Model.pFechaResultado</span>
-                                </div>
+                                if (Model.Criterio == 1 || Model.Criterio == 2)
+                                {
+                                    <div class="div-row">
+                                        <span><b>CODIGO DE MUESTRA: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().codigoMuestra</span>
+                                    </div>
+                                    <div class="div-row">
+                                        <span><b>RESULTADO: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().resultado</span>
+                                    </div>
+                                    <div class="div-row">
+                                        <span><b>FECHA: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().fechaResultado</span>
+                                    </div>
+                                }
+                                else if (Model.Criterio == 3)
+                                {
+                                    <div class="div-row">
+                                        <span><b>CODIGO DE MUESTRA: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().codigoMuestra</span>
+                                    </div>
+                                    <div class="div-row">
+                                        <span><b>RESULTADO: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().resultado</span>
+                                    </div>
+                                    <div class="div-row">
+                                        <span><b>FECHA: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().fechaResultado</span>
+                                    </div>
+                                }
+                                else if (Model.Criterio == 7)
+                                {
+                                    <div class="div-row">
+                                        <span><b>CODIGO DE MUESTRA: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1 || x.tipoExamenVih == 3).FirstOrDefault().codigoMuestra</span>
+                                    </div>
+                                    <div class="div-row">
+                                        <span><b>RESULTADO: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1 || x.tipoExamenVih == 3).FirstOrDefault().resultado</span>
+                                    </div>
+                                    <div class="div-row">
+                                        <span><b>FECHA: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1 || x.tipoExamenVih == 3).FirstOrDefault().fechaResultado</span>
+                                    </div>
+                                }
                             }
-                            else if (Model.Criterio == 3)
+                            else
                             {
-                                <div class="div-row">
-                                    <span><b>CODIGO DE ORDEN: </b></span><span>@Model.CodigoCD4</span>
-                                </div>
-                                <div class="div-row">
-                                    <span><b>RESULTADO: </b></span><span>@Model.ResultadoCD4</span>
-                                </div>
-                                <div class="div-row">
-                                    <span><b>FECHA: </b></span><span>@Model.FechaResultadoCD4</span>
-                                </div>
+                                if (Model.CodigoCD4 != "")
+                                {
+                                    <div class="div-row">
+                                        <span><b>CODIGO DE MUESTRA: </b></span><span>@Model.CodigoCD4</span>
+                                    </div>
+                                    <div class="div-row">
+                                        <span><b>RESULTADO: </b></span><span>@Model.ResultadoCD4</span>
+                                    </div>
+                                    <div class="div-row">
+                                        <span><b>FECHA: </b></span><span>@Model.FechaResultadoCD4</span>
+                                    </div>
+                                }
                             }
+
                         </div>
                         <br /><br /><br />
                         <div class="column2-left">

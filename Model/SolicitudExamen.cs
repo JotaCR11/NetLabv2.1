@@ -30,6 +30,7 @@ namespace Model
         public string codificacion { get; set; }
         public string Gestante { get; set; }
         public List<DatosSolicitudExamen> datosSolicitudExamen { get; set; }
+        public int page { get; set; }
     }
 
     [Serializable]

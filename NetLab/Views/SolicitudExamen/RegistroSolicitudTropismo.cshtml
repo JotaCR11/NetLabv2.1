@@ -194,19 +194,38 @@
                 </div>
                 <div>
                     <div class="row">
-
-                        @if (Model.Criterio == 3)
+                        @if (Model.page != 1)
                         {
-                            <div class="row">
-                                <span><b>CODIGO DE ORDEN: </b></span><span>@Model.CodigoCD4</span>
-                            </div>
-                            <div class="row">
-                                <span><b>VALOR DEL CD4: </b></span><span>@Model.ResultadoCD4</span>
-                            </div>
-                            <div class="row">
-                                <span><b>FECHA RESULTADO: </b></span><span>@Model.FechaResultadoCD4</span>
-                            </div>
+                            if (Model.Criterio == 3)
+                            {
+                                <div class="div-row">
+                                    <span><b>CODIGO DE MUESTRA: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().codigoMuestra</span>
+                                </div>
+                                <div class="div-row">
+                                    <span><b>RESULTADO: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().resultado</span>
+                                </div>
+                                <div class="div-row">
+                                    <span><b>FECHA: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().fechaResultado</span>
+                                </div>
+                            }
                         }
+                        else
+                        {
+                            if (Model.CodigoCD4 != "")
+                            {
+                                <div class="div-row">
+                                    <span><b>CODIGO DE MUESTRA: </b></span><span>@Model.CodigoCD4</span>
+                                </div>
+                                <div class="div-row">
+                                    <span><b>RESULTADO: </b></span><span>@Model.ResultadoCD4</span>
+                                </div>
+                                <div class="div-row">
+                                    <span><b>FECHA: </b></span><span>@Model.FechaResultadoCD4</span>
+                                </div>
+                            }
+
+                        }
+
                         <br /><br />
                     </div>
                 </div>

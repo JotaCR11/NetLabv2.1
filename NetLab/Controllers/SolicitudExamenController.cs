@@ -171,6 +171,7 @@ namespace NetLab.Controllers
                     var ListaDrogas = solicitud.ListaDrogas;
                     //solicitud.drogas = new DrogaGeno();
                     solicitud.Criterio = Convert.ToInt16(criterio);
+                    solicitud.page = 0;
                     PacienteBl pacientebl = new PacienteBl();
                     //for (int i = 0; i < ListaDrogas.Count; i++)
                     //{
@@ -230,6 +231,7 @@ namespace NetLab.Controllers
                     solicitud.CodigoCD4 = CodigoOrden;
                     solicitud.tipoSolicitud = Convert.ToInt16(tipoSolicitud);
                     paciente.RegistroSolicitudTropismo(solicitud);
+                    solicitud.page = 0;
                 }
             }
             catch (Exception ex)
@@ -292,6 +294,7 @@ namespace NetLab.Controllers
             solicitud.FechaResultadoCD4 = solicitud.pFechaResultado;
             solicitud.codificacion = codigo;      
             solicitud.ListaDrogas = new List<DrogaGeno>();
+            solicitud.page = 1;
             if (fila.Length > 2)
             {
                 vista = "RegistroSolicitudGenotipificacion";
