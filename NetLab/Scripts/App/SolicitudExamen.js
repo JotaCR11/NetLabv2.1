@@ -3,6 +3,7 @@
     $("#divCargaViral").css("display", "none");
     $("#divCD4").css("display", "none");
     $("#otros").css("display", "none");
+    $("#divCVPCR").css("display", "none");
     $(".criterio").click(function (evento) {
         var valor = $(this).val();
         if (valor == '2') {
@@ -25,8 +26,7 @@
             $("#divCargaViral_1").css("display", "none");
             $("#divCD4").css("display", "none");
             $("#divCVPCR").css("display", "block");
-        }
-        else if (valor == '1') {
+        }else if (valor == '1') {
             $("#divCargaViral_1").css("display", "block");
             $("#divCargaViral").css("display", "none");
             $("#divCD4").css("display", "none");
@@ -44,19 +44,19 @@
         }
     });
 
-    //var myDate = new Date();
-    //var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
-    //var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
-    //var anio = myDate.getFullYear();
-    var fechaHoy = ObtenerFechaHoy();
+    var myDate = new Date();
+    var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+    var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+    var anio = myDate.getFullYear();
+    //var fechaHoy = ObtenerFechaHoy();
     if ($("#datepickerDesde").val() == "") {
         var modDateYesterday = new Date(myDate - 86400000);
         var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
         var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
         var anioY = modDateYesterday.getFullYear();
         $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
-        $("#datepickerHasta").val(fechaHoy);
-        /*$("#datepickerHasta").val(dia + "/" + mes + "/" + anio);*/
+        //$("#datepickerHasta").val(fechaHoy);
+        $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
     }
 
     $("#datepickerDesde").kendoDatePicker({
@@ -181,8 +181,9 @@
         else
         {
             var resultadoT = $('#resultadoT').val();
-            if (resultadoT == '' || resultadoT == undefined || resultadoT == null) {
-                jAlert("El paciente no cuenta con un resultado de carga viral o PCR", "Alerta");
+            resultadoT = resultadoT.trim();
+            if (resultadoT == '' || resultadoT == undefined || resultadoT == null || resultadoT != 'DETECTADO') {
+                jAlert("El paciente no cuenta con un resultado de carga viral o PCR Detectado", "Alerta");
                 return false;
             }
         }

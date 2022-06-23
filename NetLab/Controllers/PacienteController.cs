@@ -526,8 +526,9 @@ namespace NetLab.Controllers
             paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
 
             Session["RegistroOrdenRecepcion"] = RegistroOrdenRecepcion;
-            
-            return RedirectToAction("New", "Orden", new { idPaciente = paciente.IdPaciente, NroDocumento = paciente.NroDocumento, Nombre = paciente.Nombres + " " + paciente.ApellidoPaterno + " " + paciente.ApellidoMaterno, tipoRegistro = RegistroOrdenRecepcion });
+
+            return RedirectToAction("Index", new { nroDocumento = paciente.NroDocumento, tipoDocumento = paciente.TipoDocumento });
+            //return RedirectToAction("New", "Orden", new { idPaciente = paciente.IdPaciente, NroDocumento = paciente.NroDocumento, Nombre = paciente.Nombres + " " + paciente.ApellidoPaterno + " " + paciente.ApellidoMaterno, tipoRegistro = RegistroOrdenRecepcion });
 
         }
 

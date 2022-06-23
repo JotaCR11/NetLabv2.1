@@ -21,9 +21,13 @@
     {
         criterio = "No cuenta con resultado de carga viral.";
     }
+    else if (Model.Criterio == 7)
+    {
+        criterio = "Genotipificacíon de VIH en pacientes PRE TARGA.";
+    }
     else
     {
-        criterio = "La carga viral es mayor a 6 seis meses, para lo cual se debe digitar el valor de carga viral y fecha.";
+        criterio = "La fecha de carga viral es mayor a 6 seis meses.";
     }
     string nombreCompletoPaciente = Model.Paciente.Nombres + " " + Model.Paciente.ApellidoPaterno + " " + Model.Paciente.ApellidoMaterno;
     string ubicacion = Model.Paciente.UbigeoActual.Departamento + " - " + Model.Paciente.UbigeoActual.Provincia + " - " + Model.Paciente.UbigeoActual.Distrito;
