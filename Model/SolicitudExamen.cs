@@ -29,6 +29,7 @@ namespace Model
         public int tipoNetlab { get; set; }
         public string codificacion { get; set; }
         public string Gestante { get; set; }
+        public List<DatosSolicitudExamen> datosSolicitudExamen { get; set; }
     }
 
     [Serializable]
@@ -47,5 +48,14 @@ namespace Model
             }
             set { }
         }
+    }
+
+    public class DatosSolicitudExamen
+    {
+        public int tipoExamenVih { get; set; }
+        public string codigoMuestra { get; set; }
+        public string fechaResultado { get; set; }
+        //public string convResultado { get; set; }
+        public string resultado { get; set; }
     }
 }

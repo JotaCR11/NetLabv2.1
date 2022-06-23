@@ -470,7 +470,7 @@ namespace NetLab.Controllers
         /// <param name="RegistroOrdenRecepcion"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult New(int? page, Paciente paciente, String ActualDepartamento, String ActualProvincia, String ActualDistrito, String chckDireccionActual, int RegistroOrdenRecepcion, String chkSinDatosTutor)
+        public ActionResult New(Paciente paciente, String ActualDepartamento, String ActualProvincia, String ActualDistrito, String chckDireccionActual, int RegistroOrdenRecepcion, String chkSinDatosTutor)
         {
             //if (paciente.ApellidoPaterno == null && paciente.ApellidoMaterno == null)
             //{
@@ -526,17 +526,8 @@ namespace NetLab.Controllers
             paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
 
             Session["RegistroOrdenRecepcion"] = RegistroOrdenRecepcion;
-            if (page == 1)
-            {
-                return RedirectToAction("Index","SolicitudExamen", new { tipoDocumento = paciente.TipoDocumento, nroDocumento = paciente.NroDocumento });
-            }
-            else
-            {
-                return RedirectToAction("Index", new { nroDocumento = paciente.NroDocumento, tipoDocumento = paciente.TipoDocumento });
-            }
             
-
-            //return RedirectToAction("New", "Orden", new { idPaciente = paciente.IdPaciente, NroDocumento = paciente.NroDocumento, Nombre = paciente.Nombres + " " + paciente.ApellidoPaterno + " " + paciente.ApellidoMaterno, tipoRegistro = RegistroOrdenRecepcion });
+            return RedirectToAction("New", "Orden", new { idPaciente = paciente.IdPaciente, NroDocumento = paciente.NroDocumento, Nombre = paciente.Nombres + " " + paciente.ApellidoPaterno + " " + paciente.ApellidoMaterno, tipoRegistro = RegistroOrdenRecepcion });
 
         }
 

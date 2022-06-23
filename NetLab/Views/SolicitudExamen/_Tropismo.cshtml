@@ -124,37 +124,65 @@
             <input type="hidden" value="@Model.Resultado.FechaHoraEmision.Substring(0, 10)" id="FechaHoraEmisionCV" />
         </div>
         <br /><br />*@
-        <div id="divCD4" class="form-group" style="padding-left:20px;">
-            @if (tipo == 2)
-            {
-                <span><b>ANALISIS DE ADN</b></span>
-            }
-            else
-            {
-                <span><b>ANALISIS DE ADN GENOMICO HUMANO</b></span>
-            }
-            <div class="div-row">
-                @Html.Label("Código Muestra:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
-                <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
-                    <span>@Html.Raw(Model.CodigoCD4)</span>
-                </div>
+    <div id="divCD4" class="form-group" style="padding-left:20px;">
+        @if (tipo == 2)
+        {
+            <span><b>ANALISIS DE ADN</b></span>
+        }
+        else
+        {
+            <span><b>ANALISIS DE ADN GENOMICO HUMANO</b></span>
+        }
+        @*<div class="div-row">
+            @Html.Label("Código Muestra:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                <span>@Html.Raw(Model.CodigoCD4)</span>
             </div>
-
-            @Html.Label("Valor del CD4:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
-            <div class="col-xs-12 col-sm-2 col-md-2 col-lg-1">
-                <span>@Html.Raw(Model.ResultadoCD4)</span>
-            </div>
-            @Html.Label("Fecha:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-1" })
-            <div class="col-xs-12 col-sm-2 col-md-2 col-lg-1">
-                <span>@Html.Raw(Model.FechaResultadoCD4)</span>
-            </div>
-            <br /><br />
-            <span>El CD4 debe ser ≥ 50 células / uL y la fecha de dicho resultado debe ser menor IGUAL de 30 días para poder solicitar la prueba</span>
-            <input type="hidden" value="@Model.ResultadoCD4" id="ResultadoCD4" />
-            <input type="hidden" value="@Model.FechaResultadoCD4" id="FechaResultadoCD4" />
-            <input type="hidden" value="@Model.CodigoCD4" name="CodigoOrden" />
-            <input type="hidden" value="@Model.tipoSolicitud" name="tipoSolicitud" id="tipoSolicitud" />
         </div>
+
+        @Html.Label("Valor del CD4:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
+        <div class="col-xs-12 col-sm-2 col-md-2 col-lg-1">
+            <span>@Html.Raw(Model.ResultadoCD4)</span>
+        </div>
+        @Html.Label("Fecha:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-1" })
+        <div class="col-xs-12 col-sm-2 col-md-2 col-lg-1">
+            <span>@Html.Raw(Model.FechaResultadoCD4)</span>
+        </div>
+        <br /><br />
+        <span>El CD4 debe ser ≥ 50 células / uL y la fecha de dicho resultado debe ser menor IGUAL de 30 días para poder solicitar la prueba</span>
+        <input type="hidden" value="@Model.ResultadoCD4" id="ResultadoCD4" />
+        <input type="hidden" value="@Model.FechaResultadoCD4" id="FechaResultadoCD4" />
+        <input type="hidden" value="@Model.CodigoCD4" name="CodigoOrden" />
+        <input type="hidden" value="@Model.tipoSolicitud" name="tipoSolicitud" id="tipoSolicitud" />*@
+
+        @if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).Any())
+        {
+            <table class="table table-responsive table-bordered">
+                <thead>
+                    <tr>
+                        <th colspan="3">RECUENTO DE LINFOCITOS - CD4</th>
+                    </tr>
+                    <tr>
+                        <th>Código de Muestra</th>
+                        <th>Resultado</th>
+                        <th>Fecha Resulado</th>
+                    </tr>
+                </thead>
+                <tr>
+                    <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().codigoMuestra</td>
+                    <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().resultado</td>
+                    <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().fechaResultado</td>
+                </tr>
+
+            </table>
+            <br /><br />
+            <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 2).FirstOrDefault().codigoMuestra" id="CodigoCD4" />
+            <input type="hidden" value="@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().resultado" id="ResultadoCD4" />
+            <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 2).FirstOrDefault().fechaResultado" id="FechaResultadoCD4" />
+            <input type="hidden" value="@Model.tipoSolicitud" name="tipoSolicitud" id="tipoSolicitud" />
+        }
+
+    </div>
 
         <br /><br />
         @*<fieldset class="form">

@@ -573,11 +573,11 @@ namespace BusinessLayer
             }
         }
 
-        public SolicitudExamen GetResultadoPacienteVIH(string idPaciente, int tipoSolicitud)
+        public SolicitudExamen GetResultadoPacienteVIH(string idPaciente)
         {
             using (var pacienteDal = new PacienteDal())
             {
-                return pacienteDal.GetResultadoPacienteVIH(idPaciente, tipoSolicitud);
+                return pacienteDal.GetResultadoPacienteVIH(idPaciente);
             }
         }
 
@@ -728,7 +728,7 @@ namespace BusinessLayer
             }
         }
 
-        public SolicitudExamen GetResultadoPacienteVIHNetLab1(string nroDocumento)
+        public List<DatosSolicitudExamen> GetResultadoPacienteVIHNetLab1(string nroDocumento)
         {
             using (var pacienteDal = new PacienteDal())
             {
