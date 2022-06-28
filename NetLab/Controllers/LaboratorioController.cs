@@ -262,5 +262,23 @@ namespace NetLab.Controllers
             };
             return View("LaboratorioExamen", model);
         }
+
+        public ActionResult EliminarExamenes(int idLaboratorio, string examenes, int tipo)
+        {
+            string Examen = string.Join("|", examenes);
+            var bl = new LaboratorioExamenBl();
+            List<ExamenLaboratorio> listaExamen = new List<ExamenLaboratorio>();
+            listaExamen = bl.UpdateExamenByEstablecimiento(idLaboratorio, Examen, Logueado.idUsuario, tipo);
+            var laboratorio = new Laboratorio
+            {
+                IdLaboratorio = idLaboratorio
+            };
+            var model = new LaboratorioExamenViewModels
+            {
+                Laboratorio = laboratorio,
+                Examenes = listaExamen
+            };
+            return View("LaboratorioExamen", model);
+        }
     }
 }

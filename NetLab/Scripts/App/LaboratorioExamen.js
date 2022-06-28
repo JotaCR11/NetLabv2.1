@@ -155,3 +155,35 @@ $("body").on("submit", "#frmAgregarExamen", function (e) {
     e.preventDefault();
     return false;
 });
+
+$("#chkSeleccionar").change(function () {
+    $("input[name='examenes']").prop("checked", $(this).prop("checked"));
+});
+
+$("#btnEliminar").on("click", function (e) {
+    var idLaboratorio = $('#idLaboratorio').val();
+    var selectedElements = [];
+
+    $.each($("input[name='examenes']:checked"), function () {
+        selectedElements.push($(this).val());
+    });
+    var ids = selectedElements.toString();
+
+    if (selectedElements.length === 0) {
+        e.preventDefault();
+        jAlert("Debe seleccionar al menos un examen/establecimiento", "Aviso");
+        return false;
+    } else {
+        jAlert("¿Está seguro de eliminar los exámenes seleccionados?", "Alerta", function () {
+            window.location = URL_BASE + "Laboratorio/EliminarExamenes?idLaboratorio=" + idLaboratorio + '&examenes=' + ids + '&tipo=' + 1;
+        });
+    }
+});
+
+$("#btnEliminarTodos").on("click", function (e) {
+    var idLaboratorio = $('#idLaboratorio').val();
+    var ids = "";
+    jAlert("¿Está seguro de eliminar todos los exámenes del establecimiento?", "Alerta", function () {
+        window.location = URL_BASE + "EliminarExamenes?idLaboratorio=" + idLaboratorio + '&examenes=' + ids + '&tipo=' + 0;
+    });
+});

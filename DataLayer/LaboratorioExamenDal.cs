@@ -123,5 +123,34 @@ namespace DataLayer
 
             return listaExamen;
         }
+
+        public List<ExamenLaboratorio> UpdateExamenByEstablecimiento(int idLaboratorio, string examenes, int idUsuario, int tipo)
+        {
+            var objCommand = GetSqlCommand("pNLU_UpdateExamenEstablecimiento");
+
+            InputParameterAdd.Varchar(objCommand, "idExamen", examenes);
+            InputParameterAdd.Int(objCommand, "idLaboratorio", idLaboratorio);
+            InputParameterAdd.Int(objCommand, "idUsuarioEdicion", idUsuario);
+            InputParameterAdd.Int(objCommand, "tipo", tipo);
+            DataTable dataExamen = Execute(objCommand);
+            if (dataExamen.Rows.Count == 0)
+                return null;
+
+            List<ExamenLaboratorio> listaExamen = new List<ExamenLaboratorio>();
+            foreach (DataRow row in dataExamen.Rows)
+            {
+                ExamenLaboratorio examen = new ExamenLaboratorio
+                {
+                    IdExamen = Converter.GetGuid(row, "idExamen"),
+                    IdLaboratorio = Converter.GetInt(row, "idEstablecimiento"),
+                    NombreExamen = Converter.GetString(row, "nombre"),
+                    DiasEmision = Converter.GetInt(row, "diasEmisionResultado"),
+                    DiasEntrega = Converter.GetInt(row, "diasEntregaResultado")
+                };
+                listaExamen.Add(examen);
+            }
+
+            return listaExamen;
+        }
     }
 }
