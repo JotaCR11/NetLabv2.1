@@ -5,6 +5,7 @@
         <thead>
             <tr>
                 <th>Descargar</th>
+                <th>ruta</th>
                 <th>Archivo</th>
             </tr>
         </thead>
@@ -18,6 +19,9 @@
                             <a href="@(Url.Action("DescargarArchivoResultadoAnterior", "PEED", new { ruta = item.ruta, file = item.nombreArchivo }))" class="@("lnkForm")" target="_blank">
                                 <img src="~/img/imgPdf.gif" />
                             </a>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ruta)
                         </td>
                         <td>
                             @Html.DisplayFor(modelItem => item.nombreArchivo)
