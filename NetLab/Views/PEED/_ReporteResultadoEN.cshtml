@@ -141,7 +141,7 @@
                                             }
                                             if (item.EstadioVAEvaluado)
                                             {
-                                                <span class="text-success" title="Vivax Asexual">Asexual</span>
+                                                <span class="text-success" title="Vivax Asexual">Asexual</span><br />
                                             }
                                         }
                                         @if (Model.Version == 2 && item.EspecieMEvaluado)
@@ -227,7 +227,7 @@
                                             }
                                             if (item.EvaluadorEstadioVA)
                                             {
-                                                <span class="text-success" title="Vivax Asexual">Asexual</span>
+                                                <span class="text-success" title="Vivax Asexual">Asexual</span><br />
                                             }
                                         }
                                         @if (Model.Version == 2 && item.EvaluadorEspecieM)
@@ -642,8 +642,18 @@
         <div class="block">
             <div style="margin-top: 25px !important;">
                 <div class="row">
-                    <canvas id="myChart"></canvas>
-                    <canvas id="myChart2"></canvas>
+                    <div style="clear:both;">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="col-md-5 col-xs-12">
+                                <!--       Chart.js Canvas Tag -->
+                                <canvas id="myChart" style="display: block;"></canvas>
+                            </div>
+                            <div class="col-md-5 col-xs-12">
+                                <!--       Chart.js Canvas Tag -->
+                                <canvas id="myChart2" style="display: block;"></canvas>
+                            </div>
+                        </div>
+                    </div>
                     <script>
                         Function.prototype.bind = Function.prototype.bind || function (thisp) {
                             var fn = this;

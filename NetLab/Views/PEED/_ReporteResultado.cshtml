@@ -642,8 +642,18 @@
                 <div class="block">
                     <div style="margin-top: 25px !important;">
                         <div class="row">
-                            <canvas id="myChart"></canvas>
-                            <canvas id="myChart2"></canvas>
+                            <div style="clear:both;">
+                                <div class="col-md-12 col-xs-12">
+                                    <div class="col-md-5 col-xs-12">
+                                        <!--       Chart.js Canvas Tag -->
+                                        <canvas id="myChart" style="display: block;width: 700px;height: 500px;"></canvas>
+                                    </div>
+                                    <div class="col-md-5 col-xs-12">
+                                        <!--       Chart.js Canvas Tag -->
+                                        <canvas id="myChart2" style="display: block;width: 700px;height: 500px;"></canvas>
+                                    </div>
+                                </div>
+                            </div>
                             <script>
                         Function.prototype.bind = Function.prototype.bind || function (thisp) {
                             var fn = this;
