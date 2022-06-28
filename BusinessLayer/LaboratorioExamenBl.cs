@@ -71,5 +71,13 @@ namespace BusinessLayer
                 examenDal.UpdateExamenByLaboratorio(examenLaboratorio);
             }
         }
+
+        public List<ExamenLaboratorio> InsertExamenByEstablecimiento(int idLaboratorio, string examenes, int emision, int entrega, int idUsuario)
+        {
+            using (var examenDal = new LaboratorioExamenDal())
+            {
+                return examenDal.InsertExamenByEstablecimiento(idLaboratorio,examenes,emision,entrega,idUsuario);
+            }
+        }
     }
 }

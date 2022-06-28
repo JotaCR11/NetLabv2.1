@@ -53,7 +53,7 @@ namespace DataLayer.DalConverter
             return new ExamenLaboratorio
             {
                 IdExamen = GetGuid(row, "idExamen"),
-                Examen = GetExamen(row),
+                NombreExamen = GetString(row,"nombre"), //GetExamen(row),
                 DiasEmision = GetIntNullable(row, "diasEmisionResultado"),
                 DiasEntrega = GetIntNullable(row, "diasEntregaResultado"),
                 Estado = GetInt(row, "estado")

@@ -26,7 +26,7 @@
         <thead>
             <tr>
                 <th>
-                    @Html.DisplayNameFor(model => model.Examenes.First().Examen.nombre)
+                    @Html.DisplayNameFor(model => model.Examenes.First().NombreExamen)
                 </th>
                 <th>
                     @Html.DisplayNameFor(model => model.Examenes.First().DiasEmision)
@@ -41,7 +41,7 @@
             {
                 <tr>
                     <td>
-                        @Html.DisplayFor(modelItem => item.Examen.nombre)
+                        @Html.DisplayFor(modelItem => item.NombreExamen)
                     </td>
                     <td class="text-center" style="width: 120px">
                         @Html.DisplayFor(modelItem => item.DiasEmision)
@@ -50,8 +50,8 @@
                         @Html.DisplayFor(modelItem => item.DiasEntrega)
                     </td>
                     <td class="text-center" style="white-space: nowrap">
-                        @Html.ActionLink(" ", "EditarExamen", new { id = item.Examen.idExamen, Model.Laboratorio.IdLaboratorio }, new { @class = "btn btn-default fa fa-pencil-square-o editDialog" })
-                        @Html.ActionLink(" ", "EliminarExamen", new { IdExamen = item.Examen.idExamen, Model.Laboratorio.IdLaboratorio }, new { @class = "btn btn-default fa fa-trash confirmDialog" })
+                        @Html.ActionLink(" ", "EditarExamen", new { id = item.IdExamen, Model.Laboratorio.IdLaboratorio }, new { @class = "btn btn-default fa fa-pencil-square-o editDialog" })
+                        @Html.ActionLink(" ", "EliminarExamen", new { IdExamen = item.IdExamen, Model.Laboratorio.IdLaboratorio }, new { @class = "btn btn-default fa fa-trash confirmDialog" })
                     </td>
                 </tr>
             }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Web.Mvc;
 using BusinessLayer;
 using BusinessLayer.Interfaces;
@@ -60,15 +61,21 @@ namespace NetLab.Controllers
         }
 
         [HttpGet]
+        //public ActionResult AgregarExamen(int idLaboratorio)
+        //{
+        //    var model = new ExamenLaboratorio
+        //    {
+        //        IdLaboratorio = idLaboratorio
+        //    };
+
+        //    return PartialView("_AgregarExamen", model);
+        //}
         public ActionResult AgregarExamen(int idLaboratorio)
         {
-            var model = new ExamenLaboratorio
-            {
-                IdLaboratorio = idLaboratorio
-            };
-
-            return PartialView("_AgregarExamen", model);
+            ViewBag.idLaboratorio = idLaboratorio;
+            return PartialView("_AgregarExamen");
         }
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -223,6 +230,37 @@ namespace NetLab.Controllers
             {
                 return View("Error");
             }
+        }
+
+        [HttpGet]
+        public ActionResult BuscarListaExamen(int? page, string search, int idLaboratorio)
+        {
+            var pageNumber = page ?? 1;
+            var examenes = new ExamenBl().GetExamenesByNombre(search);
+            var pageOfExamenes = examenes.ToPagedList(pageNumber, GetSetting<int>(PageSize1));
+
+            ViewBag.search = search;
+            ViewBag.idUsuario = Logueado.idUsuario;
+            ViewBag.idLaboratorio = idLaboratorio;
+            return PartialView("_AgregarExamen", pageOfExamenes);
+        }
+
+        public ActionResult GrabarExamenesEstablecimiento(int idLaboratorio, string[] examenes, int emision, int entrega)
+        {
+            string Examen = string.Join("|", examenes);
+            var bl = new LaboratorioExamenBl();
+            List<ExamenLaboratorio> listaExamen = new List<ExamenLaboratorio>();
+            listaExamen = bl.InsertExamenByEstablecimiento(idLaboratorio, Examen, emision, entrega, Logueado.idUsuario);
+            var laboratorio = new Laboratorio
+            {
+                IdLaboratorio = idLaboratorio
+            };
+            var model = new LaboratorioExamenViewModels
+            {
+                Laboratorio = laboratorio,
+                Examenes = listaExamen
+            };
+            return View("LaboratorioExamen", model);
         }
     }
 }
