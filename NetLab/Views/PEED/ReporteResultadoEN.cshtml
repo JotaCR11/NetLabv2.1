@@ -217,7 +217,7 @@
                                     }
                                     if (item.EstadioVAEvaluado)
                                     {
-                                        <span class="text-success" title="Vivax Asexual">Asexual</span>
+                                        <span class="text-success" title="Vivax Asexual">Asexual</span><br />
                                     }
                                 }
                                 @if (Model.Version == 2 && item.EspecieMEvaluado)
@@ -549,21 +549,21 @@
                         }
                     </tr>
                     <tr>
-                        <th colspan="2"><text style="font-style:italic;">P. vivax asexual</text></th>
-                        <th colspan="2"><text style="font-style:italic;">P. vivax sexual</text></th>
-                        <th colspan="2"><text style="font-style:italic;">P. falciparum asexual</text></th>
-                        <th colspan="2"><text style="font-style:italic;">P. falciparum sexual</text></th>
+                        <th colspan="2"><text style="font-style:italic;">P. vivax</text> <br />asexual</th>
+                        <th colspan="2"><text style="font-style:italic;">P. vivax</text> <br />sexual</th>
+                        <th colspan="2"><text style="font-style:italic;">P. falciparum</text> <br />asexual</th>
+                        <th colspan="2"><text style="font-style:italic;">P. falciparum</text> <br />sexual</th>
                         @if (Model.Version == 2)
                         {
                             if (Model.Lista.Any(x => x.EvaluadorEspecieM))
                             {
-                                <th colspan="2"><text style="font-style:italic;">P. malariae</text> asexual</th>
-                                <th colspan="2"><text style="font-style:italic;">P. malariae</text> sexual</th>
+                                <th colspan="2"><text style="font-style:italic;">P. malariae</text> <br />asexual</th>
+                                <th colspan="2"><text style="font-style:italic;">P. malariae</text> <br />sexual</th>
                             }
                             if (Model.Lista.Any(x => x.EvaluadorEspecieX))
                             {
-                                <th colspan="2"><text style="font-style:italic;">P. ovale</text> asexual</th>
-                                <th colspan="2"><text style="font-style:italic;">P. ovale</text> sexual</th>
+                                <th colspan="2"><text style="font-style:italic;">P. ovale</text> <br />asexual</th>
+                                <th colspan="2"><text style="font-style:italic;">P. ovale</text> <br />sexual</th>
                             }
                         }
                     </tr>
@@ -671,21 +671,21 @@
                         }
                     </tr>
                     <tr>
-                        <th><text style="font-style:italic;">P. vivax asexual</text></th>
-                        <th><text style="font-style:italic;">P. vivax sexual</text></th>
-                        <th><text style="font-style:italic;">P. falciparum asexual</text></th>
-                        <th><text style="font-style:italic;">P. falciparum sexual</text></th>
+                        <th><text style="font-style:italic;">P. vivax </text> <br />asexual</th>
+                        <th><text style="font-style:italic;">P. vivax </text> <br />sexual</th>
+                        <th><text style="font-style:italic;">P. falciparum </text> <br />asexual</th>
+                        <th><text style="font-style:italic;">P. falciparum </text> <br />sexual</th>
                         @if (Model.Version == 2)
                         {
                             if (Model.Lista.Any(x => x.EvaluadorEspecieM))
                             {
-                                <th><text style="font-style:italic;">P. malariae</text> asexual</th>
-                                <th><text style="font-style:italic;">P. malariae</text> sexual</th>
+                                <th><text style="font-style:italic;">P. malariae</text> <br />asexual</th>
+                                <th><text style="font-style:italic;">P. malariae</text> <br />sexual</th>
                             }
                             if (Model.Lista.Any(x => x.EvaluadorEspecieX))
                             {
-                                <th><text style="font-style:italic;">P. ovale</text> asexual</th>
-                                <th><text style="font-style:italic;">P. ovale</text> sexual</th>
+                                <th><text style="font-style:italic;">P. ovale</text> <br />asexual</th>
+                                <th><text style="font-style:italic;">P. ovale</text> <br />sexual</th>
                             }
                         }
                     </tr>
