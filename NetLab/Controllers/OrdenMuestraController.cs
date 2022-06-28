@@ -279,11 +279,15 @@ namespace NetLab.Controllers
             //Descripción: Obtiene datos del usuario que registra la orden para enviarlo a la vista.
             //Fecha: 25-09-2018
             var usuario = ordenMuestraBl.ConsultaDatosUsuario(idOrdenG);
-            if (usuario.idUsuario != Logueado.idUsuario)
+            if (usuario != null)
             {
-                orden.usuarioEnvio = new UsuarioEnvioSms();
-                orden.usuarioEnvio = usuario;
+                if (usuario.idUsuario != Logueado.idUsuario)
+                {
+                    orden.usuarioEnvio = new UsuarioEnvioSms();
+                    orden.usuarioEnvio = usuario;
+                }
             }
+            
             orden.ordenMaterialList = muestrasOrdenesMaterial;
             ViewBag.listaCriterios = listaCriterios;
 

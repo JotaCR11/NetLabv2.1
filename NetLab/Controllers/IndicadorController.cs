@@ -42,6 +42,9 @@ namespace NetLab.Controllers
                 case 19:
                     ViewBag.Examen = "SARS COV19";
                     break;
+                case 4:
+                    ViewBag.Examen = "CULTIVO OGAWA";
+                    break;
                 default:
                     break;
             }
@@ -199,13 +202,17 @@ namespace NetLab.Controllers
 
             var indicadorBl = new IndicadorBl();
             var resultado = new List<Model.ViewData.OportunidadResultado>();
-            if (idExamenAgrupado == 19)
+            switch (idExamenAgrupado)
             {
-                resultado = indicadorBl.GetOportunidadResultadoCovid("1", fechaDesdeA, fechaHastaA, idExamenAgrupado, EstablecimientoSeleccionado.IdEstablecimiento);
-            }
-            else
-            {
-                resultado = indicadorBl.GetOportunidadResultado("1", fechaDesdeA, fechaHastaA, idExamenAgrupado, EstablecimientoSeleccionado.IdEstablecimiento);
+                case 19:
+                    resultado = indicadorBl.GetOportunidadResultadoCovid("1", fechaDesdeA, fechaHastaA, idExamenAgrupado, EstablecimientoSeleccionado.IdEstablecimiento);
+                    break;
+                case 4:
+                    resultado = indicadorBl.GetOportunidadResultadoxEstablecimiento(fechaDesdeA, fechaHastaA, idExamenAgrupado, EstablecimientoSeleccionado.IdEstablecimiento);
+                    break;
+                default:
+                    resultado = indicadorBl.GetOportunidadResultado("1", fechaDesdeA, fechaHastaA, idExamenAgrupado, EstablecimientoSeleccionado.IdEstablecimiento);
+                    break;
             }
             
             Session["resultado"] = resultado;

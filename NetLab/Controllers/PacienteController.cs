@@ -514,7 +514,7 @@ namespace NetLab.Controllers
                 paciente.UbigeoReniec = ubigeoActual;
             }
             paciente.UbigeoActual = ubigeoActual;
-            paciente.IdUsuarioRegistro = ((Usuario)Session["UsuarioLogin"]).idUsuario;
+            paciente.IdUsuarioRegistro = Logueado.idUsuario;
 
             if (paciente.TipoDocumento == 1 && paciente.EstadoReniec)
             {
@@ -526,8 +526,8 @@ namespace NetLab.Controllers
             paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
 
             Session["RegistroOrdenRecepcion"] = RegistroOrdenRecepcion;
-            return RedirectToAction("Index", new { nroDocumento = paciente.NroDocumento, tipoDocumento = paciente.TipoDocumento });
 
+            return RedirectToAction("Index", new { nroDocumento = paciente.NroDocumento, tipoDocumento = paciente.TipoDocumento });
             //return RedirectToAction("New", "Orden", new { idPaciente = paciente.IdPaciente, NroDocumento = paciente.NroDocumento, Nombre = paciente.Nombres + " " + paciente.ApellidoPaterno + " " + paciente.ApellidoMaterno, tipoRegistro = RegistroOrdenRecepcion });
 
         }

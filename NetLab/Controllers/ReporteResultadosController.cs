@@ -22,6 +22,8 @@ using Core.Dominio.Validacion;
 using Core.Modelo;
 using System.Collections.Generic;
 using System.Text;
+using System.Security.Principal;
+using System.Runtime.InteropServices;
 /*****************************/
 //using iTextSharp.text;
 //using iTextSharp.text.pdf;
@@ -37,6 +39,9 @@ namespace NetLab.Controllers
         private readonly IReporteResultadosBl _reporteResultadosBl;
         private readonly ILaboratorioBl _laboratorioBl;
         private IRepositorioValidacion _repoValidacion;
+        string userName = ConfigurationManager.AppSettings["usuario"];
+        string password = ConfigurationManager.AppSettings["password"];
+        string dominio = ConfigurationManager.AppSettings["dominio"];
 
         public ReporteResultadosController(ILaboratorioBl laboratorioBl, IReporteResultadosBl reporteResultadosBl, IRepositorioValidacion repoValidacion)
         {
@@ -142,6 +147,7 @@ namespace NetLab.Controllers
             string idGenoIntegresa = ConfigurationManager.AppSettings["idGenoIntegresa"];
             string idTropismo = ConfigurationManager.AppSettings["idTropismo"];
             string idSecuenciacionGenomica = ConfigurationManager.AppSettings["idSecuenciacionGenomica"];
+            string idEnfNoTransmisibles = ConfigurationManager.AppSettings["idEnfNoTransmisibles"];
             Guid idExamenGeno = Guid.Parse(idexamengeno);
             string lineacorte = string.Empty;
             try
@@ -167,20 +173,41 @@ namespace NetLab.Controllers
                 //var interpretacion = _reporteResultadosBl.GetInterpretacionExamen(resultados);
                 var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(idLaboratorio, examenes.First().FechaHoraEmision);
 
-                if (laboratorioUsuario.LogoRegional != null)
+                //if (laboratorioUsuario.LogoRegional != null)
+                //{
+                //    lineacorte = " - antes de GetClientLogoReg - ";
+                //    GetClientLogoReg(laboratorioUsuario.IdLaboratorio);
+                //}
+                //if (laboratorioUsuario.Logo != null)
+                //{
+                //    lineacorte = " - antes de GetClientLogo - ";
+                //    GetClientLogo(laboratorioUsuario.IdLaboratorio);
+                //}
+                //if (laboratorioUsuario.Sello != null)
+                //{
+                //    lineacorte = " - antes de GetClientSello - ";
+                //    GetClientSello(laboratorioUsuario.IdLaboratorio);
+                //}
+                string imageBase64Data = string.Empty;
+                string imageDataURL = string.Empty;
+                if (!String.IsNullOrEmpty(Convert.ToString(laboratorioUsuario.Logo)))
                 {
-                    lineacorte = " - antes de GetClientLogoReg - ";
-                    GetClientLogoReg(laboratorioUsuario.IdLaboratorio);
+                    imageBase64Data = Convert.ToBase64String(laboratorioUsuario.Logo);
+                    imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+                    ViewBag.ImageData = imageDataURL;
                 }
-                if (laboratorioUsuario.Logo != null)
+                if (!String.IsNullOrEmpty(Convert.ToString(laboratorioUsuario.Sello)))
                 {
-                    lineacorte = " - antes de GetClientLogo - ";
-                    GetClientLogo(laboratorioUsuario.IdLaboratorio);
+                    imageBase64Data = Convert.ToBase64String(laboratorioUsuario.Sello);
+                    imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+                    ViewBag.ImageSello = imageDataURL;
                 }
-                if (laboratorioUsuario.Sello != null)
+
+                if (!String.IsNullOrEmpty(Convert.ToString(laboratorioUsuario.LogoRegional)))
                 {
-                    lineacorte = " - antes de GetClientSello - ";
-                    GetClientSello(laboratorioUsuario.IdLaboratorio);
+                    imageBase64Data = Convert.ToBase64String(laboratorioUsuario.LogoRegional);
+                    imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+                    ViewBag.ImageLogReg = imageDataURL;
                 }
 
                 string qrbase64 = string.Empty;
@@ -290,7 +317,7 @@ namespace NetLab.Controllers
                     //ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
                 }
-                else if (examenes.FirstOrDefault().idEnfermedad == "1005684" || examenes.FirstOrDefault().idEnfermedad == "1005685")
+                else if (examenes.FirstOrDefault().idEnfermedad == idEnfNoTransmisibles)
                 {
                     vista = "ReporteResultadosDiabetes";
                 }
@@ -363,6 +390,7 @@ namespace NetLab.Controllers
             string idGenoIntegresa = ConfigurationManager.AppSettings["idGenoIntegresa"];
             string idTropismo = ConfigurationManager.AppSettings["idTropismo"];
             string idSecuenciacionGenomica = ConfigurationManager.AppSettings["idSecuenciacionGenomica"];
+            string idEnfNoTransmisibles = ConfigurationManager.AppSettings["idEnfNoTransmisibles"];
             Guid idExamenGeno = Guid.Parse(idexamengeno);
             try
             {
@@ -512,7 +540,7 @@ namespace NetLab.Controllers
                     //ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
                 }
-                else if (examenes.FirstOrDefault().idEnfermedad == "1005684" || examenes.FirstOrDefault().idEnfermedad == "1005685")
+                else if (examenes.FirstOrDefault().idEnfermedad == idEnfNoTransmisibles)
                 {
                     vista = "ReporteResultadosDiabetes";
                 }
@@ -1015,6 +1043,78 @@ namespace NetLab.Controllers
 
             return resultado.ToString();
         }
+        public string GetImageEESS(int id, string img)
+        {
+            string ruta = "";
+            string imageDataURL = "";
+            byte[] fileBytes = null;
+            if (impersonateValidUser(userName, dominio, password))
+            {
+                string itemRuta = System.Configuration.ConfigurationManager.AppSettings["rutaLogosEESS"];
+
+                if (System.IO.File.Exists(Path.Combine(itemRuta, id.ToString(), img)))
+                {
+                    ruta = Path.Combine(itemRuta, id.ToString(), img);
+                    fileBytes = System.IO.File.ReadAllBytes(ruta);
+                    string imageBase64Data = Convert.ToBase64String(fileBytes);
+                    imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+                }
+            }
+            return imageDataURL;
+        }
+        #region Impersonate
+        public const int LOGON32_LOGON_INTERACTIVE = 2;
+        public const int LOGON32_PROVIDER_DEFAULT = 0;
+        WindowsImpersonationContext impersonationContext;
+
+        [DllImport("advapi32.dll")]
+        public static extern int LogonUserA(String lpszUserName,
+            String lpszDomain,
+            String lpszPassword,
+            int dwLogonType,
+            int dwLogonProvider,
+            ref IntPtr phToken);
+        [DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        public static extern int DuplicateToken(IntPtr hToken,
+            int impersonationLevel,
+            ref IntPtr hNewToken);
+
+        [DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        public static extern bool RevertToSelf();
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Auto)]
+        public static extern bool CloseHandle(IntPtr handle);
+        public bool impersonateValidUser(String userName, String domain, String password)
+        {
+            WindowsIdentity tempWindowsIdentity;
+            IntPtr token = IntPtr.Zero;
+            IntPtr tokenDuplicate = IntPtr.Zero;
+
+            if (RevertToSelf())
+            {
+                if (LogonUserA(userName, domain, password, LOGON32_LOGON_INTERACTIVE,
+                    LOGON32_PROVIDER_DEFAULT, ref token) != 0)
+                {
+                    if (DuplicateToken(token, 2, ref tokenDuplicate) != 0)
+                    {
+                        tempWindowsIdentity = new WindowsIdentity(tokenDuplicate);
+                        impersonationContext = tempWindowsIdentity.Impersonate();
+                        if (impersonationContext != null)
+                        {
+                            CloseHandle(token);
+                            CloseHandle(tokenDuplicate);
+                            return true;
+                        }
+                    }
+                }
+            }
+            if (token != IntPtr.Zero)
+                CloseHandle(token);
+            if (tokenDuplicate != IntPtr.Zero)
+                CloseHandle(tokenDuplicate);
+            return false;
+        }
+        #endregion
         #region DescargaMasivaPDFSeroprevalencia
         public void DescargaResultadosPDFMasivo(string idDisa)
         {

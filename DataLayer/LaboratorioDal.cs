@@ -376,7 +376,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "codigoUnico", laboratorio.CodigoUnico);
             InputParameterAdd.Varchar(objCommand, "nombre", laboratorio.Nombre);
             InputParameterAdd.Varchar(objCommand, "clasificacion", laboratorio.clasificacion);
-            InputParameterAdd.Varchar(objCommand, "ubigueo", laboratorio.Ubigeo);
+            InputParameterAdd.Varchar(objCommand, "ubigeo", laboratorio.Ubigeo);
             InputParameterAdd.Varchar(objCommand, "direccion", laboratorio.Direccion);
             InputParameterAdd.Varchar(objCommand, "idDisa", laboratorio.IdDisa);
             InputParameterAdd.Varchar(objCommand, "idRed", laboratorio.IdRed);
@@ -384,8 +384,14 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idCategoria", laboratorio.IdCategoria);
             InputParameterAdd.Varchar(objCommand, "Latitud", laboratorio.Latitud);
             InputParameterAdd.Varchar(objCommand, "Longitud", laboratorio.Longitud);
+            InputParameterAdd.Int(objCommand, "estado", laboratorio.Estado);
             InputParameterAdd.Int(objCommand, "idLaboratorio", laboratorio.IdLabIns);
-            InputParameterAdd.Int(objCommand, "idUsuario", laboratorio.IdUsuarioEdicion);
+            InputParameterAdd.Int(objCommand, "idUsuarioEdicion", laboratorio.IdUsuarioEdicion);
+
+            InputParameterAdd.VarBinary(objCommand, "LogoRegional", laboratorio.LogoRegional);
+            InputParameterAdd.VarBinary(objCommand, "Logo", laboratorio.Logo);
+            InputParameterAdd.VarBinary(objCommand, "Sello", laboratorio.Sello);
+            ExecuteNonQuery(objCommand);
         }
 
         #region ReportePdfMasivo

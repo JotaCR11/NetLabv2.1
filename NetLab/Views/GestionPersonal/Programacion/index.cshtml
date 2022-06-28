@@ -1,5 +1,5 @@
-﻿@model IEnumerable<Model.GestionPersonal.Programacion>
-
+﻿@model IEnumerable<Model.GestionPersonal.BandejaProgramacion>
+@using NetLab.Helpers
 @{
     ViewBag.Title = "index";
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -12,92 +12,74 @@
 </p>
 <table class="table">
     <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.idLaboratorio)
-        </th>        
-        <th>
+        <th rowspan="2">
+            @Html.DisplayNameFor(model => model.Laboratorio_Area_Unidad)
+        </th>
+        <th rowspan="2">
             @Html.DisplayNameFor(model => model.codigoProgramacion)
         </th>
-        <th>
-            @Html.DisplayNameFor(model => model.anio)
+        <th rowspan="2">
+            @Html.DisplayNameFor(model => model.Metodo)
         </th>
-        <th>
-            @Html.DisplayNameFor(model => model.mes)
+        <th rowspan="2">
+            @Html.DisplayNameFor(model => model.PersonalEntrenado_Evaluado)
         </th>
-        <th>
+        <th rowspan="2">
+            @Html.DisplayNameFor(model => model.PersonalEntrenador_Evaluador)
+        </th>
+        <th rowspan="2">
             @Html.DisplayNameFor(model => model.tipoProgramacion)
         </th>
-        <th>
-            @Html.DisplayNameFor(model => model.objetivo)
-        </th>
-        <th></th>
+        <th colSpan="12">Mes</th>
     </tr>
-
-@foreach (var item in Model) {
     <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.Estado)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.FechaRegistro)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.IdUsuarioRegistro)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.FechaEdicion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.IdUsuarioEdicion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.EstadoDesc)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.EstadoCheck)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.idProgramacion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.idLaboratorio)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.idPersonalEntrenado)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.idPersonalEntrenador)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.idPersonalEvaluado)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.idPersonalEvaluador)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.idResponsableProgramacion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.codigoProgramacion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.anio)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.mes)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.tipoProgramacion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.objetivo)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-            @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-            @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
-        </td>
+        <td>Enero</td>
+        <td>Febrero</td>
+        <td>Marzo</td>
+        <td>Abril</td>
+        <td>Mayo</td>
+        <td>Junio</td>
+        <td>Julio</td>
+        <td>Agosto</td>
+        <td>Septiembre</td>
+        <td>Octubre</td>
+        <td>Noviembre</td>
+        <td>Diciembre</td>
     </tr>
-}
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Laboratorio_Area_Unidad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.codigoProgramacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Metodo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PersonalEntrenado_Evaluado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PersonalEntrenador_Evaluador)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.tipoProgramacion)
+            </td>
+            @foreach (var mes in item.Mes)
+            {
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            }
+        </tr>
+    }
 
 </table>
