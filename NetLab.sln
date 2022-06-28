@@ -68,6 +68,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FichasNetLab", "ConsoleApp1
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "EnvioAlertasInstaller", "EnvioAlertasInstaller\EnvioAlertasInstaller.vdproj", "{974EBB27-14D1-4FF0-B22B-1EDE88702533}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp2", "ConsoleApp2\ConsoleApp2.csproj", "{A96E630F-0A87-4E0F-941B-6FA00BBE6E65}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -152,6 +154,10 @@ Global
 		{73F65726-FF8C-4095-9B50-60BE917C4894}.Release|Any CPU.Build.0 = Release|Any CPU
 		{974EBB27-14D1-4FF0-B22B-1EDE88702533}.Debug|Any CPU.ActiveCfg = Debug
 		{974EBB27-14D1-4FF0-B22B-1EDE88702533}.Release|Any CPU.ActiveCfg = Release
+		{A96E630F-0A87-4E0F-941B-6FA00BBE6E65}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A96E630F-0A87-4E0F-941B-6FA00BBE6E65}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A96E630F-0A87-4E0F-941B-6FA00BBE6E65}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A96E630F-0A87-4E0F-941B-6FA00BBE6E65}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -171,6 +177,7 @@ Global
 		{10830D20-02D7-4B77-8303-8730884BEABB} = {8F99A212-EEF8-4FA3-9B3E-962C3449A32B}
 		{0C4071D0-0301-4D30-ACF6-8CE1386105C0} = {91219ACD-74CB-462E-AD4E-04787A2F916F}
 		{73F65726-FF8C-4095-9B50-60BE917C4894} = {DABAE13E-3189-412C-A1B3-F982B4BF2983}
+		{A96E630F-0A87-4E0F-941B-6FA00BBE6E65} = {DABAE13E-3189-412C-A1B3-F982B4BF2983}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {0EBED5BE-E070-447A-A29E-E49A1FCD640F}
