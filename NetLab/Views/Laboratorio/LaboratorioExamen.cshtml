@@ -17,55 +17,59 @@
 <h2>Exámenes para el EESS / Laboratorio: "@Model.Laboratorio.Nombre"</h2>
 <br />
 <p>
-    @Html.ActionLink(" Agregar Exámenes", "AgregarExamen", new { Model.Laboratorio.IdLaboratorio }, new { id = "openDialog", @class = "btn btn-primary fa fa-plus-square-o" })
+    @Html.ActionLink(" Agregar Exámenes", "AgregarExamen", new { Model.Laboratorio.IdLaboratorio, Model.Laboratorio.Nombre }, new { id = "openDialog", @class = "btn btn-primary fa fa-plus-square-o" })
 </p>
 <br />
 @Html.Hidden("idLaboratorio", Model.Laboratorio.IdLaboratorio)
-@if (Model != null && Model.Examenes.Count > 0)
+@Html.Hidden("Nombrelab", Model.Laboratorio.Nombre)
+@if (Model.Examenes != null)
 {
-    <div class="linksForm">
-        <button id="btnEliminarTodos" class="btn btn-default rigthMenuItem"><i class="fa fa-trash" aria-hidden="true"></i> Eliminar Todos</button>
-        <button id="btnEliminar" class="btn btn-default rigthMenuItem col-md-2"><i class="fa fa-trash-o" aria-hidden="true"></i> Eliminar Seleccionados</button>
-    </div>
-    <br />
-    <table class="table table-responsive" id="mydata">
-        <thead>
-            <tr>
-                <th>
-                    @Html.DisplayNameFor(model => model.Examenes.First().NombreExamen)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.Examenes.First().DiasEmision)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.Examenes.First().DiasEntrega)
-                </th>
-                <th>Editar</th>
-                <th>Eliminar</th>
-            </tr>
-        </thead>
-        @foreach (var item in Model.Examenes)
-        {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.NombreExamen)
-                </td>
-                <td class="text-center" style="width: 120px">
-                    @Html.DisplayFor(modelItem => item.DiasEmision)
-                </td>
-                <td class="text-center" style="width: 120px">
-                    @Html.DisplayFor(modelItem => item.DiasEntrega)
-                </td>
-                <td class="text-center" style="white-space: nowrap">
-                    @Html.ActionLink(" ", "EditarExamen", new { id = item.IdExamen, Model.Laboratorio.IdLaboratorio }, new { @class = "btn btn-default fa fa-pencil-square-o editDialog" })
-                    @*@Html.ActionLink(" ", "EliminarExamen", new { IdExamen = item.IdExamen, Model.Laboratorio.IdLaboratorio }, new { @class = "btn btn-default fa fa-trash confirmDialog" })*@
-                </td>
-                <td class="text-center">
-                    <input type="checkbox" name="examenes" value="@item.IdExamen" />
-                </td>
-            </tr>
-        }
-    </table>
+    if (Model.Examenes.Count > 0)
+    {
+        <div class="linksForm">
+            <button id="btnEliminarTodos" class="btn btn-default rigthMenuItem"><i class="fa fa-trash" aria-hidden="true"></i> Eliminar Todos</button>
+            <button id="btnEliminar" class="btn btn-default rigthMenuItem col-md-2"><i class="fa fa-trash-o" aria-hidden="true"></i> Eliminar Seleccionados</button>
+        </div>
+        <br />
+        <table class="table table-responsive" id="mydata">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Examenes.First().NombreExamen)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Examenes.First().DiasEmision)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Examenes.First().DiasEntrega)
+                    </th>
+                    <th>Editar</th>
+                    <th>Eliminar</th>
+                </tr>
+            </thead>
+            @foreach (var item in Model.Examenes)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombreExamen)
+                    </td>
+                    <td class="text-center" style="width: 120px">
+                        @Html.DisplayFor(modelItem => item.DiasEmision)
+                    </td>
+                    <td class="text-center" style="width: 120px">
+                        @Html.DisplayFor(modelItem => item.DiasEntrega)
+                    </td>
+                    <td class="text-center" style="white-space: nowrap">
+                        @Html.ActionLink(" ", "EditarExamen", new { id = item.IdExamen, Model.Laboratorio.IdLaboratorio }, new { @class = "btn btn-default fa fa-pencil-square-o editDialog" })
+                        @*@Html.ActionLink(" ", "EliminarExamen", new { IdExamen = item.IdExamen, Model.Laboratorio.IdLaboratorio }, new { @class = "btn btn-default fa fa-trash confirmDialog" })*@
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" name="examenes" value="@item.IdExamen" />
+                    </td>
+                </tr>
+            }
+        </table>
+    }
 }
 else
 {
@@ -77,15 +81,15 @@ else
     @*@Html.ActionLink("Retroceder", "Index")*@
 
 
-    <a class="btn btn-default" href="javascript:window.history.back();">&laquo; Retroceder</a>
+    <a class="btn btn-default" href="@Url.Action("Index","Laboratorio", new { })">&laquo; Retroceder</a>
 
 
 </div>
 <div id="dialog-confirm" style="display: none">
-    <p>
-        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
-        ¿ Está seguro de eliminar el registro seleccionado ?
-    </p>
+    @*<p>
+            <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+            ¿ Está seguro de eliminar el registro seleccionado ?
+        </p>*@
 </div>
 <div id="dialog-edit" style="display: none">
 </div>

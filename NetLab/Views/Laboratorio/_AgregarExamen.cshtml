@@ -8,21 +8,20 @@
 @using PagedList.Mvc;
 <br />
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
-@using (Ajax.BeginForm("BuscarListaExamen", new { ViewBag.idLaboratorio }, new AjaxOptions { HttpMethod = "GET", UpdateTargetId = "dialog-edit" }))
+@using (Ajax.BeginForm("BuscarListaExamen", new { ViewBag.idLaboratorio, ViewBag.Nombrelab }, new AjaxOptions { HttpMethod = "GET", UpdateTargetId = "dialog-edit" }))
 {
     <label>Ingrese filtro de búsqueda:</label>
     @Html.TextBox("search", (string)ViewBag.search, new { style = "width:250px" })
 
     <button class="btn btn-primary" type="submit" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
 }
-<br />
 
-@using (Html.BeginForm("GrabarExamenesEstablecimiento", "Laboratorio", new { ViewBag.idLaboratorio }, FormMethod.Post, new { @id = "formAgregarExamen" }))
+@using (Html.BeginForm("GrabarExamenesEstablecimiento", "Laboratorio", new { ViewBag.idLaboratorio, ViewBag.Nombrelab }, FormMethod.Post, new { @id = "frmAgregarExamen" }))
 {
     <div class="form-group">
         @Html.Label("Dias de emisión:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-3" })
         <div class="col-md-3">
-            @Html.TextBox("emision", "", new { style = "width:100px" })
+            @Html.TextBox("emision", "", new { style = "width:100px", onkeypress = "return isNumberKey(event)", @maxlength = "2" })
         </div>
         @Html.Hidden("emision")
         <div class="col-md-1">
@@ -33,7 +32,7 @@
     <div class="form-group">
         @Html.Label("Dias de entrega:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-3" })
         <div class="col-md-3">
-            @Html.TextBox("entrega", "", new { style = "width:100px" })
+            @Html.TextBox("entrega", "", new { style = "width:100px", onkeypress = "return isNumberKey(event)", @maxlength = "2" })
         </div>
         @Html.Hidden("entrega")
         <div class="col-md-1">

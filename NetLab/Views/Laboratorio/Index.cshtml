@@ -92,6 +92,17 @@ else
 }
 <div id="dialog-edit" style="display: none">
 </div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#mydata').DataTable({
+            "scrollCollapse": true,
+        });
+        $('.dataTables_length').addClass('bs-select');
+    });
+
+
+</script>
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/Scripts/App/Laboratorio.js")

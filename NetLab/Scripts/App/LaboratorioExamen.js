@@ -106,55 +106,52 @@ $(document).ready(function () {
 
 
 $('#dialog-edit').on('click', '#btnGuardarExamen', function (e) {
+    var emision = $('#emision').val();
+    var entrega = $('#entrega').val();
+    var selectedElements = [];
+
+    $.each($("input[name='examenes']:checked"), function () {
+        selectedElements.push($(this).val());
+    });
+    if (selectedElements.length === 0) {
+        jAlert("Debe seleccionar al menos un examen", "Aviso");
+        return false;
+    }
+    if (emision == null || emision == 0) {
+        jAlert("Debe indicar la cantidad de días para emitir un resultado", "Aviso");
+        return false;
+    }
+    if (entrega == null || entrega == 0) {
+        jAlert("Debe indicar la cantidad de días para entregar un resultado", "Aviso");
+        return false;
+    }
     $('#frmAgregarExamen').submit();
 });
 
+//$("body").on("submit", "#frmAgregarExamen", function (e) {
+//    var emision = $('#emision').val();
+//    var entrega = $('#entrega').val();
+//    var selectedElements = [];
 
+//    $.each($("input[name='examenes']:checked"), function () {
+//        selectedElements.push($(this).val());
+//    });
+//    if (selectedElements.length === 0) {
+//        jAlert("Debe seleccionar al menos un examen", "Aviso");
+//        return false;
+//    }
+//    if (emision == null || emision == 0) {
+//        jAlert("Debe indicar la cantidad de días para emitir un resultado", "Aviso");
+//        return false;
+//    }
+//    if (entrega == null || entrega == 0) {
+//        jAlert("Debe indicar la cantidad de días para entregar un resultado", "Aviso");
+//        return false;
+//    }
 
-
-$("body").on("submit", "#frmAgregarExamen", function (e) {
-
-    //var ok = false;
-    //$('#TableCriterioRechazo tr')
-    //    .each(function () {
-    //        var checkboxElement = $(this).find('input[type="checkbox"]');
-
-    //        if (checkboxElement != undefined && checkboxElement.length > 0) {
-    //            var checkValue = checkboxElement[0].checked;
-
-
-    //            if (checkValue) ok = true;
-    //        }
-
-    //    });
-
-    //if (ok) {
-        $.ajax({
-            type: "POST",
-            cache: false,
-            url: $(this).attr("action"),
-            data: $(this).serialize(),
-            success: function (response) {
-
-                var $resp = $(response);
-
-                $("#btnCerrar").removeClass("hidden");
-                $("#btnCerrar").on("click", function () {
-                    location.reload();
-                    $("#dialog-edit").closest(".ui-dialog").find(".ui-dialog-titlebar-close").click();
-                });
-
-                jAlert("Examen Asignado Correctamente ", "Aviso");
-            }
-        });
-
-    //} else {
-    //    jAlert("Debe seleccionar un criterio de rechazo", "Aviso");
-    //}
-
-    e.preventDefault();
-    return false;
-});
+//    e.preventDefault();
+//    return false;
+//});
 
 $("#chkSeleccionar").change(function () {
     $("input[name='examenes']").prop("checked", $(this).prop("checked"));
@@ -162,6 +159,7 @@ $("#chkSeleccionar").change(function () {
 
 $("#btnEliminar").on("click", function (e) {
     var idLaboratorio = $('#idLaboratorio').val();
+    var Laboratorio = $('#Nombrelab').val();
     var selectedElements = [];
 
     $.each($("input[name='examenes']:checked"), function () {
@@ -174,16 +172,28 @@ $("#btnEliminar").on("click", function (e) {
         jAlert("Debe seleccionar al menos un examen/establecimiento", "Aviso");
         return false;
     } else {
-        jAlert("¿Está seguro de eliminar los exámenes seleccionados?", "Alerta", function () {
-            window.location = URL_BASE + "Laboratorio/EliminarExamenes?idLaboratorio=" + idLaboratorio + '&examenes=' + ids + '&tipo=' + 1;
+        jAlert("¿Está seguro de eliminar los exámenes seleccionados?", "Alerta", function (rpta) {
+            if (rpta) {
+                window.location = URL_BASE + "Laboratorio/EliminarExamenes?idLaboratorio=" + idLaboratorio + '&examenes=' + ids + '&tipo=' + 1 + '&NombreLab=' + Laboratorio;
+            }
         });
     }
 });
 
 $("#btnEliminarTodos").on("click", function (e) {
     var idLaboratorio = $('#idLaboratorio').val();
+    var Laboratorio = $('#Nombrelab').val();
     var ids = "";
-    jAlert("¿Está seguro de eliminar todos los exámenes del establecimiento?", "Alerta", function () {
-        window.location = URL_BASE + "EliminarExamenes?idLaboratorio=" + idLaboratorio + '&examenes=' + ids + '&tipo=' + 0;
+    jAlert("¿Está seguro de eliminar todos los exámenes del establecimiento?", "Alerta", function (rpta) {
+        if (rpta) {
+            window.location = URL_BASE + "Laboratorio/EliminarExamenes?idLaboratorio=" + idLaboratorio + '&examenes=' + ids + '&tipo=' + 0 + '&NombreLab=' + Laboratorio;
+        }
     });
 });
+
+function isNumberKey(evt) {
+    var charCode = (evt.which) ? evt.which : event.keyCode
+    if (charCode > 31 && (charCode < 48 || charCode > 57))
+        return false;
+    return true;
+}

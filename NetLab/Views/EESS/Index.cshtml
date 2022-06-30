@@ -117,6 +117,11 @@ else
     @Scripts.Render("~/Scripts/App/tabladata.js")
 
     <script type="text/javascript">
+        $('#mydata').DataTable({
+            "scrollCollapse": true,
+        });
+        $('.dataTables_length').addClass('bs-select');
+
         $("#selEstablecimiento").chosen({ placeholder_text_single: "----Todos----", no_results_text: "No existen coincidencias" });
         $("#seldisa").chosen({ placeholder_text_single: "----Todos----", no_results_text: "No existen coincidencias" });
         $("#selInstituciones").chosen({ placeholder_text_single: "----Todos----", no_results_text: "No existen coincidencias" });

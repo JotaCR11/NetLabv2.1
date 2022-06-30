@@ -35,6 +35,10 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, string search)
         {
+            if (search == null)
+            {
+                return View();
+            }
             var pageNumber = page ?? 1;
 
             var laboratorios = _laboratorioBl.GetLaboratoriosByNombre(search);
@@ -70,9 +74,10 @@ namespace NetLab.Controllers
 
         //    return PartialView("_AgregarExamen", model);
         //}
-        public ActionResult AgregarExamen(int idLaboratorio)
+        public ActionResult AgregarExamen(int idLaboratorio, string Nombre)
         {
             ViewBag.idLaboratorio = idLaboratorio;
+            ViewBag.Nombrelab = Nombre;
             return PartialView("_AgregarExamen");
         }
 
@@ -233,7 +238,7 @@ namespace NetLab.Controllers
         }
 
         [HttpGet]
-        public ActionResult BuscarListaExamen(int? page, string search, int idLaboratorio)
+        public ActionResult BuscarListaExamen(int? page, string search, int idLaboratorio, string Nombrelab)
         {
             var pageNumber = page ?? 1;
             var examenes = new ExamenBl().GetExamenesByNombre(search);
@@ -242,10 +247,11 @@ namespace NetLab.Controllers
             ViewBag.search = search;
             ViewBag.idUsuario = Logueado.idUsuario;
             ViewBag.idLaboratorio = idLaboratorio;
+            ViewBag.Nombrelab = Nombrelab;
             return PartialView("_AgregarExamen", pageOfExamenes);
         }
 
-        public ActionResult GrabarExamenesEstablecimiento(int idLaboratorio, string[] examenes, int emision, int entrega)
+        public ActionResult GrabarExamenesEstablecimiento(int idLaboratorio, string[] examenes, int emision, int entrega, string Nombrelab)
         {
             string Examen = string.Join("|", examenes);
             var bl = new LaboratorioExamenBl();
@@ -253,7 +259,8 @@ namespace NetLab.Controllers
             listaExamen = bl.InsertExamenByEstablecimiento(idLaboratorio, Examen, emision, entrega, Logueado.idUsuario);
             var laboratorio = new Laboratorio
             {
-                IdLaboratorio = idLaboratorio
+                IdLaboratorio = idLaboratorio,
+                Nombre = Nombrelab
             };
             var model = new LaboratorioExamenViewModels
             {
@@ -263,15 +270,15 @@ namespace NetLab.Controllers
             return View("LaboratorioExamen", model);
         }
 
-        public ActionResult EliminarExamenes(int idLaboratorio, string examenes, int tipo)
+        public ActionResult EliminarExamenes(int idLaboratorio, string examenes, int tipo, string NombreLab)
         {
-            string Examen = string.Join("|", examenes);
             var bl = new LaboratorioExamenBl();
             List<ExamenLaboratorio> listaExamen = new List<ExamenLaboratorio>();
-            listaExamen = bl.UpdateExamenByEstablecimiento(idLaboratorio, Examen, Logueado.idUsuario, tipo);
+            listaExamen = bl.UpdateExamenByEstablecimiento(idLaboratorio, examenes, Logueado.idUsuario, tipo);
             var laboratorio = new Laboratorio
             {
-                IdLaboratorio = idLaboratorio
+                IdLaboratorio = idLaboratorio,
+                Nombre = NombreLab
             };
             var model = new LaboratorioExamenViewModels
             {
