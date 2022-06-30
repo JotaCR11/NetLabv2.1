@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Web.Mvc;
 using BusinessLayer;
 using BusinessLayer.Interfaces;
@@ -34,6 +35,10 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, string search)
         {
+            if (search == null)
+            {
+                return View();
+            }
             var pageNumber = page ?? 1;
 
             var laboratorios = _laboratorioBl.GetLaboratoriosByNombre(search);
@@ -60,15 +65,22 @@ namespace NetLab.Controllers
         }
 
         [HttpGet]
-        public ActionResult AgregarExamen(int idLaboratorio)
-        {
-            var model = new ExamenLaboratorio
-            {
-                IdLaboratorio = idLaboratorio
-            };
+        //public ActionResult AgregarExamen(int idLaboratorio)
+        //{
+        //    var model = new ExamenLaboratorio
+        //    {
+        //        IdLaboratorio = idLaboratorio
+        //    };
 
-            return PartialView("_AgregarExamen", model);
+        //    return PartialView("_AgregarExamen", model);
+        //}
+        public ActionResult AgregarExamen(int idLaboratorio, string Nombre)
+        {
+            ViewBag.idLaboratorio = idLaboratorio;
+            ViewBag.Nombrelab = Nombre;
+            return PartialView("_AgregarExamen");
         }
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -223,6 +235,57 @@ namespace NetLab.Controllers
             {
                 return View("Error");
             }
+        }
+
+        [HttpGet]
+        public ActionResult BuscarListaExamen(int? page, string search, int idLaboratorio, string Nombrelab)
+        {
+            var pageNumber = page ?? 1;
+            var examenes = new ExamenBl().GetExamenesByNombre(search);
+            var pageOfExamenes = examenes.ToPagedList(pageNumber, GetSetting<int>(PageSize1));
+
+            ViewBag.search = search;
+            ViewBag.idUsuario = Logueado.idUsuario;
+            ViewBag.idLaboratorio = idLaboratorio;
+            ViewBag.Nombrelab = Nombrelab;
+            return PartialView("_AgregarExamen", pageOfExamenes);
+        }
+
+        public ActionResult GrabarExamenesEstablecimiento(int idLaboratorio, string[] examenes, int emision, int entrega, string Nombrelab)
+        {
+            string Examen = string.Join("|", examenes);
+            var bl = new LaboratorioExamenBl();
+            List<ExamenLaboratorio> listaExamen = new List<ExamenLaboratorio>();
+            listaExamen = bl.InsertExamenByEstablecimiento(idLaboratorio, Examen, emision, entrega, Logueado.idUsuario);
+            var laboratorio = new Laboratorio
+            {
+                IdLaboratorio = idLaboratorio,
+                Nombre = Nombrelab
+            };
+            var model = new LaboratorioExamenViewModels
+            {
+                Laboratorio = laboratorio,
+                Examenes = listaExamen
+            };
+            return View("LaboratorioExamen", model);
+        }
+
+        public ActionResult EliminarExamenes(int idLaboratorio, string examenes, int tipo, string NombreLab)
+        {
+            var bl = new LaboratorioExamenBl();
+            List<ExamenLaboratorio> listaExamen = new List<ExamenLaboratorio>();
+            listaExamen = bl.UpdateExamenByEstablecimiento(idLaboratorio, examenes, Logueado.idUsuario, tipo);
+            var laboratorio = new Laboratorio
+            {
+                IdLaboratorio = idLaboratorio,
+                Nombre = NombreLab
+            };
+            var model = new LaboratorioExamenViewModels
+            {
+                Laboratorio = laboratorio,
+                Examenes = listaExamen
+            };
+            return View("LaboratorioExamen", model);
         }
     }
 }

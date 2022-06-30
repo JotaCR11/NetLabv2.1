@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using DataLayer.DalConverter;
 using Framework.DAL;
 using Framework.DAL.Settings.Implementations;
@@ -91,6 +92,65 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idUsuarioEdicion", examenLaboratorio.IdUsuarioEdicion);
 
             ExecuteNonQuery(objCommand);
+        }
+
+        public List<ExamenLaboratorio> InsertExamenByEstablecimiento(int idLaboratorio, string examenes, int emision, int entrega, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLI_InsertExamenEstablecimiento");
+
+            InputParameterAdd.Varchar(objCommand, "idExamen", examenes);
+            InputParameterAdd.Int(objCommand, "idLaboratorio", idLaboratorio);
+            InputParameterAdd.Int(objCommand, "diasEmisionResultado", emision);
+            InputParameterAdd.Int(objCommand, "diasEntregaResultado", entrega);
+            InputParameterAdd.Int(objCommand, "idUsuarioRegistro", idUsuario);
+            DataTable dataExamen = Execute(objCommand);
+            if (dataExamen.Rows.Count == 0)
+                return null;
+
+            List<ExamenLaboratorio> listaExamen = new List<ExamenLaboratorio>();
+            foreach (DataRow row in dataExamen.Rows)
+            {
+                ExamenLaboratorio examen = new ExamenLaboratorio
+                {
+                    IdExamen = Converter.GetGuid(row, "idExamen"),
+                    IdLaboratorio = Converter.GetInt(row, "idEstablecimiento"),
+                    NombreExamen = Converter.GetString(row, "nombre"),
+                    DiasEmision = Converter.GetInt(row, "diasEmisionResultado"),
+                    DiasEntrega = Converter.GetInt(row, "diasEntregaResultado")
+                };
+                listaExamen.Add(examen);
+            }
+
+            return listaExamen;
+        }
+
+        public List<ExamenLaboratorio> UpdateExamenByEstablecimiento(int idLaboratorio, string examenes, int idUsuario, int tipo)
+        {
+            var objCommand = GetSqlCommand("pNLU_UpdateExamenEstablecimiento");
+
+            InputParameterAdd.Varchar(objCommand, "idExamen", examenes);
+            InputParameterAdd.Int(objCommand, "idLaboratorio", idLaboratorio);
+            InputParameterAdd.Int(objCommand, "idUsuarioEdicion", idUsuario);
+            InputParameterAdd.Int(objCommand, "tipo", tipo);
+            DataTable dataExamen = Execute(objCommand);
+            if (dataExamen.Rows.Count == 0)
+                return null;
+
+            List<ExamenLaboratorio> listaExamen = new List<ExamenLaboratorio>();
+            foreach (DataRow row in dataExamen.Rows)
+            {
+                ExamenLaboratorio examen = new ExamenLaboratorio
+                {
+                    IdExamen = Converter.GetGuid(row, "idExamen"),
+                    IdLaboratorio = Converter.GetInt(row, "idEstablecimiento"),
+                    NombreExamen = Converter.GetString(row, "nombre"),
+                    DiasEmision = Converter.GetInt(row, "diasEmisionResultado"),
+                    DiasEntrega = Converter.GetInt(row, "diasEntregaResultado")
+                };
+                listaExamen.Add(examen);
+            }
+
+            return listaExamen;
         }
     }
 }

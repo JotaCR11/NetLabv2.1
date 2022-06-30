@@ -1052,12 +1052,15 @@ namespace NetLab.Controllers
             {
                 string itemRuta = System.Configuration.ConfigurationManager.AppSettings["rutaLogosEESS"];
 
-                if (System.IO.File.Exists(Path.Combine(itemRuta, id.ToString(), img)))
+                if (itemRuta != null)
                 {
-                    ruta = Path.Combine(itemRuta, id.ToString(), img);
-                    fileBytes = System.IO.File.ReadAllBytes(ruta);
-                    string imageBase64Data = Convert.ToBase64String(fileBytes);
-                    imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+                    if (System.IO.File.Exists(Path.Combine(itemRuta, id.ToString(), img)))
+                    {
+                        ruta = Path.Combine(itemRuta, id.ToString(), img);
+                        fileBytes = System.IO.File.ReadAllBytes(ruta);
+                        string imageBase64Data = Convert.ToBase64String(fileBytes);
+                        imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+                    }
                 }
             }
             return imageDataURL;
