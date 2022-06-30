@@ -695,6 +695,7 @@
     <Content Include="img\Comunicado.PNG" />
     <Content Include="img\comunicado_corte_13mayo.png" />
     <Content Include="img\comunicado_desact_consultas.gif" />
+    <Content Include="img\comunicado_for.png" />
     <Content Include="img\construccion.jpg" />
     <Content Include="img\curriculum.png" />
     <Content Include="img\Dashboard_COVID.jpg" />
@@ -831,6 +832,7 @@
     <Content Include="img\music.png" />
     <Content Include="img\MyComputer.png" />
     <Content Include="img\Network.png" />
+    <Content Include="img\nuevo.png" />
     <Content Include="img\openMenuRight.png" />
     <Content Include="img\pdf-icon.gif" />
     <Content Include="img\pdf-icon.png" />
@@ -1003,6 +1005,7 @@
     <Content Include="Documentos\ITT_536_CORRECTO_LLENADO_FORMULARIO_ACCESO_NETLAB.pdf" />
     <Content Include="Documentos\ITT_537_REGISTRO_Y_ACTUALIZACIÓN_DE_USUARIOS_SISTEMA_NETLAB.pdf" />
     <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Documentos\ANEXO 6-SOLICITUD DE ACCESO A NETLAB.pdf" />
     <None Include="Properties\PublishProfiles\deploy.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\NetLab.pubxml" />
