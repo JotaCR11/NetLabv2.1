@@ -50,11 +50,34 @@ namespace Model.GestionPersonal
     public class BandejaProgramacion
     {
         public Guid idProgramacion { get; set; }
+        [Display(Name = "Codigo Programa")]
+        public string codigoProgramacion { get; set; }
+        [Display(Name = "Laboratorio / Área / Unidad")]
         public string Laboratorio_Area_Unidad { get; set; }
-        public string Metodo { get; set; }
+        [Display(Name = "Método de ensayo / actividad/ funciones")]
+        public string Metodo { get; set; } //Entrenamiento/Evaluacion de la Competencia/Reevaluación de la competencia
+        [Display(Name = "Personal entrenado/evaluado")]
         public string PersonalEntrenado_Evaluado { get; set; }
-        public string PerosnalEntrenador_Evaluador { get; set; }
-        //public Mes xMes { get; set; }
+        [Display(Name = "Entrenador/  Evaluador")]
+        public string PersonalEntrenador_Evaluador { get; set; }
+        [Display(Name = "*E/C/RE")]
+        public string tipoProgramacion { get; set; }
+        public List<Mes> Mes { get; set; }
         public string Anio { get; set; }
+    }
+    public enum Mes
+    {
+        enero = 1,
+        febrero = 2,
+        marzo = 3,
+        abril = 4,
+        mayo = 5,
+        junio = 6,
+        julio = 7,
+        agosto = 8,
+        septiembre = 9,
+        octubre = 10,
+        noviembre = 11,
+        diciembre = 12
     }
 }
