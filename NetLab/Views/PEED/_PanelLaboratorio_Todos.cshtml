@@ -118,9 +118,10 @@ else if (ViewBag.TipoPeec == 1)
                             {
                                 foreach (var gpanel in nacionales.GroupBy(x => x.Panel.IdEvaluacion))
                                 {
-                                    <tr class="info">
-                                        <td colspan="5">Evaluación: @gpanel.First().Panel.NroCodigo</td>
-                                    </tr>
+                            <tr class="info">
+                                <td>Evaluación: @gpanel.First().Panel.NroCodigo</td>
+                                <td colspan="4">@Html.RouteLink("Reporte", new { controller = "PEED", action = "ObtenerResultadosPorPanel", idpanel = gpanel.First().IdPanel }, new { @class = "btn btn-primary" })</td>
+                            </tr>
                                     foreach (var item in gpanel)
                                     {
                                         <tr>
@@ -235,7 +236,8 @@ else if (ViewBag.TipoPeec == 1)
                         foreach (var gpanel in internacionales.GroupBy(x => x.Panel.IdEvaluacion))
                         {
                             <tr class="info">
-                                <td colspan="5">Evaluación: @gpanel.First().Panel.NroCodigo</td>
+                                <td>Evaluación: @gpanel.First().Panel.NroCodigo</td>
+                                <td colspan="4">@Html.RouteLink("Reporte", new { controller = "PEED", action = "ObtenerResultadosPorPanel", idpanel = gpanel.First().IdPanel }, new { @class = "btn btn-primary" })</td>
                             </tr>
                             foreach (var item in gpanel)
                             {
@@ -276,7 +278,6 @@ else if (ViewBag.TipoPeec == 1)
 }
 <script type="text/javascript">
     $(function () {
-        console.log("test: ", $("#usuariosolointer").val());
         if ($("#usuariosolointer").val() == 0) {
             EliminarAsignacionPanelLab();
         }

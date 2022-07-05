@@ -77,5 +77,6 @@ namespace Core.Dominio.Interfaces
         void CargarPanelDesdeExcel(int idpanel, string rutaarchivo, int idusuarioregistro);
         List<PEEDPanelLaboratorio> ObtenerPanelesPorRecepcionar(int idEstablecimientoUsuario);
         void RecepcionarPanelCovid(PEEDPanelLaboratorioRecepcion panellabrecepcion);
+        List<PEEDResultadoCabecera> ObtenerResultadosPorPanel(int idPanel);
     }
 }

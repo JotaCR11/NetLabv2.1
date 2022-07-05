@@ -24,6 +24,7 @@ namespace Core.Modelo
             {
                 //return Clasificacion == "PEECNACIONAL";
                 return Peec.HasValue && (Peec.Value == 1 || Peec.Value == 3);
+                //return Peec == 1 || Peec == 3;
             }
         }
         [Ignore]
@@ -33,6 +34,7 @@ namespace Core.Modelo
             {
                 //return Clasificacion == "PEECINTERNACIONAL";
                 return Peec.HasValue && Peec.Value == 2;
+                //return Peec == 2;
             }
         }
         public byte[] logoReg { get; set; }

@@ -31,6 +31,32 @@ namespace NetLab.Controllers
         string userName = ConfigurationManager.AppSettings["usuario"];
         string password = ConfigurationManager.AppSettings["password"];
         string dominio = ConfigurationManager.AppSettings["dominio"];
+        //    static string[] colores = new string[] {
+        //    "FF0000", "00FF00", "0000FF", "FFFF00", "FF00FF", "00FFFF", "000000",
+        //    "800000", "008000", "000080", "808000", "800080", "008080", "808080",
+        //    "C00000", "00C000", "0000C0", "C0C000", "C000C0", "00C0C0", "C0C0C0",
+        //    "400000", "004000", "000040", "404000", "400040", "004040", "404040",
+        //    "200000", "002000", "000020", "202000", "200020", "002020", "202020",
+        //    "600000", "006000", "000060", "606000", "600060", "006060", "606060",
+        //    "A00000", "00A000", "0000A0", "A0A000", "A000A0", "00A0A0", "A0A0A0",
+        //    "E00000", "00E000", "0000E0", "E0E000", "E000E0", "00E0E0", "E0E0E0",
+        //};
+        static string[] colores = new string[]
+        {
+            "rgba(39, 151, 232, 0.9)","rgba(126, 31, 31, 0.8)","rgba(248, 113, 5, 0.8)","rgba(8, 191, 132, 0.3)","rgba(60, 19, 69, 0.8)",
+            "rgba(219, 203, 45, 0.2)","rgba(24, 99, 86, 0.5)","rgba(24, 99, 86, 0.5)","rgba(4, 189, 53, 1)","rgba(56, 124, 43, 0.1)",
+            "rgba(71, 196, 180, 0.2)","rgba(209, 27, 61, 0.9)","rgba(147, 203, 101, 0.1)","rgba(235, 147, 148, 0.4)","rgba(162, 6, 64, 0.1)",
+            "rgba(74, 119, 91, 0.5)","rgba(135, 18, 208, 0.5)","rgba(132, 49, 163, 0.1)","rgba(185, 235, 60, 0.4)","rgba(160, 219, 126, 0.2)",
+            "rgba(168, 187, 250, 0.8)","rgba(28, 36, 83, 0.3)","rgba(207, 25, 71, 0.2)","rgba(56, 168, 100, 0.9)","rgba(152, 13, 69, 0.4)",
+            "rgba(244, 197, 147, 0.7)","rgba(213, 132, 82, 0.9)","rgba(208, 161, 85, 0.9)","rgba(75, 175, 43, 0.2)","rgba(75, 175, 43, 0.2)",
+            "rgba(239, 156, 175, 0.1)","rgba(166, 205, 109, 0.4)","rgba(109, 161, 183, 0.2)","rgba(5, 140, 17, 0.8)","rgba(25, 122, 104, 0.1)",
+            "rgba(255, 216, 21, 0.4)","rgba(116, 78, 93, 0.4)","rgba(56, 161, 98, 0.5)","rgba(213, 145, 24, 0.8)","rgba(13, 165, 86, 0.2)",
+            "rgba(87, 201, 100, 0.9)","rgba(109, 0, 221, 0.8)","rgba(9, 145, 153, 0.6)","rgba(17, 188, 127, 0.5)","rgba(123, 187, 133, 0.4)",
+            "rgba(37, 177, 110, 0.8)","rgba(66, 0, 137, 0.8)","rgba(57, 207, 159, 0.6)","rgba(153, 143, 138, 0.4)","rgba(59, 117, 3, 0.1)",
+            "rgba(35, 73, 86, 0.6)","rgba(213, 95, 36, 0.8)","rgba(88, 184, 194, 0.2)","rgba(51, 57, 143, 0.3)","rgba(21, 26, 15, 0.7)",
+            "rgba(129, 153, 62, 0.3)","rgba(61, 198, 100, 0.5)","rgba(231, 116, 156, 0.3)","rgba(252, 5, 32, 0.7)","rgba(28, 156, 253, 0.9)",
+        };
+
         bool nuevaversion = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["peedmalarianuevaversion"]) ? false : bool.Parse(ConfigurationManager.AppSettings["peedmalarianuevaversion"]);
         public PEEDController(IRepositorioPEED repoPEED)
         {
@@ -908,6 +934,24 @@ namespace NetLab.Controllers
 
             }
             return File(System.IO.File.ReadAllBytes(rutaDescarga), System.Net.Mime.MediaTypeNames.Application.Octet, file);
+        }
+
+        public ActionResult ObtenerResultadosPorPanel(int idpanel)
+        {
+            var resultados = _repoPEED.ObtenerResultadosPorPanel(idpanel);
+            ViewBag.Laboratorios = JsonConvert.SerializeObject(resultados.Select(x => x.LaboratorioEvaluado));
+            ViewBag.Colores = JsonConvert.SerializeObject(colores.Take(resultados.Count));
+            ViewBag.CantidadFilas = resultados.Count;
+            //grafico resultado
+            ViewBag.Resultados = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty).Trim()));
+            //grafico especie
+            ViewBag.Especie = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaEspecie.Replace("%", string.Empty).Trim()));
+            //grafico estadio
+            ViewBag.Estadio = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaEstadio.Replace("%", string.Empty).Trim()));
+            //grafico densidad
+            ViewBag.Densidad = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaDensidad.Replace("%", string.Empty).Trim()));
+
+            return View("ResultadosPorPanel", resultados);
         }
 
         #region Impersonate
