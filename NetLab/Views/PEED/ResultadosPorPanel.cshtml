@@ -1,0 +1,256 @@
+﻿
+@{
+    ViewBag.Title = "Resultados Por Panel";
+}
+
+<h2>Resultados Por Panel</h2>
+<input type="hidden" id="laboratorios" name="laboratorios" value="@ViewBag.Laboratorios" />
+<input type="hidden" id="colores" name="colores" value="@ViewBag.Colores" />
+<input type="hidden" id="filas" name="filas" value="@ViewBag.CantidadFilas" />
+<input type="hidden" id="resultados" name="resultados" value="@ViewBag.Resultados" />
+<input type="hidden" id="especie" name="especie" value="@ViewBag.Especie" />
+<input type="hidden" id="estadio" name="estadio" value="@ViewBag.Estadio" />
+<input type="hidden" id="densidad" name="densidad" value="@ViewBag.Densidad" />
+<div style="clear:both;">
+    <div class="col-md-12 col-xs-12">
+        <div class="col-md-6 col-xs-12">
+            <!--       Resultado -->
+            <canvas id="chartconcordanciaresultado" style="display: block;width: 700px;height: 500px;"></canvas>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <!--       Especie -->
+            <canvas id="chartconcordanciaespecie" style="display: block;width: 700px;height: 500px;"></canvas>
+        </div>
+    </div>
+    <div class="col-md-12 col-xs-12">
+        <div class="col-md-6 col-xs-12">
+            <!--       Estadio -->
+            <canvas id="chartconcordanciaestadio" style="display: block;width: 700px;height: 500px;"></canvas>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <!--       Densidad -->
+            <canvas id="chartconcordanciadensidad" style="display: block;width: 700px;height: 500px;"></canvas>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            Function.prototype.bind = Function.prototype.bind || function (thisp) {
+                var fn = this;
+                return function () {
+                    return fn.apply(thisp, arguments);
+                };
+            };
+            var super$setLineDash = CanvasRenderingContext2D.prototype.setLineDash;
+            CanvasRenderingContext2D.prototype.setLineDash = function override$setLineDash(segments) {
+                if (segments.length === 0) {
+                    return;
+                }
+                super$setLineDash.bind(this)(segments);
+            };
+
+            //Grafico Resultado
+            datasetResultado = [];
+            for (var i = 0; i < $("#filas").val(); i++) {
+                datasetResultado.push({
+                    label: JSON.parse($("#laboratorios").val())[i],
+                    data: JSON.parse("[" + JSON.parse($("#resultados").val())[i] + "]"),
+                    backgroundColor: JSON.parse($("#colores").val())[i]
+                });
+            }
+
+            var barchartdataResultado = {
+                //labels: JSON.parse($("#laboratorios").val()),//@Html.Raw(ViewBag.Laboratorios),
+                datasets: datasetResultado
+            };
+
+            var ctxResultado = document.getElementById('chartconcordanciaresultado').getContext('2d');
+            var myChart = new Chart(ctxResultado, {
+                type: 'bar',
+                data: barchartdataResultado,
+                options: {
+                    title: {
+                        display: true,
+                        text: "Resultado"
+                    },
+                    legend: { display: true, position: 'bottom' },
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        yAxes: [{
+                            gridLines: {
+                                display: true,
+                                color: "black"
+                            },
+                            ticks: {
+                                beginAtZero: true,
+                                max: 100,
+                                min: 0,
+                                stepSize: 20,
+                                suggestedMin: 50,
+                                suggestedMax: 100.00001
+                            },
+                            scaleLabel: {
+                                display: true,
+                                labelString: '% de Concordancia'
+                            },
+                        }]
+                    }
+                }
+            });
+
+            //Grafico Especie
+            datasetEspecie = [];
+            for (var i = 0; i < $("#filas").val(); i++) {
+                datasetEspecie.push({
+                    label: JSON.parse($("#laboratorios").val())[i],
+                    data: JSON.parse("[" + JSON.parse($("#especie").val())[i] + "]"),
+                    backgroundColor: JSON.parse($("#colores").val())[i]
+                });
+            }
+
+            var barchartdataEspecie = {
+                //labels: JSON.parse($("#laboratorios").val()),//@Html.Raw(ViewBag.Laboratorios),
+                datasets: datasetEspecie
+            };
+
+            var ctxEspecie = document.getElementById('chartconcordanciaespecie').getContext('2d');
+            var myChart = new Chart(ctxEspecie, {
+                type: 'bar',
+                data: barchartdataEspecie,
+                options: {
+                    title: {
+                        display: true,
+                        text: "Especie"
+                    },
+                    legend: { display: true, position: 'bottom' },
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        yAxes: [{
+                            gridLines: {
+                                display: true,
+                                color: "black"
+                            },
+                            ticks: {
+                                beginAtZero: true,
+                                max: 100,
+                                min: 0,
+                                stepSize: 20,
+                                suggestedMin: 50,
+                                suggestedMax: 100.00001
+                            },
+                            scaleLabel: {
+                                display: true,
+                                labelString: '% de Concordancia'
+                            },
+                        }]
+                    }
+                }
+            });
+
+            //Grafico Estadio
+            datasetEstadio = [];
+            for (var i = 0; i < $("#filas").val(); i++) {
+                datasetEstadio.push({
+                    label: JSON.parse($("#laboratorios").val())[i],
+                    data: JSON.parse("[" + JSON.parse($("#estadio").val())[i] + "]"),
+                    backgroundColor: JSON.parse($("#colores").val())[i]
+                });
+            }
+
+            var barchartdataEstadio = {
+                //labels: JSON.parse($("#laboratorios").val()),//@Html.Raw(ViewBag.Laboratorios),
+                datasets: datasetEstadio
+            };
+
+            var ctxEstadio = document.getElementById('chartconcordanciaestadio').getContext('2d');
+            var myChart = new Chart(ctxEstadio, {
+                type: 'bar',
+                data: barchartdataEstadio,
+                options: {
+                    title: {
+                        display: true,
+                        text: "Estadio"
+                    },
+                    legend: { display: true, position: 'bottom' },
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        yAxes: [{
+                            gridLines: {
+                                display: true,
+                                color: "black"
+                            },
+                            ticks: {
+                                beginAtZero: true,
+                                max: 100,
+                                min: 0,
+                                stepSize: 20,
+                                suggestedMin: 50,
+                                suggestedMax: 100.00001
+                            },
+                            scaleLabel: {
+                                display: true,
+                                labelString: '% de Concordancia'
+                            },
+                        }]
+                    }
+                }
+            });
+
+            //Grafico Densidad
+            datasetDensidad = [];
+            for (var i = 0; i < $("#filas").val(); i++) {
+                datasetDensidad.push({
+                    label: JSON.parse($("#laboratorios").val())[i],
+                    data: JSON.parse("[" + JSON.parse($("#densidad").val())[i] + "]"),
+                    backgroundColor: JSON.parse($("#colores").val())[i]
+                });
+            }
+
+            var barchartdataDensidad = {
+                //labels: JSON.parse($("#laboratorios").val()),//@Html.Raw(ViewBag.Laboratorios),
+                datasets: datasetDensidad
+            };
+
+            var ctxDensidad = document.getElementById('chartconcordanciadensidad').getContext('2d');
+            var myChart = new Chart(ctxDensidad, {
+                type: 'bar',
+                data: barchartdataDensidad,
+                options: {
+                    title: {
+                        display: true,
+                        text: "Densidad"
+                    },
+                    legend: { display: true, position: 'bottom' },
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        yAxes: [{
+                            gridLines: {
+                                display: true,
+                                color: "black"
+                            },
+                            ticks: {
+                                beginAtZero: true,
+                                max: 100,
+                                min: 0,
+                                stepSize: 20,
+                                suggestedMin: 50,
+                                suggestedMax: 100.00001
+                            },
+                            scaleLabel: {
+                                display: true,
+                                labelString: '% de Concordancia'
+                            },
+                        }]
+                    }
+                }
+            });
+        });
+    </script>
+}

@@ -406,6 +406,12 @@ namespace Core.Dominio.Repositorios
                                     .Include(x => x.Panel.Evaluacion.EstablecimientoEvaluador)
                                     .Where(x => x.Estado == 1 && x.Panel.Evaluacion.EstablecimientoEvaluador.IdEstablecimiento == idEstablecimientoSeleccionado && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
                                     .OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
+
+                    //items.ForEach(item =>
+                    //{
+                    //    item.LaboratorioEvaluado = db.FirstOrDefault<Establecimiento>("select * from Establecimiento where idEstablecimiento=@0", item.IdLaboratorioEvaluado);
+                    //});
+
                     return items;
                 }
                 else
@@ -2025,6 +2031,24 @@ namespace Core.Dominio.Repositorios
                 db.Update(panellab, x => new { x.EstadoEvaluacion, x.FechaEdicion, x.UsuarioEdicion });
             }
         }
+
+        public List<PEEDResultadoCabecera> ObtenerResultadosPorPanel(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var panelLabList = db.Query<PEEDPanelLaboratorio>()
+                .Include(x => x.Panel)
+                .Where(x => x.IdPanel == idPanel)
+                .ToList();
+
+                var resultado = db.Query<PEEDResultadoCabecera>()
+                    .Where(x => panelLabList.Select(pl => pl.IdPanelLaboratorio).Contains(x.IdPanelLaboratorio))
+                    .ToList();
+
+                return resultado;
+            }
+        }
+
         private decimal ObtenerPorcentajeConcordancia(int idPanelLaboratorio)
         {
             var materiales = new List<PEEDPanelLaboratorioMaterialCovid>();

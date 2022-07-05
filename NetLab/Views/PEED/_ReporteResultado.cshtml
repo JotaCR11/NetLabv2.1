@@ -338,17 +338,17 @@
 
                                         </tr>
                                         <tr>
-                                            <th>P. falciparum</th>
-                                            <th>P. vivax</th>
+                                            <th><text style="font-style:italic;">P. falciparum</text></th>
+                                            <th><text style="font-style:italic;">P. vivax</text></th>
                                             @if (Model.Version == 2)
                                             {
                                                 if (Model.Lista.Any(x => x.EvaluadorEspecieM))
                                                 {
-                                                    <th>P. malariae</th>
+                                                    <th><text style="font-style:italic;">P. malariae</text></th>
                                                 }
                                                 if (Model.Lista.Any(x => x.EvaluadorEspecieX))
                                                 {
-                                                    <th>P. ovale</th>
+                                                    <th><text style="font-style:italic;">P. ovale</text></th>
                                                 }
                                             }
                                         </tr>
@@ -643,14 +643,14 @@
                     <div style="margin-top: 25px !important;">
                         <div class="row">
                             <div style="clear:both;">
-                                <div class="col-md-12 col-xs-12">
-                                    <div class="col-md-5 col-xs-12">
+                                <div class="col-md-11 col-xs-11">
+                                    <div class="col-md-6 col-xs-6">
                                         <!--       Chart.js Canvas Tag -->
-                                        <canvas id="myChart" style="display: block;width: 700px;height: 500px;"></canvas>
+                                        <canvas id="myChart" style="width: 80%; height: 400px;"></canvas>
                                     </div>
-                                    <div class="col-md-5 col-xs-12">
+                                    <div class="col-md-6 col-xs-6">
                                         <!--       Chart.js Canvas Tag -->
-                                        <canvas id="myChart2" style="display: block;width: 700px;height: 500px;"></canvas>
+                                        <canvas id="myChart2" style="width: 80%; height: 400px;"></canvas>
                                     </div>
                                 </div>
                             </div>
