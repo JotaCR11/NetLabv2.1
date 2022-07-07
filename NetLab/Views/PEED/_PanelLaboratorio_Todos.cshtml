@@ -26,8 +26,6 @@
 <input id="usuariosolointer" name="usuariosolointer" type="hidden" value="@((bool)ViewBag.UsuarioSoloInternacional? 1:0)" />
 @if (ViewBag.TipoPeec == 3)
 {
-
-
     <div id="divcovid" class="table-responsive tab-pane fade in active">
         <table class="table" id="tbllabsasignadosnacional">
             <thead>
@@ -47,9 +45,10 @@
                 {
                     foreach (var gpanel in coviditems.GroupBy(x => x.Panel.IdEvaluacion))
                     {
-                        <tr class="info">
-                            <td colspan="@(ViewBag.PEECCovid == null || !ViewBag.PEECCovid ? 5 : 4)">Evaluación: @gpanel.First().Panel.NroCodigo</td>
-                        </tr>
+                <tr class="info">
+                    <td>Evaluación: @gpanel.First().Panel.Evaluacion.Nombre</td>
+                    <td colspan="@(ViewBag.PEECCovid == null || !ViewBag.PEECCovid ? 4 : 3)">@Html.RouteLink("Reporte", new { controller = "PEED", action = "ObtenerResultadosPorPanel", idevaluacion = gpanel.Key }, new { @class = "btn btn-primary" })</td>
+                </tr>
                         foreach (var item in gpanel)
                         {
                             <tr>
@@ -119,8 +118,8 @@ else if (ViewBag.TipoPeec == 1)
                                 foreach (var gpanel in nacionales.GroupBy(x => x.Panel.IdEvaluacion))
                                 {
                             <tr class="info">
-                                <td>Evaluación: @gpanel.First().Panel.NroCodigo</td>
-                                <td colspan="4">@Html.RouteLink("Reporte", new { controller = "PEED", action = "ObtenerResultadosPorPanel", idpanel = gpanel.First().IdPanel }, new { @class = "btn btn-primary" })</td>
+                                <td>Evaluación: @gpanel.First().Panel.Evaluacion.Nombre</td>
+                                <td colspan="4">@Html.RouteLink("Reporte", new { controller = "PEED", action = "ObtenerResultadosPorPanel", idevaluacion = gpanel.Key }, new { @class = "btn btn-primary" })</td>
                             </tr>
                                     foreach (var item in gpanel)
                                     {
@@ -176,9 +175,10 @@ else if (ViewBag.TipoPeec == 1)
                             {
                                 foreach (var gpanel in internacionales.GroupBy(x => x.Panel.IdEvaluacion))
                                 {
-                                    <tr class="info">
-                                        <td colspan="5">Evaluación: @gpanel.First().Panel.NroCodigo</td>
-                                    </tr>
+                            <tr class="info">
+                                <td>Evaluación: @gpanel.First().Panel.Evaluacion.Nombre</td>
+                                <td colspan="4">@Html.RouteLink("Report", new { controller = "PEED", action = "ObtenerResultadosPorPanel", idevaluacion = gpanel.Key }, new { @class = "btn btn-primary" })</td>
+                            </tr>
                                     foreach (var item in gpanel)
                                     {
                                         <tr>
@@ -236,8 +236,8 @@ else if (ViewBag.TipoPeec == 1)
                         foreach (var gpanel in internacionales.GroupBy(x => x.Panel.IdEvaluacion))
                         {
                             <tr class="info">
-                                <td>Evaluación: @gpanel.First().Panel.NroCodigo</td>
-                                <td colspan="4">@Html.RouteLink("Reporte", new { controller = "PEED", action = "ObtenerResultadosPorPanel", idpanel = gpanel.First().IdPanel }, new { @class = "btn btn-primary" })</td>
+                                <td>Evaluación: @gpanel.First().Panel.Evaluacion.Nombre</td>
+                                <td colspan="4">@Html.RouteLink("Report", new { controller = "PEED", action = "ObtenerResultadosPorPanel", idevaluacion = gpanel.Key }, new { @class = "btn btn-primary" })</td>
                             </tr>
                             foreach (var item in gpanel)
                             {
