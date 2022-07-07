@@ -16,8 +16,11 @@
                     {
                         <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="80" /></div>
                     }
+                    @if (!ViewBag.LabInternacional)
+                    {
                     <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
                     <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="75" /></div>
+                    }
                     @if (ViewBag.LabInternacional)
                     {
                         <div class="logos"><img src="~/img/peec/logo_ops.png" alt="" height="75" /></div>

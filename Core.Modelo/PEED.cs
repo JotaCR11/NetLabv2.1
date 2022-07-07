@@ -364,6 +364,10 @@ namespace Core.Modelo
         public class PEEDResultadoCabecera
         {
             public int IdCabecera { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
             public int IdPanelLaboratorio { get; set; }
             public bool LabInternacional { get; set; }
             public string LaboratorioEvaluado { get; set; }
@@ -501,6 +505,18 @@ namespace Core.Modelo
             {
                 Estado = 1;
             }
+        }
+
+        public class ResultadoEvaluacionVM
+        {
+            public bool Internacional { get; set; }
+            public string[] Laboratorios { get; set; }
+            public string[] Colores { get; set; }
+            public int Filas { get; set; }
+            public string[] Resultados { get; set; }
+            public string[] Especie { get; set; }
+            public string[] Estadio { get; set; }
+            public string[] Densidad { get; set; }
         }
     }
 

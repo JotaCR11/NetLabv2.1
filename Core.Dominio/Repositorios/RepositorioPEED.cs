@@ -917,6 +917,9 @@ namespace Core.Dominio.Repositorios
             concordancia.PVVPN = resultadoPVNN + resultadoPVNP == 0 ? 0 : Math.Round(resultadoPVNN / (resultadoPVNN + resultadoPVNP), 4);
             concordancia.PVVPP = resultadoPVPN + resultadoPVPP == 0 ? 0 : Math.Round(resultadoPVPP / (resultadoPVPN + resultadoPVPP), 4);
             concordancia.PVKappa = Math.Round((pPV0 - pPV1) / (1 - pPV1), 1);
+            
+            //Concordancia por Especies
+            concordancia.ConcordanciaV = resultadoPVNN + resultadoPVPP == 0 || resultadoSumPVPNPPD == 0 ? 0 : Math.Round((resultadoPVNN + resultadoPVPP) / resultadoSumPVPNPPD, 4);
 
             //Concordancia P.Falciparum
             decimal resultadoPFNN = resultados.Count(x => x.EspeciePF == "NN");
@@ -942,6 +945,8 @@ namespace Core.Dominio.Repositorios
             concordancia.PFVPP = resultadoPFPN + resultadoPFPP == 0 ? 0 : Math.Round(resultadoPFPP / (resultadoPFPN + resultadoPFPP), 4);
             concordancia.PFKappa = Math.Round((pPF0 - pPF1) / (1 - pPF1), 1);
 
+            //Concordancia por Especies
+            concordancia.ConcordanciaF = resultadoPFNN + resultadoPFPP == 0 || resultadoSumPFPNPPD == 0 ? 0 : Math.Round((resultadoPFNN + resultadoPFPP) / resultadoSumPFPNPPD, 4);
             //////////////////////////////Estadio
 
             // Vivax Asexuado
@@ -1045,7 +1050,7 @@ namespace Core.Dominio.Repositorios
                 analista = panelLaboratorio.Analista;
                 resp1 = panelLaboratorio.ResponsableLabDiagnostico;
                 resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
-                peec = db.SingleById<Establecimiento>(panelLaboratorio.IdLaboratorioEvaluado).Peec ?? 0;
+                peec = db.SingleById<Establecimiento>(evaluacion.IdLaboratorioEvaluador).Peec ?? 0;
             }
 
             materiales.ForEach(material =>
@@ -1518,6 +1523,7 @@ namespace Core.Dominio.Repositorios
                 panelLab.FechaRecepcion = panellabrecepcion == null? (DateTime?)null : panellabrecepcion.FechaRecepcion;
                 panelLab.Panel = db.SingleById<PEEDPanel>(panelLab.IdPanel);
                 panelLab.Panel.Evaluacion = db.SingleById<PEEDEvaluacion>(panelLab.Panel.IdEvaluacion);
+                panelLab.Panel.Evaluacion.EstablecimientoEvaluador = db.SingleById<Establecimiento>(panelLab.Panel.Evaluacion.IdLaboratorioEvaluador);
                 panelLab.LaboratorioEvaluado = db.SingleById<Establecimiento>(panelLab.IdLaboratorioEvaluado);
                 return panelLab;
             }
@@ -2032,17 +2038,20 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public List<PEEDResultadoCabecera> ObtenerResultadosPorPanel(int idPanel)
+        public List<PEEDResultadoCabecera> ObtenerResultadosPorEvaluacion(int idEvaluacion)
         {
             using (var db = DBContext.GetInstance())
             {
-                var panelLabList = db.Query<PEEDPanelLaboratorio>()
-                .Include(x => x.Panel)
-                .Where(x => x.IdPanel == idPanel)
-                .ToList();
+                //var panelLabList = db.Query<PEEDPanelLaboratorio>()
+                //.Include(x => x.Panel)
+                //.Where(x => x.IdPanel == idPanel)
+                //.ToList();
 
                 var resultado = db.Query<PEEDResultadoCabecera>()
-                    .Where(x => panelLabList.Select(pl => pl.IdPanelLaboratorio).Contains(x.IdPanelLaboratorio))
+                    //.Where(x => panelLabList.Select(pl => pl.IdPanelLaboratorio).Contains(x.IdPanelLaboratorio))
+                    .Include(x => x.PanelLaboratorio)
+                    .Include(x=> x.PanelLaboratorio.Panel)
+                    .Where(x => x.PanelLaboratorio.Panel.IdEvaluacion == idEvaluacion)
                     .ToList();
 
                 return resultado;

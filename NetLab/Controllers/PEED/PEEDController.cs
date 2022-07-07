@@ -196,7 +196,6 @@ namespace NetLab.Controllers
             DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
             _repoPEED.FinalizarPanelEvaluado(IdPanelLaboratorio, Logueado.idUsuario, new VMPEED.PEEDCOVIDOtrosDatos(), string.Empty, string.Empty, string.Empty, fecharecepcionpanel);
             return RedirectToAction("RegistroEvaluacion", new { param1 = 0 });
-
         }
 
         public JsonResult VerificarExistePanel(int idEvaluacion, int ordenamiento, string nroCodigo)
@@ -436,7 +435,7 @@ namespace NetLab.Controllers
             //var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
             var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = resultado.Item1ResultadoCR;
             string ce = resultado.Item1EspecieCE;
             string cet = resultado.Item1EstadioCET;
@@ -465,7 +464,22 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
-            ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
+            if (nuevaversion)
+            {
+                List<string> dc = new List<string>();
+                dc.Add(resultado.ConcordanciaF);
+                dc.Add(resultado.ConcordanciaV);
+                if(resultado.ConcordanciaM != "0 %") dc.Add(resultado.ConcordanciaV);
+                if (resultado.ConcordanciaX != "0 %") dc.Add(resultado.ConcordanciaV);
+
+                ViewBag.DatosConcordancia = dc.ToArray();
+                //ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
+            }
+            else
+            {
+                ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV };
+            }
+            
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
@@ -492,7 +506,7 @@ namespace NetLab.Controllers
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             var fecha = panelLab.FechaFinalizacion.HasValue ? panelLab.FechaFinalizacion.Value : panelLab.FechaFinRegistro.Value;
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", fecha.ToString("MMMM", ci), fecha.Year);
             ViewBag.Fecha = string.Format("{0} de {1}", fecha.ToString("MMMM"), fecha.Year);
@@ -517,7 +531,7 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = resultado.Item1ResultadoCR;//string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
             string ce = resultado.Item1EspecieCE;//string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
             string cet = resultado.Item1EstadioCET; //string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
@@ -532,7 +546,7 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = resultado.Item1ResultadoCR;//string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
             string ce = resultado.Item1EspecieCE;//string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
             string cet = resultado.Item1EstadioCET; //string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
@@ -562,7 +576,7 @@ namespace NetLab.Controllers
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             var fecha = panelLab.FechaFinalizacion.HasValue ? panelLab.FechaFinalizacion.Value : panelLab.FechaFinRegistro.Value;
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", fecha.ToString("MMMM", ci), fecha.Year);
             ViewBag.Fecha = string.Format("{0} de {1}", fecha.ToString("MMMM"), fecha.Year);
@@ -586,7 +600,7 @@ namespace NetLab.Controllers
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             var fecha = panelLab.FechaFinalizacion.HasValue? panelLab.FechaFinalizacion.Value: panelLab.FechaFinRegistro.Value;
-            ViewBag.LabInternacional = panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", fecha.ToString("MMMM", ci), fecha.Year);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
@@ -936,22 +950,48 @@ namespace NetLab.Controllers
             return File(System.IO.File.ReadAllBytes(rutaDescarga), System.Net.Mime.MediaTypeNames.Application.Octet, file);
         }
 
-        public ActionResult ObtenerResultadosPorPanel(int idpanel)
+        public ActionResult ObtenerResultadosPorPanel(int idevaluacion)
         {
-            var resultados = _repoPEED.ObtenerResultadosPorPanel(idpanel);
-            ViewBag.Laboratorios = JsonConvert.SerializeObject(resultados.Select(x => x.LaboratorioEvaluado));
-            ViewBag.Colores = JsonConvert.SerializeObject(colores.Take(resultados.Count));
-            ViewBag.CantidadFilas = resultados.Count;
-            //grafico resultado
-            ViewBag.Resultados = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty).Trim()));
-            //grafico especie
-            ViewBag.Especie = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaEspecie.Replace("%", string.Empty).Trim()));
-            //grafico estadio
-            ViewBag.Estadio = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaEstadio.Replace("%", string.Empty).Trim()));
-            //grafico densidad
-            ViewBag.Densidad = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaDensidad.Replace("%", string.Empty).Trim()));
+            var resultados = _repoPEED.ObtenerResultadosPorEvaluacion(idevaluacion);
+            ResultadoEvaluacionVM resultado = new ResultadoEvaluacionVM();
+            resultado.Internacional = resultados.Any() ? resultados.First().LabInternacional : false;
+            resultado.Laboratorios = resultados.Select(x => x.LaboratorioEvaluado).ToArray();
+            resultado.Colores = colores.Take(resultados.Count).ToArray();
+            resultado.Filas = resultados.Count;
+            resultado.Resultados = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
+            resultado.Especie = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
+            resultado.Estadio = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
+            resultado.Densidad = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
 
-            return View("ResultadosPorPanel", resultados);
+            ////ViewBag.LabInternacional = resultados.Any() ? resultados.First().LabInternacional : false;
+            //ViewBag.Laboratorios = JsonConvert.SerializeObject(resultados.Select(x => x.LaboratorioEvaluado));
+            //ViewBag.Colores = JsonConvert.SerializeObject(colores.Take(resultados.Count));
+            //ViewBag.CantidadFilas = resultados.Count;
+            ////grafico resultado
+            //ViewBag.Resultados = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty).Trim()));
+            ////grafico especie
+            //ViewBag.Especie = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaEspecie.Replace("%", string.Empty).Trim()));
+            ////grafico estadio
+            //ViewBag.Estadio = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaEstadio.Replace("%", string.Empty).Trim()));
+            ////grafico densidad
+            //ViewBag.Densidad = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaDensidad.Replace("%", string.Empty).Trim()));
+
+            //return View("ResultadosPorPanel", resultados);
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                        "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+
+            return new ViewAsPdf("ResultadosPorPanel", resultado)
+            {
+                FileName = string.Format("Resultados-PEEC-Malaria-{0}.pdf", DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(2, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
         }
 
         #region Impersonate
