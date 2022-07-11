@@ -1626,6 +1626,7 @@
     <Content Include="Views\SolicitudExamen\NuevoPaciente.cshtml" />
     <Content Include="Views\Indicador\IndicadorOportunidadEstablecimiento.cshtml" />
     <Content Include="Views\PEED\ResultadosPorPanel.cshtml" />
+    <Content Include="Views\PEED\ResultadosPorEvaluacion.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

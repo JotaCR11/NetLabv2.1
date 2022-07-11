@@ -518,6 +518,13 @@ namespace Core.Modelo
             public string[] Estadio { get; set; }
             public string[] Densidad { get; set; }
         }
+
+        public class ConcordanciaItemObjeto
+        {
+            public string label { get; set; }
+            public string[] data { get; set; }
+            public string backgroundColor { get; set; }
+        }
     }
 
     public class VMPEED

@@ -962,21 +962,7 @@ namespace NetLab.Controllers
             resultado.Especie = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
             resultado.Estadio = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
             resultado.Densidad = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
-
-            ////ViewBag.LabInternacional = resultados.Any() ? resultados.First().LabInternacional : false;
-            //ViewBag.Laboratorios = JsonConvert.SerializeObject(resultados.Select(x => x.LaboratorioEvaluado));
-            //ViewBag.Colores = JsonConvert.SerializeObject(colores.Take(resultados.Count));
-            //ViewBag.CantidadFilas = resultados.Count;
-            ////grafico resultado
-            //ViewBag.Resultados = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty).Trim()));
-            ////grafico especie
-            //ViewBag.Especie = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaEspecie.Replace("%", string.Empty).Trim()));
-            ////grafico estadio
-            //ViewBag.Estadio = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaEstadio.Replace("%", string.Empty).Trim()));
-            ////grafico densidad
-            //ViewBag.Densidad = JsonConvert.SerializeObject(resultados.Select(x => x.ConcordanciaDensidad.Replace("%", string.Empty).Trim()));
-
-            //return View("ResultadosPorPanel", resultados);
+            //return View("ResultadosPorPanel", resultado);
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
@@ -984,11 +970,11 @@ namespace NetLab.Controllers
                                                        "--footer-line  " +
                                                        "--footer-font-size \"10\" ", footer);
 
-            return new ViewAsPdf("ResultadosPorPanel", resultado)
+            return new ViewAsPdf("ResultadosPorEvaluacion", resultado)
             {
                 FileName = string.Format("Resultados-PEEC-Malaria-{0}.pdf", DateTime.Now.Ticks),
                 PageSize = Size.A4,
-                PageOrientation = Orientation.Portrait,
+                PageOrientation = Orientation.Landscape,
                 PageMargins = new Margins(2, 10, 30, 10),
                 CustomSwitches = customSwitches
             };
