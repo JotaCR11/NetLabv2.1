@@ -18,6 +18,7 @@
     <link rel="stylesheet" type="text/css" href="~/Content/resultados.css" />
 </head>
 <body>
+    <input type="hidden" name="rcresultados" id="rcresultados" value="@ViewBag.CRDataset" />
     <div id="reporte" style="text-align: center;">
         <div id="header" class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
             @if (Model.Internacional)
@@ -54,35 +55,35 @@
             </h3>
         </div>
         <div style="clear:both;">
-            <div class="col-md-6 col-xs-6">
+            <div class="col-md-11 col-xs-11">
                 <!--       Resultado -->
-                <canvas id="chartconcordanciaresultado" style="width: 80%;height: 100px;"></canvas>
+                <canvas id="chartconcordanciaresultado" style="width: 80%;height: 400px;"></canvas>
+            </div>
+        </div>
+        <!--<div style="clear:both;">
+            <div class="col-md-6 col-xs-6">-->
+        <!--       Especie -->
+        <!--<canvas id="chartconcordanciaespecie" style="width: 80%; height: 100px;"></canvas>
             </div>
         </div>
         <div style="clear:both;">
-            <div class="col-md-6 col-xs-6">
-                <!--       Especie -->
-                <canvas id="chartconcordanciaespecie" style="width: 80%; height: 100px;"></canvas>
+            <div class="col-md-6 col-xs-6">-->
+        <!--       Estadio -->
+        <!--<canvas id="chartconcordanciaestadio" style="width: 80%; height: 100px;"></canvas>
             </div>
         </div>
         <div style="clear:both;">
-            <div class="col-md-6 col-xs-6">
-                <!--       Estadio -->
-                <canvas id="chartconcordanciaestadio" style="width: 80%; height: 100px;"></canvas>
+            <div class="col-md-6 col-xs-6">-->
+        <!--       Densidad -->
+        <!--<canvas id="chartconcordanciadensidad" style="width: 80%; height: 100px;"></canvas>
             </div>
-        </div>
-        <div style="clear:both;">
-            <div class="col-md-6 col-xs-6">
-                <!--       Densidad -->
-                <canvas id="chartconcordanciadensidad" style="width: 80%; height: 100px;"></canvas>
-            </div>
-        </div>
+        </div>-->
 
     </div>
 
-    
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.min.js"></script>
     <script>
-        /*$(function () {*/
+        $(function () {
             Function.prototype.bind = Function.prototype.bind || function (thisp) {
                 var fn = this;
                 return function () {
@@ -107,21 +108,22 @@
             //    });
             //}
 
-            for (var i = 0; i < @Model.Filas; i++) {
+            @*for (var i = 0; i < @Model.Filas; i++) {
                 datasetResultado.push({
-                    label: "[" + @(Model.Laboratorios)[i] + "]",
-                    data: "[" + @(Model.Resultados)[i] + "]",
-                    backgroundColor: "[" + @(Model.Colores)[i] + "]"
+                    label: JSON.parse("['" + @(Model.Laboratorios)[i] + "']"),
+                    data: JSON.parse("['" + @(Model.Resultados)[i] + "']"),
+                    backgroundColor: JSON.parse("['" + @(Model.Colores)[i] + "']")
                 });
-            }
-
+            }*@
+        //console.log("test: ", JSON.parse($("#rcresultados").val()));
         var barchartdataResultado = {
-                datasets: datasetResultado
-            };
+            //datasets: datasetResultado
+            //datasets: JSON.parse(@Html.Raw(Json.Encode(@ViewBag.CRDataset)))
+            datasets: JSON.parse($("#rcresultados").val())
+        };
 
         var ctxResultado = document.getElementById('chartconcordanciaresultado').getContext('2d');
             var myChart = new Chart(ctxResultado, {
-
                 type: 'bar',
                 data: barchartdataResultado,
                 options: {
@@ -129,7 +131,7 @@
                         display: true,
                         text: "Resultado"
                     },
-                    legend: { display: true, position: 'bottom' },
+                    legend: { display: true, position: 'right' },
                     responsive: true,
                     maintainAspectRatio: true,
                     scales: {
@@ -156,8 +158,8 @@
             });
 
 
-        /*});*/
-</script>
+        });
+    </script>
 
 </body>
 </html>
