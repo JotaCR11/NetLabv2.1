@@ -4,6 +4,7 @@
     $("#divCD4").css("display", "none");
     $("#otros").css("display", "none");
     $("#divCVPCR").css("display", "none");
+	$("#divCargaViral_2").css("display", "none");
     $(".criterio").click(function (evento) {
         var valor = $(this).val();
         if (valor == '2') {
@@ -11,26 +12,31 @@
             $("#divCargaViral_1").css("display", "none");
             $("#divCD4").css("display", "none");
             $("#divCVPCR").css("display", "none");
+			$("#divCargaViral_2").css("display", "none");
         } else if (valor == '3') {
             $("#divCargaViral").css("display", "none");
             $("#divCargaViral_1").css("display", "none");
             $("#divCD4").css("display", "block");
             $("#divCVPCR").css("display", "none");
+			$("#divCargaViral_2").css("display", "none");
         } else if (valor == '6') {
             $("#divCargaViral").css("display", "none");
             $("#divCargaViral_1").css("display", "none");
             $("#divCD4").css("display", "none");
             $("#divCVPCR").css("display", "none");
+			$("#divCargaViral_2").css("display", "none");
         } else if (valor == '7') {
             $("#divCargaViral").css("display", "none");
             $("#divCargaViral_1").css("display", "none");
             $("#divCD4").css("display", "none");
             $("#divCVPCR").css("display", "block");
+			$("#divCargaViral_2").css("display", "none");
         }else if (valor == '1') {
             $("#divCargaViral_1").css("display", "block");
             $("#divCargaViral").css("display", "none");
             $("#divCD4").css("display", "none");
             $("#otros").css("display", "none");
+			$("#divCargaViral_2").css("display", "none");
         }
     });
     $(".resultado").click(function (evento) {
@@ -152,14 +158,12 @@
                 jAlert("El paciente no cuenta con un resultado de CD4", "Alerta");
                 return false;
             }
-            //var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
-            //if (dFechas > 30) {
-            //    jAlert("La fecha del ultimo CD4 es mayor a 30 días", "Alerta");
-            //    return false;
-            //} else if (dFechas > 90) {
-            //    jAlert("El tiempo entre la última CV o CD4, y la solicitud de genotipificación debe ser menor a 3 meses. Se debe solicitar nueva CV o CD4, si el paciente tiene buena adherencia", "Alerta");
-            //    return false;
-            //}
+            var fechaHoy = ObtenerFechaHoy();
+            var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
+            if (dFechas > 90) {
+                jAlert("La fecha de el ultima CD4 es mayor a 3 meses", "Alerta");
+                return false;
+            }
         }
         else if (criterio == 5) {
             var resulCv = $('#resultadoCV').val();

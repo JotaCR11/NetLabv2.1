@@ -175,7 +175,7 @@
                         <div class="column2-left">
                             @if (Model.page != 1)
                             {
-                                if (Model.Criterio == 1 || Model.Criterio == 2)
+                                if (Model.Criterio == 1 || Model.Criterio == 2 || Model.Criterio == 6)
                                 {
                                     <div class="div-row">
                                         <span><b>CODIGO DE MUESTRA: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().codigoMuestra</span>
