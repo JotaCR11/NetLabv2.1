@@ -24,7 +24,7 @@
             $("#divCargaViral_1").css("display", "none");
             $("#divCD4").css("display", "none");
             $("#divCVPCR").css("display", "none");
-			$("#divCargaViral_2").css("display", "none");
+			$("#divCargaViral_2").css("display", "block");
         } else if (valor == '7') {
             $("#divCargaViral").css("display", "none");
             $("#divCargaViral_1").css("display", "none");
@@ -162,6 +162,22 @@
             var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
             if (dFechas > 90) {
                 jAlert("La fecha de el ultima CD4 es mayor a 3 meses", "Alerta");
+                return false;
+            }
+            var resulCv = $('#resultadoCV').val();
+            var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
+            //var resulCv = resultado.replace(/[<,>.' 'A-Z/-]/gi, '');
+            if (resulCv == '' || resulCv == undefined || resulCv == null) {
+                jAlert("El paciente no cuenta con un resultado de carga viral", "Alerta");
+                return false;
+            }
+            if (resulCv < 500 || resulCv > 1000) {
+                jAlert("La Carga Viral debe estar entre 500 y menor de 1000 copias/ml.", "Alerta");
+                return false;
+            }
+            var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
+            if (dFechas > 90) {
+                jAlert("La fecha de la ultima Carga Viral es mayor a 3 meses", "Alerta");
                 return false;
             }
         }
