@@ -900,7 +900,7 @@ namespace DataLayer
                 InputParameterAdd.Guid(objCommand, "idPaciente", solicitud.Paciente.IdPaciente);
                 InputParameterAdd.Int(objCommand, "idCriterio", solicitud.Criterio);
                 InputParameterAdd.Int(objCommand, "idEstablecimiento", solicitud.Establecimiento.IdEstablecimiento);
-                if (solicitud.Criterio == 1 || solicitud.Criterio == 2)
+                if (solicitud.Criterio == 1 || solicitud.Criterio == 2 || solicitud.Criterio == 6)
                 {
                     InputParameterAdd.Varchar(objCommand, "CodigoMuestra", solicitud.datosSolicitudExamen.Where(x=>x.tipoExamenVih==1).FirstOrDefault().codigoMuestra);
                     InputParameterAdd.Varchar(objCommand, "fechaResultado", solicitud.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().fechaResultado);
