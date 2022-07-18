@@ -1630,6 +1630,7 @@
     <Content Include="Views\Indicador\IndicadorOportunidadEstablecimiento.cshtml" />
     <Content Include="Views\PEED\ResultadosPorPanel.cshtml" />
     <Content Include="Views\PEED\ResultadosPorEvaluacion.cshtml" />
+    <Content Include="Views\ConsultaResultados\ConsultaResultadosPlanillaMTC.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

@@ -1970,6 +1970,58 @@ namespace DataLayer
             }
             return listaPaciente;
         }
+
+        public List<Paciente> BuscarHistorialPacientePlanillaMTC(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
+        {
+            var listaPaciente = new List<Paciente>();
+            var cnn = ConfigurationManager.AppSettings["cnn"];
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_BuscarHistorialPacientePlanillaMTC", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@idUsuario", System.Data.SqlDbType.VarChar)).Value = idUsuario;
+                    comando.Parameters.Add(new SqlParameter("@tipoDocumento", System.Data.SqlDbType.VarChar)).Value = tipoDocumento;
+                    comando.Parameters.Add(new SqlParameter("@nroDocumento", System.Data.SqlDbType.VarChar)).Value = nroDocumento;
+                    comando.Parameters.Add(new SqlParameter("@nombre", System.Data.SqlDbType.VarChar)).Value = nombre;
+                    comando.Parameters.Add(new SqlParameter("@apePaterno", System.Data.SqlDbType.VarChar)).Value = apellidoPaterno;
+                    comando.Parameters.Add(new SqlParameter("@apeMaterno", System.Data.SqlDbType.VarChar)).Value = apellidoMaterno;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Paciente();
+                                obj.IdPaciente = (Guid)reader["idPaciente"];
+                                obj.ApellidoPaterno = reader["apellidoPaterno"].ToString();
+                                obj.ApellidoMaterno = reader["apellidoMaterno"].ToString();
+                                obj.Nombres = reader["nombres"].ToString();
+                                obj.tipoDocumentoNombre = reader["glosaTipoDocumento"].ToString();
+                                obj.NroDocumento = reader["nroDocumento"].ToString();
+                                obj.TienePruebaRapidaSiscovid = (int)reader["TienePruebaRapidaSiscovid"];
+                                listaPaciente.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaPaciente;
+        }
     }
 }
 

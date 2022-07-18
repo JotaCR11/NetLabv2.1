@@ -756,5 +756,12 @@ namespace BusinessLayer
                 return pacienteDal.BuscarHistorialPacientePlanillaINS(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, idUsuario);
             }
         }
+        public List<Paciente> BuscarHistorialPacientePlanillaMTC(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.BuscarHistorialPacientePlanillaMTC(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, idUsuario);
+            }
+        }
     }
 }
