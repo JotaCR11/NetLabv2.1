@@ -443,7 +443,23 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;// JsonConvert.SerializeObject(datos);
-            ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
+            //ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
+            if (resultado.Version == 2)
+            {
+                List<string> dc = new List<string>();
+                dc.Add(resultado.ConcordanciaF);
+                dc.Add(resultado.ConcordanciaV);
+                if (resultado.ConcordanciaM != "0 %") dc.Add(resultado.ConcordanciaV);
+                if (resultado.ConcordanciaX != "0 %") dc.Add(resultado.ConcordanciaV);
+
+                ViewBag.DatosConcordancia = dc.ToArray();
+                //ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
+            }
+            else
+            {
+                ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV };
+            }
+
             return View("ReporteResultado", resultado);
         }
         public ActionResult DescargarReporte(int idPanel)
@@ -455,8 +471,8 @@ namespace NetLab.Controllers
 
             //var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
             var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
-            //var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = resultado.LabInternacional;//panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = resultado.Item1ResultadoCR;//string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
             string ce = resultado.Item1EspecieCE;//string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
             string cet = resultado.Item1EstadioCET; //string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
@@ -464,7 +480,7 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
-            if (nuevaversion)
+            if (resultado.Version == 2)
             {
                 List<string> dc = new List<string>();
                 dc.Add(resultado.ConcordanciaF);
@@ -539,7 +555,23 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;// JsonConvert.SerializeObject(datos);
-            ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
+            //ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
+            if (resultado.Version == 2)
+            {
+                List<string> dc = new List<string>();
+                dc.Add(resultado.ConcordanciaF);
+                dc.Add(resultado.ConcordanciaV);
+                if (resultado.ConcordanciaM != "0 %") dc.Add(resultado.ConcordanciaV);
+                if (resultado.ConcordanciaX != "0 %") dc.Add(resultado.ConcordanciaV);
+
+                ViewBag.DatosConcordancia = dc.ToArray();
+                //ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
+            }
+            else
+            {
+                ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV };
+            }
+
             return View("ReporteResultadoEN", resultado);
         }
         public ActionResult DownloadResultsReport(int idPanel)
@@ -554,7 +586,23 @@ namespace NetLab.Controllers
 
             var datos = new[] { cr, ce, cet, cd };
             ViewBag.Datos = datos;//JsonConvert.SerializeObject(datos);
-            ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
+            //ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
+            if (resultado.Version == 2)
+            {
+                List<string> dc = new List<string>();
+                dc.Add(resultado.ConcordanciaF);
+                dc.Add(resultado.ConcordanciaV);
+                if (resultado.ConcordanciaM != "0 %") dc.Add(resultado.ConcordanciaV);
+                if (resultado.ConcordanciaX != "0 %") dc.Add(resultado.ConcordanciaV);
+
+                ViewBag.DatosConcordancia = dc.ToArray();
+                //ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
+            }
+            else
+            {
+                ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV };
+            }
+
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooterEN.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
