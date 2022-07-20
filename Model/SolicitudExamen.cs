@@ -51,6 +51,7 @@ namespace Model
         }
     }
 
+    [Serializable]
     public class DatosSolicitudExamen
     {
         public int tipoExamenVih { get; set; }
