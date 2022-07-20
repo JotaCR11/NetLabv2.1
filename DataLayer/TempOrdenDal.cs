@@ -98,7 +98,7 @@ namespace DataLayer
         //    ExecuteNonQuery(objCommand);
         //}
 
-        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud)
+        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud, string PersonalSalud, string ContactoCovid)
         {
             var objCommand = GetSqlCommand("pNLI_MuestraRecepcionCovid");
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
@@ -113,6 +113,45 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "observacion", observacion);
             InputParameterAdd.Int(objCommand, "idTipoMuestra", idTipoMuestra);
             InputParameterAdd.Varchar(objCommand, "fechasolicitud", fechasolicitud);
+            InputParameterAdd.Varchar(objCommand, "PersonalSalud", PersonalSalud);
+            InputParameterAdd.Varchar(objCommand, "ContactoCovid", ContactoCovid);
+
+            return objCommand.ExecuteScalar().ToString();
+        }
+        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud, string PersonalSalud, string ContactoCovid, string Tos, string MalGeneral, string Cefalea, string DolorPecho, string DolorGarganta, string DificultadResp, string IrritConfusion, string DolorArticular, string CongNasal, string DolorMuscular, string NauseasVomito, string Diarrea, string DolorAbdominal, string Solicitante, string lugarMuestra)
+        {
+            var objCommand = GetSqlCommand("pNLI_MuestraRecepcionPuntoCovid");
+            InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
+            InputParameterAdd.Varchar(objCommand, "codificacion", codificacion);
+            InputParameterAdd.Int(objCommand, "idusuario", idusuario);
+            InputParameterAdd.Int(objCommand, "idEstablecimientoEnvio", idEstablecimientoEnvio);
+            InputParameterAdd.Int(objCommand, "idEstablecimientoOrigen", idEstablecimientoOrigen);
+            InputParameterAdd.Varchar(objCommand, "fechaRecepcionRomINS", fechaRecepcionRomINS.Substring(0, 10).ToString());
+            InputParameterAdd.Varchar(objCommand, "fechaObtencion", fechaObtencion.Substring(0, 10).ToString());
+            InputParameterAdd.Varchar(objCommand, "fechaIniSintomas", string.IsNullOrEmpty(fechaIniSintomas) ? null : fechaIniSintomas.Substring(0, 10).ToString());
+            InputParameterAdd.Varchar(objCommand, "nroOficio", nroOficio);
+            InputParameterAdd.Varchar(objCommand, "observacion", observacion);
+            InputParameterAdd.Int(objCommand, "idTipoMuestra", idTipoMuestra);
+            InputParameterAdd.Varchar(objCommand, "fechasolicitud", fechasolicitud);
+            InputParameterAdd.Varchar(objCommand, "PersonalSalud", PersonalSalud);
+            InputParameterAdd.Varchar(objCommand, "ContactoCovid", ContactoCovid);
+
+
+            InputParameterAdd.Varchar(objCommand, "Tos", Tos);
+            InputParameterAdd.Varchar(objCommand, "MalGeneral", MalGeneral);
+            InputParameterAdd.Varchar(objCommand, "Cefalea", Cefalea);
+            InputParameterAdd.Varchar(objCommand, "DolorPecho", DolorPecho);
+            InputParameterAdd.Varchar(objCommand, "DolorGarganta", DolorGarganta);
+            InputParameterAdd.Varchar(objCommand, "DificultadResp", DificultadResp);
+            InputParameterAdd.Varchar(objCommand, "IrritConfusion", IrritConfusion);
+            InputParameterAdd.Varchar(objCommand, "DolorArticular", DolorArticular);
+            InputParameterAdd.Varchar(objCommand, "CongNasal", CongNasal);
+            InputParameterAdd.Varchar(objCommand, "DolorMuscular", DolorMuscular);
+            InputParameterAdd.Varchar(objCommand, "NauseasVomito", NauseasVomito);
+            InputParameterAdd.Varchar(objCommand, "Diarrea", Diarrea);
+            InputParameterAdd.Varchar(objCommand, "DolorAbdominal", DolorAbdominal);
+            InputParameterAdd.Varchar(objCommand, "Solicitante", Solicitante);
+            InputParameterAdd.Varchar(objCommand, "LugarMuestra", lugarMuestra);
 
             return objCommand.ExecuteScalar().ToString();
         }
