@@ -34,6 +34,17 @@ namespace FichasNetLab
 
         static void Main(string[] args)
         {
+
+
+
+
+
+
+
+
+
+
+
             string conn2 = "Data Source=10.120.12.72;Initial Catalog=MINSA_VIH; user=UsrMinsaSis01; password=$Minsa*2022*vPbA$*; Persist Security Info=false;MultipleActiveResultSets=True; Connect Timeout=9000";
             string conn3 = "Data Source=10.120.12.20;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=$N3tlabv2$*; Persist Security Info=false;MultipleActiveResultSets=True; Connect Timeout=9000";
             string select = "select codigoUnico, nombre, ubigeo, i.nombreInstitucion,d.nombreDISA,r.nombreRed,mr.nombreMicroRed from Establecimiento w inner join Institucion i (nolock) on w.codigoInstitucion = i.codigoInstitucion inner join Disa d (nolock) on w.idDISA = d.idDISA    inner join Red r (nolock) on w.idRed = r.idred and w.iddisa = r.idDISA inner join MicroRed mr (nolock) on w.idMicroRed = mr.idMicroRed and w.iddisa = mr.idDISA and w.idRed = mr.idred where w.estado  = 1 and w.codigounico in('LABDIAND','LDIRISLS','LRCUNMSM','LRRPIURA','LRSPCUSC','LRTBCDLN','LRSPAPUR','POCOCRMC','POLRETAB')";

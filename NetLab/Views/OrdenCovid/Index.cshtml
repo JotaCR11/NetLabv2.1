@@ -5,10 +5,11 @@
     int estadoReniec = (Model.EstadoReniec == true) ? 1 : 0;
 
 }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="~/Content/bootstrapValidator.min.css" />
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 <form id="FormPreRecepcion" runat="server" method="post">
-    <hr />Identificación del Paciente
+    <hr />Identificación del Paciente:
     <div class="form-horizontal">
         <div class="form-group">
             @Html.LabelFor(model => model.tipoDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
@@ -18,19 +19,19 @@
 
             @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
 
-        <div class="col-md-2">
-            <input class="form-control" type="text" name="nroDocumento" id="nroDocumento" required>
-            @Html.Hidden("idPaciente")
-            
-        <input type="hidden" id="hddValidacion" name="hddValidacion" value="" />
-            <button type="button" class="btn alert-success" id="btnValidar" title="Validar datos">
-                <span class="glyphicon glyphicon-check"></span>
-            </button>
-            <button type="button" class="btn alert-danger" id="btnLimpiar" title="Limpiar datos">
-                <span class="glyphicon glyphicon-erase"></span>
-            </button>
+            <div class="col-md-2">
+                <input class="form-control" type="text" name="nroDocumento" id="nroDocumento" required>
+                @Html.Hidden("idPaciente")
 
-        </div>
+                <input type="hidden" id="hddValidacion" name="hddValidacion" value="" />
+                <button type="button" class="btn alert-success" id="btnValidar" title="Validar datos">
+                    <span class="glyphicon glyphicon-check"></span>
+                </button>
+                <button type="button" class="btn alert-danger" id="btnLimpiar" title="Limpiar datos">
+                    <span class="glyphicon glyphicon-erase"></span>
+                </button>
+
+            </div>
 
             @Html.LabelFor(model => model.fechaNacimiento, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-2">
@@ -94,7 +95,7 @@
             </div>
         </fieldset>
         <fieldset class="default" id="divEditarPaciente" style="display:none">
-            <legend class="default">Editar Datos Paciente:</legend>
+            <legend class="default">Domicilio Actual:</legend>
 
             <div class="form-group">
                 @Html.Label("DEPARTAMENTO:", new { @class = "control-label col-md-2" })
@@ -137,7 +138,7 @@
             <div class="form-group">
                 @Html.Label("PAIS:", new { @class = "control-label col-md-2" })
                 <div class="col-md-2">
-                    <input type="text" id="NombrePais" placeholder="Seleccione el país" autocomplete="off"/>
+                    <input type="text" id="NombrePais" placeholder="Seleccione el país" autocomplete="off" />
                     @Html.Hidden("idPais", (int)Model.idPais)
                 </div>
                 @Html.Label("DIRECCION:", new { @class = "control-label col-md-2" })
@@ -169,17 +170,17 @@
         <br />
 
     </div>
-    <hr />Datos Generales de COVID19
+    <hr />Datos Generales de COVID19:
     <div id="divDatosGenerales" class="form-horizontal">
         <hr />
         <input id="reniec" name="reniec" type="hidden" value=@estadoReniec>
         <div class="form-group">
 
-            @Html.Label("Fecha Recepción ROM INS:", new { @class = "control-label col-md-2" })
+            @Html.Label("Fecha Recepción:", new { @class = "control-label col-md-2" })
             <div class="date-form">
                 <div class="col-sm-2">
                     <div class="input-group">
-                        <input type="date" id="FechaRom" name="FechaRom" class="form-control max-today" required />
+                        <input type="date" id="FechaRom" name="FechaRom" class="form-control max-today" required disabled />
                     </div>
                 </div>
             </div>
@@ -211,37 +212,164 @@
             <div class="col-md-2">
                 <input class="form-control" type="text" id="codificacion" maxlength="10" required>
             </div>
-            @Html.Label("Nro Oficio:", htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-sm-2">
-                <input type="text" id="nroOficio" name="nroOficio" class="form-control" />
-            </div>
-        </div>
-        <div class="form-group">
             @Html.Label("Fecha de Solicitud:", new { @class = "control-label col-md-2" })
             <div class="date-form">
                 <div class="col-sm-2">
                     <div class="input-group">
-                        <input type="date" id="FechaSolicitud" name="FechaSolicitud" class="form-control max-today" required />
+                        <input type="date" id="FechaSolicitud" name="FechaSolicitud" class="form-control max-today" required disabled />
                     </div>
                 </div>
             </div>
+
+        </div>
+        <div class="form-group">
+
             @Html.Label("Establecimiento Origen:", htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="ui-autocomplete1 col-sm-6">
-                @Html.TextBox("CodigoUnicoOrigen", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control", required = "required" })
+            <div class="ui-autocomplete1 col-sm-3">
+                @Html.TextBox("CodigoUnicoOrigen", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control", placeholder = "Establecimiento Origen", required = "required" })
                 @Html.Hidden("hddDatoEESSOrigen", (string)ViewBag.idEstablecimiento)
+            </div>
+            @Html.Label("Solicitante:", htmlAttributes: new { @class = "control-label col-md-1" })
+            <div class="col-sm-3">
+                @Html.TextBox("SolicitanteTextbox", (string)ViewBag.SolicitanteNombre, new { @class = "form-control", placeholder = "Seleccione el Solicitante" })
+                @Html.Hidden("solicitante", (string)ViewBag.SolicitanteId)
+            </div>
+            <div class="col-sm-3">
+                <a href="@Url.Action("ShowPopupSolicitante", "Orden")" id="btnShowPopupSolicitante" title="Agregar Solicitante" class="btn btn-default">
+                    <span class="fa fa-user-plus" aria-hidden="true"></span>
+                    Agregar
+                </a>
+            </div>
+        </div>
+        @*<div class="form-group" style="display:none">
+                @Html.Label("Establecimiento Envio:", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="ui-autocomplete1 col-sm-10">
+                    @Html.TextBox("CodigoUnicoEnvio", (string)ViewBag.nombreEstablecimientoDestino, new { @class = "form-control" })
+                    @Html.Hidden("hddDatoEESSEnvio", (string)ViewBag.idEstablecimientoDestino)
+                </div>
+            </div>*@
+        <div class="form-group">
+            @Html.Label("Lugar de Toma de Muestra:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-sm-2">
+                <input type="text" id="LugarMuestra" name="LugarMuestra" class="form-control" />
+            </div>
+            @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedPersonal" />
+                    <label class="form-check-label" for="flexCheckCheckedPersonal">Personal Salud</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedContacto" />
+                    <label class="form-check-label" for="flexCheckCheckedContacto">Contacto caso COVID</label>
+                </div>
+            </div>
+        </div>
+        <hr />Marque los síntomas que presenta:
+        <div class="form-group">
+            @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedTos" />
+                    <label class="form-check-label" for="flexCheckCheckedTos">Tos</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedMalestarGeneral" />
+                    <label class="form-check-label" for="flexCheckCheckedMalestarGeneral">Malestar General</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedCefalea" />
+                    <label class="form-check-label" for="flexCheckCheckedCefalea">Cefalea</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedDolorPecho" />
+                    <label class="form-check-label" for="flexCheckCheckedDolorPecho">Dolor de Pecho</label>
+                </div>
             </div>
         </div>
         <div class="form-group">
-            @Html.Label("Establecimiento Envio:", htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="ui-autocomplete1 col-sm-10">
-                @Html.TextBox("CodigoUnicoEnvio", (string)ViewBag.nombreEstablecimientoDestino, new { @class = "form-control", required = "required" })
-                @Html.Hidden("hddDatoEESSEnvio", (string)ViewBag.idEstablecimientoDestino)
+            @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedDolorGarganta" />
+                    <label class="form-check-label" for="flexCheckCheckedDolorGarganta">Dolor de Garganta</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedDifResp" />
+                    <label class="form-check-label" for="flexCheckCheckedDifResp">Dificultad Respiratorio</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedIrriConf" />
+                    <label class="form-check-label" for="flexCheckCheckedIrriConf">Irritabilidad/Confusión</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedDolorArti" />
+                    <label class="form-check-label" for="flexCheckCheckedDolorArti">Dolor Articulaciones</label>
+                </div>
             </div>
         </div>
+        <div class="form-group">
+            @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedCongNasal" />
+                    <label class="form-check-label" for="flexCheckCheckedCongNasal">Congestión Nasal</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedDiarrea" />
+                    <label class="form-check-label" for="flexCheckCheckedDiarrea">Diarrea</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedDolorMuscu" />
+                    <label class="form-check-label" for="flexCheckCheckedDolorMuscu">Dolor Muscular</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedFiebre" />
+                    <label class="form-check-label" for="flexCheckCheckedFiebre">Fiebre</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedNauseas" />
+                    <label class="form-check-label" for="flexCheckCheckedNauseas">Náuseas/Vómitos</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedDolorAbdo" />
+                    <label class="form-check-label" for="flexCheckCheckedDolorAbdo">Dolor Abdominal</label>
+                </div>
+            </div>
+        </div>
+        <hr />
         <div class="form-group">
             @Html.Label("Observación:", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-sm-10">
-                <textarea name="observacion" id="observacion" cols="200" rows="3">
+                <textarea name="observacion" id="observacion" class="form-control">
                 </textarea>
             </div>
         </div>
@@ -257,12 +385,12 @@
         <div class="form-horizontal" style="align-content:center">
             <div class="form-group">
                 <div class="col-md-10 col-xs-offset-6">
-                    <button type="button" class="btn btn-danger btn-sm" id="btnCancelar">
-                        CANCELAR
-                    </button>
                     <button type="submit" class="btn btn-primary btn-sm" id="btnGrabar">
                         GRABAR
                     </button>
+                    @*<button type="button" class="btn btn-danger btn-sm" id="btnCancelar">
+                            CANCELAR
+                        </button>*@
                 </div>
             </div>
         </div>
@@ -271,18 +399,23 @@
     {
         <div class="alert alert-danger">Servicio de Reniec no operativo, por favor ingrese todos los datos del paciente.</div>
     }
+    <div id="dialog-open" style="display: none">
+    </div>
 </form>
 @section Scripts{
     @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Setup.js?updated={0}", new Random().Next(0, 999))))*@
     @Scripts.Render("~/Scripts/bootstrapValidator.min.js")
     @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/Solicitante.js?updated={0}", new Random().Next(0, 999))))
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/CrearOrden.js?updated={0}", new Random().Next(0, 999))))
     <script type="text/javascript">
         $(function () {
             $('[type="date"].max-today').prop('max', function () {
                 return new Date().toJSON().split('T')[0];
             });
+
         });
 
 
@@ -301,23 +434,6 @@
                         }
                     }
                 },
-                FechaRom: {
-                    validators: {
-                        notEmpty: {
-                            enable: true,
-                            message: 'Campo obligatorio.'
-                        },
-                        date: {
-                            format: 'MM/DD/YYYY',
-                            message: 'Formato dd/mm/yyyy'
-                        },
-                        stringLength: {
-                            max: 10,
-                            minlength: 10,
-                            message: 'The Pay Date must be 10 characters long'
-                        }
-                    }
-                },
                 FechaObtencion: {
                     validators: {
                         notEmpty: {
@@ -329,23 +445,7 @@
                             message: 'Formato dd/mm/yyyy'
                         }
                     }
-                },FechaSolicitud: {
-                    validators: {
-                        notEmpty: {
-                            enable: true,
-                            message: 'Campo obligatorio.'
-                        },
-                        date: {
-                            format: 'MM/DD/YYYY',
-                            message: 'Formato dd/mm/yyyy'
-                        },
-                        stringLength: {
-                            max: 10,
-                            minlength: 10,
-                            message: 'The Pay Date must be 10 characters long'
-                        }
-                    }
-                },
+                }
             }
         });
 
@@ -372,33 +472,54 @@
             },
             minLength: 3
         });
-
-        $("#CodigoUnicoEnvio").autocomplete({
+        $("#SolicitanteTextbox").autocomplete({
             source: function (request, response) {
                 $.ajax({
-                    url: URL_BASE + "Orden/GetEstablecimientosNew",
+                    url: URL_BASE + "Solicitante/GetSolicitantes2",
                     type: "POST",
                     dataType: "json",
                     contentType: "application/json; charset=utf-8",
-                    data: "{ 'prefix': '" + request.term + "'}",
+                    data: "{ 'prefix': '" + request.term + "' }",
                     success: function (data) {
                         response($.map(data, function (item) {
-                            return { label: item.Nombre, value: item.IdEstablecimiento };
-                        }))
+                            return { label: item.text, value: item.id };
+                        }));
                     }
-                })
-            },
-            open: function () {
-                $(this).autocomplete('widget').css('z-index', 100);
-                return false;
+                });
             },
             select: function (e, i) {
                 e.preventDefault();
-                $("#hddDatoEESSEnvio").val(i.item.value);
-                $("#CodigoUnicoEnvio").val(i.item.label);
+                $("#solicitante").val(i.item.value);
+                $("#SolicitanteTextbox").val(i.item.label);
             },
             minLength: 3
         });
+        //$("#CodigoUnicoEnvio").autocomplete({
+        //    source: function (request, response) {
+        //        $.ajax({
+        //            url: URL_BASE + "Orden/GetEstablecimientosNew",
+        //            type: "POST",
+        //            dataType: "json",
+        //            contentType: "application/json; charset=utf-8",
+        //            data: "{ 'prefix': '" + request.term + "'}",
+        //            success: function (data) {
+        //                response($.map(data, function (item) {
+        //                    return { label: item.Nombre, value: item.IdEstablecimiento };
+        //                }))
+        //            }
+        //        })
+        //    },
+        //    open: function () {
+        //        $(this).autocomplete('widget').css('z-index', 100);
+        //        return false;
+        //    },
+        //    select: function (e, i) {
+        //        e.preventDefault();
+        //        $("#hddDatoEESSEnvio").val(i.item.value);
+        //        $("#CodigoUnicoEnvio").val(i.item.label);
+        //    },
+        //    minLength: 3
+        //});
         function SeguroSaludSetUp() {
             var tipoSeguroSalud = $("#tipoSeguroSalud").val();
 
@@ -546,13 +667,15 @@
                                 $("#NombrePais").val('');
                             }
                             $("#divReniec").css("display", "block");
-                        //$("divDatosGenerales").css("display", "block");
-                        }                        
+                            //$("divDatosGenerales").css("display", "block");
+                        }
                     }
                 },
             });
         });
-
+        function getchecked(val) {
+            return val.checked ? '1' : '2';
+        }
         $("#btnGrabar").click(function () {
             var isvalidate = $("#FormPreRecepcion")[0].checkValidity();
             if (isvalidate) {
@@ -566,6 +689,7 @@
                 var idestablecimientoOrigen = $('#hddDatoEESSOrigen').val();
                 var establecimientoEnvio = $('#CodigoUnicoEnvio').val();
                 var idestablecimientoEnvio = $('#hddDatoEESSEnvio').val();
+                var solicitante = $('#solicitante').val();
                 var idPaciente = $('#idPaciente').val();
                 var nroOficio = $('#nroOficio').val();
                 var idTipoMuestra = $('#cmbTipoMuestra').val();
@@ -576,14 +700,39 @@
                 var fechaSintomas = $('#FechaIniSintomas').val();
                 var fecNac = $('#fechaNacimiento').val();
 
-                if ($('#nombres').val() == '' || $('#apePaterno').val() == '' || $('#apeMaterno').val() == '' || $('#fecNac').val() == '' ) {
+                var checkPersonal = getchecked(document.getElementById("flexCheckCheckedPersonal"));
+                var checkContacto = getchecked(document.getElementById("flexCheckCheckedContacto"));
+
+                var checkTos = getchecked(document.getElementById("flexCheckCheckedTos"));
+                var checkMalGeneral = getchecked(document.getElementById("flexCheckCheckedMalestarGeneral"));
+                var checkCefalea = getchecked(document.getElementById("flexCheckCheckedCefalea"));
+                var checkDolorPecho = getchecked(document.getElementById("flexCheckCheckedDolorPecho"));
+                var checkDolorGarganta = getchecked(document.getElementById("flexCheckCheckedDolorGarganta"));
+                var checkDifResp = getchecked(document.getElementById("flexCheckCheckedDifResp"));
+                var checkIrriConf = getchecked(document.getElementById("flexCheckCheckedIrriConf"));
+                var checkDolorArti = getchecked(document.getElementById("flexCheckCheckedDolorArti"));
+                var checkCongNasal = getchecked(document.getElementById("flexCheckCheckedCongNasal"));
+                var checkDiarrea = getchecked(document.getElementById("flexCheckCheckedDiarrea"));
+
+                var checkDolorMuscu = getchecked(document.getElementById("flexCheckCheckedDolorMuscu"));
+                var checkFiebre = getchecked(document.getElementById("flexCheckCheckedFiebre"));
+                var checkNauseasVomito = getchecked(document.getElementById("flexCheckCheckedNauseas"));
+                var checkDolorAbdominal = getchecked(document.getElementById("flexCheckCheckedDolorAbdo"));
+
+
+                if ($('#nombres').val() == '' || $('#apePaterno').val() == '' || $('#apeMaterno').val() == '' || $('#fecNac').val() == '') {
                     alert('Datos del paciente insuficientes, por favor completar la información del paciente.');
                     return false;
                 }
-                if ($('#hddDatoEESSEnvio').val() == '' || $('#hddDatoEESSOrigen').val() == '') {
-                    alert('Por favor completar los datos del establecimiento Origen y/o Destino.');
+                if ($('#hddDatoEESSOrigen').val() == '') {
+                    alert('Por favor completar los datos del establecimiento Origen.');
                     return false;
                 }
+                if ($().val() == '') {
+                    alert('Por favor completar los datos del solicitante.');
+                    return false;
+                }
+
                 if (tipoDocumento != 1 || reniec == 0) {
                     if ($('#hddValidacion').val() == '') {
                         if ($('#ActualDepartamento').val() == '' || $('#ActualProvincia').val() == '' || $('#ActualDistrito').val() == '') {
@@ -598,21 +747,35 @@
                             alert('Datos del paciente insuficientes, por favor completar Seguro y/o el Genero del paciente.');
                             return false;
                         }
-                    }    
+                    }
                 }
+
+                if (fechaMuestra < fechaRom) {
+                    alert('La fecha de obtencion no puede ser mayor a la fecha de recepción.');
+                    return false;
+                }
+
+
                 $.ajax({
                     url: URL_BASE + "OrdenCovid/save",
                     cache: false,
                     method: "POST",
                     data: {
                         idTipoMuestra: idTipoMuestra, idPaciente: idPaciente, codificacion: codificacion, nroOficio: nroOficio,
-                        idEstablecimientoEnvio: idestablecimientoEnvio, idEstablecimientoOrigen: idestablecimientoOrigen, fechaRecepcionRom: fechaRom,
+                        idEstablecimientoEnvio: 0, idEstablecimientoOrigen: idestablecimientoOrigen, fechaRecepcionRom: fechaRom,
                         fechaIniSintomas: fechaSintomas, fechaMuestra: fechaMuestra, observacion: Observaciones, Departamento: $('#ActualDepartamento').val(),
                         Provincia: $('#ActualProvincia').val(), Distrito: $('#ActualDistrito').val(), nombres: $('#nombres').val(), ApellidoPaterno: $('#apePaterno').val(),
                         ApellidoMaterno: $('#apeMaterno').val(),
                         direccion: $('#direccion').val(), idPais: $("#idPais").val(), nroDocumento: $('#nroDocumento').val(), tipoDocumento: tipoDocumento,
                         seguro: $('#tipoSeguroSalud').val(), otroseguro: $('#otroSeguroSalud').val(),
-                        celular: $('#celular').val(), fechaNacimiento: fecNac, genero: $('#Sexo').val(), fechasolicitud: $('#FechaSolicitud').val()
+                        celular: $('#celular').val(), fechaNacimiento: fecNac, genero: $('#Sexo').val(),
+                        fechasolicitud: $('#FechaSolicitud').val(), PersonalSalud: checkPersonal, ContactoCovid: checkContacto,
+                        Tos: checkTos, MalGeneral: checkMalGeneral, Cefalea: checkCefalea, DolorPecho: checkDolorPecho,
+                        DolorGarganta: checkDolorGarganta,
+                        DificultadResp: checkDifResp, IrritConfusion: checkIrriConf, DolorArticular: checkDolorArti,
+                        CongNasal: checkCongNasal, DolorMuscular: checkDolorMuscu, NauseasVomito: checkNauseasVomito,
+                        Diarrea: checkDiarrea, DolorAbdominal: checkDolorAbdominal, Solicitante: solicitante,
+                        lugarMuestra: $('#LugarMuestra').val()
                     },
                     success: function (response) {
 
@@ -659,9 +822,10 @@
                         $("#divReniec").css("display", "none");
                         $("#divEditarPaciente").css("display", "none");
                         alert(response);
-                    },
+                    }
                 });
             }
+
         });
 
         $("#NombrePais").autocomplete({
@@ -697,6 +861,15 @@
                 $('#hddDatoEESSEnvio').val("");
                 $('#CodigoUnicoEnvio').val("");
             });
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+            var yyyy = today.getFullYear();
+
+            today = yyyy + '-' + mm + '-' + dd;
+            $('#FechaSolicitud').val(today);
+            $('#FechaObtencion').val(today.toString());
+            $('#FechaRom').val(today.toString());
         });
     </script>
 }

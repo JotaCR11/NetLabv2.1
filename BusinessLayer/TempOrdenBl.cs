@@ -87,13 +87,37 @@ namespace BusinessLayer
 
         //}
 
-        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud)
+        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud, string PersonalSalud, string ContactoCovid)
         {
             using (var TempordenDal = new TempOrdenDal())
             {
                 string res = "";
 
-                string valor= TempordenDal.InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, idusuario,nroOficio, observacion,idEstablecimientoEnvio,idEstablecimientoOrigen,fechaRecepcionRomINS,fechaIniSintomas,fechaObtencion, fechasolicitud);
+                string valor= TempordenDal.InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, idusuario,nroOficio, observacion,idEstablecimientoEnvio,idEstablecimientoOrigen,fechaRecepcionRomINS,fechaIniSintomas,fechaObtencion, fechasolicitud, PersonalSalud, ContactoCovid);
+
+                if (valor == "0")
+                {
+                    res = "No se pudo recepcionar la muestra, código de muestra ya fue utilizado en una orden.";
+                }
+                if (valor == "1")
+                {
+                    res = "Registro Correcto.";
+                }
+                if (valor == "-1")
+                {
+                    res = "Error no controlado, por favor comunicarse con soporte NetLabv2.";
+                }
+                return res;
+            }
+        }
+        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud, string PersonalSalud, string ContactoCovid,string Tos, string MalGeneral, string Cefalea, string DolorPecho, string DolorGarganta, string DificultadResp, string IrritConfusion, string DolorArticular, string CongNasal, string DolorMuscular, string NauseasVomito, string Diarrea, string DolorAbdominal, string Solicitante, string lugarMuestra)
+        {
+            using (var TempordenDal = new TempOrdenDal())
+            {
+                string res = "";
+
+                string valor = TempordenDal.InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, idusuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRomINS, fechaIniSintomas, fechaObtencion, fechasolicitud, PersonalSalud, ContactoCovid,
+                    Tos, MalGeneral, Cefalea, DolorPecho, DolorGarganta, DificultadResp, IrritConfusion, DolorArticular, CongNasal, DolorMuscular, NauseasVomito, Diarrea, DolorAbdominal,Solicitante,lugarMuestra);
 
                 if (valor == "0")
                 {
