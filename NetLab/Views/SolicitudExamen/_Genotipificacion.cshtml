@@ -197,7 +197,7 @@
                                 <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().resultado</td>
                                 <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().fechaResultado</td>
                             </tr>
-                            @if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().codigoMuestra != "")
+                            @if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).Any())
                             {
                                 <tr>
                                     <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().codigoMuestra</td>
@@ -210,9 +210,13 @@
                         <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 2).FirstOrDefault().codigoMuestra" id="CodigoCD4" />
                         <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 2).FirstOrDefault().resultado" id="ResultadoCD4" />
                         <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 2).FirstOrDefault().fechaResultado" id="FechaResultadoCD4" />
-                        <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().codigoMuestra" name="CodigoOrden" />
-                        <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().resultado" id="resultadoCV" />
-                        <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().fechaResultado" id="FechaHoraEmisionCV" />
+
+                        if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).Any())
+                        {
+                            <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().codigoMuestra" name="CodigoOrden" />
+                            <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().resultado" id="resultadoCV" />
+                            <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().fechaResultado" id="FechaHoraEmisionCV" />
+                        }
                     }
 
                 </div>
