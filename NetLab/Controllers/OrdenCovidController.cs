@@ -20,6 +20,48 @@ namespace NetLab.Controllers
 {
     public class OrdenCovidController : ParentController
     {
+        public ActionResult RegistroRapidoCovid()
+        {
+            var listaBl = new ListaBl();
+            var tipoDocumentoList = new List<SelectListItem>();
+
+            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
+                tipoDocumentoList.Add(new SelectListItem
+                {
+                    Text = itemDetalle.Glosa,
+                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
+                });
+
+            //ViewBag.tipoDocumentoList = tipoDocumentoList;
+            ITipoMuestraBl tipoMuestraBl = new TipoMuestraBl();
+
+            List<SelectListItem> tipoMuestraListTmp = new List<SelectListItem>();
+
+            foreach (TipoMuestra tipoMuestra in tipoMuestraBl.GetTiposMuestraByIdExamen(Guid.Parse("C5F591F3-C858-42CA-8CC8-32B42972F13B")))
+                tipoMuestraListTmp.Add(new SelectListItem { Text = tipoMuestra.nombre, Value = Convert.ToString(tipoMuestra.idTipoMuestra) });
+            ViewBag.TipoMuestra = tipoMuestraListTmp;
+
+            var prerecepcion = new MuestraPreRecepcion();
+            prerecepcion.tipoDocumentoList = tipoDocumentoList;
+
+            List<SelectListItem> generoList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.GeneroPersona).ListaDetalle)
+                generoList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.generoList = generoList;
+
+            List<SelectListItem> seguroList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoSeguroSalud).ListaDetalle)
+                seguroList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.seguroList = seguroList;
+
+            prerecepcion.UbigeoActual = new Model.Ubigeo();
+            prerecepcion.UbigeoActual.Id = "      ";
+
+            var pacienteDal = new PacienteDal();
+            prerecepcion.EstadoReniec = pacienteDal.EstadoReniec();
+            
+            return View("CovidRespuestaRapida", prerecepcion);
+        }
         // GET: OrdenCovid
         public ActionResult Index()
         {
@@ -132,7 +174,7 @@ namespace NetLab.Controllers
             return Json(pacienteCovid, JsonRequestBehavior.AllowGet);
         }
         public string save(int idTipoMuestra, Guid idPaciente, string codificacion, string nroOficio, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRom, string fechaIniSintomas, string fechaMuestra, string observacion, string Departamento, string Provincia, string Distrito, string nombres, string ApellidoPaterno, string ApellidoMaterno, string direccion, string idPais, string nroDocumento, string tipoDocumento, string seguro, string otroseguro, string celular, string fechaNacimiento, string genero, string fechasolicitud, string PersonalSalud, string ContactoCovid,
-            string Tos, string MalGeneral, string Cefalea, string DolorPecho, string DolorGarganta, string DificultadResp, string IrritConfusion, string DolorArticular, string CongNasal, string DolorMuscular, string NauseasVomito, string Diarrea, string DolorAbdominal, string Solicitante, string lugarMuestra
+            string Tos, string MalGeneral, string Cefalea, string DolorPecho, string DolorGarganta, string DificultadResp, string IrritConfusion, string DolorArticular, string CongNasal, string DolorMuscular, string NauseasVomito, string Diarrea, string DolorAbdominal, string fiebre, string Solicitante, string lugarMuestra
             )
         {
             string valor = "";
@@ -176,7 +218,7 @@ namespace NetLab.Controllers
                     new PacienteBl().UpdatePacienteCovid(paciente);
 
                 }
-                valor = new TempOrdenBl().InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, Logueado.idUsuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra,fechasolicitud, PersonalSalud, ContactoCovid, Tos, MalGeneral, Cefalea, DolorPecho, DolorGarganta, DificultadResp, IrritConfusion, DolorArticular, CongNasal, DolorMuscular, NauseasVomito, Diarrea, DolorAbdominal, Solicitante, lugarMuestra);
+                valor = new TempOrdenBl().InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, Logueado.idUsuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra,fechasolicitud, PersonalSalud, ContactoCovid, Tos, MalGeneral, Cefalea, DolorPecho, DolorGarganta, DificultadResp, IrritConfusion, DolorArticular, CongNasal, DolorMuscular, NauseasVomito, Diarrea, DolorAbdominal,fiebre, Solicitante, lugarMuestra);
             }
             catch (Exception ex)
             {

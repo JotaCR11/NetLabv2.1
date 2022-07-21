@@ -118,13 +118,13 @@ namespace DataLayer
 
             return objCommand.ExecuteScalar().ToString();
         }
-        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud, string PersonalSalud, string ContactoCovid, string Tos, string MalGeneral, string Cefalea, string DolorPecho, string DolorGarganta, string DificultadResp, string IrritConfusion, string DolorArticular, string CongNasal, string DolorMuscular, string NauseasVomito, string Diarrea, string DolorAbdominal, string Solicitante, string lugarMuestra)
+        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud, string PersonalSalud, string ContactoCovid, string Tos, string MalGeneral, string Cefalea, string DolorPecho, string DolorGarganta, string DificultadResp, string IrritConfusion, string DolorArticular, string CongNasal, string DolorMuscular, string NauseasVomito, string Diarrea, string DolorAbdominal, string fiebre, string Solicitante, string lugarMuestra)
         {
             var objCommand = GetSqlCommand("pNLI_MuestraRecepcionPuntoCovid");
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
             InputParameterAdd.Varchar(objCommand, "codificacion", codificacion);
             InputParameterAdd.Int(objCommand, "idusuario", idusuario);
-            InputParameterAdd.Int(objCommand, "idEstablecimientoEnvio", idEstablecimientoEnvio);
+            InputParameterAdd.Int(objCommand, "idEstablecimientoEnvio", 0);
             InputParameterAdd.Int(objCommand, "idEstablecimientoOrigen", idEstablecimientoOrigen);
             InputParameterAdd.Varchar(objCommand, "fechaRecepcionRomINS", fechaRecepcionRomINS.Substring(0, 10).ToString());
             InputParameterAdd.Varchar(objCommand, "fechaObtencion", fechaObtencion.Substring(0, 10).ToString());
@@ -150,7 +150,8 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "NauseasVomito", NauseasVomito);
             InputParameterAdd.Varchar(objCommand, "Diarrea", Diarrea);
             InputParameterAdd.Varchar(objCommand, "DolorAbdominal", DolorAbdominal);
-            InputParameterAdd.Varchar(objCommand, "Solicitante", Solicitante);
+            InputParameterAdd.Varchar(objCommand, "fiebre", fiebre);
+            InputParameterAdd.Int(objCommand, "Solicitante", int.Parse(Solicitante.ToString()));
             InputParameterAdd.Varchar(objCommand, "LugarMuestra", lugarMuestra);
 
             return objCommand.ExecuteScalar().ToString();
