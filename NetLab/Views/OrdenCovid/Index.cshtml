@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="~/Content/bootstrapValidator.min.css" />
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
-<form id="FormPreRecepcion" runat="server" method="post">
+<form id="FormPreRecepcion2" runat="server" method="post">
     <hr />Identificación del Paciente:
     <div class="form-horizontal">
         <div class="form-group">
@@ -226,8 +226,8 @@
 
             @Html.Label("Establecimiento Origen:", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="ui-autocomplete1 col-sm-3">
-                @Html.TextBox("CodigoUnicoOrigen", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control", placeholder = "Establecimiento Origen", required = "required" })
-                @Html.Hidden("hddDatoEESSOrigen", (string)ViewBag.idEstablecimiento)
+                @Html.TextBox("CodigoUnicoOrigen2", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control", placeholder = "Establecimiento Origen", required = "required" })
+                @Html.Hidden("hddDatoEESSOrigen2", (string)ViewBag.idEstablecimiento)
             </div>
             @Html.Label("Solicitante:", htmlAttributes: new { @class = "control-label col-md-1" })
             <div class="col-sm-3">
@@ -419,7 +419,7 @@
         });
 
 
-        $('#FormPreRecepcion').bootstrapValidator({
+        $('#FormPreRecepcion2').bootstrapValidator({
             feedbackIcons: {
                 valid: 'glyphicon glyphicon-ok',
                 invalid: 'glyphicon glyphicon-remove',
@@ -449,7 +449,7 @@
             }
         });
 
-        $("#CodigoUnicoOrigen").autocomplete({
+        $("#CodigoUnicoOrigen2").autocomplete({
             source: function (request, response) {
                 $.ajax({
                     url: URL_BASE + "Orden/GetEstablecimientosNew",
@@ -467,8 +467,8 @@
             },
             select: function (e, i) {
                 e.preventDefault();
-                $("#hddDatoEESSOrigen").val(i.item.value);
-                $("#CodigoUnicoOrigen").val(i.item.label);
+                $("#hddDatoEESSOrigen2").val(i.item.value);
+                $("#CodigoUnicoOrigen2").val(i.item.label);
             },
             minLength: 3
         });
@@ -677,18 +677,16 @@
             return val.checked ? '1' : '2';
         }
         $("#btnGrabar").click(function () {
-            var isvalidate = $("#FormPreRecepcion")[0].checkValidity();
+            var isvalidate = $("#FormPreRecepcion2")[0].checkValidity();
             if (isvalidate) {
                 event.preventDefault();
-                debugger;
+
                 var reniec = $('#reniec').val();
                 var dni = $('#nroDocumento').val();
                 var tipoDocumento = $('#tipoDocumento').val();
                 var codificacion = $('#codificacion').val();
-                var establecimientoOrigen = $('#CodigoUnicoOrigen').val();
-                var idestablecimientoOrigen = $('#hddDatoEESSOrigen').val();
-                var establecimientoEnvio = $('#CodigoUnicoEnvio').val();
-                var idestablecimientoEnvio = $('#hddDatoEESSEnvio').val();
+                var establecimientoOrigen = $('#CodigoUnicoOrigen2').val();
+                var idestablecimientoOrigen = $('#hddDatoEESSOrigen2').val();
                 var solicitante = $('#solicitante').val();
                 var idPaciente = $('#idPaciente').val();
                 var nroOficio = $('#nroOficio').val();
@@ -724,11 +722,11 @@
                     alert('Datos del paciente insuficientes, por favor completar la información del paciente.');
                     return false;
                 }
-                if ($('#hddDatoEESSOrigen').val() == '') {
+                if ($('#hddDatoEESSOrigen2').val() == '') {
                     alert('Por favor completar los datos del establecimiento Origen.');
                     return false;
                 }
-                if ($().val() == '') {
+                if ($('#solicitante').val() == '') {
                     alert('Por favor completar los datos del solicitante.');
                     return false;
                 }
@@ -774,7 +772,7 @@
                         DolorGarganta: checkDolorGarganta,
                         DificultadResp: checkDifResp, IrritConfusion: checkIrriConf, DolorArticular: checkDolorArti,
                         CongNasal: checkCongNasal, DolorMuscular: checkDolorMuscu, NauseasVomito: checkNauseasVomito,
-                        Diarrea: checkDiarrea, DolorAbdominal: checkDolorAbdominal, Solicitante: solicitante,
+                        Diarrea: checkDiarrea, DolorAbdominal: checkDolorAbdominal, fiebre: checkFiebre, Solicitante: solicitante,
                         lugarMuestra: $('#LugarMuestra').val()
                     },
                     success: function (response) {
@@ -784,7 +782,6 @@
                         $('#apePaterno').val("");
                         $('#apeMaterno').val("");
                         $('#fechaNacimiento').val("");
-                        $('#FechaObtencion').val("");
                         $('#FechaIniSintomas').val("");
 
                         $('#lblSeguro').text("");
@@ -851,15 +848,10 @@
         });
         $(document).ready(function () {
             SeguroSaludSetUp();
-            $("#CodigoUnicoOrigen").on("click", function (e) {
+            $("#CodigoUnicoOrigen2").on("click", function (e) {
                 //$('#idEstablecimiento').find('option:first-child').prop('selected', true).end().trigger('chosen:updated');
                 $('#hddDatoEESSOrigen').val("");
                 $('#CodigoUnicoOrigen').val("");
-            });
-            $("#CodigoUnicoEnvio").on("click", function (e) {
-                //$('#idEstablecimiento').find('option:first-child').prop('selected', true).end().trigger('chosen:updated');
-                $('#hddDatoEESSEnvio').val("");
-                $('#CodigoUnicoEnvio').val("");
             });
             var today = new Date();
             var dd = String(today.getDate()).padStart(2, '0');
