@@ -14,16 +14,16 @@
                 <div class="block">
                     @if (ViewBag.LabInternacional)
                     {
-                        <div class="logos"><img src="~/img/peec/logohonduras.jpeg" alt="" height="80" /></div>
+                    <div>
+                        <div class="logos"><img src="~/img/peec/logohonduras2.jpeg" alt="" height="80" /></div>
+                        <div class="logoops"><img src="~/img/peec/logo_ops2.png" alt="" height="75" /></div>
+                        <div class="logominsa"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
+                    </div>
                     }
-                    @if (!ViewBag.LabInternacional)
+                    else
                     {
                         <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
-                    <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="75" /></div>
-                    }
-                    @if (ViewBag.LabInternacional)
-                    {
-                        <div class="logoops"><img src="~/img/peec/logo_ops.png" alt="" height="75" /></div>
+                        <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="75" /></div>
                     }
                 </div>
             </div>
@@ -54,14 +54,6 @@
         width: 24% !important;
         display: inline-block !important;
     }
-    .logoops {
-        width: 27% !important;
-        display: inline-block !important;
-    }
-    /*.logos img, .logoops img{
-        width: 100% !important;
-        height: 100px !important;
-    }*/
 
     .LogoInstitucional {
         width: auto;
@@ -95,4 +87,26 @@
         clear: both;
         page-break-after: always;
     }
+
+    .logominsa {
+        width: 43% !important;
+        display: inline-block !important;
+        height: 100px;
+        padding-top: 10px !important;
+    }
+
+        .logominsa img {
+            width: 100% !important;
+        }
+
+    .logoops {
+        width: 32% !important;
+        display: inline-block !important;
+        height: 100px;
+        padding-top: 10px !important;
+    }
+
+        .logoops img {
+            width: 100% !important;
+        }
 </style>
