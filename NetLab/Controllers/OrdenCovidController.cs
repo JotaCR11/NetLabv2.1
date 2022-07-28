@@ -59,7 +59,7 @@ namespace NetLab.Controllers
 
             var pacienteDal = new PacienteDal();
             prerecepcion.EstadoReniec = pacienteDal.EstadoReniec();
-            
+
             return View("CovidRespuestaRapida", prerecepcion);
         }
         // GET: OrdenCovid
@@ -105,6 +105,7 @@ namespace NetLab.Controllers
             return View(prerecepcion);
         }
         public JsonResult ValidarPersona(int tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombres, int reniec)
+        //public string ValidarPersona(int tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombres, int reniec)
         {
             var pacienteBl = new PacienteBl();
             var paciente = new Paciente();
@@ -171,7 +172,11 @@ namespace NetLab.Controllers
                 pacienteCovid.idPais = paciente.idPais;
                 pacienteCovid.NombrePais = paciente.NombrePais;
             }
+            //IEnumerable<Paciente> c = (IEnumerable<Paciente>)pacienteCovid;
+
+            //var vReturn = String.Join(",", c.Select(x => x));
             return Json(pacienteCovid, JsonRequestBehavior.AllowGet);
+            //return vReturn;
         }
         public string save(int idTipoMuestra, Guid idPaciente, string codificacion, string nroOficio, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRom, string fechaIniSintomas, string fechaMuestra, string observacion, string Departamento, string Provincia, string Distrito, string nombres, string ApellidoPaterno, string ApellidoMaterno, string direccion, string idPais, string nroDocumento, string tipoDocumento, string seguro, string otroseguro, string celular, string fechaNacimiento, string genero, string fechasolicitud, string PersonalSalud, string ContactoCovid,
             string Tos, string MalGeneral, string Cefalea, string DolorPecho, string DolorGarganta, string DificultadResp, string IrritConfusion, string DolorArticular, string CongNasal, string DolorMuscular, string NauseasVomito, string Diarrea, string DolorAbdominal, string fiebre, string Solicitante, string lugarMuestra
@@ -196,7 +201,7 @@ namespace NetLab.Controllers
                     paciente.tipoSeguroSalud = int.Parse(seguro);
                     paciente.otroSeguroSalud = otroseguro;
                     paciente.Celular1 = celular;
-                    paciente.NroDocumento= nroDocumento;
+                    paciente.NroDocumento = nroDocumento;
                     paciente.Genero = int.Parse(genero);
 
                     idPaciente = new PacienteBl().InsertPaciente(paciente);
@@ -218,7 +223,7 @@ namespace NetLab.Controllers
                     new PacienteBl().UpdatePacienteCovid(paciente);
 
                 }
-                valor = new TempOrdenBl().InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, Logueado.idUsuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra,fechasolicitud, PersonalSalud, ContactoCovid, Tos, MalGeneral, Cefalea, DolorPecho, DolorGarganta, DificultadResp, IrritConfusion, DolorArticular, CongNasal, DolorMuscular, NauseasVomito, Diarrea, DolorAbdominal,fiebre, Solicitante, lugarMuestra);
+                valor = new TempOrdenBl().InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, Logueado.idUsuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra, fechasolicitud, PersonalSalud, ContactoCovid, Tos, MalGeneral, Cefalea, DolorPecho, DolorGarganta, DificultadResp, IrritConfusion, DolorArticular, CongNasal, DolorMuscular, NauseasVomito, Diarrea, DolorAbdominal, fiebre, Solicitante, lugarMuestra);
             }
             catch (Exception ex)
             {

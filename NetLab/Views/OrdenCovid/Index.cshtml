@@ -231,7 +231,7 @@
             </div>
             @Html.Label("Solicitante:", htmlAttributes: new { @class = "control-label col-md-1" })
             <div class="col-sm-3">
-                @Html.TextBox("SolicitanteTextbox", (string)ViewBag.SolicitanteNombre, new { @class = "form-control", placeholder = "Seleccione el Solicitante" })
+                @Html.TextBox("SolicitanteTextbox", (string)ViewBag.SolicitanteNombre, new { @class = "form-control", placeholder = "Seleccione el Solicitante", required = "required" })
                 @Html.Hidden("solicitante", (string)ViewBag.SolicitanteId)
             </div>
             <div class="col-sm-3">
@@ -406,10 +406,9 @@
     @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Setup.js?updated={0}", new Random().Next(0, 999))))*@
     @Scripts.Render("~/Scripts/bootstrapValidator.min.js")
     @Scripts.Render("~/bundles/jqueryval")
-    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/Solicitante.js?updated={0}", new Random().Next(0, 999))))
-    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
+    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))*@
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
-    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/CrearOrden.js?updated={0}", new Random().Next(0, 999))))
+    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/CrearOrden.js?updated={0}", new Random().Next(0, 999))))*@
     <script type="text/javascript">
         $(function () {
             $('[type="date"].max-today').prop('max', function () {
@@ -448,7 +447,11 @@
                 }
             }
         });
-
+        $("#CodigoUnicoOrigen2").on("click", function (e) {
+            //$('#idEstablecimiento').find('option:first-child').prop('selected', true).end().trigger('chosen:updated');
+            $('#hddDatoEESSOrigen2').val("");
+            $('#CodigoUnicoOrigen2').val("");
+        });
         $("#CodigoUnicoOrigen2").autocomplete({
             source: function (request, response) {
                 $.ajax({
@@ -472,6 +475,7 @@
             },
             minLength: 3
         });
+        
         $("#SolicitanteTextbox").autocomplete({
             source: function (request, response) {
                 $.ajax({
@@ -621,28 +625,28 @@
                 cache: false,
                 method: "POST",
                 data: { tipoDocumento: tipoDocumento, nroDocumento: dni, apellidoPaterno: apePate, apellidoMaterno: apeMater, nombres: nombre, reniec: reniec },
-                success: function (response) {
-                    if (response != null) {
-                        if (response.IdPaciente != undefined) {
+                success: function (rdata) {
+                    if (rdata != null) {
+                        if (rdata.IdPaciente != undefined) {
                             $('#hddValidacion').val('1');
-                            var Nombre = response.Nombres;
-                            var Paterno = response.ApellidoPaterno;
-                            var Materno = response.ApellidoMaterno;
-                            var fechaNacimiento = response.FechaNacimiento;
-                            var idPaciente = response.IdPaciente;
+                            var Nombre = rdata.Nombres;
+                            var Paterno = rdata.ApellidoPaterno;
+                            var Materno = rdata.ApellidoMaterno;
+                            var fechaNacimiento = rdata.FechaNacimiento;
+                            var idPaciente = rdata.IdPaciente;
                             $('#idPaciente').val(idPaciente);
                             $('#nombres').val(Nombre);
                             $('#apePaterno').val(Paterno);
                             $('#apeMaterno').val(Materno);
                             $('#fechaNacimiento').val(fechaNacimiento);
 
-                            $('#lblSeguro').text(response.tipoSeguro);
-                            $('#lblcelular').text(response.Celular1);
-                            $('#lblPaisReniec').text(response.NombrePais);
-                            $('#lblDepartamentoReniec').text(response.UbigeoReniec.Departamento);
-                            $('#lblProvinciaReniec').text(response.UbigeoReniec.Provincia);
-                            $('#lblDistritoReniec').text(response.UbigeoReniec.Distrito);
-                            $('#lblDireccionReniec').text(response.DireccionReniec);
+                            $('#lblSeguro').text(rdata.tipoSeguro);
+                            $('#lblcelular').text(rdata.Celular1);
+                            $('#lblPaisReniec').text(rdata.NombrePais);
+                            $('#lblDepartamentoReniec').text(rdata.UbigeoReniec.Departamento);
+                            $('#lblProvinciaReniec').text(rdata.UbigeoReniec.Provincia);
+                            $('#lblDistritoReniec').text(rdata.UbigeoReniec.Distrito);
+                            $('#lblDireccionReniec').text(rdata.DireccionReniec);
 
                             $('#nroDocumento').attr('readonly', true);
                             $('#nombres').attr('readonly', true);
@@ -654,9 +658,9 @@
                             $("#btnLimpiar").attr('readonly', false);
                             $("#btnValidar").attr('readonly', true);
 
-                            if (response.Genero == 1) {
+                            if (rdata.Genero == 1) {
                                 $('#lblGenero').text("MASCULINO");
-                            } if (response.Genero == 2) {
+                            } if (rdata.Genero == 2) {
                                 $('#lblGenero').text("FEMENINO");
                             }
                             if (tipoDocumento == 1) {
@@ -846,13 +850,42 @@
             },
             minLength: 3
         });
+
+       
+        //
+        function LoadSolicitantes() {
+
+            $("#SolicitanteTextbox").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "Solicitante/GetSolicitantes2",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        data: "{ 'prefix': '" + request.term + "' }",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item.text, value: item.id };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#solicitante").val(i.item.value);
+                    $("#SolicitanteTextbox").val(i.item.label);
+                },
+                minLength: 3
+            });
+
+            $("#SolicitanteTextbox").click(function () {
+                document.getElementById("SolicitanteTextbox").value = "";
+                $("#solicitante").val('');
+            });
+        }
         $(document).ready(function () {
             SeguroSaludSetUp();
-            $("#CodigoUnicoOrigen2").on("click", function (e) {
-                //$('#idEstablecimiento').find('option:first-child').prop('selected', true).end().trigger('chosen:updated');
-                $('#hddDatoEESSOrigen').val("");
-                $('#CodigoUnicoOrigen').val("");
-            });
+           
             var today = new Date();
             var dd = String(today.getDate()).padStart(2, '0');
             var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
@@ -862,6 +895,129 @@
             $('#FechaSolicitud').val(today);
             $('#FechaObtencion').val(today.toString());
             $('#FechaRom').val(today.toString());
+
+            //Solicitante
+
+            $("#btnShowPopupSolicitante").on("click", function (e) {
+                e.preventDefault();
+                var url = $(this).attr("href");
+                $("#dialog-open").dialog({
+                    title: "Nuevo Solicitante",
+                    autoOpen: false,
+                    resizable: true,
+                    height: 430,
+                    width: 600,
+                    show: { effect: "drop", direction: "up" },
+                    modal: true,
+                    draggable: true,
+                    open: function () {
+                        $(this).load(url, function () {
+                            agregarEventosPopupSolicitante();
+                        });
+                    },
+                    close: function (event, ui) {
+                        $(this).dialog('close');
+                    }
+                });
+                $("#dialog-open").dialog("open");
+                return false;
+            });
+            LoadSolicitantes();
+           
+            function LoadSolicitantesFn() {
+                $.get(URL_BASE + "Solicitante/LoadSolicitante", function (data) {
+                    //alert(1234);
+                    $("body #divSolicitante").html(data);
+                    LoadSolicitantes();
+                });
+            }
+            function agregarEventosPopupSolicitante() {
+                //debugger;
+                $("#CodigoUnico").autocomplete({
+                    source: function (request, response) {
+                        $.ajax({
+                            url: URL_BASE + "Orden/GetEstablecimientosNew",
+                            type: "POST",
+                            dataType: "json",
+                            contentType: "application/json; charset=utf-8",
+                            data: "{ 'prefix': '" + request.term + "'}",
+                            success: function (data) {
+                                response($.map(data, function (item) {
+
+                                    return { label: item.Nombre, value: item.IdEstablecimiento };
+                                }))
+                            }
+                        })
+                    },
+                    select: function (e, i) {
+                        e.preventDefault();
+                        $("#hddDato").val(i.item.value);
+                        $("#CodigoUnico").val(i.item.label);
+                    },
+                    minLength: 3
+                });
+                $("#btnAgregarSolicitante").on("click", function () {
+                    //debugger;
+                    var Dni = $("#Dni").val();
+                    var codigoColegio = $("#codigoColegio").val();
+                    var ApePat = $("#apellidoPaterno").val();
+                    var ApeMat = $("#apellidoMaterno").val();
+                    var Nombre = $("#Nombres").val();
+                    var Correo = $("#correo").val();
+                    var profesion = $("#cmbProfesion").val();
+                    var telefono = $("#telefono").val();
+                    var laboratorio = $("#hddDato").val();
+
+                    //if (codigoColegio == undefined || codigoColegio == "" || codigoColegio == 0) {
+                    //    jAlert("Ingrese el Código del Colegio Profesional.", "Alerta!");
+                    //    return null;
+                    //}
+                    if (ApePat == undefined || ApePat == "" || ApePat == 0) {
+                        jAlert("Ingrese el Apellido Paterno.", "Alerta!");
+                        return null;
+                    }
+                    if (Nombre == undefined || Nombre == "" || Nombre == 0) {
+                        jAlert("Ingrese el Nombres.", "Alerta!");
+                        return null;
+                    }
+                    if (laboratorio == undefined || laboratorio == "" || laboratorio == 0) {
+                        jAlert("Seleccione Centro de Trabajo", "Alerta!");
+                        return null;
+                    }
+                    $.get(URL_BASE + "Orden/ValidarCodigoColegio?codigoColegio=" + codigoColegio + "&profesion=" + profesion + "&idEstablecimiento=" + laboratorio, function (data) {
+                        if (data == "True") {
+                            jAlert("Código Colegio ya está registrado", "Alerta!");
+                            return null;
+                        }
+                        else {
+                            var datos = "?Dni=" + Dni + "&" +
+                                "codigoColegio=" + codigoColegio + "&" +
+                                "ApePat=" + ApePat + "&" +
+                                "ApeMat=" + ApeMat + "&" +
+                                "Nombre=" + Nombre + "&" +
+                                "Correo=" + Correo + "&" +
+                                "profesion=" + profesion + "&" +
+                                "laboratorio=" + laboratorio + "&" +
+                                "telefono=" + telefono;
+
+                            dpUI.loading.start("Creando ...");
+                            $("#dialog-open").dialog("close");
+                            $.ajax({
+                                url: URL_BASE + "Orden/AddSolicitante" + datos,
+                                cache: false,
+                                method: "GET"
+                            }).done(function (msg) {
+                                LoadSolicitantesFn();
+                            }).fail(function () {
+                                jAlert("Error, por favor comunicarse con el Administrador.", "Error");
+                                dpUI.loading.stop();
+                            }).success(function () {
+                                dpUI.loading.stop();
+                            });
+                        }
+                    });
+                });
+            }
         });
     </script>
 }
