@@ -218,7 +218,7 @@ namespace NetLab.Controllers
             var ordenBl = new ConsultaResultadosBl();
             List<OrdenIngresarResultadoVd> ordenes = new List<OrdenIngresarResultadoVd>();
             ordenes = ordenBl.ConsultaSemaforoResultados(tipoConsulta, EstablecimientoSeleccionado.IdEstablecimiento, fechaDesde, fechaHasta, codigoOrden, codigoMuestra, nroOficio, idEnfermedad, 
-                                                                hdnExamen, nroDocumento, nombrePaciente, apellidoPaciente, apellidoPaciente2, tipoOrden, CSemaforo);
+                                                                hdnExamen, nroDocumento, nombrePaciente, apellidoPaciente, apellidoPaciente2, tipoOrden, CSemaforo, Logueado.idUsuario);
 
             ViewBag.OrdenesList = ordenes;
             Session["CER_Ordenes"] = ordenes;

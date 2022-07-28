@@ -1323,7 +1323,7 @@ namespace DataLayer
             return pacienteList;
         }
 
-        public string BuscarPaciente(string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
+        public string BuscarPaciente(string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre)
         {
             var objCommand = GetSqlCommand("pNLS_ConsultaExternaPacienteLaboratorio");
             InputParameterAdd.Varchar(objCommand, "nroDocumento", nroDocumento);
@@ -1335,11 +1335,12 @@ namespace DataLayer
             return paciente;
         }
 
-        public string ConsultaExternaPaciente(Guid idPaciente, int idEstablecimiento)
+        public string ConsultaExternaPaciente(Guid idPaciente, int idEstablecimiento, int idUsuario)
         {
             var objCommand = GetSqlCommand("pNLS_OrdenConsultaExternaPaciente");
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             string resultado = objCommand.ExecuteScalar().ToString();
             return resultado;
         }

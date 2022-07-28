@@ -2286,7 +2286,7 @@ namespace DataLayer
 
         public List<OrdenIngresarResultadoVd> ConsultaSemaforoResultados(int tipoConsulta, int idEstablecimiento, string fechaDesde, string fechaHasta, string codigoOrden,
             string codigoMuestra, string nroOficio, int idEnfermedad, string idExamen, string nroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno,
-            int tipoOrden, int Semaforo)
+            int tipoOrden, int Semaforo, int idUsuario)
         {
             var listaOrdenes = new List<OrdenIngresarResultadoVd>();
             var cnn = "";
@@ -2319,6 +2319,7 @@ namespace DataLayer
                     comando.Parameters.Add(new SqlParameter("@nombre", System.Data.SqlDbType.VarChar)).Value = nombre;
                     comando.Parameters.Add(new SqlParameter("@tipoOrden", System.Data.SqlDbType.Int)).Value = tipoOrden;
                     comando.Parameters.Add(new SqlParameter("@Semaforo", System.Data.SqlDbType.Int)).Value = Semaforo;
+                    comando.Parameters.Add(new SqlParameter("@idUsuario", System.Data.SqlDbType.Int)).Value = idUsuario;
                     comando.CommandTimeout = 0;
                     try
                     {
