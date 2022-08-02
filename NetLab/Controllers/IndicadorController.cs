@@ -45,6 +45,9 @@ namespace NetLab.Controllers
                 case 4:
                     ViewBag.Examen = "CULTIVO OGAWA";
                     break;
+                case 21:
+                    ViewBag.Examen = "Inmunoblot para Ac de VIH 1 y 2";
+                    break;
                 default:
                     break;
             }
