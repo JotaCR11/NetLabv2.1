@@ -2022,6 +2022,70 @@ namespace DataLayer
             }
             return listaPaciente;
         }
+        /// <summary>
+        /// <Creado_Por:> Juan Muga Rivera</Creado_Por>
+        /// </summary>
+        /// <param name="idPaciente"></param>
+        /// <param name="idUsuario"></param>
+        /// <returns></returns>
+        public List<Paciente> HistorialPacienteMonkeyPox(Guid idPaciente, int idUsuario)
+        {
+            var listaPaciente = new List<Paciente>();
+            var cnn = ConfigurationManager.AppSettings["cnn"];
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_DatosPacienteByNroDocumentoMonkeyPox", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@idPaciente", System.Data.SqlDbType.UniqueIdentifier)).Value = idPaciente;
+                    comando.Parameters.Add(new SqlParameter("@idUsuario", System.Data.SqlDbType.Int)).Value = idUsuario;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Paciente();
+                                obj.Enfermedad = reader["Enfermedad"].ToString();
+                                obj.FechaObtencion = (DateTime)reader["FechaObtencion"];
+                                obj.FechaValidacion = reader["FechaValidado"].ToString();
+                                obj.idExamen = reader["idExamen"].ToString();
+                                obj.Examen = reader["Examen"].ToString();
+                                obj.Componente = reader["Componente"].ToString();
+                                obj.Resultado = reader["Resultado"].ToString();
+                                obj.EESSOrigen = reader["EstablecimientoOrigen"].ToString();
+                                obj.EstablecimientoDestino = reader["EstablecimientoDestino"].ToString();
+                                obj.EstadoResultado = reader["EstatusResultado"].ToString();
+                                obj.idOrden = (Guid)reader["idOrden"];
+                                obj.idEstablecimiento = (int)reader["idLaboratorioDestino"];
+                                obj.EstatusE = (int)reader["EstatusE"];
+                                obj.CodigoOrden = reader["Orden"].ToString();
+                                obj.NroOficio = reader["NroOficio"].ToString();
+                                obj.CriteriosRechazo = reader["CriterioRechazo"].ToString();
+                                obj.TienePruebaRapidaSiscovid = (int)reader["iPruebaRapida"];
+                                obj.FechaRecepROM = reader["FechaRecepcionROM"].ToString();
+                                listaPaciente.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaPaciente;
+        }
     }
 }
 

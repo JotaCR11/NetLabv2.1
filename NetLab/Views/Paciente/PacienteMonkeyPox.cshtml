@@ -1,0 +1,211 @@
+﻿@model PagedList.IPagedList<Model.Paciente>
+@{
+    ViewBag.Title = "Paciente MonkeyPox";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm("PacienteMonkeyPox", "Paciente", FormMethod.Get))
+{
+    <fieldset class="default">
+        <legend class="default">
+            SEGUIMIENTO ORDEN PACIENTE MONKEY POX
+        </legend>
+        <div id="dvBusquedaUsuario">
+            <div class="form-group">
+                <div>
+                    @Html.Label("Tipo de Documento:", new { @class = "-label col-xs-6 col-sm-3 col-md-2 col-lg-1" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @*@Html.DropDownList("tipoDocumento", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control input-sm" })*@
+                    @Html.DropDownList("tipoDocumento", new List<SelectListItem>
+                            {
+                            new SelectListItem{ Text="Ninguno", Value = "0", Selected = true },
+                            new SelectListItem{ Text="DNI", Value = "1" },
+                            new SelectListItem{ Text="Carnet de Extranjeria", Value = "2" },
+                            new SelectListItem{ Text="Pasaporte", Value = "3" },
+                            new SelectListItem{ Text="Menor sin identificar", Value = "4" },
+                            new SelectListItem{ Text="Adulto sin identificar", Value = "7" },
+                            new SelectListItem{ Text="Cedula de identidad", Value = "8" },
+                            new SelectListItem{ Text="Carné de Solicitante de Refugio", Value = "9" },
+                            new SelectListItem{ Text="Permiso Temporal de Permanencia", Value = "10" },
+                            new SelectListItem{ Text="Pasaporte Venezolano", Value = "11" },
+                            new SelectListItem{ Text="DNI - Internacional", Value = "12" },
+                            new SelectListItem{ Text="Carné de Identidad", Value = "13" },
+                            new SelectListItem{ Text="Codigo INPE", Value = "14" },
+                            new SelectListItem{ Text="RUN", Value = "15" }
+                            }, new { @class = "form-control cmbxBusqueda" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                    @Html.Label("Documento:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-3" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.TextBox("nroDocumento", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                </div>
+            </div>
+            <br /><br /><br />
+            <div class="form-group">
+                <div>
+                    @Html.Label("Apellido Paterno:", new { @class = "-label col-xs-6 col-sm-3  col-md-2 col-lg-1" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.TextBox("apellidoPaterno", "", new { @class = "form-control input-sm keypresssearch", autocomplete = "off" })
+                </div>
+                <div>
+                    @Html.Label("Apellido Materno:", new { @class = "-label col-xs-6 col-sm-3  col-md-3 col-lg-1" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.TextBox("apellidoMaterno", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                </div>
+                <div>
+                    @Html.Label("Nombre:", new { @class = "-label col-xs-6 col-sm-3  col-md-3 col-lg-1" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.TextBox("nombre", "", new { @class = "form-control keypresssearch", autocomplete = "off" })
+                </div>
+            </div>
+            <br />
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-5">
+                    <button class="btn btn-primary" id="btnBuscar" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                    <span>
+                        <img src="~/img/001_76.png" title="Debe ingresar mínimo 8 caracteres para búsqueda por Nro. Documento.
+                            Debe ingresar los datos completos para realizar búsqueda por nombres y apellidos." />
+                    </span>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+
+}
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+@if (Model != null && Model.TotalItemCount > 0)
+{
+    <table id="dtPaciente">
+        <thead>
+            <tr>
+                <th>
+                    Tipo de Documento
+                </th>
+                <th>
+                    Número de Documento
+                </th>
+                <th>
+                    Apellido Paterno
+                </th>
+                <th>
+                    Apellido Materno
+                </th>
+                <th>
+                    Nombres
+                </th>
+                <th>Historial de Exámenes del Paciente</th>
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+            <tr data-pruebarapida="@item.TienePruebaRapidaSiscovid">
+                <td>
+                    @Html.DisplayFor(modelItem => item.tipoDocumentoNombre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NroDocumento)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ApellidoPaterno)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ApellidoMaterno)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nombres)
+                </td>
+                <td>
+                    <button type="button" class="btn btn-default btn-block fa fa-user-md" data-target="#HisClinica"
+                            onclick="ShowHisClinico('@item.IdPaciente')"></button>
+                </td>
+            </tr>
+        }
+    </table>
+}
+@*else
+    {
+        <div class="alert alert-danger">@ViewBag.notFound</div>
+    }*@
+
+<div id="HisClinica" class="table-responsive">
+    @Html.Hidden("tipoPage")
+    @if (Model != null && Model.Count > 0)
+    {
+        if (Model[0].Enfermedad != null)
+        {
+            @Html.Partial("_Busqueda", (Model.Paciente)ViewBag.Paciente)
+        }
+
+    }
+
+</div>
+<div id="InfoPruebaRapida" class="table-responsive">
+    @*<div class="alert alert-danger">@ViewBag.notFound</div>*@
+    @Html.Hidden("tipoPage")
+</div>
+
+@section Scripts {
+    <link rel='stylesheet' href='~/Content/dpLoading-2.x-min.css' />
+    <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
+    <script src='~/Scripts/dpLoading-2.x-min.js'></script>
+
+    <script type="text/javascript">
+        function ShowHisClinico(idPaciente) {
+            debugger;
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "Paciente/HistorialPacienteMonkeyPox",
+                data: { page: 1, idPaciente: idPaciente, tipo: 1 },
+                success: function (result) {
+                    /*Cambio el valor del scroll X Y a 100% para que no se mueva el header*/
+                    $('#HisClinica').html(result);
+                    $('#dtPacienteBusqueda').DataTable({
+                        "scrollY": "500px",
+                        "scrollX": "100%",
+                        "scrollCollapse": true
+                    });
+                    $('.dataTables_length').addClass('bs-select');
+                }
+            });
+            console.log("entro");
+
+            return false;
+        }
+
+
+        $(document).ready(function () {
+
+            $('#dtPaciente').DataTable({
+                "scrollCollapse": true
+            });
+            $('.dataTables_length').addClass('bs-select');
+            validarfiltrosbusqueda();
+                $(".keypresssearch").keyup(function () {
+                    validarfiltrosbusqueda();
+                });
+        });
+
+            function validarfiltrosbusqueda() {
+                var nd = $("#nroDocumento").val();
+                var ap = $("#apellidoPaterno").val();
+                var am = $("#apellidoMaterno").val();
+                var nm = $("#nombre").val();
+                var disabled = true;
+                if (nd.trim().length > 7 || ap.trim().length > 2 || am.trim().length > 2 || nm.trim().length > 2) {
+                    disabled = false;
+                }
+
+                $('#btnBuscar').prop('disabled', disabled);
+            }
+    </script>
+}
