@@ -1132,7 +1132,6 @@
     <Content Include="Views\ProcesoDesatendido\RegistroPacientes.cshtml" />
     <Content Include="Views\ProtocoloLaboratorio\Protocolo.cshtml" />
     <Content Include="Views\RecepcionMuestraKobo\Index.cshtml" />
-    <Content Include="Views\ReporteResultados\PeedHeader.html" />
     <Content Include="Views\ReporteResultados\PrintFooter.html" />
     <Content Include="Views\ReporteResultados\PrintHeader.html" />
     <Content Include="Web.config">
@@ -1633,6 +1632,7 @@
     <Content Include="Views\ConsultaResultados\ConsultaResultadosPlanillaMTC.cshtml" />
     <Content Include="Views\ResultadosAnalisis\MuestrasSecuenciacionSarsCov.cshtml" />
     <Content Include="Views\OrdenCovid\CovidRespuestaRapida.cshtml" />
+    <Content Include="Views\Paciente\PacienteMonkeyPox.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
