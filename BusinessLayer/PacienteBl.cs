@@ -763,5 +763,12 @@ namespace BusinessLayer
                 return pacienteDal.BuscarHistorialPacientePlanillaMTC(tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno, nombre, idUsuario);
             }
         }
+        public List<Paciente> HistorialPacienteMonkeyPox(Guid idPaciente, int idUsuario)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.HistorialPacienteMonkeyPox(idPaciente, idUsuario);
+            }
+        }
     }
 }
