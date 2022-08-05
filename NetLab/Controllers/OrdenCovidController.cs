@@ -231,5 +231,56 @@ namespace NetLab.Controllers
             }
             return valor;
         }
+        public string saveCovidINS(int idTipoMuestra, Guid idPaciente, string codificacion, string nroOficio, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRom, string fechaIniSintomas, string fechaMuestra, string observacion, string Departamento, string Provincia, string Distrito, string nombres, string ApellidoPaterno, string ApellidoMaterno, string direccion, string idPais, string nroDocumento, string tipoDocumento, string seguro, string otroseguro, string celular, string fechaNacimiento, string genero, string fechasolicitud)
+        {
+            string valor = "";
+            try
+            {
+                var paciente = new Paciente();
+                if (idPaciente == Guid.Empty)
+                {
+                    paciente.Nombres = nombres;
+                    paciente.ApellidoMaterno = ApellidoMaterno;
+                    paciente.ApellidoPaterno = ApellidoPaterno;
+                    paciente.UbigeoActual = new Model.Ubigeo() { Departamento = Departamento, Provincia = Provincia, Distrito = Distrito };
+                    paciente.UbigeoReniec = new Model.Ubigeo() { Departamento = Departamento, Provincia = Provincia, Distrito = Distrito };
+                    paciente.DireccionActual = direccion;
+                    paciente.DireccionReniec = direccion;
+                    paciente.idPais = int.Parse(idPais);
+                    paciente.TipoDocumento = int.Parse(tipoDocumento);
+                    paciente.FechaNacimiento = DateTime.Parse(fechaNacimiento);
+                    paciente.tipoSeguroSalud = int.Parse(seguro);
+                    paciente.otroSeguroSalud = otroseguro;
+                    paciente.Celular1 = celular;
+                    paciente.NroDocumento = nroDocumento;
+                    paciente.Genero = int.Parse(genero);
+
+                    idPaciente = new PacienteBl().InsertPaciente(paciente);
+                    //
+                }
+                else
+                {
+                    paciente.IdPaciente = idPaciente;
+                    if (!string.IsNullOrWhiteSpace(Departamento) && !string.IsNullOrWhiteSpace(Provincia) && !string.IsNullOrWhiteSpace(Distrito) && !string.IsNullOrWhiteSpace(direccion))
+                    {
+                        paciente.UbigeoActual = new Model.Ubigeo() { Departamento = Departamento, Provincia = Provincia, Distrito = Distrito };
+                        paciente.DireccionActual = direccion;
+                    }
+                    paciente.idPais = int.Parse(idPais);
+                    paciente.tipoSeguroSalud = string.IsNullOrWhiteSpace(seguro) ? -1 : int.Parse(seguro.ToString());
+                    paciente.otroSeguroSalud = otroseguro;
+                    paciente.Celular1 = celular;
+
+                    new PacienteBl().UpdatePacienteCovid(paciente);
+
+                }
+                valor = new TempOrdenBl().InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, Logueado.idUsuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra, fechasolicitud);
+            }
+            catch (Exception ex)
+            {
+                valor = ex.Message;
+            }
+            return valor;
+        }
     }
 }

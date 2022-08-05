@@ -98,7 +98,7 @@ namespace DataLayer
         //    ExecuteNonQuery(objCommand);
         //}
 
-        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud, string PersonalSalud, string ContactoCovid)
+        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud)
         {
             var objCommand = GetSqlCommand("pNLI_MuestraRecepcionCovid");
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
@@ -113,8 +113,6 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "observacion", observacion);
             InputParameterAdd.Int(objCommand, "idTipoMuestra", idTipoMuestra);
             InputParameterAdd.Varchar(objCommand, "fechasolicitud", fechasolicitud);
-            InputParameterAdd.Varchar(objCommand, "PersonalSalud", PersonalSalud);
-            InputParameterAdd.Varchar(objCommand, "ContactoCovid", ContactoCovid);
 
             return objCommand.ExecuteScalar().ToString();
         }

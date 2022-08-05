@@ -87,13 +87,13 @@ namespace BusinessLayer
 
         //}
 
-        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud, string PersonalSalud, string ContactoCovid)
+        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud)
         {
             using (var TempordenDal = new TempOrdenDal())
             {
                 string res = "";
 
-                string valor= TempordenDal.InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, idusuario,nroOficio, observacion,idEstablecimientoEnvio,idEstablecimientoOrigen,fechaRecepcionRomINS,fechaIniSintomas,fechaObtencion, fechasolicitud, PersonalSalud, ContactoCovid);
+                string valor= TempordenDal.InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, idusuario,nroOficio, observacion,idEstablecimientoEnvio,idEstablecimientoOrigen,fechaRecepcionRomINS,fechaIniSintomas,fechaObtencion, fechasolicitud);
 
                 if (valor == "0")
                 {
