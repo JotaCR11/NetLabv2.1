@@ -87,6 +87,7 @@ namespace Model
 
         public List<Metodo> Metodos { get; set; }
         public int OcultaResultado { get; set; }
+        public int idLaboratorioDestino { get; set; }
     }
 
     [Serializable]

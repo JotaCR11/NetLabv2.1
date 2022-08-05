@@ -54,7 +54,7 @@
 </div>
 
 
-@using (Html.BeginForm("ImprimirResultado", "ReporteResultados", new { Model.idOrden, idLaboratorio = Model.IdLaboratorioDestino }, FormMethod.Post, new { id = "frmImprimirResultado", target = "_blank" }))
+@using (Html.BeginForm("ImprimirResultado", "ReporteResultados", new { Model.idOrden, idLaboratorio = Model.resultadosList.FirstOrDefault().idLaboratorioDestino }, FormMethod.Post, new { id = "frmImprimirResultado", target = "_blank" }))
 {
     @Html.AntiForgeryToken()
 

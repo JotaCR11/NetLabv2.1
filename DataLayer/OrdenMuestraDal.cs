@@ -1777,7 +1777,7 @@ namespace DataLayer
         /// </summary>
         /// <param name="resultados"></param>
         /// <param name="idUsuario"></param>
-        public void RegistrarResultadosOrdenAnalito(List<OrdenResultadoAnalito> resultados, int idUsuario)
+        public void RegistrarResultadosOrdenAnalito(List<OrdenResultadoAnalito> resultados, int idUsuario, int idLaboratorioLogueado = 0)
         {
             try
             {
@@ -1794,6 +1794,7 @@ namespace DataLayer
                     InputParameterAdd.Varchar(objCommand, "interpretacion", item.interpretacion);
                     InputParameterAdd.Int(objCommand, "RegistraryFinalizar", item.RegistroyFinalizacion);
                     InputParameterAdd.Int(objCommand, "idPlataforma", item.Plataforma);
+                    InputParameterAdd.Int(objCommand, "idLaboratorioLogueado", idLaboratorioLogueado);
                     //InputParameterAdd.DateTime(objCommand, "fecharesultado", item.fecharesultado);
                     ExecuteNonQuery(objCommand);
                 }

@@ -191,11 +191,11 @@ namespace BusinessLayer
         /// </summary>
         /// <param name="resultados"></param>
         /// <param name="idUsuario"></param>
-        public void RegistrarResultadosOrdenAnalito(List<OrdenResultadoAnalito> resultados, int idUsuario)
+        public void RegistrarResultadosOrdenAnalito(List<OrdenResultadoAnalito> resultados, int idUsuario, int idLaboratorioLogueado = 0)
         {
             using (var ordenMuestraDal = new OrdenMuestraDal())
             {
-                ordenMuestraDal.RegistrarResultadosOrdenAnalito(resultados, idUsuario);
+                ordenMuestraDal.RegistrarResultadosOrdenAnalito(resultados, idUsuario, idLaboratorioLogueado);
             }
         }
         /// <summary>
