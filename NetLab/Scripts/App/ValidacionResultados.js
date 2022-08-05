@@ -1637,7 +1637,8 @@ function GuardarEditEESSOrigen(idOrden,idOrdenExamen) {
         success: function (response) {
             jAlert("Se editó el Establecimiento de Origen satisfactoriamente", "¡Alerta!", function () {
                 $("#btnGuardarEditEESSOrigen").removeAttr("disabled");
-                location.reload(true);
+                //location.reload(true);
+                Alert
             });
             //$("#btnBuscar.btnbuscarindex").click();
         }

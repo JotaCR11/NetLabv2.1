@@ -115,7 +115,7 @@ namespace DataLayer
         /// <returns></returns>
         public void InsertOrdenAnalista(string datos, int idUsuario, int idEstablecimiento)
         {
-            var objCommand2 = GetSqlCommand("pNLI_InsertarNuevoExamenAnalista");
+            var objCommand2 = GetSqlCommand("pNLI_InsertarNuevoExamenAnalista2");
             InputParameterAdd.Varchar(objCommand2, "Lista", datos);
             InputParameterAdd.Int(objCommand2, "idUsuario", idUsuario);
             InputParameterAdd.Int(objCommand2, "idEstablecimiento", idEstablecimiento);
