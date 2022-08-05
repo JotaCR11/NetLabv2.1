@@ -423,7 +423,7 @@
                         }
                     </td>
                     <td>
-                        @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "ResultadosAnalisis", new { id = item.idOrden, codigoMuestra = item.codigoMuestra,idOrdenExamen = item.idOrdenExamen }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden, codigoMuestra = item.codigoMuestra, idOrdenExamen = item.idOrdenExamen })
+                        @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "ResultadosAnalisis", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
                     </td>
                 </tr>
             }

@@ -1633,7 +1633,6 @@
     <Content Include="Views\ConsultaResultados\ConsultaResultadosPlanillaMTC.cshtml" />
     <Content Include="Views\ResultadosAnalisis\MuestrasSecuenciacionSarsCov.cshtml" />
     <Content Include="Views\OrdenCovid\CovidRespuestaRapida.cshtml" />
-    <Content Include="Views\Paciente\PacienteMonkeyPox.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

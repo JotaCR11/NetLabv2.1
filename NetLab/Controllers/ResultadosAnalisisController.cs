@@ -875,7 +875,7 @@ namespace NetLab.Controllers
         /// Modificación: Se agregaron comentarios.
         /// </summary>
         /// <returns></returns>
-        public ActionResult ShowPopupNuevoEnfermedadExamen(string idOrden, string codigoMuestra, string idOrdenExamen)
+        public ActionResult ShowPopupNuevoEnfermedadExamen(Guid idOrden)
         {
             var ordenExamenListAgregados = new List<OrdenExamen>();
 
