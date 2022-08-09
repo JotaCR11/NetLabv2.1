@@ -404,7 +404,7 @@ namespace Core.Dominio.Repositorios
                                     .Include(x => x.Panel)
                                     .Include(x => x.Panel.Evaluacion)
                                     .Include(x => x.Panel.Evaluacion.EstablecimientoEvaluador)
-                                    .Where(x => x.Estado == 1 && x.Panel.Evaluacion.EstablecimientoEvaluador.IdEstablecimiento == idEstablecimientoSeleccionado && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
+                                    .Where(x => x.Estado == 1 && x.Panel.Evaluacion.IdLaboratorioEvaluador == idEstablecimientoSeleccionado && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
                                     .OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
 
                     //items.ForEach(item =>

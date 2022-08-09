@@ -22,10 +22,11 @@
         <div id="header" class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
             @if (Model.Internacional)
             {
-                <div>
-                    <div class="logos"><img src="~/img/peec/logohonduras2.jpeg" alt="" height="80" /></div>
-                    <div class="logoops"><img src="~/img/peec/logo_ops2.png" alt="" height="75" /></div>
-                </div>
+            <div>
+                <div class="logos"><img src="~/img/peec/logohonduras2.jpeg" alt="" height="80" /></div>
+                <div class="logoops"><img src="~/img/peec/logo_ops2.png" alt="" height="75" /></div>
+                <div class="logominsa"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
+            </div>
             }
             else
             {
@@ -48,7 +49,7 @@
 
         <div class="page-header" style="text-align: center !important;">
             <h3 style="text-align: center !important;">
-                REPORTE GENERAL DEL PROGRAMA DE EVALUACIÓN EXTERNA DEL DESEMPEÑO (PEED)<br />
+                REPORTE GENERAL DEL PROGRAMA DE EVALUACIÓN EXTERNA DEL DESEMPEÑO (PEEC)<br />
                 EN EL DIAGNÓSTICO POR GOTA GRUESA Y FROTIS DE MALARIA<br />
                 POR COLORACIÓN GIEMSA
             </h3>
@@ -183,7 +184,7 @@
                                 fill: true,
                             },
                             options: {
-                                title: { display: true, text: 'Resultado' },
+                                title: { display: true, text: 'Concordancia de Resultado' },
                                 legend: { display: true, position: 'bottom' },
                                 scales: {
                                     yAxes: [{
@@ -216,7 +217,7 @@
                                 fill: true,
                             },
                             options: {
-                                title: { display: true, text: 'Resultado' },
+                                title: { display: true, text: 'Concordancia de Especie' },
                                 legend: { display: true, position: 'bottom' },
                                 scales: {
                                     yAxes: [{
@@ -249,7 +250,7 @@
                                 fill: true,
                             },
                             options: {
-                                title: { display: true, text: 'Resultado' },
+                                title: { display: true, text: 'Concordancia de Estadio' },
                                 legend: { display: true, position: 'bottom' },
                                 scales: {
                                     yAxes: [{
@@ -282,7 +283,7 @@
                                 fill: true,
                             },
                             options: {
-                                title: { display: true, text: 'Resultado' },
+                                title: { display: true, text: 'Concordancia de Densidad' },
                                 legend: { display: true, position: 'bottom' },
                                 scales: {
                                     yAxes: [{
