@@ -6369,7 +6369,6 @@
     <Content Include="Views\ResultadosAnalisis\RegistroResultadoAnalista.cshtml" />
     <Content Include="Views\SolicitudExamen\NuevoPaciente.cshtml" />
     <Content Include="Views\Indicador\IndicadorOportunidadEstablecimiento.cshtml" />
-    <Content Include="Views\PEED\ResultadosPorPanel.cshtml" />
     <Content Include="Views\PEED\ResultadosPorEvaluacion.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaResultadosPlanillaMTC.cshtml" />
     <Content Include="Views\ResultadosAnalisis\MuestrasSecuenciacionSarsCov.cshtml" />
@@ -6377,6 +6376,7 @@
     <Content Include="Views\DashboardGenExpert\HeaderPDF.cshtml" />
     <Content Include="Views\DashboardGenExpert\Index.cshtml" />
     <Content Include="Views\DashboardGenExpert\ReporteGenExpert.cshtml" />
+    <Content Include="Views\Paciente\PacienteMonkeyPox.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

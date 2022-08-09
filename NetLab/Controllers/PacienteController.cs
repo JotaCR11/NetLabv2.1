@@ -1069,7 +1069,7 @@ namespace NetLab.Controllers
         {
             PacienteDal dal = new PacienteDal();
             string paciente = "";
-            paciente = dal.BuscarPaciente(nroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
+            paciente = dal.BuscarPaciente(nroDocumento, apellidoPaterno, apellidoMaterno, nombre);
             return paciente;
         }
 
@@ -1077,7 +1077,7 @@ namespace NetLab.Controllers
         {
             PacienteDal dal = new PacienteDal();
             string resultado = "";
-            resultado = dal.ConsultaExternaPaciente(idPaciente,EstablecimientoSeleccionado.IdEstablecimiento);
+            resultado = dal.ConsultaExternaPaciente(idPaciente,EstablecimientoSeleccionado.IdEstablecimiento, Logueado.idUsuario);
             return resultado;
         }
 

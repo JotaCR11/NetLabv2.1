@@ -182,12 +182,12 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
         /// Modificación: Se agregaron comentarios.
         public List<OrdenIngresarResultadoVd> ConsultaSemaforoResultados(int tipoConsulta, int idEstablecimiento, string fechaDesde, string fechaHasta, string codigoOrden,
         string codigoMuestra, string nroOficio, int idEnfermedad, string idExamen, string nroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno,
-        int tipoOrden, int Semaforo)
+        int tipoOrden, int Semaforo, int idUsuario)
         {
             using (var ordenDal = new OrdenDal())
             {
                 return ordenDal.ConsultaSemaforoResultados(tipoConsulta, idEstablecimiento, fechaDesde, fechaHasta, codigoOrden, codigoMuestra, nroOficio, idEnfermedad, idExamen,
-                    nroDocumento, nombre, apellidoPaterno, apellidoMaterno, tipoOrden, Semaforo);
+                    nroDocumento, nombre, apellidoPaterno, apellidoMaterno, tipoOrden, Semaforo, idUsuario);
             }
         }
 

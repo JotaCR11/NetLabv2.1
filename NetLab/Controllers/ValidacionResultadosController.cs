@@ -177,7 +177,7 @@ namespace NetLab.Controllers
 
             var orden = resultadotBl.GetOrdenById(id, idOrdenExamen,idEstablecimiento, Logueado.idUsuario);
 
-            orden.IdLaboratorioDestino = idEstablecimiento;
+            //orden.IdLaboratorioDestino = idEstablecimiento;
 
             if (tipoValidacion == "0")//TipoValidacionResultado.PorValidar)
             {
@@ -500,7 +500,7 @@ namespace NetLab.Controllers
                     lista.Add(analito);
                 }
 
-                ordenBl.RegistrarResultadosOrdenAnalito(lista, Logueado.idUsuario);
+                ordenBl.RegistrarResultadosOrdenAnalito(lista, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
 
                 var detalle = new List<OrdenResultadoAnalito>();
                 OrdenResultadoAnalito analitoDetalle = null;

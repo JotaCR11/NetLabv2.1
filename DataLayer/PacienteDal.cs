@@ -900,7 +900,7 @@ namespace DataLayer
                 InputParameterAdd.Guid(objCommand, "idPaciente", solicitud.Paciente.IdPaciente);
                 InputParameterAdd.Int(objCommand, "idCriterio", solicitud.Criterio);
                 InputParameterAdd.Int(objCommand, "idEstablecimiento", solicitud.Establecimiento.IdEstablecimiento);
-                if (solicitud.Criterio == 1 || solicitud.Criterio == 2)
+                if (solicitud.Criterio == 1 || solicitud.Criterio == 2 || solicitud.Criterio == 6)
                 {
                     InputParameterAdd.Varchar(objCommand, "CodigoMuestra", solicitud.datosSolicitudExamen.Where(x=>x.tipoExamenVih==1).FirstOrDefault().codigoMuestra);
                     InputParameterAdd.Varchar(objCommand, "fechaResultado", solicitud.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().fechaResultado);
@@ -1323,7 +1323,7 @@ namespace DataLayer
             return pacienteList;
         }
 
-        public string BuscarPaciente(string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
+        public string BuscarPaciente(string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre)
         {
             var objCommand = GetSqlCommand("pNLS_ConsultaExternaPacienteLaboratorio");
             InputParameterAdd.Varchar(objCommand, "nroDocumento", nroDocumento);
@@ -1335,11 +1335,12 @@ namespace DataLayer
             return paciente;
         }
 
-        public string ConsultaExternaPaciente(Guid idPaciente, int idEstablecimiento)
+        public string ConsultaExternaPaciente(Guid idPaciente, int idEstablecimiento, int idUsuario)
         {
             var objCommand = GetSqlCommand("pNLS_OrdenConsultaExternaPaciente");
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             string resultado = objCommand.ExecuteScalar().ToString();
             return resultado;
         }
