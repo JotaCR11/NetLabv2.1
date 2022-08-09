@@ -56,5 +56,12 @@ namespace BusinessLayer
                 return Indicador.GetOportunidadResultadoxEstablecimiento(fechaDesde, fechaHasta, idExamenAgrupado, idLaboratorio);
             }
         }
+        public ReporteGenExpertTotal GetReporteGenExpert(string Anio, string mesInicio, string mesFin, string Region, string Establecimiento)
+        {
+            using (var Indicador = new IndicadorDal())
+            {
+                return Indicador.GetReporteGenExpert(Anio, mesInicio, mesFin, Region, Establecimiento);
+            }
+        }
     }
 }

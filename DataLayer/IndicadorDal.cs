@@ -287,5 +287,116 @@ namespace DataLayer
             }
             return OportunidadResultadoList;
         }
+        public ReporteGenExpertTotal GetReporteGenExpert(string Anio, string mesInicio, string mesFin, string Region, string Establecimiento)
+        {
+            var objCommand = GetSqlCommand("pNLS_TBCGenExpertIndicadorGeneral");
+            InputParameterAdd.Varchar(objCommand, "Anio", Anio);
+            InputParameterAdd.Varchar(objCommand, "MesInicio", mesInicio);
+            InputParameterAdd.Varchar(objCommand, "MesFin", mesFin);
+            InputParameterAdd.Varchar(objCommand, "Region", Region);
+            InputParameterAdd.Varchar(objCommand, "Establecimiento", Establecimiento);
+            DataSet dataSet = ExecuteDataSet(objCommand);
+
+
+            DataTable dataTable = dataSet.Tables[0];
+            DataTable reporteDisa = dataSet.Tables[1];
+            DataTable reporteEESS = dataSet.Tables[2];
+            DataTable reporteEficiencia = dataSet.Tables[3];
+
+            var GetReporteGenExpert = new ReporteGenExpertTotal();
+            List<ReporteGenExpert> GetReporteGenExpertList = new List<ReporteGenExpert>();
+
+            foreach (DataRow row in dataTable.Rows)
+            {
+                ReporteGenExpert xReporteGenExpert = new ReporteGenExpert
+                {
+                    id = Converter.GetInt(row, "id"),
+                    Departamento = Converter.GetString(row, "Departamento"),
+                    Disa = Converter.GetString(row, "Disa"),
+                    Establecimiento = Converter.GetString(row, "Establecimiento"),
+                    Mes = Converter.GetString(row, "Mes"),
+                    iMes = Converter.GetInt(row, "iMes"),
+                    totalProcesado = Converter.GetInt(row, "totalProcesado"),
+                    totalRifDetectada = Converter.GetInt(row, "totalRifDetectada"),
+                    RifDetectada = Converter.GetString(row, "RifDetectada"),
+                    totalRifNoDet = Converter.GetInt(row, "totalRifNoDet"),
+                    RifNoDetectada = Converter.GetString(row, "RifNoDetectada"),
+                    totalRifIndet = Converter.GetInt(row, "totalRifIndet"),
+                    RifIndeterminada = Converter.GetString(row, "RifIndeterminada"),
+                    totalMTBNoDetec = Converter.GetInt(row, "totalMTBNoDetec"),
+                    MtbNoDetectado = Converter.GetString(row, "MtbNoDetectado"),
+                    totalError = Converter.GetInt(row, "totalError"),
+                    Error = Converter.GetString(row, "Error"),
+                    totalInvalido = Converter.GetInt(row, "totalInvalido"),
+                    Invalido = Converter.GetString(row, "Invalido"),
+                    totalSinRes = Converter.GetInt(row, "totalSinRes"),
+                    SinResultado = Converter.GetString(row, "SinResultado"),
+                    TasaPositividadMTB = Converter.GetString(row, "TasaPositividadMTB"),
+                    TasaResisRif = Converter.GetString(row, "TasaResisRif"),
+                    TasaPruebaFalla = Converter.GetString(row, "TasaPruebaFalla"),
+                    Eficiencia = Converter.GetString(row, "eficiencia"),
+                    nroPruebasEquipo = Converter.GetInt(row, "nroPruebasEquipo"),
+                };
+                GetReporteGenExpertList.Add(xReporteGenExpert);
+            }
+
+            List<ReporteGenExpertDisa> GetReporteGenExperDisatList = new List<ReporteGenExpertDisa>();
+
+            foreach (DataRow row in reporteDisa.Rows)
+            {
+                ReporteGenExpertDisa xReporteGenExpertDisa = new ReporteGenExpertDisa
+                {
+                    Disa = Converter.GetString(row, "Disa"),
+                    Mes = Converter.GetString(row, "Mes"),
+                    iMes = Converter.GetInt(row, "iMes"),
+                    totalProcesado = Converter.GetInt(row, "Total")
+                };
+                GetReporteGenExperDisatList.Add(xReporteGenExpertDisa);
+            }
+
+            List<ReporteGenExpertEstablecimiento> GetReporteGenExperEESSList = new List<ReporteGenExpertEstablecimiento>();
+
+            foreach (DataRow row in reporteEESS.Rows)
+            {
+                ReporteGenExpertEstablecimiento xReporteGenExpertEESS = new ReporteGenExpertEstablecimiento
+                {
+                    Establecimiento = Converter.GetString(row, "Establecimiento"),
+                    Mes = Converter.GetString(row, "Mes"),
+                    iMes = Converter.GetInt(row, "iMes"),
+                    totalProcesado = Converter.GetInt(row, "Total")
+                };
+                GetReporteGenExperEESSList.Add(xReporteGenExpertEESS);
+            }
+
+            List<ReporteGenExpertEficiencia> GetReporteGenExpertEficienciaList = new List<ReporteGenExpertEficiencia>();
+            foreach (DataRow row in reporteEficiencia.Rows)
+            {
+                ReporteGenExpertEficiencia xReporteGenExpertEficiencia = new ReporteGenExpertEficiencia
+                {
+                    Disa = Converter.GetString(row, "disa"),
+                    Establecimiento = Converter.GetString(row, "Establecimiento"),
+                    anio = Converter.GetInt(row, "Anio"),
+                    Enero = Converter.GetString(row, "Enero"),
+                    Febrero = Converter.GetString(row, "Febrero"),
+                    Marzo = Converter.GetString(row, "Marzo"),
+                    Abril = Converter.GetString(row, "Abril"),
+                    Mayo = Converter.GetString(row, "Mayo"),
+                    Junio = Converter.GetString(row, "Junio"),
+                    Julio = Converter.GetString(row, "Julio"),
+                    Agosto = Converter.GetString(row, "Agosto"),
+                    Septiembre = Converter.GetString(row, "Septiembre"),
+                    Octubre = Converter.GetString(row, "Octubre"),
+                    Noviembre = Converter.GetString(row, "Noviembre"),
+                    Diciembre = Converter.GetString(row, "Diciembre"),
+                };
+                GetReporteGenExpertEficienciaList.Add(xReporteGenExpertEficiencia);
+            }
+            GetReporteGenExpert.ReporteGenExpert = GetReporteGenExpertList;
+            GetReporteGenExpert.ReporteGenExpertDisa = GetReporteGenExperDisatList;
+            GetReporteGenExpert.ReporteGenExpertEESS = GetReporteGenExperEESSList;
+            GetReporteGenExpert.ReporteGenExpertEficiencia = GetReporteGenExpertEficienciaList;
+
+            return GetReporteGenExpert;
+        }
     }
 }
