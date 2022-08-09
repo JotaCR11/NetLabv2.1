@@ -1,0 +1,194 @@
+﻿
+@{
+    Layout = null;
+    var contador = ((Dictionary<string, Dictionary<string, string>>)ViewBag.DatoValores).First().Value.Count;
+    var valores = ((Dictionary<string, Dictionary<string, string>>)ViewBag.DatoValores).OrderBy(x => x.Key).SelectMany(x => x.Value).ToList();
+    var datavalores = ((Dictionary<string, Dictionary<string, string>>)ViewBag.DatoValores);
+    var datasumas = ((Dictionary<string, Dictionary<string, string>>)ViewBag.DatoValores).Select(s => s.Value).ToList();
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Reporte GenExpert</title>
+    <link rel="stylesheet" type="text/css" href="~/Content/resultados.css" />
+
+    <link href="~/Content/TemplateGenExpert/Vendors/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <link href="~/Content/TemplateGenExpert/Vendors/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/TemplateGenExpert/Vendors/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
+
+
+</head>
+<body class="MarcaAgua">
+    <br />
+    <div class="container">
+        <fieldset class="default">
+            <legend> </legend>
+            <div class="row" style="font-family:'Times New Roman', Times, serif;">
+                <div class="tile_count">
+                    <div class="col-md-3 col-sm-8  tile_stats_count">
+                        <span class="count_top"><i class="fa fa-calendar-check-o"></i> Año: @ViewBag.Anio</span>
+                        <span class="count_top"><i class="fa fa-calendar-check-o"></i> Mes: @ViewBag.MesDesde - @ViewBag.MesHasta</span>
+                    </div>
+                    <div class="col-md-9 col-sm-14  tile_stats_count">
+
+                    </div>
+                    <div class="col-md-12 col-sm-24  tile_stats_count">
+                        <span class="count_top"><i class="fa fa-dashboard"></i> Disa: </span>
+                        <div class="count">@ViewBag.Region</div>
+                    </div>
+                    <div class="col-md-12 col-sm-24 tile_stats_count">
+                        <span class="count_top"><i class="fa fa-dashboard"></i> Establecimientos: </span>
+                        <div class="count">@ViewBag.Establecimientos</div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <br />
+        <br />
+        <table class="table-info">
+            <thead>
+                <tr>
+                    <th>Total</th>
+                    @foreach (var item in ((Dictionary<string, Dictionary<string, string>>)ViewBag.DatoValores))
+                    {
+                        <th>@item.Key</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in datavalores.First().Value.ToList())
+                {
+                    <tr>
+                        <td>@item.Key</td>
+                        @foreach (var item2 in datasumas)
+                        {
+                            <td>
+                                @item2.First(r => r.Key == @item.Key).Value
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+
+
+<style type="text/css">
+    table {
+        width: 100%;
+        text-align: center;
+        border-collapse: collapse;
+        margin: 0 0 1em 0;
+        caption-side: top;
+        font-size: large;
+    }
+
+    thead {
+        display: table-header-group;
+        background-color: #797777;
+        color: white;
+    }
+
+    tfoot {
+        display: table-row-group
+    }
+
+    tr {
+        page-break-inside: avoid
+    }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+    caption {
+        font-weight: bold;
+        font-style: italic;
+    }
+
+    .LogoInstitucional {
+        width: auto;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .LogoRegional {
+        width: auto;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .column-left {
+        height: 100px;
+        line-height: 100px;
+        margin-left: 0px;
+    }
+
+    .column-right {
+        height: 100px;
+        line-height: 100px;
+    }
+
+    .LogoInstitucional {
+        width: 30%;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    #reporte {
+        width: 100%;
+        height: 325mm;
+        /*border: 1px solid #000000;*/
+        margin: auto auto auto auto;
+    }
+
+    #header {
+        position: relative;
+        top: 0px;
+        left: 0px;
+    }
+
+    .block2 {
+        width: 100%;
+        display: inline-block;
+    }
+
+    .column2-leftIndicador {
+        float: left;
+        width: 70%;
+    }
+
+    .column2-rightIndicador {
+        float: right;
+        width: 25%;
+    }
+
+    .column-left {
+        height: 100px;
+        line-height: 100px;
+    }
+
+    .page-breaker {
+        display: block;
+        clear: both;
+        page-break-after: always;
+    }
+
+    .column-center {
+        display: inline-block;
+        width: 40%;
+    }
+
+    .MarcaAgua {
+        background-image: url('../../img/marcadeagua.png');
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+    }
+</style>

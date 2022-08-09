@@ -398,5 +398,12 @@ namespace BusinessLayer
             labIns = dal.GetLaboratorioINS();
             return labIns;
         }
+        public List<Establecimiento> GetEstablecimientoGenExpert()
+        {
+            using (var dal = new EstablecimientoDal())
+            {
+                return dal.GetEstablecimientoGenExpert();
+            }
+        }
     }
 }

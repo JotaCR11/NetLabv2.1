@@ -20,6 +20,7 @@ namespace NetLab.App_Code
         private static List<LaboratorioVMSelect> _listaLaboratorios = null;
         private static List<DatosOrdenExamenSesison> _listacargaDatosOrdenExamen = null;
         private static List<Validacion> _validaciones = null;
+        private static List<Establecimiento> _establecimientosGenExpert = null;
         public static void CargarDatosOrdenExamen(DatosOrdenExamenSesison cargaDatosOrdenExamen)
         {
             if (cargaDatosOrdenExamen != null)
@@ -160,6 +161,15 @@ namespace NetLab.App_Code
         public static List<Validacion> ObtenerValidaciones()
         {
             return _validaciones ?? CargarValidaciones();
+        }
+        public static List<Establecimiento> CargarEstablecimientosGenExpert()
+        {
+            var establecimientoBl = new EstablecimientoBl();
+            if (_establecimientosGenExpert == null)
+            {
+                _establecimientosGenExpert = establecimientoBl.GetEstablecimientoGenExpert();
+            }
+            return _establecimientosGenExpert;
         }
     }
 }

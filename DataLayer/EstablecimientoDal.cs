@@ -645,6 +645,23 @@ namespace DataLayer
             }
             return labIns;
         }
+        public List<Establecimiento> GetEstablecimientoGenExpert()
+        {
+            List<Establecimiento> labIns = new List<Establecimiento>();
+            var objCommand = GetSqlCommand("pNLS_EstablecimientoGenExpert");
+            DataTable dataTable = Execute(objCommand);
+            foreach (DataRow row in dataTable.Rows)
+            {
+                Establecimiento item = new Establecimiento
+                {
+                    IdEstablecimiento = Converter.GetInt(row, "idEstablecimiento"),
+                    Nombre = Converter.GetString(row, "nombre"),
+                    NombreDisa = Converter.GetString(row, "Disa")
+                };
 
+                labIns.Add(item);
+            }
+            return labIns;
+        }
     }
 }
