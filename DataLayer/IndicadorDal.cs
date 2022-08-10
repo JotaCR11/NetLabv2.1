@@ -335,7 +335,7 @@ namespace DataLayer
                     TasaResisRif = Converter.GetString(row, "TasaResisRif"),
                     TasaPruebaFalla = Converter.GetString(row, "TasaPruebaFalla"),
                     Eficiencia = Converter.GetString(row, "eficiencia"),
-                    nroPruebasEquipo = Converter.GetInt(row, "nroPruebasEquipo"),
+                    nroPruebasEquipo = Converter.GetInt(row, "nroPruebasEquipo")
                 };
                 GetReporteGenExpertList.Add(xReporteGenExpert);
             }
@@ -387,7 +387,7 @@ namespace DataLayer
                     Septiembre = Converter.GetString(row, "Septiembre"),
                     Octubre = Converter.GetString(row, "Octubre"),
                     Noviembre = Converter.GetString(row, "Noviembre"),
-                    Diciembre = Converter.GetString(row, "Diciembre"),
+                    Diciembre = Converter.GetString(row, "Diciembre")
                 };
                 GetReporteGenExpertEficienciaList.Add(xReporteGenExpertEficiencia);
             }

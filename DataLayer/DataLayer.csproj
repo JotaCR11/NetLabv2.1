@@ -47,6 +47,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AdministrarFichasDal.cs" />
     <Compile Include="AnalitoInterpretacionDal.cs" />
     <Compile Include="AnalitoValorDal.cs" />
     <Compile Include="AnalitoOpcionDal.cs" />
