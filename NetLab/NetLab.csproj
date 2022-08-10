@@ -532,6 +532,7 @@
     <Content Include="Content\jquery.dataTables.css" />
     <Content Include="Content\jquery.timeentry-es.js" />
     <Content Include="Content\jquery.timeentry.css" />
+    <Content Include="Content\Login.css" />
     <Content Include="Content\menubar.css" />
     <Content Include="Content\multiple-select.css" />
     <Content Include="Content\multiple-select.png" />
@@ -2573,7 +2574,6 @@
     <Content Include="Content\TemplateGenExpert\Vendors\Flot\examples\series-toggle\index.html" />
     <Content Include="Content\TemplateGenExpert\Vendors\Flot\examples\series-types\index.html" />
     <Content Include="Content\TemplateGenExpert\Vendors\Flot\examples\shared\jquery-ui\jquery-ui.min.css" />
-    <Content Include="Content\TemplateGenExpert\Vendors\Flot\examples\shared\jquery-ui\jquery-ui.min.js" />
     <Content Include="Content\TemplateGenExpert\Vendors\Flot\examples\stacking\index.html" />
     <Content Include="Content\TemplateGenExpert\Vendors\Flot\examples\symbols\index.html" />
     <Content Include="Content\TemplateGenExpert\Vendors\Flot\examples\threshold\index.html" />
@@ -2753,9 +2753,6 @@
     <Content Include="Content\TemplateGenExpert\Vendors\gauge.js\dist\gauge.min.js" />
     <Content Include="Content\TemplateGenExpert\Vendors\gauge.js\favicon.ico" />
     <Content Include="Content\TemplateGenExpert\Vendors\gauge.js\index.html" />
-    <Content Include="Content\TemplateGenExpert\Vendors\google-code-prettify\bin\prettify.min.css" />
-    <Content Include="Content\TemplateGenExpert\Vendors\google-code-prettify\bin\prettify.min.js" />
-    <Content Include="Content\TemplateGenExpert\Vendors\google-code-prettify\bin\run_prettify.min.js" />
     <Content Include="Content\TemplateGenExpert\Vendors\google-code-prettify\CHANGES.html" />
     <Content Include="Content\TemplateGenExpert\Vendors\google-code-prettify\examples\quine.html" />
     <Content Include="Content\TemplateGenExpert\Vendors\google-code-prettify\README-zh-Hans.html" />
