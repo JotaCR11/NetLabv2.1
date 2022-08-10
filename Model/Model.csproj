@@ -72,6 +72,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AdministrarFichas.cs" />
     <Compile Include="AnalitoOpcionResultado.cs" />
     <Compile Include="Archivo.cs" />
     <Compile Include="CargoUsuarioEstablecimiento.cs" />

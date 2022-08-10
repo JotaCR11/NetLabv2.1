@@ -1,0 +1,187 @@
+﻿@model IEnumerable<Model.AdministrarFichas>
+@using System.Globalization
+@using NetLab.Helpers;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+@using (Html.BeginForm("Index", "AdministrarFichas", FormMethod.Post))
+{
+    <fieldset class="default">
+        <legend class="default">Búsqueda </legend>
+        <div id="dvBusquedaUsuario2">
+
+            <div class="form-group">
+                <div class="row">
+
+                    <div class="col-sm-2">
+                        <div class="input-group radioButtonWidthColec">
+                            <span class="input-group-addon">
+                                @Html.RadioButton("esFechaRegistro", "0", true, new { id = "rbnFechaObtencion" })
+                            </span>
+                            <label type="text" class="form-control radioButtonWidth">Fecha de Obtención de la Muestra</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Fecha Desde: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { id = "datepickerDesde", @class = "form-control datepickerDesde datePickerWidth", autocomplete = "off" })
+                    </div>
+                    @Html.Label("Fecha Hasta: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @*Juan Muga - permitir ingreso manual de fecha*@
+                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { id = "datepickerHasta", @class = "form-control datepickerDesde datePickerWidth", autocomplete = "off" })
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Código de Muestra:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.TextBox("codigoMuestra", (string)ViewBag.codigoMuestra, new { @class = "form-control cmbxBusqueda ValidateLength" })
+                    </div>
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        <button class="btn btn-primary pull-left" id="btnBuscar" value="Buscar" type="submit" onclick="return FechaValidaBusquedaMaxMes('datepickerDesde', 'datepickerHasta');">
+                            <span class="glyphicon glyphicon-search"></span> Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <br />
+}
+@if (Model != null && Model.Count() > 0)
+{
+    <table class="table table-responsive table-bordered" id="dtFichas">
+        <thead>
+            <tr>
+                <th>
+                    Ficha
+                </th>
+                <th>
+                    Fecha Obtención de Muestra
+                </th>
+                <th>
+                    Código de Orden
+                </th>
+                <th>
+                    Código de Muestra
+                </th>
+            </tr>
+        </thead>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <a href="#" data-file="@item.codigoMuestra" class="lnkForm ficha">
+                        <img src="~/img/imgPdf.gif" />
+                    </a>
+                    <a href="@(Url.Action("VerArchivo", "AdministrarFichas", new { file = item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.fechaObtencion)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.codigoOrden)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.codigoMuestra)
+                </td>
+            </tr>
+        }
+    </table>
+
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
+    @Scripts.Render("~/Scripts/App/NetLab.js")
+    <script type="text/javascript">
+        var myDate = new Date();
+
+        var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+        var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+        var anio = myDate.getFullYear();
+        $(document).ready(function () {
+            $('dtFichas').DataTable({
+                "lengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
+                "iDisplayLength": 50,
+                "scrollY": false,
+                "scrollX": true
+            });
+            $('.dataTables_length').addClass('bs-select');
+         
+
+            if ($("#datepickerDesde").val() == "") {
+                var modDateYesterday = new Date(myDate - 86400000);
+                var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+                var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+                var anioY = modDateYesterday.getFullYear();
+                $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
+
+                $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
+            }
+
+            $("#datepickerDesde").kendoDatePicker({
+                culture: "es-PE"
+            });
+            $("#datepickerHasta").kendoDatePicker({
+                culture: "es-PE"
+            });
+        });
+        $(".ficha").click(function (e) {
+            e.preventDefault();
+
+            var ficha = $(this).data('file');
+            var clase = '.DescargarFicha' + ficha;
+            //var periodo = $('#periodo').val() + '\\';
+            //ficha = periodo + ficha;
+
+            $.ajax(
+                {
+                    type: "GET",
+                    cache: false,
+                    url: URL_BASE + "AdministrarFichas/ValidaFicha",
+                    data: { ficha: ficha },
+                    success: function (x) {
+
+                        if (x == 'True') {
+                            //$("#DescargarFicha").click();
+                            var href = $(clase).attr('href');
+                            console.log(href);
+                            window.location.href = href;
+                        } else {
+                            jAlert("La ficha no se encuentra escaneada.", "¡Alerta!");
+                            return false;
+                        }
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        console.log(XMLHttpRequest);
+                    }
+                });
+        });
+    </script>
+}
+<style type="text/css" media="all">
+    .datePickerWidth {
+        width: 100px !important;
+    }
+
+    .cmbxBusqueda {
+        width: 230px !important;
+    }
+
+    .radioButtonWidthReg {
+        width: 250px !important;
+    }
+</style>

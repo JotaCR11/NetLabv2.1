@@ -195,7 +195,7 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\ActualizaEstadoController.cs" />
-    <Compile Include="Controllers\AdminsitrarFichasController.cs" />
+    <Compile Include="Controllers\AdministrarFichasController.cs" />
     <Compile Include="Controllers\AnalitoController.cs" />
     <Compile Include="Controllers\AnimalController.cs" />
     <Compile Include="Controllers\AreaProcesamientoController.cs" />
@@ -6375,6 +6375,7 @@
     <Content Include="Views\DashboardGenExpert\Index.cshtml" />
     <Content Include="Views\DashboardGenExpert\ReporteGenExpert.cshtml" />
     <Content Include="Views\Paciente\PacienteMonkeyPox.cshtml" />
+    <Content Include="Views\AdministrarFichas\Index.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
@@ -6383,7 +6384,6 @@
     <Folder Include="Extensions\ClientIp\" />
     <Folder Include="ImprimirCodigosExcel\" />
     <Folder Include="Views\ActualizaEstado\" />
-    <Folder Include="Views\AdminsitrarFichas\" />
     <Folder Include="Views\GestionPersonal\Evaluacion\" />
     <Folder Include="Views\OrdenNuevo\" />
     <Folder Include="Views\Recepcion\" />

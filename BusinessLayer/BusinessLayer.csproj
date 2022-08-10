@@ -58,6 +58,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AdministrarFichasBl.cs" />
     <Compile Include="AnalitoExamenBl.cs" />
     <Compile Include="Animal\AnimalBl.cs" />
     <Compile Include="Animal\EspecieBl.cs" />
