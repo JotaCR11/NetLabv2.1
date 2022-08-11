@@ -28,7 +28,7 @@ namespace NetLab.Controllers
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
-            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("AdministrarFichas/index")))
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.Contains("/AdministrarFichas/Index")))
             {
                 usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "AdministrarFichas-3-Index-SessionPermisos");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
@@ -43,7 +43,7 @@ namespace NetLab.Controllers
         {
             int idUsuario = Logueado.idUsuario;
             var usuarioBl = new UsuarioBl();
-            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("AdministrarFichas/index")))
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.Contains("/AdministrarFichas/Index")))
             {
                 usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "DescargaFichas-Index-SessionPermisos");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
