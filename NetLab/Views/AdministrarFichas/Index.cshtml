@@ -101,7 +101,15 @@
                     @Convert.ToDateTime(item.fechaObtencion).ToString("dd/MM/yyyy")
                 </td>
                 <td>
-                    @Convert.ToDateTime(item.fechaResultado).ToString("dd/MM/yyyy")
+                    @if (!string.IsNullOrWhiteSpace(item.fechaResultado))
+                    {
+                        @Convert.ToDateTime(item.fechaResultado).ToString("dd/MM/yyyy")
+                    }
+                    else
+                    {
+                        @Html.DisplayFor(modelItem => item.fechaResultado)
+                    }
+
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.codigoMuestra)
