@@ -16,11 +16,12 @@ namespace DataLayer
         public AdministrarFichasDal() : this(new NetlabSettings())
         {
         }
-        public List<AdministrarFichas> GetAdministrarFichas(int idUsuario, DateTime fechaInicio, DateTime fechaFin, string codigoMuestra)
+        public List<AdministrarFichas> GetAdministrarFichas(int tipo,int idUsuario, DateTime fechaInicio, DateTime fechaFin, string codigoMuestra)
         {
             var objCommand = GetSqlCommand("pNLS_ObtieneMuestrasDescargaFicha");
             InputParameterAdd.DateTime(objCommand, "fechaDesde", fechaInicio);
             InputParameterAdd.DateTime(objCommand, "fechaHasta", fechaFin);
+            InputParameterAdd.Int(objCommand, "tipo", tipo);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             InputParameterAdd.Varchar(objCommand, "codificacion", codigoMuestra);
             DataTable dataTable = Execute(objCommand);
@@ -31,7 +32,8 @@ namespace DataLayer
                 {
                     codigoOrden = Converter.GetString(row, "codigoOrden"),
                     codigoMuestra = Converter.GetString(row, "Codificacion"),
-                    fechaObtencion = Converter.GetString(row, "fechaObtencion")
+                    fechaObtencion = Converter.GetString(row, "fechaObtencion"),
+                    fechaResultado = Converter.GetString(row, "fechaResultado")
                 };
                 lstData.Add(xAdministrarFichas);
             }
