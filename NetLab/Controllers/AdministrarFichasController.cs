@@ -39,7 +39,7 @@ namespace NetLab.Controllers
             return View(new List<AdministrarFichas>());
         }
         [HttpPost]
-        public ActionResult Index(string fechaDesde, string fechaHasta, string codigoMuestra)
+        public ActionResult Index(string esFechaRegistro,string fechaDesde, string fechaHasta, string codigoMuestra)
         {
             int idUsuario = Logueado.idUsuario;
             var usuarioBl = new UsuarioBl();
@@ -58,9 +58,10 @@ namespace NetLab.Controllers
                 fechaDesdeA = DateTime.Parse(fechaDesdeCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
             if (!fechaHastaCriteria.Equals(""))
                 fechaHastaA = DateTime.Parse(fechaHastaCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+            int tipo = int.Parse(esFechaRegistro);
+            
 
-
-            var LstData = new AdministrarFichasBl().GetAdministrarFichas(idUsuario,fechaDesdeA, fechaHastaA,codigoMuestra);
+            var LstData = new AdministrarFichasBl().GetAdministrarFichas(tipo,idUsuario,fechaDesdeA, fechaHastaA,codigoMuestra);
 
             return View(LstData);
         }

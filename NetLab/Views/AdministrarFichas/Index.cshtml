@@ -19,9 +19,17 @@
                     <div class="col-sm-2">
                         <div class="input-group radioButtonWidthColec">
                             <span class="input-group-addon">
-                                @Html.RadioButton("esFechaRegistro", "0", true, new { id = "rbnFechaObtencion" })
+                                @Html.RadioButton("esFechaRegistro", "1", true, new { id = "rbnFechaObtencion" })
                             </span>
                             <label type="text" class="form-control radioButtonWidth">Fecha de Obtención de la Muestra</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="input-group radioButtonWidthColec">
+                            <span class="input-group-addon">
+                                @Html.RadioButton("esFechaRegistro", "2", false, new { id = "rbnFechaResultado" })
+                            </span>
+                            <label type="text" class="form-control radioButtonWidth">Fecha de Resultado</label>
                         </div>
                     </div>
                 </div>
@@ -59,7 +67,7 @@
 }
 @if (Model != null && Model.Count() > 0)
 {
-    <table class="table table-responsive table-bordered" id="dtFichas">
+    <table class="table table-bordered" id="dtFichas">
         <thead>
             <tr>
                 <th>
@@ -69,17 +77,20 @@
                     Fecha Obtención de Muestra
                 </th>
                 <th>
-                    Código de Orden
+                    Fecha Resultado
                 </th>
                 <th>
                     Código de Muestra
+                </th>
+                <th>
+                    Código de Orden
                 </th>
             </tr>
         </thead>
 
         @foreach (var item in Model)
         {
-            <tr>
+            <tr style="text-align:center">
                 <td>
                     <a href="#" data-file="@item.codigoMuestra" class="lnkForm ficha">
                         <img src="~/img/imgPdf.gif" />
@@ -87,13 +98,16 @@
                     <a href="@(Url.Action("VerArchivo", "AdministrarFichas", new { file = item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.fechaObtencion)
+                    @Convert.ToDateTime(item.fechaObtencion).ToString("dd/MM/yyyy")
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.codigoOrden)
+                    @Convert.ToDateTime(item.fechaResultado).ToString("dd/MM/yyyy")
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.codigoMuestra)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.codigoOrden)
                 </td>
             </tr>
         }
@@ -113,11 +127,8 @@
         var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
         var anio = myDate.getFullYear();
         $(document).ready(function () {
-            $('dtFichas').DataTable({
-                "lengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
-                "iDisplayLength": 50,
-                "scrollY": false,
-                "scrollX": true
+            $('#dtFichas').DataTable({
+                "lengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]]
             });
             $('.dataTables_length').addClass('bs-select');
          
