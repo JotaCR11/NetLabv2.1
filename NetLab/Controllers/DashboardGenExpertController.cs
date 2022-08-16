@@ -112,6 +112,7 @@ namespace NetLab.Controllers
                 decimal totalproc = 0;
                 decimal sumaPorc = 0;
                 int nroPruebas = grupo.FirstOrDefault().nroPruebasEquipo;
+                int nroMes = grupo.LastOrDefault().iMes;
                 foreach (var citem in cabecera)
                 {
                     string sRow = "";
@@ -191,11 +192,10 @@ namespace NetLab.Controllers
                         sumatotal = nroPruebas;
                         sRow = "Nro de Pruebas";
                     }
-                    if (citem == "Eficiencia")
+                    if (citem == "Eficiencia" && nroPruebas > 0)
                     {
-                        sumaPorc = (totalproc / decimal.Parse(nroPruebas.ToString())) * 100;
-                        sumatotal = Math.Round(sumaPorc, 1);
-
+                        //*int.Parse(mesHasta)
+                        sumatotal = Math.Round(totalproc / (nroPruebas), 2) * 100;
                     }
                     //
                     dict.Add(string.IsNullOrWhiteSpace(sRow) ? citem : sRow, sumatotal.ToString());
