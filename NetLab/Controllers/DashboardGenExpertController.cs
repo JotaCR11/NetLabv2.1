@@ -26,7 +26,7 @@ namespace NetLab.Controllers
             var ListaDisa = new List<Establecimiento>();
             var ListaEstablecimiento = new List<Establecimiento>();
             var datoEESS = new List<cargaFiltroEstablecimientos>();
-
+            var listaNacional = new List<ReporteGenExpertNacional>();
             string mesDesde = "1";
             string mesHasta = "12";
             if (!String.IsNullOrEmpty(hddMes))
@@ -104,6 +104,51 @@ namespace NetLab.Controllers
                     cabecera.Add(prop.Name);
                 }
             });
+            int TotalProcNacional = reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalProcesado);
+            decimal TasaPositividadMTB = 0;
+            decimal TasaPruebaFalla = 0;
+            decimal TasaResisRif = 0;
+            decimal Efic = 0;
+
+            reporteGenExpertTotal.ReporteGenExpert.ForEach(a =>
+            {
+                var PosiMTB = string.IsNullOrEmpty(a.TasaPositividadMTB) ? 0 : decimal.Parse(a.TasaPositividadMTB);
+                TasaPositividadMTB = TasaPositividadMTB + PosiMTB;
+
+                var falla = string.IsNullOrEmpty(a.TasaPruebaFalla) ? 0 : decimal.Parse(a.TasaPruebaFalla);
+                TasaPruebaFalla = TasaPruebaFalla + falla;
+
+                var ResisRifa = string.IsNullOrEmpty(a.TasaResisRif) ? 0 : decimal.Parse(a.TasaResisRif);
+                TasaResisRif = TasaResisRif + ResisRifa;
+
+                var Eficiencia = string.IsNullOrEmpty(a.Eficiencia) ? 0 : decimal.Parse(a.Eficiencia);
+                Efic = Efic + Eficiencia;
+            });
+            listaNacional.Add(new ReporteGenExpertNacional()
+            {
+                totalProcesado = TotalProcNacional,
+                totalRifDetectada = reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalRifDetectada),
+                RifDetectada = Math.Round(decimal.Parse(reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalRifDetectada).ToString()) * 100 / decimal.Parse(TotalProcNacional.ToString()), 2).ToString(),
+                totalRifNoDet = reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalRifNoDet),
+                RifNoDetectada = Math.Round(decimal.Parse(reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalRifNoDet).ToString()) * 100 / decimal.Parse(TotalProcNacional.ToString()), 2).ToString(),
+                totalRifIndet = reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalRifIndet),
+                RifIndeterminada = Math.Round(decimal.Parse(reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalRifIndet).ToString()) * 100 / decimal.Parse(TotalProcNacional.ToString()), 2).ToString(),
+                totalMTBNoDetec = reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalMTBNoDetec),
+                MtbNoDetectado = Math.Round(decimal.Parse(reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalMTBNoDetec).ToString()) * 100 / decimal.Parse(TotalProcNacional.ToString()), 2).ToString(),
+                totalError = reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalError),
+                Error = Math.Round(decimal.Parse(reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalError).ToString()) * 100 / decimal.Parse(TotalProcNacional.ToString()), 2).ToString(),
+                totalInvalido = reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalInvalido),
+                Invalido = Math.Round(decimal.Parse(reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalInvalido).ToString()) * 100 / decimal.Parse(TotalProcNacional.ToString()), 2).ToString(),
+                totalSinRes = reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalSinRes),
+                SinResultado = Math.Round(decimal.Parse(reporteGenExpertTotal.ReporteGenExpert.Sum(x => x.totalSinRes).ToString()) * 100 / decimal.Parse(TotalProcNacional.ToString()), 2).ToString(),
+
+                TasaPositividadMTB = Math.Round(TasaPositividadMTB / 12, 2).ToString(),
+                TasaPruebaFalla = Math.Round(TasaPruebaFalla / 12, 2).ToString(),
+                TasaResisRif = Math.Round(TasaResisRif / 12, 2).ToString(),
+                Eficiencia = Math.Round(Efic / 12, 2).ToString()
+            });
+
+            reporteGenExpertTotal.ReporteGenExpertNacional = listaNacional;
 
             foreach (var item in nEstablecimiento)
             {
@@ -194,8 +239,8 @@ namespace NetLab.Controllers
                     }
                     if (citem == "Eficiencia" && nroPruebas > 0)
                     {
-                        //*int.Parse(mesHasta)
-                        sumatotal = Math.Round(totalproc / (nroPruebas), 2) * 100;
+                        //
+                        sumatotal = Math.Round(sumatotal / nroMes, 2);
                     }
                     //
                     dict.Add(string.IsNullOrWhiteSpace(sRow) ? citem : sRow, sumatotal.ToString());

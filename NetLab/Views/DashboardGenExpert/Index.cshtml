@@ -101,11 +101,11 @@
                                         </div>
                                         <div class="form-group row">
                                             <label>Establecimiento:</label>
-                                            <input type="hidden" name="hddEstablecimiento" id="hddEstablecimiento" value=""/>
+                                            <input type="hidden" name="hddEstablecimiento" id="hddEstablecimiento" value="" />
                                             <table class="table" id="tblEstablecimiento">
                                                 <tr>
                                                     <th>
-                                                        <input type='checkbox' name="chkAll" id="chkAll"  />
+                                                        <input type='checkbox' name="chkAll" id="chkAll" />
                                                     </th>
                                                     <th>Establecimiento</th>
                                                     <th>Región/Disa</th>
@@ -151,46 +151,102 @@
                         </div>
                     </div>
                     @*<div class="title_count">
-                        <div class="col-md-6 col-sm-8  tile_stats_count">
-                            <span class="count_top"><i class="fa fa-dashboard"></i> Disa</span>
-                            <div class="count">@ViewBag.Region</div>
-                        </div>
-                        <div class="col-md-6 col-sm-14 tile_stats_count">
-                            <span class="count_top"><i class="fa fa-dashboard"></i> Establecimiento</span>
-                            <div class="count">@ViewBag.Establecimientos</div>
-                        </div>
-                    </div>*@
+                            <div class="col-md-6 col-sm-8  tile_stats_count">
+                                <span class="count_top"><i class="fa fa-dashboard"></i> Disa</span>
+                                <div class="count">@ViewBag.Region</div>
+                            </div>
+                            <div class="col-md-6 col-sm-14 tile_stats_count">
+                                <span class="count_top"><i class="fa fa-dashboard"></i> Establecimiento</span>
+                                <div class="count">@ViewBag.Establecimientos</div>
+                            </div>
+                        </div>*@
                 </div>
                 <!-- /top tiles -->
 
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="dashboard_graph">
+                            <div class="row x_title">
+                                <div class="col-md-6">
+                                    <h3>Datos del Nivel Nacional - Totales<small></small></h3>
+
+                                    <div class="clearfix"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+                                <div class="x_content">
+                                    <div class="col-sm-12">
+                                        @if (Model.ReporteGenExpertNacional != null)
+                                        {
+                                            <table id="datatable-Totales" class="table table-bordered" style="width:100%">
+                                                <thead>
+                                                    <tr class="heading2">
+                                                        <th>Total Muetras Procesadas</th>
+                                                        <th>Total Rifampicina Detectada</th>
+                                                        <th>Porcentaje Rifampicina Detectada</th>
+                                                        <th>Total Rifampicina No Detectada</th>
+                                                        <th>Porcentaje Rifampicina No Detectada</th>
+                                                        <th>Total Rifampicina Indeterminada</th>
+                                                        <th>Porcentaje Rifampicina Indeterminada</th>
+                                                        <th>Total MTB No Detectado</th>
+                                                        <th>Porcentaje MTB No Detectado</th>
+                                                        <th>Total Errores</th>
+                                                        <th>Porcentaje Errores</th>
+                                                        <th>Total Inválidos</th>
+                                                        <th>Porentaje Inválidos</th>
+                                                        <th>Total Sin Resultado</th>
+                                                        <th>Porcentaje Sin Resultado</th>
+                                                        <th>Porcentaje Tasa Positividad MTB</th>
+                                                        <th>Porcentaje Tasa Resistente Rifampicina</th>
+                                                        <th>Porcentaje Tasa Prueba Falla</th>
+                                                        <th>Porcentaje Eficiencia</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model.ReporteGenExpertNacional)
+                                                    {
+                                                        <tr>
+                                                            <td> @Html.DisplayFor(modelItem => item.totalProcesado)</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.totalRifDetectada)</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.RifDetectada) %</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.totalRifNoDet)</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.RifNoDetectada) %</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.totalRifIndet)</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.RifIndeterminada) %</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.totalMTBNoDetec)</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.MtbNoDetectado) %</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.totalError)</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.Error) %</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.totalInvalido)</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.Invalido) %</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.totalSinRes)</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.SinResultado) %</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.TasaPositividadMTB) %</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.TasaResisRif) %</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.TasaPruebaFalla) %</td>
+                                                            <td> @Html.DisplayFor(modelItem => item.Eficiencia) %</td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br />
                 <div class="row">
                     <div class="col-md-12 col-sm-12 ">
                         <div class="x_panel">
                             <div class="x_title">
                                 <h2>
-                                    Reporte General por Establecimiento
+                                    Reporte General Acumulado por Establecimiento
                                 </h2>
-                                @*<br />
-                        <div>
-                            Orientación:
-                            <select class="dropdown" id="ddlorientacionReporte" name="ddlorientacionReporte">
-                                <option value="1" selected>HORIZONTAL</option>
-                                <option value="2">VERTICAL</option>
-                            </select>
-                        </div>
-                        <ul class="nav navbar-right panel_toolbox">
-                            <li class="dropdown">
-                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-                                    <i class="fa fa-wrench"></i>
-                                </a>
-                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                    <a class="dropdown-item" onclick="ExportarExcel();"><img src="~/img/imgPdf.gif" />  Exportar a Excel</a>
-                                </div>
-                            </li>
-                            <li>
-                                <a class="close-link"><i class="fa fa-close"></i></a>
-                            </li>
-                        </ul>*@
                                 <div class="clearfix"></div>
                             </div>
                             <div class="x_content">
@@ -482,7 +538,7 @@
     var URL_BASE = '@Url.Content("~")';
     debugger;
     var ListaDisa = @Html.Raw(Json.Encode(@ViewBag.DatoDisa));
-    function cMes() {    
+    function cMes() {
         var selected = [];
         for (var option of document.getElementById('Mes').options) {
             if (option.selected) {
@@ -492,13 +548,13 @@
         $("#hddMes").val(selected.join(", "));
         console.log(selected);
     }
-    
+
     function fchkEESS() {
         $("#hddEstablecimiento").val();
         var selected = [];
         $("#tblEstablecimiento input[type=checkbox]:checked").each(function () {
             var row = $(this).closest("tr")[0];
-            selected.push(row.cells[1].innerHTML);            
+            selected.push(row.cells[1].innerHTML);
         });
         $("#hddEstablecimiento").val(selected.join(", "));
 
@@ -512,7 +568,7 @@
         });
         var DatoRegion = [];
         var selDatoRegion = [];
-        
+
         var LstRegion = @Html.Raw(Json.Encode(@ViewBag.DatoDisa));
         var filtroListaEestablecimiento = @Html.Raw(Json.Encode(@ViewBag.DatoEESS));
         for (var i = 0; i < ListaDisa.length; i++) {
@@ -573,7 +629,7 @@
                 return false;
             }
         });
-               
+
     })
 
     function ExportarExcel() {
