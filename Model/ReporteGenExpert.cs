@@ -12,8 +12,7 @@ namespace Model
         public string Disa { get; set; }
         public string Establecimiento { get; set; }
         public string Mes { get; set; }
-        public int iMes { get; set; }
-        [Display(Name = "Total Muestras Verificadas")]
+        public int iMes { get; set; }        
         public int totalProcesado { get; set; }
         public int totalRifDetectada { get; set; }
         public string RifDetectada { get; set; }
@@ -72,6 +71,7 @@ namespace Model
             get; set;
         }
         public List<ReporteGenExpertEficiencia> ReporteGenExpertEficiencia { get; set; }
+        public List<ReporteGenExpertNacional> ReporteGenExpertNacional { get; set; }
     }
     [Serializable]
     public class datoDisa
@@ -110,5 +110,32 @@ namespace Model
         public string Octubre { get; set; }
         public string Noviembre { get; set; }
         public string Diciembre { get; set; }
+    }
+
+    [Serializable]
+    public class ReporteGenExpertNacional
+    {
+        public int id { get; set; }
+        public string Mes { get; set; }
+        public int iMes { get; set; }
+        public int totalProcesado { get; set; }
+        public int totalRifDetectada { get; set; }
+        public string RifDetectada { get; set; }
+        public int totalRifNoDet { get; set; }
+        public string RifNoDetectada { get; set; }
+        public int totalRifIndet { get; set; }
+        public string RifIndeterminada { get; set; }
+        public int totalMTBNoDetec { get; set; }
+        public string MtbNoDetectado { get; set; }
+        public int totalError { get; set; }
+        public string Error { get; set; }
+        public int totalInvalido { get; set; }
+        public string Invalido { get; set; }
+        public int totalSinRes { get; set; }
+        public string SinResultado { get; set; }
+        public string TasaPositividadMTB { get; set; }
+        public string TasaResisRif { get; set; }
+        public string TasaPruebaFalla { get; set; }
+        public string Eficiencia { get; set; }
     }
 }
