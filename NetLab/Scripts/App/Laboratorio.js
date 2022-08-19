@@ -404,7 +404,6 @@ function ObtenerMicroredes(idred) {
 }
 
 function EditarDatosEess(IdEstablecimiento) {
-    debugger;
     var Establecimiento = new Object();
     Establecimiento.IdEstablecimiento = IdEstablecimiento;
     Establecimiento.CodigoUnico = $('#CodigoUnico').val().trim();
@@ -428,7 +427,6 @@ function EditarDatosEess(IdEstablecimiento) {
     Establecimiento.Sello = $('#base64Sello').val();
     var _estado = $('input:checkbox[id=estado]:checked').val();
     Establecimiento.Estado = (_estado == undefined) ? "0" : "1";
-    return false;
     var ok = true;
     var mensajeValidacion = "Por favor ingresar los siguientes campos: \n";
 
