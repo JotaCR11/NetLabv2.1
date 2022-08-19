@@ -426,7 +426,9 @@ function EditarDatosEess(IdEstablecimiento) {
     Establecimiento.LogoRegional = $('#base64LogoRegional').val();
     Establecimiento.Logo = $('#base64Logo').val();
     Establecimiento.Sello = $('#base64Sello').val();
-    Establecimiento.Estado = $('#estado').val();
+    var _estado = $('input:checkbox[id=estado]:checked').val();
+    Establecimiento.Estado = (_estado == undefined) ? "0" : "1";
+    return false;
     var ok = true;
     var mensajeValidacion = "Por favor ingresar los siguientes campos: \n";
 
