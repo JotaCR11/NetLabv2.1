@@ -202,7 +202,7 @@
         {
             var resultadoT = $('#resultadoT').val();
             resultadoT = resultadoT.trim();
-            if (resultadoT == '' || resultadoT == undefined || resultadoT == null || resultadoT != 'DETECTADO') {
+            if (resultadoT == '' || resultadoT == undefined || resultadoT == null || resultadoT == 'NO DETECTADO' || resultadoT == 'INDETERMINADO') {
                 jAlert("El paciente no cuenta con un resultado de carga viral o PCR Detectado", "Alerta");
                 return false;
             }
