@@ -3,7 +3,7 @@ use Netlab_Nuevo
 Declare @CodigoOrden varchar(20)
 declare @IdOrden       uniqueidentifier
 declare @IdOrdenExamen uniqueidentifier 
-Set @CodigoOrden ='00R16ACI882' --'10459AAM413'
+Set @CodigoOrden ='05946ACF766' --'10459AAM413'
 					
 /*00R16AAA987 
 23159AAS134 2022-04-21 12:51:18.307
@@ -115,7 +115,7 @@ select * from examen  with (nolock) where idExamen in (select idExamen from orde
 select * from OrdenMuestraResultadoRechazo  with (nolock) where idOrdenMuestraRecepcion in (select idOrdenMuestraRecepcion from OrdenMuestraRecepcion where idorden in(select idOrden from Orden where codigoorden = @CodigoOrden) )
 select * from OrdenMuestraRecepcionRechazo  with (nolock) where idOrdenMuestraRecepcion in (select idOrdenMuestraRecepcion from OrdenMuestraRecepcion where idorden in(select idOrden from Orden where codigoorden = @CodigoOrden) )
 
-select * from usuario where login = 'sespetia'
+select * from usuario where idUsuario = '2648'
 SELECT * FROM CriterioRechazo WHERE idCriterioRechazo = 109
 SELECT* FROM Establecimiento where idEstablecimiento = 994
 select * from TipoMuestra where idTipoMuestra in (271,274,281)
