@@ -449,8 +449,8 @@ namespace NetLab.Controllers
                 List<string> dc = new List<string>();
                 dc.Add(resultado.ConcordanciaF);
                 dc.Add(resultado.ConcordanciaV);
-                if (resultado.ConcordanciaM != "0 %") dc.Add(resultado.ConcordanciaV);
-                if (resultado.ConcordanciaX != "0 %") dc.Add(resultado.ConcordanciaV);
+                if (resultado.ConcordanciaM != "Ocultar") dc.Add(resultado.ConcordanciaM);
+                if (resultado.ConcordanciaX != "Ocultar") dc.Add(resultado.ConcordanciaX);
 
                 ViewBag.DatosConcordancia = dc.ToArray();
                 //ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
@@ -485,8 +485,8 @@ namespace NetLab.Controllers
                 List<string> dc = new List<string>();
                 dc.Add(resultado.ConcordanciaF);
                 dc.Add(resultado.ConcordanciaV);
-                if(resultado.ConcordanciaM != "0 %") dc.Add(resultado.ConcordanciaV);
-                if (resultado.ConcordanciaX != "0 %") dc.Add(resultado.ConcordanciaV);
+                if (resultado.ConcordanciaM != "Ocultar") dc.Add(resultado.ConcordanciaM);
+                if (resultado.ConcordanciaX != "Ocultar") dc.Add(resultado.ConcordanciaX);
 
                 ViewBag.DatosConcordancia = dc.ToArray();
                 //ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
@@ -561,8 +561,8 @@ namespace NetLab.Controllers
                 List<string> dc = new List<string>();
                 dc.Add(resultado.ConcordanciaF);
                 dc.Add(resultado.ConcordanciaV);
-                if (resultado.ConcordanciaM != "0 %") dc.Add(resultado.ConcordanciaV);
-                if (resultado.ConcordanciaX != "0 %") dc.Add(resultado.ConcordanciaV);
+                if (resultado.ConcordanciaM != "Ocultar") dc.Add(resultado.ConcordanciaM);
+                if (resultado.ConcordanciaX != "Ocultar") dc.Add(resultado.ConcordanciaX);
 
                 ViewBag.DatosConcordancia = dc.ToArray();
                 //ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
@@ -592,8 +592,8 @@ namespace NetLab.Controllers
                 List<string> dc = new List<string>();
                 dc.Add(resultado.ConcordanciaF);
                 dc.Add(resultado.ConcordanciaV);
-                if (resultado.ConcordanciaM != "0 %") dc.Add(resultado.ConcordanciaV);
-                if (resultado.ConcordanciaX != "0 %") dc.Add(resultado.ConcordanciaV);
+                if (resultado.ConcordanciaM != "Ocultar") dc.Add(resultado.ConcordanciaM);
+                if (resultado.ConcordanciaX != "Ocultar") dc.Add(resultado.ConcordanciaX);
 
                 ViewBag.DatosConcordancia = dc.ToArray();
                 //ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV, resultado.ConcordanciaM, resultado.ConcordanciaX };
@@ -1004,13 +1004,21 @@ namespace NetLab.Controllers
             ResultadoEvaluacionVM resultado = new ResultadoEvaluacionVM();
             resultado.Internacional = resultados.Any() ? resultados.First().LabInternacional : false;
             resultado.Laboratorios = resultados.Select(x => x.LaboratorioEvaluado).ToArray();
+            resultado.LaboratoriosCodigoEess = resultados.Select(x => x.LaboratorioEvaluadoCodigoEess).ToArray();
+            Dictionary<string, string> labAbreviaturas = new Dictionary<string, string>();
+            resultados.ForEach(x =>
+            {
+                labAbreviaturas.Add(x.LaboratorioEvaluadoCodigoEess, x.LaboratorioEvaluado);
+            });
+
+            resultado.LabAbreviaturas = labAbreviaturas;
             resultado.Colores = colores.Take(resultados.Count).ToArray();
             resultado.Filas = resultados.Count;
             resultado.Resultados = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
             resultado.Especie = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
             resultado.Estadio = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
             resultado.Densidad = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
-            //return View("ResultadosPorPanel", resultado);
+            //return View("ResultadosPorEvaluacion", resultado);
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
