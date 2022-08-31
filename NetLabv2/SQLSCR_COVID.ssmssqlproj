@@ -1,0 +1,616 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="SQLSCR_COVID">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="10.120.12.20:userSisNetlab">
+          <Created>2021-03-30T15:41:12.597691-05:00</Created>
+          <Type>SQL</Type>
+          <Server>10.120.12.20</Server>
+          <UserName>userSisNetlab</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="10.120.12.21:userSisNetlab">
+          <Created>2022-06-15T22:37:49.1737673-05:00</Created>
+          <Type>SQL</Type>
+          <Server>10.120.12.21</Server>
+          <UserName>userSisNetlab</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="10.120.12.21\S2K8R204:userSisNetlab">
+          <Created>2021-04-26T11:35:58.1193828-05:00</Created>
+          <Type>SQL</Type>
+          <Server>10.120.12.21\S2K8R204</Server>
+          <UserName>userSisNetlab</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="10.120.12.72:UsrMinsaSis01">
+          <Created>2022-04-12T06:40:44.5808019-05:00</Created>
+          <Type>SQL</Type>
+          <Server>10.120.12.72</Server>
+          <UserName>UsrMinsaSis01</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="10.120.12.72:UsrMinsaTBC">
+          <Created>2022-08-04T13:32:33.7916922-05:00</Created>
+          <Type>SQL</Type>
+          <Server>10.120.12.72</Server>
+          <UserName>UsrMinsaTBC</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="192.168.70.53\S2K8R201:usernetlabv2">
+          <Created>2020-04-25T21:35:21.1238423-05:00</Created>
+          <Type>SQL</Type>
+          <Server>192.168.70.53\S2K8R201</Server>
+          <UserName>usernetlabv2</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="192.168.70.61:usernetlabv2">
+          <Created>2020-12-17T19:15:53.1961136-05:00</Created>
+          <Type>SQL</Type>
+          <Server>192.168.70.61</Server>
+          <UserName>usernetlabv2</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="200.123.21.193:userSisNetlab">
+          <Created>2021-10-15T23:17:13.0834279-05:00</Created>
+          <Type>SQL</Type>
+          <Server>200.123.21.193</Server>
+          <UserName>userSisNetlab</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="200.123.21.198:userSisNetlab">
+          <Created>2021-10-19T08:55:25.659069-05:00</Created>
+          <Type>SQL</Type>
+          <Server>200.123.21.198</Server>
+          <UserName>userSisNetlab</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="64.121.12.20\S2K8R204:userSisNetlab">
+          <Created>2020-04-22T16:12:47.7953584-05:00</Created>
+          <Type>SQL</Type>
+          <Server>64.121.12.20\S2K8R204</Server>
+          <UserName>userSisNetlab</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName />
+        </ConnectionNode>
+        <ConnectionNode Name="INSSQL2_3A\S2K8R204:userSisNetlab">
+          <Created>2021-03-04T16:47:20.1268553-05:00</Created>
+          <Type>SQL</Type>
+          <Server>INSSQL2_3A\S2K8R204</Server>
+          <UserName>userSisNetlab</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="INSSQL2_3C\S2K8R204:userSisNetlab">
+          <Created>2021-03-29T12:28:40.4066903-05:00</Created>
+          <Type>SQL</Type>
+          <Server>INSSQL2_3C\S2K8R204</Server>
+          <UserName>userSisNetlab</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="SRV2K8_0\S2K8R201:usernetlabv2">
+          <Created>2020-09-23T17:37:31.0194004-05:00</Created>
+          <Type>SQL</Type>
+          <Server>SRV2K8_0\S2K8R201</Server>
+          <UserName>usernetlabv2</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="tcp:netlab.database.windows.net,1433:JMUGA">
+          <Created>2020-10-12T16:02:43.4535414-05:00</Created>
+          <Type>SQL</Type>
+          <Server>tcp:netlab.database.windows.net,1433</Server>
+          <UserName>JMUGA</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Queries" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="Actualiza Codigo Lineal.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:INSSQL2_3A\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>INSSQL2_3A\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Actualiza Codigo Lineal.sql</FullPath>
+        </FileNode>
+        <FileNode Name="AgregarCodigoLineal.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:tcp:netlab.database.windows.net,1433:False:JMUGA</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>tcp:netlab.database.windows.net,1433</AssociatedConnSrvName>
+          <AssociatedConnUserName>JMUGA</AssociatedConnUserName>
+          <FullPath>AgregarCodigoLineal.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Asignar Codigo muestra a orden.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Asignar Codigo muestra a orden.sql</FullPath>
+        </FileNode>
+        <FileNode Name="AsignarProtocoloVirusRespiratorio.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>AsignarProtocoloVirusRespiratorio.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Ayuda1.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:INSSQL2_3A\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>INSSQL2_3A\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Ayuda1.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Bloqueo de Resultados Javier Vargas.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Bloqueo de Resultados Javier Vargas.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CAmbiar TipoMuestra.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>CAmbiar TipoMuestra.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CambiarDestino.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>CambiarDestino.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CambiosRegistroRapidoCovid.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:192.168.70.53\S2K8R201:False:usernetlabv2</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>192.168.70.53\S2K8R201</AssociatedConnSrvName>
+          <AssociatedConnUserName>usernetlabv2</AssociatedConnUserName>
+          <FullPath>CambiosRegistroRapidoCovid.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CArga ct.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>CArga ct.sql</FullPath>
+        </FileNode>
+        <FileNode Name="CONSULTA_COMANDO.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>CONSULTA_COMANDO.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ConsultaPacienteAll.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>ConsultaPacienteAll.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ConsultaREsulado2_5.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>ConsultaREsulado2_5.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ConvResultado GenXpert.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>ConvResultado GenXpert.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Crear Establecimiento.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Crear Establecimiento.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Data Biomedicina Gabriela.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Data Biomedicina Gabriela.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Data CD4 CV VIH.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Data CD4 CV VIH.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Data Natalia.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Data Natalia.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Data Nataly II.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Data Nataly II.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Data Secuenciacion Genomica Edith P.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Data Secuenciacion Genomica Edith P.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Data VIH DPVIH.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.72:False:UsrMinsaSis01</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.72</AssociatedConnSrvName>
+          <AssociatedConnUserName>UsrMinsaSis01</AssociatedConnUserName>
+          <FullPath>Data VIH DPVIH.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Data VIH POI.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Data VIH POI.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Data VIH.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Data VIH.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Data Virus Respiratorio.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Data Virus Respiratorio.sql</FullPath>
+        </FileNode>
+        <FileNode Name="DataSonia.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>DataSonia.sql</FullPath>
+        </FileNode>
+        <FileNode Name="datos pedro riega.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>datos pedro riega.sql</FullPath>
+        </FileNode>
+        <FileNode Name="DAtosAbierto.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>DAtosAbierto.sql</FullPath>
+        </FileNode>
+        <FileNode Name="DAtosREgistro Usuarios.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>DAtosREgistro Usuarios.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Descarga Influ Adeno Panel.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Descarga Influ Adeno Panel.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Descarga Influenza A-B.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Descarga Influenza A-B.sql</FullPath>
+        </FileNode>
+        <FileNode Name="DescargaArnoldCovid.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>DescargaArnoldCovid.sql</FullPath>
+        </FileNode>
+        <FileNode Name="DescargaDiariaPM.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>DescargaDiariaPM.sql</FullPath>
+        </FileNode>
+        <FileNode Name="DescargaSarsMutaciones.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>DescargaSarsMutaciones.sql</FullPath>
+        </FileNode>
+        <FileNode Name="DescargaTotalMINSA PM.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>DescargaTotalMINSA PM.sql</FullPath>
+        </FileNode>
+        <FileNode Name="EdiatrInformasCArgaViral.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:192.168.70.61:False:usernetlabv2</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>192.168.70.61</AssociatedConnSrvName>
+          <AssociatedConnUserName>usernetlabv2</AssociatedConnUserName>
+          <FullPath>EdiatrInformasCArgaViral.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Editar Resultado Verificado.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Editar Resultado Verificado.sql</FullPath>
+        </FileNode>
+        <FileNode Name="EliminarOrden.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>EliminarOrden.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Finalizar y Recpecion Pendienten en Lab.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Finalizar y Recpecion Pendienten en Lab.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FluNet-VirusRespiratorio.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>FluNet-VirusRespiratorio.sql</FullPath>
+        </FileNode>
+        <FileNode Name="GenExpert.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>GenExpert.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Indicadores.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Indicadores.sql</FullPath>
+        </FileNode>
+        <FileNode Name="IndicadorREcahzos.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>IndicadorREcahzos.sql</FullPath>
+        </FileNode>
+        <FileNode Name="IndicadorRechazoNominal.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>IndicadorRechazoNominal.sql</FullPath>
+        </FileNode>
+        <FileNode Name="InformacionUsuarios.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>InformacionUsuarios.sql</FullPath>
+        </FileNode>
+        <FileNode Name="interfaz MASED.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>interfaz MASED.sql</FullPath>
+        </FileNode>
+        <FileNode Name="InterfazInmunochen.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>InterfazInmunochen.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Omicron Total.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Omicron Total.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Panel Virus Sars Cov2.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Panel Virus Sars Cov2.sql</FullPath>
+        </FileNode>
+        <FileNode Name="PeedCOVID.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:192.168.70.61:False:usernetlabv2</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>192.168.70.61</AssociatedConnSrvName>
+          <AssociatedConnUserName>usernetlabv2</AssociatedConnUserName>
+          <FullPath>PeedCOVID.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ProcesoCargaBDConsultas.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>ProcesoCargaBDConsultas.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Productividad ROM.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Productividad ROM.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Query Marcos.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Query Marcos.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Quitar otros virus resporatorios Priscila.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Quitar otros virus resporatorios Priscila.sql</FullPath>
+        </FileNode>
+        <FileNode Name="RecepcionValidaINgresaVerfica.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>RecepcionValidaINgresaVerfica.sql</FullPath>
+        </FileNode>
+        <FileNode Name="RechazaRecepcion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>RechazaRecepcion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="RechazarExamen-Lab.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>RechazarExamen-Lab.sql</FullPath>
+        </FileNode>
+        <FileNode Name="RegiostroKobo.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>RegiostroKobo.sql</FullPath>
+        </FileNode>
+        <FileNode Name="RegistroResultadosPanelSarsCov2.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>RegistroResultadosPanelSarsCov2.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ReporteCoronavirus.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>ReporteCoronavirus.sql</FullPath>
+        </FileNode>
+        <FileNode Name="REsultado en Columnas del JSON .sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>REsultado en Columnas del JSON .sql</FullPath>
+        </FileNode>
+        <FileNode Name="SeguimientoOrden.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>SeguimientoOrden.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SIscovidNetLabv2.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>SIscovidNetLabv2.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SQLQuery1.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:INSSQL2_3A\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>INSSQL2_3A\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>SQLQuery1.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SQLQuery2.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>SQLQuery2.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SynLab-NetLab.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>SynLab-NetLab.sql</FullPath>
+        </FileNode>
+        <FileNode Name="TiempoEjecucion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>TiempoEjecucion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Validacion Masiva Resultados.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>Validacion Masiva Resultados.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ValidacionExamen-REcepcionValidacionLab.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.120.12.20:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.120.12.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>ValidacionExamen-REcepcionValidacionLab.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ValidacionREsultados.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>ValidacionREsultados.sql</FullPath>
+        </FileNode>
+        <FileNode Name="VerificacionResultadosPriscila.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:64.121.12.20\S2K8R204:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>64.121.12.20\S2K8R204</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>VerificacionResultadosPriscila.sql</FullPath>
+        </FileNode>
+        <FileNode Name="VIH - Cd4 Resultado en columnas 3 examenes x paciente.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.193:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.193</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>VIH - Cd4 Resultado en columnas 3 examenes x paciente.sql</FullPath>
+        </FileNode>
+        <FileNode Name="WebServiceSISCOVID.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:200.123.21.198:False:userSisNetlab</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>200.123.21.198</AssociatedConnSrvName>
+          <AssociatedConnUserName>userSisNetlab</AssociatedConnUserName>
+          <FullPath>WebServiceSISCOVID.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>

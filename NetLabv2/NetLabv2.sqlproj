@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>NetLabv2</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{8272a1f0-53c2-414c-abc4-4a3d475aee84}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql130DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>NetLabv2</RootNamespace>
+    <AssemblyName>NetLabv2</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="Actualiza Codigo Lineal.sql" />
+    <Build Include="AgregarCodigoLineal.sql" />
+    <Build Include="Asignar Codigo muestra a orden.sql" />
+    <Build Include="AsignarProtocoloVirusRespiratorio.sql" />
+    <Build Include="Ayuda1.sql" />
+    <Build Include="Bloqueo de Resultados Javier Vargas.sql" />
+    <Build Include="CAmbiar TipoMuestra.sql" />
+    <Build Include="CambiarDestino.sql" />
+    <Build Include="CambiosRegistroRapidoCovid.sql" />
+    <Build Include="CArga ct.sql" />
+    <Build Include="CargaCTMASED.sql" />
+    <Build Include="CompletarOrden.sql" />
+    <Build Include="CONSULTA_COMANDO.sql" />
+    <Build Include="ConsultaPacienteAll.sql" />
+    <Build Include="ConsultaREsulado2_5.sql" />
+    <Build Include="ConvResultado Carga Viral y Tubercilosis GenExpert.sql" />
+    <Build Include="ConvResultado GenXpert.sql" />
+    <Build Include="Crear Establecimiento.sql" />
+    <Build Include="Data Biomedicina Gabriela.sql" />
+    <Build Include="Data CD4 CV VIH.sql" />
+    <Build Include="Data Natalia.sql" />
+    <Build Include="Data Nataly II.sql" />
+    <Build Include="Data Secuenciacion Genomica Edith P.sql" />
+    <Build Include="Data VIH DPVIH.sql" />
+    <Build Include="Data VIH POI.sql" />
+    <Build Include="Data VIH.sql" />
+    <Build Include="Data Virus Respiratorio.sql" />
+    <Build Include="DataSonia.sql" />
+    <Build Include="datos pedro riega.sql" />
+    <Build Include="DatosAbieirtos.sql" />
+    <Build Include="DAtosAbierto.sql" />
+    <Build Include="DAtosREgistro Usuarios.sql" />
+    <Build Include="Descarga Influ Adeno Panel.sql" />
+    <Build Include="Descarga Influenza A-B.sql" />
+    <Build Include="DescargaArnoldCovid.sql" />
+    <Build Include="DescargaDatosINS-Joseph-Gabriela.sql" />
+    <Build Include="DescargaDiariaPM.sql" />
+    <Build Include="DescargaSarsMutaciones.sql" />
+    <Build Include="DescargaTotalMINSA PM.sql" />
+    <Build Include="EdiatrInformasCArgaViral.sql" />
+    <Build Include="Editar Resultado Verificado.sql" />
+    <Build Include="EliminarOrden.sql" />
+    <Build Include="ExamenInfluenza en Columnas.sql" />
+    <Build Include="Finalizar y Recpecion Pendienten en Lab.sql" />
+    <Build Include="FluNet-VirusRespiratorio.sql" />
+    <Build Include="GenExpert.sql" />
+    <Build Include="Indicadores.sql" />
+    <Build Include="IndicadorREcahzos.sql" />
+    <Build Include="IndicadorRechazoNominal.sql" />
+    <Build Include="Influenza Regiones Total.sql" />
+    <Build Include="InformacionUsuarios.sql" />
+    <Build Include="interfaz MASED.sql" />
+    <Build Include="InterfazInmunochen.sql" />
+    <Build Include="Muestras por semana.sql" />
+    <Build Include="Omicron Total.sql" />
+    <Build Include="Panel Virus Sars Cov2.sql" />
+    <Build Include="PeedCOVID.sql" />
+    <Build Include="ProcesoCargaBDConsultas.sql" />
+    <Build Include="Productividad ROM.sql" />
+    <Build Include="Query Marcos.sql" />
+    <Build Include="Quitar otros virus resporatorios Priscila.sql" />
+    <Build Include="Recepcionar y Validar.sql" />
+    <Build Include="RecepcionValidaINgresaVerfica.sql" />
+    <Build Include="RechazaRecepcion.sql" />
+    <Build Include="RechazarExamen-Lab.sql" />
+    <Build Include="RegiostroKobo.sql" />
+    <Build Include="RegisstroMAsivoSecuenciamiento.sql" />
+    <Build Include="RegistroResultadosPanelSarsCov2.sql" />
+    <Build Include="ReporteCoronavirus.sql" />
+    <Build Include="REsultado en Columnas del JSON .sql" />
+    <Build Include="SeguimientoOrden.sql" />
+    <Build Include="SIscovidNetLabv2.sql" />
+    <Build Include="SQLQuery1.sql" />
+    <Build Include="SQLQuery2.sql" />
+    <Build Include="SQLQuery3.sql" />
+    <Build Include="SQLQuery4.sql" />
+    <Build Include="SQLQuery5.sql" />
+    <Build Include="SynLab-NetLab.sql" />
+    <Build Include="TiempoEjecucion.sql" />
+    <Build Include="Validacion Masiva Resultados.sql" />
+    <Build Include="ValidacionExamen-REcepcionValidacionLab.sql" />
+    <Build Include="ValidacionREsultados.sql" />
+    <Build Include="VerificacionResultadosPriscila.sql" />
+    <Build Include="VIH - Cd4 Resultado en columnas 3 examenes x paciente.sql" />
+    <Build Include="WebServiceSISCOVID.sql" />
+    <Build Include="WsNetLabSisCovid.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SQLSCR_COVID.ssmssqlproj" />
+  </ItemGroup>
+</Project>
