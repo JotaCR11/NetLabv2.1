@@ -371,6 +371,7 @@ namespace Core.Modelo
             public int IdPanelLaboratorio { get; set; }
             public bool LabInternacional { get; set; }
             public string LaboratorioEvaluado { get; set; }
+            public string LaboratorioEvaluadoCodigoEess { get; set; }
             public string FechaRecepcion { get; set; }
             public string PanelCodigo { get; set; }
             public string FechaFinalizacionEvaluado { get; set; }
@@ -511,12 +512,14 @@ namespace Core.Modelo
         {
             public bool Internacional { get; set; }
             public string[] Laboratorios { get; set; }
+            public string[] LaboratoriosCodigoEess { get; set; }
             public string[] Colores { get; set; }
             public int Filas { get; set; }
             public string[] Resultados { get; set; }
             public string[] Especie { get; set; }
             public string[] Estadio { get; set; }
             public string[] Densidad { get; set; }
+            public Dictionary<string,string> LabAbreviaturas { get; set; }
         }
 
         public class ConcordanciaItemObjeto
@@ -738,6 +741,7 @@ namespace Core.Modelo
         {
             public string LaboratorioEvaluadoCodigo { get; set; }
             public string LaboratorioEvaluado { get; set; }
+            public string LaboratorioEvaluadoCodigoEess { get; set; }
             public decimal Resultado { get; set; }//Concordancia en Resultado
             public decimal Especie { get; set; }//Concordancia en Especie
             public decimal Estadio { get; set; }

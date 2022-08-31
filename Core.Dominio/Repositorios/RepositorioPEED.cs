@@ -766,6 +766,7 @@ namespace Core.Dominio.Repositorios
             var materiales = new List<PEEDPanelLaboratorioMaterial>();
             var resultados = new List<VM.PEEDResultados>();
             string labEvaluado = string.Empty;
+            string labEvaluadoCodigoEess = string.Empty;//abreviatura para reporte general
             string labEvaluadoCodigo = string.Empty;
             DateTime? fechafinalizacionPanel = null;
             DateTime? fechafinalizacionPanelLab = null;
@@ -781,6 +782,7 @@ namespace Core.Dominio.Repositorios
                 var evaluacion = db.Query<PEEDEvaluacion>()
                         .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
                 labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;// + " - " + panelLaboratorio.LaboratorioEvaluado.Direccion;
+                labEvaluadoCodigoEess = panelLaboratorio.LaboratorioEvaluado.CodigoEess;
                 labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
                 materiales = db.Query<PEEDPanelLaboratorioMaterial>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
                 fechafinalizacionPanelLab = panelLaboratorio.FechaFinalizacion;
@@ -863,6 +865,7 @@ namespace Core.Dominio.Repositorios
             concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("dd/MM/yyyy") : string.Empty;
             concordancia.PanelCodigo = codigoPanel;
             concordancia.LaboratorioEvaluado = labEvaluado;
+            concordancia.LaboratorioEvaluadoCodigoEess = labEvaluadoCodigoEess;//abreviatura para reporte general
             concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
             concordancia.Resultado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.ResultadoValor ? 1 : 0)) / 20, 4);
             concordancia.Estadio = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.CEtValor.HasValue ? x.CEtValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
@@ -1279,8 +1282,15 @@ namespace Core.Dominio.Repositorios
             concordancia.PMKappa = pPM1 == 1 ? 0 : Math.Round((pPM0 - pPM1) / (1 - pPM1), 1);
 
             //Concordancia por Especies
-            concordancia.ConcordanciaM = resultadoPMNN + resultadoPMPP == 0 || resultadoSumPMPNPPD == 0 ? 0 : Math.Round((resultadoPMNN + resultadoPMPP) / resultadoSumPMPNPPD, 4);
-            
+            if (resultadoPMNN == resultados.Count)
+            {
+                concordancia.ConcordanciaM = -1;
+            }
+            else
+            {
+                concordancia.ConcordanciaM = resultadoPMNN + resultadoPMPP == 0 || resultadoSumPMPNPPD == 0 ? 0 : Math.Round((resultadoPMNN + resultadoPMPP) / resultadoSumPMPNPPD, 4);
+            }
+
             //Concordancia P.X
             decimal resultadoPXNN = resultados.Count(x => x.EspeciePX == "NN");
             decimal resultadoPXNP = resultados.Count(x => x.EspeciePX == "NP");
@@ -1306,8 +1316,15 @@ namespace Core.Dominio.Repositorios
             concordancia.PXKappa = pPX1 == 1 ? 0 : Math.Round((pPX0 - pPX1) / (1 - pPX1), 1);
 
             //Concordancia por Especies
-            concordancia.ConcordanciaX = resultadoPXNN + resultadoPXPP == 0 || resultadoSumPXPNPPD == 0 ? 0 : Math.Round((resultadoPXNN + resultadoPXPP) / resultadoSumPXPNPPD, 4);
-            
+            if (resultadoPXNN == resultados.Count)
+            {
+                concordancia.ConcordanciaX = -1;
+            }
+            else
+            {
+                concordancia.ConcordanciaX = resultadoPXNN + resultadoPXPP == 0 || resultadoSumPXPNPPD == 0 ? 0 : Math.Round((resultadoPXNN + resultadoPXPP) / resultadoSumPXPNPPD, 4);
+            }
+
             //////////////////////////////Estadio
 
             // Vivax Asexuado
@@ -2115,6 +2132,7 @@ namespace Core.Dominio.Repositorios
                 IdPanelLaboratorio = idPanelLaboratorio,
                 LabInternacional = model.Item1.Peec == 2,
                 LaboratorioEvaluado = model.Item1.LaboratorioEvaluado,
+                LaboratorioEvaluadoCodigoEess = model.Item1.LaboratorioEvaluadoCodigoEess,
                 FechaRecepcion = model.Item1.FechaRecepcion,
                 PanelCodigo = model.Item1.PanelCodigo,
                 FechaFinalizacionEvaluado = model.Item1.FechaFinalizacionEvaluado,
@@ -2174,8 +2192,8 @@ namespace Core.Dominio.Repositorios
                 //Concordancia Por Especies
                 ConcordanciaF = string.Format("{0:0.##}", model.Item1.ConcordanciaF * 100).Replace(",", "."),
                 ConcordanciaV = string.Format("{0:0.##}", model.Item1.ConcordanciaV * 100).Replace(",", "."),
-                ConcordanciaM = string.Format("{0:0.##}", model.Item1.ConcordanciaM * 100).Replace(",", "."),
-                ConcordanciaX = string.Format("{0:0.##}", model.Item1.ConcordanciaX * 100).Replace(",", ".")
+                ConcordanciaM = model.Item1.ConcordanciaM == -1 ? "Ocultar" : string.Format("{0:0.##}", model.Item1.ConcordanciaM * 100).Replace(",", "."),
+                ConcordanciaX = model.Item1.ConcordanciaX == -1 ? "Ocultar" : string.Format("{0:0.##}", model.Item1.ConcordanciaX * 100).Replace(",", ".")
             };
 
             for (int i = 0; i < 20; i++)

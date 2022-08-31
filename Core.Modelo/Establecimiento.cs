@@ -49,5 +49,6 @@ namespace Core.Modelo
         public string Longitud { get; set; }
         public int idCategoria { get; set; }
         public int estado { get; set; }
+        public string CodigoEess { get; set; }
     }
 }
