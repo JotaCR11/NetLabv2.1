@@ -101,13 +101,13 @@
             jAlert("Seleccione algún criterio para uso de la prueba de genotipificación", "Alerta");
             return false;
         }
-        debugger;
         var fechaHoy = ObtenerFechaHoy();
         if (criterio == 1) {
             var resulCv = $('#resultadoCV').val();
             var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
             //var resulCv = resultado.replace(/[<,>.' 'A-Z/-]/gi, '');
-            if (resulCv < 1000) {
+            var ResCvLimp = resulCv.replace(/,/g, "");
+            if (ResCvLimp < 1000) {
                 jAlert("La Carga Viral debe ser mayor a 1000 copias para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
                 return false;
             }
@@ -126,8 +126,9 @@
             var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
             var resultadoCV2 = $('#resultadoCV2').val();
             var FechaHoraEmisionCV2 = $('#FechaHoraEmisionCV2').val();
-
-            if (resultadoCV < 1000 || resultadoCV2 < 1000) {
+            var ResCvLimp = resultadoCV.replace(/,/g, "");
+            var ResCvLimp2 = resultadoCV2.replace(/,/g, "");
+            if (ResCvLimp < 1000 || ResCvLimp2 < 1000) {
                 jAlert("La Carga Viral debe ser mayor a 1000 copias para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
                 return false;
             }
@@ -167,11 +168,12 @@
             var resulCv = $('#resultadoCV').val();
             var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
             //var resulCv = resultado.replace(/[<,>.' 'A-Z/-]/gi, '');
+            var ResCvLimp = resulCv.replace(/,/g, "");
             if (resulCv == '' || resulCv == undefined || resulCv == null) {
                 jAlert("El paciente no cuenta con un resultado de carga viral", "Alerta");
                 return false;
             }
-            if (resulCv < 500 || resulCv > 1000) {
+            if (ResCvLimp < 500 || ResCvLimp > 1000) {
                 jAlert("La Carga Viral debe estar entre 500 y menor de 1000 copias/ml.", "Alerta");
                 return false;
             }
