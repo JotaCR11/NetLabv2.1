@@ -1031,6 +1031,7 @@ namespace Core.Dominio.Repositorios
             var resultados = new List<VM.PEEDResultados>();
             string labEvaluado = string.Empty;
             string labEvaluadoCodigo = string.Empty;
+            string labEvaluadoCodigoEess = string.Empty;
             DateTime? fechafinalizacionPanel = null;
             DateTime? fechafinalizacionPanelLab = null;
             string codigoPanel = string.Empty;
@@ -1046,6 +1047,7 @@ namespace Core.Dominio.Repositorios
                         .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
                 labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;// + " - " + panelLaboratorio.LaboratorioEvaluado.Direccion;
                 labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
+                labEvaluadoCodigoEess = panelLaboratorio.LaboratorioEvaluado.CodigoEess;
                 materiales = db.Query<PEEDPanelLaboratorioMaterial>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
                 fechafinalizacionPanelLab = panelLaboratorio.FechaFinalizacion;
                 fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
@@ -1172,6 +1174,7 @@ namespace Core.Dominio.Repositorios
             concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("dd/MM/yyyy") : string.Empty;
             concordancia.PanelCodigo = codigoPanel;
             concordancia.LaboratorioEvaluado = labEvaluado;
+            concordancia.LaboratorioEvaluadoCodigoEess = labEvaluadoCodigoEess;//abreviatura para reporte general
             concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
             concordancia.Resultado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.ResultadoValor ? 1 : 0)) / 20, 4);
             concordancia.Estadio = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.CEtPromedio)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);

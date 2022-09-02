@@ -1008,7 +1008,14 @@ namespace NetLab.Controllers
             Dictionary<string, string> labAbreviaturas = new Dictionary<string, string>();
             resultados.ForEach(x =>
             {
-                labAbreviaturas.Add(x.LaboratorioEvaluadoCodigoEess, x.LaboratorioEvaluado);
+                if (!string.IsNullOrWhiteSpace(x.LaboratorioEvaluadoCodigoEess))
+                {
+                    labAbreviaturas.Add(x.LaboratorioEvaluadoCodigoEess, x.LaboratorioEvaluado);
+                }
+                else
+                {
+
+                }
             });
 
             resultado.LabAbreviaturas = labAbreviaturas;
@@ -1020,11 +1027,12 @@ namespace NetLab.Controllers
             resultado.Densidad = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
             //return View("ResultadosPorEvaluacion", resultado);
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
-            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
-                                                        "--footer-html \"{0}\" " +
-                                                       "--footer-spacing \"10\" " +
-                                                       "--footer-line  " +
-                                                       "--footer-font-size \"10\" ", footer);
+            string customSwitches = string.Format(
+                                                "--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                "--footer-html \"{0}\" " +
+                                                "--footer-spacing \"10\" " +
+                                                "--footer-line  " +
+                                                "--footer-font-size \"10\" ", footer);
 
             return new ViewAsPdf("ResultadosPorEvaluacion", resultado)
             {
