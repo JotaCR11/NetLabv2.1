@@ -177,7 +177,7 @@ else if (ViewBag.TipoPeec == 1)
                                 {
                             <tr class="info">
                                 <td>Evaluación: @gpanel.First().Panel.Evaluacion.Nombre</td>
-                                <td colspan="4">@Html.RouteLink("Report", new { controller = "PEED", action = "ObtenerResultadosPorPanel", idevaluacion = gpanel.Key }, new { @class = "btn btn-primary" })</td>
+                                <td colspan="4">@Html.RouteLink("Report", new { controller = "PEED", action = "ObtenerResultadosPorPanel", idevaluacion = gpanel.Key, internacional = true }, new { @class = "btn btn-primary" })</td>
                             </tr>
                                     foreach (var item in gpanel)
                                     {
@@ -188,17 +188,17 @@ else if (ViewBag.TipoPeec == 1)
                                             <td>
                                                 @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
                                                 {
-                                                    @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
-                                                    @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
-                                                    @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
+                                                    @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio, internacional = true }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
+                                                    @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio, internacional = true }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                                                    @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio, internacional = true }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
                                                 }
                                             </td>
                                             <td>
                                                 @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
                                                 {
-                                                    @Html.ActionLink(" ", "SeeResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "See Results" })
-                                                    @Html.ActionLink(" ", "DownloadResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Download Results" })
-                                                    @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
+                                                    @Html.ActionLink(" ", "SeeResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio, internacional = true }, new { @class = "btn fa fa-eye", @title = "See Results" })
+                                                    @Html.ActionLink(" ", "DownloadResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio, internacional = true }, new { @class = "btn fa fa-download", @title = "Download Results" })
+                                                    @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio, internacional = true }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
                                                 }
                                             </td>
                                         </tr>
@@ -237,7 +237,7 @@ else if (ViewBag.TipoPeec == 1)
                         {
                             <tr class="info">
                                 <td>Evaluación: @gpanel.First().Panel.Evaluacion.Nombre</td>
-                                <td colspan="4">@Html.RouteLink("Report", new { controller = "PEED", action = "ObtenerResultadosPorPanel", idevaluacion = gpanel.Key }, new { @class = "btn btn-primary" })</td>
+                                <td colspan="4">@Html.RouteLink("Report", new { controller = "PEED", action = "ObtenerResultadosPorPanel", idevaluacion = gpanel.Key, internacional = true }, new { @class = "btn btn-primary" })</td>
                             </tr>
                             foreach (var item in gpanel)
                             {

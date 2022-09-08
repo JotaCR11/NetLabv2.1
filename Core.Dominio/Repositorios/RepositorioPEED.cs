@@ -390,7 +390,14 @@ namespace Core.Dominio.Repositorios
             {
                 if (usuarioLogueado == 3725)//ops - solo ver evaluaciones internacionales
                 {
-                    var items2 = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Include(x => x.Panel.Evaluacion).Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
+                    var items2 = db.Query<PEEDPanelLaboratorio>()
+                                .Include(x => x.LaboratorioEvaluado)
+                                .Include(x => x.Panel)
+                                .Include(x => x.Panel.Evaluacion)
+                                .Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
+                                .OrderByDescending(x => x.Panel.IdEvaluacion)
+                                .OrderByDescending(x => x.IdPanel)
+                                .ToList();
 
                     var items = items2.Where(x => x.LaboratorioEvaluado.PEECInternacional).ToList();
                     //revisar despues
@@ -405,7 +412,8 @@ namespace Core.Dominio.Repositorios
                                     .Include(x => x.Panel.Evaluacion)
                                     .Include(x => x.Panel.Evaluacion.EstablecimientoEvaluador)
                                     .Where(x => x.Estado == 1 && x.Panel.Evaluacion.IdLaboratorioEvaluador == idEstablecimientoSeleccionado && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
-                                    .OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
+                                    //.OrderByDescending(x => x.IdPanelLaboratorio)
+                                    .OrderByDescending(x => x.Panel.IdEvaluacion).OrderByDescending(x => x.IdPanel).ToList();
 
                     //items.ForEach(item =>
                     //{
@@ -423,8 +431,9 @@ namespace Core.Dominio.Repositorios
                                                   .Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
                                                   .Where(x => (admin && eessAdmin.Contains(x.Panel.Evaluacion.IdLaboratorioEvaluador)) || (!admin && x.IdLaboratorioEvaluado == idEstablecimientoSeleccionado))
                                                   .Where(x => (tipopeec == 1 && x.Panel.Evaluacion.IdEnfermedad == 1005682) || (tipopeec == 3 && x.Panel.Evaluacion.IdEnfermedad == 1005680))
-                                                  .OrderBy(x => x.Panel.IdEvaluacion)
-                                                  .OrderBy(x => x.IdPanel).ToList();
+                                                  //.OrderByDescending(x => x.IdPanelLaboratorio)
+                                                  .OrderByDescending(x => x.Panel.IdEvaluacion)
+                                                  .OrderByDescending(x => x.IdPanel).ToList();
 
 
                     return query;

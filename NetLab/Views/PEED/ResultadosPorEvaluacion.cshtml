@@ -26,12 +26,9 @@
                     <div id="headerzzz" class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
                         @if (Model.Internacional)
                         {
-                            <div>
-                                <div class="logos"><img src="~/img/peec/logohonduras2.jpeg" alt="" height="80" /></div>
-                                <div class="logoops"><img src="~/img/peec/logo_ops2.png" alt="" height="75" /></div>
-                                <div class="logominsa"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
-                                <img src="~/img/peec/logoins.jpeg" alt="" width="80" height="75" />
-                            </div>
+                        <div class="logosinternacionales">
+                            <img src="~/img/peec/logos-internacionales-todos.jpg" alt="" height="75" />
+                        </div>
                         }
                         else
                         {
@@ -51,25 +48,21 @@
                             <br />
                         }
                     </div>
+                    <div class="page-header" style="text-align: center !important;">
+                        <h3 style="text-align: center !important;">
+                            REPORTE GENERAL DEL PROGRAMA DE EVALUACIÓN EXTERNA DE LA CALIDAD<br />
+                            PARA EL DIAGNÓSTICO MICROSCÓPICO DE LA MALARIA (PEEC)<br />
+                            POR GOTA GRUESA Y FROTIS
+                        </h3>
+                    </div>
                 </td>
             </tr>
         </thead>
         <tbody>
             <tr>
                 <td>
-                    <div class="page-header" style="text-align: center !important;">
-                        <h3 style="text-align: center !important;">
-                            REPORTE GENERAL DEL PROGRAMA DE EVALUACIÓN EXTERNA DE LA CALIDAD (PEEC)<br />
-                            EN EL DIAGNÓSTICO POR GOTA GRUESA Y FROTIS DE MALARIA<br />
-                            POR COLORACIÓN GIEMSA
-                        </h3>
-                    </div>
-                    <div class="reportezzz" style="text-align: center;">
-                        <div style="margin-top: 25px !important;">
-                            <div class="row">
-                                    <canvas id="chartconcordanciaresultado" style="width: 80%; height: 400px;"></canvas>
-                            </div>
-                        </div>
+                    <div class="row" style="text-align: center; margin-top: 25px !important;">
+                        <canvas id="chartconcordanciaresultado" style="width: 80%; height: 400px;"></canvas>
                     </div>
                 </td>
             </tr>
@@ -203,7 +196,7 @@
                                 fill: true,
                             },
                             options: {
-                                title: { display: true, text: 'Concordancia de Resultado' },
+                                title: { display: true, text: 'Concordancia de Resultado', fontSize: 20 },
                                 legend: { display: true, position: 'bottom' },
                                 scales: {
                                     yAxes: [{
@@ -217,12 +210,19 @@
                                             min: 0,
                                             stepSize: 20,
                                             suggestedMin: 50,
-                                            suggestedMax: 100.00001
+                                            suggestedMax: 100.00001,
+                                            fontSize: 20
                                         },
                                         scaleLabel: {
                                             display: true,
-                                            labelString: '% de Concordancia'
+                                            labelString: '% de Concordancia',
+                                            fontSize: 20
                                         },
+                                    }],
+                                    xAxes: [{
+                                        ticks: {
+                                            fontSize: 20
+                                        }
                                     }]
                                 }
                             }
@@ -236,7 +236,7 @@
                                 fill: true,
                             },
                             options: {
-                                title: { display: true, text: 'Concordancia de Especie' },
+                                title: { display: true, text: 'Concordancia de Especie', fontSize: 20 },
                                 legend: { display: true, position: 'bottom' },
                                 scales: {
                                     yAxes: [{
@@ -250,12 +250,19 @@
                                             min: 0,
                                             stepSize: 20,
                                             suggestedMin: 50,
-                                            suggestedMax: 100.00001
+                                            suggestedMax: 100.00001,
+                                            fontSize: 20
                                         },
                                         scaleLabel: {
                                             display: true,
-                                            labelString: '% de Concordancia'
+                                            labelString: '% de Concordancia',
+                                            fontSize: 20
                                         },
+                                    }],
+                                    xAxes: [{
+                                        ticks: {
+                                            fontSize: 20
+                                        }
                                     }]
                                 }
                             }
@@ -269,7 +276,7 @@
                                 fill: true,
                             },
                             options: {
-                                title: { display: true, text: 'Concordancia de Estadio' },
+                                title: { display: true, text: 'Concordancia de Estadio', fontSize: 20 },
                                 legend: { display: true, position: 'bottom' },
                                 scales: {
                                     yAxes: [{
@@ -283,12 +290,19 @@
                                             min: 0,
                                             stepSize: 20,
                                             suggestedMin: 50,
-                                            suggestedMax: 100.00001
+                                            suggestedMax: 100.00001,
+                                            fontSize: 20
                                         },
                                         scaleLabel: {
                                             display: true,
-                                            labelString: '% de Concordancia'
+                                            labelString: '% de Concordancia',
+                                            fontSize: 20
                                         },
+                                    }],
+                                    xAxes: [{
+                                        ticks: {
+                                            fontSize: 20
+                                        }
                                     }]
                                 }
                             }
@@ -302,7 +316,7 @@
                                 fill: true,
                             },
                             options: {
-                                title: { display: true, text: 'Concordancia de Densidad' },
+                                title: { display: true, text: 'Concordancia de Densidad', fontSize: 20 },
                                 legend: { display: true, position: 'bottom' },
                                 scales: {
                                     yAxes: [{
@@ -316,12 +330,19 @@
                                             min: 0,
                                             stepSize: 20,
                                             suggestedMin: 50,
-                                            suggestedMax: 100.00001
+                                            suggestedMax: 100.00001,
+                                            fontSize: 20
                                         },
                                         scaleLabel: {
                                             display: true,
-                                            labelString: '% de Concordancia'
+                                            labelString: '% de Concordancia',
+                                            fontSize: 20
                                         },
+                                    }],
+                                    xAxes: [{
+                                        ticks: {
+                                            fontSize: 20
+                                        }
                                     }]
                                 }
                             }
@@ -424,9 +445,17 @@
         padding-top: 10px !important;
     }
 
-        .logoops img {
-            width: 100% !important;
-        }
+    .logosinternacionales {
+        display: inline-block !important;
+        vertical-align: middle !important;
+        width: 90% !important;
+        height: 100px !important;
+        padding-top: 10px !important;
+    }
+
+    .logosinternacionales img {
+        width: 100% !important;
+    }
 
     table {
         width: 100%;
