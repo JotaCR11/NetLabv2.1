@@ -2081,6 +2081,7 @@ namespace Core.Dominio.Repositorios
                     .Include(x => x.PanelLaboratorio)
                     .Include(x=> x.PanelLaboratorio.Panel)
                     .Where(x => x.PanelLaboratorio.Panel.IdEvaluacion == idEvaluacion)
+                    .Where(x=> x.PanelLaboratorio.Estado == 1)
                     .ToList();
 
                 return resultado;

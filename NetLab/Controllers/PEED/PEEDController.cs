@@ -1010,7 +1010,10 @@ namespace NetLab.Controllers
             {
                 if (!string.IsNullOrWhiteSpace(x.LaboratorioEvaluadoCodigoEess))
                 {
-                    labAbreviaturas.Add(x.LaboratorioEvaluadoCodigoEess, x.LaboratorioEvaluado);
+                    if (!labAbreviaturas.Any(y => y.Key == x.LaboratorioEvaluadoCodigoEess))
+                    {
+                        labAbreviaturas.Add(x.LaboratorioEvaluadoCodigoEess, x.LaboratorioEvaluado);
+                    }
                 }
                 else
                 {
