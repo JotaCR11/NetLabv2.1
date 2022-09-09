@@ -89,7 +89,8 @@ namespace DataLayer
                     ExamenComun = row["descripcion"].ToString(),
                     fechaColeccion = DateTime.Parse(row["fechaColeccion"].ToString()),
                     ModificaEESSOrigen = int.Parse(row["ModificaEESSOrigen"].ToString()),
-                    ModificaResultado = int.Parse(row["ModificaResultado"].ToString())
+                    ModificaResultado = int.Parse(row["ModificaResultado"].ToString()),
+                    Jresultado = new PacienteDal().RetornaResultado(new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(new DalConverter.SerializarResultado().DeserializarResultados(row["JResultado"].ToString())))
                 };
 
                 listaValidaciones.Add(vr);

@@ -70,6 +70,7 @@ namespace Model
         public string MotivosObservacion { get; set; }
         public int ModificaEESSOrigen { get; set; }
         public int ModificaResultado { get; set; }
+        public string Jresultado { get; set; }
     }
     [Serializable]
     public class ValidaResultadoMasivo
