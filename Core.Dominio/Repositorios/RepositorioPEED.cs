@@ -329,7 +329,8 @@ namespace Core.Dominio.Repositorios
                     UsuarioRegistro = panelLab.UsuarioRegistro,
                     FechaRegistro = DateTime.Now,
                     Estado = 1,
-                    EstadoEvaluacion = EstadoEvaluacion.Registrado
+                    EstadoEvaluacion = EstadoEvaluacion.Registrado,
+                    Version = panelLab.Version
                 };
 
                 db.Insert(nuevoPanelLab);
@@ -731,7 +732,7 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public PEEDResultadoCabecera ObtenerResultados(int idPanelLaboratorio, bool nuevaversion)
+        public PEEDResultadoCabecera ObtenerResultadosAnterior(int idPanelLaboratorio, bool nuevaversion)
         {
             //Buscar en BD si ya existe registro con estado = 1
             var resultado = new PEEDResultadoCabecera();
@@ -755,6 +756,40 @@ namespace Core.Dominio.Repositorios
                 //var fechalimite = new DateTime(2022, 4, 1);//colocar en webconfig, podria variar
                 //if (panellab.FechaRegistro.HasValue && panellab.FechaRegistro.Value <= fechalimite)
                 if(!nuevaversion)
+                {
+                    var tuple = ObtenerResultadosDePanel(idPanelLaboratorio);
+                    resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple);
+                }
+                else
+                {
+                    var tuple = ObtenerResultadosDePanel_v2(idPanelLaboratorio);
+                    resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple, 2);
+                }
+            }
+
+            return resultado;
+        }
+
+        public PEEDResultadoCabecera ObtenerResultados(int idPanelLaboratorio, bool nuevaversion = true)
+        {
+            var resultado = new PEEDResultadoCabecera();
+            var panelLaboratorio = new PEEDPanelLaboratorio();
+            using (var db = DBContext.GetInstance())
+            {
+                panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+                var items = db.Fetch<PEEDResultadoCabecera>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1);
+
+                //si existe, retornar esos valores
+                if (items.Any())
+                {
+                    resultado = items.First();
+                    resultado.Lista = db.Fetch<PEEDResultadosLista>().Where(x => x.IdCabecera == resultado.IdCabecera && x.Estado == 1).ToList();
+                }
+            }
+
+            if (resultado.IdPanelLaboratorio == 0)
+            {
+                if (panelLaboratorio.Version == 1)
                 {
                     var tuple = ObtenerResultadosDePanel(idPanelLaboratorio);
                     resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple);
@@ -1031,6 +1066,8 @@ namespace Core.Dominio.Repositorios
             concordancia.ResponsableLabDiagnostico = resp1;
             concordancia.ResponsableLabReferenciaRegional = resp2;
             concordancia.Peec = peec;
+            concordancia.ConcordanciaM = -1;
+            concordancia.ConcordanciaX = -1;
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>>(concordancia, resultados, materiales);
         }
 
