@@ -58,6 +58,7 @@ namespace NetLab.Controllers
         };
 
         bool nuevaversion = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["peedmalarianuevaversion"]) ? false : bool.Parse(ConfigurationManager.AppSettings["peedmalarianuevaversion"]);
+        int versionactual = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["peedmalariaversionactual"]) ? 0 : int.Parse(ConfigurationManager.AppSettings["peedmalariaversionactual"]);
         public PEEDController(IRepositorioPEED repoPEED)
         {
             _repoPEED = repoPEED;
@@ -91,6 +92,7 @@ namespace NetLab.Controllers
         public ActionResult CrearEvaluacion(PEEDEvaluacion model)
         {
             model.UsuarioRegistro = Logueado.idUsuario;
+            model.Version = versionactual;
             _repoPEED.AgregarEvaluacion(model);
             return RedirectToAction("ObtenerEvaluaciones", new { inicial = true, filtro = string.Empty });
         }
@@ -209,7 +211,7 @@ namespace NetLab.Controllers
         {
             model.UsuarioRegistro = Logueado.idUsuario;
             model.EstadoEvaluacion = EstadoEvaluacion.Registrado;
-            _repoPEED.AgregarPanel(model, EstablecimientoSeleccionado.IdEstablecimiento, nuevaversion ? 2 : 1);
+            _repoPEED.AgregarPanel(model, EstablecimientoSeleccionado.IdEstablecimiento, versionactual);
             return RedirectToAction("ObtenerPaneles", new { idEvaluacion = model.IdEvaluacion, inicial = true, filtro = string.Empty });
         }
 
@@ -269,6 +271,7 @@ namespace NetLab.Controllers
             }
             else
             {
+                panelLab.Version = versionactual;
                 _repoPEED.AsignarLaboratorioAPanel(panelLab);
             }
             return RedirectToAction("ObtenerTodosPanelLaboratorio");
@@ -317,7 +320,7 @@ namespace NetLab.Controllers
             ViewBag.Version = panel.Version;
             var evaluacion = _repoPEED.ObtenerEvaluacionPorId(panel.IdEvaluacion);
             ViewBag.MostrarImportacion = evaluacion.IdEnfermedad == 1005682;//solo para malaria por ahora
-            ViewBag.NuevaVersion = nuevaversion;
+            ViewBag.NuevaVersion = panel.Version == versionactual;
             return View();
         }
 
@@ -434,7 +437,7 @@ namespace NetLab.Controllers
         {
             //var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
             var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
-            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            //var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             ViewBag.LabInternacional = internacional;//panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
             string cr = resultado.Item1ResultadoCR;
             string ce = resultado.Item1EspecieCE;
@@ -1025,9 +1028,9 @@ namespace NetLab.Controllers
             resultado.Colores = colores.Take(resultados.Count).ToArray();
             resultado.Filas = resultados.Count;
             resultado.Resultados = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
-            resultado.Especie = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
-            resultado.Estadio = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
-            resultado.Densidad = resultados.Select(x => x.ConcordanciaResultado.Replace("%", string.Empty)).ToArray();
+            resultado.Especie = resultados.Select(x => x.ConcordanciaEspecie.Replace("%", string.Empty)).ToArray();
+            resultado.Estadio = resultados.Select(x => x.ConcordanciaEstadio.Replace("%", string.Empty)).ToArray();
+            resultado.Densidad = resultados.Select(x => x.ConcordanciaDensidad.Replace("%", string.Empty)).ToArray();
             //return View("ResultadosPorEvaluacion", resultado);
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format(
