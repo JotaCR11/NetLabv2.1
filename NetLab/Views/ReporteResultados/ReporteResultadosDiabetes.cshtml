@@ -67,7 +67,7 @@
             <div id="header" class="block">
                 <div class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
                     <div class="column-left" style="width:30%">
-                        @if (Model.Laboratorio.LogoRegional != null && Model.Laboratorio.Estado == 1)
+                        @if (Model.Laboratorio.LogoRegional != null)
                         {
                             <img src="@ViewBag.ImageLogReg" class="LogoRegional" />
                         }
@@ -154,7 +154,7 @@
                         </div>
                     </div>
                     <div class="column-right" style="width:30%">
-                        @if (Model.Laboratorio.Logo != null && Model.Laboratorio.Estado == 1)
+                        @if (Model.Laboratorio.Logo != null)
                         {
                             <img src="@ViewBag.ImageData" class="LogoInstitucional" />
                         }
