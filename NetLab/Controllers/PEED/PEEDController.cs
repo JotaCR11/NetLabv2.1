@@ -59,6 +59,9 @@ namespace NetLab.Controllers
 
         bool nuevaversion = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["peedmalarianuevaversion"]) ? false : bool.Parse(ConfigurationManager.AppSettings["peedmalarianuevaversion"]);
         int versionactual = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["peedmalariaversionactual"]) ? 0 : int.Parse(ConfigurationManager.AppSettings["peedmalariaversionactual"]);
+        //lista de evaluaciones internacionales que tienen al INS (Perú) como lab evaluador
+        string evaluacionesinternacionales = ConfigurationManager.AppSettings["evaluacionesinternacionales"].ToString();
+        
         public PEEDController(IRepositorioPEED repoPEED)
         {
             _repoPEED = repoPEED;
@@ -437,8 +440,9 @@ namespace NetLab.Controllers
         {
             //var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
             var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
-            //var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = internacional;//panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            List<int> evaluacionIdList = CargarListaEvaluacionesInternacionales();
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2 || evaluacionIdList.Any(x => x == panelLab.Panel.IdEvaluacion);
             string cr = resultado.Item1ResultadoCR;
             string ce = resultado.Item1EspecieCE;
             string cet = resultado.Item1EstadioCET;
@@ -475,7 +479,8 @@ namespace NetLab.Controllers
             //var resultado = _repoPEED.ObtenerResultadosDePanel(idPanel);
             var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = internacional;//panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//panelLab.LaboratorioEvaluado.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            List<int> evaluacionIdList = CargarListaEvaluacionesInternacionales();
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2 || evaluacionIdList.Any(x => x == panelLab.Panel.IdEvaluacion);
             string cr = resultado.Item1ResultadoCR;//string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
             string ce = resultado.Item1EspecieCE;//string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
             string cet = resultado.Item1EstadioCET; //string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
@@ -525,11 +530,13 @@ namespace NetLab.Controllers
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             var fecha = panelLab.FechaFinalizacion.HasValue ? panelLab.FechaFinalizacion.Value : panelLab.FechaFinRegistro.Value;
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
-            ViewBag.LabInternacional = internacional;//panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            List<int> evaluacionIdList = CargarListaEvaluacionesInternacionales();
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2 || evaluacionIdList.Any(x => x == panelLab.Panel.IdEvaluacion);
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", fecha.ToString("MMMM", ci), fecha.Year);
             ViewBag.Fecha = string.Format("{0} de {1}", fecha.ToString("MMMM"), fecha.Year);
             ViewBag.EvaluacionNombre = panelLab.Panel.Evaluacion.Nombre;
+
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
@@ -550,7 +557,8 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = internacional;//panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            List<int> evaluacionIdList = CargarListaEvaluacionesInternacionales();
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2 || evaluacionIdList.Any(x=> x == panelLab.Panel.IdEvaluacion);
             string cr = resultado.Item1ResultadoCR;//string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
             string ce = resultado.Item1EspecieCE;//string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
             string cet = resultado.Item1EstadioCET; //string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
@@ -581,7 +589,8 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultados(idPanel, nuevaversion);
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            ViewBag.LabInternacional = internacional;//panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            List<int> evaluacionIdList = CargarListaEvaluacionesInternacionales();
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2 || evaluacionIdList.Any(x => x == panelLab.Panel.IdEvaluacion);
             string cr = resultado.Item1ResultadoCR;//string.Format("{0:0.##}", resultado.Item1.Resultado * 100).Replace(",", ".");
             string ce = resultado.Item1EspecieCE;//string.Format("{0:0.##}", resultado.Item1.Especie * 100).Replace(",", ".");
             string cet = resultado.Item1EstadioCET; //string.Format("{0:0.##}", resultado.Item1.Estadio * 100).Replace(",", ".");
@@ -627,11 +636,12 @@ namespace NetLab.Controllers
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             var fecha = panelLab.FechaFinalizacion.HasValue ? panelLab.FechaFinalizacion.Value : panelLab.FechaFinRegistro.Value;
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
-            ViewBag.LabInternacional = internacional;//panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            List<int> evaluacionIdList = CargarListaEvaluacionesInternacionales();
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2 || evaluacionIdList.Any(x => x == panelLab.Panel.IdEvaluacion);
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", fecha.ToString("MMMM", ci), fecha.Year);
             ViewBag.Fecha = string.Format("{0} de {1}", fecha.ToString("MMMM"), fecha.Year);
-            ViewBag.EvaluacionNombre = panelLab.Panel.Evaluacion.Nombre;
+            ViewBag.EvaluacionNombre = panelLab.Panel.Evaluacion.NombreIngles;
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooterEN.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
@@ -651,7 +661,8 @@ namespace NetLab.Controllers
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             var fecha = panelLab.FechaFinalizacion.HasValue? panelLab.FechaFinalizacion.Value: panelLab.FechaFinRegistro.Value;
-            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2;//.Clasificacion == "PEECINTERNACIONAL";
+            List<int> evaluacionIdList = CargarListaEvaluacionesInternacionales();
+            ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EstablecimientoEvaluador.Peec == 2 || evaluacionIdList.Any(x => x == panelLab.Panel.IdEvaluacion);
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", fecha.ToString("MMMM", ci), fecha.Year);
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
@@ -1048,6 +1059,16 @@ namespace NetLab.Controllers
                 PageMargins = new Margins(2, 10, 30, 10),
                 CustomSwitches = customSwitches
             };
+        }
+
+        private List<int> CargarListaEvaluacionesInternacionales()
+        {
+            if (!string.IsNullOrWhiteSpace(evaluacionesinternacionales))
+            {
+                return evaluacionesinternacionales.Split(new string[] { "," }, StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
+            }
+
+            return new List<int>();
         }
 
         #region Impersonate

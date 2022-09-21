@@ -281,6 +281,7 @@ namespace Core.Modelo
             [ForeignKey("IdEnfermedad")]
             public int IdEnfermedad { get; set; }
             public int Version { get; set; }
+            public string NombreIngles { get; set; }
             [Ignore]
             public string EstadoString
             {

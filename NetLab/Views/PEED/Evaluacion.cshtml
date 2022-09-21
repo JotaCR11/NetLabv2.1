@@ -95,7 +95,8 @@
                             IdLaboratorioEvaluador: $("#IdLaboratorioEvaluador").val(),
                             IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
                             //Ordenamiento: $("#Ordenamiento").val(),
-                            IdEnfermedad: $("#EnfermedadId").val()
+                            IdEnfermedad: $("#EnfermedadId").val(),
+                            NombreIngles: $("#NombreIngles").val()
                         },
                         success: function (response) {
                             console.log("2: ", new Date());
@@ -206,7 +207,8 @@
                         IdLaboratorioEvaluador: $("#IdLaboratorioEvaluador").val(),
                         IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
                         Ordenamiento: $("#Ordenamiento").val(),
-                        IdEnfermedad: $("#EnfermedadId").val()
+                        IdEnfermedad: $("#EnfermedadId").val(),
+                        NombreIngles: $("#NombreIngles").val()
                     },
                     success: function (response) {
                         $("#divevaluaciones").html(response);//esto es para actualizar el listado de evaluaciones luego del editar, en el controller dbee haber un redirecttoaction

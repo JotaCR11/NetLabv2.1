@@ -23,6 +23,7 @@ namespace Core.Dominio.Repositorios
             {
                 evaluacion.FechaRegistro = DateTime.Now;
                 evaluacion.Estado = 1;
+                evaluacion.NombreIngles = String.IsNullOrWhiteSpace(evaluacion.NombreIngles) ? evaluacion.Nombre : evaluacion.NombreIngles;
                 db.Insert(evaluacion);
                 //db.Insert<PEEDEvaluacion>(new PEEDEvaluacion
                 //{
@@ -94,6 +95,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
+                evaluacion.NombreIngles = String.IsNullOrWhiteSpace(evaluacion.NombreIngles) ? evaluacion.Nombre : evaluacion.NombreIngles;
                 db.Update(evaluacion);
             }
         }
