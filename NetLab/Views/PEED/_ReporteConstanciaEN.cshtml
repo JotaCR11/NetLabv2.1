@@ -14,10 +14,8 @@
                 <div class="block">
                     @if (ViewBag.LabInternacional)
                     {
-                    <div>
-                        <div class="logos"><img src="~/img/peec/logohonduras2.jpeg" alt="" height="80" /></div>
-                        <div class="logoops"><img src="~/img/peec/logo_ops2.png" alt="" height="75" /></div>
-                        <div class="logominsa"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
+                    <div class="logosinternacionales">
+                        <img src="~/img/peec/logos-internacionales-todos.jpg" alt="" height="75" />
                     </div>
                     }
                     else
@@ -40,7 +38,7 @@
                     <p>Malaria Microscopic Diagnosis (EQAP)</p>
                     <p>Give this certificate to:</p>
                     <p>@ViewBag.LabEvaluado</p>
-                    <p>For their participation in the @ViewBag.EvaluacionNombre</p><br />
+                    <p>For their participation on the @ViewBag.EvaluacionNombre</p><br />
                     <p>@ViewBag.FechaIngles</p>
                 </div>
             </div>
@@ -59,6 +57,18 @@
         width: auto;
         height: auto;
         vertical-align: middle;
+    }
+
+    .logosinternacionales {
+        display: inline-block !important;
+        vertical-align: middle !important;
+        width: 90% !important;
+        height: 100px !important;
+        padding-top: 10px !important;
+    }
+
+    .logosinternacionales img {
+        width: 100% !important;
     }
 
     #fechaReporte {

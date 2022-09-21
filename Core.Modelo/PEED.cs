@@ -147,6 +147,7 @@ namespace Core.Modelo
             public string OtrosKitExtraccion { get; set; }
             public string OtrosKitAmplificacion { get; set; }
             public DateTime? FechaFinRegistro { get; set; }
+            public int Version { get; set; }
             [Ignore]
             public DateTime? FechaRecepcion { get; set; }
             [Ignore]
@@ -279,6 +280,8 @@ namespace Core.Modelo
 
             [ForeignKey("IdEnfermedad")]
             public int IdEnfermedad { get; set; }
+            public int Version { get; set; }
+            public string NombreIngles { get; set; }
             [Ignore]
             public string EstadoString
             {
@@ -815,6 +818,7 @@ namespace Core.Modelo
             public string NroCodigo { get; set; }
             public int IdLaboratorioEvaluado { get; set; }
             public DateTime? FechaFinRegistro { get; set; }
+            public int Version { get; set; }
         }
 
         public class PEEDCOVIDOtrosDatos

@@ -23,6 +23,7 @@ namespace Core.Dominio.Repositorios
             {
                 evaluacion.FechaRegistro = DateTime.Now;
                 evaluacion.Estado = 1;
+                evaluacion.NombreIngles = String.IsNullOrWhiteSpace(evaluacion.NombreIngles) ? evaluacion.Nombre : evaluacion.NombreIngles;
                 db.Insert(evaluacion);
                 //db.Insert<PEEDEvaluacion>(new PEEDEvaluacion
                 //{
@@ -94,6 +95,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
+                evaluacion.NombreIngles = String.IsNullOrWhiteSpace(evaluacion.NombreIngles) ? evaluacion.Nombre : evaluacion.NombreIngles;
                 db.Update(evaluacion);
             }
         }
@@ -329,7 +331,8 @@ namespace Core.Dominio.Repositorios
                     UsuarioRegistro = panelLab.UsuarioRegistro,
                     FechaRegistro = DateTime.Now,
                     Estado = 1,
-                    EstadoEvaluacion = EstadoEvaluacion.Registrado
+                    EstadoEvaluacion = EstadoEvaluacion.Registrado,
+                    Version = panelLab.Version
                 };
 
                 db.Insert(nuevoPanelLab);
@@ -390,7 +393,14 @@ namespace Core.Dominio.Repositorios
             {
                 if (usuarioLogueado == 3725)//ops - solo ver evaluaciones internacionales
                 {
-                    var items2 = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Include(x => x.Panel.Evaluacion).Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
+                    var items2 = db.Query<PEEDPanelLaboratorio>()
+                                .Include(x => x.LaboratorioEvaluado)
+                                .Include(x => x.Panel)
+                                .Include(x => x.Panel.Evaluacion)
+                                .Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
+                                .OrderByDescending(x => x.Panel.IdEvaluacion)
+                                .OrderByDescending(x => x.IdPanel)
+                                .ToList();
 
                     var items = items2.Where(x => x.LaboratorioEvaluado.PEECInternacional).ToList();
                     //revisar despues
@@ -405,7 +415,8 @@ namespace Core.Dominio.Repositorios
                                     .Include(x => x.Panel.Evaluacion)
                                     .Include(x => x.Panel.Evaluacion.EstablecimientoEvaluador)
                                     .Where(x => x.Estado == 1 && x.Panel.Evaluacion.IdLaboratorioEvaluador == idEstablecimientoSeleccionado && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
-                                    .OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
+                                    //.OrderByDescending(x => x.IdPanelLaboratorio)
+                                    .OrderByDescending(x => x.Panel.IdEvaluacion).OrderByDescending(x => x.IdPanel).ToList();
 
                     //items.ForEach(item =>
                     //{
@@ -423,8 +434,9 @@ namespace Core.Dominio.Repositorios
                                                   .Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
                                                   .Where(x => (admin && eessAdmin.Contains(x.Panel.Evaluacion.IdLaboratorioEvaluador)) || (!admin && x.IdLaboratorioEvaluado == idEstablecimientoSeleccionado))
                                                   .Where(x => (tipopeec == 1 && x.Panel.Evaluacion.IdEnfermedad == 1005682) || (tipopeec == 3 && x.Panel.Evaluacion.IdEnfermedad == 1005680))
-                                                  .OrderBy(x => x.Panel.IdEvaluacion)
-                                                  .OrderBy(x => x.IdPanel).ToList();
+                                                  //.OrderByDescending(x => x.IdPanelLaboratorio)
+                                                  .OrderByDescending(x => x.Panel.IdEvaluacion)
+                                                  .OrderByDescending(x => x.IdPanel).ToList();
 
 
                     return query;
@@ -722,7 +734,7 @@ namespace Core.Dominio.Repositorios
             }
         }
 
-        public PEEDResultadoCabecera ObtenerResultados(int idPanelLaboratorio, bool nuevaversion)
+        public PEEDResultadoCabecera ObtenerResultadosAnterior(int idPanelLaboratorio, bool nuevaversion)
         {
             //Buscar en BD si ya existe registro con estado = 1
             var resultado = new PEEDResultadoCabecera();
@@ -746,6 +758,40 @@ namespace Core.Dominio.Repositorios
                 //var fechalimite = new DateTime(2022, 4, 1);//colocar en webconfig, podria variar
                 //if (panellab.FechaRegistro.HasValue && panellab.FechaRegistro.Value <= fechalimite)
                 if(!nuevaversion)
+                {
+                    var tuple = ObtenerResultadosDePanel(idPanelLaboratorio);
+                    resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple);
+                }
+                else
+                {
+                    var tuple = ObtenerResultadosDePanel_v2(idPanelLaboratorio);
+                    resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple, 2);
+                }
+            }
+
+            return resultado;
+        }
+
+        public PEEDResultadoCabecera ObtenerResultados(int idPanelLaboratorio, bool nuevaversion = true)
+        {
+            var resultado = new PEEDResultadoCabecera();
+            var panelLaboratorio = new PEEDPanelLaboratorio();
+            using (var db = DBContext.GetInstance())
+            {
+                panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+                var items = db.Fetch<PEEDResultadoCabecera>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1);
+
+                //si existe, retornar esos valores
+                if (items.Any())
+                {
+                    resultado = items.First();
+                    resultado.Lista = db.Fetch<PEEDResultadosLista>().Where(x => x.IdCabecera == resultado.IdCabecera && x.Estado == 1).ToList();
+                }
+            }
+
+            if (resultado.IdPanelLaboratorio == 0)
+            {
+                if (panelLaboratorio.Version == 1)
                 {
                     var tuple = ObtenerResultadosDePanel(idPanelLaboratorio);
                     resultado = RegistrarResultadosReporte(idPanelLaboratorio, tuple);
@@ -1022,6 +1068,8 @@ namespace Core.Dominio.Repositorios
             concordancia.ResponsableLabDiagnostico = resp1;
             concordancia.ResponsableLabReferenciaRegional = resp2;
             concordancia.Peec = peec;
+            concordancia.ConcordanciaM = -1;
+            concordancia.ConcordanciaX = -1;
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>>(concordancia, resultados, materiales);
         }
 
@@ -2072,6 +2120,7 @@ namespace Core.Dominio.Repositorios
                     .Include(x => x.PanelLaboratorio)
                     .Include(x=> x.PanelLaboratorio.Panel)
                     .Where(x => x.PanelLaboratorio.Panel.IdEvaluacion == idEvaluacion)
+                    .Where(x=> x.PanelLaboratorio.Estado == 1)
                     .ToList();
 
                 return resultado;

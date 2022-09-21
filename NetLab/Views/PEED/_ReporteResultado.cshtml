@@ -25,10 +25,8 @@
         <div id="header" class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
             @if (ViewBag.LabInternacional)
             {
-            <div>
-                <div class="logos"><img src="~/img/peec/logohonduras2.jpeg" alt="" height="80" /></div>
-                <div class="logoops"><img src="~/img/peec/logo_ops2.png" alt="" height="75" /></div>
-                <div class="logominsa"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
+            <div class="logosinternacionales">
+                <img src="~/img/peec/logos-internacionales-todos.jpg" alt="" height="75" />
             </div>
             }
             else
@@ -910,8 +908,6 @@
                             </script>
                         </div>
                     </div><br />
-                    <br /><br />
-                    <br />
 
                 </div>
                 <div class="row">
@@ -1070,6 +1066,18 @@
     }
 
         .logoops img {
+            width: 100% !important;
+        }
+
+    .logosinternacionales {
+        display: inline-block !important;
+        vertical-align: middle !important;
+        width: 90% !important;
+        height: 100px !important;
+        padding-top: 10px !important;
+    }
+
+        .logosinternacionales img {
             width: 100% !important;
         }
 </style>

@@ -4529,6 +4529,7 @@
     <Content Include="img\peec\logohonduras.jpeg" />
     <Content Include="img\peec\logoins.jpeg" />
     <Content Include="img\peec\logominsa.jpeg" />
+    <Content Include="img\peec\logos-internacionales-todos.jpg" />
     <Content Include="img\peec\logo_ops.png" />
     <Content Include="img\pencil.png" />
     <Content Include="img\picture.png" />
@@ -6373,6 +6374,8 @@
     <Content Include="Views\DashboardGenExpert\ReporteGenExpert.cshtml" />
     <Content Include="Views\Paciente\PacienteMonkeyPox.cshtml" />
     <Content Include="Views\AdministrarFichas\Index.cshtml" />
+    <Content Include="Views\PEED\ResultadosPorEvaluacion - copia.cshtml" />
+    <Content Include="Views\PEED\ResultadosPorEvaluacionHtml.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
