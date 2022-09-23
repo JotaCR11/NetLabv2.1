@@ -180,14 +180,18 @@
                         {
                             <span>&nbsp;</span>
                         }
-                        else if (Model.Laboratorio.CodigoInstitucion == 13)
+                        else
+                        {
+                            <span style="font-size:medium">@Model.Laboratorio.nombreRed </span>
+                        }
+                        @*else if (Model.Laboratorio.CodigoInstitucion == 13)
                         {
                             <span style="font-size:medium">@Model.Laboratorio.nombreRed </span>
                         }
                         else
                         {
                             <span style="font-size:medium">RED DE SALUD @Model.Laboratorio.nombreRed </span>
-                        }
+        }*@
                     </div>
                     <div>
                         <span style="font-size:small">@Model.Laboratorio.Nombre</span>
