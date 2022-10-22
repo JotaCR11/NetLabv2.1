@@ -96,7 +96,8 @@
                             IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
                             //Ordenamiento: $("#Ordenamiento").val(),
                             IdEnfermedad: $("#EnfermedadId").val(),
-                            NombreIngles: $("#NombreIngles").val()
+                            NombreIngles: $("#NombreIngles").val(),
+                            EsInternacional: $("#esInternacional").is(":checked")
                         },
                         success: function (response) {
                             console.log("2: ", new Date());
