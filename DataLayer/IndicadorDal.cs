@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using Model;
+using Model.ViewData;
 
 namespace DataLayer
 {
@@ -16,18 +17,24 @@ namespace DataLayer
         public IndicadorDal() : this(new NetlabSettings())
         {
         }
-        public List<Model.ViewData.OportunidadResultado> GetOportunidadResultado(string tipoIdicador, DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
+        public vdOportunidadLaboratorio GetOportunidadResultado(string tipoIdicador, DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
         {
             var objCommand = GetSqlCommand("pNLS_OportunidadResultadoLabINS");
             InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
             InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
             InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
-            DataTable dataTable = Execute(objCommand);
-            List<Model.ViewData.OportunidadResultado> OportunidadResultadoList = new List<Model.ViewData.OportunidadResultado>();
+            
+            
+            var OportunidadResultadoList = new List<OportunidadResultado>();
+            var OportunidadResultadoNominalList = new List<OportunidadLaboratorioNominal>();
+            
+            DataSet ds = ExecuteDataSet(objCommand);
+            DataTable dt = ds.Tables[0];
+            DataTable dt1 = ds.Tables[1];
 
-            foreach (DataRow row in dataTable.Rows)
+            foreach (DataRow row in dt.Rows)
             {
-                Model.ViewData.OportunidadResultado OportunidadResultado = new Model.ViewData.OportunidadResultado
+                OportunidadResultadoList.Add(new OportunidadResultado
                 {
                     total = Converter.GetInt(row, "total"),
                     anio = Converter.GetInt(row, "anio"),
@@ -35,24 +42,47 @@ namespace DataLayer
                     nroOportuno = Converter.GetInt(row, "nroOportuno"),
                     porcOportunidad = Converter.GetString(row, "porcOportunidad"),
                     tiempoCatalogo = Converter.GetString(row, "tiempoCatalogo")
-                };
-                OportunidadResultadoList.Add(OportunidadResultado);
+                });
             }
-            return OportunidadResultadoList;
+            foreach (DataRow row in dt1.Rows)
+            {
+                OportunidadResultadoNominalList.Add(new OportunidadLaboratorioNominal
+                {
+                    codigoOrden = Converter.GetString(row, "codigoOrden"),
+                    anio = Converter.GetString(row, "Anio"),
+                    nroMes = Converter.GetInt(row, "iMes"),
+                    nombreMes = Converter.GetString(row, "Mes"),
+                    oportuno = Converter.GetInt(row, "Oportuno"),
+                    EstablecimientoOrigen = Converter.GetString(row, "EstablecimientoOrigen"),
+                    EstablecimientoDestino = Converter.GetString(row, "EstablecimientoDestino"),
+                    codigoMuestra = Converter.GetString(row, "codigoMuestra"),
+                    fechaAgregarExamen = Converter.GetString(row, "FechaAgregarExamen"),
+                    fechaRecepcionRom = Converter.GetString(row, "FechaRecepcionRom"),
+                    fechaVerificacion = Converter.GetString(row, "FechaVerificacion")
+                });
+            }
+
+            return new vdOportunidadLaboratorio() { ListaOportunidadResultado = OportunidadResultadoList, ListaOportunidadLaboratorioNominal = OportunidadResultadoNominalList };
         }
-        public List<Model.ViewData.OportunidadResultado> GetOportunidadResultadoCovid(string tipoIdicador, DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
+        public vdOportunidadLaboratorio GetOportunidadResultadoCovid(string tipoIdicador, DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
         {
             var objCommand = GetSqlCommand("pNLS_OportunidadResultadoCovid19");
             InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
             InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
             InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
             InputParameterAdd.Int(objCommand, "idLaboratorio", idLaboratorio);
-            DataTable dataTable = Execute(objCommand);
-            List<Model.ViewData.OportunidadResultado> OportunidadResultadoList = new List<Model.ViewData.OportunidadResultado>();
 
-            foreach (DataRow row in dataTable.Rows)
+
+            var OportunidadResultadoList = new List<OportunidadResultado>();
+            var OportunidadResultadoNominalList = new List<OportunidadLaboratorioNominal>();
+
+            DataSet ds = ExecuteDataSet(objCommand);
+            DataTable dt = ds.Tables[0];
+            DataTable dt1 = ds.Tables[1];
+
+            foreach (DataRow row in dt.Rows)
             {
-                Model.ViewData.OportunidadResultado OportunidadResultado = new Model.ViewData.OportunidadResultado
+                OportunidadResultadoList.Add(new OportunidadResultado
                 {
                     total = Converter.GetInt(row, "total"),
                     anio = Converter.GetInt(row, "anio"),
@@ -60,10 +90,27 @@ namespace DataLayer
                     nroOportuno = Converter.GetInt(row, "nroOportuno"),
                     porcOportunidad = Converter.GetString(row, "porcOportunidad"),
                     tiempoCatalogo = Converter.GetString(row, "tiempoCatalogo")
-                };
-                OportunidadResultadoList.Add(OportunidadResultado);
+                });
             }
-            return OportunidadResultadoList;
+            foreach (DataRow row in dt1.Rows)
+            {
+                OportunidadResultadoNominalList.Add(new OportunidadLaboratorioNominal
+                {
+                    codigoOrden = Converter.GetString(row, "codigoOrden"),
+                    anio = Converter.GetString(row, "Anio"),
+                    nroMes = Converter.GetInt(row, "iMes"),
+                    nombreMes = Converter.GetString(row, "Mes"),
+                    oportuno = Converter.GetInt(row, "Oportuno"),
+                    EstablecimientoOrigen = Converter.GetString(row, "EstablecimientoOrigen"),
+                    EstablecimientoDestino = Converter.GetString(row, "EstablecimientoDestino"),
+                    codigoMuestra = Converter.GetString(row, "codigoMuestra"),
+                    fechaAgregarExamen = Converter.GetString(row, "FechaAgregarExamen"),
+                    fechaRecepcionRom = Converter.GetString(row, "FechaRecepcionRom"),
+                    fechaVerificacion = Converter.GetString(row, "FechaVerificacion")
+                });
+            }
+
+            return new vdOportunidadLaboratorio() { ListaOportunidadResultado = OportunidadResultadoList, ListaOportunidadLaboratorioNominal = OportunidadResultadoNominalList };
         }
         public List<Model.ViewData.RechazosINS> GetRechazosRom(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
         {
@@ -88,28 +135,45 @@ namespace DataLayer
             }
             return LstRechazosINS;
         }
-        public List<Model.ViewData.RechazosINS> GetRechazosLab(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
+        public vdRechazoLaboratorio GetRechazosLab(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
         {
             var objCommand = GetSqlCommand("pNLS_RechazoLABINS");
             InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
             InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
             InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
-            DataTable dataTable = Execute(objCommand);
-            List<Model.ViewData.RechazosINS> LstRechazosINS = new List<Model.ViewData.RechazosINS>();
 
-            foreach (DataRow row in dataTable.Rows)
+            List<RechazosINS> LstRechazosINS = new List<Model.ViewData.RechazosINS>();
+            List<RechazoNominal> LstRechazoNominal = new List<Model.ViewData.RechazoNominal>();
+            DataSet ds = ExecuteDataSet(objCommand);
+            DataTable dt = ds.Tables[0];
+            DataTable dt1 = ds.Tables[1];
+
+            foreach (DataRow row in dt1.Rows)
             {
-                Model.ViewData.RechazosINS RechazosINS = new Model.ViewData.RechazosINS
+                LstRechazosINS.Add(new RechazosINS
                 {
                     total = Converter.GetInt(row, "total"),
                     anio = Converter.GetInt(row, "anio"),
                     mes = Converter.GetString(row, "mes"),
                     nroRechazo = Converter.GetInt(row, "NroRechazo"),
                     porcRechazo = Converter.GetString(row, "porcRechazosLab")
-                };
-                LstRechazosINS.Add(RechazosINS);
+                });                
             }
-            return LstRechazosINS;
+            foreach (DataRow row in dt.Rows)
+            {
+                LstRechazoNominal.Add(new RechazoNominal
+                {
+                    Anio = Converter.GetString(row, "Anio"),
+                    Mes = Converter.GetString(row, "Mes"),
+                    codigoOrden = Converter.GetString(row, "codigoOrden"),
+                    codigoMuestra = Converter.GetString(row, "codigoMuestra"),
+                    rechazo = Converter.GetString(row, "Rechazo"),
+                    tipoMuestra = Converter.GetString(row, "TipoMuestra"),
+                    establecimientoOrigen= Converter.GetString(row, "EstablecimientoOrigen"),
+                    establecimientoEnvio = Converter.GetString(row, "EstablecimientoEnvio")
+                });                
+            }
+            return new vdRechazoLaboratorio() { ListaRechazos = LstRechazosINS, ListaRechazosNominal = LstRechazoNominal };
         }
         public Model.ViewData.RechazoCodificacion GetRechazoCodificacion(DateTime fechaDesdeA, DateTime fechaHastaA, int idExamenAgrupado)
         {
@@ -262,19 +326,52 @@ namespace DataLayer
             RechazoCodificacion.ListaRechazoRanking = lis4;
             return RechazoCodificacion;
         }
-        public List<Model.ViewData.OportunidadResultado> GetOportunidadResultadoxEstablecimiento(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
+        public vdOportunidadLaboratorio GetOportunidadResultadoxEstablecimiento(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
         {
             var objCommand = GetSqlCommand("pNLS_OportunidadResultadobyEESS");
             InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
             InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
             InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", idLaboratorio);
-            DataTable dataTable = Execute(objCommand);
-            List<Model.ViewData.OportunidadResultado> OportunidadResultadoList = new List<Model.ViewData.OportunidadResultado>();
+            var OportunidadResultadoList = new List<OportunidadResultado>();
+            var OportunidadResultadoNominalList = new List<OportunidadLaboratorioNominal>();
 
-            foreach (DataRow row in dataTable.Rows)
+            DataSet ds = ExecuteDataSet(objCommand);
+            DataTable dt = ds.Tables[0];
+            DataTable dt1 = ds.Tables[1];
+
+            foreach (DataRow row in dt.Rows)
             {
-                Model.ViewData.OportunidadResultado OportunidadResultado = new Model.ViewData.OportunidadResultado
+                OportunidadResultadoList.Add(new OportunidadResultado
+                {
+                    total = Converter.GetInt(row, "total"),
+                    anio = Converter.GetInt(row, "anio"),
+                    mes = Converter.GetString(row, "mes"),
+                    nroOportuno = Converter.GetInt(row, "nroOportuno"),
+                    porcOportunidad = Converter.GetString(row, "porcOportunidad"),
+                    tiempoCatalogo = Converter.GetString(row, "tiempoCatalogo")
+                });
+            }
+            foreach (DataRow row in dt.Rows)
+            {
+                OportunidadResultadoNominalList.Add(new OportunidadLaboratorioNominal
+                {
+                    codigoOrden = Converter.GetString(row, "codigoOrden"),
+                    anio = Converter.GetString(row, "Anio"),
+                    nroMes = Converter.GetInt(row, "iMes"),
+                    nombreMes = Converter.GetString(row, "Mes"),
+                    oportuno = Converter.GetInt(row, "Oportuno"),
+                    EstablecimientoOrigen = Converter.GetString(row, "EstablecimientoOrigen"),
+                    EstablecimientoDestino = Converter.GetString(row, "EstablecimientoDestino"),
+                    codigoMuestra = Converter.GetString(row, "codigoMuestra"),
+                    fechaAgregarExamen = Converter.GetString(row, "FechaAgregarExamen"),
+                    fechaRecepcionRom = Converter.GetString(row, "FechaRecepcionRom"),
+                    fechaVerificacion = Converter.GetString(row, "FechaVerificacion")
+                });
+            }
+            foreach (DataRow row in dt1.Rows)
+            {
+                var OportunidadResultado = new OportunidadResultado
                 {
                     total = Converter.GetInt(row, "total"),
                     anio = Converter.GetInt(row, "anio"),
@@ -285,7 +382,10 @@ namespace DataLayer
                 };
                 OportunidadResultadoList.Add(OportunidadResultado);
             }
-            return OportunidadResultadoList;
+
+
+
+            return new vdOportunidadLaboratorio() { ListaOportunidadResultado = OportunidadResultadoList, ListaOportunidadLaboratorioNominal = OportunidadResultadoNominalList };
         }
         public ReporteGenExpertTotal GetReporteGenExpert(string Anio, string mesInicio, string mesFin, string Region, string Establecimiento)
         {

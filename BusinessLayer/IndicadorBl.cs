@@ -2,54 +2,54 @@
 using DataLayer;
 using System;
 using System.Collections.Generic;
-using System.Data;
+using Model.ViewData;
 namespace BusinessLayer
 {
     public class IndicadorBl
     {
-        public List<Model.ViewData.OportunidadResultado> GetOportunidadResultado(string tipoIdicador, DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
+        public vdOportunidadLaboratorio GetOportunidadResultado(string tipoIdicador, DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
         {
             using (var Indicador = new IndicadorDal())
             {
                return Indicador.GetOportunidadResultado(tipoIdicador, fechaDesde, fechaHasta, idExamenAgrupado,idLaboratorio);
             }
         }
-        public List<Model.ViewData.OportunidadResultado> GetOportunidadResultadoCovid(string tipoIdicador, DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
+        public vdOportunidadLaboratorio GetOportunidadResultadoCovid(string tipoIdicador, DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
         {
             using (var Indicador = new IndicadorDal())
             {
                 return Indicador.GetOportunidadResultadoCovid(tipoIdicador, fechaDesde, fechaHasta, idExamenAgrupado, idLaboratorio);
             }
         }
-        public List<Model.ViewData.RechazosINS> GetRechazosRom(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
+        public List<RechazosINS> GetRechazosRom(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
         {
             using (var Indicador = new IndicadorDal())
             {
                 return Indicador.GetRechazosRom(fechaDesde, fechaHasta, idExamenAgrupado);
             }
         }
-        public List<Model.ViewData.RechazosINS> GetRechazosLab(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
+        public vdRechazoLaboratorio GetRechazosLab(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
         {
             using (var Indicador = new IndicadorDal())
             {
                 return Indicador.GetRechazosLab(fechaDesde, fechaHasta, idExamenAgrupado);
             }
         }
-        public Model.ViewData.RechazoCodificacion GetRechazoCodificacion(DateTime fechaDesdeA, DateTime fechaHastaA, int idExamenAgrupado)
+        public RechazoCodificacion GetRechazoCodificacion(DateTime fechaDesdeA, DateTime fechaHastaA, int idExamenAgrupado)
         {
             using (var Indicador = new IndicadorDal())
             {
                 return Indicador.GetRechazoCodificacion(fechaDesdeA, fechaHastaA, idExamenAgrupado);
             }
         }
-        public Model.ViewData.RechazoCodificacion GetRechazoDatosSolicitud(DateTime fechaDesdeA, DateTime fechaHastaA, int idExamenAgrupado)
+        public RechazoCodificacion GetRechazoDatosSolicitud(DateTime fechaDesdeA, DateTime fechaHastaA, int idExamenAgrupado)
         {
             using (var Indicador = new IndicadorDal())
             {
                 return Indicador.GetRechazoDatosSolicitud(fechaDesdeA, fechaHastaA, idExamenAgrupado);
             }
         }
-        public List<Model.ViewData.OportunidadResultado> GetOportunidadResultadoxEstablecimiento(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
+        public vdOportunidadLaboratorio GetOportunidadResultadoxEstablecimiento(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
         {
             using (var Indicador = new IndicadorDal())
             {

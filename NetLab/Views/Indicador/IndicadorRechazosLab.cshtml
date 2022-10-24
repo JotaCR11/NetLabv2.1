@@ -1,11 +1,8 @@
-﻿@model List<Model.ViewData.RechazosINS>
-@using System.Globalization
-@using NetLab.Helpers;
-
+﻿@model Model.ViewData.vdRechazoLaboratorio
 @{
     ViewBag.Title = "Indicador";
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Dataset = Model;
+    ViewBag.Dataset = Model.ListaRechazos;
 }
 <link rel="stylesheet" href="~/Content/chosen.css">
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
@@ -53,7 +50,7 @@
     <br />
     <br />
     <br />
-    <table class="table table-responsive table-bordered" id="dataTable">
+    <table class="table table-responsive table-bordered" style="text-align:center" id="dataTable">
         <thead>
             <tr>
                 <th>
@@ -70,7 +67,7 @@
                 </th>
             </tr>
         </thead>
-        @foreach (var item in Model)
+        @foreach (var item in Model.ListaRechazos)
         {
             <tr>
                 <td>
@@ -83,7 +80,7 @@
                     @Html.DisplayFor(modelItem => item.nroRechazo)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.porcRechazo)
+                    @Html.DisplayFor(modelItem => item.porcRechazo) %
                 </td>
             </tr>
         }
@@ -91,44 +88,8 @@
     <br />
     <br />
     <br />
-    <br />
-    <div class="block">
-        <div class="column2-leftIndicador" style="margin-top: 25px !important;">
-            <div class="row">
-                <canvas id="myChart"></canvas>
-            </div>
-        </div>
-        <br /><br /><br />
-        <div class="column2-rightIndicador" style="margin-top: 25px !important;">
-            <div class="row">
-                <span style="padding-left:10px;padding-right:10px; font-size:large;text-transform:uppercase;text-align:center">LEYENDA:</span>
-                <table class="table table-responsive table-bordered">
-                    <tr>
-                        <th>
-                            Mes
-                        </th>
-                        <th>
-                            Rechazo (%)
-                        </th>
-                        <th>
-                            Meta
-                        </th>
-                    </tr>
-                    @foreach (var item in Model)
-                    {
-                        <tr>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.mes)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.porcRechazo)
-                            </td>
-                            <td>5%-10%</td>
-                        </tr>
-                    }
-                </table>
-            </div>
-        </div>
+    <div>
+        <canvas id="myChart" style="border: 1px dotted red; height: 40vh; width: 80vw"></canvas>
     </div>
     <br />
     <br />
@@ -158,9 +119,21 @@
         var labels = Lista.map(function (e) {
             return e.mes;
         });
-
+        var datasetValues = [];
         var values = Lista.map(function (e) {
-            return e.porcOportunidad;
+            console.log(parseFloat(e.porcRechazo));
+            var testarray = [];
+            testarray.push(e.porcRechazo);
+            datasetValues.push({
+                label: e.mes,
+                data: testarray,
+                borderColor: window.chartColors.red,
+                backgroundColor: parseFloat(e.porcRechazo) >= parseFloat("10.01") ? "rgba(255,99,132,1)" : "rgb(75, 192, 192,1)",
+                borderWidth: 1
+            });
+
+            //return valor;
+            return e.porcRechazo;
         });
 
         var chartPluginLineaHorizontal = {
@@ -194,43 +167,32 @@
         Chart.pluginService.register(chartPluginLineaHorizontal);
 
         var ctx = document.getElementById('myChart').getContext('2d');
+      
         var myChart = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: "Reporte de Rechazos",
-                    data: values,
-                    borderColor: window.chartColors.orange,
-                    backgroundColor: window.chartColors.orange,
-                    borderWidth: 1}],fill: true,
+            type: 'bar',
+            data: {                
+                //labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+                //datasets: datasetValues,
+                //labels: labels,
+                datasets: datasetValues,
+                fill: true
             },
             options: {
                 scales: {
                     yAxes: [{
-                        gridLines: {
-                            display: false,
-                            color: "black"
-                        },
+                        
                         ticks: {
                             beginAtZero: true,
-                            max: 100,
-                        min: 0,
-                        stepSize: 20,
-                        suggestedMin: 50,
-                        suggestedMax: 100
-                        },
-                        scaleLabel: {
-                            display: true,
-                            labelString: 'Porcentaje Rechazos'
+                            min: 0,
+                            stepSize: 10,
                         }
                     }]},
                 lines: [
                   {
                       type: "horizontal",
-                      y: 95,
+                      y: 10,
                       color: "red",
-                      label: "meta"
+                      label: "Máx. Permitido"
                   }]
             }
         });
@@ -242,15 +204,10 @@
         width: 100px !important;
     }
 
-    .chart-container {
-        width: 80%;
-        height: 480px;
-        margin: 0 auto;
-    }
 
     .column2-leftIndicador {
-        float: left;
-        width: 70%;
+        float: center;
+        width: 100%;
     }
 
     .column2-rightIndicador {

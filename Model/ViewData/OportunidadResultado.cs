@@ -46,7 +46,7 @@ namespace Model.ViewData
         public int nroRechazo { get; set; }
         public string porcRechazo { get; set; }
     }
-        [Serializable]
+    [Serializable]
     public class RechazoCodificacionTotal
     {
         public string EstablecimientoOrigen { get; set; }
@@ -74,5 +74,44 @@ namespace Model.ViewData
         public string MesNombre { get; set; }
         public string Usuario { get; set; }
         public int NroRechazos { get; set; }
+    }
+    [Serializable]
+    public class RechazoNominal
+    {
+        public string Anio { get; set; }
+        public string Mes { get; set; }
+        public string codigoOrden { get; set; }
+        public string codigoMuestra { get; set; }
+        public string rechazo { get; set; }
+        public string tipoMuestra { get; set; }
+        public string establecimientoOrigen { get; set; }
+        public string establecimientoEnvio { get; set; }
+    }
+    [Serializable]
+    public class vdRechazoLaboratorio
+    {
+        public List<RechazosINS> ListaRechazos { get; set; }
+        public List<RechazoNominal> ListaRechazosNominal { get; set; }
+    }
+    [Serializable]
+    public class OportunidadLaboratorioNominal {
+        public string codigoOrden { get; set; }
+        public string anio { get; set; }
+        public int nroMes { get; set; }
+        public string nombreMes { get; set; }
+        public int oportuno { get; set; }
+        public string EstablecimientoOrigen { get; set; }
+        public string EstablecimientoDestino { get; set; }
+        public string codigoMuestra { get; set; }
+        public string fechaAgregarExamen { get; set; }
+        public string fechaRecepcionRom { get; set; }
+        public string fechaVerificacion { get; set; }
+    } 
+    [Serializable]
+    public class vdOportunidadLaboratorio
+    {
+        public List<OportunidadResultado> ListaOportunidadResultado { get; set; }
+        public List<OportunidadLaboratorioNominal> ListaOportunidadLaboratorioNominal { get; set; }
+        
     }
 }

@@ -10,6 +10,7 @@ using NetLab.Extensions.ActionResults;
 using BusinessLayer;
 using NetLab.Helpers;
 using Rotativa.Options;
+using Model.ViewData;
 
 namespace NetLab.Controllers
 {
@@ -50,6 +51,9 @@ namespace NetLab.Controllers
                     break;
                 case 22:
                     ViewBag.Examen = "Inmunofluorescencia para Ac de VIH 1";
+                    break;
+                case 11:
+                    ViewBag.Examen = "PANEL DE SENSIBILIDAD A DROGAS ANTITUBERCULOSIS EN MEDIO DE CULTIVO LÍQUIDO CON INDICADOR DE CRECIMIENTO PARA MICOBACTERIAS";
                     break;
                 default:
                     break;
@@ -114,6 +118,9 @@ namespace NetLab.Controllers
                     break;
                 case 19:
                     ViewBag.Examen = "SARS COV19";
+                    break;
+                case 11:
+                    ViewBag.Examen = "PANEL DE SENSIBILIDAD A DROGAS ANTITUBERCULOSIS EN MEDIO DE CULTIVO LÍQUIDO CON INDICADOR DE CRECIMIENTO PARA MICOBACTERIAS";
                     break;
                 default:
                     break;
@@ -207,7 +214,7 @@ namespace NetLab.Controllers
             Session["tipoIndicador"] = tipoIndicador;
 
             var indicadorBl = new IndicadorBl();
-            var resultado = new List<Model.ViewData.OportunidadResultado>();
+            var resultado = new vdOportunidadLaboratorio();
             switch (idExamenAgrupado)
             {
                 case 19:
@@ -220,7 +227,7 @@ namespace NetLab.Controllers
                     resultado = indicadorBl.GetOportunidadResultado("1", fechaDesdeA, fechaHastaA, idExamenAgrupado, EstablecimientoSeleccionado.IdEstablecimiento);
                     break;
             }
-            
+
             Session["resultado"] = resultado;
             ViewBag.Examen = (string)Session["nombreExamen"];
             return View(resultado);
@@ -245,14 +252,14 @@ namespace NetLab.Controllers
             //Session["tipoIndicador"] = tipoIndicador;
 
             var indicadorBl = new IndicadorBl();
-            var resultado = new List<Model.ViewData.RechazosINS>();
+            var resultado = new List<RechazosINS>();
             {
                 resultado = indicadorBl.GetRechazosRom(fechaDesdeA, fechaHastaA, idExamenAgrupado);
             }
 
             Session["resultado"] = resultado;
             ViewBag.Examen = (string)Session["nombreExamen"];
-            return View("IndicadorRechazosRomLab",resultado);
+            return View("IndicadorRechazosRomLab", resultado);
         }
         [HttpPost]
         public ActionResult indexRechazosLab(string fechaDesde, string fechaHasta, string examen)
@@ -273,15 +280,12 @@ namespace NetLab.Controllers
             Session["fechaFin"] = fechaHasta;
             //Session["tipoIndicador"] = tipoIndicador;
 
-            var indicadorBl = new IndicadorBl();
-            var resultado = new List<Model.ViewData.RechazosINS>();
-            {
-                resultado = indicadorBl.GetRechazosLab(fechaDesdeA, fechaHastaA, idExamenAgrupado);
-            }
+
+            var resultado = new IndicadorBl().GetRechazosLab(fechaDesdeA, fechaHastaA, idExamenAgrupado);
 
             Session["resultado"] = resultado;
             ViewBag.Examen = (string)Session["nombreExamen"];
-            return View("IndicadorRechazosLab",resultado);
+            return View("IndicadorRechazosLab", resultado);
         }
         [HttpPost]
         public ActionResult indexRechazoCodificacion(string fechaDesde, string fechaHasta, string examen)
@@ -303,7 +307,7 @@ namespace NetLab.Controllers
             //Session["tipoIndicador"] = tipoIndicador;
 
             var indicadorBl = new IndicadorBl();
-            var resultado = new Model.ViewData.RechazoCodificacion();
+            var resultado = new RechazoCodificacion();
             {
                 resultado = indicadorBl.GetRechazoCodificacion(fechaDesdeA, fechaHastaA, idExamenAgrupado);
             }
@@ -333,7 +337,7 @@ namespace NetLab.Controllers
             //Session["tipoIndicador"] = tipoIndicador;
 
             var indicadorBl = new IndicadorBl();
-            var resultado = new Model.ViewData.RechazoCodificacion();
+            var resultado = new RechazoCodificacion();
             {
                 resultado = indicadorBl.GetRechazoDatosSolicitud(fechaDesdeA, fechaHastaA, idExamenAgrupado);
             }
@@ -363,13 +367,13 @@ namespace NetLab.Controllers
         }
 
         public ActionResult ExportarReportePDF(string FechaInicio, string FechaFin)
-        {           
+        {
             ViewBag.Examen = (string)Session["nombreExamen"];
             var x = ViewBag.fechaDesde;
-            List<Model.ViewData.OportunidadResultado> reporte = new List<Model.ViewData.OportunidadResultado>();
+            List<OportunidadResultado> reporte = new List<OportunidadResultado>();
             if (this.Session["resultado"] != null)
             {
-                reporte = (List<Model.ViewData.OportunidadResultado>)this.Session["resultado"];
+                reporte = (List<OportunidadResultado>)this.Session["resultado"];
                 string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
 
                 string customSwitches = string.Format("--debug-javascript --javascript-delay 500 --enable-javascript --no-stop-slow-scripts  " +
@@ -394,28 +398,58 @@ namespace NetLab.Controllers
 
         public ActionResult ExportarExcel()
         {
-            List<Model.ViewData.OportunidadResultado> lista = new List<Model.ViewData.OportunidadResultado>();
+            var Data = new vdOportunidadLaboratorio();
             if (this.Session["resultado"] != null)
             {
-                lista = (List<Model.ViewData.OportunidadResultado>)this.Session["resultado"];
+                Data = (vdOportunidadLaboratorio)this.Session["resultado"];
+
+                var listaDatos = Data.ListaOportunidadResultado;
+                var listaDatosNominal = Data.ListaOportunidadLaboratorioNominal;
+
+
+                var dtlista = new DataTable("dtlista");
+                dtlista = ConvertToDataTable(listaDatos);
+                dtlista.Columns.Remove("idIndicador");
+                dtlista.TableName = "Porcentaje Oportunidad";
+                dtlista.Columns[0].ColumnName = "Total Muestras";
+                dtlista.Columns[1].ColumnName = "Año";
+                dtlista.Columns[2].ColumnName = "Mes";
+                dtlista.Columns[3].ColumnName = "Muestras Oportunas";
+                dtlista.Columns[4].ColumnName = "Oportunidad (%)";
+
+                DataTable dtlista2 = new DataTable("dtlista2");
+                dtlista2 = ConvertToDataTable(listaDatosNominal);
+                dtlista2.TableName = "Nominal";
+                dtlista2.Columns[0].ColumnName = "Anio";
+                dtlista2.Columns[1].ColumnName = "Mes";
+                dtlista2.Columns[2].ColumnName = "codigoOrden";
+                dtlista2.Columns[3].ColumnName = "nombreMes";
+                dtlista2.Columns[4].ColumnName = "oportuno";
+                dtlista2.Columns[5].ColumnName = "establecimientoOrigen";
+                dtlista2.Columns[6].ColumnName = "establecimientoEnvio";
+                dtlista2.Columns[7].ColumnName = "codigoMuestra";
+                dtlista2.Columns[8].ColumnName = "fechaAgregarExamen";
+                dtlista2.Columns[9].ColumnName = "fechaRecepcionRom";
+                dtlista2.Columns[10].ColumnName = "fechaVerificacion";
+
+                using (XLWorkbook wb = new XLWorkbook())
+                {
+                    wb.Worksheets.Add(dtlista, "Porcentajes");
+                    wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    wb.Style.Font.Bold = true;
+
+
+                    wb.Worksheets.Add(dtlista2, "Detalle");
+                    wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    wb.Style.Font.Bold = true;
+
+
+                    return new ExcelResult(wb, "Oportunidad");
+                }
             }
-
-            DataTable dtlista = new DataTable("dtlista");
-            dtlista = ConvertToDataTable(lista);
-            dtlista.Columns.Remove("idIndicador");
-            dtlista.TableName = "Porcentaje Rechazos";
-            dtlista.Columns[0].ColumnName = "Total Muestras";
-            dtlista.Columns[1].ColumnName = "Año";
-            dtlista.Columns[2].ColumnName = "Mes";
-            dtlista.Columns[3].ColumnName = "Rechazos (%)";
-
-            using (XLWorkbook wb = new XLWorkbook())
+            else
             {
-                wb.Worksheets.Add(dtlista);
-                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
-                wb.Style.Font.Bold = true;
-
-                return new ExcelResult(wb, "Rechazos");
+                return null;
             }
         }
 
@@ -424,10 +458,10 @@ namespace NetLab.Controllers
         {
             ViewBag.Examen = (string)Session["nombreExamen"];
             var x = ViewBag.fechaDesde;
-            List<Model.ViewData.RechazosINS> reporte = new List<Model.ViewData.RechazosINS>();
+            List<RechazosINS> reporte = new List<RechazosINS>();
             if (this.Session["resultado"] != null)
             {
-                reporte = (List<Model.ViewData.RechazosINS>)this.Session["resultado"];
+                reporte = (List<RechazosINS>)this.Session["resultado"];
                 string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
 
                 string customSwitches = string.Format("--debug-javascript --javascript-delay 500 --enable-javascript --no-stop-slow-scripts  " +
@@ -452,39 +486,65 @@ namespace NetLab.Controllers
 
         public ActionResult ExportarExcelRechazo()
         {
-            List<Model.ViewData.RechazosINS> lista = new List<Model.ViewData.RechazosINS>();
+            var Data = new vdRechazoLaboratorio();
+
+            var listaRechazos = new List<RechazosINS>();
+            var listaRechazoNominal = new List<RechazoNominal>();
             if (this.Session["resultado"] != null)
             {
-                lista = (List<Model.ViewData.RechazosINS>)this.Session["resultado"];
+                Data = (vdRechazoLaboratorio)this.Session["resultado"];
+
+                listaRechazos = Data.ListaRechazos;
+                listaRechazoNominal = Data.ListaRechazosNominal;
+                var dtlista = new DataTable("dtlista");
+                dtlista = ConvertToDataTable(listaRechazos);
+                dtlista.Columns.Remove("idIndicador");
+                dtlista.TableName = "Porcentaje Rechazos";
+                dtlista.Columns[0].ColumnName = "Total Muestras";
+                dtlista.Columns[1].ColumnName = "Año";
+                dtlista.Columns[2].ColumnName = "Mes";
+                dtlista.Columns[3].ColumnName = "NroRechazos";
+                dtlista.Columns[4].ColumnName = "Porcentaje";
+
+                DataTable dtlista2 = new DataTable("dtlista2");
+                dtlista2 = ConvertToDataTable(listaRechazoNominal);
+                dtlista2.TableName = "Nominal";
+                dtlista2.Columns[0].ColumnName = "Anio";
+                dtlista2.Columns[1].ColumnName = "Mes";
+                dtlista2.Columns[2].ColumnName = "codigoOrden";
+                dtlista2.Columns[3].ColumnName = "codigoMuestra";
+                dtlista2.Columns[4].ColumnName = "rechazo";
+                dtlista2.Columns[5].ColumnName = "tipoMuestra";
+                dtlista2.Columns[6].ColumnName = "establecimientoOrigen";
+                dtlista2.Columns[7].ColumnName = "establecimientoEnvio";
+                using (XLWorkbook wb = new XLWorkbook())
+                {
+
+                    wb.Worksheets.Add(dtlista, "Porcentajes");
+                    wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    wb.Style.Font.Bold = true;
+
+
+                    wb.Worksheets.Add(dtlista2, "Detalle");
+                    wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    wb.Style.Font.Bold = true;
+
+
+                    return new ExcelResult(wb, "Rechazos");
+                }
             }
-
-            DataTable dtlista = new DataTable("dtlista");
-            dtlista = ConvertToDataTable(lista);
-            dtlista.Columns.Remove("idIndicador");
-            dtlista.TableName = "Porcentaje Rechazos";
-            dtlista.Columns[0].ColumnName = "Total Muestras";
-            dtlista.Columns[1].ColumnName = "Año";
-            dtlista.Columns[2].ColumnName = "Mes";
-            dtlista.Columns[3].ColumnName = "NroRechazos";
-            dtlista.Columns[4].ColumnName = "Porcentaje";
-
-
-            using (XLWorkbook wb = new XLWorkbook())
+            else
             {
-                wb.Worksheets.Add(dtlista);
-                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
-                wb.Style.Font.Bold = true;
-
-                return new ExcelResult(wb, "Rechazos");
+                return null;
             }
         }
         #region ExcelCodificacion
         public ActionResult ExportarExcelRechazoCodificacionIndicador()
         {
-            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            RechazoCodificacion lista = new RechazoCodificacion();
             if (this.Session["IndicadorRechazoCodificacion"] != null)
             {
-                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
+                lista = (RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
             }
 
             DataTable dtlista = new DataTable("dtlista");
@@ -510,10 +570,10 @@ namespace NetLab.Controllers
 
         public ActionResult ExportarExcelRechazoCodificacionRanking()
         {
-            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            RechazoCodificacion lista = new RechazoCodificacion();
             if (this.Session["IndicadorRechazoCodificacion"] != null)
             {
-                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
+                lista = (RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
             }
 
             DataTable dtlista = new DataTable("dtlista");
@@ -539,10 +599,10 @@ namespace NetLab.Controllers
 
         public ActionResult ExportarExcelRechazoCodificacionEstablecimiento()
         {
-            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            RechazoCodificacion lista = new RechazoCodificacion();
             if (this.Session["IndicadorRechazoCodificacion"] != null)
             {
-                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
+                lista = (RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
             }
 
             DataTable dtlista = new DataTable("dtlista");
@@ -567,10 +627,10 @@ namespace NetLab.Controllers
 
         public ActionResult ExportarExcelRechazoCodificacionEstablecimientoTotal()
         {
-            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            RechazoCodificacion lista = new RechazoCodificacion();
             if (this.Session["IndicadorRechazoCodificacion"] != null)
             {
-                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
+                lista = (RechazoCodificacion)Session["IndicadorRechazoCodificacion"];
             }
 
             DataTable dtlista = new DataTable("dtlista");
@@ -598,10 +658,10 @@ namespace NetLab.Controllers
         #region ExcelErrorDatos
         public ActionResult ExportarExcelErrorDatosIndicador()
         {
-            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            RechazoCodificacion lista = new RechazoCodificacion();
             if (this.Session["IndicadorRechazoDatosSolicitud"] != null)
             {
-                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoDatosSolicitud"];
+                lista = (RechazoCodificacion)Session["IndicadorRechazoDatosSolicitud"];
             }
 
             DataTable dtlista = new DataTable("dtlista");
@@ -627,10 +687,10 @@ namespace NetLab.Controllers
 
         public ActionResult ExportarExcelErrorDatosRanking()
         {
-            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            RechazoCodificacion lista = new RechazoCodificacion();
             if (this.Session["IndicadorRechazoDatosSolicitud"] != null)
             {
-                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoDatosSolicitud"];
+                lista = (RechazoCodificacion)Session["IndicadorRechazoDatosSolicitud"];
             }
 
             DataTable dtlista = new DataTable("dtlista");
@@ -656,10 +716,10 @@ namespace NetLab.Controllers
 
         public ActionResult ExportarExcelErrorDatosEstablecimiento()
         {
-            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            RechazoCodificacion lista = new RechazoCodificacion();
             if (this.Session["IndicadorRechazoDatosSolicitud"] != null)
             {
-                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoDatosSolicitud"];
+                lista = (RechazoCodificacion)Session["IndicadorRechazoDatosSolicitud"];
             }
 
             DataTable dtlista = new DataTable("dtlista");
@@ -684,10 +744,10 @@ namespace NetLab.Controllers
 
         public ActionResult ExportarExcelErrorDatosEstablecimientoTotal()
         {
-            Model.ViewData.RechazoCodificacion lista = new Model.ViewData.RechazoCodificacion();
+            RechazoCodificacion lista = new RechazoCodificacion();
             if (this.Session["IndicadorRechazoDatosSolicitud"] != null)
             {
-                lista = (Model.ViewData.RechazoCodificacion)Session["IndicadorRechazoDatosSolicitud"];
+                lista = (RechazoCodificacion)Session["IndicadorRechazoDatosSolicitud"];
             }
 
             DataTable dtlista = new DataTable("dtlista");
