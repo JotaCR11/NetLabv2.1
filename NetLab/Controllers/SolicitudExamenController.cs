@@ -157,6 +157,8 @@ namespace NetLab.Controllers
             solicitud.Solicitante.correo = Logueado.correo;
             solicitud.Solicitante.telefonoContacto = Logueado.telefono;
             solicitud.tipoSolicitud = tipoSolicitud;
+            solicitud.validaDatos = pacienteBl.validaDatos();
+            solicitud.validaDatosJson = JsonConvert.SerializeObject(solicitud.validaDatos);
             Session["solicitud"] = solicitud;
             return View(solicitud);
         }

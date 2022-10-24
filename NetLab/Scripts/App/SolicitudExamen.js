@@ -73,7 +73,6 @@
     });
 
     $("#btnEnviarGeno").on("click", function () {
-        //debugger;
         //drag and drop
         var drogasArray = [];
         $("body #tblrecibe td.classdroga").each(function (i, td) {
@@ -102,6 +101,9 @@
             return false;
         }
         var fechaHoy = ObtenerFechaHoy();
+        var datojson = $('#validarDatos').val();
+        var validaDatos = JSON.parse(datojson);
+
         if (criterio == 1) {
             var resulCv = $('#resultadoCV').val();
             var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();

@@ -770,5 +770,12 @@ namespace BusinessLayer
                 return pacienteDal.HistorialPacienteMonkeyPox(idPaciente, idUsuario);
             }
         }
+        public List<ValidarDatoExamenGeno> validaDatos()
+        {
+            using (var db = Core.Persistencia.DBContext.GetInstance())
+            {
+                return db.Query<ValidarDatoExamenGeno>().Where(x => x.estado == 1).ToList();
+            }
+        }
     }
 }
