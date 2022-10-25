@@ -420,10 +420,10 @@ namespace NetLab.Controllers
                 DataTable dtlista2 = new DataTable("dtlista2");
                 dtlista2 = ConvertToDataTable(listaDatosNominal);
                 dtlista2.TableName = "Nominal";
-                dtlista2.Columns[0].ColumnName = "Anio";
-                dtlista2.Columns[1].ColumnName = "Mes";
-                dtlista2.Columns[2].ColumnName = "codigoOrden";
-                dtlista2.Columns[3].ColumnName = "nombreMes";
+                dtlista2.Columns[0].ColumnName = "codigoOrden";
+                dtlista2.Columns[1].ColumnName = "Año";
+                dtlista2.Columns[2].ColumnName = "nro Mes";
+                dtlista2.Columns[3].ColumnName = "Mes";
                 dtlista2.Columns[4].ColumnName = "oportuno";
                 dtlista2.Columns[5].ColumnName = "establecimientoOrigen";
                 dtlista2.Columns[6].ColumnName = "establecimientoEnvio";

@@ -166,7 +166,7 @@ namespace DataLayer
                     Anio = Converter.GetString(row, "Anio"),
                     Mes = Converter.GetString(row, "Mes"),
                     codigoOrden = Converter.GetString(row, "codigoOrden"),
-                    codigoMuestra = Converter.GetString(row, "codigoMuestra"),
+                    codigoMuestra = Converter.GetString(row, "codificacion"),
                     rechazo = Converter.GetString(row, "Rechazo"),
                     tipoMuestra = Converter.GetString(row, "TipoMuestra"),
                     establecimientoOrigen= Converter.GetString(row, "EstablecimientoOrigen"),
