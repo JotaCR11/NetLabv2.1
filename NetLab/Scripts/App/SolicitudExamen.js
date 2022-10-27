@@ -73,6 +73,9 @@
     });
 
     $("#btnEnviarGeno").on("click", function () {
+        debugger;
+        var x = validaDatos(1);
+        return false;
         //drag and drop
         var drogasArray = [];
         $("body #tblrecibe td.classdroga").each(function (i, td) {
@@ -101,8 +104,8 @@
             return false;
         }
         var fechaHoy = ObtenerFechaHoy();
-        var datojson = $('#validarDatos').val();
-        var validaDatos = JSON.parse(datojson);
+        //var datojson = $('#validarDatos').val();
+        //var validaDatos = JSON.parse(datojson);
 
         if (criterio == 1) {
             var resulCv = $('#resultadoCV').val();
@@ -452,4 +455,29 @@ function restaFechas(f1, f2) {
     var dif = fFecha2 - fFecha1;
     var dias = Math.floor(dif / (1000 * 60 * 60 * 24));
     return dias;
+}
+
+function validaDatos(id) {
+    debugger;
+    var datojson = $('#validarDatos').val();
+    var validaDatos = JSON.parse(datojson);
+
+    var datoExamen = $('#datosSolicitudExamen').val();
+    var objDatoExamen = JSON.parse(datoExamen);
+
+    var lista = validaDatos.filter(x => x.idCriterio == id);
+
+    var resultado = $('#resultadoCV').val();
+    var fecha = $('#FechaHoraEmisionCV').val();
+    resultado = resultado.replace(/,/g, "");
+
+    for (var i = 0; i < lista.length; i++) {
+        if (objDatoExamen.filter(y => y.tipoExamen = lista[i].tipoExamen).length > 0) {
+            var condicion = resultado + lista[i].operador + lista[i].valorDato;
+            if (condicion) {
+
+            }
+        }
+    }
+    
 }

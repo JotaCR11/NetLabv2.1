@@ -33,6 +33,7 @@ namespace Model
         public int page { get; set; }
         public List<ValidarDatoExamenGeno> validaDatos { get; set; }
         public string validaDatosJson { get; set; }
+        public string datosSolicitudExamenJson { get; set; }
     }
 
     [Serializable]
@@ -66,9 +67,10 @@ namespace Model
     [Serializable]
     public class ValidarDatoExamenGeno
     {
-        public int id { get; set; }
+        //public int id { get; set; }
         public int idCriterio { get; set; }
-        public Guid idExamen { get; set; }
+        //public Guid idExamen { get; set; }
+        public int tipoExamen { get; set; }
         public int tipoDato { get; set; }
         public string operador { get; set; }
         public string valorDato { get; set; }
