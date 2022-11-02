@@ -465,19 +465,45 @@ function validaDatos(id) {
     var datoExamen = $('#datosSolicitudExamen').val();
     var objDatoExamen = JSON.parse(datoExamen);
 
-    var lista = validaDatos.filter(x => x.idCriterio == id);
+    var listaValidaDatos = validaDatos.filter(x => x.idCriterio == id);
 
-    var resultado = $('#resultadoCV').val();
-    var fecha = $('#FechaHoraEmisionCV').val();
-    resultado = resultado.replace(/,/g, "");
-
-    for (var i = 0; i < lista.length; i++) {
-        if (objDatoExamen.filter(y => y.tipoExamen = lista[i].tipoExamen).length > 0) {
-            var condicion = resultado + lista[i].operador + lista[i].valorDato;
-            if (condicion) {
-
+    switch (id) {
+        case 1:
+            var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == 1);
+            lstExamen = lstExamen[0];
+            var mensaje = '';
+            for (var i = 0; i < listaValidaDatos.length; i++) {
+                var condicion = '';
+                if (listaValidaDatos[i].tipoDato = 1) {
+                    condicion = lstExamen.resultado +' ' + listaValidaDatos[i].operador + ' ' + listaValidaDatos[i].valorDato;
+                }
+                else {
+                    condicion = restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) + listaValidaDatos[i].operador + listaValidaDatos[i].valorDato;
+                }
+                if (condicion) {
+                    mensaje += listaValidaDatos[i].mensaje;
+                }
             }
-        }
+            break;
+        case 2:
+            var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == 1);
+            lstExamen = lstExamen.slice(1, 2);
+            break;
+        case 3:
+            var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == 1);
+            lstExamen = lstExamen[0];
+            break;
+        case 6:
+            var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == 1);
+            lstExamen = lstExamen[0];
+            break;
+        case 7:
+            var lstExamen1 = objDatoExamen.filter(x => x.tipoExamenVih == 1);
+            lstExamen1 = lstExamen1[0];
+            var lstExamen3 = objDatoExamen.filter(x => x.tipoExamenVih == 3);
+            lstExamen3 = lstExamen3[0];
+            var lstExamen = lstExamen1.concat(lstExamen3);
+            break;
     }
     
 }
