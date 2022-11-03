@@ -1182,15 +1182,18 @@ function crearVista(rpta) {
             var iMetodos = lista[i]["Metodos"];
             var estatusE = lista[i]["estatusE"];
             estatusObj.push({ "Id": lista[i]["IdOrdenExamen"], "status": lista[i]["estatusE"] });
+            
             if (iMetodos) {
                 $.each(iMetodos, function (key, value) {
-                    var itemCampos = campos.filter(v=> v.IdAnalitoOpcionResultado == value.IdAnalitoOpcionResultado && v.IdOrdenExamen == value.IdOrdenExamen && v.IdOrdenResultadoAnalito == value.IdOrdenResultadoAnalito);
-                    if (itemCampos && itemCampos.length == 0) {
-                        campos.push(value);
+                    if (value.estado == 1) {
+                        var itemCampos = campos.filter(v => v.IdAnalitoOpcionResultado == value.IdAnalitoOpcionResultado && v.IdOrdenExamen == value.IdOrdenExamen && v.IdOrdenResultadoAnalito == value.IdOrdenResultadoAnalito);
+                        
+                        if (itemCampos && itemCampos.length == 0) {
+                            campos.push(value);
+                        }
                     }
                 });
             }
-
             camposIdordenexamen = lista[i]["IdOrdenExamen"];
             camposIdOrdenResultadoAnalito = lista[i]["IdOrdenResultadoAnalito"];
             contenido += "<tr class='rowResultados' id='" + lista[i]["IdOrdenExamen"] + "' data-idordenexamen='" + lista[i]["IdOrdenExamen"] + "'>";
