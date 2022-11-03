@@ -135,7 +135,8 @@ namespace DataLayer
                         Orden = int.Parse(row["ordenOpcR"].ToString()),
                         IdOrdenResultadoAnalito = _IdOrdenResultadoAnalito,
                         IdOrdenExamen = idOrdenExamen,
-                        visible = Converter.GetBool(row, "visible")
+                        visible = Converter.GetBool(row, "visible"),
+                        estado = Converter.GetInt(row, "estado")
                     }).ToList();
         }
         /// <summary>
