@@ -31,6 +31,9 @@ namespace Model
         public string Gestante { get; set; }
         public List<DatosSolicitudExamen> datosSolicitudExamen { get; set; }
         public int page { get; set; }
+        public List<ValidarDatoExamenGeno> validaDatos { get; set; }
+        public string validaDatosJson { get; set; }
+        public string datosSolicitudExamenJson { get; set; }
     }
 
     [Serializable]
@@ -59,5 +62,19 @@ namespace Model
         public string fechaResultado { get; set; }
         //public string convResultado { get; set; }
         public string resultado { get; set; }
+    }
+
+    [Serializable]
+    public class ValidarDatoExamenGeno
+    {
+        public int idCriterio { get; set; }
+        public int tipoExamen { get; set; }
+        public string tipoDato { get; set; }
+        public string tipoOperador { get; set; }
+        public string valorDato { get; set; }
+        public string mensaje { get; set; }
+        public int estado { get; set; }
+        public int idUsuario { get; set; }
+        public DateTime fechaRegistro { get; set; }
     }
 }

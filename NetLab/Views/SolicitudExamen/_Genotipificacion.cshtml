@@ -17,6 +17,10 @@
         cursor: not-allowed;
     }
 </style>
+
+<input type="hidden" value="@Model.validaDatosJson" id="validarDatos" />
+<input type="hidden" value="@Model.datosSolicitudExamenJson" id="datosSolicitudExamen" />
+
 @using (Html.BeginForm("RegistroSolicitudGenotipificacion", "SolicitudExamen", FormMethod.Get))
 {
     <input type="hidden" name="drogasarray" id="drogasarray" />
