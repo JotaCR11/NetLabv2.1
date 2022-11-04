@@ -67,12 +67,10 @@ namespace Model
     [Serializable]
     public class ValidarDatoExamenGeno
     {
-        //public int id { get; set; }
         public int idCriterio { get; set; }
-        //public Guid idExamen { get; set; }
         public int tipoExamen { get; set; }
-        public int tipoDato { get; set; }
-        public string operador { get; set; }
+        public string tipoDato { get; set; }
+        public string tipoOperador { get; set; }
         public string valorDato { get; set; }
         public string mensaje { get; set; }
         public int estado { get; set; }

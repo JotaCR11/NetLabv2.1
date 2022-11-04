@@ -73,8 +73,7 @@
     });
 
     $("#btnEnviarGeno").on("click", function () {
-        debugger;
-        var x = validaDatos(1);
+        var x = validaDatos(7);
         return false;
         //drag and drop
         var drogasArray = [];
@@ -458,7 +457,6 @@ function restaFechas(f1, f2) {
 }
 
 function validaDatos(id) {
-    debugger;
     var datojson = $('#validarDatos').val();
     var validaDatos = JSON.parse(datojson);
 
@@ -466,44 +464,92 @@ function validaDatos(id) {
     var objDatoExamen = JSON.parse(datoExamen);
 
     var listaValidaDatos = validaDatos.filter(x => x.idCriterio == id);
+    var mensaje = '';
 
+    debugger;
     switch (id) {
-        case 1:
+        case 1,3,6:
             var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == 1);
             lstExamen = lstExamen[0];
-            var mensaje = '';
+
             for (var i = 0; i < listaValidaDatos.length; i++) {
-                var condicion = '';
-                if (listaValidaDatos[i].tipoDato = 1) {
-                    condicion = lstExamen.resultado +' ' + listaValidaDatos[i].operador + ' ' + listaValidaDatos[i].valorDato;
+                if (listaValidaDatos[i].tipoDato == 'resultado') {
+
+                    var resultado = parseInt(lstExamen.resultado, 10);
+                    var valorDato = parseInt(listaValidaDatos[i].valorDato, 10);
+
+                    if (listaValidaDatos[i].tipoOperador == 'menor') {
+                        if (resultado < valorDato) {
+                            mensaje += listaValidaDatos[i].mensaje + "\n";
+                        }
+                    }
+                    else if (listaValidaDatos[i].tipoOperador == 'mayor') {
+                        if (resultado > valorDato) {
+                            mensaje += listaValidaDatos[i].mensaje + "\n";
+                        }
+                    }
+                    else {
+                        if (resultado == valorDato) {
+                            mensaje += listaValidaDatos[i].mensaje + "\n";
+                        }
+                    }
                 }
                 else {
-                    condicion = restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) + listaValidaDatos[i].operador + listaValidaDatos[i].valorDato;
-                }
-                if (condicion) {
-                    mensaje += listaValidaDatos[i].mensaje;
+                    if (listaValidaDatos[i].tipoOperador == 'menor') {
+                        if (restaFechas(lstExamen.fechaResultado,ObtenerFechaHoy()) < listaValidaDatos[i].valorDato) {
+                            mensaje += listaValidaDatos[i].mensaje + "\n";
+                        }
+                    } else if (listaValidaDatos[i].tipoOperador == 'mayor') {
+                        if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) > listaValidaDatos[i].valorDato) {
+                            mensaje += listaValidaDatos[i].mensaje + "\n";
+                        }
+                    }
+                    else {
+                        if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) == listaValidaDatos[i].valorDato) {
+                            mensaje += listaValidaDatos[i].mensaje + "\n";
+                        }
+                    }
                 }
             }
             break;
         case 2:
             var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == 1);
             lstExamen = lstExamen.slice(1, 2);
-            break;
-        case 3:
-            var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == 1);
-            lstExamen = lstExamen[0];
-            break;
-        case 6:
-            var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == 1);
-            lstExamen = lstExamen[0];
+
+            for (var i = 0; i < lstExamen.length; i++) {
+                for (var i = 0; i < listaValidaDatos.length; i++) {
+                    if (listaValidaDatos[i].tipoDato == 'resultado') {
+                        if (listaValidaDatos[i].tipoOperador == 'menor') {
+                            if (lstExamen.resultado < listaValidaDatos[i].valorDato) {
+                                mensaje += listaValidaDatos[i].mensaje;
+                            }
+                        } else if (listaValidaDatos[i].tipoOperador == 'mayor') {
+                            if (lstExamen.resultado > listaValidaDatos[i].valorDato) {
+                                mensaje += listaValidaDatos[i].mensaje;
+                            }
+                        }
+                        else {
+                            if (lstExamen.resultado == listaValidaDatos[i].valorDato) {
+                                mensaje += listaValidaDatos[i].mensaje;
+                            }
+                        }
+                    }
+                }
+            }
+            if (restaFechas(lstExamen[1].fechaResultado, lstExamen[0].fechaResultado)>28) {
+                mensaje += listaValidaDatos[2].mensaje;
+            }
+            if (restaFechas(lstExamen[1].fechaResultado, ObtenerFechaHoy()) > 90) {
+                mensaje += listaValidaDatos[3].mensaje;
+            }
             break;
         case 7:
             var lstExamen1 = objDatoExamen.filter(x => x.tipoExamenVih == 1);
             lstExamen1 = lstExamen1[0];
             var lstExamen3 = objDatoExamen.filter(x => x.tipoExamenVih == 3);
             lstExamen3 = lstExamen3[0];
-            var lstExamen = lstExamen1.concat(lstExamen3);
-            break;
+            lstExamen1 = lstExamen1.concat(lstExamen3);
+            break;      
     }
-    
+    jAlert(mensaje, 'Alerta');
 }

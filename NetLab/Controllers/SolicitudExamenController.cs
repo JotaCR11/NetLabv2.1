@@ -102,18 +102,18 @@ namespace NetLab.Controllers
             SolicitudExamen solicitud = new SolicitudExamen();
             solicitud = pacienteBl.GetResultadoPacienteVIH(idPaciente);
             solicitud.Paciente.SolicitudVih = solicitudVih;
-            var datoNetlab1 = pacienteBl.GetResultadoPacienteVIHNetLab1(solicitud.Paciente.tipoDocumentoNombre);
-            if (datoNetlab1.Count > 0)
-            {
-                if (solicitud.datosSolicitudExamen != null)
-                {
-                    solicitud.datosSolicitudExamen = solicitud.datosSolicitudExamen.Concat(datoNetlab1).OrderByDescending(x => Convert.ToDateTime(x.fechaResultado)).ToList();
-                }
-                else
-                {
-                    solicitud.datosSolicitudExamen = datoNetlab1.OrderByDescending(x => Convert.ToDateTime(x.fechaResultado)).ToList();
-                }
-            }
+            //var datoNetlab1 = pacienteBl.GetResultadoPacienteVIHNetLab1(solicitud.Paciente.tipoDocumentoNombre);
+            //if (datoNetlab1.Count > 0)
+            //{
+            //    if (solicitud.datosSolicitudExamen != null)
+            //    {
+            //        solicitud.datosSolicitudExamen = solicitud.datosSolicitudExamen.Concat(datoNetlab1).OrderByDescending(x => Convert.ToDateTime(x.fechaResultado)).ToList();
+            //    }
+            //    else
+            //    {
+            //        solicitud.datosSolicitudExamen = datoNetlab1.OrderByDescending(x => Convert.ToDateTime(x.fechaResultado)).ToList();
+            //    }
+            //}
             var listaCV = new List<DatosSolicitudExamen>();
             listaCV = solicitud.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).ToList();
             var listaCD4 = new DatosSolicitudExamen();
