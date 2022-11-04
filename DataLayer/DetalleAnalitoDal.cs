@@ -136,7 +136,7 @@ namespace DataLayer
                         IdOrdenResultadoAnalito = _IdOrdenResultadoAnalito,
                         IdOrdenExamen = idOrdenExamen,
                         visible = Converter.GetBool(row, "visible"),
-                        estado = Converter.GetInt(row, "estado")
+                        estadoOpcionResultado = Converter.GetInt(row, "estado")
                     }).ToList();
         }
         /// <summary>

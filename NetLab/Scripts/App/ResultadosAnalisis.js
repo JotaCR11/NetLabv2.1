@@ -1185,7 +1185,7 @@ function crearVista(rpta) {
             
             if (iMetodos) {
                 $.each(iMetodos, function (key, value) {
-                    if (value.estado == 1) {
+                    if (value.estadoOpcionResultado == 1) {
                         var itemCampos = campos.filter(v => v.IdAnalitoOpcionResultado == value.IdAnalitoOpcionResultado && v.IdOrdenExamen == value.IdOrdenExamen && v.IdOrdenResultadoAnalito == value.IdOrdenResultadoAnalito);
                         
                         if (itemCampos && itemCampos.length == 0) {

@@ -642,7 +642,7 @@ namespace NetLab.Controllers
             }
             catch (Exception ex)
             {
-                return View("Error");
+                return null;
             }
         }
         /// <summary>
