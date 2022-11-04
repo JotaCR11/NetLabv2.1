@@ -198,9 +198,22 @@ namespace NetLab.Controllers
             ViewBag.Red = redes;
             ViewBag.Microred = microredes;
 
-            ViewBag.LogoRegional = GetImageEESS(id, "LogoRegional.png");
-            ViewBag.Logo = GetImageEESS(id, "Logo.png");
-            ViewBag.Sello = GetImageEESS(id, "Sello.png");
+            if (laboratorio.logo.Length > 0)
+            {
+                ViewBag.Logo = string.Format("data:image/png;base64,{0}", Convert.ToBase64String(laboratorio.logo));
+            }
+            if (laboratorio.sello.Length > 0)
+            {
+                ViewBag.Sello = string.Format("data:image/png;base64,{0}", Convert.ToBase64String(laboratorio.sello));
+            }
+            if (laboratorio.logoReg.Length > 0)
+            {
+                ViewBag.LogoRegional = string.Format("data:image/png;base64,{0}", Convert.ToBase64String(laboratorio.logoReg)); 
+            }
+
+            //ViewBag.LogoRegional = GetImageEESS(id, "LogoRegional.png");
+            //ViewBag.Logo = GetImageEESS(id, "Logo.png");
+            //ViewBag.Sello = GetImageEESS(id, "Sello.png");
 
             //ViewBag.page = page;
             //ViewBag.search = search;

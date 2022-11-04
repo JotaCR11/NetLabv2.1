@@ -73,8 +73,6 @@
     });
 
     $("#btnEnviarGeno").on("click", function () {
-        var x = validaDatos(7);
-        return false;
         //drag and drop
         var drogasArray = [];
         $("body #tblrecibe td.classdroga").each(function (i, td) {
@@ -102,120 +100,126 @@
             jAlert("Seleccione algún criterio para uso de la prueba de genotipificación", "Alerta");
             return false;
         }
-        var fechaHoy = ObtenerFechaHoy();
-        //var datojson = $('#validarDatos').val();
-        //var validaDatos = JSON.parse(datojson);
+        //var fechaHoy = ObtenerFechaHoy();
+        ////var datojson = $('#validarDatos').val();
+        ////var validaDatos = JSON.parse(datojson);
 
-        if (criterio == 1) {
-            var resulCv = $('#resultadoCV').val();
-            var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
-            //var resulCv = resultado.replace(/[<,>.' 'A-Z/-]/gi, '');
-            var ResCvLimp = resulCv.replace(/,/g, "");
-            if (ResCvLimp < 1000) {
-                jAlert("La Carga Viral debe ser mayor a 1000 copias para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
-                return false;
-            }
-            if (resulCv == '' || resulCv == undefined || resulCv == null) {
-                jAlert("El paciente no cuenta con un resultado de carga viral", "Alerta");
-                return false;
-            }
-            var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
-            if (dFechas > 180) {
-                jAlert("La fecha de la ultima Carga Viral es mayor a 6 meses", "Alerta");
-                return false;
-            }
-        }
-        else if (criterio == 2) {
-            var resultadoCV = $('#resultadoCV').val();
-            var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
-            var resultadoCV2 = $('#resultadoCV2').val();
-            var FechaHoraEmisionCV2 = $('#FechaHoraEmisionCV2').val();
-            var ResCvLimp = resultadoCV.replace(/,/g, "");
-            var ResCvLimp2 = resultadoCV2.replace(/,/g, "");
-            if (ResCvLimp < 1000 || ResCvLimp2 < 1000) {
-                jAlert("La Carga Viral debe ser mayor a 1000 copias para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
-                return false;
-            }
-            if (resultadoCV == '' || resultadoCV == undefined || resultadoCV == null || resultadoCV2 == '' || resultadoCV2 == undefined || resultadoCV2 == null) {
-                jAlert("El paciente no cuenta con un resultado de carga viral", "Alerta");
-                return false;
-            }
-            var dFechas = restaFechas(FechaHoraEmisionCV2, FechaHoraEmisionCV);
-            if (dFechas > 28) {
-                jAlert("La diferencia entre sus fechas de ambos resultados no debe exceder a 4 semanas", "Alerta");
-                return false;
-            }
-            var fechaHoy = ObtenerFechaHoy();
-            var dFechas2 = restaFechas(FechaHoraEmisionCV2, fechaHoy);
-            if (dFechas > 90) {
-                jAlert("La fecha del segundo resultado de carga viral debe estar comprendida dentro de los 3 primeros meses con respecto a la fecha de solicitud.", "Alerta");
-                return false;
-            }
-        }
-        else if (criterio == 3) {
-            var ResultadoCD4 = $('#ResultadoCD4').val();
-            var FechaResultadoCD4 = $('#FechaResultadoCD4').val();
-            if (ResultadoCD4 < 100) {
-                jAlert("El CD4 debe ser ≥100 para solicitar la genotipificación a partir de ADN", "Alerta");
-                return false;
-            }
-            if (ResultadoCD4 == '' || ResultadoCD4 == undefined || ResultadoCD4 == null) {
-                jAlert("El paciente no cuenta con un resultado de CD4", "Alerta");
-                return false;
-            }
-            var fechaHoy = ObtenerFechaHoy();
-            var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
-            if (dFechas > 90) {
-                jAlert("La fecha de el ultima CD4 es mayor a 3 meses", "Alerta");
-                return false;
-            }
-            var resulCv = $('#resultadoCV').val();
-            var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
-            //var resulCv = resultado.replace(/[<,>.' 'A-Z/-]/gi, '');
-            var ResCvLimp = resulCv.replace(/,/g, "");
-            if (resulCv == '' || resulCv == undefined || resulCv == null) {
-                jAlert("El paciente no cuenta con un resultado de carga viral", "Alerta");
-                return false;
-            }
-            if (ResCvLimp < 500 || ResCvLimp > 1000) {
-                jAlert("La Carga Viral debe estar entre 500 y menor de 1000 copias/ml.", "Alerta");
-                return false;
-            }
-            var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
-            if (dFechas > 90) {
-                jAlert("La fecha de la ultima Carga Viral es mayor a 3 meses", "Alerta");
-                return false;
-            }
-        }
-        else if (criterio == 5) {
-            var resulCv = $('#resultadoCV').val();
-            if (resulCv != '') {
-                jAlert("El paciente si cuenta con un resultado de Carga Viral", "Alerta");
-                return false;
-            }
-        }
-        else if (criterio == 6) {
-            var resulCv = $('#resultadoCV').val();
-            var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
+        //if (criterio == 1) {
+        //    var resulCv = $('#resultadoCV').val();
+        //    var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
+        //    //var resulCv = resultado.replace(/[<,>.' 'A-Z/-]/gi, '');
+        //    var ResCvLimp = resulCv.replace(/,/g, "");
+        //    if (ResCvLimp < 1000) {
+        //        jAlert("La Carga Viral debe ser mayor a 1000 copias para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
+        //        return false;
+        //    }
+        //    if (resulCv == '' || resulCv == undefined || resulCv == null) {
+        //        jAlert("El paciente no cuenta con un resultado de carga viral", "Alerta");
+        //        return false;
+        //    }
+        //    var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
+        //    if (dFechas > 180) {
+        //        jAlert("La fecha de la ultima Carga Viral es mayor a 6 meses", "Alerta");
+        //        return false;
+        //    }
+        //}
+        //else if (criterio == 2) {
+        //    var resultadoCV = $('#resultadoCV').val();
+        //    var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
+        //    var resultadoCV2 = $('#resultadoCV2').val();
+        //    var FechaHoraEmisionCV2 = $('#FechaHoraEmisionCV2').val();
+        //    var ResCvLimp = resultadoCV.replace(/,/g, "");
+        //    var ResCvLimp2 = resultadoCV2.replace(/,/g, "");
+        //    if (ResCvLimp < 1000 || ResCvLimp2 < 1000) {
+        //        jAlert("La Carga Viral debe ser mayor a 1000 copias para solicitar la genotipificación a partir de ARN, pase al criterio 3", "Alerta");
+        //        return false;
+        //    }
+        //    if (resultadoCV == '' || resultadoCV == undefined || resultadoCV == null || resultadoCV2 == '' || resultadoCV2 == undefined || resultadoCV2 == null) {
+        //        jAlert("El paciente no cuenta con un resultado de carga viral", "Alerta");
+        //        return false;
+        //    }
+        //    var dFechas = restaFechas(FechaHoraEmisionCV2, FechaHoraEmisionCV);
+        //    if (dFechas > 28) {
+        //        jAlert("La diferencia entre sus fechas de ambos resultados no debe exceder a 4 semanas", "Alerta");
+        //        return false;
+        //    }
+        //    var fechaHoy = ObtenerFechaHoy();
+        //    var dFechas2 = restaFechas(FechaHoraEmisionCV2, fechaHoy);
+        //    if (dFechas > 90) {
+        //        jAlert("La fecha del segundo resultado de carga viral debe estar comprendida dentro de los 3 primeros meses con respecto a la fecha de solicitud.", "Alerta");
+        //        return false;
+        //    }
+        //}
+        //else if (criterio == 3) {
+        //    var ResultadoCD4 = $('#ResultadoCD4').val();
+        //    var FechaResultadoCD4 = $('#FechaResultadoCD4').val();
+        //    if (ResultadoCD4 < 100) {
+        //        jAlert("El CD4 debe ser ≥100 para solicitar la genotipificación a partir de ADN", "Alerta");
+        //        return false;
+        //    }
+        //    if (ResultadoCD4 == '' || ResultadoCD4 == undefined || ResultadoCD4 == null) {
+        //        jAlert("El paciente no cuenta con un resultado de CD4", "Alerta");
+        //        return false;
+        //    }
+        //    var fechaHoy = ObtenerFechaHoy();
+        //    var dFechas = restaFechas(FechaResultadoCD4, fechaHoy);
+        //    if (dFechas > 90) {
+        //        jAlert("La fecha de el ultima CD4 es mayor a 3 meses", "Alerta");
+        //        return false;
+        //    }
+        //    var resulCv = $('#resultadoCV').val();
+        //    var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
+        //    //var resulCv = resultado.replace(/[<,>.' 'A-Z/-]/gi, '');
+        //    var ResCvLimp = resulCv.replace(/,/g, "");
+        //    if (resulCv == '' || resulCv == undefined || resulCv == null) {
+        //        jAlert("El paciente no cuenta con un resultado de carga viral", "Alerta");
+        //        return false;
+        //    }
+        //    if (ResCvLimp < 500 || ResCvLimp > 1000) {
+        //        jAlert("La Carga Viral debe estar entre 500 y menor de 1000 copias/ml.", "Alerta");
+        //        return false;
+        //    }
+        //    var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
+        //    if (dFechas > 90) {
+        //        jAlert("La fecha de la ultima Carga Viral es mayor a 3 meses", "Alerta");
+        //        return false;
+        //    }
+        //}
+        //else if (criterio == 5) {
+        //    var resulCv = $('#resultadoCV').val();
+        //    if (resulCv != '') {
+        //        jAlert("El paciente si cuenta con un resultado de Carga Viral", "Alerta");
+        //        return false;
+        //    }
+        //}
+        //else if (criterio == 6) {
+        //    var resulCv = $('#resultadoCV').val();
+        //    var FechaHoraEmisionCV = $('#FechaHoraEmisionCV').val();
            
-            var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
-            if (dFechas < 180) {
-                jAlert("Fecha de Carga Viral es menor a 6 meses.", "Alerta");
-                return false;
-            }
+        //    var dFechas = restaFechas(FechaHoraEmisionCV, fechaHoy);
+        //    if (dFechas < 180) {
+        //        jAlert("Fecha de Carga Viral es menor a 6 meses.", "Alerta");
+        //        return false;
+        //    }
+        //}
+        //else
+        //{
+        //    var resultadoT = $('#resultadoT').val();
+        //    resultadoT = resultadoT.trim();
+        //    if (resultadoT == '' || resultadoT == undefined || resultadoT == null || resultadoT == 'NO DETECTADO' || resultadoT == 'INDETERMINADO') {
+        //        jAlert("El paciente no cuenta con un resultado de carga viral o PCR Detectado", "Alerta");
+        //        return false;
+        //    }
+        //}
+        var mensaje = validaDatos(criterio);
+        if (mensaje != '') {
+            jAlert(mensaje, 'Alerta');
+            return false;
         }
-        else
-        {
-            var resultadoT = $('#resultadoT').val();
-            resultadoT = resultadoT.trim();
-            if (resultadoT == '' || resultadoT == undefined || resultadoT == null || resultadoT == 'NO DETECTADO' || resultadoT == 'INDETERMINADO') {
-                jAlert("El paciente no cuenta con un resultado de carga viral o PCR Detectado", "Alerta");
-                return false;
-            }
+        else {
+            jAlert("La solicitud para el examen de Genotipificación se realizó satisfactoriamente", "Alerta");
+            $("#btnEnviarGeno").css("display", "none");
         }
-
-        jAlert("La solicitud para el examen de Genotipificación se realizó satisfactoriamente", "Alerta");
-        $("#btnEnviarGeno").css("display", "none");
     });
 
     $("#btnEnviarTropismo").on("click", function () {
@@ -468,88 +472,125 @@ function validaDatos(id) {
 
     debugger;
     switch (id) {
-        case 1,3,6:
+        case "1":
+        case "3":
+        case "6":
             var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == 1);
-            lstExamen = lstExamen[0];
 
-            for (var i = 0; i < listaValidaDatos.length; i++) {
-                if (listaValidaDatos[i].tipoDato == 'resultado') {
+            if (lstExamen.length > 0) {
+                lstExamen = lstExamen[0];
 
-                    var resultado = parseInt(lstExamen.resultado, 10);
-                    var valorDato = parseInt(listaValidaDatos[i].valorDato, 10);
+                for (var i = 0; i < listaValidaDatos.length; i++) {
+                    if (listaValidaDatos[i].tipoDato == 'resultado') {
 
-                    if (listaValidaDatos[i].tipoOperador == 'menor') {
-                        if (resultado < valorDato) {
-                            mensaje += listaValidaDatos[i].mensaje + "\n";
+                        var resultado = parseInt(lstExamen.resultado, 10);
+                        var valorDato = parseInt(listaValidaDatos[i].valorDato, 10);
+
+                        if (listaValidaDatos[i].tipoOperador == 'menor') {
+                            if (resultado < valorDato) {
+                                mensaje += listaValidaDatos[i].mensaje + "\n";
+                            }
                         }
-                    }
-                    else if (listaValidaDatos[i].tipoOperador == 'mayor') {
-                        if (resultado > valorDato) {
-                            mensaje += listaValidaDatos[i].mensaje + "\n";
+                        else if (listaValidaDatos[i].tipoOperador == 'mayor') {
+                            if (resultado > valorDato) {
+                                mensaje += listaValidaDatos[i].mensaje + "\n";
+                            }
+                        }
+                        else {
+                            if (resultado == valorDato) {
+                                mensaje += listaValidaDatos[i].mensaje + "\n";
+                            }
                         }
                     }
                     else {
-                        if (resultado == valorDato) {
-                            mensaje += listaValidaDatos[i].mensaje + "\n";
+                        if (listaValidaDatos[i].tipoOperador == 'menor') {
+                            if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) < listaValidaDatos[i].valorDato) {
+                                mensaje += listaValidaDatos[i].mensaje + "\n";
+                            }
+                        } else if (listaValidaDatos[i].tipoOperador == 'mayor') {
+                            if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) > listaValidaDatos[i].valorDato) {
+                                mensaje += listaValidaDatos[i].mensaje + "\n";
+                            }
                         }
-                    }
-                }
-                else {
-                    if (listaValidaDatos[i].tipoOperador == 'menor') {
-                        if (restaFechas(lstExamen.fechaResultado,ObtenerFechaHoy()) < listaValidaDatos[i].valorDato) {
-                            mensaje += listaValidaDatos[i].mensaje + "\n";
-                        }
-                    } else if (listaValidaDatos[i].tipoOperador == 'mayor') {
-                        if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) > listaValidaDatos[i].valorDato) {
-                            mensaje += listaValidaDatos[i].mensaje + "\n";
-                        }
-                    }
-                    else {
-                        if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) == listaValidaDatos[i].valorDato) {
-                            mensaje += listaValidaDatos[i].mensaje + "\n";
+                        else {
+                            if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) == listaValidaDatos[i].valorDato) {
+                                mensaje += listaValidaDatos[i].mensaje + "\n";
+                            }
                         }
                     }
                 }
             }
+            else
+            {
+                mensaje = 'No cumple con requisitos para la generar la solicitud.'
+            }
             break;
-        case 2:
+        case "2":
             var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == 1);
-            lstExamen = lstExamen.slice(1, 2);
 
-            for (var i = 0; i < lstExamen.length; i++) {
-                for (var i = 0; i < listaValidaDatos.length; i++) {
+            if (lstExamen.length > 1) {
+                lstExamen = lstExamen.slice(1, 2);
+
+                for (var i = 0; i < lstExamen.length; i++) {
+                    for (var i = 0; i < listaValidaDatos.length; i++) {
+                        if (listaValidaDatos[i].tipoDato == 'resultado') {
+                            if (listaValidaDatos[i].tipoOperador == 'menor') {
+                                if (lstExamen.resultado < listaValidaDatos[i].valorDato) {
+                                    mensaje += listaValidaDatos[i].mensaje;
+                                }
+                            } else if (listaValidaDatos[i].tipoOperador == 'mayor') {
+                                if (lstExamen.resultado > listaValidaDatos[i].valorDato) {
+                                    mensaje += listaValidaDatos[i].mensaje;
+                                }
+                            }
+                            else {
+                                if (lstExamen.resultado == listaValidaDatos[i].valorDato) {
+                                    mensaje += listaValidaDatos[i].mensaje;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (restaFechas(lstExamen[1].fechaResultado, lstExamen[0].fechaResultado) > 28) {
+                    mensaje += listaValidaDatos[2].mensaje;
+                }
+                if (restaFechas(lstExamen[1].fechaResultado, ObtenerFechaHoy()) > 90) {
+                    mensaje += listaValidaDatos[3].mensaje;
+                }
+            }
+            else
+            {
+                mensaje = 'No cumple con requisitos para la generar la solicitud.'
+            }
+            break;
+        case "7":
+            for (var i = 0; i < listaValidaDatos.length; i++) {
+                var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == listaValidaDatos[i].tipoExamen); 
+                if (lstExamen.length > 0) {
+                    lstExamen = lstExamen[0];
                     if (listaValidaDatos[i].tipoDato == 'resultado') {
                         if (listaValidaDatos[i].tipoOperador == 'menor') {
                             if (lstExamen.resultado < listaValidaDatos[i].valorDato) {
-                                mensaje += listaValidaDatos[i].mensaje;
+                                mensaje += listaValidaDatos[i].mensaje + "\n";
                             }
-                        } else if (listaValidaDatos[i].tipoOperador == 'mayor') {
+                        }
+                        else if (listaValidaDatos[i].tipoOperador == 'mayor') {
                             if (lstExamen.resultado > listaValidaDatos[i].valorDato) {
-                                mensaje += listaValidaDatos[i].mensaje;
+                                mensaje += listaValidaDatos[i].mensaje + "\n";
                             }
                         }
                         else {
                             if (lstExamen.resultado == listaValidaDatos[i].valorDato) {
-                                mensaje += listaValidaDatos[i].mensaje;
+                                mensaje += listaValidaDatos[i].mensaje + "\n";
                             }
                         }
                     }
                 }
+                else {
+                    mensaje = 'No cumple con requisitos para la generar la solicitud.'
+                }
             }
-            if (restaFechas(lstExamen[1].fechaResultado, lstExamen[0].fechaResultado)>28) {
-                mensaje += listaValidaDatos[2].mensaje;
-            }
-            if (restaFechas(lstExamen[1].fechaResultado, ObtenerFechaHoy()) > 90) {
-                mensaje += listaValidaDatos[3].mensaje;
-            }
-            break;
-        case 7:
-            var lstExamen1 = objDatoExamen.filter(x => x.tipoExamenVih == 1);
-            lstExamen1 = lstExamen1[0];
-            var lstExamen3 = objDatoExamen.filter(x => x.tipoExamenVih == 3);
-            lstExamen3 = lstExamen3[0];
-            lstExamen1 = lstExamen1.concat(lstExamen3);
             break;      
     }
-    jAlert(mensaje, 'Alerta');
+    return mensaje;
 }
