@@ -257,15 +257,17 @@ and omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden
    INNER JOIN Establecimiento ed (nolock) on ed.idEstablecimiento = omr.idLaboratorioDestino          
 inner join TipoMuestra tm (nolock) on tm.idTipoMuestra = om.idTipoMuestra          
 inner join Paciente p (nolock) on p.idPaciente = o.idPaciente           
-left join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7        
-left join ListaDetalle ldtd2 (nolock) on p.genero = ldtd2.idDetalleLista and ldtd2.idLista = 4            
+inner join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7        
+inner join ListaDetalle ldtd2 (nolock) on p.genero = ldtd2.idDetalleLista and ldtd2.idLista = 4            
 where 
-a.idAnalito in ('E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4','658DD06A-9D49-4539-A43B-5B72354041EA','F2A69469-D3A1-4F06-9E89-7060B1CFDD2B','6CDFC111-0882-46E2-85E3-16F9A167688D') 
+--a.idAnalito in ('E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4','658DD06A-9D49-4539-A43B-5B72354041EA','F2A69469-D3A1-4F06-9E89-7060B1CFDD2B','6CDFC111-0882-46E2-85E3-16F9A167688D') 
 --and omr.idLaboratorioDestino in (991,995)
-and o.idUsuarioRegistro in (select idUsuario from Usuario u (nolock) where u.documentoIdentidad in ('76369680') )
-AND CONVERT(DATE,o.fechaRegistro) >= '21/01/2022'
+ o.idUsuarioRegistro in (143,144)
+AND CONVERT(DATE,o.fechaRegistro) >= '01/01/2022'
 --and (Month(o.fechaRegistro) in(1) and Year(o.fechaRegistro) = 2022)
 and o.estado > 0 and oe.estado > 0 
+
+select * from usuario where login = 'aarias'
 
 
 select * from usuario where documentoIdentidad in ('45335149','40245412','76526069','70656246','71976731','45864118','46217276','47171599','70559077','71962035','73605460','71254874','75138555',

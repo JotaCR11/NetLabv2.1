@@ -1,10 +1,10 @@
 Use Netlab_Nuevo
 --
 Declare @fecini date, @fecfin date
-declare @tipo int = 2	
+declare @tipo int = 2
 --
-set @fecini = '14/08/2022'
-set @fecfin = '20/08/2022'
+set @fecini = '23/10/2022'
+set @fecfin = '29/10/2022'
 --
 create table #Covid       (codigo varchar(100), Resultado varchar(100), Region varchar(100))
 create table #PanelVirus  (codigo varchar(100), region varchar(100),InfluA varchar(100),InfluB varchar(100),VRS varchar(100),SARS varchar(100))
@@ -311,7 +311,7 @@ ISNULL([SAN MARTIN],0) SANMARTIN,ISNULL(TACNA,0) TACNA,ISNULL(TUMBES,0) TUMBES,I
 FROM
 (
     select sum(total) a,Region 
-	from (Select count(1) total ,Region from #InfluenzaAB where InfluA = 'POSITIVO' Or InfluB = 'POSITIVO'
+	from (Select count(1) total ,Region from #InfluenzaAB where A_H3N2 = 'POSITIVO' Or A_H1N1 = 'POSITIVO' or victoria = 'POSITIVO' or yamagata = 'POSITIVO'
 	group by region) o group by Region
 ) AS Region PIVOT(MAX(a) FOR Region IN(AMAZONAS,ANCASH,APURIMAC,AREQUIPA,AYACUCHO,CAJAMARCA,CALLAO,CUSCO,HUANCAVELICA,HUANUCO,ICA,JUNIN,[LA LIBERTAD],LAMBAYEQUE,LIMA,LORETO,[MADRE DE DIOS],MOQUEGUA,
 PASCO,PIURA,PUNO,[SAN MARTIN],TACNA,TUMBES,UCAYALI)) AS PivotTable;

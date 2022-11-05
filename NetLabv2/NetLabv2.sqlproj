@@ -145,6 +145,15 @@
     <Build Include="VIH - Cd4 Resultado en columnas 3 examenes x paciente.sql" />
     <Build Include="WebServiceSISCOVID.sql" />
     <Build Include="WsNetLabSisCovid.sql" />
+    <Build Include="SIGTB.sql" />
+    <Build Include="oportunidadInmunoblot.sql" />
+    <Build Include="Script1.sql" />
+    <Build Include="Indicador MGIT- JPORTILLAR.sql" />
+    <Build Include="DataCompleta Monkey.sql" />
+    <Build Include="Cambios TBC Zully Jannet.sql" />
+    <Build Include="scriptProd.sql" />
+    <Build Include="ScriptArbovirosis.sql" />
+    <Build Include="Entomologia.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLSCR_COVID.ssmssqlproj" />

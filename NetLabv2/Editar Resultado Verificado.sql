@@ -1,7 +1,14 @@
 select * from UbigeoPaciente where descripcion = 'SAN MARTIN DE PORRES'
 select * from UbigeoPaciente where idUbigeo IN('140629','140630')
 select * from UbigeoPaciente where idUbigeo  LIKE  '140137%'
-SELECT * FROM PAciente where nroDocumento = '40930885' --'53BCAF11-EBCC-4693-91A5-D4754F2F19AD'
+select * from solicitante where CodigoColegio = '66206'
+Update solicitante set idEstablecimiento = 991 where CodigoColegio = '66206'
+select * from establecimiento where idestablecimiento = 991
+SELECT * FROM PAciente where nroDocumento = '25460250' --'53BCAF11-EBCC-4693-91A5-D4754F2F19AD'
+TARAZONA	RAMOS DE ANDRADE	OLGA YONILDA
+TARAZONA    RAMOS DE ANDRADE    OLGA YONILDA
+
+
 Update Paciente set fechaNacimiento= '09/07/2022', nroDocumento = '202207111538', tipoDocumento = 4, apellidoPaterno = 'CHAMBA', apellidoMaterno= 'MONSALVE', nombres = 'RN' where idPaciente = '6F8A6732-5E4D-4C13-A32F-2B8B4E7065A2'
 
 Update Paciente set  nombres = 'EDWIN ALEX',apellidoPaterno= 'BONIFACIO', apellidoMaterno= 'LAIME',idUbigeoReniec = '140103',direccionReniec = '7 UCV 176B' where idPaciente = 'C5D5841B-F917-4C90-B7DF-D3CF22AC4A05'
@@ -11,7 +18,7 @@ Update Paciente set nroDocumento = '003866202', fechaNacimiento = '1998-04-24', 
 Update Paciente set tipoDocumento = 8  where idPaciente = 'F8B99BAA-058B-4070-A36E-EC6386D24C89'
 Update OrdenMuestra set fechaColeccion = '2022-06-09'  where   idOrden in ('CACD1FA7-54BD-48ED-A5EF-35704C9D90F4')
 Update Orden set nroOficio = '11UPSSPCPRECISACLINICAELGOLFSANNA'  where idOrden  = '5CE403A2-C857-497B-9978-7D5D399BAC7F'
-Update Orden set idPaciente = '8B7A6DB9-5AB1-470F-A940-CA25D80DD689' where idOrden  = '6E74C3B9-F563-4BE2-BB3F-E273B42D041B'
+Update Orden set idPaciente = '6A544015-1260-46AB-8A80-D37CAB1A3845'  where idOrden  = '55046133-4AD8-42D1-B7BD-722B15B5CA66'
 Update OrdenExamen set fechaIngreso= '13/03/2021',  fechaValidado = '13/03/2021' where idOrdenExamen = '6E9C34D7-AD4A-4937-AFA2-A1260A9AD1AD'
 -- select * from tipoMuestra where nombre like '%Orofaringeo%' 281
 -- select * from material where idTipoMuestra = 281 --387
@@ -24,16 +31,16 @@ Update OrdenMuestraRecepcion set fechaRecepcion = '13/03/2021', fechaEnvio = '13
 --VILCHEZ , 
 declare @numeroinforme int
 declare @idOrden uniqueidentifier, @idOrdenExamen uniqueidentifier, @idOrdenREsultado uniqueidentifier;
-set @idOrden = '7D0C9641-698A-4120-BD81-C1FFC2EF8331';
-set @idOrdenExamen = 'fbd923da-4df5-4ca2-930f-5075f190cbcd'
-set @idOrdenResultado = '31813DC3-847C-41C8-A9F2-F2981EE9340E';
+set @idOrden = '0599507E-A521-4D66-85CA-668C8E7CDBA9';
+set @idOrdenExamen = '2fb513b7-c6d1-4d22-a1b1-a23ded0d1c70'
+set @idOrdenResultado = 'C2E3C751-0B97-4EDD-A1BD-A814B9572CFF';
 Declare @nrosecuencia int = (select Max(nrosecuencia) + 1 from Informe where idOrden= @idOrden and idOrdenExamen = @idOrdenExamen);
 Select @numeroinforme = Max(numeroinforme) + 1 from informe
 Insert into Informe 
 select @idOrden,@idOrdenExamen,@numeroinforme,GETDATE(),72, @nrosecuencia, null;
 --
 Update OrdenResultadoAnalito 
-set observacion = 'Este informe corregido reemplaza al informe de resultados N° 3329201 donde se corrigió el nro de documento del paciente.', idSecuen = @nrosecuencia
+set observacion = 'Este informe corregido reemplaza al informe de resultados N° 3408054 donde se corrigió el nro de documento del paciente y el solicitante.', idSecuen = @nrosecuencia
 where idOrdenResultadoAnalito = @idOrdenResultado
 --
 Insert into HisPaciente
@@ -95,7 +102,7 @@ Insert into HisOrden
 				fechaRecepcionRomINS,
 				fechaReevaluacionFicha,
 				idEstablecimientoEnvio
-		from Orden where idORden = '6E74C3B9-F563-4BE2-BB3F-E273B42D041B'
+		from Orden where idORden = '0599507E-A521-4D66-85CA-668C8E7CDBA9'
 --
 
 		Hola Sonia, porfa modifiquen el reporte de resultado del paciente Eric Salom Oropeza, Carnet Extranjería 002127233
@@ -130,7 +137,7 @@ select * from ExamenMetodo where idexamen = '9D454F39-ED5F-4C4A-8A1A-BD4E298534F
 201031160247
 
 select * from listadetalle
-select * from orden where idorden = '4D498C67-A59D-48C9-BA0B-B65715A7BB34'
+select * from orden where idorden = '0599507E-A521-4D66-85CA-668C8E7CDBA9'
 select * from hisorden where idorden = '55B1FAA6-6A82-4662-A7EE-9731AA1A278B2'
 
 select * from hisorden where  idOrden  = ''
@@ -146,7 +153,7 @@ MANRIQUE VILLANUEVA NATALI REYNA
 
 
 select * from usuario where idusuario = 2739
-select * from paciente where nroDocumento in ('40701284')
+select * from paciente where nroDocumento in ('')
 select * from paciente where apellidoPaterno = 'BELLO' AND apellidoMaterno= 'RODRIGUEZ'
 Update paciente set nrodocumento = '' where nroDocumento in ('43658009')
 select * from HisPaciente where nroDocumento in ('116065797')
@@ -154,10 +161,10 @@ select * from Establecimiento where codigoUnico = '00005935' and estado = 1
 
 
 
-select * from ORDEN where idPaciente = '4C225272-1536-4EED-BAE0-66C636225693'
+select * from ORDEN where codigoOrden = '00R16ACJ075'
 select * from establecimiento where codigoUnico = '00009012'
 select * from MuestraCodificacion where idEstablecimiento = 22212
-select * from MuestraCodificacion where codificacion = '01669AABDV'
+select * from MuestraCodificacion where codificacion = '00R16ACJ075'
  
 select * from ordenmuestra where idMuestraCod = '1B9AF4D4-8707-4FB5-975E-49768E3BC3AD'
 select * from orden where idOrden = '846DA909-9BCB-4A4B-B9E1-655044D999C2'

@@ -1,7 +1,7 @@
 select distinct idCriterioRechazo from OrdenMuestraResultadoRechazo where idCriterioRechazo in (67,109,127)
 select distinct idCriterioRechazo from OrdenMuestraRecepcionRechazo where idCriterioRechazo in (67,109,127)
 
-
+select * from examenagrupado
 select * from CriterioRechazo 
 where idcriteriorechazo in (67,109,127)
 

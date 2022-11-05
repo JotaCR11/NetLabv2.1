@@ -11,6 +11,7 @@ as
 	UbigeoEstablecimientoOrigen.Provincia EESSProvOrigen,              
 	UbigeoEstablecimientoOrigen.Distrito EESSDistOrigen,              
 	UbigeoEstablecimientoOrigen.nombreDISA EESSDisaOrigen,              
+	UbigeoEstablecimientoOrigen.nombreDISA EESSDisaOrigen,              
 	UbigeoEstablecimientoOrigen.nombreRed EESSRedOrigen,              
 	UbigeoEstablecimientoOrigen.nombreMicroRed EESSMicroRedOrigen,               
 	e.codigoUnico+' - '+ Replace(RTrim(LTrim(e.nombre)),char(9),' ') as EstablecimientoOrigen,              
@@ -174,7 +175,8 @@ as
 	where 
 	--o.idProyecto = 3 and
 	a.idAnalito in('E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4','658DD06A-9D49-4539-A43B-5B72354041EA','F2A69469-D3A1-4F06-9E89-7060B1CFDD2B','6CDFC111-0882-46E2-85E3-16F9A167688D')
-and o.fechaRegistro >= '02-03-2021'
+and oe.fechaValidado >= '29-10-2022'
+and oe.estatusE = 11
 and o.estado > 0 and oe.estado > 0;
 
 --select * from CovidCdCDiario
@@ -334,7 +336,7 @@ left join ListaDetalle ldtd2 (nolock) on p.genero = ldtd2.idDetalleLista and ldt
 where 
 --o.idProyecto = 3 and
 a.idAnalito in('E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4','658DD06A-9D49-4539-A43B-5B72354041EA','F2A69469-D3A1-4F06-9E89-7060B1CFDD2B','6CDFC111-0882-46E2-85E3-16F9A167688D')
-and convert(date,o.fechaRegistro) >= '01/01/2021' 
+and oe.fechavalidado >= '29-10-2022' 
 and oe.estatusE =  11
 and o.estado > 0 and oe.estado > 0
 End
@@ -349,8 +351,8 @@ and convert(date,fechaRegistro) <= '10/01/2021' order by 1
 --------------------------------------------------
 declare @fechaDesde varchar(19),@fechaHasta VARCHAR(19)
 --------------------------------------------
-set @fechaDesde = '2021-02-25 20:00:00' 
-set @fechaHasta = '2021-02-26 19:01:00'
+set @fechaDesde = '2022-10-31 20:00:00' 
+set @fechaHasta = '2022-11-01 19:01:00'
 --------------------------------------------
 select 
 count(o.codigoOrden),

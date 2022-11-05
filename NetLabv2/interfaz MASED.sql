@@ -2810,3 +2810,8 @@ End
   select * from protocolo where nroProtocolo = 'PC2011'
   SELECT * FROM ordenexamenmased where codigolineal in(select codigoLineal from protocolo where nroProtocolo = 'PC2011')  
   select * from ResultadoMasedCT where codigo in (select codigoLineal from protocolo where nroProtocolo = 'PC2011')
+
+  select * from plataforma
+  
+  Insert into plataforma
+  values ('VAZYME',1,getdate(),72,null,null)

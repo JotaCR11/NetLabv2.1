@@ -56,8 +56,9 @@ order by login
 
 
 
-select * from Establecimiento where nombre like '%tumbes%'
+select * from Establecimiento where nombre like '%CENTRO MEDICO BLAU%'
 
+23745 = CENTRO MEDICO BLAU
 
 
 
@@ -81,7 +82,7 @@ inner join Establecimiento e on e.idEstablecimiento = ue.idEstablecimiento
  and u.idUsuario not in (72,160,190,269)
 inner join UsuarioRol urol on u.idUsuario = urol.idUsuario
 inner join rol rol on urol.idRol = rol.idrol
-where ue.idEstablecimiento in (23796)
+where ue.idEstablecimiento in (23745)
 and u.idUsuario not in (72,160,190,269)
 and ue.estado = 1
 and u.estado = 1

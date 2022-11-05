@@ -8,3 +8,6 @@ Update OrdenMaterial set idMaterial = 322 where idOrdenMaterial = '4B53723C-1CE2
   'B86273BF-9AB3-4149-83B5-99438DA0F265'
   select * from TipoMuestra where nombre like '%hisopado%'
   select * from Material where idTipoMuestra =217
+
+
+  select * from establecimientoinfocache where codigoUnico =

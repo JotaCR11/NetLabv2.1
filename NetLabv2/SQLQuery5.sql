@@ -78,3 +78,7 @@ AS
 Begin
 Update solicitudmtv set confirmarFechaRecojo = 1 where idSolicitudMtv = @idSolicitudMtv
 End
+
+
+select * from Examen where nombre like '%sars%'
+select * from examenMEtodo where idExamen = 'C5F591F3-C858-42CA-8CC8-32B42972F13B'

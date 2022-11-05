@@ -1,355 +1,461 @@
+Declare @tipoDocumento int,@nroDocumento varchar(12)
+set @tipoDocumento = 1
+set @nroDocumento = '10867295'
+Create table #OrdenResultado (idAnalito uniqueidentifier,idOrdenExamen uniqueidentifier, idOrdenResultadoAnalito uniqueidentifier, codigo varchar(200), descripcion varchar(200), resultado varchar(200))
+--
+select  distinct   
+  idOrden,   
+  idEstablecimiento,  
+  codigoOrden,  
+  estado  
+into #OrdenPaciente   
+from orden (nolock)   
+where idPaciente in (Select idPaciente from paciente (nolock) where tipoDocumento = @tipoDocumento and nroDocumento = @nroDocumento )  
+--
+--Ordenar Resultados
 
-SELECT * FROM PACIENTE where idPaciente = '505281FD-A4A3-47A6-ABD7-C699CD917E50'
-pNLS_BuscarHistorialPacientePorUsuario
---Update PACIENTE set apellidoMaterno = '' where idPaciente = '505281FD-A4A3-47A6-ABD7-C699CD917E50'
+DECLARE @Resultado varchar(max),@idOrdenExamen uniqueidentifier, @idOrdenResultadoAnalito uniqueidentifier
+declare cCursor CURSOR
+FOR
+   SELECT Resultado,oe.idOrdenExamen,ora.idOrdenResultadoAnalito
+	from #OrdenPaciente o (nolock)            
+		inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden        
+		inner join Examen ex (nolock) on ex.idExamen = oe.idExamen                      
+		inner join OrdenResultadoAnalito ora (nolock) on oe.idOrdenExamen = ora.idOrdenExamen and ora.estado = 1        
+		and  ora.idSecuen = (SELECT MAX(x.idSecuen) FROM OrdenResultadoAnalito (nolock) x where ora.idOrdenResultadoAnalito = x.idOrdenResultadoAnalito) 
+OPEN cCursor;
+FETCH NEXT FROM cCursor INTO @Resultado, @idOrdenExamen,@idOrdenResultadoAnalito;
+WHILE @@FETCH_STATUS = 0
+    BEGIN try
+		Insert into #OrdenResultado
+		SELECT 
+		IdOrdenExamen,
+		idOrdenResultadoAnalito,
+		id,		
+		(select glosa from AnalitoOpcionResultado where convert(varchar(100),idAnalitoOpcionResultado) = id),
+		(select glosa from AnalitoOpcionResultado where convert(varchar(100),idAnalitoOpcionResultado) = value and idOpcionParent = id) 
+		FROM 
+		DBO.fNLS_ResultadosJson(@Resultado)
+		where tipo = 'combo'
 
-pNLS_Solicitantes
-
-pNLS_CovidResultadobyCodigoOrden 
-pNLS_CovidResultadobyCodigoOrden
-
-CREATE Procedure [dbo].[pNLS_CovidResultadobyCodigoOrden]   
-@idOrden uniqueidentifier
-AS      
-BEGIN      
- SET NOCOUNT ON 
-select  
-	  tip_documento = ldtd.glosa,
-	  nro_documento = p.nrodocumento,
-	  nombres = p.nombres,
-	  ape_paterno = p.apellidoPaterno,
-	  ape_materno = p.apellidoMaterno,
-	  nro_celular = p.celular1,
-	  email = p.correoElectronico,
-	  ubigeo = p.idUbigeoActual,
-	  des_departamento = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoActual,1,2) + '0000'),      
-	  des_provincia = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoActual,1,4) + '00'),      
-	  des_distrito = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoActual,1,6)),      
-	  direccion = p.direccionActual,
-	  fec_colección = convert(varchar(10),om.fechaColeccion,103),
-	  hor_coleccion = convert(varchar(10),om.horaColeccion,108),
-	  fec_validacion = convert(varchar(10),oe.fechaValidado,103) ,
-	  tip_prueba = (select nombre from examen where idexamen = oe.idexamen),
-	  rest_prueba = Replace(RTrim(LTrim(ora.convResultado)),'-','')
-from 
-Orden o (nolock)          
-inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden  and oe.idEnfermedad = 1005680          
-inner join ExamenMetodo em (nolock) on em.idExamenMetodo = oe.idExamenMetodo           
-inner join OrdenResultadoAnalito ora (nolock)  on ora.idOrdenExamen = oe.idOrdenExamen and ora.estado = 1           
-and  ora.idSecuen = (SELECT MAX(x.idSecuen ) FROM OrdenResultadoAnalito x where ora.idOrdenResultadoAnalito = x.idOrdenResultadoAnalito)      
-inner join Analito a (nolock) on ora.idAnalito = a.idAnalito and a.estado = 1        
-inner join Establecimiento e (nolock) on e.idEstablecimiento = o.idEstablecimiento and e.tipo = 1          
-inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden           
-inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen and oeom.idOrdenMuestra = om.idOrdenMuestra      
-inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=o.idOrden           
-and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen          
-inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial            
-and omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 --and omr.estatus = 3          
-inner join Paciente p (nolock) on p.idPaciente = o.idPaciente           
-inner join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7        
-where       
-a.idAnalito = 'E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4'  
-and oe.estatusE= 11 
-and o.estado > 0 and oe.estado > 0
-and o.idorden = @idOrden
-End
-
-select MotivoFallido,* from RegistroFallidoCovid
-
-ALTER Procedure [dbo].[pNLS_CovidResultadobyCodigoOrden]     
-@idOrden uniqueidentifier  
-AS        
-BEGIN        
- SET NOCOUNT ON  
- select     tip_documento = ldtd.glosa,   nro_documento = p.nrodocumento,   nombres = p.nombres,   ape_paterno = p.apellidoPaterno,   ape_materno = p.apellidoMaterno,   nro_celular = p.celular1,   email = p.correoElectronico,   
- ubigeo = p.idUbigeoActual,   des_departamento = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoActual,1,2) + '0000'),        
-des_provincia = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoActual,1,4) + '00'),        
-des_distrito = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoActual,1,6)),         
-direccion = p.direccionActual,   
-	  fec_colección = convert(varchar(10),om.fechaColeccion,103),
-	  hor_coleccion = convert(varchar(10),om.horaColeccion,108),
-	  fec_validacion = convert(varchar(10),oe.fechaValidado,103) ,
-rest_prueba = Replace(RTrim(LTrim(ora.convResultado)),'-','') ,oe.fechavalidado
-from  Orden o (nolock)            
-inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden  and oe.idEnfermedad = 1005680            
-inner join ExamenMetodo em (nolock) on em.idExamenMetodo = oe.idExamenMetodo             
-inner join OrdenResultadoAnalito ora (nolock)  on ora.idOrdenExamen = oe.idOrdenExamen and ora.estado = 1             
-and  ora.idSecuen = (SELECT MAX(x.idSecuen ) FROM OrdenResultadoAnalito x where ora.idOrdenResultadoAnalito = x.idOrdenResultadoAnalito)        
-inner join Analito a (nolock) on ora.idAnalito = a.idAnalito and a.estado = 1          
-inner join Establecimiento e (nolock) on e.idEstablecimiento = o.idEstablecimiento and e.tipo = 1            
-inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden             
-inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen and oeom.idOrdenMuestra = om.idOrdenMuestra        
-inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=o.idOrden             
-and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen            
-inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial              
-and omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 --and omr.estatus = 3            
-inner join Paciente p (nolock) on p.idPaciente = o.idPaciente             
-inner join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7       
-Where
-a.idAnalito in ('E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4','658DD06A-9D49-4539-A43B-5B72354041EA','F2A69469-D3A1-4F06-9E89-7060B1CFDD2B')       
-and oe.estatusE = 11   
-and o.estado > 0 and oe.estado > 0  
---and o.idorden = @idOrden  
- and   (convert(datetime,oe.fechavalidado,103) >= '19/05/2020' and convert(varchar(5),oe.fechavalidado,108) >= '19/05/2020') 
-    and  
-    (convert(varchar(8),oe.fechavalidado,1) + ' ' + convert(varchar(5),oe.fechavalidado,108) < '18/05/2020' + ' ' + '18:00:00')     order by oe.fechavalidado
-End
-
-
-pNLS_ObtenerResultadosDiarios
-SELECT TOP(10) 
-       *
-  FROM sys.all_objects 
- WHERE [type] = 'P' AND [name] = 'pnli_muestracodificacion'
- ORDER BY [modify_date] DESC
-
-
-
- pNLI_MuestraCodificacionKobo
-
-/*******************************************************************************      
-Descripcion: Registra el nuevo codigo de muesta para un establecimiento.      
-Creado por: Terceros      
-Fecha Creacion: 01/01/2017      
-Modificacion: Se agegaron comentarios      
-*******************************************************************************/      
-ALTER PROCEDURE [dbo].[pNLI_MuestraCodificacion]      
-@idEstablecimiento  int,      
-@codificacion varchar(50),      
-@idUsuarioRegistro int,    
-@icodigoLineal int    
-AS      
-BEGIN      
---    
-declare @codigoLineal varchar(12)    
-if @icodigoLineal = 1    
-Begin    
-Select @codigoLineal = RIGHT('000000000000' + Ltrim(Rtrim(Max(isnull(codigoLineal,0))+1)),12)    
-from MuestraCodificacion    
-End    
-else    
-set @codigoLineal = null    
+        FETCH NEXT FROM cCursor INTO @Resultado, @idOrdenExamen,@idOrdenResultadoAnalito;
+   END TRY  
+	BEGIN CATCH  
+		print @Resultado
+		print @idOrdenExamen
+		print @idOrdenResultadoAnalito
+		FETCH NEXT FROM cCursor INTO @Resultado, @idOrdenExamen,@idOrdenResultadoAnalito;
+	END CATCH 
+IF @@FETCH_STATUS <> 0
     
+CLOSE cCursor;
+DEALLOCATE cCursor;
+--
+select * from #OrdenResultado
+--
+select jsonRes.codigo,
+jsonRes.descripcion,
+jsonRes.resultado 
+from #OrdenPaciente o (nolock)            
+inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden        
+inner join Examen ex (nolock) on ex.idExamen = oe.idExamen                      
+left join OrdenResultadoAnalito ora (nolock) on oe.idOrdenExamen = ora.idOrdenExamen and ora.estado = 1        
+and  ora.idSecuen = (SELECT MAX(x.idSecuen) FROM OrdenResultadoAnalito (nolock) x where ora.idOrdenResultadoAnalito = x.idOrdenResultadoAnalito)   
+left join #OrdenResultado jsonRes on jsonRes.idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito and jsonRes.idOrdenExamen = ora.idOrdenExamen
+
+drop table #OrdenResultado
+drop table #OrdenPaciente
+
+
+select * from establecimiento where codigoUnico = '00024367'
+select * from examen where nombre like '%sars%'
+sp_helptext pNLU_OrdenResultadoAnalitoResultado
+
+/**************************************************************************************************************************  
+Descripcion:   
+Creado por:     
+Fecha Creacion:   
+**************************************************************************************************************************/    
+CREATE PROCEDURE [dbo].[pINTI_OrdenMaterial2]    
+@idOrden uniqueidentifier,  
+@idMaterial int,  --252  
+@idLaboratorio int,    
+@idUsuarioRegistro int,    
+@idOrdenMuestra uniqueidentifier,  
+@idOrdenExamen uniqueidentifier  
+AS    
+BEGIN      
+SET NOCOUNT ON    
+--  
+DECLARE @newIdOrdenMuestraRecepcion uniqueidentifier , @newIdOrdenMaterial  uniqueidentifier, @fechaActual datetime  
+--  
+set @fechaActual = getdate();  
+--  
+SET @newIdOrdenMaterial = NEWID()    
+--  
+INSERT INTO OrdenMaterial    
+(idOrdenMaterial,idOrden,idMaterial,cantidad,idUsuarioRegistro,estatus,idOrdenMuestra,volumenMuestraColectada,    
+noPrecisaVolumen,fechaEnvio,horaEnvio,idOrdenExamen,tipo,idlaboratorio)    
+VALUES    
+(@newIdOrdenMaterial,@idOrden,@idMaterial,1,@idUsuarioRegistro,2,@idOrdenMuestra,1,1,@fechaActual,@fechaActual,@idOrdenExamen,1,@idlaboratorio)  
+  
+--  
+INSERT INTO OrdenExamenOrdenMuestra    
+ ([idOrdenExamen],[idOrdenMuestra],[idUsuarioRegistro],[estatus])    
+ VALUES    
+ (@idOrdenExamen,@idOrdenMuestra,@idUsuarioRegistro,2)    
+--  
+END 
+
+
+
+
+
+  
+/*******************************************************************************      
+Descripcion: Registra y genera el nuevo codigo de muesta para un establecimiento.      
+Creado por:     
+*******************************************************************************/      
+CREATE PROCEDURE [dbo].[pINTI_ordenMuestra]      
+@idOrden uniqueidentifier,        
+@idTipoMuestra int,        
+@idProyecto int,        
+@idMuestraCod varchar(50),        
+@fechaColeccion datetime,        
+@horaColeccion varchar(5),        
+@numero int,        
+@seriado int,       
+@idUsuarioRegistro int,        
+@estatus int    
+AS      
+BEGIN     
+declare @newIdOrdenMuestra uniqueidentifier = NEWID();    
+INSERT INTO OrdenMuestra        
+  ([idOrdenMuestra],[idOrden],[idTipoMuestra],[idProyecto],[idMuestraCod],[fechaColeccion],[horaColeccion],[numero],[seriado],[idUsuarioRegistro],[estatus],estado)        
+  VALUES        
+  (@newIdOrdenMuestra,@idOrden,@idTipoMuestra,@idProyecto,@idMuestraCod,@fechaColeccion,@horaColeccion,@numero,@seriado,@idUsuarioRegistro,@estatus,1)    
 --    
- IF NOT EXISTS(SELECT '1' FROM MuestraCodificacion where codificacion = @codificacion)      
- BEGIN      
-  INSERT INTO MuestraCodificacion(idMuestraCod, idEstablecimiento, codificacion, estado, fechaRegistro, idUsuarioRegistro, codigoLineal)      
-  VALUES(NEWID(),@idEstablecimiento, @codificacion, 0, GETDATE(), @idUsuarioRegistro,@codigoLineal);      
- END      
+select @newIdOrdenMuestra    
+--    
+End
+
+
+
+
+  
+/*******************************************************************************              
+Descripcion:             
+Creado por:            
+*******************************************************************************/              
+CREATE PROCEDURE pINTI_OrdenExamen2  
+@idOrden  uniqueidentifier ,       
+@idTipoMuestra int,              
+@idUsuarioRegistro int,              
+@estatus int,      
+@idExamen uniqueidentifier,  
+@idMetodo int  
+AS              
+BEGIN              
+SET NOCOUNT ON              
+ BEGIN              
+ declare @newIdOrdenExamen uniqueidentifier = NEWID();  
+ --  
+  INSERT INTO OrdenExamen              
+  (idOrdenExamen,idOrden,idExamen,idUsuarioRegistro,idEnfermedad,idTipoMuestra,estatus,estatusE,idExamenMetodo)              
+  VALUES              
+  (@newIdOrdenExamen,@idOrden,  @idExamen,  @idUsuarioRegistro,  1005680 ,   @idTipoMuestra,2,7,@idMetodo)          
+ --             
+ END       
+--  
+select @newIdOrdenExamen  
+--  
+END   
+
+
+
+
+/*******************************************************************************                            
+Descripcion: Registra los resultados de la prueba ejecutada.                            
+Creado por: Terceros                            
+Fecha Creacion: 01/01/2017                            
+Modificacion: Se agegaron comentarios                    
+1. Se agregó el campo convResultado para conversion de json a varchar                     
+2. Se agregó el campo interpretacion                    
+3. SE AGREGA CAMPO PARA REGISTRO Y FINALIZACION  DE RESULTADOS. JMUGA                  
+4. JMUGA - Obtener Usuario Analista de ingreso de resultado para verificar que no sea 0 o NULL - 08/07/2021              
+  --                
+  06/01/2021 - marco cruz. se añaden nolock para evitar bloqueo                
+  -- el sp se pone lento al usar una secuencia. eso no se puede evitar por ahora        
+5. Jmuga - Cambio en el <Declare @valor int = (select dbo.fn_UsuarioActivo(@IdUsuario,6))>, se agrega el 6 para analista y verificador.     
+*******************************************************************************/                            
+Alter Procedure  [dbo].[pNLU_OrdenResultadoAnalitoResultado]      
+@IdOrdenResultadoAnalito uniqueidentifier,                            
+@Resultado varchar(max),                            
+@IdUsuario int,                             
+@idExamenMetodo int,                             
+@Observacion varchar(1000),                            
+@CodigoOpcion varchar(10),                    
+@convResultado varchar(max),                    
+@interpretacion varchar(max)=null,                  
+@RegistraryFinalizar int= null,                
+@idPlataforma int = null,                
+@fecharesultado datetime = null,    
+@idLaboratorioLogueado int = null            
+AS                            
+BEGIN                           
+ Declare @GETDATE DATETIME                
+ Select @GETDATE = GETDATE()                
       
+Declare @valor int = (select dbo.fn_UsuarioActivo(@IdUsuario,6))      
+--Declare @valor int = (select dbo.fn_UsuarioActivo(@IdUsuario,3))      
+  PRINT @valor    
+If @idPlataforma = -1                
+   set @idPlataforma = 0        
       
---Borrar duplicados      
- Delete  from MuestraCodificacion where idMuestraCod in(      
- select top 1 m.idMuestraCod      
- from      
- (select  codificacion = codificacion      
-   ,estado = estado      
-   ,Total = count(*)       
- from MUESTRACODIFICACION      
- group by codificacion,estado      
- having count(*) >1) x      
- inner join MUESTRACODIFICACION m on x.codificacion = m.codificacion      
- where m.estado = 0 and m.codificacion = @codificacion)      
-  
-  
- --DUPLICADO CODIGOlINEAL  
- Delete  from MuestraCodificacion where codigoLineal in(      
- select top 1 m.codigoLineal from      
- (select  codigoLineal = codigoLineal  
-   ,Total = count(*)     , fechaRegistro  
- from MUESTRACODIFICACION   
- where codigoLineal is not null and fecharegistro > '17/04/2020'  
- group by codigoLineal ,fechaRegistro    
- having count(*) > 1) x      
- inner join MUESTRACODIFICACION m on x.codigoLineal = m.codigoLineal      
- where m.estado = 0 and m.codigoLineal = @codigoLineal) 
-  
+iF @valor = 1      
+Begin               
+  --naval inicio                
+  if @fecharesultado is null                
+  begin                
+  set @fecharesultado = @GETDATE                
+  end                
+  --naval fin                
+                
+  --                
+  Declare @idOrdenExamen varchar(36)                            
+  Declare @validado int                            
+  Declare @estadoE int                            
+   Declare @idExamen uniqueidentifier                
+   Declare @cResultado varchar(max)            
+  --                         
+  Select @idOrdenExamen = idOrdenExamen                 
+   From OrdenResultadoAnalito With (Nolock)                
+   Where idOrdenResultadoAnalito = @IdOrdenResultadoAnalito                            
+  --                
+  Select @validado = validado,                
+      @estadoE  = estatusE,            
+   @idExamen = Upper(idExamen)            
+  From OrdenExamen With (Nolock)                
+  Where idOrdenExamen = @idOrdenExamen                   
+  --                
+                         
+  -- select * from ordenexamen where idOrdenExamen = '0fc9235f-c278-4ae7-9bbc-3da16cee7f6d'     
+  --select * from examen where idExamen in('5A4A5684-6FF5-48BC-AD05-79C12B66490D','E1078698-F706-4EB7-9D29-C5F863FBCCBC')   
+  /*Inicio Juan Muga camabio*/            
+  If @idExamen = '952FAB63-2A4D-4561-AE80-0A9491E8C4C2' --cd4            
+  Begin            
+  --            
+   --ALTER TABLE OrdenExamen DISABLE TRIGGER UsuarioCeroAnalista            
+   --            
+   Declare @String varchar(400)            
+   Set @String =  (Select resultado.Id + ': ' + resultado.value  + ' - ' AS 'data()'                    
+   from (  SELECT codigo = IdOrdenExamen,                    
+                  Id     = (select glosa from AnalitoOpcionResultado (nolock)  where idAnalitoOpcionResultado = id),                     
+                  Value  = Case When tipo = 'inputtext' then Value end FROM dbo.fNLS_ResultadosJson(@Resultado)  Where tipo != 'combo')         
+                  resultado FOR XML PATH(''))          
+                  
+               
+          
+   Set @cResultado = LEFT(@String, LEN(@String) - 1)       
+   --            
+  -- ALTER TABLE OrdenExamen ENABLE TRIGGER UsuarioCeroAnalista            
+  --            
+  End          --  5A4A5684-6FF5-48BC-AD05-79C12B66490D
+  else If @idExamen in ('5A4A5684-6FF5-48BC-AD05-79C12B66490D','E1078698-F706-4EB7-9D29-C5F863FBCCBC') --and @idPlataforma in(1,2,12)  
+  Begin            
+  --            
+   --ALTER TABLE OrdenExamen DISABLE TRIGGER UsuarioCeroAnalista            
+   --           
+   Declare @String2 varchar(400)            
+   Set @String2 =  stuff((select Case When resultado.Id = '0' then ' ' else resultado.Id + ': ' end +  convert(varchar(100),resultado.value)  + ' - ' AS 'data()'                  
+     from (                 
+     SELECT                  
+     codigo = IdOrdenExamen,                  
+     Id     = isnull((select glosa from AnalitoOpcionResultado (nolock) where convert(varchar(40),idAnalitoOpcionResultado) = id),'0'),                 
+     Value  = Case When tipo = 'inputtext' then isNull(Value ,'')                      
+    When tipo = 'combo'     then (select glosa from AnalitoOpcionResultado (nolock)         
+       where  convert(int,idAnalitoOpcionResultado) =  Value and estado = 1)         
+       else '0' end                  
+    FROM dbo.fNLS_ResultadosJson(@Resultado)                         
+    ) resultado where value != '0'               
+    FOR XML PATH('')), 1, 1, '')          
+    --            
+  if Len(@String2) > 0          
+  Begin          
+  set @cResultado = LEFT(Replace(@String2,'&lt;','<'), LEN(@String2) - 1)           
+  End        
+  --      
+  set @estadoE = 7      
+    --          
+    --ALTER TABLE OrdenExamen ENABLE TRIGGER UsuarioCeroAnalista            
+  --            
+  End            
+  Else            
+  Begin            
+   Set @cResultado = @convResultado            
+  End            
+  /*Fin Juan Muga camabio*/            
+  --            
+  If @estadoE=7                            
+  Begin                            
+   Update OrdenExamen                 
+   Set   estatusE         = 8,                
+   ingresado        = 1,                
+   fechaIngreso     = @GETDATE,                
+   idUsuarioIngreso = @IdUsuario,                
+   idExamenMetodo   = @idExamenMetodo,                 
+   idPlataforma     = @idPlataforma                 
+    Where idOrdenExamen=@idOrdenExamen                            
+   --                    
+   Update OrdenResultadoAnalito                             
+      Set resultado = @Resultado,                
+    observacion = @Observacion,                
+    idUsuarioRegistro = @IdUsuario,                
+    fechaRegistro = @GETDATE,                 
+    codigoOpcion = @CodigoOpcion,                 
+    convResultado = @cResultado,                 
+    interpretacion = @interpretacion                          
+   Where idOrdenResultadoAnalito = @IdOrdenResultadoAnalito                       
+   --                  
+   If @RegistraryFinalizar = 1                  
+   Begin                
+    Update OrdenExamen                     
+       Set estatusE = 10,                  
+        fechaIngEdicion = @GETDATE,                
+        idUsuarioIngEdicion = @IdUsuario,                
+        idUsuarioEdicion = @IdUsuario,                  
+        fechaEdicion = @GETDATE,                
+     idPlataforma = @idPlataforma                    
+    Where idOrdenExamen = @idOrdenExamen                  
+   End                  
+   --                       
+  End                            
+  ----------------------------------------                        
+  If @estadoE=8                            
+  Begin                            
+   Update OrdenExamen                 
+   Set            
+   fechaIngEdicion=@GETDATE,                
+   idUsuarioIngEdicion=@IdUsuario,                
+   idExamenMetodo = @idExamenMetodo,                 
+   idPlataforma = @idPlataforma                 
+   Where idOrdenExamen = @idOrdenExamen                            
+   --                    
+   Update OrdenResultadoAnalito                             
+      Set   resultado          = @Resultado,                
+   observacion        = @Observacion,                
+   idUsuarioEdicion   = @IdUsuario,                
+   fechaEdicion       = @GETDATE,                 
+ codigoOpcion       = @CodigoOpcion,                 
+   convResultado      = @cResultado,                 
+   interpretacion     = @interpretacion                             
+   Where idOrdenResultadoAnalito = @IdOrdenResultadoAnalito                   
+  End                            
+  ------                         
+   if @estadoE=9                            
+   begin                            
+    Update OrdenExamen                 
+    Set validado  = null,                
+  fechaValidado   = null,                
+     idUsuarioValidado  = null,                
+     conforme    = null,            
+  motivoNoConforme    = null,                            
+  fechaIngEdicion     = @GETDATE,                
+     idUsuarioIngEdicion = @IdUsuario,                
+     idExamenMetodo      = @idExamenMetodo,                 
+     idPlataforma        = @idPlataforma                             
+    Where idOrdenExamen        = @idOrdenExamen                            
+    --                
+    Update  OrdenResultadoAnalito                             
+    Set  resultado        = @Resultado,                
+   observacion      = @Observacion,                
+   idUsuarioEdicion = @IdUsuario,                
+   fechaEdicion     = @GETDATE,                 
+   codigoOpcion     = @CodigoOpcion,                 
+   convResultado    = @cResultado,                 
+   interpretacion   = @interpretacion                             
+   Where idOrdenResultadoAnalito = @IdOrdenResultadoAnalito                            
+   End                
+   --            
+         
+   --Declare @estadoE2 int      
+ --Select             
+ --  @estadoE2  = estatusE           
+ --From OrdenExamen With (Nolock)                
+ -- Where idOrdenExamen = @idOrdenExamen      
+        
+ If @estadoE = 11                          
+   Begin       
+   /* JMUGA - Obtener Usuario Analista de ingreso de resultado para verificar que no sea 0 */              
+   Declare @idUsuarioIngreso int              
+   Select @idUsuarioIngreso = Case When idUsuarioIngreso = 0 Then idUsuarioIngEdicion               
+     When idUsuarioIngreso = null Then idUsuarioIngEdicion              
+     Else idUsuarioIngreso end               
+   from OrdenExamen with (nolock)              
+   where idOrdenExamen = @idOrdenExamen;              
+   --------           
+    Update OrdenExamen                 
+    Set  fechaEdicion=@GETDATE,                
+   idUsuarioEdicion=@IdUsuario,                 
+   estatusSol=0,                 
+   idPlataforma = @idPlataforma,                    
+   idUsuarioIngreso = IsNull(@idUsuarioIngreso,idUsuarioIngEdicion)              
+    Where idOrdenExamen = @idOrdenExamen                            
+    --                
+    -- Insertamos un nuevo registro a la tabla ordenresultadoanalito                          
+    --                    
+    Declare @idAnalito varchar(36)                             
+    Declare @idSecuen int                   
+    Declare @orden int                          
+    Declare @nuevSecuen int                          
+                         print 3    
+    Select @idSecuen= MAX(idSecuen)                 
+    From OrdenResultadoAnalito With (Nolock) -- la PK es : idOrdenExamen, idAnalito, idSecuen                
+    Where idOrdenResultadoAnalito = @IdOrdenResultadoAnalito                          
+    Group By idOrdenExamen, idAnalito                
+    --                
+    Select @idOrdenExamen = idOrdenExamen,                
+  @idAnalito = idAnalito,                 
+  @orden = orden                           
+    From OrdenResultadoAnalito With (Nolock)                 
+    Where idOrdenResultadoAnalito = @IdOrdenResultadoAnalito                
+   And idSecuen = @idSecuen                
+    --Group By idOrdenExamen, idAnalito, idSecuen, orden                          
+    --                
+    Set @nuevSecuen = @idSecuen + 1                          
+    --           
+    Insert Into OrdenResultadoAnalito                 
+    values (@IdOrdenResultadoAnalito, @idOrdenExamen,@idAnalito,@nuevSecuen,@orden,@CodigoOpcion,                
+   --@Resultado,@Observacion,1,@GETDATE,@IdUsuario,@GETDATE,@IdUsuario,@convResultado,@interpretacion)          
+   @Resultado,@Observacion,1,@fecharesultado,@IdUsuario,@getdate,@IdUsuario,@cResultado,@interpretacion)          
+    
+    --Update OrdenResultadoAnalito set estado = 0 Where idOrdenResultadoAnalito = @IdOrdenResultadoAnalito and idSecuen = @idSecuen                            
+    update OrdenExamenLiberacionResultado      
+  set Estado = 0, FechaCorreccion = getdate(), UsuarioCorreccion = @IdUsuario      
+  where idOrdenExamen = @idOrdenExamen and IdMotivo = 2 and Estado = 2       
+  End      
+End        
+--Else if @valor2 = 1      
+--begin      
+       
+       
+--end      
+else      
+Begin      
+ insert into SinAccesoLog values(@IdUsuario,getdate(),CONVERT(varchar(10),GETDATE(),112),'Intento de acceso - pNLU_OrdenResultadoAnalitoResultado')      
+End                               
 END
 
 
 
-select * from usuario where login = 'mflorscc'
-
-Update Usuario set contrasenia = PWDENCRYPT('123') where idUsuario = 2550
 
 
 
-ALTER Procedure [dbo].[pNLS_CovidResultadobyCodigoOrden]       
-@idOrden uniqueidentifier    
-AS          
-BEGIN          
- SET NOCOUNT ON    
- select     tip_prueba = (select nombre from Examen where idexamen = oe.idExamen), tip_documento = ldtd.glosa,   nro_documento = p.nrodocumento,   nombres = p.nombres,   ape_paterno = p.apellidoPaterno,   ape_materno = p.apellidoMaterno,   nro_celular = p.celular1,   email = isnull(p.correoElectronico,''), 
- ubigeo = p.idUbigeoActual,   des_departamento = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoActual,1,2) + '0000'),          
-des_provincia = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoActual,1,4) + '00'),          
-des_distrito = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoActual,1,6)),           
-direccion = p.direccionActual,       fec_colección = convert(varchar(10),om.fechaColeccion,103),    hor_coleccion = convert(varchar(10),om.horaColeccion,108),    fec_validacion = convert(varchar(10),oe.fechaValidado,103) ,  
-rest_prueba = Replace(RTrim(LTrim(ora.convResultado)),'-','') from  Orden o (nolock)              
-inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden  and oe.idEnfermedad = 1005680              
-inner join ExamenMetodo em (nolock) on em.idExamenMetodo = oe.idExamenMetodo               
-inner join OrdenResultadoAnalito ora (nolock)  on ora.idOrdenExamen = oe.idOrdenExamen and ora.estado = 1               
-and  ora.idSecuen = (SELECT MAX(x.idSecuen ) FROM OrdenResultadoAnalito x where ora.idOrdenResultadoAnalito = x.idOrdenResultadoAnalito)          
-inner join Analito a (nolock) on ora.idAnalito = a.idAnalito and a.estado = 1            
-inner join Establecimiento e (nolock) on e.idEstablecimiento = o.idEstablecimiento and e.tipo = 1              
-inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden               
-inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen and oeom.idOrdenMuestra = om.idOrdenMuestra          
-inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=o.idOrden               
-and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen              
-inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                
-and omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 --and omr.estatus = 3              
-inner join Paciente p (nolock) on p.idPaciente = o.idPaciente               
-inner join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7         where           
-a.idAnalito = 'E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4'      
-and oe.estatusE= 11     
-and o.estado > 0 and oe.estado > 0    
-and o.idorden = @idOrden    
-    
-End
+select * from establecimiento where idEstablecimiento = 23882
+
+select * from orden where idEstablecimiento = 23882 order by fechaRegistro desc
 
 
 
-
-SELECT * FROM ORDEN WHERE codigoOrden = '00461AAR015'
-
-select distinct               
-convert(varchar(10),o.fechaSolicitud,103) as FechaSolicitud,                  
-o.codigoOrden,mc.codificacion,mc.codigoLineal,
-RTRIM(ltrim(o.nroOficio)) Oficio,          
-UbigeoEstablecimientoOrigen.codigoInstitucion InstitucionOrigen,
-UbigeoEstablecimientoOrigen.Departamento EESSDepOrigen,              
-UbigeoEstablecimientoOrigen.Provincia EESSProvOrigen,              
-UbigeoEstablecimientoOrigen.Distrito EESSDistOrigen,              
-UbigeoEstablecimientoOrigen.nombreDISA EESSDisaOrigen,              
-UbigeoEstablecimientoOrigen.nombreRed EESSRedOrigen,              
-UbigeoEstablecimientoOrigen.nombreMicroRed EESSMicroRedOrigen,               
-e.codigoUnico+' - '+ Replace(RTrim(LTrim(e.nombre)),char(9),' ') as EstablecimientoOrigen,              
-UbigeoEstablecimientoDestino.Departamento EESSDepDestino,              
-UbigeoEstablecimientoDestino.Provincia EESSProvDestino,              
-UbigeoEstablecimientoDestino.Distrito EESSDistDestino,              
-UbigeoEstablecimientoDestino.nombreDISA EESSDisaDestino,              
-UbigeoEstablecimientoDestino.nombreRed EESSRedDestino,              
-UbigeoEstablecimientoDestino.nombreMicroRed EESSMicroRedDestino,              
-ed.codigoUnico+' - '+ed.nombre as EESS_LAB_Destino,              
-ldtd.glosa+' - '+p.nroDocumento as DocIdentidad,          
-ldtd.glosa as tipodoc,
-p.nroDocumento as DocIdentidad2,
-DepartamentoPacienteReniec = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoReniec,1,2) + '0000'),      
-ProvinciaPacienteReniec = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoReniec,1,4) + '00'),      
-DistritoPacienteReniec = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoReniec,1,6)),      
-p.direccionReniec,        
-p.idUbigeoReniec,    
-p.idUbigeoActual,     
-DepartamentoPacienteActual = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoActual,1,2) + '0000'),      
-ProvinciaPacienteActual = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoActual,1,4) + '00'),      
-DistritoPacienteActual = (Select descripcion from UbigeoPaciente where idubigeo = SUBSTRING(p.idUbigeoActual,1,6)),      
-p.direccionActual,      
-p.celular1,p.celular2,  p.celular3,   p.ocupacion,
-tipoSeguroSalud = (select  glosa from Listadetalle where iddetallelista = p.tipoSeguroSalud and idLIsta = 8),        
-convert(varchar(10),p.fechaNacimiento,103) as fechaNacimiento,               
-(isnull(p.apellidoPaterno,'') + ' ' + isnull(p.apellidoMaterno,'') + ', ' + isnull(p.nombres,'')) as nombrePaciente,              
-(cast(datediff(dd,p.fechaNacimiento,om.fechaColeccion) / 365.25 as int)) edad,              
-ldtd2.glosa SexoPaciente,                
-mc.codificacion as CodigoMuestra,              
-tm.nombre as TipoMuestra,               
-enf.nombre Enfermedad,               
-ex.nombre nombreExamen,              
-a.nombre as Componente, o.fechaRegistro,              
-convert(varchar(10),om.fechaColeccion,103)+' - '+ convert(varchar(5),om.horaColeccion,108) as FechaHoraColeccion,                  
-convert(varchar(10),isnull(o.fechaRecepcionRomINS,omr.fechaRecepcion),103) as FechaRecepcionROM,                              
-convert(varchar(10),omr.fechaRecepcionP,103)+' - '+ convert(varchar(5),omr.horaRecepcionP,108) as FechaHoraRecepcionLAB,                        
-convert(varchar(10),oe.fechavalidado,103)+' - '+ convert(varchar(5),oe.fechavalidado,108) as FechaHoraValidado,                
-              
-case omr.conformeP when '1' then 'Si' when '0' then 'No' end as MuestraConforme,                        
-(Case When (SELECT Count(1) FROM OrdenMuestraResultadoRechazo omr2                        
-inner join CriterioRechazo cr on omr2.idCriterioRechazo= cr.idCriterioRechazo                        
- WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion) = 0                    
- Then                    
- (SELECT cr.Glosa +',' AS 'data()' FROM OrdenMuestraRecepcionRechazo omr2                        
-inner join CriterioRechazo cr on omr2.idCriterioRechazo= cr.idCriterioRechazo                        
- WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion FOR XML PATH(''))                    
- else                    
- (SELECT cr.Glosa +',' AS 'data()' FROM OrdenMuestraResultadoRechazo omr2                        
-inner join CriterioRechazo cr on omr2.idCriterioRechazo= cr.idCriterioRechazo                        
- WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion FOR XML PATH(''))                    
- end) as CriteriosRechazo  ,              
-Replace(RTrim(LTrim(ora.convResultado)),'-','') as convResultado,                 
- (Case   When (Select Count(1)                     
-      from OrdenMuestraResultadoRechazo d                     
-      where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) = 0 and                     
-      oe.estatusE = 10  then 'Pendiente Verificación de Resultados'                    
-When  (Select Count(1)                     
-      from OrdenMuestraResultadoRechazo d                     
-      where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) = 0 and                     
-      oe.estatusE = 11 Then 'Resultado Verificado'                    
- When (Select Count(1)                     
-    from OrdenMuestraResultadoRechazo d                     
-    where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) > 0                    
-     and                    
-     (Select Count(1)                     
-    from OrdenMuestraRecepcionRechazo d                     
-    where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) > 0                    
-    Then 'Rechazo Laboratorio/Rechazo Rom'                    
-  When (Select Count(1)                     
-    from OrdenMuestraResultadoRechazo d                     
-    where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) > 0                    
-    Then 'Rechazo Laboratorio'                    
-  When (Select Count(1)                     
-    from OrdenMuestraRecepcionRechazo d                     
-    where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) > 0                    
-  Then 'Rechazo Rom'                
-  When omr.conformeP is null Then 'Ingresado por Rom'              
-  Else 'Resultado Pendiente'                   
-End) as EstatusResultado          
-from Orden o (nolock)          
-inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden  and oe.idEnfermedad = 1005680         
-inner join Examen ex (nolock) on ex.idExamen = oe.idExamen           
-inner join Enfermedad enf (nolock) on enf.idEnfermedad = oe.idEnfermedad           
-left join ExamenMetodo em (nolock) on em.idExamenMetodo = oe.idExamenMetodo           
-left join OrdenResultadoAnalito ora (nolock)  on ora.idOrdenExamen = oe.idOrdenExamen and ora.estado = 1           
-and  ora.idSecuen = (SELECT MAX(x.idSecuen ) FROM OrdenResultadoAnalito x where ora.idOrdenResultadoAnalito = x.idOrdenResultadoAnalito)      
-left join Analito a (nolock) on ora.idAnalito = a.idAnalito and a.estado = 1        
-inner join OrdenDatoClinico odc (nolock) on o.idOrden = odc.idOrden        
-inner join Dato d (nolock) on odc.idDato = d.idDato and d.estado = 1 and odc.estado = 1      
-inner join Establecimiento e (nolock) on e.idEstablecimiento = o.idEstablecimiento and e.tipo = 1          
-inner join (select distinct idEstablecimiento,d.nombreDISA,r.nombreRed,mr.nombreMicroRed, w.codigoInstitucion,     
-   dbo.fn_GetDepartamentoDescripcionByUbigeo(w.ubigeoDepartamaneto) Departamento,      
-   dbo.fn_GetProvinciaDescripcionByUbigeo(w.ubigeoProvincia)Provincia,      
-   dbo.fn_GetDistritoDescripcionByUbigeo(w.ubigeoDistrito)Distrito,       
-   w.nombre      
-   from dbo.vwDatosEstablecimimiento w      
-   inner join Disa d (nolock) on w.idDISA = d.idDISA      
-   inner join Red r (nolock) on w.idRed = r.idred and w.iddisa = r.idDISA      
-   inner join MicroRed mr (nolock) on w.idMicroRed = mr.idMicroRed and w.iddisa = mr.idDISA and w.idRed = mr.idred      
-   )UbigeoEstablecimientoOrigen on o.idestablecimiento = UbigeoEstablecimientoOrigen.idestablecimiento      
-inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden           
-inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen and oeom.idOrdenMuestra = om.idOrdenMuestra      
-inner join MuestraCodificacion mc (nolock) on mc.idMuestraCod = om.idMuestraCod           
-inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=o.idOrden           
-and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen          
-inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial            
-and omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 --and omr.estatus = 3          
-inner join TipoMuestra tm (nolock) on tm.idTipoMuestra = om.idTipoMuestra          
-INNER JOIN Establecimiento ed (nolock) on ed.idEstablecimiento = omr.idLaboratorioDestino          
-inner join (select distinct idEstablecimiento,d.nombreDISA,r.nombreRed,mr.nombreMicroRed,      
-   dbo.fn_GetDepartamentoDescripcionByUbigeo(w.ubigeoDepartamaneto) Departamento,      
-   dbo.fn_GetProvinciaDescripcionByUbigeo(w.ubigeoProvincia)Provincia,      
-   dbo.fn_GetDistritoDescripcionByUbigeo(w.ubigeoDistrito)Distrito,       
-   w.nombre      
-   from dbo.vwDatosEstablecimimiento w      
-   inner join Disa d (nolock) on w.idDISA = d.idDISA      
-   inner join Red r (nolock) on w.idRed = r.idred and w.iddisa = r.idDISA      
-   inner join MicroRed mr (nolock) on w.idMicroRed = mr.idMicroRed and w.iddisa = mr.idDISA and w.idRed = mr.idred      
-   )UbigeoEstablecimientoDestino on ed.idestablecimiento = UbigeoEstablecimientoDestino.idestablecimiento      
-inner join Paciente p (nolock) on p.idPaciente = o.idPaciente           
-left join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7        
-left join ListaDetalle ldtd2 (nolock) on p.genero = ldtd2.idDetalleLista and ldtd2.idLista = 4            
-where       
-a.idAnalito = 'E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4'  
-and mc.codificacion not in('00R16AAAAB')--muestra de jaime barrantes
-and o.idOrden not in ('33F42303-C45D-42BA-B1BE-5E02689D4AC2','6BF0817C-861F-413D-B96F-7C1F520122EF')
-and omr.idLaboratorioDestino = 995
---and omr.conformeP is null
-and o.observacion not like '%ODK%'
-and o.estado > 0 and oe.estado > 0
-AND convert(varchar(10),o.fechaRegistro,103) >= '27/04/2020'
-
+select * from Usuario where idUsuario in (
+select idUsuario from UsuarioEstablecimiento where idEstablecimiento = 23882)

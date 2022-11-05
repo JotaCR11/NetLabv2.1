@@ -95,7 +95,7 @@ delete establecimientoNominal where codigoUnico   = '00027694'
 select * from paciente where nrodocumento = '42208728'
 
 
-select * from paciente order by nombres where nrodocumento = '42208728'
+select * from paciente   where nrodocumento = '42208728'
 
 
 - Nombre y Apellido:  MANUEL LUIS LOPEZ MAKINO
