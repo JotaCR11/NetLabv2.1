@@ -198,15 +198,15 @@ namespace NetLab.Controllers
             ViewBag.Red = redes;
             ViewBag.Microred = microredes;
 
-            if (laboratorio.logo.Length > 0)
+            if (laboratorio.logo != null)
             {
                 ViewBag.Logo = string.Format("data:image/png;base64,{0}", Convert.ToBase64String(laboratorio.logo));
             }
-            if (laboratorio.sello.Length > 0)
+            if (laboratorio.sello != null)
             {
                 ViewBag.Sello = string.Format("data:image/png;base64,{0}", Convert.ToBase64String(laboratorio.sello));
             }
-            if (laboratorio.logoReg.Length > 0)
+            if (laboratorio.logoReg != null)
             {
                 ViewBag.LogoRegional = string.Format("data:image/png;base64,{0}", Convert.ToBase64String(laboratorio.logoReg)); 
             }
