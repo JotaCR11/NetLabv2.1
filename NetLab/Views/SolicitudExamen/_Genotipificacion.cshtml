@@ -183,12 +183,12 @@
         <div class="col-xs-12 col-sm-2 col-md-2 col-lg-1">
             <span>@Html.Raw(Model.FechaResultadoCD4)</span>
         </div>*@
-                    @if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).Any())
+                    @*@if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).Any())
                     {
                         <table class="table table-responsive table-bordered">
                             <thead>
                                 <tr>
-                                    <th colspan="3">CARGA VIRAL/RECUENTO DE LINFOCITOS - CD4</th>
+                                    <th colspan="3">CARGA VIRAL</th>
                                 </tr>
                                 <tr>
                                     <th>Código de Muestra</th>
@@ -221,7 +221,34 @@
                             <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().resultado" id="resultadoCV" />
                             <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().fechaResultado" id="FechaHoraEmisionCV" />
                         }
-                    }
+                    }*@
+
+
+                                @if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).Any())
+                                {
+                                    <table class="table table-responsive table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th colspan="3">CARGA VIRAL</th>
+                                            </tr>
+                                            <tr>
+                                                <th>Código de Muestra</th>
+                                                <th>Resultado</th>
+                                                <th>Fecha Resulado</th>
+                                            </tr>
+                                        </thead>
+                                        @foreach (var item in Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1))
+                                        {
+                                            <tr>
+                                                <td>@item.codigoMuestra</td>
+                                                <td>@item.resultado</td>
+                                                <td>@item.fechaResultado</td>
+                                            </tr>
+                                        }
+                                    </table>
+                                    <br /><br />
+                                }
+
 
                 </div>
             </div>
