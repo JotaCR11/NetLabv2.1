@@ -9,7 +9,7 @@ use Netlab_Nuevo
 Declare @CodigoOrden varchar(20)
 declare @IdOrden       uniqueidentifier
 declare @IdOrdenExamen uniqueidentifier 
-Set @CodigoOrden = '06216AAO226'
+Set @CodigoOrden = '05987ABK419'
 					
 /*
 select o.codigoOrden from Orden o inner join ordenmuestra om on o.idOrden= om.idOrden inner join muestracodificacion mc on om.idMuestracod = mc.idMuestraCod where codificacion in ('07126AAGVY')

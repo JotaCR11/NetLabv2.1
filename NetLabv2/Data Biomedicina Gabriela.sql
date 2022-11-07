@@ -93,7 +93,11 @@ inner join TipoMuestra tm (nolock) on tm.idTipoMuestra = om.idTipoMuestra
 --inner join Paciente p (nolock) on p.idPaciente = o.idPaciente           
 --inner join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7        
 --inner join ListaDetalle ldtd2 (nolock) on p.genero = ldtd2.idDetalleLista and ldtd2.idLista = 4            
-where 
+where codigoOrden = '05987ABK419'
+
+
+
+
 (a.idAnalito in ('E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4','658DD06A-9D49-4539-A43B-5B72354041EA','F2A69469-D3A1-4F06-9E89-7060B1CFDD2B','6CDFC111-0882-46E2-85E3-16F9A167688D')
 or a.idAnalito in ('E81EC304-8908-456A-916F-B47597BAB716') --Monkey
 or a.idAnalito in ('261AE6DF-A10D-4473-B8A1-A66D67C76BE6')--Influenza
