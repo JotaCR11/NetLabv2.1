@@ -6376,6 +6376,7 @@
     <Content Include="Views\AdministrarFichas\Index.cshtml" />
     <Content Include="Views\PEED\ResultadosPorEvaluacion - copia.cshtml" />
     <Content Include="Views\PEED\ResultadosPorEvaluacionHtml.cshtml" />
+    <Content Include="Views\EESS\_AgregarExamenSello.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

@@ -497,3 +497,17 @@ function EditarDatosEess(IdEstablecimiento) {
         jAlert(mensajeValidacion, 'Error');
     }
 }
+
+function ListaExamenes() {
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: URL_BASE + "EESS/ListaExamenes",
+        success: function (result) {
+            $('#ListaExamen').html(result);
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.log(XMLHttpRequest);
+        }
+    });
+}

@@ -1,0 +1,21 @@
+﻿@model PagedList.IPagedList<Model.Examen>
+
+<table class="table">
+    <tr>
+        <th></th>
+        <th>Examen</th>
+        <th>Enfermedad</th>
+    </tr>
+
+@foreach (var item in Model) {
+<tr>
+    <td></td>
+    <td>
+        @Html.DisplayFor(modelItem => item.nombre)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.nombreEnfermedad)
+    </td>
+</tr>
+}
+</table>
