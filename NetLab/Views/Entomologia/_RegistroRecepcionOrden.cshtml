@@ -1,0 +1,272 @@
+﻿@model Model.Entomologia.Orden
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="~/Content/bootstrapValidator.min.css" />
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<style>
+    .divfont {
+        font-size: 1.875em
+    }
+</style>
+<form id="frmOrdenEntomologia" runat="server" method="post">
+    <div class="form-horizontal" id="dvDatos" style="align-content:center">
+        <div class="div-row">
+            <div class="well well-sm" @*style="padding-top: 0px; vertical-align: central; align-items:center "*@>
+                <div class="control-text text-info">
+                    ¿Empaque Conforme?
+                    <input type="checkbox" name="chkConforme" id="chkConforme" checked="checked" />
+                    <br />
+                    <br />
+                    <div class="form-group" id="divMotivoRechazo" style="display:none">
+                        @Html.Label("Estado Empaque:", htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-2">
+                            @Html.DropDownList("cmbEstadoEmpaque",
+                                new SelectList(ViewBag.MotivoRechazo, "value", "text"), new { @class = "form-control", placehorlder = "Seleccionar Estado Empaque" })
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    @Html.Label("Oficio:", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-sm-6">
+                        <input type="text" name="nroOficio" class="form-control " placeholder="Nro Oficio" required />
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.Label("Establecimiento Origen:", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="ui-autocomplete1 col-sm-6">
+                        @Html.TextBox("CodigoUnicoOrigen", (string)ViewBag.nombreEstablecimientoOrigen, new { @class = "form-control", placeholder = "Establecimiento Origen", required = "required" })
+                        @Html.Hidden("hddDatoEESSOrigen", (string)ViewBag.idEstablecimientoOrigen)
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.Label("Establecimiento Envio:", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="ui-autocomplete1 col-sm-6">
+                        @Html.TextBox("CodigoUnicoEnvio", (string)ViewBag.nombreEstablecimientoEnvio, new { @class = "form-control", placeholder = "Establecimiento Envio", required = "required" })
+                        @Html.Hidden("hddDatoEESSEnvio", (string)ViewBag.idEstablecimientoEnvio)
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.Label("Cantidad de Vectores:", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-2">
+                        <input type="number" id="cantidadVectores" name="cantidadVectores" min="0" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="div-row">
+            <div class="well well-sm" @*style="padding-top: 0px; vertical-align: central; align-items:center "*@>
+                <div class="control-text text-info">
+                    RECEPCIÓN
+                </div>
+                <div class="form-group">
+                    @Html.Label("Fecha Recepción:", new { @class = "control-label col-md-2" })
+                    <div class="date-form">
+                        <div class="col-sm-2">
+                            <div class="input-group">
+                                <input type="date" id="FechaRom" name="FechaRom" class="form-control max-today" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    @Html.Label("Fecha Ingreso INS:", new { @class = "control-label col-md-4" })
+                    <div class="date-form">
+                        <div class="col-sm-4">
+                            <div class="input-group">
+                                <input type="date" id="fechaIngresoINS" name="fechaIngresoINS" class="form-control max-today" required />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="text-center">
+                <button class="btn btn-primary" id="btnGrabar">
+                    GRABAR
+                </button>
+            </div>
+        </div>       4
+    </div>
+</form>
+@section Scripts{
+    @Scripts.Render("~/Scripts/bootstrapValidator.min.js")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
+    <script type="text/javascript">
+
+        function fchkEESS() {
+            $("#hddEstablecimiento").val();
+            var selected = [];
+            $("#tbIdentificacion input[type=checkbox]:checked").each(function () {
+                var row = $(this).closest("tr")[0];
+                selected.push(row.cells[1].innerHTML);
+            });
+        }
+        
+
+        $("#btnLimpiar").click(function () {
+            $('#idPaciente').val("");
+            $('#nombres').val("");
+            $('#apePaterno').val("");
+            $('#apeMaterno').val("");
+            $('#fechaNacimiento').val("");
+        });
+        //$("#btnGrabar").click(function () {
+        //    var isvalidate = $("#FormPreRecepcion2")[0].checkValidity();
+        //    if (isvalidate) {
+        //        event.preventDefault();
+
+        //        var reniec = $('#reniec').val();
+        //        var dni = $('#nroDocumento').val();
+        //        var tipoDocumento = $('#tipoDocumento').val();
+        //        var codificacion = $('#codificacion').val();
+        //        var establecimientoOrigen = $('#CodigoUnicoOrigen2').val();
+        //        var idestablecimientoOrigen = $('#hddDatoEESSOrigen2').val();
+        //        var solicitante = $('#solicitante').val();
+        //        var idPaciente = $('#idPaciente').val();
+        //        var nroOficio = $('#nroOficio').val();
+        //        var idTipoMuestra = $('#cmbTipoMuestra').val();
+        //        var Observaciones = $('#observacion').val();
+
+        //        var fechaRom = $('#FechaRom').val();
+        //        var fechaMuestra = $('#FechaObtencion').val();
+        //        var fechaSintomas = $('#FechaIniSintomas').val();
+        //        var fecNac = $('#fechaNacimiento').val();
+
+        //        var checkPersonal = getchecked(document.getElementById("flexCheckCheckedPersonal"));
+        //        var checkContacto = getchecked(document.getElementById("flexCheckCheckedContacto"));
+
+        //        var checkTos = getchecked(document.getElementById("flexCheckCheckedTos"));
+        //        var checkMalGeneral = getchecked(document.getElementById("flexCheckCheckedMalestarGeneral"));
+        //        var checkCefalea = getchecked(document.getElementById("flexCheckCheckedCefalea"));
+        //        var checkDolorPecho = getchecked(document.getElementById("flexCheckCheckedDolorPecho"));
+        //        var checkDolorGarganta = getchecked(document.getElementById("flexCheckCheckedDolorGarganta"));
+        //        var checkDifResp = getchecked(document.getElementById("flexCheckCheckedDifResp"));
+        //        var checkIrriConf = getchecked(document.getElementById("flexCheckCheckedIrriConf"));
+        //        var checkDolorArti = getchecked(document.getElementById("flexCheckCheckedDolorArti"));
+        //        var checkCongNasal = getchecked(document.getElementById("flexCheckCheckedCongNasal"));
+        //        var checkDiarrea = getchecked(document.getElementById("flexCheckCheckedDiarrea"));
+
+        //        var checkDolorMuscu = getchecked(document.getElementById("flexCheckCheckedDolorMuscu"));
+        //        var checkFiebre = getchecked(document.getElementById("flexCheckCheckedFiebre"));
+        //        var checkNauseasVomito = getchecked(document.getElementById("flexCheckCheckedNauseas"));
+        //        var checkDolorAbdominal = getchecked(document.getElementById("flexCheckCheckedDolorAbdo"));
+
+
+        //        if ($('#nombres').val() == '' || $('#apePaterno').val() == '' || $('#apeMaterno').val() == '' || $('#fecNac').val() == '') {
+        //            alert('Datos del paciente insuficientes, por favor completar la información del paciente.');
+        //            return false;
+        //        }
+        //        if ($('#hddDatoEESSOrigen2').val() == '') {
+        //            alert('Por favor completar los datos del establecimiento Origen.');
+        //            return false;
+        //        }
+        //        if ($('#solicitante').val() == '') {
+        //            alert('Por favor completar los datos del solicitante.');
+        //            return false;
+        //        }
+
+        //        if (tipoDocumento != 1 || reniec == 0) {
+        //            if ($('#hddValidacion').val() == '') {
+        //                if ($('#ActualDepartamento').val() == '' || $('#ActualProvincia').val() == '' || $('#ActualDistrito').val() == '') {
+        //                    alert('Datos del paciente insuficientes, por favor completar la ubigeo del paciente.');
+        //                    return false;
+        //                }
+        //                if ($('#NombrePais').val() == '' || $('#direccion').val() == '') {
+        //                    alert('Datos del paciente insuficientes, por favor completar Pais y/o la Dirección del paciente.');
+        //                    return false;
+        //                }
+        //                if ($('#Sexo').val() == '' || $('#tipoSeguroSalud').val() == '') {
+        //                    alert('Datos del paciente insuficientes, por favor completar Seguro y/o el Genero del paciente.');
+        //                    return false;
+        //                }
+        //            }
+        //        }
+
+        //        if (fechaMuestra < fechaRom) {
+        //            alert('La fecha de obtencion no puede ser mayor a la fecha de recepción.');
+        //            return false;
+        //        }
+
+
+        //        $.ajax({
+        //            url: URL_BASE + "OrdenCovid/save",
+        //            cache: false,
+        //            method: "POST",
+        //            data: {
+        //                idTipoMuestra: idTipoMuestra, idPaciente: idPaciente, codificacion: codificacion, nroOficio: nroOficio,
+        //                idEstablecimientoEnvio: 0, idEstablecimientoOrigen: idestablecimientoOrigen, fechaRecepcionRom: fechaRom,
+        //                fechaIniSintomas: fechaSintomas, fechaMuestra: fechaMuestra, observacion: Observaciones, Departamento: $('#ActualDepartamento').val(),
+        //                Provincia: $('#ActualProvincia').val(), Distrito: $('#ActualDistrito').val(), nombres: $('#nombres').val(), ApellidoPaterno: $('#apePaterno').val(),
+        //                ApellidoMaterno: $('#apeMaterno').val(),
+        //                direccion: $('#direccion').val(), idPais: $("#idPais").val(), nroDocumento: $('#nroDocumento').val(), tipoDocumento: tipoDocumento,
+        //                seguro: $('#tipoSeguroSalud').val(), otroseguro: $('#otroSeguroSalud').val(),
+        //                celular: $('#celular').val(), fechaNacimiento: fecNac, genero: $('#Sexo').val(),
+        //                fechasolicitud: $('#FechaSolicitud').val(), PersonalSalud: checkPersonal, ContactoCovid: checkContacto,
+        //                Tos: checkTos, MalGeneral: checkMalGeneral, Cefalea: checkCefalea, DolorPecho: checkDolorPecho,
+        //                DolorGarganta: checkDolorGarganta,
+        //                DificultadResp: checkDifResp, IrritConfusion: checkIrriConf, DolorArticular: checkDolorArti,
+        //                CongNasal: checkCongNasal, DolorMuscular: checkDolorMuscu, NauseasVomito: checkNauseasVomito,
+        //                Diarrea: checkDiarrea, DolorAbdominal: checkDolorAbdominal, fiebre: checkFiebre, Solicitante: solicitante,
+        //                lugarMuestra: $('#LugarMuestra').val()
+        //            },
+        //            success: function (response) {
+
+        //                $('#idPaciente').val("");
+        //                $('#nombres').val("");
+        //                $('#apePaterno').val("");
+        //                $('#apeMaterno').val("");
+        //                $('#fechaNacimiento').val("");
+        //                $('#FechaIniSintomas').val("");
+
+        //                $('#lblSeguro').text("");
+        //                $('#lblcelular').text("");
+        //                $('#lblPaisReniec').text("");
+        //                $('#lblDepartamentoReniec').text("");
+        //                $('#lblProvinciaReniec').text("");
+        //                $('#lblDistritoReniec').text("");
+        //                $('#lblDireccionReniec').text("");
+
+        //                $('#nroDocumento').attr('readonly', false);
+        //                $('#nombres').attr('readonly', false);
+        //                $('#apePaterno').attr('readonly', false);
+        //                $('#apeMaterno').attr('readonly', false);
+        //                $('#fechaNacimiento').attr('readonly', false);
+        //                $('#tipoDocumento').removeAttr("disabled");
+        //                $('#nroDocumento').attr('readonly', false);
+        //                $("#btnLimpiar").attr('readonly', true);
+        //                $("#btnValidar").attr('readonly', false);
+
+        //                $('#nroDocumento').val('');
+        //                $('#codificacion').val('');
+
+        //                $("#idPais").val(0);
+        //                $("#NombrePais").val('');
+
+        //                $('#tipoSeguroSalud').val('');
+        //                $('#otroSeguroSalud').val('');
+        //                $('#celular').val('');
+        //                $('#ActualDepartamento').val('');
+        //                $('#ActualProvincia').val('');
+        //                $('#ActualDistrito').val('');
+        //                $('#direccion').val('');
+
+        //                $("#divReniec").css("display", "none");
+        //                $("#divEditarPaciente").css("display", "none");
+        //                alert(response);
+        //            }
+        //        });
+        //    }
+
+        //});
+
+        //
+
+
+        $(document).ready(function () {
+
+
+
+        });
+    </script>
+}

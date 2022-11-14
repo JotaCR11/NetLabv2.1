@@ -1,0 +1,64 @@
+﻿@model Model.Entomologia.Orden
+@{
+    ViewBag.Title = "Idenetificacion Taxponimico de Muestras Entomolgía";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="~/Content/bootstrapValidator.min.css" />
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<style>
+    .divfont {
+        font-size: 1.875em
+    }
+</style>
+<form id="frmRecepcionEntomologia" runat="server" method="post">
+    <h2 style="text-align: center;">Recepción de Muestras Entomología</h2>
+    <hr />
+    <div class="form-horizontal" id="dvDatos">        
+        <div class="form-group">
+            @Html.Label("Fecha Recepción:", new { @class = "control-label col-md-2" })
+            <div class="date-form">
+                <div class="col-sm-2">
+                    <div class="input-group">
+                        <input type="date" id="FechaRom" name="FechaRom" class="form-control max-today disabled" />
+                    </div>
+                </div>
+            </div>
+
+            @Html.Label("Fecha Ingreso INS:", new { @class = "control-label col-md-2" })
+            <div class="date-form">
+                <div class="col-sm-2">
+                    <div class="input-group">
+                        <input type="date" id="fechaIngresoINS" name="fechaIngresoINS" class="form-control max-today disabled" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr />
+</form>
+
+@section Scripts{
+    @Scripts.Render("~/Scripts/bootstrapValidator.min.js")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
+    <script type="text/javascript">
+        $(function () {
+            $('[type="date"].max-today').prop('max', function () {
+                return new Date().toJSON().split('T')[0];
+            });
+        });
+
+        $(document).ready(function () {
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+            var yyyy = today.getFullYear();
+
+            today = yyyy + '-' + mm + '-' + dd;
+            $('#FechaRom').val(today);
+            $('#fechaIngresoLabEntomologia').val(today);
+
+        });
+    </script>
+}

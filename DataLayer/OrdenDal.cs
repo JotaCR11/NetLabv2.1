@@ -101,7 +101,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand2, "valorct", otrocampo);
             ExecuteNonQuery(objCommand2);
 
-        }
+        } 
         /// <summary>
         /// Descripción: Metodo para registrar Nuevo examene ANALISTA.
         /// enlazado con el metodo InsertarOrden
