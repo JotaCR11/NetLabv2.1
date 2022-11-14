@@ -105,13 +105,20 @@ function crearVista(rpta) {
                 var inputType = tipo == 1 ? "text" : "number";
                 var valueInput = todosResultados.filter(v => v.Id == lista[i]["IdOrdenResultadoAnalito"]);
                 contenido += "<input type='text'  class='form-control resultadoAnalito classInput" + inputType + "' data-idordenexamen='";
-                contenido += lista[i]["IdOrdenExamen"] + "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + " data-optid='";
+                contenido += lista[i]["IdOrdenExamen"] + "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + "' data-optid='";
                 contenido += lista[i]["IdOrdenResultadoAnalito"];
+                console.log(lista[i]["IdOrdenResultadoAnalito"]);
+                contenido += "' data-analitoid='";
+                contenido += lista[i]["IdAnalito"];
                 if (valueInput && valueInput.length > 0) {
                     contenido += "' value='";
                     contenido += valueInput[0].Value;
                 }
                 contenido += "' />";
+                console.log(contenido);
+                if (inputType == "number") {
+                    triggernumber = true;
+                }
             }
             if (tipo == 2) {
                 triggerDatepicker = true;

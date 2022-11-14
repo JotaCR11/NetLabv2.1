@@ -32,23 +32,51 @@
 
 function openExistingHandler() {
 
-    $(document).on("click", ".openDialog", function () {
+    //$(document).on("click", ".openDialog", function () {
+    //    var url = $(this).attr("href");
+    //    $("#dialog-edit").dialog({
+    //        title: "Crear EESS/LAB",
+    //        autoOpen: false,
+    //        resizable: false,
+    //        height: 560,
+    //        width: 600,
+    //        show: { effect: "drop", direction: "up" },
+    //        modal: true,
+    //        draggable: true,
+    //        open: function () {
+    //            $(this).load(url, function () {
+    //                agregarcombosPopup();
+    //            });
+    //            fileValidationHandler("logo", "divFileLogo");
+    //            fileValidationHandler("sello", "divFileSello");
+    //        },
+    //        close: function () {
+    //            $(this).dialog("close");
+    //        }
+    //    });
+
+    //    $("#dialog-edit").dialog("open");
+    //    return false;
+    //});
+    $(document).on("click", "#openDialog", function (e) {
+        e.preventDefault();
         var url = $(this).attr("href");
         $("#dialog-edit").dialog({
-            title: "Crear EESS/LAB",
+            title: "Agregar Examenes",
             autoOpen: false,
             resizable: false,
-            height: 560,
+            height: 'auto',
             width: 600,
+            position: {
+                my: "center top",
+                at: ("center top++" + (window.innerHeight * .1)),
+                collision: "none"
+            },
             show: { effect: "drop", direction: "up" },
             modal: true,
             draggable: true,
             open: function () {
-                $(this).load(url, function () {
-                    agregarcombosPopup();
-                });
-                fileValidationHandler("logo", "divFileLogo");
-                fileValidationHandler("sello", "divFileSello");
+                $(this).load(url);
             },
             close: function () {
                 $(this).dialog("close");
@@ -498,16 +526,49 @@ function EditarDatosEess(IdEstablecimiento) {
     }
 }
 
-function ListaExamenes() {
-    $.ajax({
-        type: "POST",
-        cache: false,
-        url: URL_BASE + "EESS/ListaExamenes",
-        success: function (result) {
-            $('#ListaExamen').html(result);
-        },
-        error: function (XMLHttpRequest, textStatus, errorThrown) {
-            console.log(XMLHttpRequest);
-        }
-    });
-}
+$('#dialog-edit').on('click', '#btnGuardarExamen', function (e) {
+    $('#formAgregarExamen').submit();
+});
+
+$("body").on("submit", "#formAgregarExamen", function (e) {
+    var ok = false;
+    $('#ExamenSello tr')
+        .each(function () {
+            var checkboxElement = $(this).find('input[type="checkbox"]');
+
+            if (checkboxElement != undefined && checkboxElement.length > 0) {
+                var checkValue = checkboxElement[0].checked;
+
+
+                if (checkValue) ok = true;
+            }
+
+        });
+    alert($(this).serialize());
+    if (ok) {
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: $(this).attr("action"),
+            data: $(this).serialize(),
+            success: function (response) {
+
+                var $resp = $(response);
+
+                $("#btnCerrar").removeClass("hidden");
+                $("#btnCerrar").on("click", function () {
+                    location.reload();
+                    $("#dialog-edit").closest(".ui-dialog").find(".ui-dialog-titlebar-close").click();
+                });
+
+                jAlert("Examen(es) Asignados/Actualizados Satisfactoriamente ", "Aviso");
+            }
+        });
+
+    } else {
+        jAlert("Debe seleccionar un Exámen.", "Aviso");
+    }
+
+    e.preventDefault();
+    return false;
+});
