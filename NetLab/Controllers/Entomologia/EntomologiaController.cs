@@ -202,7 +202,7 @@ namespace NetLab.Controllers
         }
 
         [HttpPost]
-        public ActionResult RegistrarOrdenEntomologia(string id)
+        public ActionResult RegistrarOrdenEntomologia(string id, string hddDatoEESSOrigen)
         {
             var data = new List<BandejaOrden>(); 
             var fechaDesdeA = new DateTime();
