@@ -370,10 +370,12 @@ namespace NetLab.Controllers
         {
             ViewBag.Examen = (string)Session["nombreExamen"];
             var x = ViewBag.fechaDesde;
-            List<OportunidadResultado> reporte = new List<OportunidadResultado>();
             if (this.Session["resultado"] != null)
             {
-                reporte = (List<OportunidadResultado>)this.Session["resultado"];
+                var Data = (vdOportunidadLaboratorio)this.Session["resultado"];
+
+                var reporte = Data.ListaOportunidadResultado;
+                
                 string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
 
                 string customSwitches = string.Format("--debug-javascript --javascript-delay 500 --enable-javascript --no-stop-slow-scripts  " +

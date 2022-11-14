@@ -212,6 +212,7 @@
     <Compile Include="Controllers\DashboardGenExpertController.cs" />
     <Compile Include="Controllers\DisaMantController.cs" />
     <Compile Include="Controllers\EESSController.cs" />
+    <Compile Include="Controllers\Entomologia\EntomologiaController.cs" />
     <Compile Include="Controllers\ExternoController.cs" />
     <Compile Include="Controllers\GeoreferenciacionCovidController.cs" />
     <Compile Include="Controllers\GestionPersonal\GestionPersonalController.cs" />
@@ -6376,6 +6377,14 @@
     <Content Include="Views\AdministrarFichas\Index.cshtml" />
     <Content Include="Views\PEED\ResultadosPorEvaluacion - copia.cshtml" />
     <Content Include="Views\PEED\ResultadosPorEvaluacionHtml.cshtml" />
+    <Content Include="Views\Entomologia\Resultado.cshtml" />
+    <Content Include="Views\Entomologia\OrdenEntomologia.cshtml" />
+    <Content Include="Views\Entomologia\Recepcion.cshtml" />
+    <Content Include="Views\Entomologia\BandejaProcesamiento.cshtml" />
+    <Content Include="Views\Entomologia\BandejaRecepcion.cshtml" />
+    <Content Include="Views\Entomologia\BandejaOrden.cshtml" />
+    <Content Include="Views\Entomologia\_RegistroRecepcionOrden.cshtml" />
+    <Content Include="Views\Entomologia\_IdentifiicacionTaxonomica.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

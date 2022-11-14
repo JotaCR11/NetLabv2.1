@@ -1,0 +1,167 @@
+﻿@model Model.Entomologia.Orden
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="~/Content/bootstrapValidator.min.css" />
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<style>
+    .divfont {
+        font-size: 1.875em
+    }
+</style>
+<form id="frmResultadoEntomologia" runat="server" method="post">
+    <div id="divSeguimientoOrden" class="form-horizontal">
+        <table class="table table-primary" id="tbIdentificacionOrden">
+            <thead style="text-align:center">
+                <tr>
+                    <td>#</td>
+                    <td>EESS-Origen</td>
+                    <td>Localidad</td>
+                    <td>Colector</td>
+                    <td>Tipo Colección</td>
+                    <td>Nro Vectores</td>
+                    <td>Estadio</td>
+                    <td>Estado Vector</td>
+                    <td>Identificación Taxonómica</td>
+                </tr>
+            </thead>
+            <tbody id="tbIdentificacionOrden">
+            </tbody>
+        </table>
+    </div>
+    <div id="divDatosGenerales" class="form-horizontal">
+        <div class="form-group">
+            @Html.Label("Localidad de Envio:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-sm-4">
+                @Html.TextBox("LocalidadEnvio", (string)ViewBag.LocalidadEnvio, new { @class = "form-control", placeholder = "Localidad de Envio", required = "required" })
+            </div>
+            <div class="col-sm-2">
+                @*<input type="button" name="btnAgregarLocalidad" id="btnAgregarLocalidad" class="btn-success" value="Nueva Localidad" />*@
+
+                <button type="button" class="btn btn-primary" onclick="AgregarLocalidad();" data-toggle="modal" data-target="#NuevaLocalidad">
+                    <span class="glyphicon glyphicon-barcode"></span> Agregar Localidad
+                </button>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("Estado Vector:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @Html.DropDownList("cmbEstadoVector",
+                    new SelectList(ViewBag.EstadoVector, "value", "text"), new { @class = "form-control", placehorlder = "Seleccionar Estado Vector" })
+            </div>
+            @Html.Label("Tipo Colección:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @Html.DropDownList("cmbTipoColeccion",
+                    new SelectList(ViewBag.TipoColeccion, "value", "text"), new { @class = "form-control", placehorlder = "Seleccionar Tipo de Colección" })
+            </div>
+        </div>
+        <div class="form-group">
+
+            @Html.Label("Colector:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-sm-6">
+                <input type="text" id="colector" name="colector" class="form-control" />
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("Estadio:", new { @class = "control-label col-md-2" })
+            <div class="col-sm-2">
+                @Html.DropDownList("cmbEstadio",
+              new SelectList(ViewBag.Estadio, "value", "text"), new { @class = "form-control", placehorlder = "Seleccionar Estadio" })
+            </div>
+            @Html.Label("Idenetificación Taxonominca:", new { @class = "control-label col-md-2" })
+            <div class="col-sm-2">
+                @Html.DropDownList("cmbIdentificacion",
+              new SelectList(ViewBag.Especie, "value", "text"), new { @class = "form-control", placehorlder = "Seleccionar Especie" })
+            </div>
+        </div>
+        <div class="form-group">
+
+            @Html.Label("Cantidad de Vectores:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input type="number" id="cantidadVectores" name="cantidadVectores" min="0" />
+            </div>
+            <button type="button" class="btn btn-success btn-sm" id="btnAgregar">
+                Agregar
+            </button>
+        </div>
+        <div class="form-group">
+            <div class="col-sm-2"></div>
+            <div class="col-sm-6">
+                <table class="table table-primary" id="tblIdentificacion">
+                    <thead style="text-align:center">
+                        <tr>
+                            <td>#</td>
+                            <td>EESS-Origen</td>
+                            <td>Localidad</td>
+                            <td>Colector</td>
+                            <td>Tipo Colección</td>
+                            <td>Nro Vectores</td>
+                            <td>Estadio</td>
+                            <td>Estado Vector</td>
+                            <td>Identificación Taxonómica</td>
+                            <td>Eliminar</td>
+                        </tr>
+                    </thead>
+                    <tbody id="tbIdentificacion">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <hr />
+        <div class="form-group table-responsive-lg">
+            @Html.Label("Comentario Tecnico:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-sm-6">
+                <textarea name="comentacioTecnico" id="comentacioTecnico" class="form-control" style="height: 229px;">
+                </textarea>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("Recomendaciones:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-sm-6">
+                <textarea name="recomendaciones" id="recomendaciones" class="form-control" style="height: 229px;">
+                </textarea>
+            </div>
+        </div>
+        <div class="form-group">
+
+        </div>
+    </div>
+
+</form>
+
+<div class="modal Adapterscreen-modal fade" id="NuevaLocalidad" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" style="width:55%;">
+        <div class="modal-content modal-dialog-centered" role="document">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+
+            <!-- Modal body -->
+            <div id="DatoLocalidad" class="modal-body">
+                <fieldset class="default">
+                    <legend class="default">Nueva Localidad</legend>
+                    <div class="div-row">
+                        @Html.Label("Localidad:", htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-sm-4">
+                            @Html.TextBox("nuevaLocalidad", (string)ViewBag.LocalidadEnvio, new { @class = "form-control", placeholder = "Localidad", required = "required" })
+                        </div>
+                        <div class="col-sm-2">
+                            <button id="btnAgregarLocalidad" name="btnAgregarLocalidad" class="btn btn-info" onclick="GuardarLocalidad()" title="">
+                                <span class="glyphicon glyphicon-download "></span> GUARDAR
+                            </button>
+                        </div>
+
+                    </div>
+                </fieldset>
+            </div>
+
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
