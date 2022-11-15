@@ -19,8 +19,8 @@
                 @Html.Label("Tipo de Documento:", new { @class = "-label col-xs-6 col-sm-3 col-md-2 col-lg-1" })
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
-                @*@Html.DropDownList("tipoDocumento", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control input-sm" })*@
-                @Html.DropDownList("tipoDocumento", new List<SelectListItem>
+                @Html.DropDownList("tipoDocumento", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control input-sm" })
+                @*@Html.DropDownList("tipoDocumento", new List<SelectListItem>
                         {
                         new SelectListItem{ Text="Ninguno", Value = "0", Selected = true },
                         new SelectListItem{ Text="DNI", Value = "1" },
@@ -38,7 +38,7 @@
                         new SelectListItem{ Text="RUN", Value = "15" },
                         new SelectListItem{ Text="Identificacion personal - Colombia", Value = "16" },
                         new SelectListItem{ Text="Certificado de nacido vivo", Value = "17" }
-                        }, new { @class = "form-control cmbxBusqueda" })
+                        }, new { @class = "form-control cmbxBusqueda" })*@
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
                 @Html.Label("Documento:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-3" })
