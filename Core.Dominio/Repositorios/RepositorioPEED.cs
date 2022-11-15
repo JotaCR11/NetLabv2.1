@@ -821,6 +821,7 @@ namespace Core.Dominio.Repositorios
             string resp1 = string.Empty;
             string resp2 = string.Empty;
             int peec = 0;
+            bool evaluacionInternacional = false;
             using (var db = DBContext.GetInstance())
             {
                 var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
@@ -838,6 +839,7 @@ namespace Core.Dominio.Repositorios
                 resp1 = panelLaboratorio.ResponsableLabDiagnostico;
                 resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
                 peec = db.SingleById<Establecimiento>(panelLaboratorio.IdLaboratorioEvaluado).Peec ?? 0;
+                evaluacionInternacional = evaluacion.EsInternacional;
             }
 
             materiales.ForEach(material =>
@@ -1070,6 +1072,7 @@ namespace Core.Dominio.Repositorios
             concordancia.Peec = peec;
             concordancia.ConcordanciaM = -1;
             concordancia.ConcordanciaX = -1;
+            concordancia.EvaluacionInternacional = evaluacionInternacional;
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>>(concordancia, resultados, materiales);
         }
 
@@ -1087,6 +1090,7 @@ namespace Core.Dominio.Repositorios
             string resp1 = string.Empty;
             string resp2 = string.Empty;
             int peec = 0;
+            bool evaluacionInternacional = false;
             using (var db = DBContext.GetInstance())
             {
                 var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
@@ -1104,6 +1108,7 @@ namespace Core.Dominio.Repositorios
                 resp1 = panelLaboratorio.ResponsableLabDiagnostico;
                 resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
                 peec = db.SingleById<Establecimiento>(evaluacion.IdLaboratorioEvaluador).Peec ?? 0;
+                evaluacionInternacional = evaluacion.EsInternacional;
             }
 
             materiales.ForEach(material =>
@@ -1514,6 +1519,7 @@ namespace Core.Dominio.Repositorios
             concordancia.ResponsableLabDiagnostico = resp1;
             concordancia.ResponsableLabReferenciaRegional = resp2;
             concordancia.Peec = peec;
+            concordancia.EvaluacionInternacional = evaluacionInternacional;
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>>(concordancia, resultados, materiales);
         }
         public List<PEEDPanel> ObtenerTodosPaneles()
@@ -2245,7 +2251,8 @@ namespace Core.Dominio.Repositorios
                 ConcordanciaF = string.Format("{0:0.##}", model.Item1.ConcordanciaF * 100).Replace(",", "."),
                 ConcordanciaV = string.Format("{0:0.##}", model.Item1.ConcordanciaV * 100).Replace(",", "."),
                 ConcordanciaM = model.Item1.ConcordanciaM == -1 ? "Ocultar" : string.Format("{0:0.##}", model.Item1.ConcordanciaM * 100).Replace(",", "."),
-                ConcordanciaX = model.Item1.ConcordanciaX == -1 ? "Ocultar" : string.Format("{0:0.##}", model.Item1.ConcordanciaX * 100).Replace(",", ".")
+                ConcordanciaX = model.Item1.ConcordanciaX == -1 ? "Ocultar" : string.Format("{0:0.##}", model.Item1.ConcordanciaX * 100).Replace(",", "."),
+                //EvaluacionInternacional = model.Item1.EvaluacionInternacional
             };
 
             for (int i = 0; i < 20; i++)

@@ -1,11 +1,8 @@
-﻿@model List<Model.ViewData.OportunidadResultado>
-@using System.Globalization
-@using NetLab.Helpers;
-
+﻿@model Model.ViewData.vdOportunidadLaboratorio
 @{
     ViewBag.Title = "Indicador";
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Dataset = Model;
+    ViewBag.Dataset = Model.ListaOportunidadResultado;
 }
 <link rel="stylesheet" href="~/Content/chosen.css">
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
@@ -82,7 +79,7 @@
                 </th>
             </tr>
         </thead>
-        @foreach (var item in Model)
+        @foreach (var item in Model.ListaOportunidadResultado)
         {
         <tr>
             <td>
@@ -126,7 +123,7 @@
                             Meta
                         </th>
                     </tr>
-                    @foreach (var item in Model)
+                    @foreach (var item in Model.ListaOportunidadResultado)
                     {
                         <tr>
                             <td>

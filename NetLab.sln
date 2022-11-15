@@ -66,8 +66,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CopiarFichas", "CopiarFicha
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FichasNetLab", "ConsoleApp1\FichasNetLab.csproj", "{73F65726-FF8C-4095-9B50-60BE917C4894}"
 EndProject
-Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "EnvioAlertasInstaller", "EnvioAlertasInstaller\EnvioAlertasInstaller.vdproj", "{974EBB27-14D1-4FF0-B22B-1EDE88702533}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp2", "ConsoleApp2\ConsoleApp2.csproj", "{A96E630F-0A87-4E0F-941B-6FA00BBE6E65}"
 EndProject
 Global
@@ -152,8 +150,6 @@ Global
 		{73F65726-FF8C-4095-9B50-60BE917C4894}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{73F65726-FF8C-4095-9B50-60BE917C4894}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{73F65726-FF8C-4095-9B50-60BE917C4894}.Release|Any CPU.Build.0 = Release|Any CPU
-		{974EBB27-14D1-4FF0-B22B-1EDE88702533}.Debug|Any CPU.ActiveCfg = Debug
-		{974EBB27-14D1-4FF0-B22B-1EDE88702533}.Release|Any CPU.ActiveCfg = Release
 		{A96E630F-0A87-4E0F-941B-6FA00BBE6E65}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{A96E630F-0A87-4E0F-941B-6FA00BBE6E65}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A96E630F-0A87-4E0F-941B-6FA00BBE6E65}.Release|Any CPU.ActiveCfg = Release|Any CPU

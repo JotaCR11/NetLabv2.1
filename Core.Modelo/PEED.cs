@@ -282,6 +282,7 @@ namespace Core.Modelo
             public int IdEnfermedad { get; set; }
             public int Version { get; set; }
             public string NombreIngles { get; set; }
+            public bool EsInternacional { get; set; }
             [Ignore]
             public string EstadoString
             {
@@ -444,6 +445,7 @@ namespace Core.Modelo
             public string ConcordanciaV { get; set; }
             public string ConcordanciaM { get; set; }
             public string ConcordanciaX { get; set; }
+            //public bool EvaluacionInternacional { get; set; }
             public List<PEEDResultadosLista> Lista { get; set; }
             public PEEDResultadoCabecera()
             {
@@ -806,6 +808,8 @@ namespace Core.Modelo
             public decimal ConcordanciaV { get; set; }
             public decimal ConcordanciaM { get; set; }
             public decimal ConcordanciaX { get; set; }
+            //
+            public bool EvaluacionInternacional { get; set; }
         }
         public class PEEDPanel : PEED.PEEDPanel
         {

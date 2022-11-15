@@ -1751,14 +1751,17 @@ namespace NetLab.Controllers
             //List<Examen> examenList = examenBl.GetExamenesByIdLaboratorio(idenfermedad, genero, data);
             var examenList = ObtenerExamenes(genero, idenfermedad);
             examenList = string.IsNullOrWhiteSpace(data) ? examenList : examenList.Where(x => x.nombre.ToLower().Contains(data.Trim().ToLower())).ToList();
+            //No debe agregar MGIT desde el ROM externo
+            //No debe agregar COVID SEROPREVALENCIA desde el ROM externo
             if (EstablecimientoSeleccionado.IdEstablecimiento != 991)
             {
-                examenList = examenList.Where(e => e.idExamenAgrupado != 20).ToList();
+                examenList = examenList.Where(e => e.idExamenAgrupado != 20 && e.idExamenAgrupado != 11).ToList();
             }
 
             string resultado = "{\"q\":\"" + data + "\",\"results\":[";
 
             Boolean existeEnfermedad = false;
+
             foreach (var examen in examenList)
             {
                 resultado += "{\"id\":\"" + examen.idExamen + "\",\"text\":\"" + examen.nombre.TrimEnd() + "\"},";
