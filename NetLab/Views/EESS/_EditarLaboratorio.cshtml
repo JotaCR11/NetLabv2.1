@@ -279,12 +279,6 @@
     </div>
     <br />
     <div class="form-group">
-        <input type="checkbox" id="chbxTodosExamen" value="1" checked /><label>Todos los Exámenes</label>
-        <div id="Examenes">
-            @Html.ActionLink("+ Agregar Exámenes", "ListaExamenes", new { }, new { id = "openDialog", @class = "btn btn-primary" })
-        </div>
-    </div>
-    <div class="form-group">
         <div class="col-md-offset-4 col-md-7">
             <button type="button" class="btn btn-primary" onclick="EditarDatosEess('@Model.IdEstablecimiento')">Editar</button>
             @Html.ActionLink("Retroceder", "Index", new { ViewBag.page, ViewBag.search }, new { @class = "btn-link" })

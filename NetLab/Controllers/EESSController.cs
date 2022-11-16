@@ -1306,15 +1306,6 @@ namespace NetLab.Controllers
             }
         }
 
-        public ActionResult ListaExamenes(int? page,string search)
-        {
-            var examenes = new ExamenBl().GetExamenesByNombre(search);
-            var pageNumber = page ?? 1;
-            var pageOfExamenes = examenes.ToPagedList(pageNumber, GetSetting<int>(PageSize1));
-            return PartialView("_AgregarExamenSello", pageOfExamenes);
-        }
-
-
         #region Impersonate
         public const int LOGON32_LOGON_INTERACTIVE = 2;
         public const int LOGON32_PROVIDER_DEFAULT = 0;
