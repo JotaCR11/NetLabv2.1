@@ -236,6 +236,7 @@
     <Compile Include="Controllers\RecepcionMuestraKoboController.cs" />
     <Compile Include="Controllers\RedController.cs" />
     <Compile Include="Controllers\ReporteController.cs" />
+    <Compile Include="Controllers\ReporteMuestrasRecibidasINSCOVIDController.cs" />
     <Compile Include="Controllers\ReporteResultadosController.cs" />
     <Compile Include="Content\FormConverter\Entities\UsuarioConverterRequest.cs" />
     <Compile Include="Controllers\ResultadoPEECController.cs" />
@@ -5752,6 +5753,7 @@
     <Content Include="Scripts\bower.json" />
     <None Include="Properties\PublishProfiles\Netlabv2.pubxml" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\CharDataTable.js" />
     <Content Include="Scripts\chosen.ajaxaddition.jquery.js" />
     <Content Include="Scripts\chosen.jquery.min.js" />
     <Content Include="Scripts\chosen.proto.min.js" />
@@ -6385,6 +6387,7 @@
     <Content Include="Views\Entomologia\BandejaOrden.cshtml" />
     <Content Include="Views\Entomologia\_RegistroRecepcionOrden.cshtml" />
     <Content Include="Views\Entomologia\_IdentifiicacionTaxonomica.cshtml" />
+    <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\Index.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
