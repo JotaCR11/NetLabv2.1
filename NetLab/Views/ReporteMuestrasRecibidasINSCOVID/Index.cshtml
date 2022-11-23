@@ -1,0 +1,374 @@
+﻿@model Model.ViewData.MuestrasCovidINSVd
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+
+@using (Html.BeginForm("Index", "ReporteMuestrasRecibidasINSCOVID", FormMethod.Post))
+{
+    <fieldset class="default">
+        <legend>
+            MUESTRAS RECIBIDAS EN EL INSTITUTO NACIONAL DE SALUD
+        </legend>
+        <div id="dvBusquedaUsuario2">
+            <div class="form-group">
+                <div class="row">
+                    <br />
+                    @Html.Label("Año: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.DropDownList("cmbAnio", new List<SelectListItem>
+                           {
+                           new SelectListItem{ Text="2022", Value = "2022", Selected = true },
+                           new SelectListItem{ Text="2023", Value = "2023" }
+                           }, (string)ViewBag.Anio, new { @class = "form-control cmbxBusqueda" })
+                    </div>
+                    @Html.Label("Mes: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.DropDownList("cmbMes", new List<SelectListItem>
+                           {
+                           new SelectListItem{ Text="Enero", Value = "1", Selected = true },
+                           new SelectListItem{ Text="Febrero", Value = "2" },
+                           new SelectListItem{ Text="Marzo", Value = "3" },
+                           new SelectListItem{ Text="Abril", Value = "4" },
+                           new SelectListItem{ Text="Mayo", Value = "5" },
+                           new SelectListItem{ Text="Junio", Value = "6" },
+                           new SelectListItem{ Text="Julio", Value = "7" },
+                           new SelectListItem{ Text="Agosto", Value = "8" },
+                           new SelectListItem{ Text="Septiembre", Value = "9" },
+                           new SelectListItem{ Text="Octubre", Value = "10" },
+                           new SelectListItem{ Text="Noviembre", Value = "11" },
+                           new SelectListItem{ Text="Diciembre", Value = "12" }
+                           }, (string)ViewBag.Mes, new { @class = "form-control cmbxBusqueda" })
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    @*@Html.Label("Tipo Busqueda:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                        <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                            @Html.DropDownList("cmbTipoBusqueda", new List<SelectListItem>
+                               {
+                               new SelectListItem{ Text="DIRIS", Value = "1", Selected = true },
+                               new SelectListItem{ Text="REGION", Value = "2" }
+                               }, (string)ViewBag.TipoBusqueda, new { @class = "form-control cmbxBusqueda" })
+                        </div>
+                        @Html.Label("Region:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                        <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                            <div class="ui-autocomplete1 col-xs-12 col-sm-8 col-md-6 col-lg-7">
+                                @Html.TextBox("Region", (string)ViewBag.Region, new { @class = "form-control" })
+                                @Html.Hidden("hdnRegion", (string)ViewBag.region)
+                            </div>
+                        </div>*@
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        <button class="btn btn-primary pull-left" id="btnBuscar" value="Buscar" type="submit">
+                            <span class="glyphicon glyphicon-search"></span> Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <br />
+}
+
+
+
+
+<ul class="nav nav-tabs">
+    <li class="active"><a data-toggle="tab" href="#home">Muestras por Estados</a></li>
+    <li><a data-toggle="tab" href="#menu2">Muestras por Dias</a></li>
+</ul>
+
+<div class="tab-content">
+    <div id="home" class="tab-pane fade in active">
+        @if (Model != null)
+        {
+            <div class="row">
+                <div class="col-xs-12">
+                    @if (Model.MuestrasporEstado != null && Model.MuestrasporEstado.Count() > 0)
+                    {
+                        <table id="tblMuestrasxEstado" class="display" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <td style="display:none">
+                                        Region
+                                    </td>
+                                    <td>
+                                        Diris
+                                    </td>
+                                    <td>
+                                        Dia
+                                    </td>
+                                    <td>
+                                        Resultado Pend. Finalizar
+                                    </td>
+                                    <td>
+                                        Resultado con Obs. del Verificador
+                                    </td>
+
+                                    <td>
+                                        Resultado Pendiente de Verificación
+                                    </td>
+
+                                    <td>
+                                        Rechazo en Lab/Rom
+                                    </td>
+                                    <td>
+                                        Rechazo en Laboratorio
+                                    </td>
+                                    <td>
+                                        Rechazo en Rom
+                                    </td>
+                                    <td>
+                                        Resultado Pendiente
+                                    </td>
+                                    <td>
+                                        Pendiente de Recepcionar en Rom
+                                    </td>
+                                    <td>
+                                        Resultado Verificados
+                                    </td>
+                                    <td>
+                                        Total
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody style="text-align:center">
+                                @foreach (var item in Model.MuestrasporEstado)
+                                {
+                                    <tr>
+                                        <td style="display:none">@item.Region</td>
+                                        <td>@item.Diris</td>
+                                        <td>@item.dia</td>
+                                        <td>@item.ResPendFinalizar</td>
+                                        <td>@item.ResObsVerificador</td>
+                                        <td>@item.PenVerificador</td>
+                                        <td>@item.RechLabRom</td>
+                                        <td>@item.RechazoLab</td>
+                                        <td>@item.RechazoRom</td>
+                                        <td>@item.ResPendiente</td>
+                                        <td>@item.PendRecepRom</td>
+                                        <td>@item.ResVerificado</td>
+                                        <td>@item.Total</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <div id="menu2" class="tab-pane fade">
+        @if (Model != null)
+        {
+            <div class="row">
+                <div class="col-xs-12">
+                    @if (Model.MuestrasporEESS != null && Model.MuestrasporEESS.Count() > 0)
+                    {
+                        <table id="tblMuestrasxEESS" class="display" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <td style="display: none"> id</td>
+                                    <td>Diris</td>
+                                    <td>Dia 01</td>
+                                    <td>Dia 02</td>
+                                    <td>Dia 03</td>
+                                    <td>Dia 04</td>
+                                    <td>Dia 05</td>
+                                    <td>Dia 06</td>
+                                    <td>Dia 07</td>
+                                    <td>Dia 08</td>
+                                    <td>Dia 09</td>
+                                    <td>Dia 10</td>
+                                    <td>Dia 11</td>
+                                    <td>Dia 12</td>
+                                    <td>Dia 13</td>
+                                    <td>Dia 14</td>
+                                    <td>Dia 15</td>
+                                    <td>Dia 16</td>
+                                    <td>Dia 17</td>
+                                    <td>Dia 18</td>
+                                    <td>Dia 19</td>
+                                    <td>Dia 20</td>
+                                    <td>Dia 21</td>
+                                    <td>Dia 22</td>
+                                    <td>Dia 23</td>
+                                    <td>Dia 24</td>
+                                    <td>Dia 25</td>
+                                    <td>Dia 26</td>
+                                    <td>Dia 27</td>
+                                    <td>Dia 28</td>
+                                    <td>Dia 29</td>
+                                    <td>Dia 30</td>
+                                    <td>Dia 31</td>
+                                    <td>Total</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.MuestrasporEESS)
+                                {
+                                    <tr>
+                                        <td style="display:none"> id</td>
+                                        <td>@item.Diris</td>
+                                        <td>@item.dia_1</td>
+                                        <td>@item.dia_2</td>
+                                        <td>@item.dia_3</td>
+                                        <td>@item.dia_4</td>
+                                        <td>@item.dia_5</td>
+                                        <td>@item.dia_6</td>
+                                        <td>@item.dia_7</td>
+                                        <td>@item.dia_8</td>
+                                        <td>@item.dia_9</td>
+                                        <td>@item.dia_10</td>
+                                        <td>@item.dia_11</td>
+                                        <td>@item.dia_12</td>
+                                        <td>@item.dia_13</td>
+                                        <td>@item.dia_14</td>
+                                        <td>@item.dia_15</td>
+                                        <td>@item.dia_16</td>
+                                        <td>@item.dia_17</td>
+                                        <td>@item.dia_18</td>
+                                        <td>@item.dia_19</td>
+                                        <td>@item.dia_20</td>
+                                        <td>@item.dia_21</td>
+                                        <td>@item.dia_22</td>
+                                        <td>@item.dia_23</td>
+                                        <td>@item.dia_24</td>
+                                        <td>@item.dia_25</td>
+                                        <td>@item.dia_26</td>
+                                        <td>@item.dia_27</td>
+                                        <td>@item.dia_28</td>
+                                        <td>@item.dia_29</td>
+                                        <td>@item.dia_30</td>
+                                        <td>@item.dia_31</td>
+                                        <td>@item.total</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
+    @Scripts.Render("~/Scripts/CharDataTable.js")
+    @*@Scripts.Render("~/Scripts/dataTables.searchPanes.min.js")*@
+    @Scripts.Render("~/Scripts/App/NetLab.js")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            tbl1();
+            tbl2();
+        });
+        function tbl1() {
+            var table = $('#tblMuestrasxEstado').DataTable({
+                dom: 'Pfrtip'
+            });
+            var container = $('<div/>').insertBefore(table.table().container());
+
+            var chart = Highcharts.chart(container[0], {
+                chart: {
+                    type: 'pie',
+                },
+                title: {
+                    text: ''
+                },
+                series: [
+                    {
+                        colorByPoint: true,
+                        data: chartData(table, 1),
+                    },
+                ],
+            });
+
+            //On each draw, update the data in the chart
+            table.on('draw', function () {
+                chart.series[0].setData(chartData(table, 1));
+            });
+        }
+        function tbl2() {
+            var table = $('#tblMuestrasxEESS').DataTable({
+                dom: 'Pfrtip'
+            });
+            var container = $('<div/>').insertBefore(table.table().container());
+
+            var chart = Highcharts.chart(container[0], {
+                chart: {
+                    type: 'bar',
+                },
+                title: {
+                    text: ''
+                },
+                series: [
+                    {
+                        colorByPoint: true,
+                        data: chartData(table, 2),
+                    },
+                ],
+            });
+
+            //On each draw, update the data in the chart
+            table.on('draw', function () {
+                chart.series[0].setData(chartData(table, 2));
+            });
+        }
+        function chartData(table, nro) {
+            var counts = {};
+            var obj = [];
+            if (nro == 1) {
+                table
+                    .column(1, { search: 'applied' })
+                    .data()
+                    .each(function (val) {
+                        if (counts[val]) {
+                            counts[val] += 1;
+                        } else {
+                            counts[val] = 1;
+                        }
+                    });
+                $.map(counts, function (val, key) {
+                    var suma = 0;
+                    table.rows().data().each(function (titem) {
+                        console.log(parseInt(titem[10]));
+                        if (titem[1] == key) {
+                            suma = suma + parseInt(titem[11]);
+                        }
+                    });
+                    obj.push({ name: key, y: suma });
+                });
+            }
+            if (nro == 2) {
+                table
+                    .column(1, { search: 'applied' })
+                    .data()
+                    .each(function (val) {
+                        if (counts[val]) {
+                            counts[val] += 1;
+                        } else {
+                            counts[val] = 1;
+                        }
+                    });
+                $.map(counts, function (val, key) {
+                    var suma = 0;
+                    table.rows().data().each(function (titem) {
+                        console.log(parseInt(titem[10]));
+                        if (titem[1] == key) {
+                            suma = suma + parseInt(titem[33]);
+                        }
+                    });
+                    obj.push({ name: key, y: suma });
+                });
+            }
+            console.log(obj);
+            return obj;
+        }
+    </script>
+
+}

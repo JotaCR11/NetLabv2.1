@@ -1,5 +1,6 @@
 ﻿using DataLayer;
 using Model.ReportesDTO;
+using Model.ViewData;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +15,7 @@ namespace BusinessLayer
         List<ReporteResult> GenerarReporte(ReporteRequest request);
     }
 
-   public class ReporteBl
+    public class ReporteBl
     {
         //JRCR - 2doProducto
         public List<ReporteResult> GenerarReporte(ReporteRequest request, Enums.TipoReporte tipoReporte)
@@ -62,7 +63,7 @@ namespace BusinessLayer
         {
             List<ReporteCantidadResultado> result = new List<ReporteCantidadResultado>();
             ReporteDal dal = new ReporteDal();
-            result = dal.CantidadBaciloscopia(examen, trimestre, año,nombrefiltro,IdJurisdiccion);
+            result = dal.CantidadBaciloscopia(examen, trimestre, año, nombrefiltro, IdJurisdiccion);
 
             return result;
         }
@@ -108,7 +109,7 @@ namespace BusinessLayer
         {
             List<ReporteOportunidadRom> reporte = new List<ReporteOportunidadRom>();
             ReporteDal dal = new ReporteDal();
-            reporte = dal.ReporteOportunidadRom(fechaDesde,fechaHasta,idEstablecimiento);
+            reporte = dal.ReporteOportunidadRom(fechaDesde, fechaHasta, idEstablecimiento);
             return reporte;
         }
         public List<ReporteOportunidadRom> ReporteOportunidadLaboratorio(DateTime fechaDesde, DateTime fechaHasta, int idEstablecimiento)
@@ -124,6 +125,10 @@ namespace BusinessLayer
             ReporteDal dal = new ReporteDal();
             reporte = dal.ReportePacienteCoronavirus(fechaDesde, fechaHasta);
             return reporte;
+        }
+        public MuestrasCovidINSVd ReporteMuestrasCovidINSVd(string Mes, string Anio, string TipoBusqueda, string Region)
+        {
+            return new ReporteDal().ReporteMuestrasCovidINSVd(Mes, Anio, TipoBusqueda, Region);
         }
     }
 }
