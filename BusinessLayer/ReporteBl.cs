@@ -128,7 +128,18 @@ namespace BusinessLayer
         }
         public MuestrasCovidINSVd ReporteMuestrasCovidINSVd(string Mes, string Anio, string TipoBusqueda, string Region)
         {
-            return new ReporteDal().ReporteMuestrasCovidINSVd(Mes, Anio, TipoBusqueda, Region);
+            int tipo;
+            string region = string.Empty;
+            if (TipoBusqueda == "1")
+            {
+                tipo = 1;
+            }
+            else
+            {
+                tipo = 2;
+                region = Region;
+            }
+            return new ReporteDal().ReporteMuestrasCovidINSVd(Mes, Anio, tipo, region);
         }
     }
 }

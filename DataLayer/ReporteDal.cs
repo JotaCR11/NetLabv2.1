@@ -640,14 +640,14 @@ namespace DataLayer
             }
             return reporte;
         }
-        public MuestrasCovidINSVd ReporteMuestrasCovidINSVd(string Mes, string Anio, string TipoBusqueda, string Region)
+        public MuestrasCovidINSVd ReporteMuestrasCovidINSVd(string Mes, string Anio, int TipoBusqueda, string Region)
         {
             var reporte = new CoronavirusDatosClinicos();
             var objCommand = GetSqlCommand("PNLS_ObtieneMuestrasRecibidasINSCOVID");
             InputParameterAdd.Int(objCommand, "Mes", int.Parse(Mes));
             InputParameterAdd.Int(objCommand, "Anio", int.Parse(Anio));
-            InputParameterAdd.Int(objCommand, "Tipo", 1);
-            InputParameterAdd.Varchar(objCommand, "Region","");
+            InputParameterAdd.Int(objCommand, "Tipo", TipoBusqueda);
+            InputParameterAdd.Varchar(objCommand, "Region",Region);
 
             var DataxEstados = new List<MuestrasporEstado>();
             var DataxEESS = new List<MuestrasporEESS>();
@@ -683,7 +683,7 @@ namespace DataLayer
             {
                 var item = new MuestrasporEESS()
                 {
-                    Diris = Converter.GetString(row, "Diris"),
+                    Diris = TipoBusqueda == 1 ? Converter.GetString(row, "Diris") : Converter.GetString(row, "Region"),
                     Mes = Converter.GetInt(row, "Mes"),
 
                     dia_1 = Converter.GetInt(row, "1"),
