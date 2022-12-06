@@ -9,38 +9,47 @@
 }
 
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
-
 @if (!ViewBag.isPost || ViewBag.notFound)
 {
     <h2>@ViewBag.Title</h2>
-        <form id="frmCambiarClave" method="post">
-            <div class="form-group">
-                <label for="txtActual" class="col-md-1 control-label">Contraseña Actual</label>
-                <div class="col-md-2">
-                    <input id="txtActual" type="password" name="txtActual" class="form-control" autocomplete="off" />
-                </div>
+    <div id="divSinDocumento">
+        <div id="spanSinDocumento" class="alert alert-info">
+            <span>
+                Ingrese la contraseña y envíe [8 a 15 caracteres que contengan al menos una letra minúscula, una letra mayúscula, un dígito numérico y un carácter especial].
+            </span>
+        </div>
+    </div>
+
+    <form id="frmCambiarClave" method="post">
+        <div class="form-group">
+            <label for="txtActual" class="col-md-1 control-label">Contraseña Actual</label>
+            <div class="col-md-2">
+                <input id="txtActual" type="password" name="txtActual" class="form-control" autocomplete="off" />
             </div>
-            <br />
-            <div class="form-group">
-                <label for="txtNuevo" class="col-md-1 control-label">Nueva Contraseña</label>
-                <div class="col-md-2">
-                    <input id="txtNuevo" type="password" name="txtNuevo" class="form-control" autocomplete="off" />
-                </div>
+        </div>
+        <br />
+        <div class="form-group">
+            <label for="txtNuevo" class="col-md-1 control-label">Nueva Contraseña</label>
+            <div class="col-md-2">
+                <input id="txtNuevo" type="password" name="txtNuevo" class="form-control" autocomplete="off" /><span></span>
             </div>
-            <br />
-            <div class="form-group">
-                <label for="txtConfirmar" class="col-md-1 control-label">Confirmar Contraseña</label>
-                <div class="col-md-2">
-                    <input id="txtConfirmar" type="password" name="txtConfirmar" class="form-control" autocomplete="off" />
-                </div>
+        </div>
+        <br />
+        <div class="form-group">
+            <label for="txtConfirmar" class="col-md-1 control-label">Confirmar Contraseña</label>
+            <div class="col-md-2">
+                <input id="txtConfirmar" type="password" name="txtConfirmar" class="form-control" autocomplete="off" /><span></span>
             </div>
-            <br />
-            <div class="form-group">
-                <div class="col-md-offset-2 col-md-10">
-                    <a id="btnCambiar" href="#">Cambiar Contraseña</a>
-                </div>
+        </div>
+        <br />
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <a id="btnCambiar" href="#">Cambiar Contraseña</a>
             </div>
-        </form>
+        </div>
+    </form>
+
+
 }
 
 @if (ViewBag.isPost)
@@ -69,10 +78,10 @@
         font-weight: bold;
     }
 </style>
-
 <script type="text/javascript">
+
     window.onload = function () {
-        
+
         setTimeout(function () {
             $("input").val("");
         }, 10);
@@ -80,11 +89,11 @@
         $('#btnCambiar').click(function (e) {
             e.preventDefault();
             var ok = true;
-
             var actual = $("#txtActual").val();
             var nueva = $("#txtNuevo").val();
             var confirmar = $("#txtConfirmar").val();
-                
+            debugger;
+
             if (actual == undefined || actual == "") {
                 jAlert("Ingrese su contraseña actual.", "Alerta!");
                 ok = false;
@@ -100,12 +109,37 @@
                 jAlert("Las contraseñas no coinciden.", "Alerta!");
                 ok = false;
             }
+            else {
+                if (nueva && ok) {
+                    let regExpStrong = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9])(?!.*\s).{8,15}$/;
+                    let input_strong = nueva.match(regExpStrong);
+                    if (input_strong) {
+                        jAlert("La contraseña es fuerte y segura", "Advertencia!");
+
+                    } else {
+                        jAlert("La contraseña es demasiado debil, intente de nuevo.", "Advertencia!");
+                        ok = false;
+                    }
+                }
+            }
+
+
 
             if (ok) {
                 $('#frmCambiarClave').submit();
             }
 
-        });
+            //let regExpWeak = /[a-z]/;
+            //let regExpMedium = /\d+/;
+            
+            //let min_week_password = 3;
+            //let min_medium_password = 4;
+            //let min_strong_password = 8;
 
+            //let input_week = nueva.match(regExpWeak);
+            //let input_medium = nueva.match(regExpMedium);
+            
+            
+        });
     };
 </script>
