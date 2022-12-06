@@ -43,7 +43,7 @@ namespace Model
         [Display(Name = "Correo:")]
         [DataType(DataType.EmailAddress)]
         public string correo {get;set;}//] [varchar](300) NULL,
-
+                
         [Display(Name = "Contraseña:")]
         public byte[] contrasenia { get; set; }//] [varbinary](256) NULL,
 
@@ -165,6 +165,23 @@ namespace Model
         public string cargoJf { get; set; }
         public Archivo file { get; set; }
        
+    }
+    public class CambioPassword
+    {
+        [Required]
+        [Display(Name = "login")]
+        public string login { get; set; }
+
+        [Required]
+        [StringLength(100, ErrorMessage = "The {0} must be at least {2} characters long.", MinimumLength = 6)]
+        [DataType(DataType.Password)]
+        [Display(Name = "Password")]
+        public string Password { get; set; }
+
+        [DataType(DataType.Password)]
+        [Display(Name = "Confirm password")]
+        [System.ComponentModel.DataAnnotations.Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+        public string ConfirmPassword { get; set; }
     }
 }
 
