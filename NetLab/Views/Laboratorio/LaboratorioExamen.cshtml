@@ -44,6 +44,9 @@
                     <th>
                         @Html.DisplayNameFor(model => model.Examenes.First().DiasEntrega)
                     </th>
+                    <th>
+                        Sello
+                    </th>
                     <th>Editar</th>
                     <th><input type="checkbox" name="chkAll" id="chkAll" /></th>
                 </tr>
@@ -59,6 +62,12 @@
                     </td>
                     <td class="text-center" style="width: 120px">
                         @Html.DisplayFor(modelItem => item.DiasEntrega)
+                    </td>
+                    <td>
+                        @if (item.rutaSello != "")
+                        {
+                            @Html.ActionLink(" ", "VerSello", new { rutaSello = item.rutaSello }, new { @class = "editDialog btn btn-default fa fa-external-link "})
+                        }
                     </td>
                     <td class="text-center" style="white-space: nowrap">
                         @Html.ActionLink(" ", "EditarExamen", new { id = item.IdExamen, Model.Laboratorio.IdLaboratorio }, new { @class = "btn btn-default fa fa-pencil-square-o editDialog" })
@@ -102,16 +111,16 @@ else
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLongTitle">Logo Laboratorio</h5>
             </div>
-            <div class="modal-body" >
+            <div class="modal-body">
                 <br />
                 <input type="file" id="Sello" name="Sello" accept=".png" />
                 <textarea id="base64Sello" rows="1" style="display:none"></textarea>
                 <br />
-                <img id="blah" src="#" alt="Vista Previa" />
+                <img id="blah" src="#" alt="Vista Previa"  style="display:block; margin:auto"/>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-                <button type="button" class="btn btn-primary">Grabar</button>
+                <button type="button" class="btn btn-primary" onclick="GrabarSello();" >Grabar</button>
             </div>
         </div>
     </div>

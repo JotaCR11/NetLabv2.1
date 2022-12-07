@@ -197,3 +197,21 @@ function isNumberKey(evt) {
         return false;
     return true;
 }
+
+function GrabarSello() {
+    var selectedElements = [];
+    $.each($("input[name='examenes']:checked"), function () {
+        selectedElements.push($(this).val());
+    });
+    var ids = selectedElements.toString();
+    if (selectedElements.length === 0) {
+        jAlert("Debe seleccionar al menos un examen.", "Aviso");
+        return false;
+    } else {
+        jAlert("¿Está seguro de agregar el sello a los exámenes seleccionados?", "Alerta", function (rpta) {
+            if (rpta) {
+                
+            }
+        });
+    }
+}
