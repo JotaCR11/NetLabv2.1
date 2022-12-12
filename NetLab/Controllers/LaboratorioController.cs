@@ -1,5 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Security.Principal;
 using System.Web.Mvc;
 using BusinessLayer;
 using BusinessLayer.Interfaces;
@@ -19,6 +23,9 @@ namespace NetLab.Controllers
         private readonly IExamenBl _examenBl;
         private readonly ILaboratorioExamenBl _laboratorioExamenBl;
         private readonly ILaboratorioConverter _laboratorioConverter;
+        string userName = ConfigurationManager.AppSettings["usuario"];
+        string password = ConfigurationManager.AppSettings["password"];
+        string dominio = ConfigurationManager.AppSettings["dominio"];
 
         public LaboratorioController(ILaboratorioBl laboratorioBl, ILaboratorioExamenBl laboratorioExamenBl, ILaboratorioConverter laboratorioConverter, IExamenBl examenBl)
         {
@@ -287,5 +294,99 @@ namespace NetLab.Controllers
             };
             return View("LaboratorioExamen", model);
         }
+
+        public ActionResult SubirSelloEstablecimiento(int idLaboratorio, string examenes, string NombreLab, string sello)
+        {
+            var bl = new LaboratorioExamenBl();
+            List<ExamenLaboratorio> listaExamen = new List<ExamenLaboratorio>();
+            Guid nombreArchivo = Guid.NewGuid();
+            string directorio = System.Configuration.ConfigurationManager.AppSettings["rutaSelloEESS"] + idLaboratorio.ToString() + "\\";
+            string rutaSello =  directorio + nombreArchivo.ToString();
+            listaExamen = bl.InsertExamenEstablecimientoSello(examenes, idLaboratorio, directorio, nombreArchivo, Logueado.idUsuario);
+            SaveFileFolder(Convert.FromBase64String(sello), directorio, rutaSello);
+            var laboratorio = new Laboratorio
+            {
+                IdLaboratorio = idLaboratorio,
+                Nombre = NombreLab
+            };
+            var model = new LaboratorioExamenViewModels
+            {
+                Laboratorio = laboratorio,
+                Examenes = listaExamen
+            };
+            return View("LaboratorioExamen", model);
+        }
+
+        public void SaveFileFolder(byte[] imageBytes, string directorio, string rutaSello)
+        {
+            if (impersonateValidUser(userName, dominio, password))
+            {
+                MemoryStream ms = new MemoryStream(imageBytes, 0, imageBytes.Length);
+                // Convert byte[] to Image
+                ms.Write(imageBytes, 0, imageBytes.Length);
+                System.Drawing.Image image = System.Drawing.Image.FromStream(ms, true);
+                if (!Directory.Exists(directorio))
+                {
+                    Directory.CreateDirectory(directorio);
+                }
+                string filePath = rutaSello + ".png";
+                image.Save(filePath, System.Drawing.Imaging.ImageFormat.Png);
+            }
+        }
+
+        #region Impersonate
+        public const int LOGON32_LOGON_INTERACTIVE = 2;
+        public const int LOGON32_PROVIDER_DEFAULT = 0;
+        WindowsImpersonationContext impersonationContext;
+
+        [DllImport("advapi32.dll")]
+        public static extern int LogonUserA(String lpszUserName,
+            String lpszDomain,
+            String lpszPassword,
+            int dwLogonType,
+            int dwLogonProvider,
+            ref IntPtr phToken);
+        [DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        public static extern int DuplicateToken(IntPtr hToken,
+            int impersonationLevel,
+            ref IntPtr hNewToken);
+
+        [DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        public static extern bool RevertToSelf();
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Auto)]
+        public static extern bool CloseHandle(IntPtr handle);
+        public bool impersonateValidUser(String userName, String domain, String password)
+        {
+            WindowsIdentity tempWindowsIdentity;
+            IntPtr token = IntPtr.Zero;
+            IntPtr tokenDuplicate = IntPtr.Zero;
+
+            if (RevertToSelf())
+            {
+                if (LogonUserA(userName, domain, password, LOGON32_LOGON_INTERACTIVE,
+                    LOGON32_PROVIDER_DEFAULT, ref token) != 0)
+                {
+                    if (DuplicateToken(token, 2, ref tokenDuplicate) != 0)
+                    {
+                        tempWindowsIdentity = new WindowsIdentity(tokenDuplicate);
+                        impersonationContext = tempWindowsIdentity.Impersonate();
+                        if (impersonationContext != null)
+                        {
+                            CloseHandle(token);
+                            CloseHandle(tokenDuplicate);
+                            return true;
+                        }
+                    }
+                }
+            }
+            if (token != IntPtr.Zero)
+                CloseHandle(token);
+            if (tokenDuplicate != IntPtr.Zero)
+                CloseHandle(tokenDuplicate);
+            return false;
+        }
+        #endregion
     }
+
 }
