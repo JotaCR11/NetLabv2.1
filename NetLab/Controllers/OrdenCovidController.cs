@@ -80,9 +80,9 @@ namespace NetLab.Controllers
 
             List<SelectListItem> tipoMuestraListTmp = new List<SelectListItem>();
 
-            foreach (TipoMuestra tipoMuestra in tipoMuestraBl.GetTiposMuestraByIdExamen(Guid.Parse("C5F591F3-C858-42CA-8CC8-32B42972F13B")))
-                tipoMuestraListTmp.Add(new SelectListItem { Text = tipoMuestra.nombre, Value = Convert.ToString(tipoMuestra.idTipoMuestra) });
-            ViewBag.TipoMuestra = tipoMuestraListTmp;
+            //foreach (TipoMuestra tipoMuestra in tipoMuestraBl.GetTiposMuestraByIdExamen(Guid.Parse("C5F591F3-C858-42CA-8CC8-32B42972F13B")).Where(x => x.idTipoMuestra == 217).ToList()))
+            //    tipoMuestraListTmp.Add(new SelectListItem { Text = tipoMuestra.nombre, Value = Convert.ToString(tipoMuestra.idTipoMuestra) });
+            //ViewBag.TipoMuestra = tipoMuestraListTmp;
 
             var prerecepcion = new MuestraPreRecepcion();
             prerecepcion.tipoDocumentoList = tipoDocumentoList;

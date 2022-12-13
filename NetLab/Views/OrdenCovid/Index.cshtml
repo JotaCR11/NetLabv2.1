@@ -211,8 +211,11 @@
         <div class="form-group">
             @Html.Label("Tipo Muestra:", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-sm-3">
-                @Html.DropDownList("cmbTipoMuestra",
-                    new SelectList(ViewBag.TipoMuestra, "value", "text") , new { @class = "form-control", placehorlder = "Seleccionar Tipo de Muestra", required = "required" })
+                @*@Html.DropDownList("cmbTipoMuestra",
+        new SelectList(ViewBag.TipoMuestra, "value", "text") , new { @class = "form-control", placehorlder = "Seleccionar Tipo de Muestra", required = "required" })*@
+                <select id="cmbTipoMuestra" name="cmbTipoMuestra" class="form-control">
+                    <option value="217">HISOPADO NASAL Y FARINGEO</option>
+                </select>
             </div>
             @Html.LabelFor(model => model.codificacion, htmlAttributes: new { @class = "control-label col-md-1" })
             <div class="col-sm-2">
@@ -904,8 +907,8 @@
             $('#FechaObtencion').val(today.toString());
             $('#FechaRom').val(today.toString());
 
-            /*$("#cmbTipoMuestra").val(252).trigger("chosen:updated");*/
-            $("#cmbTipoMuestra").val(217).trigger("chosen:updated");
+            /*$("#cmbTipoMuestra").val(252).trigger("chosen:updated");
+            $("#cmbTipoMuestra").val(217).trigger("chosen:updated");*/
 
             //Solicitante
 
