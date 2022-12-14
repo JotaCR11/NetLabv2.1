@@ -26,6 +26,8 @@ namespace Model
         [Required(ErrorMessage = "Debe ingresar los dias de entrega")]
         public int? DiasEntrega { get; set; }
         public string NombreExamen { get; set; }
+
+        [Display(Name = "Sello")]
         public string rutaSello { get; set; }
     }
 }

@@ -174,7 +174,7 @@ $("#btnEliminar").on("click", function (e) {
         jAlert("Debe seleccionar al menos un examen/establecimiento", "Aviso");
         return false;
     } else {
-        jAlert("¿Está seguro de eliminar los exámenes seleccionados?", "Alerta", function (rpta) {
+        jConfirm("¿Está seguro de eliminar los exámenes seleccionados?", "Confirmar solicitud", function (rpta) {
             if (rpta) {
                 window.location = URL_BASE + "Laboratorio/EliminarExamenes?idLaboratorio=" + idLaboratorio + '&examenes=' + ids + '&tipo=' + 1 + '&NombreLab=' + Laboratorio;
             }
@@ -186,7 +186,7 @@ $("#btnEliminarTodos").on("click", function (e) {
     var idLaboratorio = $('#idLaboratorio').val();
     var Laboratorio = $('#Nombrelab').val();
     var ids = "";
-    jAlert("¿Está seguro de eliminar todos los exámenes del establecimiento?", "Alerta", function (rpta) {
+    jConfirm("¿Está seguro de eliminar todos los exámenes del establecimiento?", "Confirmar solicitud", function (rpta) {
         if (rpta) {
             window.location = URL_BASE + "Laboratorio/EliminarExamenes?idLaboratorio=" + idLaboratorio + '&examenes=' + ids + '&tipo=' + 0 + '&NombreLab=' + Laboratorio;
         }
@@ -227,7 +227,11 @@ function GrabarSello() {
                         sello: sello
                     }),
                     success: function (response) {
-                        
+                        jAlert("Se incorporó el sello a los exámenes seleccionados", "Alerta", function (rpta) {
+                            if (rpta) {
+                                window.location = URL_BASE + "Laboratorio/AgregarExamenes?id=" + idLaboratorio;
+                            }
+                        });
                     }
                 });
             }

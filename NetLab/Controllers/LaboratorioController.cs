@@ -222,6 +222,10 @@ namespace NetLab.Controllers
         public ActionResult EditarExamen(Guid id, int idLaboratorio)
         {
             var examenLaboratorio = _laboratorioExamenBl.GetExamenLaboratorioById(id, idLaboratorio);
+            if (!string.IsNullOrEmpty(examenLaboratorio.rutaSello))
+            {
+                examenLaboratorio.rutaSello = GetImageEESS(examenLaboratorio.rutaSello);
+            }
 
             return PartialView("_EditarExamen", examenLaboratorio);
         }
@@ -295,26 +299,26 @@ namespace NetLab.Controllers
             return View("LaboratorioExamen", model);
         }
 
-        public ActionResult SubirSelloEstablecimiento(int idLaboratorio, string examenes, string NombreLab, string sello)
+        public void SubirSelloEstablecimiento(int idLaboratorio, string examenes, string NombreLab, string sello)
         {
             var bl = new LaboratorioExamenBl();
             List<ExamenLaboratorio> listaExamen = new List<ExamenLaboratorio>();
             Guid nombreArchivo = Guid.NewGuid();
             string directorio = System.Configuration.ConfigurationManager.AppSettings["rutaSelloEESS"] + idLaboratorio.ToString() + "\\";
-            string rutaSello =  directorio + nombreArchivo.ToString();
-            listaExamen = bl.InsertExamenEstablecimientoSello(examenes, idLaboratorio, directorio, nombreArchivo, Logueado.idUsuario);
+            string rutaSello =  directorio + nombreArchivo.ToString() + ".png";
+            bl.InsertExamenEstablecimientoSello(examenes, idLaboratorio, rutaSello, nombreArchivo, Logueado.idUsuario);
             SaveFileFolder(Convert.FromBase64String(sello), directorio, rutaSello);
-            var laboratorio = new Laboratorio
-            {
-                IdLaboratorio = idLaboratorio,
-                Nombre = NombreLab
-            };
-            var model = new LaboratorioExamenViewModels
-            {
-                Laboratorio = laboratorio,
-                Examenes = listaExamen
-            };
-            return View("LaboratorioExamen", model);
+            //var laboratorio = new Laboratorio
+            //{
+            //    IdLaboratorio = idLaboratorio,
+            //    Nombre = NombreLab
+            //};
+            //var model = new LaboratorioExamenViewModels
+            //{
+            //    Laboratorio = laboratorio,
+            //    Examenes = listaExamen
+            //};
+            //return View("LaboratorioExamen", model);
         }
 
         public void SaveFileFolder(byte[] imageBytes, string directorio, string rutaSello)
@@ -329,9 +333,25 @@ namespace NetLab.Controllers
                 {
                     Directory.CreateDirectory(directorio);
                 }
-                string filePath = rutaSello + ".png";
+                string filePath = rutaSello;
                 image.Save(filePath, System.Drawing.Imaging.ImageFormat.Png);
             }
+        }
+
+        public string GetImageEESS(string rutaSello)
+        {
+            string imageDataURL = "";
+
+            if (impersonateValidUser(userName, dominio, password))
+            {
+                if (!string.IsNullOrEmpty(rutaSello))
+                {
+                    byte[] fileBytes = System.IO.File.ReadAllBytes(rutaSello);
+                    string imageBase64Data = Convert.ToBase64String(fileBytes);
+                    imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
+                }
+            }
+            return imageDataURL;
         }
 
         #region Impersonate
