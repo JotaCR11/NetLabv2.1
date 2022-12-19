@@ -227,7 +227,7 @@ namespace NetLab.Controllers
                 examenLaboratorio.rutaSello = GetImageEESS(examenLaboratorio.rutaSello);
             }
 
-            return PartialView("_EditarExamen", examenLaboratorio);
+            return PartialView("_EditarExamenSello", examenLaboratorio);
         }
 
         [HttpPost]
