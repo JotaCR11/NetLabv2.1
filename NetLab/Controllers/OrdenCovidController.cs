@@ -203,7 +203,7 @@ namespace NetLab.Controllers
                     paciente.Celular1 = celular;
                     paciente.NroDocumento = nroDocumento;
                     paciente.Genero = int.Parse(genero);
-
+                    paciente.IdUsuarioRegistro = int.Parse(Logueado.idUsuario.ToString());
                     idPaciente = new PacienteBl().InsertPaciente(paciente);
                     //
                 }
