@@ -66,7 +66,8 @@
                     <td>
                         @if (item.rutaSello != "")
                         {
-                            @Html.ActionLink(" ", "VerSello", new { rutaSello = item.rutaSello }, new { @class = "editDialog btn btn-default fa fa-external-link "})
+                            @*@Html.ActionLink(" ", "VerSello", new { rutaSello = item.rutaSello }, new { @class = "editDialog btn btn-default fa fa-external-link "})*@
+                            <i onclick="VerSello('@item.rutaSello')" style='font-size:24px' class='far'>&#xf03e;</i>
                         }
                     </td>
                     <td class="text-center" style="white-space: nowrap">

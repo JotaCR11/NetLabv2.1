@@ -257,3 +257,17 @@ function GetBase64Sello(evt) {
     reader.readAsBinaryString(f);
     //NameFile = f.name;
 }
+
+function VerSello(rutaSello) {
+    $.ajax({
+        url: URL_BASE + "Laboratorio/GetImageEESS",
+        type: 'GET',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            rutaSello: rutaSello
+        }),
+        success: function (response) {
+            
+        }
+    });
+}
