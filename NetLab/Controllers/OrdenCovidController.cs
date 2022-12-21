@@ -223,7 +223,7 @@ namespace NetLab.Controllers
                     new PacienteBl().UpdatePacienteCovid(paciente);
 
                 }
-                valor = new TempOrdenBl().InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, Logueado.idUsuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra, fechasolicitud, PersonalSalud, ContactoCovid, Tos, MalGeneral, Cefalea, DolorPecho, DolorGarganta, DificultadResp, IrritConfusion, DolorArticular, CongNasal, DolorMuscular, NauseasVomito, Diarrea, DolorAbdominal, fiebre, Solicitante, lugarMuestra);
+                valor = new TempOrdenBl().InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, Logueado.idUsuario, nroOficio, observacion, EstablecimientoSeleccionado.IdEstablecimiento, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra, fechasolicitud, PersonalSalud, ContactoCovid, Tos, MalGeneral, Cefalea, DolorPecho, DolorGarganta, DificultadResp, IrritConfusion, DolorArticular, CongNasal, DolorMuscular, NauseasVomito, Diarrea, DolorAbdominal, fiebre, Solicitante, lugarMuestra);
             }
             catch (Exception ex)
             {
