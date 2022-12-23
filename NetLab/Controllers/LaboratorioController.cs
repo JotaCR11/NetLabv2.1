@@ -304,7 +304,7 @@ namespace NetLab.Controllers
             var bl = new LaboratorioExamenBl();
             List<ExamenLaboratorio> listaExamen = new List<ExamenLaboratorio>();
             Guid nombreArchivo = Guid.NewGuid();
-            string directorio = System.Configuration.ConfigurationManager.AppSettings["rutaSelloEESS"] + idLaboratorio.ToString() + "\\";
+            string directorio = System.Configuration.ConfigurationManager.AppSettings["rutaSelloEESS"] + idLaboratorio.ToString() + "'\\'";
             string rutaSello =  directorio + nombreArchivo.ToString() + ".png";
             bl.InsertExamenEstablecimientoSello(examenes, idLaboratorio, rutaSello, nombreArchivo, Logueado.idUsuario);
             SaveFileFolder(Convert.FromBase64String(sello), directorio, rutaSello);

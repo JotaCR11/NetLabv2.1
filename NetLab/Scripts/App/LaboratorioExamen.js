@@ -259,15 +259,14 @@ function GetBase64Sello(evt) {
 }
 
 function VerSello(rutaSello) {
+    var sello = '';
     $.ajax({
         url: URL_BASE + "Laboratorio/GetImageEESS",
-        type: 'GET',
-        contentType: 'application/json',
-        data: JSON.stringify({
-            rutaSello: rutaSello
-        }),
+        type: 'POST',
+        data: {rutaSello: rutaSello},
         success: function (response) {
-            
+            sello = '<img src="' + response + '" />';
+            $('#verSello').html(sello);
         }
     });
 }

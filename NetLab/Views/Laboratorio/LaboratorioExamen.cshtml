@@ -26,7 +26,7 @@
 {
     if (Model.Examenes.Count > 0)
     {
-        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter" > Subir Sello</button>
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter"> Subir Sello</button>
         <div class="linksForm">
             <button id="btnEliminarTodos" class="btn btn-default rigthMenuItem"><i class="fa fa-trash" aria-hidden="true"></i> Eliminar Todos</button>
             <button id="btnEliminar" class="btn btn-default rigthMenuItem col-md-2"><i class="fa fa-trash-o" aria-hidden="true"></i> Eliminar Seleccionados</button>
@@ -67,7 +67,7 @@
                         @if (item.rutaSello != "")
                         {
                             @*@Html.ActionLink(" ", "VerSello", new { rutaSello = item.rutaSello }, new { @class = "editDialog btn btn-default fa fa-external-link "})*@
-                            <i onclick="VerSello('@item.rutaSello')" style='font-size:24px' class='far'>&#xf03e;</i>
+                            <button type="button" id="btnVerSello" class="btn btn-default fa fa-external-link" data-toggle="modal" data-target="#VerSello" onclick="VerSello('@item.rutaSello');"></button>
                         }
                     </td>
                     <td class="text-center" style="white-space: nowrap">
@@ -117,16 +117,31 @@ else
                 <input type="file" id="Sello" name="Sello" accept=".png" />
                 <textarea id="base64Sello" rows="1" style="display:none"></textarea>
                 <br />
-                <img id="blah" src="#" alt="Vista Previa"  style="display:block; margin:auto"/>
+                <img id="blah" src="#" alt="Vista Previa" style="display:block; margin:auto" />
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-                <button type="button" class="btn btn-primary" onclick="GrabarSello();" >Grabar</button>
+                <button type="button" class="btn btn-primary" onclick="GrabarSello();">Grabar</button>
             </div>
         </div>
     </div>
 </div>
 
+<!-- Ver Sello -->
+<div class="modal fade" id="VerSello" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Logo Laboratorio</h5>
+            </div>
+            <div id="verSello" class="modal-body">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
 <script type="text/javascript">
     $(function () {
         $('#chkAll').click(function (e) {
