@@ -265,7 +265,7 @@ function VerSello(rutaSello) {
         type: 'POST',
         data: {rutaSello: rutaSello},
         success: function (response) {
-            sello = '<img src="' + response + '" />';
+            sello = '<img src="' + response + '" style="display:block; margin:auto" />';
             $('#verSello').html(sello);
         }
     });
