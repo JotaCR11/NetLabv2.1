@@ -222,12 +222,13 @@ namespace NetLab.Controllers
         public ActionResult EditarExamen(Guid id, int idLaboratorio)
         {
             var examenLaboratorio = _laboratorioExamenBl.GetExamenLaboratorioById(id, idLaboratorio);
-            if (!string.IsNullOrEmpty(examenLaboratorio.rutaSello))
-            {
-                examenLaboratorio.rutaSello = GetImageEESS(examenLaboratorio.rutaSello);
-            }
+            //if (!string.IsNullOrEmpty(examenLaboratorio.rutaSello))
+            //{
+            //    examenLaboratorio.rutaSello = GetImageEESS(examenLaboratorio.rutaSello);
+            //}
 
-            return PartialView("_EditarExamenSello", examenLaboratorio);
+            //return PartialView("_EditarExamenSello", examenLaboratorio);
+            return PartialView("_EditarExamen", examenLaboratorio);
         }
 
         [HttpPost]
