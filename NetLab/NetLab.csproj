@@ -235,6 +235,7 @@
     <Compile Include="Controllers\RecepcionController.cs" />
     <Compile Include="Controllers\RecepcionMuestraKoboController.cs" />
     <Compile Include="Controllers\RedController.cs" />
+    <Compile Include="Controllers\RegistroPacienteController.cs" />
     <Compile Include="Controllers\ReporteController.cs" />
     <Compile Include="Controllers\ReporteMuestrasRecibidasINSCOVIDController.cs" />
     <Compile Include="Controllers\ReporteResultadosController.cs" />
@@ -6388,6 +6389,7 @@
     <Content Include="Views\Entomologia\_RegistroRecepcionOrden.cshtml" />
     <Content Include="Views\Entomologia\_IdentifiicacionTaxonomica.cshtml" />
     <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\Index.cshtml" />
+    <Content Include="Views\RegistroPaciente\Index.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
