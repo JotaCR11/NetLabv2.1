@@ -218,5 +218,6 @@ namespace Model
         public string generoNombre { get; set; }
         public int idPais { get; set; }
         public string NombrePais { get; set; }
+        public int cola { get; set; }
     }
 }

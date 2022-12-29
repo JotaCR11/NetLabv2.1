@@ -15,11 +15,22 @@ using Model.Temp;
 using Newtonsoft.Json;
 using DataLayer;
 using BusinessLayer.Interfaces;
+using Core.Dominio.Interfaces;
+using Core.Dominio.Repositorios;
 
 namespace NetLab.Controllers
 {
     public class OrdenCovidController : ParentController
     {
+        private IRepositorioOrdenCovid _repo;
+        public OrdenCovidController(IRepositorioOrdenCovid repo)
+        {
+            _repo = repo;
+        }
+        public OrdenCovidController()
+        {
+            _repo = new RepositorioOrdenCovid();
+        }
         public ActionResult RegistroRapidoCovid()
         {
             var listaBl = new ListaBl();
@@ -132,21 +143,6 @@ namespace NetLab.Controllers
                         res = 1;
                     }
                 }
-                //else
-                //{
-                //if (paciente != null)
-                //{
-                //    paciente.IdUsuarioRegistro = Logueado.idUsuario;
-                //paciente.UbigeoActual = new Model.Ubigeo();
-                //paciente.UbigeoActual.Id = "140134";
-                //paciente.UbigeoReniec = new Model.Ubigeo();
-                //paciente.UbigeoReniec.Id = "140134";
-                //paciente.Genero = 1;
-                //paciente.UbigeoReniec = new Model.Ubigeo();
-                //paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
-                //    res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
-                //}
-                //}
             }
             else
             {
@@ -171,6 +167,7 @@ namespace NetLab.Controllers
                 pacienteCovid.otroSeguroSalud = paciente.otroSeguroSalud;
                 pacienteCovid.idPais = paciente.idPais;
                 pacienteCovid.NombrePais = paciente.NombrePais;
+                pacienteCovid.cola = _repo.ExistePacienteColaEnEspera(paciente.IdPaciente);
             }
             //IEnumerable<Paciente> c = (IEnumerable<Paciente>)pacienteCovid;
 

@@ -4429,6 +4429,7 @@
     <Content Include="img\iconos_menu\consultas.png" />
     <Content Include="img\iconos_menu\control_calidad.png" />
     <Content Include="img\iconos_menu\default.png" />
+    <Content Include="img\iconos_menu\DNI.png" />
     <Content Include="img\iconos_menu\dog.ico" />
     <Content Include="img\iconos_menu\edicion.png" />
     <Content Include="img\iconos_menu\GeneradordeQR.png" />
@@ -4480,6 +4481,7 @@
     <Content Include="img\iconos_menu\reportes32.png" />
     <Content Include="img\iconos_menu\resultados_online.png" />
     <Content Include="img\iconos_menu\Semaforo.png" />
+    <Content Include="img\iconos_menu\sinDNI.png" />
     <Content Include="img\iconos_menu\TipodeMuestra.png" />
     <Content Include="img\iconos_menu\tubo.ico" />
     <Content Include="img\iconos_menu\users.ico" />
@@ -6390,6 +6392,7 @@
     <Content Include="Views\Entomologia\_IdentifiicacionTaxonomica.cshtml" />
     <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\Index.cshtml" />
     <Content Include="Views\RegistroPaciente\Index.cshtml" />
+    <Content Include="Views\RegistroPaciente\BandejaCola.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

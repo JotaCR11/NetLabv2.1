@@ -1,16 +1,35 @@
-﻿
-@{
+﻿@{
+    ViewBag.Title = "Registro y Recepción de Pacientes PUNTOS COVID";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
 }
-
-<div class="btn-group">
-    <button id="registrocondni" class="btn btn-default btn-lg" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-        Registro con DNI <span class="caret"></span>
-    </button>
-
-    <button id="registrosindni" class="btn btn-default btn-lg" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-        Registro sin DNI <span class="caret"></span>
-    </button>
+<div class="jumbotron">
+    <h1 style="text-align:center">REGISTRO DE ATENCIÓN AL PACIENTE</h1>
+    <hr />
+    <label id="respuesta"></label>
 </div>
+
+<div class="row">
+    <div class="col-sm-6 text-center">
+        <button id="registrocondni" class="btn btn-default" type="button" data-toggle="modal" data-target="#RegistroConDni">
+            <img src="~/img/iconos_menu/DNI.png" />
+        </button>
+    </div>
+    <div class="col-sm-6 text-center">
+        <button id="registrosindni" class="btn btn-default" type="button" data-toggle="modal" data-target="#RegistroSinDni">
+            <img src="~/img/iconos_menu/sinDNI.png" />
+        </button>
+    </div>
+</div>
+@*<div class="btn-group">
+    <button id="registrocondni" class="btn btn-default btn-lg" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                 Registro con DNI <span class="caret"></span>
+             </button>
+
+             <button id="registrosindni" class="btn btn-default btn-lg" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                 Registro sin DNI <span class="caret"></span>
+             </button>
+         </div>*@
 
 <div id="divcondni" style="display:none;">
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
@@ -28,14 +47,6 @@
     </div>
 
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-        <div class="col-md-1">
-            <button type="button" class="btn btn-default" id="btnBuscar">
-                <span class="glyphicon glyphicon-plus-sign">Buscar</span>
-            </button>
-        </div>
-    </div>
-
-    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
         <button class="btn btn-primary btn-lg col-xs-offset-10" id="btnGuardarc" value="Guardar"> <span class="fa fa-floppy-o "></span> Guardar</button>
     </div>
 </div>
@@ -44,7 +55,7 @@
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
         @Html.Label("Tipo documento ", new { @class = "-label- col-xs-12 col-sm-12 col-md-1 col-lg-1" })
         <div class="col-md-3">
-            @Html.DropDownList("tipoDocumento", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control" })
+            @Html.DropDownList("tipoDocumentoSinDNI", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "form-control" })
         </div>
     </div>
 
@@ -67,47 +78,135 @@
     </div>
 </div>
 
-    @section Scripts {
-        <script type="text/javascript">
-            $(document).ready(function () {
-                $("#registrocondni").click(function () {
-                    $("#divcondni").show();
-                    $("#divsindni").hide();
-                });
+<div class="modal small fade" id="RegistroConDni" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
 
-                $("#registrosindni").click(function () {
-                    $("#divsindni").show();
-                    $("#divcondni").hide();
-                });
-            });
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="col-sm-6">
+                    @*@Html.TextBox("dni", string.Empty, new { @class = "form-control", placeholder = "INGRESAR EL NRO DE DNI", maxlength = 8, type = "search" })*@
+                    <input class="form-control" type="text" placeholder="Ingresar el Nro de DNI" name="nroDocumento" id="nroDocumento" maxlength="8" required>
+                </div>
 
-            $("#btnGuardarc").click(function () {
-                var nrodocumento = $('#dni').val();
-                var preferencial = $("#preferencial").is(":checked");
-                $.ajax({
-                    url: URL_BASE + "RegistroPaciente/RegistrarConDNI",
-                    cache: false,
-                    method: "POST",
-                    data: { nrodocumento: nrodocumento, preferencial: preferencial },
-                    success: function (response) {
-                        console.log("response con dni: ", response);
-                    },
-                });
-            });
+                <div class="col-sm-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="chkpreferencial" name="chkpreferencial" />
+                        <label class="form-check-label" for="chkpreferencial">Atención Perferencial?</label>
+                    </div>
+                    @*@Html.CheckBox("preferencial", false, new { @class = "form-control" })*@
 
-            $("#btnGuardars").click(function () {
-                var tipodocumento = $('#tipoDocumento').val();
-                var nrodocumento = $('#nrodocumento').val();
-                var preferencial = $("#preferencial").is(":checked");
-                $.ajax({
-                    url: URL_BASE + "RegistroPaciente/RegistrarSinDNI",
-                    cache: false,
-                    method: "POST",
-                    data: { tipodocumento: tipodocumento, nrodocumento: nrodocumento, preferencial: preferencial },
-                    success: function (response) {
-                        console.log("response sin dni: ", response);
-                    },
-                });
+                </div>
+            </div>
+
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="btnGuardarc" name="btnGuardarc" onclick="Grabarc()">Guardar</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="modal small fade" id="RegistroSinDni" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            @Html.Label("Tipo documento ", new { @class = "-label- col-sm-12" })
+                            @Html.DropDownList("tipoDocumentoSinDNI", (List<SelectListItem>)ViewBag.tipoDocumentoList, new { @class = "input-sm col-md-12" })
+                        </div>
+                        <div class="col-sm-6">
+                            @Html.Label("Número de documento ", new { @class = "-label- col-sm-12" })
+                            <input class="form-control" type="text" id="nrodocumentoSinDNI" name="nrodocumentoSinDNI" placeholder="Número de documento">
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-sm-12 centered">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="chkpreferencialS" name="chkpreferencialS" />
+                                <label class="form-check-label" for="chkpreferencialS">Atención Perferencial?</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btnGuardars" value="Guardar" onclick="Grabars()">Grabar</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+
+            $('#tipoDocumentoSinDNI').change(function () {
+                console.log($(this).val())
+                alert($(this).val());
             });
-        </script>
-    }
+        });
+
+
+        function getchecked(val) {
+            return val.checked ? '1' : '0';
+        }
+        function Grabarc() {
+            var nrodocumento = $('#nroDocumento').val();
+            $.ajax({
+                url: URL_BASE + "RegistroPaciente/RegistrarConDNI",
+                cache: false,
+                method: "POST",
+                data: { nrodocumento: nrodocumento, preferencial: getchecked(document.getElementById("chkpreferencial")) },
+                success: function (response) {
+                    jConfirm(response, "Alerta!", function (r) {
+                        location.reload();})
+                },
+            });
+        }
+        function Grabars() {
+            alert($('#tipoDocumentoSinDNI option:selected').val());
+            alert($('#tipoDocumentoSinDNI option:selected').text());
+
+
+            alert($('#tipoDocumentoSinDNI').val());
+            alert($('#tipoDocumentoSinDNI').text());
+
+            var tipodocumento = $('#tipoDocumento option:selected').val();
+            var tipodocumentodesc = $('#tipoDocumento  option:selected').text();
+            var nrodocumento = $('#nrodocumentoSinDNI').val();
+            $.ajax({
+                url: URL_BASE + "RegistroPaciente/RegistrarSinDNI",
+                cache: false,
+                method: "POST",
+                data: { tipodocumento: tipodocumento, nrodocumento: nrodocumento, preferencial: getchecked(document.getElementById("chkpreferencialS")), tipoDocumentodesc: tipodocumentodesc },
+                success: function (response) {
+                    jConfirm(response, "Alerta!", function (r) {
+                        location.reload();
+                    })
+                },
+            });
+        }
+    </script>
+}
