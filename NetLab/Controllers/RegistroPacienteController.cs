@@ -94,9 +94,9 @@ namespace NetLab.Controllers
             return respuesta;
         }
 
-        public string RegistrarSinDNI(string tipodocumento, string nrodocumento, int preferencial, string tipoDocumentodesc, string tipoDocumentoSinDNI)
+        public string RegistrarSinDNI(int tipodocumento, string nrodocumento, int preferencial, string tipoDocumentodesc, string tipoDocumentoSinDNI)
         {
-            var idpaciente = _repo.ObtenerIdPacientePorNroDocumento(int.Parse(tipodocumento.ToString()), nrodocumento);
+            var idpaciente = _repo.ObtenerIdPacientePorNroDocumento(tipodocumento, nrodocumento);
             var bpreferencial = preferencial == 1 ? true : false;
             var xPaciente = new Model.Paciente();
             var respuesta = "";
@@ -104,7 +104,7 @@ namespace NetLab.Controllers
             {
                 //registrar paciente
                 xPaciente.IdUsuarioRegistro = Logueado.idUsuario;
-                xPaciente.TipoDocumento = int.Parse(tipodocumento);
+                xPaciente.TipoDocumento = tipodocumento;
                 xPaciente.NroDocumento = nrodocumento;
 
                 xPaciente.UbigeoActual = new Model.Ubigeo { Id = "150101" };
@@ -149,7 +149,8 @@ namespace NetLab.Controllers
         {
             _repo.ActualizarCola(idcola, 2);
 
-            return Json(1, JsonRequestBehavior.AllowGet);
+            //return Json(1, JsonRequestBehavior.AllowGet);
+            return RedirectToAction("ObtenerColaEnEspera");
         }
 
         public ActionResult ObtenerColaEnEspera()

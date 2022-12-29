@@ -44,7 +44,8 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var lista = db.Query<ColaAtencion>().Where(x => x.Estado == 1).OrderBy(x => x.FechaCreacion).ToList();
+                var lista = db.Query<ColaAtencion>().Where(x => x.Estado == 1 && x.Preferencial).OrderBy(x => x.FechaCreacion).ToList();
+                lista.AddRange(db.Query<ColaAtencion>().Where(x => x.Estado == 1 && !x.Preferencial).OrderBy(x => x.FechaCreacion).ToList());
                 return lista;
             }
         }
