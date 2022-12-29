@@ -52,7 +52,7 @@
                 @Html.DisplayFor(modelItem => item.FechaAtendido)
             </td>
             <td>
-                @Html.ActionLink("Atender", "ActualizarColaAtendido", new { id = item.Id })
+                @Html.ActionLink("Atender", "ActualizarColaAtendido", new { idcola = item.Id })
             </td>
         </tr>
     }
