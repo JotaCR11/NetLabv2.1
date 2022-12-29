@@ -9,10 +9,11 @@ namespace Core.Dominio.Interfaces
 {
     public interface IRepositorioOrdenCovid
     {
-        void RegistrarCola(Guid idpaciente, bool preferencial);
+        void RegistrarCola(ColaAtencion xColaAtencion);
         Guid ObtenerIdPacientePorNroDocumento(int tipodocumento, string nrodocumento);
         void ActualizarCola(int idcola, int estado);
         List<ColaAtencion> ObtenerColaEnEspera();
         ColaAtencion ObtenerSiguiente();
+        int ExistePacienteColaEnEspera(Guid idpaciente);
     }
 }

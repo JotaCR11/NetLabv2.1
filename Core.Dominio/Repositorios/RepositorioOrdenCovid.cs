@@ -11,19 +11,11 @@ namespace Core.Dominio.Repositorios
 {
     public class RepositorioOrdenCovid : IRepositorioOrdenCovid
     {
-        public void RegistrarCola(Guid idpaciente, bool preferencial)
+        public void RegistrarCola(ColaAtencion xColaAtencion)
         {
-            var nuevaCola = new ColaAtencion
-            {
-                IdPaciente = idpaciente,
-                Preferencial = preferencial,
-                Estado = 1,
-                FechaCreacion = DateTime.Now
-            };
-
             using (var db = DBContext.GetInstance())
             {
-                db.Insert(nuevaCola);
+                db.Insert(xColaAtencion);
             }
         }
 
@@ -42,23 +34,17 @@ namespace Core.Dominio.Repositorios
             {
                 var cola = db.Query<ColaAtencion>().Where(x => x.Id == idcola).FirstOrDefault();
                 cola.Estado = estado;
-                if(estado == 2)
-                {
-                    cola.FechaEnAtencion = DateTime.Now;
-                }else if(estado == 3)
-                {
-                    cola.FechaAtendido = DateTime.Now;
-                }
+                cola.FechaAtendido = DateTime.Now;
 
                 db.Update(cola);
             }
         }
-
+        // Falta agregar al Establecimiento del usuario de registro
         public List<ColaAtencion> ObtenerColaEnEspera()
         {
             using (var db = DBContext.GetInstance())
             {
-                var lista = db.Query<ColaAtencion>().Where(x => x.Estado == 1).OrderBy(x => x.Id).ToList();
+                var lista = db.Query<ColaAtencion>().Where(x => x.Estado == 1).OrderBy(x => x.FechaCreacion).ToList();
                 return lista;
             }
         }
@@ -68,14 +54,22 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 //obtiene el siguiente en preferencial
-                var siguienteencola = db.Query<ColaAtencion>().Where(x => x.Estado == 1 && x.Preferencial).OrderBy(x => x.Id).FirstOrDefault();
+                
+                var siguienteencola = db.Query<ColaAtencion>().Where(x => x.Estado == 1 && x.Preferencial).OrderBy(x => x.FechaCreacion).FirstOrDefault();
                 if(siguienteencola == null)
                 {
                     //si no hay mas preferencial, trae el siguiente
-                    siguienteencola = db.Query<ColaAtencion>().Where(x => x.Estado == 1).OrderBy(x => x.Id).FirstOrDefault();
+                    siguienteencola = db.Query<ColaAtencion>().Where(x => x.Estado == 1).OrderBy(x => x.FechaCreacion).FirstOrDefault();
                 }
 
                 return siguienteencola;
+            }
+        }
+        public int ExistePacienteColaEnEspera(Guid idpaciente)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<ColaAtencion>().Where(x => x.IdPaciente == idpaciente && x.Estado == 1).Count();
             }
         }
     }

@@ -1,7 +1,10 @@
-﻿using BusinessLayer.Compartido;
+﻿using BusinessLayer;
+using BusinessLayer.Compartido;
 using BusinessLayer.Compartido.Enums;
 using Core.Dominio.Interfaces;
 using Core.Dominio.Repositorios;
+using Core.Modelo;
+using Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,7 +29,7 @@ namespace NetLab.Controllers
         {
             var listaBl = new ListaBl();
             var tipoDocumentoList = new List<SelectListItem>();
-            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
+            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle.Where(a => a.IdDetalleLista == 2 || a.IdDetalleLista == 3 || a.IdDetalleLista == 8 || a.IdDetalleLista == 9 || a.IdDetalleLista == 10 || a.IdDetalleLista == 11))
                 tipoDocumentoList.Add(new SelectListItem
                 {
                     Text = itemDetalle.Glosa,
@@ -38,54 +41,113 @@ namespace NetLab.Controllers
             return View();
         }
 
-        public ActionResult RegistrarConDNI(string nrodocumento, bool preferencial)
+        public string RegistrarConDNI(string nrodocumento, int preferencial)
         {
             var idpaciente = _repo.ObtenerIdPacientePorNroDocumento(1, nrodocumento);
-            if(idpaciente == Guid.Empty)
-            {
-                //registrar paciente
-
-                //registrar cola
-                _repo.RegistrarCola(idpaciente, preferencial);
-            }
-            else
-            {
-                //registrar cola
-                _repo.RegistrarCola(idpaciente, preferencial);
-            }
-
-            return Json(1, JsonRequestBehavior.AllowGet);
-        }
-
-        public ActionResult RegistrarSinDNI(int tipodocumento, string nrodocumento, bool preferencial)
-        {
-            var idpaciente = _repo.ObtenerIdPacientePorNroDocumento(tipodocumento, nrodocumento);
+            var paciente = new Model.Paciente();
+            var bpreferencial = preferencial == 1 ? true : false;
+            var respuesta = "";
             if (idpaciente == Guid.Empty)
             {
                 //registrar paciente
-
-                //registrar cola
-                _repo.RegistrarCola(idpaciente, preferencial);
+                paciente.NroDocumento = nrodocumento;
+                var reniecPaciente = new PacienteBl().getReniec(paciente);
+                if (reniecPaciente != null)//si existe en reniec
+                {
+                    reniecPaciente.IdUsuarioRegistro = Logueado.idUsuario;
+                    reniecPaciente.TipoDocumento = 1;
+                    reniecPaciente.UbigeoActual = new Model.Ubigeo { Id = reniecPaciente.UbigeoReniec.Id };
+                    reniecPaciente.IdPaciente = new PacienteBl().InsertPaciente(reniecPaciente);
+                    //registrar cola
+                    var nuevaCola = new ColaAtencion
+                    {
+                        IdPaciente = reniecPaciente.IdPaciente,
+                        Preferencial = bpreferencial,
+                        Estado = 1,
+                        FechaCreacion = DateTime.Now,
+                        nroDocumento = nrodocumento,
+                        tipoDocumento = "DNI"
+                    };
+                    _repo.RegistrarCola(nuevaCola);
+                }
+                else
+                {
+                    respuesta = "Sin Respuesta de RENIEC, por favor volver a intentar.";
+                }
             }
             else
             {
                 //registrar cola
-                _repo.RegistrarCola(idpaciente, preferencial);
+                var nuevaCola = new ColaAtencion
+                {
+                    IdPaciente = idpaciente,
+                    Preferencial = bpreferencial,
+                    Estado = 1,
+                    FechaCreacion = DateTime.Now,
+                    nroDocumento = nrodocumento,
+                    tipoDocumento = "DNI"
+                };
+                _repo.RegistrarCola(nuevaCola);
+                respuesta = "Registro Exitoso.";
             }
 
-            return Json(1, JsonRequestBehavior.AllowGet);
+            return respuesta;
         }
 
-        public ActionResult ActualizarColaEnAtencion(int idcola)
+        public string RegistrarSinDNI(string tipodocumento, string nrodocumento, int preferencial, string tipoDocumentodesc, string tipoDocumentoSinDNI)
+        {
+            var idpaciente = _repo.ObtenerIdPacientePorNroDocumento(int.Parse(tipodocumento.ToString()), nrodocumento);
+            var bpreferencial = preferencial == 1 ? true : false;
+            var xPaciente = new Model.Paciente();
+            var respuesta = "";
+            if (idpaciente == Guid.Empty)
+            {
+                //registrar paciente
+                xPaciente.IdUsuarioRegistro = Logueado.idUsuario;
+                xPaciente.TipoDocumento = int.Parse(tipodocumento);
+                xPaciente.NroDocumento = nrodocumento;
+
+                xPaciente.UbigeoActual = new Model.Ubigeo { Id = "150101" };
+                xPaciente.UbigeoReniec = new Model.Ubigeo { Id = "150101" };
+
+                xPaciente.IdPaciente = new PacienteBl().InsertPaciente(xPaciente);
+                //devolver idPaciente
+            }
+
+            //registrar cola
+            if (xPaciente.IdPaciente == Guid.Empty)
+            {
+                respuesta = "Error al registrar los datos del paciente, por favor volver a intentar o comunicarse con el area de soporte.";
+            }
+            else
+            {
+                var nuevaCola = new ColaAtencion
+                {
+                    IdPaciente = xPaciente.IdPaciente,
+                    Preferencial = bpreferencial,
+                    Estado = 1,
+                    FechaCreacion = DateTime.Now,
+                    nroDocumento = nrodocumento,
+                    tipoDocumento = tipoDocumentodesc
+                };
+                _repo.RegistrarCola(nuevaCola);
+                respuesta = "Registro Exitoso.";
+            }
+            
+
+            return respuesta;
+        }
+
+        //public ActionResult ActualizarColaEnAtencion(int idcola)
+        //{
+        //    _repo.ActualizarCola(idcola, 2);
+
+        //    return Json(1, JsonRequestBehavior.AllowGet);
+        //}
+
+        public ActionResult ActualizarColaAtendido(int idcola)
         {
             _repo.ActualizarCola(idcola, 2);
-
-            return Json(1, JsonRequestBehavior.AllowGet);
-        }
-
-        public ActionResult ActualizarColaAtendidon(int idcola)
-        {
-            _repo.ActualizarCola(idcola, 3);
 
             return Json(1, JsonRequestBehavior.AllowGet);
         }
@@ -93,7 +155,8 @@ namespace NetLab.Controllers
         public ActionResult ObtenerColaEnEspera()
         {
             var lista = _repo.ObtenerColaEnEspera();
-            return Json(lista, JsonRequestBehavior.AllowGet);
+            return View("BandejaCola",lista);
+            //return Json(lista, JsonRequestBehavior.AllowGet);
         }
 
         public ActionResult ObtenerSiguienteEnCola()
