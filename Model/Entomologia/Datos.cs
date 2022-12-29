@@ -79,4 +79,7 @@ namespace Model.Entomologia
         public string localidad { get; set; }
         public string Estado { get; set; }
     }
+
+    //[Serializable]
+    //public class Orden
 }

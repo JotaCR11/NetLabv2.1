@@ -101,39 +101,23 @@
                 </th>
             </tr>
         </thead>
-        @foreach (var item in Model)
-        {
-            <tr>
-                @item.codigoOrden
-            </tr>
-            <tr>
-                @item.codigoMuestra
-            </tr>
-            <tr>
-                @item.nroOficio
-            </tr>
-            <tr>
-                @item.eessEnvio
-            </tr>
-            <tr>
-                @item.localidad
-            </tr>
-            <tr>
-                @item.totalVectores
-            </tr>
-            <tr>
-                @item.fechaRegistro
-            </tr>
-            <tr>
-                @item.fechaIngresoINS
-            </tr>
-            <tr>
-                @item.fechaRecepcionINS
-            </tr>
-            <tr>
-                @item.Estado
-            </tr>
-        }
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td> @item.codigoOrden</td>
+                    <td>@item.codigoMuestra</td>
+                    <td> @item.nroOficio</td>
+                    <td> @item.eessEnvio</td>
+                    <td> @item.localidad</td>
+                    <td>  @item.totalVectores</td>
+                    <td> @item.fechaRegistro</td>
+                    <td> @item.fechaIngresoINS</td>
+                    <td> @item.fechaRecepcionINS</td>
+                    <td>  @item.Estado</td>
+                </tr>
+            }
+        </tbody>
     </table>
 }
 

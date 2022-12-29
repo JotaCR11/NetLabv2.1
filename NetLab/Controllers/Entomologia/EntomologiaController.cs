@@ -189,10 +189,10 @@ namespace NetLab.Controllers
             var codigoOrdenF = codigoOrden.Trim();
             var nroOficioA = nroOficio.Trim();
             var idLaboratorio = EstablecimientoSeleccionado?.IdEstablecimiento ?? 0;
-            var data = new List<BandejaOrden>();
+            var data = new List<BandejaOrdenResultado>();
             try
             {
-                data = new EntomologiaBl().ListarOrdenes(codigoOrdenF, nroOficioA, fechaDesdeA, fechaHastaA);
+                data = new EntomologiaBl().ListarOrdenesResultado(codigoOrdenF, nroOficioA, fechaDesdeA, fechaHastaA);
             }
             catch (Exception ex)
             {
@@ -202,12 +202,21 @@ namespace NetLab.Controllers
         }
 
         [HttpPost]
-        public ActionResult RegistrarOrdenEntomologia(string id)
+        public ActionResult RegistrarOrdenEntomologia(string id, string hddDatoEESSOrigen)
         {
             var data = new List<BandejaOrden>(); 
             var fechaDesdeA = new DateTime();
             var fechaHastaA = new DateTime();
             var codigoOrdenGenerado = new OrdenBl().GenerarCodigoOrden(int.Parse(hddDatoEESSOrigen));
+
+
+//            @codigoOrden varchar(10),
+//@nroOficio varchar(100),
+//@idEstablecimientoOrigen int,
+//@idEstablecimientoEnvio int,
+//@totalVectores int ,
+//@fechaIngresoINS datetime,
+//@idUsuarioRegistro datetime
             try
             {
                 data = new EntomologiaBl().ListarOrdenes("", "", fechaDesdeA, fechaHastaA);
@@ -217,6 +226,54 @@ namespace NetLab.Controllers
                 throw ex;
             }
             return View("BandejaOrden", data);
+        }
+        [HttpGet]
+        public ActionResult RegistrarIdentificacion(string codigoOrden)
+        {
+            var dataBl = new EntomologiaBl();
+            var tipoColeccionList = new List<SelectListItem>();
+            var tipoVectorList = new List<SelectListItem>();
+            var EstadoVectorList = new List<SelectListItem>();
+            var especieList = new List<SelectListItem>();
+
+            dataBl.DatosGenerales((int)Tipo.TipoVector).tipoVector.ForEach(s =>
+            {
+                tipoVectorList.Add(new SelectListItem
+                {
+                    Text = s.descripcion,
+                    Value = Convert.ToString(s.idTipoVector)
+                });
+            });
+            dataBl.DatosGenerales((int)Tipo.TipoColeecion).tipoColeccion.ForEach(x =>
+            {
+                tipoColeccionList.Add(new SelectListItem
+                {
+                    Text = x.descripcion,
+                    Value = Convert.ToString(x.idTipoColeccion)
+                });
+            });
+            dataBl.DatosGenerales((int)Tipo.EstadoVector).estadoVector.ForEach(x =>
+            {
+                EstadoVectorList.Add(new SelectListItem
+                {
+                    Text = x.descripcion,
+                    Value = Convert.ToString(x.idEstadoVector)
+                });
+            });
+            dataBl.DatosGenerales((int)Tipo.IdentificacionTaxonomica).especie.ForEach(x =>
+            {
+                especieList.Add(new SelectListItem
+                {
+                    Text = x.descripcion,
+                    Value = Convert.ToString(x.idEspecie)
+                });
+            });
+
+            ViewBag.TipoColeccion = tipoColeccionList;
+            ViewBag.Estadio = tipoVectorList;
+            ViewBag.EstadoVector = EstadoVectorList;
+            ViewBag.Especie = especieList;
+            return PartialView("_IdentifiicacionTaxonomica",null);
         }
     }
 }
