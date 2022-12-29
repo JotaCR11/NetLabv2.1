@@ -103,7 +103,7 @@ namespace DataLayer
                     }).ToList();
         }
 
-        public List<BandejaOrden> ListarOrdenResultado(string codigoOrden, string nroOficio, DateTime fechaInicio, DateTime fechaFin)
+        public List<BandejaOrdenResultado> ListarOrdenResultado(string codigoOrden, string nroOficio, DateTime fechaInicio, DateTime fechaFin)
         {
             var objCommand = GetSqlCommand("Entomologia.ListarOrdenResultadoEntomologia");
             InputParameterAdd.Varchar(objCommand, "codigoOrden", codigoOrden);
@@ -114,7 +114,7 @@ namespace DataLayer
             DataTable dt = Execute(objCommand);
 
             return (from DataRow row in dt.Rows
-                    select new BandejaOrden
+                    select new BandejaOrdenResultado
                     {
                         codigoOrden = Converter.GetString(row, "codigoOrden"),
                         nroOficio = Converter.GetString(row, "nroOficio"),

@@ -1,4 +1,4 @@
-﻿@*@model PagedList.IPagedList<Model.Entomologia.Orden>*@
+﻿@model IEnumerable<Model.Entomologia.BandejaOrdenResultado>
 @using PagedList.Mvc;
 @using NetLab.Helpers;
 @{
@@ -11,7 +11,7 @@
 
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 <link rel="stylesheet" href="~/Content/font-awesome.css">
-@using (Html.BeginForm("BusquedaOrdenEntomologia", "Entomologia", FormMethod.Post))
+@using (Html.BeginForm("BusquedaOrdenResultadoEntomologia", "Entomologia", FormMethod.Post))
 {
     <fieldset class="default">
         <legend class="default">Identificación Taxonómica</legend>
@@ -59,4 +59,64 @@
             </div>
         </div>
     </fieldset>
+}
+
+@if (Model != null && Model.Count() > 0)
+{
+    <table class="table table-responsive table-bordered" id="dtOrden">
+        <thead>
+            <tr>
+                <th>
+                    Codigo Orden
+                </th>
+                <th>
+                    Codigo Muestra
+                </th>
+                <th>
+                    Nro Oficio
+                </th>
+                <th>
+                    Establecimiento Envío
+                </th>
+                <th>
+                    Localidad
+                </th>
+                <th>
+                    Total Vectores
+                </th>
+                <th>
+                    Fecha Registro Orden
+                </th>
+                <th>
+                    Fecha Ingreso INS
+                </th>
+                <th>
+                    Estado
+                </th>
+
+                <th>
+                    Registrar Identificación Tax.
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td> @item.codigoOrden</td>
+                    <td> @item.codigoMuestra</td>
+                    <td> @item.nroOficio</td>
+                    <td> @item.eessEnvio</td>
+                    <td> @item.localidad</td>
+                    <td> @item.totalVectores</td>
+                    <td> @item.fechaRegistro</td>
+                    <td> @item.fechaIngresoINS</td>
+                    <td> @item.Estado</td>
+                    <td>
+                        @Html.ActionLink(" ", "RegistrarIdentificacion", new { codigoOrden = item.codigoOrden }, new { @class = "btn btn-default btn-block fa fa-forumbee", @title = "Registrar Identificación Tax." })                       
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
 }

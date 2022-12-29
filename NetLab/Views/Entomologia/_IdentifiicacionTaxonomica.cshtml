@@ -1,14 +1,18 @@
 ﻿@model Model.Entomologia.Orden
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="~/Content/bootstrapValidator.min.css" />
-<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
 <style>
     .divfont {
         font-size: 1.875em
     }
 </style>
-<form id="frmResultadoEntomologia" runat="server" method="post">
-    <div id="divSeguimientoOrden" class="form-horizontal">
+
+@using (Html.BeginForm("RegistroTaxonomico", "Entomologia", FormMethod.Post, new { @id = "formRegistroTaxonomia" }))
+{
+    @Html.AntiForgeryToken()
+
+    @*<div id="divSeguimientoOrden" class="form-horizontal">
         <table class="table table-primary" id="tbIdentificacionOrden">
             <thead style="text-align:center">
                 <tr>
@@ -26,7 +30,7 @@
             <tbody id="tbIdentificacionOrden">
             </tbody>
         </table>
-    </div>
+    </div>*@
     <div id="divDatosGenerales" class="form-horizontal">
         <div class="form-group">
             @Html.Label("Localidad de Envio:", htmlAttributes: new { @class = "control-label col-md-2" })
@@ -37,7 +41,7 @@
                 @*<input type="button" name="btnAgregarLocalidad" id="btnAgregarLocalidad" class="btn-success" value="Nueva Localidad" />*@
 
                 <button type="button" class="btn btn-primary" onclick="AgregarLocalidad();" data-toggle="modal" data-target="#NuevaLocalidad">
-                    <span class="glyphicon glyphicon-barcode"></span> Agregar Localidad
+                    <span class="glyphicon glyphicon-barcode"></span>   Agregar Localidad
                 </button>
             </div>
         </div>
@@ -121,47 +125,52 @@
             </div>
         </div>
         <div class="form-group">
-
+            <div class="d-flex justify-content-center">
+                <button type="button" class="btn btn-success btn-sm" id="btnGuardar">
+                    Guardar
+                </button>
+            </div>
         </div>
     </div>
+    <div class="modal Adapterscreen-modal fade" id="NuevaLocalidad" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" style="width:55%;">
+            <div class="modal-content modal-dialog-centered" role="document">
 
-</form>
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+                </div>
 
-<div class="modal Adapterscreen-modal fade" id="NuevaLocalidad" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog" style="width:55%;">
-        <div class="modal-content modal-dialog-centered" role="document">
+                <!-- Modal body -->
+                <div id="DatoLocalidad" class="modal-body">
+                    <fieldset class="default">
+                        <legend class="default">Nueva Localidad</legend>
+                        <div class="div-row">
+                            @Html.Label("Localidad:", htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-sm-4">
+                                @Html.TextBox("nuevaLocalidad", (string)ViewBag.LocalidadEnvio, new { @class = "form-control", placeholder = "Localidad", required = "required" })
+                            </div>
+                            <div class="col-sm-2">
+                                <button id="btnAgregarLocalidad" name="btnAgregarLocalidad" class="btn btn-info" onclick="GuardarLocalidad()" title="">
+                                    <span class="glyphicon glyphicon-download "></span> GUARDAR
+                                </button>
+                            </div>
 
-            <!-- Modal Header -->
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
-            </div>
-
-            <!-- Modal body -->
-            <div id="DatoLocalidad" class="modal-body">
-                <fieldset class="default">
-                    <legend class="default">Nueva Localidad</legend>
-                    <div class="div-row">
-                        @Html.Label("Localidad:", htmlAttributes: new { @class = "control-label col-md-2" })
-                        <div class="col-sm-4">
-                            @Html.TextBox("nuevaLocalidad", (string)ViewBag.LocalidadEnvio, new { @class = "form-control", placeholder = "Localidad", required = "required" })
                         </div>
-                        <div class="col-sm-2">
-                            <button id="btnAgregarLocalidad" name="btnAgregarLocalidad" class="btn btn-info" onclick="GuardarLocalidad()" title="">
-                                <span class="glyphicon glyphicon-download "></span> GUARDAR
-                            </button>
-                        </div>
+                    </fieldset>
+                </div>
 
-                    </div>
-                </fieldset>
+                <br />
+                <!-- Modal footer-->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+                </div>
+
             </div>
-
-            <br />
-            <!-- Modal footer-->
-            <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
-            </div>
-
         </div>
     </div>
-</div>
+}
+
+
+
