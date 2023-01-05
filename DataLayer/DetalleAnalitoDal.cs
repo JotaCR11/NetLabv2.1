@@ -166,7 +166,8 @@ namespace DataLayer
                         IdAnalitoOpcionParent = Converter.GetString(dr, "idOpcionParent").ToString().TrimEnd(),
                         Tipo = Converter.GetInt(dr, "tipo"),
                         idAnalitoCabeceraVariable = Converter.GetInt(dr, "idAnalitoCabeceraVariable"),
-                        visible = Converter.GetBool(dr, "visible")
+                        visible = Converter.GetBool(dr, "visible"),
+                        Unidad = Converter.GetString(dr,"Unidad")
                     }).ToList();
                 }
 

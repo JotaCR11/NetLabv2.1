@@ -1370,8 +1370,11 @@ function crearVista(rpta) {
             contenido += lista[i]["Unidad"];
             contenido += "</td>";
             contenido += "<td>";
-            contenido += lista[i]["ValorReferencia"];
-            contenido += "</td>";
+            //contenido += lista[i]["ValorReferencia"];
+            //contenido += "</td>";
+            contenido += "<input type='text' name='ValorReferencia[]' class='form-control input ValorReferencia' value= '";
+            contenido += lista[i]["ValorReferencia"] == '' ? "" : lista[i]["ValorReferencia"];
+            contenido += "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + "'></td>";
             contenido += "</tr>";
             //}
         }
