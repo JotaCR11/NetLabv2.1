@@ -48,7 +48,8 @@
         public enum PEEDEnfermedad
         {
             Malaria = 1005682,
-            Covid = 1005680//Enf. Respiratoria (ER) ... si se crea peed para otra ER, cambiar estrategia
+            Covid = 1005680,//Enf. Respiratoria (ER) ... si se crea peed para otra ER, cambiar estrategia
+            Bioquimica = 1005684
         }
 
         public enum GenOpciones

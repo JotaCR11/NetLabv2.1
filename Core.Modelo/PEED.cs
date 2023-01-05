@@ -147,6 +147,7 @@ namespace Core.Modelo
             public string OtrosKitExtraccion { get; set; }
             public string OtrosKitAmplificacion { get; set; }
             public DateTime? FechaFinRegistro { get; set; }
+            public DateTime? FechaInicioRegistro { get; set; }
             public int Version { get; set; }
             [Ignore]
             public DateTime? FechaRecepcion { get; set; }
@@ -533,6 +534,85 @@ namespace Core.Modelo
             public string[] data { get; set; }
             public string backgroundColor { get; set; }
         }
+
+
+
+
+        [PrimaryKey("idMaterialBioquimica", AutoIncrement = true)]
+        public class PEEDMaterialBioquimica
+        {
+            public int idMaterialBioquimica { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
+            public PEEDPanel Panel { get; set; }
+            [ForeignKey("IdPanel")]
+            public int IdPanel { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string Respuesta { get; set; }
+            public int idAnalito { get; set; }
+            public int idAnalizador { get; set; }
+            public int idReactivo { get; set; }
+            public int idMetodo { get; set; }
+            public int Estado { get; set; }
+            public DateTime? FechaRegistro { get; set; }
+            public int UsuarioRegistro { get; set; }
+        }
+        [PrimaryKey("idAnalito", AutoIncrement = true)]
+        public class PEEDAnalito
+        {
+            public int idAnalito { get; set; }
+            public string nombreAnalito { get; set; }
+            public int activo { get; set; }
+            public int idUsuarioRegistro { get; set; }
+            public DateTime? fechaRegistro { get; set; }
+        }
+        public class PEEDAnalizador
+        {
+            public int idAnalizador { get; set; }
+            public string nombreAnalizador { get; set; }
+            public int activo { get; set; }
+            public int idUsuarioRegistro { get; set; }
+            public DateTime? fechaRegistro { get; set; }
+
+        }
+        public class PEEDReactivo : PEEDBase
+        {
+            public int idReactivo { get; set; }
+            public string nombreReactivo { get; set; }
+            public int activo { get; set; }
+        }
+        public class PEEDMetodo : PEEDBase
+        {
+            public int idMetodo { get; set; }
+            public string nombreMetodo { get; set; }
+            public int activo { get; set; }
+        }
+        [PrimaryKey("IdPanelLaboratorioMaterialBioquimica", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioMaterialBioquimica : PEEDBase
+        {
+            public int IdPanelLaboratorioMaterialBioquimica { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            //Material Evaluador - para obtener la relacion entre evaluador y evaluado
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterialBioquimica", ReferenceMemberName = "IdMaterialBioquimica")]
+            public PEEDMaterialBioquimica MaterialEvaluador { get; set; }
+            [ForeignKey("idMaterialBioquimica")]
+            public int idMaterialBioquimica { get; set; }
+
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public DateTime? FechaRegistroEvaluado { get; set; }
+            public int UsuarioRegistroEvaluado { get; set; }
+            public string Respuesta { get; set; }
+            public int idAnalitoEvaluado { get; set; }
+            public int idAnalizadorEvaluado { get; set; }
+            public int idReactivoEvaluado { get; set; }
+            public int idMetodoEvaluado { get; set; }
+        }
     }
 
     public class VMPEED
@@ -816,11 +896,12 @@ namespace Core.Modelo
             public int LaboratorioEvaluado { get; set; }
         }
 
-        public class PEEDPanelLaboratorioVM:PEED.PEEDBase
+        public class PEEDPanelLaboratorioVM : PEED.PEEDBase
         {
             public int Ordenamiento { get; set; }
             public string NroCodigo { get; set; }
             public int IdLaboratorioEvaluado { get; set; }
+            public DateTime? FechaInicioRegistro { get; set; }
             public DateTime? FechaFinRegistro { get; set; }
             public int Version { get; set; }
         }
@@ -864,5 +945,138 @@ namespace Core.Modelo
             public string ruta { get; set; }
             public virtual List<ResulatdoAnterior> LstResulatdoAnterior { get; set; }
         }
+        //Falta afinar
+        public class PEEDBioquimicaResultados
+        {
+            public string CodigoMuestra { get; set; }
+            public string PanelResultado { get; set; }
+            public string PanelCtRdRp { get; set; }
+            public string PanelCtS { get; set; }
+            public string PanelCtORF1ab { get; set; }
+            public string PanelCtE { get; set; }
+            public string PanelCtN { get; set; }
+            public string PanelCtControlInternoEn { get; set; }
+            public string PanelCtControlInternoEx { get; set; }
+            public string EvaluadoResultado { get; set; }
+            public string EvaluadoCtRdRp { get; set; }
+            public string EvaluadoCtS { get; set; }
+            public string EvaluadoCtORF1ab { get; set; }
+            public string EvaluadoCtE { get; set; }
+            public string EvaluadoCtN { get; set; }
+            public string EvaluadoCtControlInternoEn { get; set; }
+            public string EvaluadoCtControlInternoEx { get; set; }
+        }
+
+        public class PEEDPanelLaboratorioBioquimicaVM : PEED.PEEDBase
+        {
+            public int Ordenamiento { get; set; }
+            public string NroCodigo { get; set; }
+            public int IdLaboratorioEvaluado { get; set; }
+            public DateTime? FechaInicioRegistro { get; set; }
+            public DateTime? FechaFinRegistro { get; set; }
+            public int Version { get; set; }
+        }
+        public class PEEDPanelBioquimicaLaboratorio : PEED.PEEDBase
+        {
+            public int IdPanelLaboratorio { get; set; }
+            //
+            //[Reference(ReferenceType.OneToOne, ColumnName = "IdLaboratorioEvaluado", ReferenceMemberName = "IdLaboratorio")]
+            //public PEEDLaboratorio LaboratorioEvaluado { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdLaboratorioEvaluado", ReferenceMemberName = "IdEstablecimiento")]
+            public Establecimiento LaboratorioEvaluado { get; set; }
+
+            [ForeignKey("IdLaboratorioEvaluado")]
+            public int IdLaboratorioEvaluado { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
+            public PEEDPanel Panel { get; set; }
+
+            [ForeignKey("IdPanel")]
+            public int IdPanel { get; set; }
+
+            public EstadoEvaluacion EstadoEvaluacion { get; set; }
+            public int Estado { get; set; }//1 activo - 0 inactivo
+            public DateTime? FechaInicio { get; set; }
+            public DateTime? FechaFinalizacion { get; set; }
+            public int UsuarioFinalizacion { get; set; }
+            public string Analista { get; set; }
+            public string ResponsableLabDiagnostico { get; set; }
+            public string ResponsableLabReferenciaRegional { get; set; }
+           
+            public DateTime? FechaFinRegistro { get; set; }
+            public int Version { get; set; }
+            [Ignore]
+            public DateTime? FechaRecepcion { get; set; }
+            [Ignore]
+            public string FechaFinRegistroString
+            {
+                get
+                {
+                    return FechaFinRegistro.HasValue ? FechaFinRegistro.Value.ToString("dd/MM/yyyy") : string.Empty;
+                }
+                set { }
+            }
+            [Ignore]
+            public string FechaInicioString
+            {
+                get
+                {
+                    return FechaInicio.HasValue ? FechaInicio.Value.ToString("dd/MM/yyyy") : string.Empty;
+                }
+                set { }
+            }
+            [Ignore]
+            public string MensajeFechaFin
+            {
+                get
+                {
+                    if (FechaFinRegistro.HasValue)
+                    {
+                        if (EstadoEvaluacion != EstadoEvaluacion.Finalizado)
+                        {
+                            var dias = (FechaInicio.Value - FechaFinRegistro.Value).TotalDays;
+                            if (dias >= 0)
+                            {
+                                return $"Quedan {dias} día(s) para la fecha límite de registro de resultados.";
+                            }
+                            else
+                            {
+                                return $"La fecha límite de registro de resultados culminó hace {dias} días.";
+                            }
+                        }
+                        else { return "Registro Finalizado"; }
+                    }
+                    else
+                    {
+                        return string.Empty;
+                    }
+                }
+                set { }
+            }
+        }
+
+        [PrimaryKey("IdPanelLaboratorioRecepcion", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioRecepcionBioquimica
+        {
+            public int IdPanelLaboratorioRecepcion { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelBioquimicaLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            public int IdUsuarioRecepcion { get; set; }
+            public DateTime FechaRecepcion { get; set; }
+            public int CriterioRecepcion { get; set; }
+            public string Observacion { get; set; }
+            public DateTime FechaRegistro { get; set; }
+            public int IdUsuarioRegistro { get; set; }
+            public DateTime? FechaEdicion { get; set; }
+            public int? IdUsuarioEdicion { get; set; }
+            public PEEDPanelLaboratorioRecepcionBioquimica()
+            {
+                FechaRecepcion = DateTime.Today;
+            }
+        }
+
     }
 }

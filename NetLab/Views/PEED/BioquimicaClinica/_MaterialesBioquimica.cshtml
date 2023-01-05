@@ -1,0 +1,69 @@
+﻿@using Core.Modelo;
+@model List<PEED.PEEDMaterialBioquimica>
+@*<style type="text/css">
+        .textoderecha20padding {
+            text-align: right;
+            padding-right: 20px;
+        }
+    </style>*@
+<div class="table-responsive">
+    <table class="table" id="tblmateriales">
+        <thead>
+            <tr>
+                <th rowspan="2" style="vertical-align:middle;">Nro. Código</th>
+                <th colspan="8">Respuesta</th>
+                @if (!ViewBag.Finalizado)
+                {
+                    <th rowspan="2" style="vertical-align:middle;">Acciones</th>
+                }
+            </tr>
+            <tr>
+                <th>Analito</th>
+                <th>Resultado</th>
+                <th>Equipo</th>
+                <th>Marca Reactivo</th>
+                <th>Nombre Reactivo</th>
+                <th>Metodo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                int indx = 0;
+                foreach (var item in Model)
+                {
+                    indx = indx++;
+                    <tr>
+                        <td style="text-align:center;">@item.NroCodigo</td>
+                        <td style="text-align:center;">@item.idAnalito</td>
+                        <td style="text-align: center;">
+                                <span class="text-primary">@item.Respuesta</span><br />
+                        </td>
+                        <td style="text-align: right;padding-right: 20px;">
+                            @item.idAnalizador
+                        </td>
+                        <td style="text-align: right;padding-right: 20px;">
+                        <td style="text-align: right;padding-right: 20px;">
+                            @item.idReactivo
+                        </td>
+                        <td style="text-align: right;padding-right: 20px;">
+                            @item.idMetodo
+                        </td>
+                         @if (!ViewBag.Finalizado)
+                        {
+                            <td style="text-align: center;">
+                                <a class="btn fa fa-pencil editarmaterialbioquimica" href="" title="Editar Material" data-materialid="@item.idMaterialBioquimica" data-orden="@indx"></a>
+                            </td>
+                        }
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
