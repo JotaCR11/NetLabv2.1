@@ -1,0 +1,97 @@
+﻿
+@using Core.Modelo;
+@model PEED.PEEDPanelLaboratorioRecepcion
+@{
+    ViewBag.Title = "Recepcionar Panel Bioquimica";
+}
+
+<h2 class="text-primary">Recepcionar Panel</h2>
+@using (Html.BeginForm("RecepcionarPanelBioquimica", "PEED", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div style="clear:both;">
+        <fieldset class="default">
+            <legend class="default">
+                <span>@Model.PanelLaboratorio.Panel.Evaluacion.Nombre - @Model.PanelLaboratorio.Panel.NroCodigo @Model.PanelLaboratorio.Panel.Ordenamiento</span>
+            </legend>
+            <div>
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.IdPanelLaboratorio)
+
+                <div class="row">
+                    <div class="col-xs-12 col-md-1">
+                        @Html.Label("Fecha Recepción:")
+                    </div>
+                    <div class="col-xs-10 col-md-5">
+                        <div class="row">
+                            <div class="col-xs-10 col-md-10">
+                                @Html.TextBoxFor(m => m.FechaRecepcion, "{0:dd/MM/yyyy}", new { @class = "form-control input-sm datepickerMaxValue dateOnly", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                            </div>
+                            <div class="obligatorio col-xs-1 col-md-1">
+                                <span>*</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="padding-top:5px;">
+                    <div class="col-xs-12 col-md-1">
+                        @Html.Label("Criterio de Recepción:")
+                    </div>
+                    <div class="col-xs-10 col-md-7">
+                        <div class="row">
+                            <div class="col-xs-12 col-md-12">
+                                @Html.DropDownListFor(m => m.CriterioRecepcion, new List<SelectListItem>
+                                {
+                                    new SelectListItem{ Text="Recepción conforme", Value = "0", Selected = Model.CriterioRecepcion == 0 },
+                                    new SelectListItem{ Text="Envase en mal estado", Value = "1", Selected = Model.CriterioRecepcion == 1 },
+                                    new SelectListItem{ Text="Panel incompleto", Value = "2", Selected = Model.CriterioRecepcion == 2 },
+                                    new SelectListItem{ Text="Tubo vacío", Value = "3", Selected = Model.CriterioRecepcion == 3 },
+                                    new SelectListItem{ Text="Rótulo no legible", Value = "5", Selected = Model.CriterioRecepcion == 5 },
+                                    new SelectListItem{ Text="Muestra derramada", Value = "6", Selected = Model.CriterioRecepcion == 6 }
+                               })
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="col-xs-2 col-md-1">
+                            <div class="obligatorio">
+                                <span>*</span>
+                            </div>
+                        </div>*@
+                </div>
+
+                <div class="row">
+                    <div class="col-xs-12 col-md-1">
+                        @Html.Label("Observación:")
+                    </div>
+                    <div class="col-xs-10 col-md-5">
+                        <div class="row">
+                            <div class="col-xs-10 col-md-10">
+                                <input type="text" class="form-control" id="Observacion" name="Observacion" placeholder="Ingrese observación" />
+                            </div>
+                            @*<div class="obligatorio col-xs-1 col-md-1">
+                                    <span>*</span>
+                                </div>*@
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="padding-top:5px;">
+                    <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                        <button type="submit" id="guardar" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Recepcionar</button>
+                    </div>
+                    @*<div class="col-sm-offset-2 col-xs-6 col-md-1">
+                            <button type="button" value="cancelar" id="btnCancelar" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Cancelar</button>
+                            @Html.bu
+                        </div>*@
+                </div>
+            </div>
+        </fieldset>
+    </div>
+}
+@section Scripts{
+    <script type="text/javascript">
+        $(function () {
+            $(".datepickerMaxValue").setDatePickerWithMaxValue();
+        });
+    </script>
+}

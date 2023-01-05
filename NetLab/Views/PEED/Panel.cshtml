@@ -36,7 +36,7 @@
 </div>
 @section Scripts{
     @Scripts.Render("~/bundles/jqueryalert")
-    <script type="text/javascript">
+<script type="text/javascript">
         $(function () {
             CargarNuevoAgregarPanel();
             ObtenerPaneles(true);
@@ -160,31 +160,37 @@
         function ObtenerMateriales(panelId) {
             $("#divmateriales").hide();
             console.log("IdEstablecimientoUsuario: ", @IdEstablecimientoUsuario);
-            if (@IdEstablecimientoUsuario != 995) {
-                $.ajax({
-                    url: URL_BASE + "PEED/ObtenerMaterialesSoloLectura",
-                    type: 'GET',
-                    contentType: 'application/json',
-                    data: { idPanel: panelId, inicial: true },
-                    success: function (response) {
-                        $("#divmateriales").html(response);
-                        $("#divmateriales").show();
-                    }
-                });
-            }
-            else {
-                $.ajax({
-                    url: URL_BASE + "PEED/ObtenerMaterialesCovidSoloLectura",
-                    type: 'GET',
-                    contentType: 'application/json',
-                    data: { idPanel: panelId, inicial: true },
-                    success: function (response) {
-                        $("#divmateriales").html(response);
-                        $("#divmateriales").show();
-                    }
-                });
+            switch (@IdEstablecimientoUsuario) {
+                case 995:
+                case 23928:
+                    $.ajax({
+                        url: URL_BASE + "PEED/ObtenerMaterialesCovidSoloLectura",
+                        type: 'GET',
+                        contentType: 'application/json',
+                        data: { idPanel: panelId, inicial: true },
+                        success: function (response) {
+                            $("#divmateriales").html(response);
+                            $("#divmateriales").show();
+                        }
+                    });
+                    break;
+                case 997:
+                    $.ajax({
+                        url: URL_BASE + "PEED/ObtenerMaterialesSoloLectura",
+                        type: 'GET',
+                        contentType: 'application/json',
+                        data: { idPanel: panelId, inicial: true },
+                        success: function (response) {
+                            $("#divmateriales").html(response);
+                            $("#divmateriales").show();
+                        }
+                    });
+                    break;
+                case 23893:
+                    break;
+                default:
             }
         }
 
-    </script>
+</script>
 }

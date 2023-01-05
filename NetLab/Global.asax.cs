@@ -68,6 +68,7 @@ namespace NetLab
             // 1. in the templates folder under the standard shared view
             // folder.
             EnhancedViewLocator.AddFolder("views/PEED/Covid");
+            EnhancedViewLocator.AddFolder("views/PEED/BioquimicaClinica");
             EnhancedViewLocator.AddFolder("views/GestionPersonal/Personal");
             EnhancedViewLocator.AddFolder("views/GestionPersonal/Induccion");
 
