@@ -6393,6 +6393,17 @@
     <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\Index.cshtml" />
     <Content Include="Views\RegistroPaciente\Index.cshtml" />
     <Content Include="Views\RegistroPaciente\BandejaCola.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\IngresarResultadosBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\RecepcionarPanelBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\ReporteResultadoBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_EditarMaterialBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_Editar_MaterialBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_Editar_Material_Evaluado_Bioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_Evaluaciones_Registradas_Bioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_MaterialBioquimica_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_MaterialesBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_Materiales_Evaluado_Bioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_ReporteConstanciaBioquimica.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
