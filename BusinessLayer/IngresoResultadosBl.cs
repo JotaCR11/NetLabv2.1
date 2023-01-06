@@ -365,6 +365,13 @@ namespace BusinessLayer
         //        ordenMuestraDal.RechazoFechaRom(nroOficio, idUsuario, idCriterioRechazo);
         //    }
         //}
+        public void RegistroCriterioRechazoOrdenMuestra(CriterioRechazo criterio)
+        {
+            using (var ordenMuestraDal = new OrdenMuestraDal())
+            {
+                ordenMuestraDal.RegistroCriterioRechazoOrdenMuestra(criterio);
+            }
+        }
 
     }
 }
