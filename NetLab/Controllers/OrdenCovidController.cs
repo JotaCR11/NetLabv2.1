@@ -15,11 +15,22 @@ using Model.Temp;
 using Newtonsoft.Json;
 using DataLayer;
 using BusinessLayer.Interfaces;
+using Core.Dominio.Interfaces;
+using Core.Dominio.Repositorios;
 
 namespace NetLab.Controllers
 {
     public class OrdenCovidController : ParentController
     {
+        private IRepositorioOrdenCovid _repo;
+        public OrdenCovidController(IRepositorioOrdenCovid repo)
+        {
+            _repo = repo;
+        }
+        public OrdenCovidController()
+        {
+            _repo = new RepositorioOrdenCovid();
+        }
         public ActionResult RegistroRapidoCovid()
         {
             var listaBl = new ListaBl();
@@ -80,9 +91,9 @@ namespace NetLab.Controllers
 
             List<SelectListItem> tipoMuestraListTmp = new List<SelectListItem>();
 
-            foreach (TipoMuestra tipoMuestra in tipoMuestraBl.GetTiposMuestraByIdExamen(Guid.Parse("C5F591F3-C858-42CA-8CC8-32B42972F13B")))
-                tipoMuestraListTmp.Add(new SelectListItem { Text = tipoMuestra.nombre, Value = Convert.ToString(tipoMuestra.idTipoMuestra) });
-            ViewBag.TipoMuestra = tipoMuestraListTmp;
+            //foreach (TipoMuestra tipoMuestra in tipoMuestraBl.GetTiposMuestraByIdExamen(Guid.Parse("C5F591F3-C858-42CA-8CC8-32B42972F13B")).Where(x => x.idTipoMuestra == 217).ToList()))
+            //    tipoMuestraListTmp.Add(new SelectListItem { Text = tipoMuestra.nombre, Value = Convert.ToString(tipoMuestra.idTipoMuestra) });
+            //ViewBag.TipoMuestra = tipoMuestraListTmp;
 
             var prerecepcion = new MuestraPreRecepcion();
             prerecepcion.tipoDocumentoList = tipoDocumentoList;
@@ -132,21 +143,6 @@ namespace NetLab.Controllers
                         res = 1;
                     }
                 }
-                //else
-                //{
-                //if (paciente != null)
-                //{
-                //    paciente.IdUsuarioRegistro = Logueado.idUsuario;
-                //paciente.UbigeoActual = new Model.Ubigeo();
-                //paciente.UbigeoActual.Id = "140134";
-                //paciente.UbigeoReniec = new Model.Ubigeo();
-                //paciente.UbigeoReniec.Id = "140134";
-                //paciente.Genero = 1;
-                //paciente.UbigeoReniec = new Model.Ubigeo();
-                //paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
-                //    res = paciente.Nombres + "/" + paciente.ApellidoPaterno + "/" + paciente.ApellidoMaterno + "/" + paciente.IdPaciente;
-                //}
-                //}
             }
             else
             {
@@ -171,6 +167,7 @@ namespace NetLab.Controllers
                 pacienteCovid.otroSeguroSalud = paciente.otroSeguroSalud;
                 pacienteCovid.idPais = paciente.idPais;
                 pacienteCovid.NombrePais = paciente.NombrePais;
+                pacienteCovid.cola = _repo.ExistePacienteColaEnEspera(paciente.IdPaciente);
             }
             //IEnumerable<Paciente> c = (IEnumerable<Paciente>)pacienteCovid;
 
@@ -203,7 +200,7 @@ namespace NetLab.Controllers
                     paciente.Celular1 = celular;
                     paciente.NroDocumento = nroDocumento;
                     paciente.Genero = int.Parse(genero);
-
+                    paciente.IdUsuarioRegistro = int.Parse(Logueado.idUsuario.ToString());
                     idPaciente = new PacienteBl().InsertPaciente(paciente);
                     //
                 }
@@ -223,7 +220,7 @@ namespace NetLab.Controllers
                     new PacienteBl().UpdatePacienteCovid(paciente);
 
                 }
-                valor = new TempOrdenBl().InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, Logueado.idUsuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra, fechasolicitud, PersonalSalud, ContactoCovid, Tos, MalGeneral, Cefalea, DolorPecho, DolorGarganta, DificultadResp, IrritConfusion, DolorArticular, CongNasal, DolorMuscular, NauseasVomito, Diarrea, DolorAbdominal, fiebre, Solicitante, lugarMuestra);
+                valor = new TempOrdenBl().InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, Logueado.idUsuario, nroOficio, observacion, EstablecimientoSeleccionado.IdEstablecimiento, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra, fechasolicitud, PersonalSalud, ContactoCovid, Tos, MalGeneral, Cefalea, DolorPecho, DolorGarganta, DificultadResp, IrritConfusion, DolorArticular, CongNasal, DolorMuscular, NauseasVomito, Diarrea, DolorAbdominal, fiebre, Solicitante, lugarMuestra);
             }
             catch (Exception ex)
             {

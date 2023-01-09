@@ -65,6 +65,23 @@
     </div>
     <div class="row" style="padding-top:5px;">
         <div class="col-xs-12 col-md-1">
+            @Html.Label("Fecha Inicio Registro de Resultados:")
+        </div>
+        <div class="col-xs-10 col-md-7">
+            <div class="row">
+                <div class="col-xs-12 col-md-12">
+                    <input class="form-control input-sm datepickerMinValue" id="dtInicioregistro" name="dtInicioregistro" />
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-2 col-md-1">
+            <div class="obligatorio">
+                <span>*</span>
+            </div>
+        </div>
+    </div>
+    <div class="row" style="padding-top:5px;">
+        <div class="col-xs-12 col-md-1">
             @Html.Label("Fecha Fin Registro de Resultados:")
         </div>
         <div class="col-xs-10 col-md-7">
@@ -190,6 +207,8 @@
                         if (response != "") {
                             jAlert(response, 'Alerta');
                         } else {
+                            alert($("#dtInicioregistro").val());
+                            alert($("#dtfinregistro").val());
                             $.ajax({
                                 url: "/PEED/CrearPanelLaboratorio",
                                 type: "POST",
@@ -199,6 +218,7 @@
                                     NroCodigo: $("#NroCodigo").val(),
                                     IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
                                     Ordenamiento: $("#cmbTipoOrdenamiento").val(),
+                                    FechaInicioRegistro: $("#dtInicioregistro").val(),
                                     FechaFinRegistro: $("#dtfinregistro").val()
                                 },
                                 success: function (response) {

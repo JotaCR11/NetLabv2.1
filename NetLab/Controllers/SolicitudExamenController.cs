@@ -20,6 +20,19 @@ namespace NetLab.Controllers
         // GET: SolicitudExamen
         public ActionResult Index(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre)
         {
+            var listaBl = new ListaBl();
+            var tipoDocumentoList = new List<SelectListItem>();
+
+            foreach (var itemDetalle in listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle)
+                tipoDocumentoList.Add(new SelectListItem
+                {
+                    Text = itemDetalle.Glosa,
+                    Value = Convert.ToString(itemDetalle.IdDetalleLista)
+                });
+
+            ViewBag.tipoDocumentoList = tipoDocumentoList;
+            ViewBag.nroDocumento = nroDocumento;
+
             if (tipoDocumento == null)
             {
                 return View();

@@ -960,9 +960,20 @@ namespace DataLayer
                 InputParameterAdd.Int(objCommand, "idCriterio", solicitud.Criterio);
                 InputParameterAdd.Int(objCommand, "idUsuario", solicitud.Solicitante.idSolicitante);
                 InputParameterAdd.Int(objCommand, "idEstablecimiento", solicitud.Establecimiento.IdEstablecimiento);
-                InputParameterAdd.Varchar(objCommand, "CodigoMuestra", solicitud.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().codigoMuestra);
-                InputParameterAdd.Varchar(objCommand, "fechaResultado", solicitud.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().fechaResultado);
-                InputParameterAdd.Varchar(objCommand, "resultado", solicitud.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().resultado);
+
+                if (solicitud.Criterio == 1 || solicitud.Criterio == 2)
+                {
+                    InputParameterAdd.Varchar(objCommand, "CodigoMuestra", "");
+                    InputParameterAdd.Varchar(objCommand, "fechaResultado", "");
+                    InputParameterAdd.Varchar(objCommand, "resultado", "");
+
+                }
+                else
+                {
+                    InputParameterAdd.Varchar(objCommand, "CodigoMuestra", solicitud.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().codigoMuestra);
+                    InputParameterAdd.Varchar(objCommand, "fechaResultado", solicitud.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().fechaResultado);
+                    InputParameterAdd.Varchar(objCommand, "resultado", solicitud.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().resultado);
+                }
                 InputParameterAdd.Varchar(objCommand, "gestante", solicitud.Gestante);
 
                 ExecuteNonQuery(objCommand);

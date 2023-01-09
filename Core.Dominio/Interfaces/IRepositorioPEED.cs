@@ -78,5 +78,17 @@ namespace Core.Dominio.Interfaces
         List<PEEDPanelLaboratorio> ObtenerPanelesPorRecepcionar(int idEstablecimientoUsuario);
         void RecepcionarPanelCovid(PEEDPanelLaboratorioRecepcion panellabrecepcion);
         List<PEEDResultadoCabecera> ObtenerResultadosPorEvaluacion(int idEvaluacion);
+
+
+        //Bioquimica
+
+        List<PEEDMaterialBioquimica> ObtenerMaterialesBioquimica(int idPanel);
+        List<PEEDMaterialBioquimica> ObtenerMaterialesBioquimica(int idPanel, string nroCodigo);
+        PEEDMaterialBioquimica ObtenerPrimerMaterialBioquimica(int idPanel);
+        PEEDMaterialBioquimica ObtenerSiguienteMaterialPorIdAnteriorBioquimica(int idMaterial);
+        void EditarMaterialBioquimica(PEEDMaterialBioquimica material);
+        PEEDMaterialBioquimica ObtenerMaterialPorIdBioquimica(int idMaterial);
+
+        void AsignarLaboratorioAPanelBioquimica(VMPEED.PEEDPanelLaboratorioVM panelLab);
     }
 }

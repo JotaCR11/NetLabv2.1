@@ -47,9 +47,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ColaAtencion.cs" />
     <Compile Include="Enfermedad.cs" />
     <Compile Include="Establecimiento.cs" />
     <Compile Include="MicroRed.cs" />
+    <Compile Include="Paciente.cs" />
     <Compile Include="PEED.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Disa.cs" />

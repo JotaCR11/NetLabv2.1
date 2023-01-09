@@ -5,9 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Model.ViewData;
 
 namespace DataLayer
 {
@@ -111,7 +109,7 @@ namespace DataLayer
                     spName = "pNLS_ReporteMotivoRechazoLaboratorio";
                     break;
             }
-            
+
             var objCommand = GetSqlCommand(spName);
             InputParameterAdd.Varchar(objCommand, "nombrefiltro", request.NombreFiltro);
             InputParameterAdd.Varchar(objCommand, "idjurisdiccion", request.IdJurisdiccion);
@@ -162,7 +160,7 @@ namespace DataLayer
                     spName = "pNLS_ReporteNroPorcentajeResultadosRechazadosPorVerificador";
                     break;
             }
-            
+
             var objCommand = GetSqlCommand(spName);
             InputParameterAdd.Varchar(objCommand, "nombrefiltro", request.NombreFiltro);
             InputParameterAdd.Varchar(objCommand, "idjurisdiccion", request.IdJurisdiccion);
@@ -236,7 +234,7 @@ namespace DataLayer
 
             foreach (DataRow row in dataTable.Rows)
             {
-                if(examen != 3)
+                if (examen != 3)
                 {
                     ReporteCantidadResultado item = new ReporteCantidadResultado
                     {
@@ -264,7 +262,7 @@ namespace DataLayer
                     };
                     result.Add(item);
                 }
-                
+
             }
 
             return result;
@@ -318,7 +316,7 @@ namespace DataLayer
                     result.Add(item);
                 }
             }
-            
+
             return result;
         }
 
@@ -555,7 +553,7 @@ namespace DataLayer
                     TipoMuestra = Converter.GetString(row, "TipoMuestra"),
                     FechaColeccion = Converter.GetString(row, "FechaColeccion"),
                     FechaRecepcionROM = Converter.GetString(row, "FechaRecepcionROM"),
-                    
+
                     FechaValidado = fecha,
                     //MuestraConforme = Converter.GetString(row, "MuestraConforme"),
                     //CriteriosRechazo = Converter.GetString(row, "CriteriosRechazo"),
@@ -642,6 +640,89 @@ namespace DataLayer
             }
             return reporte;
         }
+        public MuestrasCovidINSVd ReporteMuestrasCovidINSVd(string Mes, string Anio, int TipoBusqueda, string Region)
+        {
+            var reporte = new CoronavirusDatosClinicos();
+            var objCommand = GetSqlCommand("PNLS_ObtieneMuestrasRecibidasINSCOVID");
+            InputParameterAdd.Int(objCommand, "Mes", int.Parse(Mes));
+            InputParameterAdd.Int(objCommand, "Anio", int.Parse(Anio));
+            InputParameterAdd.Int(objCommand, "Tipo", TipoBusqueda);
+            InputParameterAdd.Varchar(objCommand, "Region",Region);
 
+            var DataxEstados = new List<MuestrasporEstado>();
+            var DataxEESS = new List<MuestrasporEESS>();
+
+            DataSet ds = ExecuteDataSet(objCommand);
+            DataTable dt = ds.Tables[0];
+            DataTable dt1 = ds.Tables[1];
+
+            foreach (DataRow row in dt.Rows)
+            {
+                var item = new MuestrasporEstado()
+                {
+                    id = Converter.GetInt(row, "id"),
+                    Region = Converter.GetString(row, "Region"),
+                    Diris = Converter.GetString(row, "Diris"),
+                    dia = Converter.GetInt(row, "dia"),
+                    Mes = Converter.GetInt(row, "Mes"),
+                    ResPendFinalizar = Converter.GetInt(row, "ResPendFinalizar"),
+                    ResObsVerificador = Converter.GetInt(row, "ResObsVerificador"),
+                    PenVerificador = Converter.GetInt(row, "PendVerificacion"),
+                    ResVerificado = Converter.GetInt(row, "ResVerificado"),
+                    RechLabRom = Converter.GetInt(row, "RechLabRom"),
+                    RechazoLab = Converter.GetInt(row, "RechazoLab"),
+                    RechazoRom = Converter.GetInt(row, "RechazoRom"),
+                    ResPendiente = Converter.GetInt(row, "ResPendiente"),
+                    PendRecepRom = Converter.GetInt(row, "PendRecepRom"),
+                    Total = Converter.GetInt(row, "Total")
+                };
+                DataxEstados.Add(item);
+            }
+
+            foreach (DataRow row in dt1.Rows)
+            {
+                var item = new MuestrasporEESS()
+                {
+                    Diris = TipoBusqueda == 1 ? Converter.GetString(row, "Diris") : Converter.GetString(row, "Region"),
+                    Mes = Converter.GetInt(row, "Mes"),
+
+                    dia_1 = Converter.GetInt(row, "1"),
+                    dia_2 = Converter.GetInt(row, "2"),
+                    dia_3 = Converter.GetInt(row, "3"),
+                    dia_4 = Converter.GetInt(row, "4"),
+                    dia_5 = Converter.GetInt(row, "5"),
+                    dia_6 = Converter.GetInt(row, "6"),
+                    dia_7 = Converter.GetInt(row, "7"),
+                    dia_8 = Converter.GetInt(row, "8"),
+                    dia_9 = Converter.GetInt(row, "9"),
+                    dia_10 = Converter.GetInt(row, "10"),
+                    dia_11 = Converter.GetInt(row, "11"),
+                    dia_12 = Converter.GetInt(row, "12"),
+                    dia_13 = Converter.GetInt(row, "13"),
+                    dia_14 = Converter.GetInt(row, "14"),
+                    dia_15 = Converter.GetInt(row, "15"),
+                    dia_16 = Converter.GetInt(row, "16"),
+                    dia_17 = Converter.GetInt(row, "17"),
+                    dia_18 = Converter.GetInt(row, "18"),
+                    dia_19 = Converter.GetInt(row, "19"),
+                    dia_20 = Converter.GetInt(row, "20"),
+                    dia_21 = Converter.GetInt(row, "21"),
+                    dia_22 = Converter.GetInt(row, "22"),
+                    dia_23 = Converter.GetInt(row, "23"),
+                    dia_24 = Converter.GetInt(row, "24"),
+                    dia_25 = Converter.GetInt(row, "25"),
+                    dia_26 = Converter.GetInt(row, "26"),
+                    dia_27 = Converter.GetInt(row, "27"),
+                    dia_28 = Converter.GetInt(row, "28"),
+                    dia_29 = Converter.GetInt(row, "29"),
+                    dia_30 = Converter.GetInt(row, "30"),
+                    dia_31 = Converter.GetInt(row, "31"),
+                    total = Converter.GetInt(row, "Total")
+                };
+                DataxEESS.Add(item);
+            }
+
+            return new MuestrasCovidINSVd() { MuestrasporEstado = DataxEstados, MuestrasporEESS = DataxEESS };
+        }
     }
 }

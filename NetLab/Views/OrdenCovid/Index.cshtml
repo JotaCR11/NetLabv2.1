@@ -20,7 +20,7 @@
             @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
 
             <div class="col-md-2">
-                <input class="form-control" type="text" name="nroDocumento" id="nroDocumento" required>
+                <input class="form-control" type="text" name="nroDocumento"  id="nroDocumento" required>
                 @Html.Hidden("idPaciente")
 
                 <input type="hidden" id="hddValidacion" name="hddValidacion" value="" />
@@ -175,12 +175,18 @@
         <hr />
         <input id="reniec" name="reniec" type="hidden" value=@estadoReniec>
         <div class="form-group">
+            @Html.Label("Nro de Oficio:", new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                <input type="text" id="nroOficio" name="nroOficio" class="form-control" />
+            </div>
+        </div>
+        <div class="form-group">
 
             @Html.Label("Fecha Recepción:", new { @class = "control-label col-md-2" })
             <div class="date-form">
                 <div class="col-sm-2">
                     <div class="input-group">
-                        <input type="date" id="FechaRom" name="FechaRom" class="form-control max-today" required disabled />
+                        <input type="date" id="FechaRom" name="FechaRom" class="form-control max-today" required readonly/>
                     </div>
                 </div>
             </div>
@@ -204,19 +210,22 @@
         </div>
         <div class="form-group">
             @Html.Label("Tipo Muestra:", htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-2">
-                @Html.DropDownList("cmbTipoMuestra",
-                    new SelectList(ViewBag.TipoMuestra, "value", "text"), new { @class = "form-control", placehorlder = "Seleccionar Tipo de Muestra", required = "required" })
+            <div class="col-sm-3">
+                @*@Html.DropDownList("cmbTipoMuestra",
+        new SelectList(ViewBag.TipoMuestra, "value", "text") , new { @class = "form-control", placehorlder = "Seleccionar Tipo de Muestra", required = "required" })*@
+                <select id="cmbTipoMuestra" name="cmbTipoMuestra" class="form-control">
+                    <option value="217">HISOPADO NASAL Y FARINGEO</option>
+                </select>
             </div>
-            @Html.LabelFor(model => model.codificacion, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-2">
+            @Html.LabelFor(model => model.codificacion, htmlAttributes: new { @class = "control-label col-md-1" })
+            <div class="col-sm-2">
                 <input class="form-control" type="text" id="codificacion" maxlength="10" required>
             </div>
             @Html.Label("Fecha de Solicitud:", new { @class = "control-label col-md-2" })
             <div class="date-form">
                 <div class="col-sm-2">
                     <div class="input-group">
-                        <input type="date" id="FechaSolicitud" name="FechaSolicitud" class="form-control max-today" required disabled />
+                        <input type="date" id="FechaSolicitud" name="FechaSolicitud" class="form-control max-today" required readonly/>
                     </div>
                 </div>
             </div>
@@ -250,8 +259,16 @@
             </div>*@
         <div class="form-group">
             @Html.Label("Lugar de Toma de Muestra:", htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-sm-2">
-                <input type="text" id="LugarMuestra" name="LugarMuestra" class="form-control" />
+            <div class="col-md-2">
+                @*<input type="text" id="LugarMuestra" name="LugarMuestra" class="form-control" />*@
+                <select id="LugarMuestra" name="LugarMuestra" class="form-control">
+                    <option value="Parque de la Exposición">Parque de la Exposición</option>
+                    <option value="CC Plaza Lima Sur">CC Plaza Lima Sur</option>
+                    <option value="Playa Miller - ESSALUD">Playa Miller - ESSALUD</option>
+                    <option value="San Miguel - ESSALUD">San Miguel - ESSALUD</option>
+                    <option value="San Borja - ESSALUD">San Borja - ESSALUD</option>
+                    <option value="Parque Polonia - ESSALUD">Parque Polonia - ESSALUD</option>
+                </select>
             </div>
             @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-2">
@@ -647,16 +664,18 @@
                             $('#lblProvinciaReniec').text(rdata.UbigeoReniec.Provincia);
                             $('#lblDistritoReniec').text(rdata.UbigeoReniec.Distrito);
                             $('#lblDireccionReniec').text(rdata.DireccionReniec);
-
-                            $('#nroDocumento').attr('readonly', true);
-                            $('#nombres').attr('readonly', true);
-                            $('#apePaterno').attr('readonly', true);
-                            $('#apeMaterno').attr('readonly', true);
-                            $('#fechaNacimiento').attr('readonly', true);
-                            $('#tipoDocumento').prop('disabled', 'disabled');
-                            $('#nroDocumento').attr('readonly', true);
-                            $("#btnLimpiar").attr('readonly', false);
-                            $("#btnValidar").attr('readonly', true);
+                            if (rdata.cola == 0) {
+                                $('#nroDocumento').attr('readonly', true);
+                                $('#nombres').attr('readonly', true);
+                                $('#apePaterno').attr('readonly', true);
+                                $('#apeMaterno').attr('readonly', true);
+                                $('#fechaNacimiento').attr('readonly', true);
+                                $('#tipoDocumento').prop('disabled', 'disabled');
+                                $('#nroDocumento').attr('readonly', true);
+                                $("#btnLimpiar").attr('readonly', false);
+                                $("#btnValidar").attr('readonly', true);
+                            }
+                            
 
                             if (rdata.Genero == 1) {
                                 $('#lblGenero').text("MASCULINO");
@@ -751,8 +770,7 @@
                         }
                     }
                 }
-
-                if (fechaMuestra < fechaRom) {
+                if (fechaMuestra > fechaRom) {
                     alert('La fecha de obtencion no puede ser mayor a la fecha de recepción.');
                     return false;
                 }
@@ -895,6 +913,9 @@
             $('#FechaSolicitud').val(today);
             $('#FechaObtencion').val(today.toString());
             $('#FechaRom').val(today.toString());
+
+            /*$("#cmbTipoMuestra").val(252).trigger("chosen:updated");
+            $("#cmbTipoMuestra").val(217).trigger("chosen:updated");*/
 
             //Solicitante
 

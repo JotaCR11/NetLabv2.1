@@ -160,7 +160,7 @@
                                     @foreach (var plataforma in examen.Plataformas)
                                     {
                                         var selectedPlataforma = "";
-                                        if (examen.Plataformas.Count == 1)
+                                        if (examen.idPlataforma == plataforma.idPlataforma || examen.Plataformas.Count == 1)
                                         {
                                             selectedPlataforma = "selected";
                                         }

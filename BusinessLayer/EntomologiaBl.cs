@@ -21,5 +21,12 @@ namespace BusinessLayer
                 return entomologiaDal.ListarOrdenes(codigoOrden, nroOficio, fechaInicio,fechaFin);
             }
         }
+        public List<BandejaOrdenResultado> ListarOrdenesResultado(string codigoOrden, string nroOficio, DateTime fechaInicio, DateTime fechaFin)
+        {
+            using (var entomologiaDal = new EntomologiaDal())
+            {
+                return entomologiaDal.ListarOrdenResultado(codigoOrden, nroOficio, fechaInicio, fechaFin);
+            }
+        }
     }
 }

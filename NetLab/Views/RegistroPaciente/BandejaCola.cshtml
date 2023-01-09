@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Core.Modelo.ColaAtencion>
+
+@{
+    ViewBag.Title = "BandejaCola";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Bandeja Atención</h2>
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.tipoDocumento)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.nroDocumento)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Preferencial)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Estado)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaCreacion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaAtendido)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.tipoDocumento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.nroDocumento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Preferencial)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Estado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaCreacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaAtendido)
+            </td>
+            <td>
+                @Html.ActionLink("Atender", "ActualizarColaAtendido", new { idcola = item.Id })
+            </td>
+        </tr>
+    }
+
+</table>

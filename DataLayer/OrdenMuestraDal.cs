@@ -3057,6 +3057,15 @@ namespace DataLayer
 
             return orden;
         }
+        public void RegistroCriterioRechazoOrdenMuestra(CriterioRechazo criterioRechazo)
+        {
+            var objCommand = GetSqlCommand("pNLI_OrdenMuestraRechazo");
+            InputParameterAdd.Guid(objCommand, "idOrdenMuestraRecepcion", criterioRechazo.IdOrdenMuestraRecepcion);
+            InputParameterAdd.Int(objCommand, "idCriterioRechazo", criterioRechazo.IdCriterioRechazo);
+            InputParameterAdd.Int(objCommand, "idUsuarioRegistro", criterioRechazo.IdUsuarioRegistro);
+            InputParameterAdd.Varchar(objCommand, "ObservacionRechazo", criterioRechazo.observacionrechazo);
+            ExecuteNonQuery(objCommand);
+        }
     }
 
     public class MotivoLiberacionDataRecord : IEnumerable<SqlDataRecord>
@@ -3092,5 +3101,6 @@ namespace DataLayer
         {
             return GetEnumerator();
         }
+       
     }
 }

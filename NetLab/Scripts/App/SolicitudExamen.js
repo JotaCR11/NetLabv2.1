@@ -562,7 +562,7 @@ function validaDatos(id) {
             }
             else
             {
-                mensaje = 'No cumple con requisitos para la generar la solicitud.'
+                mensaje = 'No cumple con requisitos de dos mediciones para la generar la solicitud.'
             }
             break;
         case "3":
@@ -614,7 +614,7 @@ function validaDatos(id) {
                 }
             }
             else {
-                mensaje = 'No cumple con requisitos para la generar la solicitud.'
+                mensaje = 'No cumple con requisitos de dos mediciones para la generar la solicitud.'
             }
             break;
         case "7":

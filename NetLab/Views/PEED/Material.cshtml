@@ -64,21 +64,49 @@
     @Scripts.Render("~/bundles/jqueryalert")
     <script type="text/javascript">
         $(function () {
-
+            debugger;
             //ObtenerLaboratorios();
-            if ($("#IdEstablecimientoUsuario").val() == 995) {
-                ObtenerMaterialesCovid(true);
-            }
-            else {
-                ObtenerMateriales(true);
+            //if ($("#IdEstablecimientoUsuario").val() == 995 || $("#IdEstablecimientoUsuario").val() == 23928) {
+            //    ObtenerMaterialesCovid(true);
+            //}
+            //else {
+            //    ObtenerMateriales(true);
+            //}
+            console.log("material");
+            console.log($("#IdEstablecimientoUsuario").val());
+            var idEstablecimiento = $("#IdEstablecimientoUsuario").val();
+            console.log($("#IdEstablecimientoUsuario").val());
+
+            switch (parseInt(idEstablecimiento)) {
+                case 995:
+                    ObtenerMaterialesCovid(true);;
+                    break;
+                case 23928:
+                    ObtenerMaterialesCovid(true);
+                    break;
+                case 23893:
+                    ObtenerMaterialesBioquimica(true);
+                    break;
+                default:
+                    ObtenerMateriales(true);
+                    break;
             }
 
             $("#buscarmateriales").click(function () {
-                if ($("#IdEstablecimientoUsuario").val() == 995) {
-                    ObtenerMaterialesCovid(false);
-                }
-                else {
-                    ObtenerMateriales(false);
+                var idEstablecimiento = $("#IdEstablecimientoUsuario").val();
+
+                switch (parseInt(idEstablecimiento)) {
+                    case 995:
+                        ObtenerMaterialesCovid(true);;
+                        break;
+                    case 23928:
+                        ObtenerMaterialesCovid(true);
+                        break;
+                    case 23893:
+                        ObtenerMaterialesBioquimica(true);
+                        break;
+                    default:
+                        ObtenerMateriales(true);
                 }
             });
 
@@ -705,6 +733,129 @@
             $(".editarmaterialcovid").click(function (e) {
                 e.preventDefault();
                 EditarMaterialCovid($(this).data("materialid"));
+            });
+        }
+
+        //Inicio - Bioquimica
+        function ObtenerMaterialesBioquimica(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerMaterialesBioquimica",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
+                success: function (response) {
+                    $("#divmateriales").html(response);
+                    if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
+                        EditarPrimerMaterialBioquimica();
+                    }
+
+                    CargarEditarMaterialBioquimica();
+                }
+            });
+        }
+
+        function EditarPrimerMaterialBioquimica() {
+            //debugger;
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterialBioquimica",
+                type: "GET",
+                cache: false,
+                data: { idPanel: $("#panelId").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialBioquimica();
+                    CancelarCrearMaterialBioquimica();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function CancelarCrearMaterialBioquimica() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                EditarMaterialCovid($(this).data("materialid"), 1);
+                ScrollearHastaArriba();
+            });
+        }
+
+        function EditarMaterialBioquimica(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarEditarMaterialCovid",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialBioquimica();
+                    CancelarCrearMaterialBioquimica();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function EditarSiguienteMaterialBioquimmica(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarSiguienteEditarMaterialCovid",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialBioquimica();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function AgregarMaterialBioquimica() {
+            $("#btnGuardarMaterialCovid").click(function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: "/PEED/EditarMaterialCovid",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        idMaterialCovid: $("#idmaterialeditar").val(),
+                        IdPanel: $("#panelId").val(),
+                        //
+                        Respuesta: $("#ddlResultadoMuestraCovid").val(),
+                        Orden: $("#indxmaterialeditar").val(),
+                        Gen1: $("#Gen1").val(),
+                        Gen2: $("#Gen2").val(),
+                        Gen3: $("#Gen3").val(),
+                        Gen4: $("#Gen4").val(),
+                        ControlInternoEn: $("#ControlInternoEn").val(),
+                        ControlInternoEx: $("#ControlInternoEx").val(),
+                        Gen1Ct: $("#Gen1Ct").val(),
+                        Gen2Ct: $("#Gen2Ct").val(),
+                        Gen3Ct: $("#Gen3Ct").val(),
+                        Gen4Ct: $("#Gen4Ct").val(),
+                        ControlInternoEnCt: $("#ControlInternoEnCt").val(),
+                        ControlInternoExCt: $("#ControlInternoExCt").val()
+                    },
+                    success: function (response) {
+                        $("#divmateriales").html(response);
+                        $("#divindex").show();
+                        CargarEditarMaterialBioquimica();
+                        $("#diveditarmaterial").hide();
+                        EditarSiguienteMaterialBioquimica($("#idmaterialeditar").val());
+                        return false;
+                    }
+                });
+            });
+        }
+
+        function CargarEditarMaterialBioquimica() {
+            $(".editarmaterialcovid").click(function (e) {
+                e.preventDefault();
+                EditarMaterialBioquimica($(this).data("materialid"));
             });
         }
     </script>

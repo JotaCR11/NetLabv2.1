@@ -2001,8 +2001,6 @@ namespace NetLab.Controllers
 
             foreach (var t in codigoMuestra)
             {
-                int conforme;
-                conforme = 0;
                 var criterios = Request.Params["criterioRechazo_" + t];
 
                 var rechazos = criterios.Split(',');
@@ -2017,10 +2015,10 @@ namespace NetLab.Controllers
                         observacionrechazo = Request.Params["observacionrechazo_" + t]
                     };
                     //if (rechazo == idRechazoFechasRom.ToString()) bRechazoFechaRom = true;
-                    ordenBl.RegistroCriterioRechazoResultado(item);
+                    ordenBl.RegistroCriterioRechazoOrdenMuestra(item);
                 }
 
-                ordenBl.ActualizaRecepcionConformeResultado(t, conforme, Logueado.idUsuario);
+                //ordenBl.ActualizaRecepcionConformeResultado(t, conforme, Logueado.idUsuario);
             }
 
             return RedirectToAction("BusquedaMuestrasIngresadas");
