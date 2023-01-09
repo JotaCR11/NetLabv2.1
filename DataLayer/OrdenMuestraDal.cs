@@ -1795,6 +1795,7 @@ namespace DataLayer
                     InputParameterAdd.Int(objCommand, "RegistraryFinalizar", item.RegistroyFinalizacion);
                     InputParameterAdd.Int(objCommand, "idPlataforma", item.Plataforma);
                     InputParameterAdd.Int(objCommand, "idLaboratorioLogueado", idLaboratorioLogueado);
+                    InputParameterAdd.Varchar(objCommand, "ValorReferencia", item.ValorReferencia);
                     //InputParameterAdd.DateTime(objCommand, "fecharesultado", item.fecharesultado);
                     ExecuteNonQuery(objCommand);
                 }

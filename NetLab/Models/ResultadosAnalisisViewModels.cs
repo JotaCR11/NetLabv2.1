@@ -54,4 +54,11 @@ namespace NetLab.Models
         public int Metodo { get; set; }
         public int Plataforma { get; set; }
     }
+
+    [Serializable]
+    public class ValorReferenciaValues
+    {
+        public Guid IdOrdenResultadoAnalito { get; set; }
+        public string ValorReferenciaContent { get; set; }
+    }
 }

@@ -38,5 +38,6 @@ namespace Model
         public int RegistroyFinalizacion { get; set; }
         public int Plataforma { get; set; }
         public DateTime fecharesultado { get; set; }
+        public string ValorReferencia { get; set; }
     }
 }

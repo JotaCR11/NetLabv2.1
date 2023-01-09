@@ -634,6 +634,7 @@ namespace NetLab.Controllers
             List<Model.AnalitoValues> deserializedObject = JsonConvert.DeserializeObject<List<Model.AnalitoValues>>(Request.Form["jsonvalues"]);
             List<ObservacionesValues> deserializedObservaciones = JsonConvert.DeserializeObject<List<ObservacionesValues>>(Request.Form["observacionesjsonvalues"]);
             List<MetodoPlataformaValues> deserializedMetodos = JsonConvert.DeserializeObject<List<MetodoPlataformaValues>>(Request.Form["metodosjsonvalues"]);
+            List<ValorReferenciaValues> deserializedValorReferencia = JsonConvert.DeserializeObject<List<ValorReferenciaValues>>(Request.Form["valoresReferenciajsonvalues"]);
 
             //DateTime? fecharesultado = null;
             //bool idEESSNaval = EstablecimientoSeleccionado.IdEstablecimiento == 12127;
@@ -690,7 +691,8 @@ namespace NetLab.Controllers
                             observacion = deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent : string.Empty,
                             convResultado = convResultado,
                             interpretacion = interpretacion,
-                            Plataforma = deserializedMetodos.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Plataforma : 0
+                            Plataforma = deserializedMetodos.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Plataforma : 0,
+                            ValorReferencia = deserializedValorReferencia.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedValorReferencia.First(x => x.IdOrdenResultadoAnalito == item.Key).ValorReferenciaContent : string.Empty
                         };
 
                         //if (idEESSNaval)
@@ -706,6 +708,10 @@ namespace NetLab.Controllers
                         {
                             analito.idExamenMetodo = deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Metodo;
                             analito.Plataforma = deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Plataforma;
+                        }
+                        if (deserializedValorReferencia.Any(x => x.IdOrdenResultadoAnalito == item.Key))
+                        {
+                            analito.ValorReferencia = deserializedValorReferencia.First(x => x.IdOrdenResultadoAnalito == item.Key).ValorReferenciaContent;
                         }
                         lista.Add(analito);
                     }
