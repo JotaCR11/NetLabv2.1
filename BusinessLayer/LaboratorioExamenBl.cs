@@ -87,5 +87,14 @@ namespace BusinessLayer
                 return examenDal.UpdateExamenByEstablecimiento(idLaboratorio, examenes, idUsuario, tipo);
             }
         }
+        public void InsertExamenEstablecimientoSello(string examenes, int idLaboratorio, string rutaSello, Guid nombreArchivo, int idUsuario)
+        {
+            using (var examenDal = new LaboratorioExamenDal())
+            {
+                examenDal.InsertExamenEstablecimientoSello(examenes, idLaboratorio, rutaSello, nombreArchivo, idUsuario);
+            }
+        }
+
+        
     }
 }

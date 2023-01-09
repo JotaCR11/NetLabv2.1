@@ -45,9 +45,10 @@ namespace DataLayer
                         Examen = Converter.GetString(row, "Examen"),
                         Resultado = Converter.GetString(row, "Resultado"),
                         Unidad = Converter.GetString(row, "Unidad"),
-                        ValorReferencia = row.IsNull("ValorReferencia") ? "-" : Converter.GetString(row, "ValorReferencia"),
-                        ValorInferior = row.IsNull("valorInferior") ? -1 : Converter.GetDecimal(row, "valorInferior"),
-                        ValorSuperior = row.IsNull("valorSuperior") ? -1 : Converter.GetDecimal(row, "valorSuperior"),
+                        //ValorReferencia = row.IsNull("ValorReferencia") ? "-" : Converter.GetString(row, "ValorReferencia"),
+                        ValorReferencia = Converter.GetString(row, "ValorReferencia"),
+                        //ValorInferior = row.IsNull("valorInferior") ? -1 : Converter.GetDecimal(row, "valorInferior"),
+                        //ValorSuperior = row.IsNull("valorSuperior") ? -1 : Converter.GetDecimal(row, "valorSuperior"),
                         Observacion = row.IsNull("Observacion") ? "": Converter.GetString(row, "Observacion"),
                         tipo = int.Parse(row["tipo"].ToString()),
                         estatusE = int.Parse(row["estatusE"].ToString()),
@@ -166,7 +167,8 @@ namespace DataLayer
                         IdAnalitoOpcionParent = Converter.GetString(dr, "idOpcionParent").ToString().TrimEnd(),
                         Tipo = Converter.GetInt(dr, "tipo"),
                         idAnalitoCabeceraVariable = Converter.GetInt(dr, "idAnalitoCabeceraVariable"),
-                        visible = Converter.GetBool(dr, "visible")
+                        visible = Converter.GetBool(dr, "visible"),
+                        Unidad = Converter.GetString(dr,"Unidad")
                     }).ToList();
                 }
 

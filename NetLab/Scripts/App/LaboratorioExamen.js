@@ -102,6 +102,8 @@ $(document).ready(function () {
     editExistingHandler();
 
     confirmDeleteHandler();
+
+    document.getElementById('Sello').addEventListener('change', GetBase64Sello, false);
 });
 
 
@@ -172,7 +174,7 @@ $("#btnEliminar").on("click", function (e) {
         jAlert("Debe seleccionar al menos un examen/establecimiento", "Aviso");
         return false;
     } else {
-        jAlert("¿Está seguro de eliminar los exámenes seleccionados?", "Alerta", function (rpta) {
+        jConfirm("¿Está seguro de eliminar los exámenes seleccionados?", "Confirmar solicitud", function (rpta) {
             if (rpta) {
                 window.location = URL_BASE + "Laboratorio/EliminarExamenes?idLaboratorio=" + idLaboratorio + '&examenes=' + ids + '&tipo=' + 1 + '&NombreLab=' + Laboratorio;
             }
@@ -184,7 +186,7 @@ $("#btnEliminarTodos").on("click", function (e) {
     var idLaboratorio = $('#idLaboratorio').val();
     var Laboratorio = $('#Nombrelab').val();
     var ids = "";
-    jAlert("¿Está seguro de eliminar todos los exámenes del establecimiento?", "Alerta", function (rpta) {
+    jConfirm("¿Está seguro de eliminar todos los exámenes del establecimiento?", "Confirmar solicitud", function (rpta) {
         if (rpta) {
             window.location = URL_BASE + "Laboratorio/EliminarExamenes?idLaboratorio=" + idLaboratorio + '&examenes=' + ids + '&tipo=' + 0 + '&NombreLab=' + Laboratorio;
         }
@@ -196,4 +198,75 @@ function isNumberKey(evt) {
     if (charCode > 31 && (charCode < 48 || charCode > 57))
         return false;
     return true;
+}
+
+function GrabarSello() {
+    var idLaboratorio = $('#idLaboratorio').val();
+    var Laboratorio = $('#Nombrelab').val();
+    var sello = $('#base64Sello').val();
+    var selectedElements = [];
+    $.each($("input[name='examenes']:checked"), function () {
+        selectedElements.push($(this).val());
+    });
+    var ids = selectedElements.toString();
+    if (selectedElements.length === 0) {
+        jAlert("Debe seleccionar al menos un examen.", "Aviso");
+        return false;
+    } else {
+        jConfirm("¿Está seguro de agregar el sello a los exámenes seleccionados?", "Confirmar solicitud", function (rpta) {
+            if (rpta) {
+                
+                $.ajax({
+                    url: URL_BASE + "Laboratorio/SubirSelloEstablecimiento",
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        idLaboratorio: idLaboratorio,
+                        examenes: ids,
+                        NombreLab: Laboratorio,
+                        sello: sello
+                    }),
+                    success: function (response) {
+                        jAlert("Se incorporó el sello a los exámenes seleccionados", "Alerta", function (rpta) {
+                            if (rpta) {
+                                window.location = URL_BASE + "Laboratorio/AgregarExamenes?id=" + idLaboratorio;
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    }
+}
+function GetBase64Sello(evt) {
+    debugger;
+    var f = evt.target.files[0]; // FileList object
+    var reader = new FileReader();
+    // Closure to capture the file information.
+    reader.onload = (function (theFile) {
+        return function (e) {
+            var binaryData = e.target.result;
+            //Converting Binary Data to base 64
+            var base64String = window.btoa(binaryData);
+            //showing file converted to base64
+            document.getElementById('base64Sello').value = base64String;
+            //alert('File converted to base64 successfuly!\nCheck in Textarea');
+        };
+    })(f);
+    // Read in the image file as a data URL.
+    reader.readAsBinaryString(f);
+    //NameFile = f.name;
+}
+
+function VerSello(rutaSello) {
+    var sello = '';
+    $.ajax({
+        url: URL_BASE + "Laboratorio/GetImageEESS",
+        type: 'POST',
+        data: {rutaSello: rutaSello},
+        success: function (response) {
+            sello = '<img src="' + response + '" style="display:block; margin:auto" />';
+            $('#verSello').html(sello);
+        }
+    });
 }
