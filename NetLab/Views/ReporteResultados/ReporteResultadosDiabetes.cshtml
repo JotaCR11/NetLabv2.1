@@ -474,10 +474,7 @@
                                                                 if (!string.IsNullOrEmpty(opcion.GlosaParent))
                                                                 {
                                                                     <div>
-                                                                        <u>
-                                                                            <b>@Html.DisplayFor(modelItem => opcion.GlosaParent)</b> &nbsp;&nbsp; @opcion.Unidad
-                                                                        </u>
-
+                                                                        <b>@Html.DisplayFor(modelItem => opcion.GlosaParent)</b> &nbsp;&nbsp; @opcion.Unidad
                                                                     </div>
                                                                 }
                                                                 printPadre++;
@@ -545,11 +542,7 @@
                                                                 if (!string.IsNullOrEmpty(opcion.GlosaParent.ToString().TrimEnd()))
                                                                 {
                                                                     <div>
-
-                                                                        <u>
-                                                                            <b>@Html.DisplayFor(modelItem => opcion.GlosaParent)</b> &nbsp;&nbsp; @opcion.Unidad
-                                                                        </u>
-
+                                                                        <b>@Html.DisplayFor(modelItem => opcion.GlosaParent)</b> &nbsp;&nbsp; @opcion.Unidad
                                                                     </div>
                                                                 }
                                                                 printPadre++;
@@ -697,26 +690,24 @@
 
             <div class="block">
                 <div class="column2-left" style="margin-top: 25px !important;">
-                    <div class="row">
-                        @if (Model.CargoUsuarioEstablecimiento != null)
-                        {
-                            <span><b>@Model.CargoUsuarioEstablecimiento.cargo </b></span><label>@Model.CargoUsuarioEstablecimiento.nombresUsuario</label>
-                        }
+                    @if (Model.CargoUsuarioEstablecimiento != null)
+                    {
+                        <span><b>@Model.CargoUsuarioEstablecimiento.cargo </b></span><label>@Model.CargoUsuarioEstablecimiento.nombresUsuario</label>
+                    }
+                    <br /><br />
+
+                    @if (Model.Examenes.Where(x => x.iPruebaRapida == 1).Count() > 0)
+                    {
+                        <span><b>Prueba realizada por: </b></span><label>@Model.Examenes.FirstOrDefault().EjecutorPr</label>
+                    }
+                    else
+                    {
+                        <span><b>Verificador por: </b></span><label>@Model.Examenes.FirstOrDefault().Verificador</label>
                         <br /><br />
-
-                        @if (Model.Examenes.Where(x => x.iPruebaRapida == 1).Count() > 0)
-                        {
-                            <span><b>Prueba realizada por: </b></span><label>@Model.Examenes.FirstOrDefault().EjecutorPr</label>
-                        }
-                        else
-                        {
-                            <span><b>Verificador por: </b></span><label>@Model.Examenes.FirstOrDefault().Verificador</label>
-                            <br /><br />
-                            <span><b>Análisis Realizado por: </b></span><label>@Model.Examenes.FirstOrDefault().Analista</label>
-                        }
-
-                    </div>
+                        <span><b>Análisis Realizado por: </b></span><label>@Model.Examenes.FirstOrDefault().Analista</label>
+                    }
                 </div>
+            </div>
 
                 <div class="column2-right" style="margin-top: 25px !important;">
                     <div class="row">
@@ -733,7 +724,7 @@
                     </div>
                 </div>
                 <div class="column2-left" style="margin-top: 25px !important;"></div>
-            </div>
+            
 
         }
 

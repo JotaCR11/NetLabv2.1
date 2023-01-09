@@ -673,6 +673,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult ImprimirResultadosPruebaRapida(Guid idOrden, int idLaboratorio, string[] idexamen)
         {
+            string idEnfNoTransmisibles = ConfigurationManager.AppSettings["idEnfNoTransmisibles"];
             try
             {
                 string idOrdenExamen = idexamen.First().ToString();
@@ -716,6 +717,15 @@ namespace NetLab.Controllers
                     imageDataURL = string.Format("data:image/png;base64,{0}", imageBase64Data);
                     ViewBag.ImageLogReg = imageDataURL;
                 }
+
+                string qrbase64 = string.Empty;
+                var fechaEmisionExamen = examenes.FirstOrDefault().FechaEmision;
+                if (fechaEmisionExamen > new DateTime(2022, 05, 03))
+                {
+                    var muestra = muestras.First();
+                    qrbase64 = GenerarCodigoValidacionQR(idexamen.FirstOrDefault().ToString(), ordenResultado, muestra, examenes);
+                }
+
                 var model = new ReporteResultadoViewModels
                 {
                     Orden = ordenResultado,
@@ -732,6 +742,10 @@ namespace NetLab.Controllers
 
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
                 string vista = "Index";
+                if (examenes.FirstOrDefault().idEnfermedad == idEnfNoTransmisibles)
+                {
+                    vista = "ReporteResultadosDiabetes";
+                }
                 return new ViewAsPdf(vista, model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",

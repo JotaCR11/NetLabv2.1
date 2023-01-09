@@ -26,7 +26,7 @@
 {
     if (Model.Examenes.Count > 0)
     {
-        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter"> Subir Sello</button>
+        @*<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter"> Subir Sello</button>*@
         <div class="linksForm">
             <button id="btnEliminarTodos" class="btn btn-default rigthMenuItem"><i class="fa fa-trash" aria-hidden="true"></i> Eliminar Todos</button>
             <button id="btnEliminar" class="btn btn-default rigthMenuItem col-md-2"><i class="fa fa-trash-o" aria-hidden="true"></i> Eliminar Seleccionados</button>
@@ -44,9 +44,9 @@
                     <th>
                         @Html.DisplayNameFor(model => model.Examenes.First().DiasEntrega)
                     </th>
-                    <th>
+                    @*<th>
                         Sello
-                    </th>
+                    </th>*@
                     <th>Editar</th>
                     <th><input type="checkbox" name="chkAll" id="chkAll" /></th>
                 </tr>
@@ -63,13 +63,12 @@
                     <td class="text-center" style="width: 120px">
                         @Html.DisplayFor(modelItem => item.DiasEntrega)
                     </td>
-                    <td>
+                    @*<td>
                         @if (item.rutaSello != "")
                         {
-                            @*@Html.ActionLink(" ", "VerSello", new { rutaSello = item.rutaSello }, new { @class = "editDialog btn btn-default fa fa-external-link "})*@
                             <button type="button" id="btnVerSello" class="btn btn-default fa fa-external-link" data-toggle="modal" data-target="#VerSello" onclick="VerSello('@item.rutaSello');"></button>
                         }
-                    </td>
+                    </td>*@
                     <td class="text-center" style="white-space: nowrap">
                         @Html.ActionLink(" ", "EditarExamen", new { id = item.IdExamen, Model.Laboratorio.IdLaboratorio }, new { @class = "btn btn-default fa fa-pencil-square-o editDialog" })
                         @*@Html.ActionLink(" ", "EliminarExamen", new { IdExamen = item.IdExamen, Model.Laboratorio.IdLaboratorio }, new { @class = "btn btn-default fa fa-trash confirmDialog" })*@
