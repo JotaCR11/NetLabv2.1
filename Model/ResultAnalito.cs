@@ -51,6 +51,7 @@ namespace Model
         public OrdenSolicitante solicitante { get; set; }
         public int ChkMostrarOcultar { get; set; }
         public int OcultaResultado { get; set; }
+        public int ActivoValorReferencia { get; set; }
 
     }
     /// <summary>
