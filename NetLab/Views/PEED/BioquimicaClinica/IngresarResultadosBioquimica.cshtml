@@ -1,10 +1,7 @@
-﻿
-@{
+﻿@{
     ViewBag.Title = "IngresarResultadosBioquimica";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-
-<h2>Ingresar Resultados Bioquimica</h2>
 
 @using Core.Comun;
 @{
@@ -57,7 +54,7 @@
             <div class="row">
                 <div class="col-md-2 col-xs-12">
                     @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanelEvaluadoBioquimica", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
-                    <a id="btnfinalizarevaluacion" class="btn btn-primary disabled" href="#">Finalizar Evaluación</a>
+                    <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
                 </div>
             </div>
         }
@@ -74,7 +71,7 @@
             if ($("#panellabfinalizado").val() == 1 || $("#panellabfinalizado").val() == "1") {
                 jAlert('Este panel ya fue finalizado!', 'Alerta');
             } else {
-                ObtenerMaterialesCovid(true);
+                ObtenerMateriales(true);
             }
 
             FinalizarEvaluacion();
@@ -84,13 +81,13 @@
             $("#btnfinalizarevaluacion").click(function (e) {
                 e.preventDefault();
                 $.ajax({
-                    url: "/PEED/VerificarExisteMaterialSinResultadoIngresadoCovid",
+                    url: "/PEED/VerificarExisteMaterialSinResultadoIngresadoBioq",
                     type: "GET",
                     cache: false,
                     data: { idPanel: $("#IdPanelLaboratorio").val() },
                     success: function (response) {
                         if (response) {
-                            jAlert('Existen Muestras sin resultados ingresados!', 'Alerta');
+                            jAlert('Existen Analitos sin resultados ingresados!', 'Alerta');
                         } else {
                             if ($("#FechaRecepcionPanel").val() == "") {
                                 jAlert('Ingrese fecha de recepción de panel!', 'Alerta');
@@ -120,7 +117,7 @@
         function EditarMaterial(idPanelLaboratorioMaterial) {
             console.log("editarMaterial: idPanelLaboratorioMaterial - ", idPanelLaboratorioMaterial);
             $.ajax({
-                url: "/PEED/CargarEditarMaterialEvaluadoCovid",
+                url: "/PEED/CargarEditarMaterialEvaluadoBioquimica",
                 type: "GET",
                 cache: false,
                 data: { idPanelLaboratorioMaterial: idPanelLaboratorioMaterial },
@@ -157,28 +154,21 @@
                 e.preventDefault();
                 let contadorvalidador = 0;
                 $.ajax({
-                    url: "/PEED/EditarMaterialEvaluadoCovid",
+                    url: "/PEED/EditarMaterialEvaluadoBioquimica",
                     type: "POST",
                     cache: false,
                     data: {
                         IdPanel: $("#IdPanel").val(),
-                        IdPanelLaboratorioMaterialCovid: $("#idpanellaboratoriomaterialeditar").val(),
-                        idMaterialCovid: $("#idmaterialeditar").val(),
+                        IdPanelLaboratorioMaterialBioquimica: $("#idpanellaboratoriomaterialeditar").val(),
+                        idMaterialBioquimica: $("#idmaterialeditar").val(),
                         IdPanelLaboratorio: $("#IdPanelLaboratorio").val(),
                         //
-                        Respuesta: $("#ddlResultadoMuestraCovid").val(),
-                        Gen1Evaluado: $("#Gen1Evaluado").val(),
-                        Gen2Evaluado: $("#Gen2Evaluado").val(),
-                        Gen3Evaluado: $("#Gen3Evaluado").val(),
-                        Gen4Evaluado: $("#Gen4Evaluado").val(),
-                        ControlInternoEnEvaluado: $("#ControlInternoEnEvaluado").val(),
-                        ControlInternoExEvaluado: $("#ControlInternoExEvaluado").val(),
-                        Gen1CtEvaluado: $("#Gen1CtEvaluado").val(),
-                        Gen2CtEvaluado: $("#Gen2CtEvaluado").val(),
-                        Gen3CtEvaluado: $("#Gen3CtEvaluado").val(),
-                        Gen4CtEvaluado: $("#Gen4CtEvaluado").val(),
-                        ControlInternoEnCtEvaluado: $("#ControlInternoEnCtEvaluado").val(),
-                        ControlInternoExCtEvaluado: $("#ControlInternoExCtEvaluado").val()
+                        Respuesta: $("#txtResultado").val(),
+                        idAnalitoEvaluado: $("#idAnalito").val(),
+                        idAnalizadorEvaluado: $("#hddidAnalizador").val(),
+                        idReactivoEvaluado: $("#hddidReactivo").val(),
+                        idMetodoEvaluado: $("#hddidMetodo").val(),
+                        idEquipoEvaluado: $("#hddidEquipo").val(),
                     },
                     success: function (response) {
                         $("#divmateriales").html(response);
@@ -199,7 +189,7 @@
 
         function EditarSiguienteMaterial(idmaterial) {
             $.ajax({
-                url: "/PEED/CargarSiguienteEditarMaterialEvaluadoCovid",
+                url: "/PEED/CargarSiguienteEditarMaterialEvaluadoBioquimica",
                 type: "GET",
                 cache: false,
                 data: { idMaterial: idmaterial },
@@ -213,9 +203,9 @@
             });
         }
 
-        function ObtenerMaterialesCovid(inicial) {
+        function ObtenerMateriales(inicial) {
             $.ajax({
-                url: URL_BASE + "PEED/ObtenerMaterialesEvaluadoCovid",
+                url: URL_BASE + "PEED/ObtenerMaterialesEvaluadoBioquimica",
                 type: 'GET',
                 contentType: 'application/json',
                 data: { IdPanelLaboratorio: $("#IdPanelLaboratorio").val(), inicial: inicial, filtro: "" },
@@ -233,7 +223,7 @@
 
         function EditarPrimerMaterial() {
             $.ajax({
-                url: "/PEED/CargarPrimerEditarMaterialEvaluadoCovid",
+                url: "/PEED/CargarPrimerEditarMaterialEvaluadoBioquimica",
                 type: "GET",
                 cache: false,
                 data: { idPanelLaboratorio: $("#IdPanelLaboratorio").val() },

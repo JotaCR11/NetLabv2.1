@@ -144,6 +144,7 @@ namespace NetLab.Controllers
                     break;
                 case "2":
                     view = "_Evaluaciones_Registradas_Bioquimica";
+                    lista = lista.Where(x => x.Panel.Evaluacion.EstablecimientoEvaluador.CodigoUnico == "INSPACLI").ToList();
                     break;
                 default:
                     view = "_Evaluaciones_Registradas";
@@ -1173,8 +1174,219 @@ namespace NetLab.Controllers
         }
         public ActionResult ObtenerMaterialesEvaluadoBioquimica(int IdPanelLaboratorio, bool inicial, string filtro)
         {
-            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesEvaluadoCovid(IdPanelLaboratorio) : _repoPEED.ObtenerMaterialesEvaluadoCovid(IdPanelLaboratorio, filtro);
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesEvaluadoBioquimica(IdPanelLaboratorio) : _repoPEED.ObtenerMaterialesEvaluadoBioquimica(IdPanelLaboratorio, filtro);
+
+
             return PartialView("_Materiales_Evaluado_Bioquimica", lista);
+        }
+
+        public ActionResult IngresarResultadosBioquimica(int idPanelLaboratorio)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            ViewBag.PanelLabFinalizado = panelLab.EstadoEvaluacion == EstadoEvaluacion.Finalizado;
+            ViewBag.NombreEvaluacion = panelLab.Panel.Evaluacion.Nombre;
+            ViewBag.IdPanelLaboratorio = panelLab.IdPanelLaboratorio;
+            ViewBag.IdPanel = panelLab.IdPanel;
+            ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
+            ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
+            ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
+            ViewBag.FechaRecepcion = panelLab.FechaRecepcion;
+            return View();
+        }
+        public ActionResult FinalizarPanelEvaluadoBioquimica(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos, string analista, string resp1, string resp2)
+        {
+            _repoPEED.FinalizarPanelEvaluadoBioquimica(IdPanelLaboratorio, Logueado.idUsuario, analista, resp1, resp2);
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 2 });
+
+        }
+        public JsonResult VerificarExisteMaterialSinResultadoIngresadoBioq(int idPanel)
+        {
+            var resultado = _repoPEED.VerificarIngresoResultadosEvaluadoBioq(idPanel);
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult CargarSiguienteEditarMaterialEvaluadoBioquimica(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnteriorEvaluadoBioquimica(idMaterial);
+            return PartialView("_Editar_Material_Evaluado_Bioquimica", material);
+        }
+        public ActionResult CargarPrimerEditarMaterialEvaluadoBioquimica(int idPanelLaboratorio)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialEvaluadoBioq(idPanelLaboratorio);
+            return PartialView("_Editar_Material_Evaluado_Bioquimica", material);
+        }
+        public ActionResult CargarEditarMaterialEvaluadoBioquimica(int idPanelLaboratorioMaterial)
+        {
+            var material = _repoPEED.ObtenerMaterialEvaluadoBioqPorId(idPanelLaboratorioMaterial);
+            return PartialView("_Editar_Material_Evaluado_Bioquimica", material);
+        }
+        [HttpPost]
+        public ActionResult EditarMaterialEvaluadoBioquimica(PEEDPanelLaboratorioMaterialBioquimica model)
+        {
+            model.UsuarioRegistroEvaluado = Logueado.idUsuario;
+            model.FechaRegistroEvaluado = DateTime.Now;
+            _repoPEED.EditarMaterialEvaluadoBiquimica(model);
+            return RedirectToAction("ObtenerMaterialesEvaluadoBioquimica", new { IdPanelLaboratorio = model.IdPanelLaboratorio, inicial = true, filtro = string.Empty });
+        }
+        public JsonResult GetEquipos(string Prefix, string tipo)
+        {
+            //tipo: 1 Semiautomatizado
+            //tipo: 2 Automatizado
+            try
+            {
+                var equipoList = new List<PEEDEquipo>();
+                var equipobyTipo = _repoPEED.GetEquipos().Where(x => x.tipoEquipo == int.Parse(tipo)).ToList();
+                if (equipobyTipo.Any())
+                {
+                  
+                    if (!string.IsNullOrWhiteSpace(Prefix))
+                    {
+                        equipobyTipo = equipobyTipo.Where(x => x.nombreEquipo.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
+                    }
+                    equipoList.Clear();
+                    equipobyTipo.ForEach(l =>
+                    {
+                        equipoList.Add(new PEEDEquipo
+                        {
+                            idEquipo = l.idEquipo,
+                            nombreEquipo = l.nombreEquipo
+                        });
+                    });
+                }
+
+                return Json(equipoList, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new List<PEEDEquipo>(), JsonRequestBehavior.AllowGet);
+            }
+        }
+        /// <summary>
+        /// Metodo para cargar el combo Metodo
+        /// </summary>
+        /// <param name="Prefix"></param>
+        /// <param name="idAnalito"></param>
+        /// <param name="idAnalizador"></param>
+        /// <param name="idReactivo"></param>
+        /// <returns></returns>
+        public JsonResult GetAnalizador(string Prefix,int idAnalito)
+        {
+            try
+            {
+                var analizadorList = new List<VMPEED.PEEDAnalizadorVM>();
+                var analizadorbyTipo = _repoPEED.GetAnalizador(idAnalito).ToList();
+                if (analizadorbyTipo.Any())
+                {
+
+                    if (!string.IsNullOrWhiteSpace(Prefix))
+                    {
+                        analizadorbyTipo = analizadorbyTipo.Where(x => x.nombreAnalizador.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
+                    }
+                    analizadorList.Clear();
+                    foreach (var item in analizadorbyTipo)
+                    {
+                        if (analizadorList.Where(x => x.idAnalizador == item.idAnalizador).Count() == 0)
+                        {
+                            analizadorList.Add(new VMPEED.PEEDAnalizadorVM
+                            {
+                                idAnalizador = item.idAnalizador,
+                                nombreAnalizador = item.nombreAnalizador
+                            });
+                        }
+                    }                    
+                }
+
+                return Json(analizadorList, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new List<VMPEED.PEEDAnalizadorVM>(), JsonRequestBehavior.AllowGet);
+            }
+        }
+        public JsonResult GetReactivo(string Prefix, int idAnalito, int idAnalizador)
+        {
+            try
+            {
+                var reactivoList = new List<VMPEED.PEEDReactivoVM>();
+                var reactivobyTipo = _repoPEED.GetReactivo(idAnalito,idAnalizador).ToList();
+                if (reactivobyTipo.Any())
+                {
+
+                    if (!string.IsNullOrWhiteSpace(Prefix))
+                    {
+                        reactivobyTipo = reactivobyTipo.Where(x => x.nombreReactivo.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
+                    }
+                    reactivoList.Clear();
+                    foreach (var item in reactivobyTipo)
+                    {
+                        if (reactivoList.Where(x => x.idReactivo == item.idReactivo).Count() == 0)
+                        {
+                            reactivoList.Add(new VMPEED.PEEDReactivoVM
+                            {
+                                idReactivo = item.idReactivo,
+                                nombreReactivo = item.nombreReactivo
+                            });
+                        }
+                    }                    
+                }
+
+                return Json(reactivoList, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new List<VMPEED.PEEDReactivoVM>(), JsonRequestBehavior.AllowGet);
+            }
+        }
+        public JsonResult GetMetodo(string Prefix, int idAnalito, int idAnalizador, int idReactivo)
+        {
+            try
+            {
+                var metodoList = new List<VMPEED.PEEDMetodoVM>();
+                var metodobyTipo = _repoPEED.GetMetodo(idAnalito, idAnalizador, idReactivo).ToList();
+                if (metodobyTipo.Any())
+                {
+
+                    if (!string.IsNullOrWhiteSpace(Prefix))
+                    {
+                        metodobyTipo = metodobyTipo.Where(x => x.nombreMetodo.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
+                    }
+                    metodoList.Clear();
+                    foreach (var item in metodobyTipo)
+                    {
+                        if (metodoList.Where(x => x.idMetodo == item.idMetodo).Count() == 0)
+                        {
+                            metodoList.Add(new VMPEED.PEEDMetodoVM
+                            {
+                                idMetodo = item.idMetodo,
+                                nombreMetodo = item.nombreMetodo
+                            });
+                        }
+                    }
+                }
+
+                return Json(metodoList, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new List<VMPEED.PEEDMetodoVM>(), JsonRequestBehavior.AllowGet);
+            }
+        }
+        public ActionResult DescargarReporteBioquimica(int idPanel)
+        {
+            var resultado = _repoPEED.ObtenerResultadosDePanelBioquimica(idPanel);
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format(     "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+
+            return new ViewAsPdf("ReporteResultadoBioquimica", resultado)
+            {
+                FileName = string.Format("Reporte-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(2, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
         }
         #endregion
     }

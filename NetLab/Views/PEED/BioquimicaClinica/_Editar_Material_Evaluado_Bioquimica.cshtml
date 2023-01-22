@@ -1,1 +1,222 @@
 ﻿
+@using Core.Modelo;
+@model PEED.PEEDPanelLaboratorioMaterialBioquimica
+<input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.idMaterialBioquimica" />
+<input type="hidden" id="idpanellaboratoriomaterialeditar" name="idpanellaboratoriomaterialeditar" value="@Model.IdPanelLaboratorioMaterialBioquimica" />
+
+<input type="hidden" id="idAnalito" name="idAnalito" value="@Model.NroCodigo" />
+<div style="clear:both">
+    <fieldset class="default">
+        <legend class="default">
+            <span class="h2">Analito Nro: @Model.NroCodigo</span>
+        </legend>
+        @Html.AntiForgeryToken()
+        <div class="row">
+            <div class="col-md-2">
+                <fieldset class="default">
+                    <legend class="default">
+                        <span>Resultado</span>
+                    </legend>
+                    <div>
+                        <div class="row">
+                            <div class="col-xs-10 col-md-10">
+                                <input type="text" class="form-control" id="txtResultado" name="txtResultado" value="@Model.Respuesta" required />
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="col-md-4">
+                <fieldset class="default">
+                    <legend class="default">
+                        <span>Equipo</span>
+                    </legend>
+                    <div>
+                        <div class="row">
+                            <div class="col-xs-4 col-md-4">
+                                <select id="cmbTipo">
+                                    <option value="1" selected>SemiAutomatizado</option>
+                                    <option value="2">Automatizado</option>
+                                </select>
+                            </div>
+                            <div class="col-xs-8 col-md-8">
+                                <div class="ui-autocomplete1">
+                                    @Html.TextBox("nombreEquipo", (string)ViewBag.nombreEquipo, new { @class = "form-control" })
+                                    @Html.Hidden("hddidEquipo", (string)ViewBag.idEquipo)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="col-md-2">
+                <fieldset class="default">
+                    <legend class="default">
+                        <span>Marca Reactivo</span>
+                    </legend>
+                    <div>
+                        <div class="row">
+                            <div>
+                                <div class="ui-autocomplete1">
+                                    @Html.TextBox("nombreAnalizador", (string)ViewBag.nombreAnalizador, new { @class = "form-control" })
+                                    @Html.Hidden("hddidAnalizador", (string)ViewBag.idAnalizador)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="col-md-2">
+                <fieldset class="default">
+                    <legend class="default">
+                        <span>Nombre Reactivo</span>
+                    </legend>
+                    <div>
+                        <div class="row">
+                            <div class="ui-autocomplete1">
+                                @Html.TextBox("nombreReactivo", (string)ViewBag.nombreReactivo, new { @class = "form-control" })
+                                @Html.Hidden("hddidReactivo", (string)ViewBag.idReactivo)
+                            </div>
+
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="col-md-2">
+                <fieldset class="default">
+                    <legend class="default">
+                        <span>Método</span>
+                    </legend>
+                    <div>
+                        <div class="row">
+                            <div class="ui-autocomplete1">
+                                @Html.TextBox("nombreMetodo", (string)ViewBag.nombreMetodo, new { @class = "form-control" })
+                                @Html.Hidden("hddidMetodo", (string)ViewBag.idMetodo)
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-md-12"><br /></div>
+        </div>
+        <div class="row">
+            <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
+            </div>
+            <!--Botones-->
+            @*<div class="col-sm-offset-2 col-xs-6 col-md-1"> style="padding-top:5px;*@
+            <div class="col-sm-offset-6 col-xs-12 col-md-6">
+                <button type="button" id="btnGuardarMaterial" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
+            </div>
+        </div>
+    </fieldset>
+</div>
+<script type="text/javascript">
+    $("#txtResultado").keydown(function (e) {
+        var input = $(this);
+        var oldVal = input.val();
+        setTimeout(function () {
+            let newVal = input.val();
+            if (/^\d{0,4}(\.\d{0,4})?$/.test(newVal)) {
+                input.val(newVal);
+            } else {
+                input.val(oldVal);
+            }
+        }, 1);
+    });
+    function getchecked(val) {
+        return val.checked ? '1' : '0';
+    }
+
+    $("#nombreEquipo").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: URL_BASE + "PEED/GetEquipos",
+                type: "POST",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                data: "{ 'prefix': '" + request.term + "'," + "'tipo': '" + $("#cmbTipo").val() + "'}",
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: item.nombreEquipo, value: item.idEquipo };
+                    }))
+                }
+            })
+        },
+        select: function (e, i) {
+            e.preventDefault();
+            $("#hddidEquipo").val(i.item.value);
+            $("#nombreEquipo").val(i.item.label);
+        },
+        minLength: 1
+    });
+    $("#nombreAnalizador").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: URL_BASE + "PEED/GetAnalizador",
+                type: "POST",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                data: "{ 'prefix': '" + request.term + "'," + "'idAnalito': '" + @Model.NroCodigo + "'}",
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: item.nombreAnalizador, value: item.idAnalizador };
+                    }))
+                }
+            })
+        },
+        select: function (e, i) {
+            e.preventDefault();
+            $("#hddidAnalizador").val(i.item.value);
+            $("#nombreAnalizador").val(i.item.label);
+        },
+        minLength: 1
+    });
+
+    $("#nombreReactivo").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: URL_BASE + "PEED/GetReactivo",
+                type: "POST",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                data: "{ 'prefix': '" + request.term + "'," + "'idAnalito': '" + @Model.NroCodigo + "'," + "'idAnalizador': '" + $("#hddidAnalizador").val() + "'}",
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: item.nombreReactivo, value: item.idReactivo };
+                    }))
+                }
+            })
+        },
+        select: function (e, i) {
+            e.preventDefault();
+            $("#hddidReactivo").val(i.item.value);
+            $("#nombreReactivo").val(i.item.label);
+        },
+        minLength: 1
+    });
+    $("#nombreMetodo").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: URL_BASE + "PEED/GetMetodo",
+                type: "POST",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                data: "{ 'prefix': '" + request.term + "'," + "'idAnalito': '" + @Model.NroCodigo + "'," + "'idAnalizador': '" + $("#hddidAnalizador").val() + "'," + "'idReactivo': '" + $("#hddidReactivo").val() + "'}",
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: item.nombreMetodo, value: item.idMetodo };
+                    }))
+                }
+            })
+        },
+        select: function (e, i) {
+            e.preventDefault();
+            $("#hddidMetodo").val(i.item.value);
+            $("#nombreMetodo").val(i.item.label);
+        },
+        minLength: 1
+    });
+</script>
