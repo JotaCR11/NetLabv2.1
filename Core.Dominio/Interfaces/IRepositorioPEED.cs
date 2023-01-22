@@ -90,5 +90,20 @@ namespace Core.Dominio.Interfaces
         PEEDMaterialBioquimica ObtenerMaterialPorIdBioquimica(int idMaterial);
 
         void AsignarLaboratorioAPanelBioquimica(VMPEED.PEEDPanelLaboratorioVM panelLab);
+        bool VerificarIngresoResultadosEvaluadoBioq(int idPanel);
+        List<PEEDPanelLaboratorioMaterialBioquimica> ObtenerMaterialesEvaluadoBioquimica(int idPanelLaboratorio);
+        List<PEEDPanelLaboratorioMaterialBioquimica> ObtenerMaterialesEvaluadoBioquimica(int idPanelLaboratorio, string nroCodigo);
+        PEEDPanelLaboratorioMaterialBioquimica ObtenerMaterialEvaluadoBioqPorId(int idPanelLaboratorioMaterial);
+        PEEDPanelLaboratorioMaterialBioquimica ObtenerPrimerMaterialEvaluadoBioq(int idPanelLaboratorio);
+        PEEDPanelLaboratorioMaterialBioquimica ObtenerSiguienteMaterialPorIdAnteriorEvaluadoBioquimica(int idMaterial);
+        List<PEEDEquipo> GetEquipos();
+        List<VM.PEEDAnalizadorVM> GetAnalizador(int idAnalito);
+        List<PEEDReactivo> GetReactivo();
+        List<PEEDMetodo> GetMetodo();
+        List<VMPEED.PEEDReactivoVM> GetReactivo(int idAnalito, int idAnalizador);
+        List<VMPEED.PEEDMetodoVM> GetMetodo(int idAnalito, int idAnalizador, int idReactivo);
+        void EditarMaterialEvaluadoBiquimica(PEEDPanelLaboratorioMaterialBioquimica material);
+        void FinalizarPanelEvaluadoBioquimica(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
+        Tuple<VM.PEEDConcordancia, List<VM.PEEDBioquimicaResultados>, List<PEEDPanelLaboratorioMaterialBioquimica>> ObtenerResultadosDePanelBioquimica(int idPanelLaboratorio);
     }
 }

@@ -543,7 +543,10 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 //x.Panel.Evaluacion.EstablecimientoEvaluador
-                var items = db.Query<PEEDPanelLaboratorio>().Include(x => x.LaboratorioEvaluado).Include(x => x.Panel).Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
+                var items = db.Query<PEEDPanelLaboratorio>()
+                    .Include(x => x.LaboratorioEvaluado)
+                    .Include(x => x.Panel)
+                    .Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado).OrderBy(x => x.Panel.IdEvaluacion).OrderBy(x => x.IdPanel).ToList();
                 return items;
             }
         }
@@ -2442,7 +2445,257 @@ namespace Core.Dominio.Repositorios
                 }
 
             }
+
             //
         }
+        public bool VerificarIngresoResultadosEvaluadoBioq(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var materiales = db.Fetch<PEEDPanelLaboratorioMaterialBioquimica>(" where IdPanelLaboratorio = @0 and Respuesta is null", idPanel);
+                return materiales.Any();
+            }
+        }
+        public List<PEEDPanelLaboratorioMaterialBioquimica> ObtenerMaterialesEvaluadoBioquimica(int idPanelLaboratorio)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var lista = db.Query<PEEDPanelLaboratorioMaterialBioquimica>().Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+                lista.ForEach(datos =>
+                {
+                    datos.nombreAnalitoEvaluado = int.Parse(datos.NroCodigo) > 0 ? db.SingleById<PEEDAnalito>(int.Parse(datos.NroCodigo)).nombreAnalito : "";
+                    datos.nombreEquipoEvaluado = datos.idEquipoEvaluado > 0 ? db.SingleById<PEEDEquipo>(datos.idEquipoEvaluado).nombreEquipo : "";
+                    datos.nombreAnalizadorEvaluado = datos.idAnalizadorEvaluado > 0 ? db.SingleById<PEEDAnalizador>(datos.idAnalizadorEvaluado).nombreAnalizador : "";
+                    datos.nombreReactivoEvaluado = datos.idReactivoEvaluado > 0 ? db.SingleById<PEEDReactivo>(datos.idReactivoEvaluado).nombreReactivo : "";
+                    datos.nombreMetodoEvaluado = datos.idMetodoEvaluado > 0 ? db.SingleById<PEEDMetodo>(datos.idMetodoEvaluado).nombreMetodo : "";
+                });
+                return lista;
+            }
+        }
+        public List<PEEDPanelLaboratorioMaterialBioquimica> ObtenerMaterialesEvaluadoBioquimica(int idPanelLaboratorio, string nroCodigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var lista = db.Query<PEEDPanelLaboratorioMaterialBioquimica>().Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
+
+                lista.ForEach(datos =>
+                {
+                    datos.nombreAnalitoEvaluado = int.Parse(datos.NroCodigo) > 0 ? db.SingleById<PEEDAnalito>(int.Parse(datos.NroCodigo)).nombreAnalito : "";
+                    datos.nombreEquipoEvaluado = datos.idEquipoEvaluado > 0 ? db.SingleById<PEEDEquipo>(datos.idEquipoEvaluado).nombreEquipo : "";
+                    datos.nombreAnalizadorEvaluado = datos.idAnalizadorEvaluado > 0 ? db.SingleById<PEEDAnalizador>(datos.idAnalizadorEvaluado).nombreAnalizador : "";
+                    datos.nombreReactivoEvaluado = datos.idReactivoEvaluado > 0 ? db.SingleById<PEEDReactivo>(datos.idReactivoEvaluado).nombreReactivo : "";
+                    datos.nombreMetodoEvaluado = datos.idMetodoEvaluado > 0 ? db.SingleById<PEEDMetodo>(datos.idMetodoEvaluado).nombreMetodo : "";
+                });
+                return lista;
+            }
+        }
+        public PEEDPanelLaboratorioMaterialBioquimica ObtenerMaterialEvaluadoBioqPorId(int idPanelLaboratorioMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorioMaterialBioquimica>()
+                    .Where(x => x.IdPanelLaboratorioMaterialBioquimica == idPanelLaboratorioMaterial).FirstOrDefault();
+            }
+        }
+        public PEEDPanelLaboratorioMaterialBioquimica ObtenerPrimerMaterialEvaluadoBioq(int idPanelLaboratorio)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Single<PEEDPanelLaboratorioMaterialBioquimica>(" where IdPanelLaboratorio = @0 and orden = @1", idPanelLaboratorio, 1);
+            }
+        }
+        public PEEDPanelLaboratorioMaterialBioquimica ObtenerSiguienteMaterialPorIdAnteriorEvaluadoBioquimica(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var ultimoMaterial = db.SingleById<PEEDPanelLaboratorioMaterialBioquimica>(idMaterial);
+                int nuevoOrden = ultimoMaterial.Orden == 18 ? 1 : ultimoMaterial.Orden + 1;
+
+                return db.Single<PEEDPanelLaboratorioMaterialBioquimica>(" where IdPanelLaboratorio = @0 and orden = @1", ultimoMaterial.IdPanelLaboratorio, nuevoOrden);
+            }
+        }
+
+        public List<PEEDEquipo> GetEquipos()
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDEquipo>().ToList();
+            }
+        }
+
+        public List<VMPEED.PEEDAnalizadorVM> GetAnalizador(int idAnalito)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                List<VM.PEEDAnalizadorVM> ListaReturn = new List<VM.PEEDAnalizadorVM>();
+                var AnalitoAnalizador = db.Query<PEEDAnalitoReactivoMetodo>().Where(x => x.idAnalito == idAnalito).ToList();
+                AnalitoAnalizador.ForEach(Analizador =>
+                {
+                    var item = new VM.PEEDAnalizadorVM
+                    {
+                        idAnalizador = Analizador.idAnalizador,
+                        nombreAnalizador = db.SingleById<PEEDAnalizador>(Analizador.idAnalizador).nombreAnalizador
+                    };
+                    ListaReturn.Add(item);
+                });
+
+
+                return ListaReturn;
+            }
+        }
+
+        public List<VMPEED.PEEDReactivoVM> GetReactivo(int idAnalito, int idAnalizador)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                List<VM.PEEDReactivoVM> ListaReturn = new List<VM.PEEDReactivoVM>();
+                var AnalitoAnalizadorReactivo = db.Query<PEEDAnalitoReactivoMetodo>().Where(x => x.idAnalito == idAnalito && x.idAnalizador == idAnalizador).ToList();
+                AnalitoAnalizadorReactivo.ForEach(Reactivo =>
+                {
+                    var item = new VM.PEEDReactivoVM
+                    {
+                        idReactivo = Reactivo.idReactivo,
+                        nombreReactivo = db.SingleById<PEEDReactivo>(Reactivo.idReactivo).nombreReactivo
+                    };
+                    ListaReturn.Add(item);
+                });
+
+
+                return ListaReturn;
+            }
+        }
+        public List<VMPEED.PEEDMetodoVM> GetMetodo(int idAnalito, int idAnalizador, int idReactivo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                List<VM.PEEDMetodoVM> ListaReturn = new List<VM.PEEDMetodoVM>();
+                var AnalitoAnalizadorReactivo = db.Query<PEEDAnalitoReactivoMetodo>().Where(x => x.idAnalito == idAnalito && x.idAnalizador == idAnalizador && x.idReactivo == idReactivo).ToList();
+                AnalitoAnalizadorReactivo.ForEach(Metodo =>
+                {
+                    var item = new VM.PEEDMetodoVM
+                    {
+                        idMetodo = Metodo.idMetodo,
+                        nombreMetodo = db.SingleById<PEEDMetodo>(Metodo.idMetodo).nombreMetodo
+                    };
+                    ListaReturn.Add(item);
+                });
+
+
+                return ListaReturn;
+            }
+        }
+        public List<VMPEED.PEEDMetodoVM> GetMetodo()
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<VMPEED.PEEDMetodoVM>().ToList();
+            }
+        }
+
+        List<PEEDReactivo> IRepositorioPEED.GetReactivo()
+        {
+            throw new NotImplementedException();
+        }
+
+        List<PEEDMetodo> IRepositorioPEED.GetMetodo()
+        {
+            throw new NotImplementedException();
+        }
+        public void EditarMaterialEvaluadoBiquimica(PEEDPanelLaboratorioMaterialBioquimica material)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var dbmaterial = db.SingleById<PEEDPanelLaboratorioMaterialBioquimica>(material.IdPanelLaboratorioMaterialBioquimica);
+                dbmaterial.Respuesta = material.Respuesta;
+                dbmaterial.idAnalitoEvaluado = material.idAnalitoEvaluado;
+                dbmaterial.idAnalizadorEvaluado = material.idAnalizadorEvaluado;
+                dbmaterial.idReactivoEvaluado = material.idReactivoEvaluado;
+                dbmaterial.idMetodoEvaluado = material.idMetodoEvaluado;
+                dbmaterial.idEquipoEvaluado = material.idEquipoEvaluado;
+                db.Update(dbmaterial);
+            }
+        }
+        public void FinalizarPanelEvaluadoBioquimica(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
+                item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
+
+                item.FechaFinalizacion = fecharecepcionpanel ?? DateTime.Now;
+                item.UsuarioFinalizacion = usuarioFinalizacion;
+                item.Concordancia = 0;
+
+                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion, x.Analista, x.ResponsableLabDiagnostico, x.ResponsableLabReferenciaRegional, x.Concordancia });
+            }
+        }
+        public Tuple<VM.PEEDConcordancia, List<VM.PEEDBioquimicaResultados>, List<PEEDPanelLaboratorioMaterialBioquimica>> ObtenerResultadosDePanelBioquimica(int idPanelLaboratorio)
+        {
+            var materiales = new List<PEEDPanelLaboratorioMaterialBioquimica>();
+            var resultados = new List<VM.PEEDBioquimicaResultados>();
+            string labEvaluado = string.Empty;
+            string labEvaluadoCodigo = string.Empty;
+            DateTime? fechafinalizacionPanel = null;
+            DateTime? fechafinalizacionPanelLab = null;
+            DateTime? fecharegistroresultadosPanelLab = null;
+            DateTime? fecharrecepcionPanelLab = null;
+            string codigoPanel = string.Empty;
+            string analista = string.Empty;
+            string resp1 = string.Empty;
+            string resp2 = string.Empty;
+            string strevaluacion = string.Empty;
+            using (var db = DBContext.GetInstance())
+            {
+                var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+
+                var panelalboratoriorecepcion = db.Query<PEEDPanelLaboratorioRecepcion>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+
+                var evaluacion = db.Query<PEEDEvaluacion>()
+                        .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
+                labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;
+                labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
+
+                materiales = db.Query<PEEDPanelLaboratorioMaterialBioquimica>().Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+
+                fechafinalizacionPanelLab = panelalboratoriorecepcion == null ? (DateTime?)null : panelalboratoriorecepcion.FechaRecepcion;//panelLaboratorio.FechaFinalizacion;
+                fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
+                codigoPanel = panelLaboratorio.Panel.NroCodigo;
+                analista = panelLaboratorio.Analista;
+                resp1 = panelLaboratorio.ResponsableLabDiagnostico;
+                resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
+                fecharegistroresultadosPanelLab = panelLaboratorio.FechaFinalizacion;//.FechaFinRegistro;
+                strevaluacion = evaluacion.Nombre;
+                fecharrecepcionPanelLab = panelalboratoriorecepcion.FechaRecepcion;
+                materiales.ForEach(material =>
+                {
+                    var item = new VM.PEEDBioquimicaResultados
+                    {
+                        PanelResultado = material.Respuesta,
+                        PanelAnalito = db.SingleById<PEEDAnalito>(material.idAnalitoEvaluado).nombreAnalito,
+                        PanelEquipo = material.idEquipoEvaluado == 0 ? "" : db.SingleById<PEEDEquipo>(material.idEquipoEvaluado).nombreEquipo,
+
+                        PanelAnalizador = material.idAnalizadorEvaluado == 0 ? "" : db.SingleById<PEEDAnalizador>(material.idAnalizadorEvaluado).nombreAnalizador,
+                        PanelReactivo = material.idReactivoEvaluado == 0 ? "" : db.SingleById<PEEDReactivo>(material.idReactivoEvaluado).nombreReactivo,
+                        PanelMetodo = material.idMetodoEvaluado == 0? "": db.SingleById<PEEDMetodo>(material.idMetodoEvaluado).nombreMetodo
+                    };
+
+                    resultados.Add(item);
+                });
+            }
+            //Concordancia
+            VM.PEEDConcordancia concordancia = new VM.PEEDConcordancia();
+            concordancia.FechaRecepcion = fecharrecepcionPanelLab.HasValue ? fecharrecepcionPanelLab.Value.ToString("dd/MM/yyyy") : string.Empty;
+            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("dd/MM/yyyy") : string.Empty;
+            concordancia.PanelCodigo = codigoPanel;
+            concordancia.LaboratorioEvaluado = labEvaluado;
+            concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
+            concordancia.FechaRegistroResultadosEvaluado = fecharegistroresultadosPanelLab.Value.ToString("dd/MM/yyyy");
+            concordancia.Analista = analista;
+            concordancia.ResponsableLabDiagnostico = resp1;
+            concordancia.ResponsableLabReferenciaRegional = resp2;
+            concordancia.nombreEvaluacion = strevaluacion;
+            return new Tuple<VM.PEEDConcordancia, List<VM.PEEDBioquimicaResultados>, List<PEEDPanelLaboratorioMaterialBioquimica>>(concordancia, resultados, materiales);
+        }
+
     }
 }

@@ -909,7 +909,7 @@ $(document).ready(function () {
         var url = $(this).attr("href");
 
         $("#dialog-edit").dialog({
-            title: "REditar Establecimiento de Origens",
+            title: "Editar Establecimiento de Origens",
             autoOpen: false,
             resizable: false,
             height: 'auto',
@@ -948,6 +948,38 @@ $(document).ready(function () {
                         },
                         minLength: 3
                     });
+                });
+            },
+            close: function () {
+                closeEditForm();
+            }
+        });
+
+        $("#dialog-edit").dialog("open");
+        return false;
+    });
+    $(".btneditarPaciente").on("click", function (e) {
+        debugger;
+        e.preventDefault();
+        var url = $(this).attr("href");
+
+        $("#dialog-edit").dialog({
+            title: "Editar Datos del Paciente",
+            autoOpen: false,
+            resizable: false,
+            height: 'auto',
+            width: 1000,
+            position: {
+                my: "center top",
+                at: ("center top++" + (window.innerHeight * .1)),
+                collision: "none"
+            },
+            //fluid: true,
+            show: { effect: "drop", direction: "up" },
+            modal: true,
+            draggable: true,
+            open: function () {
+                $(this).load(url, function () {                    
                 });
             },
             close: function () {
@@ -1610,7 +1642,6 @@ function CargarDTvalidacion() {
 //});
 
 function GuardarEditEESSOrigen(idOrden,idOrdenExamen) {
-    debugger;
     $("#btnGuardarEditEESSOrigen").prop("disabled", "disabled");
     var idEstablecimiento = $("#idEstablecimiento").val();
     var newIdEstablecimiento = $("#nuevoEESSOrigenId").val();
@@ -1624,6 +1655,40 @@ function GuardarEditEESSOrigen(idOrden,idOrdenExamen) {
         return false;
     }
     
+    $.ajax({
+        url: "/ValidacionResultados/GuardarNuevoEESSOrigen",
+        type: "POST",
+        cache: false,
+        //data: JSON.stringify({}),
+        data: {
+            idOrden: idOrden,
+            idOrdenExamen: idOrdenExamen,
+            idEstablecimiento: $("#nuevoEESSOrigenId").val()
+        },
+        success: function (response) {
+            jAlert("Se editó el Establecimiento de Origen satisfactoriamente", "¡Alerta!", function () {
+                $("#btnGuardarEditEESSOrigen").removeAttr("disabled");
+                location.reload(true);
+            });
+            //$("#btnBuscar.btnbuscarindex").click();
+        }
+    });
+}
+
+function GuardarEditPaciente(idOrden, idOrdenExamen, tipo) {
+    $("#btnGuardarEditEESSOrigen").prop("disabled", "disabled");
+    var idEstablecimiento = $("#idEstablecimiento").val();
+    var newIdEstablecimiento = $("#nuevoEESSOrigenId").val();
+
+    if (idEstablecimiento == newIdEstablecimiento) {
+        jAlert('Debe seleccionar un Establecimiento diferente al actual', 'Alerta');
+        return false;
+    }
+    if (newIdEstablecimiento == 0 || newIdEstablecimiento == '') {
+        jAlert('Debe seleccionar un Establecimiento', 'Alerta');
+        return false;
+    }
+
     $.ajax({
         url: "/ValidacionResultados/GuardarNuevoEESSOrigen",
         type: "POST",

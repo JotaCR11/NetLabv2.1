@@ -1,8 +1,224 @@
 ﻿
+@using Core.Modelo;
+@model Tuple<VMPEED.PEEDConcordancia, List<VMPEED.PEEDBioquimicaResultados>, List<PEED.PEEDPanelLaboratorioMaterialBioquimica>>
 @{
-    ViewBag.Title = "ReporteResultadoBioquimica";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Resultados";
+    Layout = null;
 }
+<style type="text/css">
+    table {
+        width: 100%;
+        text-align: center;
+        border-collapse: collapse;
+        margin: 0 0 1em 0;
+        caption-side: top;
+    }
 
-<h2>ReporteResultadoBioquimica</h2>
+    caption, td, th {
+        padding: 0.3em;
+    }
 
+    th, td {
+        border-bottom: 1px solid #999;
+    }
+
+    caption {
+        font-weight: bold;
+        font-style: italic;
+    }
+
+    .LogoRegional {
+        width: auto;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .column-left {
+        height: 100px;
+        line-height: 100px;
+        margin-left: 0px;
+    }
+
+    .column-right {
+        height: 100px;
+        line-height: 100px;
+    }
+
+    .LogoInstitucional {
+        width: 30%;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    #fechaReporte {
+        position: fixed;
+        top: 330mm;
+        height: auto;
+        width: auto;
+        text-align: right;
+    }
+
+    #reporte {
+        width: 100%;
+        height: 325mm;
+        /*border: 1px solid #000000;*/
+        margin: auto auto auto auto;
+    }
+
+    #header {
+        position: relative;
+        top: 0px;
+        left: 0px;
+    }
+
+    .column2-leftIndicador {
+        float: left;
+        width: 70%;
+    }
+
+    .column2-rightIndicador {
+        float: right;
+        width: 25%;
+    }
+
+    .page-breaker {
+        display: block;
+        clear: both;
+        page-break-after: auto;
+    }
+
+    .MarcaAgua {
+        background-image: url('../../../img/Marcadeagua.png');
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+    }
+
+    .page-header {
+        margin-top: 0px !important;
+    }
+
+    .body-content {
+        padding-top: 0px !important;
+    }
+
+    body {
+        padding-top: 10px !important;
+    }
+</style>
+<!DOCTYPE html>
+
+<html>
+<head>
+    <link href="~/Content/jquery-ui.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/site.css" rel="stylesheet" />
+    <title>Reporte de Resultados</title>
+    <link rel="stylesheet" type="text/css" href="~/Content/resultados.css" />
+</head>
+<body class="MarcaAgua">
+    <div style="text-align: center;">
+        <div id="header" class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;width:100%;">
+            <div class="column-left" style="margin-top: 15px !important; width: 30%">
+                <img src="~/img/peec/logominsa.jpeg" alt="" width="90%" height="75" />
+            </div>
+            <div class="column-center" style="margin-top: 15px !important;width:38%">
+                <span style="font-size:medium;text-transform:uppercase">INSTITUTO NACIONAL DE SALUD</span>
+                <br />
+                <span style="font-size:small;text-transform:uppercase">ORGANISMO PÚBLICO EJECUTOR DEL SECTOR SALUD</span>
+                <br />
+                <span style="font-size:small;font-style:italic">"Investigar para proteger la salud"</span>
+                <br />
+                <span style="font-size:small;text-transform: uppercase">Laboratorio de Patología Clínica</span>
+            </div>
+            <div class="column-right" style="margin-top: 15px !important; width: 30%">
+                <img src="~/img/peec/logoins.jpeg" alt="" width="80" height="75" />
+            </div>
+        </div>
+        <div class="page-header" style="text-align: center !important;">
+            <h2 style="text-align: center !important;">
+                PROGRAMA DE EVALUACIÓN EXTERNA DE LA CALIDAD EN <br />
+                BIOQUÍMICA CLÍNICA
+            </h2>
+        </div>
+        <div class="row page-breaker">
+            <br />
+            <div class="block">
+                <div class="col-md-10 col-xs-12">
+                    <table class="table table-bordered">
+                        <tr>
+                            <td width="15%"><b>Laboratorio:</b></td>
+                            <td width="35%">@Model.Item1.LaboratorioEvaluado</td>
+                            <td width="15%"><b>Código:</b></td>
+                            <td width="35%">@Model.Item1.LaboratorioEvaluadoCodigo</td>
+                        </tr>
+                        <tr>
+                            <td width="15%"><b>Panel:</b></td>
+                            <td width="35%">@Model.Item1.nombreEvaluacion</td>
+                            <td width="15%"><b>Fecha de Recepción:</b></td>
+                            <td width="15%">@Model.Item1.FechaRecepcion</td>
+                        </tr>
+                        <tr>
+                            <td width="15%"><b>Material de Control:</b></td>
+                            <td width="35%">@Model.Item1.PanelCodigo</td>
+                            <td width="15%"><b>Tipo de Muestra:</b></td>
+                            <td width="35%">Suero liofilizado</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <br />
+            <hr />
+            <div class="block">
+                <div class="col-md-10 col-xs-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="bg-info">
+                                    Codigo
+                                </th>
+                                <th class="bg-info">
+                                    Analito/Unidad
+                                </th>
+                                <th class="bg-info">
+                                    Resultado
+                                </th>
+                                <th class="bg-info">
+                                    Equipo
+                                </th>
+                                <th class="bg-info">
+                                    Marca Reactivo
+                                </th>
+                                <th class="bg-info">
+                                    Nombre Reactivo
+                                </th>
+                                <th class="bg-info">
+                                    Método
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var x = 1;
+                                foreach (var item in Model.Item2)
+                                {
+                                    <tr>
+                                        <td style="text-align: center;">@x</td>
+                                        <td>@item.PanelAnalito</td>
+                                        <td>@item.PanelResultado</td>
+                                        <td>@item.PanelEquipo</td>
+                                        <td>@item.PanelAnalizador</td>
+                                        <td>@item.PanelReactivo</td>
+                                        <td>@item.PanelMetodo</td>
+                                    </tr>
+                                    x++;
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
