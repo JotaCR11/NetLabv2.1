@@ -1,1 +1,64 @@
 ﻿
+@using Core.Modelo;
+@model List<PEED.PEEDPanelLaboratorioMaterialBioquimica>
+
+
+<div class="table-responsive">
+    <table class="table" id="tblbioquimica">
+        <thead>
+            <tr>
+                <th>
+                    Codigo
+                </th>
+                <th>
+                    Analito/Unidad
+                </th>
+                <th>
+                    Resultado
+                </th>
+                <th>
+                    Equipo
+                </th>
+                <th>
+                    Marca Reactivo
+                </th>
+                <th>
+                    Nombre Reactivo
+                </th>
+                <th>
+                    Método
+                </th>
+                <th>
+                    Acciones
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+            <tr>
+                <td style="text-align: center;">@item.NroCodigo</td>
+                <td>@item.nombreAnalitoEvaluado</td>
+                <td>@item.Respuesta</td>
+                <td>@item.nombreEquipoEvaluado</td>
+                <td>@item.nombreAnalizadorEvaluado</td>
+                <td>@item.nombreReactivoEvaluado</td>
+                <td>@item.nombreMetodoEvaluado</td>
+                <td style="text-align: center;">
+                    <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdPanelLaboratorioMaterialBioquimica" data-orden="@item.NroCodigo"></a>
+                </td>
+            </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

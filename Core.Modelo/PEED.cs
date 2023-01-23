@@ -535,9 +535,6 @@ namespace Core.Modelo
             public string backgroundColor { get; set; }
         }
 
-
-
-
         [PrimaryKey("idMaterialBioquimica", AutoIncrement = true)]
         public class PEEDMaterialBioquimica
         {
@@ -566,6 +563,7 @@ namespace Core.Modelo
             public int idUsuarioRegistro { get; set; }
             public DateTime? fechaRegistro { get; set; }
         }
+        [PrimaryKey("idAnalizador", AutoIncrement = true)]
         public class PEEDAnalizador
         {
             public int idAnalizador { get; set; }
@@ -575,18 +573,42 @@ namespace Core.Modelo
             public DateTime? fechaRegistro { get; set; }
 
         }
-        public class PEEDReactivo : PEEDBase
+        [PrimaryKey("idReactivo", AutoIncrement = true)]
+        public class PEEDReactivo
         {
             public int idReactivo { get; set; }
             public string nombreReactivo { get; set; }
             public int activo { get; set; }
+            public DateTime? fechaRegistro { get; set; }
+            public int idUsuarioRegistro { get; set; }
         }
-        public class PEEDMetodo : PEEDBase
+        [PrimaryKey("idMetodo", AutoIncrement = true)]
+        public class PEEDMetodo
         {
             public int idMetodo { get; set; }
             public string nombreMetodo { get; set; }
             public int activo { get; set; }
+            public DateTime? fechaRegistro { get; set; }
+            public int idUsuarioRegistro { get; set; }
         }
+        [PrimaryKey("idEquipo")]
+        public class PEEDEquipo
+        {
+            public int idEquipo { get; set; }
+            public string nombreEquipo { get; set; }
+            public int activo { get; set; }
+            public int tipoEquipo { get; set; }
+            public DateTime? fechaRegistro { get; set; }
+            public int idUsuarioRegistro { get; set; }
+        }
+        public class PEEDAnalitoReactivoMetodo
+        {
+            public int idAnalito { get; set; }
+            public int idAnalizador { get; set; }
+            public int idReactivo { get; set; }
+            public int idMetodo { get; set; }
+        }
+
         [PrimaryKey("IdPanelLaboratorioMaterialBioquimica", AutoIncrement = true)]
         public class PEEDPanelLaboratorioMaterialBioquimica : PEEDBase
         {
@@ -602,7 +624,6 @@ namespace Core.Modelo
             public PEEDMaterialBioquimica MaterialEvaluador { get; set; }
             [ForeignKey("idMaterialBioquimica")]
             public int idMaterialBioquimica { get; set; }
-
             public string NroCodigo { get; set; }
             public int Orden { get; set; }
             public DateTime? FechaRegistroEvaluado { get; set; }
@@ -612,6 +633,17 @@ namespace Core.Modelo
             public int idAnalizadorEvaluado { get; set; }
             public int idReactivoEvaluado { get; set; }
             public int idMetodoEvaluado { get; set; }
+            public int idEquipoEvaluado { get; set; }
+            [Ignore]
+            public string nombreAnalitoEvaluado { get; set; }
+            [Ignore]
+            public string nombreAnalizadorEvaluado { get; set; }
+            [Ignore]
+            public string nombreReactivoEvaluado { get; set; }
+            [Ignore]
+            public string nombreMetodoEvaluado { get; set; }
+            [Ignore]
+            public string nombreEquipoEvaluado { get; set; }
         }
     }
 
@@ -890,6 +922,7 @@ namespace Core.Modelo
             public decimal ConcordanciaX { get; set; }
             //
             public bool EvaluacionInternacional { get; set; }
+            public string nombreEvaluacion { get; set; }
         }
         public class PEEDPanel : PEED.PEEDPanel
         {
@@ -945,26 +978,16 @@ namespace Core.Modelo
             public string ruta { get; set; }
             public virtual List<ResulatdoAnterior> LstResulatdoAnterior { get; set; }
         }
-        //Falta afinar
+        //
         public class PEEDBioquimicaResultados
         {
             public string CodigoMuestra { get; set; }
+            public string PanelAnalito { get; set; }
             public string PanelResultado { get; set; }
-            public string PanelCtRdRp { get; set; }
-            public string PanelCtS { get; set; }
-            public string PanelCtORF1ab { get; set; }
-            public string PanelCtE { get; set; }
-            public string PanelCtN { get; set; }
-            public string PanelCtControlInternoEn { get; set; }
-            public string PanelCtControlInternoEx { get; set; }
-            public string EvaluadoResultado { get; set; }
-            public string EvaluadoCtRdRp { get; set; }
-            public string EvaluadoCtS { get; set; }
-            public string EvaluadoCtORF1ab { get; set; }
-            public string EvaluadoCtE { get; set; }
-            public string EvaluadoCtN { get; set; }
-            public string EvaluadoCtControlInternoEn { get; set; }
-            public string EvaluadoCtControlInternoEx { get; set; }
+            public string PanelEquipo { get; set; }
+            public string PanelReactivo { get; set; }
+            public string PanelAnalizador { get; set; }
+            public string PanelMetodo { get; set; }
         }
 
         public class PEEDPanelLaboratorioBioquimicaVM : PEED.PEEDBase
@@ -1018,7 +1041,7 @@ namespace Core.Modelo
             }
             [Ignore]
             public string FechaInicioString
-            {
+            { 
                 get
                 {
                     return FechaInicio.HasValue ? FechaInicio.Value.ToString("dd/MM/yyyy") : string.Empty;
@@ -1077,6 +1100,23 @@ namespace Core.Modelo
                 FechaRecepcion = DateTime.Today;
             }
         }
-
+        public class PEEDMetodoVM
+        {
+            public int idAnalito { get; set; }
+            public int idReactivo { get; set; }
+            public int idMetodo { get; set; }
+            public string nombreMetodo { get; set; }
+        }
+        public class PEEDReactivoVM
+        {
+            public int idAnalito { get; set; }
+            public int idAnalizador { get; set; }
+            public int idReactivo { get; set; }
+            public string nombreReactivo { get; set; }
+        }
+        public class PEEDAnalizadorVM {
+            public int idAnalizador { get; set; }
+            public string nombreAnalizador { get; set; }
+        }
     }
 }
