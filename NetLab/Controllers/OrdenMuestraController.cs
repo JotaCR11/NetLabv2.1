@@ -416,7 +416,6 @@ namespace NetLab.Controllers
             var listaRechazosRegistrar = new List<List<CriterioRechazo>>();
             Orden _orden = new Orden() {
                 idOrden = Guid.Parse(id),
-                fechaIngresoINS = fechaRom,
                 fechaReevaluacionFicha = fechaReeval,
                 nroOficio = nroOficio,
                 idEstablecimientoEnvio = int.Parse(string.IsNullOrEmpty(hddDatoEESSEnvio) ? "0" : hddDatoEESSEnvio)
@@ -536,8 +535,7 @@ namespace NetLab.Controllers
                         else
                         {
                             correo.EnviarCorreo(destinatario, asunto, contenido);
-                        }
-                        
+                        }                        
 
                         if (usuario.Celular != null || usuario.Celular != "")
                         {
@@ -809,7 +807,6 @@ namespace NetLab.Controllers
             orden.idOrden = Guid.Parse(id);
 
             return View(orden);
-
         }
 
         /// <summary>
