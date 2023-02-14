@@ -1880,6 +1880,7 @@ namespace DataLayer
                                 obj.telefono= reader["telefonoFijo"].ToString();
 
                                 obj.direccionReniec = reader["DireccionReniecPaciente"].ToString();
+                                obj.ConObservacion = reader["Observacion"].ToString();
                                 listaOrdenes.Add(obj);
                             }
                         }

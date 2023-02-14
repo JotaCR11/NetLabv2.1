@@ -170,6 +170,7 @@ namespace Model.ViewData
         public string celular2 { get; set; }
         public string telefono { get; set; }
         public string direccionReniec { get; set; }
+        public string ConObservacion { get; set; }
     }
 
     [Serializable]
