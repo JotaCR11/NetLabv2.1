@@ -1880,6 +1880,7 @@ namespace DataLayer
                                 obj.telefono= reader["telefonoFijo"].ToString();
 
                                 obj.direccionReniec = reader["DireccionReniecPaciente"].ToString();
+                                obj.ConObservacion = reader["Observacion"].ToString();
                                 listaOrdenes.Add(obj);
                             }
                         }
@@ -2055,7 +2056,7 @@ namespace DataLayer
                 InputParameterAdd.Guid(objCommand, "idOrden", _orden.idOrden);
                 InputParameterAdd.Varchar(objCommand, "nroOficio", _orden.nroOficio);
                 InputParameterAdd.Int(objCommand, "idestablecimientoEnvio", _orden.idEstablecimientoEnvio);
-                InputParameterAdd.DateTime(objCommand, "fechaIngresoRom", _orden.fechaIngresoINS);
+                //InputParameterAdd.DateTime(objCommand, "fechaIngresoRom", _orden.fechaIngresoINS); No es necesario, para el registro se tomará la fecha de recepcion en Rom
                 InputParameterAdd.DateTime(objCommand, "fechaReevaluacionFicha", _orden.fechaReevaluacionFicha);
                 ExecuteNonQuery(objCommand);
             }
