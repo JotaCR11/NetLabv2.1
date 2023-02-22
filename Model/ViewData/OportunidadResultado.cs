@@ -112,6 +112,6 @@ namespace Model.ViewData
     {
         public List<OportunidadResultado> ListaOportunidadResultado { get; set; }
         public List<OportunidadLaboratorioNominal> ListaOportunidadLaboratorioNominal { get; set; }
-        
+        public List<OportunidadResultado> ListaOportunidadResultadoAnterior { get; set; }
     }
 }
