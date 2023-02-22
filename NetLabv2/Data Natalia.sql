@@ -1,11 +1,13 @@
-use Netlab_Nuevo
-declare @fecini date = convert(date,getdate()-7)
+use Netlab_Nuevo 
+--
+select convert(date,getdate()-762)
+declare @fecini date = convert(date,getdate()-340)
 Declare @tipo   int = 2
 create table #t2         (codigo varchar(100), Id varchar(100),valor varchar(100))
 create table #Sars       (codigo varchar(100), Res varchar(100),[CT] varchar(100), [Valor CT] varchar(100))--Sars y ;amp
 create table #PanelVirus (codigo varchar(100), Res varchar(100) ,[SARS-CoV-2] varchar(100),[Fluoroforo] varchar(100),[Valor CT] varchar(100))
 create table #EstablecimientoOrigen (idEstablecimiento int, Institucion varchar(100) ,Disa varchar(200),Red varchar(200),MicroRed varchar(200), codigoUnico varchar(8),Departamento varchar(200),Provincia varchar(200),Distrito varchar(200),establecimiento varchar(200))
-
+--
 DECLARE @Resultado varchar(max),@idOrdenExamen uniqueidentifier;
 declare cCursor CURSOR
 FOR
@@ -47,12 +49,7 @@ DEALLOCATE cCursor;
 insert into #PanelVirus
 SELECT *
 FROM
-(
-    SELECT [Codigo], [Id],  [valor] FROM [dbo].[#t2]
-) AS SourceTable PIVOT(MAX(valor) FOR [Id] IN( [Res],
-											   [SARS-CoV-2],
-											   [Fluoroforo],
-											   [Valor CT])) AS PivotTable;
+(SELECT [Codigo], [Id],  [valor] FROM [dbo].[#t2]) AS SourceTable PIVOT(MAX(valor) FOR [Id] IN( [Res],[SARS-CoV-2],[Fluoroforo],[Valor CT])) AS PivotTable;
 --
 print 'Tabla Cargada 1'
 --
@@ -73,7 +70,8 @@ FOR
 	inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden           
 	inner join OrdenResultadoAnalito ora (nolock) on ora.idOrdenExamen = oe.idOrdenExamen
 	and ora.idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito (nolock) where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito) 
-	where ora.idOrdenExamen in (select idOrdenExamen from OrdenExamen (nolock) where idExamen in('C5F591F3-C858-42CA-8CC8-32B42972F13B','AC902142-398F-4FF3-8D29-B353329F73F4')  and estatusE = 11)--Sars y Lamp
+	where 
+	ora.idOrdenExamen in (select idOrdenExamen from OrdenExamen (nolock) where idExamen in('C5F591F3-C858-42CA-8CC8-32B42972F13B','AC902142-398F-4FF3-8D29-B353329F73F4')  and estatusE = 11)--Sars y Lamp
 	and idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito (nolock) where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito)
 	--and oe.idorden = '676CE37A-44EB-4B59-8DFB-14D47D838739' select * from examen where idExamen =  'C5F591F3-C858-42CA-8CC8-32B42972F13B'  
 	--and oe.idOrdenExamen in('A6CC636B-C030-4432-954D-3EDA50532247','057A6BE6-28C4-4253-AC43-4AEF8B1B50AE','75CC19D4-69BB-42BE-A657-69F5909712F1')
@@ -89,7 +87,7 @@ BEGIN try
 	SELECT codigo = Upper(idOrdenExamen),
 			Id = IsNull((select glosa from AnalitoOpcionResultado (nolock) where convert(varchar(100),idAnalitoOpcionResultado)  = id),'Res'),
 			Value = Case When tipo = 'inputtext' then Value 
-						When tipo = 'combo' then (select glosa from AnalitoOpcionResultado (nolock)  where  convert(int,idAnalitoOpcionResultado) =  value and estado = 1) else '' end 
+						 When tipo = 'combo' then (select glosa from AnalitoOpcionResultado (nolock)  where  convert(int,idAnalitoOpcionResultado) =  value and estado = 1) else '' end 
 	FROM dbo.fNLS_ResultadosJson(@Resultado1)
 	/*('[{"AnalitoId":"658DD06A-9D49-4539-A43B-5B72354041EA","idOrdenExamen":"727cce2a-3355-4f7a-8fc9-107202388deb","idOrdenResultadoAnalito":"3f6780b1-bdfa-454d-af9d-311ac31036d6","Id":"658DD06A-9D49-4539-A43B-5B72354041EA","Value":"2581","Tipo":"combo"}]')
 	--
@@ -123,7 +121,12 @@ FROM
     FROM [dbo].[#t2]
 ) AS SourceTable PIVOT(MAX(valor) FOR [Id] IN( [Res], [CT], [Valor CT])) AS PivotTable;
 print 'Tabla cargada'
-
+--
+Insert into #EstablecimientoOrigen
+select distinct	idEstablecimiento,Institucion,nombreDISA,nombreRed,nombreMicroRed,codigoUnico, Departamento, Provincia, Distrito,Establecimiento
+from establecimientoNominal
+--
+/*
 if @tipo = 1
 Begin
 Insert into #EstablecimientoOrigen
@@ -138,6 +141,7 @@ select distinct	idEstablecimiento,Institucion,nombreDISA,nombreRed,nombreMicroRe
 from establecimientoNominal
 where  Departamento not in ('LIMA','CALLAO')   
 end
+*/
 /*
 select * from #Sars
 select * from #PanelVirus
@@ -213,8 +217,8 @@ else '' end as FechaHoraValidado,
 CT  = isnull(s.[Valor CT],pv.[Valor CT])
 from Orden o (nolock)        
 inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden
-left join #Sars s on s.codigo  = oe.idOrdenExamen
-left join #PanelVirus pv on pv.codigo  = oe.idOrdenExamen  
+left  join #Sars        s on s.codigo   = oe.idOrdenExamen
+left  join #PanelVirus pv on pv.codigo  = oe.idOrdenExamen  
 --inner join Establecimiento e (nolock) on e.idEstablecimiento = o.idEstablecimiento --and e.tipo = 1        
 inner join #EstablecimientoOrigen UbigeoEstablecimientoOrigen on o.idestablecimiento = UbigeoEstablecimientoOrigen.idestablecimiento    
 inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden         
@@ -229,10 +233,11 @@ inner join Paciente p (nolock) on p.idPaciente = o.idPaciente
 inner join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7      
 inner join ListaDetalle ldtd2 (nolock) on p.genero = ldtd2.idDetalleLista and ldtd2.idLista = 4  
 where oe.estatusE = 11
-	and om.fechaColeccion >= convert(date,getdate()-7)--@fecini
+	and om.fechaColeccion >= @fecini
 	and o.estado > 0 and oe.estado > 0
 	and (s.[Valor CT] is not null or pv.[Valor CT] is not null)
 --
+select * from 
 
  
 

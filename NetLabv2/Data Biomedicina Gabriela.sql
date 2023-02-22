@@ -93,12 +93,9 @@ inner join TipoMuestra tm (nolock) on tm.idTipoMuestra = om.idTipoMuestra
 --inner join Paciente p (nolock) on p.idPaciente = o.idPaciente           
 --inner join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7        
 --inner join ListaDetalle ldtd2 (nolock) on p.genero = ldtd2.idDetalleLista and ldtd2.idLista = 4            
-where codigoOrden = '05987ABK419'
-
-
-
-
-(a.idAnalito in ('E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4','658DD06A-9D49-4539-A43B-5B72354041EA','F2A69469-D3A1-4F06-9E89-7060B1CFDD2B','6CDFC111-0882-46E2-85E3-16F9A167688D')
+where 
+   (--a.idAnalito = '14F40329-22F6-4F30-A366-62575BEEFA26' -- Secuenciacion COvid
+   a.idAnalito in ('E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4','658DD06A-9D49-4539-A43B-5B72354041EA','F2A69469-D3A1-4F06-9E89-7060B1CFDD2B','6CDFC111-0882-46E2-85E3-16F9A167688D')
 or a.idAnalito in ('E81EC304-8908-456A-916F-B47597BAB716') --Monkey
 or a.idAnalito in ('261AE6DF-A10D-4473-B8A1-A66D67C76BE6')--Influenza
 or a.idAnalito in ('66909A3D-36B5-491D-B1E7-03437741AC2C','6CDFC111-0882-46E2-85E3-16F9A167688D') --OVR
@@ -113,15 +110,15 @@ and omr.idLaboratorioDestino in(24023, 995)
 --and ora.convResultado like '%POSITIVO%'
 --mc.codigoLineal = 258775 
 --and ex.nombre like '%influenza%'
---and oe.fechaValidado > '11-06-2020'
+--and Convert(date,om.fechaColeccion) >= '01-01-2022' and Convert(date,om.fechaColeccion) <= '31-08-2022'
 --and convert(date,o.fechaRegistro,108) >= '2021-03-01' --and convert(date,o.fechaRegistro,108) <= '2020-08-01'
 and o.estado > 0 and oe.estado > 0 
 and not exists(
-SELECT * FROM OrdenMuestraResultadoRechazo omr2                                             
+SELECT '1' FROM OrdenMuestraResultadoRechazo omr2                                             
  WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion
 )
 and not exists(
-SELECT * FROM OrdenMuestraRecepcionRechazo omr2                                            
+SELECT '1' FROM OrdenMuestraRecepcionRechazo omr2                                            
  WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion
 )
 --select * from Establecimiento where idestablecimiento  in(24023, 995)
@@ -134,9 +131,9 @@ SELECT * FROM OrdenMuestraRecepcionRechazo omr2
 --select convert(date,getdate()-6)
 
 
---select * from ExamenAnalito where idExamen in (select idExamen from examen where nombre like '%PANEL DE ARN%')
+--select * from ExamenAnalito where idExamen = 'B0CDFEB3-C764-4E2B-ABED-02E103098376'
 
 
---select * from examen where nombre like '%PANEL DE ARN%'
+--select * from examen where nombre like '%secuencia%'
 
 

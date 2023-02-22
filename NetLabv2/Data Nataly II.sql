@@ -1,6 +1,6 @@
 use netlab_Nuevo
---select convert(date,getdate()-335)
-declare  @fecini datetime = convert(date,getdate()-335)
+select convert(date,getdate()-)
+declare  @fecini datetime = convert(date,getdate()-766)
 create table #t2         (codigo varchar(100), Id varchar(100),valor varchar(100))
 create table #Sars       (codigo varchar(100), Res varchar(100),[CT] varchar(100), [Valor CT] varchar(100), Linaje varchar(100))
 create table #PanelVirus (codigo varchar(100), Res varchar(100) ,[SARS-CoV-2] varchar(100),[Fluoroforo] varchar(100),[Valor CT] varchar(100), Linaje varchar(100))
@@ -25,8 +25,8 @@ FOR
 OPEN cCursor;
 FETCH NEXT FROM cCursor INTO @Resultado, @idOrden;
 WHILE @@FETCH_STATUS = 0
-    BEGIN try
-	  --
+    Begin 
+	Try
 	  --
       insert into #t2
 		SELECT  codigo = Upper(@idOrden),
@@ -35,14 +35,12 @@ WHILE @@FETCH_STATUS = 0
 							 When tipo = 'combo' then (select glosa from AnalitoOpcionResultado where  convert(int,idAnalitoOpcionResultado) =  value and estado = 1) else '' end 
 		FROM dbo.fNLS_ResultadosJson(@resultado) where Tipo in ('combo','inputtext')
 	  --
-	 
-	  --
 		FETCH NEXT FROM cCursor INTO @Resultado, @idOrden  ;
-   END TRY  
-		BEGIN CATCH  
-			  print @idOrden
-			  FETCH NEXT FROM cCursor INTO @Resultado, @idOrden  ;
-		END CATCH 
+    End Try  
+	BEGIN CATCH  
+		print @idOrden
+		FETCH NEXT FROM cCursor INTO @Resultado, @idOrden  ;
+	END CATCH 
 IF @@FETCH_STATUS <> 0
     
 CLOSE cCursor;
@@ -68,7 +66,7 @@ FOR
 	and ora.idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito) 
 	where  oe.idExamen = 'C5F591F3-C858-42CA-8CC8-32B42972F13B' --and oe.idordenexamen = upper('bb23ace1-2477-4167-b9ef-06b15b34d654')
 	and oe.estatusE = 11 --and oe.idOrden = 'BD21A1D4-CCBF-40EB-8C45-5040E601F5A1'
-	and idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito)
+	and idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito (nolock) where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito)
 	-- select * from examen where idExamen = 'C5F591F3-C858-42CA-8CC8-32B42972F13B'
 	and om.fechaColeccion >= @fecini 
 	--AND o.idEstablecimiento = 23648	
@@ -77,9 +75,9 @@ FOR
 OPEN cCursor1;
 FETCH NEXT FROM cCursor1 INTO @Resultado1, @idOrden1;
 WHILE @@FETCH_STATUS = 0
-    BEGIN try
-
-      insert into #t2
+    BEGIN 
+	Try
+      Insert into #t2
 		SELECT codigo = Upper(@idOrden1),
 			   Id = IsNull((select glosa from AnalitoOpcionResultado where convert(varchar(100),idAnalitoOpcionResultado)  = id),'Res'),
 			   Value = Case When tipo = 'inputtext' then Value 
@@ -181,7 +179,8 @@ Inmunodeficiencia = (Select distinct odc.valorDatoClinico
 Linaje = (Case When o.LinajeSars is null then o.LinajePanel else o.LinajeSars end),
 ValorCT = (Case When o.ValorCtSars is null then o.ValorCTPanel
 				When o.ValorCTPanel is null then o.ValorCtSars
-				Else o.valorctExamen end) 
+				Else o.valorctExamen end),
+Variante = (Select top 1 variante from ResultadoGenomaTrama where codigoMuestra = mc.codificacion) 
 from
 	(select distinct o.idPaciente, o.idEstablecimiento,o.idOrden, o.codigoOrden, oe.valorct as valorctExamen, 
 					 oe.idordenExamen,s.linaje as LinajeSars, s.[Valor CT] as ValorCtSars,
@@ -336,7 +335,8 @@ ldtd2.glosa SexoPaciente,
 FechaTomaMuestra = Convert(varchar(10),om.fechaColeccion,103),
 Origen = UbigeoEstablecimientoOrigen.Departamento,
 Linaje = IsNull(o.LinajeSars,o.LinajePanel),
-ValorCT =  isNull(o.ValorCtSars,o.ValorCTPanel)
+ValorCT =  isNull(o.ValorCtSars,o.ValorCTPanel),
+Variante = (Select variante from ResultadoGenomaTrama where codigoMuestra = mc.codificacion)
 from
 (select distinct o.idPaciente, o.idEstablecimiento,o.idOrden, o.codigoOrden,
 					 oe.idordenExamen,s.linaje as LinajeSars, s.[Valor CT] as ValorCtSars,
@@ -443,7 +443,7 @@ SELECT * FROM
 AS SourceTable PIVOT(MAX(valor) FOR [Id] IN( [Res],[SARS-CoV-2],[Fluoroforo],[Valor CT])) AS PivotTable;
 
 
-
+select * from ResultadoGenomaTrama
 
 
 

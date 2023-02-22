@@ -43,11 +43,11 @@ e.direccion,1, 'VILLA SALUD','CENTROS MEDICOS ESPECIALIZADOS',2, '150132'
 FROM vwUsuarioEstablecimiento e (nolock)  
 Where e.idEstablecimiento = 23845
 
-select * from ubigeo where descripcion = 'LA MOLINA'
-select * from ubigeo where descripcion LIKE '%AYACUCHO%'
+select * from ubigeo where descripcion = ''
+select * from ubigeo where descripcion LIKE '%lima%'
 select * from disa where nombreDISA like '%ESTE%'
 select * from Institucion
-SELECT * FROM Establecimiento Where idEstablecimiento = 23845
+SELECT * FROM Establecimiento Where codigoUnico = '00026449'
 SELECT LEN ('LABORATORIO DE SALUD PUBLICA Y CONTROL AMBIENTAL DE LA UNIDAD EJECUTORA SALUD SUR AYACUCHO')
 --
 declare @idestablecimiento int = (select max(idestablecimiento) + 1 from Establecimiento)
@@ -55,7 +55,7 @@ declare @idestablecimiento int = (select max(idestablecimiento) + 1 from Estable
 Insert Into establecimiento (idestablecimiento,codigoinstitucion,codigounico,nombre,clasificacion,ubigeo,direccion,iddisa,idred,
 idmicrored,idcategoria,latitud,longitud,tipo,estado,fecharegistro,idUsuarioRegistro,idLaboratorio,ruc) 
 values
-(@idestablecimiento,12,'LBAMBAYA','LABORATORIO DE SALUD PUBLICA Y CONTROL AMBIENTAL DE LA UNIDAD EJECUTORA SALUD SUR AYACUCHO',' ','050101',
+(@idestablecimiento,12,'150101','CLINICA MAISON DE SANTE DE LIMA',' ','150101',
 'S/N',4,0,0,0,'','',1,1,GETDATE(),72,2,'')
 --
 Insert into EstablecimientoInfoCache  
@@ -67,10 +67,10 @@ SELECT
         + '- Provincia:'    + dbo.fn_GetProvinciaDescripcionByUbigeo(e.ubigeo)  
         + '- Distrito:'     + dbo.fn_GetDistritoDescripcionByUbigeo(e.ubigeo) nombre,  
 e.codigoUnico,  
-e.direccion,1, 'LABAMBAYA - LABORATORIO DE SALUD PUBLICA Y CONTROL AMBIENTAL DE LA UNIDAD EJECUTORA SALUD SUR AYACUCHO',' ',2, '050101',NULL,NULL
+e.direccion,1, '150101 - CLINICA MAISON DE SANTE DE LIMA JIRÓN MIGUEL ALJOVIN 208 222 ESPALDA DEL PALACIO DE JUSTICIA',' ',2, '150101',NULL,NULL,NULL
 FROM vwUsuarioEstablecimiento e (nolock)  
 Where e.idEstablecimiento = @idestablecimiento
-
+--
 INSERT INTO establecimientoNominal
 SELECT  
         e.idEstablecimiento,  

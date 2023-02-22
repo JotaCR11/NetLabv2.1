@@ -4,21 +4,27 @@ select * from UbigeoPaciente where idUbigeo  LIKE  '140137%'
 select * from solicitante where CodigoColegio = '66206'
 Update solicitante set idEstablecimiento = 991 where CodigoColegio = '66206'
 select * from establecimiento where idestablecimiento = 991
-SELECT * FROM PAciente where nroDocumento = '25460250' --'53BCAF11-EBCC-4693-91A5-D4754F2F19AD'
+SELECT * FROM PAciente where nroDocumento = '230205002411' --'53BCAF11-EBCC-4693-91A5-D4754F2F19AD'
+SELECT * FROM hispaciente where nroDocumento = '001679486' --'53BCAF11-EBCC-4693-91A5-D4754F2F19AD'
 TARAZONA	RAMOS DE ANDRADE	OLGA YONILDA
 TARAZONA    RAMOS DE ANDRADE    OLGA YONILDA
-
+SELECT * FROM PAciente where nrodocumento = '400167881602'
+tipo de documento y numero: permiso temporal de permanencia  001679486
+paciente: vargas sequera shantal stephania
+select * from orden where idPaciente = '64090620-2644-4D3A-801C-5AF1DD913CFF' 'D2CDE672-414C-4284-919E-22B6EA0DBBCC' 
+select *from listadetalle 
+select * from paciente where apellidoPaterno = 'vargas' and apellidoMaterno  = 'sequera'
 
 Update Paciente set fechaNacimiento= '09/07/2022', nroDocumento = '202207111538', tipoDocumento = 4, apellidoPaterno = 'CHAMBA', apellidoMaterno= 'MONSALVE', nombres = 'RN' where idPaciente = '6F8A6732-5E4D-4C13-A32F-2B8B4E7065A2'
 
 Update Paciente set  nombres = 'EDWIN ALEX',apellidoPaterno= 'BONIFACIO', apellidoMaterno= 'LAIME',idUbigeoReniec = '140103',direccionReniec = '7 UCV 176B' where idPaciente = 'C5D5841B-F917-4C90-B7DF-D3CF22AC4A05'
-
-Update Paciente set  NOMBRES = 'MILANGEL ROCIO'  where idPaciente = '2808D4D6-5D6B-43F6-8284-299909D6F53C'
-Update Paciente set nroDocumento = '003866202', fechaNacimiento = '1998-04-24', celular1 = '995883123'  where idPaciente = '6E250F38-3220-4478-A5B8-49251F497BD0'
+Carhuapuma 
+Update Paciente set nombres = 'YEINNER ALDIVEL'  where idPaciente = 'B4B68490-2AB0-4E24-8B11-99A8C784D7B4'
+Update Paciente set  nombres= 'YNDIRA LOURDES' where idPaciente =  'ACAA545B-D2F2-4152-8E96-C1BBD5B1D60D'
 Update Paciente set tipoDocumento = 8  where idPaciente = 'F8B99BAA-058B-4070-A36E-EC6386D24C89'
 Update OrdenMuestra set fechaColeccion = '2022-06-09'  where   idOrden in ('CACD1FA7-54BD-48ED-A5EF-35704C9D90F4')
 Update Orden set nroOficio = '11UPSSPCPRECISACLINICAELGOLFSANNA'  where idOrden  = '5CE403A2-C857-497B-9978-7D5D399BAC7F'
-Update Orden set idPaciente = '6A544015-1260-46AB-8A80-D37CAB1A3845'  where idOrden  = '55046133-4AD8-42D1-B7BD-722B15B5CA66'
+Update Orden set idPaciente = '64090620-2644-4D3A-801C-5AF1DD913CFF'  where idOrden  = 'FB88240B-AA9B-4823-851C-57A079DD291C'
 Update OrdenExamen set fechaIngreso= '13/03/2021',  fechaValidado = '13/03/2021' where idOrdenExamen = '6E9C34D7-AD4A-4937-AFA2-A1260A9AD1AD'
 -- select * from tipoMuestra where nombre like '%Orofaringeo%' 281
 -- select * from material where idTipoMuestra = 281 --387
@@ -31,16 +37,16 @@ Update OrdenMuestraRecepcion set fechaRecepcion = '13/03/2021', fechaEnvio = '13
 --VILCHEZ , 
 declare @numeroinforme int
 declare @idOrden uniqueidentifier, @idOrdenExamen uniqueidentifier, @idOrdenREsultado uniqueidentifier;
-set @idOrden = '0599507E-A521-4D66-85CA-668C8E7CDBA9';
-set @idOrdenExamen = '2fb513b7-c6d1-4d22-a1b1-a23ded0d1c70'
-set @idOrdenResultado = 'C2E3C751-0B97-4EDD-A1BD-A814B9572CFF';
+set @idOrden = 'C51792AB-764E-4932-93FD-EB0028E284BC';
+set @idOrdenExamen = '48ED011D-E091-45DC-8D96-1B56093ECFFD'
+set @idOrdenResultado = 'A29C9CC7-3AA4-4D4F-8331-B1CB807A8541';
 Declare @nrosecuencia int = (select Max(nrosecuencia) + 1 from Informe where idOrden= @idOrden and idOrdenExamen = @idOrdenExamen);
 Select @numeroinforme = Max(numeroinforme) + 1 from informe
 Insert into Informe 
 select @idOrden,@idOrdenExamen,@numeroinforme,GETDATE(),72, @nrosecuencia, null;
 --
 Update OrdenResultadoAnalito 
-set observacion = 'Este informe corregido reemplaza al informe de resultados N° 3408054 donde se corrigió el nro de documento del paciente y el solicitante.', idSecuen = @nrosecuencia
+set observacion = 'Este informe corregido reemplaza al informe de resultados N° 3568458 donde se corrigió el tipo de muestra.', idSecuen = @nrosecuencia
 where idOrdenResultadoAnalito = @idOrdenResultado
 --
 Insert into HisPaciente
@@ -72,10 +78,10 @@ mcaDatoTutor,
 celular3,
 latitud,
 longitud,idPais from paciente where 
-idPaciente = '9C8F5ABD-CC0A-4805-A45D-549FA59D82AE'
+idPaciente = '602EF986-F1D4-4879-B207-1D7393514D4E'
 nroDocumento = '002148857' 
 
-select * from paciente where nroDocumento = '44757053'
+select * from paciente where nroDocumento = '230107090834'
 select * from ListaDetalle
 
 --
@@ -102,7 +108,7 @@ Insert into HisOrden
 				fechaRecepcionRomINS,
 				fechaReevaluacionFicha,
 				idEstablecimientoEnvio
-		from Orden where idORden = '0599507E-A521-4D66-85CA-668C8E7CDBA9'
+		from Orden where idORden = '07868245-D16B-4C3C-B9DF-2D4610DE5031'
 --
 
 		Hola Sonia, porfa modifiquen el reporte de resultado del paciente Eric Salom Oropeza, Carnet Extranjería 002127233
@@ -274,14 +280,11 @@ DEALLOCATE cCursor;
 DECLARE @idOrden uniqueidentifier
 declare cCursor CURSOR
 FOR
-select o.idorden --, o.codigoOrden
+select o.idorden
 from Orden o
---inner join ordenMuestra om on o.idOrden = om.idOrden
---inner join muestracodificacion mc on om.idMuestraCod = mc.idMuestraCod
-where o.codigoOrden in ('06204AHR594','ISLNOAFI581','ISLNOAGR181')
---o.idOrden in ('293F4F99-EE10-4DF9-B078-1922E69BD5EC')
---codificacion in ('ISLESADUVR')
+where o.codigoOrden in ('05946ADC508')
 --
+
 OPEN cCursor;
 FETCH NEXT FROM cCursor INTO @idOrden
 WHILE @@FETCH_STATUS = 0
@@ -290,13 +293,12 @@ WHILE @@FETCH_STATUS = 0
 		declare @numeroinforme int
 		declare @idOrdenExamen uniqueidentifier, @idOrdenResultado uniqueidentifier, @nroInforme varchar(20);
 		--
-		------select * from establecimiento where codigoUnico ='00006208'
 		
 		if Exists(select 1 from Informe where idOrden= @idOrden)
 		Begin
-		    select top 1 @idOrdenExamen = idOrdenExamen, @nroInforme = convert(varchar(20),numeroInforme) 
-		from Informe with (nolock) where idOrden = @IdOrden;
-		select top 1 @idOrdenResultado = idOrdenResultadoAnalito from OrdenResultadoAnalito with (nolock) where idOrdenExamen = @idOrdenExamen;
+		--
+		    select top 1 @idOrdenExamen = idOrdenExamen, @nroInforme = convert(varchar(20),numeroInforme) from Informe with (nolock) where idOrden = @IdOrden;
+			select top 1 @idOrdenResultado = idOrdenResultadoAnalito from OrdenResultadoAnalito with (nolock) where idOrdenExamen = @idOrdenExamen;
 		--
 			print '1'
 			Declare @nrosecuencia int = (select Max(isnull(nrosecuencia,0)) + 1 from Informe where idOrden= @idOrden and idOrdenExamen = @idOrdenExamen);
@@ -310,7 +312,7 @@ WHILE @@FETCH_STATUS = 0
 			select @idOrden,@idOrdenExamen,@numeroinforme,GETDATE(),72, @nrosecuencia, null;
 			--
 			Update OrdenResultadoAnalito 
-			set observacion = 'Este informe corregido reemplaza al informe de resultados N° '+ @nroInforme +' donde se corrige el NOMBRE DEL PACIENTE.', idSecuen = @nrosecuencia
+			set observacion = 'Este informe corregido reemplaza al informe de resultados N° '+ @nroInforme +' donde se corrigen datos del paciente', idSecuen = @nrosecuencia
 			where idOrdenResultadoAnalito = @idOrdenResultado
 			--select @numeroinforme,@idOrdenExamen,@idOrdenResultado,@nroInforme,@idOrden,@nrosecuencia
 			--
@@ -385,7 +387,7 @@ estado,
 fechaRegistro,
 fechaEdicion,
 72
-from OrdenMaterial where  idOrdenMaterial = 'CE4CF2EE-5531-437A-9BAB-CBC368C80D33'
+from OrdenMaterial where  idOrdenMaterial = '9B3908B3-3EDC-4B24-A6E5-720CD026C70D'
 
 Insert into HisOrdenExamen
 select 
@@ -428,7 +430,7 @@ idproyecto,
 valorct,
 getdate(),
 72
-from OrdenExamen where idORdenExamen = '4E3DF4CD-B417-4EE9-BE5D-3981EA1A5EAF'
+from OrdenExamen where idORdenExamen = 'F0248645-1726-4444-8C30-6261780E4642'
 
 
 insert into HisOrdenMuestra
@@ -444,8 +446,8 @@ numero,
 seriado,
 estatus,
 estado,getdate(),72
-from OrdenMuestra where idOrden = 'CACD1FA7-54BD-48ED-A5EF-35704C9D90F4' idOrdenMuestra in ('225EBAF8-A498-427F-9D95-DD75641B4981')
-
+from OrdenMuestra where idOrdenMuestra in ('7B3F1EEC-DC55-4CD6-BC95-0B582B57B030')
+ idOrden = 'CACD1FA7-54BD-48ED-A5EF-35704C9D90F4'
 
 select * from menu where idMenuPadre = 37
 insert into menu  

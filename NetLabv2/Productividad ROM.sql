@@ -377,3 +377,24 @@ Begin
  --'' DocIdentidad, 0 edad, '' SexoPaciente, '' nroOficio, '' observacion  
  --select * from LogConsultaOnline  
 End
+
+
+
+
+select distinct   
+count(o.idorden) Total ,Month(o.fechaRegistro) Mes,
+u.nombres, u.apellidoPaterno, u.apellidoMaterno
+from Orden o (nolock)     
+inner join usuario u on o.idUsuarioRegistro = u.idUsuario
+where 
+o.idUsuarioRegistro in (select idUsuario from Usuario u (nolock) where u.idUsuario in (select distinct idUsuario from UsuarioEstablecimiento where idEstablecimiento = 991 and estado = 1) )
+and (Month(o.fechaRegistro) in(10,11) and Year(o.fechaRegistro) = 2022)
+
+group by Month(o.fechaRegistro),u.nombres, u.apellidoPaterno, u.apellidoMaterno
+
+select top 10 * from orden where codigoOrden = '26663ABW405'
+select top 10 * from orden where idUsuarioRegistro = 72 order by fechaRegistro desc
+
+select * from paciente where idPaciente = 'A42D97BE-84EA-4A83-B9EF-28F7CD0E4112'
+
+

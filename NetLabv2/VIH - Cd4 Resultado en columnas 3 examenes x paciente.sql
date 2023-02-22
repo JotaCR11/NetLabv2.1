@@ -34,12 +34,12 @@ from Orden o (nolock)
 	inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden             
 	inner join OrdenResultadoAnalito ora (nolock) on ora.idOrdenExamen = oe.idOrdenExamen
 	and ora.idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito) 
-where ora.idOrdenExamen in (select idOrdenExamen from OrdenExamen where idExamen = '952FAB63-2A4D-4561-AE80-0A9491E8C4C2' )
+where ora.idOrdenExamen in (select idOrdenExamen from OrdenExamen where idExamen = '5A4A5684-6FF5-48BC-AD05-79C12B66490D' )
 and idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito)
-and Year(o.fechaRegistro) = 2021
-and o.estado > 0 and oe.estado > 0
+and Year(o.fechaRegistro) = 2022
+and o.estado > 0 and oe.estado > 0d
 and oe.estatusE= 11
-and oe.idExamen = '952FAB63-2A4D-4561-AE80-0A9491E8C4C2' 
+and oe.idExamen = '5A4A5684-6FF5-48BC-AD05-79C12B66490D' 
 Group by o.idPaciente
 order by 1
 
@@ -82,7 +82,7 @@ create table CD4  (codigo varchar(100), idPaciente uniqueidentifier , [Resultado
 																	   [CD8/CD3] varchar(100)) 
 create table CV   (codigo varchar(100), idPaciente uniqueidentifier , [Resultado] varchar(100),
 																	   [Copias ARN (cp/mL)] varchar(100),
-																	   [Copias ARN (log 10)] varchar(100)) 
+																	   [Copias ARN (log 10)] varchar(100), flag int) 
 create table #paciente1  (codigo varchar(100), idPaciente uniqueidentifier , EstadoResultado varchar(50),CriterioRechazo varchar(200),
 cod_muestra varchar(20),dep_eess varchar(100),prov_eess varchar(100),dist_eess varchar(100),sec_eess varchar(100),subsec_eess varchar(100),
 diresa_eess varchar(100),red_eess varchar(100),mred_eess varchar(100),ipress_eess varchar(8),eess varchar(200),
@@ -131,7 +131,7 @@ vias_trans varchar(100),tipo_mx varchar(100),fe_colec datetime,fe_rom datetime,f
 																	   [CD4_CD3] varchar(100),
 																	   [CD8_CD3] varchar(100))
 --	
---CV
+--CV select * from #pacienteCV1
 create table #pacienteCV1  (codigo varchar(100), idPaciente uniqueidentifier , EstadoResultado varchar(50),CriterioRechazo varchar(200),
 cod_muestra varchar(20),dep_eess varchar(100),prov_eess varchar(100),dist_eess varchar(100),sec_eess varchar(100),subsec_eess varchar(100),
 diresa_eess varchar(100),red_eess varchar(100),mred_eess varchar(100),ipress_eess varchar(8),eess varchar(200),
@@ -163,6 +163,23 @@ vias_trans varchar(100),tipo_mx varchar(100),fe_colec datetime,fe_rom datetime,f
 																	   [Copias_ARN] varchar(30),
 																	   [Copias_ARN_Log] varchar(30))
 
+																	   
+create table #pacienteCV5  (codigo varchar(100), idPaciente uniqueidentifier , EstadoResultado varchar(50),CriterioRechazo varchar(200), cod_muestra varchar(20),dep_eess varchar(100),prov_eess varchar(100),dist_eess varchar(100),sec_eess varchar(100),subsec_eess varchar(100),
+diresa_eess varchar(100),red_eess varchar(100),mred_eess varchar(100),ipress_eess varchar(100),eess varchar(100),
+lat varchar(50),long varchar(50),dep_dest varchar(100),prov_dest varchar(100),dist_dest varchar(100),diresa_dest varchar(100),
+red_dest varchar(100),mred_dest varchar(100),ant_sex varchar(100),con_esp varchar(100),id_gen varchar(100),mot_not varchar(100),
+vias_trans varchar(100),tipo_mx varchar(100),fe_colec datetime,fe_rom datetime,fe_val datetime,[Resultado] varchar(100),
+																	   [Copias_ARN] varchar(30),
+																	   [Copias_ARN_Log] varchar(30))
+
+
+create table #pacienteCV6  (codigo varchar(100), idPaciente uniqueidentifier , EstadoResultado varchar(50),CriterioRechazo varchar(200), cod_muestra varchar(20),dep_eess varchar(100),prov_eess varchar(100),dist_eess varchar(100),sec_eess varchar(100),subsec_eess varchar(100),
+diresa_eess varchar(100),red_eess varchar(100),mred_eess varchar(100),ipress_eess varchar(100),eess varchar(100),
+lat varchar(50),long varchar(50),dep_dest varchar(100),prov_dest varchar(100),dist_dest varchar(100),diresa_dest varchar(100),
+red_dest varchar(100),mred_dest varchar(100),ant_sex varchar(100),con_esp varchar(100),id_gen varchar(100),mot_not varchar(100),
+vias_trans varchar(100),tipo_mx varchar(100),fe_colec datetime,fe_rom datetime,fe_val datetime,[Resultado] varchar(100),
+																	   [Copias_ARN] varchar(30),
+																	   [Copias_ARN_Log] varchar(30))
 
 /*
 select * from ordenresultadoanalito WHERE resultado like '%null%'
@@ -268,9 +285,11 @@ FOR
 	and ora.idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito (nolock) where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito) 
 	where ora.idOrdenExamen in (select idOrdenExamen from OrdenExamen (nolock) where idExamen = '5A4A5684-6FF5-48BC-AD05-79C12B66490D' )
 	and idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito (nolock) where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito)
-	and Year(o.fechaRegistro) = 2021
+	and Year(o.fechaRegistro) = 2022
 	--and o.idpaciente = '2A59F586-6CD9-4EE6-B836-0033FFEBD989'
 	and o.estado > 0 and oe.estado > 0
+	and oe.idUsuarioValidado in (select distinct idUsuario from UsuarioEstablecimiento(NOLOCK) where idEstablecimiento not in (24021,996))
+
 order by o.idpaciente
 OPEN cCursor1;
 FETCH NEXT FROM cCursor1 INTO @Resultado1, @idOrdenExamen1, @idPacientex;
@@ -318,15 +337,18 @@ FROM
     FROM  [#t2]
 ) AS SourceTable PIVOT(MAX(valor) FOR [Id] IN( [Resultado],
 											   [Copias ARN (cp/mL)],
-											   [Copias ARN (log 10)])) AS PivotTable;
+											   [Copias ARN (log 10)],[0])) AS PivotTable;
 --
---select * from CD4 where codigo= '276FB411-211E-4737-813C-7B5667FECF72'
+--select * from CV where codigo= '276FB411-211E-4737-813C-7B5667FECF72'
 -- select * from #paciente2 where codigo= '276FB411-211E-4737-813C-7B5667FECF72'
 --276FB411-211E-4737-813C-7B5667FECF72
-Alter table CD4 add flag int
+/*Alter table CD4 add flag int
 Update CD4 set flag = 0
 SELECT COUNT(1) FROM CD4 where flag =1
-/*
+select distinct count(1),Year(fechaValidado) from CV c inner join ordenexamen oex on c.codigo = oex.idOrdenExamen 
+group by Year(fechaValidado)
+where idOrdenExamen = '8DC92B4E-77DB-424B-AB83-814B774E5396'
+
 5C9F805F-6056-419F-9BC1-AE309F9F5C14
 7A0D68B8-D522-4614-9055-977CE22AF22F
 truncate table #Paciente1
@@ -792,12 +814,20 @@ DEALLOCATE cCursor2;
 ----
 --ALter table CV add flag int
 --Update CV set flag = 0
-
-select count(1)  from CV where flag = 1
+/*
+Update CV set flag = 0 where flag is null
+select c.* 
+from CV c 
+inner join ordenexamen oex on c.codigo = oex.idOrdenExamen 
+where Year(fechaValidado) = 2022
+Update CV set flag = 0 where codigo in (
+select codigo 
+from CV c 
+inner join ordenexamen oex on c.codigo = oex.idOrdenExamen 
+where Year(fechaValidado) = 2022)
+*/
 --Cursor CV
-DECLARE @codigoCV varchar(100), @idPacientCV2 uniqueidentifier , @ResultadoCV2 varchar(100),
-															@CargaViral varchar(30),
-															@Log varchar(30), @i int = 0
+DECLARE @codigoCV varchar(100), @idPacientCV2 uniqueidentifier , @ResultadoCV2 varchar(100),@CargaViral varchar(30),@Log varchar(30), @i int = 0
 															
 Declare cCursorCv CURSOR
 FOR
@@ -1201,6 +1231,200 @@ BEGIN
 	and oe.idOrdenExamen = @codigoCV
 	and o.idPaciente = @idPacientCV2
 	End
+	else if Not Exists (Select 1 from #PacienteCV5 where idPaciente = @idPacientCV2)
+	Begin
+		Insert into #PacienteCV5
+		select oe.idOrdenExamen,o.idPaciente,
+		(Case   When (Select Count(1)                     
+			  from OrdenMuestraResultadoRechazo d     (nolock)                
+			  where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) = 0 and                     
+			  oe.estatusE = 10  then 'Pendiente Verificación de Resultados'                    
+		When  (Select Count(1)                     
+			  from OrdenMuestraResultadoRechazo d      (nolock)               
+			  where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) = 0 and                     
+			  oe.estatusE = 11 Then 'Resultado Verificado'                    
+		 When (Select Count(1)                     
+			from OrdenMuestraResultadoRechazo d      (nolock)               
+			where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) > 0                    
+			 and                    
+			 (Select Count(1)                     
+			from OrdenMuestraRecepcionRechazo d   (nolock)                  
+			where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) > 0                    
+			Then 'Rechazo Laboratorio/Rechazo Rom'                    
+		  When (Select Count(1)                     
+			from OrdenMuestraResultadoRechazo d       (nolock)              
+			where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) > 0                    
+			Then 'Rechazo Laboratorio'                    
+		  When (Select Count(1)                     
+			from OrdenMuestraRecepcionRechazo d        (nolock)             
+			where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) > 0                    
+		  Then 'Rechazo Rom'                
+		  When omr.conformeP is null Then 'Ingresado por Rom'
+		  When omr.estatusP = 4 and omr.conformeR=1 Then 'Ingresado por Rom'  
+		  When oe.estatusE=9 Then 'Rechazado por Verificador'  
+		  Else 'Resultado Pendiente'                   
+		End) as EstatusResultado, 
+
+		(Case When (SELECT Count(1) FROM OrdenMuestraResultadoRechazo omr2     (nolock)                   
+		inner join CriterioRechazo cr (nolock) on omr2.idCriterioRechazo= cr.idCriterioRechazo                        
+		 WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion) = 0                    
+		 Then                    
+		 (SELECT cr.Glosa +',' AS 'data()' FROM OrdenMuestraRecepcionRechazo omr2  (nolock)                      
+		inner join CriterioRechazo cr (nolock) on omr2.idCriterioRechazo= cr.idCriterioRechazo                        
+		 WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion FOR XML PATH(''))                    
+		 else                    
+		 (SELECT cr.Glosa +',' AS 'data()' FROM OrdenMuestraResultadoRechazo omr2     (nolock)                   
+		inner join CriterioRechazo cr (nolock) on omr2.idCriterioRechazo= cr.idCriterioRechazo                        
+		 WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion FOR XML PATH(''))                    
+		 end) as CriteriosRechazo  , 
+		mc.codificacion,UbigeoEstablecimientoOrigen.departamento,UbigeoEstablecimientoOrigen.provincia,		           UbigeoEstablecimientoOrigen.distrito,'',UbigeoEstablecimientoOrigen.nombreInstitucion,UbigeoEstablecimientoOrigen.nombreDISA,UbigeoEstablecimientoOrigen.nombreRed,
+		UbigeoEstablecimientoOrigen.nombreMicroRed,UbigeoEstablecimientoOrigen.codigoUnico,UbigeoEstablecimientoOrigen.nombre,
+		UbigeoEstablecimientoOrigen.latitud, UbigeoEstablecimientoOrigen.longitud, 
+		UbigeoEstablecimientoDestino.nombreInstitucion,UbigeoEstablecimientoDestino.nombreDISA,UbigeoEstablecimientoDestino.nombreRed,
+		UbigeoEstablecimientoDestino.nombreMicroRed,UbigeoEstablecimientoDestino.codigoUnico,UbigeoEstablecimientoDestino.nombre,
+		ant_sex =(select ValorDatoClinico from OrdenDatoClinico odc (nolock) where odc.idEnfermedad = 1005635 and odc.idDato = 190 and odc.idOrden = o.idOrden),
+		con_esp =(select ValorDatoClinico from OrdenDatoClinico odc(nolock)  where odc.idEnfermedad = 1005635 and odc.idDato = 187 and odc.idOrden = o.idOrden),
+		id_gen =(select ValorDatoClinico from OrdenDatoClinico odc (nolock) where odc.idEnfermedad = 1005635 and odc.idDato = 189 and odc.idOrden = o.idOrden),
+		mot_not =(select ValorDatoClinico from OrdenDatoClinico odc (nolock) where odc.idEnfermedad = 1005635 and odc.idDato = 184 and odc.idOrden = o.idOrden),
+		vias_trans =(select ValorDatoClinico from OrdenDatoClinico odc(nolock)where odc.idEnfermedad = 1005635 and odc.idDato = 191 and odc.idOrden = o.idOrden),
+		tm.nombre,om.fechacoleccion,o.fechaRecepcionRomINS,oe.fechaValidado,
+		'Paciente5',cv.[Copias ARN (cp/mL)],cv.[Copias ARN (log 10)]		
+		from Orden o (nolock) 		
+		inner Join Ordenexamen (nolock) oe on o.idOrden = oe.idOrden and oe.idExamen = '5A4A5684-6FF5-48BC-AD05-79C12B66490D'
+		inner Join CV cv on oe.idOrdenexamen = cv.codigo
+		inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden
+		inner join MuestraCodificacion mc (nolock) on om.idMuestraCod = mc.idMuestraCod
+		inner join Establecimiento e (nolock) on e.idEstablecimiento = o.idEstablecimiento --and e.tipo = 1
+		inner join (select distinct idEstablecimiento,i.nombreInstitucion,d.nombreDISA,r.nombreRed,mr.nombreMicroRed,    
+					   dbo.fn_GetDepartamentoDescripcionByUbigeo(w.ubigeoDepartamaneto) Departamento,    
+					   dbo.fn_GetProvinciaDescripcionByUbigeo(w.ubigeoProvincia)Provincia,    
+					   dbo.fn_GetDistritoDescripcionByUbigeo(w.ubigeoDistrito)Distrito,     
+					   w.nombre,w.codigoUnico,latitud = (select latitud from establecimiento (nolock)  where idEstablecimiento = w.idEstablecimiento)
+					   ,longitud = (select longitud from establecimiento (nolock)  where idEstablecimiento = w.idEstablecimiento)
+					   from dbo.vwDatosEstablecimimiento w    
+					   inner join Institucion i (nolock) on w.codigoInstitucion = i.codigoInstitucion    
+					   inner join Disa d (nolock) on w.idDISA = d.idDISA    
+					   inner join Red r (nolock) on w.idRed = r.idred and w.iddisa = r.idDISA    
+					   inner join MicroRed mr (nolock) on w.idMicroRed = mr.idMicroRed and w.iddisa = mr.idDISA and w.idRed = mr.idred    
+					)UbigeoEstablecimientoOrigen on o.idestablecimiento = UbigeoEstablecimientoOrigen.idestablecimiento 
+	inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen and oeom.idOrdenMuestra = om.idOrdenMuestra
+	inner join OrdenMaterial oma (nolock) on o.idOrden = oma.idOrden and oe.idOrdenExamen = oma.idOrdenExamen and om.idOrdenMuestra = oma.idOrdenMuestra      
+	inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrden = o.idOrden and omr.idOrdenMaterial = oma.idOrdenMaterial and omr.estado = 1 and omr.estatus != 5  
+	inner join TipoMuestra tm (nolock) on tm.idTipoMuestra = om.idTipoMuestra
+	INNER JOIN Establecimiento ed (nolock) on ed.idEstablecimiento = omr.idLaboratorioDestino
+	inner join (select distinct idEstablecimiento,d.nombreDISA,r.nombreRed,mr.nombreMicroRed,i.nombreInstitucion,   
+	   dbo.fn_GetDepartamentoDescripcionByUbigeo(w.ubigeoDepartamaneto) Departamento,    
+	   dbo.fn_GetProvinciaDescripcionByUbigeo(w.ubigeoProvincia)Provincia,    
+	   dbo.fn_GetDistritoDescripcionByUbigeo(w.ubigeoDistrito)Distrito,     
+	   w.nombre,w.codigoUnico,latitud = (select x.latitud from establecimiento x (nolock)  where x.idEstablecimiento = w.idEstablecimiento),
+	   longitud = (select b.longitud from establecimiento b (nolock)  where b.idEstablecimiento = w.idEstablecimiento)    
+	   from dbo.vwDatosEstablecimimiento w    
+	   inner join Institucion i (nolock) on w.codigoInstitucion = i.codigoInstitucion  
+	   inner join Disa d (nolock) on w.idDISA = d.idDISA    
+	   inner join Red r (nolock) on w.idRed = r.idred and w.iddisa = r.idDISA    
+	   inner join MicroRed mr (nolock) on w.idMicroRed = mr.idMicroRed and w.iddisa = mr.idDISA and w.idRed = mr.idred    
+	   )UbigeoEstablecimientoDestino on ed.idestablecimiento = UbigeoEstablecimientoDestino.idestablecimiento      
+	where cv.codigo = @codigoCV
+	and oe.idOrdenExamen = @codigoCV
+	and o.idPaciente = @idPacientCV2
+	End
+	else if Not Exists (Select 1 from #PacienteCV6 where idPaciente = @idPacientCV2)
+	Begin
+		Insert into #PacienteCV6
+		select oe.idOrdenExamen,o.idPaciente,
+		(Case   When (Select Count(1)                     
+			  from OrdenMuestraResultadoRechazo d     (nolock)                
+			  where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) = 0 and                     
+			  oe.estatusE = 10  then 'Pendiente Verificación de Resultados'                    
+		When  (Select Count(1)                     
+			  from OrdenMuestraResultadoRechazo d      (nolock)               
+			  where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) = 0 and                     
+			  oe.estatusE = 11 Then 'Resultado Verificado'                    
+		 When (Select Count(1)                     
+			from OrdenMuestraResultadoRechazo d      (nolock)               
+			where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) > 0                    
+			 and                    
+			 (Select Count(1)                     
+			from OrdenMuestraRecepcionRechazo d   (nolock)                  
+			where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) > 0                    
+			Then 'Rechazo Laboratorio/Rechazo Rom'                    
+		  When (Select Count(1)                     
+			from OrdenMuestraResultadoRechazo d       (nolock)              
+			where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) > 0                    
+			Then 'Rechazo Laboratorio'                    
+		  When (Select Count(1)                     
+			from OrdenMuestraRecepcionRechazo d        (nolock)             
+			where d.idOrdenMuestraRecepcion = omr.idOrdenMuestraRecepcion ) > 0                    
+		  Then 'Rechazo Rom'                
+		  When omr.conformeP is null Then 'Ingresado por Rom'
+		  When omr.estatusP = 4 and omr.conformeR=1 Then 'Ingresado por Rom'  
+		  When oe.estatusE=9 Then 'Rechazado por Verificador'  
+		  Else 'Resultado Pendiente'                   
+		End) as EstatusResultado, 
+
+		(Case When (SELECT Count(1) FROM OrdenMuestraResultadoRechazo omr2     (nolock)                   
+		inner join CriterioRechazo cr (nolock) on omr2.idCriterioRechazo= cr.idCriterioRechazo                        
+		 WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion) = 0                    
+		 Then                    
+		 (SELECT cr.Glosa +',' AS 'data()' FROM OrdenMuestraRecepcionRechazo omr2  (nolock)                      
+		inner join CriterioRechazo cr (nolock) on omr2.idCriterioRechazo= cr.idCriterioRechazo                        
+		 WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion FOR XML PATH(''))                    
+		 else                    
+		 (SELECT cr.Glosa +',' AS 'data()' FROM OrdenMuestraResultadoRechazo omr2     (nolock)                   
+		inner join CriterioRechazo cr (nolock) on omr2.idCriterioRechazo= cr.idCriterioRechazo                        
+		 WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion FOR XML PATH(''))                    
+		 end) as CriteriosRechazo  , 
+		mc.codificacion,UbigeoEstablecimientoOrigen.departamento,UbigeoEstablecimientoOrigen.provincia,		           UbigeoEstablecimientoOrigen.distrito,'',UbigeoEstablecimientoOrigen.nombreInstitucion,UbigeoEstablecimientoOrigen.nombreDISA,UbigeoEstablecimientoOrigen.nombreRed,
+		UbigeoEstablecimientoOrigen.nombreMicroRed,UbigeoEstablecimientoOrigen.codigoUnico,UbigeoEstablecimientoOrigen.nombre,
+		UbigeoEstablecimientoOrigen.latitud, UbigeoEstablecimientoOrigen.longitud, 
+		UbigeoEstablecimientoDestino.nombreInstitucion,UbigeoEstablecimientoDestino.nombreDISA,UbigeoEstablecimientoDestino.nombreRed,
+		UbigeoEstablecimientoDestino.nombreMicroRed,UbigeoEstablecimientoDestino.codigoUnico,UbigeoEstablecimientoDestino.nombre,
+		ant_sex =(select ValorDatoClinico from OrdenDatoClinico odc (nolock) where odc.idEnfermedad = 1005635 and odc.idDato = 190 and odc.idOrden = o.idOrden),
+		con_esp =(select ValorDatoClinico from OrdenDatoClinico odc(nolock)  where odc.idEnfermedad = 1005635 and odc.idDato = 187 and odc.idOrden = o.idOrden),
+		id_gen =(select ValorDatoClinico from OrdenDatoClinico odc (nolock) where odc.idEnfermedad = 1005635 and odc.idDato = 189 and odc.idOrden = o.idOrden),
+		mot_not =(select ValorDatoClinico from OrdenDatoClinico odc (nolock) where odc.idEnfermedad = 1005635 and odc.idDato = 184 and odc.idOrden = o.idOrden),
+		vias_trans =(select ValorDatoClinico from OrdenDatoClinico odc(nolock)where odc.idEnfermedad = 1005635 and odc.idDato = 191 and odc.idOrden = o.idOrden),
+		tm.nombre,om.fechacoleccion,o.fechaRecepcionRomINS,oe.fechaValidado,
+		'Paciente6',cv.[Copias ARN (cp/mL)],cv.[Copias ARN (log 10)]		
+		from Orden o (nolock) 		
+		inner Join Ordenexamen (nolock) oe on o.idOrden = oe.idOrden and oe.idExamen = '5A4A5684-6FF5-48BC-AD05-79C12B66490D'
+		inner Join CV cv on oe.idOrdenexamen = cv.codigo
+		inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden
+		inner join MuestraCodificacion mc (nolock) on om.idMuestraCod = mc.idMuestraCod
+		inner join Establecimiento e (nolock) on e.idEstablecimiento = o.idEstablecimiento --and e.tipo = 1
+		inner join (select distinct idEstablecimiento,i.nombreInstitucion,d.nombreDISA,r.nombreRed,mr.nombreMicroRed,    
+					   dbo.fn_GetDepartamentoDescripcionByUbigeo(w.ubigeoDepartamaneto) Departamento,    
+					   dbo.fn_GetProvinciaDescripcionByUbigeo(w.ubigeoProvincia)Provincia,    
+					   dbo.fn_GetDistritoDescripcionByUbigeo(w.ubigeoDistrito)Distrito,     
+					   w.nombre,w.codigoUnico,latitud = (select latitud from establecimiento (nolock)  where idEstablecimiento = w.idEstablecimiento)
+					   ,longitud = (select longitud from establecimiento (nolock)  where idEstablecimiento = w.idEstablecimiento)
+					   from dbo.vwDatosEstablecimimiento w    
+					   inner join Institucion i (nolock) on w.codigoInstitucion = i.codigoInstitucion    
+					   inner join Disa d (nolock) on w.idDISA = d.idDISA    
+					   inner join Red r (nolock) on w.idRed = r.idred and w.iddisa = r.idDISA    
+					   inner join MicroRed mr (nolock) on w.idMicroRed = mr.idMicroRed and w.iddisa = mr.idDISA and w.idRed = mr.idred    
+					)UbigeoEstablecimientoOrigen on o.idestablecimiento = UbigeoEstablecimientoOrigen.idestablecimiento 
+	inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen and oeom.idOrdenMuestra = om.idOrdenMuestra
+	inner join OrdenMaterial oma (nolock) on o.idOrden = oma.idOrden and oe.idOrdenExamen = oma.idOrdenExamen and om.idOrdenMuestra = oma.idOrdenMuestra      
+	inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrden = o.idOrden and omr.idOrdenMaterial = oma.idOrdenMaterial and omr.estado = 1 and omr.estatus != 5  
+	inner join TipoMuestra tm (nolock) on tm.idTipoMuestra = om.idTipoMuestra
+	INNER JOIN Establecimiento ed (nolock) on ed.idEstablecimiento = omr.idLaboratorioDestino
+	inner join (select distinct idEstablecimiento,d.nombreDISA,r.nombreRed,mr.nombreMicroRed,i.nombreInstitucion,   
+	   dbo.fn_GetDepartamentoDescripcionByUbigeo(w.ubigeoDepartamaneto) Departamento,    
+	   dbo.fn_GetProvinciaDescripcionByUbigeo(w.ubigeoProvincia)Provincia,    
+	   dbo.fn_GetDistritoDescripcionByUbigeo(w.ubigeoDistrito)Distrito,     
+	   w.nombre,w.codigoUnico,latitud = (select x.latitud from establecimiento x (nolock)  where x.idEstablecimiento = w.idEstablecimiento),
+	   longitud = (select b.longitud from establecimiento b (nolock)  where b.idEstablecimiento = w.idEstablecimiento)    
+	   from dbo.vwDatosEstablecimimiento w    
+	   inner join Institucion i (nolock) on w.codigoInstitucion = i.codigoInstitucion  
+	   inner join Disa d (nolock) on w.idDISA = d.idDISA    
+	   inner join Red r (nolock) on w.idRed = r.idred and w.iddisa = r.idDISA    
+	   inner join MicroRed mr (nolock) on w.idMicroRed = mr.idMicroRed and w.iddisa = mr.idDISA and w.idRed = mr.idred    
+	   )UbigeoEstablecimientoDestino on ed.idestablecimiento = UbigeoEstablecimientoDestino.idestablecimiento      
+	where cv.codigo = @codigoCV
+	and oe.idOrdenExamen = @codigoCV
+	and o.idPaciente = @idPacientCV2
+	End
 	--
 	Update CV set flag = 1 where codigo = @codigoCV
 	--
@@ -1209,12 +1433,12 @@ BEGIN
 END TRY  
 BEGIN CATCH  
 	SELECT  @codigoCV,
-        ERROR_NUMBER() AS ErrorNumber  
-        ,ERROR_SEVERITY() AS ErrorSeverity  
-        ,ERROR_STATE() AS ErrorState  
-        ,ERROR_PROCEDURE() AS ErrorProcedure  
-        ,ERROR_LINE() AS ErrorLine  
-        ,ERROR_MESSAGE() AS ErrorMessage;  
+		ERROR_NUMBER() AS ErrorNumber  
+		,ERROR_SEVERITY() AS ErrorSeverity  
+		,ERROR_STATE() AS ErrorState  
+		,ERROR_PROCEDURE() AS ErrorProcedure  
+		,ERROR_LINE() AS ErrorLine  
+		,ERROR_MESSAGE() AS ErrorMessage;  
 	FETCH NEXT FROM cCursorCv INTO @codigoCV , @idPacientCV2, @ResultadoCV2 ,@CargaViral ,@Log
 END CATCH 
 IF @@FETCH_STATUS <> 0
@@ -1272,38 +1496,44 @@ p.nroDocumento as DocIdentidad,
 dbo.fn_GetDepartamentoPacienteDescripcionByUbigeo(p.idUbigeoActual) DepartamentoPacienteActual,    
 dbo.fn_GetProvinciaPacienteDescripcionByUbigeo(p.idUbigeoActual) ProvinciaPacienteActual,    
 dbo.fn_GetDistritoPacienteDescripcionByUbigeo(p.idUbigeoActual) DistritoPacienteActual,   
-convert(varchar(10),p.fechaNacimiento,103) as fechaNacimiento,      
-(cast(datediff(dd,p.fechaNacimiento,om.fechaColeccion) / 365.25 as int)) edad,    
+convert(varchar(10),p.fechaNacimiento,103) as fechaNacimiento,  
+(cast(datediff(dd,p.fechaNacimiento,pCV1.fe_colec) / 365.25 as int)) edad,    
 ldtd2.glosa SexoPaciente, 
-pCD41.*,
-pCD42.*,
-pCD43.*,
-pCD44.*,
+--pCD41.*,
+--pCD42.*,
+--pCD43.*,
+--pCD44.*,
 pCV1.*,
 pCV2.*,
 pCV3.*,
-pCV4.*
+pCV4.*,
+pCV5.*,
+pCV6.*
 from Orden o  with (INDEX(Orden_idPaciente)) 
 inner Join Ordenexamen (nolock) oe on o.idOrden = oe.idOrden 
-inner Join OrdenMuestra om (nolock) on o.idOrden = om.idOrden    
-left join #Paciente1  pCD41 on  o.idPaciente = pCD41.idPaciente  --and oe.idOrdenExamen = pCD41.codigo
-left join #Paciente2  pCD42 on  o.idPaciente = pCD42.idPaciente  --and oe.idOrdenExamen = pCD42.codigo
-left join #Paciente3  pCD43 on  o.idPaciente = pCD43.idPaciente  --and oe.idOrdenExamen = pCD43.codigo
-left join #Paciente4  pCD44 on  o.idPaciente = pCD44.idPaciente  --and oe.idOrdenExamen = pCD44.codigo
+--left join #Paciente1  pCD41 on  o.idPaciente = pCD41.idPaciente  --and oe.idOrdenExamen = pCD41.codigo
+--left join #Paciente2  pCD42 on  o.idPaciente = pCD42.idPaciente  --and oe.idOrdenExamen = pCD42.codigo
+--left join #Paciente3  pCD43 on  o.idPaciente = pCD43.idPaciente  --and oe.idOrdenExamen = pCD43.codigo
+--left join #Paciente4  pCD44 on  o.idPaciente = pCD44.idPaciente  --and oe.idOrdenExamen = pCD44.codigo
 left join #PacienteCV1  pCV1 on  o.idPaciente = pCV1.idPaciente -- and oe.idOrdenExamen = pCV1.codigo
 left join #PacienteCV2  pCV2 on  o.idPaciente = pCV2.idPaciente  --and oe.idOrdenExamen = pCV2.codigo
 left join #PacienteCV3  pCV3 on  o.idPaciente = pCV3.idPaciente  --and oe.idOrdenExamen = pCV3.codigo
 left join #PacienteCV4  pCV4 on  o.idPaciente = pCV4.idPaciente  -- oe.idOrdenExamen = pCV4.codigo
+left join #PacienteCV5  pCV5 on  o.idPaciente = pCV5.idPaciente  --and oe.idOrdenExamen = pCV3.codigo
+left join #PacienteCV6  pCV6 on  o.idPaciente = pCV6.idPaciente  -- oe.idOrdenExamen = pCV4.codigo
 inner join Paciente p (nolock) on p.idPaciente = o.idPaciente         -- WHERE o.idpaciente = 'D8D875C9-7E42-4238-9A40-5B5ACDF00213'  
 inner join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7      
 inner join ListaDetalle ldtd2 (nolock) on p.genero = ldtd2.idDetalleLista and ldtd2.idLista = 4
-where  Year(o.fechaRegistro) = 2021 and oe.idExamen in('952FAB63-2A4D-4561-AE80-0A9491E8C4C2','5A4A5684-6FF5-48BC-AD05-79C12B66490D')
+where  Year(o.fechaRegistro) = 2022 
+and oe.idExamen in('5A4A5684-6FF5-48BC-AD05-79C12B66490D')
 	and o.estado > 0 and oe.estado > 0
+	order by p.nroDocumento
+--and p.nroDocumento = '48163365'
 	--and o.idpaciente = 'D8D875C9-7E42-4238-9A40-5B5ACDF00213'
 	--and oe.idexamen  = '952FAB63-2A4D-4561-AE80-0A9491E8C4C2'
 	--and o.idPaciente = '7229E47B-DAAF-42AE-AB9C-04508239A5C2'
 --drop table #Sars
-
+--select * from examen where idExamen = '952FAB63-2A4D-4561-AE80-0A9491E8C4C2'
 
 select * from #Paciente1
 select * from #Paciente2
@@ -1332,6 +1562,49 @@ drop table #PacienteCV1
 drop table #PacienteCV2
 drop table #PacienteCV3
 drop table #PacienteCV4
+drop table #PacienteCV5
+drop table #PacienteCV6
 
 
-select * from DatosAdionalesGexExpert where desc_examen = 'HIV' AND valor1 = 'ERROR' ORDER BY 1
+sp_help Paciente
+--Solo data nominal
+27096D8A-94A2-49A5-8D83-BFE9F366E34A
+7F650E55-3BD6-4C01-B9B5-F9A2AE1F0498
+select * from OrdendatoClinico where valorDatoClinico in('GESTANTE','GESTANTE CON VIH') and aniomes = 202201
+select * from dato where prefijo = 'Motivo de Notificación' and estado = 1
+select * from dato where prefijo = 'Condición Especial' and estado = 1
+
+select * from listadato where idListaDato = 25
+select * from listadato where idListaDato = 28
+select * from OpcionDato where idListaDato = 25
+select * from OpcionDato where idListaDato = 28
+
+
+SELECT --count(Resultado) Total, 
+o.codigoOrden, case when p.genero = 1 then 'Masculino' else 'Femenino' end Genero, 
+(cast(datediff(dd,p.fechaNacimiento,om.fechacoleccion) / 365.25 as int)) edad,
+UbigeoEstablecimientoOrigen.Establecimiento EstablecimientoOrigen,
+UbigeoEstablecimientoOrigen.Departamento DepartamentoOrigen,
+UbigeoEstablecimientoOrigen.Provincia ProvinciaOrigen,
+UbigeoEstablecimientoOrigen.Distrito DistritoOrigen,
+UbigeoEstablecimientoDestino.Establecimiento EstablecimientoDestino,
+UbigeoEstablecimientoDestino.Departamento DepartamentoDestino,
+UbigeoEstablecimientoDestino.Provincia ProvinciaDestino,
+UbigeoEstablecimientoDestino.Distrito DistritoDestino,
+OMR.FechaRecepcion,
+oe.FechaValidado
+from Orden o (nolock)          
+inner join Paciente p (nolock) on o.idpaciente = p.idPaciente
+inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden       
+inner join establecimientoNominal UbigeoEstablecimientoOrigen (nolock) on o.idestablecimiento = UbigeoEstablecimientoOrigen.idestablecimiento      
+inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden           
+inner join OrdenResultadoAnalito ora (nolock) on ora.idOrdenExamen = oe.idOrdenExamen and ora.idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito (nolock) where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito)
+inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen and oeom.idOrdenMuestra = om.idOrdenMuestra
+inner join OrdenMaterial oma (nolock) on o.idOrden = oma.idOrden and oe.idOrdenExamen = oma.idOrdenExamen and om.idOrdenMuestra = oma.idOrdenMuestra      
+inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrden = o.idOrden and omr.idOrdenMaterial = oma.idOrdenMaterial and omr.estado = 1 and omr.estatus != 5  
+inner join establecimientoNominal UbigeoEstablecimientoDestino (nolock) on omr.idLaboratorioDestino = UbigeoEstablecimientoOrigen.idestablecimiento      
+
+where ora.idOrdenExamen in (select idOrdenExamen from OrdenExamen (nolock) where idExamen in ('952FAB63-2A4D-4561-AE80-0A9491E8C4C2','F64F0E4F-AE9A-4450-A756-9894D45A9AE1') )
+and Year(o.fechaRegistro) = 2022
+and oe.estatusE = 11
+and o.estado > 0 and oe.estado > 0

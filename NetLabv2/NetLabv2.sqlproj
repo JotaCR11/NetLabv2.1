@@ -132,8 +132,8 @@
     <Build Include="SQLQuery1.sql" />
     <Build Include="SQLQuery2.sql" />
     <Build Include="SQLQuery3.sql" />
-    <Build Include="SQLQuery4.sql" />
-    <Build Include="SQLQuery5.sql" />
+    <Build Include="PEED BIOQUIMICA.sql" />
+    <Build Include="Util Diario.sql" />
     <Build Include="SynLab-NetLab.sql" />
     <Build Include="TiempoEjecucion.sql" />
     <Build Include="Validacion Masiva Resultados.sql" />
@@ -153,6 +153,14 @@
     <Build Include="ScriptArbovirosis.sql" />
     <Build Include="Entomologia.sql" />
     <Build Include="Cambio Resultado Panel TBC.sql" />
+    <Build Include="REsumenCovidxDiris-RegionOrigen.sql" />
+    <Build Include="Indicador ROM Jorge.sql" />
+    <Build Include="InterfazEsSalud.sql" />
+    <Build Include="acatualizar punto Covid.sql" />
+    <Build Include="ConsultaResultadoLabDestino.sql" />
+    <Build Include="CancerCuelloUterino.sql" />
+    <Build Include="UsuarioRenovadosCreados.sql" />
+    <Build Include="Cambio de tiempo de los Indicadores.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLSCR_COVID.ssmssqlproj" />

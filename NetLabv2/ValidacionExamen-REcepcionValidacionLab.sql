@@ -333,7 +333,7 @@ Declare @idPaciente uniqueidentifier
  --  
   set @secuenObtencion = (select MAX(secuenObtencion)+1 From OrdenMuestraRecepcion WHERE idLaboratorioDestino = @idEstablecimiento )        
  --    
- print2 
+ print 2 
   UPDATE OrdenMuestraRecepcion             
    SET fechaRecepcionP     = GETDATE(),    
     horaRecepcionP      = GETDATE(),            

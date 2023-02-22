@@ -7,13 +7,33 @@
 --UPDATE OrdenMuestraRecepcion SET   fechaRecepcionP  =44106 , horaRecepcionP =  getdate(), idUsuarioRecepcionP =2422, conformeP = 1,fechaValidarMuestra =44106, estatusP = 6, secuenObtencion = null where idOrdenMuestraREcepcion = ' C352EF40-1074-408B-9EF3-21C3A036819C'
 --UPDATE OrdenMuestraRecepcion SET   fechaRecepcionP  ='44106' , horaRecepcionP =  getdate(), idUsuarioRecepcionP =2422, conformeP = 1,fechaValidarMuestra =44106, estatusP = 6, secuenObtencion = null where idOrdenMuestraREcepcion = ' C352EF40-1074-408B-9EF3-21C3A036819C'
 --UPDATE OrdenMuestraRecepcion SET   fechaRecepcionP  ='44106' , horaRecepcionP =  getdate(), idUsuarioRecepcionP =2422, conformeP = 1,fechaValidarMuestra =44106, estatusP = 6, secuenObtencion = null where idOrdenMuestraREcepcion = ' C352EF40-1074-408B-9EF3-21C3A036819C'
---UPDATE OrdenMuestraRecepcion SET   fechaRecepcionP  ='02/10/20' , horaRecepcionP =  getdate(), idUsuarioRecepcionP =2422, conformeP = 1,fechaValidarMuestra =44106, estatusP = 6, secuenObtencion = null where idOrdenMuestraREcepcion = ' C352EF40-1074-408B-9EF3-21C3A036819C'
+--UPDATE OrdenMuestraRecepcion SET   fechaRecepcionP  ='02/10/20' , horaRecepcionP =  getdate(), idUsuarioRecepcionP =247g22, conformeP = 1,fechaValidarMuestra =44106, estatusP = 6, secuenObtencion = null where idOrdenMuestraREcepcion = ' C352EF40-1074-408B-9EF3-21C3A036819C'
 --UPDATE OrdenMuestraRecepcion SET   fechaRecepcionP  ='02/10/2020' , horaRecepcionP =  getdate(), idUsuarioRecepcionP =2422, conformeP = 1,fechaValidarMuestra =44106, estatusP = 6, secuenObtencion = null where idOrdenMuestraREcepcion = ' C352EF40-1074-408B-9EF3-21C3A036819C'
 --UPDATE OrdenMuestraRecepcion SET   fechaRecepcionP  ='02/10/2020' , horaRecepcionP =  getdate(), idUsuarioRecepcionP =2422, conformeP = 1,fechaValidarMuestra =02/10/2020, estatusP = 6, secuenObtencion = null where idOrdenMuestraREcepcion = ' C352EF40-1074-408B-9EF3-21C3A036819C'
 --UPDATE OrdenMuestraRecepcion SET   fechaRecepcionP  ='02/10/2020' , horaRecepcionP =  getdate(), idUsuarioRecepcionP =2422, conformeP = 1,fechaValidarMuestra ='02/10/2020', estatusP = 6, secuenObtencion = null where idOrdenMuestraRecepcion = 'C352EF40-1074-408B-9EF3-21C3A036819C'
---UPDATE OrdenMuestraRecepcion SET   fechaRecepcionP  ='02/10/2020' , horaRecepcionP =  getdate(), idUsuarioRecepcionP =2422, conformeP = 1, idUsuarioValidarMuestra =3028,fechaValidarMuestra ='02/10/2020', estatusP = 6, secuenObtencion = null where idOrdenMuestraRecepcion = 'C352EF40-1074-408B-9EF3-21C3A036819C'
+UPDATE OrdenMuestraRecepcion SET fechaRecepcionP  = getdate() , horaRecepcionP =  getdate(), 
+idUsuarioRecepcionP =2817, conformeP = 1, idUsuarioValidarMuestra =2817,fechaValidarMuestra =getdate(), 
+estatusP = 6, secuenObtencion = null where idOrdenMuestraRecepcion in (
+		Select distinct omr.idOrdenMuestraRecepcion 
+		from Orden o (nolock)                
+  inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden           
+  inner join OrdenResultadoAnalito ora (nolock) on ora.idOrdenExamen = oe.idOrdenExamen and ora.estado = 1             
+  inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden and om.idOrden=oe.idOrden and om.idTipoMuestra=oe.idTipoMuestra  
+  inner join OrdenMaterial oma (nolock) on oma.idOrden=o.idOrden and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden                
+  and oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrdenExamen=ora.idOrdenExamen and oma.idOrdenExamen=oe.idOrdenExamen              
+  inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden         
+  and omr.idOrden=oe.idOrden                
+  and omr.idOrdenMaterial = oma.idOrdenMaterial 
+  and omr.estado = 1 and omr.estatusP=4 and conformeR = 1  
+  where
+  oe.idExamen = 'C5F591F3-C858-42CA-8CC8-32B42972F13B'
+  and omr.idLaboratorioDestino = 24023)
 
 
+  select* from muestracodificacion where codificacion = 'ISLNOBBFUF'
+  select * from establecimiento where nombre like '%LRN%'
+  select * from establecimiento where idEstablecimiento  = 24023
+select * from usuario where login = 'kcuquian'
 
 --UPDATE OrdenMuestraRecepcion SET   
 --fechaRecepcionP  =  getdate()-7, horaRecepcionP =  getdate()-7, idUsuarioRecepcionP = 1957, conformeP = 1,fechaValidarMuestra = getdate()-7, idUsuarioValidarMuestra = 1957, estatusP = 6, secuenObtencion = null 
