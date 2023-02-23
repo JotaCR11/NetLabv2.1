@@ -9945,9 +9945,11 @@ Update AnalitoOpcionResultado set visible = 1 where idAnalitoOpcionResultado = '
 
 
 select * from Examen where nombre = 'Deteccion de Anticuerpos VIH-1, VIH-2 y Ag p24 [Presencia] en suero o plasma por inmunoensayo'
-Select * from examen where nombre like  '%inmunoblot%'
+Select * from examen where nombre like  '%cd4%'
 Select * from ordenExamen where idExamen = 'D7CE6B34-5861-48F7-8F9C-99A262FDC7D5'
 Select * from ordenExamen where idExamen = '2A7E0060-A147-40A2-86B9-0B2DD3C1BAD1'
+952FAB63-2A4D-4561-AE80-0A9491E8C4C2
+F64F0E4F-AE9A-4450-A756-9894D45A9AE1
 and fecha
 /*Ocultar datos de examen VIH segun correo de solicitud CORREO Nº026-2023-VTS-DEET/CNSP-INS - Solicito modificaciones en el netlab2*/ 
 Update OrdenExamen set estatusE = -200, estado = -200 where idOrdenExamen in (
@@ -9964,25 +9966,45 @@ and omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden
 INNER JOIN EstablecimientoNominal ed (nolock) on ed.idEstablecimiento = omr.idLaboratorioDestino      
 left join OrdenResultadoAnalito ora (nolock)  on ora.idOrdenExamen = oe.idOrdenExamen and ora.estado = 1           
         and  ora.idSecuen = (SELECT MAX(x.idSecuen) FROM OrdenResultadoAnalito x (nolock) where ora.idOrdenResultadoAnalito = x.idOrdenResultadoAnalito)   
-where oe.idExamen = 'D7CE6B34-5861-48F7-8F9C-99A262FDC7D5'
-and omr.idLaboratorioDestino = 24021
-and oe.estatusE = -200
+where oe.idExamen = '952FAB63-2A4D-4561-AE80-0A9491E8C4C2'
+and omr.idLaboratorioDestino in(24021,996)
+and oe.estatusE = 7
 and Convert(date,O.FechaRegistro) >= '25/01/2023'
 and Convert(date,O.FechaRegistro) <= '26/01/2023'
 )
 order by O.FechaRegistro asc
+--
 
+select Distinct oe.idOrdenExamen, o.fecharegistro,  omr.idlaboratorioOrigen, omr.idlaboratorioDestino,ora.convresultado, oe.estatusE,
+oe.*
+from Orden o (nolock)          
+inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden        
+inner join Examen ex (nolock) on ex.idExamen = oe.idExamen                     
+inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden           
+inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen and oeom.idOrdenMuestra = om.idOrdenMuestra      
+inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=o.idOrden           
+and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen          
+inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial            
+and omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 and omr.estatus != 5
+INNER JOIN EstablecimientoNominal ed (nolock) on ed.idEstablecimiento = omr.idLaboratorioDestino      
+left join OrdenResultadoAnalito ora (nolock)  on ora.idOrdenExamen = oe.idOrdenExamen and ora.estado = 1           
+        and  ora.idSecuen = (SELECT MAX(x.idSecuen) FROM OrdenResultadoAnalito x (nolock) where ora.idOrdenResultadoAnalito = x.idOrdenResultadoAnalito)   
+where oe.idExamen = '952FAB63-2A4D-4561-AE80-0A9491E8C4C2'
+and omr.idLaboratorioDestino in(24021,996)
+and oe.estatusE = 7
+
+
+
+
+--
 Update Orden set estatus = 2 where codigoOrden = '02091AAC236' 
 Update OrdenExamen set estado = -200 where idOrdenExamen = 'AA6F82A3-D950-49BF-BC17-FA9B8772C892' and idExamen = 'D7CE6B34-5861-48F7-8F9C-99A262FDC7D5'
 select * from establecimiento where idEstablecimiento = 24021
-select * from establecimiento where nombre like '%Tahuantinsuyo%' and estado = 1
-
 /*Pendientes de VIH*/
 revisar opciones de columnas para la descarga - opciones : semafro datos nominales.
-
 Solo para el registro en el rom INS obligatorio el cmapo GESTANTE para todos los examenes de VIH
 Ocultar Datos de daniel 20/01/2023  
-Agrrgsr campo para el registro a mano de la fecha y hora de la toma de muestra para la solicitud de Geno 24/02/2023
+Agregar campo para el registro a mano de la fecha y hora de la toma de muestra para la solicitud de Geno 24/02/2023  ok
 select * from usuarioEstablecimiento where idEstablecimiento =  1788
 select * from usuario where idUsuario in (
 select idUsuario from usuarioEstablecimiento where idEstablecimiento =  1788
@@ -10203,3 +10225,119 @@ END
 
 select * from paciente where nrodocumento = '46356653'
 Update paciente set apellidoMaterno = '_' where nrodocumento = '000271074'
+
+sp_helptext pNLS_DatoByCategoria
+
+
+/*******************************************************************************          
+Descripcion: Obtiene informacion de los datos clinicos por categoria          
+Creado por: Terceros          
+Fecha Creacion: 01/01/2017          
+Modificacion: Se agegaron comentarios    
+exec pNLS_DatoByCategoria 79, '59323416-4a8a-4e14-81cf-4bab4ef9bd41'    
+exec pNLS_DatoByCategoria 79, 'ca69c03d-f878-480d-b50f-0e26d018fa06'    
+exec pNLS_DatoByCategoria 79, 'mostrartodos'    
+exec pNLS_DatoByCategoria 79, ''    
+exec pNLS_DatoByCategoria 79, null    
+exec pNLS_DatoByCategoria 157, ''    
+  
+exec pNLS_DatoByCategoria 165, 'ac902142-398f-4ff3-8d29-b353329f73f4'  
+*******************************************************************************/          
+CREATE PROCEDURE [dbo].[pNLS_DatoByCategoria]          
+@idCategoriaDato int,    
+@idExamen varchar(40)    
+AS          
+BEGIN          
+          
+ SET NOCOUNT ON          
+          
+ declare @tbl table (    
+       iddato int, prefijo varchar(100), sufijo varchar(100), idTipo int,    
+       idDatoDependiente int, visible int, obligatorio int, idListaDato int, idGenero int,     
+       idProyecto int, Proyecto varchar(1000), IdsExamen varchar(max)    
+      )    
+    
+ insert into @tbl     
+ SELECT           
+  d.idDato,           
+  d.prefijo,           
+  d.sufijo,           
+  d.idTipo,           
+  d.idDatoDependiente,           
+  d.visible,           
+  d.obligatorio,           
+  d.idListaDato,          
+  d.idGenero ,        
+  d.idProyecto,        
+  pry.descripcion as Proyecto,    
+  d.idsExamen    
+ FROM dbo.Dato d (NOLOCK)          
+ INNER JOIN dbo.DatoCategoriaDato dcd (NOLOCK) ON dcd.idDato = d.idDato AND dcd.estado = 1          
+ LEFT JOIN dbo.Proyecto pry (NOLOCK) ON pry.idProyecto = d.idProyecto AND pry.estado = 1          
+ WHERE           
+  dcd.idCategoriaDato = @idCategoriaDato AND          
+  d.estado = 1    
+  and    
+ (    
+  @idExamen = ''    
+  or    
+  @idExamen is null    
+  or    
+  @idExamen = 'mostrartodos'    
+  or    
+  d.idsExamen like '%'+ @idExamen+'%'   
+  or  
+  d.IdsExamen = 'mostrartodos'  
+ )    
+ ORDER BY dcd.orden        
+     
+ --revisar si la tabla no tiene registros    
+ IF(NOT EXISTS(SELECT 1 FROM @tbl))    
+ begin    
+  SELECT           
+   d.idDato,           
+   d.prefijo,           
+   d.sufijo,           
+   d.idTipo,           
+   d.idDatoDependiente,           
+   d.visible,           
+   d.obligatorio,           
+   d.idListaDato,          
+   d.idGenero ,        
+   d.idProyecto,        
+   pry.descripcion as Proyecto,    
+   d.idsExamen    
+  FROM dbo.Dato d (NOLOCK)          
+  INNER JOIN dbo.DatoCategoriaDato dcd (NOLOCK) ON dcd.idDato = d.idDato AND dcd.estado = 1          
+  LEFT JOIN dbo.Proyecto pry (NOLOCK) ON pry.idProyecto = d.idProyecto AND pry.estado = 1          
+  WHERE           
+    dcd.idCategoriaDato = @idCategoriaDato AND          
+    d.estado = 1    
+  ORDER BY dcd.orden     
+ end    
+ else    
+ begin    
+  select * from @tbl    
+ end    
+
+
+
+END 
+
+
+
+select top 10 * from orden where idUsuarioREgistro = 2738 order by fechaRegistro desc
+SELECT * FROM uSUARIO WHERE login = 'rgutierrezd'
+
+select * from paciente where idUsuarioREgistro = 2738 order by fechaRegistro desc
+
+'7F02BD82-C1F2-4994-BE27-6A60CA3B82E0',
+'ADB81576-4379-49BF-9422-09F800F425E7',
+'597724E9-69AC-4F3D-9602-90D91326CBC1',
+'4F09ABAD-FB57-45DD-BFB6-45FCF9B7767F',
+'C7B2E3BA-BF4B-49E2-B293-734228E897A9',
+'047F4371-56C2-489A-BED6-810432163AD2',
+'525EE9F9-8BCA-49E4-8FA7-D0A341BDF05E',
+'56A4B76B-634A-420C-839C-C347852A99E3',
+'1019D427-78C5-4808-AD69-4AB75086E4E8',
+'58BAEB33-4BF1-43A8-9F11-26DA0315BBA9'
