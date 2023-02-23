@@ -9975,7 +9975,7 @@ and Convert(date,O.FechaRegistro) <= '26/01/2023'
 order by O.FechaRegistro asc
 --
 
-select Distinct oe.idOrdenExamen, o.fecharegistro,  omr.idlaboratorioOrigen, omr.idlaboratorioDestino,ora.convresultado, oe.estatusE,
+select Distinct o.codigoOrden, oe.idOrdenExamen, o.fecharegistro,  omr.idlaboratorioOrigen, omr.idlaboratorioDestino,ora.convresultado, oe.estatusE,
 oe.*
 from Orden o (nolock)          
 inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden        

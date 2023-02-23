@@ -15,7 +15,7 @@ select * from orden where idPaciente = '64090620-2644-4D3A-801C-5AF1DD913CFF' 'D
 select *from listadetalle 
 select * from paciente where apellidoPaterno = 'vargas' and apellidoMaterno  = 'sequera'
 
-Update Paciente set fechaNacimiento= '09/07/2022', nroDocumento = '202207111538', tipoDocumento = 4, apellidoPaterno = 'CHAMBA', apellidoMaterno= 'MONSALVE', nombres = 'RN' where idPaciente = '6F8A6732-5E4D-4C13-A32F-2B8B4E7065A2'
+Update Paciente set nombres = 'MARGOT' where idPaciente = 'F5FD2C53-E9CD-4B8C-915E-B97DE2349897'
 
 Update Paciente set  nombres = 'EDWIN ALEX',apellidoPaterno= 'BONIFACIO', apellidoMaterno= 'LAIME',idUbigeoReniec = '140103',direccionReniec = '7 UCV 176B' where idPaciente = 'C5D5841B-F917-4C90-B7DF-D3CF22AC4A05'
 Carhuapuma 
@@ -37,16 +37,16 @@ Update OrdenMuestraRecepcion set fechaRecepcion = '13/03/2021', fechaEnvio = '13
 --VILCHEZ , 
 declare @numeroinforme int
 declare @idOrden uniqueidentifier, @idOrdenExamen uniqueidentifier, @idOrdenREsultado uniqueidentifier;
-set @idOrden = 'C51792AB-764E-4932-93FD-EB0028E284BC';
-set @idOrdenExamen = '48ED011D-E091-45DC-8D96-1B56093ECFFD'
-set @idOrdenResultado = 'A29C9CC7-3AA4-4D4F-8331-B1CB807A8541';
+set @idOrden = '21E3979F-DBF3-4928-A304-39903687204E';
+set @idOrdenExamen = 'a91410bb-a8c4-4419-9598-1b13ed480380'
+set @idOrdenResultado = 'CDB23D83-E544-4AC2-BB16-AE4FC343D438';
 Declare @nrosecuencia int = (select Max(nrosecuencia) + 1 from Informe where idOrden= @idOrden and idOrdenExamen = @idOrdenExamen);
 Select @numeroinforme = Max(numeroinforme) + 1 from informe
 Insert into Informe 
 select @idOrden,@idOrdenExamen,@numeroinforme,GETDATE(),72, @nrosecuencia, null;
 --
 Update OrdenResultadoAnalito 
-set observacion = 'Este informe corregido reemplaza al informe de resultados N° 3568458 donde se corrigió el tipo de muestra.', idSecuen = @nrosecuencia
+set observacion = 'Este informe corregido reemplaza al informe de resultados N° 3604217 donde se corrigió el nombre del paciente.', idSecuen = @nrosecuencia
 where idOrdenResultadoAnalito = @idOrdenResultado
 --
 Insert into HisPaciente
@@ -78,7 +78,7 @@ mcaDatoTutor,
 celular3,
 latitud,
 longitud,idPais from paciente where 
-idPaciente = '602EF986-F1D4-4879-B207-1D7393514D4E'
+idPaciente = 'F5FD2C53-E9CD-4B8C-915E-B97DE2349897'
 nroDocumento = '002148857' 
 
 select * from paciente where nroDocumento = '230107090834'
