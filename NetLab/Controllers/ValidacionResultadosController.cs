@@ -932,5 +932,13 @@ namespace NetLab.Controllers
             bl.UpdateEESSorigenOrden(idOrden, idOrdenExamen, idEstablecimiento, Logueado.idUsuario);
             return new EmptyResult();
         }
+
+        public ActionResult EditarDatosPaciente(Guid idOrden, Guid idOrdenExamen, int tipo)
+        {
+            var orden = new IngresoResultadosBl().DatosOrden(idOrden);
+            orden.idOrdenExamen = idOrdenExamen;
+            ViewBag.tipo = (int)tipo;
+            return PartialView("_EditarDatosPaciente", orden);
+        }
     }
 }

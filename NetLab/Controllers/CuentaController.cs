@@ -1,8 +1,5 @@
 ﻿using DataLayer;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System.Web.Security;
 using System.Web.Mvc;
 
 namespace NetLab.Controllers
@@ -32,23 +29,37 @@ namespace NetLab.Controllers
                 ViewBag.isPost = true;
 
                 string clave = Request["txtActual"];
-                string userClave = (string) Session["LoginUserPassword"];
-                if (clave == userClave) {
+                string userClave = (string)Session["LoginUserPassword"];
+
+
+                //string newpwd = Membership.GeneratePassword(8, 2);
+                var r = new MembershipPasswordAttribute()
+                {
+                    MinRequiredPasswordLength = 8,
+                    MinRequiredNonAlphanumericCharacters = 1
+                };
+                if (clave == userClave)
+                {
                     string nuevaClave = Request["txtNuevo"];
                     string confirmarClave = Request["txtConfirmar"];
                     if (nuevaClave == confirmarClave)
                     {
+
                         using (var dal = new UsuarioDal())
                         {
                             dal.ChangePassword(Logueado.idUsuario, clave, nuevaClave);
                         }
-                    } else { ViewBag.notFound = true; }
-                } else
+
+
+                    }
+                    else { ViewBag.notFound = true; }
+                }
+                else
                 {
                     ViewBag.notFound = true;
                 }
-                
-                
+
+
             }
             return View();
         }

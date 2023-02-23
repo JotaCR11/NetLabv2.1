@@ -219,6 +219,7 @@
     <Compile Include="ViewData\MuestraResultadoVd.cs" />
     <Compile Include="ViewData\MaterialVd.cs" />
     <Compile Include="ViewData\ExamenVd.cs" />
+    <Compile Include="ViewData\MuestrasCovidINSVd.cs" />
     <Compile Include="ViewData\OportunidadResultado.cs" />
     <Compile Include="ViewData\OrdenExamenResultadosVd.cs" />
     <Compile Include="ViewData\OrdenLiberacionVd.cs" />

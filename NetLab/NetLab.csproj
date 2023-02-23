@@ -85,6 +85,9 @@
       <HintPath>..\packages\LumenWorksCsvReader.4.0.0\lib\net45\LumenWorks.Framework.IO.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.3\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
       <Private>True</Private>
@@ -236,6 +239,7 @@
     <Compile Include="Controllers\RecepcionMuestraKoboController.cs" />
     <Compile Include="Controllers\RedController.cs" />
     <Compile Include="Controllers\ReporteController.cs" />
+    <Compile Include="Controllers\ReporteMuestrasRecibidasINSCOVIDController.cs" />
     <Compile Include="Controllers\ReporteResultadosController.cs" />
     <Compile Include="Content\FormConverter\Entities\UsuarioConverterRequest.cs" />
     <Compile Include="Controllers\ResultadoPEECController.cs" />
@@ -5752,6 +5756,7 @@
     <Content Include="Scripts\bower.json" />
     <None Include="Properties\PublishProfiles\Netlabv2.pubxml" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\CharDataTable.js" />
     <Content Include="Scripts\chosen.ajaxaddition.jquery.js" />
     <Content Include="Scripts\chosen.jquery.min.js" />
     <Content Include="Scripts\chosen.proto.min.js" />
@@ -5765,6 +5770,7 @@
     <Content Include="Scripts\dataTables.jqueryui.min.js" />
     <Content Include="Scripts\datatables.js" />
     <Content Include="Scripts\datatables.min.js" />
+    <Content Include="Scripts\dataTables.searchPanes.min.js" />
     <Content Include="Scripts\dataTables.semanticui.js" />
     <Content Include="Scripts\dataTables.semanticui.min.js" />
     <Content Include="Scripts\datepicker-es.js" />
@@ -5853,6 +5859,7 @@
     <Content Include="Scripts\App\ReportePDF.js" />
     <Content Include="Scripts\respond.js" />
     <Content Include="Scripts\respond.min.js" />
+    <Content Include="Scripts\SeachPanes.js" />
     <Content Include="Scripts\telerik\cultures\kendo.culture.es-PE.min.js" />
     <Content Include="Scripts\telerik\kendo.all.min.js" />
     <Content Include="Scripts\telerik\messages\kendo.messages.es-ES.min.js" />
@@ -6385,6 +6392,20 @@
     <Content Include="Views\Entomologia\BandejaOrden.cshtml" />
     <Content Include="Views\Entomologia\_RegistroRecepcionOrden.cshtml" />
     <Content Include="Views\Entomologia\_IdentifiicacionTaxonomica.cshtml" />
+    <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\Index.cshtml" />
+    <Content Include="Views\ValidacionResultados\_EditarPaciente.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_EditarMaterialBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_MaterialesBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_MaterialBioquimica_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_Editar_MaterialBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_Editar_Material_Evaluado_Bioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_Materiales_Evaluado_Bioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\ReporteResultadoBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_ReporteConstanciaBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_Evaluaciones_Registradas_Bioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\RecepcionarPanelBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\IngresarResultadosBioquimica.cshtml" />
+    <Content Include="Views\ReporteResultados\_InformeCitologia.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
