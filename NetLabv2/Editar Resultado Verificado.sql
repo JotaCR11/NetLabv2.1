@@ -282,8 +282,8 @@ declare cCursor CURSOR
 FOR
 select o.idorden
 from Orden o
-where o.codigoOrden in ('05946ADC508')
---
+where o.codigoOrden in ('06226AAB862','06252AAF394','13972ABD779','13972ABD763','13972ABD765','13972ABD780','13972ABD772','13972ABD775','13972ABD776')
+
 
 OPEN cCursor;
 FETCH NEXT FROM cCursor INTO @idOrden
@@ -312,7 +312,7 @@ WHILE @@FETCH_STATUS = 0
 			select @idOrden,@idOrdenExamen,@numeroinforme,GETDATE(),72, @nrosecuencia, null;
 			--
 			Update OrdenResultadoAnalito 
-			set observacion = 'Este informe corregido reemplaza al informe de resultados N° '+ @nroInforme +' donde se corrigen datos del paciente', idSecuen = @nrosecuencia
+			set observacion = 'Este informe corregido reemplaza al informe de resultados N° '+ @nroInforme +' donde se corrige la fecha de toma de muestra', idSecuen = @nrosecuencia
 			where idOrdenResultadoAnalito = @idOrdenResultado
 			--select @numeroinforme,@idOrdenExamen,@idOrdenResultado,@nroInforme,@idOrden,@nrosecuencia
 			--
@@ -446,8 +446,26 @@ numero,
 seriado,
 estatus,
 estado,getdate(),72
-from OrdenMuestra where idOrdenMuestra in ('7B3F1EEC-DC55-4CD6-BC95-0B582B57B030')
- idOrden = 'CACD1FA7-54BD-48ED-A5EF-35704C9D90F4'
+from OrdenMuestra where idOrdenMuestra in 
+(
+'26CB4625-1378-4691-A937-135C21A45737',
+'6C142CFE-1FA6-45BC-AF5B-8E0F602962C2',
+'FD54DC06-71AF-4516-817B-E6DF49DF903C',
+'95B8FF50-7101-4B0C-BB31-EBBF14344977',
+'1733F165-CC3E-4540-B55F-C8E4771342DD',
+'0DA7631C-B73C-4CFF-8021-EBDBF204EE63',
+'413AB509-8C11-4ABF-8C6C-36852399F467',
+'AB5CFEBF-3735-46BA-97AE-F010D34FFB9F',
+'1F1BB144-9DB7-46F7-B6BA-887F70FC9BCC',
+'E5F29E9D-2030-4C82-8D33-90DF0C8F83E2',
+'96881DBA-05A4-4B3B-9878-8E8A4245BBE7',
+'489A0181-6070-42C1-A09C-D83811AE09AA',
+'83E23EDA-B845-4765-AEAB-453FE9B7C77D',
+'2240AC15-4461-41EA-999E-EF45848938F8',
+'CD6F7387-3E5C-4134-9EDE-F1E059EFFE76',
+'8FB96257-06A3-458C-B27F-F289F4584A89',
+'E5EEA63A-6169-49C4-9897-62789A3DE99F',
+'629ED00C-0451-4829-A1E2-AC1441FC414B')
 
 select * from menu where idMenuPadre = 37
 insert into menu  

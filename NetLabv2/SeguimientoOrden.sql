@@ -16,11 +16,18 @@ select * from establecimiento where nombre = 'LRN DE METAXENICAS Y ZOONOSIS VIRA
 Declare @CodigoOrden varchar(20)
 declare @IdOrden       uniqueidentifier
 declare @IdOrdenExamen uniqueidentifier 
-Set @CodigoOrden = '06204ANM303'
+Set @CodigoOrden = '06204ANG587'
 --23638ACH755
 --11833AAJ567 
 					
 /*
+1840CC7E-6171-4693-9808-D6722DC5C2EA
+Update OrdenMuestraResultadoRechazo set idOrdenMuestraRecepcion = '00A914BF-663F-4A51-93FF-0174F0754850' where idOrdenMuestraRecepcion = '8855A86C-88DC-4FE8-80AD-FCDB46A3DB51'
+
+
+Update OrdenMuestraRecepcion set conformeP = 0 , fechaValidarMuestra = getdate(), idUsuarioValidarMuestra= 3922, estatusP = 6 
+where idOrdenMuestraRecepcion = '00A914BF-663F-4A51-93FF-0174F0754850'
+
 322 idMaterial
 217 hispado
 Edicion de Examen y tipo de Muestra
@@ -37,11 +44,18 @@ select * from tipomuestra With(nolock) where idtipomuestra = 217 and estado = 1
 select top 10 * from orden order by fechaREgistro de
 select * from solicitante where idSolicitnte in (143,28830)
 
-select o.codigoOrden 
+select o.codigoOrden, OM.fechaColeccion , om.idOrdenMuestra
 from Orden o 
 inner join ordenmuestra om on o.idOrden= om.idOrden 
 inner join muestracodificacion mc on om.idMuestracod = mc.idMuestraCod 
-where codificacion in ('ISLCEBBXSM')
+where codificacion in ('ESACAADGHD','ESACAADGHC','ESACAADGGZ','ESACAADGGV','ESACAADGGR','ESACAADGGP','ESACAADGGM','ESACAADGGL','ESACAADGGK')
+
+update ordenmuestra set fechaColeccion = '2022-12-07' where idOrdenMuestra in (
+select distinct om.idOrdenMuestra
+from Orden o 
+inner join ordenmuestra om on o.idOrden= om.idOrden 
+inner join muestracodificacion mc on om.idMuestracod = mc.idMuestraCod 
+where codificacion in ('ESACAADGHD','ESACAADGHC','ESACAADGGZ','ESACAADGGV','ESACAADGGR','ESACAADGGP','ESACAADGGM','ESACAADGGL','ESACAADGGK'))
 
 SELECT * FROM MUESTRACODIFICACION WHERE codificacion = 'ISLCEBBXRG'
 
