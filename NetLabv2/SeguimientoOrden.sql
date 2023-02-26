@@ -16,18 +16,11 @@ select * from establecimiento where nombre = 'LRN DE METAXENICAS Y ZOONOSIS VIRA
 Declare @CodigoOrden varchar(20)
 declare @IdOrden       uniqueidentifier
 declare @IdOrdenExamen uniqueidentifier 
-Set @CodigoOrden = '06204ANG587'
+Set @CodigoOrden = '05791AAP183'
 --23638ACH755
 --11833AAJ567 
 					
 /*
-1840CC7E-6171-4693-9808-D6722DC5C2EA
-Update OrdenMuestraResultadoRechazo set idOrdenMuestraRecepcion = '00A914BF-663F-4A51-93FF-0174F0754850' where idOrdenMuestraRecepcion = '8855A86C-88DC-4FE8-80AD-FCDB46A3DB51'
-
-
-Update OrdenMuestraRecepcion set conformeP = 0 , fechaValidarMuestra = getdate(), idUsuarioValidarMuestra= 3922, estatusP = 6 
-where idOrdenMuestraRecepcion = '00A914BF-663F-4A51-93FF-0174F0754850'
-
 322 idMaterial
 217 hispado
 Edicion de Examen y tipo de Muestra
@@ -44,23 +37,16 @@ select * from tipomuestra With(nolock) where idtipomuestra = 217 and estado = 1
 select top 10 * from orden order by fechaREgistro de
 select * from solicitante where idSolicitnte in (143,28830)
 
-select o.codigoOrden, OM.fechaColeccion , om.idOrdenMuestra
+select o.codigoOrden 
 from Orden o 
 inner join ordenmuestra om on o.idOrden= om.idOrden 
 inner join muestracodificacion mc on om.idMuestracod = mc.idMuestraCod 
-where codificacion in ('ESACAADGHD','ESACAADGHC','ESACAADGGZ','ESACAADGGV','ESACAADGGR','ESACAADGGP','ESACAADGGM','ESACAADGGL','ESACAADGGK')
-
-update ordenmuestra set fechaColeccion = '2022-12-07' where idOrdenMuestra in (
-select distinct om.idOrdenMuestra
-from Orden o 
-inner join ordenmuestra om on o.idOrden= om.idOrden 
-inner join muestracodificacion mc on om.idMuestracod = mc.idMuestraCod 
-where codificacion in ('ESACAADGHD','ESACAADGHC','ESACAADGGZ','ESACAADGGV','ESACAADGGR','ESACAADGGP','ESACAADGGM','ESACAADGGL','ESACAADGGK'))
+where codificacion in ('0671AABDN')
 
 SELECT * FROM MUESTRACODIFICACION WHERE codificacion = 'ISLCEBBXRG'
 
 UPDATE ORDENEXAMEN SET ESTATUSE = -100 WHERE IDORDENEXAMEN = '1BA75A19-880E-4A64-80C7-01C86EA1B6AC'
-UPDATE ORDEN SET ESTATUS  = -100,estado = -100 WHERE IDoRDEN = '409FC9FD-D40A-4BCE-81D8-262146F85948'
+UPDATE ORDEN SET ESTATUS  = -100,estado = -100 WHERE IDORDEN = '409FC9FD-D40A-4BCE-81D8-262146F85948'
 select * from paciente where nroDocumento = '42035307'
 select * from orden where idPaciente = 'DADE36C5-CD66-43F3-A142-DD2BF870E33B' order by fecharegistro desc
 Update OrdenMuestraRecepcion set ESTATUSp = 4, conformeP = null, fechaValidarMuestra = null,idUsuarioValidarMuestra = null where idOrdenMuestraRecepcion = '0933680E-1D47-41B5-8F0E-74404EEDA4E9'
@@ -94,3 +80,5 @@ select * from OrdenMuestraResultadoRechazo  with (nolock) where idOrdenMuestraRe
 select * from examen  with (nolock) where idExamen in (select idExamen from ordenexamen where idorden in(select idOrden from Orden where codigoorden = @CodigoOrden) )
 
 select * from OrdenMuestraRecepcionRechazo  with (nolock) where idOrdenMuestraRecepcion in (select idOrdenMuestraRecepcion from OrdenMuestraRecepcion where idorden in(select idOrden from Orden where codigoorden = @CodigoOrden) )
+
+

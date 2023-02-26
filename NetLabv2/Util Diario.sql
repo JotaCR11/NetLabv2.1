@@ -9975,16 +9975,12 @@ and Convert(date,O.FechaRegistro) <= '26/01/2023'
 order by O.FechaRegistro asc
 --
 
-select Distinct mc.codificacion,omr.conformeR,omr.conformeP,
-o.codigoOrden, oe.idOrdenExamen, o.fecharegistro,  
-omr.idlaboratorioOrigen, omr.idlaboratorioDestino,
-ora.convresultado, oe.estatusE
-
+select Distinct o.codigoOrden, oe.idOrdenExamen, o.fecharegistro,  omr.idlaboratorioOrigen, omr.idlaboratorioDestino,ora.convresultado, oe.estatusE,
+oe.*
 from Orden o (nolock)          
 inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden        
 inner join Examen ex (nolock) on ex.idExamen = oe.idExamen                     
-inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden     
-inner join muestracodificacion mc (nolock) on om.idMuestraCodificacion = mc.idMuestraCodificacion
+inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden           
 inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen and oeom.idOrdenMuestra = om.idOrdenMuestra      
 inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=o.idOrden           
 and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen          
@@ -9993,12 +9989,9 @@ and omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden
 INNER JOIN EstablecimientoNominal ed (nolock) on ed.idEstablecimiento = omr.idLaboratorioDestino      
 left join OrdenResultadoAnalito ora (nolock)  on ora.idOrdenExamen = oe.idOrdenExamen and ora.estado = 1           
         and  ora.idSecuen = (SELECT MAX(x.idSecuen) FROM OrdenResultadoAnalito x (nolock) where ora.idOrdenResultadoAnalito = x.idOrdenResultadoAnalito)   
-where oe.idExamen in ('952FAB63-2A4D-4561-AE80-0A9491E8C4C2','F64F0E4F-AE9A-4450-A756-9894D45A9AE1')
+where oe.idExamen = '952FAB63-2A4D-4561-AE80-0A9491E8C4C2'
 and omr.idLaboratorioDestino in(24021,996)
-and oe.estatusE in(7,10)
-and (omr.conformeR = 1 or  omr.conformeR is null)
-and (omr.conformeP = 1 or  omr.conformeP is null)
-order by o.fecharegistro
+and oe.estatusE = 7
 
 
 
@@ -10336,8 +10329,15 @@ END
 select top 10 * from orden where idUsuarioREgistro = 2738 order by fechaRegistro desc
 SELECT * FROM uSUARIO WHERE login = 'rgutierrezd'
 
-select * from paciente where nroDocumento = '76423456'
-select * from hispaciente where nroDocumento = '76423456'
-select * from orden where idpaciente= 'C302A6DD-37B0-4345-8321-CA65C68A66E0'
+select * from paciente where idUsuarioREgistro = 2738 order by fechaRegistro desc
 
-select * from 
+'7F02BD82-C1F2-4994-BE27-6A60CA3B82E0',
+'ADB81576-4379-49BF-9422-09F800F425E7',
+'597724E9-69AC-4F3D-9602-90D91326CBC1',
+'4F09ABAD-FB57-45DD-BFB6-45FCF9B7767F',
+'C7B2E3BA-BF4B-49E2-B293-734228E897A9',
+'047F4371-56C2-489A-BED6-810432163AD2',
+'525EE9F9-8BCA-49E4-8FA7-D0A341BDF05E',
+'56A4B76B-634A-420C-839C-C347852A99E3',
+'1019D427-78C5-4808-AD69-4AB75086E4E8',
+'58BAEB33-4BF1-43A8-9F11-26DA0315BBA9'
