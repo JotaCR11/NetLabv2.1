@@ -18,7 +18,7 @@ namespace DataLayer
         {
         }
         public vdOportunidadLaboratorio GetOportunidadResultado(string tipoIdicador, DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
-        {
+        {  
             var objCommand = GetSqlCommand("pNLS_OportunidadResultadoLabINS");
             InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
             InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
