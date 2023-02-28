@@ -109,49 +109,53 @@
             </table>
         </div>
         <div></div>
-        <div class="column2-rightIndicador">
-            <table class="table table-responsive table-bordered" id="dataTableAnterior">
-                <thead>
-                    <tr>
-                        <th>
-                            Mes
-                        </th>
-                        <th>
-                            Muestras Registradas con Resultado Verificado
-                        </th>
-                        <th>
-                            Tiempo Catalogo
-                        </th>
-                        <th>
-                            Muestras dentro del Tiempo en Catalogo
-                        </th>
-                        <th>
-                            Porcentaje
-                        </th>
-                    </tr>
-                </thead>
-                @foreach (var item in Model.ListaOportunidadResultadoAnterior)
-                {
-                    <tr>
-                        <td align="center">
-                            @Html.DisplayFor(modelItem => item.mes)
-                        </td>
-                        <td align="center">
-                            @Html.DisplayFor(modelItem => item.total)
-                        </td>
-                        <td align="center">
-                            @Html.DisplayFor(modelItem => item.tiempoCatalogo)
-                        </td>
-                        <td align="center">
-                            @Html.DisplayFor(modelItem => item.nroOportuno)
-                        </td>
-                        <td align="center">
-                            @Html.DisplayFor(modelItem => item.porcOportunidad) %
-                        </td>
-                    </tr>
-                }
-            </table>
-        </div>
+        @if (Model.ListaOportunidadResultadoAnterior != null)
+        {
+            <div class="column2-rightIndicador">
+                <table class="table table-responsive table-bordered" id="dataTableAnterior">
+                    <thead>
+                        <tr>
+                            <th>
+                                Mes
+                            </th>
+                            <th>
+                                Muestras Registradas con Resultado Verificado
+                            </th>
+                            <th>
+                                Tiempo Catalogo
+                            </th>
+                            <th>
+                                Muestras dentro del Tiempo en Catalogo
+                            </th>
+                            <th>
+                                Porcentaje
+                            </th>
+                        </tr>
+                    </thead>
+                    @foreach (var item in Model.ListaOportunidadResultadoAnterior)
+                    {
+                        <tr>
+                            <td align="center">
+                                @Html.DisplayFor(modelItem => item.mes)
+                            </td>
+                            <td align="center">
+                                @Html.DisplayFor(modelItem => item.total)
+                            </td>
+                            <td align="center">
+                                @Html.DisplayFor(modelItem => item.tiempoCatalogo)
+                            </td>
+                            <td align="center">
+                                @Html.DisplayFor(modelItem => item.nroOportuno)
+                            </td>
+                            <td align="center">
+                                @Html.DisplayFor(modelItem => item.porcOportunidad) %
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        }
+
     </div>
     <br />
 }
