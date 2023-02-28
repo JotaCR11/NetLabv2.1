@@ -16,7 +16,7 @@ select * from establecimiento where nombre = 'LRN DE METAXENICAS Y ZOONOSIS VIRA
 Declare @CodigoOrden varchar(20)
 declare @IdOrden       uniqueidentifier
 declare @IdOrdenExamen uniqueidentifier 
-Set @CodigoOrden = '05791AAP183'
+Set @CodigoOrden = '18321AAF530'
 --23638ACH755
 --11833AAJ567 
 					

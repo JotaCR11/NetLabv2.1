@@ -1,8 +1,8 @@
 use Netlab_Nuevo 
 --
 select convert(date,getdate()-762)
-declare @fecini date = convert(date,getdate()-340)
-Declare @tipo   int = 2
+declare @fecini date = convert(date,getdate()-14)
+Declare @tipo   int = 1
 create table #t2         (codigo varchar(100), Id varchar(100),valor varchar(100))
 create table #Sars       (codigo varchar(100), Res varchar(100),[CT] varchar(100), [Valor CT] varchar(100))--Sars y ;amp
 create table #PanelVirus (codigo varchar(100), Res varchar(100) ,[SARS-CoV-2] varchar(100),[Fluoroforo] varchar(100),[Valor CT] varchar(100))
@@ -235,10 +235,8 @@ inner join ListaDetalle ldtd2 (nolock) on p.genero = ldtd2.idDetalleLista and ld
 where oe.estatusE = 11
 	and om.fechaColeccion >= @fecini
 	and o.estado > 0 and oe.estado > 0
-	and (s.[Valor CT] is not null or pv.[Valor CT] is not null)
+	--and (s.[Valor CT] is not null or pv.[Valor CT] is not null)
 --
-select * from 
-
  
 
 drop table #Sars

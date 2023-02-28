@@ -1,6 +1,6 @@
 use netlab_Nuevo
-select convert(date,getdate()-)
-declare  @fecini datetime = convert(date,getdate()-766)
+--select convert(date,getdate()-)
+declare  @fecini datetime = convert(date,getdate()-14)
 create table #t2         (codigo varchar(100), Id varchar(100),valor varchar(100))
 create table #Sars       (codigo varchar(100), Res varchar(100),[CT] varchar(100), [Valor CT] varchar(100), Linaje varchar(100))
 create table #PanelVirus (codigo varchar(100), Res varchar(100) ,[SARS-CoV-2] varchar(100),[Fluoroforo] varchar(100),[Valor CT] varchar(100), Linaje varchar(100))
@@ -16,7 +16,7 @@ FOR
 	and ora.idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito) 
 	where oe.idExamen = '45AAEE5B-6719-402E-8C73-BC4F813A1F7F'  and estatusE = 11
 	and idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito)
-	--and oe.idorden = '676CE37A-44EB-4B59-8DFB-14D47D838739'  select * from examen where idExamen = '45AAEE5B-6719-402E-8C73-BC4F813A1F7F'
+	--and oe.idorden = '676CE37A-44EB-4B59-8DFB-14D47D838739'  select * from examen where nombre like '%secuenci%'
 	and om.fechaColeccion >= @fecini
 	--AND o.idOrden = '5ED23C78-1B20-4521-86B3-5A26D5FF6E63'
 	--AND o.idEstablecimiento = 23648
@@ -64,7 +64,7 @@ FOR
 	inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden           
 	inner join OrdenResultadoAnalito ora (nolock) on ora.idOrdenExamen = oe.idOrdenExamen
 	and ora.idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito) 
-	where  oe.idExamen = 'C5F591F3-C858-42CA-8CC8-32B42972F13B' --and oe.idordenexamen = upper('bb23ace1-2477-4167-b9ef-06b15b34d654')
+	where oe.idExamen = 'C5F591F3-C858-42CA-8CC8-32B42972F13B' --and oe.idordenexamen = upper('bb23ace1-2477-4167-b9ef-06b15b34d654')
 	and oe.estatusE = 11 --and oe.idOrden = 'BD21A1D4-CCBF-40EB-8C45-5040E601F5A1'
 	and idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito (nolock) where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito)
 	-- select * from examen where idExamen = 'C5F591F3-C858-42CA-8CC8-32B42972F13B'
@@ -324,7 +324,6 @@ CLOSE cCursor;
 DEALLOCATE cCursor;
 --
 
-*/
 
 
 
@@ -381,25 +380,43 @@ inner join ListaDetalle ldtd2 (nolock) on p.genero = ldtd2.idDetalleLista and ld
 order by 1
 
 
-select ValorCT = (Case  When o.ValorCtSars is null then o.ValorCTPanel
-				  Case	When o.ValorCTPanel is null then o.ValorCtSars
-				  Case  When o.valorctExamen end end end) 
-from #Sars s
-inner join orden o on s.codigo = o.idOrden
-inner join ordenexamen oe on o.codigo = oe.idOrden
-left join #PanelVirus ps on ps.codigo = o.idOrden 
-where o.codigoOrden= '10952AAE306'
+--select ValorCT = (Case  When o.ValorCtSars is null then o.ValorCTPanel
+--				  Case	When o.ValorCTPanel is null then o.ValorCtSars
+--				  Case  When o.valorctExamen end end end) 
+--from #Sars s
+--inner join orden o on s.codigo = o.idOrden
+--inner join ordenexamen oe on o.codigo = oe.idOrden
+--left join #PanelVirus ps on ps.codigo = o.idOrden 
+--where o.codigoOrden= '10952AAE306'
 
+*/
 
-select distinct o.idPaciente, o.idEstablecimiento,o.idOrden, o.codigoOrden, oe.valorct as valorctExamen, 
-					 oe.idordenExamen,s.linaje as LinajeSars, s.[Valor CT] as ValorCtSars,
-				     ps.linaje as LinajePanel,ps.[Valor CT] as ValorCTPanel
-	from Orden o (nolock)        
-	inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden
-	left join #Sars s on s.codigo = o.idOrden-- and s.Res = 'POSITIVO'
-	left join #PanelVirus ps on ps.codigo = o.idOrden --and ps.[SARS-CoV-2] = 'POSITIVO'
-	where (s.linaje is not null or ps.linaje is not null)
-	and o.codigoOrden= '10952AAE306'
+select * from #Sars
+select * from #PanelVirus
+
+declare  @fecini datetime = convert(date,getdate()-14)
+select distinct 
+o.idPaciente, o.idEstablecimiento,o.idOrden, o.codigoOrden, oe.valorct as valorctExamen, 
+oe.idordenExamen,  
+--s.[Valor CT] as ValorCtSars,
+--ps.[Valor CT] as ValorCTPanel,
+Res = (Select Res from #Sars where codigo = oe.idOrdenExamen),
+valCT = (Select ValorCT from #Sars where codigo = oe.idOrdenExamen),
+PanelvalCT = (Select ValorCT from #PanelVirus where codigo = oe.idOrdenExamen),
+ResPanel = (Select Res from #PanelVirus where codigo = oe.idOrdenExamen)
+from Orden o (nolock)        
+inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden
+--left join #Sars s on s.codigo = o.idOrden-- and s.Res = 'POSITIVO'
+--left join #PanelVirus ps on ps.codigo = o.idOrden --and ps.[SARS-CoV-2] = 'POSITIVO'
+inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden
+inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen and oeom.idOrdenMuestra = om.idOrdenMuestra      
+inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=o.idOrden           
+and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen          
+inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial            
+and omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 and omr.estatus != 5
+where  omr.idLaboratorioDestino in(24023, 995)
+	and om.fechaColeccion >= @fecini
+	and oe.estatusE = 11
 
 select distinct o.idOrden, (Case  When o.ValorCtSars is null then o.ValorCTPanel else
 		Case  When o.ValorCTPanel is null then o.ValorCtSars else o.valorctExamen end end) ,
@@ -412,7 +429,7 @@ from
 	inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden
 	left join #Sars s on s.codigo = o.idOrden and oe.idExamen = 'C5F591F3-C858-42CA-8CC8-32B42972F13B'
 	left join #PanelVirus ps on ps.codigo = o.idOrden and oe.idExamen = '45AAEE5B-6719-402E-8C73-BC4F813A1F7F'
-	where (s.linaje is not null or ps.linaje is not null)
+	where (s.linaje is not null or ps.linaje is not null) 
 	and o.codigoOrden= '10952AAE306') o
 
 
@@ -444,8 +461,6 @@ AS SourceTable PIVOT(MAX(valor) FOR [Id] IN( [Res],[SARS-CoV-2],[Fluoroforo],[Va
 
 
 select * from ResultadoGenomaTrama
-
-
 
 
 

@@ -9975,12 +9975,12 @@ and Convert(date,O.FechaRegistro) <= '26/01/2023'
 order by O.FechaRegistro asc
 --
 
-select Distinct o.codigoOrden, oe.idOrdenExamen, o.fecharegistro,  omr.idlaboratorioOrigen, omr.idlaboratorioDestino,ora.convresultado, oe.estatusE,
-oe.*
+select Distinct mc.codificacion,o.codigoOrden, oe.idOrdenExamen, o.fecharegistro,  omr.idlaboratorioOrigen, omr.idlaboratorioDestino,ora.convresultado, oe.estatusE
 from Orden o (nolock)          
 inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden        
 inner join Examen ex (nolock) on ex.idExamen = oe.idExamen                     
-inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden           
+inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden     
+inner join MuestraCodificacion mc (nolock) on om.idMuestraCod = mc.idMuestraCod
 inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen and oeom.idOrdenMuestra = om.idOrdenMuestra      
 inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=o.idOrden           
 and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen          
@@ -9991,9 +9991,10 @@ left join OrdenResultadoAnalito ora (nolock)  on ora.idOrdenExamen = oe.idOrdenE
         and  ora.idSecuen = (SELECT MAX(x.idSecuen) FROM OrdenResultadoAnalito x (nolock) where ora.idOrdenResultadoAnalito = x.idOrdenResultadoAnalito)   
 where oe.idExamen = '952FAB63-2A4D-4561-AE80-0A9491E8C4C2'
 and omr.idLaboratorioDestino in(24021,996)
-and oe.estatusE = 7
-
-
+and oe.estatusE in(7,10)
+and (omr.conformeR = 1 or  omr.conformeR is null)
+and (omr.conformeP = 1 or  omr.conformeP is null)
+order by o.fecharegistro
 
 
 --
@@ -10341,3 +10342,172 @@ select * from paciente where idUsuarioREgistro = 2738 order by fechaRegistro des
 '56A4B76B-634A-420C-839C-C347852A99E3',
 '1019D427-78C5-4808-AD69-4AB75086E4E8',
 '58BAEB33-4BF1-43A8-9F11-26DA0315BBA9'
+
+
+
+
+sp_helptext pNLS_ConsultaSemaforoResultados
+
+/*************************************************************************************************      
+ Descripción: Procedimiento almacenado que reporta los resultados según su Semáforo por Examen.      
+ Autor: Marcos Mejia      
+ Fecha: 10-06-2019      
+ EXEC pNLS_ConsultaSemaforoResultados @tipoConsulta=0,@idEstablecimiento=23713,@fechaDesde='27/07/2022',      
+           @fechaHasta='29/07/2022',@codigoOrden='',@codigoMuestra='',      
+           @nroOficio='',@idEnfermedad=0,@idExamen='0',@nroDni='',@apellidoPaterno='',      
+           @apellidoMaterno='',@nombre='',@tipoOrden=1,@Semaforo=1,@idUsuario=2699     
+**************************************************************************************************/      
+ALTER PROCEDURE pNLS_ConsultaSemaforoResultados      
+@tipoConsulta int,      
+@idEstablecimiento int,      
+@fechaDesde varchar(10),      
+@fechaHasta varchar(10),      
+@codigoOrden varchar(15),      
+@codigoMuestra varchar(12),      
+@nroOficio varchar(100),      
+@idEnfermedad int,      
+@idExamen varchar(100),      
+@nroDni varchar(15),      
+@apellidoPaterno varchar(50),      
+@apellidoMaterno varchar(50),      
+@nombre varchar(50),      
+@tipoOrden int,      
+@Semaforo int,  
+@idUsuario int     
+As      
+------------------------------------Agrupacion de laboratorios destino---------------------------------------   
+ select idEstablecimiento into #AgrupacionLaboratorio from [dbo].[fNLS_RetornaLaboratoriosAgrupados](@idEstablecimiento)  
+-------------------------------------------------------------------------------------------------------------   
+Declare @sql varchar(max)      
+Set @sql = 'select distinct omr.idOrdenMuestraRecepcion, o.codigoOrden CodigoOrden, o.nroOficio as DocumentoReferencia, e.nombre as EstablecimientoOrigen, ldtd.glosa +'' - ''+p.nroDocumento as DocumentoIdentidad,      
+   convert(varchar(10),p.fechaNacimiento,103) as FechaNacimiento, (p.apellidoPaterno + '' '' + p.apellidoMaterno + '' '' + p.nombres) as Paciente, mc.codificacion CodigoMuestra,      
+   odc.valor as CodigoCultivo, enf.nombre as Enfermedad, ex.nombre as Examen,       
+   convert(varchar(10),om.fechaColeccion,103) as FechaHoraColeccion,          
+   convert(varchar(10),omr.fechaRecepcion,103) as FechaHoraRecepcionROM,          
+   convert(varchar(10),omr.fechaRecepcionP,103) as FechaHoraRecepcionLAB,       
+   convert(varchar(10),oe.fechaIngreso,103) as FechaIngresoResultado,          
+   convert(varchar(10),oe.fechavalidado,103) as FechaHoraVerificacion,       
+   DATEDIFF(day,omr.fechaRecepcionP,case when validado = 1 then oe.fechaValidado else getdate() end) as Dias,      
+   dbo.fNLS_NroDiasEmsionResultado(case when validado = 1 then oe.fechaValidado else getdate() end,oe.idExamen,omr.idLaboratorioDestino) as Catalogo, '      
+      
+If @Semaforo = 0      
+Begin      
+ Set @sql = @sql + '(CASE WHEN dbo.DiasLaborales(omr.fechaRecepcionP,case when validado = 1 then oe.fechaValidado else getdate() end) > dbo.fNLS_NroDiasEmsionResultado(case when validado = 1 then oe.fechaValidado else getdate() end,oe.idExamen,omr.idLaboratorioDestino) THEN 1      
+ ELSE CASE WHEN dbo.DiasLaborales(omr.fechaRecepcionP,case when validado = 1 then oe.fechaValidado else getdate() end) = dbo.fNLS_NroDiasEmsionResultado(case when validado = 1 then oe.fechaValidado else getdate() end,oe.idExamen,omr.idLaboratorioDestino) 
+  
+ THEN 2      
+ ELSE CASE WHEN dbo.DiasLaborales(omr.fechaRecepcionP,case when validado = 1 then oe.fechaValidado else getdate() end) < dbo.fNLS_NroDiasEmsionResultado(case when validado = 1 then oe.fechaValidado else getdate() end,oe.idExamen,omr.idLaboratorioDestino) 
+  
+ THEN 3 END END END) AS Color '      
+End      
+Else      
+Begin      
+ Set @sql = @sql + convert(varchar(1),@Semaforo) + ' AS Color '      
+End      
+      
+ Set @sql = @sql + 'from Orden o (nolock)      
+ inner join OrdenExamen oe (nolock) on o.idOrden = oe.idOrden and oe.estatus > 0
+ inner join OrdenMuestra om on oe.idOrden = om.idOrden      
+ inner join MuestraCodificacion mc (nolock) on mc.idMuestraCod = om.idMuestraCod        
+ inner join OrdenMaterial omt (nolock) on o.idOrden = omt.idOrden and om.idOrdenMuestra = omt.idOrdenMuestra and oe.idOrdenExamen = omt.idOrdenExamen      
+ inner join OrdenMuestraRecepcion omr (nolock) on o.idOrden = omr.idOrden and omt.idOrdenMaterial = omr.idOrdenMaterial and omr.conformeR = 1 and omr.conformeP != 0       
+    and omr.idLaboratorioDestino in (select idEstablecimiento from #AgrupacionLaboratorio)      
+ left join OrdenDatoClinico odc (nolock) on o.idOrden = odc.idOrden and idDato = 496 and odc.estado = 1      
+ inner join Examen ex (nolock) on ex.idExamen = oe.idExamen and ex.estado in (1,2)         
+ inner join Enfermedad enf (nolock) on enf.idEnfermedad = oe.idEnfermedad      
+ inner join Establecimiento e (nolock) on o.idEstablecimiento = e.idEstablecimiento and e.tipo = 1       
+ inner join Paciente p (nolock) on o.idPaciente = p.idPaciente      
+ inner join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7         
+ where not exists(
+SELECT ''1'' FROM OrdenMuestraResultadoRechazo omr2                                             
+ WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion
+)
+and not exists(
+SELECT ''1'' FROM OrdenMuestraRecepcionRechazo omr2                                            
+ WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion
+) and '      
+      
+If @tipoConsulta = 0      
+Begin      
+Set @sql = @sql + 'omr.fechaRecepcionP between ''' + @fechaDesde + ''' and ''' + @fechaHasta + ''''      
+End      
+Else      
+Begin      
+Set @sql = @sql + 'oe.fechavalidado is null and fechaRecepcionP is not null '      
+End      
+      
+If @codigoOrden != ''      
+Begin      
+Set @sql = @sql + ' and o.codigoOrden = ''' + LTRIM(RTRIM(@codigoOrden)) + ''''    
+End      
+      
+If @codigoMuestra != ''      
+Begin      
+Set @sql = @sql + ' and mc.codificacion = ''' + LTRIM(RTRIM(@codigoMuestra)) + ''''    
+End      
+      
+If @nroOficio != ''      
+Begin      
+Set @sql = @sql + ' and o.nroOficio = ''' + LTRIM(RTRIM(@nroOficio)) + ''''    
+End      
+      
+If @idEnfermedad != 0      
+Begin      
+Set @sql = @sql + ' and enf.IdEnfermedad = ' + convert(varchar(10),@idEnfermedad)      
+End      
+      
+If (@idExamen != '0')      
+Begin      
+Set @sql = @sql + ' and ex.idExamen = ''' + @idExamen + ''''    
+End      
+      
+If @nroDni != ''      
+Begin      
+Set @sql = @sql + ' and p.nroDocumento = ''' + LTRIM(RTRIM(@nroDni)) + ''''     
+End      
+      
+If @nombre != ''      
+Begin      
+Set @sql = @sql + ' and p.nombres = ''' + LTRIM(RTRIM(@nombre)) + ''''    
+End      
+      
+If @apellidoPaterno != ''      
+Begin      
+Set @sql = @sql + ' and p.apellidoPaterno = ''' + LTRIM(RTRIM(@apellidoPaterno)) + ''''      
+End      
+      
+If @apellidoMaterno != ''      
+Begin      
+Set @sql = @sql + ' and p.apellidoMaterno = ''' + LTRIM(RTRIM(@apellidoMaterno)) + ''''    
+End      
+      
+If @Semaforo != 0      
+Begin      
+ IF @Semaforo ='1'      
+ BEGIN      
+  SET @sql = @sql + ' and dbo.DiasLaborales(omr.fechaRecepcionP,case when validado = 1 then oe.fechaValidado else getdate() end) > dbo.fNLS_NroDiasEmsionResultado(case when validado = 1 then oe.fechaValidado else getdate() end,oe.idExamen,omr.idLaboratorioDestino) '      
+  --SET @sql = @sql + ' and DATEDIFF(day,omr.fechaRecepcionP,case when validado = 1 then oe.fechaValidado else getdate() end) > ee.diasEntregaResultado '      
+ END      
+ ELSE IF @Semaforo ='2'      
+ BEGIN      
+  SET @sql = @sql + ' and dbo.DiasLaborales(omr.fechaRecepcionP,case when validado = 1 then oe.fechaValidado else getdate() end) = dbo.fNLS_NroDiasEmsionResultado(case when validado = 1 then oe.fechaValidado else getdate() end,oe.idExamen,omr.idLaboratorioDestino) '      
+  --SET @sql = @sql + ' and DATEDIFF(day,omr.fechaRecepcionP,case when validado = 1 then oe.fechaValidado else getdate() end) = ee.diasEntregaResultado '      
+ END      
+ ELSE      
+ BEGIN      
+  SET @sql = @sql + 'and dbo.DiasLaborales(omr.fechaRecepcionP,case when validado = 1 then oe.fechaValidado else getdate() end) < dbo.fNLS_NroDiasEmsionResultado(case when validado = 1 then oe.fechaValidado else getdate() end,oe.idExamen,omr.idLaboratorioDestino) '      
+  --SET @sql = @sql + 'and DATEDIFF(day,omr.fechaRecepcionP,case when validado = 1 then oe.fechaValidado else getdate() end) < ee.diasEntregaResultado '      
+ END      
+End      
+      
+If @tipoOrden = 1      
+Begin       
+SET @sql = @sql + ' order by 11 asc'      
+End      
+Else      
+Begin      
+SET @sql = @sql + ' order by 11 desc'      
+End      
+      
+print(@sql)         
+exec(@sql) 
