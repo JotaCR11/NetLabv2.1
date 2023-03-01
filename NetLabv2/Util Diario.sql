@@ -2974,15 +2974,15 @@ select * from Orden where idOrden = '2AF344D6-106A-49C0-894D-2F1C631AAE21'
 select * from criteriorechazo where tipoRechazoAlta >0 
 'CRECIMIENTO MICOBACTERIANO [PRESENCIA] EN ESPUTO POR CULTIVO LIQUIDO EN TUBO INDICADOR'
 COMPLEJO MYCOBACTERIUM TUBERCULOSIS [IDENTIFICACIÓN] Y RIFAMPICINA [SUSCEPTIBILIDAD] POR METODO DE AMPLIFICACIÓN AUTOMATIZADA DEL ÁCIDO NUCLEICO EN TIEMPO REAL PARA LA DETECCIÓN SIMULTÁNEA DE LA TUBERCULOSIS
-Select * from Examen where NOMBRE like '%ENSAYO DE SONDA EN LÍNEA%'
-select * from ExamenTipoMuestra where idExamen = '65359FC8-B5D2-4ED0-97B5-4F51E451C6A2'
+Select * from Examen where descripcion like '%ogawa%'
+select * from ExamenTipoMuestra where idExamen = 'BE1E57A9-262A-4AA8-93B5-57AB834FFBE2'
 select * from tipoMuestra 
-where idtipoMuestra in (select idTipoMuestra from ExamenTipoMuestra where idExamen = '65359FC8-B5D2-4ED0-97B5-4F51E451C6A2')
+where idtipoMuestra in (select idTipoMuestra from ExamenTipoMuestra where idExamen = '63B828E5-4711-4AE4-A0B6-3EFAEE13886B')
 --26
 --570
 --134
 select * from ExamenMEtodo where idExamen = 'B409CE50-DCEF-46EA-8CF9-1F20661DCF71'
-select * from material where idTipoMuestra= 46
+select * from material where idTipoMuestra= 33
 Update OrdenExamen   set idTipoMuestra = 26,idexamen = 'B409CE50-DCEF-46EA-8CF9-1F20661DCF71'  where idOrdenExamen = '7533B41D-113A-4443-A5FB-1ABEEDFE8501'
 Update OrdenMuestra  set idTipoMuestra = 26 where idOrdenMuestra = '499DBB9C-6FFA-446E-B4EA-7DD96F11A7AA'
 Update OrdenMaterial set idMaterial    = 134  where idOrdenMaterial = '836821B8-A878-4E78-9EC9-74E15A83FDF7'
@@ -10002,15 +10002,17 @@ Update Orden set estatus = 2 where codigoOrden = '02091AAC236'
 Update OrdenExamen set estado = -200 where idOrdenExamen = 'AA6F82A3-D950-49BF-BC17-FA9B8772C892' and idExamen = 'D7CE6B34-5861-48F7-8F9C-99A262FDC7D5'
 select * from establecimiento where idEstablecimiento = 24021
 /*Pendientes de VIH*/
+------------
 revisar opciones de columnas para la descarga - opciones : semafro datos nominales.
-Solo para el registro en el rom INS obligatorio el cmapo GESTANTE para todos los examenes de VIH
-Ocultar Datos de daniel 20/01/2023  
+Solo para el registro en el rom INS obligatorio el cmapo GESTANTE para todos los examenes de VIH -- por revisar con maribel
+Ocultar Datos de daniel 20/01/2023   ok
 Agregar campo para el registro a mano de la fecha y hora de la toma de muestra para la solicitud de Geno 24/02/2023  ok
+---
 select * from usuarioEstablecimiento where idEstablecimiento =  1788
 select * from usuario where idUsuario in (
 select idUsuario from usuarioEstablecimiento where idEstablecimiento =  1788
-)
---
+
+ --
 Select 
 Institucion,
 EESSDepOrigen,
@@ -10347,15 +10349,15 @@ select * from paciente where idUsuarioREgistro = 2738 order by fechaRegistro des
 
 
 sp_helptext pNLS_ConsultaSemaforoResultados
-
+select * from enfermedad
 /*************************************************************************************************      
  Descripción: Procedimiento almacenado que reporta los resultados según su Semáforo por Examen.      
  Autor: Marcos Mejia      
  Fecha: 10-06-2019      
- EXEC pNLS_ConsultaSemaforoResultados @tipoConsulta=0,@idEstablecimiento=23713,@fechaDesde='27/07/2022',      
-           @fechaHasta='29/07/2022',@codigoOrden='',@codigoMuestra='',      
-           @nroOficio='',@idEnfermedad=0,@idExamen='0',@nroDni='',@apellidoPaterno='',      
-           @apellidoMaterno='',@nombre='',@tipoOrden=1,@Semaforo=1,@idUsuario=2699     
+ EXEC pNLS_ConsultaSemaforoResultados  @tipoConsulta=1,@idEstablecimiento=0,@fechaDesde='27/07/2022',      
+                                       @fechaHasta='29/07/2022',@codigoOrden='',@codigoMuestra='',      
+                                       @nroOficio='',@idEnfermedad=1005635,@idExamen='0',@nroDni='',@apellidoPaterno='',      
+                                       @apellidoMaterno='',@nombre='',@tipoOrden=1,@Semaforo=1,@idUsuario=72     
 **************************************************************************************************/      
 ALTER PROCEDURE pNLS_ConsultaSemaforoResultados      
 @tipoConsulta int,      
@@ -10407,25 +10409,19 @@ End
       
  Set @sql = @sql + 'from Orden o (nolock)      
  inner join OrdenExamen oe (nolock) on o.idOrden = oe.idOrden and oe.estatus > 0
- inner join OrdenMuestra om on oe.idOrden = om.idOrden      
+ inner join OrdenMuestra om (nolock) on oe.idOrden = om.idOrden      
  inner join MuestraCodificacion mc (nolock) on mc.idMuestraCod = om.idMuestraCod        
  inner join OrdenMaterial omt (nolock) on o.idOrden = omt.idOrden and om.idOrdenMuestra = omt.idOrdenMuestra and oe.idOrdenExamen = omt.idOrdenExamen      
- inner join OrdenMuestraRecepcion omr (nolock) on o.idOrden = omr.idOrden and omt.idOrdenMaterial = omr.idOrdenMaterial and omr.conformeR = 1 and omr.conformeP != 0       
-    and omr.idLaboratorioDestino in (select idEstablecimiento from #AgrupacionLaboratorio)      
+ inner join OrdenMuestraRecepcion omr (nolock) on o.idOrden = omr.idOrden and omt.idOrdenMaterial = omr.idOrdenMaterial 
+ and omr.conformeR = 1 and omr.conformeP > 0 
+ and omr.idLaboratorioDestino in (select idEstablecimiento from #AgrupacionLaboratorio)      
  left join OrdenDatoClinico odc (nolock) on o.idOrden = odc.idOrden and idDato = 496 and odc.estado = 1      
  inner join Examen ex (nolock) on ex.idExamen = oe.idExamen and ex.estado in (1,2)         
  inner join Enfermedad enf (nolock) on enf.idEnfermedad = oe.idEnfermedad      
  inner join Establecimiento e (nolock) on o.idEstablecimiento = e.idEstablecimiento and e.tipo = 1       
  inner join Paciente p (nolock) on o.idPaciente = p.idPaciente      
  inner join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7         
- where not exists(
-SELECT ''1'' FROM OrdenMuestraResultadoRechazo omr2                                             
- WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion
-)
-and not exists(
-SELECT ''1'' FROM OrdenMuestraRecepcionRechazo omr2                                            
- WHERE omr2.idOrdenMuestraRecepcion=omr.idOrdenMuestraRecepcion
-) and '      
+ where '      
       
 If @tipoConsulta = 0      
 Begin      
@@ -10511,3 +10507,370 @@ End
       
 print(@sql)         
 exec(@sql) 
+
+
+sp_helptext pNLS_OportunidadResultadoCovid19
+select  * from establecimiento where nombre like '%virus respir%'
+(24023,995)
+
+--exec pNLS_OportunidadResultadoCovid19 '01/01/2019','31/12/2019',19,24023
+Alter Procedure pNLS_OportunidadResultadoCovid19                            
+@fechaini datetime,                            
+@fechafin datetime,                            
+@idExamenAgrupado int,        
+@idLaboratorio int        
+As                            
+Begin                            
+--                            
+Declare @nroDiasEntrega int               
+--                    
+Declare @Indicador      Table (idIndicador int identity(1,1),Total int,  Mes varchar(100), Anio int, NroMes int, NroOportuno int)                 
+--                
+Declare @IndicadorFinal Table (idIndicador int,Total int,  Anio int, Mes varchar(100), NroOportuno int, porcOportunidad varchar(18),tiempoCatalogo varchar(20),nroMes int)                 
+--          
+Declare @tbl_001 Table (codigoOrden varchar(12), anio int, iMes int, Mes varchar(50),Oportuno int,EstablecimientoOrigen varchar(200),EstablecimientoEnvio varchar(200), codigoMuestra varchar(12),FechaAgregarExamen varchar(10),FechaRecepcionRom varchar(10),
+FechaVerificacion varchar(10))    
+--  
+if convert(varchar, @fechaini, 112) <= '20210531'          
+Begin          
+print 1          
+set @nroDiasEntrega = 5     
+--  
+Insert into @tbl_001  
+select distinct   
+   o.codigoOrden,                           
+   Year(convert(varchar(10),oe.fechavalidado,103)) Anio,                            
+   Month(convert(varchar(10),oe.fechavalidado,103)) Mes,                            
+   DateName(Month,(convert(varchar(10),oe.fechavalidado,103))) Mes2,                                       
+   CASE WHEN datediff(day,convert(varchar(10),isnull(o.fechaRecepcionRomINS,omr.fechaRecepcion),103),convert(varchar(10),oe.fechavalidado,103)) <= @nroDiasEntrega Then 1 else 0 end Oportuno,  
+   UbigeoEstablecimientoOrigen.Establecimiento 'EstablecimientoOrigen',    
+   UbigeoEstablecimientoEnvio.Establecimiento  'EstablecimientoEnvio',  
+   mc.codificacion codigoMuestra,    
+   convert(varchar(10),oe.fechaAgregaExamen,103),    
+   convert(varchar(10),omr.fechaRecepcion,103) FechaRecepcionRom,    
+   convert(varchar(10),oe.fechavalidado,103) FechaVerificacion  
+   from Orden o (nolock)                
+   inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden                   
+   inner join examen ex (nolock) on oe.idExamen = ex.idExamen                 
+   inner join OrdenResultadoAnalito ora (nolock) on oe.idOrdenExamen = ora.idOrdenExamen and ora.estado = 1                            
+   inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                            
+   inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden         
+   inner join MuestraCodificacion mc (nolock) on om.idMuestraCod = mc.idMuestraCod                                
+   inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                                
+   and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                                
+   inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                                  
+   and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 and omr.estatus = 3                  
+   inner join establecimientoNominal UbigeoEstablecimientoOrigen on o.idestablecimiento      = UbigeoEstablecimientoOrigen.idestablecimiento      
+   left join  establecimientoNominal UbigeoEstablecimientoEnvio  on o.idestablecimientoEnvio = UbigeoEstablecimientoEnvio.idestablecimiento     
+   where oe.estatusE = 11                 
+   and oe.fechavalidado  between @fechaini AND dateadd(dd,1,'31/05/2021')                
+   and ex.idExamenAgrupado = 19                            
+   and oe.idUsuarioValidado in (Select idUsuario from UsuarioEstablecimiento (nolock) where idEstablecimiento in (24023,995))                  
+--  
+Insert into @Indicador                            
+ select           
+ (select Count(1)                      
+ from OrdenExamen oe (nolock)                 
+   inner join examen ex (nolock) on oe.idExamen = ex.idExamen                          
+ where                             
+   o.Anio  = Year(convert(varchar(10),oe.fechavalidado,103))  and                          
+   o.Mes   = Month(convert(varchar(10),oe.fechavalidado,103)) and                        
+   oe.estatusE = 11                            
+  and oe.fechavalidado between @fechaini AND dateadd(dd,1,'31/05/2021')                         
+  and ex.idExamenAgrupado = 19                        
+  and oe.idUsuarioValidado in (Select idUsuario from UsuarioEstablecimiento (nolock) where idEstablecimiento in (24023,995))                
+ ),                            
+ o.Mes2,                            
+ o.Anio,                            
+ o.Mes,                            
+ sum(o.Oportuno)                            
+ from (                            
+   select o.codigoOrden,                           
+   Year(convert(varchar(10),oe.fechavalidado,103)) Anio,                            
+   Month(convert(varchar(10),oe.fechavalidado,103)) Mes,                            
+   DateName(Month,(convert(varchar(10),oe.fechavalidado,103))) Mes2,                                       
+   CASE WHEN datediff(day,convert(varchar(10),isnull(o.fechaRecepcionRomINS,omr.fechaRecepcion),103),convert(varchar(10),oe.fechavalidado,103)) <= @nroDiasEntrega Then 1 else 0 end Oportuno                
+   from Orden o (nolock)                
+   inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden                   
+   inner join examen ex (nolock) on oe.idExamen = ex.idExamen                 
+   inner join OrdenResultadoAnalito ora (nolock) on oe.idOrdenExamen = ora.idOrdenExamen and ora.estado = 1                            
+   inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                            
+   inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                                
+   inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                                
+   and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                                
+   inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                                  
+   and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 and omr.estatus = 3                                
+   where oe.estatusE = 11                 
+   and oe.fechavalidado  between @fechaini AND dateadd(dd,1,'31/05/2021')                
+   and ex.idExamenAgrupado = 19                            
+   and oe.idUsuarioValidado in (Select idUsuario from UsuarioEstablecimiento (nolock) where idEstablecimiento in (995,24023))                  
+   Group by o.codigoOrden,oe.fechavalidado,o.fechaRecepcionRomINS,omr.fechaRecepcion,DateName(Month,(convert(varchar(10),oe.fechavalidado,103)))                 
+    --              
+ ) o                            
+ where Oportuno is not null and Oportuno > 0                            
+ Group by o.Mes2,o.Anio, o.Mes                        
+order by o.Mes          
+--        
+Insert into @IndicadorFinal          
+Select idIndicador,Total,Anio,Mes,NroOportuno,Convert(varchar(18),CONVERT(DECIMAL(16,2),(NroOportuno * 100.00 /Total))) porcOportunidad,'5' tiempoCatalogo,NroMes  
+from @Indicador    
+--  
+End          
+--        
+if convert(varchar, @fechafin, 112) >= '20210601'          
+Begin          
+print 2      
+Declare @Anio int =  Year(@fechafin)         
+Declare @Mes  int =  Month(@fechaini)      
+ Delete from @Indicador          
+ set @nroDiasEntrega = 2    
+ --  
+insert into @tbl_001  
+select distinct   
+   o.codigoOrden,                           
+   Year(convert(varchar(10),oe.fechavalidado,103)) Anio,                            
+   Month(convert(varchar(10),oe.fechavalidado,103)) Mes,                            
+   DateName(Month,(convert(varchar(10),oe.fechavalidado,103))) Mes2,                                       
+   CASE WHEN datediff(day,convert(varchar(10),isnull(o.fechaRecepcionRomINS,omr.fechaRecepcion),103),convert(varchar(10),oe.fechavalidado,103)) <= @nroDiasEntrega Then 1 else 0 end Oportuno,  
+   UbigeoEstablecimientoOrigen.Establecimiento 'EstablecimientoOrigen',    
+   UbigeoEstablecimientoEnvio.Establecimiento  'EstablecimientoEnvio',  
+   mc.codificacion codigoMuestra,    
+   convert(varchar(10),oe.fechaAgregaExamen,103),    
+   convert(varchar(10),omr.fechaRecepcion,103) FechaRecepcionRom,    
+   convert(varchar(10),oe.fechavalidado,103) FechaVerificacion  
+   from Orden o (nolock)                
+   inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden                   
+   inner join examen ex (nolock) on oe.idExamen = ex.idExamen                 
+   inner join OrdenResultadoAnalito ora (nolock) on oe.idOrdenExamen = ora.idOrdenExamen and ora.estado = 1                            
+   inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                            
+   inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden         
+   inner join MuestraCodificacion mc (nolock) on om.idMuestraCod = mc.idMuestraCod                                
+   inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                                
+   and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                                
+   inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                                  
+   and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 and omr.estatus = 3                  
+   inner join establecimientoNominal UbigeoEstablecimientoOrigen on o.idestablecimiento      = UbigeoEstablecimientoOrigen.idestablecimiento      
+   left join  establecimientoNominal UbigeoEstablecimientoEnvio  on o.idestablecimientoEnvio = UbigeoEstablecimientoEnvio.idestablecimiento     
+   where oe.estatusE = 11                 
+   and oe.fechavalidado  between convert(date,@fechaini) AND dateadd(dd,1,@fechafin)                  
+   and ex.idExamenAgrupado = 19                            
+   and oe.idUsuarioValidado in (Select idUsuario from UsuarioEstablecimiento (nolock) where idEstablecimiento in (995,24023))                  
+--  
+Insert into @Indicador                            
+select                             
+(select Count(1)                      
+from OrdenExamen oe (nolock)                 
+inner join examen ex (nolock) on oe.idExamen = ex.idExamen                          
+where                             
+    o.Anio  = Year(convert(varchar(10),oe.fechavalidado,103))                            
+and o.Mes   = Month(convert(varchar(10),oe.fechavalidado,103))            
+and oe.estatusE = 11                            
+--and oe.fechavalidado between '20210601'   AND dateadd(dd,1,@fechafin)                         
+and oe.fechavalidado between convert(date,@fechaini)   AND dateadd(dd,1,@fechafin)                         
+and ex.idExamenAgrupado = 19                        
+and oe.idUsuarioValidado in (Select idUsuario from UsuarioEstablecimiento where idEstablecimiento in (995,24023))                
+),                            
+o.Mes2,                            
+o.Anio,                            
+o.Mes,                            
+sum(o.Oportuno)                            
+from (                            
+select o.codigoOrden,                           
+Year(convert(varchar(10),oe.fechavalidado,103)) Anio,                            
+Month(convert(varchar(10),oe.fechavalidado,103)) Mes,                            
+DateName(Month,(convert(varchar(10),oe.fechavalidado,103))) Mes2,                                       
+CASE WHEN datediff(day,convert(varchar(10),isnull(o.fechaRecepcionRomINS,omr.fechaRecepcion),103),convert(varchar(10),oe.fechavalidado,103)) <= @nroDiasEntrega Then 1 else 0 end Oportuno                
+from Orden o (nolock)                
+inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden                   
+inner join examen ex (nolock) on oe.idExamen = ex.idExamen                 
+inner join OrdenResultadoAnalito ora (nolock) on oe.idOrdenExamen = ora.idOrdenExamen and ora.estado = 1                            
+inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                            
+inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                                
+inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                                
+and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                                
+inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                                  
+and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 and omr.estatus = 3                                
+where oe.estatusE = 11                 
+and oe.fechavalidado  between convert(date,@fechaini)   AND dateadd(dd,1,@fechafin)                  
+and ex.idExamenAgrupado = 19                            
+and oe.idUsuarioValidado in (Select idUsuario from UsuarioEstablecimiento (nolock) where idEstablecimiento in (995,24023))                  
+Group by o.codigoOrden,oe.fechavalidado,o.fechaRecepcionRomINS,omr.fechaRecepcion,DateName(Month,(convert(varchar(10),oe.fechavalidado,103)))            
+-- select * from establecimiento where nombre like '%virus respiratorio%'  union all                            
+-- select  o.codigoOrden,                           
+--   Year(convert(varchar(10),oe.fechavalidado,103)) Anio,                            
+--   Month(convert(varchar(10),oe.fechavalidado,103)) Mes,                            
+--   DateName(Month,(convert(varchar(10),oe.fechavalidado,103))) Mes2,                            
+--   CASE WHEN dbo.DiasLaborales(convert(varchar(10),oe.fechaAgregaExamen,103),convert(varchar(10),oe.fechavalidado,103)) <= @nroDiasEntrega Then 1 else 0 end Oportuno                            
+-- from Orden o (nolock)                
+-- inner join OrdenExamen oe (nolock) on  oe.idOrden = o.idOrden                                             
+-- inner join examen ex (nolock) on oe.idExamen = ex.idExamen                            
+-- inner join OrdenResultadoAnalito ora (nolock) on oe.idOrdenExamen = ora.idOrdenExamen and ora.estado = 1                            
+-- inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                            
+-- inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                                
+-- inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                                
+-- and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                                
+-- inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                                  
+-- and omr.idOrden=oE.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 and omr.estatus = 3                                
+-- where oe.estatusE = 11         
+-- and oe.fechavalidado  between '01/06/2021'   AND dateadd(dd,1,@fechafin)                  
+-- and ex.idExamenAgrupado =  19                     
+-- and oe.estado > 0                
+-- and oe.idUsuarioValidado in (Select idUsuario from UsuarioEstablecimiento where idEstablecimiento = @idEstablecimiento)                        
+-- and oe.idusuarioAgregaExamen  in (Select idUsuario from UsuarioEstablecimiento where idEstablecimiento in (991, @idEstablecimiento))                            
+-- Group by o.codigoOrden,oe.fechavalidado , oe.fechaAgregaExamen,DateName(Month,(convert(varchar(10),oe.fechavalidado,103))),convert(varchar(10),oe.fechaAgregaExamen,103)         
+--union all                            
+-- select  o.codigoOrden,                           
+--   Year(convert(varchar(10),oe.fechavalidado,103)) Anio,                            
+--   Month(convert(varchar(10),oe.fechavalidado,103)) Mes,                            
+--   DateName(Month,(convert(varchar(10),oe.fechavalidado,103))) Mes2,                            
+--   CASE WHEN dbo.DiasLaborales(convert(varchar(10),omr.fechaRecepcion,103),convert(varchar(10),oe.fechavalidado,103)) <= @nroDiasEntrega Then 1 else 0 end Oportuno                  
+-- from Orden o (nolock)                
+-- inner join OrdenExamen oe (nolock) on  oe.idOrden = o.idOrden                                            
+-- inner join examen ex (nolock) on oe.idExamen = ex.idExamen                            
+-- inner join OrdenResultadoAnalito ora (nolock) on oe.idOrdenExamen = ora.idOrdenExamen and ora.estado = 1                            
+-- inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                            
+-- inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                                
+-- inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                                
+-- and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                                
+-- inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                                  
+-- and omr.idOrden=oE.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 and omr.estatus = 3                                
+-- where oe.estatusE = 11         
+-- and oe.fechavalidado  between '01/06/2021'   AND dateadd(dd,1,@fechafin)                  
+-- and ex.idExamenAgrupado = @idExamenAgrupado                            
+-- and oe.estado > 0                
+-- and oe.idUsuarioValidado in (Select idUsuario from UsuarioEstablecimiento where idEstablecimiento = @idEstablecimiento)                        
+-- and oe.idusuarioAgregaExamen is null                            
+-- and oe.fechaAgregaExamen is null                            
+-- Group by o.codigoOrden,oe.fechavalidado , omr.fechaRecepcion,DateName(Month,(convert(varchar(10),oe.fechavalidado,103))),convert(varchar(10),omr.fechaRecepcion,103)             
+) o                            
+where Oportuno is not null and Oportuno > 0                            
+Group by o.Mes2,o.Anio, o.Mes                        
+order by o.Mes          
+--          
+Insert into @IndicadorFinal          
+Select idIndicador,Total,Anio,Mes,NroOportuno,Convert(varchar(18),CONVERT(DECIMAL(16,2),(NroOportuno * 100.00 /Total))) porcOportunidad,'48 hrs' tiempoCatalogo  ,NroMes                          
+from @Indicador where Convert(varchar,Anio)+Convert(varchar,nroMes)+'01' >= '20210601'  
+--  
+End            
+--   
+--Select * from @Indicador where anio >= 2021 and nroMes >= 6   
+--          
+select * from @IndicadorFinal-- where Anio <= @Anio order by anio, nroMes        
+--                      
+select * from @tbl_001 order by anio, iMes desc  
+--  
+End
+
+declare
+@fechaini datetime,                            
+@fechafin datetime,  
+@idExamenAgrupado int,
+@nroDiasEntrega int
+--         
+set @fechaini = '01/01/2020'
+set @fechafin = '31/12/2020'
+set @nroDiasEntrega   = 5      
+set @idExamenAgrupado = 19
+--
+Declare @Indicador Table (idIndicador int identity(1,1),Total int,  Mes varchar(100), Anio int, NroMes int, NroOportuno int)                 
+--
+Declare @tbl_001 Table (codigoOrden varchar(12), anio int, iMes int, Mes varchar(50),Oportuno int,EstablecimientoOrigen varchar(200),EstablecimientoEnvio varchar(200), codigoMuestra varchar(12),FechaAgregarExamen varchar(10),FechaRecepcionRom varchar(10),
+ FechaVerificacion varchar(10))  
+--
+Insert into @Indicador                        
+select                         
+(select Count(1)                  
+from OrdenExamen oe (nolock)             
+  inner join examen ex (nolock) on oe.idExamen = ex.idExamen                      
+where                         
+     o.Anio  = Year(convert(varchar(10),oe.fechavalidado,103))                        
+ and o.Mes   = Month(convert(varchar(10),oe.fechavalidado,103))   and                    
+  oe.estatusE = 11                        
+ and oe.fechavalidado between @fechaini AND dateadd(dd,1,@fechafin)                     
+ and ex.idExamenAgrupado = @idExamenAgrupado                    
+ and oe.idUsuarioValidado in (Select idUsuario from UsuarioEstablecimiento where idEstablecimiento in (995,24023))            
+),                        
+o.Mes2,                        
+o.Anio,                        
+o.Mes,                        
+sum(o.Oportuno)                        
+from (                        
+     select o.codigoOrden,                       
+     Year(convert(varchar(10),oe.fechavalidado,103)) Anio,                        
+     Month(convert(varchar(10),oe.fechavalidado,103)) Mes,                        
+     DateName(Month,(convert(varchar(10),oe.fechavalidado,103))) Mes2,                                   
+     CASE WHEN datediff(day,convert(varchar(10),isnull(o.fechaRecepcionRomINS,omr.fechaRecepcion),103),convert(varchar(10),oe.fechavalidado,103)) <= @nroDiasEntrega Then 1 else 0 end Oportuno            
+  from Orden o (nolock)            
+  inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden               
+  inner join examen ex (nolock) on oe.idExamen = ex.idExamen             
+  inner join OrdenResultadoAnalito ora (nolock) on oe.idOrdenExamen = ora.idOrdenExamen and ora.estado = 1                        
+  inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                        
+  inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                            
+  inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                            
+  and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                            
+  inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                              
+  and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 and omr.estatus = 3                            
+  where oe.estatusE = 11             
+  and oe.fechavalidado  between @fechaini AND dateadd(dd,1,@fechafin)            
+  and ex.idExamenAgrupado = 19                        
+  and oe.idUsuarioValidado in (Select idUsuario from UsuarioEstablecimiento with(nolock) where idEstablecimiento in (995,24023))              
+  Group by o.codigoOrden,oe.fechavalidado,o.fechaRecepcionRomINS,omr.fechaRecepcion,DateName(Month,(convert(varchar(10),oe.fechavalidado,103)))             
+) o                        
+where Oportuno is not null and Oportuno > 0                        
+Group by o.Mes2,o.Anio, o.Mes                    
+order by o.Mes  
+
+
+Select distinct 
+        idIndicador,
+        Total,Anio,Mes,NroOportuno,
+        Convert(varchar(18),CONVERT(DECIMAL(16,2),(NroOportuno * 100.00 /Total)))porcOportunidad,
+        @nroDiasEntrega tiempoCatalogo                   
+from @Indicador  
+--
+--  
+select * from @tbl_001 order by Anio,iMes  
+
+
+select* from proyecto
+
+insert into proyecto
+select 8,'Vigilancia Centinela del Sindrome Febril Agudo - Maynas Loreto',
+'Vigilancia Centinela del Sindrome Febril Agudo - Maynas Loreto',1, getdate(),72, null,null,8
+
+
+
+
+select distinct omr.conformeP,omr.idOrdenMuestraRecepcion, o.codigoOrden CodigoOrden, o.nroOficio as DocumentoReferencia, 
+   e.nombre as EstablecimientoOrigen, ldtd.glosa +' - '+p.nroDocumento as DocumentoIdentidad,      
+   convert(varchar(10),p.fechaNacimiento,103) as FechaNacimiento, (p.apellidoPaterno + ' ' + p.apellidoMaterno + ' ' + p.nombres) as Paciente, 
+   mc.codificacion CodigoMuestra,      
+   odc.valor as CodigoCultivo, enf.nombre as Enfermedad, ex.nombre as Examen,       
+   convert(varchar(10),om.fechaColeccion,103) as FechaHoraColeccion,          
+   convert(varchar(10),omr.fechaRecepcion,103) as FechaHoraRecepcionROM,          
+   convert(varchar(10),omr.fechaRecepcionP,103) as FechaHoraRecepcionLAB,       
+   convert(varchar(10),oe.fechaIngreso,103) as FechaIngresoResultado,          
+   convert(varchar(10),oe.fechavalidado,103) as FechaHoraVerificacion,       
+   DATEDIFF(day,omr.fechaRecepcionP,case when validado = 1 then oe.fechaValidado else getdate() end) as Dias,      
+   dbo.fNLS_NroDiasEmsionResultado(case when validado = 1 then oe.fechaValidado else getdate() end,oe.idExamen,omr.idLaboratorioDestino) as Catalogo, 1 AS Color from Orden o (nolock)      
+ inner join OrdenExamen oe (nolock) on o.idOrden = oe.idOrden and oe.estatus > 0
+ inner join OrdenMuestra om (nolock) on oe.idOrden = om.idOrden      
+ inner join MuestraCodificacion mc (nolock) on mc.idMuestraCod = om.idMuestraCod        
+ inner join OrdenMaterial omt (nolock) on o.idOrden = omt.idOrden and om.idOrdenMuestra = omt.idOrdenMuestra and oe.idOrdenExamen = omt.idOrdenExamen      
+ inner join OrdenMuestraRecepcion omr (nolock) on o.idOrden = omr.idOrden and omt.idOrdenMaterial = omr.idOrdenMaterial 
+ and omr.conformeR = 1 and omr.conformeP > 0 
+ --and omr.idLaboratorioDestino in (select idEstablecimiento from #AgrupacionLaboratorio)      
+ left join OrdenDatoClinico odc (nolock) on o.idOrden = odc.idOrden and idDato = 496 and odc.estado = 1      
+ inner join Examen ex (nolock) on ex.idExamen = oe.idExamen and ex.estado in (1,2)         
+ inner join Enfermedad enf (nolock) on enf.idEnfermedad = oe.idEnfermedad      
+ inner join Establecimiento e (nolock) on o.idEstablecimiento = e.idEstablecimiento and e.tipo = 1       
+ inner join Paciente p (nolock) on o.idPaciente = p.idPaciente      
+ inner join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7         
+ where mc.codificacion = '18321AAIWW'
+ 
+ 
+ oe.fechavalidado is null and fechaRecepcionP is not null  and enf.IdEnfermedad = 1005635 
+and dbo.DiasLaborales(omr.fechaRecepcionP,
+                        case when validado = 1 then oe.fechaValidado else getdate() end) > dbo.fNLS_NroDiasEmsionResultado(
+                        case when validado = 1 then oe.fechaValidado else getdate() end,oe.idExamen,omr.idLaboratorioDestino)  
+order by 11 asc

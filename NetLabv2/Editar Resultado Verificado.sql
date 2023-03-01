@@ -37,16 +37,16 @@ Update OrdenMuestraRecepcion set fechaRecepcion = '13/03/2021', fechaEnvio = '13
 --VILCHEZ , 
 declare @numeroinforme int
 declare @idOrden uniqueidentifier, @idOrdenExamen uniqueidentifier, @idOrdenREsultado uniqueidentifier;
-set @idOrden = '21E3979F-DBF3-4928-A304-39903687204E';
-set @idOrdenExamen = 'a91410bb-a8c4-4419-9598-1b13ed480380'
-set @idOrdenResultado = 'CDB23D83-E544-4AC2-BB16-AE4FC343D438';
+set @idOrden = 'F7AF2B70-D86C-4A10-AA0D-B7131734E50B';
+set @idOrdenExamen = '9f145d3c-a421-44cb-a29b-5ab1df564110'
+set @idOrdenResultado = '3626C41A-8976-41EB-BE4C-16D7FF336DB6';
 Declare @nrosecuencia int = (select Max(nrosecuencia) + 1 from Informe where idOrden= @idOrden and idOrdenExamen = @idOrdenExamen);
 Select @numeroinforme = Max(numeroinforme) + 1 from informe
 Insert into Informe 
 select @idOrden,@idOrdenExamen,@numeroinforme,GETDATE(),72, @nrosecuencia, null;
 --
 Update OrdenResultadoAnalito 
-set observacion = 'Este informe corregido reemplaza al informe de resultados N° 3604217 donde se corrigió el nombre del paciente.', idSecuen = @nrosecuencia
+set observacion = 'Este informe corregido reemplaza al informe de resultados N° 3124626 donde se corrigió el nombre del paciente.', idSecuen = @nrosecuencia
 where idOrdenResultadoAnalito = @idOrdenResultado
 --
 Insert into HisPaciente

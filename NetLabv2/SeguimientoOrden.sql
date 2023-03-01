@@ -16,7 +16,7 @@ select * from establecimiento where nombre = 'LRN DE METAXENICAS Y ZOONOSIS VIRA
 Declare @CodigoOrden varchar(20)
 declare @IdOrden       uniqueidentifier
 declare @IdOrdenExamen uniqueidentifier 
-Set @CodigoOrden = '18321AAF530'
+Set @CodigoOrden = '06216AAA391'
 --23638ACH755
 --11833AAJ567 
 					
@@ -24,10 +24,16 @@ Set @CodigoOrden = '18321AAF530'
 322 idMaterial
 217 hispado
 Edicion de Examen y tipo de Muestra
-Update OrdenExamen   set idTipoMuestra = 46, idExamen = '65359FC8-B5D2-4ED0-97B5-4F51E451C6A2' where idOrdenExamen = '178AC3D8-A2BC-423A-8E22-B58AD010FD86'
-Update OrdenMuestra  set idTipoMuestra = 46 where idOrdenMuestra  = '5DC23ABA-984C-4983-8DDF-649C19CFD244'
-Update OrdenMaterial set idMaterial =  154   where idOrdenMaterial = '501178F7-F6D1-4C33-BF96-3D27FBC5C685'
+Update OrdenExamen   set idTipoMuestra = 33, idExamen = 'BE1E57A9-262A-4AA8-93B5-57AB834FFBE2' where idOrdenExamen = 'A68CD7CA-D086-471E-A722-719C011FF479'
+Update OrdenMuestra  set idTipoMuestra = 33 where idOrdenMuestra  = 'FE5095CD-84B5-44ED-9043-EDE623EDE21E'
+Update OrdenMaterial set idMaterial =  141   where idOrdenMaterial = '830D0A44-C81A-473F-A939-435489EA36DE'
 
+Update OrdenExamen   set idTipoMuestra = 33, idExamen = '63B828E5-4711-4AE4-A0B6-3EFAEE13886B' where idOrdenExamen = 'D89AD511-E2CD-4F3C-9C4E-9972976D9274'
+Update OrdenMuestra  set idTipoMuestra = 33 where idOrdenMuestra  = '9B6370D6-A7DE-4716-9775-5AF11D1B4677'
+Update OrdenMaterial set idMaterial =  141   where idOrdenMaterial = 'FB411E46-6A75-431F-B833-DCEC0B6539C3'
+
+
+Update Paciente set apellidoMAterno = '' where idPaciente = 'CFAB4A95-16E8-45D6-8EF4-EE9D88BCC7B3'
 Update OrdenMuestraRecepcion set idLaboratorioOrigen = 24022 , idLaboratorioDestino=24022  where idOrdenMuestraRecepcion = 'FA431E13-34C1-46A7-9F7B-4B4F35B36A8D'
 select * from ExamenEstablecimiento where idEstablecimiento = 2168 and idExamen = '03961B5B-CDAC-4D82-A6C5-CA0C81B6993E'
 insert into ExamenEstablecimiento 
@@ -41,7 +47,7 @@ select o.codigoOrden
 from Orden o 
 inner join ordenmuestra om on o.idOrden= om.idOrden 
 inner join muestracodificacion mc on om.idMuestracod = mc.idMuestraCod 
-where codificacion in ('0671AABDN')
+where codificacion in ('06216AAAWQ')
 
 SELECT * FROM MUESTRACODIFICACION WHERE codificacion = 'ISLCEBBXRG'
 
