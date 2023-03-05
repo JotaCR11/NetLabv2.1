@@ -27,10 +27,13 @@ namespace DataLayer
             
             var OportunidadResultadoList = new List<OportunidadResultado>();
             var OportunidadResultadoNominalList = new List<OportunidadLaboratorioNominal>();
-            
+            var OportunidadResultadoAnteriorList = new List<OportunidadResultado>();
+
             DataSet ds = ExecuteDataSet(objCommand);
+            int totalTables = ds.Tables.Count;
             DataTable dt = ds.Tables[0];
             DataTable dt1 = ds.Tables[1];
+            DataTable dt2 = null;
 
             foreach (DataRow row in dt.Rows)
             {
@@ -62,7 +65,23 @@ namespace DataLayer
                 });
             }
 
-            return new vdOportunidadLaboratorio() { ListaOportunidadResultado = OportunidadResultadoList, ListaOportunidadLaboratorioNominal = OportunidadResultadoNominalList };
+            if (totalTables == 3)
+            {
+                dt2 = ds.Tables[2];
+                foreach (DataRow row in dt2.Rows)
+                {
+                    OportunidadResultadoAnteriorList.Add(new OportunidadResultado
+                    {
+                        total = Converter.GetInt(row, "Total"),
+                        anio = Converter.GetInt(row, "Anio"),
+                        mes = Converter.GetString(row, "Mes"),
+                        nroOportuno = Converter.GetInt(row, "NroOportuno"),
+                        porcOportunidad = Converter.GetString(row, "porcOportunidad"),
+                        tiempoCatalogo = Converter.GetString(row, "tiempoCatalogo")
+                    });
+                }
+            }
+            return new vdOportunidadLaboratorio() { ListaOportunidadResultado = OportunidadResultadoList, ListaOportunidadLaboratorioNominal = OportunidadResultadoNominalList, ListaOportunidadResultadoAnterior = OportunidadResultadoAnteriorList };
         }
         public vdOportunidadLaboratorio GetOportunidadResultadoCovid(string tipoIdicador, DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
         {
