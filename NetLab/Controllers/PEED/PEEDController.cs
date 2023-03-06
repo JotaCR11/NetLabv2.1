@@ -61,7 +61,9 @@ namespace NetLab.Controllers
         int versionactual = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["peedmalariaversionactual"]) ? 0 : int.Parse(ConfigurationManager.AppSettings["peedmalariaversionactual"]);
         //lista de evaluaciones internacionales que tienen al INS (Perú) como lab evaluador
         string evaluacionesinternacionales = ConfigurationManager.AppSettings["evaluacionesinternacionales"].ToString();
-        
+        string nombreEESSMalaria = ConfigurationManager.AppSettings["peedmalarianombreinsmalaria"].ToString();
+        string nombreEESSMalariaEN = ConfigurationManager.AppSettings["peedmalarianombreinsmalariaEN"].ToString();
+
         public PEEDController(IRepositorioPEED repoPEED)
         {
             _repoPEED = repoPEED;
@@ -246,6 +248,14 @@ namespace NetLab.Controllers
         public ActionResult ObtenerLaboratoriosPorPanel(int idPanel)
         {
             var establecimientos = _repoPEED.ObtenerLaboratoriosEvaluadosPorPanel(idPanel);
+            establecimientos.ForEach(x =>
+            {
+                if (x.LaboratorioEvaluado.IdEstablecimiento == 977)
+                {
+                    x.LaboratorioEvaluado.Nombre = nombreEESSMalaria;
+                }
+            });
+
             ViewBag.IdPanel = idPanel;
             return PartialView("_Panel_Laboratorios", establecimientos);
         }
@@ -480,6 +490,11 @@ namespace NetLab.Controllers
                 ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV };
             }
 
+            if (resultado.LaboratorioEvaluadoCodigo == "10000004")
+            {
+                resultado.LaboratorioEvaluado = nombreEESSMalaria;
+            }
+
             return View("ReporteResultado", resultado);
         }
         public ActionResult DescargarReporte(int idPanel, bool internacional = false)
@@ -515,7 +530,12 @@ namespace NetLab.Controllers
             {
                 ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV };
             }
-            
+
+            if (resultado.LaboratorioEvaluadoCodigo == "10000004")
+            {
+                resultado.LaboratorioEvaluado = nombreEESSMalaria;
+            }
+
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
@@ -541,6 +561,12 @@ namespace NetLab.Controllers
 
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
             var fecha = panelLab.FechaFinalizacion.HasValue ? panelLab.FechaFinalizacion.Value : panelLab.FechaFinRegistro.Value;
+
+            if (panelLab.LaboratorioEvaluado.IdEstablecimiento == 977)
+            {
+                panelLab.LaboratorioEvaluado.Nombre = nombreEESSMalaria;
+            }
+
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
             ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EsInternacional;//.EstablecimientoEvaluador.Peec == 2 || evaluacionIdList.Any(x => x == panelLab.Panel.IdEvaluacion);
             CultureInfo ci = new CultureInfo("en-US");
@@ -554,6 +580,7 @@ namespace NetLab.Controllers
                                                        "--footer-spacing \"10\" " +
                                                        "--footer-line  " +
                                                        "--footer-font-size \"10\" ", footer);
+
             return new ViewAsPdf("_ReporteConstancia")
             {
                 FileName = string.Format("Constancia-PEEC-Malaria-{0}-{1}.pdf", panelLab.LaboratorioEvaluado.CodigoUnico, DateTime.Now.Ticks),
@@ -593,6 +620,11 @@ namespace NetLab.Controllers
                 ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV };
             }
 
+            if (resultado.LaboratorioEvaluadoCodigo == "10000004")
+            {
+                resultado.LaboratorioEvaluado = nombreEESSMalariaEN;
+            }
+
             return View("ReporteResultadoEN", resultado);
         }
         public ActionResult DownloadResultsReport(int idPanel, bool internacional = false)
@@ -624,6 +656,11 @@ namespace NetLab.Controllers
                 ViewBag.DatosConcordancia = new[] { resultado.ConcordanciaF, resultado.ConcordanciaV };
             }
 
+            if (resultado.LaboratorioEvaluadoCodigo == "10000004")
+            {
+                resultado.LaboratorioEvaluado = nombreEESSMalariaEN;
+            }
+
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooterEN.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
@@ -650,6 +687,12 @@ namespace NetLab.Controllers
             ViewBag.FechaIngles = string.Format("{0} of {1}", fecha.ToString("MMMM", ci), fecha.Year);
             ViewBag.Fecha = string.Format("{0} de {1}", fecha.ToString("MMMM"), fecha.Year);
             ViewBag.EvaluacionNombre = panelLab.Panel.Evaluacion.NombreIngles;
+
+            if (panelLab.LaboratorioEvaluado.IdEstablecimiento == 977)
+            {
+                panelLab.LaboratorioEvaluado.Nombre = nombreEESSMalariaEN;
+            }
+
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooterEN.html");
             string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
                                                         "--footer-html \"{0}\" " +
@@ -675,6 +718,11 @@ namespace NetLab.Controllers
             ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
             ViewBag.Fecha = string.Format("{0} de {1}", fecha.ToString("MMMM"), fecha.Year);
             ViewBag.EvaluacionNombre = panelLab.Panel.Evaluacion.Nombre;
+            if (panelLab.LaboratorioEvaluado.IdEstablecimiento == 977)
+            {
+                panelLab.LaboratorioEvaluado.Nombre = nombreEESSMalariaEN;
+            }
+
             return View();
         }
         public JsonResult ObtenerTodosPaneles(string nrocodigo)
@@ -731,11 +779,14 @@ namespace NetLab.Controllers
                     d = item.NombreEstablecimiento == "LABORATORIO DE SALUD PUBLICA TACNA" ? item.NombreEstablecimiento : "NO";
                 }
 
-
-
                 laboratorioList = laboratorioEnumerable.ToList();
                 laboratorioList.ForEach(l =>
                 {
+                    if (l.IdEstablecimiento == 977)
+                    {
+                        l.NombreEstablecimiento = nombreEESSMalaria;
+                    }
+
                     establecimientoList.Add(new Establecimiento
                     {
                         IdEstablecimiento = l.IdEstablecimiento,
@@ -760,6 +811,11 @@ namespace NetLab.Controllers
                 laboratorioList = laboratorioEnumerable.ToList();
                 laboratorioList.ForEach(l =>
                 {
+                    if (l.IdEstablecimiento == 977)
+                    {
+                        l.NombreEstablecimiento = nombreEESSMalaria;
+                    }
+
                     establecimientoList.Add(new Establecimiento
                     {
                         IdEstablecimiento = l.IdEstablecimiento,
