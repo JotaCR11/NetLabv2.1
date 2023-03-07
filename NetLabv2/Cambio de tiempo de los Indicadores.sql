@@ -187,7 +187,7 @@ Modificado por: Jose Chavez
 Cambio: Se agrega nuevo " if @idExamenAgrupado = 21 " para el examen INMUNOBLOT DE VIH      
 Cambio: Se agrega nuevo " if @idExamenAgrupado = 22 " para el examen Inmunofluorescencia DE VIH      
       
-exec pNLS_OportunidadResultadoLabINS '01/01/2022','21/02/2023',6                   
+exec pNLS_OportunidadResultadoLabINS '01/01/2022','21/02/2023',13                   
 revisar el count(1) no sirve para todos...               
 5A4A5684-6FF5-48BC-AD05-79C12B66490D              
 select * from examenagrupado              
@@ -451,7 +451,8 @@ Insert into @tbl_001
  and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 and omr.estatus = 3   
  inner join establecimientoNominal UbigeoEstablecimientoOrigen on o.idestablecimiento      = UbigeoEstablecimientoOrigen.idestablecimiento    
  left join  establecimientoNominal UbigeoEstablecimientoEnvio  on o.idestablecimientoEnvio = UbigeoEstablecimientoEnvio.idestablecimiento   
-  where oe.estatusE = 11 and  oe.fechavalidado between '01/01/2023' AND dateadd(dd,1,@fechafin)                          
+  where oe.estatusE = 11 
+ and  oe.fechavalidado between '01/01/2023' AND dateadd(dd,1,@fechafin)                          
  and ex.idExamenAgrupado = @idExamenAgrupado                  
  and oe.idExamenMetodo = 556              
  and oe.estado > 0              
@@ -469,7 +470,7 @@ where
     o.Anio = Year (convert(varchar(10),oe.fechavalidado,103))                          
 and o.iMes = Month(convert(varchar(10),oe.fechavalidado,103))                          
 and oe.estatusE = 11                          
-and oe.fechavalidado between @fechaini AND dateadd(dd,1,@fechafin)                          
+and oe.fechavalidado between '01/01/2023' AND dateadd(dd,1,@fechafin)                          
 and ex.idExamenAgrupado = @idExamenAgrupado                      
 and oe.idExamenMetodo = 556 and oe.estado > 0              
 and oe.idUsuarioValidado in (Select idUsuario from UsuarioEstablecimiento (nolock) where idEstablecimiento = @idLaboratorio)),                          
@@ -1067,7 +1068,7 @@ select * from @tbl_001 order by Anio,iMes
     End
 --
 End  
-
+select * from Indicador.VIH_CargaViralCobas6800
 
 
 

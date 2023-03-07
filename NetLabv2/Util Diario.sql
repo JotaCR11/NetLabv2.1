@@ -10874,3 +10874,807 @@ and dbo.DiasLaborales(omr.fechaRecepcionP,
                         case when validado = 1 then oe.fechaValidado else getdate() end) > dbo.fNLS_NroDiasEmsionResultado(
                         case when validado = 1 then oe.fechaValidado else getdate() end,oe.idExamen,omr.idLaboratorioDestino)  
 order by 11 asc
+
+
+
+  
+  
+/*      
+sp_helptext pNLS_RechazoLABINS      
+      
+exec pNLS_RechazoLABINS '01-02-2023','31-12-2023',11        
+select * from ExamenAgrupado      
+SELECT * FROM ExamenMetodo where idExamenMetodo = 550      
+      
+Tipo de muestra      
+Lugar de origen       
+Lugar de envío       
+Tipo de rechazo      
+*/      
+Alter Procedure pNLS_RechazoLABINS                    
+@fechaini datetime,                    
+@fechafin datetime      ,        
+@idExamenAgrupado int        
+As                    
+Begin                    
+--          
+Declare @Indicador Table (idIndicador int identity(1,1),Total int,  Mes varchar(100), Anio int, NroMes int, NroRechazo int)          
+declare @idLaboratorio int        
+--        
+--        
+Select @idLaboratorio = ee.idestablecimiento                    
+from Examen ex inner join ExamenEstablecimiento ee on ex.idExamen = ee.idExamen                  
+inner join Establecimiento e on ee.idEstablecimiento = e.idEstablecimiento and e.clasificacion = 'LAB INS' and e.estado = 1                
+where idExamenAgrupado = @idExamenAgrupado         
+--        
+If @idExamenAgrupado = 13        
+Begin        
+--        
+ Insert into @Indicador                    
+ select                     
+ (select Count(1)        
+ from Orden o1 (nolock)         
+ inner join OrdenExamen oe (nolock) on oe.idOrden =  o1.idOrden         
+ inner join examen ex (nolock) on oe.idExamen = ex.idExamen         
+ inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+ inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden        
+ inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden        
+ and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen        
+ inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial        
+ and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1         
+ where         
+ omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)           
+ and ex.idExamenAgrupado = @idExamenAgrupado                   
+ and oe.idExamenMetodo = 556        
+ and o.Anio = Year(o1.fechaRegistro)                    
+ and o.Mes  = Month(o1.fechaRegistro)         
+ and omr.idLaboratorioDestino in (996,24021)--= @idLaboratorio        
+ and o1.estado > 0 and o1.estatus > 0 and oe.estatus > 0),                    
+ o.Mes2,        
+ o.Anio,        
+ o.Mes,        
+ sum(o.Rechazo)                    
+ from (                    
+   select          
+      Year(omrr.fechaRegistro) Anio,                    
+      Month(omrr.fechaRegistro) Mes,                    
+      DateName(Month,(omrr.fechaRegistro)) Mes2,        
+      count(omrr.idOrdenMuestraRecepcion) Rechazo        
+    from Orden o (nolock)         
+    inner join OrdenExamen oe (nolock) on oe.idOrden =  o.idOrden         
+    inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+    inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+    inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+    inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+    and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+    inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+    and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+    inner join OrdenMuestraResultadoRechazo omrr on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1        
+   where         
+    omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)                 
+    and ex.idExamenAgrupado = @idExamenAgrupado         
+    and oe.idExamenMetodo = 556        
+    and omr.idLaboratorioDestino in (996,24021)--= @idLaboratorio        
+    and o.estado > 0 and o.estatus > 0 and oe.estatus > 0        
+    group by omrr.fechaRegistro,omrr.idOrdenMuestraRecepcion        
+    --order by Year(convert(varchar(10),omrr.fechaRegistro,103)), Month(convert(varchar(10),omrr.fechaRegistro,103))        
+ ) O             
+ where Rechazo is not null and Rechazo > 0                    
+ Group by o.Mes2,o.Anio, o.Mes                
+ order by o.Anio,o.Mes                    
+--                 
+ select          
+      Year(omrr.fechaRegistro) Anio,                     
+      DateName(Month,(omrr.fechaRegistro)) Mes,        
+      o.codigoOrden,       
+      mc.codificacion,      
+      cr.glosa 'Rechazo',      
+      tm.nombre 'TipoMuestra',      
+      UbigeoEstablecimientoOrigen.Establecimiento 'EstablecimientoOrigen',      
+      UbigeoEstablecimientoEnvio.Establecimiento 'EstablecimientoEnvio'      
+    from Orden o (nolock)         
+    inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden         
+    inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+    inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+    inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+    inner join MuestraCodificacion mc (nolock) on om.idMuestraCod = mc.idMuestraCod      
+    inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+    and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+    inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+    and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+    inner join OrdenMuestraResultadoRechazo omrr (nolock) on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1      
+    inner join CriterioRechazo cr (nolock) on omrr.idCriterioRechazo = cr.idCriterioRechazo      
+    inner join tipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra      
+    inner join establecimientoNominal UbigeoEstablecimientoOrigen on o.idestablecimiento = UbigeoEstablecimientoOrigen.idestablecimiento        
+    left join establecimientoNominal UbigeoEstablecimientoEnvio on o.idestablecimientoEnvio = UbigeoEstablecimientoEnvio.idestablecimiento        
+   where         
+    omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)                    
+    and ex.idExamenAgrupado = @idExamenAgrupado         
+    and oe.idExamenMetodo = 556        
+    and omr.idLaboratorioDestino in (996,24021)--= @idLaboratorio        
+    and o.estado > 0 and o.estatus > 0 and oe.estatus > 0        
+    order by  Year(omrr.fechaRegistro),  DateName(Month,(omrr.fechaRegistro))        
+--      
+End        
+else        
+If @idExamenAgrupado = 14        
+Begin        
+--        
+ Insert into @Indicador                    
+ select                     
+ (select Count(1)        
+ from Orden o1 (nolock)         
+ inner join OrdenExamen oe (nolock) on oe.idOrden =  o1.idOrden         
+ inner join examen ex (nolock) on oe.idExamen = ex.idExamen         
+ inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+ inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden        
+ inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden        
+ and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen        
+ inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial        
+ and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1         
+ where         
+ omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)           
+ and ex.idExamenAgrupado = @idExamenAgrupado                   
+ and oe.idExamenMetodo = 550        
+ and o.Anio = Year(o1.fechaRegistro)       
+ and o.Mes  = Month(o1.fechaRegistro)         
+ and omr.idLaboratorioDestino in (996,24021)--= @idLaboratorio        
+ and o1.estado > 0 and o1.estatus > 0 and oe.estatus > 0),                    
+ o.Mes2,        
+ o.Anio,        
+ o.Mes,        
+ sum(o.Rechazo)                    
+ from (                    
+   select          
+    Year(omrr.fechaRegistro) Anio,                    
+      Month(omrr.fechaRegistro) Mes,                    
+      DateName(Month,(omrr.fechaRegistro)) Mes2,        
+      count(omrr.idOrdenMuestraRecepcion) Rechazo        
+    from Orden o (nolock)         
+    inner join OrdenExamen oe (nolock) on oe.idOrden =  o.idOrden         
+    inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+    inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+    inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+    inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+    and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+    inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+    and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+    inner join OrdenMuestraResultadoRechazo omrr on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1        
+   where         
+    omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)                    
+    and ex.idExamenAgrupado = @idExamenAgrupado         
+    and oe.idExamenMetodo = 550        
+    and omr.idLaboratorioDestino in (996,24021)--= @idLaboratorio        
+    and o.estado > 0 and o.estatus > 0 and oe.estatus > 0        
+    group by omrr.fechaRegistro,omrr.idOrdenMuestraRecepcion        
+    --order by Year(convert(varchar(10),omrr.fechaRegistro,103)), Month(convert(varchar(10),omrr.fechaRegistro,103))        
+ ) O                    
+ where Rechazo is not null and Rechazo > 0                    
+ Group by o.Mes2,o.Anio, o.Mes                
+ order by o.Anio,o.Mes            
+--        
+select          
+      Year(omrr.fechaRegistro) Anio,                     
+      DateName(Month,(omrr.fechaRegistro)) Mes,        
+      o.codigoOrden,       
+      mc.codificacion,      
+      cr.glosa 'Rechazo',      
+      tm.nombre 'TipoMuestra',      
+      UbigeoEstablecimientoOrigen.Establecimiento 'EstablecimientoOrigen',      
+      UbigeoEstablecimientoEnvio.Establecimiento 'EstablecimientoEnvio'      
+    from Orden o (nolock)         
+    inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden         
+    inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+    inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+    inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+    inner join MuestraCodificacion mc (nolock) on om.idMuestraCod = mc.idMuestraCod      
+    inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+    and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+    inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+    and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+    inner join OrdenMuestraResultadoRechazo omrr (nolock) on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1      
+    inner join CriterioRechazo cr (nolock) on omrr.idCriterioRechazo = cr.idCriterioRechazo      
+    inner join tipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra      
+    inner join establecimientoNominal UbigeoEstablecimientoOrigen on o.idestablecimiento = UbigeoEstablecimientoOrigen.idestablecimiento        
+    left join establecimientoNominal UbigeoEstablecimientoEnvio on o.idestablecimientoEnvio = UbigeoEstablecimientoEnvio.idestablecimiento        
+   where         
+   omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)                    
+    and ex.idExamenAgrupado = @idExamenAgrupado         
+    and oe.idExamenMetodo = 550        
+    and omr.idLaboratorioDestino in (996,24021)--= @idLaboratorio        
+    and o.estado > 0 and o.estatus > 0 and oe.estatus > 0        
+    order by  Year(omrr.fechaRegistro),  DateName(Month,(omrr.fechaRegistro))        
+--      
+End        
+else        
+If @idExamenAgrupado = 5        
+Begin        
+Insert into @Indicador                      
+select                       
+(select Count(1)          
+from Orden o1 (nolock)           
+inner join OrdenExamen oe (nolock) on oe.idOrden =  o1.idOrden           
+inner join examen ex (nolock) on oe.idExamen = ex.idExamen           
+inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                      
+inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden          
+inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden          
+and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen          
+inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial          
+and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1    and omr.conformeP = 1        
+where           
+omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)             
+and ex.idExamenAgrupado = @idExamenAgrupado         
+and o.Anio = Year(omr.fechaRecepcionP)                      
+and o.Mes  = Month(omr.fechaRecepcionP)           
+and omr.idLaboratorioDestino in (983,24020)           
+and o1.estado > 0 and o1.estatus > 0 and oe.estatus > 0),                      
+o.Mes2,          
+o.Anio,          
+o.Mes,          
+sum(o.Rechazo)                      
+from (                      
+  select  --omr.fechaRecepcionP ,        
+     Year(omrr.fechaRegistro) Anio,                      
+     Month(omrr.fechaRegistro) Mes,                      
+     DateName(Month,(omrr.fechaRegistro)) Mes2,          
+     case when count(omrr.idOrdenMuestraRecepcion) >= 1 then 1 else 0 end Rechazo          
+   from Orden o (nolock)           
+   inner join OrdenExamen oe (nolock) on oe.idOrden =  o.idOrden           
+   inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                   
+   inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                      
+   inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                          
+   inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                          
+   and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                          
+   inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                            
+   and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 and omr.conformeP = 0        
+   inner join OrdenMuestraResultadoRechazo omrr on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1          
+  where     
+   omr.fechaRecepcionP  between         
+   @fechaini         
+   --'2021-01-01'        
+AND         
+   dateadd(dd,1,@fechafin)           
+   --dateadd(dd,1,'2021-07-01')           
+   and                   
+    ex.idExamenAgrupado  = @idExamenAgrupado        
+   and omr.idLaboratorioDestino in (983,24020)           
+   and omrr.idcriteriorechazo in (14,16,123,7,10,11,61,8 )        
+   and omrr.idUsuarioRegistro in (141,252)        
+   and o.estado > 0 and o.estatus > 0 and oe.estatus > 0          
+   group by omrr.fechaRegistro,omrr.idOrdenMuestraRecepcion -- ,omr.fechaRecepcionP         
+   --order by Year(convert(varchar(10),omrr.fechaRegistro,103)), Month(convert(varchar(10),omrr.fechaRegistro,103))          
+) O                      
+where Rechazo is not null and Rechazo > 0                      
+Group by o.Mes2,o.Anio, o.Mes                  
+order by o.Anio,o.Mes             
+--      
+select          
+      Year(omrr.fechaRegistro) Anio,                     
+      DateName(Month,(omrr.fechaRegistro)) Mes,        
+      o.codigoOrden,       
+      mc.codificacion,      
+      cr.glosa 'Rechazo',      
+      tm.nombre 'TipoMuestra',      
+      UbigeoEstablecimientoOrigen.Establecimiento 'EstablecimientoOrigen',      
+      UbigeoEstablecimientoEnvio.Establecimiento 'EstablecimientoEnvio'      
+    from Orden o (nolock)         
+    inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden         
+    inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+    inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+    inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+    inner join MuestraCodificacion mc (nolock) on om.idMuestraCod = mc.idMuestraCod      
+    inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+    and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+    inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+    and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+    inner join OrdenMuestraResultadoRechazo omrr (nolock) on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1      
+    inner join CriterioRechazo cr (nolock) on omrr.idCriterioRechazo = cr.idCriterioRechazo      
+    inner join tipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra      
+    inner join establecimientoNominal UbigeoEstablecimientoOrigen on o.idestablecimiento = UbigeoEstablecimientoOrigen.idestablecimiento        
+    left join establecimientoNominal UbigeoEstablecimientoEnvio on o.idestablecimientoEnvio = UbigeoEstablecimientoEnvio.idestablecimiento        
+   where         
+   omr.fechaRecepcionP  between         
+   @fechaini         
+   --'2021-01-01'        
+   AND         
+   dateadd(dd,1,@fechafin)           
+   --dateadd(dd,1,'2021-07-01')           
+   and                   
+    ex.idExamenAgrupado  = @idExamenAgrupado        
+   and omr.idLaboratorioDestino in (983,24020)           
+   and omrr.idcriteriorechazo in (14,16,123,7,10,11,61,8 )        
+   and omrr.idUsuarioRegistro in (141,252)        
+   and o.estado > 0 and o.estatus > 0 and oe.estatus > 0        
+    order by  Year(omrr.fechaRegistro),  DateName(Month,(omrr.fechaRegistro))        
+--      
+end        
+else        
+If @idExamenAgrupado = 6        
+Begin        
+Insert into @Indicador                      
+select                       
+(select Count(1)          
+from Orden o1 (nolock)           
+inner join OrdenExamen oe (nolock) on oe.idOrden =  o1.idOrden           
+inner join examen ex (nolock) on oe.idExamen = ex.idExamen           
+inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                      
+inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden          
+inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden          
+and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen          
+inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial          
+and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1    and omr.conformeP = 1        
+where           
+omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)             
+and ex.idExamenAgrupado = @idExamenAgrupado         
+and o.Anio = Year(omr.fechaRecepcionP)                      
+and o.Mes  = Month(omr.fechaRecepcionP)           
+and omr.idLaboratorioDestino in (983,24020) --= 983          
+and o1.estado > 0 and o1.estatus > 0 and oe.estatus > 0),                      
+o.Mes2,          
+o.Anio,          
+o.Mes,          
+sum(o.Rechazo)                      
+from (                      
+  select  --omr.fechaRecepcionP ,        
+     Year(omrr.fechaRegistro) Anio,                      
+     Month(omrr.fechaRegistro) Mes,                      
+     DateName(Month,(omrr.fechaRegistro)) Mes2,          
+     case when count(omrr.idOrdenMuestraRecepcion) >= 1 then 1 else 0 end Rechazo          
+   from Orden o (nolock)           
+   inner join OrdenExamen oe (nolock) on oe.idOrden =  o.idOrden           
+   inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                   
+   inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                      
+   inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                          
+   inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                          
+   and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                          
+   inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                            
+   and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1 and omr.conformeP = 0        
+   inner join OrdenMuestraResultadoRechazo omrr on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1          
+  where           
+   omr.fechaRecepcionP  between         
+   @fechaini         
+   --'2021-01-01'        
+   AND         
+   dateadd(dd,1,@fechafin)           
+   --dateadd(dd,1,'2021-07-01')           
+   and                   
+    ex.idExamenAgrupado  = @idExamenAgrupado        
+   and omr.idLaboratorioDestino in (983,24020)          
+   and omrr.idcriteriorechazo in (14,16,123,7,10,11,61,8 )        
+   and omrr.idUsuarioRegistro in (141,252)        
+   and o.estado > 0 and o.estatus > 0 and oe.estatus > 0          
+   group by omrr.fechaRegistro,omrr.idOrdenMuestraRecepcion -- ,omr.fechaRecepcionP         
+   --order by Year(convert(varchar(10),omrr.fechaRegistro,103)), Month(convert(varchar(10),omrr.fechaRegistro,103))          
+) O                      
+where Rechazo is not null and Rechazo > 0                      
+Group by o.Mes2,o.Anio, o.Mes                  
+order by o.Anio,o.Mes             
+--      
+select          
+      Year(omrr.fechaRegistro) Anio,                     
+      DateName(Month,(omrr.fechaRegistro)) Mes,        
+      o.codigoOrden,       
+      mc.codificacion,      
+      cr.glosa 'Rechazo',      
+      tm.nombre 'TipoMuestra',      
+      UbigeoEstablecimientoOrigen.Establecimiento 'EstablecimientoOrigen',      
+      UbigeoEstablecimientoEnvio.Establecimiento 'EstablecimientoEnvio'      
+    from Orden o (nolock)         
+    inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden         
+    inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+    inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+    inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+    inner join MuestraCodificacion mc (nolock) on om.idMuestraCod = mc.idMuestraCod      
+    inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+    and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+    inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+    and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+    inner join OrdenMuestraResultadoRechazo omrr (nolock) on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1      
+    inner join CriterioRechazo cr (nolock) on omrr.idCriterioRechazo = cr.idCriterioRechazo      
+    inner join tipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra      
+    inner join establecimientoNominal UbigeoEstablecimientoOrigen on o.idestablecimiento = UbigeoEstablecimientoOrigen.idestablecimiento        
+    left join establecimientoNominal UbigeoEstablecimientoEnvio on o.idestablecimientoEnvio = UbigeoEstablecimientoEnvio.idestablecimiento        
+   where         
+   omr.fechaRecepcionP  between         
+   @fechaini         
+   --'2021-01-01'        
+   AND         
+   dateadd(dd,1,@fechafin)           
+   --dateadd(dd,1,'2021-07-01')           
+   and                   
+    ex.idExamenAgrupado  = @idExamenAgrupado        
+   and omr.idLaboratorioDestino in (983,24020)           
+   and omrr.idcriteriorechazo in (14,16,123,7,10,11,61,8 )        
+   and omrr.idUsuarioRegistro in (141,252)        
+   and o.estado > 0 and o.estatus > 0 and oe.estatus > 0        
+    order by  Year(omrr.fechaRegistro),  DateName(Month,(omrr.fechaRegistro))        
+--      
+end        
+else        
+If @idExamenAgrupado in (17,18,19)        
+Begin        
+--        
+Insert into @Indicador                    
+select                     
+(select Count(1)        
+from Orden o1 (nolock)         
+inner join OrdenExamen oe (nolock) on oe.idOrden =  o1.idOrden         
+inner join examen ex (nolock) on oe.idExamen = ex.idExamen         
+inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden        
+inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden        
+and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen        
+inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial        
+and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1         
+where         
+omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)           
+and ex.idExamenAgrupado = @idExamenAgrupado           
+and Year(omr.fechaRegistro)   = o.Anio 
+and Month(omr.fechaRegistro) = o.Mes  
+and omr.idLaboratorioDestino in (995,24023)--= @idLaboratorio        
+and o1.estado > 0 and o1.estatus > 0 and oe.estatus > 0),                    
+o.Mes2,        
+o.Anio,        
+o.Mes,        
+sum(o.Rechazo)                    
+from (                    
+  select          
+     Year(omrr.fechaRegistro) Anio,                    
+     Month(omrr.fechaRegistro) Mes,                    
+     DateName(Month,(omrr.fechaRegistro)) Mes2,        
+     count(omrr.idOrdenMuestraRecepcion) Rechazo        
+   from Orden o (nolock)         
+   inner join OrdenExamen oe (nolock) on oe.idOrden =  o.idOrden         
+   inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+   inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+   inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+   inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+   and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+   inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial             
+   and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+   inner join OrdenMuestraResultadoRechazo omrr on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1        
+  where         
+   omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)                    
+   and ex.idExamenAgrupado = @idExamenAgrupado         
+   and omr.idLaboratorioDestino in (995,24023)--= @idLaboratorio        
+   and omrr.idcriteriorechazo in (87,122,128,117)        
+   and o.estado > 0 and o.estatus > 0 and oe.estatus > 0        
+   group by omrr.fechaRegistro,omrr.idOrdenMuestraRecepcion        
+   --order by Year(convert(varchar(10),omrr.fechaRegistro,103)), Month(convert(varchar(10),omrr.fechaRegistro,103))        
+) O                    
+where Rechazo is not null and Rechazo > 0                    
+Group by o.Mes2,o.Anio, o.Mes                
+order by o.Anio,o.Mes            
+--      
+select          
+      Year(omrr.fechaRegistro) Anio,                     
+      DateName(Month,(omrr.fechaRegistro)) Mes,        
+      o.codigoOrden,       
+      mc.codificacion,      
+      cr.glosa 'Rechazo',      
+      tm.nombre 'TipoMuestra',      
+      UbigeoEstablecimientoOrigen.Establecimiento 'EstablecimientoOrigen',      
+      UbigeoEstablecimientoEnvio.Establecimiento 'EstablecimientoEnvio'      
+    from Orden o (nolock)         
+    inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden         
+    inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+    inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+    inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+    inner join MuestraCodificacion mc (nolock) on om.idMuestraCod = mc.idMuestraCod      
+    inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+    and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+    inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+    and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+    inner join OrdenMuestraResultadoRechazo omrr (nolock) on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1      
+    inner join CriterioRechazo cr (nolock) on omrr.idCriterioRechazo = cr.idCriterioRechazo      
+    inner join tipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra      
+    inner join establecimientoNominal UbigeoEstablecimientoOrigen on o.idestablecimiento = UbigeoEstablecimientoOrigen.idestablecimiento        
+    left join establecimientoNominal UbigeoEstablecimientoEnvio on o.idestablecimientoEnvio = UbigeoEstablecimientoEnvio.idestablecimiento        
+   where  omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)                    
+   and ex.idExamenAgrupado = @idExamenAgrupado         
+   and omr.idLaboratorioDestino in (995,24023)--= @idLaboratorio        
+   and omrr.idcriteriorechazo in (87,122,128,117)        
+   and o.estado > 0 and o.estatus > 0 and oe.estatus > 0       
+    order by  Year(omrr.fechaRegistro),  DateName(Month,(omrr.fechaRegistro))        
+--      
+End        
+else      
+If @idExamenAgrupado = 11        
+Begin        
+--  exec pNLS_RechazoLABINS '01-01-2023','31-01-2023',11  
+-- select * from establecimiento where nombre like '%micobacteri%'      
+ Insert into @Indicador                    
+ select                     
+ (select Count(1)        
+ from Orden o1 (nolock)     
+ inner join OrdenExamen oe (nolock) on oe.idOrden =  o1.idOrden         
+ inner join examen ex (nolock) on oe.idExamen = ex.idExamen         
+ inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+ inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden        
+ inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden        
+ and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen        
+ inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial        
+ and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1         
+ where         
+ omr.fechaRecepcionP  Between @fechaini AND dateadd(dd,1,@fechafin)           
+ and ex.idExamenAgrupado = @idExamenAgrupado          
+ and Year(o1.fechaRegistro) = o.Anio
+ and Month(o1.fechaRegistro) = o.Mes 
+ and omr.idLaboratorioDestino in (983,24020)        
+ and o1.estado > 0 and o1.estatus > 0 and oe.estatus > 0),                    
+ o.Mes2,        
+ o.Anio,        
+ o.Mes,        
+ count(o.Rechazo)                    
+ from (                    
+   select          
+      Year(omrr.fechaRegistro) Anio,                    
+      Month(omrr.fechaRegistro) Mes,                    
+      DateName(Month,(omrr.fechaRegistro)) Mes2,        
+      count(omrr.idOrdenMuestraRecepcion) Rechazo        
+    from Orden o (nolock)         
+    inner join OrdenExamen oe (nolock) on oe.idOrden =  o.idOrden         
+    inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+    inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+    inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+    inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+    and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+    inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+    and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+    inner join OrdenMuestraResultadoRechazo omrr on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1        
+   where         
+    omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)                    
+    and ex.idExamenAgrupado = @idExamenAgrupado         
+    and omr.idLaboratorioDestino in (983,24020)       
+    and o.estado > 0 and o.estatus > 0 and oe.estatus > 0        
+    and omrr.idCriterioRechazo not in(79,53,73)    
+    group by omrr.fechaRegistro,omrr.idOrdenMuestraRecepcion        
+    --order by Year(convert(varchar(10),omrr.fechaRegistro,103)), Month(convert(varchar(10),omrr.fechaRegistro,103))        
+ ) O             
+ where Rechazo is not null and Rechazo > 0                    
+ Group by o.Mes2,o.Anio, o.Mes                
+ order by o.Anio,o.Mes        
+ --      
+    select          
+      Year(omrr.fechaRegistro) Anio,                     
+      DateName(Month,(omrr.fechaRegistro)) Mes,        
+      o.codigoOrden,       
+      mc.codificacion,      
+      cr.glosa 'Rechazo',      
+      tm.nombre 'TipoMuestra',      
+      UbigeoEstablecimientoOrigen.Establecimiento 'EstablecimientoOrigen',      
+      UbigeoEstablecimientoEnvio.Establecimiento 'EstablecimientoEnvio'      
+    from Orden o (nolock)         
+    inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden         
+    inner join examen ex (nolock) on oe.idExamen = ex.idExamen                    
+    inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+    inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+    inner join MuestraCodificacion mc (nolock) on om.idMuestraCod = mc.idMuestraCod      
+    inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+    and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+    inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+    and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+    inner join OrdenMuestraResultadoRechazo omrr (nolock) on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1      
+    inner join CriterioRechazo cr (nolock) on omrr.idCriterioRechazo = cr.idCriterioRechazo      
+    inner join tipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra      
+    inner join establecimientoNominal UbigeoEstablecimientoOrigen on o.idestablecimiento = UbigeoEstablecimientoOrigen.idestablecimiento        
+    left join establecimientoNominal UbigeoEstablecimientoEnvio on o.idestablecimientoEnvio = UbigeoEstablecimientoEnvio.idestablecimiento        
+   where         
+    omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)                    
+    and ex.idExamenAgrupado = @idExamenAgrupado         
+    and omr.idLaboratorioDestino in (983,24020)       
+    and o.estado > 0 and o.estatus > 0 and oe.estatus > 0       
+    and omrr.idCriterioRechazo not in(79,53,73)    
+    order by  Year(omrr.fechaRegistro),  DateName(Month,(omrr.fechaRegistro))  
+    select * from @Indicador
+ --      
+--                    
+End       
+else      
+Begin        
+--        
+Insert Into @Indicador                    
+select                     
+(select Count(1)        
+from Orden o1 (nolock)         
+inner join OrdenExamen oe (nolock) on oe.idOrden =  o1.idOrden         
+inner join examen ex (nolock) on oe.idExamen = ex.idExamen         
+inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden        
+inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden        
+and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen        
+inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial        
+and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1         
+where         
+omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)           
+and ex.idExamenAgrupado = @idExamenAgrupado           
+and o.Anio = Year(o1.fechaRegistro)                    
+and o.Mes  = Month(o1.fechaRegistro)         
+and omr.idLaboratorioDestino = @idLaboratorio        
+and o1.estado > 0 and o1.estatus > 0 and oe.estatus > 0),                    
+o.Mes2,        
+o.Anio,        
+o.Mes,        
+sum(o.Rechazo)                    
+from (                    
+  select          
+     Year(omrr.fechaRegistro) Anio,                    
+     Month(omrr.fechaRegistro) Mes,                    
+     DateName(Month,(omrr.fechaRegistro)) Mes2,        
+     count(omrr.idOrdenMuestraRecepcion) Rechazo        
+   from Orden o (nolock)         
+   inner join OrdenExamen oe (nolock) on oe.idOrden =  o.idOrden         
+   inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+   inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+   inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+   inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+   and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+   inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+   and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+   inner join OrdenMuestraResultadoRechazo omrr on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1        
+  where         
+   omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)                    
+   and ex.idExamenAgrupado = @idExamenAgrupado         
+   and omr.idLaboratorioDestino = @idLaboratorio        
+   and o.estado > 0 and o.estatus > 0 and oe.estatus > 0        
+   group by omrr.fechaRegistro,omrr.idOrdenMuestraRecepcion        
+   --order by Year(convert(varchar(10),omrr.fechaRegistro,103)), Month(convert(varchar(10),omrr.fechaRegistro,103))        
+) O                    
+where Rechazo is not null and Rechazo > 0                    
+Group by o.Mes2,o.Anio, o.Mes                
+order by o.Anio,o.Mes            
+--        
+select          
+      Year(omrr.fechaRegistro) Anio,                     
+      DateName(Month,(omrr.fechaRegistro)) Mes,        
+      o.codigoOrden,       
+      mc.codificacion,      
+      cr.glosa 'Rechazo',      
+      tm.nombre 'TipoMuestra',      
+      UbigeoEstablecimientoOrigen.Establecimiento 'EstablecimientoOrigen',      
+      UbigeoEstablecimientoEnvio.Establecimiento 'EstablecimientoEnvio'      
+from Orden o (nolock)         
+inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden         
+inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+inner join MuestraCodificacion mc (nolock) on om.idMuestraCod = mc.idMuestraCod      
+inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+inner join OrdenMuestraResultadoRechazo omrr (nolock) on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1      
+inner join CriterioRechazo cr (nolock) on omrr.idCriterioRechazo = cr.idCriterioRechazo      
+inner join tipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra      
+inner join establecimientoNominal UbigeoEstablecimientoOrigen on o.idestablecimiento = UbigeoEstablecimientoOrigen.idestablecimiento        
+left join establecimientoNominal UbigeoEstablecimientoEnvio on o.idestablecimientoEnvio = UbigeoEstablecimientoEnvio.idestablecimiento        
+where  omr.fechaRecepcionP  between @fechaini AND dateadd(dd,1,@fechafin)                    
+and ex.idExamenAgrupado = @idExamenAgrupado         
+and omr.idLaboratorioDestino = @idLaboratorio        
+and o.estado > 0 and o.estatus > 0 and oe.estatus > 0      
+order by  Year(omrr.fechaRegistro),  DateName(Month,(omrr.fechaRegistro))        
+--      
+End        
+--       
+Select idIndicador,Total,Anio,Mes,NroRechazo,
+(Case When Total = 0 Then 0 else
+Convert(varchar(18),CONVERT(DECIMAL(16,2),(NroRechazo * 100.00 / Total))) end) porcRechazosLab                   
+from @Indicador                    
+order by anio,NroMes           
+--  
+End
+
+
+
+
+
+
+
+select omr.fechaRecepcionP,o1.fechaRegistro,o1.codigoOrden,
+o1.estado,o1.estatus,oe.estatus,Year(o1.fechaRegistro),Month(o1.fechaRegistro)
+--Count(1)        
+ from Orden o1 (nolock)     
+ inner join OrdenExamen oe (nolock) on oe.idOrden =  o1.idOrden         
+ inner join examen ex (nolock) on oe.idExamen = ex.idExamen         
+ inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+ inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden        
+ inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden        
+ and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen        
+ inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial        
+ and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1         
+ where         
+ omr.fechaRecepcionP  Between '01/01/2023' AND dateadd(dd,1,'03/03/2023')           
+ and ex.idExamenAgrupado = 11          
+ and Year(omr.fechaRegistro) = 2023
+ and  Month(omr.fechaRegistro) = 3
+ and omr.idLaboratorioDestino in (983,24020)        
+ and o1.estado > 0 and o1.estatus > 0 and oe.estatus > 0
+select          
+Year(omrr.fechaRegistro) Anio,                    
+Month(omrr.fechaRegistro) Mes,                    
+DateName(Month,(omrr.fechaRegistro)) Mes2,        
+count(omrr.idOrdenMuestraRecepcion) Rechazo        
+from Orden o (nolock)         
+inner join OrdenExamen oe (nolock) on oe.idOrden =  o.idOrden         
+inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+inner join OrdenMuestraResultadoRechazo omrr on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1        
+where
+omr.fechaRecepcionP  Between '01/01/2023' AND dateadd(dd,1,'03/03/2023')           
+and ex.idExamenAgrupado = 11      
+and omr.idLaboratorioDestino in (983,24020)       
+and o.estado > 0 and o.estatus > 0 and oe.estatus > 0        
+and omrr.idCriterioRechazo not in(79,53,73)    
+group by omrr.fechaRegistro,omrr.idOrdenMuestraRecepcion 
+order by  Year(omrr.fechaRegistro),Month(omrr.fechaRegistro)
+
+
+select                     
+ (select Count(1)        
+ from Orden o1 (nolock)     
+ inner join OrdenExamen oe (nolock) on oe.idOrden =  o1.idOrden         
+ inner join examen ex (nolock) on oe.idExamen = ex.idExamen         
+ inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+ inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden        
+ inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden        
+ and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen        
+ inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial        
+ and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1         
+ where         
+ omr.fechaRecepcionP  Between '01/01/2023' AND dateadd(dd,1,'03/03/2023')           
+ and ex.idExamenAgrupado = 11          
+ and o.Anio = Year(o1.fechaRegistro)                    
+ and o.Mes  = Month(o1.fechaRegistro)         
+ and omr.idLaboratorioDestino in (983,24020)        
+ and o1.estado > 0 and o1.estatus > 0 and oe.estatus > 0),                    
+ o.Mes2,        
+ o.Anio,        
+ o.Mes,        
+ sum(o.Rechazo)                    
+ from (                    
+   select          
+      Year(omrr.fechaRegistro) Anio,                    
+      Month(omrr.fechaRegistro) Mes,                    
+      DateName(Month,(omrr.fechaRegistro)) Mes2,        
+      count(omrr.idOrdenMuestraRecepcion) Rechazo        
+    from Orden o (nolock)         
+    inner join OrdenExamen oe (nolock) on oe.idOrden =  o.idOrden         
+    inner join examen ex (nolock) on oe.idExamen = ex.idExamen                                 
+    inner join OrdenExamenOrdenMuestra oeom (nolock) on oe.idOrdenExamen = oeom.idOrdenExamen                    
+    inner join OrdenMuestra om (nolock) on om.idOrden = oe.idOrden                        
+    inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=oE.idOrden                        
+    and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+    inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                          
+    and omr.idOrden=oe.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden and omr.estado = 1        
+    inner join OrdenMuestraResultadoRechazo omrr on omr.idOrdenMuestraRecepcion = omrr.idOrdenMuestraRecepcion and omrr.estado = 1        
+   where         
+    omr.fechaRecepcionP  Between '01/01/2023' AND dateadd(dd,1,'03/03/2023')                  
+    and ex.idExamenAgrupado = 11         
+    and omr.idLaboratorioDestino in (983,24020)       
+    and o.estado > 0 and o.estatus > 0 and oe.estatus > 0        
+    and omrr.idCriterioRechazo not in(79,53,73)    
+    group by omrr.fechaRegistro,omrr.idOrdenMuestraRecepcion        
+    --order by Year(convert(varchar(10),omrr.fechaRegistro,103)), Month(convert(varchar(10),omrr.fechaRegistro,103))        
+ ) O             
+ where Rechazo is not null and Rechazo > 0                    
+ Group by o.Mes2,o.Anio, o.Mes                
+ order by o.Anio,o.Mes    
+
+
+
+ select * from orden where idPaciente = 'B1F6D135-9696-414D-8533-9F9A7BCBDB8C'
+ select * from Paciente where idPaciente = 'B1F6D135-9696-414D-8533-9F9A7BCBDB8C'
+ SELECT * FROM PAIS
+
+
+ 
+ Update Paciente set IDPAIS = 95, nombres = 'KARIN KELIN' where idPaciente = 'B1F6D135-9696-414D-8533-9F9A7BCBDB8C'
+
+
+
+ select * from 
