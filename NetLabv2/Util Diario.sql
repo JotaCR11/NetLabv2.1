@@ -11678,3 +11678,480 @@ select
 
 
  select * from 
+
+
+
+
+ SP_HELPTEXT pNLU_OrdenSolicitaIngresoResultados
+
+
+
+
+ /*******************************************************************************          
+Descripcion: SOLICITA ORDEN PARA INGRESO DE RESULTADOS.          
+Creado por: SOTERO BUSTAMANTE          
+Fecha Creacion: 01/01/2017          
+Modificacion: AUTORIZACION DE INGRESO DE RESULTADOS        
+*******************************************************************************/          
+CREATE PROCEDURE  [dbo].[pNLU_OrdenSolicitaIngresoResultados]          
+@IdOrdenExamen uniqueidentifier,          
+@IdUsuario int,         
+@estatusSol int ,        
+@observaSol varchar(200) = '',  
+@lrmotivo int=null,  
+@lrotromotivo varchar(50)=null,  
+@lrcomentarioadicional varchar(100)=null  
+  
+AS          
+BEGIN          
+         
+ DECLARE @GETDATE DATETIME  
+ SELECT @GETDATE = GETDATE()  
+ if @estatusSol=1 --LIBERACION DE RESULTADO  
+ begin          
+  update OrdenExamen set estatusSol = @estatusSol,fechaSol= @GETDATE, idUsuarioSol = @IdUsuario, LRMotivo = @lrmotivo, LROtroMotivo = @lrotromotivo, LRComentarioAdicional = @lrcomentarioadicional, LRFechaRegistro = @GETDATE, LRUsuarioRegistro = @IdUsuario
+  
+  
+  where idOrdenExamen = @IdOrdenExamen      
+ end  
+  
+ if @estatusSol=2          
+ begin          
+  update OrdenExamen set estatusSol = @estatusSol,fechaAprobacion = @GETDATE, idUsuarioAprobacion = @IdUsuario         
+  where idOrdenExamen = @IdOrdenExamen    
+  update OrdenExamenLiberacionResultado set Estado = 2, FechaLiberacion = @GETDATE, UsuarioLiberacion = @IdUsuario where IdOrdenExamen = @IdOrdenExamen and estado = 1    
+ end         
+END
+
+
+
+SELECT * FROM ordenexamen where 
+
+
+
+
+select * from categoria
+
+sp_helptext pNLS_CategoriaDatoByIdEnfermedad
+
+/*******************************************************************************  
+Descripcion: Obtiene informacion de los datos de la categoria Padre.  
+Creado por: Terceros  
+Fecha Creacion: 01/01/2017  
+Modificacion: Se agegaron comentarios  
+*******************************************************************************/  
+CREATE PROCEDURE [dbo].[pNLS_CategoriaDatoByIdEnfermedad]  
+@idEnfermedad int,  
+@idCategoriaPadre int  
+AS  
+BEGIN  
+ SET NOCOUNT ON  
+  
+ DECLARE @Categoria TABLE  
+ (  
+  idCategoriaDato int NOT null,  
+  nombre varchar(200) NOT null,  
+  descripcion varchar(200) null,  
+  idCategoriaDatoPadre int null,  
+  visible int null,  
+  orientacion int null  
+ )  
+   
+ INSERT INTO @Categoria  
+ SELECT   
+  cd.idCategoriaDato,  
+  cd.nombre,  
+  cd.descripcion,  
+  cd.idCategoriaDatoPadre,  
+  cd.visible,  
+  cd.orientacion  
+ FROM CategoriaDato cd  
+ INNER JOIN dbo.EnfermedadCategoriaDato ecd ON ecd.idCategoriaDato = cd.idCategoriaDato  
+ WHERE  
+  ecd.idEnfermedad = @idEnfermedad   
+ AND cd.estado = 1 AND ecd.estado = 1  
+  
+ IF (@idCategoriaPadre IS NULL)  
+ BEGIN  
+  SELECT * FROM @Categoria WHERE idCategoriaDatoPadre IS NULL  
+ END  
+ ELSE  
+ BEGIN  
+  SELECT * FROM @Categoria WHERE idCategoriaDatoPadre = @idCategoriaPadre  
+ END  
+END  
+
+select * from Enfermedad where estado = 1
+
+select * from categoriaDato cd
+INNER JOIN dbo.EnfermedadCategoriaDato ecd ON ecd.idCategoriaDato = cd.idCategoriaDato  
+where idEnfermedad = 1005634
+
+select * from datocategoria
+
+select * from dato where idCategoria = 91
+
+select * from dato
+select * from datocategoriadato
+sp_helptext pNLI_DatoByCategoria
+500
+501
+502
+503
+select * from ListaDato where idListaDato = 92
+select * from OpcionDato where idListaDato = 92
+
+
+
+
+sp_helptext pNLS_ReportexOrden_DatosMuestra
+
+
+/*******************************************************************************            
+Descripcion: Obtiene informacion de ordeny de datos de la muestra.            
+Creado por: Terceros            
+Fecha Creacion: 01/01/2017            
+Modificacion: Se agegaron comentarios            
+exec pNLS_ReportexOrden_DatosMuestra '624C7467-BDD7-4A86-9254-F697B8B8B322',24020,'A5045EEC-A853-479C-BEF2-8118EBCC2A6C'          
+   Se visualiza la muestra primaria del examen - Marcos Mejia 04-11-2019             
+*******************************************************************************/            
+ALTER PROCEDURE [dbo].[pNLS_ReportexOrden_DatosMuestra]            
+@idOrden uniqueidentifier,            
+@idLaboratorioDestino int,            
+@idOrdenExamen varchar(1000)            
+AS            
+BEGIN            
+--    
+Declare @idTipoMuestraPrimaria int  , @ExamenDiabetes int, @tipoExamen int, @TipoMuestraPrimaria varchar(50)      
+PRINT 'inicia'    
+Select @tipoExamen = COUNT(1) from OrdenExamen       
+where idOrdenExamen in (SELECT Item FROM dbo.fNLS_SplitString(@idOrdenExamen, ','))       
+--and idExamen in (select idExamen from Examen where idExamenAgrupado in (5,6))         
+and idEnfermedad = 1005634      
+and idTipoMuestra in (75,142,143)   
+/*
+Select COUNT(1) 
+from OrdenExamen       
+where idOrden = '624C7467-BDD7-4A86-9254-F697B8B8B322'
+and   idEnfermedad = 1005634      
+and   idTipoMuestra in (75,142,143)   
+*/
+--    
+if @tipoExamen > 0      
+Begin    
+PRINT 1    
+ select top 1 @idTipoMuestraPrimaria = tm.idTipoMuestra, @TipoMuestraPrimaria = tm.nombre  
+ from OrdenExamen oe (nolock)      
+inner join TipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra          
+where oe.fechaIngreso = (Select MAX(fechaIngreso) from OrdenExamen oex1 where oex1.idOrdenExamen = oe.idOrdenExamen)
+and oe.idOrdenExamen in (SELECT Item FROM dbo.fNLS_SplitString(@idOrdenExamen, ','))
+ 
+/*
+from OrdenExamen oe (nolock)      
+inner join OrdenMaterial om (nolock) on oe.idOrdenExamen = om.idOrdenExamen          
+inner join OrdenMuestraRecepcion omr (nolock) on om.idOrdenMaterial = omr.idOrdenMaterial and conformeP = 1          
+inner join TipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra          
+where  idOrdenMuestraRecepcion in           
+(select isnull(omr.idOrdenMuestraRecepcionAnterior,omr.idOrdenMuestraRecepcion)      
+   from OrdenExamen oe       
+   inner join OrdenMaterial om (nolock) on oe.idOrdenExamen = om.idOrdenExamen          
+   inner join OrdenMuestraRecepcion omr (nolock) on om.idOrdenMaterial = omr.idOrdenMaterial and omr.estatus != 5           
+   where oe.idOrdenExamen in (SELECT Item FROM dbo.fNLS_SplitString(@idOrdenExamen, ','))) 
+
+Select * from 
+from OrdenExamen oe (nolock)      
+inner join TipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra          
+where oe.fechaIngreso = (Select MAX(fechaIngreso) from OrdenExamen oex1 where oex1.idOrdenExamen = oe.idOrdenExamen)
+and oe.idOrdenExamen in (SELECT Item FROM dbo.fNLS_SplitString(@idOrdenExamen, ','))
+
+
+select distinct tm.idTipoMuestra, tm.nombre
+from OrdenExamen oe (nolock)      
+inner join TipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra          
+where oe.fechaIngreso = (Select MAX(fechaIngreso) from OrdenExamen oex1 where oex1.idOrdenExamen = oe.idOrdenExamen)
+and oe.idOrdenExamen = 'A5045EEC-A853-479C-BEF2-8118EBCC2A6C'
+
+select --omr.idOrdenMuestraRecepcion,isnull(omr.idOrdenMuestraRecepcionAnterior,omr.idOrdenMuestraRecepcion)      
+omr.*
+   from OrdenExamen oe       
+   inner join OrdenMaterial om (nolock) on oe.idOrdenExamen = om.idOrdenExamen          
+   inner join OrdenMuestraRecepcion omr (nolock) on om.idOrdenMaterial = omr.idOrdenMaterial  and omr.estatus != 5      
+   where oe.idOrdenExamen = 'A5045EEC-A853-479C-BEF2-8118EBCC2A6C'
+*/
+End    
+else    
+begin     
+PRINT 2    
+select top 1 @idTipoMuestraPrimaria = tm.idTipoMuestra, @TipoMuestraPrimaria = tm.nombre      
+--select tm.idTipoMuestra, tm.nombre      
+from OrdenExamen oe (nolock)      
+inner join OrdenMaterial om (nolock) on oe.idOrdenExamen = om.idOrdenExamen          
+inner join TipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra          
+where  oe.idOrdenExamen  in (SELECT Item FROM dbo.fNLS_SplitString(@idOrdenExamen, ','))     
+/*
+select tm.idTipoMuestra, tm.nombre      
+from OrdenExamen oe (nolock)      
+inner join OrdenMaterial om (nolock) on oe.idOrdenExamen = om.idOrdenExamen          
+inner join TipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra          
+where  oe.idOrdenExamen = 'A5045EEC-A853-479C-BEF2-8118EBCC2A6C'  
+
+*/
+
+end    
+    
+print 'sigue'    
+        
+select @ExamenDiabetes = count(1)        
+from orden  o(nolock)        
+inner join OrdenExamen oe(nolock) on o.idOrden = oe.idOrden        
+where idEnfermedad = 1005687       
+and o.idOrden = @idOrden        
+--    select * from enfermedad where idEnfermedad in (1005687,1005684,1005685)      
+if @ExamenDiabetes >= 1        
+Begin       
+print 'diabtes'    
+select distinct o.idOrden, o.idEstablecimiento,mc.codificacion as ID_Muestra, tm.nombre as TipoMuestraPrimaria,            
+ ed.codigoUnico+' - '+ed.nombre as EESS_LAB_Destino,            
+ --convert(varchar(10),om.fechaColeccion,103)+' - '+ convert(varchar(5),om.horaColeccion,108) as FechaHoraColeccion          
+  Case when (Select Count(1) from Informe inf (NOLOCK) where inf.idOrdenExamen = oe.idOrdenExamen and inf.idOrden = o.idOrden) >= 1 Then      
+ convert(varchar(10),om.fechaColeccion,103)+' - '+ convert(varchar(5),om.horaColeccion,108)      
+ Else convert(varchar(10),om.fechaColeccion,103) end as FechaHoraColeccion        
+ from Orden o (nolock)            
+ inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden             
+ inner join Examen ex (nolock) on ex.idExamen = oe.idExamen             
+ inner join Enfermedad enf (nolock) on enf.idEnfermedad = oe.idEnfermedad             
+ left join ExamenMetodo em (nolock) on em.idExamenMetodo = oe.idExamenMetodo             
+ inner join OrdenResultadoAnalito ora (nolock) on ora.idOrdenExamen = oe.idOrdenExamen       
+ INNER JOIN dbo.Analito a (NOLOCK) ON a.idAnalito = ora.idAnalito            
+ inner join Establecimiento e (nolock) on e.idEstablecimiento = o.idEstablecimiento and e.tipo = 1            
+ inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden             
+ inner join MuestraCodificacion mc (nolock) on mc.idMuestraCod = om.idMuestraCod             
+ inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=o.idOrden             
+ and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen            
+ inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial             
+ and omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden            
+ inner join TipoMuestra tm (nolock) on  tm.idTipoMuestra = isnull(@idTipoMuestraPrimaria,om.idTipoMuestra)          
+ INNER JOIN Establecimiento ed (nolock) on ed.idEstablecimiento = omr.idLaboratorioDestino            
+ JOIN dbo.Usuario u (NOLOCK) ON oe.idUsuarioIngreso = u.idUsuario            
+ JOIN dbo.Usuario u2 (NOLOCK) ON oe.idUsuarioValidado = u2.idUsuario            
+ left join Paciente p (nolock) on p.idPaciente = o.idPaciente             
+ LEFT JOIN dbo.AnalitoValorNormal avn (NOLOCK) ON avn.idAnalito = a.idAnalito            
+ and ((a.tipo = 1 and avn.grupoGenero =p.genero) or (a.tipo = 3))            
+ left join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7             
+ where o.estado = 1 and ora.estado = 1 and omr.estado = 1 and oe.estado = 1 and om.estado = 1            
+ and omr.conformeR = 1 and omr.conformeP=1 and omr.estatusP=6            
+ and oe.validado = 1 and o.idOrden = @idOrden  and oe.estatusE = 11        
+ and ((@idLaboratorioDestino = 991 and omr.idLaboratorioDestino in (select idEstablecimiento from Establecimiento where idLaboratorio = 1)) or (omr.idLaboratorioDestino=@idLaboratorioDestino))         
+ order by TipoMuestraPrimaria          
+end        
+else        
+Begin        
+      PRINT 4    
+      print @tipoExamen
+      print @idTipoMuestraPrimaria
+ select     
+ distinct o.idOrden, o.idEstablecimiento,mc.codificacion as ID_Muestra,       
+ --El Case es solo pata TBC
+ case when @tipoExamen > 0 and @idTipoMuestraPrimaria in (75,142,143) and oe.idEnfermedad = 1005634 
+ then [dbo].[fNLS_DevuelveValorDatoClinico](@idOrden,500,1005634,159)     
+ else @TipoMuestraPrimaria end as TipoMuestraPrimaria,        
+ tm.nombre as TipoMuestraProcesada,      
+ ed.codigoUnico+' - '+ed.nombre as EESS_LAB_DestinoD,             
+convert(varchar(10),om.fechaColeccion,103)+' - '+ convert(varchar(5),om.horaColeccion,108) as FechaHoraColeccion        
+ --Case when (Select Count(1) from Informe inf (NOLOCK) where inf.idOrdenExamen = oe.idOrdenExamen and inf.idOrden = o.idOrden) >= 1     
+ --Then convert(varchar(10),om.fechaColeccion,103)+' - '+ convert(varchar(5),om.horaColeccion,108)      
+ --Else convert(varchar(10),om.fechaColeccion,103) end as FechaHoraColeccion        
+ from Orden o (nolock)            
+ inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden             
+ inner join Examen ex (nolock) on ex.idExamen = oe.idExamen             
+ inner join Enfermedad enf (nolock) on enf.idEnfermedad = oe.idEnfermedad             
+ inner join ExamenMetodo em (nolock) on em.idExamenMetodo = oe.idExamenMetodo             
+ inner join OrdenResultadoAnalito ora (nolock) on ora.idOrdenExamen = oe.idOrdenExamen            
+ INNER JOIN dbo.Analito a (NOLOCK) ON a.idAnalito = ora.idAnalito            
+ inner join Establecimiento e (nolock) on e.idEstablecimiento = o.idEstablecimiento and e.tipo = 1            
+ inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden             
+ inner join MuestraCodificacion mc (nolock) on mc.idMuestraCod = om.idMuestraCod             
+ inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=o.idOrden             
+ and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen            
+ inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial             
+ and omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden            
+ inner join TipoMuestra tm (nolock) on  tm.idTipoMuestra = om.idTipoMuestra--isnull(@idTipoMuestra,om.idTipoMuestra)          
+ INNER JOIN Establecimiento ed (nolock) on ed.idEstablecimiento = omr.idLaboratorioDestino            
+ JOIN dbo.Usuario u (NOLOCK) ON oe.idUsuarioIngreso = u.idUsuario            
+ JOIN dbo.Usuario u2 (NOLOCK) ON oe.idUsuarioValidado = u2.idUsuario            
+ inner join Paciente p (nolock) on p.idPaciente = o.idPaciente             
+ LEFT JOIN dbo.AnalitoValorNormal avn (NOLOCK) ON avn.idAnalito = a.idAnalito            
+ and ((a.tipo = 1 and avn.grupoGenero =p.genero) or (a.tipo = 3))            
+ INNER join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7             
+ where o.estado = 1 and ora.estado = 1 and omr.estado = 1 and oe.estado = 1 and om.estado = 1            
+ and omr.conformeR = 1 and omr.conformeP=1 and omr.estatusP=6            
+ and oe.validado = 1 and o.idOrden = @idOrden   and oe.estatusE = 11        
+ and ((@idLaboratorioDestino = 991 and omr.idLaboratorioDestino in (select idEstablecimiento from Establecimiento where idLaboratorio = 1)) or (omr.idLaboratorioDestino=@idLaboratorioDestino))           
+ and oe.idOrdenExamen in (SELECT Item FROM dbo.fNLS_SplitString(@idOrdenExamen, ','))            
+ order by TipoMuestraPrimaria             
+END        
+End 
+
+
+
+sp_helptext pNLS_ReportexOrden_DatosExamenes
+
+/*******************************************************************************                        
+Descripcion: Obtiene informacion de la orden y los datos de las pruebas.                        
+Creado por: Terceros                        
+Fecha Creacion: 01/01/2017                        
+Modificacion: Se agegaron comentarios                     
+     Se visualiza la muestra primaria del examen - Marcos MejifechaValidadoa 04-11-2019        
+  Se modifica tabla exameninacal, se agrga nueva funcion - Inacal = (select dbo.fNLS_ExamenInacal(IsNull(oe.fechaValEdicion,oe.fechaValidado),ex.idExamen,em.idExamenMetodo)) - JMUGA 21092021      
+EXEC pNLS_ReportexOrden_DatosExamenes '5A753CAF-0485-43DB-BF74-C3DA847390BF',2100,'3CEABF32-83F9-42EC-A78C-F6789457D9FC'                  
+*******************************************************************************/                        
+Alter PROCEDURE [dbo].[pNLS_ReportexOrden_DatosExamenes]      
+@idOrden uniqueidentifier,                        
+@idLaboratorioDestino int,                        
+@idOrdenExamen varchar(1000)                        
+AS                        
+BEGIN                      
+                  
+ Declare @idTipoMuestraPrimaria int, @tipoExamen int, @TipoMuestraPrimaria varchar(50)      
+ --      
+ Select @tipoExamen = COUNT(1) 
+ from OrdenExamen       
+ where idOrdenExamen in (SELECT Item FROM dbo.fNLS_SplitString(@idOrdenExamen, ','))       
+ and idEnfermedad = 1005634        
+ and idTipoMuestra in (75,142,143)      
+ --
+ if  @tipoExamen > 0     
+ Begin    
+     select top 1 @idTipoMuestraPrimaria = tm.idTipoMuestra, @TipoMuestraPrimaria = tm.nombre   
+     from OrdenExamen oe (nolock)      
+        inner join TipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra          
+        where oe.fechaIngreso = (Select MAX(fechaIngreso) from OrdenExamen oex1 where oex1.idOrdenExamen = oe.idOrdenExamen)
+        and oe.idOrdenExamen in (SELECT Item FROM dbo.fNLS_SplitString(@idOrdenExamen, ','))
+    /*
+     from OrdenExamen oe (nolock)      
+     inner join OrdenMaterial om (nolock) on oe.idOrdenExamen = om.idOrdenExamen          
+     inner join OrdenMuestraRecepcion omr (nolock) on om.idOrdenMaterial = omr.idOrdenMaterial and conformeP = 1          
+     inner join TipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra          
+     where  idOrdenMuestraRecepcion in           
+     (select isnull(omr.idOrdenMuestraRecepcionAnterior,omr.idOrdenMuestraRecepcion)      
+        from OrdenExamen oe  (nolock)     
+        inner join OrdenMaterial om (nolock) on oe.idOrdenExamen = om.idOrdenExamen          
+        inner join OrdenMuestraRecepcion omr (nolock) on om.idOrdenMaterial = omr.idOrdenMaterial          
+        where oe.idOrdenExamen in (SELECT Item FROM dbo.fNLS_SplitString(@idOrdenExamen, ',')))     
+        */
+ End    
+ ELSE    
+ Begin    
+     select top 1 @idTipoMuestraPrimaria = tm.idTipoMuestra, @TipoMuestraPrimaria = tm.nombre    
+     from OrdenExamen oe (nolock)      
+     inner join OrdenMaterial om (nolock) on oe.idOrdenExamen = om.idOrdenExamen          
+     inner join TipoMuestra   tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra          
+     where  oe.idOrdenExamen  in (SELECT Item FROM dbo.fNLS_SplitString(@idOrdenExamen, ','))     
+ End    
+    
+-- select top 1 @idTipoMuestraPrimaria = tm.idTipoMuestra, @TipoMuestraPrimaria = tm.nombre      
+--from OrdenExamen oe (nolock)      
+--inner join OrdenMaterial om (nolock) on oe.idOrdenExamen = om.idOrdenExamen          
+--inner join OrdenMuestraRecepcion omr (nolock) on om.idOrdenMaterial = omr.idOrdenMaterial and conformeP = 1          
+--inner join TipoMuestra tm (nolock) on oe.idTipoMuestra = tm.idTipoMuestra          
+--where idOrdenMuestraRecepcion in           
+--   (select isnull(omr.idOrdenMuestraRecepcionAnterior,omr.idOrdenMuestraRecepcion)      
+--   from OrdenExamen oe       
+--   inner join OrdenMaterial om (nolock) on oe.idOrdenExamen = om.idOrdenExamen          
+--   inner join OrdenMuestraRecepcion omr (nolock) on om.idOrdenMaterial = omr.idOrdenMaterial          
+--   where oe.idOrdenExamen in (SELECT Item FROM dbo.fNLS_SplitString(@idOrdenExamen, ',')))       
+      
+ ----    sp_help examen  
+ select distinct o.idOrden, o.idEstablecimiento,-- tm.nombre as TipoMuestra,       
+ case when @tipoExamen > 0 and @idTipoMuestraPrimaria in (75,142,143) and oe.idEnfermedad = 1005634 then [dbo].[fNLS_DevuelveValorDatoClinico](@idOrden,500,1005634,159)     
+ else @TipoMuestraPrimaria end as TipoMuestraPrimaria,        
+ tm.nombre as TipoMuestraProcesada,         
+ u.idProfesion,u2.idProfesion,                    
+ --(select glosa from ListaDetalle where idLista = 12 and idDetalleLista = u.idProfesion),                  
+ --(select glosa from ListaDetalle where idLista = 12 and idDetalleLista = u2.idProfesion),                  
+ --' - Nro Colegiatura: ' + Convert(varchar(10),Isnull(u.codigoColegio,'')),                  
+ --' - Nro Colegiatura: ' + Convert(varchar(10),Isnull(u2.codigoColegio,'')),                  
+ enf.nombre Enfermedad,                 
+ Case   
+    When ex.idexamen in ('952FAB63-2A4D-4561-AE80-0A9491E8C4C2','F64F0E4F-AE9A-4450-A756-9894D45A9AE1','5A4A5684-6FF5-48BC-AD05-79C12B66490D')   
+    Then ex.nombre + ' ' + em.Glosa    
+    when ex.nombreCarteraServicio is not null then ex.nombreCarteraServicio  
+    else ex.nombre End nombreExamen,                
+ a.nombre AS Componente,                
+ ora.Resultado,                
+ ValorReferencia = AVN.glosa ,                        
+ (select isnull(glosa2,'') 
+  from ListaDetalle (nolock) 
+  where idLista = 12 and idDetalleLista = u.idProfesion) + ' ' 
+  + u.nombres + ' ' + u.apellidoPaterno + ' ' + u.apellidoMaterno                   
+  + ' - '  +   (CASE                   
+                WHEN u.idProfesion = 1 THEN 'CMP '                  
+                WHEN u.idProfesion = 2 THEN 'COP '                  
+                WHEN u.idProfesion = 3 THEN 'CBP '                  
+                WHEN u.idProfesion = 6 THEN 'CEP '                  
+                WHEN u.idProfesion = 7 THEN 'CTMP '                  
+                ELSE '' END) +                   
+  Convert(varchar(10),Isnull(u.codigoColegio,'')) AS Analista,                        
+ (select isnull(glosa2,'') from ListaDetalle where idLista = 12 and idDetalleLista = u2.idProfesion)  + ' ' + u2.nombres + ' ' + u2.apellidoPaterno + ' ' + u2.apellidoMaterno                   
+    + ' - '  +   (CASE                   
+                WHEN u2.idProfesion = 1 THEN 'CMP '                  
+                WHEN u2.idProfesion = 2 THEN 'COP '                  
+                WHEN u2.idProfesion = 3 THEN 'CBP '                  
+                WHEN u2.idProfesion = 6 THEN 'CEP '                  
+                WHEN u2.idProfesion = 7 THEN 'CTMP '        
+                ELSE '' END) + 
+                Convert(varchar(10),Isnull(u2.codigoColegio,'')) AS Verificador,                        
+                        
+ CASE                        
+  WHEN exists (select 's' from OrdenResultadoAnalito (nolock) where idOrdenExamen = @idOrdenExamen and idSecuen > 1)                      THEN convert(varchar(10),ora.fechaRegistro,103)+' - '+ convert(varchar(5),ora.fechaRegistro,108)                         
+       ELSE convert(varchar(10),oe.fechaValidado,103)+' - '+ convert(varchar(5),oe.fechaValidado,108) END as FechaHoraEmision,                        
+  oe.fechaValidado,      
+ convert(varchar(10),om.fechaColeccion,103)+' - '+ convert(varchar(5),om.horaColeccion,108) as FechaHoraColeccion ,                      
+ ora.idsecuen NroSecuencia, oe.estatusSol,    ora.interpretacion,      
+ case when ld.idDetalleLista = 0 then null else LD.glosa end Unidad,      
+ nroInforme = (Select top 1 numeroinforme from Informe where idorden = o.idorden and idordenexamen = oe.idordenexamen and nrosecuencia = ora.idsecuen and numeroinforme is not null),                    
+ Case When ex.idexamen in ('952FAB63-2A4D-4561-AE80-0A9491E8C4C2','F64F0E4F-AE9A-4450-A756-9894D45A9AE1','5A4A5684-6FF5-48BC-AD05-79C12B66490D') Then '' else em.Glosa end as Metodo ,              
+ ex.iPruebaRapida,oepr.nombreEjecutor, plt.Plataforma, ex.idexamen, ex.idExamenAgrupado,           
+       
+ --Case When ex.idexamen in (select idExamen from ExamenInacal) Then 1         
+ --     when ex.idExamen = '5A4A5684-6FF5-48BC-AD05-79C12B66490D' and em.idExamenMetodo = 556 then 1 Else 0 end as Inacal                     
+ Inacal = (select dbo.fNLS_ExamenInacal(IsNull(oe.fechaValEdicion,oe.fechaValidado),ex.idExamen,em.idExamenMetodo)),    
+ case when ex.idExamen = '0562EA1D-3A2F-4A80-B1F5-552D826B22F7' then dbo.fNLS_DevuelveValorDatoClinico(o.idOrden,691,1005635,79) else '' end as NroMuestra         
+ from Orden o (nolock)                        
+ inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden                      
+ inner join Examen ex (nolock) on ex.idExamen = oe.idExamen                         
+ inner join Enfermedad enf (nolock) on enf.idEnfermedad = oe.idEnfermedad                         
+ left join ExamenMetodo em (nolock) on em.idExamenMetodo = oe.idExamenMetodo                         
+ inner join OrdenResultadoAnalito ora (nolock) on ora.idOrdenExamen = oe.idOrdenExamen                        
+ --inner join Informe inf (nolock) on inf.idorden = o.idorden and inf.idordenexamen = ora.idordenexamen                      
+ INNER JOIN dbo.Analito a (NOLOCK) ON a.idAnalito = ora.idAnalito                        
+ inner join Establecimiento e (nolock) on e.idEstablecimiento = o.idEstablecimiento and e.tipo = 1                      
+ inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden                         
+ inner join MuestraCodificacion mc (nolock) on mc.idMuestraCod = om.idMuestraCod                         
+ inner join OrdenMaterial oma (nolock) on oma.idOrdenMuestra = om.idOrdenMuestra and oma.idOrden=o.idOrden                         
+ and oma.idOrden=om.idOrden and oma.idOrden=oe.idOrden and oma.idOrdenExamen=oe.idOrdenExamen                        
+ inner join OrdenMuestraRecepcion omr (nolock) on omr.idOrdenMaterial = oma.idOrdenMaterial                         
+ and omr.idOrden=o.idOrden and om.idOrden=omr.idOrden and oma.idOrden=omr.idOrden and omr.idOrden=oe.idOrden                        
+ inner join TipoMuestra tm (nolock) on tm.idTipoMuestra =  om.idTipoMuestra--ISNULL(@idTipoMuestra,OM.idTipoMuestra)                        
+ INNER JOIN Establecimiento ed (nolock) on ed.idEstablecimiento = omr.idLaboratorioDestino                        
+ JOIN dbo.Usuario u (NOLOCK) ON isnull(oe.idUsuarioIngEdicion,oe.idUsuarioIngreso) = u.idUsuario                        
+ JOIN dbo.Usuario u2 (NOLOCK) ON oe.idUsuarioValidado = u2.idUsuario                        
+ left join Paciente p (nolock) on p.idPaciente = o.idPaciente                         
+ LEFT JOIN dbo.AnalitoValorNormal avn (NOLOCK) ON avn.idAnalito = a.idAnalito                        
+ and ((a.tipo = 1 and avn.grupoGenero =p.genero) or (a.tipo = 3))                        
+ left join ListaDetalle ldtd (nolock) on p.tipoDocumento = ldtd.idDetalleLista and ldtd.idLista = 7               
+ left join OrdenEjecutorPruebaRapida oepr on o.idOrden = oepr.idOrden                      
+ left join Plataforma plt (nolock) on oe.idPlataforma = plt.idPlataforma            
+ inner join ListaDetalle LD (nolock) on A.idListaUnidad = LD.idDetalleLista and LD.idLista = 2            
+ where o.estado = 1 and ora.estado = 1 and omr.estado = 1 and oe.estado = 1 and om.estado = 1                        
+ and omr.conformeR = 1 and omr.conformeP=1 and omr.estatusP=6                        
+ and oe.validado = 1 and o.idOrden = @idOrden                        
+ and ((@idLaboratorioDestino = 991 and omr.idLaboratorioDestino in (select idEstablecimiento from Establecimiento (nolock) where idLaboratorio = 1)) or (omr.idLaboratorioDestino=@idLaboratorioDestino))                       
+ and oe.idOrdenExamen in (SELECT Item FROM dbo.fNLS_SplitString(@idOrdenExamen, ','))                        
+ order by TipoMuestraPrimaria                         
+END 
+
+select * from solicitante where ApePat = 'Reque'
+select * from solicitante where Idsolicitnte in (292,43238)
+Select * from orden where codigoOrden in ('02698AAO211','06249AAX160')
+Update orden set solicitante = 12693 where codigoOrden in ('06249AAX160')

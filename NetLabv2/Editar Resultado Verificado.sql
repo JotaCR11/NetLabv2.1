@@ -37,16 +37,16 @@ Update OrdenMuestraRecepcion set fechaRecepcion = '13/03/2021', fechaEnvio = '13
 --VILCHEZ , 
 declare @numeroinforme int
 declare @idOrden uniqueidentifier, @idOrdenExamen uniqueidentifier, @idOrdenREsultado uniqueidentifier;
-set @idOrden = 'F7AF2B70-D86C-4A10-AA0D-B7131734E50B';
-set @idOrdenExamen = '9f145d3c-a421-44cb-a29b-5ab1df564110'
-set @idOrdenResultado = '3626C41A-8976-41EB-BE4C-16D7FF336DB6';
+set @idOrden = '624C7467-BDD7-4A86-9254-F697B8B8B322';
+set @idOrdenExamen = 'B3F7DFC0-6545-4AC7-AE0F-78B2B2171405'
+set @idOrdenResultado = '257BD5E0-215D-44A3-BECF-0EA3E4269252';
 Declare @nrosecuencia int = (select Max(nrosecuencia) + 1 from Informe where idOrden= @idOrden and idOrdenExamen = @idOrdenExamen);
 Select @numeroinforme = Max(numeroinforme) + 1 from informe
-Insert into Informe 
-select @idOrden,@idOrdenExamen,@numeroinforme,GETDATE(),72, @nrosecuencia, null;
+--Insert into Informe 
+--select @idOrden,@idOrdenExamen,@numeroinforme,GETDATE(),72, @nrosecuencia, null;
 --
 Update OrdenResultadoAnalito 
-set observacion = 'Este informe corregido reemplaza al informe de resultados N° 3124626 donde se corrigió el nombre del paciente.', idSecuen = @nrosecuencia
+set observacion = 'Este informe corregido reemplaza al informe de resultados N° 3575661 donde se corrigió el tipo de muestra primaria.', idSecuen = @nrosecuencia
 where idOrdenResultadoAnalito = @idOrdenResultado
 --
 Insert into HisPaciente
@@ -206,7 +206,7 @@ select o.idorden --, o.codigoOrden
 from Orden o
 inner join ordenMuestra om on o.idOrden = om.idOrden
 inner join muestracodificacion mc on om.idMuestraCod = mc.idMuestraCod
-where o.codigoOrden in ('07634AAF872')
+where o.codigoOrden in ('02698AAO211','06249AAX160')
 --o.idOrden in ('293F4F99-EE10-4DF9-B078-1922E69BD5EC')
 --codificacion in ('ISLESADUVR')
 
@@ -243,7 +243,7 @@ WHILE @@FETCH_STATUS = 0
 		--		fechaReevaluacionFicha,
 		--		idEstablecimientoEnvio
 		--from Orden where idOrden = @IdOrden
-		------select * from establecimiento where codigoUnico ='00006208'
+		----select * from establecimiento where codigoUnico ='00006208'
 		--Update Orden set codigoOrden = dbo.Fn_GenerarCodigoPorEstablecimiento(@idEstab), idEstablecimiento = @idEstab  where idOrden = @IdOrden
 		--
 		select top 1 @idOrdenExamen = idOrdenExamen, @nroInforme = convert(varchar(20),numeroInforme) 
@@ -264,7 +264,7 @@ WHILE @@FETCH_STATUS = 0
 			select @idOrden,@idOrdenExamen,@numeroinforme,GETDATE(),72, @nrosecuencia, null;
 			--
 			Update OrdenResultadoAnalito 
-			set observacion = 'Este informe corregido reemplaza al informe de resultados N° '+ @nroInforme +' donde se corrige los DATOS DEL PACIENTE.', idSecuen = @nrosecuencia
+			set observacion = 'Este informe corregido reemplaza al informe de resultados N° '+ @nroInforme +' donde se corrige el tipo de muestra primaria.', idSecuen = @nrosecuencia
 			where idOrdenResultadoAnalito = @idOrdenResultado
 			--select @numeroinforme,@idOrdenExamen,@idOrdenResultado,@nroInforme,@idOrden,@nrosecuencia
 			--
