@@ -236,12 +236,15 @@
             $(".eliminarasignacion").click(function (e) {
                 e.preventDefault();
                 var id = $(this).data("panellaboratorioid");
+                var tipopeec = $(this).data("tipopeec");
                 $.ajax({
                     url: "/PEED/EliminarAsignacionPanelLaboratorio",
                     type: "POST",
                     cache: false,
                     data: {
-                        idPanelLaboratorio: id
+                        idPanelLaboratorio: id,
+                        idPanel: 0,
+                        tipopeec: tipopeec
                     },
                     success: function (response) {
                         $("#divlaboratorios").html(response);
