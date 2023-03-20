@@ -290,5 +290,12 @@ namespace BusinessLayer.DatoClinico
                 return datoClinicoDal.GetTipoDatoById(idTipo);
             }
         }
+        public int GetDatosByIdOpcionDato(String valor)
+        {
+            using (var datoDal = new DatoDal())
+            {
+                return datoDal.GetDatosByIdOpcionDato(valor);
+            }
+        }
     }
 }

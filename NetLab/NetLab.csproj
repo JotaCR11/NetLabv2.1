@@ -225,6 +225,7 @@
     <Compile Include="Controllers\MaterialController.cs" />
     <Compile Include="Controllers\DetalleCatalogoController.cs" />
     <Compile Include="Controllers\MicroRedController.cs" />
+    <Compile Include="Controllers\Modulos\VigilanciaController.cs" />
     <Compile Include="Controllers\MuestraCodificacionController.cs" />
     <Compile Include="Controllers\MuestrasOdkCollectController.cs" />
     <Compile Include="Controllers\OrdenCovidController.cs" />
@@ -6406,6 +6407,7 @@
     <Content Include="Views\PEED\BioquimicaClinica\RecepcionarPanelBioquimica.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\IngresarResultadosBioquimica.cshtml" />
     <Content Include="Views\ReporteResultados\_InformeCitologia.cshtml" />
+    <Content Include="Views\Vigilancia\Index.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

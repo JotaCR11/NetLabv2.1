@@ -8,6 +8,7 @@ using Enums;
 using static Model.ResultadoWebService;
 using Utilitario;
 using System.Configuration;
+using Model.ModuloVigilancia;
 //using Newtonsoft.Json;
 
 namespace BusinessLayer
@@ -1242,6 +1243,14 @@ namespace BusinessLayer
             using (var ordenDal = new OrdenDal())
             {
                 return ordenDal.GetCodigoMuestraLineal(codigos);
+            }
+        }
+
+        public List<Vigilancia> GetVigilanciaAprobada()
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.GetVigilanciaAprobada();
             }
         }
     }

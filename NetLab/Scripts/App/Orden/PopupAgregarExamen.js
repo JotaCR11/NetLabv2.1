@@ -266,6 +266,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
         var volumenPopup = $("#volumenPopup").val();
         var cantidadPopup = $("#cantidadPopup").val();
         var tipoMaterialPopup = $("#tipoMaterialPopup").val();
+        var nroOficio = $("#nroOficio").val();
 
         // SOTERO BUSTAMANTE
         var idOrden = x;
@@ -362,7 +363,12 @@ function agregarEventosPopupEnfermedadExamen(x) {
         }
         else {
             idPage = $("#idPage").val();
+            if (nroOficio.length == 0) {
+                jAlert("Nro de Oficio es obligatorio.", "Alerta!");
+                return null;
+            }
         }
+
 
         if (idPage == "Validador") {
             console.log("idPage - validador");

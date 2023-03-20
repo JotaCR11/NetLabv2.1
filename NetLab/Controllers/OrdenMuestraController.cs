@@ -228,14 +228,15 @@ namespace NetLab.Controllers
         /// <param name="genero"></param>
         /// <returns>, string CodigoOrdenMuestraRecepcion</returns>
         [HttpGet]
-        public ActionResult RecepcionarMuestra(string id, string codigo)
+        public ActionResult RecepcionarMuestra(string id, string codigo, string nroOficio )
         {
             var idOrdenG = Guid.Parse(id);
 
             var orden = new Orden
             {
                 genero = 3,
-                codigoOrden = codigo
+                codigoOrden = codigo,
+                nroOficio = nroOficio
             };
 
             var ordenMuestraBl = new OrdenMuestraBl();
