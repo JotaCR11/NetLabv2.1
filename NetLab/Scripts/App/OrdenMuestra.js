@@ -523,7 +523,7 @@ $(document).ready(function () {
 
     $('body').on('submit', '#formRecepcionarMuestra', function (e) {
         e.preventDefault();
-        //debugger;
+        debugger;
         var criterioRechazo = "";
         var ok = true;
         var sms = false;
@@ -537,8 +537,6 @@ $(document).ready(function () {
             }
         }
 
-        
-
         $(".checkboxNoPrecisa2").each(function (index, item) {
             if (!$(item).is(':checked')) {
                 //sms = true;
@@ -549,6 +547,11 @@ $(document).ready(function () {
             }
         });
 
+
+        var oficio = document.getElementsByName("nroOficio")[1].value;
+        if (oficio = undefined || oficio == '' || oficio == null) {
+            jAlert('El nro de oficio es obligatorio.', 'Alerta');
+        }
         if (ok) {
             $.ajax({
                 type: "POST",
