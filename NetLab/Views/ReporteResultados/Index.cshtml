@@ -36,7 +36,7 @@
     }
     if (inacal == 1 && Model.Examenes.FirstOrDefault().FechaEmision >= new DateTime(2022, 06, 11))
     {
-        LugarTomaMuestra =  "LUGAR TOMA DE MUESTRA (No se encuentra dentro del alcance de la acreditación.):";
+        LugarTomaMuestra = "LUGAR TOMA DE MUESTRA (No se encuentra dentro del alcance de la acreditación.):";
     }
     else
     {
@@ -412,12 +412,26 @@
                         <div class="block">
                             <table style="width: 900px">
                                 <tr style="background-color: lightgray">
-                                    <th style="border: none">
-                                        TIPO DE MUESTRA PRIMARIA:
-                                        <label>
-                                            @Html.DisplayFor(modelItem => muestras.tipodeMuestra)
-                                        </label>
-                                    </th>
+                                    @if (rows.Where(ex => ex.idExamen.ToUpper() == "5A4A5684-6FF5-48BC-AD05-79C12B66490D").Any() &&
+                                         rows.FirstOrDefault().FechaEmision >= new DateTime(2023, 03, 20))
+                                    {
+                                        <th style="border: none">
+                                            TIPO DE MUESTRA PRIMARIA:
+                                            <label>
+                                                SANGRE TOTAL
+                                            </label>
+                                        </th>
+                                    }
+                                    else
+                                    {
+                                        <th style="border: none">
+                                            TIPO DE MUESTRA PRIMARIA:
+                                            <label>
+                                                @Html.DisplayFor(modelItem => muestras.tipodeMuestra)
+                                            </label>
+                                        </th>
+                                    }
+
                                     <th style="border: none" rowspan="2">
                                         FECHA DE OBTENCIÓN:
                                         <label>
@@ -432,18 +446,32 @@
                                     </th>
                                 </tr>
 
-                                @if (rows.FirstOrDefault().FechaEmision > new DateTime(2022, 05, 17))
+                                @if (rows.Where(ex => ex.idExamen.ToUpper() == "5A4A5684-6FF5-48BC-AD05-79C12B66490D").Any() &&
+                                    rows.FirstOrDefault().FechaEmision >= new DateTime(2023, 03, 20))
                                 {
                                     <tr style="background-color: lightgray">
                                         <th style="border: none" align="left">
                                             TIPO DE MUESTRA PROCESADA:
                                             <label>
-                                                @Html.DisplayFor(modelItem => muestras.TipoMuestra)
+                                                PLASMA
                                             </label>
                                         </th>
                                     </tr>
                                 }
-
+                                else
+                                {
+                                    if (rows.FirstOrDefault().FechaEmision > new DateTime(2022, 05, 17))
+                                    {
+                                        <tr style="background-color: lightgray">
+                                            <th style="border: none" align="left">
+                                                TIPO DE MUESTRA PROCESADA:
+                                                <label>
+                                                    @Html.DisplayFor(modelItem => muestras.TipoMuestra)
+                                                </label>
+                                            </th>
+                                        </tr>
+                                    }
+                                }
                             </table>
                             <table style="width: 900px">
                                 <tr style="background-color: lightgray">

@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Model.Enums
 {
@@ -33,6 +29,20 @@ namespace Model.Enums
         [Description("EESS de Origen")]
         EESSOrigen = 1,
         [Description("Resultado")]
-        Resultado = 2
+        Resultado = 2,
+        [Description("Paciente_Nombres")]
+        Paciente_Nombres = 3,
+        [Description("Paciente_Apellido_Paterno")]
+        Paciente_Apellido_Paterno = 4,
+        [Description("Paciente_Apellido_Materno")]
+        Paciente_Apellido_Materno = 5,
+        [Description("Paciente_direccion")]
+        Paciente_direccion = 6,
+        [Description("Paciente_telefono")]
+        Paciente_telefono = 7,
+        [Description("Fecha de Nacimiento")]
+        FechaNacimiento = 8,
+        [Description("Tipo de Muestra")]
+        TipoMuestra = 9
     }
 }

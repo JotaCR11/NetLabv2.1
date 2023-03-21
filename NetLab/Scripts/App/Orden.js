@@ -298,13 +298,12 @@ $(document).ready(function () {
         //if (ok) ok = EvaluarTablaMaterial(); //Juan Muga
 
         //Si el check no esta seleccionado
-        //if (!($("#noPrecisaNroOficio").is(":checked"))) {
-        //    var nroOficio = $.trim($("#nroOficio").val());
-        //    if (ok && nroOficio == "") {
-        //        jAlert("Ingrese el nro de Oficio / Documento.", "¡Alerta!");
-        //        ok = false;
-        //    }
-        //}
+        var ordenrecepcion = $("#tipoRegistro").val();
+        var nroOficio = $.trim($("#nroOficio").val());
+        if (ok && nroOficio == "" && ordenrecepcion == 1) {
+            jAlert("Ingrese el nro de Oficio / Documento.", "¡Alerta!");
+            ok = false;
+        }
 
         //Si no se ingreso solicitante
         var solicitante = $.trim($("#solicitante").val());

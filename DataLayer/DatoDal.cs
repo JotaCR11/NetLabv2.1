@@ -73,7 +73,12 @@ namespace DataLayer
             return datoList;
         }
 
+        public int GetDatosByIdOpcionDato(String valor)
+        {
+            var objCommand = GetSqlCommand("pNLS_OpcionDato_IdOpcionDato");
+            InputParameterAdd.Varchar(objCommand, "idOpcionDato", valor);
+            return ExecuteEscalar(objCommand);
+        }
 
-        
     }
 }
