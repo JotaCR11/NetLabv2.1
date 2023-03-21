@@ -501,7 +501,7 @@ $(document).ready(function () {
                                                     if (r) {
                                                         //var xarchivo = $('#Archivo').val();
                                                         if (valcodigoOrden == "") {
-                                                            jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra '+ cCodigos +'?', 'Confirmar Registro', function (r) {
+                                                            jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos +'?', 'Confirmar Registro', function (r) {
                                                                 if (r) {
                                                                     dpUI.loading.start("Registrando Orden ...");
                                                                     $("#frmOrden").submit();
@@ -532,7 +532,7 @@ $(document).ready(function () {
                                             } else {
                                                 //var xarchivo = $('#Archivo').val();
                                                 if (valcodigoOrden == "") {
-                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + cCodigos + '?', 'Confirmar Registro', function (r) {
+                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + '?', 'Confirmar Registro', function (r) {
                                                         if (r) {
                                                             dpUI.loading.start("Registrando Orden ...");
                                                             $("#frmOrden").submit();
@@ -592,7 +592,7 @@ $(document).ready(function () {
                                             if (r) {
                                                 //var xarchivo = $('#Archivo').val();
                                                 if (valcodigoOrden == "") {
-                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra '+ cCodigos +'?', 'Confirmar Registro', function (r) {
+                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos +'?', 'Confirmar Registro', function (r) {
                                                         if (r) {
                                                             dpUI.loading.start("Registrando Orden ...");
                                                             $("#frmOrden").submit();
@@ -623,7 +623,7 @@ $(document).ready(function () {
                                     } else {
                                         //var xarchivo = $('#Archivo').val();
                                         if (valcodigoOrden == "") {
-                                            jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra '+ cCodigos +' ?', 'Confirmar Registro', function (r) {
+                                            jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos +' ?', 'Confirmar Registro', function (r) {
                                                 if (r) {
                                                     dpUI.loading.start("Registrando Orden ...");
                                                     $("#frmOrden").submit();
@@ -678,7 +678,7 @@ $(document).ready(function () {
                             jConfirm(respuesta, 'Alerta duplicidad', function (r) {
                                 if (r) {
                                     if (valcodigoOrden == "") {
-                                        jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + cCodigos + ' ?', 'Confirmar Registro', function (r) {
+                                        jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?', 'Confirmar Registro', function (r) {
                                             if (r) {
                                                 dpUI.loading.start("Registrando Orden ...");
                                                 $("#frmOrden").submit();
@@ -709,7 +709,7 @@ $(document).ready(function () {
                         } else {
                             //var xarchivo = $('#Archivo').val();
                             if (valcodigoOrden == "") {
-                                jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + cCodigos + ' ?', 'Confirmar Registro', function (r) {
+                                jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?', 'Confirmar Registro', function (r) {
                                     if (r) {
                                         dpUI.loading.start("Registrando Orden ...");
                                         $("#frmOrden").submit();
