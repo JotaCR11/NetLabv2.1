@@ -239,6 +239,7 @@
     <Compile Include="Controllers\RecepcionController.cs" />
     <Compile Include="Controllers\RecepcionMuestraKoboController.cs" />
     <Compile Include="Controllers\RedController.cs" />
+    <Compile Include="Controllers\RegistroPacienteController.cs" />
     <Compile Include="Controllers\ReporteController.cs" />
     <Compile Include="Controllers\ReporteMuestrasRecibidasINSCOVIDController.cs" />
     <Compile Include="Controllers\ReporteResultadosController.cs" />
@@ -4432,6 +4433,7 @@
     <Content Include="img\iconos_menu\consultas.png" />
     <Content Include="img\iconos_menu\control_calidad.png" />
     <Content Include="img\iconos_menu\default.png" />
+    <Content Include="img\iconos_menu\DNI.png" />
     <Content Include="img\iconos_menu\dog.ico" />
     <Content Include="img\iconos_menu\edicion.png" />
     <Content Include="img\iconos_menu\GeneradordeQR.png" />
@@ -4483,6 +4485,7 @@
     <Content Include="img\iconos_menu\reportes32.png" />
     <Content Include="img\iconos_menu\resultados_online.png" />
     <Content Include="img\iconos_menu\Semaforo.png" />
+    <Content Include="img\iconos_menu\sinDNI.png" />
     <Content Include="img\iconos_menu\TipodeMuestra.png" />
     <Content Include="img\iconos_menu\tubo.ico" />
     <Content Include="img\iconos_menu\users.ico" />
@@ -6394,6 +6397,7 @@
     <Content Include="Views\Entomologia\_RegistroRecepcionOrden.cshtml" />
     <Content Include="Views\Entomologia\_IdentifiicacionTaxonomica.cshtml" />
     <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\Index.cshtml" />
+
     <Content Include="Views\ValidacionResultados\_EditarPaciente.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\_EditarMaterialBioquimica.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\_MaterialesBioquimica.cshtml" />
@@ -6408,6 +6412,21 @@
     <Content Include="Views\PEED\BioquimicaClinica\IngresarResultadosBioquimica.cshtml" />
     <Content Include="Views\ReporteResultados\_InformeCitologia.cshtml" />
     <Content Include="Views\Vigilancia\Index.cshtml" />
+
+    <Content Include="Views\RegistroPaciente\Index.cshtml" />
+    <Content Include="Views\RegistroPaciente\BandejaCola.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\IngresarResultadosBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\RecepcionarPanelBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\ReporteResultadoBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_EditarMaterialBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_Editar_MaterialBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_Editar_Material_Evaluado_Bioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_Evaluaciones_Registradas_Bioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_MaterialBioquimica_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_MaterialesBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_Materiales_Evaluado_Bioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\_ReporteConstanciaBioquimica.cshtml" />
+
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

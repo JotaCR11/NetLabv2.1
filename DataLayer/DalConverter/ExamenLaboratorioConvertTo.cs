@@ -56,7 +56,8 @@ namespace DataLayer.DalConverter
                 NombreExamen = GetString(row,"nombre"), //GetExamen(row),
                 DiasEmision = GetIntNullable(row, "diasEmisionResultado"),
                 DiasEntrega = GetIntNullable(row, "diasEntregaResultado"),
-                Estado = GetInt(row, "estado")
+                Estado = GetInt(row, "estado")//,
+                //rutaSello = GetString(row, "rutaSello")
             };
         }
 

@@ -1795,6 +1795,7 @@ namespace DataLayer
                     InputParameterAdd.Int(objCommand, "RegistraryFinalizar", item.RegistroyFinalizacion);
                     InputParameterAdd.Int(objCommand, "idPlataforma", item.Plataforma);
                     InputParameterAdd.Int(objCommand, "idLaboratorioLogueado", idLaboratorioLogueado);
+                    InputParameterAdd.Varchar(objCommand, "ValorReferencia", item.ValorReferencia);
                     //InputParameterAdd.DateTime(objCommand, "fecharesultado", item.fecharesultado);
                     ExecuteNonQuery(objCommand);
                 }
@@ -3061,7 +3062,7 @@ namespace DataLayer
             var objCommand = GetSqlCommand("pNLI_OrdenMuestraRechazo");
             InputParameterAdd.Guid(objCommand, "idOrdenMuestraRecepcion", criterioRechazo.IdOrdenMuestraRecepcion);
             InputParameterAdd.Int(objCommand, "idCriterioRechazo", criterioRechazo.IdCriterioRechazo);
-            InputParameterAdd.Int(objCommand, "idUsuarioRegistro", criterioRechazo.IdUsuarioRegistro);
+            InputParameterAdd.Int(objCommand, "idUsuario", criterioRechazo.IdUsuarioRegistro);
             InputParameterAdd.Varchar(objCommand, "ObservacionRechazo", criterioRechazo.observacionrechazo);
             ExecuteNonQuery(objCommand);
         }

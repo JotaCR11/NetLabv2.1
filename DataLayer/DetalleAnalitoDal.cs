@@ -56,7 +56,8 @@ namespace DataLayer
                         codigoOpcion = Converter.GetString(row, "codigoOpcion"),
                         Metodos = GetAnalitosbyIdAnalito(Converter.GetGuid(row, "IdAnalito"), Converter.GetGuid(row, "idOrdenResultadoAnalito"), Converter.GetGuid(row, "idOrdenExamen"), idPlataforma),
                         IdOrdenExamen = Converter.GetGuid(row, "idOrdenExamen"),
-                        idSecuencia = Converter.GetInt(row,"idSecuen")
+                        idSecuencia = Converter.GetInt(row,"idSecuen"),
+                        ActivoValorReferencia = Converter.GetInt(row,"idEnfermedad")
                     }).ToList();
         }
         /// <summary>
@@ -167,7 +168,8 @@ namespace DataLayer
                         IdAnalitoOpcionParent = Converter.GetString(dr, "idOpcionParent").ToString().TrimEnd(),
                         Tipo = Converter.GetInt(dr, "tipo"),
                         idAnalitoCabeceraVariable = Converter.GetInt(dr, "idAnalitoCabeceraVariable"),
-                        visible = Converter.GetBool(dr, "visible")
+                        visible = Converter.GetBool(dr, "visible"),
+                        Unidad = Converter.GetString(dr,"Unidad")
                     }).ToList();
                 }
 

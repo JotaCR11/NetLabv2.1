@@ -20,7 +20,7 @@
             @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
 
             <div class="col-md-2">
-                <input class="form-control" type="text" name="nroDocumento" id="nroDocumento" required>
+                <input class="form-control" type="text" name="nroDocumento"  id="nroDocumento" required>
                 @Html.Hidden("idPaciente")
 
                 <input type="hidden" id="hddValidacion" name="hddValidacion" value="" />
@@ -177,7 +177,7 @@
         <div class="form-group">
             @Html.Label("Nro de Oficio:", new { @class = "control-label col-md-2" })
             <div class="col-md-4">
-                <input type="text" id="nroOficio" name="nroOficio" class="form-control" required />
+                <input type="text" id="nroOficio" name="nroOficio" class="form-control" />
             </div>
         </div>
         <div class="form-group">
@@ -261,8 +261,13 @@
             @Html.Label("Lugar de Toma de Muestra:", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-2">
                 @*<input type="text" id="LugarMuestra" name="LugarMuestra" class="form-control" />*@
-                <select id="LugarMuestra" name="LugarMuestra" class = "form-control">
+                <select id="LugarMuestra" name="LugarMuestra" class="form-control">
                     <option value="Parque de la Exposición">Parque de la Exposición</option>
+                    <option value="CC Plaza Lima Sur">CC Plaza Lima Sur</option>
+                    <option value="Playa Miller - ESSALUD">Playa Miller - ESSALUD</option>
+                    <option value="San Miguel - ESSALUD">San Miguel - ESSALUD</option>
+                    <option value="San Borja - ESSALUD">San Borja - ESSALUD</option>
+                    <option value="Parque Polonia - ESSALUD">Parque Polonia - ESSALUD</option>
                 </select>
             </div>
             @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
@@ -659,16 +664,18 @@
                             $('#lblProvinciaReniec').text(rdata.UbigeoReniec.Provincia);
                             $('#lblDistritoReniec').text(rdata.UbigeoReniec.Distrito);
                             $('#lblDireccionReniec').text(rdata.DireccionReniec);
-
-                            $('#nroDocumento').attr('readonly', true);
-                            $('#nombres').attr('readonly', true);
-                            $('#apePaterno').attr('readonly', true);
-                            $('#apeMaterno').attr('readonly', true);
-                            $('#fechaNacimiento').attr('readonly', true);
-                            $('#tipoDocumento').prop('disabled', 'disabled');
-                            $('#nroDocumento').attr('readonly', true);
-                            $("#btnLimpiar").attr('readonly', false);
-                            $("#btnValidar").attr('readonly', true);
+                            if (rdata.cola == 0) {
+                                $('#nroDocumento').attr('readonly', true);
+                                $('#nombres').attr('readonly', true);
+                                $('#apePaterno').attr('readonly', true);
+                                $('#apeMaterno').attr('readonly', true);
+                                $('#fechaNacimiento').attr('readonly', true);
+                                $('#tipoDocumento').prop('disabled', 'disabled');
+                                $('#nroDocumento').attr('readonly', true);
+                                $("#btnLimpiar").attr('readonly', false);
+                                $("#btnValidar").attr('readonly', true);
+                            }
+                            
 
                             if (rdata.Genero == 1) {
                                 $('#lblGenero').text("MASCULINO");

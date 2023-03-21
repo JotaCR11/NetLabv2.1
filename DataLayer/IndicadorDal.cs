@@ -29,13 +29,11 @@ namespace DataLayer
             var OportunidadResultadoNominalList = new List<OportunidadLaboratorioNominal>();
             var OportunidadResultadoAnteriorList = new List<OportunidadResultado>();
 
-
             DataSet ds = ExecuteDataSet(objCommand);
             int totalTables = ds.Tables.Count;
             DataTable dt = ds.Tables[0];
             DataTable dt1 = ds.Tables[1];
             DataTable dt2 = null;
-            
             foreach (DataRow row in dt.Rows)
             {
                 OportunidadResultadoList.Add(new OportunidadResultado

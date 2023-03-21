@@ -152,5 +152,36 @@ namespace DataLayer
 
             return listaExamen;
         }
+
+        public void InsertExamenEstablecimientoSello(string examenes, int idLaboratorio, string rutaSello, Guid nombreArchivo, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLI_InsertExamenEstablecimientoSello");
+
+            InputParameterAdd.Varchar(objCommand, "idExamen", examenes);
+            InputParameterAdd.Int(objCommand, "idLaboratorio", idLaboratorio);
+            InputParameterAdd.Varchar(objCommand, "rutaSello", rutaSello);
+            InputParameterAdd.Guid(objCommand, "nombreArchivo", nombreArchivo);
+            InputParameterAdd.Int(objCommand, "idUsuarioRegistro", idUsuario);
+            DataTable dataExamen = Execute(objCommand);
+            //if (dataExamen.Rows.Count == 0)
+            //    return null;
+
+            //List<ExamenLaboratorio> listaExamen = new List<ExamenLaboratorio>();
+            //foreach (DataRow row in dataExamen.Rows)
+            //{
+            //    ExamenLaboratorio examen = new ExamenLaboratorio
+            //    {
+            //        IdExamen = Converter.GetGuid(row, "idExamen"),
+            //        IdLaboratorio = Converter.GetInt(row, "idEstablecimiento"),
+            //        NombreExamen = Converter.GetString(row, "nombre"),
+            //        DiasEmision = Converter.GetInt(row, "diasEmisionResultado"),
+            //        DiasEntrega = Converter.GetInt(row, "diasEntregaResultado"),
+            //        rutaSello = Converter.GetString(row, "rutaSello")
+            //    };
+            //    listaExamen.Add(examen);
+            //}
+
+            //return listaExamen;
+        }
     }
 }

@@ -382,6 +382,7 @@ $(document).ready(function () {
         var jsonvalues = [];
         var selectItemValues = [];
         var observaciones = [];
+        var ValoresReferencia = [];
         var metodos = [];
         var val1 = 0;
         var val2 = 0;
@@ -411,6 +412,10 @@ $(document).ready(function () {
         
         $.each(document.getElementsByClassName("observacion"), function (i, item) {
             observaciones.push({ "IdOrdenResultadoAnalito": item.dataset.idordenresultadoanalito, "ObservacionContent": item.value });
+        });
+
+        $.each(document.getElementsByClassName("ValorReferencia"), function (i, item) {
+            ValoresReferencia.push({ "IdOrdenResultadoAnalito": item.dataset.idordenresultadoanalito, "ValorReferenciaContent": item.value });
         });
 
         $.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
@@ -491,6 +496,7 @@ $(document).ready(function () {
         document.getElementById("jsonvalues").value = JSON.stringify(jsonvalues);
         document.getElementById("observacionesjsonvalues").value = JSON.stringify(observaciones);
         document.getElementById("metodosjsonvalues").value = JSON.stringify(metodos);
+        document.getElementById("valoresReferenciajsonvalues").value = JSON.stringify(ValoresReferencia);
         console.log(observaciones);
 
         var ok = false;
@@ -526,6 +532,7 @@ $(document).ready(function () {
         var jsonvalues = [];
         var selectItemValues = [];
         var observaciones = [];
+        var ValoresReferencia = [];
         var metodos = [];
         $.each(document.getElementsByClassName("classSelect"), function (i, item) {
             if (!item.value) {
@@ -546,6 +553,10 @@ $(document).ready(function () {
 
         $.each(document.getElementsByClassName("observacion"), function (i, item) {
             observaciones.push({ "IdOrdenResultadoAnalito": item.dataset.idordenresultadoanalito, "ObservacionContent": item.value });
+        });
+
+        $.each(document.getElementsByClassName("ValorReferencia"), function (i, item) {
+            ValoresReferencia.push({ "IdOrdenResultadoAnalito": item.dataset.idordenresultadoanalito, "ValorReferenciaContent": item.value });
         });
 
         $.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
@@ -608,6 +619,7 @@ $(document).ready(function () {
         document.getElementById("jsonvalues").value = JSON.stringify(jsonvalues);
         document.getElementById("observacionesjsonvalues").value = JSON.stringify(observaciones);
         document.getElementById("metodosjsonvalues").value = JSON.stringify(metodos);
+        document.getElementById("valoresReferenciajsonvalues").value = JSON.stringify(ValoresReferencia);
         console.log(observaciones);
 
         var ok = false;
@@ -1370,8 +1382,15 @@ function crearVista(rpta) {
             contenido += lista[i]["Unidad"];
             contenido += "</td>";
             contenido += "<td>";
-            contenido += lista[i]["ValorReferencia"];
-            contenido += "</td>";
+            //contenido += lista[i]["ValorReferencia"];
+            //contenido += "</td>";
+            contenido += "<input type='text' name='ValorReferencia[]' class='form-control input ValorReferencia' value= '";
+            contenido += lista[i]["ValorReferencia"] == '' ? "" : lista[i]["ValorReferencia"];
+            contenido += "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + "'";
+            if (lista[i]["ActivoValorReferencia"] == '0') {
+                contenido += " readonly";
+            }
+            contenido += "></td>";  
             contenido += "</tr>";
             //}
         }

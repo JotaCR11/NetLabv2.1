@@ -29,5 +29,6 @@ namespace Model
         public string[] idPlataforma { get; set; }
         public bool visible { get; set; }
         public int estadoOpcionResultado { get; set; }
+        public string Unidad { get; set; }
     }
 }

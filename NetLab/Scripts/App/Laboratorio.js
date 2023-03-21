@@ -32,32 +32,32 @@
 
 function openExistingHandler() {
 
-    $(document).on("click", ".openDialog", function () {
-        var url = $(this).attr("href");
-        $("#dialog-edit").dialog({
-            title: "Crear EESS/LAB",
-            autoOpen: false,
-            resizable: false,
-            height: 560,
-            width: 600,
-            show: { effect: "drop", direction: "up" },
-            modal: true,
-            draggable: true,
-            open: function () {
-                $(this).load(url, function () {
-                    agregarcombosPopup();
-                });
-                fileValidationHandler("logo", "divFileLogo");
-                fileValidationHandler("sello", "divFileSello");
-            },
-            close: function () {
-                $(this).dialog("close");
-            }
-        });
+    //$(document).on("click", ".openDialog", function () {
+    //    var url = $(this).attr("href");
+    //    $("#dialog-edit").dialog({
+    //        title: "Crear EESS/LAB",
+    //        autoOpen: false,
+    //        resizable: false,
+    //        height: 560,
+    //        width: 600,
+    //        show: { effect: "drop", direction: "up" },
+    //        modal: true,
+    //        draggable: true,
+    //        open: function () {
+    //            $(this).load(url, function () {
+    //                agregarcombosPopup();
+    //            });
+    //            fileValidationHandler("logo", "divFileLogo");
+    //            fileValidationHandler("sello", "divFileSello");
+    //        },
+    //        close: function () {
+    //            $(this).dialog("close");
+    //        }
+    //    });
 
-        $("#dialog-edit").dialog("open");
-        return false;
-    });
+    //    $("#dialog-edit").dialog("open");
+    //    return false;
+    //});
 }
 
 function agregarcombosPopup() {

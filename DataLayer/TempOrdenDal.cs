@@ -122,7 +122,7 @@ namespace DataLayer
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
             InputParameterAdd.Varchar(objCommand, "codificacion", codificacion);
             InputParameterAdd.Int(objCommand, "idusuario", idusuario);
-            InputParameterAdd.Int(objCommand, "idEstablecimientoEnvio", 0);
+            InputParameterAdd.Int(objCommand, "idEstablecimientoEnvio", idEstablecimientoEnvio);
             InputParameterAdd.Int(objCommand, "idEstablecimientoOrigen", idEstablecimientoOrigen);
             InputParameterAdd.Varchar(objCommand, "fechaRecepcionRomINS", fechaRecepcionRomINS.Substring(0, 10).ToString());
             InputParameterAdd.Varchar(objCommand, "fechaObtencion", fechaObtencion.Substring(0, 10).ToString());

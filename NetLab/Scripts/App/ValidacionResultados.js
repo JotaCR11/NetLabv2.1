@@ -105,13 +105,20 @@ function crearVista(rpta) {
                 var inputType = tipo == 1 ? "text" : "number";
                 var valueInput = todosResultados.filter(v => v.Id == lista[i]["IdOrdenResultadoAnalito"]);
                 contenido += "<input type='text'  class='form-control resultadoAnalito classInput" + inputType + "' data-idordenexamen='";
-                contenido += lista[i]["IdOrdenExamen"] + "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + " data-optid='";
+                contenido += lista[i]["IdOrdenExamen"] + "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + "' data-optid='";
                 contenido += lista[i]["IdOrdenResultadoAnalito"];
+                console.log(lista[i]["IdOrdenResultadoAnalito"]);
+                contenido += "' data-analitoid='";
+                contenido += lista[i]["IdAnalito"];
                 if (valueInput && valueInput.length > 0) {
                     contenido += "' value='";
                     contenido += valueInput[0].Value;
                 }
                 contenido += "' />";
+                console.log(contenido);
+                if (inputType == "number") {
+                    triggernumber = true;
+                }
             }
             if (tipo == 2) {
                 triggerDatepicker = true;
@@ -1175,6 +1182,8 @@ $("#dialog-edit").on("click", "#lnkRegistrarResultados", function (e) {
     var jsonvalues = [];
     var selectItemValues = [];
     var observaciones = [];
+    var ValoresReferencia = [];
+    var metodos = [];
     $.each(document.getElementsByClassName("classSelect"), function (i, item) {
         jsonvalues.push({ "Tipo": "combo", "Id": item.id, "Value": item.value, "AnalitoId": item.dataset.analitoid, "IdOrdenExamen": item.dataset.idordenexamen, "IdOrdenResultadoAnalito": item.dataset.idordenresultadoanalito });
     });
@@ -1187,6 +1196,14 @@ $("#dialog-edit").on("click", "#lnkRegistrarResultados", function (e) {
 
     $.each(document.getElementsByClassName("observacion"), function (i, item) {
         observaciones.push({ "IdOrdenResultadoAnalito": item.dataset.idordenresultadoanalito, "ObservacionContent": item.value });
+    });
+
+    $.each(document.getElementsByClassName("ValorReferencia"), function (i, item) {
+        ValoresReferencia.push({ "IdOrdenResultadoAnalito": item.dataset.idordenresultadoanalito, "ValorReferenciaContent": item.value });
+    });
+
+    $.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
+        metodos.push({ "IdOrdenResultadoAnalito": item.id, "Metodo": item.value, "Plataforma": $("select[data-ora='" + item.id + "']").val() });
     });
 
     $.each(document.getElementsByClassName("classInputtext"), function (i, item) {
@@ -1209,6 +1226,8 @@ $("#dialog-edit").on("click", "#lnkRegistrarResultados", function (e) {
 
     document.getElementById("jsonvalues").value = JSON.stringify(jsonvalues);
     document.getElementById("observacionesjsonvalues").value = JSON.stringify(observaciones);
+    document.getElementById("metodosjsonvalues").value = JSON.stringify(metodos);
+    document.getElementById("valoresReferenciajsonvalues").value = JSON.stringify(ValoresReferencia);
     var ok = false;
 
     $.each($("input[name='resultados']:checked"), function () {
