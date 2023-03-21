@@ -142,7 +142,6 @@
     <Compile Include="Local.cs" />
     <Compile Include="MicroRed.cs" />
     <Compile Include="MicroRedMant.cs" />
-    <Compile Include="ModuloVigilancia\Vigilancia.cs" />
     <Compile Include="MuestraPreRecepcion.cs" />
     <Compile Include="MuestraResultado.cs" />
     <Compile Include="MuestrasODKCoronavirus.cs" />

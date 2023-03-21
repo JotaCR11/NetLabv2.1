@@ -225,7 +225,6 @@
     <Compile Include="Controllers\MaterialController.cs" />
     <Compile Include="Controllers\DetalleCatalogoController.cs" />
     <Compile Include="Controllers\MicroRedController.cs" />
-    <Compile Include="Controllers\Modulos\VigilanciaController.cs" />
     <Compile Include="Controllers\MuestraCodificacionController.cs" />
     <Compile Include="Controllers\MuestrasOdkCollectController.cs" />
     <Compile Include="Controllers\OrdenCovidController.cs" />
@@ -5883,6 +5882,17 @@
     <Content Include="Views\RecepcionMuestraKobo\Index.cshtml" />
     <Content Include="Views\ReporteResultados\PrintFooter.html" />
     <Content Include="Views\ReporteResultados\PrintHeader.html" />
+    <Content Include="Views\ValidacionResultados\Blank.cshtml" />
+    <Content Include="Views\ValidacionResultados\DetalleAnalito.cshtml" />
+    <Content Include="Views\ValidacionResultados\DetalleResultadoAnalisis.cshtml" />
+    <Content Include="Views\ValidacionResultados\Index.cshtml" />
+    <Content Include="Views\ValidacionResultados\IngresarResultadosVerificador.cshtml" />
+    <Content Include="Views\ValidacionResultados\SeleccionarAPVerificador.cshtml" />
+    <Content Include="Views\ValidacionResultados\Update.cshtml" />
+    <Content Include="Views\ValidacionResultados\ValidarResultados.cshtml" />
+    <Content Include="Views\ValidacionResultados\ValidarResultadosPendientes.cshtml" />
+    <Content Include="Views\ValidacionResultados\_EditarEESSOrigen.cshtml" />
+    <Content Include="Views\ValidacionResultados\_EditarPaciente.cshtml" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -5995,8 +6005,6 @@
     <Content Include="Views\Establecimiento\EstablecimientoPlantilla.cshtml" />
     <Content Include="Views\Establecimiento\_AgregarEstablecimiento.cshtml" />
     <Content Include="Views\Plantilla\MuestraPlantilla.cshtml" />
-    <Content Include="Views\ValidacionResultados\Index.cshtml" />
-    <Content Include="Views\ValidacionResultados\ValidarResultados.cshtml" />
     <Content Include="Views\Plantilla\_NuevaMuestra.cshtml" />
     <Content Include="Views\Plantilla\_Examen.cshtml" />
     <Content Include="Views\Plantilla\_Muestra.cshtml" />
@@ -6006,7 +6014,6 @@
     <Content Include="Views\Orden\_TblMaterialReferenciar.cshtml" />
     <Content Include="Views\LiberacionResultados\Index.cshtml" />
     <Content Include="Views\LiberacionResultados\LiberarResultados.cshtml" />
-    <Content Include="Views\ValidacionResultados\Update.cshtml" />
     <Content Include="Views\LiberacionResultados\Update.cshtml" />
     <Content Include="Views\Laboratorio\_EditarLaboratorio.cshtml" />
     <Content Include="Views\CriterioRechazo\Index.cshtml" />
@@ -6077,14 +6084,12 @@
     <Content Include="Views\Orden\_NoAgregado.cshtml" />
     <Content Include="Views\ReporteResultados\Index_Old.cshtml" />
     <Content Include="Views\ReporteResultados\ResumenPorExamen.cshtml" />
-    <Content Include="Views\ValidacionResultados\DetalleAnalito.cshtml" />
     <Content Include="Views\OrdenMuestra\BusquedaMuestraReferenciar.cshtml" />
     <Content Include="Views\Login\SelectLocal.cshtml" />
     <Content Include="Views\Datos\_EditarOpcion.cshtml" />
     <Content Include="Views\CatalogoOffline\Index.cshtml" />
     <Content Include="Views\CatalogoOffline\DetalleCatalogoOffline.cshtml" />
     <Content Include="Views\Login\NuevaContrasena.cshtml" />
-    <Content Include="Views\ValidacionResultados\ValidarResultadosPendientes.cshtml" />
     <Content Include="Views\Examen\ExamenMetodo.cshtml" />
     <Content Include="Views\Examen\_AgregarMetodo.cshtml" />
     <Content Include="Views\ResultadosAnalisis\RecepcionPendiente.cshtml" />
@@ -6123,16 +6128,12 @@
     <Content Include="Views\Reporte\_ChartResult.cshtml" />
     <Content Include="Views\Reporte\_RadarChartResult.cshtml" />
     <Content Include="Views\Reporte\_PieChartResult.cshtml" />
-    <Content Include="Views\ValidacionResultados\Blank.cshtml" />
-    <Content Include="Views\ValidacionResultados\IngresarResultadosVerificador.cshtml" />
-    <Content Include="Views\ValidacionResultados\SeleccionarAPVerificador.cshtml" />
     <Content Include="Views\Orden\_TblOrdenMuestraShow.cshtml" />
     <Content Include="Views\Shared\_ddlDisa.cshtml" />
     <Content Include="Views\Shared\_ddlEstablecimiento.cshtml" />
     <Content Include="Views\Shared\_ddlInstitucion.cshtml" />
     <Content Include="Views\Shared\_ddlMicroRed.cshtml" />
     <Content Include="Views\Shared\_ddlRed.cshtml" />
-    <Content Include="Views\ValidacionResultados\DetalleResultadoAnalisis.cshtml" />
     <Content Include="Views\Muestra\ExporttPDF.cshtml" />
     <Content Include="Views\Muestra\PDFCodigos.cshtml" />
     <Content Include="Views\ResultadosAnalisis\_FormPopupEnfermedadExamen.cshtml" />
@@ -6372,7 +6373,6 @@
     <Content Include="Views\PeedMediosTBC\_RegistrarEnvioMedios.cshtml" />
     <Content Include="Views\GestionPersonal\Programacion\index.cshtml" />
     <Content Include="Views\ConsultaResultados\ConsultaResultadosPlanillaINS.cshtml" />
-    <Content Include="Views\ValidacionResultados\_EditarEESSOrigen.cshtml" />
     <Content Include="Views\ResultadosAnalisis\RecepcionValidaciónMuestras.cshtml" />
     <Content Include="Views\ResultadosAnalisis\RegistroResultadoAnalista.cshtml" />
     <Content Include="Views\SolicitudExamen\NuevoPaciente.cshtml" />
@@ -6397,8 +6397,6 @@
     <Content Include="Views\Entomologia\_RegistroRecepcionOrden.cshtml" />
     <Content Include="Views\Entomologia\_IdentifiicacionTaxonomica.cshtml" />
     <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\Index.cshtml" />
-
-    <Content Include="Views\ValidacionResultados\_EditarPaciente.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\_EditarMaterialBioquimica.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\_MaterialesBioquimica.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\_MaterialBioquimica_SoloLectura.cshtml" />
@@ -6411,8 +6409,6 @@
     <Content Include="Views\PEED\BioquimicaClinica\RecepcionarPanelBioquimica.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\IngresarResultadosBioquimica.cshtml" />
     <Content Include="Views\ReporteResultados\_InformeCitologia.cshtml" />
-    <Content Include="Views\Vigilancia\Index.cshtml" />
-
     <Content Include="Views\RegistroPaciente\Index.cshtml" />
     <Content Include="Views\RegistroPaciente\BandejaCola.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\IngresarResultadosBioquimica.cshtml" />
@@ -6426,7 +6422,6 @@
     <Content Include="Views\PEED\BioquimicaClinica\_MaterialesBioquimica.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\_Materiales_Evaluado_Bioquimica.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\_ReporteConstanciaBioquimica.cshtml" />
-
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
