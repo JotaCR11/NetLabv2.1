@@ -1,0 +1,243 @@
+﻿@* Descripción: Vista para mostrar y editar la informacion del examen por enfermedad.
+    Author: Terceros.
+    Fecha Creacion: 26/01/2023
+*@
+@model IEnumerable<Model.OrdenExamen>
+
+<style type="text/css">
+    .enfermedad {
+        width: 60px;
+        height: 30px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .chosen-container, .chosen-container-single{
+        width: 500px !important;
+    }
+</style>
+
+@*<table class="table" width="1200">
+        <tr>
+            <th width="200">Enfermedad</th>
+            <th width="400">Examen</th>
+            <th width="300">Tipos de Muestra</th>
+            <th width="50">Editar</th>
+        </tr>
+
+        @if (Model != null)
+        {
+
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.Raw(item.Enfermedad.nombre)
+
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Examen.nombre)
+                    </td>
+                    <td>
+                        @{
+                            String enfermedadExamenStr = "";
+                            String idTipoMuestra = "";
+                         }
+                        @foreach (Model.OrdenMuestra itemMuestra in item.ordenMuestraList)
+                        {
+                            //Juan Muga - inicio
+                            enfermedadExamenStr = enfermedadExamenStr + (itemMuestra.TipoMuestra == null ? string.Empty : itemMuestra.TipoMuestra.nombre) + ", ";
+                            //Juan Muga - fin
+                            idTipoMuestra = itemMuestra.TipoMuestra.idTipoMuestra.ToString();
+                        }
+                        @{enfermedadExamenStr = enfermedadExamenStr.Substring(0, enfermedadExamenStr.Length - 2); }
+                        @Html.Raw(enfermedadExamenStr)
+
+                    </td>
+                    <td>
+                        <button id="EditarExamen" class="btn btn-default btn-block fa fa-pencil-square-o "></button>
+                    </td>
+                </tr>
+                <tbody class="table">
+                    <tr>
+                        <th width="300">Enfermedad</th>
+                        <th width="500">Examen</th>
+                        <th width="400">Tipos de Muestra</th>
+                    </tr>
+                    <tr>
+                        <td width="300">@Html.Raw(item.Enfermedad.nombre)</td>
+                        <td width="500">
+                            @Html.TextBox("Examen", "", new { @class = "form-control" })
+                            @Html.Hidden("idExamen", "")
+                        </td>
+                        <td>@Html.Raw(item.Enfermedad.nombre)</td>
+                    </tr>
+                </tbody>
+            }
+        }
+    </table>*@
+
+<div id="DivTabla" class="table-responsive">
+    <table class="table" id="orden">
+        <tr>
+            <th width="300">Enfermedad</th>
+            <th width="300">Examen</th>
+            <th width="300">Tipos de Muestra</th>
+            <th>Editar</th>
+        </tr>
+        @{
+            foreach (var item in Model)
+            {
+
+                <tbody class="table">
+                    <tr>
+                        @{var nombreEnfermedad = item.Enfermedad.Snomed + " - " + item.Enfermedad.nombre;}
+                        <td>@Html.Raw(nombreEnfermedad)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Examen.nombre)</td>
+                        <td>
+                            @{String enfermedadExamenStr = ""; }
+                            @foreach (Model.OrdenMuestra itemMuestra in item.ordenMuestraList)
+                            {
+                                enfermedadExamenStr = enfermedadExamenStr + (itemMuestra.TipoMuestra == null ? string.Empty : itemMuestra.TipoMuestra.nombre) + ", ";
+                            }
+                            @{enfermedadExamenStr = enfermedadExamenStr.Substring(0, enfermedadExamenStr.Length - 2); }
+                            @Html.Raw(enfermedadExamenStr)
+                        </td>
+                        <td align="center">
+                            @if (item.estatusE == 7)
+                            {
+                                <img src="~/img/pencil.png" style="cursor:pointer" idOrdenExamen="@item.idOrdenExamen" idenfermedad="@item.Enfermedad.idEnfermedad" />
+                            }
+
+                        </td>
+                    </tr>
+                    <tr id="fila-@item.idOrdenExamen" style="display: none;">
+                        <td colspan="2">
+                            <div id="dvPopupExamen" style="float: left; width: 500px !important;">
+                                <select id="EditExam-@item.idOrdenExamen" name="EditExam" class="form-control input-sm idexamen2" data-idordenexamen="@item.idOrdenExamen" data-idenfermedad="@item.Enfermedad.idEnfermedad">
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                        </td>
+                        <td>
+                            <div id="ddlTipoMuestra">
+                                <select id="cmbTipoMuestra" name="cmbTipoMuestra" class="form-control tipoMx-@item.idOrdenExamen">
+                                    <option value="">Seleccione tipo de muestra</option>
+                                </select>
+                            </div>
+                        </td>
+                        
+                    </tr>
+                </tbody>
+            }
+        }
+    </table>
+</div>
+<br />
+
+<script type="text/javascript">
+
+    function CargarSelectorExamen(idordenexamen, idenfermedad) {
+        var idselector = "#EditExam-" + idordenexamen;
+         $(idselector).ajaxChosen({
+                dataType: "json",
+                type: "POST",
+                minTermLength: 3,
+                afterTypeDelay: 300,
+                cache: false,
+                url: URL_BASE + "Orden/GetExamenes?genero=3&idenfermedad=" + idenfermedad
+            }, {
+                loadingImg: URL_BASE + "Content/images/loading.gif"
+            }, {
+                placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias"
+         });
+
+        $(".idexamen2").change(function (e) {
+            debugger;
+            var idExmn = $(this).val();
+            var idordenexamn = $(this).data("idordenexamen");
+            var muestrasId = ".tipoMx-" + idordenexamn;
+            console.log("idExmn", idExmn);
+            $.ajax({
+                url: URL_BASE + "Orden/GetTipoMuestrasPorExamen",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idExamen: idExmn },
+                success: function (response) {
+                    var contenido = '';
+                    for (var i = 0; i < response.length; i++) {
+                        contenido += "<option value='" + response[i].idTipoMuestra + "'>" + response[i].nombre + "</option>";
+                    }
+                    $(muestrasId).html(contenido);
+                }
+            });
+        });
+    }
+
+    $(function () {
+        debugger;
+        $("#orden tbody img").click(function () {
+            var idOrdenExamen = $(this).attr("idOrdenExamen");
+            var idEnfermedad = $(this).attr("idenfermedad");
+            CargarSelectorExamen(idOrdenExamen, idEnfermedad);
+            var fila = $("#fila-" + idOrdenExamen);
+            if (fila.css("display") == "none") {
+                fila.css("display", "table-row");
+                $(this).attr("src", "@Url.Content("~/img/remove.png")");
+            } else {
+                fila.css("display", "none");
+                $(this).attr("src", "@Url.Content("~/img/pencil.png")");
+            }
+        });
+
+        //$(".idexamen2").click(function (e) {
+
+            //var idordenexamn = $(this).data("idordenexamen");
+            //var idEnfermedad = $(this).data("idenfermedad");
+            //var idselector = "#EditExam-" + idordenexamn;
+
+            //$(idselector).ajaxChosen({
+            //    dataType: "json",
+            //    type: "POST",
+            //    minTermLength: 3,
+            //    afterTypeDelay: 300,
+            //    cache: false,
+            //    url: URL_BASE + "Orden/GetExamenes?genero=3&idenfermedad=" + idEnfermedad
+            //}, {
+            //    loadingImg: URL_BASE + "Content/images/loading.gif"
+            //}, {
+            //    placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias"
+            //});
+        //}).change(function () {
+        //$(".idexamen2").change(function (e) {
+        //    debugger;
+        //    var idExmn = $(this).val();
+        //    var idordenexamn = $(this).data("idordenexamen");
+        //    var muestrasId = ".tipoMx-" + idordenexamn;
+        //    console.log("idExmn", idExmn);
+        //    $.ajax({
+        //        url: URL_BASE + "Orden/GetTipoMuestrasPorExamen",
+        //        type: 'GET',
+        //        contentType: 'application/json',
+        //        data: { idExamen: idExmn },
+        //        success: function (response) {
+        //            var contenido = '';
+        //            for (var i = 0; i < response.length; i++) {
+        //                contenido += "<option value='" + response[i].idTipoMuestra + "'>" + response[i].nombre + "</option>";
+        //            }
+        //            $(muestrasId).html(contenido);
+        //        }
+        //    });
+        //});
+            //$(".tipoMx").ajaxChosen({
+            //    dataType: "json",
+            //    type: "POST",
+            //    minTermLength: 3,
+            //    afterTypeDelay: 300,
+            //    cache: false,
+            //    url: URL_BASE + "Orden/GetTipoMuestrasPorExamen?idExamen=" + idExmn
+            //});
+    //    });
+    });
+</script>

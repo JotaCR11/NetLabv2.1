@@ -357,6 +357,22 @@ namespace BusinessLayer
 
                     }
                 }
+                //Update OrdenExamen
+                if (orden.cmbTipoMuestra.Any(x => x != 0))
+                {
+                    var newOrdenExamen = new OrdenExamen();
+                    for (int i = 0; i < orden.ordenExamenList.Count; i++)
+                    {
+                        if (orden.cmbTipoMuestra[i] != 0)
+                        {
+                            newOrdenExamen.idOrdenExamen = orden.ordenExamenList[i].idOrdenExamen;
+                            newOrdenExamen.idOrdenExamen = orden.EditExam[i];
+                            newOrdenExamen.IdTipoMuestra = orden.cmbTipoMuestra[i];
+                            newOrdenExamen.IdUsuarioEdicion = orden.IdUsuarioEdicion;
+                            ordenDal.UpdateExamenTipoMuestra(newOrdenExamen);
+                        }
+                    }
+                }
             }
             else
             {

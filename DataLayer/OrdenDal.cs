@@ -3796,5 +3796,15 @@ namespace DataLayer
             return table;
         }
         #endregion
+
+        public void UpdateExamenTipoMuestra(OrdenExamen ordenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLU_UpdateExamenTipoMuestra");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", ordenExamen.idOrdenExamen);
+            InputParameterAdd.Guid(objCommand, "idExamen", ordenExamen.idExamen);
+            InputParameterAdd.Int(objCommand, "idTipoMuestra", ordenExamen.IdTipoMuestra);
+            InputParameterAdd.Int(objCommand, "IdUsuarioEdicion", ordenExamen.IdUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+        }
     }
 }
