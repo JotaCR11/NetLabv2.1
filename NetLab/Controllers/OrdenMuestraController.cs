@@ -228,14 +228,15 @@ namespace NetLab.Controllers
         /// <param name="genero"></param>
         /// <returns>, string CodigoOrdenMuestraRecepcion</returns>
         [HttpGet]
-        public ActionResult RecepcionarMuestra(string id, string codigo)
+        public ActionResult RecepcionarMuestra(string id, string codigo, string nroOficio )
         {
             var idOrdenG = Guid.Parse(id);
 
             var orden = new Orden
             {
                 genero = 3,
-                codigoOrden = codigo
+                codigoOrden = codigo,
+                nroOficio = nroOficio
             };
 
             var ordenMuestraBl = new OrdenMuestraBl();
@@ -416,7 +417,6 @@ namespace NetLab.Controllers
             var listaRechazosRegistrar = new List<List<CriterioRechazo>>();
             Orden _orden = new Orden() {
                 idOrden = Guid.Parse(id),
-                fechaIngresoINS = fechaRom,
                 fechaReevaluacionFicha = fechaReeval,
                 nroOficio = nroOficio,
                 idEstablecimientoEnvio = int.Parse(string.IsNullOrEmpty(hddDatoEESSEnvio) ? "0" : hddDatoEESSEnvio)
@@ -536,8 +536,7 @@ namespace NetLab.Controllers
                         else
                         {
                             correo.EnviarCorreo(destinatario, asunto, contenido);
-                        }
-                        
+                        }                        
 
                         if (usuario.Celular != null || usuario.Celular != "")
                         {
@@ -809,7 +808,6 @@ namespace NetLab.Controllers
             orden.idOrden = Guid.Parse(id);
 
             return View(orden);
-
         }
 
         /// <summary>

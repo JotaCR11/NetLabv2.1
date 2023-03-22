@@ -618,6 +618,7 @@ function validaDatos(id) {
             }
             break;
         case "7":
+            debugger;
             for (var i = 0; i < listaValidaDatos.length; i++) {              
 
                 var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == listaValidaDatos[i].tipoExamen); 
@@ -645,9 +646,9 @@ function validaDatos(id) {
                         }
                     }
                 }
-                else {
-                    mensaje = 'No cumple con requisitos para la generar la solicitud.'
-                }
+                //else {
+                //    mensaje = 'No cumple con requisitos para la generar la solicitud.'
+                //}
             }
             break;      
     }

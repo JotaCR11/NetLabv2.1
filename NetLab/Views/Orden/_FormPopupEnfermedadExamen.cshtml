@@ -167,6 +167,20 @@
                 <span>*</span>
             </div>
         </div>
+        @if (ViewBag.DesdeVerificado != null && ViewBag.DesdeVerificado)
+        {
+            <div class="divRow">
+                <div style="float: left">
+                    @Html.Label("NroOficio", "Nro Oficio:", new { @class = "labelPopup" })
+                </div>
+                <div style="float: left; width: 300px">
+                    <input type="text" name="nroOficio" id="nroOficio" class="form-control" />
+                </div>
+                <div class="obligatorio">
+                    <span>*</span>
+                </div>
+            </div>
+        }
     </div>
     <!--Material-->
     @*JRCR-REQ01*@

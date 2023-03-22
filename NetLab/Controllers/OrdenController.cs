@@ -2537,43 +2537,59 @@ namespace NetLab.Controllers
                                 ordenDatoClinico.ValorString = !checkNoPrecisaBoolean ? formValue : string.Empty;
                             }
                             //Juan Muga - inicio - 01/10/2018
-                            int Proyecto = Request.Form["Proyecto.IdProyecto"] == null ? 0 : int.Parse(Request.Form["Proyecto.IdProyecto"]);
-                            if (ordenDatoClinico.Dato.Obligatorio && String.IsNullOrEmpty(formValue) &&
-                                (ordenDatoClinico.Dato.idProyecto == Proyecto || ordenDatoClinico.Dato.idProyecto == 0))
+                            //int Proyecto = Request.Form["Proyecto.IdProyecto"] == null ? 0 : int.Parse(Request.Form["Proyecto.IdProyecto"]);
+                            //if (ordenDatoClinico.Dato.Obligatorio && String.IsNullOrEmpty(formValue) &&
+                            //    (ordenDatoClinico.Dato.idProyecto == Proyecto || ordenDatoClinico.Dato.idProyecto == 0))
+                            
+                            if (ordenDatoClinico.Dato.Obligatorio)
                             {
-                                switch (ordenDatoClinico.Dato.idProyecto)
+                                if (string.IsNullOrWhiteSpace(formValue))
                                 {
-                                    case 0:
-                                        if (Proyecto == 1)
-                                        {
-                                            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
-                                            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                        }
-                                        if (Proyecto == 2)
-                                        {
-                                            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
-                                            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                        }
-                                        break;
-                                    case 1:
-                                        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
-                                            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                        break;
-                                    case 2:
-                                        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
-                                            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                        break;
-                                    default:
-                                        break;
+                                    ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
                                 }
+                                else
+                                {
+                                    int NoIndica_NoPrecisa = new DatoBl().GetDatosByIdOpcionDato(formValue);
+                                    if (NoIndica_NoPrecisa >= 1)
+                                    {
+                                        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                    }
+                                }
+                                
+                                
+                                //switch (ordenDatoClinico.Dato.idProyecto)
+                                //{
+                                //    case 0:
+                                //        if (Proyecto == 1)
+                                //        {
+                                //            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
+                                //            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                //        }
+                                //        if (Proyecto == 2)
+                                //        {
+                                //            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
+                                //            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                //        }
+                                //        break;
+                                //    case 1:
+                                //        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
+                                //            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                //        break;
+                                //    case 2:
+                                //        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
+                                //            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
+                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                //        break;
+                                //    default:
+                                //        break;
+                                //}
                             }
                             //Juan Muga - fin - 01/10/2018
                             ordenDatoClinicoFormulario.noPrecisa = ordenDatoClinico.noPrecisa;

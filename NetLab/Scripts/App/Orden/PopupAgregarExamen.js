@@ -266,7 +266,8 @@ function agregarEventosPopupEnfermedadExamen(x) {
         var volumenPopup = $("#volumenPopup").val();
         var cantidadPopup = $("#cantidadPopup").val();
         var tipoMaterialPopup = $("#tipoMaterialPopup").val();
-
+        var nroOficio = $("#nroOficio").val();
+            
         // SOTERO BUSTAMANTE
         var idOrden = x;
         var idProyecto = $("#Proyectoval").val();
@@ -362,8 +363,16 @@ function agregarEventosPopupEnfermedadExamen(x) {
         }
         else {
             idPage = $("#idPage").val();
+            var oficio = document.getElementsByName("nroOficio")[1].value;
+            if (oficio = undefined || oficio == '' || oficio == null) {
+                jAlert('El nro de oficio es obligatorio.', 'Alerta');
+                return null;
+            }
+            //if (nroOficio.length == 0) {
+            //    jAlert("Nro de Oficio es obligatorio.", "Alerta!");
+            //    return null;
+            //}
         }
-
         if (idPage == "Validador") {
             console.log("idPage - validador");
             var data = idOrden + '|' +

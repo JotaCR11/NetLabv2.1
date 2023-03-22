@@ -140,7 +140,29 @@ namespace Framework.DAL
             return dataSet;
         }
 
+        public int ExecuteEscalar(SqlCommand pCommand)
+        {
+            int i = 0;
+            try
+            {
+                if (_transaction != null)
+                {
+                    pCommand.Transaction = _transaction;
+                }
+                i = (int)pCommand.ExecuteScalar();
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally
+            {
+                //_connection.Close();
+                //_connection.Dispose();
+            }
 
+            return i;
+        }
 
         public void Commit()
         {
