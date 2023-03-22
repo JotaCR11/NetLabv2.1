@@ -367,7 +367,7 @@ namespace BusinessLayer
                         if (orden.cmbTipoMuestra[i] != 0)
                         {
                             newOrdenExamen.idOrdenExamen = orden.ordenExamenList[i].idOrdenExamen;
-                            newOrdenExamen.idOrdenExamen = orden.EditExam[i];
+                            newOrdenExamen.idExamen = orden.EditExam[i];
                             newOrdenExamen.IdTipoMuestra = orden.cmbTipoMuestra[i];
                             newOrdenExamen.IdUsuarioEdicion = orden.IdUsuarioEdicion;
                             ordenDal.UpdateExamenTipoMuestra(newOrdenExamen);
