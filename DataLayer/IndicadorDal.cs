@@ -18,7 +18,7 @@ namespace DataLayer
         {
         }
         public vdOportunidadLaboratorio GetOportunidadResultado(string tipoIdicador, DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado, int idLaboratorio)
-        {
+        {  
             var objCommand = GetSqlCommand("pNLS_OportunidadResultadoLabINS");
             InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
             InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
@@ -34,7 +34,6 @@ namespace DataLayer
             DataTable dt = ds.Tables[0];
             DataTable dt1 = ds.Tables[1];
             DataTable dt2 = null;
-
             foreach (DataRow row in dt.Rows)
             {
                 OportunidadResultadoList.Add(new OportunidadResultado
