@@ -897,10 +897,10 @@ namespace NetLab.Controllers
         /// <returns></returns>
         /// 
 
-        public ContentResult AddExamenVerificador(string datos, string verificadootrocampo, int verificadoidproyecto = 0)
+        public ContentResult AddExamenVerificador(string datos, string verificadootrocampo, int verificadoidproyecto = 0, string nroOficio = "")
         {
 
-            new OrdenBl().InsertOrdenVerificador(datos, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, verificadoidproyecto, verificadootrocampo);
+            new OrdenBl().InsertOrdenVerificador(datos, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, verificadoidproyecto, verificadootrocampo, nroOficio);
             return null;
         }
         /// <summary>

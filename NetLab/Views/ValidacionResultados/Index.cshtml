@@ -314,41 +314,6 @@
                                         @Html.ActionLink("Editar EESS Origen", "EditarEESSOrigen", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen }, new { @class = "btn btn-info btn-block btneditareessorigen" })
                                         @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
                                     }
-                                    @if (item.ModificaPaciente_Nombres == 2)
-                                    {
-                                        @Html.ActionLink("Editar Paciente", "EditarPaciente", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 3 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
-                                    }
-                                    @if (item.ModificaPaciente_ApellidoPaterno == 2)
-                                    {
-                                        @Html.ActionLink("Editar Paciente", "EditarPaciente", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 4 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
-                                    }
-                                    @if (item.ModificaPaciente_ApellidoMaterno == 2)
-                                    {
-                                        @Html.ActionLink("Editar Paciente", "EditarPaciente", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 5 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
-                                    }
-                                    @if (item.ModificaPaciente_Direccion == 2)
-                                    {
-                                        @Html.ActionLink("Editar Paciente", "EditarPaciente", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 6 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
-                                    }
-                                    @if (item.ModificaPaciente_telefono == 2)
-                                    {
-                                        @Html.ActionLink("Editar Paciente", "EditarPaciente", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 7 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
-                                    }
-                                    @if (item.ModificaPaciente_FecNac == 2)
-                                    {
-                                        @Html.ActionLink("Editar Paciente", "EditarPaciente", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 8 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
-                                    }
-                                    @if (item.ModificaTipoMuestra == 2)
-                                    {
-                                        @Html.ActionLink("Editar Paciente", "EditarTipoMuestra", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen}, new { @class = "btn btn-info btn-block btneditarTipoMuestra" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
-                                    }
                                 </td>
                                 <td>
                                     @if (item.EXISTE_VALIDADO == 1)
@@ -478,23 +443,15 @@ else
 
 @*<div id="dialog-editeessorigen" style="display: none;">
 
-</div>*@
+    </div>*@
 @section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
     @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/PopupAgregarExamen.js?updated={0}", new Random().Next(0, 999))))
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/ValidacionResultados.js?updated={0}", new Random().Next(0, 999))))
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/ValidacionResultadosPendientes.js?updated={0}", new Random().Next(0, 999))))
     @Scripts.Render("~/Scripts/App/NetLab.js")
-    @Scripts.Render("~/Scripts/JsPDF/jspdf.min.js")
-    @*@Scripts.Render("~/Scripts/JsPDF/jquery-git.js")*@
-    @Scripts.Render("~/Scripts/JsPDF/jspdf.min.js")
-    @Scripts.Render("~/Scripts/JsPDF/jspdf.debug.js")
-    @Scripts.Render("~/Scripts/JsPDF/faker.min.js")
-    @Scripts.Render("~/Scripts/JsPDF/jspdf.min.js")
-    @Scripts.Render("~/Scripts/JsPDF/jspdf.plugin.autotable.js")
-    @Scripts.Render("~/Scripts/JsPDF/jspdf.plugin.autotable.src.js")
-
 
     <script type="text/javascript">
         $(document).ready(function () {

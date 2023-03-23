@@ -91,7 +91,7 @@ namespace DataLayer
         /// <param name="idUsuario"></param>
         /// /// <param name="idEstablecimiento"></param>
         /// <returns></returns>
-        public void InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento, int idProyecto, string otrocampo)
+        public void InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento, int idProyecto, string otrocampo, string nroOficio)
         {
             var objCommand2 = GetSqlCommand("pNLI_InsertarNuevoExamenVerificador");
             InputParameterAdd.Varchar(objCommand2, "Lista", datos);
@@ -99,6 +99,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand2, "idEstablecimiento", idEstablecimiento);
             InputParameterAdd.Int(objCommand2, "idProyecto", idProyecto);
             InputParameterAdd.Varchar(objCommand2, "valorct", otrocampo);
+            InputParameterAdd.Varchar(objCommand2, "nroOficio", nroOficio);
             ExecuteNonQuery(objCommand2);
 
         } 

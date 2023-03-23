@@ -160,14 +160,14 @@ namespace BusinessLayer
         /// /// <param name="idEstablecimiento"></param>
         /// <returns></returns>
 
-        public string InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento, int idProyecto, string otrocampo)
+        public string InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento, int idProyecto, string otrocampo, string nroOficio)
         {
             var ordenDal = new OrdenDal();
             ordenDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
             try
             {
 
-                ordenDal.InsertOrdenVerificador(datos, idUsuario, idEstablecimiento, idProyecto, otrocampo);
+                ordenDal.InsertOrdenVerificador(datos, idUsuario, idEstablecimiento, idProyecto, otrocampo,nroOficio);
                 ordenDal.Commit();
             }
             catch (Exception ex)

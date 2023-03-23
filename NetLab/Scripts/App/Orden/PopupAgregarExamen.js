@@ -251,7 +251,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
     //Agregar Examen a la Orden 
     $("#btnAgregarExamen").on("click", function () {
         console.log("btnAgregarExamen click");
-        //debugger;
+        debugger;
         //var idLaboratorio = $("#idLaboratorio").val();
         $("#validacionexamenpacientedivid").hide();
         var idLaboratorio = $("#idEstablecimientoDestino").val();
@@ -266,8 +266,8 @@ function agregarEventosPopupEnfermedadExamen(x) {
         var volumenPopup = $("#volumenPopup").val();
         var cantidadPopup = $("#cantidadPopup").val();
         var tipoMaterialPopup = $("#tipoMaterialPopup").val();
-        var nroOficio = $("#nroOficio").val();
-            
+        var nroOficioVerificador = $.trim($("#nroOficioVerificador").val());
+        console.log(nroOficioVerificador);            
         // SOTERO BUSTAMANTE
         var idOrden = x;
         var idProyecto = $("#Proyectoval").val();
@@ -363,8 +363,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
         }
         else {
             idPage = $("#idPage").val();
-            var oficio = document.getElementsByName("nroOficio")[1].value;
-            if (oficio = undefined || oficio == '' || oficio == null) {
+            if (nroOficioVerificador = undefined || nroOficioVerificador == '' || nroOficioVerificador == null) {
                 jAlert('El nro de oficio es obligatorio.', 'Alerta');
                 return null;
             }
@@ -391,7 +390,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
             //
             //"fechaEnvio=" + fechaEnvio + "&" +
             //"horaEnvio=" + horaEnvio  
-            var datos = "?datos=" + data + '&verificadoidproyecto=' + $("#verificadoidproyecto").val() + '&verificadootrocampo=' + $("#verificadootrocampo").val();
+            var datos = "?datos=" + data + '&verificadoidproyecto=' + $("#verificadoidproyecto").val() + '&verificadootrocampo=' + $("#verificadootrocampo").val() + '&nroOficio=' + $("#nroOficioVerificador").val();
 
             $("#dialog-open").dialog("close");
             /*Agrega el examen*/
