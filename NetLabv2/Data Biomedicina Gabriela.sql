@@ -95,10 +95,11 @@ inner join TipoMuestra tm (nolock) on tm.idTipoMuestra = om.idTipoMuestra
 --inner join ListaDetalle ldtd2 (nolock) on p.genero = ldtd2.idDetalleLista and ldtd2.idLista = 4            
 where 
    (--a.idAnalito = '14F40329-22F6-4F30-A366-62575BEEFA26' -- Secuenciacion COvid
-   a.idAnalito in ('E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4','658DD06A-9D49-4539-A43B-5B72354041EA','F2A69469-D3A1-4F06-9E89-7060B1CFDD2B','6CDFC111-0882-46E2-85E3-16F9A167688D')
-or a.idAnalito in ('E81EC304-8908-456A-916F-B47597BAB716') --Monkey
-or a.idAnalito in ('261AE6DF-A10D-4473-B8A1-A66D67C76BE6')--Influenza
-or a.idAnalito in ('66909A3D-36B5-491D-B1E7-03437741AC2C','6CDFC111-0882-46E2-85E3-16F9A167688D') --OVR
+a.idAnalito = 'F2A69469-D3A1-4F06-9E89-7060B1CFDD2B' --eexpert covid
+--or   a.idAnalito in ('E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4','658DD06A-9D49-4539-A43B-5B72354041EA','F2A69469-D3A1-4F06-9E89-7060B1CFDD2B','6CDFC111-0882-46E2-85E3-16F9A167688D')
+--or a.idAnalito in ('E81EC304-8908-456A-916F-B47597BAB716') --Monkey
+--or a.idAnalito in ('261AE6DF-A10D-4473-B8A1-A66D67C76BE6')--Influenza
+--or a.idAnalito in ('66909A3D-36B5-491D-B1E7-03437741AC2C','6CDFC111-0882-46E2-85E3-16F9A167688D') --OVR
 )and
 --and (oe.estatusE = 7 or  oe.estatusE = 10)
  (oe.estatusE >= 7 and oe.estatusE <= 10)
@@ -132,7 +133,7 @@ SELECT '1' FROM OrdenMuestraRecepcionRechazo omr2
 
 
 --select * from ExamenAnalito where idExamen = 'B0CDFEB3-C764-4E2B-ABED-02E103098376'
-
+--SELECT * FROM ANALITO  where idAnalito in ('E8CADD3E-2D8B-4F52-A883-C0C3196DF2A4','658DD06A-9D49-4539-A43B-5B72354041EA','F2A69469-D3A1-4F06-9E89-7060B1CFDD2B','6CDFC111-0882-46E2-85E3-16F9A167688D')
 
 --select * from examen where nombre like '%secuencia%'
 
