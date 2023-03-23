@@ -363,16 +363,22 @@ function agregarEventosPopupEnfermedadExamen(x) {
         }
         else {
             idPage = $("#idPage").val();
-            if (nroOficioVerificador = undefined || nroOficioVerificador == '' || nroOficioVerificador == null) {
-                jAlert('El nro de oficio es obligatorio.', 'Alerta');
-                return null;
-            }
+            //if (nroOficioVerificador = undefined || nroOficioVerificador == '' || nroOficioVerificador == null) {
+            //    jAlert('El nro de oficio es obligatorio.', 'Alerta');
+            //    return null;
+            //}
             //if (nroOficio.length == 0) {
             //    jAlert("Nro de Oficio es obligatorio.", "Alerta!");
             //    return null;
             //}
         }
         if (idPage == "Validador") {
+
+            if (nroOficioVerificador = undefined || nroOficioVerificador == '' || nroOficioVerificador == null) {
+                jAlert('El nro de oficio es obligatorio.', 'Alerta');
+                return null;
+            }
+
             console.log("idPage - validador");
             var data = idOrden + '|' +
                 idLaboratorio + "|" +
