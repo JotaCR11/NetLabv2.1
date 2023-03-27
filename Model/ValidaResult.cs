@@ -70,13 +70,11 @@ namespace Model
         public string MotivosObservacion { get; set; }
         public int ModificaEESSOrigen { get; set; }
         public int ModificaResultado { get; set; }
-        public int ModificaPaciente_Nombres { get; set; }
-        public int ModificaPaciente_ApellidoPaterno { get; set; }
-        public int ModificaPaciente_ApellidoMaterno { get; set; }
-        public int ModificaPaciente_Direccion { get; set; }
-        public int ModificaPaciente_telefono { get; set; }
-        public int ModificaPaciente_FecNac { get; set; }
+        public int ModificaPaciente { get; set; }
+        public int ModificaFechaNacimiento { get; set; }
         public int ModificaTipoMuestra { get; set; }
+        public int ModificaFechaMuestra { get; set; }
+        public int ModificaFechRecepcionRom { get; set; }
     }
     [Serializable]
     public class ValidaResultadoMasivo

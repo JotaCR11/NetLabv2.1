@@ -295,7 +295,7 @@
                                     {
                                         @*@Html.ActionLink("Solicita Cambio de Resultado", "SolicitaAUVerificador", new { id = item.idOrdenExamen, estatusSol = 1 }, new { @class = "btn btn-warning confirmDialog", id = item.idOrden })*@
                                         <button type="button" class="btn btn-warning" onclick="SolicitarLiberacionResultado('@item.idOrdenExamen')">
-                                            Solicita Cambio de Resultado
+                                            Solicitud de Cambio
                                         </button>
                                     }
 
@@ -314,14 +314,40 @@
                                         @Html.ActionLink("Editar EESS Origen", "EditarEESSOrigen", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen }, new { @class = "btn btn-info btn-block btneditareessorigen" })
                                         @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
                                     }
+
+                                    @if (item.ModificaPaciente == 3)
+                                    {
+                                        @Html.ActionLink("Editar Paciente", "EditarPaciente", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 3 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
+                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
+                                    }
+                                    @if (item.ModificaFechaNacimiento == 4)
+                                    {
+                                        @Html.ActionLink("Editar Fecha Nacimiento", "EditarFechaNacimiento", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 4 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
+                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
+                                    }
+                                    @if (item.ModificaTipoMuestra == 5)
+                                    {
+                                        @Html.ActionLink("Editar Tipo Muestra", "EditarTipoMuestra", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 5 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
+                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
+                                    }
+                                    @if (item.ModificaFechaMuestra == 6)
+                                    {
+                                        @Html.ActionLink("Editar Fecha de Muestra", "EditarFechaMuestra", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 6 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
+                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
+                                    }
+                                    @if (item.ModificaFechRecepcionRom == 7)
+                                    {
+                                        @Html.ActionLink("Editar Fecha Recepción Rom", "EditarFechaRecepcionRom", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 7 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
+                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
+                                    }
                                 </td>
                                 <td>
+
                                     @if (item.EXISTE_VALIDADO == 1)
                                     {
                                         @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamenVerificado", "Orden", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
 
                                         <input type="hidden" id="idPage" value="Validador" />
-                                        <input type="hidden" id="idProyecto" value="@item.idProyecto" />
                                     }
                                 </td>
                             </tr>
@@ -555,8 +581,8 @@ else
         height: 26px;
     }
     /*.form-group {
-         margin-bottom: 6px;
-     }*/
+                                margin-bottom: 6px;
+                            }*/
 
     .radioButtonWidthReg {
         width: 250px !important;

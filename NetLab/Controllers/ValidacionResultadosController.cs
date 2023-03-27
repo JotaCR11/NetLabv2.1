@@ -953,5 +953,19 @@ namespace NetLab.Controllers
             ViewBag.tipo = (int)tipo;
             return PartialView("_EditarDatosPaciente", orden);
         }
+        public ActionResult EditarDatosPaciente2(Guid idOrden, Guid idOrdenExamen, int tipo)
+        {
+            var orden = new IngresoResultadosBl().DatosOrden(idOrden);
+            orden.idOrdenExamen = idOrdenExamen;
+            ViewBag.tipo = (int)tipo;
+            return PartialView("_EditarDatosPaciente", orden);
+        }
+        public ActionResult EditarDatosPaciente3(Guid idOrden, Guid idOrdenExamen, int tipo)
+        {
+            var orden = new IngresoResultadosBl().DatosOrden(idOrden);
+            orden.idOrdenExamen = idOrdenExamen;
+            ViewBag.tipo = (int)tipo;
+            return PartialView("_EditarDatosPaciente", orden);
+        }
     }
 }
