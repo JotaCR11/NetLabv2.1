@@ -3799,6 +3799,16 @@ namespace DataLayer
         }
         #endregion
 
+        public void UpdateExamenTipoMuestra(OrdenExamen ordenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLU_UpdateExamenTipoMuestra");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", ordenExamen.idOrdenExamen);
+            InputParameterAdd.Guid(objCommand, "idExamen", ordenExamen.idExamen);
+            InputParameterAdd.Int(objCommand, "idTipoMuestra", ordenExamen.IdTipoMuestra);
+            InputParameterAdd.Int(objCommand, "IdUsuarioEdicion", ordenExamen.IdUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+        }
+
         public void UpdatePaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, int idUsuario, Guid idOrdenResultado)
         {
             var objCommand = GetSqlCommand("pNLU_UpdateEESSorigenOrden");
@@ -3811,7 +3821,5 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             ExecuteNonQuery(objCommand);
         }
-
-
     }
 }

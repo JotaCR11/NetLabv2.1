@@ -3626,6 +3626,9 @@ namespace NetLab.Controllers
                 ViewBag.textoRegistro = ValidacionDatoClinico;
             }
 
+            ordenSession.EditExam = orden.EditExam;
+            ordenSession.cmbTipoMuestra = orden.cmbTipoMuestra;
+
             try
             {
                 ordenBl.UpdateOrden(ordenSession, tipoRegistro);
@@ -3943,5 +3946,12 @@ namespace NetLab.Controllers
             resultados = datoClinicoBl.GetCategoriaByEnfermedad(idenfermedad, idProyecto, idExamen);
             return resultados;
         }
+
+        public JsonResult GetTipoMuestrasPorExamen(string idExamen)
+        {
+            var bl = new TipoMuestraBl();
+            return Json(bl.GetTiposMuestraByIdExamen(Guid.Parse(idExamen)), JsonRequestBehavior.AllowGet);
+        }
+
     }
 }
