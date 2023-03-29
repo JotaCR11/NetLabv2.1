@@ -317,7 +317,7 @@
 
                                     @if (item.ModificaPaciente == 3)
                                     {
-                                        @Html.ActionLink("Editar Paciente", "EditarPaciente", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 3 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
+                                        @Html.ActionLink("Editar Paciente", "EditarPaciente", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 3, idOrdenResultadoAnalito = item.idOrdenResultadoAnalito }, new { @class = "btn btn-info btn-block btneditarPaciente" })
                                         @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
                                     }
                                     @if (item.ModificaFechaNacimiento == 4)

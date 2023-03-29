@@ -171,6 +171,7 @@ namespace Model.ViewData
         public string telefono { get; set; }
         public string direccionReniec { get; set; }
         public string ConObservacion { get; set; }
+        public string idOrdenResultadoAnalito { get; set; }
     }
 
     [Serializable]

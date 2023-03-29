@@ -75,6 +75,7 @@ namespace Model
         public int ModificaTipoMuestra { get; set; }
         public int ModificaFechaMuestra { get; set; }
         public int ModificaFechRecepcionRom { get; set; }
+        public string idOrdenResultadoAnalito  { get; set; }
     }
     [Serializable]
     public class ValidaResultadoMasivo
