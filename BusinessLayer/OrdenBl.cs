@@ -1254,11 +1254,11 @@ namespace BusinessLayer
         //    }
         //}
 
-        public void UpdatePaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, int idUsuario)
+        public void UpdatePaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, int idUsuario, Guid idOrdenResultado)
         {
             using (var ordenDal = new OrdenDal())
             {
-                return ordenDal.UpdatePaciente(codigos);
+                ordenDal.UpdatePaciente(idOrden, idOrdenExamen, ApellidoPaterno, ApellidoMaterno, Nombre,idUsuario,idOrdenResultado);
             }
         }
     }

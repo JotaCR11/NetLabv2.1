@@ -974,9 +974,9 @@ namespace NetLab.Controllers
             ViewBag.tipo = (int)tipo;
             return PartialView("_EditarDatosPaciente", orden);
         }
-        public ActionResult GuardarNuevoPaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre)
+        public ActionResult GuardarNuevoPaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, Guid idOrdenResultado)
         {
-            new OrdenBl().UpdatePaciente(idOrden, idOrdenExamen, ApellidoPaterno, ApellidoMaterno, Nombre, Logueado.idUsuario);
+            new OrdenBl().UpdatePaciente(idOrden, idOrdenExamen, ApellidoPaterno, ApellidoMaterno, Nombre, Logueado.idUsuario, idOrdenResultado);
             return new EmptyResult();
         }
     }
