@@ -1660,7 +1660,8 @@ function CargarDTvalidacion() {
 //    return false;
 //});
 
-function GuardarEditEESSOrigen(idOrden,idOrdenExamen) {
+function GuardarEditEESSOrigen(idOrden, idOrdenExamen) {
+
     $("#btnGuardarEditEESSOrigen").prop("disabled", "disabled");
     var idEstablecimiento = $("#idEstablecimiento").val();
     var newIdEstablecimiento = $("#nuevoEESSOrigenId").val();
@@ -1696,34 +1697,26 @@ function GuardarEditEESSOrigen(idOrden,idOrdenExamen) {
 
 function GuardarEditPaciente(idOrden, idOrdenExamen, tipo) {
     $("#btnGuardarEditEESSOrigen").prop("disabled", "disabled");
-    var idEstablecimiento = $("#idEstablecimiento").val();
-    var newIdEstablecimiento = $("#nuevoEESSOrigenId").val();
-
-    if (idEstablecimiento == newIdEstablecimiento) {
-        jAlert('Debe seleccionar un Establecimiento diferente al actual', 'Alerta');
-        return false;
-    }
-    if (newIdEstablecimiento == 0 || newIdEstablecimiento == '') {
-        jAlert('Debe seleccionar un Establecimiento', 'Alerta');
-        return false;
-    }
+    var ApellidoPaterno = $("#ApellidoPaterno").val();
+    var ApellidoMaterno = $("#ApellidoMaterno").val();
+    var Nombre = $("#Nombre").val();
 
     $.ajax({
-        url: "/ValidacionResultados/GuardarNuevoEESSOrigen",
+        url: "/ValidacionResultados/GuardarNuevoPaciente",
         type: "POST",
         cache: false,
-        //data: JSON.stringify({}),
         data: {
             idOrden: idOrden,
             idOrdenExamen: idOrdenExamen,
-            idEstablecimiento: $("#nuevoEESSOrigenId").val()
+            ApellidoPaterno: ApellidoPaterno,
+            ApellidoMaterno: ApellidoMaterno,
+            Nombre: Nombre
         },
         success: function (response) {
-            jAlert("Se editó el Establecimiento de Origen satisfactoriamente", "¡Alerta!", function () {
+            jAlert("Se editó el paciente satisfactoriamente", "¡Alerta!", function () {
                 $("#btnGuardarEditEESSOrigen").removeAttr("disabled");
                 location.reload(true);
             });
-            //$("#btnBuscar.btnbuscarindex").click();
         }
     });
 }

@@ -945,27 +945,39 @@ namespace NetLab.Controllers
             bl.UpdateEESSorigenOrden(idOrden, idOrdenExamen, idEstablecimiento, Logueado.idUsuario);
             return new EmptyResult();
         }
-
-        public ActionResult EditarDatosPaciente(Guid idOrden, Guid idOrdenExamen, int tipo)
+        public ActionResult EditarPaciente(Guid idOrden, Guid idOrdenExamen, int tipo, string idOrdenResultadoAnalito)
+        {
+            var orden = new IngresoResultadosBl().DatosOrden(idOrden);
+            orden.idOrdenExamen = idOrdenExamen;
+            ViewBag.tipo = (int)tipo;
+            ViewBag.idOrdenResultadoAnalito = idOrdenResultadoAnalito;
+            return PartialView("_EditarPaciente", orden);
+        }
+        public ActionResult EditarFechaNacimiento(Guid idOrden, Guid idOrdenExamen, int tipo)
         {
             var orden = new IngresoResultadosBl().DatosOrden(idOrden);
             orden.idOrdenExamen = idOrdenExamen;
             ViewBag.tipo = (int)tipo;
             return PartialView("_EditarDatosPaciente", orden);
         }
-        public ActionResult EditarDatosPaciente2(Guid idOrden, Guid idOrdenExamen, int tipo)
+        public ActionResult EditarFechaMuestra(Guid idOrden, Guid idOrdenExamen, int tipo)
         {
             var orden = new IngresoResultadosBl().DatosOrden(idOrden);
             orden.idOrdenExamen = idOrdenExamen;
             ViewBag.tipo = (int)tipo;
             return PartialView("_EditarDatosPaciente", orden);
         }
-        public ActionResult EditarDatosPaciente3(Guid idOrden, Guid idOrdenExamen, int tipo)
+        public ActionResult EditarTipoMuestra(Guid idOrden, Guid idOrdenExamen, int tipo)
         {
             var orden = new IngresoResultadosBl().DatosOrden(idOrden);
             orden.idOrdenExamen = idOrdenExamen;
             ViewBag.tipo = (int)tipo;
             return PartialView("_EditarDatosPaciente", orden);
+        }
+        public ActionResult GuardarNuevoPaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre)
+        {
+            new OrdenBl().UpdatePaciente(idOrden, idOrdenExamen, ApellidoPaterno, ApellidoMaterno, Nombre, Logueado.idUsuario);
+            return new EmptyResult();
         }
     }
 }

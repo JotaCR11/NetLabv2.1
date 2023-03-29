@@ -3798,5 +3798,17 @@ namespace DataLayer
             return table;
         }
         #endregion
+
+        public void UpdatePaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLU_UpdateEESSorigenOrden");
+            InputParameterAdd.Guid(objCommand, "idOrden", idOrden);
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            ExecuteNonQuery(objCommand);
+        }
+
+
     }
 }

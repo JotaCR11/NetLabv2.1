@@ -1253,5 +1253,13 @@ namespace BusinessLayer
         //        return ordenDal.GetVigilanciaAprobada();
         //    }
         //}
+
+        public void UpdatePaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, int idUsuario)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.UpdatePaciente(codigos);
+            }
+        }
     }
 }
