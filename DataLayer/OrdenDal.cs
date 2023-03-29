@@ -91,7 +91,7 @@ namespace DataLayer
         /// <param name="idUsuario"></param>
         /// /// <param name="idEstablecimiento"></param>
         /// <returns></returns>
-        public void InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento, int idProyecto, string otrocampo)
+        public void InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento, int idProyecto, string otrocampo, string nroOficio)
         {
             var objCommand2 = GetSqlCommand("pNLI_InsertarNuevoExamenVerificador");
             InputParameterAdd.Varchar(objCommand2, "Lista", datos);
@@ -99,6 +99,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand2, "idEstablecimiento", idEstablecimiento);
             InputParameterAdd.Int(objCommand2, "idProyecto", idProyecto);
             InputParameterAdd.Varchar(objCommand2, "valorct", otrocampo);
+            InputParameterAdd.Varchar(objCommand2, "nroOficio", nroOficio);
             ExecuteNonQuery(objCommand2);
 
         } 
@@ -3805,6 +3806,19 @@ namespace DataLayer
             InputParameterAdd.Guid(objCommand, "idExamen", ordenExamen.idExamen);
             InputParameterAdd.Int(objCommand, "idTipoMuestra", ordenExamen.IdTipoMuestra);
             InputParameterAdd.Int(objCommand, "IdUsuarioEdicion", ordenExamen.IdUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+        }
+
+        public void UpdatePaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, int idUsuario, Guid idOrdenResultado)
+        {
+            var objCommand = GetSqlCommand("pNLU_UpdateEESSorigenOrden");
+            InputParameterAdd.Guid(objCommand, "idOrden", idOrden);
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            InputParameterAdd.Guid(objCommand, "idOrdenResultado", idOrdenResultado);
+            InputParameterAdd.Varchar(objCommand, "ApellidoPaterno", ApellidoPaterno);
+            InputParameterAdd.Varchar(objCommand, "ApellidoMaterno", ApellidoMaterno);
+            InputParameterAdd.Varchar(objCommand, "Nombre", Nombre);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             ExecuteNonQuery(objCommand);
         }
     }

@@ -412,7 +412,10 @@
                         <div class="block">
                             <table style="width: 900px">
                                 <tr style="background-color: lightgray">
-                                    @if (rows.Where(ex => ex.idExamen.ToUpper() == "5A4A5684-6FF5-48BC-AD05-79C12B66490D").Any() &&
+                                    @if ((rows.Where(ex => ex.idExamen.ToUpper() == "5A4A5684-6FF5-48BC-AD05-79C12B66490D" ||
+                                                           ex.idExamen.ToUpper() == "218584E4-E754-49AC-A0AF-939EEE82EF98" ||
+                                                           ex.idExamen.ToUpper() == "1EB13C46-3A49-4E17-ABE1-9DDD435EA956").Any()
+                                        ) &&
                                          rows.FirstOrDefault().FechaEmision >= new DateTime(2023, 03, 20))
                                     {
                                         <th style="border: none">
@@ -446,7 +449,9 @@
                                     </th>
                                 </tr>
 
-                                @if (rows.Where(ex => ex.idExamen.ToUpper() == "5A4A5684-6FF5-48BC-AD05-79C12B66490D").Any() &&
+                                @if (rows.Where(ex => ex.idExamen.ToUpper() == "5A4A5684-6FF5-48BC-AD05-79C12B66490D" ||
+                                                      ex.idExamen.ToUpper() == "218584E4-E754-49AC-A0AF-939EEE82EF98" ||
+                                                      ex.idExamen.ToUpper() == "1EB13C46-3A49-4E17-ABE1-9DDD435EA956").Any() &&
                                     rows.FirstOrDefault().FechaEmision >= new DateTime(2023, 03, 20))
                                 {
                                     <tr style="background-color: lightgray">
