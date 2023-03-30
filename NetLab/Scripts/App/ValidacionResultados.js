@@ -1695,8 +1695,8 @@ function GuardarEditEESSOrigen(idOrden, idOrdenExamen) {
     });
 }
 
-function GuardarEditPaciente(idOrden, idOrdenExamen, tipo) {
-    $("#btnGuardarEditEESSOrigen").prop("disabled", "disabled");
+function GuardarEditPaciente(idOrden, idOrdenExamen, idOrdenResultadoAnalito) {
+    debugger;
     var ApellidoPaterno = $("#ApellidoPaterno").val();
     var ApellidoMaterno = $("#ApellidoMaterno").val();
     var Nombre = $("#Nombre").val();
@@ -1710,11 +1710,11 @@ function GuardarEditPaciente(idOrden, idOrdenExamen, tipo) {
             idOrdenExamen: idOrdenExamen,
             ApellidoPaterno: ApellidoPaterno,
             ApellidoMaterno: ApellidoMaterno,
-            Nombre: Nombre
+            Nombre: Nombre, 
+            idOrdenResultado: idOrdenResultadoAnalito
         },
         success: function (response) {
             jAlert("Se editó el paciente satisfactoriamente", "¡Alerta!", function () {
-                $("#btnGuardarEditEESSOrigen").removeAttr("disabled");
                 location.reload(true);
             });
         }
