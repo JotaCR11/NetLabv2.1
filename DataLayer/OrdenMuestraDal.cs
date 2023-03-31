@@ -3066,6 +3066,28 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "ObservacionRechazo", criterioRechazo.observacionrechazo);
             ExecuteNonQuery(objCommand);
         }
+
+        public OrdenMuestra GetFechaHoraMuestra(Guid idOrdenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLS_GetFechaHoraMuestra");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            var DatosOrdenMuestra = Execute(objCommand);
+
+            if (DatosOrdenMuestra.Rows.Count == 0)
+                return null;
+
+            var ordenMuestra = new OrdenMuestra();
+
+            for (var i = 0; i < DatosOrdenMuestra.Rows.Count; i++)
+            {
+                var row = DatosOrdenMuestra.Rows[i];
+
+                ordenMuestra.fechaColeccion = DateTime.Parse(row["fechaColeccion"].ToString());
+                ordenMuestra.horaColeccion = DateTime.Parse(row["horaColeccion"].ToString());
+            }
+
+            return ordenMuestra;
+        }
     }
 
     public class MotivoLiberacionDataRecord : IEnumerable<SqlDataRecord>

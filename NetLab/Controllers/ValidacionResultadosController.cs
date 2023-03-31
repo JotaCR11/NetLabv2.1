@@ -964,8 +964,11 @@ namespace NetLab.Controllers
         {
             var orden = new IngresoResultadosBl().DatosOrden(idOrden);
             orden.idOrdenExamen = idOrdenExamen;
+            var ordenMuestra = new IngresoResultadosBl().GetFechaHoraMuestra(idOrdenExamen);
+            orden.fechaColeccion = ordenMuestra.fechaColeccion;
+            orden.horaColeccion = ordenMuestra.horaColeccion;
             ViewBag.tipo = (int)tipo;
-            return PartialView("_EditarDatosPaciente", orden);
+            return PartialView("_EditarFechaMuestra", orden);
         }
         public ActionResult EditarTipoMuestra(Guid idOrden, Guid idOrdenExamen, int tipo)
         {

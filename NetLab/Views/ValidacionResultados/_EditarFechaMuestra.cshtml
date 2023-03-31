@@ -1,0 +1,72 @@
+﻿@using System.Globalization
+@model Model.ViewData.OrdenIngresarResultadoVd
+
+@Html.HiddenFor(x => x.idOrden)
+<h4 class="center">Orden de Análisis N° @Model.codigoOrden</h4>
+<div class="cont-line">
+    <div style="text-align: center;">
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Proyecto</label><br />
+                <span>@Model.nombreProyecto</span>
+            </div>
+        </div>
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>EESS/LAB de Origen</label><br />
+                <span>@Model.nombreEstablecimiento</span>
+            </div>
+        </div>
+        <!--Establecimiento-->
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Fecha de Solicitud</label><br />
+                <span>@Model.fechaRegistro.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cont-line">
+    <div style="text-align: center;">
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Tipo - Nro. Documento</label><br />
+                <span>@Model.tipoDocumento @Model.nroDocumento</span>
+            </div>
+        </div>
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Nombres y Apellidos Paciente</label><br />
+                <span>@Model.nombrePaciente</span>
+            </div>
+        </div>
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Edad</label><br />
+                <span>@Model.edadPaciente</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cont-line">
+    <div style="text-align: left;">
+        <div class="col-xs-12 col-md-12 headerRegRes">
+            <div class="form-group">
+                <label>Fecha/Hora de Obtención:</label><br />
+                <div class="col-xs-12 col-sm-2 col-md-2 col-lg-2" style="display:flex">
+                    @Html.TextBoxFor(model => model.fechaColeccion, "{0:dd/MM/yyyy}", new { @class = "form-control  input-sm datepickerMaxValue dateOnly", Style = "width: 105px;", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                 </div>
+                <div class="col-xs-12 col-sm-2 col-md-2 col-lg-2" style="display:flex">
+                    @Html.TextBoxFor(model => model.horaColeccion, "{0:HH:MM}", new { @class = "timepicker form-control input-sm", Style = "width: 105px;", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+                </div>
+                <div class="form-group">
+                    <div class="linksForm" style="clear:both; text-align:center">
+                        <button class="btn btn-info" id="btnGuardarPaciente" onclick="GuardarEditPaciente('@Model.idOrden','@Model.idOrdenExamen');"><span class="glyphicon glyphicon-floppy-disk"></span> Grabar </button>
+                        <button class="btn btn-default" id="btnCerrarEditPaciente"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
+                    </div>
+                </div>
+        </div>
+            <br /><br />
+        </div>
+    </div>
+</div>
