@@ -1,8 +1,10 @@
 ﻿@using System.Globalization
 @model Model.ViewData.OrdenIngresarResultadoVd
-
+{
+string 
+}
 @Html.HiddenFor(x => x.idOrden)
-@Html.Hidden(@ViewBag.idOrdenResultadoAnalito)
+@Html.HiddenFor(x => x.idOrdenResultadoAnalito)
 <h4 class="center">Orden de Análisis N° @Model.codigoOrden</h4>
 <div class="cont-line">
     <div style="text-align: center;">
@@ -143,7 +145,7 @@
                 *@
                 <div class="form-group">
                     <div class="linksForm" style="clear:both; text-align:center">
-                        <button class="btn btn-info" id="btnGuardarPaciente" onclick="GuardarEditPaciente('@Model.idOrden','@Model.idOrdenExamen');"><span class="glyphicon glyphicon-floppy-disk"></span> Grabar </button>
+                        <button class="btn btn-info" id="btnGuardarPaciente" onclick="GuardarEditPaciente('@Model.idOrden','@Model.idOrdenExamen','@Model.idOrdenResultadoAnalito');"><span class="glyphicon glyphicon-floppy-disk"></span> Grabar </button>
                         <button class="btn btn-default" id="btnCerrarEditPaciente"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
                     </div>
                 </div>

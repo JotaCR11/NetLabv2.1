@@ -3811,7 +3811,7 @@ namespace DataLayer
 
         public void UpdatePaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, int idUsuario, Guid idOrdenResultado)
         {
-            var objCommand = GetSqlCommand("pNLU_UpdateEESSorigenOrden");
+            var objCommand = GetSqlCommand("pNLI_UpdateOrdenPaciente");
             InputParameterAdd.Guid(objCommand, "idOrden", idOrden);
             InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
             InputParameterAdd.Guid(objCommand, "idOrdenResultado", idOrdenResultado);
