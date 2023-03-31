@@ -6422,6 +6422,7 @@
     <Content Include="Views\PEED\BioquimicaClinica\_MaterialesBioquimica.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\_Materiales_Evaluado_Bioquimica.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\_ReporteConstanciaBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\RetiroEvaluacion.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

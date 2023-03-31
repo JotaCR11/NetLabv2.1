@@ -1,0 +1,19 @@
+﻿@{
+    ViewBag.Title = "RetiroEvaluacion";
+    Layout = null;
+}
+
+<h2 class="text-primary">Registro de Sustento para NO PARTICIPACION para Evaluación: @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
+
+<div class="row">
+    @Html.Label("Sustento: ", new { @class = "col-md-3 col-xs-12" })
+    <div class="col-md-6 col-xs-12" style="padding-bottom: 20px !important;">
+        
+    </div>
+</div>
+
+
+<div style="padding-top:20px;">
+    @Html.RouteLink("Volver a Evaluaciones", new { controller = "PEED", action = "RegistroEvaluacion" }, new { @class = "btn btn-primary" })
+</div>
+
