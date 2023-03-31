@@ -242,6 +242,7 @@ namespace Core.Modelo
             public int Version { get; set; }
             public bool Malariae { get; set; }
             public bool Ovale { get; set; }
+            public string RutaArchivo { get; set; }
             [Ignore]
             public string OrdenamientoString
             {

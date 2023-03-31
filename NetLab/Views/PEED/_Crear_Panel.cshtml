@@ -39,6 +39,24 @@
                     </div>
                 </div>
             </div>
+            <div class="row" style="padding-top:5px;">
+                <div class="col-xs-12 col-md-1">
+                    @Html.Label("Adjuntar archivo:")
+                </div>
+                <div class="col-xs-10 col-md-7">
+                    <div class="row">
+                        <div class="col-xs-12 col-md-12">
+                            <input type="hidden" name="hddRutaArchivo" />
+                            <input type="file" name="archivoPanel" id="archivoPanel"  />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-2 col-md-1">
+                    <div class="obligatorio">
+                        <span>*</span>
+                    </div>
+                </div>
+            </div>
             <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
             </div>
             <!--Botones-->
@@ -87,6 +105,26 @@
 
         //AgregarEvaluacion();
         //CancelarCrearEvaluacion();
+
+        $('#archivoPanel').on('change', function () {
+            var file = $('#archivoPanel').get(0).files[0];
+            var formData = new FormData();
+            formData.append('archivoPanel', file);
+            debugger;
+            $.ajax({
+                url: URL_BASE + "PEED/uploadFilePanel",
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (result) {
+                    $('#hddRutaArchivo').val(result.success);
+                },
+                error: function (xhr, status, error) {
+                    
+                }
+            });
+        });
     });
 
     function RevisarDatosObligatoriosAgregarEvaluacion() {

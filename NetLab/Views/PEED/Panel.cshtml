@@ -105,7 +105,8 @@
                                     data: {
                                         IdEvaluacion: $("#evaluacionId").val(),
                                         NroCodigo: $("#NroCodigo").val(),
-                                        Ordenamiento: $("#OrdenamientoEnum").val()
+                                        Ordenamiento: $("#OrdenamientoEnum").val(),
+                                        RutaArchivo: $("#hddRutaArchivo").val()
                                     },
                                     success: function (response) {
                                         $("#divpaneles").html(response);

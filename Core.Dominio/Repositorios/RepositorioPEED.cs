@@ -167,6 +167,8 @@ namespace Core.Dominio.Repositorios
                 panel.Estado = 1;
                 panel.EstadoEvaluacion = idEstablecimientoUsuario == 23893 ? EstadoEvaluacion.Finalizado : EstadoEvaluacion.Registrado;
                 panel.Version = version;
+                panel.RutaArchivo = panel.RutaArchivo;
+
                 db.Insert(panel);
 
                 switch (idEstablecimientoUsuario)
