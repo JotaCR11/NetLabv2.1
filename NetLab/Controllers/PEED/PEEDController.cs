@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using Antlr.Runtime;
+using AutoMapper;
 using Core.Dominio.Interfaces;
 using Core.Dominio.Repositorios;
 using Core.Modelo;
@@ -1461,6 +1462,28 @@ namespace NetLab.Controllers
             }
             return Json(new { success = path });
         }
+
+        [HttpPost]
+        public ActionResult RetirarEvaluacion(string txtSustento, string hddIdPanelLaboratorio)
+        {
+            PEEDPanelLaboratorioRecepcion panellabrecepcion = new PEEDPanelLaboratorioRecepcion();
+            panellabrecepcion.IdUsuarioRegistro = Logueado.idUsuario;
+            panellabrecepcion.NoParticipacion = txtSustento.ToString();
+            panellabrecepcion.IdPanelLaboratorio = int.Parse(hddIdPanelLaboratorio.ToString());
+            _repoPEED.RetirarPanelBioquimica(panellabrecepcion);
+            return RedirectToAction("RetiroEvaluacion", new { param1 = 2 });
+        }
+        public ActionResult RetirarEvaluacion(int idPanelLaboratorio)
+        {
+            var panellab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            var panellabRecepcion = new PEEDPanelLaboratorioRecepcion
+            {
+                PanelLaboratorio = panellab
+            };
+
+            return View("RetiroEvaluacion",panellabRecepcion);
+        }
+
         #endregion
     }
 }

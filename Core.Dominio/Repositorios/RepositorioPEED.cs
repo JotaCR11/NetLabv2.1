@@ -2698,6 +2698,20 @@ namespace Core.Dominio.Repositorios
             concordancia.nombreEvaluacion = strevaluacion;
             return new Tuple<VM.PEEDConcordancia, List<VM.PEEDBioquimicaResultados>, List<PEEDPanelLaboratorioMaterialBioquimica>>(concordancia, resultados, materiales);
         }
-
+        public void RetirarPanelBioquimica(PEEDPanelLaboratorioRecepcion panellabrecepcion)
+        {
+            var hora = DateTime.Now;
+            panellabrecepcion.FechaRecepcion = panellabrecepcion.FechaRecepcion.Add(new TimeSpan(hora.Hour, hora.Minute, hora.Second));
+            panellabrecepcion.FechaRegistro = DateTime.Now;
+            using (var db = DBContext.GetInstance())
+            {
+                var panellab = db.SingleById<PEEDPanelLaboratorio>(panellabrecepcion.IdPanelLaboratorio);
+                panellab.EstadoEvaluacion = EstadoEvaluacion.NoParticipa;
+                panellab.FechaEdicion = DateTime.Now;
+                panellab.UsuarioEdicion = panellabrecepcion.IdUsuarioRegistro;
+                db.Insert(panellabrecepcion);
+                db.Update(panellab, x => new { x.EstadoEvaluacion, x.FechaEdicion, x.UsuarioEdicion });
+            }
+        }
     }
 }

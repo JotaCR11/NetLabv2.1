@@ -1,19 +1,39 @@
-﻿@{
-    ViewBag.Title = "RetiroEvaluacion";
-    Layout = null;
+﻿@using Core.Modelo;
+@model PEED.PEEDPanelLaboratorioRecepcion
+@{
+    ViewBag.Title = "Retiro Evaluación Bioquimica";
 }
-
-<h2 class="text-primary">Registro de Sustento para NO PARTICIPACION para Evaluación: @ViewBag.NombreEvaluacion y Panel: @ViewBag.NombrePanel</h2>
-
-<div class="row">
-    @Html.Label("Sustento: ", new { @class = "col-md-3 col-xs-12" })
-    <div class="col-md-6 col-xs-12" style="padding-bottom: 20px !important;">
-        
+<h2 class="text-danger">REGISTRO DE NO PARTICIAPACION</h2>
+<h2 class="text-primary">Evaluación: @Model.PanelLaboratorio.Panel.Evaluacion.Nombre </h2>
+<h2 class="text-primary">Panel: @Model.PanelLaboratorio.Panel.NroCodigo</h2>
+@using (Html.BeginForm("RetirarEvaluacion", "PEED", FormMethod.Post))
+{
+    <input type="submit" value="Registrar" class="btn btn-primary" />
+    <br />
+    <br />
+    <input type="hidden" name="hddIdPanelLaboratorio" id="hddIdPanelLaboratorio" value='@Model.PanelLaboratorio.IdPanelLaboratorio' />
+    <div class="row">
+        <div>
+            <span id="NumCharSustento" class="text-danger"></span>
+            <textarea name="txtSustento" id="txtSustento" maxlength="1000" rows="5" cols="50" class="form-control" placeholder="INGRESAR SUSTENTO"></textarea>
+        </div>
     </div>
-</div>
+    <div style="padding-top:20px;">
+        @Html.RouteLink("Volver a Evaluaciones", new { controller = "PEED", action = "RegistroEvaluacion", param1 = 2 }, new { @class = "btn btn-primary" })
+    </div>
 
-
-<div style="padding-top:20px;">
-    @Html.RouteLink("Volver a Evaluaciones", new { controller = "PEED", action = "RegistroEvaluacion" }, new { @class = "btn btn-primary" })
-</div>
-
+}
+<script>
+    window.onload = function () {
+        $('#txtSustento').keyup(function () {
+            var max = $(this).attr('maxlength');
+            var len = $(this).val().length;
+            if (len > max) {
+                $('#NumCharSustento').text('(ha excedido el límite de caracteres)');
+            } else {
+                var char = max - len;
+                $('#NumCharSustento').text('(' + max + ' / ' + char + ' caracteres restantes)');
+            }
+        });
+    }
+</script>

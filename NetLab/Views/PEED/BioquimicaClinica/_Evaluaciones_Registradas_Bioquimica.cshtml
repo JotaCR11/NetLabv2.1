@@ -34,17 +34,20 @@
                         <td>
                             @if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado)
                             {
-                                @Html.ActionLink(" ", "RetiroEvaluacion", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-pencil", @title = "No Participación" })
+                                @Html.ActionLink(" ", "RetirarEvaluacion", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-pencil", @title = "No Participación" })
                                 @Html.ActionLink(" ", "RecepcionarPanelBioquimica", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check-circle", @title = "Recepcionar Panel" })
                             }
                             else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Recepcionado)
                             {
-                                @Html.ActionLink(" ", "RetiroEvaluacion", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-pencil", @title = "No Participación" })
                                 @Html.ActionLink(" ", "IngresarResultadosBioquimica", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-pencil", @title = "Ingresar Resultados" })
                             }
                             else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Finalizado)
                             {
                                 @Html.ActionLink(" ", "DescargarReporteBioquimica", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                            }
+                            else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.NoParticipa)
+                            {
+                                <span>NO PARTICIPA DE LA EVALUACIÓN</span>
                             }
                         </td>
                     </tr>

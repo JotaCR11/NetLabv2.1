@@ -207,6 +207,7 @@ namespace Core.Modelo
             public int IdUsuarioRegistro { get; set; }
             public DateTime? FechaEdicion { get; set; }
             public int? IdUsuarioEdicion { get; set; }
+            public string NoParticipacion { get; set; }
             public PEEDPanelLaboratorioRecepcion()
             {
                 FechaRecepcion = DateTime.Today;
