@@ -50,6 +50,9 @@
                                 <span>NO PARTICIPA DE LA EVALUACIÓN</span>
                             }
                         </td>
+                        <td>
+                            @Html.ActionLink(" ", "DownloadFile", "PEED", new { rutaArchivo = item.Panel.RutaArchivo }, new { @class = "btn fa fa-file-pdf-o", @title = "Descargar archivo" })
+                        </td>
                     </tr>
                 }
             }

@@ -6,6 +6,8 @@
 }
 <input type="hidden" id="evaluacionId" name="evaluacionId" value="@evaluacionId" />
 <input type="hidden" id="IdEstablecimientoUsuario" name="IdEstablecimientoUsuario" value="@IdEstablecimientoUsuario" />
+
+
 <h2 class="text-primary">Configuración de Panel</h2>
 
 <div id="divagregarpanel" style="padding-top:10px; display:none;">
@@ -36,7 +38,7 @@
 </div>
 @section Scripts{
     @Scripts.Render("~/bundles/jqueryalert")
-<script type="text/javascript">
+    <script type="text/javascript">
         $(function () {
             CargarNuevoAgregarPanel();
             ObtenerPaneles(true);
@@ -193,5 +195,5 @@
             }
         }
 
-</script>
+    </script>
 }

@@ -1460,7 +1460,7 @@ namespace NetLab.Controllers
             {
                 await archivoPanel.InputStream.CopyToAsync(fileStream);
             }
-            return Json(new { success = path });
+            return Json(new { success = path, fileName = fileName });
         }
 
         [HttpPost]
@@ -1483,7 +1483,13 @@ namespace NetLab.Controllers
 
             return View("RetiroEvaluacion",panellabRecepcion);
         }
+        public ActionResult DownloadFile(string rutaArchivo)
+        {
 
+            //string fileName = rutaArchivo.;
+            var fileBytes = System.IO.File.ReadAllBytes(rutaArchivo);
+            return File(fileBytes, "application/octet-stream",);
+        }
         #endregion
     }
 }
