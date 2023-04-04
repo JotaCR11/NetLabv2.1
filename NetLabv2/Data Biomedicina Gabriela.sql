@@ -138,3 +138,4 @@ SELECT '1' FROM OrdenMuestraRecepcionRechazo omr2
 --select * from examen where nombre like '%secuencia%'
 
 
+

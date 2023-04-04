@@ -162,6 +162,7 @@
     <Build Include="UsuarioRenovadosCreados.sql" />
     <Build Include="Cambio de tiempo de los Indicadores.sql" />
     <Build Include="Eliminar Data CD4.sql" />
+    <Build Include="BusquedaPacientes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLSCR_COVID.ssmssqlproj" />

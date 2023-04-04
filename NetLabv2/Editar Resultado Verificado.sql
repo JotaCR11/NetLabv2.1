@@ -45,10 +45,12 @@ Select @numeroinforme = Max(numeroinforme) + 1 from informe
 --Insert into Informe 
 --select @idOrden,@idOrdenExamen,@numeroinforme,GETDATE(),72, @nrosecuencia, null;
 --
+SI NO SE CAMBIA EL RESULTADO SE MANDA UPDATE, SI EL RESULTADO CAMBIÓ SE MANDA UN INSERT  SUMANDO EL IDSECUEN
+--
 Update OrdenResultadoAnalito 
 set observacion = 'Este informe corregido reemplaza al informe de resultados N° 3575661 donde se corrigió el tipo de muestra primaria.', idSecuen = @nrosecuencia
 where idOrdenResultadoAnalito = @idOrdenResultado
---
+-- select * from HisPaciente
 Insert into HisPaciente
 select idPaciente,
 codificacion,

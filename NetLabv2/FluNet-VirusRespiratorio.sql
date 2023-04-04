@@ -1,10 +1,10 @@
 Use Netlab_Nuevo
 --
 Declare @fecini date, @fecfin date
-declare @tipo int = 1
+declare @tipo int = 2
 --
-set @fecini = '05/03/2023'
-set @fecfin = '11/03/2023'
+set @fecini = '19/03/2023'
+set @fecfin = '25/03/2023'
 --
 create table #Covid       (codigo varchar(100), Resultado varchar(100), Region varchar(100))
 create table #PanelVirus  (codigo varchar(100), region varchar(100),InfluA varchar(100),InfluB varchar(100),VRS varchar(100),SARS varchar(100))

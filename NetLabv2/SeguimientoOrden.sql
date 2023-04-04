@@ -16,7 +16,7 @@ select * from establecimiento where nombre = 'LRN DE METAXENICAS Y ZOONOSIS VIRA
 Declare @CodigoOrden varchar(20)
 declare @IdOrden       uniqueidentifier
 declare @IdOrdenExamen uniqueidentifier 
-Set @CodigoOrden = '06249AAX160'
+Set @CodigoOrden = '00R16AAA103'
 --23638ACH755
 --11833AAJ567 
 					
@@ -49,7 +49,7 @@ select o.codigoOrden
 from Orden o 
 inner join ordenmuestra om on o.idOrden= om.idOrden 
 inner join muestracodificacion mc on om.idMuestracod = mc.idMuestraCod 
-where codificacion in ('02698AATWJ')
+where codificacion in ('00R16ADIDZ')
 
 SELECT * FROM ordendatoclinico where  idOrdenDatoClinico in ('FE89CE7C-2A03-4DBA-AF0B-E3A061DA9223','859F194D-5500-4FB0-AE47-8AE1ABE65611')
 select * from orden where idORden in ('624C7467-BDD7-4A86-9254-F697B8B8B322','C12E8A03-F54A-4801-B0F9-F44E671A2D16')
