@@ -16,7 +16,7 @@ select * from establecimiento where nombre = 'LRN DE METAXENICAS Y ZOONOSIS VIRA
 Declare @CodigoOrden varchar(20)
 declare @IdOrden       uniqueidentifier
 declare @IdOrdenExamen uniqueidentifier 
-Set @CodigoOrden = '00R16AAA103'
+Set @CodigoOrden = '06396AAA071'
 --23638ACH755
 --11833AAJ567 
 					
@@ -49,7 +49,7 @@ select o.codigoOrden
 from Orden o 
 inner join ordenmuestra om on o.idOrden= om.idOrden 
 inner join muestracodificacion mc on om.idMuestracod = mc.idMuestraCod 
-where codificacion in ('00R16ADIDZ')
+where codificacion in ('06218AAKPE')
 
 SELECT * FROM ordendatoclinico where  idOrdenDatoClinico in ('FE89CE7C-2A03-4DBA-AF0B-E3A061DA9223','859F194D-5500-4FB0-AE47-8AE1ABE65611')
 select * from orden where idORden in ('624C7467-BDD7-4A86-9254-F697B8B8B322','C12E8A03-F54A-4801-B0F9-F44E671A2D16')
@@ -60,15 +60,19 @@ UPDATE ORDENEXAMEN SET ESTATUSE = -100 WHERE IDORDENEXAMEN = '1BA75A19-880E-4A64
 UPDATE ORDEN SET ESTATUS  = -100,estado = -100 WHERE IDORDEN = '409FC9FD-D40A-4BCE-81D8-262146F85948'
 select * from paciente where nroDocumento = '42035307'
 select * from orden where idPaciente = 'DADE36C5-CD66-43F3-A142-DD2BF870E33B' order by fecharegistro desc
-Update OrdenMuestraRecepcion set ESTATUSp = 4, conformeP = null, fechaValidarMuestra = null,idUsuarioValidarMuestra = null where idOrdenMuestraRecepcion = '0933680E-1D47-41B5-8F0E-74404EEDA4E9'
-Delete From OrdenMuestraResultadoRechazo where idOrdenMuestraRecepcion = '0933680E-1D47-41B5-8F0E-74404EEDA4E9'
+ESTATUSp = 4, conformeP = null, fechaValidarMuestra = null,idUsuarioValidarMuestra = null 
+
+Update OrdenMuestraRecepcion set 
+CONFORMEr = 1
+where idOrdenMuestraRecepcion = 'F7DB7843-CD37-49AC-991A-81B145E0327B'
+Delete From OrdenMuestraRecepcionRechazo where idOrdenMuestraRecepcion = 'F7DB7843-CD37-49AC-991A-81B145E0327B'
 
 Update OrdenMAterial set idLaboratorio = 991 where idOrdenMAterial in('9FB8AB02-D701-4D58-A236-D4BCF81EC9D0','B6C131D5-45F3-43E1-B446-9D8C22797C18','5C48C4F0-457E-4187-B9B0-BE1E8AE50FB3','B1F75DDD-06F4-4C26-A739-AB9042E64FF2')
 Update OrdenMuestraREcepcion set idLaboratorioOrigen = 991,idLaboratorioDestino = 991 where idOrdenMuestraRecepcion in('22095F41-7CAC-4C4B-9FCF-A2C261E1169F','DB6A040B-4BA2-485C-8B2A-1788081A0A4C','5D1D57C0-9263-4C0C-A99D-9FAEE6DDAF9B','7709D979-62AB-4C69-9F98-FCA680DD1C42')
 */
 
 select @IdOrden = idOrden from Orden  witrh (nolock) where codigoorden = @CodigoOrden
-select * from usuario where idUsuario IN (5905,439)
+select * from usuario where idUsuario IN (286)
 select * from Orden  with (nolock) where codigoorden = @CodigoOrden
 select * from HisOrden  with (nolock) where codigoorden = @CodigoOrden
 select * from OrdenEjecutorPruebaRapida  with (nolock) where idorden = @idOrden

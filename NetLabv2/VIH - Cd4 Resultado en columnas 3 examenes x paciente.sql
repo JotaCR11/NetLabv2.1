@@ -213,16 +213,16 @@ FOR
     SELECT Resultado,oe.idOrdenExamen,o.idPaciente
 	from Orden o (nolock)          
 	inner join OrdenExamen oe (nolock) on oe.idOrden = o.idOrden  --and oe.idEnfermedad = 1005680       
-	inner join Establecimiento e (nolock) on e.idEstablecimiento = o.idEstablecimiento and e.tipo = 1          
+	--inner join Establecimiento e (nolock) on e.idEstablecimiento = o.idEstablecimiento and e.tipo = 1          
 	inner join OrdenMuestra om (nolock) on om.idOrden = o.idOrden           
 	inner join OrdenResultadoAnalito ora (nolock) on ora.idOrdenExamen = oe.idOrdenExamen
 	and ora.idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito (nolock) where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito) 
 	where ora.idOrdenExamen in (select idOrdenExamen from OrdenExamen (nolock) where idExamen = '952FAB63-2A4D-4561-AE80-0A9491E8C4C2' )
 	and idSecuen = (SELECT Max(idSecuen) from OrdenResultadoAnalito (nolock) where idOrdenResultadoAnalito = ora.idOrdenResultadoAnalito)
-	--and Year(o.fechaRegistro) = 2022
-	and o.idpaciente = '6B791951-80D6-4404-BFCF-040EF242B3DA'
+	and Year(o.fechaRegistro) = 2022
+	--and o.idpaciente = '6B791951-80D6-4404-BFCF-040EF242B3DA'
 	and o.estado > 0 and oe.estado > 0
-order by o.idpaciente
+    order by o.idpaciente
 OPEN cCursor;
 FETCH NEXT FROM cCursor INTO @Resultado, @idOrdenExamen, @idPaciente;
 WHILE @@FETCH_STATUS = 0
@@ -233,7 +233,7 @@ WHILE @@FETCH_STATUS = 0
 		Insert Into #t2
 		SELECT  paciente = @idPaciente,
 				codigo = Upper(IdOrdenExamen),
-				Id = IsNull((select glosa from AnalitoOpcionResultado (nolock) where convert(varchar(100),idAnalitoOpcionResultado)  = id),'Res'),
+				Id = IsNull((select glosa from AnalitoOpcionResultado (nolock) where convert(varchar(100),idAnalitoOpcionResultado)  = id),'Resultado'),
 				Value = Case When tipo = 'inputtext' then Value 
 							 When tipo = 'combo'     then (select glosa from AnalitoOpcionResultado  (nolock) where  convert(int,idAnalitoOpcionResultado) =  value and estado = 1) else '' end 
 		FROM dbo.fNLS_ResultadosJson(@resultado) 
@@ -259,7 +259,7 @@ CLOSE cCursor;
 DEALLOCATE cCursor;
 --3
 --SELECT * FROM CD4
-insert into CD4
+Insert into CD4
 SELECT *
 FROM
 (
@@ -274,7 +274,9 @@ FROM
 											   [CD3 celulas/ul.],
 											   [CD4/CD8],
 											   [CD4/CD3],
-											   [CD8/CD3])) AS PivotTable;
+											   [CD8/CD3],flag)) AS PivotTable;
+select* from ordenexamen where idOrdenExamen = '6E173854-83FE-479E-A20D-909CE0EFA1ED'
+select * from orden where idOrden = '3A8F51EC-EAF2-4A40-BEE5-72629801CCFD'
 --SELECT * FROM #t2 where codigo= 'BA5EB4D4-8F63-41F7-B6EA-D0416DF8F338'
 --Carga Viral
 truncate table #t2
