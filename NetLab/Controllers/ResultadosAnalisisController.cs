@@ -883,6 +883,8 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult ShowPopupNuevoEnfermedadExamen(Guid idOrden)
         {
+            Agregar nueva vista con solo el examen y el tipo de muestra
+            La enfermedad y el establecmiento llegaran por defecto.
             var ordenExamenListAgregados = new List<OrdenExamen>();
 
             //OrdenMuestraDal examenDal = new OrdenMuestraDal();

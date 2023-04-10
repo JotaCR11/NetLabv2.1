@@ -266,142 +266,140 @@
                     hiddenValidar = "";
                 }
 
-                if (item.idExamen == Guid.Parse("8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717"))
-                {
-                    <tr>
-                        <td colspan="@colspan">
-                            <div class="alert alert-warning" role="alert">
-                                Por favor agregar el examen de la orden @item.codigoOrden. Click en el siguiente enlace para editar orden:
-                                @*<button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','Index','ResultadosAnalisis','@item.codigoOrden')" data-toggle="modal"
-                                            data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="Index" data-Controlador="ResultadosAnalisis" data-Codigo="@item.codigoOrden">
-                                        @item.codigoOrden
-                                    </button>*@
-                                @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEditarEnfermedadExamen", id = item.idOrden })
-                                <input type="hidden" id="idPage" value="RomINS" />
-                            </div>
-                        </td>
-                    </tr>
-                }
-                else
-                {
-                    <tr>
-                        <td>
-                            <a href="#" data-file="@item.codigoMuestra" class="lnkForm ficha">
-                                <img src="~/img/imgPdf.gif" />
-                            </a>
-                            @*<a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = @item.fechaColeccion.ToString("MMyyyy") + "\\" + item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>*@
-                            <a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>
-                        </td>
 
+                <tr>
+                    <td>
+                        <a href="#" data-file="@item.codigoMuestra" class="lnkForm ficha">
+                            <img src="~/img/imgPdf.gif" />
+                        </a>
+                        @*<a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = @item.fechaColeccion.ToString("MMyyyy") + "\\" + item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>*@
+                        <a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>
+                    </td>
+
+                    <td>
+                        @*@item.fechaSolicitud.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)*@
+                        @item.fechaColeccion.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)
+                        @*<input type="hidden" id="periodo" name="periodo" value="@item.fechaColeccion.ToString("MMyyyy")" />*@
+                    </td>
+                    <td>
+                        <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','Index','ResultadosAnalisis','@item.codigoOrden')" data-toggle="modal"
+                                data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="Index" data-Controlador="ResultadosAnalisis" data-Codigo="@item.codigoOrden">
+                            @item.codigoOrden
+                        </button>
+                    </td>
+                    <td>
+                        @item.codigoMuestra - @item.ConnombreExamen
+                    </td>
+                    @if (cantSolicitud > 0)
+                    {
                         <td>
-                            @*@item.fechaSolicitud.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)*@
-                            @item.fechaColeccion.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)
-                            @*<input type="hidden" id="periodo" name="periodo" value="@item.fechaColeccion.ToString("MMyyyy")" />*@
+                            @item.FormatoSolicitud
                         </td>
-                        <td>
-                            <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','Index','ResultadosAnalisis','@item.codigoOrden')" data-toggle="modal"
-                                    data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="Index" data-Controlador="ResultadosAnalisis" data-Codigo="@item.codigoOrden">
-                                @item.codigoOrden
-                            </button>
-                        </td>
-                        <td>
-                            @item.codigoMuestra - @item.ConnombreExamen
-                        </td>
-                        @if (cantSolicitud > 0)
+                    }
+
+                    <td>
+                        @item.nombrePaciente
+                    </td>
+                    <td>
+                        @item.tipoDocumento @item.nroDocumento
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-primary" onclick="HPacienteClick('@item.nroDocumento')" data-toggle="modal" data-target="#myModal" data-NroDocumento="@item.nroDocumento">
+                            Hist. Paciente
+                        </button>
+
+                    </td>
+
+                    <td>
+                        @if (item.idExamen == Guid.Parse("8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717"))
                         {
-                            <td>
-                                @item.FormatoSolicitud
-                            </td>
+                            <div class="alert alert-danger" role="alert">
+                                Por favor agregar el examen de la orden @item.codigoOrden.
+                            </div>
                         }
+                        else
+                        {
+                            switch (@item.statusP)
+                            {
+                                case 4:
+                                    <button type="button" class="btn btn-danger" onclick="RecepcionPendienteClick('@item.idOrden', '@item.idExamen')" data-toggle="modal"
+                                            data-target="#myModal" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
+                                        Recepción pendiente LAB
+                                    </button>
+                                    break;
+                                case 5:
+                                    <button type="button" class="btn btn-warning" onclick="ValidarMuestrasClick('@item.idOrden', '@item.idExamen')" data-toggle="modal"
+                                            data-target="#ValidarMuestra" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
+                                        Validar Muestras
+                                    </button>
+                                    break;
+                                default:
 
-                        <td>
-                            @item.nombrePaciente
-                        </td>
-                        <td>
-                            @item.tipoDocumento @item.nroDocumento
-                        </td>                    @*SOTERO BUSTAMANTE SE AGREGO NUEVO BOTON PARA NO CONFORMES Y NUEVO EXAMEN*@
-                        <td>
-                            <button type="button" class="btn btn-primary" onclick="HPacienteClick('@item.nroDocumento')" data-toggle="modal" data-target="#myModal" data-NroDocumento="@item.nroDocumento">
-                                Hist. Paciente
-                            </button>
-
-                        </td>
-
-                        <td>
-                            @{
-                                switch (@item.statusP)
-                                {
-                                    case 4:
-                                        <button type="button" class="btn btn-danger" onclick="RecepcionPendienteClick('@item.idOrden', '@item.idExamen')" data-toggle="modal"
-                                                data-target="#myModal" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                            Recepción pendiente LAB
-                                        </button>
-                                        break;
-                                    case 5:
+                                    if (String.IsNullOrEmpty(@item.validado) && @item.estatusE < 10 && @item.conformeP == 1)
+                                    {
+                                        hiddenValidarMuestra = "";
                                         <button type="button" class="btn btn-warning" onclick="ValidarMuestrasClick('@item.idOrden', '@item.idExamen')" data-toggle="modal"
                                                 data-target="#ValidarMuestra" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                            Validar Muestras
+                                            Rechazar Examen
                                         </button>
-                                        break;
-                                    default:
+                                    }
 
-                                        if (String.IsNullOrEmpty(@item.validado) && @item.estatusE < 10 && @item.conformeP == 1)
-                                        {
-                                            hiddenValidarMuestra = "";
-                                            <button type="button" class="btn btn-warning" onclick="ValidarMuestrasClick('@item.idOrden', '@item.idExamen')" data-toggle="modal"
-                                                    data-target="#ValidarMuestra" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                                Rechazar Examen
-                                            </button>
-                                        }
+                                    if (item.conformeP == 0)
+                                    {
+                                        <button type="button" class="btn btn-warning" onclick="MuestraValidadaClick('@item.idOrden', '@item.idExamen')" data-toggle="modal"
+                                                data-target="#MuestraValidada" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
+                                            Rechazo en Lab.
+                                        </button>
+                                    }
+                                    break;
+                            }
+                        }
+                    </td>
 
-                                        if (item.conformeP == 0)
-                                        {
-                                            <button type="button" class="btn btn-warning" onclick="MuestraValidadaClick('@item.idOrden', '@item.idExamen')" data-toggle="modal"
-                                                    data-target="#MuestraValidada" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                                Rechazo en Lab.
-                                            </button>
-                                        }
-                                        break;
-                                }
-                            }
-                        </td>
-
-                        <td>
-                            <button type="button" class="btn btn-info" onclick="ShowPLantillaSelector('@item.idOrden')" data-toggle="modal" data-target="#Plantilla" data-idOrden="@item.idOrden">
-                                Plantilla
-                            </button>
-                        </td>
-                        <td>
-                            @if (String.IsNullOrEmpty(@item.validado) && @item.estatusE < 10 && @item.conformeP == 1 && item.tipoExamen == 1 && item.FechaSiembraCultivo == "")
-                            {
-                                <button type="button" class="btn-link" data-toggle="modal" data-target="#RegistrarFechaSiembra" onclick="IngresarFechaSiembra('@item.idOrdenExamen','@item.nombreExamen','@item.codigoOrden')">
-                                    @item.nombreExamen
-                                </button>
-                            }
-                            else if (item.FechaSiembraCultivo != "" && item.tipoExamen == 1)
-                            {
-                                <button type="button" class="btn-link" data-toggle="modal" data-target="#RegistrarFechaSiembra" onclick="MostrarFechaSiembra('@item.nombreExamen','@item.codigoOrden','@item.FechaSiembraCultivo')">
-                                    @item.nombreExamen
-                                </button>
-                            }
-                            else if (!string.IsNullOrEmpty(item.numeroSolicitud))
-                            {
-                                @Html.ActionLink(item.nombreExamen, "ImprimirSolicitudExamen", "SolicitudExamen", new { idPaciente = item.idPaciente, idExamen = item.idExamen, numeroSolicitud = Convert.ToInt32(item.numeroSolicitud), codigo = item.codigoMuestra }, new { @class = "btn-link", title = "Imprimir Solicitud de Examen" })
-                            }
-                            else
-                            {
+                    <td>
+                        <button type="button" class="btn btn-info" onclick="ShowPLantillaSelector('@item.idOrden')" data-toggle="modal" data-target="#Plantilla" data-idOrden="@item.idOrden">
+                            Plantilla
+                        </button>
+                    </td>
+                    <td>
+                        @if (String.IsNullOrEmpty(@item.validado) && @item.estatusE < 10 && @item.conformeP == 1 && item.tipoExamen == 1 && item.FechaSiembraCultivo == "")
+                        {
+                            <button type="button" class="btn-link" data-toggle="modal" data-target="#RegistrarFechaSiembra" onclick="IngresarFechaSiembra('@item.idOrdenExamen','@item.nombreExamen','@item.codigoOrden')">
                                 @item.nombreExamen
-                            }
+                            </button>
+                        }
+                        else if (item.FechaSiembraCultivo != "" && item.tipoExamen == 1)
+                        {
+                            <button type="button" class="btn-link" data-toggle="modal" data-target="#RegistrarFechaSiembra" onclick="MostrarFechaSiembra('@item.nombreExamen','@item.codigoOrden','@item.FechaSiembraCultivo')">
+                                @item.nombreExamen
+                            </button>
+                        }
+                        else if (!string.IsNullOrEmpty(item.numeroSolicitud))
+                        {
+                            @Html.ActionLink(item.nombreExamen, "ImprimirSolicitudExamen", "SolicitudExamen", new { idPaciente = item.idPaciente, idExamen = item.idExamen, numeroSolicitud = Convert.ToInt32(item.numeroSolicitud), codigo = item.codigoMuestra }, new { @class = "btn-link", title = "Imprimir Solicitud de Examen" })
+                        }
+                        else
+                        {
+                            @item.nombreExamen
+                        }
 
-                        </td>
-                        <td>
-                            @item.nombreEstablecimiento
-                        </td>
-                        <td>
-                            @item.nroOficio
-                        </td>
-                        <td>
-                            @if (item.statusP == 6 && item.flagResultado == 1)
+                    </td>
+                    <td>
+                        @item.nombreEstablecimiento
+                    </td>
+                    <td>
+                        @item.nroOficio
+                    </td>
+                    <td>
+                        @if (item.idExamen == Guid.Parse("8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717"))
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                Por favor agregar el examen de la orden @item.codigoOrden.                                
+                            </div>
+                        }
+                        else
+                        {
+                            if (item.statusP == 6 && item.flagResultado == 1)
                             {
                                 if (@item.validado == "0")
                                 {
@@ -426,12 +424,29 @@
                                     </button>
                                 }
                             }
-                        </td>
-                        <td>
+                        }
+                    </td>
+                    <td>
+                        @if (item.idExamen == Guid.Parse("8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717"))
+                        {
+
+                            <div class="alert alert-danger" role="alert">
+                                Por favor agregar el examen de la orden @item.codigoOrden. Click en el siguiente enlace para editar orden:
+                                @*@Html.ActionLink("Registrar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-warning btn-sm btnShowPopupEditarEnfermedadExamen", id = item.idOrden })
+                                <input type="hidden" id="idPage" value="RomINS" />*@
+
+                                @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "ResultadosAnalisis", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
+                            </div>
+
+                        }
+                        else
+                        {
                             @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "ResultadosAnalisis", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
-                        </td>
-                    </tr>
-                }
+                        }
+                    </td>
+
+                </tr>
+
             }
         </table>
 

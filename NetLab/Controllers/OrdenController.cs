@@ -927,7 +927,7 @@ namespace NetLab.Controllers
             StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
             GetTiposMuestraByIdExamen(new string[] { idExamen });
             var materialBl = new MaterialBl();
-            var materialList = materialBl.GetMaterialesByIdTipoMuestra(142);
+            var materialList = materialBl.GetMaterialesByIdTipoMuestra(idTipoMuestra);
             this.Session["materialList"] = materialList;
             ViewBag.materialList = materialList;
             //ENFERMEDADES AGREGADAS
@@ -1715,8 +1715,8 @@ namespace NetLab.Controllers
             if (recepcionTbc.HasValue && recepcionTbc.Value)
             {
                 //23922 LRN DE MICOBACTERIAS
-                AddExamenInSession(23922, 1005634, "8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717", 142, DateTime.Now.ToString("d"),
-                                      DateTime.Now.ToString("t"), 250, false, 0, 1, 1,
+                AddExamenInSession(23922, 1005634, "8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717", 265, DateTime.Now.ToString("d"),
+                                      DateTime.Now.ToString("t"), 371, false, 0, 1, 1,
                                       DateTime.Now.ToString("d"), DateTime.Now.ToString("t"), 1, paciente.Genero.Value);
 
                 var tmporden = (Orden)Session["ordenTempTBC"];
