@@ -160,14 +160,14 @@ namespace BusinessLayer
         /// /// <param name="idEstablecimiento"></param>
         /// <returns></returns>
 
-        public string InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento, int idProyecto, string otrocampo)
+        public string InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento, int idProyecto, string otrocampo, string nroOficio)
         {
             var ordenDal = new OrdenDal();
             ordenDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
             try
             {
 
-                ordenDal.InsertOrdenVerificador(datos, idUsuario, idEstablecimiento, idProyecto, otrocampo);
+                ordenDal.InsertOrdenVerificador(datos, idUsuario, idEstablecimiento, idProyecto, otrocampo,nroOficio);
                 ordenDal.Commit();
             }
             catch (Exception ex)
@@ -356,6 +356,22 @@ namespace BusinessLayer
                             ordenDal.InsertOrdenDatoClinicoEdicion(ordenDatoClinico);
                         }
 
+                    }
+                }
+                //Update OrdenExamen
+                if (orden.cmbTipoMuestra.Any(x => x != 0))
+                {
+                    var newOrdenExamen = new OrdenExamen();
+                    for (int i = 0; i < orden.ordenExamenList.Count; i++)
+                    {
+                        if (orden.cmbTipoMuestra[i] != 0)
+                        {
+                            newOrdenExamen.idOrdenExamen = orden.ordenExamenList[i].idOrdenExamen;
+                            newOrdenExamen.idExamen = orden.EditExam[i];
+                            newOrdenExamen.IdTipoMuestra = orden.cmbTipoMuestra[i];
+                            newOrdenExamen.IdUsuarioEdicion = orden.IdUsuarioEdicion;
+                            ordenDal.UpdateExamenTipoMuestra(newOrdenExamen);
+                        }
                     }
                 }
             }
@@ -1253,5 +1269,13 @@ namespace BusinessLayer
         //        return ordenDal.GetVigilanciaAprobada();
         //    }
         //}
+
+        public void UpdatePaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, int idUsuario, Guid idOrdenResultado)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                ordenDal.UpdatePaciente(idOrden, idOrdenExamen, ApellidoPaterno, ApellidoMaterno, Nombre,idUsuario,idOrdenResultado);
+            }
+        }
     }
 }

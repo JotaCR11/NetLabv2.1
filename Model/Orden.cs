@@ -157,6 +157,9 @@ namespace Model
         //public string NombreEESSTipoMuestra { get; set; }
         public DateTime? HoraIngresoINS { get; set; }
 
+        public List<Guid> EditExam { get; set; }
+        public List<int> cmbTipoMuestra { get; set; }
+
     }
     [Serializable]
     public class OrdenMuestraLinealkobo
