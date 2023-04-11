@@ -458,6 +458,27 @@ namespace DataLayer
             return result;
 
         }
+        public int RegistrarExamenAnalista(string idOrden, string idOdenExamen, string idExamen, int idTipoMuestra, int idUsuario)
+        {
+            int val = 0;
+            try
+            {
+                var objCommand = GetSqlCommand("pNLI_CompletarRegistroExamen");
+                InputParameterAdd.Guid(objCommand, "idOrden", Guid.Parse(idOrden));
+                InputParameterAdd.Guid(objCommand, "idOrdenExamen", Guid.Parse(idOdenExamen));
+                InputParameterAdd.Int(objCommand, "idTipoMuestra", idTipoMuestra);
+                InputParameterAdd.Guid(objCommand, "idExamen", Guid.Parse(idExamen));
+                InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+                ExecuteNonQuery(objCommand);
+                val = 1;
+            }
+            catch (Exception ex)
+            {
+                val = 0;                
+            }
+            
+            return val;
+        }
     }
 
 }

@@ -2170,5 +2170,20 @@ namespace NetLab.Controllers
             ViewBag.tipoMuestraList = new List<TipoMuestra>();
             return PartialView("_FormCompletarExamen", datosExamen);
         }
+        public string RegistroExamenAnalista(string idOrden, string idOrdenExamen, string idExamen, int idTipoMuestra)
+        {
+            string val = string.Empty;
+
+            try
+            {
+                val = new ResultadosBl().RegistrarExamenAnalista(idOrden, idOrdenExamen, idExamen, idTipoMuestra, Logueado.idUsuario);
+            }
+            catch (Exception ex)
+            {
+                val = ex.Message;                
+            }
+
+            return val;
+        }
     }
 }

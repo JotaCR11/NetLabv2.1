@@ -2296,6 +2296,7 @@ $(".ficha").click(function (e) {
 });
 
 function RegistrarExamen(idOrden, idOrdenExamen) {
+    var idExamen = '';
     $.ajax({
         type: "POST",
         cache: false,
@@ -2314,23 +2315,19 @@ function RegistrarExamen(idOrden, idOrdenExamen) {
                 loadingImg: URL_BASE + "Content/images/loading.gif"
             }, {
                 placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias"
+            }).
+                change(function () {
 
-            });
-            $("#dvPopupExamen").on("change", "#idExamen", function () {
-                var idExamen = "";
-                $("#idExamen :selected").each(function (i, selected) {
-
-                    idExamen = idExamen + "idExamen=" + $(selected).val() + "&";
+                    idExamen = $("#idExamen").val();
+                    $.ajax({
+                        url: URL_BASE + "Orden/GetTiposMuestraByIdExamen?idExamen=" + idExamen,
+                        cache: false,
+                        method: "GET"
+                    }).done(function (msg) {
+                        $("#dvPopupTipoMuestra").html(msg);
+                        $("#idTipoMuestra").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias con el texto" });
+                    })
                 });
-                $.ajax({
-                    url: URL_BASE + "Orden/GetTiposMuestraByIdExamen?" + idExamen + "_=_",
-                    cache: false,
-                    method: "GET"
-                }).done(function (msg) {
-                    $("#dvPopupTipoMuestra").html(msg);
-                    $("#idTipoMuestra").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias con el texto" });
-                });
-            });
 
             $("#idExamen").chosen({ placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias" });
             $("#idTipoMuestra").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias" });
@@ -2339,4 +2336,58 @@ function RegistrarExamen(idOrden, idOrdenExamen) {
             console.log(XMLHttpRequest);
         }
     });
+}
+function btnCompletarRegistroExamen() {
+    console.log($("#idExamen").val());
+    console.log($("#idTipoMuestra").val());
+    console.log($("#hddidOrden").val());
+    console.log($("#hddidOrdenExamen").val());
+
+    var idExamen = $("#idExamen").val();
+    var idTipoMuestra = $("#idTipoMuestra").val();
+    var hddidOrden = $("#hddidOrden").val();
+    var hddidOrdenExamen = $("#hddidOrdenExamen").val();
+
+    if (idExamen == '') {
+        jAlert("Es obligatorio seleccionar un examen válido.", "¡Alerta!");
+        return false;
+    }
+    else {
+        if (idTipoMuestra == '') {
+            jAlert("Es obligatorio seleccionar un tipo de muestra.", "¡Alerta!");
+            return false;
+        }
+        else {
+            if (hddidOrden == '') {
+                jAlert("Datos incompletos - 1, por favor volver a intentar.", "¡Alerta!");
+                return false;
+            }
+            else {
+                if (hddidOrdenExamen == '') {
+                    jAlert("Datos incompletos - 2, por favor volver a intentar.", "¡Alerta!");
+                    return false;
+                }
+                else {
+                    $.ajax(
+                        {
+                            type: "POST",
+                            cache: false,
+                            url: URL_BASE + "ResultadosAnalisis/RegistroExamenAnalista",
+                            data: { idOrden: hddidOrden, idOrdenExamen: hddidOrdenExamen, idExamen: idExamen, idTipoMuestra: idTipoMuestra },
+                            success: function (x) {
+                                jConfirm(x + '\n', 'Continuar', function (r) {
+                                    location.reload();
+                                });
+                            },
+                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                console.log(XMLHttpRequest);
+                            }
+                        });  
+                }
+            }
+        }
+    }
+
+
+    
 }
