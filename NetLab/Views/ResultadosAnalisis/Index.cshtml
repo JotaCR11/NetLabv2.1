@@ -394,7 +394,7 @@
                         @if (item.idExamen == Guid.Parse("8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717"))
                         {
                             <div class="alert alert-danger" role="alert">
-                                Por favor agregar el examen de la orden @item.codigoOrden.                                
+                                Por favor agregar el examen de la orden @item.codigoOrden.
                             </div>
                         }
                         else
@@ -431,11 +431,17 @@
                         {
 
                             <div class="alert alert-danger" role="alert">
-                                Por favor agregar el examen de la orden @item.codigoOrden. Click en el siguiente enlace para editar orden:
-                                @*@Html.ActionLink("Registrar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-warning btn-sm btnShowPopupEditarEnfermedadExamen", id = item.idOrden })
-                                <input type="hidden" id="idPage" value="RomINS" />*@
+                                @*Por favor agregar el examen de la orden @item.codigoOrden. Click en el siguiente enlace para editar orden:
+                                    @Html.ActionLink("Registrar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-warning btn-sm btnShowPopupEditarEnfermedadExamen", id = item.idOrden })
+                                    <input type="hidden" id="idPage" value="RomINS" />
 
-                                @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "ResultadosAnalisis", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
+                                    @Html.ActionLink("Completar Registro Examen", "ShowPopupNuevoEnfermedadExamenSinEx", "ResultadosAnalisis",
+                                    new { id = item.idOrden, idOrdenExamen = item.idOrdenExamen },
+                                    new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden, idOrdenExamen = item.idOrdenExamen })*@
+
+                                <button type="button" class="btn btn-danger" onclick="RegistrarExamen('@item.idOrden','@item.idOrdenExamen');" data-toggle="modal" data-target="#IngresarExamen">
+                                    <span class="glyphicon glyphicon-tint"></span>   Completar Registro Examen
+                                </button>
                             </div>
 
                         }
@@ -685,7 +691,30 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="IngresarExamen" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
 
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+
+            <!-- Modal body -->
+            <div id="DatoMuestraIngresarExamen" class="modal-body">
+
+            </div>
+            <br />
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
 <div id="dialog-edit" style="display: none;">
 </div>
 <div id="dialog-open" style="display: none;">

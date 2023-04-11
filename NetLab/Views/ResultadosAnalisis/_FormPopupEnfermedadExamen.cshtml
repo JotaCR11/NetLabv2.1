@@ -9,105 +9,105 @@
 
 @Html.AntiForgeryToken()
 <div>
-	<div>
-    <!--Enfermedad-->
-    <div class="divRow">
-        <div style="float: left">
-            @Html.LabelFor(model => model.enfermedad, htmlAttributes: new { @class = "labelPopup" })
-        </div>
-        <div style="float: left; width: 300px">
-            <select id="idEnfermedad" name="idEnfermedad" class="sizeChosen form-control">
-                <option value=""></option>
+    <div>
+        <!--Enfermedad-->
+        <div class="divRow">
+            <div style="float: left">
+                @Html.LabelFor(model => model.enfermedad, htmlAttributes: new { @class = "labelPopup" })
+            </div>
+            <div style="float: left; width: 300px">
+                <select id="idEnfermedad" name="idEnfermedad" class="sizeChosen form-control">
+                    <option value=""></option>
+                    @if (ViewBag.valueEnfermedadPreSeleccionada != null)
+                    {
+                        <option value=@ViewBag.valueEnfermedadPreSeleccionada>@ViewBag.textoEnfermedadPreSeleccionada</option>
+                    }
+                </select>
                 @if (ViewBag.valueEnfermedadPreSeleccionada != null)
                 {
-                    <option value=@ViewBag.valueEnfermedadPreSeleccionada>@ViewBag.textoEnfermedadPreSeleccionada</option>
-                }
-            </select>
-            @if (ViewBag.valueEnfermedadPreSeleccionada != null)
-            {
-                <script type="text/javascript">
+                    <script type="text/javascript">
                         $("#idEnfermedad").val(@ViewBag.valueEnfermedadPreSeleccionada).trigger("liszt:updated");
-                </script>
-            }
+                    </script>
+                }
 
+            </div>
+            <div class="obligatorio">
+                <span>*</span>
+            </div>
         </div>
-        <div class="obligatorio">
-            <span>*</span>
-        </div>
-    </div>
 
-    <!--Laboratorio-->
-    <div class="divRow">
-        <div style="float: left">
-            @Html.Label("Laboratorio destino:", "EESS/LAB destino:", new { @class = "labelPopup" })
-        </div>
-        <div style="float: left; width: 300px">
-            <select class="sizeChosen form-control input-sm " id="idLaboratorio" name="idLaboratorio" disabled="disabled">
-                <option value=""></option>
+        <!--Laboratorio-->
+        <div class="divRow">
+            <div style="float: left">
+                @Html.Label("Laboratorio destino:", "EESS/LAB destino:", new { @class = "labelPopup" })
+            </div>
+            <div style="float: left; width: 300px">
+                <select class="sizeChosen form-control input-sm " id="idLaboratorio" name="idLaboratorio" disabled="disabled">
+                    <option value=""></option>
+                    @if (ViewBag.valueLaboratorioPreSeleccionada != null)
+                    {
+                        <option value=@ViewBag.valueLaboratorioPreSeleccionada>@ViewBag.textoLaboratorioPreSeleccionada</option>
+                    }
+                </select>
                 @if (ViewBag.valueLaboratorioPreSeleccionada != null)
                 {
-                    <option value=@ViewBag.valueLaboratorioPreSeleccionada>@ViewBag.textoLaboratorioPreSeleccionada</option>
-                }
-            </select>
-            @if (ViewBag.valueLaboratorioPreSeleccionada != null)
-            {
-                <script type="text/javascript">
+                    <script type="text/javascript">
                         $("#idLaboratorio").val(@ViewBag.valueLaboratorioPreSeleccionada).trigger("liszt:updated");
-                </script>
-            }
-        </div>
-        <div class="obligatorio">
-            <span>*</span>
-        </div>
-    </div>
-
-
-    <!--Examen-->
-    <div class="divRow">
-        <div style="clear: both; float: left">
-            @Html.Label("Examen:", htmlAttributes: new { @class = "labelPopup" })
-        </div>        
-        <div id="dvPopupExamen" style="float: left; width: 300px">
-            <select id="idExamen" name="idExamen" class="sizeChosen form-control input-sm">
-                <option value=""></option>
-
-                @if (ViewBag.valueExamenPreSeleccionada != null)
-                {
-                    <option value=@ViewBag.valueExamenPreSeleccionada>@ViewBag.textoExamenPreSeleccionada</option>
+                    </script>
                 }
-            </select>
-            
-        </div>
-        <div class="obligatorio">
-            <span>*</span>
-        </div>
-    </div>
-    <!--Tipo Muestra-->
-    <div class="divRow">
-        <div style="clear: both; float: left">
-            @Html.Label("Tipo de Muestra:", htmlAttributes: new { @class = "labelPopup" })
-        </div>
-        <div id="dvPopupTipoMuestra" style="float: left; width: 300px">
-            <div id="dvPopupTipoMuestra" style="float: left; width: 300px">
-                @Html.Partial("_TipoMuestra", new List<Model.TipoMuestra>())
             </div>
-            @*<select id="idTipoMuestra" name="idTipoMuestra" class="sizeChosen form-control input-sm">
-                <option value=""></option>
-
-                @if (ViewBag.valueTipoMuestraPreSeleccionada != null)
-                {
-                    <option value=@ViewBag.valueTipoMuestraPreSeleccionada>@ViewBag.textoTipoMuestraPreSeleccionada</option>
-                }               
-            </select>
-            @if (ViewBag.valueTipoMuestraPreSeleccionada != null)
-            {
-                <script type="text/javascript">
-                    $("#idTipoMuestra").val(@ViewBag.valueTipoMuestraPreSeleccionada).trigger("liszt:updated");
-                </script>
-            }*@
+            <div class="obligatorio">
+                <span>*</span>
+            </div>
         </div>
-    </div>
-    <!--Fecha Hora Coleccion-->
+
+
+        <!--Examen-->
+        <div class="divRow">
+            <div style="clear: both; float: left">
+                @Html.Label("Examen:", htmlAttributes: new { @class = "labelPopup" })
+            </div>
+            <div id="dvPopupExamen" style="float: left; width: 300px">
+                <select id="idExamen" name="idExamen" class="sizeChosen form-control input-sm">
+                    <option value=""></option>
+
+                    @if (ViewBag.valueExamenPreSeleccionada != null)
+                    {
+                        <option value=@ViewBag.valueExamenPreSeleccionada>@ViewBag.textoExamenPreSeleccionada</option>
+                    }
+                </select>
+
+            </div>
+            <div class="obligatorio">
+                <span>*</span>
+            </div>
+        </div>
+        <!--Tipo Muestra-->
+        <div class="divRow">
+            <div style="clear: both; float: left">
+                @Html.Label("Tipo de Muestra:", htmlAttributes: new { @class = "labelPopup" })
+            </div>
+            <div id="dvPopupTipoMuestra" style="float: left; width: 300px">
+                <div id="dvPopupTipoMuestra" style="float: left; width: 300px">
+                    @Html.Partial("_TipoMuestra", new List<Model.TipoMuestra>())
+                </div>
+                @*<select id="idTipoMuestra" name="idTipoMuestra" class="sizeChosen form-control input-sm">
+                        <option value=""></option>
+
+                        @if (ViewBag.valueTipoMuestraPreSeleccionada != null)
+                        {
+                            <option value=@ViewBag.valueTipoMuestraPreSeleccionada>@ViewBag.textoTipoMuestraPreSeleccionada</option>
+                        }
+                    </select>
+                    @if (ViewBag.valueTipoMuestraPreSeleccionada != null)
+                    {
+                        <script type="text/javascript">
+                            $("#idTipoMuestra").val(@ViewBag.valueTipoMuestraPreSeleccionada).trigger("liszt:updated");
+                        </script>
+                    }*@
+            </div>
+        </div>
+        <!--Fecha Hora Coleccion-->
         <div class="divRow" style="display:none;">
             <div style="clear: both; float: left">
                 @Html.Label("Fecha/Hora de Obtención:", htmlAttributes: new { @class = "labelPopup", onkeydown = "return false;" })
@@ -117,7 +117,7 @@
                 <input id="fechaColeccionPopup" placeholder="dd/mm/yyyy" class="datepickerTelerik dateOnly form-control formFecha" autocomplete="off" />
             </div>
             @*<div class="obligatorio">
-            <span>*</span>*@
+                <span>*</span>*@
 
             <div style="float: left; margin-left: 5px">
                 <input id="horaColeccionPopup" placeholder="hh:mm" class="timepicker form-control formFecha" />
@@ -142,7 +142,7 @@
     @*JRCR-REQ01*@
     @Html.Hidden("cantidadPopup", 1)
     @Html.Hidden("tipoMaterialPopup", 1)
-	@*Alexander Buchelli - inicio - fecha 24/08/17 - se cambiaron los enlaces por botones*@
+    @*Alexander Buchelli - inicio - fecha 24/08/17 - se cambiaron los enlaces por botones*@
 
     <div class="divRow">
         <div style="clear: both; float: left" class="labelPopup">&nbsp;</div>
@@ -174,7 +174,7 @@
         text-align: left;
     }
 
-   
+
 
     .controlPopup {
         font-size: 12px;
