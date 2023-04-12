@@ -511,6 +511,38 @@ namespace NetLab.Controllers
 
             return resultado;
         }
+
+        public string GetEnfermedadesSession(string enf)
+        {
+            IEnfermedadBl enfermedadBl = new EnfermedadBl();
+            var enfermedadList = enfermedadBl.GetEnfermedadesByNombre(enf);
+
+            var resultado = "{\"q\":\"" + enf + "\",\"results\":[";
+
+            var existeEnfermedad = false;
+
+            foreach (var enfermedad in enfermedadList)
+            {
+                var text = enfermedad.nombre;
+                var snomed = enfermedad.Snomed;
+
+                //  if (snomed != null && snomed.Contains(data))
+                text = snomed + " -  " + text;
+
+                resultado += "{\"id\":\"" + enfermedad.idEnfermedad + "\",\"text\":\"" + text + "\"},";
+                existeEnfermedad = true;
+            }
+
+            if (existeEnfermedad)
+                resultado = resultado.Substring(0, resultado.Length - 1) + "]}";
+            else
+                resultado = resultado.Substring(0, resultado.Length) + "]}";
+
+            Session["enfermedadList"] = enfermedadList;
+
+            return resultado;
+        }
+
         /// <summary>
         /// Descripción: Analista - Metodo que devuelve el codigo de la enfermedad y la descripcion.
         /// Author: Juan Muga
@@ -610,7 +642,6 @@ namespace NetLab.Controllers
                                       string horaColeccion, int idMaterial, bool noPrecisaVolumen, decimal volumen, int cantidad, int tipoMaterial,
                                       string fechaEnvio, string horaEnvio, int IdProyecto)
         {
-
             //ENFERMEDADES AGREGADAS
             var enfermedadListAgregados = new List<Enfermedad>();
             if (Session["enfermedadListAgregados"] != null)
@@ -886,6 +917,295 @@ namespace NetLab.Controllers
 
             return PartialView(partialview, ordenTmp);
         }
+
+        public void AddExamenInSession(int idLaboratorio, int idEnfermedad, string idExamen, int idTipoMuestra, string fechaColeccion,
+                                      string horaColeccion, int idMaterial, bool noPrecisaVolumen, decimal volumen, int cantidad, int tipoMaterial,
+                                      string fechaEnvio, string horaEnvio, int IdProyecto, int pacientegenero)
+        {
+            GetEnfermedadesSession("tub");
+            GetExamenes(pacientegenero, 1005634);
+            StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
+            GetTiposMuestraByIdExamen(new string[] { idExamen });
+            var materialBl = new MaterialBl();
+            var materialList = materialBl.GetMaterialesByIdTipoMuestra(idTipoMuestra);
+            this.Session["materialList"] = materialList;
+            ViewBag.materialList = materialList;
+            //ENFERMEDADES AGREGADAS
+            var enfermedadListAgregados = new List<Enfermedad>();
+            if (Session["enfermedadListAgregados"] != null)
+                enfermedadListAgregados = (List<Enfermedad>)Session["enfermedadListAgregados"];
+
+            //EXAMENES AGREGADOS
+            var ordenExamenListAgregados = new List<OrdenExamen>();
+            if (Session["ordenExamenListAgregados"] != null)
+                ordenExamenListAgregados = (List<OrdenExamen>)Session["ordenExamenListAgregados"];
+
+            //MATERIALES AGREGADOS
+            var ordenMaterialListAgregados = new List<OrdenMaterial>();
+            if (Session["ordenMaterialListAgregados"] != null)
+                ordenMaterialListAgregados = (List<OrdenMaterial>)Session["ordenMaterialListAgregados"];
+
+            //ORDENMUESTRA AGREGADOS
+            var ordenMuestraListAgregados = new List<OrdenMuestra>();
+            if (Session["ordenMuestraListAgregados"] != null)
+                ordenMuestraListAgregados = (List<OrdenMuestra>)Session["ordenMuestraListAgregados"];
+
+            var laboratorioBl = new LaboratorioBl();
+            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            //LABORATORIO
+            if ((List<LaboratorioVMSelect>)Session["laboratorioList"] == null)
+            {
+                laboratorioList = laboratorioList.Where(x => x.IdEstablecimiento == idLaboratorio).ToList();
+            }
+            else
+            {
+                laboratorioList = (List<LaboratorioVMSelect>)Session["laboratorioList"];
+            }
+
+            var laboratoriovm = laboratorioList.FirstOrDefault(x => x.IdEstablecimiento == Convert.ToInt32(idLaboratorio));
+            Laboratorio laboratorio = new Laboratorio
+            {
+                IdLaboratorio = laboratoriovm.IdEstablecimiento,
+                IdLabIns = laboratoriovm.IdLabIns.Value,
+                clasificacion = laboratoriovm.clasificacion,
+                CodigoUnico = laboratoriovm.CodigoUnico,
+                Direccion = laboratoriovm.Direccion,
+                //Nombre = laboratoriovm.NombreEstablecimiento,
+                Nombre = laboratoriovm.Nombre,
+                Ubigeo = laboratoriovm.Ubigeo
+            };
+            //Session["laboratorioSeleccionado"] = laboratorio;
+
+            //ENFERMEDAD
+            var enfermedadList = (List<Enfermedad>)Session["enfermedadList"];
+            var enfermedad = enfermedadList.FirstOrDefault(x => x.idEnfermedad == idEnfermedad);
+
+            //LISTA DE EXAMENES
+            var examenList = (List<Examen>)Session["examenList"];
+
+            //LISTA DE MUESTRAS
+            var tipoMuestraList = (List<TipoMuestra>)Session["tipoMuestraList"];
+
+            //LISTA DE MATERIALES
+            //var materialList = (List<Material>)Session["materialList"];
+
+            //Si la enfermedad NO existe en la lista de agregados se agrega => SE AGREGA
+            if (enfermedadListAgregados.FirstOrDefault(x => x.idEnfermedad == idEnfermedad) == null)
+            {
+                //var datoClinicoBl = new DatoClinicoBl();
+                //var categoriaDatoList = datoClinicoBl.GetCategoriaByEnfermedad(idEnfermedad, IdProyecto, idExamen);
+                var categoriaDatoList = ObtenerListaCategoriaDato(idEnfermedad, IdProyecto, idExamen);
+
+                if (enfermedad != null)
+                {
+                    enfermedad.categoriaDatoList = categoriaDatoList;
+                    enfermedadListAgregados.Add(enfermedad);
+                }
+
+                Session["enfermedadListAgregados"] = enfermedadListAgregados;
+            }
+
+            var existeEnfermedad = false;
+            var existeMuestra = false;
+            var duplicado = false;
+
+            //Se busca la enfermedad con el examen, si no existe => SE AGREGA
+            var ordenExamen = ordenExamenListAgregados.FirstOrDefault(x => x.Examen.idExamen == Guid.Parse(idExamen) &&
+                x.Enfermedad.idEnfermedad == idEnfermedad &&
+                x.IdTipoMuestra == idTipoMuestra);
+
+            if (ordenExamen == null)
+            {
+                ordenExamen = new OrdenExamen
+                {
+                    Enfermedad = enfermedad,
+                    Examen = examenList.FirstOrDefault(x => x.idExamen == Guid.Parse(idExamen)),
+                    IdTipoMuestra = idTipoMuestra,
+                    ordenMuestraList = new List<OrdenMuestra>()
+                };
+
+                var tipoMuestra = tipoMuestraList.FirstOrDefault(x => x.idTipoMuestra == Convert.ToInt32(idTipoMuestra));
+                if (tipoMuestra == null || (tipoMuestra != null && tipoMuestra.idTipoMuestra == 0)) tipoMuestra = new TipoMuestra { idTipoMuestra = idTipoMuestra };
+                //Se busca la muestra si no existe se agrega
+                var ordenMuestra = ordenMuestraListAgregados.FirstOrDefault(x => x.TipoMuestra.idTipoMuestra == Convert.ToInt32(idTipoMuestra));
+                //SOTERO BUSTAMANTE: OBTENER NUMERO DE MUESTRA POR PACIENTE  SEGUN ENFERMEDAD Y TIPODE MUESTRA
+
+
+                var ordenDal = new OrdenDal();
+                var nroMuestra = 0;
+                string idPaciente = Session["idPaciente"].ToString();
+                nroMuestra = ordenDal.GetNumeroExamenByMuestra(Guid.Parse(idPaciente), idEnfermedad, idTipoMuestra, Guid.Parse(idExamen));
+
+                /***********************************************************************************************/
+                if (ordenMuestra == null)
+                {
+                    ordenMuestra = new OrdenMuestra
+                    {
+
+                        idOrdenMuestra = Guid.NewGuid(),
+                        MuestraCodificacion = new MuestraCodificacion(),
+                        TipoMuestra = tipoMuestra,
+                        idTipoMuestra = idTipoMuestra,
+                        ordenExamenList = new List<OrdenExamen>()
+                    };
+
+                    var fecha = fechaColeccion.Split('/');
+                    ordenMuestra.fechaColeccion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
+                    var hora = horaColeccion.Split(':');
+                    ordenMuestra.horaColeccion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);
+
+                    ordenMuestraListAgregados.Add(ordenMuestra);
+                }
+                else
+                {
+                    existeMuestra = true;
+                }
+
+                //La nueva muestra o la muestra existente se asigna al examen en caso no exista en el examen
+                if (!ordenExamen.ordenMuestraList.Any(x => x.TipoMuestra.idTipoMuestra == idTipoMuestra))
+                {
+                    ordenExamen.ordenMuestraList.Add(ordenMuestra);
+                }
+
+                //El nuevo examen se agrega a la lista de examenes
+                ordenExamenListAgregados.Add(ordenExamen);
+                ordenMuestra.ordenExamenList.Add(ordenExamen);
+
+                //Como es una nueva enfermedad examen se agrega el material
+                //idMaterial = 0 está mal, debe cargar el valor x default
+                //var material = materialList.FirstOrDefault(x => x.idMaterial == Convert.ToInt32(idMaterial));
+                var material = new Material();
+                if (materialList.Any())
+                {
+                    material = materialList.FirstOrDefault();
+                    if (material.TipoMuestra == null)
+                    {
+                        material.TipoMuestra = new TipoMuestra { idTipoMuestra = idTipoMuestra };
+                    }
+                }
+                else
+                {
+                    material = new Material { TipoMuestra = new TipoMuestra { idTipoMuestra = idTipoMuestra } };
+                }
+
+                ordenMaterialListAgregados = CreateObjectOrdenMaterial(cantidad, noPrecisaVolumen, volumen, tipoMaterial, material,
+                    fechaEnvio, horaEnvio, ordenMuestra, laboratorio, ordenExamen, ordenMaterialListAgregados, nroMuestra);
+            }
+            else //Si la ordenExamen existe entonces se verifica si se puede agregar la ordenMuestra
+            {
+                existeEnfermedad = true;
+
+                var ordenMuestra = ordenMuestraListAgregados.FirstOrDefault(x => x.TipoMuestra.idTipoMuestra == Convert.ToInt32(idTipoMuestra));
+
+                if (ordenMuestra == null)
+                {
+                    var tipoMuestra = tipoMuestraList.FirstOrDefault(x => x.idTipoMuestra == Convert.ToInt32(idTipoMuestra));
+                    if (tipoMuestra == null || (tipoMuestra != null && tipoMuestra.idTipoMuestra == 0)) tipoMuestra = new TipoMuestra { idTipoMuestra = idTipoMuestra };
+                    ordenMuestra = new OrdenMuestra
+                    {
+                        idOrdenMuestra = Guid.NewGuid(),
+                        TipoMuestra = tipoMuestra,
+                        MuestraCodificacion = new MuestraCodificacion(),
+                        ordenExamenList = new List<OrdenExamen>(),
+                        idTipoMuestra = idTipoMuestra
+                    };
+
+                    var fecha = fechaColeccion.Split('/');
+                    ordenMuestra.fechaColeccion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
+                    var hora = horaColeccion.Split(':');
+                    ordenMuestra.horaColeccion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);
+
+                    ordenMuestraListAgregados.Add(ordenMuestra);
+                }
+                else
+                {
+                    existeMuestra = true;
+                }
+
+                //La nueva muestra o la muestra existente se asigna al examen en caso no exista en el examen
+                if (ordenExamen.ordenMuestraList.FirstOrDefault(x => x.TipoMuestra.idTipoMuestra == idTipoMuestra) == null)
+                {
+                    ordenExamen.ordenMuestraList.Add(ordenMuestra);
+                }
+
+                ordenMuestra.ordenExamenList.Add(ordenExamen);
+
+                var ordenMaterial = ordenMaterialListAgregados.FirstOrDefault(x => x.Material.idMaterial == idMaterial
+                    && x.Material.TipoMuestra.idTipoMuestra == idTipoMuestra
+                    //&& x.Material.IdTipoMuestra == idTipoMuestra
+                    && x.Laboratorio.IdLaboratorio == idLaboratorio
+                    && x.OrdenExamen.Enfermedad.idEnfermedad == idEnfermedad
+                    && x.OrdenExamen.Examen.idExamen == Guid.Parse(idExamen));
+
+                //Si OrdenMaterial existe, no se puede agregar porque ya existiria el examen, la enfermedad y el material
+                if (ordenMaterial == null)
+                {
+                    var material = materialList.FirstOrDefault(x => x.idMaterial == Convert.ToInt32(idMaterial));
+                    var ordenMuestraTmp = ordenMuestraListAgregados.FirstOrDefault(x => x.idTipoMuestra == Convert.ToInt32(idTipoMuestra));
+
+                    ordenMaterialListAgregados = CreateObjectOrdenMaterial(cantidad, noPrecisaVolumen, volumen, tipoMaterial,
+                        material, fechaEnvio, horaEnvio, ordenMuestraTmp, laboratorio, ordenExamen, ordenMaterialListAgregados, 0);
+                }
+                else
+                {
+                    duplicado = true;
+                }
+            }
+
+            Session["ordenMuestraListAgregados"] = ordenMuestraListAgregados;
+            Session["ordenExamenListAgregados"] = ordenExamenListAgregados;
+
+            var ordenTmp = new Orden
+            {
+                ordenExamenList =
+                    !existeEnfermedad
+                        ? new List<OrdenExamen> { ordenExamenListAgregados.Last() }
+                        : new List<OrdenExamen>(),
+                ordenMuestraList =
+                    !existeMuestra
+                        ? new List<OrdenMuestra> { ordenMuestraListAgregados.Last() }
+                        : new List<OrdenMuestra>(),
+                ordenMaterialList =
+                    !duplicado ? new List<OrdenMaterial> { ordenMaterialListAgregados.Last() } : new List<OrdenMaterial>()
+            };
+
+            ordenTmp.enfermedadList = (List<Enfermedad>)Session["enfermedadListAgregados"];
+            Session["ordenTempTBC"] = ordenTmp;
+
+            //Si esta duplicado
+            //if (duplicado) return PartialView("_NoAgregado");
+            if (!duplicado)
+            {
+                //var tipoRegistro = (TipoRegistroOrden)Session["tipoRegistro"];
+                //string partialview = string.Empty;
+                //switch (tipoRegistro)
+                //{
+                //    case TipoRegistroOrden.SOLO_ORDEN:
+                //        partialview = "_TblMultiple";
+                //        break;
+                //    case TipoRegistroOrden.ORDEN_RECEPCION:
+                //        partialview = "_TblMultipleRecepcionar";
+                //        break;
+                //    case TipoRegistroOrden.SOLO_ORDEN_MUESTRA:
+                //        partialview = "_TblMultipleManual";
+                //        break;
+                //    default:
+                //        break;
+                //}
+                var xDatosOrdenExamenSesison = new DatosOrdenExamenSesison
+                {
+                    ordenMuestra = ordenMuestraListAgregados.Last(),
+                    ordenMaterial = ordenMaterialListAgregados.Last(),
+                    ordenExamen = ordenExamenListAgregados.Last(),
+                    idUsuarioLogin = Logueado.idUsuario
+                };
+
+                bool usarstaticcache = false;
+                Boolean.TryParse(ConfigurationManager.AppSettings["usarstaticcache"], out usarstaticcache);
+                if (usarstaticcache) StaticCache.CargarDatosOrdenExamen(xDatosOrdenExamenSesison);
+            }
+        }
+
         /// <summary>
         /// Descripción: Controlador que agrega Examen, muestras y materiales en la pantalla del VERIFICADOR.
         /// Author: SOTERO BUSTAMANTE.
@@ -1285,7 +1605,7 @@ namespace NetLab.Controllers
         /// <param name="codigoOrden"></param>
         /// <param name="tipoRegistro"></param>
         /// <returns></returns>
-        public ActionResult New(String idPaciente, String NroDocumento, String Nombre, String codigoOrden, int? tipoRegistro)
+        public ActionResult New(String idPaciente, String NroDocumento, String Nombre, String codigoOrden, int? tipoRegistro, bool? recepcionTbc)
         {
             DelSessionOrden();
             Session["idPaciente"] = idPaciente;
@@ -1392,6 +1712,22 @@ namespace NetLab.Controllers
                 ViewBag.ActivoValidaciones = 1;
             }
 
+            if (recepcionTbc.HasValue && recepcionTbc.Value)
+            {
+                //23922 LRN DE MICOBACTERIAS
+                AddExamenInSession(23922, 1005634, "8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717", 265, DateTime.Now.ToString("d"),
+                                      DateTime.Now.ToString("t"), 371, false, 0, 1, 1,
+                                      DateTime.Now.ToString("d"), DateTime.Now.ToString("t"), 1, paciente.Genero.Value);
+
+                var tmporden = (Orden)Session["ordenTempTBC"];
+                orden.ordenExamenList = tmporden.ordenExamenList;
+                orden.ordenMaterialList = tmporden.ordenMaterialList;
+                orden.ordenMuestraList = tmporden.ordenMuestraList;
+                orden.enfermedadList = tmporden.enfermedadList;
+
+                return View("NewTb", orden);
+            }
+
             return View(orden);
             //return View(nuevaOrden);
         }
@@ -1487,6 +1823,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult ShowPopupEnfermedadExamen()//TipoRegistroOrden tipoRegistro
         {
+            /*
             var ordenExamenListAgregados = new List<OrdenExamen>();
             var ordenMaterialListAgregados = new List<OrdenMaterial>();
             bool usarstaticcache = false;
@@ -1525,9 +1862,54 @@ namespace NetLab.Controllers
             ViewBag.examenList = new List<Examen>();
 
             ViewBag.tipoMuestraList = new List<TipoMuestra>();
+            */
+            CargarDatosParaPopupEnfermedadExamen();
 
             return PartialView("_FormPopupEnfermedadExamen");
         }
+
+        public void CargarDatosParaPopupEnfermedadExamen()
+        {
+            var ordenExamenListAgregados = new List<OrdenExamen>();
+            var ordenMaterialListAgregados = new List<OrdenMaterial>();
+            bool usarstaticcache = false;
+            Boolean.TryParse(ConfigurationManager.AppSettings["usarstaticcache"], out usarstaticcache);
+            if (usarstaticcache)
+            {
+                var lstdatos = StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
+                if (lstdatos != null && lstdatos.Any())
+                {
+                    ordenExamenListAgregados.Add(lstdatos.Last().ordenExamen);
+                    ordenMaterialListAgregados.Add(lstdatos.Last().ordenMaterial);
+                }
+            }
+
+            if (ordenExamenListAgregados.Count > 0)
+            {
+                var ordenExamen = ordenExamenListAgregados.Last();
+                ViewBag.valueEnfermedadPreSeleccionada = ordenExamen.Enfermedad.idEnfermedad;
+                ViewBag.textoEnfermedadPreSeleccionada = ordenExamen.Enfermedad.Snomed + " - " + ordenExamen.Enfermedad.nombre;
+                ViewBag.valueExamenPreSeleccionada = ordenExamen.Examen.idExamen;
+                ViewBag.textoExamenPreSeleccionada = ordenExamen.Examen.nombre;
+            }
+            if (ordenMaterialListAgregados.Count > 0)
+            {
+                var ordenMaterial = ordenMaterialListAgregados.Last();
+                ViewBag.valueLaboratorioPreSeleccionada = ordenMaterial.Laboratorio.IdLaboratorio.ToString();
+                ViewBag.textoLaboratorioPreSeleccionada = ordenMaterial.Laboratorio.Nombre;
+                ViewBag.direccionLaboratorio = ordenMaterial.Laboratorio.Direccion;
+                ViewBag.idTipoMuestra = ordenMaterial.idTipoMuestra;
+            }
+
+            var tipoRegistro = (TipoRegistroOrden)Session["tipoRegistro"];
+
+            ViewBag.tipoRegistro = tipoRegistro;
+
+            ViewBag.examenList = new List<Examen>();
+
+            ViewBag.tipoMuestraList = new List<TipoMuestra>();
+        }
+
         /// <summary>
         /// Descripción: Controlador usado para mostrar el popup de Enfermedades.VERIFICADOR Y ANALISTA
         /// Formulario enlazado _FormPopupEnfermedadExamen
@@ -3626,6 +4008,9 @@ namespace NetLab.Controllers
                 ViewBag.textoRegistro = ValidacionDatoClinico;
             }
 
+            ordenSession.EditExam = orden.EditExam;
+            ordenSession.cmbTipoMuestra = orden.cmbTipoMuestra;
+
             try
             {
                 ordenBl.UpdateOrden(ordenSession, tipoRegistro);
@@ -3943,5 +4328,12 @@ namespace NetLab.Controllers
             resultados = datoClinicoBl.GetCategoriaByEnfermedad(idenfermedad, idProyecto, idExamen);
             return resultados;
         }
+
+        public JsonResult GetTipoMuestrasPorExamen(string idExamen)
+        {
+            var bl = new TipoMuestraBl();
+            return Json(bl.GetTiposMuestraByIdExamen(Guid.Parse(idExamen)), JsonRequestBehavior.AllowGet);
+        }
+
     }
 }

@@ -1,0 +1,61 @@
+﻿@model Model.OrdenExamen
+<link rel="stylesheet" href="~/Content/chosen.css">
+
+@Html.AntiForgeryToken()
+<div>
+    <div class="divRow">
+        <div style="float: left">
+            @Html.Label("Enfermedad", htmlAttributes: new { @class = "labelPopup" })
+        </div>
+        <div style="float: left; width: 300px">
+            <input type="text" name="nombreEnfermedad" id="nombreEnfermedad" value='@Model.Enfermedad.nombre' disabled />
+            <input type="hidden" name="hddidEnfermedad" id="hddidEnfermedad" value='@Model.Enfermedad.idEnfermedad' />
+            <input type="hidden" name="hddidOrdenExamen" id="hddidOrdenExamen" value='@Model.idOrdenExamen' />
+            <input type="hidden" name="hddidOrden" id="hddidOrden" value='@Model.idOrden' />
+        </div>
+    </div>
+        
+    <div class="divRow">
+        <div style="clear: both; float: left">
+            @Html.Label("Examen:", htmlAttributes: new { @class = "labelPopup" })
+        </div>
+        <div id="dvPopupExamen" style="float: left; width: 300px">
+            <select id="idExamen" name="idExamen" class="form-control input-sm" required>
+            </select>
+        </div>
+    </div>
+    <div class="divRow">
+        <div style="clear: both; float: left">
+            @Html.Label("Tipo de Muestra:", htmlAttributes: new { @class = "labelPopup" })
+        </div>
+        <div id="dvPopupTipoMuestra" style="float: left; width: 300px">
+            @Html.Partial("_TipoMuestra", new List<Model.TipoMuestra>())
+        </div>
+    </div>
+    <div class="divRow">
+        <div style="clear: both; float: left" class="labelPopup">&nbsp;</div>
+        <div class="controlPopup" style="float: left">
+            <label id="btnRegistrarExamen" class="btn btn-default btn-sm" text-center" onclick="btnCompletarRegistroExamen()"><span class="glyphicon glyphicon-ok "></span> Registrar</label>
+        </div>
+    </div>
+</div>
+
+
+<style type="text/css">
+    .labelPopup {
+        font-size: 12px;
+        width: 140px;
+        text-align: left;
+    }
+
+    .controlPopup {
+        font-size: 12px;
+        width: 90px;
+        text-align: left;
+    }
+
+    .divRow {
+        clear: both;
+        height: 38px;
+    }
+</style>

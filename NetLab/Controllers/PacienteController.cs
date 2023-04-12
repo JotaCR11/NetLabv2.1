@@ -70,6 +70,7 @@ namespace NetLab.Controllers
             ViewBag.CrearNuevaOrden = permitirTodos || (!permitirTodos && crearNuevaOrden.Any(x => x == Logueado.idUsuario));
             ViewBag.MostrarPlantillas = true;
             ViewBag.ficha = (ficha)?"1":"0";
+            ViewBag.MostrarNuevaOrdenTB = EstablecimientoSeleccionado.IdEstablecimiento == 991;
             return actionResult;
         }
         /// <summary>

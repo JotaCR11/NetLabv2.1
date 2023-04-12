@@ -958,6 +958,7 @@ $(".btnShowPopupEnfermedadExamen").on("click", function (e) {
         helper: 'clone',
         open: function () {
             $(this).load(url, function () {
+                alert(1);
                 agregarEventosPopupEnfermedadExamen(x);
             });
         },
@@ -969,6 +970,7 @@ $(".btnShowPopupEnfermedadExamen").on("click", function (e) {
     return false;
 });
 function agregarEventosPopupEnfermedadExamen(x) {
+    alert(2);
     var paciente_genero = 3;
     var idEnfermedad = '';
     $("#idEnfermedad").ajaxChosen({
@@ -983,6 +985,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
     }, {
         placeholder_text_single: "Seleccione la Enfermedad", no_results_text: "No existen coincidencias"
     }).change(function () {
+        alert(3);
         idEnfermedad = $("#idEnfermedad").val();
         $("#idExamen").ajaxChosen({
             dataType: "json",
@@ -1520,9 +1523,13 @@ function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion,
                                 //Fecha de obtencion
                                 fechaObtencion = $("#fechaMuestra" + rowId).val();
 
-                                if (!ValidaFecha(fechaObtencion, horaObtencion, "Obtención", 1)) {
-                                    existeFechaInvalida = true;
+                                if (fechaObtencion != undefined && horaObtencion != undefined) {
+                                    if (!ValidaFecha(fechaObtencion, horaObtencion, "Obtención", 1)) {
+                                        existeFechaInvalida = true;
+                                    }
                                 }
+
+                                
                                 //if ($("#horaMuestra" + rowId).val();) Revisar si cuando finalizas valida que  ingreses todas las muestras
                             }
                         });

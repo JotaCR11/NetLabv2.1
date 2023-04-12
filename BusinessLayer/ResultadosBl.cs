@@ -2,6 +2,7 @@
 using System;
 using Model;
 using System.Collections.Generic;
+using BusinessLayer.DatoClinico;
 
 namespace BusinessLayer
 {
@@ -228,5 +229,20 @@ namespace BusinessLayer
         //            //Validar 1 x 1
         //    }
         //}
+        public string RegistrarExamenAnalista(string idOrden, string idOdenExamen, string idExamen, int idTipoMuestra, int idUsuario)
+        {
+            int i = 0;
+            string retorno = "";
+            using (var resultadosDal = new ResultadosDal())
+            {
+                i = resultadosDal.RegistrarExamenAnalista(idOrden, idOdenExamen, idExamen, idTipoMuestra, idUsuario);
+            }
+            if (i == 0)
+            {
+                retorno = "Error, no se guardó correctamente.";
+            }
+            else { retorno = "Registro actualizado correctamene."; }
+            return retorno;
+        }
     }
 }
