@@ -28,7 +28,8 @@
     {
         classDatePicker = classDatePicker + " inFechaRec1";
     }
-    int cantSolicitud = Model.Where(x=>x.FormatoSolicitud != "").ToList().Count();
+    int cantSolicitud = Model.Where(x => x.FormatoSolicitud != "").ToList().Count();
+    int colspan = cantSolicitud > 0 ? 15 : 14;
 }
 
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
@@ -40,17 +41,16 @@
     <fieldset class="default">
         <legend class="default">Búsqueda para el Ingreso de Resultados:</legend>
         <div id="dvBusquedaUsuario2">
-
             <div class="form-group">
                 <div class="row">
                     @*<div class="col-sm-3 divWidth">
-                        <div class="input-group radioButtonWidthReg">
-                            <span class="input-group-addon">
-                                @Html.RadioButton("esFechaRegistro", "-1", checkedReg)
-                            </span>
-                            <label type="text" class="form-control radioButtonWidth">No Considerar Rango de Fechas</label>
-                        </div>
-                    </div>*@
+                            <div class="input-group radioButtonWidthReg">
+                                <span class="input-group-addon">
+                                    @Html.RadioButton("esFechaRegistro", "-1", checkedReg)
+                                </span>
+                                <label type="text" class="form-control radioButtonWidth">No Considerar Rango de Fechas</label>
+                            </div>
+                        </div>*@
 
                     <div class="col-sm-3 divWidth">
                         <div class="input-group radioButtonWidthReg">
@@ -80,7 +80,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="form-group">
                 <div class="row">
                     @Html.Label("Fecha Desde: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
@@ -184,18 +183,7 @@
 @if (ViewBag.IsSearch)
 {
     if (Model != null && Model.Count() > 0)
-    //if (Model.Any())
     {
-        @*<div class="wrapper">
-        *@
-
-        @*if (ViewBag.MostrarMensaje)
-        {
-            <span>*Su búsqueda tiene @ViewBag.TotalRegistros resultados. Para visualizar todos los resultados descargue el archivo excel en el siguiente enlace.</span>
-            <br />
-        }*@
-
-        @*<a href="@(Url.Action("ExportarExcel", "ResultadosAnalisis", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>*@
         <br />
         <table class="table table-responsive table-bordered" id="dtResultados">
             <thead>
@@ -255,7 +243,6 @@
                 var hiddenValidarMuestra = "display: none;";
                 var hiddenMuestraValidada = "display: none;";
 
-
                 if (item.statusP == 4)
                 {
                     hiddenRecepcionPendiente = "";
@@ -270,7 +257,6 @@
                     hiddenMuestraValidada = "";
                 }
 
-
                 if (item.step == 1)
                 {
                     hiddenIngresar = "";
@@ -279,6 +265,8 @@
                 {
                     hiddenValidar = "";
                 }
+
+
                 <tr>
                     <td>
                         <a href="#" data-file="@item.codigoMuestra" class="lnkForm ficha">
@@ -308,13 +296,13 @@
                             @item.FormatoSolicitud
                         </td>
                     }
-                    
+
                     <td>
                         @item.nombrePaciente
                     </td>
                     <td>
                         @item.tipoDocumento @item.nroDocumento
-                    </td>                    @*SOTERO BUSTAMANTE SE AGREGO NUEVO BOTON PARA NO CONFORMES Y NUEVO EXAMEN*@
+                    </td>
                     <td>
                         <button type="button" class="btn btn-primary" onclick="HPacienteClick('@item.nroDocumento')" data-toggle="modal" data-target="#myModal" data-NroDocumento="@item.nroDocumento">
                             Hist. Paciente
@@ -323,7 +311,14 @@
                     </td>
 
                     <td>
-                        @{
+                        @if (item.idExamen == Guid.Parse("8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717"))
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                Por favor agregar el examen de la orden @item.codigoOrden.
+                            </div>
+                        }
+                        else
+                        {
                             switch (@item.statusP)
                             {
                                 case 4:
@@ -396,36 +391,68 @@
                         @item.nroOficio
                     </td>
                     <td>
-                        @if (item.statusP == 6 && item.flagResultado == 1)
+                        @if (item.idExamen == Guid.Parse("8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717"))
                         {
-                            if (@item.validado == "0")
+                            <div class="alert alert-danger" role="alert">
+                                Por favor agregar el examen de la orden @item.codigoOrden.
+                            </div>
+                        }
+                        else
+                        {
+                            if (item.statusP == 6 && item.flagResultado == 1)
                             {
-                                <button type="button" class="btn btn-danger" onclick="SeleccionarAPClick('@item.idOrdenExamen')" data-toggle="modal"
-                                        data-target="#SeleccionarAP" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                    Resultados No conforme
-                                </button>
-                            }
-                            if (String.IsNullOrEmpty(@item.validado) && @item.estatusE < 10 && @item.conformeP == 1)
-                            {
-                                <button type="button" class="btn btn-danger" onclick="SeleccionarAPClick('@item.idOrdenExamen')" data-toggle="modal"
-                                        data-target="#SeleccionarAP">
-                                    Resultado Pendiente
-                                </button>
-                                hiddenValidarMuestra = "";
-                            }
-                            if (String.IsNullOrEmpty(@item.validado) && @item.estatusE >= 10 && @item.conformeP == 1)
-                            {
-                                <button type="button" class="btn btn-info" onclick="SeleccionarAPClick('@item.idOrdenExamen')" data-toggle="modal"
-                                        data-target="#SeleccionarAP" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                    Resultado Ingresado
-                                </button>
+                                if (@item.validado == "0")
+                                {
+                                    <button type="button" class="btn btn-danger" onclick="SeleccionarAPClick('@item.idOrdenExamen')" data-toggle="modal"
+                                            data-target="#SeleccionarAP" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
+                                        Resultados No conforme
+                                    </button>
+                                }
+                                if (String.IsNullOrEmpty(@item.validado) && @item.estatusE < 10 && @item.conformeP == 1)
+                                {
+                                    <button type="button" class="btn btn-danger" onclick="SeleccionarAPClick('@item.idOrdenExamen')" data-toggle="modal"
+                                            data-target="#SeleccionarAP">
+                                        Resultado Pendiente
+                                    </button>
+                                    hiddenValidarMuestra = "";
+                                }
+                                if (String.IsNullOrEmpty(@item.validado) && @item.estatusE >= 10 && @item.conformeP == 1)
+                                {
+                                    <button type="button" class="btn btn-info" onclick="SeleccionarAPClick('@item.idOrdenExamen')" data-toggle="modal"
+                                            data-target="#SeleccionarAP" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
+                                        Resultado Ingresado
+                                    </button>
+                                }
                             }
                         }
                     </td>
                     <td>
-                        @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "ResultadosAnalisis", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
+                        @if (item.idExamen == Guid.Parse("8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717"))
+                        {
+
+                            <div class="alert alert-danger" role="alert">
+                                @*Por favor agregar el examen de la orden @item.codigoOrden. Click en el siguiente enlace para editar orden:
+                                    @Html.ActionLink("Registrar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-warning btn-sm btnShowPopupEditarEnfermedadExamen", id = item.idOrden })
+                                    <input type="hidden" id="idPage" value="RomINS" />
+
+                                    @Html.ActionLink("Completar Registro Examen", "ShowPopupNuevoEnfermedadExamenSinEx", "ResultadosAnalisis",
+                                    new { id = item.idOrden, idOrdenExamen = item.idOrdenExamen },
+                                    new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden, idOrdenExamen = item.idOrdenExamen })*@
+
+                                <button type="button" class="btn btn-danger" onclick="RegistrarExamen('@item.idOrden','@item.idOrdenExamen');" data-toggle="modal" data-target="#IngresarExamen">
+                                    <span class="glyphicon glyphicon-tint"></span>   Completar Registro Examen
+                                </button>
+                            </div>
+
+                        }
+                        else
+                        {
+                            @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "ResultadosAnalisis", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
+                        }
                     </td>
+
                 </tr>
+
             }
         </table>
 
@@ -664,12 +691,37 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="IngresarExamen" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
 
-<div id="dialog-edit" style="display: none">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+
+            <!-- Modal body -->
+            <div id="DatoMuestraIngresarExamen" class="modal-body">
+
+            </div>
+            <br />
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
 </div>
-<div id="dialog-open" style="display: none">
+<div id="dialog-edit" style="display: none;">
 </div>
-<div id="dialog-load" style="display: none"></div>
+<div id="dialog-open" style="display: none;">
+</div>
+<div id="dialog-load" style="display: none;"></div>
+<div id="dialogEitarOM-open" style="display: none;">
+</div>
 @section Scripts {
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
     @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
@@ -678,6 +730,8 @@
     @Scripts.Render("~/Scripts/App/Paciente.js?updated=1")
     @Scripts.Render("~/Scripts/App/NetLab.js")
     @Scripts.Render("~/Scripts/printThis.js")
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/AdministrarOM-agregarexamen.js?updated={0}", new Random().Next(0, 999))))
+    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/OrdenMuestra.js?updated={0}", new Random().Next(0, 999))))*@
     @*<link rel='stylesheet' href='~/Content/dpLoading-2.x-min.css' />
         <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
         <script src='~/Scripts/dpLoading-2.x-min.js'></script>*@
