@@ -90,13 +90,12 @@ namespace DataLayer
                     fechaColeccion = DateTime.Parse(row["fechaColeccion"].ToString()),
                     ModificaEESSOrigen = int.Parse(row["ModificaEESSOrigen"].ToString()),
                     ModificaResultado = int.Parse(row["ModificaResultado"].ToString()),
-                    //ModificaPaciente_Nombres = int.Parse(row["ModificaPaciente_Nombres"].ToString()),
-                    //ModificaPaciente_ApellidoPaterno = int.Parse(row["ModificaPaciente_ApellidoPaterno"].ToString()),
-                    //ModificaPaciente_ApellidoMaterno = int.Parse(row["ModificaPaciente_ApellidoMaterno"].ToString()),
-                    //ModificaPaciente_Direccion = int.Parse(row["ModificaPaciente_Direccion"].ToString()),
-                    //ModificaPaciente_telefono = int.Parse(row["ModificaPaciente_telefono"].ToString()),
-                    //ModificaPaciente_FecNac = int.Parse(row["ModificaPaciente_FecNac"].ToString()),
-                    //ModificaTipoMuestra = int.Parse(row["ModificaTipoMuestra"].ToString())
+                    ModificaPaciente = int.Parse(row["ModificaPaciente"].ToString()),
+                    ModificaFechaNacimiento = int.Parse(row["ModificaFechaNacimiento"].ToString()),
+                    ModificaTipoMuestra = int.Parse(row["ModificaTipoMuestra"].ToString()),
+                    ModificaFechaMuestra = int.Parse(row["ModificaFechaMuestra"].ToString()),
+                    ModificaFechRecepcionRom = int.Parse(row["ModificaFechaRecepcion"].ToString()),
+                    idOrdenResultadoAnalito = row["idOrdenResultadoAnalito"].ToString(),
                 };
 
                 listaValidaciones.Add(vr);

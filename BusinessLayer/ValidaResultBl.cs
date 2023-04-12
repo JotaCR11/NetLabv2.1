@@ -48,6 +48,7 @@ namespace BusinessLayer
         /// <param name="nroDocumento"></param>
         /// <param name="idLaboratorio"></param>
         /// <returns></returns>
+        /// 
         public List<ValidaResult> GetValidacionesSolicitudes(int idUsuarioIngreso, int fechaSolicitud, string codigoOrden, DateTime fechaDesde, DateTime fechaHasta, string nroOficio, string nroDocumento, int idLaboratorio, int estado)
         {
             using (var validaResultDal = new ValidaResultDal())

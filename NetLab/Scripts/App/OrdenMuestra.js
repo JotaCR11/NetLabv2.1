@@ -1523,9 +1523,13 @@ function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion,
                                 //Fecha de obtencion
                                 fechaObtencion = $("#fechaMuestra" + rowId).val();
 
-                                if (!ValidaFecha(fechaObtencion, horaObtencion, "Obtención", 1)) {
-                                    existeFechaInvalida = true;
+                                if (fechaObtencion != undefined && horaObtencion != undefined) {
+                                    if (!ValidaFecha(fechaObtencion, horaObtencion, "Obtención", 1)) {
+                                        existeFechaInvalida = true;
+                                    }
                                 }
+
+                                
                                 //if ($("#horaMuestra" + rowId).val();) Revisar si cuando finalizas valida que  ingreses todas las muestras
                             }
                         });

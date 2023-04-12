@@ -1217,10 +1217,10 @@ namespace NetLab.Controllers
         /// <returns></returns>
         /// 
 
-        public ContentResult AddExamenVerificador(string datos, string verificadootrocampo, int verificadoidproyecto = 0)
+        public ContentResult AddExamenVerificador(string datos, string verificadootrocampo, int verificadoidproyecto = 0, string nroOficio = "")
         {
 
-            new OrdenBl().InsertOrdenVerificador(datos, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, verificadoidproyecto, verificadootrocampo);
+            new OrdenBl().InsertOrdenVerificador(datos, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, verificadoidproyecto, verificadootrocampo, nroOficio);
             return null;
         }
         /// <summary>
@@ -4008,6 +4008,9 @@ namespace NetLab.Controllers
                 ViewBag.textoRegistro = ValidacionDatoClinico;
             }
 
+            ordenSession.EditExam = orden.EditExam;
+            ordenSession.cmbTipoMuestra = orden.cmbTipoMuestra;
+
             try
             {
                 ordenBl.UpdateOrden(ordenSession, tipoRegistro);
@@ -4325,5 +4328,12 @@ namespace NetLab.Controllers
             resultados = datoClinicoBl.GetCategoriaByEnfermedad(idenfermedad, idProyecto, idExamen);
             return resultados;
         }
+
+        public JsonResult GetTipoMuestrasPorExamen(string idExamen)
+        {
+            var bl = new TipoMuestraBl();
+            return Json(bl.GetTiposMuestraByIdExamen(Guid.Parse(idExamen)), JsonRequestBehavior.AllowGet);
+        }
+
     }
 }
