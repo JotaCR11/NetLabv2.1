@@ -482,9 +482,15 @@ function agregarEventosPopupEnfermedadExamen(x) {
                     }
                     else {
                         //////
-
+                        var elisa = '';
                         if (respdatos == '4') {
-                            jConfirm('No se encontraron registros de una ELISA HBsAg, POR FAVOR COMPLETAR LOS DATOS CLINICOS correspondientes.', 'Confirmar Registro', function (r) {
+                            elisa = 'ELISA HBsAg';
+                        }
+                        if (respdatos == '6') {
+                            elisa = 'ELISA Anti VHC';
+                        }
+                        if (respdatos == '4' || respdatos == '6') {
+                            jConfirm('No se encontraron registros de una ' + elisa + ', POR FAVOR COMPLETAR LOS DATOS CLINICOS correspondientes.', 'Confirmar Registro', function (r) {
                                 if (r) {
                                     dpUI.loading.start("Agregando ...");
                                     $("#dialog-open").dialog("close");
