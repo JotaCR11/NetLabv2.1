@@ -43,11 +43,11 @@ function agregarEventosPopupEnfermedadExamen(x) {
                     placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias con el texto"
                 }).change(function () {
                     //examen en qa
-					////variante de preocupacion: 7390f6ef-786f-4c09-8a35-338aa085b014
+                    ////variante de preocupacion: 7390f6ef-786f-4c09-8a35-338aa085b014
                     ////secuenciacion genomica: 109dc5af-faed-4fae-a47e-2fa9ef405cc5
-					//examen en prod
-					////variante de preocupacion: 634dc0f9-d65d-464c-a14b-84cbf33e890d
-					////secuenciacion genomica: b0cdfeb3-c764-4e2b-abed-02e103098376
+                    //examen en prod
+                    ////variante de preocupacion: 634dc0f9-d65d-464c-a14b-84cbf33e890d
+                    ////secuenciacion genomica: b0cdfeb3-c764-4e2b-abed-02e103098376
                     if (idEnfermedad == "1005680" && ($("#idExamen").val() == "634dc0f9-d65d-464c-a14b-84cbf33e890d" || $("#idExamen").val() == "b0cdfeb3-c764-4e2b-abed-02e103098376")) {
                         $("body #divvaloresverificador").show();
                     } else {
@@ -267,7 +267,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
         var cantidadPopup = $("#cantidadPopup").val();
         var tipoMaterialPopup = $("#tipoMaterialPopup").val();
         var nroOficioVerificador = $.trim($("#nroOficioVerificador").val());
-        console.log(nroOficioVerificador);            
+        console.log(nroOficioVerificador);
         // SOTERO BUSTAMANTE
         var idOrden = x;
         var idProyecto = $("#Proyectoval").val();
@@ -474,162 +474,324 @@ function agregarEventosPopupEnfermedadExamen(x) {
                     else if (respdatos == '2') {
                         $("#validacionexamenpacientevih").show();
                     }
+                    else if (respdatos == '5') {
+                        $("#validacionHepatitisC").show();
+                    }
                     else if (respdatos == '99') {
                         $("#validacionfechavalidada").show();
                     }
                     else {
                         //////
 
-                        dpUI.loading.start("Agregando ...");
-                        $("#dialog-open").dialog("close");
+                        if (respdatos == '4') {
+                            jConfirm('No se encontraron registros de una ELISA HBsAg, POR FAVOR COMPLETAR LOS DATOS CLINICOS correspondientes.', 'Confirmar Registro', function (r) {
+                                if (r) {
+                                    dpUI.loading.start("Agregando ...");
+                                    $("#dialog-open").dialog("close");
 
-                        /*Agrega el examen*/
-                        $.ajax({
-                            url: URL_BASE + "Orden/AddExamen" + datos,
-                            cache: false,
-                            method: "GET"
-                        }).done(function (msg) {
-                            if (msg.indexOf("<div>NoAgregado</div>") >= 0) {
-                                jAlert("Los datos seleccionados ya fueron agregados, por favor verificar...", "¡Información!");
-                            }
-                            else {
-                                //Juan Muga
-                                debugger;
-                                msg = "<div id='id-1'>" + msg + "</div>"
+                                    /*Agrega el examen*/
+                                    $.ajax({
+                                        url: URL_BASE + "Orden/AddExamen" + datos,
+                                        cache: false,
+                                        method: "GET"
+                                    }).done(function (msg) {
+                                        if (msg.indexOf("<div>NoAgregado</div>") >= 0) {
+                                            jAlert("Los datos seleccionados ya fueron agregados, por favor verificar...", "¡Información!");
+                                        }
+                                        else {
+                                            //Juan Muga
+                                            debugger;
+                                            msg = "<div id='id-1'>" + msg + "</div>"
 
-                                var tbodyExamen = $(msg).find("#tbodyExamen").html();
-                                var tbodyOrdenMuestra = $(msg).find("#tbodyOrdenMuestra").html();
+                                            var tbodyExamen = $(msg).find("#tbodyExamen").html();
+                                            var tbodyOrdenMuestra = $(msg).find("#tbodyOrdenMuestra").html();
 
-                                var tbodyMaterial = "";
-                                //Juan Muga
-                                if (tipoRegistro == "0" || tipoRegistro == "2") //solo orden
-                                {
-                                    var tbodyMaterial = $(msg).find("#tbodyMaterial").html();
+                                            var tbodyMaterial = "";
+                                            //Juan Muga
+                                            if (tipoRegistro == "0" || tipoRegistro == "2") //solo orden
+                                            {
+                                                var tbodyMaterial = $(msg).find("#tbodyMaterial").html();
+                                            }
+                                            else {
+                                                var tbodyMaterial = $(msg).find("#idTableRecepcionar").html();
+                                                $(".emptytablemr").remove();
+                                                tbodyMaterial = "<table class='table'>" + tbodyMaterial + "</table>";
+                                            }
+
+                                            if (tbodyExamen.length > 20) {
+
+                                                //Examen
+                                                $('#tableExamen').append(tbodyExamen);
+                                            }
+
+
+                                            if (tbodyOrdenMuestra.length > 20) {
+                                                //Orden Muestrawd
+                                                $('#tableOrdenMuestra').append(tbodyOrdenMuestra);
+                                                //Juan Muga
+                                                var idMuestra = $(msg).find("#idMuestra").val();
+                                                $("#fechaMuestra" + idMuestra).setDatePickerWithMaxValue();//.kendoDatePicker({ culture: "es-PE" });
+                                                $("#horaMuestra" + idMuestra).timeEntry({ show24Hours: true });
+                                                agregarEventosOrdenMuestra();
+                                            }
+
+                                            //Juan Muga - inicio
+                                            if (tipoRegistro == "0" || tipoRegistro == "2") //solo orden
+                                            {
+                                                //    debugger;
+                                                $("#idTableRecepcionar").remove();
+                                                if (tbodyMaterial.length > 10) {
+                                                    //Material
+                                                    $('#tableMaterial').append(tbodyMaterial);
+                                                    var idOrdenMaterialTest = $(msg).find("#idOrdenMaterialTest").val();
+                                                    //$("#fechaEnvio" + idOrdenMaterialTest).kendoDatePicker({ culture: "es-PE" });
+                                                    //$("#horaEnvio" + idOrdenMaterialTest).timeEntry({ show24Hours: true });
+                                                    $("#cantidad" + idOrdenMaterialTest).kendoNumericTextBox({ format: "0" });
+                                                    $("#volMuestra" + idOrdenMaterialTest).kendoNumericTextBox({ format: "#.00 ml" });
+
+
+                                                    $("#laboratorio" + idOrdenMaterialTest).each(function () {
+                                                        $(this).ajaxChosen({
+                                                            dataType: "json",
+                                                            type: "POST",
+                                                            minTermLength: 3,
+                                                            afterTypeDelay: 300,
+                                                            cache: false,
+                                                            url: URL_BASE + "OrdenMuestra/GetAllLaboratorios"
+                                                        }, {
+                                                            loadingImg: URL_BASE + "Content/images/loading.gif"
+                                                        }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias con el texto" }
+                                                        );
+                                                    });
+
+                                                    agregarEventosTablaMaterial();
+                                                }
+                                            }
+                                            else {
+                                                if (tbodyMaterial.length > 10) {
+                                                    $('#dvTblMaterial').append(tbodyMaterial);
+                                                    var idOrdenMaterialTest = $(msg).find("#idOrdenMaterialTest").val();
+                                                    $("#fechaEnvio" + idOrdenMaterialTest).kendoDatePicker({ culture: "es-PE" });
+                                                    $("#horaEnvio" + idOrdenMaterialTest).timeEntry({ show24Hours: true });
+                                                    $("#volMuestra" + idOrdenMaterialTest).kendoNumericTextBox({ format: "#.00 ml" });
+                                                    $("#laboratorio" + idOrdenMaterialTest).each(function () {
+                                                        $(this).ajaxChosen({
+                                                            dataType: "json",
+                                                            type: "POST",
+                                                            minTermLength: 3,
+                                                            afterTypeDelay: 300,
+                                                            cache: false,
+                                                            url: URL_BASE + "OrdenMuestra/GetAllLaboratorios"
+                                                        }, {
+                                                            loadingImg: URL_BASE + "Content/images/loading.gif"
+                                                        }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias con el texto" }
+                                                        );
+                                                    });
+
+
+                                                    agregarEventosTablaMaterial();
+                                                }
+                                            }
+                                            //Juan Muga - fin
+                                            jQuery('#tableExamen').trigger("create") //.addClass('table');
+                                            jQuery('#tableOrdenMuestra').trigger("create") //.addClass('table');
+                                            jQuery('#tableMaterial').trigger("create") //.addClass('table');
+
+
+                                            //agregarExamen(msg);
+
+                                            if ($("#tabs-" + idEnfermedad).length == 0) {
+                                                $("#listaEnfermedad").append("<li><a id='link-" + idEnfermedad + "' href='#tabs-" + idEnfermedad + "'>" + textEnfermedad + "</a></li>")
+                                                //Agregar Datos Clinico
+                                                $.ajax(
+                                                    {
+                                                        url: URL_BASE + "Orden/GetDatosClinicos?idEnfermedad=" + idEnfermedad,
+                                                        cache: false,
+                                                        method: "GET"
+                                                    }).done(function (msg2) {
+
+                                                        $("#tabs").append("<div id='tabs-" + idEnfermedad + "'>" + msg2 + "</div>");
+                                                        //$("div#tabs").tabs("refresh");
+
+
+                                                        var tabId = $("#tabs").tabs("option", "active");
+                                                        $("#tabs").tabs("option", "active", tabId);
+                                                        //$("#tabs").tabs("load", tabId);
+                                                        $(".selector").tabs("enable");
+                                                        $("#tabs").tabs("refresh");
+
+                                                        //         $("#tabs").tabs("option", "active", tabId); with this $("#tabs").tabs("load", tabId);
+
+                                                        $("#link-" + idEnfermedad).trigger("click");
+
+
+                                                        AgregarEventosDatosClinicos();
+                                                        //$("#dvTblDatoClinico").html(msg2);
+                                                    });
+                                            }
+                                        }
+                                    }).fail(function (ef) {
+                                        jAlert("Se produjo un error de Conexión.", "Error");
+                                        console.log(ef);
+                                    }).success(function () {
+                                        dpUI.loading.stop();
+                                    });
+                                }
+                            });
+                        }
+                        else {
+                            dpUI.loading.start("Agregando ...");
+                            $("#dialog-open").dialog("close");
+
+                            /*Agrega el examen*/
+                            $.ajax({
+                                url: URL_BASE + "Orden/AddExamen" + datos,
+                                cache: false,
+                                method: "GET"
+                            }).done(function (msg) {
+                                if (msg.indexOf("<div>NoAgregado</div>") >= 0) {
+                                    jAlert("Los datos seleccionados ya fueron agregados, por favor verificar...", "¡Información!");
                                 }
                                 else {
-                                    var tbodyMaterial = $(msg).find("#idTableRecepcionar").html();
-                                    $(".emptytablemr").remove();
-                                    tbodyMaterial = "<table class='table'>" + tbodyMaterial + "</table>";
-                                }
-
-                                if (tbodyExamen.length > 20) {
-
-                                    //Examen
-                                    $('#tableExamen').append(tbodyExamen);
-                                }
-
-
-                                if (tbodyOrdenMuestra.length > 20) {
-                                    //Orden Muestrawd
-                                    $('#tableOrdenMuestra').append(tbodyOrdenMuestra);
                                     //Juan Muga
-                                    var idMuestra = $(msg).find("#idMuestra").val();
-                                    $("#fechaMuestra" + idMuestra).setDatePickerWithMaxValue();//.kendoDatePicker({ culture: "es-PE" });
-                                    $("#horaMuestra" + idMuestra).timeEntry({ show24Hours: true });
-                                    agregarEventosOrdenMuestra();
-                                }
+                                    debugger;
+                                    msg = "<div id='id-1'>" + msg + "</div>"
 
-                                //Juan Muga - inicio
-                                if (tipoRegistro == "0" || tipoRegistro == "2") //solo orden
-                                {
-                                    //    debugger;
-                                    $("#idTableRecepcionar").remove();
-                                    if (tbodyMaterial.length > 10) {
-                                        //Material
-                                        $('#tableMaterial').append(tbodyMaterial);
-                                        var idOrdenMaterialTest = $(msg).find("#idOrdenMaterialTest").val();
-                                        //$("#fechaEnvio" + idOrdenMaterialTest).kendoDatePicker({ culture: "es-PE" });
-                                        //$("#horaEnvio" + idOrdenMaterialTest).timeEntry({ show24Hours: true });
-                                        $("#cantidad" + idOrdenMaterialTest).kendoNumericTextBox({ format: "0" });
-                                        $("#volMuestra" + idOrdenMaterialTest).kendoNumericTextBox({ format: "#.00 ml" });
+                                    var tbodyExamen = $(msg).find("#tbodyExamen").html();
+                                    var tbodyOrdenMuestra = $(msg).find("#tbodyOrdenMuestra").html();
+
+                                    var tbodyMaterial = "";
+                                    //Juan Muga
+                                    if (tipoRegistro == "0" || tipoRegistro == "2") //solo orden
+                                    {
+                                        var tbodyMaterial = $(msg).find("#tbodyMaterial").html();
+                                    }
+                                    else {
+                                        var tbodyMaterial = $(msg).find("#idTableRecepcionar").html();
+                                        $(".emptytablemr").remove();
+                                        tbodyMaterial = "<table class='table'>" + tbodyMaterial + "</table>";
+                                    }
+
+                                    if (tbodyExamen.length > 20) {
+
+                                        //Examen
+                                        $('#tableExamen').append(tbodyExamen);
+                                    }
 
 
-                                        $("#laboratorio" + idOrdenMaterialTest).each(function () {
-                                            $(this).ajaxChosen({
-                                                dataType: "json",
-                                                type: "POST",
-                                                minTermLength: 3,
-                                                afterTypeDelay: 300,
+                                    if (tbodyOrdenMuestra.length > 20) {
+                                        //Orden Muestrawd
+                                        $('#tableOrdenMuestra').append(tbodyOrdenMuestra);
+                                        //Juan Muga
+                                        var idMuestra = $(msg).find("#idMuestra").val();
+                                        $("#fechaMuestra" + idMuestra).setDatePickerWithMaxValue();//.kendoDatePicker({ culture: "es-PE" });
+                                        $("#horaMuestra" + idMuestra).timeEntry({ show24Hours: true });
+                                        agregarEventosOrdenMuestra();
+                                    }
+
+                                    //Juan Muga - inicio
+                                    if (tipoRegistro == "0" || tipoRegistro == "2") //solo orden
+                                    {
+                                        //    debugger;
+                                        $("#idTableRecepcionar").remove();
+                                        if (tbodyMaterial.length > 10) {
+                                            //Material
+                                            $('#tableMaterial').append(tbodyMaterial);
+                                            var idOrdenMaterialTest = $(msg).find("#idOrdenMaterialTest").val();
+                                            //$("#fechaEnvio" + idOrdenMaterialTest).kendoDatePicker({ culture: "es-PE" });
+                                            //$("#horaEnvio" + idOrdenMaterialTest).timeEntry({ show24Hours: true });
+                                            $("#cantidad" + idOrdenMaterialTest).kendoNumericTextBox({ format: "0" });
+                                            $("#volMuestra" + idOrdenMaterialTest).kendoNumericTextBox({ format: "#.00 ml" });
+
+
+                                            $("#laboratorio" + idOrdenMaterialTest).each(function () {
+                                                $(this).ajaxChosen({
+                                                    dataType: "json",
+                                                    type: "POST",
+                                                    minTermLength: 3,
+                                                    afterTypeDelay: 300,
+                                                    cache: false,
+                                                    url: URL_BASE + "OrdenMuestra/GetAllLaboratorios"
+                                                }, {
+                                                    loadingImg: URL_BASE + "Content/images/loading.gif"
+                                                }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias con el texto" }
+                                                );
+                                            });
+
+                                            agregarEventosTablaMaterial();
+                                        }
+                                    }
+                                    else {
+                                        if (tbodyMaterial.length > 10) {
+                                            $('#dvTblMaterial').append(tbodyMaterial);
+                                            var idOrdenMaterialTest = $(msg).find("#idOrdenMaterialTest").val();
+                                            $("#fechaEnvio" + idOrdenMaterialTest).kendoDatePicker({ culture: "es-PE" });
+                                            $("#horaEnvio" + idOrdenMaterialTest).timeEntry({ show24Hours: true });
+                                            $("#volMuestra" + idOrdenMaterialTest).kendoNumericTextBox({ format: "#.00 ml" });
+                                            $("#laboratorio" + idOrdenMaterialTest).each(function () {
+                                                $(this).ajaxChosen({
+                                                    dataType: "json",
+                                                    type: "POST",
+                                                    minTermLength: 3,
+                                                    afterTypeDelay: 300,
+                                                    cache: false,
+                                                    url: URL_BASE + "OrdenMuestra/GetAllLaboratorios"
+                                                }, {
+                                                    loadingImg: URL_BASE + "Content/images/loading.gif"
+                                                }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias con el texto" }
+                                                );
+                                            });
+
+
+                                            agregarEventosTablaMaterial();
+                                        }
+                                    }
+                                    //Juan Muga - fin
+                                    jQuery('#tableExamen').trigger("create") //.addClass('table');
+                                    jQuery('#tableOrdenMuestra').trigger("create") //.addClass('table');
+                                    jQuery('#tableMaterial').trigger("create") //.addClass('table');
+
+
+                                    //agregarExamen(msg);
+
+                                    if ($("#tabs-" + idEnfermedad).length == 0) {
+                                        $("#listaEnfermedad").append("<li><a id='link-" + idEnfermedad + "' href='#tabs-" + idEnfermedad + "'>" + textEnfermedad + "</a></li>")
+                                        //Agregar Datos Clinico
+                                        $.ajax(
+                                            {
+                                                url: URL_BASE + "Orden/GetDatosClinicos?idEnfermedad=" + idEnfermedad,
                                                 cache: false,
-                                                url: URL_BASE + "OrdenMuestra/GetAllLaboratorios"
-                                            }, {
-                                                loadingImg: URL_BASE + "Content/images/loading.gif"
-                                            }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias con el texto" }
-                                            );
-                                        });
+                                                method: "GET"
+                                            }).done(function (msg2) {
 
-                                        agregarEventosTablaMaterial();
+                                                $("#tabs").append("<div id='tabs-" + idEnfermedad + "'>" + msg2 + "</div>");
+                                                //$("div#tabs").tabs("refresh");
+
+
+                                                var tabId = $("#tabs").tabs("option", "active");
+                                                $("#tabs").tabs("option", "active", tabId);
+                                                //$("#tabs").tabs("load", tabId);
+                                                $(".selector").tabs("enable");
+                                                $("#tabs").tabs("refresh");
+
+                                                //         $("#tabs").tabs("option", "active", tabId); with this $("#tabs").tabs("load", tabId);
+
+                                                $("#link-" + idEnfermedad).trigger("click");
+
+
+                                                AgregarEventosDatosClinicos();
+                                                //$("#dvTblDatoClinico").html(msg2);
+                                            });
                                     }
                                 }
-                                else {
-                                    if (tbodyMaterial.length > 10) {
-                                        $('#dvTblMaterial').append(tbodyMaterial);
-                                        var idOrdenMaterialTest = $(msg).find("#idOrdenMaterialTest").val();
-                                        $("#fechaEnvio" + idOrdenMaterialTest).kendoDatePicker({ culture: "es-PE" });
-                                        $("#horaEnvio" + idOrdenMaterialTest).timeEntry({ show24Hours: true });
-                                        $("#volMuestra" + idOrdenMaterialTest).kendoNumericTextBox({ format: "#.00 ml" });
-                                        $("#laboratorio" + idOrdenMaterialTest).each(function () {
-                                            $(this).ajaxChosen({
-                                                dataType: "json",
-                                                type: "POST",
-                                                minTermLength: 3,
-                                                afterTypeDelay: 300,
-                                                cache: false,
-                                                url: URL_BASE + "OrdenMuestra/GetAllLaboratorios"
-                                            }, {
-                                                loadingImg: URL_BASE + "Content/images/loading.gif"
-                                            }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias con el texto" }
-                                            );
-                                        });
+                            }).fail(function (ef) {
+                                jAlert("Se produjo un error de Conexión.", "Error");
+                                console.log(ef);
+                            }).success(function () {
+                                dpUI.loading.stop();
+                            });
+                        }
 
-
-                                        agregarEventosTablaMaterial();
-                                    }
-                                }
-                                //Juan Muga - fin
-                                jQuery('#tableExamen').trigger("create") //.addClass('table');
-                                jQuery('#tableOrdenMuestra').trigger("create") //.addClass('table');
-                                jQuery('#tableMaterial').trigger("create") //.addClass('table');
-
-
-                                //agregarExamen(msg);
-
-                                if ($("#tabs-" + idEnfermedad).length == 0) {
-                                    $("#listaEnfermedad").append("<li><a id='link-" + idEnfermedad + "' href='#tabs-" + idEnfermedad + "'>" + textEnfermedad + "</a></li>")
-                                    //Agregar Datos Clinico
-                                    $.ajax(
-                                        {
-                                            url: URL_BASE + "Orden/GetDatosClinicos?idEnfermedad=" + idEnfermedad,
-                                            cache: false,
-                                            method: "GET"
-                                        }).done(function (msg2) {
-
-                                            $("#tabs").append("<div id='tabs-" + idEnfermedad + "'>" + msg2 + "</div>");
-                                            //$("div#tabs").tabs("refresh");
-
-
-                                            var tabId = $("#tabs").tabs("option", "active");
-                                            $("#tabs").tabs("option", "active", tabId);
-                                            //$("#tabs").tabs("load", tabId);
-                                            $(".selector").tabs("enable");
-                                            $("#tabs").tabs("refresh");
-
-                                            //         $("#tabs").tabs("option", "active", tabId); with this $("#tabs").tabs("load", tabId);
-
-                                            $("#link-" + idEnfermedad).trigger("click");
-
-
-                                            AgregarEventosDatosClinicos();
-                                            //$("#dvTblDatoClinico").html(msg2);
-                                        });
-                                }
-                            }
-                        }).fail(function (ef) {
-                            jAlert("Se produjo un error de Conexión.", "Error");
-                            console.log(ef);
-                        }).success(function () {
-                            dpUI.loading.stop();
-                        });
 
                         ////////
                     }

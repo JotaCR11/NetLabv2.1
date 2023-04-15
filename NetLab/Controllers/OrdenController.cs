@@ -82,7 +82,7 @@ namespace NetLab.Controllers
             IPlantillaBl plantillaBl = new PlantillaBl();
 
             var plantillaList = EstablecimientoSeleccionado.IdEstablecimiento == 0 ? new List<Plantilla>() : plantillaBl.GetPlantillaByEstablecimiento(EstablecimientoSeleccionado.IdEstablecimiento);
-            
+
             return PartialView("_FormSeleccionarPlantilla", plantillaList);
         }
 
@@ -349,7 +349,7 @@ namespace NetLab.Controllers
                         Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns != 1).ToList();
                         laboratorioList = laboratorioList.FindAll(p => p.IdLabIns != 1).ToList();
                     }
-                } 
+                }
                 else
                 {
                     if (EstablecimientoSeleccionado.IdEstablecimiento == 991)//Para los casos de prueba rapida
@@ -2922,7 +2922,7 @@ namespace NetLab.Controllers
                             //int Proyecto = Request.Form["Proyecto.IdProyecto"] == null ? 0 : int.Parse(Request.Form["Proyecto.IdProyecto"]);
                             //if (ordenDatoClinico.Dato.Obligatorio && String.IsNullOrEmpty(formValue) &&
                             //    (ordenDatoClinico.Dato.idProyecto == Proyecto || ordenDatoClinico.Dato.idProyecto == 0))
-                            
+
                             if (ordenDatoClinico.Dato.Obligatorio)
                             {
                                 if (string.IsNullOrWhiteSpace(formValue))
@@ -2937,8 +2937,8 @@ namespace NetLab.Controllers
                                         ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
                                     }
                                 }
-                                
-                                
+
+
                                 //switch (ordenDatoClinico.Dato.idProyecto)
                                 //{
                                 //    case 0:
@@ -2974,6 +2974,45 @@ namespace NetLab.Controllers
                                 //}
                             }
                             //Juan Muga - fin - 01/10/2018
+                            
+                            if (Session["HepatitisBObligatorio"] != null &&
+                                !string.IsNullOrEmpty(Session["HepatitisBObligatorio"].ToString()))
+                            {
+                                if (datoClinico.IdDato == 809)
+                                {
+                                    if (string.IsNullOrWhiteSpace(formValue))
+                                    {
+                                        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                    }
+                                    else
+                                    {
+                                        int NoIndica_NoPrecisa = new DatoBl().GetDatosByIdOpcionDato(formValue);
+                                        if (NoIndica_NoPrecisa >= 1)
+                                        {
+                                            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                        }
+                                    }
+                                }
+                            }
+                            if (Session["HepatitisCObligatorio"] != null &&
+                                !string.IsNullOrEmpty(Session["HepatitisCObligatorio"].ToString()))
+                            {
+                                if (datoClinico.IdDato == 834)
+                                {
+                                    if (string.IsNullOrWhiteSpace(formValue))
+                                    {
+                                        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                    }
+                                    else
+                                    {
+                                        int NoIndica_NoPrecisa = new DatoBl().GetDatosByIdOpcionDato(formValue);
+                                        if (NoIndica_NoPrecisa >= 1)
+                                        {
+                                            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                        }
+                                    }
+                                }
+                            }
                             ordenDatoClinicoFormulario.noPrecisa = ordenDatoClinico.noPrecisa;
                             ordenDatoClinicoFormulario.ValorString = ordenDatoClinico.ValorString;
                         }
@@ -3984,7 +4023,7 @@ namespace NetLab.Controllers
             ordenSession.nroOficio = orden.nroOficio;
             ordenSession.IdUsuarioEdicion = Logueado.idUsuario;
             int solicitanteid = 0;
-            if(int.TryParse(orden.solicitante, out solicitanteid))
+            if (int.TryParse(orden.solicitante, out solicitanteid))
             {
                 ordenSession.solicitante = orden.solicitante;
             }
@@ -3992,7 +4031,7 @@ namespace NetLab.Controllers
             {
                 ordenSession.solicitante = (string)null;
             }
-            
+
             ordenSession.fechaIngresoINS = orden.fechaIngresoINS;
             ordenSession.fechaReevaluacionFicha = orden.fechaReevaluacionFicha;
             ordenSession.fechaSolicitud = orden.fechaSolicitud;

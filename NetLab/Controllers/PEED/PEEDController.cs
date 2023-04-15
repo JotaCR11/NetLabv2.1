@@ -1488,7 +1488,7 @@ namespace NetLab.Controllers
 
             //string fileName = rutaArchivo.;
             var fileBytes = System.IO.File.ReadAllBytes(rutaArchivo);
-            return File(fileBytes, "application/octet-stream",);
+            return File(fileBytes, "application/octet-stream","");
         }
         #endregion
     }

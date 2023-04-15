@@ -1,5 +1,6 @@
 ﻿using BusinessLayer;
 using BusinessLayer.Plantilla;
+using DocumentFormat.OpenXml.EMMA;
 using Enums;
 using Model.Entidades;
 using Model.ViewModels;
@@ -257,7 +258,14 @@ namespace NetLab.Controllers
             //{
             existeExamen = ordenBL.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, dt);
             //}
-
+            if (existeExamen == "3")
+            {
+                Session["HepatitisBObligatorio"] = "s";
+            }
+            if (existeExamen == "4" || existeExamen == "6")
+            {
+                Session["HepatitisCObligatorio"] = "s";
+            }
             return Json(existeExamen, JsonRequestBehavior.AllowGet);
         }
 
