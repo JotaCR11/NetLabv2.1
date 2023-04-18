@@ -256,7 +256,7 @@ namespace NetLab.Controllers
                 //389 PRUEBA RAPIDA HBSAG
                 foreach (var item in ListaPacienteHepatitis.Where(x => x.cCodPrueba == 126 || x.cCodPrueba == 389))
                 {
-                    if (item.Resultado.Trim().ToUpper() == "REACTIVO" || item.Resultado == "POSITIVO")
+                    if (item.Resultado.Trim().ToUpper() == "REACTIVO" || item.Resultado.Trim().ToUpper() == "POSITIVO")
                     {
                         existeExamen = "";
                     }
@@ -270,7 +270,7 @@ namespace NetLab.Controllers
                 //132 ELISA ANTI HCV
                 foreach (var item in ListaPacienteHepatitis.Where(x => x.cCodPrueba == 127 || x.cCodPrueba == 133 || x.cCodPrueba == 132))
                 {
-                    if (item.Resultado.Trim().ToUpper() == "REACTIVO" || item.Resultado == "POSITIVO")
+                    if (item.Resultado.Trim().ToUpper() == "REACTIVO" || item.Resultado.Trim().ToUpper() == "POSITIVO")
                     {
                         existeExamen = "";
                     }
