@@ -522,7 +522,7 @@ namespace NetLab.Controllers
                         orden.usuarioEnvio = usuario;
                         var correo = new EnvioCorreo();
                         string destinatario = orden.usuarioEnvio.Correo;
-                        string asunto = "Rechazo de muestra Neltab v2";
+                        string asunto = "Rechazo de muestra Neltab";
                         string contenido = "Estimado(a) usuario: " + usuario.Nombre + "\n" + "Se rechazó la muestra con Código de Orden N° " + usuario.codigoOrden +
                                            ", para mayor detalle revisar la bandeja de Muestras Rechazadas en Netlabv2";
 
@@ -531,7 +531,9 @@ namespace NetLab.Controllers
                         if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
                         {
                             correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com");
-                            correo.EnviarCorreo("evalencia@ins.gob.pe", "Copia - "+asunto, contenido + ". Correo enviado al usuario: " + usuario.Nombre);
+                            correo.EnviarCorreo("evalencia@ins.gob.pe",  "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario.Nombre);
+                            correo.EnviarCorreo("jfernandez@ins.gob.pe", "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario.Nombre);
+                            correo.EnviarCorreo("rsalazar@ins.gob.pe",   "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario.Nombre);
                         }
                         else
                         {
