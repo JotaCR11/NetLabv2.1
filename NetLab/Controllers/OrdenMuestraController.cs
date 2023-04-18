@@ -530,10 +530,7 @@ namespace NetLab.Controllers
                         //evalencia@ins.gob.pe
                         if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
                         {
-                            correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com");
-                            correo.EnviarCorreo("evalencia@ins.gob.pe",  "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario.Nombre);
-                            correo.EnviarCorreo("jfernandez@ins.gob.pe", "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario.Nombre);
-                            correo.EnviarCorreo("rsalazar@ins.gob.pe",   "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario.Nombre);
+                            correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com,evalencia@ins.gob.pe,jfernandez@ins.gob.pe,rsalazar@ins.gob.pe");
                         }
                         else
                         {
