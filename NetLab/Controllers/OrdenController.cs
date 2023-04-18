@@ -2975,44 +2975,44 @@ namespace NetLab.Controllers
                             }
                             //Juan Muga - fin - 01/10/2018
                             
-                            if (Session["HepatitisBObligatorio"] != null &&
-                                !string.IsNullOrEmpty(Session["HepatitisBObligatorio"].ToString()))
-                            {
-                                if (datoClinico.IdDato == 809)
-                                {
-                                    if (string.IsNullOrWhiteSpace(formValue))
-                                    {
-                                        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                    }
-                                    else
-                                    {
-                                        int NoIndica_NoPrecisa = new DatoBl().GetDatosByIdOpcionDato(formValue);
-                                        if (NoIndica_NoPrecisa >= 1)
-                                        {
-                                            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                        }
-                                    }
-                                }
-                            }
-                            if (Session["HepatitisCObligatorio"] != null &&
-                                !string.IsNullOrEmpty(Session["HepatitisCObligatorio"].ToString()))
-                            {
-                                if (datoClinico.IdDato == 834)
-                                {
-                                    if (string.IsNullOrWhiteSpace(formValue))
-                                    {
-                                        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                    }
-                                    else
-                                    {
-                                        int NoIndica_NoPrecisa = new DatoBl().GetDatosByIdOpcionDato(formValue);
-                                        if (NoIndica_NoPrecisa >= 1)
-                                        {
-                                            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                        }
-                                    }
-                                }
-                            }
+                            //if (Session["HepatitisBObligatorio"] != null &&
+                            //    !string.IsNullOrEmpty(Session["HepatitisBObligatorio"].ToString()))
+                            //{
+                            //    if (datoClinico.IdDato == 809)
+                            //    {
+                            //        if (string.IsNullOrWhiteSpace(formValue))
+                            //        {
+                            //            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                            //        }
+                            //        else
+                            //        {
+                            //            int NoIndica_NoPrecisa = new DatoBl().GetDatosByIdOpcionDato(formValue);
+                            //            if (NoIndica_NoPrecisa >= 1)
+                            //            {
+                            //                ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                            //            }
+                            //        }
+                            //    }
+                            //}
+                            //if (Session["HepatitisCObligatorio"] != null &&
+                            //    !string.IsNullOrEmpty(Session["HepatitisCObligatorio"].ToString()))
+                            //{
+                            //    if (datoClinico.IdDato == 834)
+                            //    {
+                            //        if (string.IsNullOrWhiteSpace(formValue))
+                            //        {
+                            //            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                            //        }
+                            //        else
+                            //        {
+                            //            int NoIndica_NoPrecisa = new DatoBl().GetDatosByIdOpcionDato(formValue);
+                            //            if (NoIndica_NoPrecisa >= 1)
+                            //            {
+                            //                ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                            //            }
+                            //        }
+                            //    }
+                            //}
                             ordenDatoClinicoFormulario.noPrecisa = ordenDatoClinico.noPrecisa;
                             ordenDatoClinicoFormulario.ValorString = ordenDatoClinico.ValorString;
                         }

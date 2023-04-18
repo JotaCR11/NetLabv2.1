@@ -258,14 +258,14 @@ namespace NetLab.Controllers
             //{
             existeExamen = ordenBL.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, dt);
             //}
-            if (existeExamen == "4")
-            {
-                Session["HepatitisBObligatorio"] = "s";
-            }
-            if (existeExamen == "6")
-            {
-                Session["HepatitisCObligatorio"] = "s";
-            }
+            //if (existeExamen == "4")
+            //{
+            //    Session["HepatitisBObligatorio"] = "s";
+            //}
+            //if (existeExamen == "6")
+            //{
+            //    Session["HepatitisCObligatorio"] = "s";
+            //}
             return Json(existeExamen, JsonRequestBehavior.AllowGet);
         }
 
