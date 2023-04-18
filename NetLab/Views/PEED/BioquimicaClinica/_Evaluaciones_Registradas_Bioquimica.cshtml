@@ -34,6 +34,7 @@
                         <td>
                             @if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado)
                             {
+                                @Html.ActionLink(" ", "RetirarEvaluacion", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-pencil", @title = "No Participación" })
                                 @Html.ActionLink(" ", "RecepcionarPanelBioquimica", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check-circle", @title = "Recepcionar Panel" })
                             }
                             else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Recepcionado)
@@ -44,6 +45,13 @@
                             {
                                 @Html.ActionLink(" ", "DescargarReporteBioquimica", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
                             }
+                            else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.NoParticipa)
+                            {
+                                <span>NO PARTICIPA DE LA EVALUACIÓN</span>
+                            }
+                        </td>
+                        <td>
+                            @Html.ActionLink(" ", "DownloadFile", "PEED", new { rutaArchivo = item.Panel.RutaArchivo }, new { @class = "btn fa fa-file-pdf-o", @title = "Descargar archivo" })
                         </td>
                     </tr>
                 }

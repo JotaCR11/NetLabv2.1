@@ -522,8 +522,8 @@ namespace NetLab.Controllers
                 paciente = pacienteBl.getReniec(paciente);
                 paciente.idPais = 89;
             }
+            ViewBag.MostrarNuevaOrdenTB = EstablecimientoSeleccionado.IdEstablecimiento == 991;
 
-            
             paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
 
             Session["RegistroOrdenRecepcion"] = RegistroOrdenRecepcion;
@@ -552,7 +552,7 @@ namespace NetLab.Controllers
             string ActualDistrito, int RegistroOrdenRecepcion, int sourceIsListaValidar = 0)
         {
             ViewBag.RegistroOrdenRecepcion = RegistroOrdenRecepcion;
-
+            ViewBag.MostrarNuevaOrdenTB = EstablecimientoSeleccionado.IdEstablecimiento == 991;
             PacienteBl pacienteBl = new PacienteBl();
             List<Paciente> pacienteList = pacienteBl.GetPacientesByTipoNroDocumento(paciente.TipoDocumento.Value, paciente.NroDocumento).Where(x => x.IdPaciente != paciente.IdPaciente).ToList();
 

@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using Antlr.Runtime;
+using AutoMapper;
 using Core.Dominio.Interfaces;
 using Core.Dominio.Repositorios;
 using Core.Modelo;
@@ -14,8 +15,10 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
 using System.Security.Principal;
 using System.Text;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Mvc.Html;
@@ -89,7 +92,7 @@ namespace NetLab.Controllers
         public ActionResult ObtenerEvaluaciones(bool inicial, string filtro)
         {
             int idEstablecimientoUsuario = EstablecimientoSeleccionado.IdEstablecimiento;
-            
+
             var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerEvaluaciones(idEstablecimientoUsuario) : _repoPEED.ObtenerEvaluaciones(filtro, idEstablecimientoUsuario);
             return PartialView("_Evaluaciones", lista);
         }
@@ -418,7 +421,7 @@ namespace NetLab.Controllers
         public ActionResult CargarSiguienteEditarMaterial(int idMaterial, int version)
         {
             var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnterior(idMaterial);
-            
+
             if (material.IdMaterial == 0)
             {
                 return Json(0, JsonRequestBehavior.AllowGet);
@@ -711,7 +714,7 @@ namespace NetLab.Controllers
         public ActionResult VerConstancia(int idPanel)
         {
             var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
-            var fecha = panelLab.FechaFinalizacion.HasValue? panelLab.FechaFinalizacion.Value: panelLab.FechaFinRegistro.Value;
+            var fecha = panelLab.FechaFinalizacion.HasValue ? panelLab.FechaFinalizacion.Value : panelLab.FechaFinRegistro.Value;
             ViewBag.LabInternacional = panelLab.Panel.Evaluacion.EsInternacional;//.EstablecimientoEvaluador.Peec == 2 || evaluacionIdList.Any(x => x == panelLab.Panel.IdEvaluacion);
             CultureInfo ci = new CultureInfo("en-US");
             ViewBag.FechaIngles = string.Format("{0} of {1}", fecha.ToString("MMMM", ci), fecha.Year);
@@ -1293,7 +1296,7 @@ namespace NetLab.Controllers
                 var equipobyTipo = _repoPEED.GetEquipos().Where(x => x.tipoEquipo == int.Parse(tipo)).ToList();
                 if (equipobyTipo.Any())
                 {
-                  
+
                     if (!string.IsNullOrWhiteSpace(Prefix))
                     {
                         equipobyTipo = equipobyTipo.Where(x => x.nombreEquipo.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
@@ -1324,7 +1327,7 @@ namespace NetLab.Controllers
         /// <param name="idAnalizador"></param>
         /// <param name="idReactivo"></param>
         /// <returns></returns>
-        public JsonResult GetAnalizador(string Prefix,int idAnalito)
+        public JsonResult GetAnalizador(string Prefix, int idAnalito)
         {
             try
             {
@@ -1348,7 +1351,7 @@ namespace NetLab.Controllers
                                 nombreAnalizador = item.nombreAnalizador
                             });
                         }
-                    }                    
+                    }
                 }
 
                 return Json(analizadorList, JsonRequestBehavior.AllowGet);
@@ -1363,7 +1366,7 @@ namespace NetLab.Controllers
             try
             {
                 var reactivoList = new List<VMPEED.PEEDReactivoVM>();
-                var reactivobyTipo = _repoPEED.GetReactivo(idAnalito,idAnalizador).ToList();
+                var reactivobyTipo = _repoPEED.GetReactivo(idAnalito, idAnalizador).ToList();
                 if (reactivobyTipo.Any())
                 {
 
@@ -1382,7 +1385,7 @@ namespace NetLab.Controllers
                                 nombreReactivo = item.nombreReactivo
                             });
                         }
-                    }                    
+                    }
                 }
 
                 return Json(reactivoList, JsonRequestBehavior.AllowGet);
@@ -1430,7 +1433,7 @@ namespace NetLab.Controllers
         {
             var resultado = _repoPEED.ObtenerResultadosDePanelBioquimica(idPanel);
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
-            string customSwitches = string.Format(     "--footer-html \"{0}\" " +
+            string customSwitches = string.Format("--footer-html \"{0}\" " +
                                                        "--footer-spacing \"10\" " +
                                                        "--footer-line  " +
                                                        "--footer-font-size \"10\" ", footer);
@@ -1443,6 +1446,49 @@ namespace NetLab.Controllers
                 PageMargins = new Margins(2, 10, 30, 10),
                 CustomSwitches = customSwitches
             };
+        }
+        [HttpPost]
+        public async Task<ActionResult> uploadFilePanel(HttpPostedFileBase archivoPanel)
+        {
+            //if (impersonateValidUser(userName, dominio, password))
+            //{
+
+            //}
+            var fileName = Path.GetFileName(archivoPanel.FileName);
+            var path = Path.Combine(@"D:\\PEEDPanel_Bioquimica", fileName);
+            using (var fileStream = new FileStream(path, FileMode.Create))
+            {
+                await archivoPanel.InputStream.CopyToAsync(fileStream);
+            }
+            return Json(new { success = path, fileName = fileName });
+        }
+
+        [HttpPost]
+        public ActionResult RetirarEvaluacion(string txtSustento, string hddIdPanelLaboratorio)
+        {
+            PEEDPanelLaboratorioRecepcion panellabrecepcion = new PEEDPanelLaboratorioRecepcion();
+            panellabrecepcion.IdUsuarioRegistro = Logueado.idUsuario;
+            panellabrecepcion.NoParticipacion = txtSustento.ToString();
+            panellabrecepcion.IdPanelLaboratorio = int.Parse(hddIdPanelLaboratorio.ToString());
+            _repoPEED.RetirarPanelBioquimica(panellabrecepcion);
+            return RedirectToAction("RetiroEvaluacion", new { param1 = 2 });
+        }
+        public ActionResult RetirarEvaluacion(int idPanelLaboratorio)
+        {
+            var panellab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            var panellabRecepcion = new PEEDPanelLaboratorioRecepcion
+            {
+                PanelLaboratorio = panellab
+            };
+
+            return View("RetiroEvaluacion",panellabRecepcion);
+        }
+        public ActionResult DownloadFile(string rutaArchivo)
+        {
+
+            //string fileName = rutaArchivo.;
+            var fileBytes = System.IO.File.ReadAllBytes(rutaArchivo);
+            return File(fileBytes, "application/octet-stream","");
         }
         #endregion
     }
