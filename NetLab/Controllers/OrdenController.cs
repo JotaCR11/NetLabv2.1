@@ -3190,15 +3190,18 @@ namespace NetLab.Controllers
                             //orden.usuario = usuario2;
                             var correo = new EnvioCorreo();
                             string destinatario = usuario2.Correo;
-                            string asunto = "Rechazo de muestra Neltab v2";
-                            string contenido = "Estimado(a) usuario: " + usuario2.Nombre + "\n" + "Se rechazó un examen con Código de Orden N° " + orden.codigoOrden + ", para mayor detalle revisar la bandeja de Muestras Rechazadas en Netlabv2";
+                            string asunto = "Rechazo de muestra Neltab";
+                            string contenido = "Estimado(a) usuario: " + usuario2.Nombre + "\n" + "Se rechazó un examen con Código de Orden N° " + orden.codigoOrden + 
+                                ", para mayor detalle revisar la bandeja de Muestras Rechazadas en Netlabv2";
 
                             //ugc2cnsp@gmail.com
                             //evalencia@ins.gob.pe
                             if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
                             {
-                                correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com");
-                                correo.EnviarCorreo("evalencia@ins.gob.pe", "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario2.Nombre);
+                                correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com,evalencia@ins.gob.pe,jfernandez@ins.gob.pe,rsalazar@ins.gob.pe,jmuga@ins.gob.pe");
+                                //correo.EnviarCorreo("evalencia@ins.gob.pe", "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario2.Nombre);
+                                //correo.EnviarCorreo("jfernandez@ins.gob.pe", "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario2.Nombre);
+                                //correo.EnviarCorreo("rsalazar@ins.gob.pe", "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario2.Nombre);
                             }
                             else
                             {
