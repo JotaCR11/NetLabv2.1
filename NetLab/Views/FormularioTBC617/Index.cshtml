@@ -1,0 +1,245 @@
+﻿@model IEnumerable<Model.ViewData.OrdenRecepcionVd>
+
+@using NetLab.Helpers;
+@{
+    ViewBag.Title = "Busqueda de Muetras Tuberculosis";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+@using (Html.BeginForm("FormularioTBC617", "FormularioTBC617", FormMethod.Post))
+{
+    <fieldset class="default">
+        <legend class="default">Búsqueda de Muestras Tuberculosis</legend>
+        <div id="dvBusquedaUsuario2">
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Fecha Desde: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+
+                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { id = "datepickerDesde", @class = "form-control datepickerDesde datePickerWidth", autocomplete = "off" })
+                    </div>
+                    @Html.Label("Fecha Hasta: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2 " })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+
+                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { id = "datepickerHasta", @class = "form-control datepickerHasta datePickerWidth", autocomplete = "off" })
+                    </div>
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Código de Muestra:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.TextBox("codigoMuestra", (string)ViewBag.codigoMuestra, new { @class = "form-control cmbxBusqueda ValidateLength" })
+                    </div>
+                    @*<div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                </div>*@
+                    @Html.Label("Código Orden:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.TextBox("codigoOrden", (string)ViewBag.codigoOrden, new { @class = "form-control cmbxBusqueda ValidateLength" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("N° Oficio/Código Documento:", new { @class = "-label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.TextBox("nroOficio", (string)ViewBag.nroOficio, new { @class = "form-control cmbxBusqueda ValidateLength" })
+                    </div>
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-md-offset-5 col-lg-3 col-lg-offset-5">
+                        <br />
+                        <button class="btn btn-primary" id="btnBuscarOrdenesIngresadas" value="Buscar" type="submit"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                    </div>
+                    <br />
+                    <br />
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <br />
+}
+@if (Model != null && Model.Count() > 0)
+{
+    <div class="table-responsive">
+        <table id="dtOrdenIngresada" class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Estado Orden</th>
+                    <th scope="col">Código Orden</th>
+                    <th scope="col">Código Muestra</th>
+                    <th scope="col">Nro. Oficio</th>
+                    <th scope="col">Paciente</th>
+                    <th scope="col">Sexo</th>
+                    <th scope="col">Fecha Nacimiento</th>
+                    <th scope="col">Edad</th>
+                    <th scope="col">Tipo Muestra</th>
+                    <th scope="col">Enfermedad</th>
+                    <th scope="col">Examen</th>
+                    <th scope="col">Resultado</th>
+                    <th scope="col">Criterio Rechazo Lab</th>
+                    <th scope="col">Observación</th>
+                    <th scope="col"></th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td scope="row">
+                        @Html.DisplayFor(modelItem => item.estadoOrdenResultado)
+                    </td>
+                    <td>
+                        <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','BusquedaMuestrasIngresadas','OrdenMuestra','@item.codigoOrden')" data-toggle="modal"
+                                data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="BusquedaMuestrasIngresadas" data-Controlador="OrdenMuestra" data-Codigo="@item.codigoOrden">
+                            @Html.DisplayFor(modelItem => item.codigoOrden)
+                        </button>
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.codigoMuestra)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.nroOficio)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.oPaciente.Nombres)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.oPaciente.sexo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.oPaciente.FechaNacimiento)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.oPaciente.edadPaciente)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.tipoMuestra)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.enfermedad)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.examen)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.resultado)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.criterioRechazo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.observacionRechazoLab)
+                    </td>
+                    <td>
+                        @if (item.estadoOrdenResultado == "Rechazo Laboratorio")
+                        {
+                            <button type="button" class="btn btn-warning" onclick="LevantarObservacionClick('@item.idOrden','@item.tipoMuestra','@item.idOrdenMuestraRecepcion','@item.idOrdenMaterial')" data-toggle="modal"
+                                    data-target="#LevantarObservacion" data-idOrden="@item.idOrden" data-tipoMuestra="@item.tipoMuestra" data-idOrdenMuestraRecepcion="@item.idOrdenMuestraRecepcion" data-idOrdenMaterial="@item.idOrdenMaterial">
+                                Levantar Observaciones
+                            </button>
+                        }
+                        @if (item.estadoOrden == 0)
+                        {
+                            @Html.ActionLink("Orden Pendiente Finalizar", "OrdenPendienteFinalizarROM", "Orden", new { idOrden = item.idOrden }, new { @class = "btn btn-danger" })
+                        }
+                        <br />
+                        @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
+                        <input type="hidden" id="idPage" value="RomINS" />
+                        <br />
+                        @if (item.estadoOrdenResultado == "Pend. Recepcionar en Laboratorio")
+                        {
+                            <button type="button" class="btn btn-warning" onclick="RechazarMuestraClick('@item.idOrden', '@item.idExamen')" data-toggle="modal" data-target="#RechazarMuestra" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
+                                Rechazar
+                            </button>
+                        }
+                    </td>
+                </tr>
+            }
+
+        </table>
+    </div>
+}
+else
+{
+    @Html.EmptyTable()
+}
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/OrdenMuestra.js?updated={0}", new Random().Next(0, 999))))
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/PopupAgregarExamen.js?updated={0}", new Random().Next(0, 999))))
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dtOrdenIngresada').DataTable({
+                //"scrollY": "500px",
+                //"scrollX": true
+                //"scrollCollapse": true
+            });
+            $('.dataTables_length').addClass('bs-select');
+
+            $("#CodigoMuestra").keyup(function (event) {
+                if (event.keyCode == 13) {
+                    $("#btnAddMuestra").click();
+                }
+            });
+
+
+            $("input.datepickerTelerik:text").setDefaultDatePicker();
+            var myDate = new Date();
+            myDate.setMinutes(myDate.getMinutes() + 10);
+
+            var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+            var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+            var anio = myDate.getFullYear();
+
+            var myDateColecion = new Date();
+            var horaColeccion = (myDateColecion.getHours() >= 10) ? myDateColecion.getHours() : "0" + myDateColecion.getHours();
+            var minColeccion = (myDateColecion.getMinutes() >= 10) ? myDateColecion.getMinutes() : "0" + myDateColecion.getMinutes();
+
+            $("#fechaSolicitud").val(dia + "/" + mes + "/" + anio);
+            $("#horaColeccionPopup").val(horaColeccion + ":" + minColeccion);
+
+
+
+        });
+        function OnFechaInicioSintomasChange(control) {
+            var fechaSintomas = $.trim($("#" + control.id).val());
+
+            if ($("#" + control.id)[0].disabled) {
+                $.trim($("#" + control.id).val(""));
+                return false;
+            }
+
+            if (fechaSintomas != "") {
+                var today = new Date().getTime();
+                var idate = fechaSintomas.split("/");
+
+                idate = new Date(idate[2], idate[1] - 1, idate[0]).getTime();
+                if ((today - idate) < 0) {
+                    $.trim($("#" + control.id).val(""));
+                    jAlert("La Fecha de Inicio de Síntomas no puede ser mayor a la Fecha Actual", "¡Alerta!");
+                    return false;
+                }
+            }
+
+            return true;
+        }
+    </script>
+}
+
+<style type="text/css">
+
+    .formFecha {
+        width: 120px;
+    }
+
+    .formHora {
+        width: 40px;
+    }
+</style>

@@ -217,6 +217,7 @@
     <Compile Include="Controllers\EESSController.cs" />
     <Compile Include="Controllers\Entomologia\EntomologiaController.cs" />
     <Compile Include="Controllers\ExternoController.cs" />
+    <Compile Include="Controllers\FormularioTBC617Controller.cs" />
     <Compile Include="Controllers\GeoreferenciacionCovidController.cs" />
     <Compile Include="Controllers\GestionPersonal\GestionPersonalController.cs" />
     <Compile Include="Controllers\IndicadorController.cs" />
@@ -6427,6 +6428,7 @@
     <Content Include="Views\ResultadosAnalisis\_FormCompletarExamen.cshtml" />
     <Content Include="Views\Orden\NewTb.cshtml" />
     <Content Include="Views\Orden\_TblExamenEdit.cshtml" />
+    <Content Include="Views\FormularioTBC617\Index.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
