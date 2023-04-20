@@ -18,17 +18,18 @@ namespace Model
         public string TipoMuestraRecepcionada { get; set; }
 
         public string Examen { get; set; }
-        public string fechaRecepcionRom { get; set; }
-        public string fechaEvaluacionINS { get; set; }
-        public string fechaObtencion { get; set; }
-        public string fechaEntregaRomLab { get; set; }
+        
+        public DateTime fechaRecepcionRom { get; set; }
+        public DateTime fechaEvaluacionINS { get; set; }
+        public DateTime fechaObtencion { get; set; }
+        public DateTime fechaEntregaRomLab { get; set; }
         public string responsableEvaluacion { get; set; }
 
         public string calidadMuestra { get; set; }
         public string volumenMuestra { get; set; }
         public int diasRecepcionLab { get; set; }
         public string caracteristicasCultivo { get; set; }
-        public string fechaSiembra { get; set; }
+        public DateTime fechaSiembra { get; set; }
         public int diasRecepcionLabSiembra { get; set; }
 
         public string perfilResistencia { get; set; }
@@ -36,6 +37,14 @@ namespace Model
         public string resultadoEvaluacion { get; set; }
         public string observacion1 { get; set; }
         public string observacion2 { get; set; }
+        public string Baciloscopia { get; set; }
+        public string AntecedentePaciente { get; set; }
+        public string MuestraPrimaria { get; set; }
+
+        public string strfechaRecepcionRom { get; set; }
+        public string strfechaEvaluacionINS { get; set; }
+        public string strfechaObtencion { get; set; }
+        public string strfechaEntregaRomLab { get; set; }
     }
 
 }

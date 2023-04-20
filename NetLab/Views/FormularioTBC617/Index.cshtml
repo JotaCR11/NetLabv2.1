@@ -1,8 +1,8 @@
-﻿@model IEnumerable<Model.ViewData.OrdenRecepcionVd>
+﻿@model IEnumerable<Model.ordenTuberculosisFor617>
 
 @using NetLab.Helpers;
 @{
-    ViewBag.Title = "Busqueda de Muetras Tuberculosis";
+    ViewBag.Title = "Busqueda de Muestras Tuberculosis";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
@@ -52,7 +52,19 @@
                     </div>
                     <div class="col-xs-12 col-sm-8 col-md-3 col-md-offset-5 col-lg-3 col-lg-offset-5">
                         <br />
-                        <button class="btn btn-primary" id="btnBuscarOrdenesIngresadas" value="Buscar" type="submit"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                        <button class="btn btn-primary" id="btnBuscarOrdenesIngresadas" value="Buscar" type="submit">
+                            <span class="glyphicon glyphicon-search"></span> Buscar
+                        </button>
+                    </div>
+                    <br />
+                    <br />
+                </div>
+                <div class="row">                   
+                    <div>
+                        <br />
+                        <button type="button" onclick="NuevoRegistro();" class="btn btn-primary" data-toggle="modal" data-target="#NuevoRegistro">
+                            <span class="glyphicon glyphicon-barcode"></span> Nuevo
+                        </button>
                     </div>
                     <br />
                     <br />
@@ -68,29 +80,20 @@
         <table id="dtOrdenIngresada" class="table">
             <thead>
                 <tr>
-                    <th scope="col">Estado Orden</th>
                     <th scope="col">Código Orden</th>
                     <th scope="col">Código Muestra</th>
                     <th scope="col">Nro. Oficio</th>
-                    <th scope="col">Paciente</th>
-                    <th scope="col">Sexo</th>
-                    <th scope="col">Fecha Nacimiento</th>
-                    <th scope="col">Edad</th>
+                    <th scope="col">Establecimiento Procedencia</th>
                     <th scope="col">Tipo Muestra</th>
-                    <th scope="col">Enfermedad</th>
                     <th scope="col">Examen</th>
-                    <th scope="col">Resultado</th>
-                    <th scope="col">Criterio Rechazo Lab</th>
-                    <th scope="col">Observación</th>
-                    <th scope="col"></th>
+                    <th scope="col">Fecha Recepción Rom</th>
+                    <th scope="col">Fecha Obtención</th>
+                    <th scope="col">Historial Paciente</th>
                 </tr>
             </thead>
             @foreach (var item in Model)
             {
                 <tr>
-                    <td scope="row">
-                        @Html.DisplayFor(modelItem => item.estadoOrdenResultado)
-                    </td>
                     <td>
                         <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','BusquedaMuestrasIngresadas','OrdenMuestra','@item.codigoOrden')" data-toggle="modal"
                                 data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="BusquedaMuestrasIngresadas" data-Controlador="OrdenMuestra" data-Codigo="@item.codigoOrden">
@@ -104,57 +107,25 @@
                         @Html.DisplayFor(modelItem => item.nroOficio)
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.oPaciente.Nombres)
+                        @Html.DisplayFor(modelItem => item.EstablecimientoProcedencia)
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.oPaciente.sexo)
+                        @Html.DisplayFor(modelItem => item.TipoMuestraRecepcionada)
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.oPaciente.FechaNacimiento)
+                        @Html.DisplayFor(modelItem => item.Examen)
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.oPaciente.edadPaciente)
+                        @Html.DisplayFor(modelItem => item.fechaRecepcionRom)
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.tipoMuestra)
+                        @Html.DisplayFor(modelItem => item.fechaObtencion)
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.enfermedad)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.examen)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.resultado)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.criterioRechazo)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.observacionRechazoLab)
-                    </td>
-                    <td>
-                        @if (item.estadoOrdenResultado == "Rechazo Laboratorio")
-                        {
-                            <button type="button" class="btn btn-warning" onclick="LevantarObservacionClick('@item.idOrden','@item.tipoMuestra','@item.idOrdenMuestraRecepcion','@item.idOrdenMaterial')" data-toggle="modal"
-                                    data-target="#LevantarObservacion" data-idOrden="@item.idOrden" data-tipoMuestra="@item.tipoMuestra" data-idOrdenMuestraRecepcion="@item.idOrdenMuestraRecepcion" data-idOrdenMaterial="@item.idOrdenMaterial">
-                                Levantar Observaciones
-                            </button>
-                        }
-                        @if (item.estadoOrden == 0)
-                        {
-                            @Html.ActionLink("Orden Pendiente Finalizar", "OrdenPendienteFinalizarROM", "Orden", new { idOrden = item.idOrden }, new { @class = "btn btn-danger" })
-                        }
-                        <br />
-                        @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
-                        <input type="hidden" id="idPage" value="RomINS" />
-                        <br />
-                        @if (item.estadoOrdenResultado == "Pend. Recepcionar en Laboratorio")
-                        {
-                            <button type="button" class="btn btn-warning" onclick="RechazarMuestraClick('@item.idOrden', '@item.idExamen')" data-toggle="modal" data-target="#RechazarMuestra" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                Rechazar
-                            </button>
-                        }
+                        <button type="button" class="btn btn-warning" onclick="" data-toggle="modal"
+                                data-target="#HistorialPaciente" data-idOrden='@item.idOrden'>
+                            Historial Paciente
+                        </button>
                     </td>
                 </tr>
             }
@@ -166,7 +137,30 @@ else
 {
     @Html.EmptyTable()
 }
+<div class="modal Adapterscreen-modal fade" id="NuevoRegistro" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" style="width:55%;">
+        <div class="modal-content modal-dialog-centered" role="document">
 
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+
+            <!-- Modal body -->
+            <div id="DatoMuestra" class="modal-body">
+
+            </div>
+
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
 @section Scripts {
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
     @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
@@ -185,7 +179,7 @@ else
 
             $("#CodigoMuestra").keyup(function (event) {
                 if (event.keyCode == 13) {
-                    $("#btnAddMuestra").click();
+                    $("#btn").click();
                 }
             });
 
@@ -208,6 +202,25 @@ else
 
 
         });
+        function NuevoRegistro() {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "FormularioTBC617/NuevoRegistro?codigoMuestra=" + $("#codigoMuestra").val(),
+                success: function (result) {
+                    if (!result.value) {
+                        jAlert("El codigo de muestra " + $("#codigoMuestra").val() + " no ha sido registrado.", "¡Alerta!");
+                        return false;
+                    }
+                    else {
+                        $('#DatoMuestra').html(result);
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
         function OnFechaInicioSintomasChange(control) {
             var fechaSintomas = $.trim($("#" + control.id).val());
 

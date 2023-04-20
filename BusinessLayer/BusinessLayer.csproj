@@ -75,6 +75,7 @@
     <Compile Include="DisaMantBl.cs" />
     <Compile Include="EntomologiaBl.cs" />
     <Compile Include="EnvioCorreo.cs" />
+    <Compile Include="FormularioTBC617Bl.cs" />
     <Compile Include="GestionPersonal\GestionPersonalBl.cs" />
     <Compile Include="IndicadorBl.cs" />
     <Compile Include="Interfaces\IDisaBI.cs" />

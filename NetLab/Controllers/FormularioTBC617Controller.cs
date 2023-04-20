@@ -42,7 +42,15 @@ namespace NetLab.Controllers
         [HttpPost]
         public ActionResult FormularioTBC617()
         {
-            return null;
+
+            return View();
+        }
+
+        public ActionResult NuevoRegistro(string codigoMuestra)
+        {
+            //Lanzar busqueda con el codigod muetra ingresado.
+            var dato = new FormularioTBC617Bl().GetordenTuberculosisFor617byCodigoMuestra(codigoMuestra);
+            return PartialView("_RegistroFOR617", dato);
         }
     }
 }

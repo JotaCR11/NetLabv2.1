@@ -1,0 +1,25 @@
+﻿using DataLayer;
+using Model;
+using System;
+using System.Collections.Generic;
+
+namespace BusinessLayer
+{
+    public class FormularioTBC617Bl
+    {
+        public List<ordenTuberculosisFor617> GetordenTuberculosisFor617(string codigoOrden, string codigoMuestra, string nroOficio)
+        {
+            using (var FormularioTBC617Dal = new FormularioTBC617Dal())
+            {
+                return FormularioTBC617Dal.GetordenTuberculosisFor617(codigoOrden, codigoMuestra, nroOficio);
+            }
+        }
+        public ordenTuberculosisFor617 GetordenTuberculosisFor617byCodigoMuestra(string codigoMuestra)
+        {
+            using (var FormularioTBC617Dal = new FormularioTBC617Dal())
+            {
+                return FormularioTBC617Dal.GetordenTuberculosisFor617byCodigoMuestra(codigoMuestra);
+            }
+        }
+    }
+}
