@@ -203,23 +203,29 @@ else
 
         });
         function NuevoRegistro() {
-            $.ajax({
-                type: "POST",
-                cache: false,
-                url: URL_BASE + "FormularioTBC617/NuevoRegistro?codigoMuestra=" + $("#codigoMuestra").val(),
-                success: function (result) {
-                    if (!result.value) {
-                        jAlert("El codigo de muestra " + $("#codigoMuestra").val() + " no ha sido registrado.", "¡Alerta!");
-                        return false;
+            if ($("#codigoMuestra").val() != '') {
+                $.ajax({
+                    type: "POST",
+                    cache: false,
+                    url: URL_BASE + "FormularioTBC617/NuevoRegistro?codigoMuestra=" + $("#codigoMuestra").val(),
+                    success: function (result) {
+                        if (!result) {
+                            jConfirm('El codigo de muestra ' + $("#codigoMuestra").val() + ' no ha sido registrado.', 'Continuar', function (r) {
+                                location.reload(true);
+                            });
+                        }
+                        else {
+                            $('#DatoMuestra').html(result);
+                        }
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        console.log(XMLHttpRequest);
                     }
-                    else {
-                        $('#DatoMuestra').html(result);
-                    }
-                },
-                error: function (XMLHttpRequest, textStatus, errorThrown) {
-                    console.log(XMLHttpRequest);
-                }
-            });
+                });
+            }
+            else {
+                jAlert('El codigo de muestra es obligatorio.');
+            }
         }
         function OnFechaInicioSintomasChange(control) {
             var fechaSintomas = $.trim($("#" + control.id).val());
@@ -246,13 +252,40 @@ else
     </script>
 }
 
-<style type="text/css">
-
-    .formFecha {
-        width: 120px;
+<style type="text/css" media="all">
+    .datePickerWidth {
+        width: 100px !important;
     }
 
-    .formHora {
-        width: 40px;
+    .headerRegRes {
+        position: relative;
+        margin: 0 auto;
+        line-height: 1.4em;
+        width: 960px !important;
+        padding: 0 10px;
+        text-align: center;
+    }
+    .radioButtonWidthReg {
+        width: 250px !important;
+    }
+
+    .radioButtonWidthColec {
+        width: 275px !important;
+    }
+
+    .divWidth {
+        width: 260px !important;
+    }
+
+    .lnkForm img {
+        height: 26px;
+    }
+
+    .hourPickerWidth {
+        text-align: center;
+        width: 70px !important;
+    }
+    .ui-autocomplete {
+        z-index: 9999 !important;
     }
 </style>

@@ -12,12 +12,16 @@
         </div>
 
     </div>*@
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
 @if (Model != null)
 {
     <div class="cont-line">
         <div class="block-line headerRegRes">
             <div class="form-group">
-                <label></label><br />
+                <label>Codigo de Orden</label><br />
                 <span>@Model.codigoOrden</span>
             </div>
         </div>
@@ -51,7 +55,7 @@
         <div class="block-line headerRegRes">
             <div class="form-group">
                 <label>Fecha Obtención</label><br />
-                <span>@Model.fechaObtencion</span>
+                <span>@Model.strfechaObtencion</span>
             </div>
         </div>
     </div>
@@ -59,13 +63,13 @@
         <div class="block-line headerRegRes">
             <div class="form-group">
                 <label>Fecha Recepción Rom</label><br />
-                <span>@Model.fechaRecepcionRom</span>
+                <span>@Model.strfechaRecepcionRom</span>
             </div>
         </div>
         <div class="block-line headerRegRes">
             <div class="form-group">
                 <label>Fecha Evaluación Ficha</label><br />
-                <span>@Model.fechaEvaluacionINS</span>
+                <span>@Model.strfechaEvaluacionINS</span>
             </div>
         </div>
         <div class="block-line headerRegRes">
