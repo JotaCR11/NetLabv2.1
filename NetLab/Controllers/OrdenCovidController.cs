@@ -377,7 +377,8 @@ namespace NetLab.Controllers
 
                 }
                 valor = new TempOrdenBl().InsertPreRecepcionDengue(6, idPaciente, codificacion, int.Parse(Logueado.idUsuario.ToString()), nroOficio, observacion,
-                 idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra, fechasolicitud,
+                EstablecimientoSeleccionado.IdEstablecimiento
+                , idEstablecimientoOrigen, fechaRecepcionRom, fechaIniSintomas, fechaMuestra, fechasolicitud,
                  Gestante, EdadGestacional, EpisodioAnterior, fechaEpisodioAnterior, VacunaAntimalarica, FechaVacuna, Temperatura,
                  Conjuntivitis,
                  Vomitos, DolorOcular, cefalea, DolorLumbar, DolorArticular, Nauseas, ArtralgiaPies, ArtralgiaManos,
