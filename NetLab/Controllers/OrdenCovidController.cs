@@ -324,7 +324,14 @@ namespace NetLab.Controllers
         public string SaveDengue(int idTipoMuestra, Guid idPaciente, string codificacion, string nroOficio, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRom, 
                 string fechaIniSintomas, string fechaMuestra, string observacion, string Departamento, string Provincia, string Distrito, string nombres, string ApellidoPaterno, string ApellidoMaterno,
                 string direccion, string idPais, string nroDocumento, string tipoDocumento, string seguro, string otroseguro, string celular, string fechaNacimiento, string genero, string fechasolicitud, 
-                string Gestante, string EdadGestacional, string EpisodioAnterior, string fechaEpisodioAnterior, string VacunaAntimalarica, string FechaVacuna, string Temperatura, string Conjuntivitis,
+                string Gestante, 
+                string EdadGestacional, 
+                string EpisodioAnterior, 
+                string fechaEpisodioAnterior, 
+                string VacunaAntimalarica, 
+                string FechaVacuna, 
+                string Temperatura, 
+                string Conjuntivitis,
                 string Vomitos, string cefalea, string DolorLumbar, string DolorOcular, string DolorArticular, string ArtralgiaPies, string ArtralgiaManos, string Nauseas, string Mialgias, 
                 string Hospitalizado, string Referido, string Fallecido, string Solicitante, string lugarMuestra)
         {
@@ -375,7 +382,7 @@ namespace NetLab.Controllers
                  Conjuntivitis,
                  Vomitos, DolorOcular, cefalea, DolorLumbar, DolorArticular, Nauseas, ArtralgiaPies, ArtralgiaManos,
                  Hospitalizado, Referido, Fallecido,
-                 Solicitante, lugarMuestra);
+                 Solicitante, lugarMuestra, Mialgias);
             }
             catch (Exception ex)
             {

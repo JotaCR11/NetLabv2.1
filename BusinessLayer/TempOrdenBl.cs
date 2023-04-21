@@ -140,7 +140,7 @@ namespace BusinessLayer
                 string Conjuntivitis,
                 string Vomitos, string DolorOcular, string cefalea, string DolorLumbar, string DolorArticular, string Nauseas, string ArtralgiaPies, string ArtralgiaManos,
                 string Hospitalizado, string Referido, string Fallecido,
-                string Solicitante, string lugarMuestra)
+                string Solicitante, string lugarMuestra,string mialgia)
         {
             using (var TempordenDal = new TempOrdenDal())
             {
@@ -152,7 +152,7 @@ namespace BusinessLayer
                  Conjuntivitis,
                  Vomitos, DolorOcular, cefalea, DolorLumbar, DolorArticular, Nauseas, ArtralgiaPies, ArtralgiaManos,
                  Hospitalizado, Referido, Fallecido,
-                 Solicitante, lugarMuestra);
+                 Solicitante, lugarMuestra, mialgia);
 
                 if (valor == "0")
                 {
