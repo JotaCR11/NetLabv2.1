@@ -35,7 +35,7 @@ namespace BusinessLayer
             {
                 TempordenDal.DeleteTempOrden(idPaciente, idUsuario);
             }
-            
+
         }
         public void DeleteOrden(Guid idOrden, int idUsuario)
         {
@@ -93,7 +93,7 @@ namespace BusinessLayer
             {
                 string res = "";
 
-                string valor= TempordenDal.InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, idusuario,nroOficio, observacion,idEstablecimientoEnvio,idEstablecimientoOrigen,fechaRecepcionRomINS,fechaIniSintomas,fechaObtencion, fechasolicitud);
+                string valor = TempordenDal.InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, idusuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRomINS, fechaIniSintomas, fechaObtencion, fechasolicitud);
 
                 if (valor == "0")
                 {
@@ -110,14 +110,49 @@ namespace BusinessLayer
                 return res;
             }
         }
-        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud, string PersonalSalud, string ContactoCovid,string Tos, string MalGeneral, string Cefalea, string DolorPecho, string DolorGarganta, string DificultadResp, string IrritConfusion, string DolorArticular, string CongNasal, string DolorMuscular, string NauseasVomito, string Diarrea, string DolorAbdominal, string fiebre, string Solicitante, string lugarMuestra)
+        public string InsertPreRecepcion(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud, string PersonalSalud, string ContactoCovid, string Tos, string MalGeneral, string Cefalea, string DolorPecho, string DolorGarganta, string DificultadResp, string IrritConfusion, string DolorArticular, string CongNasal, string DolorMuscular, string NauseasVomito, string Diarrea, string DolorAbdominal, string fiebre, string Solicitante, string lugarMuestra)
         {
             using (var TempordenDal = new TempOrdenDal())
             {
                 string res = "";
 
                 string valor = TempordenDal.InsertPreRecepcion(idTipoMuestra, idPaciente, codificacion, idusuario, nroOficio, observacion, idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRomINS, fechaIniSintomas, fechaObtencion, fechasolicitud, PersonalSalud, ContactoCovid,
-                    Tos, MalGeneral, Cefalea, DolorPecho, DolorGarganta, DificultadResp, IrritConfusion, DolorArticular, CongNasal, DolorMuscular, NauseasVomito, Diarrea, DolorAbdominal,fiebre,Solicitante,lugarMuestra);
+                    Tos, MalGeneral, Cefalea, DolorPecho, DolorGarganta, DificultadResp, IrritConfusion, DolorArticular, CongNasal, DolorMuscular, NauseasVomito, Diarrea, DolorAbdominal, fiebre, Solicitante, lugarMuestra);
+
+                if (valor == "0")
+                {
+                    res = "No se pudo recepcionar la muestra, código de muestra ya fue utilizado en una orden.";
+                }
+                if (valor == "1")
+                {
+                    res = "Registro Correcto.";
+                }
+                if (valor == "-1")
+                {
+                    res = "Error no controlado, por favor comunicarse con soporte NetLabv2.";
+                }
+                return res;
+            }
+        }
+        public string InsertPreRecepcionDengue(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion,
+                int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud,
+                string Gestante, string EdadGestacional, string EpisodioAnterior, string fechaEpisodioAnterior, string VacunaAntimalarica, string fechaVacunaAntimalarica, string Temperatura,
+                string Conjuntivitis,
+                string Vomitos, string DolorOcular, string cefalea, string DolorLumbar, string DolorArticular, string Nauseas, string ArtralgiaPies, string ArtralgiaManos,
+                string Hospitalizado, string Referido, string Fallecido,
+                string Solicitante, string lugarMuestra)
+        {
+            using (var TempordenDal = new TempOrdenDal())
+            {
+                string res = "";
+
+                string valor = TempordenDal.InsertPreRecepcionDengue(idTipoMuestra, idPaciente, codificacion, idusuario, nroOficio, observacion,
+                 idEstablecimientoEnvio, idEstablecimientoOrigen, fechaRecepcionRomINS, fechaIniSintomas, fechaObtencion, fechasolicitud,
+                 Gestante, EdadGestacional, EpisodioAnterior, fechaEpisodioAnterior, VacunaAntimalarica, fechaVacunaAntimalarica, Temperatura,
+                 Conjuntivitis,
+                 Vomitos, DolorOcular, cefalea, DolorLumbar, DolorArticular, Nauseas, ArtralgiaPies, ArtralgiaManos,
+                 Hospitalizado, Referido, Fallecido,
+                 Solicitante, lugarMuestra);
 
                 if (valor == "0")
                 {

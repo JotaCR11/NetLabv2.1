@@ -1,0 +1,1079 @@
+﻿@model Model.MuestraPreRecepcion
+@{
+    ViewBag.Title = "Registro y Recepción de Muestras Dengue";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int estadoReniec = (Model.EstadoReniec == true) ? 1 : 0;
+
+}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="~/Content/bootstrapValidator.min.css" />
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<form id="FormPreRecepcion2" runat="server" method="post">
+    <hr />Identificación del Paciente:
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.tipoDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-sm-2">
+                @Html.DropDownList("tipoDocumento", (List<SelectListItem>)Model.tipoDocumentoList, new { @class = "input-sm col-md-12" })
+            </div>
+
+            @Html.LabelFor(model => model.nroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
+
+            <div class="col-md-2">
+                <input class="form-control" type="text" name="nroDocumento" id="nroDocumento" required>
+                @Html.Hidden("idPaciente")
+
+                <input type="hidden" id="hddValidacion" name="hddValidacion" value="" />
+                <button type="button" class="btn alert-success" id="btnValidar" title="Validar datos">
+                    <span class="glyphicon glyphicon-check"></span>
+                </button>
+                <button type="button" class="btn alert-danger" id="btnLimpiar" title="Limpiar datos">
+                    <span class="glyphicon glyphicon-erase"></span>
+                </button>
+
+            </div>
+
+            @Html.LabelFor(model => model.fechaNacimiento, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input type="date" class="form-control max-today" id="fechaNacimiento" name="fechaNacimiento">
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.apePaterno, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input class="form-control" type="text" id="apePaterno" name="apePaterno" autocomplete="off">
+
+            </div>
+            @Html.LabelFor(model => model.apeMaterno, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input class="form-control" type="text" id="apeMaterno" name="apeMaterno" autocomplete="off">
+            </div>
+            @Html.LabelFor(model => model.nombres, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input class="form-control" type="text" id="nombres" name="nombres" autocomplete="off">
+            </div>
+        </div>
+        <fieldset class="default" id="divReniec" style="display:none">
+            <legend class="default">Datos Paciente:</legend>
+            <div class="form-group" title="Reniec">
+                @Html.Label("DEPARTAMENTO:", new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    <label id="lblDepartamentoReniec"></label>
+                </div>
+                @Html.Label("PROVINCIA:", new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    <label id="lblProvinciaReniec"></label>
+                </div>
+                @Html.Label("DISTRITO:", new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    <label id="lblDistritoReniec"></label>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.Label("PAIS:", new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    <label id="lblPaisReniec"></label>
+                </div>
+                @Html.Label("DIRECCION:", new { @class = "control-label col-md-2" })
+                <div class="col-md-6">
+                    <label id="lblDireccionReniec"></label>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.Label("Tipo Seguro:", new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    <label id="lblSeguro"></label>
+                </div>
+                @Html.Label("Celular:", new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    <label id="lblcelular"></label>
+                </div>
+                @Html.Label("Genero:", new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    <label id="lblGenero"></label>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="default" id="divEditarPaciente" style="display:none">
+            <legend class="default">Domicilio Actual:</legend>
+
+            <div class="form-group">
+                @Html.Label("DEPARTAMENTO:", new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    @Html.Action("GetDepartamentos", "UbigeoPaciente",
+                        new
+                        {
+                            departamentoSelectId = "ActualDepartamento",
+                            provinciaSelectId = "ActualProvincia",
+                            distritoSelectId = "ActualDistrito",
+                            provinciaDivId = "dvProvincias",
+                            distritoDivId = "dvDistritos",
+                            selectedValue = Model.UbigeoActual.Id.Substring(0, 2)
+                        })
+                </div>
+                @Html.Label("PROVINCIA:", new { @class = "control-label col-md-2" })
+                <div id="dvProvincias" class="col-md-2">
+                    @Html.Action("GetProvinciasPorDepartamento", "UbigeoPaciente",
+                  new
+                  {
+                      departamentoSelectId = "ActualDepartamento",
+                      provinciaSelectId = "ActualProvincia",
+                      distritoSelectId = "ActualDistrito",
+                      distritoDivId = "dvDistritos",
+                      codigoDepartamento = Model.UbigeoActual.Id.Substring(0, 2),
+                      selectedValue = Model.UbigeoActual.Id.Substring(2, 2)
+                  })
+                </div>
+                @Html.Label("DISTRITO:", new { @class = "control-label col-md-2" })
+                <div id="dvDistritos" class="col-md-2">
+                    @Html.Action("GetDistritosPorProvincia", "UbigeoPaciente", new
+           {
+               distritoSelectId = "ActualDistrito",
+               codigoDepartamento = Model.UbigeoActual.Id.Substring(0, 2),
+               codigoProvincia = Model.UbigeoActual.Id.Substring(2, 2),
+               selectedValue = Model.UbigeoActual.Id.Substring(4, 2)
+           })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.Label("PAIS:", new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    <input type="text" id="NombrePais" placeholder="Seleccione el país" autocomplete="off" />
+                    @Html.Hidden("idPais", (int)Model.idPais)
+                </div>
+                @Html.Label("DIRECCION:", new { @class = "control-label col-md-2" })
+                <div class="col-md-6">
+                    <input class="form-control" type="text" id="direccion" name="direccion" autocomplete="off">
+                </div>
+
+            </div>
+            <div class="form-group">
+                @Html.Label("Seguro:", new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    @*<input class="form-control" type="text" id="celular">*@
+                    @Html.DropDownListFor(model => model.tipoSeguroSalud, (List<SelectListItem>)ViewBag.seguroList, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+                    <br />
+                    <input type="text" id="otroSeguroSalud" name="otroSeguroSalud" value="" placeholder="Otro Tipo de Seguro" />
+                    @*@Html.EditorFor(model => model.otroSeguroSalud, new { htmlAttributes = new { @class = "form-control  input-sm ValidateLength lettersOnly" } })*@
+                </div>
+                @Html.Label("Celular:", new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    <input class="form-control" type="text" id="celular" name="celular">
+                </div>
+                @Html.Label("Genero:", new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    @*<input class="form-control" type="text" id="genero">*@
+                    @Html.DropDownListFor(model => model.Sexo, (List<SelectListItem>)ViewBag.generoList, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+                </div>
+            </div>
+        </fieldset>
+        <br />
+
+    </div>
+    <hr />Datos Generales de Dengue:
+    <div id="divDatosGenerales" class="form-horizontal">
+        <hr />
+        <input id="reniec" name="reniec" type="hidden" value=@estadoReniec>
+        <div class="form-group">
+            @Html.Label("Nro de Oficio:", new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                <input type="text" id="nroOficio" name="nroOficio" class="form-control" />
+            </div>
+        </div>
+        <div class="form-group">
+
+            @Html.Label("Fecha Recepción:", new { @class = "control-label col-md-2" })
+            <div class="date-form">
+                <div class="col-sm-2">
+                    <div class="input-group">
+                        <input type="date" id="FechaRom" name="FechaRom" class="form-control max-today" required readonly />
+                    </div>
+                </div>
+            </div>
+
+            @Html.Label("Fecha Obtención:", new { @class = "control-label col-md-2" })
+            <div class="date-form">
+                <div class="col-sm-2">
+                    <div class="input-group">
+                        <input type="date" id="FechaObtencion" name="FechaObtencion" class="form-control max-today" required />
+                    </div>
+                </div>
+            </div>
+            @Html.Label("Fecha Inicio de Síntomas:", new { @class = "control-label col-md-2" })
+            <div class="date-form">
+                <div class="col-sm-2">
+                    <div class="input-group">
+                        <input type="date" id="FechaIniSintomas" name="FechaIniSintomas" class="form-control max-today" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("Tipo Muestra:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-sm-3">
+                @Html.Label("SUERO", htmlAttributes: new { @class = "control-label col-md-2" })
+            </div>
+            @Html.LabelFor(model => model.codificacion, htmlAttributes: new { @class = "control-label col-md-1" })
+            <div class="col-sm-2">
+                <input class="form-control" type="text" id="codificacion" maxlength="10" required>
+            </div>
+            @Html.Label("Fecha de Solicitud:", new { @class = "control-label col-md-2" })
+            <div class="date-form">
+                <div class="col-sm-2">
+                    <div class="input-group">
+                        <input type="date" id="FechaSolicitud" name="FechaSolicitud" class="form-control max-today" required readonly />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="form-group">
+
+            @Html.Label("Establecimiento Origen:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="ui-autocomplete1 col-sm-3">
+                @Html.TextBox("CodigoUnicoOrigen2", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control", placeholder = "Establecimiento Origen", required = "required" })
+                @Html.Hidden("hddDatoEESSOrigen2", (string)ViewBag.idEstablecimiento)
+            </div>
+            @Html.Label("Solicitante:", htmlAttributes: new { @class = "control-label col-md-1" })
+            <div class="col-sm-3">
+                @Html.TextBox("SolicitanteTextbox", (string)ViewBag.SolicitanteNombre, new { @class = "form-control", placeholder = "Seleccione el Solicitante", required = "required" })
+                @Html.Hidden("solicitante", (string)ViewBag.SolicitanteId)
+            </div>
+            <div class="col-sm-3">
+                <a href="@Url.Action("ShowPopupSolicitante", "Orden")" id="btnShowPopupSolicitante" title="Agregar Solicitante" class="btn btn-default">
+                    <span class="fa fa-user-plus" aria-hidden="true"></span>
+                    Agregar
+                </a>
+            </div>
+        </div>
+        @*<div class="form-group" style="display:none">
+            @Html.Label("Establecimiento Envio:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="ui-autocomplete1 col-sm-10">
+                @Html.TextBox("CodigoUnicoEnvio", (string)ViewBag.nombreEstablecimientoDestino, new { @class = "form-control" })
+                @Html.Hidden("hddDatoEESSEnvio", (string)ViewBag.idEstablecimientoDestino)
+            </div>
+        </div>*@
+        <div class="form-group">
+            @Html.Label("Lugar de Toma de Muestra:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                @*<input type="text" id="LugarMuestra" name="LugarMuestra" class="form-control" />*@
+                <select id="LugarMuestra" name="LugarMuestra" class="form-control">
+                    <option selected value="Parque de la Exposición">HOSPITAL SAN JUAN DE LURIGANCHO</option>
+                </select>
+            </div>
+            @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedPersonal" />
+                    <label class="form-check-label" for="flexCheckCheckedPersonal">Personal Salud</label>
+                </div>
+            </div>
+        </div>
+        <hr />Marque los síntomas que presenta:
+        <div class="form-group">
+            @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedTos" />
+                    <label class="form-check-label" for="flexCheckCheckedGestante">GESTANTE</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <label class="form-check-label" for="flexCheckCheckedEdadGestacional">Edad Gestacional</label>
+                    <input class="form-check-input" type="number" value="" id="flexCheckCheckedEdadGestacional" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedEpisodoAnterior" />
+                    <label class="form-check-label" for="flexCheckCheckedEpisodoAnterior">Episodio Anterior de Dengue</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <label class="form-check-label" for="flexCheckCheckedFechaEpisodio">Fecha Episodio Anterior</label>
+                    <input class="form-check-input" type="date" value="" id="flexCheckCheckedFechaEpisodio" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedVacunaAntimalarica" />
+                    <label class="form-check-label" for="flexCheckCheckedVacunaAntimalarica">Vacuna Antimalarica</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <label class="form-check-label" for="flexCheckCheckedFechaVacuna">Fecha Vacuna</label>
+                    <input class="form-check-input" type="date" value="" id="flexCheckCheckedFechaVacuna" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <label class="form-check-label" for="flexCheckCheckedTemperatura">Temperatura</label>
+                    <input class="form-check-input" type="text" value="" id="flexCheckCheckedTemperatura" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedConjuntivitis" />
+                    <label class="form-check-label" for="flexCheckCheckedConjuntivitis">Conjuntivitis Purulenta</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedVomitos" />
+                    <label class="form-check-label" for="flexCheckCheckedVomitos">Vomitos</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedCefalea" />
+                    <label class="form-check-label" for="flexCheckCheckedCefalea">Cefalea</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedDolorLumbar" />
+                    <label class="form-check-label" for="flexCheckCheckedDolorLumbar">Dolor Lumbar</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedDolorOcular" />
+                    <label class="form-check-label" for="flexCheckCheckedDolorOcular">Dolor Ocular</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedDolorArticular" />
+                    <label class="form-check-label" for="flexCheckCheckedDolorArticular">Dolor Articular</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedArtralgias" />
+                    <label class="form-check-label" for="flexCheckCheckedArtralgias">Artralgias Manos</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedArtralgiasPies" />
+                    <label class="form-check-label" for="flexCheckCheckedArtralgiasPies">Artralgias Pies</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedNauseas" />
+                    <label class="form-check-label" for="flexCheckCheckedNauseas">Nauseas</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedMialgias" />
+                    <label class="form-check-label" for="flexCheckCheckedMialgias">Mialgias</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedHospitalizado" />
+                    <label class="form-check-label" for="flexCheckCheckedHospitalizado">Hospitalizado</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedReferido" />
+                    <label class="form-check-label" for="flexCheckCheckedReferido">Referido</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedFallecido" />
+                    <label class="form-check-label" for="flexCheckCheckedFallecido">Fallecido</label>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="form-group">
+            @Html.Label("Observación:", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-sm-10">
+                <textarea name="observacion" id="observacion" class="form-control">
+                </textarea>
+            </div>
+        </div>
+        <div class="form-group">
+
+        </div>
+        <div class="form-group">
+
+        </div>
+    </div>
+    <hr />
+    <div class="form-horizontal">
+        <div class="form-horizontal" style="align-content:center">
+            <div class="form-group">
+                <div class="col-md-10 col-xs-offset-6">
+                    <button type="submit" class="btn btn-primary btn-sm" id="btnGrabar">
+                        GRABAR
+                    </button>
+                    @*<button type="button" class="btn btn-danger btn-sm" id="btnCancelar">
+                            CANCELAR
+                        </button>*@
+                </div>
+            </div>
+        </div>
+    </div>
+    @if (!Model.EstadoReniec)
+    {
+        <div class="alert alert-danger">Servicio de Reniec no operativo, por favor ingrese todos los datos del paciente.</div>
+    }
+    <div id="dialog-open" style="display: none">
+    </div>
+</form>
+@section Scripts{
+    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Setup.js?updated={0}", new Random().Next(0, 999))))*@
+    @Scripts.Render("~/Scripts/bootstrapValidator.min.js")
+    @Scripts.Render("~/bundles/jqueryval")
+    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))*@
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
+    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/CrearOrden.js?updated={0}", new Random().Next(0, 999))))*@
+    <script type="text/javascript">
+        $(function () {
+            $('[type="date"].max-today').prop('max', function () {
+                return new Date().toJSON().split('T')[0];
+            });
+
+        });
+
+
+        $('#FormPreRecepcion2').bootstrapValidator({
+            feedbackIcons: {
+                valid: 'glyphicon glyphicon-ok',
+                invalid: 'glyphicon glyphicon-remove',
+                validating: 'glyphicon glyphicon-refresh'
+            },
+            fields: {
+                nroDocumento: {
+                    validators: {
+                        notEmpty: {
+                            enable: true,
+                            message: 'Campo obligatorio.'
+                        }
+                    }
+                },
+                FechaObtencion: {
+                    validators: {
+                        notEmpty: {
+                            enable: true,
+                            message: 'Campo obligatorio.'
+                        },
+                        date: {
+                            format: 'MM/DD/YYYY',
+                            message: 'Formato dd/mm/yyyy'
+                        }
+                    }
+                }
+            }
+        });
+        $("#CodigoUnicoOrigen2").on("click", function (e) {
+            //$('#idEstablecimiento').find('option:first-child').prop('selected', true).end().trigger('chosen:updated');
+            $('#hddDatoEESSOrigen2').val("");
+            $('#CodigoUnicoOrigen2').val("");
+        });
+        $("#CodigoUnicoOrigen2").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Orden/GetEstablecimientosNew",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    data: "{ 'prefix': '" + request.term + "'}",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+
+                            return { label: item.Nombre, value: item.IdEstablecimiento };
+                        }))
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#hddDatoEESSOrigen2").val(i.item.value);
+                $("#CodigoUnicoOrigen2").val(i.item.label);
+            },
+            minLength: 3
+        });
+
+        $("#SolicitanteTextbox").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Solicitante/GetSolicitantes2",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    data: "{ 'prefix': '" + request.term + "' }",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.text, value: item.id };
+                        }));
+                    }
+                });
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#solicitante").val(i.item.value);
+                $("#SolicitanteTextbox").val(i.item.label);
+            },
+            minLength: 3
+        });
+        //$("#CodigoUnicoEnvio").autocomplete({
+        //    source: function (request, response) {
+        //        $.ajax({
+        //            url: URL_BASE + "Orden/GetEstablecimientosNew",
+        //            type: "POST",
+        //            dataType: "json",
+        //            contentType: "application/json; charset=utf-8",
+        //            data: "{ 'prefix': '" + request.term + "'}",
+        //            success: function (data) {
+        //                response($.map(data, function (item) {
+        //                    return { label: item.Nombre, value: item.IdEstablecimiento };
+        //                }))
+        //            }
+        //        })
+        //    },
+        //    open: function () {
+        //        $(this).autocomplete('widget').css('z-index', 100);
+        //        return false;
+        //    },
+        //    select: function (e, i) {
+        //        e.preventDefault();
+        //        $("#hddDatoEESSEnvio").val(i.item.value);
+        //        $("#CodigoUnicoEnvio").val(i.item.label);
+        //    },
+        //    minLength: 3
+        //});
+        function SeguroSaludSetUp() {
+            var tipoSeguroSalud = $("#tipoSeguroSalud").val();
+
+            if (tipoSeguroSalud == 9) {
+                $("#otroSeguroSalud").prop("disabled", false);
+            }
+            else {
+                $("#otroSeguroSalud").prop("disabled", true);
+            }
+
+            seguroSaludChangeHandler();
+        }
+        function seguroSaludChangeHandler() {
+            $("#tipoSeguroSalud").change(function () {
+
+                var tipoSeguroSalud = $("#tipoSeguroSalud").val();
+
+                if (tipoSeguroSalud == 9) {
+                    $("#otroSeguroSalud").val("");
+                    $("#otroSeguroSalud").prop("disabled", false);
+                }
+                else {
+                    $("#otroSeguroSalud").val("");
+                    $("#otroSeguroSalud").prop("disabled", true);
+                }
+            });
+        }
+        $("#tipoDocumento").change(function () {
+            var tipoDocumento = $('#tipoDocumento').val();
+
+            if (tipoDocumento == '4' || tipoDocumento == '7') {
+                var d = new Date();
+                var month = d.getMonth() + 1;
+                var day = d.getDate();
+                var hour = d.getHours();
+                var minute = d.getMinutes();
+                var second = d.getSeconds();
+
+                var output = d.getFullYear().toString().substring(2, 4) + '' +
+                    (('' + month).length < 2 ? '0' : '') + month + '' +
+                    (('' + day).length < 2 ? '0' : '') + day + '' +
+                    (('' + hour).length < 2 ? '0' : '') + hour + '' +
+                    (('' + minute).length < 2 ? '0' : '') + minute + '' +
+                    (('' + second).length < 2 ? '0' : '') + second;
+
+                $('#nroDocumento').attr('readonly', true);
+                $("#nroDocumento").val(output);
+            }
+            else {
+                $('#nroDocumento').val('');
+                $('#nroDocumento').attr('readonly', false);
+            }
+        });
+        $("#btnLimpiar").click(function () {
+            $('#idPaciente').val("");
+            $('#nombres').val("");
+            $('#apePaterno').val("");
+            $('#apeMaterno').val("");
+            $('#fechaNacimiento').val("");
+
+            $('#lblSeguro').text("");
+            $('#lblcelular').text("");
+            $('#lblPaisReniec').text("");
+            $('#lblDepartamentoReniec').text("");
+            $('#lblProvinciaReniec').text("");
+            $('#lblDistritoReniec').text("");
+            $('#lblDireccionReniec').text("");
+
+            $('#nroDocumento').attr('readonly', false);
+            $('#nombres').attr('readonly', false);
+            $('#apePaterno').attr('readonly', false);
+            $('#apeMaterno').attr('readonly', false);
+            $('#fechaNacimiento').attr('readonly', false);
+            $('#tipoDocumento').removeAttr("disabled");
+            $('#nroDocumento').attr('readonly', false);
+            $("#btnLimpiar").attr('readonly', true);
+            $("#btnValidar").attr('readonly', false);
+
+            $("#divReniec").css("display", "none");
+            $("#divEditarPaciente").css("display", "none");
+        });
+        $("#btnValidar").click(function () {
+            debugger;
+            var reniec = $('#reniec').val();
+            var dni = $('#nroDocumento').val();
+            var tipoDocumento = $('#tipoDocumento').val();
+            var nombre = $('#nombres').val();
+            var apePate = $('#apePaterno').val();
+            var apeMater = $('#apeMaterno').val();
+            if (tipoDocumento != 1 || reniec == 0) {
+                if (dni == '' || tipoDocumento == '0') {
+                    alert("Ingrese todos los datos del paciente");
+                    return false;
+                }
+            }
+            $("#divEditarPaciente").css("display", "block");
+            $.ajax({
+                url: URL_BASE + "OrdenCovid/ValidarPersona",
+                cache: false,
+                method: "POST",
+                data: { tipoDocumento: tipoDocumento, nroDocumento: dni, apellidoPaterno: apePate, apellidoMaterno: apeMater, nombres: nombre, reniec: reniec },
+                success: function (rdata) {
+                    if (rdata != null) {
+                        if (rdata.IdPaciente != undefined) {
+                            $('#hddValidacion').val('1');
+                            var Nombre = rdata.Nombres;
+                            var Paterno = rdata.ApellidoPaterno;
+                            var Materno = rdata.ApellidoMaterno;
+                            var fechaNacimiento = rdata.FechaNacimiento;
+                            var idPaciente = rdata.IdPaciente;
+                            $('#idPaciente').val(idPaciente);
+                            $('#nombres').val(Nombre);
+                            $('#apePaterno').val(Paterno);
+                            $('#apeMaterno').val(Materno);
+                            $('#fechaNacimiento').val(fechaNacimiento);
+
+                            $('#lblSeguro').text(rdata.tipoSeguro);
+                            $('#lblcelular').text(rdata.Celular1);
+                            $('#lblPaisReniec').text(rdata.NombrePais);
+                            $('#lblDepartamentoReniec').text(rdata.UbigeoReniec.Departamento);
+                            $('#lblProvinciaReniec').text(rdata.UbigeoReniec.Provincia);
+                            $('#lblDistritoReniec').text(rdata.UbigeoReniec.Distrito);
+                            $('#lblDireccionReniec').text(rdata.DireccionReniec);
+                            if (rdata.cola == 0) {
+                                $('#nroDocumento').attr('readonly', true);
+                                $('#nombres').attr('readonly', true);
+                                $('#apePaterno').attr('readonly', true);
+                                $('#apeMaterno').attr('readonly', true);
+                                $('#fechaNacimiento').attr('readonly', true);
+                                $('#tipoDocumento').prop('disabled', 'disabled');
+                                $('#nroDocumento').attr('readonly', true);
+                                $("#btnLimpiar").attr('readonly', false);
+                                $("#btnValidar").attr('readonly', true);
+                            }
+
+
+                            if (rdata.Genero == 1) {
+                                $('#lblGenero').text("MASCULINO");
+                            } if (rdata.Genero == 2) {
+                                $('#lblGenero').text("FEMENINO");
+                            }
+                            if (tipoDocumento == 1) {
+                                $("#idPais").val(89);
+                                $("#NombrePais").val('PERU');
+                            } else {
+                                $("#idPais").val(0);
+                                $("#NombrePais").val('');
+                            }
+                            $("#divReniec").css("display", "block");
+                            //$("divDatosGenerales").css("display", "block");
+                        }
+                    }
+                },
+            });
+        });
+        function getchecked(val) {
+            return val.checked ? '1' : '2';
+        }
+        $("#btnGrabar").click(function () {
+            var isvalidate = $("#FormPreRecepcion2")[0].checkValidity();
+            if (isvalidate) {
+                event.preventDefault();
+
+                var reniec = $('#reniec').val();
+                var dni = $('#nroDocumento').val();
+                var tipoDocumento = $('#tipoDocumento').val();
+                var codificacion = $('#codificacion').val();
+                var establecimientoOrigen = $('#CodigoUnicoOrigen2').val();
+                var idestablecimientoOrigen = $('#hddDatoEESSOrigen2').val();
+                var solicitante = $('#solicitante').val();
+                var idPaciente = $('#idPaciente').val();
+                var nroOficio = $('#nroOficio').val();
+                var idTipoMuestra = $('#cmbTipoMuestra').val();
+                var Observaciones = $('#observacion').val();
+
+                var fechaRom = $('#FechaRom').val();
+                var fechaMuestra = $('#FechaObtencion').val();
+                var fechaSintomas = $('#FechaIniSintomas').val();
+                var fecNac = $('#fechaNacimiento').val();
+
+                var checkPersonal = getchecked(document.getElementById("flexCheckCheckedPersonal"));
+
+                var checkGestante = getchecked(document.getElementById("flexCheckCheckedGestante"));
+
+                var checkEdadGestacional = getchecked(document.getElementById("flexCheckCheckedEdadGestacional"));
+                var checkEpisodioAnterior = getchecked(document.getElementById("flexCheckCheckedEpisodoAnterior"));
+                var checkFechaEposiodio = $('#flexCheckCheckedFechaEpisodio').val();
+                var checkVacunaAntimalarica = getchecked(document.getElementById("flexCheckCheckedVacunaAntimalarica"));
+                var checkFechaVacuna = $('#flexCheckCheckedFechaVacuna').val();
+                var checkTemperatura = getchecked(document.getElementById("flexCheckCheckedTemperatura"));
+                var checkConjuntivitis = getchecked(document.getElementById("flexCheckCheckedConjuntivitis"));
+                var checkVomitos    = getchecked(document.getElementById("flexCheckCheckedVomitos"));
+                var checkCefalea = getchecked(document.getElementById("flexCheckCheckedCefalea"));
+                var checkDolorLumbar = getchecked(document.getElementById("flexCheckCheckedDolorLumbar"));
+                var checkDolorOcular = getchecked(document.getElementById("flexCheckCheckedDolorOcular"));
+
+                var checkDolorArticular = getchecked(document.getElementById("flexCheckCheckedDolorArticular"));
+                var checkArtrlgiasPies = getchecked(document.getElementById("flexCheckCheckedArtralgiasPies"));
+                var checkArtrlgiasManos = getchecked(document.getElementById("flexCheckCheckedArtralgias"));
+                var checkNauseas = getchecked(document.getElementById("flexCheckCheckedNauseas"));
+                var checkMialgias = getchecked(document.getElementById("flexCheckCheckedMialgias"));
+
+                var checkHospitalizado = getchecked(document.getElementById("flexCheckCheckedHospitalizado"));
+                var checkReferido = getchecked(document.getElementById("flexCheckCheckedReferido"));
+                var checkFallecido = getchecked(document.getElementById("flexCheckCheckedFallecido"));
+
+
+                if ($('#nombres').val() == '' || $('#apePaterno').val() == '' || $('#apeMaterno').val() == '' || $('#fecNac').val() == '') {
+                    alert('Datos del paciente insuficientes, por favor completar la información del paciente.');
+                    return false;
+                }
+                if ($('#hddDatoEESSOrigen2').val() == '') {
+                    alert('Por favor completar los datos del establecimiento Origen.');
+                    return false;
+                }
+                if ($('#solicitante').val() == '') {
+                    alert('Por favor completar los datos del solicitante.');
+                    return false;
+                }
+
+                if (tipoDocumento != 1 || reniec == 0) {
+                    if ($('#hddValidacion').val() == '') {
+                        if ($('#ActualDepartamento').val() == '' || $('#ActualProvincia').val() == '' || $('#ActualDistrito').val() == '') {
+                            alert('Datos del paciente insuficientes, por favor completar la ubigeo del paciente.');
+                            return false;
+                        }
+                        if ($('#NombrePais').val() == '' || $('#direccion').val() == '') {
+                            alert('Datos del paciente insuficientes, por favor completar Pais y/o la Dirección del paciente.');
+                            return false;
+                        }
+                        if ($('#Sexo').val() == '' || $('#tipoSeguroSalud').val() == '') {
+                            alert('Datos del paciente insuficientes, por favor completar Seguro y/o el Genero del paciente.');
+                            return false;
+                        }
+                    }
+                }
+                if (fechaMuestra > fechaRom) {
+                    alert('La fecha de obtencion no puede ser mayor a la fecha de recepción.');
+                    return false;
+                }
+
+
+                $.ajax({
+                    url: URL_BASE + "OrdenCovid/SaveDengue",
+                    cache: false,
+                    method: "POST",
+                    data: {
+                        idTipoMuestra: idTipoMuestra, idPaciente: idPaciente, codificacion: codificacion, nroOficio: nroOficio,
+                        idEstablecimientoEnvio: 0, idEstablecimientoOrigen: idestablecimientoOrigen, fechaRecepcionRom: fechaRom,
+                        fechaIniSintomas: fechaSintomas, fechaMuestra: fechaMuestra, observacion: Observaciones, Departamento: $('#ActualDepartamento').val(),
+                        Provincia: $('#ActualProvincia').val(), Distrito: $('#ActualDistrito').val(), nombres: $('#nombres').val(), ApellidoPaterno: $('#apePaterno').val(),
+                        ApellidoMaterno: $('#apeMaterno').val(),
+                        direccion: $('#direccion').val(), idPais: $("#idPais").val(), nroDocumento: $('#nroDocumento').val(), tipoDocumento: tipoDocumento,
+                        seguro: $('#tipoSeguroSalud').val(), otroseguro: $('#otroSeguroSalud').val(),
+                        celular: $('#celular').val(), fechaNacimiento: fecNac, genero: $('#Sexo').val(),
+                        fechasolicitud: $('#FechaSolicitud').val(), PersonalSalud: checkPersonal,
+                        Gestante: checkGestante,
+                        EdadGestacional: checkEdadGestacional, EpisodioAnterior: checkEpisodioAnterior, fechaEpisodioAnterior: checkFechaEposiodio,
+                        VacunaAntimalarica: checkVacunaAntimalarica,
+                        FechaVacuna: checkFechaVacuna,
+                        Temperatura: checkTemperatura, Conjuntivitis: checkConjuntivitis, Vomitos: checkVomitos,
+                        cefalea: checkCefalea, DolorLumbar: checkDolorLumbar, DolorOcular: checkDolorOcular,
+                        DolorArticular: checkDolorArticular, ArtralgiaPies: checkArtrlgiasPies, ArtralgiaManos: checkArtrlgiasManos,
+                        Nauseas: checkNauseas, Mialgias: checkMialgias, Hospitalizado: checkHospitalizado,
+                        Referido: checkReferido, Fallecido: checkFallecido, Solicitante: solicitante,lugarMuestra: $('#LugarMuestra').val()
+                    },
+                    success: function (response) {
+
+                        $('#idPaciente').val("");
+                        $('#nombres').val("");
+                        $('#apePaterno').val("");
+                        $('#apeMaterno').val("");
+                        $('#fechaNacimiento').val("");
+                        $('#FechaIniSintomas').val("");
+
+                        $('#lblSeguro').text("");
+                        $('#lblcelular').text("");
+                        $('#lblPaisReniec').text("");
+                        $('#lblDepartamentoReniec').text("");
+                        $('#lblProvinciaReniec').text("");
+                        $('#lblDistritoReniec').text("");
+                        $('#lblDireccionReniec').text("");
+
+                        $('#nroDocumento').attr('readonly', false);
+                        $('#nombres').attr('readonly', false);
+                        $('#apePaterno').attr('readonly', false);
+                        $('#apeMaterno').attr('readonly', false);
+                        $('#fechaNacimiento').attr('readonly', false);
+                        $('#tipoDocumento').removeAttr("disabled");
+                        $('#nroDocumento').attr('readonly', false);
+                        $("#btnLimpiar").attr('readonly', true);
+                        $("#btnValidar").attr('readonly', false);
+
+                        $('#nroDocumento').val('');
+                        $('#codificacion').val('');
+
+                        $("#idPais").val(0);
+                        $("#NombrePais").val('');
+
+                        $('#tipoSeguroSalud').val('');
+                        $('#otroSeguroSalud').val('');
+                        $('#celular').val('');
+                        $('#ActualDepartamento').val('');
+                        $('#ActualProvincia').val('');
+                        $('#ActualDistrito').val('');
+                        $('#direccion').val('');
+
+                        $("#divReniec").css("display", "none");
+                        $("#divEditarPaciente").css("display", "none");
+                        alert(response);
+                    }
+                });
+            }
+
+        });
+
+        $("#NombrePais").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Paciente/GetPaisPaciente?prefix=" + request.term,
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.NombrePais, value: item.idPais };
+                        }))
+                    }
+                });
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#idPais").val(i.item.value);
+                $("#NombrePais").val(i.item.label);
+            },
+            minLength: 3
+        });
+
+
+        //
+        function LoadSolicitantes() {
+
+            $("#SolicitanteTextbox").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "Solicitante/GetSolicitantes2",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        data: "{ 'prefix': '" + request.term + "' }",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item.text, value: item.id };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#solicitante").val(i.item.value);
+                    $("#SolicitanteTextbox").val(i.item.label);
+                },
+                minLength: 3
+            });
+
+            $("#SolicitanteTextbox").click(function () {
+                document.getElementById("SolicitanteTextbox").value = "";
+                $("#solicitante").val('');
+            });
+        }
+        $(document).ready(function () {
+            SeguroSaludSetUp();
+
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+            var yyyy = today.getFullYear();
+
+            today = yyyy + '-' + mm + '-' + dd;
+            $('#FechaSolicitud').val(today);
+            $('#FechaObtencion').val(today.toString());
+            $('#FechaRom').val(today.toString());
+
+            /*$("#cmbTipoMuestra").val(252).trigger("chosen:updated");
+            $("#cmbTipoMuestra").val(217).trigger("chosen:updated");*/
+
+            //Solicitante
+
+            $("#btnShowPopupSolicitante").on("click", function (e) {
+                e.preventDefault();
+                var url = $(this).attr("href");
+                $("#dialog-open").dialog({
+                    title: "Nuevo Solicitante",
+                    autoOpen: false,
+                    resizable: true,
+                    height: 430,
+                    width: 600,
+                    show: { effect: "drop", direction: "up" },
+                    modal: true,
+                    draggable: true,
+                    open: function () {
+                        $(this).load(url, function () {
+                            agregarEventosPopupSolicitante();
+                        });
+                    },
+                    close: function (event, ui) {
+                        $(this).dialog('close');
+                    }
+                });
+                $("#dialog-open").dialog("open");
+                return false;
+            });
+            LoadSolicitantes();
+
+            function LoadSolicitantesFn() {
+                $.get(URL_BASE + "Solicitante/LoadSolicitante", function (data) {
+                    //alert(1234);
+                    $("body #divSolicitante").html(data);
+                    LoadSolicitantes();
+                });
+            }
+            function agregarEventosPopupSolicitante() {
+                //debugger;
+                $("#CodigoUnico").autocomplete({
+                    source: function (request, response) {
+                        $.ajax({
+                            url: URL_BASE + "Orden/GetEstablecimientosNew",
+                            type: "POST",
+                            dataType: "json",
+                            contentType: "application/json; charset=utf-8",
+                            data: "{ 'prefix': '" + request.term + "'}",
+                            success: function (data) {
+                                response($.map(data, function (item) {
+
+                                    return { label: item.Nombre, value: item.IdEstablecimiento };
+                                }))
+                            }
+                        })
+                    },
+                    select: function (e, i) {
+                        e.preventDefault();
+                        $("#hddDato").val(i.item.value);
+                        $("#CodigoUnico").val(i.item.label);
+                    },
+                    minLength: 3
+                });
+                $("#btnAgregarSolicitante").on("click", function () {
+                    //debugger;
+                    var Dni = $("#Dni").val();
+                    var codigoColegio = $("#codigoColegio").val();
+                    var ApePat = $("#apellidoPaterno").val();
+                    var ApeMat = $("#apellidoMaterno").val();
+                    var Nombre = $("#Nombres").val();
+                    var Correo = $("#correo").val();
+                    var profesion = $("#cmbProfesion").val();
+                    var telefono = $("#telefono").val();
+                    var laboratorio = $("#hddDato").val();
+
+                    //if (codigoColegio == undefined || codigoColegio == "" || codigoColegio == 0) {
+                    //    jAlert("Ingrese el Código del Colegio Profesional.", "Alerta!");
+                    //    return null;
+                    //}
+                    if (ApePat == undefined || ApePat == "" || ApePat == 0) {
+                        jAlert("Ingrese el Apellido Paterno.", "Alerta!");
+                        return null;
+                    }
+                    if (Nombre == undefined || Nombre == "" || Nombre == 0) {
+                        jAlert("Ingrese el Nombres.", "Alerta!");
+                        return null;
+                    }
+                    if (laboratorio == undefined || laboratorio == "" || laboratorio == 0) {
+                        jAlert("Seleccione Centro de Trabajo", "Alerta!");
+                        return null;
+                    }
+                    $.get(URL_BASE + "Orden/ValidarCodigoColegio?codigoColegio=" + codigoColegio + "&profesion=" + profesion + "&idEstablecimiento=" + laboratorio, function (data) {
+                        if (data == "True") {
+                            jAlert("Código Colegio ya está registrado", "Alerta!");
+                            return null;
+                        }
+                        else {
+                            var datos = "?Dni=" + Dni + "&" +
+                                "codigoColegio=" + codigoColegio + "&" +
+                                "ApePat=" + ApePat + "&" +
+                                "ApeMat=" + ApeMat + "&" +
+                                "Nombre=" + Nombre + "&" +
+                                "Correo=" + Correo + "&" +
+                                "profesion=" + profesion + "&" +
+                                "laboratorio=" + laboratorio + "&" +
+                                "telefono=" + telefono;
+
+                            dpUI.loading.start("Creando ...");
+                            $("#dialog-open").dialog("close");
+                            $.ajax({
+                                url: URL_BASE + "Orden/AddSolicitante" + datos,
+                                cache: false,
+                                method: "GET"
+                            }).done(function (msg) {
+                                LoadSolicitantesFn();
+                            }).fail(function () {
+                                jAlert("Error, por favor comunicarse con el Administrador.", "Error");
+                                dpUI.loading.stop();
+                            }).success(function () {
+                                dpUI.loading.stop();
+                            });
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+}
