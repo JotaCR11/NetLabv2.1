@@ -274,7 +274,7 @@
             @Html.Label("            ", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-2">
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedTos" />
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckCheckedGestante" />
                     <label class="form-check-label" for="flexCheckCheckedGestante">GESTANTE</label>
                 </div>
             </div>
@@ -813,24 +813,36 @@
                     cache: false,
                     method: "POST",
                     data: {
-                        idTipoMuestra: idTipoMuestra, idPaciente: idPaciente, codificacion: codificacion, nroOficio: nroOficio,
-                        idEstablecimientoEnvio: 0, idEstablecimientoOrigen: idestablecimientoOrigen, fechaRecepcionRom: fechaRom,
-                        fechaIniSintomas: fechaSintomas, fechaMuestra: fechaMuestra, observacion: Observaciones, Departamento: $('#ActualDepartamento').val(),
+                        idTipoMuestra: 0, idPaciente: idPaciente,
+                        codificacion: codificacion, nroOficio: nroOficio,
+                        idEstablecimientoEnvio: 0,
+                        idEstablecimientoOrigen: idestablecimientoOrigen,
+                        fechaRecepcionRom: fechaRom,
+                        fechaIniSintomas: fechaSintomas, fechaMuestra: fechaMuestra,
+                        observacion: Observaciones, Departamento: $('#ActualDepartamento').val(),
                         Provincia: $('#ActualProvincia').val(), Distrito: $('#ActualDistrito').val(), nombres: $('#nombres').val(), ApellidoPaterno: $('#apePaterno').val(),
                         ApellidoMaterno: $('#apeMaterno').val(),
                         direccion: $('#direccion').val(), idPais: $("#idPais").val(), nroDocumento: $('#nroDocumento').val(), tipoDocumento: tipoDocumento,
                         seguro: $('#tipoSeguroSalud').val(), otroseguro: $('#otroSeguroSalud').val(),
                         celular: $('#celular').val(), fechaNacimiento: fecNac, genero: $('#Sexo').val(),
-                        fechasolicitud: $('#FechaSolicitud').val(), PersonalSalud: checkPersonal,
+                        fechasolicitud: $('#FechaSolicitud').val(),                        
                         Gestante: checkGestante,
-                        EdadGestacional: checkEdadGestacional, EpisodioAnterior: checkEpisodioAnterior, fechaEpisodioAnterior: checkFechaEposiodio,
+                        EdadGestacional: checkEdadGestacional,
+                        EpisodioAnterior: checkEpisodioAnterior,
+                        fechaEpisodioAnterior: checkFechaEposiodio,
                         VacunaAntimalarica: checkVacunaAntimalarica,
                         FechaVacuna: checkFechaVacuna,
-                        Temperatura: checkTemperatura, Conjuntivitis: checkConjuntivitis, Vomitos: checkVomitos,
-                        cefalea: checkCefalea, DolorLumbar: checkDolorLumbar, DolorOcular: checkDolorOcular,
-                        DolorArticular: checkDolorArticular, ArtralgiaPies: checkArtrlgiasPies, ArtralgiaManos: checkArtrlgiasManos,
-                        Nauseas: checkNauseas, Mialgias: checkMialgias, Hospitalizado: checkHospitalizado,
-                        Referido: checkReferido, Fallecido: checkFallecido, Solicitante: solicitante,lugarMuestra: $('#LugarMuestra').val()
+                        Temperatura: checkTemperatura, Conjuntivitis: checkConjuntivitis,
+                        Vomitos: checkVomitos,
+                        cefalea: checkCefalea, DolorLumbar: checkDolorLumbar,
+                        DolorOcular: checkDolorOcular,
+                        DolorArticular: checkDolorArticular,
+                        ArtralgiaPies: checkArtrlgiasPies,
+                        ArtralgiaManos: checkArtrlgiasManos,
+                        Nauseas: checkNauseas, Mialgias: checkMialgias,
+                        Hospitalizado: checkHospitalizado,
+                        Referido: checkReferido, Fallecido: checkFallecido,
+                        Solicitante: solicitante, lugarMuestra: $('#LugarMuestra').val()
                     },
                     success: function (response) {
 
