@@ -160,7 +160,7 @@ namespace DataLayer
                 string Conjuntivitis, 
                 string Vomitos, string DolorOcular, string cefalea, string DolorLumbar, string DolorArticular, string Nauseas, string ArtralgiaPies, string ArtralgiaManos,
                 string Hospitalizado, string Referido, string Fallecido,
-                string Solicitante, string lugarMuestra)
+                string Solicitante, string lugarMuestra,string mialgia)
         {
             var objCommand = GetSqlCommand("pNLI_MuestraRecepcionDengue");
             InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
@@ -186,6 +186,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "Temperatura", Temperatura);
             InputParameterAdd.Varchar(objCommand, "Conjuntivitis", Conjuntivitis);
             InputParameterAdd.Varchar(objCommand, "Vomitos", Vomitos);
+            InputParameterAdd.Varchar(objCommand, "Mialgias", mialgia);
             InputParameterAdd.Varchar(objCommand, "DolorOcular", DolorOcular);
             InputParameterAdd.Varchar(objCommand, "cefalea", cefalea);
             InputParameterAdd.Varchar(objCommand, "DolorLumbar", DolorLumbar);
