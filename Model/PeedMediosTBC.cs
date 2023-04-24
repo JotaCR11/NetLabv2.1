@@ -30,6 +30,7 @@ namespace Model
         public string Establecimiento { get; set; }
         public string Ronda { get; set; }
         public string Tipo { get; set; }
+        public string Comentario { get; set; }
     }
     [Serializable]
     public class PeedEnvioMediosTBC : General
@@ -147,5 +148,12 @@ namespace Model
         public string per_cargo { get; set; }
         [Display(Name = "4. E-mail:")]
         public string per_mail { get; set; }
+    }
+    [Serializable]
+    public class UsuarioPeedTbc
+    {
+        public int IdUsuarioEstablecimientotbc { get; set; }
+        public string NombreUsuario { get;set; }
+        public string CorreoContacto { get; set; }
     }
 }

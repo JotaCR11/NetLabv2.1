@@ -1,5 +1,6 @@
 ﻿using DataLayer;
 using Model;
+using System;
 using System.Collections.Generic;
 
 namespace BusinessLayer
@@ -46,6 +47,37 @@ namespace BusinessLayer
             using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
             {
                 //PeedMediosTBCDal.InsertarEnvioMedios(xPeedEnvioMediosTBC);
+            }
+        }
+
+        public PeedEvaluacionMediosTBC ObtenerRondaPorId(Guid id)
+        {
+            using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
+            {
+                return PeedMediosTBCDal.ObtenerRondaPorId(id);
+            }
+        }
+
+        public List<UsuarioPeedTbc> ObtenerUsuariosParaInvitacionesPeedMediosTBC(string idsEstablecimiento)
+        {
+            using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
+            {
+                return PeedMediosTBCDal.ObtenerUsuariosParaInvitacionesPeedMediosTBC(idsEstablecimiento);
+            }
+        }
+
+        public List<PeedInvitacionMediosTBC> obtenerInvitacionesPeedMediosTBCPorUsuario(int idUsuario, int idEstablecimiento)
+        {
+            using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
+            {
+                return PeedMediosTBCDal.obtenerInvitacionesPeedMediosTBCPorUsuario(idUsuario, idEstablecimiento);
+            }
+        }
+        public void ResponderInvitacion(PeedInvitacionMediosTBC xPeedEnvioMediosTBC)
+        {
+            using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
+            {
+                PeedMediosTBCDal.ResponderInvitacion(xPeedEnvioMediosTBC);
             }
         }
     }

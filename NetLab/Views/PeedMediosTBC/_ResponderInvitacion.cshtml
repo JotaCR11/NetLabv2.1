@@ -1,0 +1,39 @@
+﻿
+@using (Html.BeginForm("GuardarRespuestaInvitacion", "PeedMediosTBC", new { ViewBag.idInvitacion }, FormMethod.Post, new { @id = "formAgregarAreaUsuario" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <fieldset class="default">
+            <legend>Invitación a Ronda: @ViewBag.Ronda</legend>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <div class="input-group">
+                        <div class="input-group-addon"><label>Acepta Invitación?</label></div>
+                        <div>
+                            <label class="btn btn-primary">
+                                <input type="radio" id="aceptainvitacion" name="aceptainvitacion" value="2" autocomplete="off" /> Sí
+                            </label>
+                            <label class="btn btn-primary">
+                                <input type="radio" id="rechazainvitacion" name="aceptainvitacion" value="-1" autocomplete="off" /> No
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <div class="input-group">
+                        <div class="input-group-addon"><label>Comentario Adicional</label></div>
+                        @Html.TextArea("comentario", string.Empty, 5, 10, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset>
+            <div>
+                <button type="submit" value="Guardar" class="btn btn-primary" id="guardarRespuesta"><span class="fa fa-floppy-o"></span> Guardar</button>
+            </div>
+        </fieldset>
+    </div>
+}
