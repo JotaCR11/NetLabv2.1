@@ -105,5 +105,6 @@ namespace Core.Dominio.Interfaces
         void EditarMaterialEvaluadoBiquimica(PEEDPanelLaboratorioMaterialBioquimica material);
         void FinalizarPanelEvaluadoBioquimica(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
         Tuple<VM.PEEDConcordancia, List<VM.PEEDBioquimicaResultados>, List<PEEDPanelLaboratorioMaterialBioquimica>> ObtenerResultadosDePanelBioquimica(int idPanelLaboratorio);
+        void RetirarPanelBioquimica(PEEDPanelLaboratorioRecepcion panellabrecepcion);
     }
 }

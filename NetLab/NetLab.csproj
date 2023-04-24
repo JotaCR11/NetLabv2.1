@@ -4587,6 +4587,7 @@
     <Content Include="Scripts\App\MicroRedMant.js" />
     <Content Include="Scripts\App\OrdenMuestraDetalle.js" />
     <Content Include="Scripts\App\OrdenMuestraReferenciada.js" />
+    <Content Include="Scripts\App\Orden\AdministrarOM-agregarexamen.js" />
     <Content Include="Scripts\App\Orden\Covid.js" />
     <Content Include="Scripts\App\Orden\CrearOrden.js" />
     <Content Include="Scripts\App\Orden\OrdenExamenPruebaRapida.js" />
@@ -6422,8 +6423,12 @@
     <Content Include="Views\PEED\BioquimicaClinica\_MaterialesBioquimica.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\_Materiales_Evaluado_Bioquimica.cshtml" />
     <Content Include="Views\PEED\BioquimicaClinica\_ReporteConstanciaBioquimica.cshtml" />
+    <Content Include="Views\PEED\BioquimicaClinica\RetiroEvaluacion.cshtml" />
+    <Content Include="Views\ResultadosAnalisis\_FormCompletarExamen.cshtml" />
+    <Content Include="Views\Orden\NewTb.cshtml" />
     <Content Include="Views\Orden\_TblExamenEdit.cshtml" />
     <Content Include="Views\PeedMediosTBC\_ResponderInvitacion.cshtml" />
+    <Content Include="Views\OrdenCovid\DengueRespuestaRapida.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
