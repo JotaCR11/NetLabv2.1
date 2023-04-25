@@ -2098,6 +2098,49 @@ namespace DataLayer
             }
             return listaPaciente;
         }
+        public List<Paciente> GetDatosPacienteByidOrdenTuberculosis(string idOrden, int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLS_DatosPacienteByidOrden");
+            InputParameterAdd.Varchar(objCommand, "idOrden", idOrden);
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            DataTable dataTable = Execute(objCommand);
+
+            List<Paciente> pacienteList = new List<Paciente>();
+
+            Paciente paciente = null;
+            foreach (DataRow row in dataTable.Rows)
+            {
+                paciente = new Paciente
+                {
+                    Enfermedad = Converter.GetString(row, "Enfermedad"),
+                    FechaObtencion = Converter.GetDateTime(row, "FechaObtencion"),
+                    FechaValidacion = Converter.GetString(row, "FechaValidado"),
+                    idExamen = Converter.GetString(row, "idExamen"),
+                    Examen = Converter.GetString(row, "Examen"),
+                    Componente = Converter.GetString(row, "Componente"),
+                    Resultado = Converter.GetString(row, "Resultado"),
+                    //Resultado = RetornaResultado(new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(new DalConverter.SerializarResultado().DeserializarResultados(row["RESULTADO"].ToString()))),
+                    EESSOrigen = Converter.GetString(row, "EstablecimientoOrigen"),
+                    EstablecimientoDestino = Converter.GetString(row, "EstablecimientoDestino"),
+                    EstadoResultado = Converter.GetString(row, "EstatusResultado"),
+                    idOrden = Converter.GetGuid(row, "idOrden"),
+                    idEstablecimiento = Converter.GetInt(row, "idLaboratorioDestino"),
+                    EstatusE = Converter.GetInt(row, "EstatusE"),
+                    CodigoOrden = Converter.GetString(row, "Orden"),
+                    NroOficio = Converter.GetString(row, "NroOficio"),
+                    CriteriosRechazo = Converter.GetString(row, "CriterioRechazo"),
+                    TienePruebaRapidaSiscovid = Converter.GetInt(row, "TienePruebaRapidaSiscovid"),
+                    FechaRecepROM = Converter.GetString(row, "fechaRecepcionRom"),
+                    idExamenAgrupado = Converter.GetInt(row, "idExamenAgrupado"),
+                    EstadoDescargaFicha = Converter.GetString(row, "EstadoFicha")
+                };
+                pacienteList.Add(paciente);
+            }
+
+
+            return pacienteList;
+        }
     }
+    
 }
 

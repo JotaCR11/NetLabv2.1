@@ -1412,5 +1412,17 @@ namespace NetLab.Controllers
             ViewBag.tipo = tipoPage;
             return View("PacienteMonkeyPox", pageOfPacientes);
         }
+        public ActionResult ShowHistoriaClinicaPacienteTuberculosis(string idOrden)
+        {
+            PacienteBl pacienteBL = new PacienteBl();
+            List<Paciente> pacienteList = new List<Paciente>();
+            pacienteList = pacienteBL.GetDatosPacienteByidOrdenTuberculosis(idOrden, Logueado.idUsuario);
+            var pageNumber = 1;
+            const int numRegPorPagima = 1000;
+            var pageOfPacientes = pacienteList.ToPagedList(pageNumber, numRegPorPagima);
+            ViewBag.notFound = "No se encontraron resultados";
+            ViewBag.tipo = 1;
+            return PartialView("_Busqueda", pageOfPacientes);
+        }
     }
 }

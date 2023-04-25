@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 <link rel="stylesheet" href="~/Content/sumoselect.css">
 <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
-@using (Html.BeginForm("FormularioTBC617", "FormularioTBC617", FormMethod.Post))
+@using (Html.BeginForm("Index", "FormularioTBC617", FormMethod.Post))
 {
     <fieldset class="default">
         <legend class="default">Búsqueda de Muestras Tuberculosis</legend>
@@ -36,7 +36,7 @@
                         @Html.TextBox("codigoMuestra", (string)ViewBag.codigoMuestra, new { @class = "form-control cmbxBusqueda ValidateLength" })
                     </div>
                     @*<div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
-                </div>*@
+                        </div>*@
                     @Html.Label("Código Orden:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
                     <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
                         @Html.TextBox("codigoOrden", (string)ViewBag.codigoOrden, new { @class = "form-control cmbxBusqueda ValidateLength" })
@@ -55,17 +55,18 @@
                         <button class="btn btn-primary" id="btnBuscarOrdenesIngresadas" value="Buscar" type="submit">
                             <span class="glyphicon glyphicon-search"></span> Buscar
                         </button>
+                        <div>
+                            <br />
+                            <button type="button" onclick="NuevoRegistro();" class="btn btn-primary" data-toggle="modal" data-target="#NuevoRegistro">
+                                <span class="glyphicon glyphicon-plus-sign"></span> Nuevo
+                            </button>
+                        </div>
                     </div>
                     <br />
                     <br />
                 </div>
-                <div class="row">                   
-                    <div>
-                        <br />
-                        <button type="button" onclick="NuevoRegistro();" class="btn btn-primary" data-toggle="modal" data-target="#NuevoRegistro">
-                            <span class="glyphicon glyphicon-barcode"></span> Nuevo
-                        </button>
-                    </div>
+                <div class="row">
+
                     <br />
                     <br />
                 </div>
@@ -80,6 +81,8 @@
         <table id="dtOrdenIngresada" class="table">
             <thead>
                 <tr>
+                    <th scope="col">Nro de Dias trancurridos (Rom-Lab) </th>
+                    <th scope="col">Fecha Envío de Rom al Lab</th>
                     <th scope="col">Código Orden</th>
                     <th scope="col">Código Muestra</th>
                     <th scope="col">Nro. Oficio</th>
@@ -89,43 +92,75 @@
                     <th scope="col">Fecha Recepción Rom</th>
                     <th scope="col">Fecha Obtención</th>
                     <th scope="col">Historial Paciente</th>
+                    <th scope="col">Nro de Dias trancurridos por Fecha de Simebra</th>
                 </tr>
             </thead>
             @foreach (var item in Model)
-            {
+            {               
                 <tr>
-                    <td>
-                        <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','BusquedaMuestrasIngresadas','OrdenMuestra','@item.codigoOrden')" data-toggle="modal"
-                                data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="BusquedaMuestrasIngresadas" data-Controlador="OrdenMuestra" data-Codigo="@item.codigoOrden">
-                            @Html.DisplayFor(modelItem => item.codigoOrden)
+                    @*<td>
+                        <button type="button" class="btn btn-primary" onclick="Editar('@item.idOrdenTuberculosis')" data-toggle="modal" data-target="#Editar">
+                            Editar
                         </button>
+                    </td>*@
+                    <td align="center">
+                        @Html.DisplayFor(modelItem => item.diasRecepcionLab)
+                        @if (item.diasRecepcionLab > 4)
+                        {
+                            <img src="~/img/Semaforo-Rojo.png" style="width:30px;height:30px;" />
+                        }
+                        else
+                        {
+                            <img src="~/img/Semaforo-Verde.png" style="width:30px;height:30px;" />
+                        }
                     </td>
                     <td>
+                        @Html.DisplayFor(modelItem => item.fechaEntregaRomLab)
+                    </td>
+                    <td align="center">
+                        @Html.DisplayFor(modelItem => item.codigoOrden)
+                        @*<button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','BusquedaMuestrasIngresadas','OrdenMuestra','@item.codigoOrden')" data-toggle="modal"
+                    data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="BusquedaMuestrasIngresadas" data-Controlador="OrdenMuestra" data-Codigo="@item.codigoOrden">
+                @Html.DisplayFor(modelItem => item.codigoOrden)
+            </button>*@
+                    </td>
+                    <td align="center">
                         @Html.DisplayFor(modelItem => item.codigoMuestra)
                     </td>
-                    <td>
+                    <td align="center">
                         @Html.DisplayFor(modelItem => item.nroOficio)
                     </td>
-                    <td>
+                    <td align="center">
                         @Html.DisplayFor(modelItem => item.EstablecimientoProcedencia)
                     </td>
-                    <td>
+                    <td align="center">
                         @Html.DisplayFor(modelItem => item.TipoMuestraRecepcionada)
                     </td>
-                    <td>
+                    <td align="center">
                         @Html.DisplayFor(modelItem => item.Examen)
                     </td>
-                    <td>
+                    <td align="center">
                         @Html.DisplayFor(modelItem => item.fechaRecepcionRom)
                     </td>
-                    <td>
+                    <td align="center">
                         @Html.DisplayFor(modelItem => item.fechaObtencion)
                     </td>
-                    <td>
-                        <button type="button" class="btn btn-warning" onclick="" data-toggle="modal"
-                                data-target="#HistorialPaciente" data-idOrden='@item.idOrden'>
-                            Historial Paciente
+
+                    <td align="center">
+                        <button type="button" class="btn btn-primary" onclick="HPacienteClick('@item.idOrden')" data-toggle="modal" data-target="#Paciente">
+                            Hist. Paciente
                         </button>
+                    </td>
+                    <td align="center">
+                        @Html.DisplayFor(modelItem => item.diasRecepcionLabSiembra)
+                        @if (item.diasRecepcionLabSiembra <= 45 && item.diasRecepcionLabSiembra >= 21)
+                        {
+                            <img src="~/img/Semaforo-Rojo.png" style="width:30px;height:30px;" />
+                        }
+                        else
+                        {
+                            <img src="~/img/Semaforo-Verde.png" style="width:30px;height:30px;" />
+                        }
                     </td>
                 </tr>
             }
@@ -137,6 +172,53 @@ else
 {
     @Html.EmptyTable()
 }
+<div class="modal Adapterscreen-modal fade" id="Paciente" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" style="width:55%;">
+        <div class="modal-content modal-dialog-centered" role="document">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+
+            <!-- Modal body -->
+            <div id="Dato" class="modal-body">
+            </div>
+
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="modal Adapterscreen-modal fade" id="NuevoRegistro" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" style="width:55%;">
+        <div class="modal-content modal-dialog-centered" role="document">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+
+            <!-- Modal body -->
+            <div id="DatoMuestra" class="modal-body">
+
+            </div>
+
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
 <div class="modal Adapterscreen-modal fade" id="NuevoRegistro" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" style="width:55%;">
         <div class="modal-content modal-dialog-centered" role="document">
@@ -202,6 +284,25 @@ else
 
 
         });
+        function HPacienteClick(idOrden) {
+
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "Paciente/ShowHistoriaClinicaPacienteTuberculosis",
+                data: {idOrden: idOrden },
+                success: function (result) {
+
+                    $('#Dato').html(result);
+                    $('#dtPacienteBusqueda').DataTable({
+                        "scrollY": "560px",
+                        "scrollX": "100%",
+                        "scrollCollapse": true
+                    });
+                    $('.dataTables_length').addClass('bs-select');
+                }
+            });
+        }
         function NuevoRegistro() {
             if ($("#codigoMuestra").val() != '') {
                 $.ajax({
@@ -225,6 +326,7 @@ else
             }
             else {
                 jAlert('El codigo de muestra es obligatorio.');
+                location.reload(true);
             }
         }
         function OnFechaInicioSintomasChange(control) {
@@ -265,6 +367,7 @@ else
         padding: 0 10px;
         text-align: center;
     }
+
     .radioButtonWidthReg {
         width: 250px !important;
     }
@@ -285,6 +388,7 @@ else
         text-align: center;
         width: 70px !important;
     }
+
     .ui-autocomplete {
         z-index: 9999 !important;
     }

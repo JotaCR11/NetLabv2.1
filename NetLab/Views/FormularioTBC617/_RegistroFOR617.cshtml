@@ -16,204 +16,194 @@
 <link rel="stylesheet" href="~/Content/sumoselect.css">
 <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
 
-@if (Model != null)
-{
-    <div class="cont-line">
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>Codigo de Orden</label><br />
-                <span>@Model.codigoOrden</span>
-            </div>
-        </div>
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>EESS/LAB de Origen</label><br />
-                <span>@Model.EstablecimientoProcedencia</span>
-            </div>
-        </div>
-        <!--Establecimiento-->
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>Nro Oficio</label><br />
-                <span>@Model.nroOficio</span>
-            </div>
-        </div>
-    </div>
-    <div class="cont-line">
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>Tipo Muestra Recepcionada</label><br />
-                <span>@Model.TipoMuestraRecepcionada</span>
-            </div>
-        </div>
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>Examen</label><br />
-                <span>@Model.Examen</span>
-            </div>
-        </div>
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>Fecha Obtención</label><br />
-                <span>@Model.strfechaObtencion</span>
-            </div>
-        </div>
-    </div>
-    <div class="cont-line">
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>Fecha Recepción Rom</label><br />
-                <span>@Model.strfechaRecepcionRom</span>
-            </div>
-        </div>
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>Fecha Evaluación Ficha</label><br />
-                <span>@Model.strfechaEvaluacionINS</span>
-            </div>
-        </div>
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label></label><br />
-                <span></span>
-            </div>
-        </div>
-    </div>
-}
-@using (Html.BeginForm())
+@using (Html.BeginForm("RegistroTbc617", "FormularioTBC617", FormMethod.Post))
 {
     @Html.AntiForgeryToken()
+    if (Model != null)
+    {
+        <input type="hidden" name="idOrden" id="idOrden" value='@Model.idOrden' />
+        <input type="hidden" name="codigoMuestra" id="codigoMuestra" value='@Model.codigoMuestra' />
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-4">
+                    <label>Codigo de Orden</label><br />
+                    <input type="text" id="codigoOrden" name="codigoOrden" value='@Model.codigoOrden' readonly />
+                    @*<span>@Model.codigoOrden</span>*@
+                </div>
+                <div class="col-sm-4">
+                    <label>EESS/LAB de Origen</label><br />
+                    <input type="text" id="EstablecimientoProcedencia" name="EstablecimientoProcedencia" value='@Model.EstablecimientoProcedencia' readonly />
+                    @*<span>@Model.EstablecimientoProcedencia</span>*@
+                </div>
+                <div class="col-sm-4">
+                    <label>Nro Oficio</label><br />
+                    <input type="text" id="nroOficio" name="nroOficio" value='@Model.nroOficio' readonly />
+                    @*<span>@Model.nroOficio</span>*@
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label>Tipo Muestra Recepcionada</label><br />
+                        <input type="text" id="TipoMuestraRecepcionada" name="TipoMuestraRecepcionada" value='@Model.TipoMuestraRecepcionada' readonly />
+                        @*<span>@Model.TipoMuestraRecepcionada</span>*@
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label>Tipo Muestra Primaria</label><br />
+                        <input type="text" id="MuestraPrimaria" name="MuestraPrimaria" value='@Model.MuestraPrimaria' readonly />
+                        @*<span>@Model.MuestraPrimaria</span>*@
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label>Baciloscopia</label><br />
+                        <input type="text" id="Baciloscopia" name="Baciloscopia" value='@Model.Baciloscopia' readonly />
+                        @*<span>@Model.Baciloscopia</span>*@
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label>Fecha Recepción ROM INS</label><br />
+                        <input type="text" id="strfechaRecepcionRom" name="strfechaRecepcionRom" value='@Model.strfechaRecepcionRom' readonly />
+                        @*<span>@Model.strfechaRecepcionRom</span>*@
+                    </div>
+                </div>
+
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label>Fecha Obtención de Muestra</label><br />
+                        <input type="text" id="strfechaObtencion" name="strfechaObtencion" value='@Model.strfechaObtencion' readonly />
+
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label>Antecedentes del Paciente</label><br />
+                        <input type="text" id="AntecedentePaciente" name="AntecedentePaciente" value='@Model.AntecedentePaciente' readonly />
+                        @*<span>@Model.AntecedentePaciente</span>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label>Examen</label><br />
+                        <input type="text" id="Examen" name="Examen" value='@Model.Examen' readonly class="form-control" />
+                        @*<span>@Model.Examen</span>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 
     <div class="form-horizontal">
         <h4>FOR 617</h4>
         <hr />
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-        <div style="display:none">
-            <div class="form-group">
-                @Html.LabelFor(model => model.idOrdenTuberculosis, htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EditorFor(model => model.idOrdenTuberculosis, new { htmlAttributes = new { @class = "form-control" } })
-                    @Html.ValidationMessageFor(model => model.idOrdenTuberculosis, "", new { @class = "text-danger" })
-                </div>
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.idOrden, htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EditorFor(model => model.idOrden, new { htmlAttributes = new { @class = "form-control" } })
-                    @Html.ValidationMessageFor(model => model.idOrden, "", new { @class = "text-danger" })
-                </div>
-            </div>
-
-
-        </div>
         <div class="form-group">
-            @Html.LabelFor(model => model.fechaEntregaRomLab, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.fechaEntregaRomLab, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.fechaEntregaRomLab, "", new { @class = "text-danger" })
+            @Html.Label("Fecha de Entrega", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input type="date" name="fechaEntregaRomLab" id="fechaEntregaRomLab" class="max-today" />
             </div>
+            @Html.Label("Fecha de Siembra", htmlAttributes: new { @class = "control-label col-md-2 " })
+            <div class="col-md-2">
+                <input type="date" name="fechaSiembra" id="fechaSiembra" class="max-today" />
+            </div>
+
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.responsableEvaluacion, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.responsableEvaluacion, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.responsableEvaluacion, "", new { @class = "text-danger" })
+            @Html.Label("Calidad de la Muestra", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input type="text" name="calidadMuestra" id="calidadMuestra" class="form-control" />
+            </div>
+            @Html.Label("Volumen de la Muestra", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input type="text" name="volumenMuestra" id="volumenMuestra" class="form-control" />
             </div>
         </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.calidadMuestra, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.calidadMuestra, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.calidadMuestra, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.volumenMuestra, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.volumenMuestra, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.volumenMuestra, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
         @*<div class="form-group">
-                @Html.LabelFor(model => model.diasRecepcionLab, htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EditorFor(model => model.diasRecepcionLab, new { htmlAttributes = new { @class = "form-control" } })
-                    @Html.ValidationMessageFor(model => model.diasRecepcionLab, "", new { @class = "text-danger" })
+            @Html.Label("Responsable de la Evaluación", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="text" name="responsableEval" id="responsableEval" class="form-control" />
+            </div>
+        </div>*@
+
+        <div class="form-group">
+            @Html.Label("Caracteristicas del Cultivo", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="text" name="caracteristicasCultivo" id="caracteristicasCultivo" class="form-control" />
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("Grado de Positividad en Escala de Cruces", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.crecimiento, (List<SelectListItem>)ViewBag.crecimienito, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+
+                <input type="text" name="crecimiento" id="crecimiento" class="form-control" />
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("Perfil de Resistencia", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.perfilResistencia, (List<SelectListItem>)ViewBag.perfilResisitencia, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+
+                        <input type="text" name="perfilResistencia" id="perfilResistencia" class="form-control" />
+                    </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Criterio de Rechazo", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.criterioRechazo, (List<SelectListItem>)ViewBag.criterioRechazo, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+                <input type="text" name="criterioRechazo" id="criterioRechazo" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Resultado de la Evaluación", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.resultadoEvaluacion, (List<SelectListItem>)ViewBag.resultadoEvaluacion, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+                <input type="text" name="resultadoEvaluacion" id="resultadoEvaluacion" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Observación 1", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="text" name="Observacion1" id="Observacion1" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Observación 2", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="text" name="Observacion2" id="Observacion2" class="form-control" />
+            </div>
+        </div>
+
+
+
+        <div class="form-horizontal">
+            <div class="form-horizontal" style="align-content:center">
+                <div class="form-group">
+                    <div class="col-md-10 col-xs-offset-6">
+                        <button type="submit" class="btn btn-primary btn-sm" id="btnGrabar">
+                            GRABAR
+                        </button>
+                    </div>
                 </div>
-            </div>*@
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.caracteristicasCultivo, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.caracteristicasCultivo, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.caracteristicasCultivo, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.fechaSiembra, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.fechaSiembra, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.fechaSiembra, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        @*<div class="form-group">
-                @Html.LabelFor(model => model.diasRecepcionLabSiembra, htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EditorFor(model => model.diasRecepcionLabSiembra, new { htmlAttributes = new { @class = "form-control" } })
-                    @Html.ValidationMessageFor(model => model.diasRecepcionLabSiembra, "", new { @class = "text-danger" })
-                </div>
-            </div>*@
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.perfilResistencia, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.perfilResistencia, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.perfilResistencia, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.criterioRechazo, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.criterioRechazo, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.criterioRechazo, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.resultadoEvaluacion, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.resultadoEvaluacion, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.resultadoEvaluacion, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.observacion1, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.observacion1, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.observacion1, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.observacion2, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.observacion2, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.observacion2, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Registrar" class="btn btn-default" />
             </div>
         </div>
     </div>
@@ -221,6 +211,13 @@
 
 
 @section Scripts {
+    @Scripts.Render("~/Scripts/bootstrapValidator.min.js")
     @Scripts.Render("~/bundles/jqueryval")
-    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/NetLab.js?updated={0}", new Random().Next(0, 999))))
+    <script type="text/javascript">
+        $(function () {
+            $('[type="date"].max-today').prop('max', function () {
+                return new Date().toJSON().split('T')[0];
+            });
+        });
+    </script>
 }

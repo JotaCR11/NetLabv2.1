@@ -21,5 +21,15 @@ namespace BusinessLayer
                 return FormularioTBC617Dal.GetordenTuberculosisFor617byCodigoMuestra(codigoMuestra);
             }
         }
+        public int RegistrarFOR617(ordenTuberculosisFor617 xDato)
+        {
+
+
+            using (var FormularioTBC617Dal = new FormularioTBC617Dal())
+            {
+                return FormularioTBC617Dal.RegistrarFOR617(xDato);
+            }
+
+        }
     }
 }
