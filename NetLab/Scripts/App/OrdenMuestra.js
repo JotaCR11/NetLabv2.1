@@ -1314,7 +1314,7 @@ function RecepcionMasivaMuestras() {
             }).done(function (msg) {
                 //debugger;
                 if (msg == "ok") {
-                    jAlert("Las ordenes fueron recepcionadas correctamente", "Aviso", function () {
+                    jAlert("Las ordeneees fueron recepcionadas correctamente", "Aviso", function () {
                         iBuscarClick();
                     });
                 } else {

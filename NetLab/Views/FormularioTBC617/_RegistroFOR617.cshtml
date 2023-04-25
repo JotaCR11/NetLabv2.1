@@ -1,0 +1,223 @@
+﻿@model Model.ordenTuberculosisFor617
+
+@*<div class="cont-line">
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Codigo Muestra: </label>
+                <input type="text" name="codigoMuestra" id="codigoMuestra" required />
+                <button type="button" class="btn alert-success" id="btnBuscarDatos" title="Buscar">
+                    <span class="glyphicon glyphicon-check"></span>
+                </button>
+            </div>
+        </div>
+
+    </div>*@
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+@using (Html.BeginForm("RegistroTbc617", "FormularioTBC617", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    if (Model != null)
+    {
+        <input type="hidden" name="idOrden" id="idOrden" value='@Model.idOrden' />
+        <input type="hidden" name="codigoMuestra" id="codigoMuestra" value='@Model.codigoMuestra' />
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-4">
+                    <label>Codigo de Orden</label><br />
+                    <input type="text" id="codigoOrden" name="codigoOrden" value='@Model.codigoOrden' readonly />
+                    @*<span>@Model.codigoOrden</span>*@
+                </div>
+                <div class="col-sm-4">
+                    <label>EESS/LAB de Origen</label><br />
+                    <input type="text" id="EstablecimientoProcedencia" name="EstablecimientoProcedencia" value='@Model.EstablecimientoProcedencia' readonly />
+                    @*<span>@Model.EstablecimientoProcedencia</span>*@
+                </div>
+                <div class="col-sm-4">
+                    <label>Nro Oficio</label><br />
+                    <input type="text" id="nroOficio" name="nroOficio" value='@Model.nroOficio' readonly />
+                    @*<span>@Model.nroOficio</span>*@
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label>Tipo Muestra Recepcionada</label><br />
+                        <input type="text" id="TipoMuestraRecepcionada" name="TipoMuestraRecepcionada" value='@Model.TipoMuestraRecepcionada' readonly />
+                        @*<span>@Model.TipoMuestraRecepcionada</span>*@
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label>Tipo Muestra Primaria</label><br />
+                        <input type="text" id="MuestraPrimaria" name="MuestraPrimaria" value='@Model.MuestraPrimaria' readonly />
+                        @*<span>@Model.MuestraPrimaria</span>*@
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label>Baciloscopia</label><br />
+                        <input type="text" id="Baciloscopia" name="Baciloscopia" value='@Model.Baciloscopia' readonly />
+                        @*<span>@Model.Baciloscopia</span>*@
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label>Fecha Recepción ROM INS</label><br />
+                        <input type="text" id="strfechaRecepcionRom" name="strfechaRecepcionRom" value='@Model.strfechaRecepcionRom' readonly />
+                        @*<span>@Model.strfechaRecepcionRom</span>*@
+                    </div>
+                </div>
+
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label>Fecha Obtención de Muestra</label><br />
+                        <input type="text" id="strfechaObtencion" name="strfechaObtencion" value='@Model.strfechaObtencion' readonly />
+
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label>Antecedentes del Paciente</label><br />
+                        <input type="text" id="AntecedentePaciente" name="AntecedentePaciente" value='@Model.AntecedentePaciente' readonly />
+                        @*<span>@Model.AntecedentePaciente</span>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label>Examen</label><br />
+                        <input type="text" id="Examen" name="Examen" value='@Model.Examen' readonly class="form-control" />
+                        @*<span>@Model.Examen</span>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="form-horizontal">
+        <h4>FOR 617</h4>
+        <hr />
+        <div class="form-group">
+            @Html.Label("Fecha de Entrega", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input type="date" name="fechaEntregaRomLab" id="fechaEntregaRomLab" class="max-today" />
+            </div>
+            @Html.Label("Fecha de Siembra", htmlAttributes: new { @class = "control-label col-md-2 " })
+            <div class="col-md-2">
+                <input type="date" name="fechaSiembra" id="fechaSiembra" class="max-today" />
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Calidad de la Muestra", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input type="text" name="calidadMuestra" id="calidadMuestra" class="form-control" />
+            </div>
+            @Html.Label("Volumen de la Muestra", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <input type="text" name="volumenMuestra" id="volumenMuestra" class="form-control" />
+            </div>
+        </div>
+        @*<div class="form-group">
+            @Html.Label("Responsable de la Evaluación", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="text" name="responsableEval" id="responsableEval" class="form-control" />
+            </div>
+        </div>*@
+
+        <div class="form-group">
+            @Html.Label("Caracteristicas del Cultivo", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="text" name="caracteristicasCultivo" id="caracteristicasCultivo" class="form-control" />
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("Grado de Positividad en Escala de Cruces", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.crecimiento, (List<SelectListItem>)ViewBag.crecimienito, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+
+                <input type="text" name="crecimiento" id="crecimiento" class="form-control" />
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("Perfil de Resistencia", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.perfilResistencia, (List<SelectListItem>)ViewBag.perfilResisitencia, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+
+                        <input type="text" name="perfilResistencia" id="perfilResistencia" class="form-control" />
+                    </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Criterio de Rechazo", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.criterioRechazo, (List<SelectListItem>)ViewBag.criterioRechazo, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+                <input type="text" name="criterioRechazo" id="criterioRechazo" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Resultado de la Evaluación", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.resultadoEvaluacion, (List<SelectListItem>)ViewBag.resultadoEvaluacion, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+                <input type="text" name="resultadoEvaluacion" id="resultadoEvaluacion" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Observación 1", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="text" name="Observacion1" id="Observacion1" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Observación 2", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="text" name="Observacion2" id="Observacion2" class="form-control" />
+            </div>
+        </div>
+
+
+
+        <div class="form-horizontal">
+            <div class="form-horizontal" style="align-content:center">
+                <div class="form-group">
+                    <div class="col-md-10 col-xs-offset-6">
+                        <button type="submit" class="btn btn-primary btn-sm" id="btnGrabar">
+                            GRABAR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/bootstrapValidator.min.js")
+    @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+        $(function () {
+            $('[type="date"].max-today').prop('max', function () {
+                return new Date().toJSON().split('T')[0];
+            });
+        });
+    </script>
+}

@@ -150,6 +150,7 @@
     <Compile Include="OrdenResultado.cs" />
     <Compile Include="OrdenSolicitante.cs" />
     <Compile Include="ConfiguracionEvalControlCalidad.cs" />
+    <Compile Include="ordenTuberculosisFor617.cs" />
     <Compile Include="PeedMediosTBC.cs" />
     <Compile Include="PlantillaEnfermedadExamen.cs" />
     <Compile Include="PlantillaEstablecimiento.cs" />
