@@ -262,10 +262,10 @@ namespace NetLab.Controllers
             ViewBag.IdPanel = idPanel;
             return PartialView("_Panel_Laboratorios", establecimientos);
         }
-        public ActionResult EliminarAsignacionPanelLab(int idPanelLaboratorio, int idPanel)
+        public ActionResult EliminarAsignacionPanelLab(int idPanelLaboratorio, int idPanel, int tipopeec)
         {
             _repoPEED.EliminarAsignacionPanelLab(idPanelLaboratorio);
-            return RedirectToAction("ObtenerLaboratoriosPorPanel", new { idPanel = idPanel });
+            return RedirectToAction("ObtenerTodosPanelLaboratorio", new { tipopeec });
         }
 
         public ActionResult PanelLaboratorio(int param1)
@@ -330,10 +330,13 @@ namespace NetLab.Controllers
             ViewBag.PEECCovid = EstablecimientoSeleccionado.IdEstablecimiento == 995 || EstablecimientoSeleccionado.IdEstablecimiento == 23928;
             return PartialView("_PanelLaboratorio_Todos", items);
         }
-        public ActionResult EliminarAsignacionPanelLaboratorio(int idPanelLaboratorio)
+
+
+        [HttpPost]
+        public ActionResult EliminarAsignacionPanelLaboratorio(int idPanelLaboratorio, int idPanel, int tipopeec)
         {
             _repoPEED.EliminarAsignacionPanelLaboratorioPorId(idPanelLaboratorio);
-            return RedirectToAction("ObtenerTodosPanelLaboratorio");
+            return RedirectToAction("ObtenerTodosPanelLaboratorio", new { tipopeec });
         }
         #endregion
 

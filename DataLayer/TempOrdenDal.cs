@@ -154,5 +154,56 @@ namespace DataLayer
 
             return objCommand.ExecuteScalar().ToString();
         }
+        public string InsertPreRecepcionDengue(int idTipoMuestra, Guid idPaciente, string codificacion, int idusuario, string nroOficio, string observacion, 
+                int idEstablecimientoEnvio, int idEstablecimientoOrigen, string fechaRecepcionRomINS, string fechaIniSintomas, string fechaObtencion, string fechasolicitud, 
+                string Gestante, string EdadGestacional, string EpisodioAnterior, string fechaEpisodioAnterior, string VacunaAntimalarica, string fechaVacunaAntimalarica, string Temperatura, 
+                string Conjuntivitis, 
+                string Vomitos, string DolorOcular, string cefalea, string DolorLumbar, string DolorArticular, string Nauseas, string ArtralgiaPies, string ArtralgiaManos,
+                string Hospitalizado, string Referido, string Fallecido,
+                string Solicitante, string lugarMuestra,string mialgia)
+        {
+            var objCommand = GetSqlCommand("pNLI_MuestraRecepcionDengue");
+            InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
+            InputParameterAdd.Varchar(objCommand, "codificacion", codificacion);
+            InputParameterAdd.Int(objCommand, "idusuario", idusuario);
+            InputParameterAdd.Int(objCommand, "idEstablecimientoEnvio", idEstablecimientoEnvio);
+            InputParameterAdd.Int(objCommand, "idEstablecimientoOrigen", idEstablecimientoOrigen);
+            InputParameterAdd.Varchar(objCommand, "fechaRecepcionRomINS", fechaRecepcionRomINS.Substring(0, 10).ToString());
+            InputParameterAdd.Varchar(objCommand, "fechaObtencion", fechaObtencion.Substring(0, 10).ToString());
+            InputParameterAdd.Varchar(objCommand, "fechaIniSintomas", string.IsNullOrEmpty(fechaIniSintomas) ? null : fechaIniSintomas.Substring(0, 10).ToString());
+            InputParameterAdd.Varchar(objCommand, "nroOficio", nroOficio);
+            InputParameterAdd.Varchar(objCommand, "observacion", observacion);
+            InputParameterAdd.Int(objCommand, "idTipoMuestra", idTipoMuestra);
+            InputParameterAdd.Varchar(objCommand, "fechasolicitud", fechasolicitud);
+
+
+            InputParameterAdd.Varchar(objCommand, "Gestante", Gestante);
+            InputParameterAdd.Varchar(objCommand, "EdadGestacional", EdadGestacional);
+            InputParameterAdd.Varchar(objCommand, "EpisodioAnterior", EpisodioAnterior);
+            InputParameterAdd.Varchar(objCommand, "fechaEpisodioAnterior", fechaEpisodioAnterior);
+            InputParameterAdd.Varchar(objCommand, "VacunaAntimalarica", VacunaAntimalarica);
+            InputParameterAdd.Varchar(objCommand, "fechaVacunaAntimalarica", fechaVacunaAntimalarica);
+            InputParameterAdd.Varchar(objCommand, "Temperatura", Temperatura);
+            InputParameterAdd.Varchar(objCommand, "Conjuntivitis", Conjuntivitis);
+            InputParameterAdd.Varchar(objCommand, "Vomitos", Vomitos);
+            InputParameterAdd.Varchar(objCommand, "Mialgias", mialgia);
+            InputParameterAdd.Varchar(objCommand, "DolorOcular", DolorOcular);
+            InputParameterAdd.Varchar(objCommand, "cefalea", cefalea);
+            InputParameterAdd.Varchar(objCommand, "DolorLumbar", DolorLumbar);
+            InputParameterAdd.Varchar(objCommand, "DolorArticular", DolorArticular);
+            InputParameterAdd.Varchar(objCommand, "Nauseas", Nauseas);
+
+            InputParameterAdd.Varchar(objCommand, "ArtralgiaPies", ArtralgiaPies);
+            InputParameterAdd.Varchar(objCommand, "ArtralgiaManos", ArtralgiaManos);
+            InputParameterAdd.Varchar(objCommand, "Hospitalizado", Hospitalizado);
+            InputParameterAdd.Varchar(objCommand, "Referido", Referido);
+            InputParameterAdd.Varchar(objCommand, "Fallecido", Fallecido);
+
+            InputParameterAdd.Int(objCommand, "Solicitante", int.Parse(Solicitante.ToString()));
+            InputParameterAdd.Varchar(objCommand, "LugarMuestra", lugarMuestra);
+      
+
+            return objCommand.ExecuteScalar().ToString();
+        }
     }
 }

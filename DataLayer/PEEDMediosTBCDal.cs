@@ -4,6 +4,7 @@ using Model;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlTypes;
 using System.Linq;
 
 namespace DataLayer
@@ -136,6 +137,66 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "per_cargo", xPeedEnvioMediosTBC.per_cargo);
             InputParameterAdd.Varchar(objCommand, "per_mail", xPeedEnvioMediosTBC.per_mail);
             InputParameterAdd.Int(objCommand, "idUsuarioRegistro", xPeedEnvioMediosTBC.IdUsuarioRegistro);
+
+            ExecuteNonQuery(objCommand);
+
+        }
+
+        public PeedEvaluacionMediosTBC ObtenerRondaPorId(Guid id)
+        {
+            var sqlcmd = GetSqlCommand("pNLS_PEEDEvaluacionMEdiosTBCPorId");
+            InputParameterAdd.Guid(sqlcmd, "id", id);
+            var DataPeedMediosTBC = Execute(sqlcmd);
+
+            return (from DataRow row in DataPeedMediosTBC.Rows
+                    select new PeedEvaluacionMediosTBC
+                    {
+                        idEvaluacionMediosTBC = Converter.GetGuid(row, "idEvaluacionMediosTBC"),
+                        nombre = Converter.GetString(row, "nombre"),
+                        Estado = Converter.GetInt(row, "estado"),
+                        tipoEvaluacion = Converter.GetInt(row, "tipoEvaluacion")
+                    }).ToList().FirstOrDefault();
+        }
+
+        public List<UsuarioPeedTbc> ObtenerUsuariosParaInvitacionesPeedMediosTBC(string idsEstablecimiento)
+        {
+            var sqlcmd = GetSqlCommand("pNLS_UsuarioPEEDInvitacionMediosTBC");
+            InputParameterAdd.Varchar(sqlcmd, "IdsEstablecimiento", idsEstablecimiento);
+            var DataPeedMediosTBC = Execute(sqlcmd);
+            return (from DataRow row in DataPeedMediosTBC.Rows
+                    select new UsuarioPeedTbc
+                    {
+                        IdUsuarioEstablecimientotbc = Converter.GetInt(row, "Id"),
+                        NombreUsuario = Converter.GetString(row, "usuario"),
+                        CorreoContacto = Converter.GetString(row, "CorreoContacto")
+                    }).ToList();
+        }
+
+        public List<PeedInvitacionMediosTBC> obtenerInvitacionesPeedMediosTBCPorUsuario(int idUsuario, int idEstablecimiento)
+        {
+            var sqlcmd = GetSqlCommand("pNLS_PEEDInvitacionMediosTBCPorUsuario");
+            InputParameterAdd.Int(sqlcmd, "idUsuario", idUsuario);
+            InputParameterAdd.Int(sqlcmd, "idEstablecimiento", idEstablecimiento);
+            var DataPeedMediosTBC = Execute(sqlcmd);
+            return (from DataRow row in DataPeedMediosTBC.Rows
+                    select new PeedInvitacionMediosTBC
+                    {
+                        idEvaluacionMediosTBC = Converter.GetGuid(row, "idEvaluacionMediosTBC"),
+                        idInvitacionMediosTBC = Converter.GetGuid(row, "idInvitacionMediosTBC"),
+                        fechaEnvioInvitacion = Converter.GetDateTime(row, "fechaEnvioInvitacion"),
+                        Tipo = Converter.GetString(row, "Tipo"),
+                        Ronda = Converter.GetString(row, "Ronda"),
+                        Estado = Converter.GetInt(row, "estado")
+                    }).ToList();
+        }
+
+        public void ResponderInvitacion(PeedInvitacionMediosTBC xPeedInvitacionMediosTBC)
+        {
+            var objCommand = GetSqlCommand("pNLU_ResponderInvitacion");
+            InputParameterAdd.Guid(objCommand, "id", xPeedInvitacionMediosTBC.idInvitacionMediosTBC);
+            InputParameterAdd.Int(objCommand, "estado", xPeedInvitacionMediosTBC.Estado);
+            InputParameterAdd.Varchar(objCommand, "comentario", xPeedInvitacionMediosTBC.Comentario);
+            InputParameterAdd.Int(objCommand, "idusuario", xPeedInvitacionMediosTBC.IdUsuarioEdicion);
 
             ExecuteNonQuery(objCommand);
 
