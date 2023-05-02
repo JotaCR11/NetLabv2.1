@@ -6,605 +6,1203 @@
 
 <link rel="stylesheet" href="~/Content/bootstrapValidator.min.css" />
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
-@using (Html.BeginForm())
+@using (Html.BeginForm("RegistrarEvaluacion", "PeedMediosTBC", FormMethod.Post, new { id = "frmRegistrarEnvioMedios" }))
 {
     @Html.AntiForgeryToken()
+    if (Model.Estado <= 1)
+    {
+        <div class="form-horizontal">
 
-<div class="form-horizontal">
-        
-    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-    
-    <fieldset class="default">
-        <legend>1. DATOS GENERALES:</legend>
-        <div class="col-md-3">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.nroTubos)</div>
-                    <input type="number" class="form-control" id="ca_Detalle" placeholder="NRO DE TUBOS" required>
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <input type="hidden" name="idInvitacionMediosTBC" id="idInvitacionMediosTBC" value='@Model.idInvitacionMediosTBC' />
+            <fieldset class="default">
+                <legend>1. DATOS GENERALES:</legend>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.nroTubos)</div>
+                            <input type="number" class="form-control" id="nroTubos" name="nroTubos" placeholder="NRO DE TUBOS" required>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.fechaPreparacion)</div>
-                    <input type="date" class="form-control" id="fechaPreparacion" placeholder="detalle" required>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fechaPreparacion)</div>
+                            <input type="date" class="form-control" id="fechaPreparacion" name="fechaPreparacion" placeholder="detalle" required>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.fechaEnvio)</div>
-                    <input type="date" class="form-control" id="fechaEnvio" placeholder="detalle" required>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fechaEnvio)</div>
+                            <input type="date" class="form-control" id="fechaEnvio" name="fechaEnvio" placeholder="detalle" required>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.fechaVencimiento)</div>
-                    <input type="date" class="form-control" id="fechaVencimiento" placeholder="detalle" required>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fechaVencimiento)</div>
+                            <input type="date" class="form-control" id="fechaVencimiento" name="fechaVencimiento" placeholder="detalle" required>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </fieldset>
-    <fieldset class="default">
-        <legend>2.COMPONENTES DEL MEDIO DE CULTIVO (Marca según corresponda):</legend>
-        <div class="row">
-            <label>1. L-glutamato de sodio (mono hidrato):</label>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.glutamato_marca)</div>
-                    <input type="text" class="form-control" id="glutamato_marca" placeholder="marca">
+            </fieldset>
+            <fieldset class="default">
+                <legend>2.COMPONENTES DEL MEDIO DE CULTIVO (Marca según corresponda):</legend>
+                <div class="row">
+                    <label>1. L-glutamato de sodio (mono hidrato):</label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon ">@Html.LabelFor(model => model.glutamato_lugar)</div>
-                    <input type="text" class="form-control" id="glutamato_lugar" placeholder="lugar">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.glutamato_marca)</div>
+                            <input type="text" class="form-control" id="glutamato_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon ">@Html.LabelFor(model => model.glutamato_lugar)</div>
+                            <input type="text" class="form-control" id="glutamato_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
 
-        <div class="row">
-            <label>2. Fosfato monopotásico (KH2PO4):</label>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.fosfato_marca)</div>
-                    <input type="text" class="form-control" id="fosfato_marca" placeholder="lugar">
+                <div class="row">
+                    <label>2. Fosfato monopotásico (KH2PO4):</label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.fosfato_lugar)</div>
-                    <input type="text" class="form-control" id="fosfato_lugar" placeholder="lugar">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fosfato_marca)</div>
+                            <input type="text" class="form-control" id="fosfato_marca" placeholder="lugar">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fosfato_lugar)</div>
+                            <input type="text" class="form-control" id="fosfato_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
 
-        <div class="row">
-            <label>3.Verde de Malaquita 2%:</label>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.malaquita_marca)</div>
-                    <input type="text" class="form-control" id="malaquita_marca" placeholder="marca">
+                <div class="row">
+                    <label>3.Verde de Malaquita 2%:</label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.malaquita_lugar)</div>
-                    <input type="text" class="form-control" id="malaquita_lugar" placeholder="lugar">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.malaquita_marca)</div>
+                            <input type="text" class="form-control" id="malaquita_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.malaquita_lugar)</div>
+                            <input type="text" class="form-control" id="malaquita_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
 
-        <div class="row">
-            <label>4. Fosfato disódico (HNa2PO4):</label>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.fosfato_marca)</div>
-                    <input type="text" class="form-control" id="fosfato_marca" placeholder="marca">
+                <div class="row">
+                    <label>4. Fosfato disódico (HNa2PO4):</label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.fosfato_lugar)</div>
-                    <input type="text" class="form-control" id="fosfato_lugar" placeholder="lugar">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fosfato_diso_marca)</div>
+                            <input type="text" class="form-control" id="fosfato_diso_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fosfato_diso_lugar)</div>
+                            <input type="text" class="form-control" id="fosfato_diso_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
 
-        <div class="row">
-            <label>5. Sulfato de magnesio (SO4Mg.7H2O):</label>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.sulfato_marca)</div>
-                    <input type="text" class="form-control" id="sulfato_marca" placeholder="marca">
+                <div class="row">
+                    <label>5. Sulfato de magnesio (SO4Mg.7H2O):</label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.sulfato_lugar)</div>
-                    <input type="text" class="form-control" id="sulfato_lugar" placeholder="lugar">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.sulfato_marca)</div>
+                            <input type="text" class="form-control" id="sulfato_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.sulfato_lugar)</div>
+                            <input type="text" class="form-control" id="sulfato_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
 
-        <div class="row">
-            <label>6. Citrato de magnesio:</label>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.citrato_marca)</div>
-                    <input type="text" class="form-control" id="citrato_marca" placeholder="marca">
+                <div class="row">
+                    <label>6. Citrato de magnesio:</label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.citrato_lugar)</div>
-                    <input type="text" class="form-control" id="citrato_lugar" placeholder="lugar">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.citrato_marca)</div>
+                            <input type="text" class="form-control" id="citrato_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.citrato_lugar)</div>
+                            <input type="text" class="form-control" id="citrato_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
 
-        <div class="row">
-            <label>7. Glicerina:</label>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.glicerina_marca)</div>
-                    <input type="text" class="form-control" id="glicerina_marca" placeholder="marca">
+                <div class="row">
+                    <label>7. Glicerina:</label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.glicerina_lugar)</div>
-                    <input type="text" class="form-control" id="glicerina_lugar" placeholder="lugar">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.glicerina_marca)</div>
+                            <input type="text" class="form-control" id="glicerina_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.glicerina_lugar)</div>
+                            <input type="text" class="form-control" id="glicerina_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
 
-        <div class="row">
-            <label>8. Agua destilada:</label>
-        </div>
-        <div class="col-md-12">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.agua_lugar)</div>
-                    <input type="text" class="form-control" id="agua_lugar" placeholder="lugar">
+                <div class="row">
+                    <label>8. Agua destilada:</label>
                 </div>
-            </div>
-        </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.agua_lugar)</div>
+                            <input type="text" class="form-control" id="agua_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
 
-        <div class="row">
-            <label>9. Huevos:</label>
-        </div>
-        <div class="col-md-12">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.huevo_lugar)</div>
-                    <input type="text" class="form-control" id="huevo_lugar" placeholder="lugar">
+                <div class="row">
+                    <label>9. Huevos:</label>
                 </div>
-            </div>
-        </div>
-    </fieldset>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.huevo_lugar)</div>
+                            <input type="text" class="form-control" id="huevo_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
 
-    <fieldset class="default">
-        <legend>3. EQUIPO UTILIZADO PARA LA ESTIRILIZACION  DE SALES:</legend>
-        <div class="row">
-            <label>1. Autoclave: </label>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.autoclave_marca)</div>
-                    <input type="text" class="form-control" id="autoclave_marca" placeholder="marca">
+            <fieldset class="default">
+                <legend>3. EQUIPO UTILIZADO PARA LA ESTIRILIZACION  DE SALES:</legend>
+                <div class="row">
+                    <label>1. Autoclave: </label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.autoclave_tiempo)</div>
-                    <input type="text" class="form-control" id="autoclave_tiempo" placeholder="tiempo">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.autoclave_marca)</div>
+                            <input type="text" class="form-control" id="autoclave_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.autoclave_temperatura)</div>
-                    <input type="text" class="form-control" id="autoclave_temperatura" placeholder="temperatura">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.autoclave_tiempo)</div>
+                            <input type="text" class="form-control" id="autoclave_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.autoclave_temperatura)</div>
+                            <input type="text" class="form-control" id="autoclave_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
 
-        <div class="row">
-            <label>2. Baño maria: </label>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.banio_marca)</div>
-                    <input type="text" class="form-control" id="banio_marca" placeholder="marca">
+                <div class="row">
+                    <label>2. Baño maria: </label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.banio_tiempo)</div>
-                    <input type="text" class="form-control" id="banio_tiempo" placeholder="tiempo">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.banio_marca)</div>
+                            <input type="text" class="form-control" id="banio_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.banio_temperatura)</div>
-                    <input type="text" class="form-control" id="banio_temperatura" placeholder="temperatura">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.banio_tiempo)</div>
+                            <input type="text" class="form-control" id="banio_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.banio_temperatura)</div>
+                            <input type="text" class="form-control" id="banio_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
 
-        <div class="row">
-            <label>3. Otro: </label>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.otro_marca)</div>
-                    <input type="text" class="form-control" id="banio_marca" placeholder="marca">
+                <div class="row">
+                    <label>3. Otro: </label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.otro_tiempo)</div>
-                    <input type="text" class="form-control" id="otro_tiempo" placeholder="tiempo">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.otro_marca)</div>
+                            <input type="text" class="form-control" id="banio_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.otro_temperatura)</div>
-                    <input type="text" class="form-control" id="otro_temperatura" placeholder="temperatura">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.otro_tiempo)</div>
+                            <input type="text" class="form-control" id="otro_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </fieldset>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.otro_temperatura)</div>
+                            <input type="text" class="form-control" id="otro_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
 
-    <fieldset class="default">
-        <legend>4. EQUIPO UTILIZADO PARA EL PESAJE DE SALES:</legend>
-        <div class="row">
-            <label>1. Balanza digital:</label>
-        </div>
-        <div class="col-md-12">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.balanzaDigital_marca)</div>
-                    <input type="text" class="form-control" id="balanzaDigital_marca" placeholder="marca">
+            <fieldset class="default">
+                <legend>4. EQUIPO UTILIZADO PARA EL PESAJE DE SALES:</legend>
+                <div class="row">
+                    <label>1. Balanza digital:</label>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <label>2. Balanza mecanica:</label>
-        </div>
-        <div class="col-md-12">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.balanzaMecanica_marca)</div>
-                    <input type="text" class="form-control" id="balanzaMecanica_marca" placeholder="marca">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.balanzaDigital_marca)</div>
+                            <input type="text" class="form-control" id="balanzaDigital_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </fieldset>
-    <fieldset class="default">
-        <legend>5. EQUIPO UTILIZADO PARA LA MEDICON DEL PH:</legend>
-        <div class="row">
-            <label>1. Potenciometro:</label>
-        </div>
-        <div class="col-md-12">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.potenciometro_marca)</div>
-                    <input type="text" class="form-control" id="potenciometro_marca" placeholder="marca">
+                <div class="row">
+                    <label>2. Balanza mecanica:</label>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <label>2. Tiras medidoras de pH:</label>
-        </div>
-        <div class="col-md-12">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.tirasPH_marca)</div>
-                    <input type="text" class="form-control" id="tirasPH_marca" placeholder="marca">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.balanzaMecanica_marca)</div>
+                            <input type="text" class="form-control" id="balanzaMecanica_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <label>3. Valor de pH del medio:</label>
-        </div>
-        <div class="col-md-12">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.valorPH_marca)</div>
-                    <input type="text" class="form-control" id="valorPH_marca" placeholder="Valor de PH del medio">
+            </fieldset>
+            <fieldset class="default">
+                <legend>5. EQUIPO UTILIZADO PARA LA MEDICON DEL PH:</legend>
+                <div class="row">
+                    <label>1. Potenciometro:</label>
                 </div>
-            </div>
-        </div>
-    </fieldset>
-    <fieldset class="default">
-        <legend>6. EQUIPO UTILIZADO PARA LA COAGULACION DEL MEDIO A BASE DE HUEVOS:</legend>
-        <div class="row">
-            <label>
-                1. Coagulador:
-            </label>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.coagulador_marca)</div>
-                    <input type="text" class="form-control" id="coagulador_marca" placeholder="marca">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.potenciometro_marca)</div>
+                            <input type="text" class="form-control" id="potenciometro_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.coagulador_tiempo)</div>
-                    <input type="text" class="form-control" id="coagulador_tiempo" placeholder="tiempo">
+                <div class="row">
+                    <label>2. Tiras medidoras de pH:</label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.coagulador_temperatura)</div>
-                    <input type="text" class="form-control" id="coagulador_temperatura" placeholder="temperatura">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.tirasPH_marca)</div>
+                            <input type="text" class="form-control" id="tirasPH_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+                <div class="row">
+                    <label>3. Valor de pH del medio:</label>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.valorPH_marca)</div>
+                            <input type="text" class="form-control" id="valorPH_marca" placeholder="Valor de PH del medio">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="default">
+                <legend>6. EQUIPO UTILIZADO PARA LA COAGULACION DEL MEDIO A BASE DE HUEVOS:</legend>
+                <div class="row">
+                    <label>
+                        1. Coagulador:
+                    </label>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.coagulador_marca)</div>
+                            <input type="text" class="form-control" id="coagulador_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.coagulador_tiempo)</div>
+                            <input type="text" class="form-control" id="coagulador_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.coagulador_temperatura)</div>
+                            <input type="text" class="form-control" id="coagulador_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
 
-        <div class="row">
-            <label>
-                2. Autoclave:
-            </label>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.autoclaveCoa_marca)</div>
-                    <input type="text" class="form-control" id="autoclaveCoa_marca" placeholder="marca">
+                <div class="row">
+                    <label>
+                        2. Autoclave:
+                    </label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.autoclaveCoa_tiempo)</div>
-                    <input type="text" class="form-control" id="autoclaveCoa_tiempo" placeholder="tiempo">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.autoclaveCoa_marca)</div>
+                            <input type="text" class="form-control" id="autoclaveCoa_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.autoclaveCoa_temperatura)</div>
-                    <input type="text" class="form-control" id="autoclaveCoa_temperatura" placeholder="temperatura">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.autoclaveCoa_tiempo)</div>
+                            <input type="text" class="form-control" id="autoclaveCoa_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.autoclaveCoa_temperatura)</div>
+                            <input type="text" class="form-control" id="autoclaveCoa_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
 
-        <div class="row">
-            <label>
-                3. Estufa:
-            </label>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.estufa_marca)</div>
-                    <input type="text" class="form-control" id="estufa_marca" placeholder="marca">
+                <div class="row">
+                    <label>
+                        3. Estufa:
+                    </label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.estufa_tiempo)</div>
-                    <input type="text" class="form-control" id="estufa_tiempo" placeholder="tiempo">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.estufa_marca)</div>
+                            <input type="text" class="form-control" id="estufa_marca" placeholder="marca">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.estufa_temperatura)</div>
-                    <input type="text" class="form-control" id="estufa_temperatura" placeholder="temperatura">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.estufa_tiempo)</div>
+                            <input type="text" class="form-control" id="estufa_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <label>
-                4. Otro:
-            </label>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.otroCoa_tiempo)</div>
-                    <input type="text" class="form-control" id="otroCoa_tiempo" placeholder="tiempo">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.estufa_temperatura)</div>
+                            <input type="text" class="form-control" id="estufa_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.otroCoa_temperatura)</div>
-                    <input type="text" class="form-control" id="otroCoa_temperatura" placeholder="temperatura">
+                <div class="row">
+                    <label>
+                        4. Otro:
+                    </label>
                 </div>
-            </div>
-        </div>
-    </fieldset>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.otroCoa_tiempo)</div>
+                            <input type="text" class="form-control" id="otroCoa_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.otroCoa_temperatura)</div>
+                            <input type="text" class="form-control" id="otroCoa_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
 
-    <fieldset class="default">
-        <legend>7.CONTROL DE ESTIRILIDAD EL MEDIO A BASE DE HUEVOS:</legend>
-        <div class="row">
-            <label>
-                ¿Qué control de calidad realiza a cada lote de medio de cultivo que prepara?
-            </label>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <select class="form-control" id="ccMedioCultivo" required>
-                        <option>Seleccionar</option>
-                        <option>Desarrollo</option>
-                        <option>Esterilidad</option>
-                        <option>Sensibilidad</option>
-                        <option>Consistencia</option>
-                    </select>
+            <fieldset class="default">
+                <legend>7.CONTROL DE ESTIRILIDAD EL MEDIO A BASE DE HUEVOS:</legend>
+                <div class="row">
+                    <label>
+                        ¿Qué control de calidad realiza a cada lote de medio de cultivo que prepara?
+                    </label>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-8">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.cc_Detalle)</div>
-                    <input type="text" class="form-control" id="cc_Detalle" placeholder="detalle">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <select class="form-control" id="ccMedioCultivo" required>
+                                <option>Seleccionar</option>
+                                <option>Desarrollo</option>
+                                <option>Esterilidad</option>
+                                <option>Sensibilidad</option>
+                                <option>Consistencia</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </fieldset>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.cc_Detalle)</div>
+                            <input type="text" class="form-control" id="cc_Detalle" placeholder="detalle">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
 
-    <fieldset class="default">
-        <legend>8. CONDICIONES DE ALMACENAMIENTO:</legend>
-        <div class="col-md-4">
-            <div class="form-group">
-                @Html.LabelFor(model => model.ca_Conserva)
-                <div class="input-group">
-                    <select class="form-control" id="ca_Conserva">
-                        <option>Seleccionar</option>
-                        <option>Temperatura Ambiente</option>
-                        <option>Refrigerador</option>
-                        <option>Estufa</option>
-                        <option>Freezer</option>
-                    </select>
+            <fieldset class="default">
+                <legend>8. CONDICIONES DE ALMACENAMIENTO:</legend>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ca_Conserva)
+                        <div class="input-group">
+                            <select class="form-control" id="ca_Conserva">
+                                <option>Seleccionar</option>
+                                <option>Temperatura Ambiente</option>
+                                <option>Refrigerador</option>
+                                <option>Estufa</option>
+                                <option>Freezer</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-8">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.ca_Detalle)</div>
-                    <input type="text" class="form-control" id="ca_Detalle" placeholder="detalle">
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.ca_Detalle)</div>
+                            <input type="text" class="form-control" id="ca_Detalle" placeholder="detalle">
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </fieldset>
+            </fieldset>
 
-    <fieldset class="default">
-        <legend>9. ABASTECIMIENTO DEL MEDIO:</legend>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="am_prevee" checked>
-                        <label class="form-check-label" for="flexSwitchCheckChecked">¿Provee a algún laboratorio?</label>
+            <fieldset class="default">
+                <legend>9. ABASTECIMIENTO DEL MEDIO:</legend>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="am_prevee" checked>
+                                <label class="form-check-label" for="flexSwitchCheckChecked">¿Provee a algún laboratorio?</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.am_detalle)</div>
+                            <input type="text" class="form-control" id="ca_Detalle" placeholder="detalle">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="default">
+                <legend>10. PERSONAL ENCARGADO DE LA PREPARACION DEL MEDIO:</legend>
+
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.per_NombreApellido)</div>
+                            <input type="text" class="form-control" id="per_NombreApellido" placeholder="Personal">
+                        </div>
+                    </div>
+                </div>
+                <div class="row"></div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.per_telefono)</div>
+                            <input type="text" class="form-control" id="per_telefono" placeholder="Personal">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.per_cargo)</div>
+                            <input type="text" class="form-control" id="per_cargo" placeholder="Personal">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.per_mail)</div>
+                            <input type="text" class="form-control" id="per_mail" placeholder="Personal">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <br />
+            <br />
+            <div class="form-horizontal">
+                <div class="form-horizontal" style="align-content:center">
+                    <div class="form-group">
+                        <div class="col-md-10 col-xs-offset-6">
+                            <button type="submit" class="btn btn-primary btn-sm" id="btnGrabar">
+                                GRABAR
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-8">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.am_detalle)</div>
-                    <input type="text" class="form-control" id="ca_Detalle" placeholder="detalle">
-                </div>
-            </div>
-        </div>
-    </fieldset>
 
-    <fieldset class="default">
-        <legend>10. PERSONAL ENCARGADO DE LA PREPARACION DEL MEDIO:</legend>
-       
-        <div class="col-md-12">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.per_NombreApellido)</div>
-                    <input type="text" class="form-control" id="per_NombreApellido" placeholder="Personal">
-                </div>
-            </div>
-        </div>
-        <div class="row"></div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.per_telefono)</div>
-                    <input type="text" class="form-control" id="per_telefono" placeholder="Personal">
-                </div>
-            </div>
-        </div>
+    }
+    else
+    {
+        <div class="form-horizontal">
 
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.per_cargo)</div>
-                    <input type="text" class="form-control" id="per_cargo" placeholder="Personal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <input type="hidden" name="idInvitacionMediosTBC" id="idInvitacionMediosTBC" value='@Model.idInvitacionMediosTBC' />
+            <fieldset class="default">
+                <legend>1. DATOS GENERALES:</legend>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.nroTubos)</div>
+                            <input type="number" class="form-control" id="nroTubos" name="nroTubos" placeholder="NRO DE TUBOS" required>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="input-group">
-                    <div class="input-group-addon">@Html.LabelFor(model => model.per_mail)</div>
-                    <input type="text" class="form-control" id="per_mail" placeholder="Personal">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fechaPreparacion)</div>
+                            <input type="date" class="form-control" id="fechaPreparacion" name="fechaPreparacion" placeholder="detalle" required>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </fieldset>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fechaEnvio)</div>
+                            <input type="date" class="form-control" id="fechaEnvio" name="fechaEnvio" placeholder="detalle" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fechaVencimiento)</div>
+                            <input type="date" class="form-control" id="fechaVencimiento" name="fechaVencimiento" placeholder="detalle" required>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="default">
+                <legend>2.COMPONENTES DEL MEDIO DE CULTIVO (Marca según corresponda):</legend>
+                <div class="row">
+                    <label>1. L-glutamato de sodio (mono hidrato):</label>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.glutamato_marca)</div>
+                            <input type="text" class="form-control" id="glutamato_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon ">@Html.LabelFor(model => model.glutamato_lugar)</div>
+                            <input type="text" class="form-control" id="glutamato_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
 
-    <div class="form-group">
-        <div class="col-md-offset-2 col-md-10">
-            <input type="submit" value="Create" class="btn btn-default" />
+                <div class="row">
+                    <label>2. Fosfato monopotásico (KH2PO4):</label>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fosfato_marca)</div>
+                            <input type="text" class="form-control" id="fosfato_marca" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fosfato_lugar)</div>
+                            <input type="text" class="form-control" id="fosfato_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label>3.Verde de Malaquita 2%:</label>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.malaquita_marca)</div>
+                            <input type="text" class="form-control" id="malaquita_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.malaquita_lugar)</div>
+                            <input type="text" class="form-control" id="malaquita_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label>4. Fosfato disódico (HNa2PO4):</label>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fosfato_diso_marca)</div>
+                            <input type="text" class="form-control" id="fosfato_diso_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fosfato_diso_lugar)</div>
+                            <input type="text" class="form-control" id="fosfato_diso_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label>5. Sulfato de magnesio (SO4Mg.7H2O):</label>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.sulfato_marca)</div>
+                            <input type="text" class="form-control" id="sulfato_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.sulfato_lugar)</div>
+                            <input type="text" class="form-control" id="sulfato_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label>6. Citrato de magnesio:</label>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.citrato_marca)</div>
+                            <input type="text" class="form-control" id="citrato_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.citrato_lugar)</div>
+                            <input type="text" class="form-control" id="citrato_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label>7. Glicerina:</label>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.glicerina_marca)</div>
+                            <input type="text" class="form-control" id="glicerina_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.glicerina_lugar)</div>
+                            <input type="text" class="form-control" id="glicerina_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label>8. Agua destilada:</label>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.agua_lugar)</div>
+                            <input type="text" class="form-control" id="agua_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label>9. Huevos:</label>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.huevo_lugar)</div>
+                            <input type="text" class="form-control" id="huevo_lugar" placeholder="lugar">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="default">
+                <legend>3. EQUIPO UTILIZADO PARA LA ESTIRILIZACION  DE SALES:</legend>
+                <div class="row">
+                    <label>1. Autoclave: </label>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.autoclave_marca)</div>
+                            <input type="text" class="form-control" id="autoclave_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.autoclave_tiempo)</div>
+                            <input type="text" class="form-control" id="autoclave_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.autoclave_temperatura)</div>
+                            <input type="text" class="form-control" id="autoclave_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label>2. Baño maria: </label>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.banio_marca)</div>
+                            <input type="text" class="form-control" id="banio_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.banio_tiempo)</div>
+                            <input type="text" class="form-control" id="banio_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.banio_temperatura)</div>
+                            <input type="text" class="form-control" id="banio_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label>3. Otro: </label>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.otro_marca)</div>
+                            <input type="text" class="form-control" id="banio_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.otro_tiempo)</div>
+                            <input type="text" class="form-control" id="otro_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.otro_temperatura)</div>
+                            <input type="text" class="form-control" id="otro_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="default">
+                <legend>4. EQUIPO UTILIZADO PARA EL PESAJE DE SALES:</legend>
+                <div class="row">
+                    <label>1. Balanza digital:</label>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.balanzaDigital_marca)</div>
+                            <input type="text" class="form-control" id="balanzaDigital_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <label>2. Balanza mecanica:</label>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.balanzaMecanica_marca)</div>
+                            <input type="text" class="form-control" id="balanzaMecanica_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="default">
+                <legend>5. EQUIPO UTILIZADO PARA LA MEDICON DEL PH:</legend>
+                <div class="row">
+                    <label>1. Potenciometro:</label>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.potenciometro_marca)</div>
+                            <input type="text" class="form-control" id="potenciometro_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <label>2. Tiras medidoras de pH:</label>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.tirasPH_marca)</div>
+                            <input type="text" class="form-control" id="tirasPH_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <label>3. Valor de pH del medio:</label>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.valorPH_marca)</div>
+                            <input type="text" class="form-control" id="valorPH_marca" placeholder="Valor de PH del medio">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="default">
+                <legend>6. EQUIPO UTILIZADO PARA LA COAGULACION DEL MEDIO A BASE DE HUEVOS:</legend>
+                <div class="row">
+                    <label>
+                        1. Coagulador:
+                    </label>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.coagulador_marca)</div>
+                            <input type="text" class="form-control" id="coagulador_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.coagulador_tiempo)</div>
+                            <input type="text" class="form-control" id="coagulador_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.coagulador_temperatura)</div>
+                            <input type="text" class="form-control" id="coagulador_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label>
+                        2. Autoclave:
+                    </label>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.autoclaveCoa_marca)</div>
+                            <input type="text" class="form-control" id="autoclaveCoa_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.autoclaveCoa_tiempo)</div>
+                            <input type="text" class="form-control" id="autoclaveCoa_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.autoclaveCoa_temperatura)</div>
+                            <input type="text" class="form-control" id="autoclaveCoa_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label>
+                        3. Estufa:
+                    </label>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.estufa_marca)</div>
+                            <input type="text" class="form-control" id="estufa_marca" placeholder="marca">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.estufa_tiempo)</div>
+                            <input type="text" class="form-control" id="estufa_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.estufa_temperatura)</div>
+                            <input type="text" class="form-control" id="estufa_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <label>
+                        4. Otro:
+                    </label>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.otroCoa_tiempo)</div>
+                            <input type="text" class="form-control" id="otroCoa_tiempo" placeholder="tiempo">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.otroCoa_temperatura)</div>
+                            <input type="text" class="form-control" id="otroCoa_temperatura" placeholder="temperatura">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="default">
+                <legend>7.CONTROL DE ESTIRILIDAD EL MEDIO A BASE DE HUEVOS:</legend>
+                <div class="row">
+                    <label>
+                        ¿Qué control de calidad realiza a cada lote de medio de cultivo que prepara?
+                    </label>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <select class="form-control" id="ccMedioCultivo" required>
+                                <option>Seleccionar</option>
+                                <option>Desarrollo</option>
+                                <option>Esterilidad</option>
+                                <option>Sensibilidad</option>
+                                <option>Consistencia</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.cc_Detalle)</div>
+                            <input type="text" class="form-control" id="cc_Detalle" placeholder="detalle">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="default">
+                <legend>8. CONDICIONES DE ALMACENAMIENTO:</legend>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ca_Conserva)
+                        <div class="input-group">
+                            <select class="form-control" id="ca_Conserva">
+                                <option>Seleccionar</option>
+                                <option>Temperatura Ambiente</option>
+                                <option>Refrigerador</option>
+                                <option>Estufa</option>
+                                <option>Freezer</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.ca_Detalle)</div>
+                            <input type="text" class="form-control" id="ca_Detalle" placeholder="detalle">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="default">
+                <legend>9. ABASTECIMIENTO DEL MEDIO:</legend>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="am_prevee" checked>
+                                <label class="form-check-label" for="flexSwitchCheckChecked">¿Provee a algún laboratorio?</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.am_detalle)</div>
+                            <input type="text" class="form-control" id="ca_Detalle" placeholder="detalle">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="default">
+                <legend>10. PERSONAL ENCARGADO DE LA PREPARACION DEL MEDIO:</legend>
+
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.per_NombreApellido)</div>
+                            <input type="text" class="form-control" id="per_NombreApellido" placeholder="Personal">
+                        </div>
+                    </div>
+                </div>
+                <div class="row"></div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.per_telefono)</div>
+                            <input type="text" class="form-control" id="per_telefono" placeholder="Personal">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.per_cargo)</div>
+                            <input type="text" class="form-control" id="per_cargo" placeholder="Personal">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.per_mail)</div>
+                            <input type="text" class="form-control" id="per_mail" placeholder="Personal">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
         </div>
-    </div>
-</div>
+    }
 }
 
 <div>
-    @Html.ActionLink("Back to List", "Index")
+    @Html.ActionLink("Back to List", "ListarInvitaciones")
 </div>
 
 @section Scripts {

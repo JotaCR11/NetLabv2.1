@@ -46,7 +46,7 @@ namespace BusinessLayer
         {
             using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
             {
-                //PeedMediosTBCDal.InsertarEnvioMedios(xPeedEnvioMediosTBC);
+                PeedMediosTBCDal.InsertarEnvioMedios(xPeedEnvioMediosTBC);
             }
         }
 
@@ -78,6 +78,35 @@ namespace BusinessLayer
             using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
             {
                 PeedMediosTBCDal.ResponderInvitacion(xPeedEnvioMediosTBC);
+            }
+        }
+        public void InsertarEnvioMedios1(PeedEnvioMediosTBC xPeedEnvioMediosTBC)
+        {
+            using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
+            {
+                PeedMediosTBCDal.InsertarEnvioMedios1(xPeedEnvioMediosTBC);
+            }
+        }
+
+        public PeedEnvioMediosTBC ObtenerInvitacionbyIdInvitacion(Guid idInvitacion)
+        {
+            using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
+            {
+                return PeedMediosTBCDal.ObtenerInvitacionbyIdInvitacion(idInvitacion);
+            }
+        }
+        public void FinalizarRegistroMediosTBC(Guid idInvitacion)
+        {
+            using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
+            {
+                PeedMediosTBCDal.FinalizarRegistroMediosTBC(idInvitacion);
+            }
+        }
+        public List<PeedInvitacionMediosTBC> obtenerInvitacionesPeedMediosTBCFinalizado()
+        {
+            using (var PeedMediosTBCDal = new PEEDMediosTBCDal())
+            {
+                return PeedMediosTBCDal.obtenerInvitacionesPeedMediosTBCFinalizado();
             }
         }
     }
