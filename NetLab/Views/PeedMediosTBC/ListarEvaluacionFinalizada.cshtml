@@ -1,0 +1,104 @@
+﻿@model IEnumerable<Model.PeedInvitacionMediosTBC>
+@{
+    ViewBag.Title = "ListarEvaluacionFinalizada";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style type="text/css" media="all">
+    .Fullerscreen-modal .modal-dialog {
+        margin: 0;
+        margin-right: auto;
+        margin-left: auto;
+        width: 100%;
+    }
+
+    .cmbxBusqueda {
+        width: 230px !important;
+    }
+</style>
+<h2>Listar Evaluación Finalizada</h2>
+
+<ul class="nav nav-tabs">
+    <li role="presentation" class="active"><a data-toggle="tab" href="#divpendientes">Pendientes</a></li>
+    <li role="presentation"><a data-toggle="tab" href="#divEvaluados">Evaluados</a></li>
+</ul>
+<div class="tab-content">
+    <div id="divpendientes" class="table-responsive tab-pane fade in active">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        Ronda
+                    </th>
+                    <th>
+                        Fecha Invitación
+                    </th>
+                    <th>
+                        Tipo Evaluación de Medios
+                    </th>
+                    <th>
+                        Pendiente Evaluar
+                    </th>
+                </tr>
+            </thead>
+            <tbody style="text-align:center">
+                @foreach (var item in Model.Where(x => x.Estado == 2))
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Ronda)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.fechaEnvioInvitacion)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Tipo)
+                        </td>
+                        <td>
+                            @Html.ActionLink(" Evaluar", "EvaluarMedios", "PeedMediosTBC", new { @idInvitacionMediosTBC = item.idInvitacionMediosTBC }, new { @class = "btn btn-primary glyphicon glyphicon-pencil" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div id="divEvaluados" class="table-responsive tab-pane fade">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        Ronda
+                    </th>
+                    <th>
+                        Fecha Invitación
+                    </th>
+                    <th>
+                        Tipo Evaluación de Medios
+                    </th>
+                    <th>
+                        Visualizar Datos
+                    </th>
+                </tr>
+            </thead>
+            <tbody style="text-align:center">
+                @foreach (var item in Model.Where(x => x.Estado == 3))
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Ronda)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.fechaEnvioInvitacion)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Tipo)
+                        </td>
+                        <td>
+                            @Html.ActionLink("  Registrar Medios", "RegistrarMedios", new { idInvitacionMediosTBC = item.idInvitacionMediosTBC }, new { @class = "btn btn-info glyphicon glyphicon-plus-sign" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

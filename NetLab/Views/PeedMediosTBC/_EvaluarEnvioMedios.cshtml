@@ -1,0 +1,256 @@
+﻿@model Model.PeedEvaluarMediosTBC
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/Content/bootstrapValidator.min.css" />
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+@*<div>
+    @Html.Partial("_RegistrarEnvioMedios", Model)
+</div>*@
+@using (Html.BeginForm("EvaluarMedio", "PeedMediosTBC", FormMethod.Post, new { id = "frmEvaluarEnvioMedios" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <input type="hidden" name="idInvitacionMediosTBC" id="idInvitacionMediosTBC" value='@Model.idInvitacionMediosTBC' />
+        <fieldset class="default">
+            <legend>11. CARACTERISTICAS DEL MEDIO DE CULTIVO:</legend>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.MediaTubos)
+                        <div class="input-group">
+                            <select class="form-control" id="MediaTubos" name="MediaTubos" required>
+                                <option selected>ADECUADO</option>
+                                <option>NO ADECUADO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.observacionMediaTubos)</div>
+                            <input type="text" class="form-control" id="observacionMediaTubos" name="observacionMediaTubos" placeholder="OBSERVACIONES">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.TapasEmpleadas)
+                        <div class="input-group">
+                            <select class="form-control" id="TapasEmpleadas" name="TapasEmpleadas" required>
+                                <option selected>ADECUADO</option>
+                                <option>NO ADECUADO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.observacionTapasEmpleadas)</div>
+                            <input type="text" class="form-control" id="observacionTapasEmpleadas" name="observacionTapasEmpleadas" placeholder="OBSERVACIONES">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.VolumenMedio)
+                        <div class="input-group">
+                            <select class="form-control" id="VolumenMedio" name="VolumenMedio" required>
+                                <option selected>ADECUADO</option>
+                                <option>NO ADECUADO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.observacionVolumenMedio)</div>
+                            <input type="text" class="form-control" id="observacionVolumenMedio" name="observacionVolumenMedio" placeholder="OBSERVACIONES">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.MedioDesecado)
+                        <div class="input-group">
+                            <select class="form-control" id="MedioDesecado" name="MedioDesecado" required>
+                                <option selected>ADECUADO</option>
+                                <option>NO ADECUADO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.observacionMedioDesecado)</div>
+                            <input type="text" class="form-control" id="observacionMedioDesecado" name="observacionMedioDesecado" placeholder="OBSERVACIONES">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ExcesivaHumedad)
+                        <div class="input-group">
+                            <select class="form-control" id="ExcesivaHumedad" name="ExcesivaHumedad" required>
+                                <option selected>ADECUADO</option>
+                                <option>NO ADECUADO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.observacionExcesivaHumedad)</div>
+                            <input type="text" class="form-control" id="observacionExcesivaHumedad" name="observacionExcesivaHumedad" placeholder="OBSERVACIONES">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.burbuja)
+                        <div class="input-group">
+                            <select class="form-control" id="burbuja" name="burbuja" required>
+                                <option selected>ADECUADO</option>
+                                <option>NO ADECUADO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.observacionburbuja)</div>
+                            <input type="text" class="form-control" id="observacionburbuja" name="observacionburbuja" placeholder="OBSERVACIONES">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.contaminacion)
+                        <div class="input-group">
+                            <select class="form-control" id="contaminacion" name="contaminacion" required>
+                                <option selected>ADECUADO</option>
+                                <option>NO ADECUADO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.observacioncontaminacion)</div>
+                            <input type="text" class="form-control" id="observacioncontaminacion" name="observacioncontaminacion" placeholder="OBSERVACIONES">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.colorMedio)
+                        <div class="input-group">
+                            <select class="form-control" id="colorMedio" name="colorMedio" required>
+                                <option selected>ADECUADO</option>
+                                <option>NO ADECUADO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.observacioncolorMedio)</div>
+                            <input type="text" class="form-control" id="observacioncolorMedio" name="observacioncolorMedio" placeholder="OBSERVACIONES">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.Homogeneidad)</div>
+                            <input type="text" class="form-control" id="Homogeneidad" name="Homogeneidad" placeholder="Homogeneidad">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="default">
+            <legend>12. PERSONAL ENCARGADO DEL CONTROL DE CALIDAD:</legend>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.NombresApellidos)</div>
+                            <input type="text" class="form-control" id="NombresApellidos" name="NombresApellidos" placeholder="Nombres y Apellidos">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.Cargo)</div>
+                            <input type="text" class="form-control" id="Cargo" name="Cargo" placeholder="Cargo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-addon">@Html.LabelFor(model => model.fechaProcesamiento)</div>
+                            <input type="date" class="form-control" id="fechaProcesamiento" name="fechaProcesamiento">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset> <br />
+        <br />
+        <div class="form-horizontal">
+            <div class="form-horizontal" style="align-content:center">
+                <div class="form-group">
+                    <div class="col-md-10 col-xs-offset-6">
+                        <button type="submit" class="btn btn-primary btn-sm" id="btnGrabar">
+                            GRABAR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+<div>
+    @Html.ActionLink("Back to List", "ListarEvaluacionFinalizada")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

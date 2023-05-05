@@ -141,5 +141,11 @@ namespace BusinessLayer
             }
             return new ReporteDal().ReporteMuestrasCovidINSVd(Mes, Anio, tipo, region);
         }
+        public MuestrasInsGeneral ReporteMuestrasINStotal(DateTime fechaDesde, DateTime fechaHasta)
+        {            
+            ReporteDal dal = new ReporteDal();
+            var reporte = dal.ReporteMuestrasINStotal(fechaDesde, fechaHasta);
+            return reporte;
+        }
     }
 }
