@@ -1,0 +1,59 @@
+﻿@model IEnumerable<Model.ViewData.MuestrasLaboratorioExamenEstado>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Laboratorio)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Examen)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ResultadoPendienteFinalizar)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ResultadoRechazoVerificacion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ResultadoPendienteVerificacion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ResultadoVerificado)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ResultadoPendiente)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.total)
+        </th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Laboratorio)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Examen)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ResultadoPendienteFinalizar)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ResultadoRechazoVerificacion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ResultadoPendienteVerificacion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ResultadoVerificado)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ResultadoPendiente)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.total)
+        </td>
+    </tr>
+}
+
+</table>

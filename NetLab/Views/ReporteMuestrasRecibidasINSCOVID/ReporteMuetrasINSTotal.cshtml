@@ -76,8 +76,9 @@
             {
                 <tr>
                     <td>
-
-                        @item.Laboratorio
+                        <button type="button" class="btn-link" data-toggle="collapse" data-target="#PanelLabExamen" onclick="MostrarDatosLaboratorio('@item.Laboratorio')">
+                            @item.Laboratorio
+                        </button>
                     </td>
                     <td>
                         @item.ResultadoPendiente
@@ -101,6 +102,16 @@
             }
         </tbody>
     </table>
+    <div id="PanelLabExamen" class="collapse">
+        <div class="card border-primary mb-3">
+            <div class="card-header bg-primary text-white">
+                Información de los Examens por Laboratorio
+            </div>
+            <div class="card-body" id="Divdata1">
+              
+            </div>
+        </div>
+    </div>
 }
 
 @section Scripts {
@@ -127,7 +138,28 @@
             });
             $("#datepickerHasta").kendoDatePicker({
                 culture: "es-PE"
-            });
+            });           
+           
         });
+        function MostrarDatosLaboratorio(Laboratorio) {
+            $.ajax({
+                type: "GET",
+                cache: false,
+                url: URL_BASE + "ReporteMuestrasRecibidasINSCOVID/MuestrasLaboratorioEstado",
+                data: { Laboratorio: Laboratorio },
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
+
+                    $('#Divdata1').html(result);
+                    var panel = document.getElementById("myPanel");
+                    if (panel.classList.contains("show")) {
+                        panel.classList.remove("show");
+                    } else {
+                        panel.classList.add("show");
+                    }
+
+                }
+            });
+        }
     </script>
 }

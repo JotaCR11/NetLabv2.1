@@ -190,10 +190,17 @@ namespace NetLab.Controllers
             var muestras = new ReporteBl().ReporteMuestrasINStotal(fechaDesdeA, fechaHastaA);
             if (muestras == null) return View("ReporteMuestrasINSTotal");
 
-
+            Session["ReporteMuestrasINSTotal"] = muestras;
             return View(muestras);
         }
 
+        public ActionResult MuestrasLaboratorioEstado(string Laboratorio)
+        {
+            var datosgenerales = (MuestrasInsGeneral)Session["ReporteMuestrasINSTotal"];
 
+            var info = datosgenerales.ListaMuestrasLaboratorioExamenEstado.Where(x => x.Laboratorio == Laboratorio).ToList();
+
+            return PartialView("_MuestrasLaboratorioExamenEstado", info);
+        }
     }
 }
