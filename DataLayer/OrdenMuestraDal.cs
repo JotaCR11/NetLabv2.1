@@ -2260,6 +2260,8 @@ namespace DataLayer
                 ordenRecepcion.EstadoRechazo = row["EstatusResultado"].ToString();
                 ordenRecepcion.usuario = row["UsuarioRechazo"].ToString();
 
+                ordenRecepcion.Observacion = row["Observacion"].ToString();
+
                 listaOrdenes.Add(ordenRecepcion);
             }
 

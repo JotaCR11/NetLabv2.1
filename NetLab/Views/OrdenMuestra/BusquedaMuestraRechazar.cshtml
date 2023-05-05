@@ -148,6 +148,7 @@
                 <th>ESTADO DEL RECHAZO</th>
                 <th>EXAMEN</th>
                 <th>USUARIO RECHAZO</th>
+                <th>OBSERVACION</th>
             </tr>
         </thead>
         @foreach (var item in Model)
@@ -167,6 +168,7 @@
                 <td>@Html.DisplayFor(modelItem => item.EstadoRechazo)</td>
                 <td>@Html.DisplayFor(modelItem => item.examen)</td>
                 <td>@Html.DisplayFor(modelItem => item.usuario)</td>
+                <td>@Html.DisplayFor(modelItem => item.observacionRechazoLab)</td>
             </tr>
         }
 </table>
