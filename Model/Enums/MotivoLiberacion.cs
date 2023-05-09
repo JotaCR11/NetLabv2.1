@@ -18,7 +18,7 @@ namespace Model.Enums
         TipoMuestra = 5,
         [Description("Fecha de Toma de Muestra")]
         Fecha_Muestra = 6,
-        [Description("Fecha de Recpeción Muestra")]
+        [Description("Fecha de Recepción Muestra")]
         Fecha_Recepcion = 7
     }
 }

@@ -1277,5 +1277,20 @@ namespace BusinessLayer
                 ordenDal.UpdatePaciente(idOrden, idOrdenExamen, ApellidoPaterno, ApellidoMaterno, Nombre,idUsuario,idOrdenResultado);
             }
         }
+
+        public void UpdateFechaHoraMuestra(Guid idOrdenExamen, DateTime FechaMuestra, string HoraMuestra, int idUsuarioEdicion)
+        {
+            using (var ordendal = new OrdenDal())
+            {
+                ordendal.UpdateFechaHoraMuestra(idOrdenExamen, FechaMuestra, HoraMuestra, idUsuarioEdicion);
+            }
+        }
+        public void UpdateFechaHoraRecepcionMuestra(Guid idOrdenExamen, DateTime FechaMuestra, string HoraMuestra, int idUsuarioEdicion)
+        {
+            using (var ordendal = new OrdenDal())
+            {
+                ordendal.UpdateFechaHoraRecepcionMuestra(idOrdenExamen, FechaMuestra, HoraMuestra, idUsuarioEdicion);
+            }
+        }
     }
 }

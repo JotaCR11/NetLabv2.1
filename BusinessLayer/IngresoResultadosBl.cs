@@ -380,5 +380,12 @@ namespace BusinessLayer
                 return ordenMuestraDal.GetFechaHoraMuestra(idOrdenExamen);
             }
         }
+        public OrdenMuestraRecepcion GetFechaHoraRecepcionMuestra(Guid idOrdenExamen)
+        {
+            using (var ordenMuestraDal = new OrdenMuestraDal())
+            {
+                return ordenMuestraDal.GetFechaHoraRecepcionMuestra(idOrdenExamen);
+            }
+        }
     }
 }

@@ -94,7 +94,7 @@ namespace DataLayer
                     ModificaFechaNacimiento = int.Parse(row["ModificaFechaNacimiento"].ToString()),
                     ModificaTipoMuestra = int.Parse(row["ModificaTipoMuestra"].ToString()),
                     ModificaFechaMuestra = int.Parse(row["ModificaFechaMuestra"].ToString()),
-                    ModificaFechRecepcionRom = int.Parse(row["ModificaFechaRecepcion"].ToString()),
+                    ModificaFechaRecepcionRom = int.Parse(row["ModificaFechaRecepcion"].ToString()),
                     idOrdenResultadoAnalito = row["idOrdenResultadoAnalito"].ToString(),
                 };
 
