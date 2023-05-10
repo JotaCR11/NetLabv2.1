@@ -627,7 +627,11 @@ function crearVista(rpta) {
             //contenido += "</td>";
             contenido += "<input type='text' name='ValorReferencia[]' class='form-control input ValorReferencia' value= '";
             contenido += lista[i]["ValorReferencia"] == '' ? "" : lista[i]["ValorReferencia"];
-            contenido += "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + "'></td>";
+            contenido += "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + "'";
+            if (lista[i]["ActivoValorReferencia"] == '0') {
+                contenido += " readonly";
+            }
+            contenido += "></td>";
             contenido += "</tr>";
             //}
         }
