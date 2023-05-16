@@ -481,14 +481,14 @@ Create Proc pNLS_IntegracionNeox(
      Insert into OrdenMaterial values
     (@idOrdenMaterial,@idOrden,@idOrdenMuestra,@idOrdenExamen,@idMaterial,@idEstablecimiento,1,@fechaHoy,null,1,1,0,1,1,@fechaHoy,@UsuarioUTM,null,null,1)        
       --select  top 1 * from OrdenMuestraRecepcion where 
-Insert into OrdenMuestraRecepcion values
-(@idOrdenMuestraRecepcion,@idOrden,@idOrdenMaterial,1,@fechaRecepcion,null,@idEstablecimiento,@idEstablecimiento,
-@fechaHoy,null,                  
-             @fechaRecepcion,null,@UsuarioAnalista,1,@fechaRecepcion,@UsuarioVerificador,3,6,3,1,@fechaHoy,@UsuarioUTM,null,null,null,0,null,null,null,null)         
-             --
-    --          Insert into OrdenResultadoAnalito values(    
+    Insert into OrdenMuestraRecepcion values
+    (@idOrdenMuestraRecepcion,@idOrden,@idOrdenMaterial,1,@fechaRecepcion,null,@idEstablecimiento,@idEstablecimiento,
+    @fechaHoy,null,               @fechaRecepcion,null,@UsuarioAnalista,1,@fechaRecepcion,@UsuarioVerificador,3,6,3,1,@fechaHoy,@UsuarioUTM,null,null,null,0,null,null,null,null)         
+    --
+
+    --Insert into OrdenResultadoAnalito values(    
     --@idOrdenResultadoAnalito,    
-    --@idOrdenExamen,    
+    --@idOrdenExamenxc,    
     --'0B2ABA86-10F0-42B9-90BB-B571D5BCE3FF',1,1,null,null,null,@estado,@fechaHoy,@idUsuario,null,null,null,null,null)
     --
    -- Insert into OrdenResultadoAnalito values(    
@@ -498,6 +498,17 @@ Insert into OrdenMuestraRecepcion values
    -- -----            
    --Insert into OrdenDatoClinico values(newid(),@idOrden,1005686,105,236,0,@vfechaIniSintomas,NULL,@estatus,@estado,@fechaHoy,@idUsuario,NULL,NULL,@fechaIniSintomas,@vAnioMes)                 
    --Insert into OrdenDatoClinico values(newid(),@idOrden,1005686,98, 217,0,@Gestante    ,NULL,@estatus,@estado,@fechaHoy,@idUsuario,NULL,NULL,@vGestante  ,@vAnioMes) 
+
+
+   [{"AnalitoId":"e0c68c83-d5b9-44c5-85ca-ea2b50abd36e","Id":"f9c40c80-df70-44b4-aacf-943977ecd13a","Value":"179.0","IdOrdenExamen":"97c3ca37-f823-498b-980e-1d481a419fac","IdOrdenResultadoAnalito":"f9c40c80-df70-44b4-aacf-943977ecd13a","Tipo":"inputnumber","visible":0}]
+
+   [{"AnalitoId":"b1f346d9-cf20-4876-bff9-0923cf7cc998","Id":"1be1ed04-2d60-410c-9933-e97194d862f1","Value":"74","IdOrdenExamen":"eeaf7ff6-a8d7-4c76-b106-a7dacca7c45c","IdOrdenResultadoAnalito":"1be1ed04-2d60-410c-9933-e97194d862f1","Tipo":"inputnumber","visible":0}]
+
+   [{"AnalitoId":"b2bccbea-07a9-421b-9cf1-1be781c72e16","Id":"66311704-6ac9-481c-a06f-a6cf36adae36","Value":"1.04","IdOrdenExamen":"256410fd-a3a9-4e7f-b45b-aa135059c046","IdOrdenResultadoAnalito":"66311704-6ac9-481c-a06f-a6cf36adae36","Tipo":"inputnumber","visible":0}]
+
+   [{"AnalitoId":"c9f7d71b-d957-4bd2-8455-ee3617a33c02","Id":"04fc28c6-7c08-40b3-9f81-fc665c79499b","Value":"28.7","IdOrdenExamen":"264603f0-9329-45a7-b847-ddbc4eb7df4b","IdOrdenResultadoAnalito":"04fc28c6-7c08-40b3-9f81-fc665c79499b","Tipo":"inputtext","visible":0}]
+
+   [{"AnalitoId":"b1f346d9-cf20-4876-bff9-0923cf7cc998","Id":"1b19dfd5-a5b6-402d-bbc3-93f81833a8ec","Value":"161","IdOrdenExamen":"00a48539-e02f-4201-925f-08103ef75f87","IdOrdenResultadoAnalito":"1b19dfd5-a5b6-402d-bbc3-93f81833a8ec","Tipo":"inputnumber","visible":0}]
 
 
    Create Table InterfazNeox(
