@@ -540,3 +540,20 @@ Create Proc pNLS_IntegracionNeox(
 'B291B568-A721-4AF7-B472-D244C1745F0D',
 '12033676-0869-425E-9ED2-70C21217D83C',
 'F98EA4CE-BA45-46C9-A899-F67D7DE0F47D'))
+
+
+
+
+   drop Table InterfazNeox
+   Create Table InterfazNeox(
+   id int identity(1,1),
+   trama varchar (max),
+   tramaValidada varchar (max),
+   fechaRegistro datetime DEFAULT GETDATE())
+   Drop Proc pNLI_InterfazNeox
+   Create Proc pNLI_InterfazNeox(
+   @trama  varchar(max),
+   @trama2  varchar(max))
+    As
+    Insert into InterfazNeox(trama,tramaValidada,fechaRegistro)
+    values (@trama,@trama2, getdate())
