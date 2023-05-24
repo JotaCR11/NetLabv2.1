@@ -31,14 +31,22 @@ namespace BusinessLayer
                 //}
                 
                 msg.To.Add(Destinatario);
-                if (!string.IsNullOrEmpty(ccDestinatario))
+                try
                 {
-                    msg.CC.Add(ccDestinatario);
+                    if (!string.IsNullOrEmpty(ccDestinatario))
+                    {
+                        msg.CC.Add(ccDestinatario);
+                        var cLstBcc = ccDestinatario.Split(',');
+
+                        foreach (var item in cLstBcc)
+                        {
+                            msg.Bcc.Add(item);
+                        }
+                    }
                 }
-                var cLstBcc = ccDestinatario.Split(',');
-                foreach (var item in cLstBcc)
+                catch (Exception)
                 {
-                    msg.Bcc.Add(item);
+                 //prueba de nuevo
                 }
                 
                 msg.Subject = Asunto;

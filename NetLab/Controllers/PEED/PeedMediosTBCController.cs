@@ -1,4 +1,5 @@
 ﻿using BusinessLayer;
+using Microsoft.Ajax.Utilities;
 using Model;
 using System;
 using System.Collections.Generic;
@@ -29,20 +30,26 @@ namespace NetLab.Controllers.PEED
             return RedirectToAction("Index");
         }
         [HttpPost]
-        public string RegistrarInvitacion (string idEvaluacion, string idEstablecimiento, string fechaInvitacion)
+        public string RegistrarInvitacion (string idEvaluacion, string idEstablecimiento, string fechaInvitacion, string nombreRonda)
         {
             var Establecimientos = idEstablecimiento.Split(new char[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
             foreach (var item in Establecimientos)
             {
                 if (!string.IsNullOrEmpty(item))
                 {
+                    var idInvitacion = Guid.NewGuid();
                     new PeedMediosTBCBl().InsertarInvitacion(new PeedInvitacionMediosTBC()
                     {
                         idEvaluacionMediosTBC = Guid.Parse(idEvaluacion),
-                        idInvitacionMediosTBC = Guid.NewGuid(),
+                        idInvitacionMediosTBC = idInvitacion,
                         idEstablecimiento = int.Parse(item),
                         fechaEnvioInvitacion = DateTime.Parse(fechaInvitacion),
-                        IdUsuarioRegistro = Logueado.idUsuario,
+                        IdUsuarioRegistro = Logueado.idUsuario
+                    });
+                    new PeedMediosTBCBl().InsertarEnvioMedios1(new PeedEnvioMediosTBC()
+                    {
+                        idInvitacionMediosTBC = idInvitacion,
+                        IdUsuarioRegistro = Logueado.idUsuario
                     });
                 }                
             }
@@ -57,19 +64,19 @@ namespace NetLab.Controllers.PEED
             EnvioCorreo ec = new EnvioCorreo();
             invitados.ForEach(x =>
             {
-                ec.EnviarCorreo(x.CorreoContacto, "Invitación Medios TBC", "Invitación");
+                ec.EnviarCorreo(x.CorreoContacto, "Invitación Medios TBC",
+                    "Estimado(a) usuario: " + x.NombreUsuario + "<br/>" + "Ha sido invitado para la ronda: " + nombreRonda +
+                                " de la Evaluación de Cultivos de Medios INS, para mayor detalle revisar la bandeja de invitaciones en Netlabv2." + "<br/> <br/>" +
+                                "https://netlabv2.ins.gob.pe/");
             });
-
+                
             return "ok";
         }
         [HttpGet]
         public ActionResult RegistrarMedios(string idInvitacionMediosTBC)
         {
-            var a = new PeedEnvioMediosTBC()
-            {
-                idInvitacionMediosTBC = Guid.Parse(idInvitacionMediosTBC)
-            };
-            return PartialView("_RegistrarEnvioMedios", a ) ;
+            //Enviar si existe datos registrado por invitacion
+            return PartialView("_RegistrarEnvioMedios", new PeedMediosTBCBl().ObtenerInvitacionbyIdInvitacion(Guid.Parse(idInvitacionMediosTBC)));
         }
         [HttpGet]
         public ActionResult CargarResponderInvitacion(Guid idInvitacion, string ronda)
@@ -91,6 +98,29 @@ namespace NetLab.Controllers.PEED
 
             new PeedMediosTBCBl().ResponderInvitacion(objeto);
             return RedirectToAction("ListarInvitacion");
+        }
+        [HttpPost]
+        public ActionResult RegistrarEvaluacion(PeedEnvioMediosTBC xPeedEnvioMediosTBC)
+        {
+            new PeedMediosTBCBl().InsertarEnvioMedios(xPeedEnvioMediosTBC);
+            return RedirectToAction("ListarInvitacion");
+        }
+        [HttpPost]
+        public string FinalizarRegistro(string idInvitacion)
+        {
+            new PeedMediosTBCBl().FinalizarRegistroMediosTBC(Guid.Parse(idInvitacion));
+            return "ok";
+        }
+        [HttpGet]
+        public ActionResult EvaluarMedios(string idInvitacionMediosTBC)
+        {
+            //Enviar si existe datos registrado por invitacion
+            var r = new PeedMediosTBCBl().ObtenerInvitacionbyIdInvitacion(Guid.Parse(idInvitacionMediosTBC));
+            return PartialView("_EvaluarEnvioMedios", new PeedEvaluarMediosTBC());
+        }
+        public ActionResult ListarInvitacionFinalizada()
+        {
+            return View("ListarEvaluacionFinalizada", new PeedMediosTBCBl().obtenerInvitacionesPeedMediosTBCFinalizado().OrderBy(x => x.Ronda).ToList());
         }
     }
 }
