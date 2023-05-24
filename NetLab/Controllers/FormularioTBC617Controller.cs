@@ -54,7 +54,7 @@ namespace NetLab.Controllers
             ViewBag.codigoOrden = codigoOrden;
             ViewBag.nroOficio = nroOficio;
 
-            return View(GetOrdenTuberculosisFor617s(fechaDesdeA, fechaHastaA, codigoOrden, codigoMuestra, nroOficio));
+            return View(GetOrdenTuberculosisFor617s(fechaDesdeA, fechaHastaA, codigoMuestra, codigoOrden, nroOficio));
         }
 
         public List<ordenTuberculosisFor617> GetOrdenTuberculosisFor617s(DateTime fechaDesde, DateTime fechaHasta,string codigoMuestra,string codigoOrden, string nroOficio)
@@ -64,7 +64,14 @@ namespace NetLab.Controllers
         public ActionResult NuevoRegistro(string codigoMuestra)
         {
             //Lanzar busqueda con el codigod muetra ingresado.
-            return PartialView("_RegistroFOR617", new FormularioTBC617Bl().GetordenTuberculosisFor617byCodigoMuestra(codigoMuestra));
+            var listDato = new DatoAdicional();
+            var data = new FormularioTBC617Bl().GetordenTuberculosisFor617byCodigoMuestra(codigoMuestra);
+            var criteriorechazo = listDato.ListaCriterioRechazo().ToList();
+            criteriorechazo.ForEach(c => c.Selected = c.Value == data.criterioRechazo);
+            ViewBag.perfilResisitencia = listDato.ListaResistencia().ToList();
+            ViewBag.LstcriterioRechazo = listDato.ListaCriterioRechazo().ToList();
+            ViewBag.LstresultadoEvaluacion = listDato.ListaResultadoEvaluacion().ToList();
+            return PartialView("_RegistroFOR617", data);
         }
         [HttpPost]
         public ActionResult RegistroTbc617(ordenTuberculosisFor617 xordenTuberculosisFor617)
@@ -74,7 +81,7 @@ namespace NetLab.Controllers
 
             var fechaDesdeCriteria = string.Empty;
             var fechaHastaCriteria = string.Empty;
-
+            var listDato = new DatoAdicional();
             if (!fechaDesdeCriteria.Equals(""))
                 fechaDesdeA = DateTime.Parse(fechaDesdeCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
             if (!fechaHastaCriteria.Equals(""))
@@ -82,10 +89,16 @@ namespace NetLab.Controllers
 
             xordenTuberculosisFor617.IdUsuarioRegistro = Logueado.idUsuario;
             xordenTuberculosisFor617.responsableEvaluacion = Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno;
-
+            //ViewBag.perfilResisitencia = listDato.ListaResistencia().ToList();
+            //ViewBag.criterioRechazo = listDato.ListaCriterioRechazo().ToList();
+            //ViewBag.resultadoEvaluacion = listDato.ListaResultadoEvaluacion().ToList();
             new FormularioTBC617Bl().RegistrarFOR617(xordenTuberculosisFor617);
 
             return View("Index",GetOrdenTuberculosisFor617s(fechaDesdeA, fechaHastaA, "", xordenTuberculosisFor617.codigoMuestra, ""));
+        }
+        public ActionResult VerHistorialMuestra(string codigoMuestra)
+        {
+            return PartialView("_HistorialMuestra",new FormularioTBC617Bl().GetordenTuberculosisFor617Historial(codigoMuestra));
         }
     }
 }

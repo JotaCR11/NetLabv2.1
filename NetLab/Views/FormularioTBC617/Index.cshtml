@@ -81,6 +81,7 @@
         <table id="dtOrdenIngresada" class="table">
             <thead>
                 <tr>
+                    <th scope="col">Historial</th>
                     <th scope="col">Nro de Dias trancurridos (Rom-Lab) </th>
                     <th scope="col">Fecha Envío de Rom al Lab</th>
                     <th scope="col">Código Orden</th>
@@ -98,11 +99,11 @@
             @foreach (var item in Model)
             {               
                 <tr>
-                    @*<td>
-                        <button type="button" class="btn btn-primary" onclick="Editar('@item.idOrdenTuberculosis')" data-toggle="modal" data-target="#Editar">
-                            Editar
+                    <td>
+                        <button type="button" class="btn btn-primary" onclick="VerHistorial('@item.codigoMuestra')" data-toggle="modal" data-target="#historial">
+                            Ver historial
                         </button>
-                    </td>*@
+                    </td>
                     <td align="center">
                         @Html.DisplayFor(modelItem => item.diasRecepcionLab)
                         @if (item.diasRecepcionLab > 4)
@@ -219,7 +220,7 @@ else
         </div>
     </div>
 </div>
-<div class="modal Adapterscreen-modal fade" id="NuevoRegistro" tabindex="-1" role="dialog" aria-hidden="true">
+<div class="modal Adapterscreen-modal fade" id="historial" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" style="width:55%;">
         <div class="modal-content modal-dialog-centered" role="document">
 
@@ -230,7 +231,7 @@ else
             </div>
 
             <!-- Modal body -->
-            <div id="DatoMuestra" class="modal-body">
+            <div id="DatoMuestrahistorial" class="modal-body">
 
             </div>
 
@@ -312,7 +313,7 @@ else
                     success: function (result) {
                         if (!result) {
                             jConfirm('El codigo de muestra ' + $("#codigoMuestra").val() + ' no ha sido registrado.', 'Continuar', function (r) {
-                                location.reload(true);
+                                //location.reload(true);
                             });
                         }
                         else {
@@ -326,7 +327,7 @@ else
             }
             else {
                 jAlert('El codigo de muestra es obligatorio.');
-                location.reload(true);
+                //location.reload(true);
             }
         }
         function OnFechaInicioSintomasChange(control) {
@@ -350,6 +351,24 @@ else
             }
 
             return true;
+        }
+        function VerHistorial(codigoMuestra) {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "FormularioTBC617/VerHistorialMuestra",
+                data: { codigoMuestra: codigoMuestra },
+                success: function (result) {
+
+                    $('#DatoMuestrahistorial').html(result);
+                    $('#dthistorial').DataTable({
+                        "scrollY": "560px",
+                        "scrollX": "100%",
+                        "scrollCollapse": true
+                    });
+                    $('.dataTables_length').addClass('bs-select');
+                }
+            });
         }
     </script>
 }
