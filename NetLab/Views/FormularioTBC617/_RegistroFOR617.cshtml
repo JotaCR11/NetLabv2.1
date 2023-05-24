@@ -18,7 +18,7 @@
 
 @using (Html.BeginForm("RegistroTbc617", "FormularioTBC617", FormMethod.Post))
 {
-    @Html.AntiForgeryToken()
+    @*@Html.AntiForgeryToken()*@
     if (Model != null)
     {
         <input type="hidden" name="idOrden" id="idOrden" value='@Model.idOrden' />
@@ -115,10 +115,16 @@
             @Html.Label("Fecha de Entrega", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-2">
                 <input type="date" name="fechaEntregaRomLab" id="fechaEntregaRomLab" class="max-today" />
+                <label>
+                    @Html.DisplayFor(model => model.fechaEntregaRomLab)
+                </label>
             </div>
             @Html.Label("Fecha de Siembra", htmlAttributes: new { @class = "control-label col-md-2 " })
             <div class="col-md-2">
                 <input type="date" name="fechaSiembra" id="fechaSiembra" class="max-today" />
+                <label>
+                    @Html.DisplayFor(model => model.fechaSiembra)
+                </label>
             </div>
 
         </div>
@@ -126,70 +132,63 @@
         <div class="form-group">
             @Html.Label("Calidad de la Muestra", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-2">
-                <input type="text" name="calidadMuestra" id="calidadMuestra" class="form-control" />
+                <input type="text" name="calidadMuestra" id="calidadMuestra" class="form-control" value='@Model.calidadMuestra' />
             </div>
             @Html.Label("Volumen de la Muestra", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-2">
-                <input type="text" name="volumenMuestra" id="volumenMuestra" class="form-control" />
+                <input type="text" name="volumenMuestra" id="volumenMuestra" class="form-control" value='@Model.volumenMuestra' />
             </div>
         </div>
         @*<div class="form-group">
-            @Html.Label("Responsable de la Evaluación", htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                <input type="text" name="responsableEval" id="responsableEval" class="form-control" />
-            </div>
-        </div>*@
+                @Html.Label("Responsable de la Evaluación", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    <input type="text" name="responsableEval" id="responsableEval" class="form-control" />
+                </div>
+            </div>*@
 
         <div class="form-group">
             @Html.Label("Caracteristicas del Cultivo", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                <input type="text" name="caracteristicasCultivo" id="caracteristicasCultivo" class="form-control" />
+                <input type="text" name="caracteristicasCultivo" id="caracteristicasCultivo" class="form-control" value='@Model.caracteristicasCultivo' />
             </div>
         </div>
         <div class="form-group">
             @Html.Label("Grado de Positividad en Escala de Cruces", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownListFor(model => model.crecimiento, (List<SelectListItem>)ViewBag.crecimienito, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
-
-                <input type="text" name="crecimiento" id="crecimiento" class="form-control" />
+                <input type="text" name="crecimiento" id="crecimiento" class="form-control" value='@Model.crecimiento' />
             </div>
         </div>
         <div class="form-group">
             @Html.Label("Perfil de Resistencia", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.DropDownListFor(model => model.perfilResistencia, (List<SelectListItem>)ViewBag.perfilResisitencia, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
-
-                        <input type="text" name="perfilResistencia" id="perfilResistencia" class="form-control" />
-                    </div>
+           </div>
         </div>
-
         <div class="form-group">
             @Html.Label("Criterio de Rechazo", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownListFor(model => model.criterioRechazo, (List<SelectListItem>)ViewBag.criterioRechazo, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
-                <input type="text" name="criterioRechazo" id="criterioRechazo" class="form-control" />
+                @Html.DropDownListFor(model => model.criterioRechazo, (List<SelectListItem>)ViewBag.LstcriterioRechazo, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })                
             </div>
         </div>
 
         <div class="form-group">
             @Html.Label("Resultado de la Evaluación", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownListFor(model => model.resultadoEvaluacion, (List<SelectListItem>)ViewBag.resultadoEvaluacion, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
-                <input type="text" name="resultadoEvaluacion" id="resultadoEvaluacion" class="form-control" />
+                @Html.DropDownListFor(model => model.resultadoEvaluacion, (List<SelectListItem>)ViewBag.LstresultadoEvaluacion, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })                
             </div>
         </div>
 
         <div class="form-group">
             @Html.Label("Observación 1", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                <input type="text" name="Observacion1" id="Observacion1" class="form-control" />
+                <input type="text" name="Observacion1" id="Observacion1" class="form-control" value='@Model.observacion1' />
             </div>
         </div>
 
         <div class="form-group">
             @Html.Label("Observación 2", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                <input type="text" name="Observacion2" id="Observacion2" class="form-control" />
+                <input type="text" name="Observacion2" id="Observacion2" class="form-control" value='@Model.observacion2'/>                
             </div>
         </div>
 
