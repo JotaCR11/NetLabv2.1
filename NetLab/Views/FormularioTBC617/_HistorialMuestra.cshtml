@@ -1,0 +1,171 @@
+﻿@model List<Model.ordenTuberculosisFor617>
+
+
+<table class="table" id="dthistorial">
+    <thead>
+        <tr>
+            <th>
+                Usuario Registro
+            </th>
+            <th>
+                Fecha Registro
+            </th>
+            <th>
+                Codigo Orden
+            </th>
+            <th>
+                Codigo Muestra
+            </th>
+            <th>
+                Establecimiento de Procedencia
+            </th>
+            <th>
+                Nro Oficio
+            </th>
+            <th>
+                Tipo Muestra Recepcionada
+            </th>
+            <th>
+                Nombre Examen
+            </th>
+            <th>
+                Fecha de Recepción Rom
+            </th>
+            <th>
+                Fecha de Evalucación INS
+            </th>
+            <th>
+                Fecha de Obtención
+            </th>
+            <th>
+                Fecha de Entrega del Rom al Laboratorio
+            </th>
+            <th>
+                Responsable de la Evaluación
+            </th>
+            <th>
+                Calidad de la Muestra
+            </th>
+            <th>
+                Volumnen de la Muestra
+            </th>
+            <th>
+                Caracteristicas del Cultivo
+            </th>
+            <th>
+                Fecha de Siembra
+            </th>
+            <th>
+                Perfil de Resistencia
+            </th>
+            <th>
+                Criterio de Rechazo
+            </th>
+            <th>
+                Resultado de la Evaluación
+            </th>
+            <th>
+                Observacion 1
+            </th>
+            <th>
+                Observacion 2
+            </th>
+            <th>
+                Baciloscopia
+            </th>
+            <th>
+                Antecente del paciente
+            </th>
+            <th>
+                Tipo de Muestra Primaria
+            </th>
+            <th>
+                Crecimiento del Cultivo
+            </th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Usuario)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.fechaRegistro)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.codigoOrden)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.codigoMuestra)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EstablecimientoProcedencia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.nroOficio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TipoMuestraRecepcionada)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Examen)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.strfechaRecepcionRom)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.fechaEvaluacionINS)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.strfechaObtencion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.strfechaEntregaRomLab)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.responsableEvaluacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.calidadMuestra)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.volumenMuestra)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.caracteristicasCultivo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.fechaSiembra)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.perfilResistencia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.criterioRechazo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.resultadoEvaluacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.observacion1)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.observacion2)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Baciloscopia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AntecedentePaciente)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MuestraPrimaria)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.crecimiento)
+            </td>
+        </tr>
+    }
+
+</table>

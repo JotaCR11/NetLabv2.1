@@ -6432,6 +6432,7 @@
     <Content Include="Views\FormularioTBC617\_RegistroFOR617.cshtml" />
     <Content Include="Views\PeedMediosTBC\_ResponderInvitacion.cshtml" />
     <Content Include="Views\OrdenCovid\DengueRespuestaRapida.cshtml" />
+    <Content Include="Views\FormularioTBC617\_HistorialMuestra.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
