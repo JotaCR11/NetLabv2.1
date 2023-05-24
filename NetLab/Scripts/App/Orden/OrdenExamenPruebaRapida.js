@@ -297,7 +297,7 @@ $(document).ready(function () {
                         contentType: "application/json; charset=utf-8",
                         success: function () {
                             actualizarCabecera();
-                            verDetalle();
+                            //verDetalle();
                             jAlert("Los resultados se han registrado y finalizado satisfactoriamante.", "Aviso", function () {
                                 $.ajax({
                                     type: "POST",
