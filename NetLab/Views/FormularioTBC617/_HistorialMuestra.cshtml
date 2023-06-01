@@ -56,6 +56,9 @@
                 Fecha de Siembra
             </th>
             <th>
+                Examen Perfil
+            </th>
+            <th>
                 Perfil de Resistencia
             </th>
             <th>
@@ -88,10 +91,10 @@
     {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.Usuario)
+                @Html.DisplayFor(modelItem => item.strUsuario)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.fechaRegistro)
+                @Html.DisplayFor(modelItem => item.strfechaRegistro)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.codigoOrden)
@@ -137,6 +140,9 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.fechaSiembra)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ExamenAdicional)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.perfilResistencia)

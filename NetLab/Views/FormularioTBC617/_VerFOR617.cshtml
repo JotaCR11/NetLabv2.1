@@ -1,0 +1,213 @@
+﻿@model Model.ordenTuberculosisFor617
+
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+@*@Html.AntiForgeryToken()*@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-4">
+            <label>Codigo de Orden</label><br />
+            <label>
+                @Html.DisplayFor(model => model.codigoOrden)
+            </label>
+        </div>
+        <div class="col-sm-4">
+            <label>EESS/LAB de Origen</label><br />
+            <label>
+                @Html.DisplayFor(model => model.EstablecimientoProcedencia)
+            </label>
+        </div>
+        <div class="col-sm-4">
+            <label>Nro Oficio</label><br />
+            <label>
+                @Html.DisplayFor(model => model.nroOficio)
+            </label>
+        </div>
+    </div>
+</div>
+<br />
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label>Tipo Muestra Recepcionada</label><br />
+                <label>
+                    @Html.DisplayFor(model => model.TipoMuestraRecepcionada)
+                </label>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label>Tipo Muestra Primaria</label><br />
+                <label>
+                    @Html.DisplayFor(model => model.MuestraPrimaria)
+                </label>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label>Baciloscopia</label><br />
+                <label>
+                    @Html.DisplayFor(model => model.Baciloscopia)
+                </label>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label>Fecha Recepción ROM INS</label><br />
+                <label>
+                    @Html.DisplayFor(model => model.strfechaRecepcionRom)
+                </label>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label>Fecha Obtención de Muestra</label><br />
+                <label>
+                    @Html.DisplayFor(model => model.strfechaObtencion)
+                </label>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label>Antecedentes del Paciente</label><br />
+                <label>
+                    @Html.DisplayFor(model => model.AntecedentePaciente)
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="form-group">
+                <label>Examen</label><br />
+                <label>
+                    @Html.DisplayFor(model => model.Examen)
+                </label>                
+                @*<span>@Model.Examen</span>*@
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="form-horizontal">
+    <h4>FOR 617</h4>
+    <hr />
+    <div class="form-group">
+        @Html.Label("Fecha de Entrega", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-2">
+            <label>
+                @Html.DisplayFor(model => model.fechaEntregaRomLab)
+            </label>
+        </div>
+        @Html.Label("Fecha de Siembra", htmlAttributes: new { @class = "control-label col-md-2 " })
+        <div class="col-md-2">
+            <label>
+                @Html.DisplayFor(model => model.fechaSiembra)
+            </label>
+        </div>
+
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Calidad de la Muestra", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-2">
+            <label>
+                @Html.DisplayFor(model => model.calidadMuestra)
+            </label>
+        </div>
+        @Html.Label("Volumen de la Muestra", htmlAttributes: new { @class = "control-label col-md-2" })
+    <div class="col-md-2">
+        <label>
+            @Html.DisplayFor(model => model.volumenMuestra)
+        </label>
+            </div>
+    </div>
+    @*<div class="form-group">
+            @Html.Label("Responsable de la Evaluación", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="text" name="responsableEval" id="responsableEval" class="form-control" />
+            </div>
+        </div>*@
+
+    <div class="form-group">
+        @Html.Label("Caracteristicas del Cultivo", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <label>
+                @Html.DisplayFor(model => model.caracteristicasCultivo)
+            </label>
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.Label("Grado de Positividad en Escala de Cruces", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <label>
+                @Html.DisplayFor(model => model.crecimiento)
+            </label>
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.Label("Examen Perfil", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <label>
+                @Html.DisplayFor(model => model.ExamenAdicional)
+            </label>
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.Label("Perfil de Resistencia", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <label>
+                @Html.DisplayFor(model => model.perfilResistencia)
+            </label>
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.Label("Criterio de Rechazo", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <label>
+                @Html.DisplayFor(model => model.criterioRechazo)
+            </label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Resultado de la Evaluación", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <label>
+                @Html.DisplayFor(model => model.resultadoEvaluacion)
+            </label>
+
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Observación 1", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <label>
+                @Html.DisplayFor(model => model.observacion1)
+            </label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Observación 2", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <label>
+                @Html.DisplayFor(model => model.observacion2)
+            </label>            
+        </div>
+    </div>
+
+</div>
