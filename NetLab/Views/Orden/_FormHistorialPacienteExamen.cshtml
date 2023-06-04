@@ -1,0 +1,45 @@
+﻿@model List<Model.HistorialPaciente>
+
+@using NetLab.Helpers;
+
+@Html.AntiForgeryToken()
+
+@if (Model != null && Model.Count() > 0)
+{
+  <table id="dtHistorialPaciente" class="table">
+      <thead>
+          <tr>
+              <th scope="col">codigo Orden </th>
+              <th scope="col">Establecimiento Origen</th>
+              <th scope="col">fecha Registro</th>
+              <th scope="col">fecha Colección</th>
+              <th scope="col">Examen</th>
+          </tr>
+      </thead>
+      @foreach (var item in Model)
+      {
+          <tr>
+              <td align="center">
+                  @Html.DisplayFor(modelItem => item.codigoOrden)
+              </td>
+              <td align="center">
+                  @Html.DisplayFor(modelItem => item.Establecimiento)
+              </td>
+              <td align="center">
+                  @Html.DisplayFor(modelItem => item.fechaRegistro)
+              </td>
+              <td align="center">
+                  @Html.DisplayFor(modelItem => item.fechaColeccion)
+              </td>
+              <td align="center">
+                  @Html.DisplayFor(modelItem => item.nombreExamen)
+              </td>
+          </tr>
+      }
+
+  </table>
+}
+else
+{
+    @Html.EmptyTable()
+}

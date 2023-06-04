@@ -102,7 +102,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand2, "nroOficio", nroOficio);
             ExecuteNonQuery(objCommand2);
 
-        } 
+        }
         /// <summary>
         /// Descripción: Metodo para registrar Nuevo examene ANALISTA.
         /// enlazado con el metodo InsertarOrden
@@ -1013,7 +1013,7 @@ namespace DataLayer
             #region DatosClinicos
             var ordenexamen = orden.ordenExamenList.FirstOrDefault();
             var listaCategoriaDatos = GetCategoriaByEnfermedad(ordenexamen.Enfermedad.idEnfermedad, orden.Proyecto.IdProyecto, ordenexamen.Examen.idExamen.ToString());
-            
+
             int idListaDato = 0;
             List<ListaDato> listaDatoList = new List<ListaDato>();
 
@@ -1098,7 +1098,7 @@ namespace DataLayer
             }
 
             List<OrdenDatoClinico> todosODC = new List<OrdenDatoClinico>();
-            foreach (var item in listaCategoriaDatos.SelectMany(x=> x.OrdenDatoClinicoList))
+            foreach (var item in listaCategoriaDatos.SelectMany(x => x.OrdenDatoClinicoList))
             {
                 var odc = new OrdenDatoClinico
                 {
@@ -1114,7 +1114,7 @@ namespace DataLayer
                     idCategoriaDato = item.idCategoriaDato
                 };
 
-                if (categoriaDato != null && categoriaDato.OrdenDatoClinicoList.Any() && categoriaDato.OrdenDatoClinicoList.Any(x=> x.Dato.IdDato == odc.Dato.IdDato))
+                if (categoriaDato != null && categoriaDato.OrdenDatoClinicoList.Any() && categoriaDato.OrdenDatoClinicoList.Any(x => x.Dato.IdDato == odc.Dato.IdDato))
                 {
                     var i = categoriaDato.OrdenDatoClinicoList.First(x => x.Dato.IdDato == odc.Dato.IdDato);
                     odc.noPrecisa = i.noPrecisa;
@@ -1131,7 +1131,7 @@ namespace DataLayer
             }
             else
             {
-                orden.enfermedadList = todosODC.Select(x => x.Enfermedad).GroupBy(g=> g.idEnfermedad).Select(x=> x.First()).ToList();
+                orden.enfermedadList = todosODC.Select(x => x.Enfermedad).GroupBy(g => g.idEnfermedad).Select(x => x.First()).ToList();
 
                 orden.enfermedadList.ForEach(x =>
                 {
@@ -1878,7 +1878,7 @@ namespace DataLayer
                                 obj.DistActualPaciente = reader["DistPacActual"].ToString();
 
                                 obj.celular2 = reader["celular2"].ToString();
-                                obj.telefono= reader["telefonoFijo"].ToString();
+                                obj.telefono = reader["telefonoFijo"].ToString();
 
                                 obj.direccionReniec = reader["DireccionReniecPaciente"].ToString();
                                 obj.ConObservacion = reader["Observacion"].ToString();
@@ -3226,7 +3226,7 @@ namespace DataLayer
                         {
                             while (reader.Read())
                             {
-                                var obj = new ConsultaDatosOCI();                                
+                                var obj = new ConsultaDatosOCI();
 
                                 obj.fechaColeccion = reader["fechaColeccion"] == DBNull.Value ? "" : Convert.ToDateTime(reader["fechaColeccion"]).ToShortDateString();
                                 obj.fechaSolicitud = reader["fechaSolicitud"] == DBNull.Value ? "" : Convert.ToDateTime(reader["fechaSolicitud"]).ToShortDateString();
@@ -3234,7 +3234,7 @@ namespace DataLayer
                                 obj.EstablecimientoDestino = reader["EstablecimientoDestino"] == DBNull.Value ? "" : reader["EstablecimientoDestino"].ToString();
                                 obj.TipoMuestra = reader["TipoMuestra"] == DBNull.Value ? "" : reader["TipoMuestra"].ToString();
                                 obj.nombreExamen = reader["nombreExamen"] == DBNull.Value ? "" : reader["nombreExamen"].ToString();
-                                obj.FechaRecepcionROM = reader["FechaRecepcionROM"] == DBNull.Value || reader["FechaRecepcionROM"].ToString()  == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaRecepcionROM"]).ToShortDateString();
+                                obj.FechaRecepcionROM = reader["FechaRecepcionROM"] == DBNull.Value || reader["FechaRecepcionROM"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaRecepcionROM"]).ToShortDateString();
                                 obj.codigoMuestra = reader["codigoMuestra"] == DBNull.Value ? "" : reader["codigoMuestra"].ToString();
                                 obj.FechaRecepcionLAB = reader["FechaRecepcionLAB"] == DBNull.Value || reader["FechaRecepcionLAB"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaRecepcionLAB"]).ToShortDateString();
                                 obj.fechaVerificacion = reader["fechaVerificacion"] == DBNull.Value || reader["fechaVerificacion"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["fechaVerificacion"]).ToShortDateString();
@@ -3697,7 +3697,7 @@ namespace DataLayer
             using (var datoClinicoDal = new DatoClinicoDal())
             {
                 var datos = datoClinicoDal.GetDatoByCategoria(idCategoria, idExamen);
-                
+
                 datos.ForEach(d => d.ListaDato = GetLista(d.IdListaDato));
 
                 List<OrdenDatoClinico> ordenDatoClinicoList = new List<OrdenDatoClinico>();
@@ -3820,6 +3820,39 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "Nombre", Nombre);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             ExecuteNonQuery(objCommand);
+        }
+        public List<HistorialPaciente> HistorialPacientebyExamen(Guid idPaciente, int idEnfermedad,
+            Guid idExamen)
+        {
+            var Lista = new List<HistorialPaciente>();
+
+            try
+            {
+                var objCommand = GetSqlCommand("pNLS_HistorialPacientebyExamen");
+                InputParameterAdd.Guid(objCommand, "idPaciente", idPaciente);
+                InputParameterAdd.Int(objCommand, "idEnfermedad", idEnfermedad);
+                InputParameterAdd.Guid(objCommand, "idExamen", idExamen);
+                DataTable dataTable = Execute(objCommand);
+                foreach (DataRow row in dataTable.Rows)
+                {
+                    HistorialPaciente x = new HistorialPaciente()
+                    {
+                        codigoOrden = Converter.GetString(row, "codigoOrden"),
+                        fechaRegistro = Converter.GetString(row, "fechaRegistro"),
+                        fechaColeccion = Converter.GetString(row, "fechaColeccion"),
+                        nombreExamen = Converter.GetString(row, "Examen"),
+                        Establecimiento= Converter.GetString(row, "Establecimiento")
+                    };
+                    Lista.Add(x);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return Lista;
         }
     }
 }

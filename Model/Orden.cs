@@ -181,4 +181,13 @@ namespace Model
         public OrdenMaterial ordenMaterial { get; set; }
         public int idUsuarioLogin { get; set; }
     }
+    [Serializable]
+    public class HistorialPaciente
+    {
+        public string codigoOrden { get; set; }
+        public string fechaRegistro { get; set; }
+        public string fechaColeccion { get; set; }
+        public string nombreExamen { get; set; }
+        public string Establecimiento{ get; set; }
+    }
 }

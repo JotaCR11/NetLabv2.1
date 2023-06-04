@@ -749,14 +749,15 @@ namespace NetLab.Controllers
                 var ordenDal = new OrdenDal();
                 var nroMuestra = 0;
                 string idPaciente = Session["idPaciente"].ToString();
+                
                 nroMuestra = ordenDal.GetNumeroExamenByMuestra(Guid.Parse(idPaciente), idEnfermedad, idTipoMuestra, Guid.Parse(idExamen));
-
+                ordenExamen.nroMuestra = nroMuestra;
+                ordenExamen.idPaciente = idPaciente;
                 /***********************************************************************************************/
                 if (ordenMuestra == null)
                 {
                     ordenMuestra = new OrdenMuestra
                     {
-
                         idOrdenMuestra = Guid.NewGuid(),
                         MuestraCodificacion = new MuestraCodificacion(),
                         TipoMuestra = tipoMuestra,
@@ -4373,6 +4374,11 @@ namespace NetLab.Controllers
             var bl = new TipoMuestraBl();
             return Json(bl.GetTiposMuestraByIdExamen(Guid.Parse(idExamen)), JsonRequestBehavior.AllowGet);
         }
-
+        
+        public ActionResult ShowHistorialExamenPaciente(string idPaciente, int idEnfermedad, string idExamen)
+        {
+            var ListaDatos = new OrdenBl().HistorialPacientebyExamen(Guid.Parse(idPaciente), idEnfermedad, Guid.Parse(idExamen));
+            return PartialView("_FormHistorialPacienteExamen", ListaDatos);
+        }
     }
 }

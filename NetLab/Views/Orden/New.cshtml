@@ -795,6 +795,7 @@
     </div>
     <div id="divTblMultiple" style="display: none">
     </div>
+
 }
 
 @section Scripts {
@@ -816,6 +817,7 @@
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Ubigeo.js?updated={0}", new Random().Next(0, 999))))
 
     <script type="text/javascript">
+        
         function mostrarConfirmacion() {
             var ordenExistente = '@ViewBag.OrdenExistente'; //$("#ordenExistente").val();
             if (ordenExistente == 'true' || ordenExistente == 'True') {

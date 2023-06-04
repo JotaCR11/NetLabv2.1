@@ -1433,3 +1433,14 @@ $("#btnFinalizarOrden").click(function (e) {
     }
     return ok;
 });
+
+function btnShowPopupHistorialExamenPaciente(idPaciente, idEnfermedad, idExamen) {
+    alert(idPaciente);
+    alert(idExamen);
+    alert(idEnfermedad);
+}
+$('body').on('click', '#btnHistorialPaciente', function (e,i) {
+    e.preventDefault();
+
+    alert(i);
+});
