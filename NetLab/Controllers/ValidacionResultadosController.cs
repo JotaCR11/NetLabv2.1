@@ -126,35 +126,36 @@ namespace NetLab.Controllers
                 var sEnfermedad = String.IsNullOrEmpty(idEnfermedadFiltro) || idEnfermedadFiltro == "" ? "0" : idEnfermedadFiltro;
                 var sExamen = String.IsNullOrEmpty(hdnExamen) || hdnExamen == "" ? Guid.Empty : Guid.Parse(hdnExamen);
 
+                ViewBag.ExamenFiltro = ExamenFiltro;
+                ViewBag.idExamenFiltro = hdnExamen;
+                var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
+                ViewBag.MotivosLiberacion = lista;
                 var validaResultBl = new ValidaResultBl();
                 var validaciones = validaResultBl.GetValidaciones(Logueado.idUsuario, fechaRegistro, codigoOrdenF,
                     fechaDesdeA, fechaHastaA, nroOficioA, nroDocumentoA, EstablecimientoSeleccionado.IdEstablecimiento, int.Parse(estadoResultado), int.Parse(sEnfermedad), sExamen);
+
+                Session["validaciones"] = validaciones;
 
                 if (validaciones == null)
                 {
                     validaciones = new List<ValidaResult>();
                 }
-
                 ViewBag.TotalRegistros = validaciones == null ? 0 : validaciones.Count;
                 int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? validaciones.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
 
                 ViewBag.MostrarMensaje = validaciones.Count > maximaCantidadFilas;
 
-                ViewBag.ExamenFiltro = ExamenFiltro;
-                ViewBag.idExamenFiltro = hdnExamen;
-                Session["validaciones"] = validaciones;
-                var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
-                ViewBag.MotivosLiberacion = lista;
                 return View(validaciones.Take(maximaCantidadFilas).ToList());
                 //return View(validaciones);
             }
             catch (Exception ex)
             {
                 string test = ex.Message;
-                var usuariobl = new UsuarioBl();
-                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-4-Index-post");
-                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+                //var usuariobl = new UsuarioBl();
+                //usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-4-Index-post");
+                
             }
+            return View();
         }
 
         /// <summary>

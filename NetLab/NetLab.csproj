@@ -6436,6 +6436,7 @@
     <Content Include="Views\PeedMediosTBC\_ResponderInvitacion.cshtml" />
     <Content Include="Views\PeedMediosTBC\ListarEvaluacionFinalizada.cshtml" />
     <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\_MuestrasLaboratorioExamenEstado.cshtml" />
+    <Content Include="Views\ValidacionResultados\_ResultadoDetalle.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

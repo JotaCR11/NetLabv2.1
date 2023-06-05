@@ -185,6 +185,8 @@
                     <thead>
                         <tr>
                             <th>Todos Conforme<input type="checkbox" name="chkAll" id="chkAll" /></th>
+                            <th>Dias Máx.</th>
+                            <th>Tiempo(dias)</th>
                             <th>Ficha</th>
                             <th>Estado</th>
                             <th>Conforme/No Conforme</th>
@@ -193,13 +195,14 @@
                             <th>Código de Orden</th>
                             <th>Código de Muestra - Código Lineal</th>
                             <th>Examen</th>
-                            <th>Descripción</th>
+                            @*<th>Descripción</th>*@
                             <th>Resultado</th>
                             <th>EESS/LAB Origen</th>
-                            <th>Documento Referencia</th>
+                            @*<th>Documento Referencia</th>*@
                             <th>Documento Identidad</th>
                             <th>Paciente</th>
-                            <th>Fecha Nacimiento</th>
+                            @*<th>Fecha Nacimiento</th>*@
+                            <th>Observacion Analista</th>
                             <th>Historial Paciente</th>
                             <th>Solicitud de Cambio</th>
                             <th>Nuevo Examen</th>
@@ -213,6 +216,12 @@
                             <tr>
                                 <td>
                                     <input type="checkbox" class="chckbxordenexamenids" id="chckbxordenexamenids" name="chckbxordenexamenids" value="@item.idOrdenExamen" />
+                                </td>
+                                <td>
+                                    @item.catalogo
+                                </td>
+                                <td>
+                                    @item.diastranscurridos
                                 </td>
                                 <td>
                                     <a href="#" data-file="@item.codigoMuestra" class="lnkForm ficha">
@@ -278,13 +287,22 @@
                                 <td>@Html.DisplayFor(modelItem => item.CodigoOrden)</td>
                                 <td>@Html.DisplayFor(modelItem => item.codigoMuestra) - @Html.DisplayFor(modelItem => item.NomLab)</td>
                                 <td>@Html.DisplayFor(modelItem => item.NombreExamen)</td>
-                                <td>@Html.DisplayFor(modelItem => item.ExamenComun)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Resultado)</td>
+                                @*<td>@Html.DisplayFor(modelItem => item.ExamenComun)</td>*@
+                                @*<td>@Html.DisplayFor(modelItem => item.Resultado)</td>*@
+
+                                <td style="">
+                                    @Html.Partial("_ResultadoDetalle", (List<Model.ResultAnalito>)item.newResultado)
+                                </td>
+
+
                                 <td>@Html.DisplayFor(modelItem => item.Establecimiento)</td>
-                                <td>@Html.DisplayFor(modelItem => item.nroOficio)</td>
+                                @*<td>@Html.DisplayFor(modelItem => item.nroOficio)</td>*@
                                 <td>@Html.DisplayFor(modelItem => item.tipoDocumento) @Html.DisplayFor(modelItem => item.nroDocumento)</td>
                                 <td>@Html.DisplayFor(modelItem => item.paciente)</td>
-                                <td>@item.fechaNacimiento.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.observacionAnalista)
+                                </td>
+                                @*<td>@item.fechaNacimiento.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</td>*@
                                 <td>
                                     <button type="button" class="btn btn-primary" onclick="HPacienteClick('@item.nroDocumento')" data-toggle="modal" data-target="#myModal" data-NroDocumento="@item.nroDocumento">
                                         Hist. Paciente
