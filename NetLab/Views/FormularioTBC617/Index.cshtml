@@ -55,18 +55,14 @@
                         <button class="btn btn-primary" id="btnBuscarOrdenesIngresadas" value="Buscar" type="submit">
                             <span class="glyphicon glyphicon-search"></span> Buscar
                         </button>
-                        <div>
-                            <br />
-                            <button type="button" onclick="NuevoRegistro();" class="btn btn-primary" data-toggle="modal" data-target="#NuevoRegistro">
-                                <span class="glyphicon glyphicon-plus-sign"></span> Nuevo
-                            </button>
-                        </div>
+                        <button type="button" onclick="NuevoRegistro();" class="btn btn-primary" data-toggle="modal" data-target="#NuevoRegistro">
+                            <span class="glyphicon glyphicon-plus-sign"></span> Procesar
+                        </button>
                     </div>
                     <br />
                     <br />
                 </div>
                 <div class="row">
-
                     <br />
                     <br />
                 </div>
@@ -77,10 +73,15 @@
 }
 @if (Model != null && Model.Count() > 0)
 {
+    <div>
+        <a href="@(Url.Action("ExportExcel", "FormularioTBC617", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" style="height:35px" /> Descargar Excel</a>
+    </div>
     <div class="table-responsive">
         <table id="dtOrdenIngresada" class="table">
             <thead>
                 <tr>
+                    <th scope="col">Ver Registro Actual</th>
+                    <th scope="col">Historial de Registro</th>
                     <th scope="col">Nro de Dias trancurridos (Rom-Lab) </th>
                     <th scope="col">Fecha Envío de Rom al Lab</th>
                     <th scope="col">Código Orden</th>
@@ -92,17 +93,22 @@
                     <th scope="col">Fecha Recepción Rom</th>
                     <th scope="col">Fecha Obtención</th>
                     <th scope="col">Historial Paciente</th>
-                    <th scope="col">Nro de Dias trancurridos por Fecha de Simebra</th>
+                    <th scope="col">Nro de Dias trancurridos por Fecha de Siembra</th>
                 </tr>
             </thead>
             @foreach (var item in Model)
-            {               
+            {
                 <tr>
-                    @*<td>
-                        <button type="button" class="btn btn-primary" onclick="Editar('@item.idOrdenTuberculosis')" data-toggle="modal" data-target="#Editar">
-                            Editar
+                    <td>
+                        <button type="button" class="btn btn-primary" onclick="VerRegistro('@item.codigoMuestra')" data-toggle="modal" data-target="#VerRegistro">
+                            Ver
                         </button>
-                    </td>*@
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-primary" onclick="VerHistorial('@item.codigoMuestra')" data-toggle="modal" data-target="#historial">
+                            Ver historial
+                        </button>
+                    </td>
                     <td align="center">
                         @Html.DisplayFor(modelItem => item.diasRecepcionLab)
                         @if (item.diasRecepcionLab > 4)
@@ -120,9 +126,9 @@
                     <td align="center">
                         @Html.DisplayFor(modelItem => item.codigoOrden)
                         @*<button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','BusquedaMuestrasIngresadas','OrdenMuestra','@item.codigoOrden')" data-toggle="modal"
-                    data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="BusquedaMuestrasIngresadas" data-Controlador="OrdenMuestra" data-Codigo="@item.codigoOrden">
-                @Html.DisplayFor(modelItem => item.codigoOrden)
-            </button>*@
+                                    data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="BusquedaMuestrasIngresadas" data-Controlador="OrdenMuestra" data-Codigo="@item.codigoOrden">
+                                @Html.DisplayFor(modelItem => item.codigoOrden)
+                            </button>*@
                     </td>
                     <td align="center">
                         @Html.DisplayFor(modelItem => item.codigoMuestra)
@@ -164,7 +170,6 @@
                     </td>
                 </tr>
             }
-
         </table>
     </div>
 }
@@ -219,7 +224,7 @@ else
         </div>
     </div>
 </div>
-<div class="modal Adapterscreen-modal fade" id="NuevoRegistro" tabindex="-1" role="dialog" aria-hidden="true">
+<div class="modal Adapterscreen-modal fade" id="historial" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" style="width:55%;">
         <div class="modal-content modal-dialog-centered" role="document">
 
@@ -230,7 +235,31 @@ else
             </div>
 
             <!-- Modal body -->
-            <div id="DatoMuestra" class="modal-body">
+            <div id="DatoMuestrahistorial" class="modal-body">
+
+            </div>
+
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="modal Adapterscreen-modal fade" id="VerRegistro" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" style="width:55%;">
+        <div class="modal-content modal-dialog-centered" role="document">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+
+            <!-- Modal body -->
+            <div id="DatoMuestraVer" class="modal-body">
 
             </div>
 
@@ -290,7 +319,7 @@ else
                 type: "POST",
                 cache: false,
                 url: URL_BASE + "Paciente/ShowHistoriaClinicaPacienteTuberculosis",
-                data: {idOrden: idOrden },
+                data: { idOrden: idOrden },
                 success: function (result) {
 
                     $('#Dato').html(result);
@@ -312,7 +341,7 @@ else
                     success: function (result) {
                         if (!result) {
                             jConfirm('El codigo de muestra ' + $("#codigoMuestra").val() + ' no ha sido registrado.', 'Continuar', function (r) {
-                                location.reload(true);
+                                //location.reload(true);
                             });
                         }
                         else {
@@ -326,8 +355,22 @@ else
             }
             else {
                 jAlert('El codigo de muestra es obligatorio.');
-                location.reload(true);
+                //location.reload(true);
             }
+        }
+        function VerRegistro(codigoMuestra) {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "FormularioTBC617/VerRegistro",
+                data: { codigoMuestra: codigoMuestra },
+                success: function (result) {
+                    $('#DatoMuestraVer').html(result);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
         }
         function OnFechaInicioSintomasChange(control) {
             var fechaSintomas = $.trim($("#" + control.id).val());
@@ -350,6 +393,24 @@ else
             }
 
             return true;
+        }
+        function VerHistorial(codigoMuestra) {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "FormularioTBC617/VerHistorialMuestra",
+                data: { codigoMuestra: codigoMuestra },
+                success: function (result) {
+
+                    $('#DatoMuestrahistorial').html(result);
+                    $('#dthistorial').DataTable({
+                        "scrollY": "560px",
+                        "scrollX": "100%",
+                        "scrollCollapse": true
+                    });
+                    $('.dataTables_length').addClass('bs-select');
+                }
+            });
         }
     </script>
 }

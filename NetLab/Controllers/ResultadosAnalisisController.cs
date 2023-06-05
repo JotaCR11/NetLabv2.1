@@ -650,12 +650,12 @@ namespace NetLab.Controllers
             {
                 return PartialView("Blank");
             }
-            else
-            {
-                resul = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(deserializedObject);
-                convResultado = new OrdenDal().RetornaResultado(resul);
-                interpretacion = InterpretacionResultado(ordenExamen, resul);
-            }
+            //else
+            //{
+            //    resul = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(deserializedObject);
+            //    convResultado = new OrdenDal().RetornaResultado(resul);
+            //    interpretacion = InterpretacionResultado(ordenExamen, resul);
+            //}
 
             var ordenBl = new IngresoResultadosBl();
             var detalleAnalitoBl = new DetalleAnalitoBl();
@@ -664,6 +664,7 @@ namespace NetLab.Controllers
 
             for (var i = 0; i < ordenExamen.Length; i++)
             {
+               
                 if (!(estatusOrdenExamen[i] == 10 || estatusOrdenExamen[i] == 11))
                 {
                     //disabledCount = disabledCount + 1;
@@ -682,6 +683,10 @@ namespace NetLab.Controllers
                     foreach (var item in deserializedObject.GroupBy(x => x.IdOrdenResultadoAnalito))
                     {
                         string serializedObject = JsonConvert.SerializeObject(item.ToList());
+                        var f = deserializedObject.Where(a => a.IdOrdenResultadoAnalito == item.Key).ToList();
+                        resul = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(f);
+                        convResultado = new OrdenDal().RetornaResultado(resul);
+                        interpretacion = InterpretacionResultado(ordenExamen, resul);
 
                         var analito = new OrdenResultadoAnalito
                         {

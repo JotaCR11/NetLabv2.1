@@ -43,18 +43,6 @@
 
             <div class="form-group">
                 <div class="row">
-                    @*<div class="col-sm-3 divWidth">
-                            <div class="input-group radioButtonWidthReg">
-                                <span class="input-group-addon">
-                                    @Html.RadioButton("esFechaRegistro", "-1", checkedFRegistro)
-                                </span>
-                                <label type="text" class="form-control radioButtonWidth">No Considerar Rango de Fechas</label>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-1">
-
-                        </div>*@
                     <div class="col-sm-2 divWidth">
                         <div class="input-group radioButtonWidthReg">
                             <span class="input-group-addon">
@@ -77,6 +65,18 @@
                         </div>
                     </div>
                     <div class="col-sm-1">
+                    </div>
+                    <div class="col-sm-3 divWidth">
+                        <div class="input-group radioButtonWidthRes">
+                            <span class="input-group-addon">
+                                @Html.RadioButton("esFechaResultado", "3", checkedFResultado, new {@id = "esFechaResultado"})
+                            </span>
+                            <label for="esFechaResultado" type="text" class="form-control radioButtonWidth">Fecha Resultado</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-1">
+
                     </div>
                 </div>
             </div>

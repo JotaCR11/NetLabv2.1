@@ -358,6 +358,7 @@
                     var idOrdenResultadoAnalito = "";
                     Boolean viewReport = true;
                     int numeroInforme = 0;
+                    int j = 0;
 
                     if (rows.Any())
                     {
@@ -414,10 +415,14 @@
                                 {
                                     if (!string.IsNullOrEmpty(row.Observacion))
                                     {
-                                        observaciones += row.nombreExamen + ": " + row.Observacion + "| ";
+                                        observaciones += row.nombreExamen + ": " + row.Observacion + ". ";
                                     }
                                     if (nrosecuencia > 1)
                                     {
+                                        if (j == 0)
+                                        {
+                                            idOrdenResultadoAnalito = row.idOrdenResultadoAnalito;
+                                        }
                                         if (row.idOrdenResultadoAnalito == idOrdenResultadoAnalito && row.NroSecuencia != nrosecuencia)
                                         {
                                             viewReport = false;
@@ -655,6 +660,7 @@
                                             <td>@row.Verificador</td>*@
                                         </tr>
                                     }
+                                    j++;
                                 }
                             </table>
                         </div>

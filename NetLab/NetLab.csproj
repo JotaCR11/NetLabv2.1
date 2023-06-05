@@ -6434,9 +6434,15 @@
     <Content Include="Views\FormularioTBC617\_RegistroFOR617.cshtml" />
     <Content Include="Views\PeedMediosTBC\_EvaluarEnvioMedios.cshtml" />
     <Content Include="Views\PeedMediosTBC\_ResponderInvitacion.cshtml" />
+    <Content Include="Views\OrdenCovid\DengueRespuestaRapida.cshtml" />
+    <Content Include="Views\FormularioTBC617\_HistorialMuestra.cshtml" />
     <Content Include="Views\PeedMediosTBC\ListarEvaluacionFinalizada.cshtml" />
     <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\_MuestrasLaboratorioExamenEstado.cshtml" />
+
     <Content Include="Views\ValidacionResultados\_ResultadoDetalle.cshtml" />
+
+    <Content Include="Views\FormularioTBC617\_VerFOR617.cshtml" />
+
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

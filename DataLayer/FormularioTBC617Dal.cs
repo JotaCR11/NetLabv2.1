@@ -22,26 +22,47 @@ namespace DataLayer
         {
             var objCommand = GetSqlCommand("pNLS_ordenTuberculosisFor617bycodigoMuestra");
             InputParameterAdd.Varchar(objCommand, "codigoMuestra", codigoMuestra);
-            var dataTable = Execute(objCommand);
-            if (dataTable.Rows.Count == 0)
-                return null;
-            var row = dataTable.Rows[0];
+            //var dataTable = Execute(objCommand)
+            DataSet dataSet = ExecuteDataSet(objCommand);
+            DataTable ordenDataTable = dataSet.Tables[0];
+            DataTable ordenfor617DataTable = dataSet.Tables[1];
+            var data = new ordenTuberculosisFor617();
 
-            return new ordenTuberculosisFor617()
+            foreach (DataRow row in ordenDataTable.Rows)
             {
-                idOrden = Converter.GetGuid(row, "idOrden"),
-                codigoOrden = Converter.GetString(row, "codigoOrden"),
-                codigoMuestra = Converter.GetString(row, "codigoMuestra"),
-                nroOficio = Converter.GetString(row, "nroOficio"),
-                EstablecimientoProcedencia = Converter.GetString(row, "EstablecimientoProcedencia"),
-                TipoMuestraRecepcionada = Converter.GetString(row, "TipoMuestraRecepcionada"),
-                Examen = Converter.GetString(row, "Examen"),
-                Baciloscopia = Converter.GetString(row, "Baciloscopia"),
-                AntecedentePaciente = Converter.GetString(row, "AntecedentePaciente"),
-                MuestraPrimaria = Converter.GetString(row, "MuestraPrimaria"),
-                strfechaRecepcionRom = Converter.GetString(row, "fechaRecepcionRomINS"),
-                strfechaObtencion = Converter.GetString(row, "fechaColeccion"),
-            };
+                data.idOrden = Converter.GetGuid(row, "idOrden");
+                data.codigoOrden = Converter.GetString(row, "codigoOrden");
+                data.codigoMuestra = Converter.GetString(row, "codigoMuestra");
+                data.nroOficio = Converter.GetString(row, "nroOficio");
+                data.EstablecimientoProcedencia = Converter.GetString(row, "EstablecimientoProcedencia");
+                data.TipoMuestraRecepcionada = Converter.GetString(row, "TipoMuestraRecepcionada");
+                data.Examen = Converter.GetString(row, "Examen");
+                data.Baciloscopia = Converter.GetString(row, "Baciloscopia");
+                data.AntecedentePaciente = Converter.GetString(row, "AntecedentePaciente");
+                data.MuestraPrimaria = Converter.GetString(row, "MuestraPrimaria");
+                data.strfechaRecepcionRom = Converter.GetString(row, "fechaRecepcionRomINS");
+                data.strfechaObtencion = Converter.GetString(row, "fechaColeccion");
+            }
+
+            foreach (DataRow row in ordenfor617DataTable.Rows)
+            {
+                data.observacion1 = Converter.GetString(row, "observacion1");
+                data.observacion2 = Converter.GetString(row, "observacion2");
+                data.crecimiento = Converter.GetString(row, "crecimientoCultivo");
+                data.fechaEntregaRomLab = Converter.GetDateTime(row, "fechaEntregaRomLab");
+                data.fechaSiembra = Converter.GetDateTime(row, "fechaSiembra");
+                data.calidadMuestra = Converter.GetString(row, "calidadMuestra");
+                data.volumenMuestra = Converter.GetString(row, "volumenMuestra");
+                data.caracteristicasCultivo = Converter.GetString(row, "caracteristicasCultivo");
+                data.ExamenAdicional = Converter.GetString(row, "ExamenAdicional");
+                data.perfilResistencia = Converter.GetString(row, "perfilResistencia");
+                data.criterioRechazo = Converter.GetString(row, "criterioRechazo");
+                data.resultadoEvaluacion = Converter.GetString(row, "resultadoEvaluacion");
+            }
+
+
+
+            return data;
         }
         public List<ordenTuberculosisFor617> GetordenTuberculosisFor617(string codigoOrden, string codigoMuestra, string nroOficio)
         {
@@ -64,7 +85,7 @@ namespace DataLayer
                         Examen = Converter.GetString(row, "Examen"),
                         fechaRecepcionRom = Converter.GetDateTime(row, "fechaRecepcionRom"),
                         fechaObtencion = Converter.GetDateTime(row, "fechaObtencion"),
-                        diasRecepcionLab = Converter.GetInt(row,"diasLab"),
+                        diasRecepcionLab = Converter.GetInt(row, "diasLab"),
                         diasRecepcionLabSiembra = Converter.GetInt(row, "diasLabSiembra")
                     }).ToList();
         }
@@ -88,6 +109,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "volumenMuestra", xDato.volumenMuestra);
             InputParameterAdd.Varchar(objCommand, "caracteristicasCultivo", xDato.caracteristicasCultivo);
             InputParameterAdd.DateTime(objCommand, "fechaSiembra", xDato.fechaSiembra.HasValue ? xDato.fechaSiembra : null);
+            InputParameterAdd.Varchar(objCommand, "ExamenAdicional", xDato.ExamenAdicional);
             InputParameterAdd.Varchar(objCommand, "perfilResistencia", xDato.perfilResistencia);
             InputParameterAdd.Varchar(objCommand, "baciloscopia", xDato.Baciloscopia);
             InputParameterAdd.Varchar(objCommand, "antecedentesPaciente", xDato.AntecedentePaciente);
@@ -100,6 +122,46 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idUsuarioRegistro", xDato.IdUsuarioRegistro);
             ExecuteNonQuery(objCommand);
             return 1;
+        }
+        public List<ordenTuberculosisFor617> GetordenTuberculosisFor617Historial(string codigoMuestra)
+        {
+            var objCommand = GetSqlCommand("pNLS_ordenTuberculosisFor617Historial");
+            InputParameterAdd.Varchar(objCommand, "codigoMuestra", codigoMuestra);
+            var dataTable = Execute(objCommand);
+
+            return (from DataRow row in dataTable.Rows
+                    select new ordenTuberculosisFor617
+                    {
+                        codigoOrden = Converter.GetString(row, "codigoOrden"),
+                        codigoMuestra = Converter.GetString(row, "codigoMuestra"),
+                        nroOficio = Converter.GetString(row, "nroOficio"),
+                        EstablecimientoProcedencia = Converter.GetString(row, "EstablecimientoProcedencia"),
+                        TipoMuestraRecepcionada = Converter.GetString(row, "tipoMuestraRecepcionada"),
+                        Examen = Converter.GetString(row, "Examen"),
+                        fechaRecepcionRom = Converter.GetDateTime(row, "fechaRecepcionRom"),
+                        strfechaEntregaRomLab = Converter.GetString(row, "fechaEntregaRomLab"),
+                        strfechaEvaluacionINS = Converter.GetString(row, "fechaEvaluacionINS"),
+                        strfechaObtencion = Converter.GetString(row, "fechaObtencion"),
+                        responsableEvaluacion = Converter.GetString(row, "responsableEvaluacion"),
+                        calidadMuestra = Converter.GetString(row, "calidadMuestra"),
+                        volumenMuestra = Converter.GetString(row, "volumenMuestra"),
+                        diasRecepcionLab = Converter.GetInt(row, "diasLab"),
+                        caracteristicasCultivo = Converter.GetString(row, "caracteristicasCultivo"),
+                        fechaSiembra = Converter.GetDateTime(row, "fechaSiembra"),
+                        diasRecepcionLabSiembra = Converter.GetInt(row, "diasLabSiembra"),
+                        ExamenAdicional = Converter.GetString(row, "ExamenAdicional"),
+                        perfilResistencia = Converter.GetString(row, "perfilResistencia"),
+                        criterioRechazo = Converter.GetString(row, "criterioRechazo"),
+                        Baciloscopia = Converter.GetString(row, "baciloscopia"),
+                        AntecedentePaciente = Converter.GetString(row, "antecedentesPaciente"),
+                        resultadoEvaluacion = Converter.GetString(row, "resultadoEvaluacion"),
+                        MuestraPrimaria = Converter.GetString(row, "tipoMuestraPrimaria"),
+                        crecimiento = Converter.GetString(row, "crecimientoCultivo"),
+                        observacion1 = Converter.GetString(row, "observacion1"),
+                        observacion2 = Converter.GetString(row, "observacion2"),
+                        strUsuario = Converter.GetString(row, "UsuarioRegistro"),
+                        strfechaRegistro = Converter.GetString(row, "fechaRegistro")
+                    }).ToList();
         }
     }
 }
