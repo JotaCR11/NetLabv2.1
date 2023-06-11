@@ -123,7 +123,7 @@ namespace Model
         public string Celular { get; set; }
         public string Correo { get; set; }
         public string codigoMuestra { get; set; }
-        public string Establecimiento { get; set; }
+        public string nombreExamen { get; set; }
 
         /*Usuario Receptor de Orden*/
         public string idUsuarioReceptor { get; set; }

@@ -54,6 +54,7 @@ namespace DataLayer
                 data.calidadMuestra = Converter.GetString(row, "calidadMuestra");
                 data.volumenMuestra = Converter.GetString(row, "volumenMuestra");
                 data.caracteristicasCultivo = Converter.GetString(row, "caracteristicasCultivo");
+                data.ExamenAdicional = Converter.GetString(row, "ExamenAdicional");
                 data.perfilResistencia = Converter.GetString(row, "perfilResistencia");
                 data.criterioRechazo = Converter.GetString(row, "criterioRechazo");
                 data.resultadoEvaluacion = Converter.GetString(row, "resultadoEvaluacion");
@@ -108,6 +109,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "volumenMuestra", xDato.volumenMuestra);
             InputParameterAdd.Varchar(objCommand, "caracteristicasCultivo", xDato.caracteristicasCultivo);
             InputParameterAdd.DateTime(objCommand, "fechaSiembra", xDato.fechaSiembra.HasValue ? xDato.fechaSiembra : null);
+            InputParameterAdd.Varchar(objCommand, "ExamenAdicional", xDato.ExamenAdicional);
             InputParameterAdd.Varchar(objCommand, "perfilResistencia", xDato.perfilResistencia);
             InputParameterAdd.Varchar(objCommand, "baciloscopia", xDato.Baciloscopia);
             InputParameterAdd.Varchar(objCommand, "antecedentesPaciente", xDato.AntecedentePaciente);
@@ -147,6 +149,7 @@ namespace DataLayer
                         caracteristicasCultivo = Converter.GetString(row, "caracteristicasCultivo"),
                         fechaSiembra = Converter.GetDateTime(row, "fechaSiembra"),
                         diasRecepcionLabSiembra = Converter.GetInt(row, "diasLabSiembra"),
+                        ExamenAdicional = Converter.GetString(row, "ExamenAdicional"),
                         perfilResistencia = Converter.GetString(row, "perfilResistencia"),
                         criterioRechazo = Converter.GetString(row, "criterioRechazo"),
                         Baciloscopia = Converter.GetString(row, "baciloscopia"),
@@ -156,8 +159,8 @@ namespace DataLayer
                         crecimiento = Converter.GetString(row, "crecimientoCultivo"),
                         observacion1 = Converter.GetString(row, "observacion1"),
                         observacion2 = Converter.GetString(row, "observacion2"),
-                        Usuario = Converter.GetString(row, "UsuarioRegistro"),
-                        FechaRegistro = Converter.GetDateTime(row, "fechaRegistro")
+                        strUsuario = Converter.GetString(row, "UsuarioRegistro"),
+                        strfechaRegistro = Converter.GetString(row, "fechaRegistro")
                     }).ToList();
         }
     }

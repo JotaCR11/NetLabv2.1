@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="~/Content/sumoselect.css">
 <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
 
+<h4>FOR 617</h4>
+<hr />
 @using (Html.BeginForm("RegistroTbc617", "FormularioTBC617", FormMethod.Post))
 {
     @*@Html.AntiForgeryToken()*@
@@ -23,22 +25,35 @@
     {
         <input type="hidden" name="idOrden" id="idOrden" value='@Model.idOrden' />
         <input type="hidden" name="codigoMuestra" id="codigoMuestra" value='@Model.codigoMuestra' />
+        <input type="hidden" name="codigoOrden" id="codigoOrden" value='@Model.codigoOrden' />
+        <input type="hidden" name="EstablecimientoProcedencia" id="EstablecimientoProcedencia" value='@Model.EstablecimientoProcedencia' />
+        <input type="hidden" name="nroOficio" id="nroOficio" value='@Model.nroOficio' />
+        <input type="hidden" name="TipoMuestraRecepcionada" id="TipoMuestraRecepcionada" value='@Model.TipoMuestraRecepcionada' />
+        <input type="hidden" name="MuestraPrimaria" id="MuestraPrimaria" value='@Model.MuestraPrimaria' />
+        <input type="hidden" name="Baciloscopia" id="Baciloscopia" value='@Model.Baciloscopia' />
+        <input type="hidden" name="strfechaRecepcionRom" id="strfechaRecepcionRom" value='@Model.strfechaRecepcionRom' />
+        <input type="hidden" name="strfechaObtencion" id="strfechaObtencion" value='@Model.strfechaObtencion' />
+        <input type="hidden" name="AntecedentePaciente" id="AntecedentePaciente" value='@Model.AntecedentePaciente' />
+        <input type="hidden" name="Examen" id="Examen" value='@Model.Examen' />
         <div class="container-fluid">
             <div class="row">
                 <div class="col-sm-4">
                     <label>Codigo de Orden</label><br />
-                    <input type="text" id="codigoOrden" name="codigoOrden" value='@Model.codigoOrden' readonly />
-                    @*<span>@Model.codigoOrden</span>*@
+                    <label>
+                        @Html.DisplayFor(model => model.codigoOrden)
+                    </label>
                 </div>
                 <div class="col-sm-4">
                     <label>EESS/LAB de Origen</label><br />
-                    <input type="text" id="EstablecimientoProcedencia" name="EstablecimientoProcedencia" value='@Model.EstablecimientoProcedencia' readonly />
-                    @*<span>@Model.EstablecimientoProcedencia</span>*@
+                    <label>
+                        @Html.DisplayFor(model => model.EstablecimientoProcedencia)
+                    </label>
                 </div>
                 <div class="col-sm-4">
                     <label>Nro Oficio</label><br />
-                    <input type="text" id="nroOficio" name="nroOficio" value='@Model.nroOficio' readonly />
-                    @*<span>@Model.nroOficio</span>*@
+                    <label>
+                        @Html.DisplayFor(model => model.nroOficio)
+                    </label>
                 </div>
             </div>
         </div>
@@ -48,22 +63,25 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label>Tipo Muestra Recepcionada</label><br />
-                        <input type="text" id="TipoMuestraRecepcionada" name="TipoMuestraRecepcionada" value='@Model.TipoMuestraRecepcionada' readonly />
-                        @*<span>@Model.TipoMuestraRecepcionada</span>*@
+                        <label>
+                            @Html.DisplayFor(model => model.TipoMuestraRecepcionada)
+                        </label>
                     </div>
                 </div>
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label>Tipo Muestra Primaria</label><br />
-                        <input type="text" id="MuestraPrimaria" name="MuestraPrimaria" value='@Model.MuestraPrimaria' readonly />
-                        @*<span>@Model.MuestraPrimaria</span>*@
+                        <label>
+                            @Html.DisplayFor(model => model.MuestraPrimaria)
+                        </label>
                     </div>
                 </div>
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label>Baciloscopia</label><br />
-                        <input type="text" id="Baciloscopia" name="Baciloscopia" value='@Model.Baciloscopia' readonly />
-                        @*<span>@Model.Baciloscopia</span>*@
+                        <label>
+                            @Html.DisplayFor(model => model.Baciloscopia)
+                        </label>
                     </div>
                 </div>
 
@@ -74,23 +92,26 @@
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label>Fecha Recepción ROM INS</label><br />
-                        <input type="text" id="strfechaRecepcionRom" name="strfechaRecepcionRom" value='@Model.strfechaRecepcionRom' readonly />
-                        @*<span>@Model.strfechaRecepcionRom</span>*@
+                        <label>
+                            @Html.DisplayFor(model => model.strfechaRecepcionRom)
+                        </label>
                     </div>
                 </div>
 
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label>Fecha Obtención de Muestra</label><br />
-                        <input type="text" id="strfechaObtencion" name="strfechaObtencion" value='@Model.strfechaObtencion' readonly />
-
+                        <label>
+                            @Html.DisplayFor(model => model.strfechaObtencion)
+                        </label>
                     </div>
                 </div>
                 <div class="col-sm-4">
                     <div class="form-group">
                         <label>Antecedentes del Paciente</label><br />
-                        <input type="text" id="AntecedentePaciente" name="AntecedentePaciente" value='@Model.AntecedentePaciente' readonly />
-                        @*<span>@Model.AntecedentePaciente</span>*@
+                        <label>
+                            @Html.DisplayFor(model => model.AntecedentePaciente)
+                        </label>
                     </div>
                 </div>
             </div>
@@ -100,8 +121,9 @@
                 <div class="col-sm-12">
                     <div class="form-group">
                         <label>Examen</label><br />
-                        <input type="text" id="Examen" name="Examen" value='@Model.Examen' readonly class="form-control" />
-                        @*<span>@Model.Examen</span>*@
+                        <label>
+                            @Html.DisplayFor(model => model.Examen)
+                        </label>
                     </div>
                 </div>
             </div>
@@ -109,8 +131,6 @@
     }
 
     <div class="form-horizontal">
-        <h4>FOR 617</h4>
-        <hr />
         <div class="form-group">
             @Html.Label("Fecha de Entrega", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-2">
@@ -139,13 +159,6 @@
                 <input type="text" name="volumenMuestra" id="volumenMuestra" class="form-control" value='@Model.volumenMuestra' />
             </div>
         </div>
-        @*<div class="form-group">
-                @Html.Label("Responsable de la Evaluación", htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    <input type="text" name="responsableEval" id="responsableEval" class="form-control" />
-                </div>
-            </div>*@
-
         <div class="form-group">
             @Html.Label("Caracteristicas del Cultivo", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
@@ -159,22 +172,28 @@
             </div>
         </div>
         <div class="form-group">
+            @Html.Label("Examen Perfil", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.ExamenAdicional, (List<SelectListItem>)ViewBag.ListaExamen, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="form-group">
             @Html.Label("Perfil de Resistencia", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.DropDownListFor(model => model.perfilResistencia, (List<SelectListItem>)ViewBag.perfilResisitencia, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
-           </div>
+            </div>
         </div>
         <div class="form-group">
             @Html.Label("Criterio de Rechazo", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownListFor(model => model.criterioRechazo, (List<SelectListItem>)ViewBag.LstcriterioRechazo, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })                
+                @Html.DropDownListFor(model => model.criterioRechazo, (List<SelectListItem>)ViewBag.LstcriterioRechazo, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
             </div>
         </div>
 
         <div class="form-group">
             @Html.Label("Resultado de la Evaluación", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownListFor(model => model.resultadoEvaluacion, (List<SelectListItem>)ViewBag.LstresultadoEvaluacion, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })                
+                @Html.DropDownListFor(model => model.resultadoEvaluacion, (List<SelectListItem>)ViewBag.LstresultadoEvaluacion, "- Seleccionar -", htmlAttributes: new { @class = "form-control" })
             </div>
         </div>
 
@@ -188,7 +207,7 @@
         <div class="form-group">
             @Html.Label("Observación 2", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                <input type="text" name="Observacion2" id="Observacion2" class="form-control" value='@Model.observacion2'/>                
+                <input type="text" name="Observacion2" id="Observacion2" class="form-control" value='@Model.observacion2' />
             </div>
         </div>
 

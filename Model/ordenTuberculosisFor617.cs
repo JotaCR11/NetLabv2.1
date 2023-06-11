@@ -34,6 +34,7 @@ namespace Model
         public DateTime? fechaSiembra { get; set; }
         public int diasRecepcionLabSiembra { get; set; }
 
+        public string ExamenAdicional { get; set; }
         public string perfilResistencia { get; set; }
         public string criterioRechazo { get; set; }
         public string resultadoEvaluacion { get; set; }
@@ -49,8 +50,8 @@ namespace Model
         public string strfechaEntregaRomLab { get; set; }
 
         public string crecimiento { get; set; }
-        public string Usuario { get; set; }
-        public string fechaRegistro { get; set; }
+        public string strUsuario { get; set; }
+        public string strfechaRegistro { get; set; }
     }
     public class DatoAdicional
     {
@@ -66,7 +67,7 @@ namespace Model
             return ListaResistencia;
         }
         public List<SelectListItem> ListaCriterioRechazo()
-        {
+        {         
             List<SelectListItem> ListaCriterioRechazo = new List<SelectListItem>();
             ListaCriterioRechazo.Add(new SelectListItem { Text = "> 45 DÍAS", Value = "> 45 DÍAS" });
             ListaCriterioRechazo.Add(new SelectListItem { Text = "< 21 DÍAS", Value = "< 21 DÍAS" });
@@ -79,6 +80,7 @@ namespace Model
             ListaCriterioRechazo.Add(new SelectListItem { Text = "MUESTRA HEMOPTOICA", Value = "MUESTRA HEMOPTOICA" });
             ListaCriterioRechazo.Add(new SelectListItem { Text = "MUESTRA HIDROLIZADA", Value = "MUESTRA HIDROLIZADA" });
             ListaCriterioRechazo.Add(new SelectListItem { Text = "MUESTRA CON RESTOS DE ALIMENTO", Value = "MUESTRA CON RESTOS DE ALIMENTO" });
+            ListaCriterioRechazo.Add(new SelectListItem { Text = "MUESTRA INSUFICIENTE", Value = "MUESTRA INSUFICIENTE" });
             return ListaCriterioRechazo;
         }
         public List<SelectListItem> ListaResultadoEvaluacion()
@@ -86,6 +88,7 @@ namespace Model
             List<SelectListItem> ListaResultadoEvaluacion = new List<SelectListItem>();
             ListaResultadoEvaluacion.Add(new SelectListItem { Text = "ACEPTABLE", Value = "ACEPTABLE" });
             ListaResultadoEvaluacion.Add(new SelectListItem { Text = "RECHAZO", Value = "RECHAZO" });
+            ListaResultadoEvaluacion.Add(new SelectListItem { Text = "DUPLICIDAD", Value = "DUPLICIDAD" });
             return ListaResultadoEvaluacion;
         }
         public List<SelectListItem> ListaTipoMuestra()
@@ -98,6 +101,18 @@ namespace Model
 
             return ListaTipoMuestra;
         }
+        public List<SelectListItem> ListaExamen()
+        {
+            List<SelectListItem> ListaExamen = new List<SelectListItem>();
+            ListaExamen.Add(new SelectListItem { Text = "LPA1", Value = "LPA1" });
+            ListaExamen.Add(new SelectListItem { Text = "LPA2", Value = "LPA2" });
+            ListaExamen.Add(new SelectListItem { Text = "MODS", Value = "MODS" });
+            ListaExamen.Add(new SelectListItem { Text = "GENEXPERT", Value = "GENEXPERT" });
+            return ListaExamen;
+        }
     }
+    public class ExportExcel
+    {
 
+    }
 }
