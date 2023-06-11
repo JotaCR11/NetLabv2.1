@@ -109,7 +109,7 @@ namespace Model
         public byte[] file { get; set; }
         public string Procedencia { get; set; }
         public List<Ciudad> ProcedenciaPaciente { get; set; }
-
+                
         public String fechaRegistroShow
         {
             get
@@ -159,7 +159,7 @@ namespace Model
 
         public List<Guid> EditExam { get; set; }
         public List<int> cmbTipoMuestra { get; set; }
-
+        public string correo { get; set; }
     }
     [Serializable]
     public class OrdenMuestraLinealkobo

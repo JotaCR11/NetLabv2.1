@@ -43,6 +43,15 @@
         LugarTomaMuestra = "LUGAR TOMA DE MUESTRA: ";
     }
 
+    //Cambio de LRNM - 07062023 - solicitud por correo de Janett
+    if (Model.Examenes.FirstOrDefault().FechaEmision >= new DateTime(2023, 06, 05) &&
+       (Model.Examenes.FirstOrDefault().idExamenAgrupado == 5 || Model.Examenes.FirstOrDefault().idExamenAgrupado == 11)
+        )
+    {
+        LugarTomaMuestra = "LUGAR TOMA DE MUESTRA (No se encuentra dentro del alcance de la acreditación.):";
+    }
+
+
     int idhla = (ViewBag.idhla == Model.Examenes[0].idExamen) ? 1 : 0;
 
     int Secuenciacion = 0;
