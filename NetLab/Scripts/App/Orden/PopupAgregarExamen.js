@@ -497,12 +497,12 @@ function agregarEventosPopupEnfermedadExamen(x) {
                             cache: false,
                             method: "GET"
                         }).done(function (msg) {
+                            debugger;
                             if (msg.indexOf("<div>NoAgregado</div>") >= 0) {
                                 jAlert("Los datos seleccionados ya fueron agregados, por favor verificar...", "¡Información!");
                             }
                             else {
                                 //Juan Muga
-                                debugger;
                                 msg = "<div id='id-1'>" + msg + "</div>"
 
                                 var tbodyExamen = $(msg).find("#tbodyExamen").html();
@@ -631,6 +631,8 @@ function agregarEventosPopupEnfermedadExamen(x) {
                                             //$("#dvTblDatoClinico").html(msg2);
                                         });
                                 }
+
+                               
                             }
                         }).fail(function (ef) {
                             jAlert("Se produjo un error de Conexión.", "Error");
@@ -647,4 +649,5 @@ function agregarEventosPopupEnfermedadExamen(x) {
             });
         }
     });
+
 }
