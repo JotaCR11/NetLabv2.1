@@ -6438,6 +6438,14 @@
     <Content Include="Views\FormularioTBC617\_HistorialMuestra.cshtml" />
     <Content Include="Views\PeedMediosTBC\ListarEvaluacionFinalizada.cshtml" />
     <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\_MuestrasLaboratorioExamenEstado.cshtml" />
+
+    <Content Include="Views\Orden\_FormHistorialPacienteExamen.cshtml" />
+
+    <Content Include="Views\ValidacionResultados\_ResultadoDetalle.cshtml" />
+
+    <Content Include="Views\FormularioTBC617\_VerFOR617.cshtml" />
+
+
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

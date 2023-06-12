@@ -8,6 +8,7 @@ using Enums;
 using static Model.ResultadoWebService;
 using Utilitario;
 using System.Configuration;
+//using Model.Entidades;
 //using Model.ModuloVigilancia;
 //using Newtonsoft.Json;
 
@@ -1275,6 +1276,13 @@ namespace BusinessLayer
             using (var ordenDal = new OrdenDal())
             {
                 ordenDal.UpdatePaciente(idOrden, idOrdenExamen, ApellidoPaterno, ApellidoMaterno, Nombre,idUsuario,idOrdenResultado);
+            }
+        }
+        public List<HistorialPaciente> HistorialPacientebyExamen(Guid idPaciente, int idEnfermedad, Guid idExamen)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.HistorialPacientebyExamen(idPaciente, idEnfermedad, idExamen);
             }
         }
     }
