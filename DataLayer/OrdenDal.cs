@@ -823,6 +823,7 @@ namespace DataLayer
                 orden.fechaSolicitud = Converter.GetDateTime(row, "fechaSolicitud");
                 orden.FechaRegistro = Converter.GetDateTime(row, "fechaRegistro");
                 orden.solicitante = Converter.GetString(row, "solicitante");
+                orden.correo = Converter.GetString(row, "correo");
                 orden.estatus = Converter.GetInt(row, "estatus");
                 orden.fechaIngresoINS = Converter.GetDateTimeNullable(row, "fechaRecepcionRomINS");
                 orden.fechaReevaluacionFicha = Converter.GetDateTimeNullable(row, "fechaReevaluacionFicha");

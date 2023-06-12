@@ -57,7 +57,7 @@ namespace DataLayer
                         Metodos = GetAnalitosbyIdAnalito(Converter.GetGuid(row, "IdAnalito"), Converter.GetGuid(row, "idOrdenResultadoAnalito"), Converter.GetGuid(row, "idOrdenExamen"), idPlataforma),
                         IdOrdenExamen = Converter.GetGuid(row, "idOrdenExamen"),
                         idSecuencia = Converter.GetInt(row,"idSecuen"),
-                        ActivoValorReferencia = Converter.GetInt(row,"idEnfermedad")
+                        ActivoValorReferencia = Converter.GetInt(row, "ActivoValorReferencia")
                     }).ToList();
         }
         /// <summary>
