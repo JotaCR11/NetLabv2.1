@@ -185,7 +185,9 @@ namespace Model
     public class HistorialPaciente
     {
         public string codigoOrden { get; set; }
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         public string fechaRegistro { get; set; }
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         public string fechaColeccion { get; set; }
         public string nombreExamen { get; set; }
         public string Establecimiento{ get; set; }

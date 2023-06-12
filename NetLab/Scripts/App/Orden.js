@@ -122,7 +122,7 @@ function getBool(val) {
     return !isNaN(num) ? !!num : !!String(val).toLowerCase().replace(!!0, '');
 }
 $(document).ready(function () {
-   
+
     var textoRegistro = $("#textoRegistro").val();
     //var existeError = $("#existeError").val();
     var esPruebaRapida = $("#esPruebaRapida").val();
@@ -136,7 +136,7 @@ $(document).ready(function () {
             console.log(1);
             jAlert(textoRegistro, "¡Información!");
         }
-            
+
     }
     if (textoRegistro != "")
         jAlert(textoRegistro, "¡Información!")
@@ -235,7 +235,7 @@ $(document).ready(function () {
         var mx = [];
         mx = Contain.split('|');
         var codigos = '';
-        for (var i = 0; i < mx.length; i=i+3) {
+        for (var i = 0; i < mx.length; i = i + 3) {
             codigos += mx[i] + "|";
         }
         codigos = codigos.slice(0, -1);
@@ -382,7 +382,7 @@ $(document).ready(function () {
                 return false;
             }
         }
-        
+        var duplicidad = $('#hddAlertaDuplicidad').val();
         //if (ok) {
         //    if (valcodigoOrden == "") {
         //        jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + '?', 'Confirmar Registro', function (r) {
@@ -456,8 +456,8 @@ $(document).ready(function () {
                         //jAlert('Fecha Recepción no debe ser menor a 48 horas respecto a la fecha actual.', 'Alerta');
                         //return false;
                     }
-
-                    if (respdatos.val1 || respdatos.val2 || respdatos.val3 || respdatos.val4) {
+                    
+                    if (respdatos.val1 || respdatos.val2 || respdatos.val3 || respdatos.val4 || duplicidad == 1) {
                         var msjes = "";
                         if (respdatos.val1) {
                             msjes = "La fecha de obtención no debe ser mayor a 24 horas respecto a la fecha actual.";
@@ -470,6 +470,9 @@ $(document).ready(function () {
                         }
                         if (respdatos.val4) {
                             msjes = msjes + "\n" + "La fecha de ingreso ROM-INS no debe ser mayor a la fecha actual.";
+                        }
+                        if (duplicidad == 1) {
+                            msjes = msjes + "\n" + "El paciente presenta examenes ingresados y/o pendiente de resultado en el sistema respecto a los examenes seleccionados.";
                         }
                         //if (respdatos.val5) {
                         //    msjes = msjes + "\n" + "";
@@ -501,7 +504,7 @@ $(document).ready(function () {
                                                     if (r) {
                                                         //var xarchivo = $('#Archivo').val();
                                                         if (valcodigoOrden == "") {
-                                                            jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos +'?', 'Confirmar Registro', function (r) {
+                                                            jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + '?', 'Confirmar Registro', function (r) {
                                                                 if (r) {
                                                                     dpUI.loading.start("Registrando Orden ...");
                                                                     $("#frmOrden").submit();
@@ -587,12 +590,16 @@ $(document).ready(function () {
                                         respuesta = "El paciente tiene un examen NEGATIVO con 3 días de anterioridad, desea continuar?";
                                         c = true;
                                     }
+                                    if (duplicidad == 1) {
+                                        respuesta = "El paciente presenta examenes ingresados y/o pendiente de resultado en el sistema respecto a los examenes seleccionados.";
+                                        c = true;
+                                    }
                                     if (c) {
                                         jConfirm(respuesta, 'Alerta duplicidad', function (r) {
                                             if (r) {
                                                 //var xarchivo = $('#Archivo').val();
                                                 if (valcodigoOrden == "") {
-                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos +'?', 'Confirmar Registro', function (r) {
+                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + '?', 'Confirmar Registro', function (r) {
                                                         if (r) {
                                                             dpUI.loading.start("Registrando Orden ...");
                                                             $("#frmOrden").submit();
@@ -623,7 +630,7 @@ $(document).ready(function () {
                                     } else {
                                         //var xarchivo = $('#Archivo').val();
                                         if (valcodigoOrden == "") {
-                                            jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos +' ?', 'Confirmar Registro', function (r) {
+                                            jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?', 'Confirmar Registro', function (r) {
                                                 if (r) {
                                                     dpUI.loading.start("Registrando Orden ...");
                                                     $("#frmOrden").submit();
@@ -674,11 +681,15 @@ $(document).ready(function () {
                             respuesta = "El paciente tiene un examen NEGATIVO con 3 días de anterioridad, desea continuar?";
                             c = true;
                         }
+                        if (duplicidad == 1) {
+                            respuesta = "El paciente presenta examenes ingresados y/o pendiente de resultado en el sistema respecto a los examenes seleccionados.";
+                            c = true;
+                        }
                         if (c) {
                             jConfirm(respuesta, 'Alerta duplicidad', function (r) {
                                 if (r) {
                                     if (valcodigoOrden == "") {
-                                        jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?', 'Confirmar Registro', function (r) {
+                                        jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?', 'Confirmar Registro', function (r) {
                                             if (r) {
                                                 dpUI.loading.start("Registrando Orden ...");
                                                 $("#frmOrden").submit();
@@ -709,7 +720,7 @@ $(document).ready(function () {
                         } else {
                             //var xarchivo = $('#Archivo').val();
                             if (valcodigoOrden == "") {
-                                jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?', 'Confirmar Registro', function (r) {
+                                jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?', 'Confirmar Registro', function (r) {
                                     if (r) {
                                         dpUI.loading.start("Registrando Orden ...");
                                         $("#frmOrden").submit();
@@ -891,26 +902,26 @@ function agregarEventosTablaMaterial() {
     $(".eliminarMaterial").on("click", function () {
         var idOrdenMaterial = $(this).parent().attr("class");
         $.ajax(
-          {
-              url: URL_BASE + "Orden/DelMaterial?idOrdenMaterial=" + idOrdenMaterial,
-              cache: false,
-              method: "GET"
-          }).done(function (msg) {
+            {
+                url: URL_BASE + "Orden/DelMaterial?idOrdenMaterial=" + idOrdenMaterial,
+                cache: false,
+                method: "GET"
+            }).done(function (msg) {
 
-              //Se Agrega Material
-              $("#dvTblMaterial").html(msg);
-              agregarEventosTablaMaterial();
+                //Se Agrega Material
+                $("#dvTblMaterial").html(msg);
+                agregarEventosTablaMaterial();
 
-              //Se agrega eventos para todos
-              //Juan Muga - configuracion estará solo en setup.js
-              $("input.datepickerTelerik:text").setDefaultDatePicker();
-              //$("input.datepickerTelerik:text").kendoDatePicker({ culture: "es-PE" });
-              $(".timepicker").timeEntry({ show24Hours: true });
-              $(".cantidad").kendoNumericTextBox({ format: "0" });
-              $(".volumen").kendoNumericTextBox({ format: "#.00 ml" });
+                //Se agrega eventos para todos
+                //Juan Muga - configuracion estará solo en setup.js
+                $("input.datepickerTelerik:text").setDefaultDatePicker();
+                //$("input.datepickerTelerik:text").kendoDatePicker({ culture: "es-PE" });
+                $(".timepicker").timeEntry({ show24Hours: true });
+                $(".cantidad").kendoNumericTextBox({ format: "0" });
+                $(".volumen").kendoNumericTextBox({ format: "#.00 ml" });
 
-          }
-          );
+            }
+            );
     });
 
 
@@ -973,7 +984,7 @@ function agregarEventosTablaMaterial() {
         }, {
             loadingImg: URL_BASE + "Content/images/loading.gif"
         }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias" }
-       );
+        );
     });
 }
 
@@ -1372,9 +1383,9 @@ function NewInputHasValidPastedCharacters(value) {
 //Se creo para que estas acciones funcionen en firefox. IE y Chrome no tienen problemas.
 function EsCombinacionEspecial(event) {
     return event.charCode === 0 ||  //Esto es para firefox: delete,supr,arrow keys.
-           (event.ctrlKey && event.key === "x") ||
-           (event.ctrlKey && event.key === "c") ||
-           (event.ctrlKey && event.key === "v");
+        (event.ctrlKey && event.key === "x") ||
+        (event.ctrlKey && event.key === "c") ||
+        (event.ctrlKey && event.key === "v");
 }
 
 $('body').on('click', '#btnImprimir', function (e) {
@@ -1416,7 +1427,7 @@ $("#btnFinalizarOrden").click(function (e) {
     }
 
     if (FechaObtencion == "01/01/0001") {
-        jAlert("Debe ingresar la fecha de obtención de muestra","Aviso");
+        jAlert("Debe ingresar la fecha de obtención de muestra", "Aviso");
         ok = 1;
     }
     if (solicitante == "" || solicitante == undefined) {
@@ -1434,13 +1445,23 @@ $("#btnFinalizarOrden").click(function (e) {
     return ok;
 });
 
-function btnShowPopupHistorialExamenPaciente(idPaciente, idEnfermedad, idExamen) {
-    alert(idPaciente);
-    alert(idExamen);
-    alert(idEnfermedad);
-}
-$('body').on('click', '#btnHistorialPaciente', function (e,i) {
-    e.preventDefault();
+$('body').on('click', '#btnHistorialPaciente', function (e) {
 
-    alert(i);
-});
+    e.preventDefault();
+    var idPaciente = $(this).attr('data-idPaciente');
+    var idEnfermedad = $(this).attr('data-idEnfermedad');
+    var idExamen = $(this).attr('data-idExamen');
+
+
+    $.ajax(
+        {
+            url: URL_BASE + "Orden/ShowHistorialExamenPaciente?idPaciente=" + idPaciente + "&idEnfermedad=" + idEnfermedad + "&idExamen=" + idExamen,
+            cache: false,
+            method: "POST"
+        }).done(function (msg) {
+            $("#DatoMuestraPaciente").html(msg);
+        }
+        );
+
+
+})

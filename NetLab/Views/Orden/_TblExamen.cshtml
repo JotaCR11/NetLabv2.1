@@ -83,7 +83,7 @@
                                     data-idPaciente='@item.idPaciente'
                                     data-idExamen='@item.Examen.idExamen'
                                     data-idEnfermedad='@item.Enfermedad.idEnfermedad'
-                                    onclick="btnShowPopupHistorialExamenPaciente(@item.idPaciente,@item.Enfermedad.idEnfermedad,@item.Examen.idExamen)"
+                                    @*onclick="btnShowPopupHistorialExamenPaciente(@item.idPaciente,@item.Enfermedad.idEnfermedad,@item.Examen.idExamen)"*@
                                     data-toggle="modal" data-target="#HistorialExamenPaciente" title="Click aquí para ver duplicidad.">
                                 <img src="~/img/Semaforo-Rojo.png" style="height:50px;"/>
                             </button>
@@ -115,7 +115,7 @@
         </tbody>
     }
 </table>
-<div class="modal Adapterscreen-modal fade" id="HistorialExamenPaciente" tabindex="-1" role="dialog" aria-hidden="true">
+<div class="modal fade" id="HistorialExamenPaciente" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" style="width:55%;">
         <div class="modal-content modal-dialog-centered" role="document">
 
@@ -150,8 +150,7 @@
                     method: "POST"
                 }).done(function (msg) {
                     $("#DatoMuestraPaciente").html(msg);
-                }
-                );
+                });
         }
     </script>
 }

@@ -503,21 +503,6 @@ function agregarEventosPopupEnfermedadExamen(x) {
                             }
                             else {
                                 //Juan Muga
-                                debugger;
-                               
-                                //$.ajax(
-                                //    {
-                                //        url: URL_BASE + "Orden/ShowHistorialExamenPaciente?idPaciente=" + idPaciente + "&idEnfermedad=" + idEnfermedad + "&idExamen=" + idExamen,
-                                //        cache: false,
-                                //        method: "POST"
-                                //    }).done(function (msg) {
-                                //        $("#DatoMuestraPaciente").html(msg);
-                                //    }
-                                //    );
-
-
-
-
                                 msg = "<div id='id-1'>" + msg + "</div>"
 
                                 var tbodyExamen = $(msg).find("#tbodyExamen").html();
@@ -646,6 +631,8 @@ function agregarEventosPopupEnfermedadExamen(x) {
                                             //$("#dvTblDatoClinico").html(msg2);
                                         });
                                 }
+
+                               
                             }
                         }).fail(function (ef) {
                             jAlert("Se produjo un error de Conexión.", "Error");
