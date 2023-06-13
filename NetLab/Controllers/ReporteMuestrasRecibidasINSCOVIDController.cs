@@ -202,5 +202,13 @@ namespace NetLab.Controllers
 
             return PartialView("_MuestrasLaboratorioExamenEstado", info);
         }
+        public ActionResult MuestrasLaboratorioEstadoDetalle(string Laboratorio, string estado, string examen)
+        {
+            var datosgenerales = (MuestrasInsGeneral)Session["ReporteMuestrasINSTotal"];
+
+            var info = datosgenerales.ListaMuestrasInsTotal.Where(x => x.Laboratorio == Laboratorio && x.EstatusResultado == estado && x.examen == examen).ToList();
+
+            return PartialView("_MuestrasEstadoDetalle", info);
+        }
     }
 }
