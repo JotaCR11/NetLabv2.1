@@ -777,7 +777,8 @@ namespace DataLayer
                 {
                     idMuestrasIns = Converter.GetInt(dr,"Id"),
                     codigoOrden = Converter.GetString(dr, "CodigoOrden"),
-                    Laboratorio = Converter.GetString(dr, "Laboratorio"),
+                    Laboratorio = Converter.GetString(dr, "Establecimiento"),
+                    examen = Converter.GetString(dr, "Examen"),
                     fechaRegistro = Converter.GetString(dr, "fechaRegistro"),
                     fechaRecepcionRom = Converter.GetString(dr, "fechaRecepcionRom"),
                     fechaRecepcionLab = Converter.GetString(dr, "fechaRecepcionLab"),

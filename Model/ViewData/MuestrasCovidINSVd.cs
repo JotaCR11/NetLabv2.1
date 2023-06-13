@@ -104,6 +104,7 @@ namespace Model.ViewData
         public int idMuestrasIns { get; set; }
         public string codigoOrden { get; set; }
         public string Laboratorio { get; set; }
+        public string examen { get; set; }
         public string fechaRegistro { get; set; }
         public string fechaRecepcionRom { get; set; }
         public string fechaRecepcionLab { get; set; }

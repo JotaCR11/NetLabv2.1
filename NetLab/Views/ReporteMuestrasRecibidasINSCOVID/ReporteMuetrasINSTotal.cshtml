@@ -64,6 +64,9 @@
                     Verificación
                 </th>
                 <th>
+                    Total en Proceso
+                </th>
+                <th>
                     Resultado Verificado
                 </th>
                 <th>
@@ -93,22 +96,43 @@
                         @item.ResultadoPendienteVerificacion
                     </td>
                     <td>
+                        @{
+                            int x = item.ResultadoPendiente + item.ResultadoPendienteFinalizar + item.ResultadoRechazoVerificacion + item.ResultadoPendienteVerificacion;
+                        }
+                        @x
+                    </td>
+                    <td>
                         @item.ResultadoVerificado
                     </td>
                     <td>
-                        @item.total
+                        @{
+                            int a = item.ResultadoPendiente + item.ResultadoPendienteFinalizar + item.ResultadoRechazoVerificacion + item.ResultadoPendienteVerificacion+ item.ResultadoVerificado;
+                        }
+                        @a
                     </td>
                 </tr>
             }
         </tbody>
     </table>
+    <br />
     <div id="PanelLabExamen" class="collapse">
         <div class="card border-primary mb-3">
             <div class="card-header bg-primary text-white">
-                Información de los Examens por Laboratorio
+                Información de los Examenes por Laboratorio
             </div>
             <div class="card-body" id="Divdata1">
-              
+
+            </div>
+        </div>
+    </div>
+    <br />
+    <div id="PanelLabExamenDetalle" class="collapse">
+        <div class="card border-primary mb-3">
+            <div class="card-header bg-primary text-white">
+                Información de los Examenes del Laboratorio por Estado
+            </div>
+            <div class="card-body" id="Divdata2">
+
             </div>
         </div>
     </div>
@@ -123,6 +147,15 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
+            $('#dt1').DataTable({
+                "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+                "iDisplayLength": 50,
+                "scrollY": false,
+                "scrollX": true
+            });
+
+            $('.dataTables_length').addClass('bs-select');
+
             if ($("#datepickerDesde").val() == "") {
                 var modDateYesterday = new Date(myDate - 86400000);
                 var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
@@ -138,8 +171,8 @@
             });
             $("#datepickerHasta").kendoDatePicker({
                 culture: "es-PE"
-            });           
-           
+            });
+
         });
         function MostrarDatosLaboratorio(Laboratorio) {
             $.ajax({
@@ -151,13 +184,48 @@
                 success: function (result) {
 
                     $('#Divdata1').html(result);
-                    var panel = document.getElementById("myPanel");
+                    $('#dt2').DataTable({
+                        "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+                        "iDisplayLength": 50,
+                        "scrollY": false,
+                        "scrollX": true
+                    });
+
+                    $('.dataTables_length').addClass('bs-select');
+
+                    var panel = document.getElementById("PanelLabExamen");
                     if (panel.classList.contains("show")) {
                         panel.classList.remove("show");
                     } else {
                         panel.classList.add("show");
                     }
+                }
+            });
+        }
+        function MostrarDatosLaboratorioDetalle(Laboratorio, estado, examen) {
+            $.ajax({
+                type: "GET",
+                cache: false,
+                url: URL_BASE + "ReporteMuestrasRecibidasINSCOVID/MuestrasLaboratorioEstadoDetalle",
+                data: { Laboratorio: Laboratorio, estado: estado, examen: examen },
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
 
+                    $('#Divdata2').html(result);
+                    $('#dt3').DataTable({
+                        "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+                        "iDisplayLength": 50,
+                        "scrollY": false,
+                        "scrollX": true
+                    });
+
+                    $('.dataTables_length').addClass('bs-select');
+                    var panel = document.getElementById("PanelLabExamenDetalle");
+                    if (panel.classList.contains("show")) {
+                        panel.classList.remove("show");
+                    } else {
+                        panel.classList.add("show");
+                    }
                 }
             });
         }

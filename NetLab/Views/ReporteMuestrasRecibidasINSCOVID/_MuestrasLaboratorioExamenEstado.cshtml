@@ -1,5 +1,5 @@
 ﻿@model IEnumerable<Model.ViewData.MuestrasLaboratorioExamenEstado>
-<table class="table">
+<table class="table" id="dt2">
     <tr>
         <th>
             @Html.DisplayNameFor(model => model.Laboratorio)
@@ -27,33 +27,76 @@
         </th>
     </tr>
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.Laboratorio)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Examen)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.ResultadoPendienteFinalizar)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.ResultadoRechazoVerificacion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.ResultadoPendienteVerificacion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.ResultadoVerificado)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.ResultadoPendiente)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.total)
-        </td>
-    </tr>
-}
-
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Laboratorio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Examen)
+            </td>
+            <td>
+                <button type="button" class="btn-link" data-toggle="collapse" data-target="#PanelLabExamenDetalle" onclick="MostrarDatosLaboratorioDetalle('@item.Laboratorio','Resultado pendiente finalizar','@item.Examen')">
+                    @Html.DisplayFor(modelItem => item.ResultadoPendienteFinalizar)
+                </button>
+            </td>
+            <td>
+                <button type="button" class="btn-link" data-toggle="collapse" data-target="#PanelLabExamenDetalle" onclick="MostrarDatosLaboratorioDetalle('@item.Laboratorio','Resultado rechazado en verificacion','@item.Examen')">
+                    @Html.DisplayFor(modelItem => item.ResultadoRechazoVerificacion)
+                </button>
+            </td>
+            <td>
+                <button type="button" class="btn-link" data-toggle="collapse" data-target="#PanelLabExamenDetalle" onclick="MostrarDatosLaboratorioDetalle('@item.Laboratorio','Pendiente Verificación de Resultados','@item.Examen')">
+                    @Html.DisplayFor(modelItem => item.ResultadoPendienteVerificacion)
+                </button>
+            </td>
+            <td>
+                <button type="button" class="btn-link" data-toggle="collapse" data-target="#PanelLabExamenDetalle" onclick="MostrarDatosLaboratorioDetalle('@item.Laboratorio','Resultado Verificado','@item.Examen')">
+                    @Html.DisplayFor(modelItem => item.ResultadoVerificado)
+                </button>
+            </td>
+            <td>
+                <button type="button" class="btn-link" data-toggle="collapse" data-target="#PanelLabExamenDetalle" onclick="MostrarDatosLaboratorioDetalle('@item.Laboratorio','Resultado Pendiente','@item.Examen')">
+                    @Html.DisplayFor(modelItem => item.ResultadoPendiente)
+                </button>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.total)
+            </td>
+        </tr>
+    }
 </table>
+
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/datatables.js")
+    @Scripts.Render("~/Scripts/datatables.min.js")
+    @Styles.Render("~/Content/datatables.min.css")
+    @Styles.Render("~/Content/TablaCSS.css")
+
+    @Scripts.Render("~/Scripts/dataTables.bootstrap.js")
+    @Scripts.Render("~/Scripts/dataTables.bootstrap.min.js")
+    @Scripts.Render("~/Scripts/dataTables.bootstrap4.js")
+    @Scripts.Render("~/Scripts/dataTables.bootstrap4.min.js")
+    @Scripts.Render("~/Scripts/dataTables.foundation.js")
+    @Scripts.Render("~/Scripts/dataTables.foundation.min.js")
+    @Scripts.Render("~/Scripts/dataTables.jqueryui.js")
+    @Scripts.Render("~/Scripts/dataTables.jqueryui.min.js")
+    @Scripts.Render("~/Scripts/datatables.js")
+    @Scripts.Render("~/Scripts/datatables.min.js")
+    @Scripts.Render("~/Scripts/dataTables.semanticui.js")
+    @Scripts.Render("~/Scripts/dataTables.semanticui.min.js")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('#dt2').DataTable({
+                "scrollY": "600px",
+                "scrollX": "200px",
+                "scrollCollapse": true
+            });
+            $('.dataTables_length').addClass('bs-select');
+        });
+    </script>
+}
