@@ -109,7 +109,7 @@ namespace Model
         public byte[] file { get; set; }
         public string Procedencia { get; set; }
         public List<Ciudad> ProcedenciaPaciente { get; set; }
-
+                
         public String fechaRegistroShow
         {
             get
@@ -159,7 +159,7 @@ namespace Model
 
         public List<Guid> EditExam { get; set; }
         public List<int> cmbTipoMuestra { get; set; }
-
+        public string correo { get; set; }
     }
     [Serializable]
     public class OrdenMuestraLinealkobo
@@ -180,5 +180,16 @@ namespace Model
         public OrdenExamen ordenExamen { get; set; }
         public OrdenMaterial ordenMaterial { get; set; }
         public int idUsuarioLogin { get; set; }
+    }
+    [Serializable]
+    public class HistorialPaciente
+    {
+        public string codigoOrden { get; set; }
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
+        public string fechaRegistro { get; set; }
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
+        public string fechaColeccion { get; set; }
+        public string nombreExamen { get; set; }
+        public string Establecimiento{ get; set; }
     }
 }

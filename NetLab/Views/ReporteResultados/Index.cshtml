@@ -43,6 +43,15 @@
         LugarTomaMuestra = "LUGAR TOMA DE MUESTRA: ";
     }
 
+    //Cambio de LRNM - 07062023 - solicitud por correo de Janett
+    if (Model.Examenes.FirstOrDefault().FechaEmision >= new DateTime(2023, 06, 05) &&
+       (Model.Examenes.FirstOrDefault().idExamenAgrupado == 5 || Model.Examenes.FirstOrDefault().idExamenAgrupado == 11)
+        )
+    {
+        LugarTomaMuestra = "LUGAR TOMA DE MUESTRA (No se encuentra dentro del alcance de la acreditación.):";
+    }
+
+
     int idhla = (ViewBag.idhla == Model.Examenes[0].idExamen) ? 1 : 0;
 
     int Secuenciacion = 0;
@@ -412,11 +421,16 @@
                         <div class="block">
                             <table style="width: 900px">
                                 <tr style="background-color: lightgray">
-                                    @if ((rows.Where(ex => ex.idExamen.ToUpper() == "5A4A5684-6FF5-48BC-AD05-79C12B66490D" ||
-                                                           ex.idExamen.ToUpper() == "218584E4-E754-49AC-A0AF-939EEE82EF98" ||
-                                                           ex.idExamen.ToUpper() == "1EB13C46-3A49-4E17-ABE1-9DDD435EA956").Any()
-                                        ) &&
-                                         rows.FirstOrDefault().FechaEmision >= new DateTime(2023, 03, 20))
+                                    @if (
+                                        //(rows.Where(ex => ex.idExamen.ToUpper() == "5A4A5684-6FF5-48BC-AD05-79C12B66490D" ||
+                                        //                   ex.idExamen.ToUpper() == "218584E4-E754-49AC-A0AF-939EEE82EF98" ||
+                                        //                   ex.idExamen.ToUpper() == "1EB13C46-3A49-4E17-ABE1-9DDD435EA956" ||
+                                        //                   ex.idExamen.ToUpper() == "DC5F0276-9B45-46A0-9662-C37BAFE3A898" ||
+                                        //                   ex.idExamen.ToUpper() == "D763F49F-8827-42A6-AD1B-D0536651E3F5" 
+                                        //                   ).Any()
+                                        //) 
+                                        rows.Where(ex => ex.idExamenAgrupado == 13 || ex.idExamenAgrupado == 24).Any()
+                                        && rows.FirstOrDefault().FechaEmision >= new DateTime(2023, 03, 20))
                                     {
                                         <th style="border: none">
                                             TIPO DE MUESTRA PRIMARIA:
@@ -449,9 +463,12 @@
                                     </th>
                                 </tr>
 
-                                @if (rows.Where(ex => ex.idExamen.ToUpper() == "5A4A5684-6FF5-48BC-AD05-79C12B66490D" ||
+                                @*@if (rows.Where(ex => ex.idExamen.ToUpper() == "5A4A5684-6FF5-48BC-AD05-79C12B66490D" ||
                                                       ex.idExamen.ToUpper() == "218584E4-E754-49AC-A0AF-939EEE82EF98" ||
-                                                      ex.idExamen.ToUpper() == "1EB13C46-3A49-4E17-ABE1-9DDD435EA956").Any() &&
+                                                      ex.idExamen.ToUpper() == "1EB13C46-3A49-4E17-ABE1-9DDD435EA956" ||
+                                                      ex.idExamen.ToUpper() == "DC5F0276-9B45-46A0-9662-C37BAFE3A898" ||
+                                                      ex.idExamen.ToUpper() == "D763F49F-8827-42A6-AD1B-D0536651E3F5"
+                                                      ).Any() &&
                                     rows.FirstOrDefault().FechaEmision >= new DateTime(2023, 03, 20))
                                 {
                                     <tr style="background-color: lightgray">
@@ -476,7 +493,20 @@
                                             </th>
                                         </tr>
                                     }
-                                }
+                                }*@
+
+                                @if (rows.FirstOrDefault().FechaEmision > new DateTime(2022, 05, 17))
+                                    {
+                                        <tr style="background-color: lightgray">
+                                            <th style="border: none" align="left">
+                                                TIPO DE MUESTRA PROCESADA:
+                                                <label>
+                                                    @Html.DisplayFor(modelItem => muestras.TipoMuestra)
+                                                </label>
+                                            </th>
+                                        </tr>
+                                    }
+
                             </table>
                             <table style="width: 900px">
                                 <tr style="background-color: lightgray">
@@ -566,7 +596,7 @@
                                                                     {
                                                                         <div>
                                                                             <u>
-                                                                                @Html.DisplayFor(modelItem => opcion.GlosaParent)
+                                                                                @Html.DisplayFor(modelItem => opcion.GlosaParent) &nbsp;&nbsp; @opcion.Unidad
                                                                             </u>
 
                                                                         </div>
@@ -584,7 +614,7 @@
                                                                         {
                                                                             <div style="display:inline-block; width:auto;">
 
-                                                                                @Html.DisplayFor(modelItem => ValOpcion2.Glosa):
+                                                                                @Html.DisplayFor(modelItem => ValOpcion2.Glosa): &nbsp;&nbsp; @ValOpcion2.Unidad
 
                                                                             </div>
                                                                         }
@@ -597,7 +627,7 @@
                                                                                 {
                                                                                     <div style="display:inline-block; width:auto;">
                                                                                         <p>
-                                                                                            : @Html.DisplayFor(modelItem => ValOpcion3.Glosa)
+                                                                                            : @Html.DisplayFor(modelItem => ValOpcion3.Glosa) &nbsp;&nbsp; @ValOpcion3.Unidad
                                                                                         </p>
                                                                                     </div>
                                                                                     <br />
@@ -610,7 +640,7 @@
                                                                                 {
                                                                                     <div style="display:inline-block; width:auto;">
                                                                                         <p>
-                                                                                            - @Html.DisplayFor(modelItem => ValOpcion4.Glosa)
+                                                                                            - @Html.DisplayFor(modelItem => ValOpcion4.Glosa) &nbsp;&nbsp; @ValOpcion4.Unidad
                                                                                         </p>
                                                                                     </div>
                                                                                     <br />
@@ -638,7 +668,7 @@
                                                                         <div>
 
                                                                             <u>
-                                                                                @Html.DisplayFor(modelItem => opcion.GlosaParent)
+                                                                                @Html.DisplayFor(modelItem => opcion.GlosaParent) &nbsp;&nbsp; @opcion.Unidad
                                                                             </u>
 
                                                                         </div>
@@ -662,7 +692,7 @@
                                                                             if (ValOpcion2.visible)
                                                                             {
                                                                                 <div style="display:inline-block; width:auto;">
-                                                                                    @Html.DisplayFor(modelItem => ValOpcion2.Glosa)
+                                                                                    @Html.DisplayFor(modelItem => ValOpcion2.Glosa) &nbsp;&nbsp; @ValOpcion2.Unidad
                                                                                 </div>
                                                                             }
                                                                         }
@@ -671,7 +701,7 @@
                                                                             if (ValOpcion2.visible)
                                                                             {
                                                                                 <div style="display:inline-block; width:auto;">
-                                                                                    @Html.DisplayFor(modelItem => ValOpcion2.GlosaParent): @Html.DisplayFor(modelItem => ValOpcion2.Glosa)
+                                                                                    @Html.DisplayFor(modelItem => ValOpcion2.GlosaParent): @Html.DisplayFor(modelItem => ValOpcion2.Glosa) &nbsp;&nbsp; @ValOpcion2.Unidad
                                                                                 </div>
                                                                             }
                                                                         }
@@ -682,7 +712,7 @@
                                                                             {
                                                                                 <div style="display:inline-block; width:auto;">
                                                                                     <p>
-                                                                                        : @Html.DisplayFor(modelItem => ValOpcion3.Glosa)
+                                                                                        : @Html.DisplayFor(modelItem => ValOpcion3.Glosa) &nbsp;&nbsp; @ValOpcion3.Unidad
                                                                                     </p>
                                                                                 </div>
                                                                                 @*<br />*@
@@ -699,7 +729,7 @@
                                                                                 {
                                                                                     <div style="display:inline-block; width:auto;">
                                                                                         <p>
-                                                                                            - @Html.DisplayFor(modelItem => ValOpcion4.Glosa)
+                                                                                            - @Html.DisplayFor(modelItem => ValOpcion4.Glosa) &nbsp;&nbsp; @ValOpcion4.Unidad
                                                                                         </p>
                                                                                     </div>
 
@@ -713,7 +743,7 @@
                                                                                     {
                                                                                         <div style="display:inline-block; width:auto;">
                                                                                             <p>
-                                                                                                - @Html.DisplayFor(modelItem => ValOpcion5.Glosa)
+                                                                                                - @Html.DisplayFor(modelItem => ValOpcion5.Glosa) &nbsp;&nbsp; @ValOpcion5.Unidad
                                                                                             </p>
                                                                                         </div>
                                                                                     }

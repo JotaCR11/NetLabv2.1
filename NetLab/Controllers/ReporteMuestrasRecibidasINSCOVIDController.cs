@@ -7,6 +7,10 @@ using System.ComponentModel;
 using System;
 using ClosedXML.Excel;
 using NetLab.Extensions.ActionResults;
+using System.Linq;
+using NetLab.Helpers;
+using Model;
+using System.Globalization;
 
 namespace NetLab.Controllers
 {
@@ -18,7 +22,7 @@ namespace NetLab.Controllers
             return View();
         }
         [HttpPost]
-        public ActionResult Index(string cmbMes, string cmbAnio, string region , string cmbTipoBusqueda)
+        public ActionResult Index(string cmbMes, string cmbAnio, string region, string cmbTipoBusqueda)
         {
             //, string Region, string cmbTipoBusqueda)
             var data = new ReporteBl().ReporteMuestrasCovidINSVd(cmbMes, cmbAnio, cmbTipoBusqueda, region);
@@ -132,6 +136,79 @@ namespace NetLab.Controllers
             {
                 return null;
             }
+        }
+
+        public ActionResult ReporteMuetrasINSTotal()
+        {
+            //var usuarioBl = new UsuarioBl();
+            //if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 3))
+            //{
+            //    usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index");
+            //    return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            //}
+
+            //if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
+            //{
+            //    usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+            //    return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            //}
+
+            ViewBag.IsSearch = true;
+            ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
+            ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
+            return View();
+        }
+        [HttpPost]
+        public ActionResult ReporteMuetrasINSTotal(string fechaDesde, string fechaHasta)
+        {
+            //var usuarioBl = new UsuarioBl();
+            //if (!usuarioBl.VerificarUsuarioActivoPorBandeja(Logueado.idUsuario, 3))
+            //{
+            //    usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadoAnalisis-3-Index");
+            //    return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            //}
+
+            //if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("resultadosanalisis/index")))
+            //{
+            //    usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ResultadosAnalisis-3-Index-SessionPermisos");
+            //    return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+            //}
+
+            ViewBag.IsSearch = true;
+
+            var fechaDesdeA = new DateTime();
+            var fechaHastaA = new DateTime();
+            var fechaDesdeCriteria = fechaDesde ?? string.Empty;
+            var fechaHastaCriteria = fechaHasta ?? string.Empty;
+
+
+            if (!fechaDesdeCriteria.Equals(""))
+                fechaDesdeA = DateTime.Parse(fechaDesdeCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+            if (!fechaHastaCriteria.Equals(""))
+                fechaHastaA = DateTime.Parse(fechaHastaCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
+
+            var muestras = new ReporteBl().ReporteMuestrasINStotal(fechaDesdeA, fechaHastaA);
+            if (muestras == null) return View("ReporteMuestrasINSTotal");
+
+            Session["ReporteMuestrasINSTotal"] = muestras;
+            return View(muestras);
+        }
+
+        public ActionResult MuestrasLaboratorioEstado(string Laboratorio)
+        {
+            var datosgenerales = (MuestrasInsGeneral)Session["ReporteMuestrasINSTotal"];
+
+            var info = datosgenerales.ListaMuestrasLaboratorioExamenEstado.Where(x => x.Laboratorio == Laboratorio).ToList();
+
+            return PartialView("_MuestrasLaboratorioExamenEstado", info);
+        }
+        public ActionResult MuestrasLaboratorioEstadoDetalle(string Laboratorio, string estado, string examen)
+        {
+            var datosgenerales = (MuestrasInsGeneral)Session["ReporteMuestrasINSTotal"];
+
+            var info = datosgenerales.ListaMuestrasInsTotal.Where(x => x.Laboratorio == Laboratorio && x.EstatusResultado == estado && x.examen == examen).ToList();
+
+            return PartialView("_MuestrasEstadoDetalle", info);
         }
     }
 }

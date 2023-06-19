@@ -43,11 +43,11 @@ function agregarEventosPopupEnfermedadExamen(x) {
                     placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias con el texto"
                 }).change(function () {
                     //examen en qa
-					////variante de preocupacion: 7390f6ef-786f-4c09-8a35-338aa085b014
+                    ////variante de preocupacion: 7390f6ef-786f-4c09-8a35-338aa085b014
                     ////secuenciacion genomica: 109dc5af-faed-4fae-a47e-2fa9ef405cc5
-					//examen en prod
-					////variante de preocupacion: 634dc0f9-d65d-464c-a14b-84cbf33e890d
-					////secuenciacion genomica: b0cdfeb3-c764-4e2b-abed-02e103098376
+                    //examen en prod
+                    ////variante de preocupacion: 634dc0f9-d65d-464c-a14b-84cbf33e890d
+                    ////secuenciacion genomica: b0cdfeb3-c764-4e2b-abed-02e103098376
                     if (idEnfermedad == "1005680" && ($("#idExamen").val() == "634dc0f9-d65d-464c-a14b-84cbf33e890d" || $("#idExamen").val() == "b0cdfeb3-c764-4e2b-abed-02e103098376")) {
                         $("body #divvaloresverificador").show();
                     } else {
@@ -267,7 +267,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
         var cantidadPopup = $("#cantidadPopup").val();
         var tipoMaterialPopup = $("#tipoMaterialPopup").val();
         var nroOficioVerificador = $.trim($("#nroOficioVerificador").val());
-        console.log(nroOficioVerificador);            
+        console.log(nroOficioVerificador);
         // SOTERO BUSTAMANTE
         var idOrden = x;
         var idProyecto = $("#Proyectoval").val();
@@ -474,12 +474,20 @@ function agregarEventosPopupEnfermedadExamen(x) {
                     else if (respdatos == '2') {
                         $("#validacionexamenpacientevih").show();
                     }
+                    else if (respdatos == '6') {
+                        $("#validacionHepatitisC2").show();
+                    }
+                    else if (respdatos == '5') {
+                        $("#validacionHepatitisC1").show();
+                    }
+                    else if (respdatos == '4') {
+                        $("#validacionHepatitisB1").show();
+                    }
                     else if (respdatos == '99') {
                         $("#validacionfechavalidada").show();
                     }
                     else {
                         //////
-
                         dpUI.loading.start("Agregando ...");
                         $("#dialog-open").dialog("close");
 
@@ -489,12 +497,12 @@ function agregarEventosPopupEnfermedadExamen(x) {
                             cache: false,
                             method: "GET"
                         }).done(function (msg) {
+                            debugger;
                             if (msg.indexOf("<div>NoAgregado</div>") >= 0) {
                                 jAlert("Los datos seleccionados ya fueron agregados, por favor verificar...", "¡Información!");
                             }
                             else {
                                 //Juan Muga
-                                debugger;
                                 msg = "<div id='id-1'>" + msg + "</div>"
 
                                 var tbodyExamen = $(msg).find("#tbodyExamen").html();
@@ -623,6 +631,8 @@ function agregarEventosPopupEnfermedadExamen(x) {
                                             //$("#dvTblDatoClinico").html(msg2);
                                         });
                                 }
+
+                               
                             }
                         }).fail(function (ef) {
                             jAlert("Se produjo un error de Conexión.", "Error");
@@ -630,7 +640,6 @@ function agregarEventosPopupEnfermedadExamen(x) {
                         }).success(function () {
                             dpUI.loading.stop();
                         });
-
                         ////////
                     }
                 },
@@ -640,4 +649,5 @@ function agregarEventosPopupEnfermedadExamen(x) {
             });
         }
     });
+
 }

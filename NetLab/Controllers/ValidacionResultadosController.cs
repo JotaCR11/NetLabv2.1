@@ -126,35 +126,36 @@ namespace NetLab.Controllers
                 var sEnfermedad = String.IsNullOrEmpty(idEnfermedadFiltro) || idEnfermedadFiltro == "" ? "0" : idEnfermedadFiltro;
                 var sExamen = String.IsNullOrEmpty(hdnExamen) || hdnExamen == "" ? Guid.Empty : Guid.Parse(hdnExamen);
 
+                ViewBag.ExamenFiltro = ExamenFiltro;
+                ViewBag.idExamenFiltro = hdnExamen;
+                var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
+                ViewBag.MotivosLiberacion = lista;
                 var validaResultBl = new ValidaResultBl();
                 var validaciones = validaResultBl.GetValidaciones(Logueado.idUsuario, fechaRegistro, codigoOrdenF,
                     fechaDesdeA, fechaHastaA, nroOficioA, nroDocumentoA, EstablecimientoSeleccionado.IdEstablecimiento, int.Parse(estadoResultado), int.Parse(sEnfermedad), sExamen);
+
+                Session["validaciones"] = validaciones;
 
                 if (validaciones == null)
                 {
                     validaciones = new List<ValidaResult>();
                 }
-
                 ViewBag.TotalRegistros = validaciones == null ? 0 : validaciones.Count;
                 int maximaCantidadFilas = string.IsNullOrWhiteSpace(ConfigurationManager.AppSettings["BandejasMaxRows"]) ? validaciones.Count : int.Parse(ConfigurationManager.AppSettings["BandejasMaxRows"]);
 
                 ViewBag.MostrarMensaje = validaciones.Count > maximaCantidadFilas;
 
-                ViewBag.ExamenFiltro = ExamenFiltro;
-                ViewBag.idExamenFiltro = hdnExamen;
-                Session["validaciones"] = validaciones;
-                var lista = EnumHelpers.ObtenerListaDeEnum<MotivoLiberacion>();//(MotivoLiberacion.Codificacion);
-                ViewBag.MotivosLiberacion = lista;
                 return View(validaciones.Take(maximaCantidadFilas).ToList());
                 //return View(validaciones);
             }
             catch (Exception ex)
             {
                 string test = ex.Message;
-                var usuariobl = new UsuarioBl();
-                usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-4-Index-post");
-                return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
+                //var usuariobl = new UsuarioBl();
+                //usuariobl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "ValidacionResultados-4-Index-post");
+                
             }
+            return View();
         }
 
         /// <summary>
@@ -536,6 +537,24 @@ namespace NetLab.Controllers
                 ordenBl.RegistoResultadoAnalitoDetalle(detalle);
             }
 
+            try
+            {
+                //Remitir correo al solcitante con el aviso de la modificación del resultado
+                var ordenSolicitante = new OrdenBl().GetOrdenById(idOrden);
+                var correo = new EnvioCorreo();
+                string destinatario = ordenSolicitante.correo;
+                string asunto = "Aviso de Edición de Resultado - Neltab";
+                string contenido = "Estimado(a) Solicitante: " + ordenSolicitante.solicitante + "\n" + "Se realizó la edición del resultado correspondiente al codigo de Orden N° " + ordenSolicitante.codigoOrden +
+                    ", para mayor detalle realizar la descarga del nuevo resultado en Netlabv2";
+
+                correo.EnviarCorreo(destinatario, asunto, contenido, "soportenetlabv2@ins.gob.pe");
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+           
             return PartialView("Blank");
         }
 
@@ -613,24 +632,19 @@ namespace NetLab.Controllers
                 ordenBl.SolicitaIngresoNvoResultados(id, Logueado.idUsuario, estatusSol, motivoarray, otromotivo, comentarioadicional);
                 var liberador = ObtenerDatosUsuarioLiberador(id.ToString());
 
-                //if (liberador.Celular != "")
-                //{
-                //    var sendSms = new EnvioCorreo();
-                //    string send = sendSms.NewSendAlertaPaciente(liberador.Celular, liberador.mensaje);
-                //}
-                if (liberador != null)
+                var send = new EnvioCorreo();
+                string asunto = "Solicitud de Edición de Resultado";
+                string contenido = "";
+                foreach (var item in liberador)
                 {
-                    var send = new EnvioCorreo();
-                    string asunto = "Solicitud de Edición de Resultado";
-                    string contenido = "";
-                    contenido += "Estimado(a) " + liberador.Nombre + ", tiene una solicitud de edición de resultado con código de muestra ";
-                    contenido += liberador.codigoMuestra + " para el examen " + liberador.Establecimiento;
-                    send.EnviarCorreo(liberador.Correo, asunto, contenido);
+                    contenido += "Estimado(a) " + item.Nombre + ", tiene una solicitud de edición de resultado con código de muestra ";
+                    contenido += item.codigoMuestra + " para el examen " + item.nombreExamen;
+                    send.EnviarCorreo(item.Correo, asunto, contenido,"soportenetlabv2@ins.gob.pe");
                 }
             }
             catch (Exception ex)
             {
-                throw ex;
+                new bsPage().LogError(ex,Logueado.login);
             }
             
             return RedirectToAction("Index");
@@ -755,12 +769,9 @@ namespace NetLab.Controllers
             /////////
         }
 
-        public UsuarioEnvioSms ObtenerDatosUsuarioLiberador(string id)
+        public List<UsuarioEnvioSms> ObtenerDatosUsuarioLiberador(string id)
         {
-            var liberadorDal = new OrdenMuestraDal();
-            UsuarioEnvioSms liberador = new UsuarioEnvioSms();
-            liberador = liberadorDal.ObtenerDatosUsuarioLiberador(id);
-            return liberador;
+            return new OrdenMuestraDal().ObtenerDatosUsuarioLiberador(id);
         }
 
         public DataTable ConvertToDataTable<T>(IList<T> data)

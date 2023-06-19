@@ -777,5 +777,12 @@ namespace BusinessLayer
                 return db.Query<ValidarDatoExamenGeno>().Where(x => x.estado == 1).ToList();
             }
         }
+        public List<Paciente> GetDatosPacienteByidOrdenTuberculosis(string idOrden, int idUsuario)
+        {
+            using (var pacienteDal = new PacienteDal())
+            {
+                return pacienteDal.GetDatosPacienteByidOrdenTuberculosis(idOrden, idUsuario);
+            }
+        }
     }
 }

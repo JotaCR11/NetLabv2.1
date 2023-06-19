@@ -650,12 +650,12 @@ namespace NetLab.Controllers
             {
                 return PartialView("Blank");
             }
-            else
-            {
-                resul = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(deserializedObject);
-                convResultado = new OrdenDal().RetornaResultado(resul);
-                interpretacion = InterpretacionResultado(ordenExamen, resul);
-            }
+            //else
+            //{
+            //    resul = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(deserializedObject);
+            //    convResultado = new OrdenDal().RetornaResultado(resul);
+            //    interpretacion = InterpretacionResultado(ordenExamen, resul);
+            //}
 
             var ordenBl = new IngresoResultadosBl();
             var detalleAnalitoBl = new DetalleAnalitoBl();
@@ -664,6 +664,7 @@ namespace NetLab.Controllers
 
             for (var i = 0; i < ordenExamen.Length; i++)
             {
+               
                 if (!(estatusOrdenExamen[i] == 10 || estatusOrdenExamen[i] == 11))
                 {
                     //disabledCount = disabledCount + 1;
@@ -682,6 +683,10 @@ namespace NetLab.Controllers
                     foreach (var item in deserializedObject.GroupBy(x => x.IdOrdenResultadoAnalito))
                     {
                         string serializedObject = JsonConvert.SerializeObject(item.ToList());
+                        var f = deserializedObject.Where(a => a.IdOrdenResultadoAnalito == item.Key).ToList();
+                        resul = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(f);
+                        convResultado = new OrdenDal().RetornaResultado(resul);
+                        interpretacion = InterpretacionResultado(ordenExamen, resul);
 
                         var analito = new OrdenResultadoAnalito
                         {
@@ -883,11 +888,14 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult ShowPopupNuevoEnfermedadExamen(Guid idOrden)
         {
+            //Agregar nueva vista con solo el examen y el tipo de muestra
+            //La enfermedad y el establecmiento llegaran por defecto.
             var ordenExamenListAgregados = new List<OrdenExamen>();
 
             //OrdenMuestraDal examenDal = new OrdenMuestraDal();
-            ViewBag.idOrdenAnalista = idOrden;
-            //ordenExamenListAgregados = examenDal.OrdenExamenByOrden(idOrden);
+            //ViewBag.idOrdenAnalista = idOrden;
+            //var ordenExamenListAgregados = new ExamenDal().GetExamenesByIdEnfermedad()
+                //OrdenExamenByOrden(idOrden);
             //var ordenExamen = ordenExamenListAgregados.Last();
 
             ViewBag.valueLaboratorioPreSeleccionada = EstablecimientoSeleccionado.IdEstablecimiento;
@@ -1832,10 +1840,13 @@ namespace NetLab.Controllers
         public string retornaRutaFicha(string Ficha) {
             string ruta = string.Empty;
             string[] Rutas = {@"\\10.120.12.60\reposit$\",@"\\10.120.12.60\Reposit202101\",@"\\10.120.12.60\Reposit202102\",@"\\10.120.12.60\Reposit202103\",
-             @"\\10.120.12.60\Reposit202104\",@"\\10.120.12.60\Reposit202105\",@"\\10.120.12.60\Reposit202106\",@"\\10.120.12.60\Reposit202107\",
-             @"\\10.120.12.60\Reposit202108\",@"\\10.120.12.60\Reposit202109\",@"\\10.120.12.60\Reposit202110\",@"\\10.120.12.60\Reposit202111\",
+              @"\\10.120.12.60\Reposit202104\",@"\\10.120.12.60\Reposit202105\",@"\\10.120.12.60\Reposit202106\",@"\\10.120.12.60\Reposit202107\",
+              @"\\10.120.12.60\Reposit202108\",@"\\10.120.12.60\Reposit202109\",@"\\10.120.12.60\Reposit202110\",@"\\10.120.12.60\Reposit202111\",
               @"\\10.120.12.60\Reposit202112\",@"\\10.120.12.60\Reposit202201\",@"\\10.120.12.60\Reposit202202\",@"\\10.120.12.60\Reposit202203\",
-            @"\\10.120.12.60\Reposit202204\",@"\\10.120.12.60\Reposit202205\",@"\\10.120.12.60\Reposit202206\",@"\\10.120.12.60\Reposit202207\",@"\\10.120.12.60\Reposit202208\",@"\\10.120.12.60\Reposit202209\",@"\\10.120.12.60\Reposit202210\",@"\\10.120.12.60\Reposit202211\",@"\\10.120.12.60\Reposit202212\" };
+              @"\\10.120.12.60\Reposit202204\",@"\\10.120.12.60\Reposit202205\",@"\\10.120.12.60\Reposit202206\",@"\\10.120.12.60\Reposit202207\",
+              @"\\10.120.12.60\Reposit202208\",@"\\10.120.12.60\Reposit202209\",@"\\10.120.12.60\Reposit202210\",@"\\10.120.12.60\Reposit202211\",
+              @"\\10.120.12.60\Reposit202212\",@"\\10.120.12.60\Reposit202301\",@"\\10.120.12.60\Reposit202302\",@"\\10.120.12.60\Reposit202303\",
+              @"\\10.120.12.60\Reposit202304\"};
             if (impersonateValidUser(userName, dominio, password))
             {
                 foreach (var itemRuta in Rutas)
@@ -2151,6 +2162,33 @@ namespace NetLab.Controllers
             ViewBag.EESSSeleccionado = EstablecimientoSeleccionado.IdEstablecimiento;
             return View("RegistroResultadoAnalista", new List<OrdenIngresarResultadoVd>());
         }
+        public ActionResult CompletarRegistroExamen(string idOrden, string idOrdenExamen)
+        {
+            OrdenBl ordenbl = new OrdenBl();
+            var ordenlist = ordenbl.GetOrdenById(Guid.Parse(idOrden));
 
+            var datosExamen = ordenlist.ordenExamenList.Where(r => r.idOrdenExamen == Guid.Parse(idOrdenExamen)).FirstOrDefault();
+            datosExamen.idOrden = Guid.Parse(idOrden);
+
+
+            ViewBag.examenList = new List<Examen>();
+            ViewBag.tipoMuestraList = new List<TipoMuestra>();
+            return PartialView("_FormCompletarExamen", datosExamen);
+        }
+        public string RegistroExamenAnalista(string idOrden, string idOrdenExamen, string idExamen, int idTipoMuestra)
+        {
+            string val = string.Empty;
+
+            try
+            {
+                val = new ResultadosBl().RegistrarExamenAnalista(idOrden, idOrdenExamen, idExamen, idTipoMuestra, Logueado.idUsuario);
+            }
+            catch (Exception ex)
+            {
+                val = ex.Message;                
+            }
+
+            return val;
+        }
     }
 }

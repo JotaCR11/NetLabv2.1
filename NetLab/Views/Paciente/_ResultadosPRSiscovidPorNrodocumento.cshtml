@@ -10,9 +10,9 @@
 <h3 class="text-primary">Resultado de Prueba Rápida de Paciente</h3>
 <br />
 @*@if (tipo == 1)
-{
-    <button type="button" class="btn btn-outline-primary" id="btnImprimir">Imprimir</button>
-}*@
+    {
+        <button type="button" class="btn btn-outline-primary" id="btnImprimir">Imprimir</button>
+    }*@
 @if (Model != null && Model.TotalItemCount > 0)
 {
     <table id="dtPacienteBusqueda" class="table table-responsive table-bordered">
@@ -21,7 +21,7 @@
                 @if (tipo == 1)
                 {
                     <th></th>
-                }        
+                }
                 <th>
                     Documento Paciente
                 </th>
@@ -34,7 +34,7 @@
             </tr>
         </thead>
         @foreach (var item in Model)
-                {
+        {
             <tr>
                 @if (tipo == 1)
                 {
@@ -90,6 +90,6 @@ else
                 "scrollCollapse": true
             });
             $('.dataTables_length').addClass('bs-select');
-            });
+        });
     </script>
 }

@@ -42,6 +42,7 @@
         {
             Registrado = 2,
             Finalizado = 3,
+            NoParticipa = 4,
             Recepcionado = 21
         }
 

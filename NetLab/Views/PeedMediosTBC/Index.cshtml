@@ -180,7 +180,9 @@
                 alert("Seleccionar una fecha valida");
                 x = false;
             }
-            var datos = "?idEvaluacion=" + $("#RondasList").val() + "&idEstablecimiento=" + data + "&fechaInvitacion=" + $("#FechaInvitacion").val();
+            var textoRonda = jQuery("#RondasList option:selected").text(); 
+
+            var datos = "?idEvaluacion=" + $("#RondasList").val() + "&idEstablecimiento=" + data + "&fechaInvitacion=" + $("#FechaInvitacion").val() + "&nombreRonda=" + textoRonda;
             if (x) {
                 $.ajax({
                     url: URL_BASE + "PeedMediosTBC/RegistrarInvitacion" + datos,
@@ -189,7 +191,7 @@
                     contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
                     //data: { idEvaluacion: $("#RondasList").val(), idEstablecimiento: data, fechaInvitacion: $("#FechaInvitacion").val() },
                     success: function (response) {
-
+                        alert('Invitación enviada.');                        
                     }
                 });
             }

@@ -66,4 +66,51 @@ namespace Model.ViewData
         public int dia_31 { get; set; }
         public int total { get; set; }
     }
+
+    [Serializable]
+    public class MuestrasInsGeneral
+    {
+        public List<MuestrasLaboratorioEstado> ListaMuestrasLaboratorioEstado { get; set; }
+        public List<MuestrasLaboratorioExamenEstado> ListaMuestrasLaboratorioExamenEstado { get; set; }
+        public List<MuestrasInsTotal> ListaMuestrasInsTotal { get; set; }
+    }
+    [Serializable]
+    public class MuestrasLaboratorioEstado
+{
+        public string Laboratorio { get; set; }
+        public int ResultadoPendienteFinalizar { get; set; }
+        public int ResultadoRechazoVerificacion { get; set; }
+        public int ResultadoPendienteVerificacion { get; set; }
+        public int ResultadoVerificado { get; set; }
+        public int ResultadoPendiente { get; set; }
+        public int total { get; set; }
+    }
+    [Serializable]
+    public class MuestrasLaboratorioExamenEstado
+    {
+        public string Laboratorio { get; set; }
+        public string Examen { get; set; }
+
+        public int ResultadoPendienteFinalizar { get; set; }
+        public int ResultadoRechazoVerificacion { get; set; }
+        public int ResultadoPendienteVerificacion { get; set; }
+        public int ResultadoVerificado { get; set; }
+        public int ResultadoPendiente { get; set; }
+        public int total { get; set; }
+    }
+    [Serializable]
+    public class MuestrasInsTotal
+    {
+        public int idMuestrasIns { get; set; }
+        public string codigoOrden { get; set; }
+        public string Laboratorio { get; set; }
+        public string examen { get; set; }
+        public string fechaRegistro { get; set; }
+        public string fechaRecepcionRom { get; set; }
+        public string fechaRecepcionLab { get; set; }
+        public string fechaValidadoLab { get; set; }
+        public string fechaIngresoResultado { get; set; }
+        public string fechaValidado { get; set; }
+        public string EstatusResultado { get; set; }
+    }
 }

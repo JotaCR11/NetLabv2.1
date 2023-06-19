@@ -1,5 +1,7 @@
-﻿using RestSharp;
+﻿using NPoco.ArrayExtensions;
+using RestSharp;
 using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.Net.Mail;
 using System.Threading.Tasks;
@@ -17,6 +19,7 @@ namespace BusinessLayer
             {
                 SmtpClient servidor = new SmtpClient();
                 MailMessage msg = new MailMessage();
+                List<MailAddress> bcc = new List<MailAddress>();
                 string correo, contraseña, server;
                 correo = ConfigurationManager.AppSettings["Correo"];//"soportenetlabv2@gmail.com";//"netlab@ins.gob.pe";//WebConfigurationManager.AppSettings["Correo"];
                 contraseña = ConfigurationManager.AppSettings["Cclave"];//"s0p0rt3NetL@v2";// WebConfigurationManager.AppSettings["Cclave"];
@@ -28,11 +31,24 @@ namespace BusinessLayer
                 //}
                 
                 msg.To.Add(Destinatario);
-                if (!string.IsNullOrEmpty(ccDestinatario))
+                try
                 {
-                    msg.CC.Add(ccDestinatario);
+                    if (!string.IsNullOrEmpty(ccDestinatario))
+                    {
+                        msg.CC.Add(ccDestinatario);
+                        var cLstBcc = ccDestinatario.Split(',');
+
+                        foreach (var item in cLstBcc)
+                        {
+                            msg.Bcc.Add(item);
+                        }
+                    }
                 }
-                msg.Bcc.Add(correo);
+                catch (Exception)
+                {
+                 //prueba de nuevo
+                }
+                
                 msg.Subject = Asunto;
                 msg.Body = Contenido;
                 msg.IsBodyHtml = true;

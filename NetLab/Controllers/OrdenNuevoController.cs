@@ -1,7 +1,9 @@
 ﻿using BusinessLayer;
 using BusinessLayer.Plantilla;
+using DocumentFormat.OpenXml.EMMA;
 using Enums;
 using Model.Entidades;
+using Model.ExcelDTO;
 using Model.ViewModels;
 using NetLab.App_Code;
 using System;
@@ -241,13 +243,44 @@ namespace NetLab.Controllers
         {
             string existeExamen = string.Empty;
             var ordenBL = new OrdenBl();
+            var pacBL = new PacienteBl();
             var fecha = fechaColeccion.Split('/');
             var dt = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
+            
+            existeExamen = ordenBL.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, dt);
+            var ListaPacienteHepatitis = pacBL.GetDatosPacienteNetLab1(pacBL.getPacienteById(idPaciente).NroDocumento, "");
+            
+            if (existeExamen == "4")
+            {
+                //126 ELISA HBsAg
+                //389 PRUEBA RAPIDA HBSAG
+                foreach (var item in ListaPacienteHepatitis.Where(x => x.cCodPrueba == 126 || x.cCodPrueba == 389))
+                {
+                    if (item.Resultado.Trim().ToUpper() == "REACTIVO" || item.Resultado.Trim().ToUpper() == "POSITIVO")
+                    {
+                        existeExamen = "";
+                    }
+                }
+            }
+            
+            if (existeExamen == "6")
+            {
+                //127 ELISA Anti HBc Total
+                //133 LIA PRUEBA CONFIRMATORIA HCV
+                //132 ELISA ANTI HCV
+                foreach (var item in ListaPacienteHepatitis.Where(x => x.cCodPrueba == 127 || x.cCodPrueba == 133 || x.cCodPrueba == 132))
+                {
+                    if (item.Resultado.Trim().ToUpper() == "REACTIVO" || item.Resultado.Trim().ToUpper() == "POSITIVO")
+                    {
+                        existeExamen = "";
+                    }
+                }
+            }
+            return Json(existeExamen, JsonRequestBehavior.AllowGet);
             //if (ordenBL.ValidarFechasOrdenesValidadasCovid(idPaciente))
             //{
             //    existeExamen = "99";
             //}
-            
             //existeExamen = ordenBL.VerificarExisteExamenPorPaciente(idPaciente, idLaboratorio, idExamen, dt);
             //if (DateTime.Today.AddHours(-48) > dt && new ExamenBl().GetExamenById(idExamen).idExamenAgrupado == 19)
             //{
@@ -255,10 +288,15 @@ namespace NetLab.Controllers
             //}
             //else
             //{
-            existeExamen = ordenBL.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, dt);
             //}
-
-            return Json(existeExamen, JsonRequestBehavior.AllowGet);
+            //if (existeExamen == "4")
+            //{
+            //    Session["HepatitisBObligatorio"] = "s";
+            //}
+            //if (existeExamen == "6")
+            //{
+            //    Session["HepatitisCObligatorio"] = "s";
+            //}
         }
 
         [HttpPost]
