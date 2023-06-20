@@ -63,5 +63,12 @@ namespace BusinessLayer
                 return Indicador.GetReporteGenExpert(Anio, mesInicio, mesFin, Region, Establecimiento);
             }
         }
+        public IndicadorDesempenioProductividadLPA GetReporteDesempenioProdutividadLPA(DateTime desde, DateTime hasta, int tipoExamen, int idEstablecimiento)
+        {
+            using (var Indicador = new IndicadorDal())
+            {
+                return Indicador.GetReporteDesempenioProdutividadLPA(desde, hasta, tipoExamen, idEstablecimiento);
+            }
+        }
     }
 }

@@ -79,7 +79,7 @@ namespace Model
         public string observacionAnalista { get; set; }
         public List<ResultAnalito> newResultado { get; set; }
         public int catalogo { get; set; }
-        public int diastranscurridos { get; set; }
+        public string diastranscurridos { get; set; }
     }
     [Serializable]
     public class ValidaResultadoMasivo

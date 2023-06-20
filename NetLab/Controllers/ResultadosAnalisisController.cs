@@ -642,6 +642,7 @@ namespace NetLab.Controllers
             //{
             //    fecharesultado = DateTime.Parse(Request.Form["fechaResultado"]);
             //}
+
             List<AnalitoOpcionResultado> resul = null;
             string convResultado = "";
             string interpretacion = "";
@@ -687,13 +688,22 @@ namespace NetLab.Controllers
                         resul = new DetalleAnalitoDal().GetAnalitosbyIdAnalitoResultado(f);
                         convResultado = new OrdenDal().RetornaResultado(resul);
                         interpretacion = InterpretacionResultado(ordenExamen, resul);
-
+                        var observacionGeneral = string.Empty;
+                        if (deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key))
+                        {
+                            observacionGeneral = deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent;
+                        }
+                        if (resul.Any(x => x.IdAnalitoOpcionResultado.ToString() == "3134"))
+                        {
+                            observacionGeneral = "Resultado no concluyente. Se solicita nuevo envío de muestra para repetir la prueba";
+                        }
+                        
                         var analito = new OrdenResultadoAnalito
                         {
                             idOrdenResultadoAnalisis = item.Key,
                             resultado = serializedObject,
                             idExamenMetodo = deserializedMetodos.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Metodo : 0,
-                            observacion = deserializedObservaciones.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedObservaciones.First(x => x.IdOrdenResultadoAnalito == item.Key).ObservacionContent : string.Empty,
+                            observacion = observacionGeneral,
                             convResultado = convResultado,
                             interpretacion = interpretacion,
                             Plataforma = deserializedMetodos.Any(x => x.IdOrdenResultadoAnalito == item.Key) ? deserializedMetodos.First(x => x.IdOrdenResultadoAnalito == item.Key).Plataforma : 0,
@@ -2186,6 +2196,21 @@ namespace NetLab.Controllers
             catch (Exception ex)
             {
                 val = ex.Message;                
+            }
+
+            return val;
+        }
+        public string ActualizarNroColonias(string idOrdenExamen, string nroColonias)
+        {
+            string val = string.Empty;
+
+            try
+            {
+                val = new ResultadosBl().ActualizarNroColonias(idOrdenExamen, nroColonias, Logueado.idUsuario);
+            }
+            catch (Exception ex)
+            {
+                val = ex.Message;
             }
 
             return val;
