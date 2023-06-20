@@ -3,6 +3,7 @@ using System;
 using Model;
 using System.Collections.Generic;
 using BusinessLayer.DatoClinico;
+//using Model.Entidades;
 
 namespace BusinessLayer
 {
@@ -159,7 +160,7 @@ namespace BusinessLayer
             {
                 foreach (var item in lstProtocolo)
                 {
-                    if (item.muestra_con_resultado == "SI" )
+                    if (item.muestra_con_resultado == "SI")
                     {
                         item.observacion = "muestra_con_resultado";
                     }
@@ -172,7 +173,7 @@ namespace BusinessLayer
                     }
                     resultadosDal.RegistraCodigoLinealProtocoloMASED(item, idUsuario);
                 }
-                
+
             }
         }
 
@@ -242,6 +243,22 @@ namespace BusinessLayer
                 retorno = "Error, no se guardó correctamente.";
             }
             else { retorno = "Registro actualizado correctamene."; }
+            return retorno;
+        }
+        public string ActualizarNroColonias(string idOrdenExamen, string nroColonias, int idUsuario)
+        {
+            int i = 0;
+            string retorno = "";
+            using (var resultadosDal = new ResultadosDal())
+            {
+                i = resultadosDal.ActualizarNroColonias(idOrdenExamen, nroColonias, idUsuario);
+            }
+            if (i == 0)
+            {
+                retorno = "Error, no se guardó correctamente.";
+            }
+            else { retorno = "Registro actualizado correctamene."; }
+
             return retorno;
         }
     }

@@ -221,6 +221,7 @@
     <Compile Include="Controllers\GeoreferenciacionCovidController.cs" />
     <Compile Include="Controllers\GestionPersonal\GestionPersonalController.cs" />
     <Compile Include="Controllers\IndicadorController.cs" />
+    <Compile Include="Controllers\IndicadorDesempenioProductiviadController.cs" />
     <Compile Include="Controllers\InstitucionController.cs" />
     <Compile Include="Controllers\Inventario\InventarioMTVController.cs" />
     <Compile Include="Controllers\MaterialController.cs" />
@@ -6438,14 +6439,11 @@
     <Content Include="Views\FormularioTBC617\_HistorialMuestra.cshtml" />
     <Content Include="Views\PeedMediosTBC\ListarEvaluacionFinalizada.cshtml" />
     <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\_MuestrasLaboratorioExamenEstado.cshtml" />
-
     <Content Include="Views\Orden\_FormHistorialPacienteExamen.cshtml" />
-
     <Content Include="Views\ValidacionResultados\_ResultadoDetalle.cshtml" />
-
     <Content Include="Views\FormularioTBC617\_VerFOR617.cshtml" />
-
-
+    <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\_MuestrasEstadoDetalle.cshtml" />
+    <Content Include="Views\IndicadorDesempenioProductiviad\Index.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

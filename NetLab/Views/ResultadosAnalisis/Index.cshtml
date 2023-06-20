@@ -226,13 +226,21 @@
                     <th>
                         EESS/LAB Origen
                     </th>
-                    <th>
-                        Documento Referencia
-                    </th>
+                    @if (Model.Any(item => item.idEnfermedad != 1005634))
+                    {
+                        <th>
+                            Documento Referencia
+                        </th>
+                    }
                     <th>
                         Resultado
                     </th>
                     <th>Agregar Exámen</th>
+                    @if (Model.Any(item => item.idExamenAgrupado == 5 || item.idExamenAgrupado == 6 && item.estatusE == 10 && @item.conformeP == 1))
+                    {
+                        <th>Agregar Nro de Colonias</th>
+                    }
+
                 </tr>
             </thead>
             @foreach (var item in Model)
@@ -387,9 +395,12 @@
                     <td>
                         @item.nombreEstablecimiento
                     </td>
-                    <td>
-                        @item.nroOficio
-                    </td>
+                    @if (item.idEnfermedad != 1005634)
+                    {
+                        <td>
+                            @item.nroOficio
+                        </td>
+                    }
                     <td>
                         @if (item.idExamen == Guid.Parse("8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717"))
                         {
@@ -432,12 +443,14 @@
 
                             <div class="alert alert-danger" role="alert">
                                 @*Por favor agregar el examen de la orden @item.codigoOrden. Click en el siguiente enlace para editar orden:
-                                    @Html.ActionLink("Registrar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-warning btn-sm btnShowPopupEditarEnfermedadExamen", id = item.idOrden })
-                                    <input type="hidden" id="idPage" value="RomINS" />
+        @Html.ActionLink("Registrar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-warning btn-sm btnShowPopupEditarEnfermedadExamen", id = item.idOrden })
+        <input type="hidden" id="idPage" value="RomINS" />
 
-                                    @Html.ActionLink("Completar Registro Examen", "ShowPopupNuevoEnfermedadExamenSinEx", "ResultadosAnalisis",
-                                    new { id = item.idOrden, idOrdenExamen = item.idOrdenExamen },
-                                    new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden, idOrdenExamen = item.idOrdenExamen })*@
+        @Html.ActionLink("Completar Registro Examen", "ShowPopupNuevoEnfermedadExamenSinEx", "ResultadosAnalisis",
+        new { id = item.idOrden, idOrdenExamen = item.idOrdenExamen },
+        new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden, idOrdenExamen = item.idOrdenExamen })
+         
+                                *@
 
                                 <button type="button" class="btn btn-danger" onclick="RegistrarExamen('@item.idOrden','@item.idOrdenExamen');" data-toggle="modal" data-target="#IngresarExamen">
                                     <span class="glyphicon glyphicon-tint"></span>   Completar Registro Examen
@@ -450,7 +463,16 @@
                             @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "ResultadosAnalisis", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
                         }
                     </td>
-
+                    @if ((item.idExamenAgrupado == 5 || item.idExamenAgrupado == 6) && item.estatusE == 10 && @item.conformeP == 1)
+                    {
+                        <td>
+                            <button type="button" class="btn-link" 
+                                    data-toggle="modal" data-target="#RegistrarNroColonias"
+                                    onclick="MostrarNroColonias('@item.nombreExamen','@item.codigoOrden','@item.idOrdenExamen')">
+                                <img src="~/img/colonias.png" style="height:50px;"  />
+                            </button>
+                        </td>
+                    }
                 </tr>
 
             }
@@ -680,7 +702,7 @@
     <div class="modal-dialog modal-dialog-centered" role="document" style="width:30%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalCenterTitle">Fecha de Siembra</h5>
+                <h5 class="modal-title" id="exampleModalCenterTitle">NetLab - Instituto Nacional de Salud</h5>
             </div>
             <div id="RegFechaSiembra">
             </div>
@@ -715,12 +737,35 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="RegistrarNroColonias" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" style="padding-right: 17px;"
+     
+     >
+    <div class="modal-dialog modal-dialog-centered" role="document" style="width:30%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle">NetLab - Instituto Nacional de Salud</h5>
+            </div>
+            <input type="hidden" name="modalidOrdenExamen" id="modalidOrdenExamen"/>
+            <input type="hidden" name="modalcodigoOrden" id="modalcodigoOrden" />
+            <div id="RegistroNroColonias">
+                Nro de Colonias:
+                <input type="number" name="nroColonias" id="nroColonias" required />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="btnGrabarNroColonias">Grabar</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
 <div id="dialog-edit" style="display: none;">
 </div>
 <div id="dialog-open" style="display: none;">
 </div>
 <div id="dialog-load" style="display: none;"></div>
 <div id="dialogEitarOM-open" style="display: none;">
+
+
 </div>
 @section Scripts {
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
