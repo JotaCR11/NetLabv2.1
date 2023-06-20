@@ -479,6 +479,25 @@ namespace DataLayer
             
             return val;
         }
+        public int ActualizarNroColonias(string idOrdenExamen, string nroColonias, int idUsuario)
+        {
+            int val = 0;
+            try
+            {
+                var objCommand = GetSqlCommand("pNLI_OrdenExamenColonias");
+                InputParameterAdd.Int(objCommand, "nroColonias", Int16.Parse(nroColonias));
+                InputParameterAdd.Guid(objCommand, "idOrdenExamen", Guid.Parse(idOrdenExamen));
+                InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+                ExecuteNonQuery(objCommand);
+                val = 1;
+            }
+            catch (Exception ex)
+            {
+                val = 0;
+            }
+
+            return val;
+        }
     }
 
 }

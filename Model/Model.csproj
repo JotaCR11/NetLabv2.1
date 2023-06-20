@@ -134,6 +134,7 @@
     <Compile Include="GestionPersonal\Entrenamiento.cs" />
     <Compile Include="GestionPersonal\Personal.cs" />
     <Compile Include="Historial\HistUsuario.cs" />
+    <Compile Include="IndicadorDesempenioProductividad.cs" />
     <Compile Include="IngresoResultadosPEEC.cs" />
     <Compile Include="Institucion.cs" />
     <Compile Include="InventarioMTV\DistribucionMTV.cs" />
