@@ -362,7 +362,9 @@ namespace DataLayer
                     ConComponente = row["Usuario"].ToString(),
                     fechaColeccion = Converter.GetDateTime(row, "fechaColeccion"),
                     FormatoSolicitud = row["codigoFormato"].ToString(),
-                    numeroSolicitud = row["numeroSolicitud"].ToString()
+                    numeroSolicitud = row["numeroSolicitud"].ToString(),
+                    idEnfermedad = int.Parse(row["idEnfermedad"].ToString()),
+                    idExamenAgrupado = string.IsNullOrWhiteSpace(row["idExamenAgrupado"].ToString()) ? 0 : int.Parse(row["idExamenAgrupado"].ToString())
                 };
 
                 var muestras = int.Parse(row["muestras"].ToString());

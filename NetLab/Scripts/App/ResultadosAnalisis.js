@@ -1826,10 +1826,9 @@ $("body #dialog-edit, body #IngresarResultado").on("change", ".classSelect", fun
     //
     //var campoSeleccionado = campos.filter(v=> v.IdAnalitoOpcionResultado.toString().trim() == $(this).val().trim() && v. == $(this).data("idordenexamen"))[0];
     var campoPadre = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == campoSeleccionado.IdAnalitoOpcionResultado.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
-
+    debugger;
     var todosloshijos = campos.filter(v => v.IdAnalitoOpcionParent.toString().trim() == campoPadre.IdAnalitoOpcionParent.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
-
-    $.each(todosloshijos, function (i, item) {
+        $.each(todosloshijos, function (i, item) {
         if (item.IdAnalitoOpcionResultado.toString().trim() != campoSeleccionado.IdAnalitoOpcionResultado.toString().trim()) {
             var divId = "hijosde" + item.IdAnalitoOpcionResultado.toString().trim();
             divId = divId.trim();
@@ -2391,3 +2390,29 @@ function btnCompletarRegistroExamen() {
 
     
 }
+
+function MostrarNroColonias(nombreExamen,codigoOrden, idOrdenExamen ) {
+    $('#modalidOrdenExamen').val(idOrdenExamen);
+    $('#modalcodigoOrden').val(codigoOrden);
+
+}
+$("#btnGrabarNroColonias").click(function () {
+    if ($('#nroColonias').val().length > 0) {
+        $.ajax(
+            {
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "ResultadosAnalisis/ActualizarNroColonias",
+                data: { idOrdenExamen: $('#modalidOrdenExamen').val(), nroColonias: $('#nroColonias').val() },
+                success: function (x) {
+                    jAlert("El numero de colonias ha sido ingresado.", "¡Información!");
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+    }
+    else {
+        jAlert("Ingresar el nro de colonias adecuado.", "¡Alerta!");
+    }
+});

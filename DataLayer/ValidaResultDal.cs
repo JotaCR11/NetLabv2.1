@@ -99,7 +99,7 @@ namespace DataLayer
                     observacionAnalista = row["observacionAnalista"].ToString(),
                     newResultado = new DetalleAnalitoDal().GetAnalitoByOrdenExamen(row["idordenExamen"].ToString()),
                     catalogo = int.Parse(row["catalogo"].ToString()),
-                    diastranscurridos = int.Parse(row["DiasTranscurridos"].ToString())
+                    diastranscurridos = row["DiasTranscurridos"].ToString()
                 };
 
                 listaValidaciones.Add(vr);
