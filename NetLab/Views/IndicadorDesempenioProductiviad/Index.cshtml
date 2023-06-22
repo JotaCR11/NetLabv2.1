@@ -147,7 +147,7 @@
                                 </tr>
                             </thead>
                             <tbody style="text-align:center">
-                                @foreach (var item in Model.OportunidadRespuesta)
+                                @foreach (var item in Model.OportunidadResultadoIndeterminado)
                                 {
                                     <tr>
                                         <td>@item.anio</td>
@@ -171,7 +171,7 @@
                 <div class="col-xs-12">
                     @if (Model.RechazoEsputo != null && Model.RechazoEsputo.Count() > 0)
                     {
-                        <table id="tblOportunidadResultadoIndeterminado" class="display" style="width:100%">
+                        <table id="tblRechazoEsputo" class="display" style="width:100%">
                             <thead>
                                 <tr>
                                     <td>
@@ -410,10 +410,21 @@
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
     @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
     @Scripts.Render("~/Scripts/CharDataTable.js")
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.min.js"></script>
-    @*@Scripts.Render("~/Scripts/App/NetLab.js")*@
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+
+
     <script type="text/javascript">
         $(document).ready(function () {
+            var myDate = new Date();
+            var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+            var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+            var anio = myDate.getFullYear();
             if ($("#datepickerDesde").val() == "") {
                 var modDateYesterday = new Date(myDate - 86400000);
                 var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
@@ -430,107 +441,246 @@
             $("#datepickerHasta").kendoDatePicker({
                 culture: "es-PE"
             });
-            //tbl1();
-            //tbl2();
-
+            tbl1(4);
+            tbl2(4);
+            tbl3(4);
+            tbl4(4);
+            tbl5(4);
+            tbl6(4);
         });
-        function tbl1() {
+
+        function tbl1(nro) {
             var table = $('#tblOportunidadRespuesta').DataTable({
-                dom: 'Pfrtip'
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
             });
-            var container = $('<div/>').insertBefore(table.table().container());
+            console.log("DataTable is empty.");
+            if (table.rows().data().length > 0) {
+                var container = $('<div/>').insertBefore(table.table().container());
 
-            var chart = Highcharts.chart(container[0], {
-                chart: {
-                    type: 'pie',
-                },
-                title: {
-                    text: ''
-                },
-                series: [
-                    {
-                        colorByPoint: true,
-                        data: chartData(table, 1),
+                var chart = Highcharts.chart(container[0], {
+                    chart: {
+                        type: 'column',
                     },
-                ],
-            });
+                    xAxis: {
+                        type: "category"
+                    },
+                    title: {
+                        text: ''
+                    },
+                    series: [
+                        {
+                            colorByPoint: true,
+                            data: chartData(table, nro),
+                        },
+                    ],
+                });
 
-            //On each draw, update the data in the chart
-            table.on('draw', function () {
-                chart.series[0].setData(chartData(table, 1));
-            });
+                //On each draw, update the data in the chart
+                table.on('draw', function () {
+                    chart.series[0].setData(chartData(table, nro));
+                });
+            }
         }
-        function tbl2() {
+        function tbl2(nro) {
             var table = $('#tblOportunidadResultadoIndeterminado').DataTable({
-                dom: 'Pfrtip'
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
             });
-            var container = $('<div/>').insertBefore(table.table().container());
+            if (table.rows().data().length > 0) {
+                var container = $('<div/>').insertBefore(table.table().container());
 
-            var chart = Highcharts.chart(container[0], {
-                chart: {
-                    type: 'column',
-                },
-                xAxis: {
-                    type: "category"
-                },
-                title: {
-                    text: ''
-                },
-                series: [
-                    {
-                        colorByPoint: true,
-                        data: chartData(table, 2),
+                var chart = Highcharts.chart(container[0], {
+                    chart: {
+                        type: 'column',
                     },
-                ],
-            });
+                    xAxis: {
+                        type: "category"
+                    },
+                    title: {
+                        text: ''
+                    },
+                    series: [
+                        {
+                            colorByPoint: true,
+                            data: chartData(table, nro),
+                        },
+                    ],
+                });
 
-            //On each draw, update the data in the chart
-            table.on('draw', function () {
-                chart.series[0].setData(chartData(table, 2));
-            });
+                //On each draw, update the data in the chart
+                table.on('draw', function () {
+                    chart.series[0].setData(chartData(table, 1));
+                });
+            }
         }
+        function tbl3(nro) {
+            var table = $('#tblRechazoEsputo').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
+            });
+            if (table.rows().data().length > 0) {
+                var container = $('<div/>').insertBefore(table.table().container());
+
+                var chart = Highcharts.chart(container[0], {
+                    chart: {
+                        type: 'column',
+                    },
+                    xAxis: {
+                        type: "category"
+                    },
+                    title: {
+                        text: ''
+                    },
+                    series: [
+                        {
+                            colorByPoint: true,
+                            data: chartData(table, nro),
+                        },
+                    ],
+                });
+
+                //On each draw, update the data in the chart
+                table.on('draw', function () {
+                    chart.series[0].setData(chartData(table, 1));
+                });
+            }
+        }
+        function tbl4(nro) {
+            var table = $('#tblRechazoCultivo').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
+            });
+            if (table.rows().data().length > 0) {
+                var container = $('<div/>').insertBefore(table.table().container());
+
+                var chart = Highcharts.chart(container[0], {
+                    chart: {
+                        type: 'column',
+                    },
+                    xAxis: {
+                        type: "category"
+                    },
+                    title: {
+                        text: ''
+                    },
+                    series: [
+                        {
+                            colorByPoint: true,
+                            data: chartData(table, nro),
+                        },
+                    ],
+                });
+
+                //On each draw, update the data in the chart
+                table.on('draw', function () {
+                    chart.series[0].setData(chartData(table, 1));
+                });
+            }
+        }
+        function tbl5(nro) {
+            var table = $('#tblResultadoCultivoNegativo').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
+            });
+            if (table.rows().data().length > 0) {
+                var container = $('<div/>').insertBefore(table.table().container());
+
+                var chart = Highcharts.chart(container[0], {
+                    chart: {
+                        type: 'column',
+                    },
+                    xAxis: {
+                        type: "category"
+                    },
+                    title: {
+                        text: ''
+                    },
+                    series: [
+                        {
+                            colorByPoint: true,
+                            data: chartData(table, nro),
+                        },
+                    ],
+                });
+
+                //On each draw, update the data in the chart
+                table.on('draw', function () {
+                    chart.series[0].setData(chartData(table, nro));
+                });
+            }
+        }
+        function tbl6(nro) {
+            var table = $('#tblResultadoCultivoContaminado').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
+            });
+            if (table.rows().data().length > 0) {
+                var container = $('<div/>').insertBefore(table.table().container());
+
+                var chart = Highcharts.chart(container[0], {
+                    chart: {
+                        type: 'column',
+                    },
+                    xAxis: {
+                        type: "category"
+                    },
+                    title: {
+                        text: ''
+                    },
+                    series: [
+                        {
+                            colorByPoint: true,
+                            data: chartData(table, nro),
+                        },
+                    ],
+                });
+
+                //On each draw, update the data in the chart
+                table.on('draw', function () {
+                    chart.series[0].setData(chartData(table, nro));
+                });
+            }
+        }
+
         function chartData(table, nro) {
-            var counts = {};
-            var obj = [];
-            table
-                .column(1, { search: 'applied' })
-                .data()
-                .each(function (val) {
-                    if (counts[val]) {
-                        counts[val] += 1;
-                    } else {
-                        counts[val] = 1;
-                    }
-                });
-            if (nro == 1) {
-
+            if (table.rows().data().length > 0) {
+                var counts = {};
+                var obj = [];
+                table
+                    .column(1, { search: 'applied' })
+                    .data()
+                    .each(function (val) {
+                        if (counts[val]) {
+                            counts[val] += 1;
+                        } else {
+                            counts[val] = 1;
+                        }
+                    });
                 $.map(counts, function (val, key) {
                     var suma = 0;
                     table.rows().data().each(function (titem) {
-                        console.log(parseInt(titem[10]));
                         if (titem[1] == key) {
-                            suma = suma + parseInt(titem[12]);
+                            suma = suma + parseInt(titem[nro]);
                         }
                     });
                     obj.push({ name: key, y: suma });
                 });
+                console.log(obj);
+                return obj;
             }
-            if (nro == 2) {
-
-                $.map(counts, function (val, key) {
-                    var suma = 0;
-                    table.rows().data().each(function (titem) {
-                        console.log(parseInt(titem[10]));
-                        if (titem[1] == key) {
-                            suma = suma + parseInt(titem[33]);
-                        }
-                    });
-                    obj.push({ name: key, y: suma });
-                });
-            }
-            console.log(obj);
-            return obj;
         }
     </script>
-
 }

@@ -9,7 +9,7 @@ using System.Web.Mvc;
 
 namespace NetLab.Controllers
 {
-    public class IndicadorDesempenioProductiviadController : Controller
+    public class IndicadorDesempenioProductiviadController : ParentController
     {
         // GET: IndicadorDesempenioProductiviad
         public ActionResult Index()

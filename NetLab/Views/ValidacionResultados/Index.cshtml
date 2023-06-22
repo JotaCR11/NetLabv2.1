@@ -223,7 +223,7 @@
                                 <td>
                                     @{
                                         int index1 = item.diastranscurridos.IndexOf('-');
-                                        var valor = item.diastranscurridos.Substring(0, index1);
+                                        var valor = item.diastranscurridos.Substring(0, string.IsNullOrWhiteSpace(index1.ToString()) ? 0 : index1) ;
                                     }
                                     @if (item.diastranscurridos.Contains("Rojo"))
                                     {

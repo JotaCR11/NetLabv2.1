@@ -305,7 +305,7 @@ namespace DataLayer
         {
             var listaOrdenes = new List<OrdenIngresarResultadoVd>();
 
-            var objCommand = GetSqlCommand("pNLS_OrdenesParaResultados");
+            var objCommand = GetSqlCommand("pNLS_OrdenesParaResultados_TBC");
 
             InputParameterAdd.Int(objCommand, "Tipo", tipo);
             InputParameterAdd.Int(objCommand, "IdEstablecimientoLogin", idEstablecimientoLogin);
