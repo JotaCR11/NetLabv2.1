@@ -976,9 +976,21 @@ namespace NetLab.Controllers
         {
             var orden = new IngresoResultadosBl().DatosOrden(idOrden);
             orden.idOrdenExamen = idOrdenExamen;
+            var ordenMuestra = new IngresoResultadosBl().GetFechaHoraMuestra(idOrdenExamen);
+            orden.fechaColeccion = ordenMuestra.fechaColeccion;
+            orden.horaColeccion = ordenMuestra.horaColeccion;
             ViewBag.tipo = (int)tipo;
-            return PartialView("_EditarDatosPaciente", orden);
+            return PartialView("_EditarFechaMuestra", orden);
         }
+        public ActionResult GuardarNuevoFechaMuestra(Guid idOrdenExamen, string FechaMuestra, string HoraMuestra)
+        {
+            var bl = new OrdenBl();
+            var _FechaMuestra = DateTime.Parse(FechaMuestra);
+            //var _HoraMuestra = DateTime.Parse(HoraMuestra);
+            bl.UpdateFechaHoraMuestra(idOrdenExamen, _FechaMuestra, HoraMuestra, Logueado.idUsuario);
+            return new EmptyResult();
+        }
+
         public ActionResult EditarTipoMuestra(Guid idOrden, Guid idOrdenExamen, int tipo)
         {
             var orden = new IngresoResultadosBl().DatosOrden(idOrden);
@@ -990,6 +1002,22 @@ namespace NetLab.Controllers
         public ActionResult GuardarNuevoPaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, Guid idOrdenResultado)
         {
             new OrdenBl().UpdatePaciente(idOrden, idOrdenExamen, ApellidoPaterno, ApellidoMaterno, Nombre, Logueado.idUsuario, idOrdenResultado);
+            return new EmptyResult();
+        }
+        public ActionResult EditarFechaRecepcionRom(Guid idOrden, Guid idOrdenExamen, int tipo)
+        {
+            var orden = new IngresoResultadosBl().DatosOrden(idOrden);
+            orden.idOrdenExamen = idOrdenExamen;
+            var ordenMuestraRecepcion = new IngresoResultadosBl().GetFechaHoraRecepcionMuestra(idOrdenExamen);
+            orden.fechaRecepcion = ordenMuestraRecepcion.FechaRegistro; 
+            orden.ConHoraRecepcionROM = ordenMuestraRecepcion.horaRecepcionStr;
+            ViewBag.tipo = (int)tipo;
+            return PartialView("_EditarFechaRecepcionMuestra", orden);
+        }
+        public ActionResult GuardarNuevoFechaRecepcionMuestra(Guid idOrdenExamen, string FechaRecepcionMuestra, string HoraRecepcionMuestra)
+        {
+            var _FechaRecepcionMuestra = DateTime.Parse(FechaRecepcionMuestra);
+            new OrdenBl().UpdateFechaHoraRecepcionMuestra(idOrdenExamen, _FechaRecepcionMuestra, HoraRecepcionMuestra, Logueado.idUsuario);
             return new EmptyResult();
         }
     }

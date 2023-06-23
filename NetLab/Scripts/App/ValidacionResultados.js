@@ -1720,3 +1720,45 @@ function GuardarEditPaciente(idOrden, idOrdenExamen, idOrdenResultadoAnalito) {
         }
     });
 }
+
+function GuardarEditFechaMuestra(idOrdenExamen) {
+    var FechaMuestra = $('#FechaMuestra').val();
+    var HoraMuestra = $('#HoraMuestra').val();
+
+    $.ajax({
+        url: "/ValidacionResultados/GuardarNuevoFechaMuestra",
+        type: "POST",
+        cache: false,
+        data: {
+            idOrdenExamen: idOrdenExamen,
+            FechaMuestra: FechaMuestra,
+            HoraMuestra: HoraMuestra
+        },
+        success: function (response) {
+            jAlert("Se editó el paciente satisfactoriamente", "¡Alerta!", function () {
+                location.reload(true);
+            });
+        }
+    });
+}
+
+function GuardarEditFechaRecepcionMuestra(idOrdenExamen) {
+    var FechaRecepcionMuestra = $('#FechaRecepcionMuestra').val();
+    var HoraRecepcionMuestra = $('#HoraRecepcionMuestra').val();
+
+    $.ajax({
+        url: "/ValidacionResultados/GuardarNuevoFechaRecepcionMuestra",
+        type: "POST",
+        cache: false,
+        data: {
+            idOrdenExamen: idOrdenExamen,
+            FechaRecepcionMuestra: FechaRecepcionMuestra,
+            HoraRecepcionMuestra: HoraRecepcionMuestra
+        },
+        success: function (response) {
+            jAlert("Se editó el paciente satisfactoriamente", "¡Alerta!", function () {
+                location.reload(true);
+            });
+        }
+    });
+}
