@@ -2665,6 +2665,7 @@ namespace DataLayer
             InputParameterAdd.Guid(objCommand, "idOrden", orden.idOrden);
             InputParameterAdd.Varchar(objCommand, "dni", orden.dniEjecutor);
             InputParameterAdd.Varchar(objCommand, "ejecutor", orden.ejecutorPr);
+            InputParameterAdd.Int(objCommand, "establecimiento", orden.establecimientoEjecutor);
             ExecuteNonQuery(objCommand);
         }
 

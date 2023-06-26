@@ -417,6 +417,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/plug-ins/1.13.4/dataRender/percentageBars.js"></script>
 
 
     <script type="text/javascript">
@@ -441,12 +442,14 @@
             $("#datepickerHasta").kendoDatePicker({
                 culture: "es-PE"
             });
+
             tbl1(4);
             tbl2(4);
             tbl3(4);
             tbl4(4);
             tbl5(4);
             tbl6(4);
+            tblResumen();
         });
 
         function tbl1(nro) {
@@ -654,7 +657,38 @@
                 });
             }
         }
-
+        function tblResumen() {
+            $('#tblResumen').DataTable({
+                "dom": 'Bfrtip',
+                "columnDefs": [
+                    {
+                        targets: 3,
+                        render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                    },
+                    {
+                        targets: 4,
+                        render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                    },
+                    {
+                        targets: 5,
+                        render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                    },
+                    {
+                        targets: 6,
+                        render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                    },
+                    {
+                        targets: 7,
+                        render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                    }
+                ],
+                "buttons": [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
+            });
+            $('#tblResumen').DataTable();
+            $('.dataTables_length').addClass('bs-select');
+        }
         function chartData(table, nro) {
             if (table.rows().data().length > 0) {
                 var counts = {};

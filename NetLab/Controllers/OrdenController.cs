@@ -2400,9 +2400,9 @@ namespace NetLab.Controllers
             String[] fechaMuestra, String[] horaMuestra, int[] idDato,
             String codigoOrdenTmp, String ActualDepartamento, String ActualProvincia, String ActualDistrito,
             String idOrdenTmp, String[] codificacion,
+            String idEstablecimientoPr, String hddDatoEESSPruebaRapida, String CodigoUnicoPruebaRapida,
             //Boolean eesstomamuestrachbx, int eesstomamuestraselect, String eesstomamuestranombre,
-            Boolean chkActualizarUbicacion = false
-            )
+            Boolean chkActualizarUbicacion = false)
         {
             //bool eesstomamuestraChecked = !string.IsNullOrWhiteSpace(Request.Form["eesstomamuestrachbx"]) && Request.Form["eesstomamuestrachbx"] == "on";
             //if (eesstomamuestraChecked)
@@ -2520,6 +2520,7 @@ namespace NetLab.Controllers
                 //}
                 orden.dniEjecutor = Request.Form["dniEjecutorPr"];
                 orden.ejecutorPr = Request.Form["ejecutorPr"];
+                orden.establecimientoEjecutor = String.IsNullOrWhiteSpace(idEstablecimientoPr)? 0 : int.Parse(idEstablecimientoPr.ToString());
                 lineaDeCorte = "set orden.ejecutorPr";
                 if (!string.IsNullOrEmpty(hddDatoEESSOrigen))
                 {
