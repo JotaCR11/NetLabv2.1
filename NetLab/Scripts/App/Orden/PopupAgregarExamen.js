@@ -479,7 +479,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                         jConfirm("El paciente no cuenta con pruebas LIA VHC, ELISA Anti VHC o prueba rápida Anti-VHC, ¿Desea continuar con el registro?", "Confirmar solicitud", function (rpta) {
                             if (rpta) {
                                 DcObligatorio = '1';
-                                AgregarExamen(datos, idEnfermedad, textEnfermedad, DcObligatorio);
+                                AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio);
                             }
                             else {
                                 $("#validacionHepatitisC2").show();
@@ -493,7 +493,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                         jConfirm("El paciente no cuenta con pruebas ELISA HBsAg o prueba rápida HBsAg, ¿Desea continuar con el registro?", "Confirmar solicitud", function (rpta) {
                             if (rpta) {
                                 DcObligatorio = '1';
-                                AgregarExamen(datos, idEnfermedad, textEnfermedad, DcObligatorio);
+                                AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio);
                             }
                             else {
                                 $("#validacionHepatitisB1").show();
@@ -505,7 +505,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                         $("#validacionfechavalidada").show();
                     }
                     else {
-                        AgregarExamen(datos, idEnfermedad, textEnfermedad,"0");
+                        AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro,"0");
                     }
                 },
                 error: function (jqXHR, textStatus, exception) {
@@ -518,7 +518,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
 }
 
 
-function AgregarExamen(datos, idEnfermedad, textEnfermedad, DcObligatorio) {
+function AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio) {
     //////
     dpUI.loading.start("Agregando ...");
     $("#dialog-open").dialog("close");
