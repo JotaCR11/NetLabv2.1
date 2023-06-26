@@ -316,14 +316,14 @@
                 series: [
                     {
                         colorByPoint: true,
-                        data: chartData(table, 2),
+                        data: chartData(table, 1),
                     },
                 ],
             });
 
             //On each draw, update the data in the chart
             table.on('draw', function () {
-                chart.series[0].setData(chartData(table, 2));
+                chart.series[0].setData(chartData(table, 1));
             });
         }
         function chartData(table, nro) {
@@ -346,7 +346,7 @@
                     table.rows().data().each(function (titem) {
                         console.log(parseInt(titem[10]));
                         if (titem[1] == key) {
-                            suma = suma + parseInt(titem[12]);
+                            suma = suma + parseInt(titem[3]);
                         }
                     });
                     obj.push({ name: key, y: suma });

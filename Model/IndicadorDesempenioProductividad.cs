@@ -17,7 +17,15 @@ namespace Model
         public List<IndicadorPorcentaje> ResultadoCultivoContaminado { get; set; }
         public List<ResumenIndicadorDesempenioProductividad> Resumen { get; set; }
     }
-
+    public class IndicadorDesempenioProductividadPanel
+    {
+        public List<IndicadorPorcentaje> OportunidadRespuesta { get; set; }
+        public List<IndicadorPorcentaje> OportunidadResultadoIndeterminado { get; set; }
+        public List<IndicadorPorcentaje> RechazoCultivoSolido { get; set; }
+        public List<IndicadorPorcentaje> RechazoCultivoLiquido { get; set; }        
+        public List<IndicadorPorcentaje> ResultadoCultivoContaminado { get; set; }
+        public List<ResumenIndicadorDesempenioProductividad> Resumen { get; set; }
+    }
     [Serializable]
     public class IndicadorPorcentaje
     {

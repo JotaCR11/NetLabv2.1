@@ -658,5 +658,128 @@ namespace DataLayer
 
             return xIndicadorDesempenioProductividadLPA;
         }
+        public IndicadorDesempenioProductividadPanel GetReporteDesempenioProdutividadPanel(DateTime desde, DateTime hasta, int idEstablecimiento)
+        {
+            var objCommand = GetSqlCommand("pNLS_ReporteDesepeñoPanel");
+
+            InputParameterAdd.DateTime(objCommand, "fechaini", desde);
+            InputParameterAdd.DateTime(objCommand, "fechafin", hasta);            
+            InputParameterAdd.Int(objCommand, "idLabDestino", idEstablecimiento);
+            DataSet dataSet = ExecuteDataSet(objCommand);
+
+            DataTable dtRespuesta = dataSet.Tables[0];
+            DataTable dtIndeterminado = dataSet.Tables[1];
+            DataTable dtRechazoEsputo = dataSet.Tables[2];
+            DataTable dtRechazoCultivo = dataSet.Tables[3];
+            DataTable dtContaminiacion = dataSet.Tables[4];
+            DataTable dtResumen = dataSet.Tables[5];
+
+
+            var ListOportunidadRespuesta = new List<IndicadorPorcentaje>();
+
+            foreach (DataRow row in dtRespuesta.Rows)
+            {
+                IndicadorPorcentaje xIndicadorPorcentaje = new IndicadorPorcentaje
+                {
+                    idIndicador = Convert.ToInt32(row["idIndicador"]),
+                    anio = Convert.ToInt32(row["Anio"]),
+                    total = Convert.ToInt32(row["Total"]),
+                    mes = Convert.ToString(row["Mes"]),
+                    nroOportuno = Convert.ToInt32(row["NroOportuno"]),
+                    porcOportunidad = Convert.ToString(row["porcOportunidad"]),
+                    tiempoCatalogo = Convert.ToInt32(row["tiempoCatalogo"])
+                };
+                ListOportunidadRespuesta.Add(xIndicadorPorcentaje);
+            }
+
+            List<IndicadorPorcentaje> OportunidadResultadoIndeterminado = new List<IndicadorPorcentaje>();
+
+            foreach (DataRow row in dtIndeterminado.Rows)
+            {
+                IndicadorPorcentaje xIndicadorPorcentaje = new IndicadorPorcentaje
+                {
+                    idIndicador = Convert.ToInt32(row["idIndicador"]),
+                    anio = Convert.ToInt32(row["Anio"]),
+                    total = Convert.ToInt32(row["Total"]),
+                    mes = Convert.ToString(row["Mes"]),
+                    nroOportuno = Convert.ToInt32(row["nroMuestrasIndeterminados"]),
+                    porcOportunidad = Convert.ToString(row["porcIndeterminados"])
+                };
+                OportunidadResultadoIndeterminado.Add(xIndicadorPorcentaje);
+            }
+
+            List<IndicadorPorcentaje> RechazoEsputo = new List<IndicadorPorcentaje>();
+
+            foreach (DataRow row in dtRechazoEsputo.Rows)
+            {
+                IndicadorPorcentaje xIndicadorPorcentaje = new IndicadorPorcentaje
+                {
+                    idIndicador = Convert.ToInt32(row["idIndicador"]),
+                    anio = Convert.ToInt32(row["Anio"]),
+                    total = Convert.ToInt32(row["Total"]),
+                    mes = Convert.ToString(row["Mes"]),
+                    nroOportuno = Convert.ToInt32(row["NroRechazo"]),
+                    porcOportunidad = Convert.ToString(row["porcRechazosLab"])
+                };
+                RechazoEsputo.Add(xIndicadorPorcentaje);
+            }
+
+            List<IndicadorPorcentaje> RechazoCultivo = new List<IndicadorPorcentaje>();
+            foreach (DataRow row in dtRechazoCultivo.Rows)
+            {
+                IndicadorPorcentaje xIndicadorPorcentaje = new IndicadorPorcentaje
+                {
+                    idIndicador = Convert.ToInt32(row["idIndicador"]),
+                    anio = Convert.ToInt32(row["Anio"]),
+                    total = Convert.ToInt32(row["Total"]),
+                    mes = Convert.ToString(row["Mes"]),
+                    nroOportuno = Convert.ToInt32(row["NroRechazo"]),
+                    porcOportunidad = Convert.ToString(row["porcRechazosLab"])
+                };
+                RechazoCultivo.Add(xIndicadorPorcentaje);
+            }
+           
+            List<IndicadorPorcentaje> CultivoContaminado = new List<IndicadorPorcentaje>();
+            foreach (DataRow row in dtContaminiacion.Rows)
+            {
+                IndicadorPorcentaje xIndicadorPorcentaje = new IndicadorPorcentaje
+                {
+                    idIndicador = Convert.ToInt32(row["idIndicador"]),
+                    anio = Convert.ToInt32(row["Anio"]),
+                    total = Convert.ToInt32(row["Total"]),
+                    mes = Convert.ToString(row["Mes"]),
+                    nroOportuno = Convert.ToInt32(row["totalCultioConta"]),
+                    porcOportunidad = Convert.ToString(row["porcTotalCultivoConta"])
+                };
+                CultivoContaminado.Add(xIndicadorPorcentaje);
+            }
+            List<ResumenIndicadorDesempenioProductividad> resumen = new List<ResumenIndicadorDesempenioProductividad>();
+            foreach (DataRow row in dtResumen.Rows)
+            {
+                ResumenIndicadorDesempenioProductividad xIndicadorPorcentaje = new ResumenIndicadorDesempenioProductividad
+                {
+                    Nro = Convert.ToInt32(row["Nro"]),
+                    Periodo = Convert.ToString(row["Periodo"]),
+                    Laboratorio = Convert.ToString(row["Laboratorio"]),
+                    TiempoRespuesta = Convert.ToString(row["Tiempo_Respuesta"]),
+                    Indeterminado = Convert.ToString(row["Indeterminados_NoDesarrollo"]),
+                    RechazoEsputo = Convert.ToString(row["Rechazo_Cultivos_Solido"]),
+                    RechazoCultivo = Convert.ToString(row["Rechazo_Cultivos_Liquido"]),
+                    ResultadoCultivoContaminado = Convert.ToString(row["Porcentaje_Contaminados"])
+                };
+                resumen.Add(xIndicadorPorcentaje);
+            }
+            IndicadorDesempenioProductividadPanel xIndicadorDesempenioProductividadPanel = new IndicadorDesempenioProductividadPanel()
+            {
+                OportunidadRespuesta = ListOportunidadRespuesta,
+                OportunidadResultadoIndeterminado = OportunidadResultadoIndeterminado,
+                RechazoCultivoSolido = RechazoEsputo,
+                RechazoCultivoLiquido = RechazoCultivo,                
+                ResultadoCultivoContaminado = CultivoContaminado,
+                Resumen = resumen
+            };
+
+            return xIndicadorDesempenioProductividadPanel;
+        }
     }
 }

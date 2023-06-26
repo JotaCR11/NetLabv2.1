@@ -6446,6 +6446,7 @@
     <Content Include="Views\FormularioTBC617\_VerFOR617.cshtml" />
     <Content Include="Views\ReporteMuestrasRecibidasINSCOVID\_MuestrasEstadoDetalle.cshtml" />
     <Content Include="Views\IndicadorDesempenioProductiviad\Index.cshtml" />
+    <Content Include="Views\IndicadorDesempenioProductiviad\IndicadorPanel.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
