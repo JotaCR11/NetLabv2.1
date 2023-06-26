@@ -2932,7 +2932,7 @@ namespace NetLab.Controllers
                                 if (ordenDatoClinico.Dato.Sufijo == "HepatitisDCO")
                                 {
                                     ordenDatoClinico.Dato.Obligatorio = true;
-                                    if (ordenDatoClinico.Dato.IdTipo == 1 && ordenDatoClinico.ValorString.Trim() != "")
+                                    if (ordenDatoClinico.Dato.IdTipo !=6 && ordenDatoClinico.ValorString.Trim() != "")
                                     {
                                         formValue = "0";
                                     }
