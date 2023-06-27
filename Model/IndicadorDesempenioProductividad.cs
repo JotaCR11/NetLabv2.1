@@ -17,6 +17,7 @@ namespace Model
         public List<IndicadorPorcentaje> ResultadoCultivoContaminado { get; set; }
         public List<ResumenIndicadorDesempenioProductividad> Resumen { get; set; }
     }
+    [Serializable]
     public class IndicadorDesempenioProductividadPanel
     {
         public List<IndicadorPorcentaje> OportunidadRespuesta { get; set; }
