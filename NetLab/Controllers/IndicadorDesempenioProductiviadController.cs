@@ -28,8 +28,8 @@ namespace NetLab.Controllers
             //, string Region, string cmbTipoBusqueda)
             var data = new IndicadorBl().GetReporteDesempenioProdutividadLPA(fechaDesdeA, fechaHastaA, int.Parse(cmbExamen), int.Parse(cmbLaboratorio));
 
-            Session["resultado"] = data;
-            return View();
+            //Session["resultado"] = data;
+            return View(data);
         }
         public ActionResult IndexPanel()
         {
@@ -50,7 +50,7 @@ namespace NetLab.Controllers
             //, string Region, string cmbTipoBusqueda)
             var data = new IndicadorBl().GetReporteDesempenioProdutividadPanel(fechaDesdeA, fechaHastaA,int.Parse(cmbLaboratorio));
 
-            Session["resultado"] = data;
+            //Session["resultado"] = data;
             return View("IndicadorPanel", data);
         }
     }
