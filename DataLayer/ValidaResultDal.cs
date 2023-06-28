@@ -97,7 +97,7 @@ namespace DataLayer
                     ModificaFechRecepcionRom = int.Parse(row["ModificaFechaRecepcion"].ToString()),
                     idOrdenResultadoAnalito = row["idOrdenResultadoAnalito"].ToString(),
                     observacionAnalista = row["observacionAnalista"].ToString(),
-                    newResultado = new DetalleAnalitoDal().GetAnalitoByOrdenExamen(row["idordenExamen"].ToString()),
+                    //newResultado = new DetalleAnalitoDal().GetAnalitoByOrdenExamen(row["idordenExamen"].ToString()),
                     catalogo = int.Parse(row["catalogo"].ToString()),
                     diastranscurridos = row["DiasTranscurridos"].ToString()
                 };
