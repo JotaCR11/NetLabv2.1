@@ -406,77 +406,79 @@ else
 }
 
 <!--The Modal-->
-<div class= "modal fade" data-spy = "scroll" id = "myModal" tabindex = "-1" role = "dialog" aria-hidden = "true" >
-<div class= "modal-dialog" style = "width:100%;" >
-<div class= "modal-content modal-dialog-centered" role = "document" >
+<div class="modal fade" data-spy="scroll" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class= "modal-dialog" style="width:100%;">
+        <div class= "modal-content modal-dialog-centered" role="document">
 
-<!--Modal Header-->
-<div class= "modal-header" >
-<button type = "button" class= "close" data-dismiss = "modal" > &times;</button >
-<h3 class= "modal-title" > NetLab - Instituto Nacional de Salud</h3>
-</div>
+            <!--Modal Header-->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss ="modal" >&times;</button >
+                <h3 class= "modal-title"> NetLab - Instituto Nacional de Salud</h3>
+            </div>
 
-<!-- Modal body -->
-<div id="Dato" class="modal-body">
-    </div >
+            <!-- Modal body -->
+            <div id="Dato" class="modal-body">
+            </div >
 
-    <!--Modal footer-->
-    <div class= "modal-footer">
-    <button type = "button" class= "btn btn-danger" data-dismiss = "modal" > Cerrar </button >
-    </div >
+            <!--Modal footer-->
+            <div class= "modal-footer">
+                <button type="button" class= "btn btn-danger" data-dismiss="modal"> Cerrar </button>
+            </div >
 
+        </div >
     </div >
-    </div >
-    </div >
-    <div class= "modal Fullerscreen-modal fade" id = "ValidarResultados" tabindex = "-1" role = "dialog" aria-hidden = "true" >
-    <div class= "modal-dialog" >
-    <div class= "modal-content modal-dialog-centered" role = "document" >
-    <!--Modal Header-->
-    <div class= "modal-header" >
-    <button type = "button" class= "close" data-dismiss = "modal" > &times;</button >
-    <h3 class= "modal-title" > NetLab - Instituto Nacional de Salud</h3>
-</div>
+</div >
 
-<!-- Modal body -->
-<div id="DatoValidarResultados" class="modal-body">
+<div class="modal Fullerscreen-modal fade" id="ValidarResultados" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content modal-dialog-centered" role="document">
+            <!--Modal Header-->
+            <div class="modal-header">
+                <button type="button" class= "close" data-dismiss = "modal"> &times;</button >
+                <h3 class= "modal-title"> NetLab - Instituto Nacional de Salud</h3>
+            </div>
 
-    </div>
-    <br />
-    <!--Modal footer-->
-    <div class= "modal-footer" >
-    <button type = "button" class= "btn btn-danger" data-dismiss = "modal" > Cerrar </button >
+            <!-- Modal body -->
+            <div id="DatoValidarResultados" class="modal-body">
+
+            </div>
+            <br />
+            <!--Modal footer-->
+            <div class= "modal-footer" >
+                <button type = "button" class= "btn btn-danger" data-dismiss = "modal" > Cerrar </button >
+            </div >
+        </div >
     </div >
-    </div >
-    </div >
-    </div >
-    <div class= "modal Fullerscreen-modal fade" id = "ImprimirResultados" tabindex = "-1" role = "dialog" aria-hidden = "true" >
+</div >
+
+<div class= "modal Fullerscreen-modal fade" id = "ImprimirResultados" tabindex = "-1" role = "dialog" aria-hidden = "true">
     @*style="overflow-x: auto; display: block;"*@
     <div class= "modal-dialog">
-    <div class= "modal-content modal-dialog-centered" role = "document">
+        <div class= "modal-content modal-dialog-centered" role = "document">
 
-    <!--Modal Header-->
-    <div class= "modal-header" >
-    <button type = "button" class= "close" data-dismiss = "modal" > &times;</button >
-    <h3 class= "modal-title" > NetLab - Instituto Nacional de Salud</h3>
-</div>
+            <!--Modal Header-->
+            <div class= "modal-header" >
+                <button type = "button" class= "close" data-dismiss = "modal" > &times;</button >
+                <h3 class= "modal-title" > NetLab - Instituto Nacional de Salud</h3>
+            </div>
 
-<!-- Modal body -->
-<div id="DatoImprimirResultados" class="modal-body">
+            <!--Modal body-->
+            <div id="DatoImprimirResultados" class="modal-body">
 
+            </div >
+            <br />
+            <!--Modal footer-->
+            <div class= "modal-footer" >
+                <button type = "button" class= "btn btn-danger" data-dismiss = "modal">Cerrar</button>
+            </div >
+        </div >
     </div >
-    <br />
-    <!--Modal footer-->
-    <div class= "modal-footer" >
-    <button type = "button" class= "btn btn-danger" data-dismiss = "modal" > Cerrar </button >
-    </div >
-    </div >
-    </div >
-    </div >
+</div >
 
-    <div id = "dialog-edit" style = "display: none;" >
+<div id = "dialog-edit" style = "display: none;" >
 
-    </div >
-    <div id = "dialog-confirm" style = "display: none;" >
+</div >
+<div id = "dialog-confirm" style = "display: none;" >
     <p >
     <span class= "ui-icon ui-icon-alert" style = "float: left; margin: 0 7px 20px 0;" ></span >
     ¿Desea enviar una solicitud para corregir el informe de resultado?
@@ -484,6 +486,7 @@ else
 </div>
 <div id="dialog-open" style="display: none;">
 </div>
+
 <div id="dialog-solicitarlr" style="display:none;">
     <p>Por favor seleccionar el/los motivo(s) de liberación de resultado</p>
     <p id="msjeseleccionar" style="color:red; display:none;">Debe seleccionar por lo menos un motivo para continuar. Si selecciona "Otro", ingresar el motivo en la caja de texto</p>
