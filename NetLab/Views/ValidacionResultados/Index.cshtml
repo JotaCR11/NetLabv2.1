@@ -430,7 +430,7 @@ else
 </div >
 
 <div class="modal Fullerscreen-modal fade" id="ValidarResultados" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog" style="width:100%;">
         <div class="modal-content modal-dialog-centered" role="document">
             <!--Modal Header-->
             <div class="modal-header">
@@ -451,29 +451,29 @@ else
     </div >
 </div >
 
-<div class= "modal Fullerscreen-modal fade" id = "ImprimirResultados" tabindex = "-1" role = "dialog" aria-hidden = "true">
+<div class="modal Fullerscreen-modal fade" id="ImprimirResultados" tabindex="-1" role="dialog" aria-hidden="true">
     @*style="overflow-x: auto; display: block;"*@
-    <div class= "modal-dialog">
-        <div class= "modal-content modal-dialog-centered" role = "document">
+    <div class="modal-dialog" style="width:100%;">
+        <div class="modal-content modal-dialog-centered" role="document">
 
             <!--Modal Header-->
-            <div class= "modal-header" >
-                <button type = "button" class= "close" data-dismiss = "modal" > &times;</button >
-                <h3 class= "modal-title" > NetLab - Instituto Nacional de Salud</h3>
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h3 class="modal-title">NetLab - Instituto Nacional de Salud</h3>
             </div>
 
             <!--Modal body-->
             <div id="DatoImprimirResultados" class="modal-body">
 
-            </div >
+            </div>
             <br />
             <!--Modal footer-->
-            <div class= "modal-footer" >
-                <button type = "button" class= "btn btn-danger" data-dismiss = "modal">Cerrar</button>
-            </div >
-        </div >
-    </div >
-</div >
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <div id = "dialog-edit" style = "display: none;" >
 
@@ -501,183 +501,184 @@ else
                 }, new { @id = "motivolibres" })*@
             @Html.DropDownList("motivolibres", (List<SelectListItem>)ViewBag.MotivosLiberacion, new { @id = "motivolibres", @multiple = "multiple" })
             <input type = "text" class= "form-control" id = "otromotivomotivolibres" placeholder = "Ingrese el motivo de solicitud" style = "display:none;" />
-            </div >
-            <div style = "clear:both;padding-top:10px;" >
+        </div >
+        <div style = "clear:both;padding-top:10px;" >
             <input type = "text" class= "form-control" id = "comentarioadicional" placeholder = "Ingrese alguna información adicional de ser necesario." />
-            </div >
-            </div >
-            </div >
+        </div >
+    </div >
+</div >
 
-            @*<div id="dialog-editeessorigen" style="display: none;">
+@*<div id="dialog-editeessorigen" style="display: none;">
 
-                </div>*@
-            @section Scripts {
-                @Scripts.Render("~/bundles/jqueryval")
-                @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
-                @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
-                @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/PopupAgregarExamen.js?updated={0}", new Random().Next(0, 999))))
-                @Scripts.Render(Url.Content(string.Format("~/Scripts/App/ValidacionResultados.js?updated={0}", new Random().Next(0, 999))))
-                @Scripts.Render(Url.Content(string.Format("~/Scripts/App/ValidacionResultadosPendientes.js?updated={0}", new Random().Next(0, 999))))
-                @Scripts.Render("~/Scripts/App/NetLab.js")
+</div>*@
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/PopupAgregarExamen.js?updated={0}", new Random().Next(0, 999))))
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/ValidacionResultados.js?updated={0}", new Random().Next(0, 999))))
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/ValidacionResultadosPendientes.js?updated={0}", new Random().Next(0, 999))))
+    @Scripts.Render("~/Scripts/App/NetLab.js")
 
-                <script type = "text/javascript" >
-                    $(document).ready(function() {
-                    $('#dtResultadosVerificar').DataTable({
-                    "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
-                    "iDisplayLength": 50,
-                    "scrollY": false,
-                    "scrollX": true
-                    });
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#dtResultadosVerificar').DataTable({
+                "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+                "iDisplayLength": 50,
+                "scrollY": false,
+                "scrollX": true
+            });
 
-                    //$('#dtResultadosVerificar').DataTable();
-                    $('.dataTables_length').addClass('bs-select');
-                    $('#motivolibres')
-                    //.change(function () {})
-                    .multipleSelect({
+        //$('#dtResultadosVerificar').DataTable();
+            $('.dataTables_length').addClass('bs-select');
+            $('#motivolibres')
+                //.change(function () {})
+                .multipleSelect({
                     width: '280px',
                     maxHeight: 250,
                     dropWidth: undefined,
                     multiple: true,
                     multipleWidth: 300
-                    });
-                    });
+                });
+        });
 
-                    $('#chkAll').click(function(e) {
-                    var table = $('table#dtResultadosVerificar');
-                    $('td input:checkbox#chckbxordenexamenids', table).prop('checked', this.checked);
-                    $("td input:radio.rdbtnconforme", table).prop('checked', this.checked);
-                    });
+        $('#chkAll').click(function(e) {
+            var table = $('table#dtResultadosVerificar');
+            $('td input:checkbox#chckbxordenexamenids', table).prop('checked', this.checked);
+            $("td input:radio.rdbtnconforme", table).prop('checked', this.checked);
+        });
 
-                    $(".chckbxordenexamenids").click(function(e) {
-                    var tr = $(e.target).closest('tr');
-                    $('td input:radio.rdbtnconforme', tr).prop('checked', this.checked);
-                    });
+        $(".chckbxordenexamenids").click(function(e) {
+            var tr = $(e.target).closest('tr');
+            $('td input:radio.rdbtnconforme', tr).prop('checked', this.checked);
+        });
 
-                    function HPacienteVerificadorClick(NroDocumento)
-                    {
-                    $.ajax({
-                    type: "POST",
-                    cache: false,
-                    url: URL_BASE + "Paciente/ShowHistoriaClinicaPaciente",
-                    data: { page: 1, NroDocumento: NroDocumento },
-                    success: function(result) {
+        function HPacienteVerificadorClick(NroDocumento)
+        {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "Paciente/ShowHistoriaClinicaPaciente",
+                data: { page: 1, NroDocumento: NroDocumento },
+                success: function(result) {
                     $('#DatoPaciente').html(result);
                     $('#dtPacienteBusqueda').DataTable({
-                    "scrollY": "100%",
-                    "scrollX": "100%",
-                    "scrollCollapse": true
+                        "scrollY": "100%",
+                        "scrollX": "100%",
+                        "scrollCollapse": true
                     });
                     $('.dataTables_length').addClass('bs-select');
-                    }
-                    });
-                    }
-                    function ValidarResultadosClick(id, idordenexamen, tipoValidacion)
-                    {
-                    $.ajax({
-                    type: "POST",
-                    cache: false,
-                    url: URL_BASE + "ValidacionResultados/ValidarResultados",
-                    data: { id: id, idOrdenExamen: idordenexamen, tipoValidacion: $('#PorValidar').val() },
-                    success: function(result) {
-                    $('#DatoValidarResultados').html(result);
-                    },
-                    error: function(XMLHttpRequest, textStatus, errorThrown) {
-                    console.log(XMLHttpRequest);
-                    }
-                    });
-                    }
-                    function ImprimirResultadosClick(id, idordenexamen, tipoValidacion)
-                    {
-                    $.ajax({
-                    type: "POST",
-                    cache: false,
-                    url: URL_BASE + "ValidacionResultados/ValidarResultados",
-                    data: { id: id, idOrdenExamen: idordenexamen, tipoValidacion: "1" },
-                    success: function(result) {
-                    $('#DatoImprimirResultados').html(result);
-                    },
-                    error: function(XMLHttpRequest, textStatus, errorThrown) {
-                    console.log(XMLHttpRequest);
-                    }
-                    });
                 }
+            });
+        }
 
+        function ValidarResultadosClick(id, idordenexamen, tipoValidacion)
+        {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "ValidacionResultados/ValidarResultados",
+                data: { id: id, idOrdenExamen: idordenexamen, tipoValidacion: $('#PorValidar').val() },
+                success: function (result) {
+                    $('#DatoValidarResultados').html(result);
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                console.log(XMLHttpRequest);
+                }
+            });
+        }
 
-                </script>
-            }
-            <style type = "text/css" media = "all">
-            .Fullerscreen-modal.modal-dialog {
-            margin: 0;
-            margin-right: auto;
-            margin-left: auto;
-            width: 100%;
-            }
+        function ImprimirResultadosClick(id, idordenexamen, tipoValidacion)
+        {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "ValidacionResultados/ValidarResultados",
+                data: { id: id, idOrdenExamen: idordenexamen, tipoValidacion: "1" },
+                success: function(result) {
+                    $('#DatoImprimirResultados').html(result);
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+    </script>
+}
 
-            .cmbxBusqueda {
-            width: 230px!important;
-            }
+<style type="text/css" media="all">
+    .Fullerscreen-modal.modal-dialog {
+        margin: 0;
+        margin-right: auto;
+        margin-left: auto;
+        width: 100%;
+    }
 
-            .datePickerWidth {
-            width: 100px!important;
-            }
+    .cmbxBusqueda {
+        width: 230px!important;
+    }
 
-            .lnkForm img
-            {
-            height: 26px;
-            }
+    .datePickerWidth {
+        width: 100px!important;
+    }
+
+    .lnkForm img
+    {
+        height: 26px;
+    }
             /*.form-group {
             margin-bottom: 6px;
             }*/
 
-            .radioButtonWidthReg {
-            width: 250px!important;
-            }
+    .radioButtonWidthReg {
+        width: 250px!important;
+    }
 
-            .radioButtonWidthColec {
-            width: 275px!important;
-            }
+    .radioButtonWidthColec {
+        width: 275px!important;
+    }
 
-            .divWidth {
-            width: 195px!important;
-            }
+    .divWidth {
+        width: 195px!important;
+    }
 
-            .divWidth1 {
-            width: 100px!important;
-            }
+    .divWidth1 {
+        width: 100px!important;
+    }
 
-            .cont-line {
-            width: 100%;
-            display: block;
-            margin-left: -15px;
-            }
+    .cont-line {
+        width: 100%;
+        display: block;
+        margin-left: -15px;
+    }
 
-            .block-line {
-            display: table-cell;
-            padding: 5px 30px;
-            width: 315px;
-            }
+    .block-line {
+        display: table-cell;
+        padding: 5px 30px;
+        width: 315px;
+    }
 
-            .rowExamen, .rowExamen1, .rowExamen2, .rowExamen3 {
-            background-color: #67a8d4;
-            font-size: 16px;
-            text-align: center;
-            }
+    .rowExamen, .rowExamen1, .rowExamen2, .rowExamen3 {
+        background-color: #67a8d4;
+        font-size: 16px;
+        text-align: center;
+    }
 
-            .rowExamen1 {
-            width: 100px;
-            }
+    .rowExamen1 {
+        width: 100px;
+    }
 
-            .rowExamen2 {
-            width: 250px;
-            }
+    .rowExamen2 {
+        width: 250px;
+    }
 
-            .rowExamen3 {
-            width: 70px;
-            }
+    .rowExamen3 {
+        width: 70px;
+    }
 
-            h4.center {
-            text-align: center!important;
-            }
-            </style>
+    h4.center {
+        text-align: center!important;
+    }   
+</style>
 
             @*Alexander Buchelli - fin*@
