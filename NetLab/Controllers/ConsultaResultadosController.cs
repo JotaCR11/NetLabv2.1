@@ -288,6 +288,7 @@ namespace NetLab.Controllers
                 dtExportData.Columns.Remove("codigoMuestra");
                 dtExportData.Columns.Remove("fechaRecepcion");
                 dtExportData.Columns.Remove("fechaColeccion");
+                dtExportData.Columns.Remove("horaColeccion");
                 dtExportData.Columns.Remove("metodoExamen");
                 dtExportData.Columns.Remove("status");
                 dtExportData.Columns.Remove("muestrasValidar");
@@ -325,7 +326,10 @@ namespace NetLab.Controllers
                 dtExportData.Columns.Remove("FormatoSolicitud");
                 dtExportData.Columns.Remove("LugarTomaMuestra");
                 dtExportData.Columns.Remove("numeroSolicitud");
-
+                dtExportData.Columns.Remove("ConObservacion");
+                dtExportData.Columns.Remove("idOrdenResultadoAnalito");
+                dtExportData.Columns.Remove("idExamenAgrupado");
+                dtExportData.Columns.Remove("idEnfermedad");
 
                 dtExportData.TableName = "Registros";
                 switch (tipoUsuario)
