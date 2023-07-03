@@ -3823,6 +3823,27 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             ExecuteNonQuery(objCommand);
         }
+
+        public void UpdateFechaHoraMuestra(Guid idOrdenExamen, DateTime FechaMuestra, string HoraMuestra, int idUsuarioEdicion)
+        {
+            var objCommand = GetSqlCommand("pNLU_EditaFechaHoraColeccion");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            InputParameterAdd.DateTime(objCommand, "fechaColeccion", FechaMuestra);
+            InputParameterAdd.Varchar(objCommand, "horaColeccion", HoraMuestra);
+            InputParameterAdd.Int(objCommand, "idUsuarioEdicion", idUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+        }
+		
+        public void UpdateFechaHoraRecepcionMuestra(Guid idOrdenExamen, DateTime FechaMuestra, string HoraMuestra, int idUsuarioEdicion)
+        {
+            var objCommand = GetSqlCommand("pNLU_EditaFechaHoraRecepcion");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            InputParameterAdd.DateTime(objCommand, "fechaRecepcion", FechaMuestra);
+            InputParameterAdd.Varchar(objCommand, "horaRecepcion", HoraMuestra);
+            InputParameterAdd.Int(objCommand, "idUsuarioEdicion", idUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+		}
+		
         public List<HistorialPaciente> HistorialPacientebyExamen(Guid idPaciente, int idEnfermedad,
             Guid idExamen)
         {

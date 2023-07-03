@@ -640,7 +640,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult AddExamen(int idLaboratorio, int idEnfermedad, string idExamen, int idTipoMuestra, string fechaColeccion,
                                       string horaColeccion, int idMaterial, bool noPrecisaVolumen, decimal volumen, int cantidad, int tipoMaterial,
-                                      string fechaEnvio, string horaEnvio, int IdProyecto)
+                                      string fechaEnvio, string horaEnvio, int IdProyecto, string DcObligatorio = null)
         {
             //ENFERMEDADES AGREGADAS
             var enfermedadListAgregados = new List<Enfermedad>();
@@ -782,6 +782,8 @@ namespace NetLab.Controllers
                 {
                     ordenExamen.ordenMuestraList.Add(ordenMuestra);
                 }
+
+                ordenExamen.DcObligatorio = DcObligatorio;
 
                 //El nuevo examen se agrega a la lista de examenes
                 ordenExamenListAgregados.Add(ordenExamen);
@@ -2878,6 +2880,10 @@ namespace NetLab.Controllers
                     }
 
                     lineaDeCorte = "antes de foreachDatosClinicos";
+
+                    //Dato Clinico obligatorio para CV hepatitis B y C
+                    var existeDatoObligatorio = ordenExamenListAgregados.Any(x => x.DcObligatorio == "1");
+
                     foreach (var ordenDatoClinico in datosClinicos)
                     {
                         var id = ordenDatoClinico.Enfermedad.idEnfermedad.ToString() +
@@ -2920,6 +2926,20 @@ namespace NetLab.Controllers
                                 ordenDatoClinico.noPrecisa = checkNoPrecisaBoolean;
                                 ordenDatoClinico.ValorString = !checkNoPrecisaBoolean ? formValue : string.Empty;
                             }
+
+                            //Se ejecuta la validación del examen para Hepatitis B y C
+                            if (existeDatoObligatorio)
+                            {
+                                if (ordenDatoClinico.Dato.Sufijo == "HepatitisDCO")
+                                {
+                                    ordenDatoClinico.Dato.Obligatorio = true;
+                                    if (ordenDatoClinico.Dato.IdTipo !=6 && ordenDatoClinico.ValorString.Trim() != "")
+                                    {
+                                        formValue = "0";
+                                    }
+                                }   
+                            }
+                                                                                 
                             //Juan Muga - inicio - 01/10/2018
                             //int Proyecto = Request.Form["Proyecto.IdProyecto"] == null ? 0 : int.Parse(Request.Form["Proyecto.IdProyecto"]);
                             //if (ordenDatoClinico.Dato.Obligatorio && String.IsNullOrEmpty(formValue) &&
@@ -2975,8 +2995,17 @@ namespace NetLab.Controllers
                                 //        break;
                                 //}
                             }
+
+                            if (existeDatoObligatorio)
+                            {
+                                if (ordenDatoClinico.Dato.Sufijo == "HepatitisDCO")
+                                {
+                                    ordenDatoClinico.Dato.Obligatorio = false;
+                                }
+                            }
+
                             //Juan Muga - fin - 01/10/2018
-                            
+
                             //if (Session["HepatitisBObligatorio"] != null &&
                             //    !string.IsNullOrEmpty(Session["HepatitisBObligatorio"].ToString()))
                             //{
