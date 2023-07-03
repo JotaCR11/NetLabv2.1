@@ -198,10 +198,10 @@
                             @*<th>Descripción</th>*@
                             <th>Resultado</th>
                             <th>EESS/LAB Origen</th>
-                            @*<th>Documento Referencia</th>*@
+                            <th>Documento Referencia</th>
                             <th>Documento Identidad</th>
                             <th>Paciente</th>
-                            @*<th>Fecha Nacimiento</th>*@
+                            <th>Fecha Nacimiento</th>
                             <th>Observacion Analista</th>
                             <th>Historial Paciente</th>
                             <th>Solicitud de Cambio</th>
@@ -313,12 +313,13 @@
 
 
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.Establecimiento) </td>
-                                    @*<td>@Html.DisplayFor(modelItem => item.nroOficio)</td>*@
+                                    @Html.DisplayFor(modelItem => item.Establecimiento)
+                                </td>
+                                <td>@Html.DisplayFor(modelItem => item.nroOficio)</td>
                                 <td> @Html.DisplayFor(modelItem => item.tipoDocumento) @Html.DisplayFor(modelItem => item.nroDocumento) </td>
 
                                 <td> @Html.DisplayFor(modelItem => item.paciente) </td>
-
+                                <td> @Html.DisplayFor(modelItem => item.fechaNacimiento) </td>
                                 <td>
                                     @Html.DisplayFor(modelItem => item.observacionAnalista)
                                 </td>
@@ -385,7 +386,7 @@
                                     {
                                         @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamenVerificado", "Orden", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
 
-                                        <input type = "hidden" id = "idPage" value = "Validador" />
+                                        <input type="hidden" id="idPage" value="Validador" />
                                     }
                                 </td>
                             </tr>
@@ -407,35 +408,35 @@ else
 
 <!--The Modal-->
 <div class="modal fade" data-spy="scroll" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class= "modal-dialog" style="width:100%;">
-        <div class= "modal-content modal-dialog-centered" role="document">
+    <div class="modal-dialog" style="width:100%;">
+        <div class="modal-content modal-dialog-centered" role="document">
 
             <!--Modal Header-->
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss ="modal" >&times;</button >
-                <h3 class= "modal-title"> NetLab - Instituto Nacional de Salud</h3>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h3 class="modal-title"> NetLab - Instituto Nacional de Salud</h3>
             </div>
 
             <!-- Modal body -->
             <div id="Dato" class="modal-body">
-            </div >
+            </div>
 
             <!--Modal footer-->
-            <div class= "modal-footer">
-                <button type="button" class= "btn btn-danger" data-dismiss="modal"> Cerrar </button>
-            </div >
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal"> Cerrar </button>
+            </div>
 
-        </div >
-    </div >
-</div >
+        </div>
+    </div>
+</div>
 
 <div class="modal Fullerscreen-modal fade" id="ValidarResultados" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" style="width:100%;">
         <div class="modal-content modal-dialog-centered" role="document">
             <!--Modal Header-->
             <div class="modal-header">
-                <button type="button" class= "close" data-dismiss = "modal"> &times;</button >
-                <h3 class= "modal-title"> NetLab - Instituto Nacional de Salud</h3>
+                <button type="button" class="close" data-dismiss="modal"> &times;</button>
+                <h3 class="modal-title"> NetLab - Instituto Nacional de Salud</h3>
             </div>
 
             <!-- Modal body -->
@@ -444,12 +445,12 @@ else
             </div>
             <br />
             <!--Modal footer-->
-            <div class= "modal-footer" >
-                <button type = "button" class= "btn btn-danger" data-dismiss = "modal" > Cerrar </button >
-            </div >
-        </div >
-    </div >
-</div >
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal"> Cerrar </button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <div class="modal Fullerscreen-modal fade" id="ImprimirResultados" tabindex="-1" role="dialog" aria-hidden="true">
     @*style="overflow-x: auto; display: block;"*@
@@ -475,13 +476,13 @@ else
     </div>
 </div>
 
-<div id = "dialog-edit" style = "display: none;" >
+<div id="dialog-edit" style="display: none;">
 
-</div >
-<div id = "dialog-confirm" style = "display: none;" >
-    <p >
-    <span class= "ui-icon ui-icon-alert" style = "float: left; margin: 0 7px 20px 0;" ></span >
-    ¿Desea enviar una solicitud para corregir el informe de resultado?
+</div>
+<div id="dialog-confirm" style="display: none;">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        ¿Desea enviar una solicitud para corregir el informe de resultado?
     </p>
 </div>
 <div id="dialog-open" style="display: none;">
@@ -500,17 +501,17 @@ else
                 new SelectListItem{ Text="Otro", Value = "0" }
                 }, new { @id = "motivolibres" })*@
             @Html.DropDownList("motivolibres", (List<SelectListItem>)ViewBag.MotivosLiberacion, new { @id = "motivolibres", @multiple = "multiple" })
-            <input type = "text" class= "form-control" id = "otromotivomotivolibres" placeholder = "Ingrese el motivo de solicitud" style = "display:none;" />
-        </div >
-        <div style = "clear:both;padding-top:10px;" >
-            <input type = "text" class= "form-control" id = "comentarioadicional" placeholder = "Ingrese alguna información adicional de ser necesario." />
-        </div >
-    </div >
-</div >
+            <input type="text" class="form-control" id="otromotivomotivolibres" placeholder="Ingrese el motivo de solicitud" style="display:none;" />
+        </div>
+        <div style="clear:both;padding-top:10px;">
+            <input type="text" class="form-control" id="comentarioadicional" placeholder="Ingrese alguna información adicional de ser necesario." />
+        </div>
+    </div>
+</div>
 
 @*<div id="dialog-editeessorigen" style="display: none;">
 
-</div>*@
+    </div>*@
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
@@ -521,7 +522,7 @@ else
     @Scripts.Render("~/Scripts/App/NetLab.js")
 
     <script type="text/javascript">
-        $(document).ready(function() {
+        $(document).ready(function () {
             $('#dtResultadosVerificar').DataTable({
                 "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
                 "iDisplayLength": 50,
@@ -529,7 +530,7 @@ else
                 "scrollX": true
             });
 
-        //$('#dtResultadosVerificar').DataTable();
+            //$('#dtResultadosVerificar').DataTable();
             $('.dataTables_length').addClass('bs-select');
             $('#motivolibres')
                 //.change(function () {})
@@ -542,25 +543,24 @@ else
                 });
         });
 
-        $('#chkAll').click(function(e) {
+        $('#chkAll').click(function (e) {
             var table = $('table#dtResultadosVerificar');
             $('td input:checkbox#chckbxordenexamenids', table).prop('checked', this.checked);
             $("td input:radio.rdbtnconforme", table).prop('checked', this.checked);
         });
 
-        $(".chckbxordenexamenids").click(function(e) {
+        $(".chckbxordenexamenids").click(function (e) {
             var tr = $(e.target).closest('tr');
             $('td input:radio.rdbtnconforme', tr).prop('checked', this.checked);
         });
 
-        function HPacienteVerificadorClick(NroDocumento)
-        {
+        function HPacienteVerificadorClick(NroDocumento) {
             $.ajax({
                 type: "POST",
                 cache: false,
                 url: URL_BASE + "Paciente/ShowHistoriaClinicaPaciente",
                 data: { page: 1, NroDocumento: NroDocumento },
-                success: function(result) {
+                success: function (result) {
                     $('#DatoPaciente').html(result);
                     $('#dtPacienteBusqueda').DataTable({
                         "scrollY": "100%",
@@ -572,8 +572,7 @@ else
             });
         }
 
-        function ValidarResultadosClick(id, idordenexamen, tipoValidacion)
-        {
+        function ValidarResultadosClick(id, idordenexamen, tipoValidacion) {
             $.ajax({
                 type: "POST",
                 cache: false,
@@ -582,23 +581,22 @@ else
                 success: function (result) {
                     $('#DatoValidarResultados').html(result);
                 },
-                error: function(XMLHttpRequest, textStatus, errorThrown) {
-                console.log(XMLHttpRequest);
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
                 }
             });
         }
 
-        function ImprimirResultadosClick(id, idordenexamen, tipoValidacion)
-        {
+        function ImprimirResultadosClick(id, idordenexamen, tipoValidacion) {
             $.ajax({
                 type: "POST",
                 cache: false,
                 url: URL_BASE + "ValidacionResultados/ValidarResultados",
                 data: { id: id, idOrdenExamen: idordenexamen, tipoValidacion: "1" },
-                success: function(result) {
+                success: function (result) {
                     $('#DatoImprimirResultados').html(result);
                 },
-                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
                     console.log(XMLHttpRequest);
                 }
             });
@@ -615,35 +613,34 @@ else
     }
 
     .cmbxBusqueda {
-        width: 230px!important;
+        width: 230px !important;
     }
 
     .datePickerWidth {
-        width: 100px!important;
+        width: 100px !important;
     }
 
-    .lnkForm img
-    {
+    .lnkForm img {
         height: 26px;
     }
-            /*.form-group {
+    /*.form-group {
             margin-bottom: 6px;
             }*/
 
     .radioButtonWidthReg {
-        width: 250px!important;
+        width: 250px !important;
     }
 
     .radioButtonWidthColec {
-        width: 275px!important;
+        width: 275px !important;
     }
 
     .divWidth {
-        width: 195px!important;
+        width: 195px !important;
     }
 
     .divWidth1 {
-        width: 100px!important;
+        width: 100px !important;
     }
 
     .cont-line {
@@ -677,8 +674,8 @@ else
     }
 
     h4.center {
-        text-align: center!important;
-    }   
+        text-align: center !important;
+    }
 </style>
 
-            @*Alexander Buchelli - fin*@
+@*Alexander Buchelli - fin*@

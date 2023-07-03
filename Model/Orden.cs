@@ -150,7 +150,7 @@ namespace Model
         public string ejecutorPr { get; set; }
         public string ApePatEjecutor { get; set; }
         public string ApeMatEjecutor { get; set; }
-        public int establecimientoEjecutor { get; set; }
+        public int establecimientoEjecutor { get; set; } 
         //
         public string editarEstablecimiento { get; set; }
         //EESS Tipo Muestra

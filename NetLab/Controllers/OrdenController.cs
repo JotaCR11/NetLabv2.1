@@ -2928,6 +2928,7 @@ namespace NetLab.Controllers
                             }
 
                             //Se ejecuta la validación del examen para Hepatitis B y C
+                            //existeDatoObligatorio = es cuando el examen no ha pasado validacion desde AgregarExamen
                             if (existeDatoObligatorio)
                             {
                                 if (ordenDatoClinico.Dato.Sufijo == "HepatitisDCO")
