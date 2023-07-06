@@ -46,7 +46,7 @@ namespace NetLab.Controllers
             ViewBag.Region = string.IsNullOrWhiteSpace(hddRegion) ? "Todos" : hddRegion;
             ViewBag.Establecimientos = string.IsNullOrWhiteSpace(hddEstablecimiento) ? "Todos" : hddEstablecimiento;
 
-            if (establecimientoUsuario == 983)
+            if (establecimientoUsuario == 983 || establecimientoUsuario == 24020)
             {
                 ListaDisa = establecimientoGenExpert.GroupBy(p => p.NombreDisa).Select(g => g.First()).ToList();
 
