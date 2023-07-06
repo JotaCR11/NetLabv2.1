@@ -8,6 +8,9 @@
             @Html.DisplayNameFor(model => model.Examen)
         </th>
         <th>
+            Ejecución
+        </th>
+        <th>
             Finalización
         </th>
         <th>
@@ -17,10 +20,10 @@
             Verificación
         </th>
         <th>
-            Resultado Verificado
+            Total en Proceso
         </th>
         <th>
-            Ejecución
+            Resultado Verificado
         </th>
         <th>
             Total
@@ -35,6 +38,12 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Examen)
+            </td>
+
+            <td>
+                <button type="button" class="btn-link" data-toggle="collapse" data-target="#PanelLabExamenDetalle" onclick="MostrarDatosLaboratorioDetalle('@item.Laboratorio','Resultado Pendiente','@item.Examen')">
+                    @Html.DisplayFor(modelItem => item.ResultadoPendiente)
+                </button>
             </td>
             <td>
                 <button type="button" class="btn-link" data-toggle="collapse" data-target="#PanelLabExamenDetalle" onclick="MostrarDatosLaboratorioDetalle('@item.Laboratorio','Resultado pendiente finalizar','@item.Examen')">
@@ -52,13 +61,14 @@
                 </button>
             </td>
             <td>
-                <button type="button" class="btn-link" data-toggle="collapse" data-target="#PanelLabExamenDetalle" onclick="MostrarDatosLaboratorioDetalle('@item.Laboratorio','Resultado Verificado','@item.Examen')">
-                    @Html.DisplayFor(modelItem => item.ResultadoVerificado)
-                </button>
+                @{
+                    int x = item.ResultadoPendiente + item.ResultadoPendienteFinalizar + item.ResultadoRechazoVerificacion + item.ResultadoPendienteVerificacion;
+                }
+                @x
             </td>
             <td>
-                <button type="button" class="btn-link" data-toggle="collapse" data-target="#PanelLabExamenDetalle" onclick="MostrarDatosLaboratorioDetalle('@item.Laboratorio','Resultado Pendiente','@item.Examen')">
-                    @Html.DisplayFor(modelItem => item.ResultadoPendiente)
+                <button type="button" class="btn-link" data-toggle="collapse" data-target="#PanelLabExamenDetalle" onclick="MostrarDatosLaboratorioDetalle('@item.Laboratorio','Resultado Verificado','@item.Examen')">
+                    @Html.DisplayFor(modelItem => item.ResultadoVerificado)
                 </button>
             </td>
             <td>
@@ -69,7 +79,7 @@
 </table>
 
 
-@section Scripts {
+@*@section Scripts {
     @Scripts.Render("~/Scripts/datatables.js")
     @Scripts.Render("~/Scripts/datatables.min.js")
     @Styles.Render("~/Content/datatables.min.css")
@@ -89,14 +99,6 @@
     @Scripts.Render("~/Scripts/dataTables.semanticui.min.js")
 
     <script type="text/javascript">
-        $(document).ready(function () {
-
-            $('#dt2').DataTable({
-                "scrollY": "600px",
-                "scrollX": "200px",
-                "scrollCollapse": true
-            });
-            $('.dataTables_length').addClass('bs-select');
-        });
+     
     </script>
-}
+}*@

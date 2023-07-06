@@ -106,7 +106,7 @@
                     </td>
                     <td>
                         @{
-                            int a = item.ResultadoPendiente + item.ResultadoPendienteFinalizar + item.ResultadoRechazoVerificacion + item.ResultadoPendienteVerificacion+ item.ResultadoVerificado;
+                            int a = item.ResultadoPendiente + item.ResultadoPendienteFinalizar + item.ResultadoRechazoVerificacion + item.ResultadoPendienteVerificacion + item.ResultadoVerificado;
                         }
                         @a
                     </td>
@@ -120,6 +120,7 @@
             <div class="card-header bg-primary text-white">
                 Información de los Examenes por Laboratorio
             </div>
+            <br />
             <div class="card-body" id="Divdata1">
 
             </div>
@@ -131,6 +132,7 @@
             <div class="card-header bg-primary text-white">
                 Información de los Examenes del Laboratorio por Estado
             </div>
+            <br />
             <div class="card-body" id="Divdata2">
 
             </div>
@@ -143,18 +145,45 @@
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
     @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
     @*@Scripts.Render("~/Scripts/App/NetLab.js")*@
+    @Scripts.Render("~/Scripts/datatables.js")
+    @Scripts.Render("~/Scripts/datatables.min.js")
+    @Styles.Render("~/Content/datatables.min.css")
+    @Styles.Render("~/Content/TablaCSS.css")
 
+    @Scripts.Render("~/Scripts/dataTables.bootstrap.js")
+    @Scripts.Render("~/Scripts/dataTables.bootstrap.min.js")
+    @Scripts.Render("~/Scripts/dataTables.bootstrap4.js")
+    @Scripts.Render("~/Scripts/dataTables.bootstrap4.min.js")
+    @Scripts.Render("~/Scripts/dataTables.foundation.js")
+    @Scripts.Render("~/Scripts/dataTables.foundation.min.js")
+    @Scripts.Render("~/Scripts/dataTables.jqueryui.js")
+    @Scripts.Render("~/Scripts/dataTables.jqueryui.min.js")
+    @Scripts.Render("~/Scripts/datatables.js")
+    @Scripts.Render("~/Scripts/datatables.min.js")
+    @Scripts.Render("~/Scripts/dataTables.semanticui.js")
+    @Scripts.Render("~/Scripts/dataTables.semanticui.min.js")
 
     <script type="text/javascript">
         $(document).ready(function () {
             $('#dt1').DataTable({
                 "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
-                "iDisplayLength": 50,
-                "scrollY": false,
-                "scrollX": true
+                "iDisplayLength": 50
             });
 
             $('.dataTables_length').addClass('bs-select');
+
+            $('#dt2').DataTable({
+                "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+                "iDisplayLength": 50
+            });
+
+            $('#Divdata2 #dt3').DataTable({
+                "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+                "iDisplayLength": 50
+            });
+
+            $('.dataTables_length').addClass('bs-select');
+
 
             if ($("#datepickerDesde").val() == "") {
                 var modDateYesterday = new Date(myDate - 86400000);
@@ -184,14 +213,6 @@
                 success: function (result) {
 
                     $('#Divdata1').html(result);
-                    $('#dt2').DataTable({
-                        "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
-                        "iDisplayLength": 50,
-                        "scrollY": false,
-                        "scrollX": true
-                    });
-
-                    $('.dataTables_length').addClass('bs-select');
 
                     var panel = document.getElementById("PanelLabExamen");
                     if (panel.classList.contains("show")) {
@@ -212,14 +233,12 @@
                 success: function (result) {
 
                     $('#Divdata2').html(result);
-                    $('#dt3').DataTable({
-                        "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
-                        "iDisplayLength": 50,
-                        "scrollY": false,
-                        "scrollX": true
-                    });
+                    //$('body #Divdata2 #dt3').DataTable({
+                    //    "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+                    //    "iDisplayLength": 50
+                    //});
 
-                    $('.dataTables_length').addClass('bs-select');
+                    //$('.dataTables_length').addClass('bs-select');
                     var panel = document.getElementById("PanelLabExamenDetalle");
                     if (panel.classList.contains("show")) {
                         panel.classList.remove("show");
