@@ -614,4 +614,41 @@ $(document).ready(function () {
             }
         });
     });
+
+    $("#CodigoUnico").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: URL_BASE + "CuentaUsuario/GetEstablecimientos?Prefix=" + request.term,
+                type: "POST",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: item.Nombre, value: item.IdEstablecimiento };
+                    }));
+                }
+            });
+        },
+        select: function (e, i) {
+            e.preventDefault();
+            $("#idEstablecimiento").val(i.item.value);
+            $("#CodigoUnico").val(i.item.label);
+        },
+        minLength: 3
+    });
+    $("#CodigoUnico").click(function () {
+        $("#CodigoUnico").val("");
+        $("#idEstablecimiento").val("");
+    });
+
+    $("#ReporteUsuario").click(function (e) {
+        debugger;
+        e.preventDefault();
+        var idestablecimiento = $('#idEstablecimiento').val();
+        if (idestablecimiento == '') {
+            jAlert("Debe seleccionar el establecimiento.", "Alerta");
+            return false;
+        }
+        $("#frmReporteUsuario").submit();
+    });
 });

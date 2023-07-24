@@ -16,6 +16,10 @@ using NetLab.Controllers.FormConverter.Entities;
 using System.Collections.Generic;
 using Rotativa;
 using Rotativa.Options;
+using System.ComponentModel;
+using System.Data;
+using ClosedXML.Excel;
+using NetLab.Extensions.ActionResults;
 
 namespace NetLab.Controllers
 {
@@ -1417,5 +1421,58 @@ namespace NetLab.Controllers
             return PartialView("Historial/_HistorialDatos", historial);
         }
         #endregion
+
+        public ActionResult GetListaUsuarios(string idEstablecimiento, string CodigoUnico)
+        {
+            if (idEstablecimiento == null)
+            {
+                return View("GetListaUsuarios");
+            }
+            int CodigoEstablecimiento = Convert.ToInt32(idEstablecimiento);
+            var listaUsuario = new List<UsuarioReporte>();
+            var bl = new UsuarioBl();
+            listaUsuario = bl.GetListaUsuariosPerfil(CodigoEstablecimiento);
+            Session["listaUsuario"] = listaUsuario;
+            ViewBag.textoLaboratorioPreSeleccionada = CodigoUnico;
+            return View(listaUsuario);
+        }
+
+        public DataTable ConvertToDataTable<T>(IList<T> data)
+        {
+            PropertyDescriptorCollection properties =
+               TypeDescriptor.GetProperties(typeof(T));
+            DataTable table = new DataTable();
+            foreach (PropertyDescriptor prop in properties)
+                table.Columns.Add(prop.Name, Nullable.GetUnderlyingType(prop.PropertyType) ?? prop.PropertyType);
+            foreach (T item in data)
+            {
+                System.Data.DataRow row = table.NewRow();
+                foreach (PropertyDescriptor prop in properties)
+                    row[prop.Name] = prop.GetValue(item) ?? DBNull.Value;
+                table.Rows.Add(row);
+            }
+            return table;
+
+        }
+
+        public ActionResult ExportExcel()
+        {
+            var listaUsuario = new List<UsuarioReporte>();
+            if (this.Session["listaUsuario"] != null)
+            {
+                listaUsuario = (List<UsuarioReporte>)this.Session["listaUsuario"];
+            }
+            DataTable dtExportData = new DataTable();
+            dtExportData = ConvertToDataTable(listaUsuario);
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                dtExportData.TableName = "Reporte de Usuarios";
+                wb.Worksheets.Add(dtExportData);
+                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                wb.Style.Font.Bold = true;
+
+                return new ExcelResult(wb, "ReporteUsuarios");
+            }
+        }
     }
 }
