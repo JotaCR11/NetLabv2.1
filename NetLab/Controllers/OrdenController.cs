@@ -640,7 +640,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult AddExamen(int idLaboratorio, int idEnfermedad, string idExamen, int idTipoMuestra, string fechaColeccion,
                                       string horaColeccion, int idMaterial, bool noPrecisaVolumen, decimal volumen, int cantidad, int tipoMaterial,
-                                      string fechaEnvio, string horaEnvio, int IdProyecto)
+                                      string fechaEnvio, string horaEnvio, int IdProyecto, string DcObligatorio = null)
         {
             //ENFERMEDADES AGREGADAS
             var enfermedadListAgregados = new List<Enfermedad>();
@@ -749,14 +749,15 @@ namespace NetLab.Controllers
                 var ordenDal = new OrdenDal();
                 var nroMuestra = 0;
                 string idPaciente = Session["idPaciente"].ToString();
+                
                 nroMuestra = ordenDal.GetNumeroExamenByMuestra(Guid.Parse(idPaciente), idEnfermedad, idTipoMuestra, Guid.Parse(idExamen));
-
+                ordenExamen.nroMuestra = nroMuestra;
+                ordenExamen.idPaciente = idPaciente;
                 /***********************************************************************************************/
                 if (ordenMuestra == null)
                 {
                     ordenMuestra = new OrdenMuestra
                     {
-
                         idOrdenMuestra = Guid.NewGuid(),
                         MuestraCodificacion = new MuestraCodificacion(),
                         TipoMuestra = tipoMuestra,
@@ -781,6 +782,8 @@ namespace NetLab.Controllers
                 {
                     ordenExamen.ordenMuestraList.Add(ordenMuestra);
                 }
+
+                ordenExamen.DcObligatorio = DcObligatorio;
 
                 //El nuevo examen se agrega a la lista de examenes
                 ordenExamenListAgregados.Add(ordenExamen);
@@ -2399,9 +2402,9 @@ namespace NetLab.Controllers
             String[] fechaMuestra, String[] horaMuestra, int[] idDato,
             String codigoOrdenTmp, String ActualDepartamento, String ActualProvincia, String ActualDistrito,
             String idOrdenTmp, String[] codificacion,
+            String idEstablecimientoPr, String hddDatoEESSPruebaRapida, String CodigoUnicoPruebaRapida,
             //Boolean eesstomamuestrachbx, int eesstomamuestraselect, String eesstomamuestranombre,
-            Boolean chkActualizarUbicacion = false
-            )
+            Boolean chkActualizarUbicacion = false)
         {
             //bool eesstomamuestraChecked = !string.IsNullOrWhiteSpace(Request.Form["eesstomamuestrachbx"]) && Request.Form["eesstomamuestrachbx"] == "on";
             //if (eesstomamuestraChecked)
@@ -2519,6 +2522,7 @@ namespace NetLab.Controllers
                 //}
                 orden.dniEjecutor = Request.Form["dniEjecutorPr"];
                 orden.ejecutorPr = Request.Form["ejecutorPr"];
+                orden.establecimientoEjecutor = String.IsNullOrWhiteSpace(idEstablecimientoPr)? 0 : int.Parse(idEstablecimientoPr.ToString());
                 lineaDeCorte = "set orden.ejecutorPr";
                 if (!string.IsNullOrEmpty(hddDatoEESSOrigen))
                 {
@@ -2876,6 +2880,10 @@ namespace NetLab.Controllers
                     }
 
                     lineaDeCorte = "antes de foreachDatosClinicos";
+
+                    //Dato Clinico obligatorio para CV hepatitis B y C
+                    var existeDatoObligatorio = ordenExamenListAgregados.Any(x => x.DcObligatorio == "1");
+
                     foreach (var ordenDatoClinico in datosClinicos)
                     {
                         var id = ordenDatoClinico.Enfermedad.idEnfermedad.ToString() +
@@ -2918,6 +2926,21 @@ namespace NetLab.Controllers
                                 ordenDatoClinico.noPrecisa = checkNoPrecisaBoolean;
                                 ordenDatoClinico.ValorString = !checkNoPrecisaBoolean ? formValue : string.Empty;
                             }
+
+                            //Se ejecuta la validación del examen para Hepatitis B y C
+                            //existeDatoObligatorio = es cuando el examen no ha pasado validacion desde AgregarExamen
+                            if (existeDatoObligatorio)
+                            {
+                                if (ordenDatoClinico.Dato.Sufijo == "HepatitisDCO")
+                                {
+                                    ordenDatoClinico.Dato.Obligatorio = true;
+                                    if (ordenDatoClinico.Dato.IdTipo !=6 && ordenDatoClinico.ValorString.Trim() != "")
+                                    {
+                                        formValue = "0";
+                                    }
+                                }   
+                            }
+                                                                                 
                             //Juan Muga - inicio - 01/10/2018
                             //int Proyecto = Request.Form["Proyecto.IdProyecto"] == null ? 0 : int.Parse(Request.Form["Proyecto.IdProyecto"]);
                             //if (ordenDatoClinico.Dato.Obligatorio && String.IsNullOrEmpty(formValue) &&
@@ -2973,8 +2996,17 @@ namespace NetLab.Controllers
                                 //        break;
                                 //}
                             }
+
+                            if (existeDatoObligatorio)
+                            {
+                                if (ordenDatoClinico.Dato.Sufijo == "HepatitisDCO")
+                                {
+                                    ordenDatoClinico.Dato.Obligatorio = false;
+                                }
+                            }
+
                             //Juan Muga - fin - 01/10/2018
-                            
+
                             //if (Session["HepatitisBObligatorio"] != null &&
                             //    !string.IsNullOrEmpty(Session["HepatitisBObligatorio"].ToString()))
                             //{
@@ -3198,7 +3230,7 @@ namespace NetLab.Controllers
                             //evalencia@ins.gob.pe
                             if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
                             {
-                                correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com,evalencia@ins.gob.pe,jfernandez@ins.gob.pe,rsalazar@ins.gob.pe,jmuga@ins.gob.pe");
+                                correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com,evalencia@ins.gob.pe,jfernandez@ins.gob.pe,rsalazar@ins.gob.pe");
                             }
                             else
                             {
@@ -4373,6 +4405,11 @@ namespace NetLab.Controllers
             var bl = new TipoMuestraBl();
             return Json(bl.GetTiposMuestraByIdExamen(Guid.Parse(idExamen)), JsonRequestBehavior.AllowGet);
         }
-
+        
+        public ActionResult ShowHistorialExamenPaciente(string idPaciente, int idEnfermedad, string idExamen)
+        {
+            var ListaDatos = new OrdenBl().HistorialPacientebyExamen(Guid.Parse(idPaciente), idEnfermedad, Guid.Parse(idExamen));
+            return PartialView("_FormHistorialPacienteExamen", ListaDatos);
+        }
     }
 }

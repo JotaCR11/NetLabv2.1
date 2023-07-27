@@ -115,7 +115,7 @@ namespace DataLayer
 
             DataTable dataOrdenMuestra = null;
             //dataOrdenMuestra = Execute(objCommand);
-            dataOrdenMuestra = OrdenMuestraRecepcion(estadoOrden,fechaSolicitud,idUsuarioLogueado,codigoOrden,fechaDesde,fechaHasta,nroOficio,tipoOrden,idMuestra,idLaboratorio, nroDocumento, apellidopaterno, apellidomaterno,nombres);
+            dataOrdenMuestra = OrdenMuestraRecepcion(estadoOrden, fechaSolicitud, idUsuarioLogueado, codigoOrden, fechaDesde, fechaHasta, nroOficio, tipoOrden, idMuestra, idLaboratorio, nroDocumento, apellidopaterno, apellidomaterno, nombres);
             String nroDoc = "";
             if (dataOrdenMuestra.Rows.Count == 0)
                 return null;
@@ -362,7 +362,9 @@ namespace DataLayer
                     ConComponente = row["Usuario"].ToString(),
                     fechaColeccion = Converter.GetDateTime(row, "fechaColeccion"),
                     FormatoSolicitud = row["codigoFormato"].ToString(),
-                    numeroSolicitud = row["numeroSolicitud"].ToString()
+                    numeroSolicitud = row["numeroSolicitud"].ToString(),
+                    idEnfermedad = int.Parse(row["idEnfermedad"].ToString()),
+                    idExamenAgrupado = string.IsNullOrWhiteSpace(row["idExamenAgrupado"].ToString()) ? 0 : int.Parse(row["idExamenAgrupado"].ToString())
                 };
 
                 var muestras = int.Parse(row["muestras"].ToString());
@@ -376,7 +378,7 @@ namespace DataLayer
                 listaOrdenes.Add(item);
             }
 
-            if(listaOrdenes.Any() && listaOrdenes.Count == 1 && listaOrdenes.First().idEstablecimiento == -99)
+            if (listaOrdenes.Any() && listaOrdenes.Count == 1 && listaOrdenes.First().idEstablecimiento == -99)
             {
                 throw new AccessViolationException("Sin acceso");
             }
@@ -871,7 +873,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommands, "idEstablecimientoEnvio", hddDatoEESSEnvio2);
             InputParameterAdd.Varchar(objCommands, "fechaRecepcion", fechaRecepcion);
             InputParameterAdd.Varchar(objCommands, "horaRecepcion", horaRecepcion);
-            InputParameterAdd.Varchar(objCommands, "idLaboratorio", idLaboratorio); 
+            InputParameterAdd.Varchar(objCommands, "idLaboratorio", idLaboratorio);
 
             ExecuteNonQuery(objCommands);
 
@@ -1397,7 +1399,7 @@ namespace DataLayer
             InputParameterAdd.Guid(objCommand, "IdOrden", idOrden);
             InputParameterAdd.Int(objCommand, "IdUsuario", idUsuario);
             InputParameterAdd.Int(objCommand, "IdEstablecimientoLogin", idEstablecimientoLogin);
-           //InputParameterAdd.Int(objCommand, "existeRechazo", existeRechazo);
+            //InputParameterAdd.Int(objCommand, "existeRechazo", existeRechazo);
 
             var dataOrdenMuestraMaterial = Execute(objCommand);
 
@@ -1485,7 +1487,7 @@ namespace DataLayer
                 orden.idOrden = Converter.GetGuid(row, "idOrden");
                 orden.idOrdenExamen = Converter.GetGuid(row, "idOrdenExamen");
                 orden.codigoOrden = row["codigoOrden"].ToString();
-                orden.nroOficio = row["nroOficio"].ToString();                  
+                orden.nroOficio = row["nroOficio"].ToString();
                 orden.fechaRegistro = DateTime.Parse(row["fechaRegistroOrden"].ToString());
                 orden.idExamen = Guid.Parse(row["idExamen"].ToString());
                 AreaProcesamiento area = new AreaProcesamiento();
@@ -1629,7 +1631,7 @@ namespace DataLayer
                         {
                             idExamen = Converter.GetGuid(row, "idExamen"),
                             nombre = row["Examen"].ToString(),
-                            descripcion= row["descripcion"].ToString()
+                            descripcion = row["descripcion"].ToString()
                         },
                         Muestra = new MuestraResultadoVd
                         {
@@ -1804,7 +1806,7 @@ namespace DataLayer
             {
                 new bsPage().LogError(ex, "LogNetLab");
             }
-            
+
         }
         /// <summary>
         /// Descripción: Registra los resultados de la prueba ejecutada.
@@ -2260,6 +2262,8 @@ namespace DataLayer
                 ordenRecepcion.EstadoRechazo = row["EstatusResultado"].ToString();
                 ordenRecepcion.usuario = row["UsuarioRechazo"].ToString();
 
+                ordenRecepcion.Observacion = row["Observacion"].ToString();
+
                 listaOrdenes.Add(ordenRecepcion);
             }
 
@@ -2595,16 +2599,16 @@ namespace DataLayer
             {
                 new bsPage().LogError(ex, "LogNetLab");
             }
-            
+
         }
 
-        public UsuarioEnvioSms ObtenerDatosUsuarioLiberador(string idOrdenExamen)
+        public List<UsuarioEnvioSms> ObtenerDatosUsuarioLiberador(string idOrdenExamen)
         {
             UsuarioEnvioSms usuario = new UsuarioEnvioSms();
             var objCommand = GetSqlCommand("pNLS_ConsultaDatosUsuarioAlerta");
             InputParameterAdd.Varchar(objCommand, "idOrdenExamen", idOrdenExamen);
             var dataUsuario = Execute(objCommand);
-
+            var lista = new List<UsuarioEnvioSms>();
             if (dataUsuario.Rows.Count == 0)
                 return null;
             for (int i = 0; i < dataUsuario.Rows.Count; i++)
@@ -2614,10 +2618,11 @@ namespace DataLayer
                 usuario.Correo = row["correo"].ToString();
                 usuario.Celular = row["telefonoContacto"].ToString();
                 usuario.codigoMuestra = row["CodigoMuestra"].ToString();
-                usuario.Establecimiento = row["nombreExamen"].ToString();
-                usuario.mensaje = row["Mensaje"].ToString();
+                usuario.nombreExamen = row["nombreExamen"].ToString();
+                //usuario.mensaje = row["Mensaje"].ToString();
+                lista.Add(usuario);
             }
-            return usuario;
+            return lista;
         }
 
         /*
@@ -2667,7 +2672,7 @@ namespace DataLayer
 
             return listaOrdenMuestraRechazo;
         }
-       
+
         public List<OrdenRecepcionVd> GetOrdenMuestraIngresada(string codigoOrden, string nroOficio, string codigoMuestra)
         {
             List<OrdenRecepcionVd> listaOrdenes = new List<OrdenRecepcionVd>();
@@ -2693,7 +2698,7 @@ namespace DataLayer
                 {
                     sexo = Converter.GetString(itemRow, "SexoPaciente"),
                     edadPaciente = Converter.GetString(itemRow, "EdadPaciente"),
-                    FechaNacimiento = Converter.GetDateTime(itemRow,"fechaNacimiento"),
+                    FechaNacimiento = Converter.GetDateTime(itemRow, "fechaNacimiento"),
                     Nombres = Converter.GetString(itemRow, "nombrePaciente")
                 };
                 item.codigoOrden = Converter.GetString(itemRow, "codigoOrden");
@@ -2755,7 +2760,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "horaColeccion", orden.ordenMuestraList.FirstOrDefault().horaColeccionToString);
             ExecuteNonQuery(objCommand);
         }
-        public void UpdateOrdenMuestraResultadoRechazo (Orden orden, int idTipoRechazo)
+        public void UpdateOrdenMuestraResultadoRechazo(Orden orden, int idTipoRechazo)
         {
             var objCommand = GetSqlCommand("pNLI_ActualizarOrdenMuestraResultadoRechazoOrdenMuestraRecepcion");
             InputParameterAdd.Int(objCommand, "idUsuario", orden.IdUsuarioEdicion);
@@ -2787,7 +2792,7 @@ namespace DataLayer
             return solicitud;
         }
 
-        public string EnvioMuestraRom(string codigoMuestra,string nroOficio, int idUsuario, int idEstablecimiento)
+        public string EnvioMuestraRom(string codigoMuestra, string nroOficio, int idUsuario, int idEstablecimiento)
         {
             var objCommand = GetSqlCommand("pNLI_RegistroSolicitudSalidaMuestra");
             InputParameterAdd.Varchar(objCommand, "codigo", codigoMuestra);
@@ -2868,7 +2873,7 @@ namespace DataLayer
                 row["idOrdenExamen"] = item.idOrdenExamen;
                 row["conforme"] = item.Conforme;
                 row["motivo"] = item.Comentarios;
-                row["estatusE"] = (item.Conforme == "1") ? 11:9;
+                row["estatusE"] = (item.Conforme == "1") ? 11 : 9;
                 table.Rows.Add(row);
             }
 
@@ -3066,6 +3071,50 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "ObservacionRechazo", criterioRechazo.observacionrechazo);
             ExecuteNonQuery(objCommand);
         }
+
+        public OrdenMuestra GetFechaHoraMuestra(Guid idOrdenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLS_GetFechaHoraMuestra");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            var DatosOrdenMuestra = Execute(objCommand);
+
+            if (DatosOrdenMuestra.Rows.Count == 0)
+                return null;
+
+            var ordenMuestra = new OrdenMuestra();
+
+            for (var i = 0; i < DatosOrdenMuestra.Rows.Count; i++)
+            {
+                var row = DatosOrdenMuestra.Rows[i];
+
+                ordenMuestra.fechaColeccion = DateTime.Parse(row["fechaColeccion"].ToString());
+                ordenMuestra.horaColeccion = DateTime.Parse(row["horaColeccion"].ToString());
+            }
+
+            return ordenMuestra;
+        }
+
+        public OrdenMuestraRecepcion GetFechaHoraRecepcionMuestra(Guid idOrdenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLS_GetFechaHoraRecepcionMuestra");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            var DatosOrdenRecepcionMuestra = Execute(objCommand);
+
+            if (DatosOrdenRecepcionMuestra.Rows.Count == 0)
+                return null;
+
+            var ordenMuestraRecepcion = new OrdenMuestraRecepcion();
+
+            for (var i = 0; i < DatosOrdenRecepcionMuestra.Rows.Count; i++)
+            {
+                var row = DatosOrdenRecepcionMuestra.Rows[i];
+
+                ordenMuestraRecepcion.FechaRegistro = DateTime.Parse(row["FechaRecepcion"].ToString());
+                ordenMuestraRecepcion.horaRecepcionStr = row["HoraRecepcion"].ToString();
+            }
+
+            return ordenMuestraRecepcion;
+        }
     }
 
     public class MotivoLiberacionDataRecord : IEnumerable<SqlDataRecord>
@@ -3101,6 +3150,6 @@ namespace DataLayer
         {
             return GetEnumerator();
         }
-       
+
     }
 }

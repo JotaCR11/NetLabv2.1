@@ -1,0 +1,88 @@
+﻿@model IEnumerable<Model.ViewData.MuestrasInsTotal>
+<table class="table" id="dt3">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Laboratorio)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.examen)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.codigoOrden)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.fechaRegistro)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.fechaRecepcionRom)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.fechaRecepcionLab)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.fechaValidadoLab)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.fechaIngresoResultado)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.fechaValidado)
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Laboratorio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.examen)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.codigoOrden)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.fechaRegistro)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.fechaRecepcionRom)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.fechaRecepcionLab)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.fechaValidadoLab)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.fechaIngresoResultado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.fechaValidado)
+            </td>
+        </tr>
+    }
+
+</table>
+
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/datatables.js")
+    @Scripts.Render("~/Scripts/datatables.min.js")
+    @Styles.Render("~/Content/datatables.min.css")
+    @Styles.Render("~/Content/TablaCSS.css")
+
+    @Scripts.Render("~/Scripts/dataTables.bootstrap.js")
+    @Scripts.Render("~/Scripts/dataTables.bootstrap.min.js")
+    @Scripts.Render("~/Scripts/dataTables.bootstrap4.js")
+    @Scripts.Render("~/Scripts/dataTables.bootstrap4.min.js")
+    @Scripts.Render("~/Scripts/dataTables.foundation.js")
+    @Scripts.Render("~/Scripts/dataTables.foundation.min.js")
+    @Scripts.Render("~/Scripts/dataTables.jqueryui.js")
+    @Scripts.Render("~/Scripts/dataTables.jqueryui.min.js")
+    @Scripts.Render("~/Scripts/datatables.js")
+    @Scripts.Render("~/Scripts/datatables.min.js")
+    @Scripts.Render("~/Scripts/dataTables.semanticui.js")
+    @Scripts.Render("~/Scripts/dataTables.semanticui.min.js")
+
+}

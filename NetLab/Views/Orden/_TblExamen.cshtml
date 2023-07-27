@@ -10,6 +10,18 @@
         font-size: 12px;
         padding-top: 2px;
     }
+
+    .duplicadoflash {
+        border: none;
+        background-color: white;
+        animation: blinker 0.5s linear infinite;
+    }
+
+    @@keyframes blinker {
+        10% {
+            opacity: 0;
+        }
+    }
 </style>
 
 
@@ -18,7 +30,7 @@
         <th width="150">Enfermedad</th>
         <th width="450">Examen</th>
         <th width="150">Tipos de Muestra</th>
-        @*<th width="50">Eliminar</th>*@
+        <th width="50">Alerta de Duplicidad</th>
     </tr>
 
     @if (Model != null)
@@ -53,28 +65,92 @@
                     </td>
                     <td style="display:none">
                         @if (item.Examen.PruebaRapida == 1)
-	                    {
-		                    <input type="hidden" id="pr" value="1" />
-	                    }
+                        {
+                            <input type="hidden" id="pr" value="1" />
+                        }
+                        @if (item.nroMuestra >= 1)
+                        {
+                            <input type="hidden" id="hddAlertaDuplicidad" value="1" />
+                        }
+                    </td>
+                    <td align="center">
+                        @if (item.nroMuestra >= 1)
+                        {
+                            <button type="button" class="duplicadoflash" 
+                                    id="btnHistorialPaciente"
+                                    name="btnHistorialPaciente"
+                                    @*href="@Url.Action("ShowHistorialExamenPaciente", "Orden",new { item.idPaciente, item.Enfermedad.idEnfermedad,item.Examen.idExamen})"*@
+                                    data-idPaciente='@item.idPaciente'
+                                    data-idExamen='@item.Examen.idExamen'
+                                    data-idEnfermedad='@item.Enfermedad.idEnfermedad'
+                                    @*onclick="btnShowPopupHistorialExamenPaciente(@item.idPaciente,@item.Enfermedad.idEnfermedad,@item.Examen.idExamen)"*@
+                                    data-toggle="modal" data-target="#HistorialExamenPaciente" title="Click aquí para ver duplicidad.">
+                                <img src="~/img/Semaforo-Rojo.png" style="height:50px;"/>
+                            </button>
+                        }
+                        else
+                        {
+                            <img src="~/img/Semaforo-Verde.png" style="height:50px;" />
+                        }
+
                     </td>
                     @*<td>*@
-                        @*<span class="@item.Enfermedad.idEnfermedad" id="@item.IdTipoMuestra" style="font-size: 9px; padding-top: 2px">
+                    @*<span class="@item.Enfermedad.idEnfermedad" id="@item.IdTipoMuestra" style="font-size: 9px; padding-top: 2px">
                             <a class="eliminarExamen btn btn-default btn-block fa fa-trash" id="@Html.Raw(item.Examen.idExamen)" title="Eliminar Examen">
 
                             </a>
                         </span>*@
 
-                        @*<button class="btn btn-default btn-sm" id="btnShowPopupEnfermedadExamen" title="Eliminar Examen">
-                                @*<span class="glyphicon glyphicon-plus "></span> Agregar
-                                <span class="@item.Enfermedad.idEnfermedad" style="font-size: 9px; padding-top: 2px">
-                                    <a class="eliminarExamen btn-link" id="@Html.Raw(item.Examen.idExamen)" title="Eliminar Examen">
-                                        Eliminar
-                                    </a>
-                                </span>
-                            </button>*@
+                    @*<button class="btn btn-default btn-sm" id="btnShowPopupEnfermedadExamen" title="Eliminar Examen">
+                            @*<span class="glyphicon glyphicon-plus "></span> Agregar
+                            <span class="@item.Enfermedad.idEnfermedad" style="font-size: 9px; padding-top: 2px">
+                                <a class="eliminarExamen btn-link" id="@Html.Raw(item.Examen.idExamen)" title="Eliminar Examen">
+                                    Eliminar
+                                </a>
+                            </span>
+                        </button>*@
                     @*</td>*@
                 </tr>
-                            }
+            }
         </tbody>
-                            }
+    }
 </table>
+<div class="modal fade" id="HistorialExamenPaciente" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" style="width:55%;">
+        <div class="modal-content modal-dialog-centered" role="document">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+
+            <!-- Modal body -->
+            <div id="DatoMuestraPaciente" class="modal-body">
+
+            </div>
+
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script type="text/javascript">
+        function btnShowPopupHistorialExamenPaciente(idPaciente, idEnfermedad, idExamen) {
+            console.log('historial');
+            $.ajax(
+                {
+                    url: URL_BASE + "Orden/ShowHistorialExamenPaciente?idPaciente=" + idPaciente + "&idEnfermedad=" + idEnfermedad + "&idExamen=" + idExamen,
+                    cache: false,
+                    method: "POST"
+                }).done(function (msg) {
+                    $("#DatoMuestraPaciente").html(msg);
+                });
+        }
+    </script>
+}

@@ -45,6 +45,7 @@ namespace Model.ViewData
         public string codigoMuestra { get; set; }
         public DateTime fechaRecepcion { get; set; }
         public DateTime fechaColeccion { get; set; }
+        public DateTime horaColeccion { get; set; }
 
         public string metodoExamen { get; set; }
         public string status { get; set; }
@@ -172,6 +173,8 @@ namespace Model.ViewData
         public string direccionReniec { get; set; }
         public string ConObservacion { get; set; }
         public string idOrdenResultadoAnalito { get; set; }
+        public int idExamenAgrupado { get; set; }
+        public int idEnfermedad { get; set; }
     }
 
     [Serializable]

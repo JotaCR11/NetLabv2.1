@@ -123,7 +123,7 @@ namespace Model
         public string Celular { get; set; }
         public string Correo { get; set; }
         public string codigoMuestra { get; set; }
-        public string Establecimiento { get; set; }
+        public string nombreExamen { get; set; }
 
         /*Usuario Receptor de Orden*/
         public string idUsuarioReceptor { get; set; }
@@ -182,6 +182,23 @@ namespace Model
         [Display(Name = "Confirm password")]
         [System.ComponentModel.DataAnnotations.Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
         public string ConfirmPassword { get; set; }
+    }
+
+    [Serializable]
+    public class UsuarioReporte
+    {
+        public string usuario { get; set; }
+        public string correo { get; set; }
+        public string rol { get; set; }
+        public string examenes { get; set; }
+        public string departamento { get; set; }
+        public string disa { get; set; }
+        public string establecimiento { get; set; }
+        public string jurisdiccion { get; set; }
+        public string fechaCreacion { get; set; }
+        public string fechaRenovacion { get; set; }
+        public string fechaCaducidad { get; set; }
+        public string estado { get; set; }
     }
 }
 

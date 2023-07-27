@@ -23,6 +23,7 @@
 <ul class="nav nav-tabs">
     <li role="presentation" class="active"><a data-toggle="tab" href="#divpendientes">Pendientes</a></li>
     <li role="presentation"><a data-toggle="tab" href="#divaprobados">Aprobados</a></li>
+    <li role="presentation"><a data-toggle="tab" href="#divrechazados">Rechazados</a></li>
 </ul>
 <div class="tab-content">
     <div id="divpendientes" class="table-responsive tab-pane fade in active">
@@ -93,7 +94,7 @@
                 </tr>
             </thead>
             <tbody style="text-align:center">
-                @foreach (var item in Model.Where(x => x.Estado != 1))
+                @foreach (var item in Model.Where(x => x.Estado >= 2))
                 {
                     <tr>
                         <td>
@@ -106,15 +107,57 @@
                             @Html.DisplayFor(modelItem => item.Tipo)
                         </td>
                         <td>
-                            @Html.ActionLink("  RegistrarMedios", "RegistrarMedios", new { idInvitacionMediosTBC = item.idInvitacionMediosTBC }, new { @class = "btn btn-info glyphicon glyphicon-plus-sign" })
+                            @Html.ActionLink("  Registrar Medios", "RegistrarMedios", new { idInvitacionMediosTBC = item.idInvitacionMediosTBC }, new { @class = "btn btn-info glyphicon glyphicon-plus-sign" })
                         </td>
                         <td>
-                            <button class="btn btn-danger" id="btnFinalizarrMedios" value="FinalizarMedios">
-                                <span class="glyphicon glyphicon-save"></span> Finalizar Envío
+                            <button class="btn btn-danger" id="btnFinalizarrMedios" value="FinalizarMedios" onclick="FinalizarMedios('@item.idInvitacionMediosTBC','@item.Estado')">
+                                <span class="glyphicon glyphicon-save"></span> Finalizar Registro
                             </button>
                         </td>
                         <td>
-                            <button class="btn btn-success" id="btnResultadoMedios" value="ResultadosMedios"><span class="glyphicon glyphicon-print"></span> Visualizar Resultado</button>
+                            @if (item.Estado == 3)
+                            {
+                                <button class="btn btn-success" id="btnResultadoMedios" value="ResultadosMedios"><span class="glyphicon glyphicon-print"></span> Visualizar Resultado</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div id="divrechazados" class="table-responsive tab-pane fade">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        Ronda
+                    </th>
+                    <th>
+                        Fecha Invitación
+                    </th>
+                    <th>
+                        Tipo Evaluación de Medios
+                    </th>
+                    <th>
+                        Comentarios
+                    </th>
+                </tr>
+            </thead>
+            <tbody style="text-align:center">
+                @foreach (var item in Model.Where(x => x.Estado == -1))
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Ronda)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.fechaEnvioInvitacion)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Tipo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Comentario)
                         </td>
                     </tr>
                 }
@@ -180,21 +223,21 @@
             return false;
             */
 
-           /*
-            var idinvitacion = $(this).data("idinvitacion");
-            var ronda = $(this).data("ronda");
-            $.ajax({
-                type: "GET",
-                cache: false,
-                url: URL_BASE + "PeedMediosTBC/CargarResponderInvitacion",
-                data: { idInvitacion: idinvitacion, ronda: ronda },
-                success: function (result) {
-                    $('#DatoRonda').html(result);
-                },
-                error: function (XMLHttpRequest, textStatus, errorThrown) {
-                    console.log(XMLHttpRequest);
-                }
-            });*/
+            /*
+             var idinvitacion = $(this).data("idinvitacion");
+             var ronda = $(this).data("ronda");
+             $.ajax({
+                 type: "GET",
+                 cache: false,
+                 url: URL_BASE + "PeedMediosTBC/CargarResponderInvitacion",
+                 data: { idInvitacion: idinvitacion, ronda: ronda },
+                 success: function (result) {
+                     $('#DatoRonda').html(result);
+                 },
+                 error: function (XMLHttpRequest, textStatus, errorThrown) {
+                     console.log(XMLHttpRequest);
+                 }
+             });*/
         });
 
     });
@@ -214,5 +257,24 @@
                 console.log(XMLHttpRequest);
             }
         });
+    }
+    function FinalizarMedios(idinvitacion, Estado) {
+        if (Estado == 2) {
+            alert(2);
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "PeedMediosTBC/FinalizarRegistro",
+                data: { idInvitacion: idinvitacion },
+                success: function (result) {
+                    alert("El registro ha sido finalizado correctamente.");
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        } if (Estado == 3) {
+            alert("Evaluación Finalizada anteriormente.");
+        }
     }
 </script>

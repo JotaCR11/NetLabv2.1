@@ -1,0 +1,252 @@
+﻿@model Model.ViewData.MuestrasInsGeneral
+
+@{
+    ViewBag.Title = "ReporteMuetrasINSTotal";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var classDatePicker = "form-control datepickerDesde datePickerWidth inFechaRec1";
+}
+
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+
+@using (Html.BeginForm("ReporteMuetrasINSTotal", "ReporteMuestrasRecibidasINSCOVID", FormMethod.Post))
+{
+    <fieldset class="default">
+        <legend>
+            MUESTRAS RECIBIDAS EN EL INSTITUTO NACIONAL DE SALUD
+        </legend>
+        <div id="dvBusquedaUsuario2">
+            <div class="form-group">
+                <div class="row">
+                    <div class="row">
+                        @Html.Label("Fecha Desde: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+
+                        <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+
+                            @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
+                        </div>
+                        @Html.Label("Fecha Hasta: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                        <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+
+                            @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
+                        </div>
+                        <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                            <button class="btn btn-primary pull-center" id="btnBuscar" value="Buscar" type="submit" onclick="return FechaValidaBusqueda('datepickerDesde', 'datepickerHasta');">
+                                <span class="glyphicon glyphicon-search"></span> Buscar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <br />
+}
+@if (Model != null)
+{
+    <table class="table table-responsive table-bordered" id="dt1">
+        <thead>
+            <tr>
+                <th>
+                    Laboratorio
+                </th>
+                <th>
+                    Ejecución
+                </th>
+                <th>
+                    Finalización
+                </th>
+                <th>
+                    Subsanación
+                </th>
+                <th>
+                    Verificación
+                </th>
+                <th>
+                    Total en Proceso
+                </th>
+                <th>
+                    Resultado Verificado
+                </th>
+                <th>
+                    Total
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ListaMuestrasLaboratorioEstado)
+            {
+                <tr>
+                    <td>
+                        <button type="button" class="btn-link" data-toggle="collapse" data-target="#PanelLabExamen" onclick="MostrarDatosLaboratorio('@item.Laboratorio')">
+                            @item.Laboratorio
+                        </button>
+                    </td>
+                    <td>
+                        @item.ResultadoPendiente
+                    </td>
+                    <td>
+                        @item.ResultadoPendienteFinalizar
+                    </td>
+                    <td>
+                        @item.ResultadoRechazoVerificacion
+                    </td>
+                    <td>
+                        @item.ResultadoPendienteVerificacion
+                    </td>
+                    <td>
+                        @{
+                            int x = item.ResultadoPendiente + item.ResultadoPendienteFinalizar + item.ResultadoRechazoVerificacion + item.ResultadoPendienteVerificacion;
+                        }
+                        @x
+                    </td>
+                    <td>
+                        @item.ResultadoVerificado
+                    </td>
+                    <td>
+                        @{
+                            int a = item.ResultadoPendiente + item.ResultadoPendienteFinalizar + item.ResultadoRechazoVerificacion + item.ResultadoPendienteVerificacion + item.ResultadoVerificado;
+                        }
+                        @a
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <br />
+    <div id="PanelLabExamen" class="collapse">
+        <div class="card border-primary mb-3">
+            <div class="card-header bg-primary text-white">
+                Información de los Examenes por Laboratorio
+            </div>
+            <br />
+            <div class="card-body" id="Divdata1">
+
+            </div>
+        </div>
+    </div>
+    <br />
+    <div id="PanelLabExamenDetalle" class="collapse">
+        <div class="card border-primary mb-3">
+            <div class="card-header bg-primary text-white">
+                Información de los Examenes del Laboratorio por Estado
+            </div>
+            <br />
+            <div class="card-body" id="Divdata2">
+
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
+    @*@Scripts.Render("~/Scripts/App/NetLab.js")*@
+    @Scripts.Render("~/Scripts/datatables.js")
+    @Scripts.Render("~/Scripts/datatables.min.js")
+    @Styles.Render("~/Content/datatables.min.css")
+    @Styles.Render("~/Content/TablaCSS.css")
+
+    @Scripts.Render("~/Scripts/dataTables.bootstrap.js")
+    @Scripts.Render("~/Scripts/dataTables.bootstrap.min.js")
+    @Scripts.Render("~/Scripts/dataTables.bootstrap4.js")
+    @Scripts.Render("~/Scripts/dataTables.bootstrap4.min.js")
+    @Scripts.Render("~/Scripts/dataTables.foundation.js")
+    @Scripts.Render("~/Scripts/dataTables.foundation.min.js")
+    @Scripts.Render("~/Scripts/dataTables.jqueryui.js")
+    @Scripts.Render("~/Scripts/dataTables.jqueryui.min.js")
+    @Scripts.Render("~/Scripts/datatables.js")
+    @Scripts.Render("~/Scripts/datatables.min.js")
+    @Scripts.Render("~/Scripts/dataTables.semanticui.js")
+    @Scripts.Render("~/Scripts/dataTables.semanticui.min.js")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dt1').DataTable({
+                "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+                "iDisplayLength": 50
+            });
+
+            $('.dataTables_length').addClass('bs-select');
+
+            $('#dt2').DataTable({
+                "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+                "iDisplayLength": 50
+            });
+
+            $('#Divdata2 #dt3').DataTable({
+                "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+                "iDisplayLength": 50
+            });
+
+            $('.dataTables_length').addClass('bs-select');
+
+
+            if ($("#datepickerDesde").val() == "") {
+                var modDateYesterday = new Date(myDate - 86400000);
+                var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+                var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+                var anioY = modDateYesterday.getFullYear();
+                $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
+
+                $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
+            }
+
+            $("#datepickerDesde").kendoDatePicker({
+                culture: "es-PE"
+            });
+            $("#datepickerHasta").kendoDatePicker({
+                culture: "es-PE"
+            });
+
+        });
+        function MostrarDatosLaboratorio(Laboratorio) {
+            $.ajax({
+                type: "GET",
+                cache: false,
+                url: URL_BASE + "ReporteMuestrasRecibidasINSCOVID/MuestrasLaboratorioEstado",
+                data: { Laboratorio: Laboratorio },
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
+
+                    $('#Divdata1').html(result);
+
+                    var panel = document.getElementById("PanelLabExamen");
+                    if (panel.classList.contains("show")) {
+                        panel.classList.remove("show");
+                    } else {
+                        panel.classList.add("show");
+                    }
+                }
+            });
+        }
+        function MostrarDatosLaboratorioDetalle(Laboratorio, estado, examen) {
+            $.ajax({
+                type: "GET",
+                cache: false,
+                url: URL_BASE + "ReporteMuestrasRecibidasINSCOVID/MuestrasLaboratorioEstadoDetalle",
+                data: { Laboratorio: Laboratorio, estado: estado, examen: examen },
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
+
+                    $('#Divdata2').html(result);
+                    //$('body #Divdata2 #dt3').DataTable({
+                    //    "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+                    //    "iDisplayLength": 50
+                    //});
+
+                    //$('.dataTables_length').addClass('bs-select');
+                    var panel = document.getElementById("PanelLabExamenDetalle");
+                    if (panel.classList.contains("show")) {
+                        panel.classList.remove("show");
+                    } else {
+                        panel.classList.add("show");
+                    }
+                }
+            });
+        }
+    </script>
+}

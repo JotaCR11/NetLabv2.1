@@ -43,18 +43,6 @@
 
             <div class="form-group">
                 <div class="row">
-                    @*<div class="col-sm-3 divWidth">
-                            <div class="input-group radioButtonWidthReg">
-                                <span class="input-group-addon">
-                                    @Html.RadioButton("esFechaRegistro", "-1", checkedFRegistro)
-                                </span>
-                                <label type="text" class="form-control radioButtonWidth">No Considerar Rango de Fechas</label>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-1">
-
-                        </div>*@
                     <div class="col-sm-2 divWidth">
                         <div class="input-group radioButtonWidthReg">
                             <span class="input-group-addon">
@@ -78,6 +66,18 @@
                     </div>
                     <div class="col-sm-1">
                     </div>
+                    @*<div class="col-sm-3 divWidth">
+                            <div class="input-group radioButtonWidthRes">
+                                <span class="input-group-addon">
+                                    @Html.RadioButton("esFechaResultado", "3", checkedFResultado, new {@id = "esFechaResultado"})
+                                </span>
+                                <label for="esFechaResultado" type="text" class="form-control radioButtonWidth">Fecha Resultado</label>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-1">
+
+                        </div>*@
                 </div>
             </div>
 
@@ -185,6 +185,8 @@
                     <thead>
                         <tr>
                             <th>Todos Conforme<input type="checkbox" name="chkAll" id="chkAll" /></th>
+                            <th>Dias Máx.</th>
+                            <th>Tiempo(dias)</th>
                             <th>Ficha</th>
                             <th>Estado</th>
                             <th>Conforme/No Conforme</th>
@@ -193,13 +195,14 @@
                             <th>Código de Orden</th>
                             <th>Código de Muestra - Código Lineal</th>
                             <th>Examen</th>
-                            <th>Descripción</th>
+                            @*<th>Descripción</th>*@
                             <th>Resultado</th>
                             <th>EESS/LAB Origen</th>
                             <th>Documento Referencia</th>
                             <th>Documento Identidad</th>
                             <th>Paciente</th>
                             <th>Fecha Nacimiento</th>
+                            <th>Observacion Analista</th>
                             <th>Historial Paciente</th>
                             <th>Solicitud de Cambio</th>
                             <th>Nuevo Examen</th>
@@ -213,6 +216,27 @@
                             <tr>
                                 <td>
                                     <input type="checkbox" class="chckbxordenexamenids" id="chckbxordenexamenids" name="chckbxordenexamenids" value="@item.idOrdenExamen" />
+                                </td>
+                                <td>
+                                    @item.catalogo
+                                </td>
+                                <td>
+                                    @{
+                                        int index1 = item.diastranscurridos.IndexOf('-');
+                                        var valor = item.diastranscurridos.Substring(0, string.IsNullOrWhiteSpace(index1.ToString()) ? 0 : index1);
+                                    }
+                                    @if (item.diastranscurridos.Contains("Rojo"))
+                                    {
+                                        <img src="~/img/Semaforo-Rojo.png" style="width:30px;height:30px;" title='@valor' />
+                                    }
+                                    @if (item.diastranscurridos.Contains("Amarillo"))
+                                    {
+                                        <img src="~/img/Semaforo-Amarillo.png" style="width:30px;height:30px;" title='@valor' />
+                                    }
+                                    @if (item.diastranscurridos.Contains("Verde"))
+                                    {
+                                        <img src="~/img/Semaforo-Verde.png" style="width:30px;height:30px;" title='@valor' />
+                                    }
                                 </td>
                                 <td>
                                     <a href="#" data-file="@item.codigoMuestra" class="lnkForm ficha">
@@ -278,16 +302,31 @@
                                 <td>@Html.DisplayFor(modelItem => item.CodigoOrden)</td>
                                 <td>@Html.DisplayFor(modelItem => item.codigoMuestra) - @Html.DisplayFor(modelItem => item.NomLab)</td>
                                 <td>@Html.DisplayFor(modelItem => item.NombreExamen)</td>
-                                <td>@Html.DisplayFor(modelItem => item.ExamenComun)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Resultado)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Establecimiento)</td>
+                                @*<td>@Html.DisplayFor(modelItem => item.ExamenComun)</td>*@
+                                @*<td>@Html.DisplayFor(modelItem => item.Resultado)</td>*@
+
+                                <td style="">
+                                    @Html.DisplayFor(modelItem => item.Resultado)
+                                    @*@Html.Partial("_ResultadoDetalle", (List<Model.ResultAnalito>)item.newResultado)*@
+                                </td>
+
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Establecimiento)
+                                </td>
                                 <td>@Html.DisplayFor(modelItem => item.nroOficio)</td>
-                                <td>@Html.DisplayFor(modelItem => item.tipoDocumento) @Html.DisplayFor(modelItem => item.nroDocumento)</td>
-                                <td>@Html.DisplayFor(modelItem => item.paciente)</td>
-                                <td>@item.fechaNacimiento.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</td>
+                                <td> @Html.DisplayFor(modelItem => item.tipoDocumento) @Html.DisplayFor(modelItem => item.nroDocumento) </td>
+
+                                <td> @Html.DisplayFor(modelItem => item.paciente) </td>
+                                <td> @Html.DisplayFor(modelItem => item.fechaNacimiento) </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.observacionAnalista)
+                                </td>
+                                @*<td>@item.fechaNacimiento.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</td>*@
                                 <td>
                                     <button type="button" class="btn btn-primary" onclick="HPacienteClick('@item.nroDocumento')" data-toggle="modal" data-target="#myModal" data-NroDocumento="@item.nroDocumento">
-                                        Hist. Paciente
+                                        Hist.Paciente
                                     </button>
                                 </td>
                                 <td>
@@ -309,7 +348,7 @@
                                     {
                                         @Html.ActionLink("Editar Resultado", "SeleccionarAPVerificador", new { id = item.idOrdenExamen }, new { @class = "btn btn-success btn-block ingresarResultados", id = "lnkIR_" + item.idOrden, item.idOrden })
                                     }
-                                    @if (item.ModificaEESSOrigen == 2)
+                                    @if (item.ModificaEESSOrigen == 1)
                                     {
                                         @Html.ActionLink("Editar EESS Origen", "EditarEESSOrigen", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen }, new { @class = "btn btn-info btn-block btneditareessorigen" })
                                         @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
@@ -335,7 +374,7 @@
                                         @Html.ActionLink("Editar Fecha de Muestra", "EditarFechaMuestra", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 6 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
                                         @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
                                     }
-                                    @if (item.ModificaFechRecepcionRom == 7)
+                                    @if (item.ModificaFechaRecepcionRom == 7)
                                     {
                                         @Html.ActionLink("Editar Fecha Recepción Rom", "EditarFechaRecepcionRom", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 7 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
                                         @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
@@ -367,36 +406,37 @@ else
     @Html.EmptyTable()
 }
 
-<!-- The Modal -->
+<!--The Modal-->
 <div class="modal fade" data-spy="scroll" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" style="width:100%;">
         <div class="modal-content modal-dialog-centered" role="document">
 
-            <!-- Modal Header -->
+            <!--Modal Header-->
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h3 class="modal-title">NetLab - Instituto Nacional de Salud</h3>
+                <h3 class="modal-title"> NetLab - Instituto Nacional de Salud</h3>
             </div>
 
             <!-- Modal body -->
             <div id="Dato" class="modal-body">
             </div>
 
-            <!-- Modal footer -->
+            <!--Modal footer-->
             <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal"> Cerrar </button>
             </div>
 
         </div>
     </div>
 </div>
+
 <div class="modal Fullerscreen-modal fade" id="ValidarResultados" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog" style="width:100%;">
         <div class="modal-content modal-dialog-centered" role="document">
-            <!-- Modal Header -->
+            <!--Modal Header-->
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h3 class="modal-title">NetLab - Instituto Nacional de Salud</h3>
+                <button type="button" class="close" data-dismiss="modal"> &times;</button>
+                <h3 class="modal-title"> NetLab - Instituto Nacional de Salud</h3>
             </div>
 
             <!-- Modal body -->
@@ -404,30 +444,31 @@ else
 
             </div>
             <br />
-            <!-- Modal footer -->
+            <!--Modal footer-->
             <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal"> Cerrar </button>
             </div>
         </div>
     </div>
 </div>
+
 <div class="modal Fullerscreen-modal fade" id="ImprimirResultados" tabindex="-1" role="dialog" aria-hidden="true">
     @*style="overflow-x: auto; display: block;"*@
-    <div class="modal-dialog">
+    <div class="modal-dialog" style="width:100%;">
         <div class="modal-content modal-dialog-centered" role="document">
 
-            <!-- Modal Header -->
+            <!--Modal Header-->
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h3 class="modal-title">NetLab - Instituto Nacional de Salud</h3>
             </div>
 
-            <!-- Modal body -->
+            <!--Modal body-->
             <div id="DatoImprimirResultados" class="modal-body">
 
             </div>
             <br />
-            <!-- Modal footer -->
+            <!--Modal footer-->
             <div class="modal-footer">
                 <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
             </div>
@@ -446,6 +487,7 @@ else
 </div>
 <div id="dialog-open" style="display: none;">
 </div>
+
 <div id="dialog-solicitarlr" style="display:none;">
     <p>Por favor seleccionar el/los motivo(s) de liberación de resultado</p>
     <p id="msjeseleccionar" style="color:red; display:none;">Debe seleccionar por lo menos un motivo para continuar. Si selecciona "Otro", ingresar el motivo en la caja de texto</p>
@@ -529,6 +571,7 @@ else
                 }
             });
         }
+
         function ValidarResultadosClick(id, idordenexamen, tipoValidacion) {
             $.ajax({
                 type: "POST",
@@ -543,6 +586,7 @@ else
                 }
             });
         }
+
         function ImprimirResultadosClick(id, idordenexamen, tipoValidacion) {
             $.ajax({
                 type: "POST",
@@ -557,12 +601,11 @@ else
                 }
             });
         }
-
-
     </script>
 }
+
 <style type="text/css" media="all">
-    .Fullerscreen-modal .modal-dialog {
+    .Fullerscreen-modal.modal-dialog {
         margin: 0;
         margin-right: auto;
         margin-left: auto;
@@ -581,8 +624,8 @@ else
         height: 26px;
     }
     /*.form-group {
-                                margin-bottom: 6px;
-                            }*/
+            margin-bottom: 6px;
+            }*/
 
     .radioButtonWidthReg {
         width: 250px !important;

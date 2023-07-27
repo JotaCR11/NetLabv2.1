@@ -1,0 +1,626 @@
+﻿@model Model.IndicadorDesempenioProductividadPanel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var classDatePicker = "form-control datepickerDesde datePickerWidth inFechaRec1";
+}
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+
+
+@using (Html.BeginForm("IndexPanel", "IndicadorDesempenioProductiviad", FormMethod.Post))
+{
+    <fieldset class="default">
+        <legend>
+            Indicador de Desempeño y Productividad Panel de Susceptibilidad Micobacteriana por el Método para Micobacterias de Crecimiento Lento
+        </legend>
+        <div id="dvBusquedaUsuario2">
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Fecha Desde: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+
+                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
+                    </div>
+                    @Html.Label("Fecha Hasta: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+
+                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+
+                    @Html.Label("Laboratorio: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        @Html.DropDownList("cmbLaboratorio", new List<SelectListItem>
+                           {
+                           new SelectListItem{ Text="LRN DE MICOBACTERIAS", Value = "24020", Selected = true }
+                           }, (string)ViewBag.Mes, new { @class = "form-control cmbxBusqueda" })
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
+                        <button class="btn btn-primary pull-center" id="btnBuscar" value="Buscar" type="submit" onclick="return FechaValidaBusqueda('datepickerDesde', 'datepickerHasta');">
+                            <span class="glyphicon glyphicon-search"></span> Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <br />
+}
+
+<ul class="nav nav-tabs">
+    <li class="active"><a data-toggle="tab" href="#home">Tiempo de Respuesta</a></li>
+    <li><a data-toggle="tab" href="#menu2">Resultados Indeterminados / No Desarrolló</a></li>
+    <li><a data-toggle="tab" href="#menu3">Rechazos Cultivo Sólido</a></li>
+    <li><a data-toggle="tab" href="#menu4">Rechazos Cultivo Liquido</a></li>
+    <li><a data-toggle="tab" href="#menu5">Resultados Contaminados</a></li>
+    <li><a data-toggle="tab" href="#menu6">Informe</a></li>
+</ul>
+
+<div class="tab-content">
+    <div id="home" class="tab-pane fade in active">
+        @if (Model != null)
+        {
+            <div class="row">
+                <div class="col-xs-12">
+                    @if (Model.OportunidadRespuesta != null && Model.OportunidadRespuesta.Count() > 0)
+                    {
+                        <table id="tblOportunidadRespuesta" class="display" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <td>
+                                        Anio
+                                    </td>
+                                    <td>
+                                        Mes
+                                    </td>
+                                    <td>
+                                        Total Muestras Oportunas dentro de lo 25 días hábiles
+                                    </td>
+                                    <td>
+                                        Total Muetras con Resultado Verificado
+                                    </td>
+                                    <td>
+                                        Porcentaje de Oportunidad
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody style="text-align:center">
+                                @foreach (var item in Model.OportunidadRespuesta)
+                                {
+                                    <tr>
+                                        <td>@item.anio</td>
+                                        <td>@item.mes</td>
+                                        <td>@item.nroOportuno</td>
+                                        <td>@item.total</td>
+                                        <td>@item.porcOportunidad</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <div id="menu2" class="tab-pane fade">
+        @if (Model != null)
+        {
+            <div class="row">
+                <div class="col-xs-12">
+                    @if (Model.OportunidadResultadoIndeterminado != null && Model.OportunidadResultadoIndeterminado.Count() > 0)
+                    {
+                        <table id="tblOportunidadResultadoIndeterminado" class="display" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <td>
+                                        Anio
+                                    </td>
+                                    <td>
+                                        Mes
+                                    </td>
+                                    <td>
+                                        Nro de Muestras con Resultado Indeterminado / No Desarollo
+                                    </td>
+                                    <td>
+                                        Nro de Muestras con Resultado
+                                    </td>
+                                    <td>
+                                        Porcentaje de Resultados Indeterminados
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody style="text-align:center">
+                                @foreach (var item in Model.OportunidadResultadoIndeterminado)
+                                {
+                                    <tr>
+                                        <td>@item.anio</td>
+                                        <td>@item.mes</td>
+                                        <td>@item.nroOportuno</td>
+                                        <td>@item.total</td>
+                                        <td>@item.porcOportunidad</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <div id="menu3" class="tab-pane fade">
+        @if (Model != null)
+        {
+            <div class="row">
+                <div class="col-xs-12">
+                    @if (Model.RechazoCultivoSolido != null && Model.RechazoCultivoSolido.Count() > 0)
+                    {
+                        <table id="tblRechazoEsputo" class="display" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <td>
+                                        Anio
+                                    </td>
+                                    <td>
+                                        Mes
+                                    </td>
+                                    <td>
+                                        Nro de Muestras de Cultivo Solido Rechazado
+                                    </td>
+                                    <td>
+                                        Nro de Muestras de Cultivo Solido
+                                    </td>
+                                    <td>
+                                        Porcentaje de Rechazos de Cultivo Solido
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody style="text-align:center">
+                                @foreach (var item in Model.RechazoCultivoSolido)
+                                {
+                                    <tr>
+                                        <td>@item.anio</td>
+                                        <td>@item.mes</td>
+                                        <td>@item.nroOportuno</td>
+                                        <td>@item.total</td>
+                                        <td>@item.porcOportunidad</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <div id="menu4" class="tab-pane fade">
+        @if (Model != null)
+        {
+            <div class="row">
+                <div class="col-xs-12">
+                    @if (Model.RechazoCultivoLiquido != null && Model.RechazoCultivoLiquido.Count() > 0)
+                    {
+                        <table id="tblRechazoCultivo" class="display" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <td>
+                                        Anio
+                                    </td>
+                                    <td>
+                                        Mes
+                                    </td>
+                                    <td>
+                                        Nro de Muestras de Cultivo Liquido Rechazado
+                                    </td>
+                                    <td>
+                                        Nro de Muestras de Cultivo Liquido
+                                    </td>
+                                    <td>
+                                        Porcentaje de Rechazos de Cultivo Liquido
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody style="text-align:center">
+                                @foreach (var item in Model.RechazoCultivoLiquido)
+                                {
+                                    <tr>
+                                        <td>@item.anio</td>
+                                        <td>@item.mes</td>
+                                        <td>@item.nroOportuno</td>
+                                        <td>@item.total</td>
+                                        <td>@item.porcOportunidad</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <div id="menu5" class="tab-pane fade">
+        @if (Model != null)
+        {
+            <div class="row">
+                <div class="col-xs-12">
+                    @if (Model.ResultadoCultivoContaminado != null && Model.ResultadoCultivoContaminado.Count() > 0)
+                    {
+                        <table id="tblResultadoCultivoContaminado" class="display" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <td>
+                                        Anio
+                                    </td>
+                                    <td>
+                                        Mes
+                                    </td>
+                                    <td>
+                                        Nro de tubos inoculados contaminados
+                                    </td>
+                                    <td>
+                                        Total de tubos inoculados
+                                    </td>
+                                    <td>
+                                        Porcentaje (%) de Tubos Contaminados
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody style="text-align:center">
+                                @foreach (var item in Model.ResultadoCultivoContaminado)
+                                {
+                                    <tr>
+                                        <td>@item.anio</td>
+                                        <td>@item.mes</td>
+                                        <td>@item.nroOportuno</td>
+                                        <td>@item.total</td>
+                                        <td>@item.porcOportunidad</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <div id="menu6" class="tab-pane fade">
+        @if (Model != null)
+        {
+            <div class="row">
+                <div class="col-xs-12">
+                    @if (Model.Resumen != null && Model.Resumen.Count() > 0)
+                    {
+                        <table id="tblResumen" class="display" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <td>
+                                        Nro
+                                    </td>
+                                    <td>
+                                        Laboratorio
+                                    </td>
+                                    <td>
+                                        Periodo Evaluado
+                                    </td>
+                                    <td>
+                                        Tiempo de respuesta %
+                                    </td>
+                                    <td>
+                                        Indeterminados / No Desarrollo %
+                                    </td>
+                                    <td>
+                                        Rechazo Cultivos Solido %
+                                    </td>
+                                    <td>
+                                        Rechazo Cultivos Liquido %
+                                    </td>
+                                    <td>
+                                        Muestras con Resultado Contaminado %
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody style="text-align:center">
+                                @foreach (var item in Model.Resumen)
+                                {
+                                    <tr>
+                                        <td>@item.Nro</td>
+                                        <td>@item.Laboratorio</td>
+                                        <td>@item.Periodo</td>
+                                        <td>@item.TiempoRespuesta</td>
+                                        <td>@item.Indeterminado</td>
+                                        <td>@item.RechazoEsputo</td>
+                                        <td>@item.RechazoCultivo</td>
+                                        <td>@item.ResultadoCultivoContaminado</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/jquery.sumoselect.min.js")
+    @Scripts.Render("~/Scripts/CharDataTable.js")
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/plug-ins/1.13.4/dataRender/percentageBars.js"></script>
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var myDate = new Date();
+            var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+            var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+            var anio = myDate.getFullYear();
+            if ($("#datepickerDesde").val() == "") {
+                var modDateYesterday = new Date(myDate - 86400000);
+                var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+                var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+                var anioY = modDateYesterday.getFullYear();
+                $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
+
+                $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
+            }
+
+            $("#datepickerDesde").kendoDatePicker({
+                culture: "es-PE"
+            });
+            $("#datepickerHasta").kendoDatePicker({
+                culture: "es-PE"
+            });
+            tbl1(4);
+            tbl2(4);
+            tbl3(4);
+            tbl4(4);
+            tbl6(4);
+            tblResumen();
+        });
+
+        function tbl1(nro) {
+            var table = $('#tblOportunidadRespuesta').DataTable({
+                bJQueryUI: true,
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
+            });
+            console.log("DataTable is empty.");
+            if (table.rows().data().length > 0) {
+                var container = $('<div/>').insertBefore(table.table().container());
+
+                var chart = Highcharts.chart(container[0], {
+                    chart: {
+                        type: 'column',
+                    },
+                    xAxis: {
+                        type: "category"
+                    },
+                    title: {
+                        text: ''
+                    },
+                    series: [
+                        {
+                            colorByPoint: true,
+                            data: chartData(table, nro),
+                        },
+                    ],
+                });
+
+                //On each draw, update the data in the chart
+                table.on('draw', function () {
+                    chart.series[0].setData(chartData(table, nro));
+                });
+            }
+        }
+        function tbl2(nro) {
+            var table = $('#tblOportunidadResultadoIndeterminado').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
+            });
+            if (table.rows().data().length > 0) {
+                var container = $('<div/>').insertBefore(table.table().container());
+
+                var chart = Highcharts.chart(container[0], {
+                    chart: {
+                        type: 'column',
+                    },
+                    xAxis: {
+                        type: "category"
+                    },
+                    title: {
+                        text: ''
+                    },
+                    series: [
+                        {
+                            colorByPoint: true,
+                            data: chartData(table, nro),
+                        },
+                    ],
+                });
+
+                //On each draw, update the data in the chart
+                table.on('draw', function () {
+                    chart.series[0].setData(chartData(table, 1));
+                });
+            }
+        }
+        function tbl3(nro) {
+            var table = $('#tblRechazoEsputo').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
+            });
+            if (table.rows().data().length > 0) {
+                var container = $('<div/>').insertBefore(table.table().container());
+
+                var chart = Highcharts.chart(container[0], {
+                    chart: {
+                        type: 'column',
+                    },
+                    xAxis: {
+                        type: "category"
+                    },
+                    title: {
+                        text: ''
+                    },
+                    series: [
+                        {
+                            colorByPoint: true,
+                            data: chartData(table, nro),
+                        },
+                    ],
+                });
+
+                //On each draw, update the data in the chart
+                table.on('draw', function () {
+                    chart.series[0].setData(chartData(table, 1));
+                });
+            }
+        }
+        function tbl4(nro) {
+            var table = $('#tblRechazoCultivo').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
+            });
+            if (table.rows().data().length > 0) {
+                var container = $('<div/>').insertBefore(table.table().container());
+
+                var chart = Highcharts.chart(container[0], {
+                    chart: {
+                        type: 'column',
+                    },
+                    xAxis: {
+                        type: "category"
+                    },
+                    title: {
+                        text: ''
+                    },
+                    series: [
+                        {
+                            colorByPoint: true,
+                            data: chartData(table, nro),
+                        },
+                    ],
+                });
+
+                //On each draw, update the data in the chart
+                table.on('draw', function () {
+                    chart.series[0].setData(chartData(table, 1));
+                });
+            }
+        }
+
+        function tbl6(nro) {
+            var table = $('#tblResultadoCultivoContaminado').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
+            });
+            if (table.rows().data().length > 0) {
+                var container = $('<div/>').insertBefore(table.table().container());
+
+                var chart = Highcharts.chart(container[0], {
+                    chart: {
+                        type: 'column',
+                    },
+                    xAxis: {
+                        type: "category"
+                    },
+                    title: {
+                        text: ''
+                    },
+                    series: [
+                        {
+                            colorByPoint: true,
+                            data: chartData(table, nro),
+                        },
+                    ],
+                });
+
+                //On each draw, update the data in the chart
+                table.on('draw', function () {
+                    chart.series[0].setData(chartData(table, nro));
+                });
+            }
+        }
+        function tblResumen() {
+            $('#tblResumen').DataTable({
+                "dom": 'Bfrtip',
+                "columnDefs": [
+                    {
+                        targets: 3,
+                        render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                    },
+                    {
+                        targets: 4,
+                        render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                    },
+                    {
+                        targets: 5,
+                        render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                    },
+                    {
+                        targets: 6,
+                        render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                    },
+                    {
+                        targets: 7,
+                        render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                    }
+                ],
+                "buttons": [
+                    'copy', 'excel', 'pdf', 'print'
+                ]
+            });
+            $('#tblResumen').DataTable();
+            $('.dataTables_length').addClass('bs-select');
+        }
+        function chartData(table, nro) {
+            if (table.rows().data().length > 0) {
+                var counts = {};
+                var obj = [];
+                table
+                    .column(1, { search: 'applied' })
+                    .data()
+                    .each(function (val) {
+                        if (counts[val]) {
+                            counts[val] += 1;
+                        } else {
+                            counts[val] = 1;
+                        }
+                    });
+                $.map(counts, function (val, key) {
+                    var suma = 0;
+                    table.rows().data().each(function (titem) {
+                        if (titem[1] == key) {
+                            suma = suma + parseInt(titem[nro]);
+                        }
+                    });
+                    obj.push({ name: key, y: suma });
+                });
+                console.log(obj);
+                return obj;
+            }
+        }
+    </script>
+}

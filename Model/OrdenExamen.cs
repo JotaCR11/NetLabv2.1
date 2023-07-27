@@ -39,5 +39,8 @@ namespace Model
         public string nombreTipoMuestra { get; set; }
         public int worked { get; set; }
         public string codigoExamen { get; set; }
+        public int nroMuestra { get; set; }
+        public string idPaciente { get; set; }
+        public string DcObligatorio { get; set; }
     }
 }

@@ -38,7 +38,7 @@ namespace DataLayer
         {
             var listaValidaciones = new List<ValidaResult>();
 
-            var objCommand = GetSqlCommand("pNLS_Validaciones");
+            var objCommand = GetSqlCommand("pNLS_Validaciones_2");
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             InputParameterAdd.Int(objCommand, "fechaSolicitud", fechaSolicitud);
             InputParameterAdd.DateTime(objCommand, "FechaDesde", fechaDesde);
@@ -59,7 +59,7 @@ namespace DataLayer
             for (var i = 0; i < dataValidaciones.Rows.Count; i++)
             {
                 var row = dataValidaciones.Rows[i];
-                
+
                 var vr = new ValidaResult
                 {
                     Establecimiento = row["NombEstab"].ToString(),
@@ -94,8 +94,12 @@ namespace DataLayer
                     ModificaFechaNacimiento = int.Parse(row["ModificaFechaNacimiento"].ToString()),
                     ModificaTipoMuestra = int.Parse(row["ModificaTipoMuestra"].ToString()),
                     ModificaFechaMuestra = int.Parse(row["ModificaFechaMuestra"].ToString()),
-                    ModificaFechRecepcionRom = int.Parse(row["ModificaFechaRecepcion"].ToString()),
+                    ModificaFechaRecepcionRom = int.Parse(row["ModificaFechaRecepcion"].ToString()),
                     idOrdenResultadoAnalito = row["idOrdenResultadoAnalito"].ToString(),
+                    observacionAnalista = row["observacionAnalista"].ToString(),
+                    //newResultado = new DetalleAnalitoDal().GetAnalitoByOrdenExamen(row["idordenExamen"].ToString()),
+                    catalogo = int.Parse(row["catalogo"].ToString()),
+                    diastranscurridos = row["DiasTranscurridos"].ToString()
                 };
 
                 listaValidaciones.Add(vr);

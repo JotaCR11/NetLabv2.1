@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using Model.ViewData;
+using Model.GestionPersonal;
 
 namespace DataLayer
 {
@@ -647,7 +648,7 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "Mes", int.Parse(Mes));
             InputParameterAdd.Int(objCommand, "Anio", int.Parse(Anio));
             InputParameterAdd.Int(objCommand, "Tipo", TipoBusqueda);
-            InputParameterAdd.Varchar(objCommand, "Region",Region);
+            InputParameterAdd.Varchar(objCommand, "Region", Region);
 
             var DataxEstados = new List<MuestrasporEstado>();
             var DataxEESS = new List<MuestrasporEESS>();
@@ -723,6 +724,78 @@ namespace DataLayer
             }
 
             return new MuestrasCovidINSVd() { MuestrasporEstado = DataxEstados, MuestrasporEESS = DataxEESS };
+        }
+        public MuestrasInsGeneral ReporteMuestrasINStotal(DateTime fechaDesde, DateTime fechaHasta)
+        {
+            var reporte = new MuestrasInsGeneral();
+            var objCommand = GetSqlCommand("pNLS_MuestrasINSTotal");
+            InputParameterAdd.DateTime(objCommand, "fechadesde", fechaDesde);
+            InputParameterAdd.DateTime(objCommand, "fechaHasta", fechaHasta);
+
+
+            var DataxEstados = new List<MuestrasLaboratorioEstado>();
+            var DataxExamen = new List<MuestrasLaboratorioExamenEstado>();
+            var DataTotal = new List<MuestrasInsTotal>();
+
+            DataSet ds = ExecuteDataSet(objCommand);
+            DataTable dt = ds.Tables[0];
+            DataTable dt1 = ds.Tables[1];
+            DataTable dt2 = ds.Tables[2];
+
+            foreach (DataRow dr in dt.Rows)
+            {
+                var item = new MuestrasLaboratorioEstado()
+                {
+                    Laboratorio = Converter.GetString(dr, "Establecimiento"),
+                    ResultadoPendienteFinalizar = Converter.GetInt(dr, "ResultadoPendienteFinalizar"),
+                    ResultadoRechazoVerificacion = Converter.GetInt(dr, "ResultadoRechazadoVerificacion"),
+                    ResultadoPendienteVerificacion = Converter.GetInt(dr, "PendienteVerificacionResultados"),
+                    ResultadoVerificado = Converter.GetInt(dr, "ResultadoVerificado"),
+                    ResultadoPendiente = Converter.GetInt(dr, "ResultadoPendiente"),
+                    total = Converter.GetInt(dr, "Total")
+                };
+                DataxEstados.Add(item);
+            }
+            foreach (DataRow dr in dt1.Rows)
+            {
+                var item = new MuestrasLaboratorioExamenEstado()
+                {
+                    Laboratorio = Converter.GetString(dr, "Establecimiento"),
+                    Examen = Converter.GetString(dr, "Examen"),
+                    ResultadoPendienteFinalizar = Converter.GetInt(dr, "ResultadoPendienteFinalizar"),
+                    ResultadoRechazoVerificacion = Converter.GetInt(dr, "ResultadoRechazadoVerificacion"),
+                    ResultadoPendienteVerificacion = Converter.GetInt(dr, "PendienteVerificacionResultados"),
+                    ResultadoVerificado = Converter.GetInt(dr, "ResultadoVerificado"),
+                    ResultadoPendiente = Converter.GetInt(dr, "ResultadoPendiente"),
+                    total = Converter.GetInt(dr, "Total")
+                };
+                DataxExamen.Add(item);
+            }
+            foreach (DataRow dr in dt2.Rows)
+            {
+                var item = new MuestrasInsTotal()
+                {
+                    idMuestrasIns = Converter.GetInt(dr,"Id"),
+                    codigoOrden = Converter.GetString(dr, "CodigoOrden"),
+                    Laboratorio = Converter.GetString(dr, "Establecimiento"),
+                    examen = Converter.GetString(dr, "Examen"),
+                    fechaRegistro = Converter.GetString(dr, "fechaRegistro"),
+                    fechaRecepcionRom = Converter.GetString(dr, "fechaRecepcionRom"),
+                    fechaRecepcionLab = Converter.GetString(dr, "fechaRecepcionLab"),
+                    fechaValidadoLab = Converter.GetString(dr, "fechaValidadoLab"),
+                    fechaIngresoResultado = Converter.GetString(dr, "fechaIngresoResultado"),
+                    fechaValidado = Converter.GetString(dr, "fechaValidado"),
+                    EstatusResultado = Converter.GetString(dr, "EstatusResultado")
+                };
+                DataTotal.Add(item);
+            }
+
+            reporte.ListaMuestrasLaboratorioEstado = DataxEstados;
+            reporte.ListaMuestrasLaboratorioExamenEstado = DataxExamen;
+            reporte.ListaMuestrasInsTotal = DataTotal;
+
+
+            return reporte;
         }
     }
 }

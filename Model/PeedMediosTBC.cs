@@ -59,6 +59,11 @@ namespace Model
         public string fosfato_marca { get; set; }
         [Display(Name = "¿Dónde lo adquiere?:")]
         public string fosfato_lugar { get; set; }
+
+        [Display(Name = "marca:")]
+        public string fosfato_diso_marca { get; set; }
+        [Display(Name = "¿Dónde lo adquiere?:")]
+        public string fosfato_diso_lugar { get; set; }
         [Display(Name = "marca:")]
         public string sulfato_marca { get; set; }
         [Display(Name = "¿Dónde lo adquiere?:")]
@@ -155,5 +160,54 @@ namespace Model
         public int IdUsuarioEstablecimientotbc { get; set; }
         public string NombreUsuario { get;set; }
         public string CorreoContacto { get; set; }
+    }
+    [Serializable]
+    public class PeedEvaluarMediosTBC
+    {
+        public Guid idInvitacionMediosTBC { get; set; }
+        public Guid idEnvioMediosTBC { get; set; }
+
+
+        [Display(Name = "1. Medida de tubos:")]
+        public string MediaTubos { get; set; }
+        [Display(Name = "Observaciones: ")]
+        public string observacionMediaTubos { get; set; }
+        [Display(Name = "2. Tapas empleadas:")]
+        public string TapasEmpleadas { get; set; }
+        [Display(Name = "Observaciones: ")]
+        public string observacionTapasEmpleadas { get; set; }
+        [Display(Name = "3. Volumen del medio:")]
+        public string VolumenMedio { get; set; }
+        [Display(Name = "Observaciones: ")]
+        public string observacionVolumenMedio { get; set; }
+        [Display(Name = "4. Medio desecado:")]
+        public string MedioDesecado { get; set; }
+        [Display(Name = "Observaciones: ")]
+        public string observacionMedioDesecado { get; set; }
+        [Display(Name = "5. Tiene excesiva humedad: (agua de condensacion)")]
+        public string ExcesivaHumedad { get; set; }
+        [Display(Name = "Observaciones: ")]
+        public string observacionExcesivaHumedad { get; set; }
+        [Display(Name = "6. Se observa burbuja")]
+        public string burbuja { get; set; }
+        [Display(Name = "Observaciones: ")]
+        public string observacionburbuja { get; set; }
+        [Display(Name = "7. Presenta Contaminación:")]
+        public string contaminacion { get; set; }
+        [Display(Name = "Observaciones: ")]
+        public string observacioncontaminacion { get; set; }
+        [Display(Name = "8. Color del medio:")]
+        public string colorMedio { get; set; }
+        [Display(Name = "Observaciones: ")]
+        public string observacioncolorMedio { get; set; }
+        [Display(Name = "Homogeinidad")]
+        public string Homogeneidad { get; set; }
+
+        [Display(Name = "1. Nombre y Apellidos:")]
+        public string NombresApellidos { get; set; }
+        [Display(Name = "2. Cargo:")]
+        public string Cargo { get; set; }
+        [Display(Name = "3. Fecha de Procesamiento:")]
+        public string fechaProcesamiento { get; set; }
     }
 }

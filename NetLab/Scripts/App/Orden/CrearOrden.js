@@ -237,4 +237,28 @@ $(document).ready(function () {
             },
         });
     });
+    $("#CodigoUnicoPruebaRapida").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: URL_BASE + "Orden/GetEstablecimientosNew",
+                type: "POST",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                data: "{ 'prefix': '" + request.term + "'," + "'tipo': '" + 1 + "'," + "  'Departamento': '" + $("#ActualDepartamentoEESS").val() + "'," + "  'Provincia': '" + $("#ActualProvinciaEESS").val() + "'," + "  'Distrito': '" + $("#ActualDistritoEESS").val() + "'" + "}",
+                success: function (data) {
+                    response($.map(data, function (item) {
+
+                        return { label: item.Nombre, value: item.IdEstablecimiento };
+                    }))
+                }
+            })
+        },
+        select: function (e, i) {
+            e.preventDefault();
+            $("#hddDatoEESSPruebaRapida").val(i.item.value);
+            $("#CodigoUnicoPruebaRapida").val(i.item.label);
+            $("#idEstablecimientoPr option:selected").prop("selected", false);
+        },
+        minLength: 3
+    });
 });

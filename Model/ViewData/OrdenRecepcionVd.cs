@@ -89,6 +89,7 @@ namespace Model.ViewData
         public int Edad { get; set; }
         public string fechaRecepcion { get; set; }
         public string EstadoExamen { get; set; }
+        public string Observacion { get; set; }
     }
     public class OrdenRecepcionMuestraExcel
     {
