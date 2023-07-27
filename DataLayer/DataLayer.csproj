@@ -91,6 +91,7 @@
     <Compile Include="DisaMantDal.cs" />
     <Compile Include="EntomologiaDal.cs" />
     <Compile Include="FormularioTBC617Dal.cs" />
+    <Compile Include="Formulario\FormularioDal.cs" />
     <Compile Include="GestionPersonalDal.cs" />
     <Compile Include="IndicadorDal.cs" />
     <Compile Include="InventarioMTV\InventarioDal.cs" />

@@ -130,6 +130,8 @@
     <Compile Include="ExamenUsuario.cs" />
     <Compile Include="ExcelDTO\ExcelDTO.cs" />
     <Compile Include="ExcelResultadoTbGenotype.cs" />
+    <Compile Include="Formulario\Formulario.cs" />
+    <Compile Include="Formulario\FormularioDTO.cs" />
     <Compile Include="GestionPersonal\Archivo.cs" />
     <Compile Include="GestionPersonal\Entrenamiento.cs" />
     <Compile Include="GestionPersonal\Personal.cs" />

@@ -218,6 +218,7 @@
     <Compile Include="Controllers\Entomologia\EntomologiaController.cs" />
     <Compile Include="Controllers\ExternoController.cs" />
     <Compile Include="Controllers\FormularioTBC617Controller.cs" />
+    <Compile Include="Controllers\Formulario\FormularioController.cs" />
     <Compile Include="Controllers\GeoreferenciacionCovidController.cs" />
     <Compile Include="Controllers\GestionPersonal\GestionPersonalController.cs" />
     <Compile Include="Controllers\IndicadorController.cs" />
@@ -6440,6 +6441,7 @@
     <Folder Include="Extensions\ClientIp\" />
     <Folder Include="ImprimirCodigosExcel\" />
     <Folder Include="Views\ActualizaEstado\" />
+    <Folder Include="Views\Formulario\" />
     <Folder Include="Views\GestionPersonal\Evaluacion\" />
     <Folder Include="Views\OrdenNuevo\" />
     <Folder Include="Views\Recepcion\" />
