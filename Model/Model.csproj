@@ -156,6 +156,7 @@
     <Compile Include="PlantillaEnfermedadExamen.cs" />
     <Compile Include="PlantillaEstablecimiento.cs" />
     <Compile Include="PresentacionTipoMuestra.cs" />
+    <Compile Include="Recaptcha\LoginRecaptcha.cs" />
     <Compile Include="RedMant.cs" />
     <Compile Include="ReporteGenExpert.cs" />
     <Compile Include="ReportesDTO\ReporteDTO.cs" />

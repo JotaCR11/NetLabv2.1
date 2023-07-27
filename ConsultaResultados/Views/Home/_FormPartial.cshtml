@@ -1,0 +1,22 @@
+﻿@model Model.LoginRecaptcha
+@using Recaptcha.Web.Mvc;
+
+@Html.ValidationSummary()
+
+<p>
+    <label>Nro. Documento:</label>
+    @Html.TextBoxFor(m => m.NroDocumento)
+</p>
+<p>
+    <label>Fecha Emisión:</label>
+    @Html.TextBoxFor(m => m.FechaEmision)
+</p>
+
+<!-- Render recaptcha API script. -->
+@Html.RecaptchaApiScript()
+
+<!-- Render recaptcha widget with default properties. -->
+@Html.RecaptchaWidget(renderApiScript: false)
+
+<input type="submit" value="Submit" />
+
