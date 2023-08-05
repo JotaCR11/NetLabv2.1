@@ -498,6 +498,38 @@ namespace DataLayer
 
             return val;
         }
+
+        public List<ResultadoDto> ObtenerResultadosPorDNI(string nrodocumento)
+        {
+            var objCommand = GetSqlCommand("pNLS_ObtenerResultadosPorNroDocumento");
+            InputParameterAdd.Varchar(objCommand, "nrodocumento", nrodocumento);
+            DataTable dataTable = Execute(objCommand);
+            var lstresultado = new List<ResultadoDto>();
+            if (dataTable != null)
+            {
+                foreach (DataRow row in dataTable.Rows)
+                {
+                    var resultado = new ResultadoDto
+                    {
+                        Apellidos = Converter.GetString(row, "Apellidos"),
+                        Nombres = Converter.GetString(row, "Nombres"),
+                        IdOrden = Converter.GetGuid(row, "IdOrden"),
+                        NombreExamen = Converter.GetString(row, "NombreExamen"),
+                        TipoMuestra = Converter.GetString(row, "TipoMuestra"),
+                        FechaObtencionDT = Converter.GetDateTime(row, "FechaObtencionDT"),
+                        FechaResultadoDT = Converter.GetDateTime(row, "FechaResultadoDT"),
+                        IdEstablecimiento = Converter.GetInt(row, "IdEstablecimiento"),
+                        IdExamen = Converter.GetGuid(row, "IdExamen"),
+                        ResultadoVerificado = Converter.GetString(row, "ResultadoVerificado")
+
+                    };
+
+                    lstresultado.Add(resultado);
+                }
+            }
+
+            return lstresultado;
+        }
     }
 
 }

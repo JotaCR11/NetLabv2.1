@@ -261,5 +261,13 @@ namespace BusinessLayer
 
             return retorno;
         }
+
+        public List<ResultadoDto> ObtenerResultadosPorDNI(string documento)
+        {
+            using (var resultadosDal = new ResultadosDal())
+            {
+                return resultadosDal.ObtenerResultadosPorDNI(documento);
+            }
+        }
     }
 }

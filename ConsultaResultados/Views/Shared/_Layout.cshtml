@@ -1,7 +1,8 @@
-﻿<!DOCTYPE html>
+﻿@*
+<!DOCTYPE html>
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@ViewBag.Title - Mi aplicación ASP.NET</title>
@@ -36,5 +37,137 @@
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
     @RenderSection("scripts", required: false)
+</body>
+</html>
+*@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/Content/font-awesome.css">
+    <link rel='stylesheet' href='~/Content/dpLoading-2.x-min.css' />
+    <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
+
+    <title>@ViewBag.Title - Resultados NetLab 2.0</title>
+
+    @Styles.Render("~/Content/logincss")
+    @Styles.Render("~/Content/cssHeader")
+    @*@Scripts.Render("~/bundles/jquery-local")*@
+    <script>
+        var URL_BASE = '@Url.Content("~")';
+    </script>
+    <style>
+        body {
+            background: url(/img/Marcadeagua.png);
+            /*version nocturna   background-color:rgba(0, 0, 0, 0.5);*/
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .background {
+            -moz-opacity: 0.6;
+            /* Mozilla */
+            opacity: 0.9;
+        }
+
+        .Adapterscreen-modal .modal-dialog {
+            margin: 0;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .my-custom-scrollbar {
+            position: relative;
+            height: 200px;
+            overflow: auto;
+        }
+
+        .table-wrapper-scroll-x {
+            display: block;
+        }
+
+        @@media only screen and (max-width: 1400px) {
+            /* For mobile phones: */
+            .topmenu img, .toproot img {
+                height: 50px !important;
+            }
+
+            .hidepanels {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body ondragstart="return false;" ondrop="return false;">
+    <nav class="navbar navbar-inverse navbar-fixed-top super_bar" role="navigation">
+        <ul id="menuBar" class="topmenu">
+            <li class="topmenu"><img src="~/img/INS_Web_2.png" alt="" style="height: 60px;"></li>
+            <li class="toproot rigthMenuItem">
+                <img src="~/img/logo2.png" alt="" style="height: 60px;float:left">
+            </li>
+        </ul>
+    </nav>
+    <div class="container body-content">
+        <div id="UserMessage">
+            @if (TempData["UserMessage"] != null)
+            {
+                <h4 class="msj-error">@TempData["UserMessage"]</h4>
+            }
+        </div>
+        @RenderBody()
+    </div>
+    <hr />
+    <footer>
+        @{
+            switch (Dns.GetHostName().ToLower())
+            {
+                case "orionpruecap1":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - p1</p>
+                    break;
+                case "orion3app-01":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - i1</p>
+                    break;
+                case "orion2tx-01":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - x1</p>
+                    break;
+                case "orion2tx-02":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - x2</p>
+                    break;
+                case "orion1app-01":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - e1</p>
+                    break;
+                case "orion1app-02":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - e2</p>
+                    break;
+                case "orion1app-03":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - e3</p>
+                    break;
+                case "orion1app-04":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - e4</p>
+                    break;
+                case "orion1app-05":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - e5</p>
+                    break;
+                case "orion1app-06":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - e6</p>
+                    break;
+                case "orion1app-07":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - e7</p>
+                    break;
+                case "orion1app-08":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - e8</p>
+                    break;
+                case "orion1app-09":
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0 - e9</p>
+                    break;
+                default:
+                    <p>&copy; @DateTime.Now.Year - NetLab 2.0</p>
+                    break;
+            }
+        }
+    </footer>
+    @RenderSection("scripts", false)
 </body>
 </html>

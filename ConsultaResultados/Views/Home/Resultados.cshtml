@@ -1,0 +1,51 @@
+﻿@model List<Model.ResultadoDto>
+
+<h1>Lista de Resultados</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>Apellidos</th>
+            <th>Nombres</th>
+            <th>Id Orden</th>
+            <th>Nombre Examen</th>
+            <th>Tipo Muestra</th>
+            <th>Fecha Obtención</th>
+            <th>Resultado Verificado</th>
+            <th>Fecha Resultado</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var resultado in Model)
+        {
+            <tr>
+                <td>
+                    <a href="@(Url.Action( "ImprimirReporte", "Home", new { idOrden = resultado.IdOrden, idLaboratorio = resultado.IdEstablecimiento, idExamen = resultado.IdExamen }))" target="_blank" class="lnkForm">
+                        <img src="~/img/imgPdf.gif" />
+                    </a>
+                </td>
+                <td>@resultado.Apellidos</td>
+                <td>@resultado.Nombres</td>
+                <td>@resultado.IdOrden</td>
+                <td>@resultado.NombreExamen</td>
+                <td>@resultado.TipoMuestra</td>
+                <td>@resultado.FechaObtencion</td>
+                <td>@resultado.ResultadoVerificado</td>
+                <td>@resultado.FechaResultado</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<div>
+    @if (ViewBag.FromExplicitVariant == true)
+    {
+        <a class="btn btn-secondary" href="@Url.Action("Explicit", "HomeV2")">Repeat</a>
+    }
+    else
+    {
+        <a class="btn btn-secondary" href="@Url.Action("Index", "HomeV2")">Repeat</a>
+    }
+</div>
