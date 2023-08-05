@@ -3,20 +3,36 @@
 
 @Html.ValidationSummary()
 
-<p>
-    <label>Nro. Documento:</label>
-    @Html.TextBoxFor(m => m.NroDocumento)
-</p>
-<p>
-    <label>Fecha Emisión:</label>
-    @Html.TextBoxFor(m => m.FechaEmision)
-</p>
+<div class="input-group">
+    <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+    <input id="NroDocumento" type="text" class="form-control" name="NroDocumento" placeholder="Ingrese su Nro. Documento">
+</div>
+<div class="input-group" style="padding-top:20px;">
+    <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
+    <input id="FechaEmision" type="date" class="form-control" name="FechaEmision" placeholder="Ingrese su Fecha de Emisión">
+</div>
+<div class="input-group" style="padding-top:20px;">
+    <!-- Render recaptcha widget with default properties. -->
+    @Html.RecaptchaWidget(renderApiScript: false)
+    <div class="form-group fg-btn" style="clear:both;">
+        <input class="btn btn-primary fa fa-sign-in" type="submit" value="Submit" />
+    </div>
+</div>
+@*
+    <p>
+        <label>Nro. Documento:</label>
+        @Html.TextBoxFor(m => m.NroDocumento)
+    </p>
+    <p>
+        <label>Fecha Emisión:</label>
+        @Html.TextBoxFor(m => m.FechaEmision)
+    </p>
 
-<!-- Render recaptcha API script. -->
-@Html.RecaptchaApiScript()
+    <!-- Render recaptcha API script. -->
+    @Html.RecaptchaApiScript()
 
-<!-- Render recaptcha widget with default properties. -->
-@Html.RecaptchaWidget(renderApiScript: false)
+    <!-- Render recaptcha widget with default properties. -->
+    @Html.RecaptchaWidget(renderApiScript: false)
 
-<input type="submit" value="Submit" />
+*@
 

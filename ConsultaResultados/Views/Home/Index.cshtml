@@ -1,9 +1,89 @@
 ﻿@using Recaptcha.Web.Mvc;
 @Html.RecaptchaApiScript()
 
-<div>
-    @using (Html.BeginForm("Index", "Home", System.Web.Mvc.FormMethod.Post))
-    {
-        @Html.Partial("_FormPartial", new Model.LoginRecaptcha())
-    }
+<div class="container">
+    <div class="row ">
+        <div class="col-sm-6 col-md-3">
+            <div class="signup-form">
+                @*<img src="~/img/logo_principal.png" alt="" class="responsive" />*@
+                <h3><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fa fa-user-circle-o" aria-hidden="true"></i> CONSULTA DE RESULTADOS</strong></h3>
+                @using (Html.BeginForm("Index", "Home", System.Web.Mvc.FormMethod.Post))
+                {
+                    @Html.Partial("_FormPartial", new Model.LoginRecaptcha())
+                }
+            </div>
+        </div>
+    </div>
 </div>
+
+
+<style type="text/css">
+    body {
+        font-size: 1.6rem;
+    }
+
+    .form-group {
+        padding-top: 20px;
+    }
+
+    .form-control {
+        width: 100% !important;
+    }
+
+
+    .signup-form h2 {
+        color: #636363;
+        margin: 0px 80px 15px;
+        position: relative;
+        text-align: LEFT;
+    }
+
+        .signup-form h2:before, .signup-form h2:after {
+            content: "";
+            height: 2px;
+            width: 0%;
+            background: #d4d4d4;
+            position: absolute;
+            top: 50%;
+            z-index: 2;
+        }
+
+        .signup-form h2:before {
+            left: 0;
+        }
+
+        .signup-form h2:after {
+            right: 0;
+        }
+
+    .LogoPrincipal {
+        width: auto;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .responsive {
+        width: 100%;
+        height: auto;
+    }
+
+    .comunicadoflash {
+        animation: blinker 1s linear infinite;
+    }
+
+    .comunicadoflash2 {
+        animation: blinker 3s linear infinite;
+    }
+
+    @@keyframes blinker {
+        10% {
+            opacity: 0;
+        }
+    }
+</style>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jquery-local-login")
+    @Scripts.Render("~/bundles/bootstrap")
+}

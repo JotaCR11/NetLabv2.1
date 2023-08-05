@@ -25,6 +25,15 @@ namespace ConsultaResultados
             bundles.Add(new StyleBundle("~/Content/css").Include(
                       "~/Content/bootstrap.css",
                       "~/Content/site.css"));
+
+            bundles.Add(new StyleBundle("~/Content/logincss").Include(
+                      "~/Content/jquery-ui.min.css",
+                      "~/Content/bootstrap.css",
+                      "~/Content/site.css"
+                      ));
+
+            bundles.Add(new StyleBundle("~/Content/cssHeader").Include(
+                      "~/Content/menubar.css"));
         }
     }
 }
