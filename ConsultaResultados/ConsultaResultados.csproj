@@ -49,8 +49,16 @@
     <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
+    <Reference Include="QRCoder, Version=1.4.3.0, Culture=neutral, PublicKeyToken=c4ed5b9ae8358a28, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Bin\QRCoder.dll</HintPath>
+    </Reference>
     <Reference Include="Recaptcha.Web, Version=3.1.0.0, Culture=neutral, PublicKeyToken=c11b6c0ad947566e, processorArchitecture=MSIL">
       <HintPath>..\packages\RecaptchaNet.3.1.0\lib\net45\Recaptcha.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="Rotativa, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\NetLab\bin\Rotativa.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -127,6 +135,13 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\AutoComplete.cs" />
+    <Compile Include="Helpers\ControlExtensions.cs" />
+    <Compile Include="Helpers\Encriptacion.cs" />
+    <Compile Include="Helpers\Extensions.cs" />
+    <Compile Include="Helpers\FileHelpers.cs" />
+    <Compile Include="Helpers\Validaciones.cs" />
+    <Compile Include="Models\Reportes\ReporteResultadoViewModels.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -147,15 +162,117 @@
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="favicon.ico" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
+    <Content Include="img\iconos_menu\administrador.ico" />
+    <Content Include="img\iconos_menu\administrador.png" />
+    <Content Include="img\iconos_menu\animal.png" />
+    <Content Include="img\iconos_menu\asignar_examen_laboratorio.png" />
+    <Content Include="img\iconos_menu\blood.ico" />
+    <Content Include="img\iconos_menu\busqueda_ordenes.png" />
+    <Content Include="img\iconos_menu\calidad.ico" />
+    <Content Include="img\iconos_menu\cepas.jpg" />
+    <Content Include="img\iconos_menu\codigo.ico" />
+    <Content Include="img\iconos_menu\codigos_muestra.png" />
+    <Content Include="img\iconos_menu\Configuración-Solicitante.png" />
+    <Content Include="img\iconos_menu\configurar_plantilla.png" />
+    <Content Include="img\iconos_menu\Consultas - Impresion-02.png" />
+    <Content Include="img\iconos_menu\consultas.png" />
+    <Content Include="img\iconos_menu\control_calidad.png" />
+    <Content Include="img\iconos_menu\default.png" />
+    <Content Include="img\iconos_menu\DNI.png" />
+    <Content Include="img\iconos_menu\dog.ico" />
+    <Content Include="img\iconos_menu\edicion.png" />
+    <Content Include="img\iconos_menu\GeneradordeQR.png" />
+    <Content Include="img\iconos_menu\hospital.ico" />
+    <Content Include="img\iconos_menu\impresion_codigo_muestra.png" />
+    <Content Include="img\iconos_menu\impresion_resultados.png" />
+    <Content Include="img\iconos_menu\liberacion.png" />
+    <Content Include="img\iconos_menu\listado_reportes.png" />
+    <Content Include="img\iconos_menu\medical_invoice_information.ico" />
+    <Content Include="img\iconos_menu\Mesa de trabajo 6.png" />
+    <Content Include="img\iconos_menu\microscopio.ico" />
+    <Content Include="img\iconos_menu\muestra.png" />
+    <Content Include="img\iconos_menu\muestras.ico" />
+    <Content Include="img\iconos_menu\paciente.png" />
+    <Content Include="img\iconos_menu\personal.ico" />
+    <Content Include="img\iconos_menu\procesamiento.png" />
+    <Content Include="img\iconos_menu\Recepciondemuestras.png" />
+    <Content Include="img\iconos_menu\recepcion_muestra.png" />
+    <Content Include="img\iconos_menu\Recepcion_Rechazo.png" />
+    <Content Include="img\iconos_menu\Registrodeexamenes.png" />
+    <Content Include="img\iconos_menu\RegistrodeMateriales.png" />
+    <Content Include="img\iconos_menu\Registrodeusuarios.png" />
+    <Content Include="img\iconos_menu\registro_analitos.png" />
+    <Content Include="img\iconos_menu\registro_area_procesamiento.png" />
+    <Content Include="img\iconos_menu\registro_categoria.png" />
+    <Content Include="img\iconos_menu\registro_criterio_rechazo.png" />
+    <Content Include="img\iconos_menu\Registro_DISA.png" />
+    <Content Include="img\iconos_menu\Registro_EESS_LAB.png" />
+    <Content Include="img\iconos_menu\registro_examenes.png" />
+    <Content Include="img\iconos_menu\registro_materiales.png" />
+    <Content Include="img\iconos_menu\Registro_MicroRED.png" />
+    <Content Include="img\iconos_menu\registro_orden_animal.png" />
+    <Content Include="img\iconos_menu\registro_orden_cepas.png" />
+    <Content Include="img\iconos_menu\registro_orden_humano.png" />
+    <Content Include="img\iconos_menu\registro_orden_sangre.png" />
+    <Content Include="img\iconos_menu\registro_presentaciones.png" />
+    <Content Include="img\iconos_menu\registro_reactivos.png" />
+    <Content Include="img\iconos_menu\registro_recepcion_muestra.png" />
+    <Content Include="img\iconos_menu\Registro_RED.png" />
+    <Content Include="img\iconos_menu\registro_resultados.png" />
+    <Content Include="img\iconos_menu\registro_roles.png" />
+    <Content Include="img\iconos_menu\registro_servicios.png" />
+    <Content Include="img\iconos_menu\registro_tipo_muestra.png" />
+    <Content Include="img\iconos_menu\registro_usuarios.png" />
+    <Content Include="img\iconos_menu\RENIPRESS.png" />
+    <Content Include="img\iconos_menu\report.ico" />
+    <Content Include="img\iconos_menu\reportes.ico" />
+    <Content Include="img\iconos_menu\reportes.png" />
+    <Content Include="img\iconos_menu\reportes2.png" />
+    <Content Include="img\iconos_menu\reportes32.png" />
+    <Content Include="img\iconos_menu\resultados_online.png" />
+    <Content Include="img\iconos_menu\Semaforo.png" />
+    <Content Include="img\iconos_menu\sinDNI.png" />
+    <Content Include="img\iconos_menu\TipodeMuestra.png" />
+    <Content Include="img\iconos_menu\tubo.ico" />
+    <Content Include="img\iconos_menu\users.ico" />
+    <Content Include="img\iconos_menu\validacion_pacientes_reniec.png" />
+    <Content Include="img\iconos_menu\validacion_resultados.png" />
+    <Content Include="img\iconos_menu\Verifiacionderesultados.png" />
+    <Content Include="img\imgPdf.gif" />
+    <Content Include="img\INS_Web_2.png" />
+    <Content Include="img\Logo INS - Blanco Negro.png" />
+    <Content Include="img\logo ins.jpg" />
+    <Content Include="img\logo institucional.png" />
+    <Content Include="img\logo regional.png" />
+    <Content Include="img\logo.jpg" />
+    <Content Include="img\logo.png" />
+    <Content Include="img\logo2.png" />
+    <Content Include="img\LogoInacal.jpg" />
+    <Content Include="img\logoinsbnqr.png" />
+    <Content Include="img\logoMinsa.png" />
+    <Content Include="img\logo_ins.png" />
+    <Content Include="img\logo_principal.png" />
+    <Content Include="img\Marcadeagua.png" />
     <Content Include="RecaptchaNet.Readme.txt" />
+    <Content Include="Rotativa\wkhtmltopdf.exe" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
     <Content Include="Scripts\bootstrap.esm.min.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.woff2" />
+    <Content Include="fonts\FontAwesome.otf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.4.1.js" />
     <Content Include="Scripts\jquery-3.4.1.min.js" />
@@ -167,6 +284,9 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Views\Home\PrintFooter.html" />
+    <Content Include="Views\Home\PrintFooterEN.html" />
+    <Content Include="Views\Home\PrintHeader.html" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -182,10 +302,11 @@
     <Content Include="Views\Home\Contact.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Home\_FormPartial.cshtml" />
+    <Content Include="Views\Home\ReportePDF.cshtml" />
+    <Content Include="Views\Home\Resultados.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Models\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />
@@ -215,6 +336,18 @@
     <Content Include="Scripts\jquery-3.4.1.min.map" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\BusinessLayer\BusinessLayer.csproj">
+      <Project>{F93C55FA-7FF7-4AF4-AF0B-7C014B286CDE}</Project>
+      <Name>BusinessLayer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Dominio\Core.Dominio.csproj">
+      <Project>{73AED117-D474-4D38-ACDB-E948ED4A6F1F}</Project>
+      <Name>Core.Dominio</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Modelo\Core.Modelo.csproj">
+      <Project>{20CE2F9B-71BA-4368-B895-4ECFD41987E4}</Project>
+      <Name>Core.Modelo</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Model\Model.csproj">
       <Project>{2e588952-5389-42e5-8ed8-c42b9e38f6d7}</Project>
       <Name>Model</Name>
