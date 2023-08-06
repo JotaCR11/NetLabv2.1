@@ -8,7 +8,6 @@ using System.Configuration;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Utilitario;
 using System.IO;
 using Core.Dominio.Validacion;
 using Core.Modelo;
@@ -75,6 +74,11 @@ namespace ConsultaResultados.Controllers
                 paciente = pacienteBl.getReniec(paciente);
                 if (paciente != null)
                 {
+                    if(paciente.FechaEmision != model.FechaEmision)
+                    {
+                        ModelState.AddModelError("FechaEmision", "Fecha de emisión incorrecta.");
+                        return View(model);
+                    }
                     //No se puede verificar Fecha de emision porque el servicio getReniec no esta obteniendo ese campo
                     //de momento se asume que es correcto y continua el proceso
                     //obtener resultados por dni de paciente

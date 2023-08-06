@@ -12,6 +12,6 @@ namespace Model
         [Required]
         public string NroDocumento { get; set; }
         [Required]
-        public string FechaEmision { get; set; }
+        public DateTime FechaEmision { get; set; }
     }
 }
