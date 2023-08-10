@@ -161,6 +161,7 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\resultados.css" />
     <Content Include="favicon.ico" />
     <Content Include="fonts\fontawesome-webfont.svg" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
@@ -304,6 +305,8 @@
     <Content Include="Views\Home\_FormPartial.cshtml" />
     <Content Include="Views\Home\ReportePDF.cshtml" />
     <Content Include="Views\Home\Resultados.cshtml" />
+    <Content Include="Views\Home\ReporteResultadosDiabetes.cshtml" />
+    <Content Include="Views\Home\_InformeCitologia.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

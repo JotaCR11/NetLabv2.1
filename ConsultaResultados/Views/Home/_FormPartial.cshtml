@@ -1,38 +1,83 @@
 ﻿@model Model.LoginRecaptcha
 @using Recaptcha.Web.Mvc;
 
-@Html.ValidationSummary()
-
-<div class="input-group">
-    <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-    <input id="NroDocumento" type="text" class="form-control" name="NroDocumento" placeholder="Ingrese su Nro. Documento">
-</div>
-<div class="input-group" style="padding-top:20px;">
-    <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-    <input id="FechaEmision" type="date" class="form-control" name="FechaEmision" placeholder="Ingrese su Fecha de Emisión">
-</div>
-<div class="input-group" style="padding-top:20px;">
-    <!-- Render recaptcha widget with default properties. -->
-    @Html.RecaptchaWidget(renderApiScript: false)
-    <div class="form-group fg-btn" style="clear:both;">
-        <input class="btn btn-primary fa fa-sign-in" type="submit" value="Submit" />
+@Html.ValidationSummary(false, "", new { @class = "text-danger" })
+<form class="form-horizontal">
+    <div class="row">
+        <div class="col">
+        </div>
+        <div class="form-floating col">
+            <input id="NroDocumento" type="text" class="form-control form-control-lg text-bg-light text-center" name="NroDocumento" maxlength="8"
+                   placeholder="Ingrese su Nro. Documento">
+            <label for="NroDocumento" class="text-center text-lg-center">NRO DE DOCUMENTO</label>
+        </div>
+        <div class="col"></div>
     </div>
-</div>
-@*
-    <p>
-        <label>Nro. Documento:</label>
-        @Html.TextBoxFor(m => m.NroDocumento)
-    </p>
-    <p>
-        <label>Fecha Emisión:</label>
-        @Html.TextBoxFor(m => m.FechaEmision)
-    </p>
+    <br />
+    <div class="row">
+        <div class="col"></div>
+        <div class="form-floating col">
+            <input id="FechaNacimiento" type="date" class="form-control form-control-lg text-bg-light  text-center" name="FechaNacimiento" required>
+            <label for="FechaNacimiento" class="text-center text-lg-center">FECHA DE NACIMIENTO</label>
+        </div>
+        <div class="col"></div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col"></div>
+        <div class="form-floating col">
+            <input id="FechaEmision" type="date" class="form-control form-control-lg text-bg-light  text-center" name="FechaEmision" required>
+            <label for="FechaEmision" class="text-center text-lg-center">FECHA DE EMISIÓN</label>
+        </div>
+        <div class="col"></div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col"></div>
+        <div class="form-floating col">
+            <input id="chkPolitica" type="checkbox" name="chkPolitica" style="display: inline-block; width:5% !important" required>
+            <span class="text-right">Acepto <a href="https://www.gob.pe/institucion/ins/informes-publicaciones/2208111-politica-de-privacidad-consulta-de-resultado-de-coronavirus-covid-19" target="_blank">la política de privacidad.</a></span>
 
-    <!-- Render recaptcha API script. -->
-    @Html.RecaptchaApiScript()
+        </div>
+        <div class="col"></div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col"></div>
+        <div class="col">
+            @Html.RecaptchaWidget(renderApiScript: false)
+            <input class="btn btn-success form-control" type="submit" value="ACEPTAR" />
+        </div>
+        <div class="col"></div>
+    </div>
+</form>
+@*<div class="form-horizontal" >
+            <div class="form-group align-content-center">
+                <label class="control-label col-md-6">Nro de Documento:</label>
+                <div class="col-sm-2">
+                    <input id="NroDocumento" type="text" class="input-sm col-md-6" name="NroDocumento" placeholder="Ingrese su Nro. Documento" required>
+                </div>
+            </div>
+        </div>
+    <br />
+        <label class="form-label">Fecha de Nacimiento:</label>
+        <br />
+        <input id="FechaNacimiento" type="date" class="col-lg-3 col-xs-3 col-centered" name="FechaNacimiento" placeholder="Ingrese su Fecha de Nacimiento" required>
+        <br />
+        <div class="input-group" style="padding-top:20px;">
+                <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
+            </div>
+        <label class="form-label">Fecha de Emisión:</label>
+        <br />
+        <input id="FechaEmision" type="date" class="col-lg-3 col-xs-3 col-centered" name="FechaEmision" placeholder="Ingrese su Fecha de Emisión" required>
+        <div class="input-group" style="padding-top:20px;">
+                <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
+            </div>
+        <br />
+        <input id="chkPolitica" type="checkbox" name="chkPolitica" style="display: inline-block; width:5% !important" required>
+        <span class="text-right">Acepto <a href="https://www.gob.pe/institucion/ins/informes-publicaciones/2208111-politica-de-privacidad-consulta-de-resultado-de-coronavirus-covid-19" target="_blank">la política de privacidad.</a></span>
 
-    <!-- Render recaptcha widget with default properties. -->
-    @Html.RecaptchaWidget(renderApiScript: false)
-
-*@
-
+        <div class="form-group" style="padding-top:20px;">
+                <div id="politica" class="alert alert-danger mt-2" role="alert" style="display:none; text-align:center; font-size:10px">
+                </div>
+            </div>*@

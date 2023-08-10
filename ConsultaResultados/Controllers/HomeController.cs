@@ -53,7 +53,11 @@ namespace ConsultaResultados.Controllers
                 ModelState.AddModelError("", "Debe marcar la casilla de verificación.");
                 return View(model);
             }
-
+            if (string.IsNullOrWhiteSpace(model.NroDocumento))
+            {
+                ModelState.AddModelError("NroDocumento", "Ingresar un documento de identidad válido.");
+                return View(model);
+            }
             var recaptchaResult = recaptchaHelper.VerifyRecaptchaResponse();
 
             if (!recaptchaResult.Success)
@@ -79,18 +83,24 @@ namespace ConsultaResultados.Controllers
                         ModelState.AddModelError("FechaEmision", "Fecha de emisión incorrecta.");
                         return View(model);
                     }
-                    //No se puede verificar Fecha de emision porque el servicio getReniec no esta obteniendo ese campo
-                    //de momento se asume que es correcto y continua el proceso
-                    //obtener resultados por dni de paciente
+                    if (paciente.FechaNacimiento != model.FechaNacimiento)
+                    {
+                        ModelState.AddModelError("FechaNacimiento", "Fecha de nacimiento incorrecta.");
+                        return View(model);
+                    }
                     var resultadoBl = new ResultadosBl();
                     var resultados = resultadoBl.ObtenerResultadosPorDNI(model.NroDocumento);
-                    //retornar a una vista con el listado de resultados, debe tener el idOrden, idLaboratorio y idExamen para llamar al siguiente metodo
+                    if (!resultados.Any())
+                    {
+                        ModelState.AddModelError("", "Ud. no cuenta con registros activos.");
+                        return View(model);
+                    }
+
                     return View("Resultados", resultados);
                 }
                 else
-                {
-                    //si hay error retornar mensaje de error como en la linea 25 ModelState.AddModelError...
-                    ModelState.AddModelError("NroDocumento", "DNI y/o Fecha de emisión son incorrectos.");
+                {                    
+                    ModelState.AddModelError("", "Volver a revisar los valores ingresados. Gracias.");
                     return View(model);
                 }
             }

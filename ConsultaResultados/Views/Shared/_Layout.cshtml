@@ -1,53 +1,10 @@
-﻿@*
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>@ViewBag.Title - Mi aplicación ASP.NET</title>
-        @Styles.Render("~/Content/css")
-        @Scripts.Render("~/bundles/modernizr")
-    </head>
-    <body>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-            <div class="container">
-                @Html.ActionLink("Nombre de la aplicación", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Alternar navegación" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li>@Html.ActionLink("Inicio", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                        <li>@Html.ActionLink("Acerca de", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                        <li>@Html.ActionLink("Contacto", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-        <div class="container body-content">
-            @RenderBody()
-            <hr />
-            <footer>
-                <p>&copy; @DateTime.Now.Year - Mi aplicación ASP.NET</p>
-            </footer>
-        </div>
-
-        @Scripts.Render("~/bundles/jquery")
-        @Scripts.Render("~/bundles/bootstrap")
-        @RenderSection("scripts", required: false)
-    </body>
-    </html>
-*@
+﻿
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="~/Content/font-awesome.css">
-    <link rel='stylesheet' href='~/Content/dpLoading-2.x-min.css' />
-    <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
 
     <title>@ViewBag.Title - Resultados NetLab 2.0</title>
 
@@ -60,7 +17,6 @@
     <style>
         body {
             background: url(/img/Marcadeagua.png);
-            /*version nocturna   background-color:rgba(0, 0, 0, 0.5);*/
             background-repeat: no-repeat;
             background-position: center;
             background-attachment: fixed;
@@ -71,7 +27,6 @@
 
         .background {
             -moz-opacity: 0.6;
-            /* Mozilla */
             opacity: 0.9;
         }
 
@@ -100,38 +55,30 @@
 
         .site-header {
             background-color: rgb(255, 255, 255);
-            /*padding: 1rem 0 3rem 0;*/
             padding: 0;
         }
 
-            .site-header.inicio {
-                /*background-image: url(../img/header.jpg);*/
-                background-position: center center;
-                /*background-size: cover;*/
-                /*height: 100vh;*/
-                /*100% altura de la pantalla*/
-                /* min-height: 60rem;*/
-            }
+        .site-header.inicio {
+            background-position: center center;
+        }
 
         .contenido-header {
             height: 100%;
             text-align: center;
-            /*display: flex;*/
-            /*   justify-content: center;*/
             align-items: center;
         }
 
-            .contenido-header h1 {
-                padding-bottom: 2rem;
-                max-width: 60rem;
-                line-height: 2;
-            }
+        .contenido-header h1 {
+            padding-bottom: 2rem;
+            max-width: 60rem;
+            line-height: 2;
+        }
 
         .contenido-centrado {
             max-width: 700px;
         }
 
-        .barra1 {
+        .barra {
             padding-top: 0rem;
             margin: 1rem;
         }
@@ -212,24 +159,24 @@
     <header class="site-header inicio">
         <div id="logo">
             <div class="contenedor contenido-header">
-                <div class="barra1">
+                <div class="barra">
                     <a href="/">
                         <img src="/img/logo_ins.png" alt="logotipo INS">
                     </a>
                 </div>
                 <div class="top_right1">
-                    CONSULTA DE RESULTADOS 2023
+                    CONSULTA DE RESULTADOS INS
                 </div>
             </div>
         </div>
     </header>
     <div class="container body-content">
-        <div id="UserMessage">
+        @*<div id="UserMessage">
             @if (TempData["UserMessage"] != null)
             {
                 <h4 class="msj-error">@TempData["UserMessage"]</h4>
             }
-        </div>
+        </div>*@
         @RenderBody()
     </div>
     <hr />

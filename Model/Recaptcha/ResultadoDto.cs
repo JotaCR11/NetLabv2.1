@@ -21,5 +21,6 @@ namespace Model
         public string FechaResultado { get { return FechaResultadoDT.ToString("d"); } set { } }
         public int IdEstablecimiento { get; set; }
         public Guid IdExamen { get; set; }
+        public int idExamenAgrupado { get; set; }
     }
 }

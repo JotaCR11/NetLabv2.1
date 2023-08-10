@@ -1,17 +1,15 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Model
 {
     public class LoginRecaptcha
     {
-        [Required]
+        [Required(ErrorMessage = "El Nro de Documento es obligatorio.")]
         public string NroDocumento { get; set; }
-        [Required]
+        [Required(ErrorMessage = "La fecha de emisión es obligatorio.")]
         public DateTime FechaEmision { get; set; }
+        [Required(ErrorMessage = "La fecha de nacimiento es obligatorio.")]
+        public DateTime FechaNacimiento { get; set; }
     }
 }

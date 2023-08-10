@@ -1,18 +1,18 @@
 ﻿@using Recaptcha.Web.Mvc;
 @Html.RecaptchaApiScript()
-
-<div class="container">
-    <div class="row ">
-        <div class="col-sm-6 col-md-3">
-            <div class="signup-form">
-                @*<img src="~/img/logo_principal.png" alt="" class="responsive" />*@
-                <h3><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i class="fa fa-user-circle-o" aria-hidden="true"></i> CONSULTA DE RESULTADOS</strong></h3>
-                @using (Html.BeginForm("Index", "Home", System.Web.Mvc.FormMethod.Post))
-                {
-                    @Html.Partial("_FormPartial", new Model.LoginRecaptcha())
-                }
-            </div>
-        </div>
+@Html.AntiForgeryToken()
+<div class="container align-content-center">
+    <div class="alert alert-success">
+        <strong>Importante!</strong> "Las personas que se realizaron pruebas serológicas (rápidas) y de antígeno en establecimientos privados deberán solicitar sus resultados al mismo establecimiento que le realizó la prueba".
+    </div>
+    <div class="row mt-3">
+        @using (Html.BeginForm("Index", "Home", System.Web.Mvc.FormMethod.Post))
+        {
+            @Html.Partial("_FormPartial", new Model.LoginRecaptcha())
+        }
+    </div>    
+    <div class="alert alert-danger mt-5" role="alert" style="text-align:center !important">
+        <span style="font-size:12px">¿Tienes inconvenientes en la consulta de tus resultados?<a id="linkShow" class="ml-3" target="_blank" href="https://web.ins.gob.pe/sites/default/files/Archivos/pandemia/covid19/MANUAL-CONSULTA-RESULTADOS-COVID.pdf">Click Aqui</a></span>        
     </div>
 </div>
 
@@ -21,15 +21,14 @@
     body {
         font-size: 1.6rem;
     }
-
+/*
     .form-group {
         padding-top: 20px;
     }
 
     .form-control {
         width: 100% !important;
-    }
-
+    }*/
 
     .signup-form h2 {
         color: #636363;
@@ -37,24 +36,23 @@
         position: relative;
         text-align: LEFT;
     }
+    .signup-form h2:before, .signup-form h2:after {
+        content: "";
+        height: 2px;
+        width: 0%;
+        background: #d4d4d4;
+        position: absolute;
+        top: 50%;
+        z-index: 2;
+    }
 
-        .signup-form h2:before, .signup-form h2:after {
-            content: "";
-            height: 2px;
-            width: 0%;
-            background: #d4d4d4;
-            position: absolute;
-            top: 50%;
-            z-index: 2;
-        }
+    .signup-form h2:before {
+        left: 0;
+    }
 
-        .signup-form h2:before {
-            left: 0;
-        }
-
-        .signup-form h2:after {
-            right: 0;
-        }
+    .signup-form h2:after {
+        right: 0;
+    }
 
     .LogoPrincipal {
         width: auto;
@@ -65,20 +63,6 @@
     .responsive {
         width: 100%;
         height: auto;
-    }
-
-    .comunicadoflash {
-        animation: blinker 1s linear infinite;
-    }
-
-    .comunicadoflash2 {
-        animation: blinker 3s linear infinite;
-    }
-
-    @@keyframes blinker {
-        10% {
-            opacity: 0;
-        }
     }
 </style>
 
