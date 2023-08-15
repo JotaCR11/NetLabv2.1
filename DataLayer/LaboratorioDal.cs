@@ -326,7 +326,7 @@ namespace DataLayer
 
         public List<LaboratorioVMSelect> GetLaboratoriossStaticCache()
         {
-            string storedProcedured = "pNLS_Laboratorios";
+            string storedProcedured = "pNLS_Laboratorios2";
             var objCommand = GetSqlCommand(storedProcedured);
             var dataTable = Execute(objCommand);
 
@@ -342,7 +342,8 @@ namespace DataLayer
                         clasificacion = Converter.GetString(row, "clasificacion"),
                         IdLabIns = Converter.GetIntNullable(row, "idLabIns"),
                         Peec = Converter.GetIntNullable(row, "peec"),
-                        ruta = Converter.GetString(row, "ruta")
+                        ruta = Converter.GetString(row, "ruta"),
+                        idEnfermedad = Converter.GetInt(row, "idEnfermedad")
                     }).ToList();
         }
 

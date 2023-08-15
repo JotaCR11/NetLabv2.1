@@ -194,7 +194,7 @@ namespace NetLab.Controllers
                 //var establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario, listaEstablecimientos).FindAll(p => p.IdLabIns != 1 && p.Ubigeo.Contains(ubigeo) ).ToList();
                 //var establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, Convert.ToInt16(tipo)).FindAll(p => p.IdLabIns != 1 && p.Ubigeo.Contains(ubigeo)).ToList();
 
-                var laboratorioList = StaticCache.ObtenerLaboratorios();
+                var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
                 if (laboratorioList.Any())
                 {
                     var laboratorioEnumerable = laboratorioList.Where(x => x.IdLabIns != 1);
@@ -306,6 +306,8 @@ namespace NetLab.Controllers
             var laboratorioBl = new LaboratorioBl();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario);
             var laboratorioList = StaticCache.ObtenerLaboratorios();
+            int idEnfermedadSeleccionado = (int)Session["idEnfermedadSelected"];
+
             //var test = laboratorioList.Where(x => x.CodigoUnico.Contains("0005617")).ToList();
             laboratorioList = string.IsNullOrWhiteSpace(Prefix) ? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, 1);
@@ -329,9 +331,9 @@ namespace NetLab.Controllers
                 return Json(laboratorioList, JsonRequestBehavior.AllowGet);
             }
             if ((TipoRegistroOrden)Session["tipoRegistro"] == TipoRegistroOrden.ORDEN_RECEPCION && (EstablecimientoSeleccionado.IdEstablecimiento == 991 || EstablecimientoSeleccionado.IdEstablecimiento == 23638))
-            {
-                Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns == 1).ToList();
-                laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1).ToList();
+            {                
+                Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns == 1 && p.idEnfermedad == idEnfermedadSeleccionado).ToList();
+                laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1 && p.idEnfermedad == idEnfermedadSeleccionado).ToList();
                 return Json(laboratorioList, JsonRequestBehavior.AllowGet);
             }
             if ((TipoRegistroOrden)Session["tipoRegistro"] == TipoRegistroOrden.SOLO_ORDEN_MUESTRA)
@@ -4410,6 +4412,10 @@ namespace NetLab.Controllers
         {
             var ListaDatos = new OrdenBl().HistorialPacientebyExamen(Guid.Parse(idPaciente), idEnfermedad, Guid.Parse(idExamen));
             return PartialView("_FormHistorialPacienteExamen", ListaDatos);
+        }
+        public void SetIdEnfermedad(int idEnfermedad)
+        {
+            Session["idEnfermedadSelected"] = idEnfermedad;
         }
     }
 }
