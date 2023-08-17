@@ -51,7 +51,7 @@ namespace Model.ViewData
 
         public string tipoDocumento { get; set; }
 
-        public DateTime ? fechaNacimiento { get; set; }
+        public DateTime? fechaNacimiento { get; set; }
 
 
         public string paciente { get; set; }
@@ -91,6 +91,7 @@ namespace Model.ViewData
         public string EstadoExamen { get; set; }
         public string Observacion { get; set; }
     }
+    [Serializable]
     public class OrdenRecepcionMuestraExcel
     {
         public string tipoOrden { get; set; }
@@ -109,5 +110,22 @@ namespace Model.ViewData
         public string fechaHoraColeccion { get; set; }
         public string fechaRecepcion { get; set; }
         public string EstadoExamen { get; set; }
+    }
+    [Serializable]
+    public class DetalleReporteEnvioMuestraPDF
+    {
+        public string codigoMuestra { get; set; }
+        public string paciente { get; set; }
+        public string tipoMuestra { get; set; }
+        public string fechaMuestra { get; set; }
+    }
+    [Serializable]
+    public class ReporteEnvioMuestraPDF
+    {
+        public string usuarioReporte { get; set; }
+        public string fechaReporte { get; set; }
+        public string codigoReporte { get; set; }
+        public string nombreEstablecimiento { get; set; }
+        public List<DetalleReporteEnvioMuestraPDF> detalleMuestras { get; set; }
     }
 }

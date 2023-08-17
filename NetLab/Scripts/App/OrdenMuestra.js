@@ -112,7 +112,7 @@ function agregarEventosMostrarReferencia() {
         }, {
             loadingImg: URL_BASE + "Content/images/loading.gif"
         }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias" }
-       );
+        );
     });
 
     $(".chosen-container-single").css("width", "150px")
@@ -368,7 +368,7 @@ function agregarEventosEditarReferencia() {
         }, {
             loadingImg: URL_BASE + "Content/images/loading.gif"
         }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias" }
-       );
+        );
     });
 
 
@@ -917,9 +917,9 @@ $(document).ready(function () {
 
 function EsCombinacionEspecial(event) {
     return event.charCode === 0 ||  //Esto es para firefox: delete,supr,arrow keys.
-           (event.ctrlKey && event.key === "x") ||
-           (event.ctrlKey && event.key === "c") ||
-           (event.ctrlKey && event.key === "v");
+        (event.ctrlKey && event.key === "x") ||
+        (event.ctrlKey && event.key === "c") ||
+        (event.ctrlKey && event.key === "v");
 }
 
 function ValidateTextboxLength(event, newvalue) {
@@ -1180,11 +1180,11 @@ function agregarEventosPopupEnfermedadExamen(x) {
             jAlert("Seleccione un Tipo de Muestra.", "Alerta!");
             return null;
         }
-            //Juan Muga
-            //else if (idMaterial == undefined || idMaterial == "" || idMaterial == 0) {
-            //    jAlert("Seleccione un Material.", "Alerta!");
-            //    return null;
-            //}
+        //Juan Muga
+        //else if (idMaterial == undefined || idMaterial == "" || idMaterial == 0) {
+        //    jAlert("Seleccione un Material.", "Alerta!");
+        //    return null;
+        //}
         else if (horaColeccion == "") {
             jAlert("Ingrese una hora de obtención válida.", "Alerta!");
             return null;
@@ -1206,27 +1206,27 @@ function agregarEventosPopupEnfermedadExamen(x) {
 
         /*Agrega el examen*/
         var data = idOrden + '|' +
-                        idLaboratorio + "|" +
-                        idEnfermedad + "|" +
-                        idExamen + "|" +
-                        idTipoMuestra + "|" +
-                        fechaColeccion + "|" +
-                        horaColeccion + "|" +
-                        idMaterial + "|" +
-                        Number(volumenNoPrecisaPopup) + "|" +
-                        volumenPopup + "|" +
-                        cantidadPopup + "|" +
-                        tipoMaterialPopup
+            idLaboratorio + "|" +
+            idEnfermedad + "|" +
+            idExamen + "|" +
+            idTipoMuestra + "|" +
+            fechaColeccion + "|" +
+            horaColeccion + "|" +
+            idMaterial + "|" +
+            Number(volumenNoPrecisaPopup) + "|" +
+            volumenPopup + "|" +
+            cantidadPopup + "|" +
+            tipoMaterialPopup
         var datos = "?datos=" + data;
 
         $("#dialog-open").dialog("close");
         /*Agrega el examen*/
         $.ajax(
-               {
-                   url: URL_BASE + "Orden/AddExamenRomINS" + datos,
-                   cache: false,
-                   method: "GET"
-               })
+            {
+                url: URL_BASE + "Orden/AddExamenRomINS" + datos,
+                cache: false,
+                method: "GET"
+            })
 
 
     });
@@ -1249,7 +1249,7 @@ $("#btnRecepcionMasiva").click(function (e) {
     $('input[type=checkbox]').each(function () {
         //debugger;
         if (this.checked) {
-            if (this.id != "chkAll") {
+            if (this.id == "idchkRecepcion") {
                 data += $(this).val() + '|';
                 console.log("thi2s: ", $(this));
                 dataIdOrden += $(this).data('idorden') + '|';
@@ -1257,7 +1257,7 @@ $("#btnRecepcionMasiva").click(function (e) {
         }
     });
     console.log("idorden: ", dataIdOrden);
-    
+
     if (data != '') {
         jConfirm("Desea Recepcionar las Muestras seleccionadas?", "Recepcion masiva", function (rpta) {
             debugger;
@@ -1266,7 +1266,7 @@ $("#btnRecepcionMasiva").click(function (e) {
                 if ($('#idEstablecimiento').val() == 991) {
                     $("#labins").css("display", "block");
                 }
-                  
+
                 data = data.slice(0, -1);
                 $('#data').html(data);
                 //RecepcionMasivaMuestras(data);
@@ -1301,7 +1301,7 @@ function RecepcionMasivaMuestras() {
     if (ActivoValidaciones == 1) {
         ok = ValidaFechaColeccion(data, fechaRecepcion, horaRecepcion);
     }
-    
+
     if (ok) {
         var variables = "?datos=" + idOrden + "&nroOficio=" + nroOficio + "&hddDatoEESSEnvio2=" + hddDatoEESSEnvio2;
         variables += "&fechaRecepcion=" + fechaRecepcion + "&horaRecepcion=" + horaRecepcion + "&idLaboratorio=" + idLabINS;
@@ -1326,7 +1326,7 @@ function RecepcionMasivaMuestras() {
                 jAlert("Se produjo un error de Conexión.", "Error")
             });
     }
-    
+
 }
 
 function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion, idOrdenMaterial) {
@@ -1382,7 +1382,7 @@ function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion,
                 }, {
                     loadingImg: URL_BASE + "Content/images/loading.gif"
                 }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias" }
-               );
+                );
             });
             //$("#solicitante").ajaxChosen({
             //    dataType: "json",
@@ -1420,7 +1420,7 @@ function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion,
                 },
                 minLength: 3
             });
-            
+
             function ValidaFecha(fecha, hora, tipoFecha, tipoValidacion) {
                 var resultado = ValidacionDeHora(fecha, hora);
 
@@ -1529,7 +1529,7 @@ function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion,
                                     }
                                 }
 
-                                
+
                                 //if ($("#horaMuestra" + rowId).val();) Revisar si cuando finalizas valida que  ingreses todas las muestras
                             }
                         });
@@ -1551,31 +1551,31 @@ function LevantarObservacionClick(idOrden, tipoMuestra, idOrdenMuestraRecepcion,
                 //}
                 var datos = "?hddRECHAZOFECHAINGRESOROM=" + $("#hddRECHAZOFECHAINGRESOROM").val() + "&hddRECHAZOPACIENTE=" + $("#hddRECHAZOPACIENTE").val() + "&hddRECHAZODATOCLINICO=" + $("#hddRECHAZODATOCLINICO").val()
                     + "&hddRECHAZOCODIFICACION=" + $("#hddRECHAZOCODIFICACION").val() + "&hddRECHAZOFECHAEVALFICHA=" + $("#hddRECHAZOFECHAEVALFICHA").val() + "&hddRECHAZOFECHASOL=" + $("#hddRECHAZOFECHASOL").val()
-                            + "&hddRECHAZOFECHAOBTENCIONMUESTRA=" + $("#hddRECHAZOFECHAOBTENCIONMUESTRA").val() + "&hddRECHAZOSOLICITANTE=" + $("#hddRECHAZOSOLICITANTE").val()
-                            + "&hddRECHAZONROOFICIO=" + $("#hddRECHAZONROOFICIO").val() + "&hddRECHAZOEESSDESTINO=" + $("#hddRECHAZOEESSDESTINO").val() + "&fechaIngresoINS=" + $("#fechaIngresoINS").val() + "&fechaReevaluacionFicha=" + $("#fechaReevaluacionFicha").val()
-                            + "&nroOficio=" + $("#nroOficioNew").val() + "&fechaSolicitud=" + $("#fechaSolicitud").val()
-                + "&tipoDocumento=" + $("#tipoDocumento").val() + "&nroDocumento=" + $("#nroDocumento").val() + "&idOrden=" + $("#idOrden").val() + "&Solicitante=" + $("#solicitante").val()
+                    + "&hddRECHAZOFECHAOBTENCIONMUESTRA=" + $("#hddRECHAZOFECHAOBTENCIONMUESTRA").val() + "&hddRECHAZOSOLICITANTE=" + $("#hddRECHAZOSOLICITANTE").val()
+                    + "&hddRECHAZONROOFICIO=" + $("#hddRECHAZONROOFICIO").val() + "&hddRECHAZOEESSDESTINO=" + $("#hddRECHAZOEESSDESTINO").val() + "&fechaIngresoINS=" + $("#fechaIngresoINS").val() + "&fechaReevaluacionFicha=" + $("#fechaReevaluacionFicha").val()
+                    + "&nroOficio=" + $("#nroOficioNew").val() + "&fechaSolicitud=" + $("#fechaSolicitud").val()
+                    + "&tipoDocumento=" + $("#tipoDocumento").val() + "&nroDocumento=" + $("#nroDocumento").val() + "&idOrden=" + $("#idOrden").val() + "&Solicitante=" + $("#solicitante").val()
                     + "&fechaObtencion=" + fechaObtencion + "&horaObtencion=" + horaObtencion + "&hddRECHAZOEESSORIGEN=" + $("#hddRECHAZOEESSORIGEN").val() + "&idEstablecimiento=" + $("#idEstablecimiento").val();
                 $.ajax(
-                        {
-                            url: URL_BASE + "OrdenMuestra/ValidarRegistro" + datos,
-                            cache: false,
-                            method: "POST"
-                        }).done(function (msg) {
-                            if (msg.length > 1) {
-                                jAlert(msg, "¡Alerta!");
-                            }
-                            else {
-                                $("#frmOrdenMuestraObservacion").submit();
-                                setTimeout(function () {
-                                    dpUI.loading.start("Editando Orden ...");
-                                }, 3000);
-                                return true;
-                            }
-                        }).fail(function () {
-                            //debugger;
-                            jAlert("Se produjo un error de Conexión.", "Error")
-                        })
+                    {
+                        url: URL_BASE + "OrdenMuestra/ValidarRegistro" + datos,
+                        cache: false,
+                        method: "POST"
+                    }).done(function (msg) {
+                        if (msg.length > 1) {
+                            jAlert(msg, "¡Alerta!");
+                        }
+                        else {
+                            $("#frmOrdenMuestraObservacion").submit();
+                            setTimeout(function () {
+                                dpUI.loading.start("Editando Orden ...");
+                            }, 3000);
+                            return true;
+                        }
+                    }).fail(function () {
+                        //debugger;
+                        jAlert("Se produjo un error de Conexión.", "Error")
+                    })
             });
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -1591,7 +1591,7 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
         data: { idOrden: idOrden, Origen: Origen, Controlador: Controlador },
         success: function (result) {
             $('#DataVerOrden2').html(result);
-            
+
             $(".datepickerMaxValue").setDatePickerWithMaxValue();
             $(function () {
                 $("#tabs").tabs();
@@ -1633,7 +1633,7 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
                 }, {
                     loadingImg: URL_BASE + "Content/images/loading.gif"
                 }, { placeholder_text_single: "Seleccione el Laboratorio", no_results_text: "No existen coincidencias" }
-               );
+                );
             });
             //$("#solicitante").ajaxChosen({
             //    dataType: "json",
@@ -1688,7 +1688,7 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
             $("#DataVerOrden2 #MotivoRechazoList").autocomplete({
                 source: function (request, response) {
                     response($.ui.autocomplete.filter(
-                      availableTags, extractLast(request.term)));
+                        availableTags, extractLast(request.term)));
                 },
                 appendTo: "#autocompletedivid",
                 focus: function () {
@@ -1707,19 +1707,19 @@ function VerOrden(idOrden, Origen, Controlador, codigo) {
             $('body').on('click', '#btnRechazarOrden', function (e) {
                 e.preventDefault();
                 $.ajax(
-                        {
-                            url: URL_BASE + "Orden/RechazarOrden?idRechazo=" + DatoRechazo + "&idOrden=" + idOrden + "&Controlador=" + Controlador + "&codigoOrden=" + codigo,
-                            cache: false,
-                            method: "POST"
-                        }).done(function (msg) {
-                            iBuscarClick();
-                        }).fail(function () {
-                            //debugger;
-                            jAlert("Se produjo un error de Conexión.", "Error")
-                        })
+                    {
+                        url: URL_BASE + "Orden/RechazarOrden?idRechazo=" + DatoRechazo + "&idOrden=" + idOrden + "&Controlador=" + Controlador + "&codigoOrden=" + codigo,
+                        cache: false,
+                        method: "POST"
+                    }).done(function (msg) {
+                        iBuscarClick();
+                    }).fail(function () {
+                        //debugger;
+                        jAlert("Se produjo un error de Conexión.", "Error")
+                    })
             });
 
-            
+
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.log(XMLHttpRequest);
@@ -1785,8 +1785,7 @@ function EnvioMuestraROM() {
                     jAlert('Muestra ya fue enviada a Laboratorio', 'Alerta!');
                     return false;
                 }
-                else
-                {
+                else {
                     var rows = [];
                     rows = data.split("|");
                     for (var i = 0; i < rows.length; i++) {
@@ -1798,7 +1797,7 @@ function EnvioMuestraROM() {
                         fila += "</tr>";
                         $(fila).appendTo($("#filasMuestra"));
                     }
-                    
+
                     $("#CodigoMuestra").val("");
                     $("#Oficio").val("");
                     $("#CodigoMuestra").focus();
@@ -1817,7 +1816,7 @@ function GenerarSolicitudSalidaMuestra() {
     var codigoMuestra = '';
     $(".id").parent("tr").find(".id").each(function () {
         codigoMuestra += $(this).html() + '|';
-    }); 
+    });
 
     if (codigoMuestra.length > 0) {
         $.ajax({
@@ -1833,7 +1832,7 @@ function GenerarSolicitudSalidaMuestra() {
                         //ExportPDF(data);
                         $('#filasMuestra').html('');
                         $("#CodigoMuestra").val("");
-                    });                    
+                    });
                 }
             },
         });
@@ -1949,7 +1948,7 @@ function ExportPDF(formato) {
     //pdf.save('sample-file.pdf');
 
 
-    
+
 }
 
 function RechazarMuestraClick(idOrden, idExamen) {
@@ -1967,7 +1966,7 @@ function RechazarMuestraClick(idOrden, idExamen) {
     });
 }
 
-function ValidaFechaColeccion(data, fechaRecepcion,horaRecepcion) {
+function ValidaFechaColeccion(data, fechaRecepcion, horaRecepcion) {
     debugger;
     var lista = [];
     var ListaCodMuestra = '';
@@ -2007,7 +2006,7 @@ restaFechasMinutos = function (f1, f2) {
     return minutos;
 }
 
-restaHorasMinutos = function (h1,h2) {
+restaHorasMinutos = function (h1, h2) {
     var inicioMinutos = parseInt(h1.substr(3, 2));
     var inicioHoras = parseInt(h1.substr(0, 2));
 
@@ -2029,3 +2028,51 @@ restaHorasMinutos = function (h1,h2) {
 
     return totalMinutos;
 }
+
+$('#idchkDerivado').click(function (e) {
+    var table = $(e.target).closest('table');
+    $('td input:checkbox', table).prop('checked', this.checked);
+});
+$('#btnRecepcionDerivacionPre').click(function (e) {
+    e.preventDefault();
+    debugger;
+    var data = [];
+    $('input[type=checkbox]').each(function (i, item) {
+        //debugger;
+        if (this.checked) {
+            if (this.id == "idchkDerivado") {
+                data.push({
+                    "codigoMuestra": item.dataset.codigomuestra, "paciente": item.dataset.paciente, "tipoMuestra": item.dataset.tipomuestra, "fechaMuestra": item.dataset.fechamuestra
+                });
+            }
+        }
+    });
+    document.getElementById("jsonvaluesReporte").value = JSON.stringify(data);
+    //return true;
+    ////
+    //console.log("data: ", data);
+
+    ////
+    if (data != '') {
+        jConfirm("Desea generar el reporte de las muestras seleccionadas?", "Generar Reporte", function (rpta) {
+            if (rpta) {
+                //$(window).attr('location', URL_BASE + "OrdenMuestra/ImprimirCargoEnvioMuestrasPdf?datos=" + JSON.stringify(data) );
+                //$("#frmImprimirCargoEnvioMuestrasPdf").submit();
+                $("#btnRecepcionDerivacion").click();
+                //$.ajax({
+                //    type: "POST",
+                //    cache: false,
+                //    url: URL_BASE + "OrdenMuestra/ImprimirCargoEnvioMuestrasPdf",
+                //    data: { datos: JSON.stringify(data) },
+                //    success: function (result) {
+                        
+                //    },
+                //});
+            }
+        });
+    }
+    else {
+        alert('Debes seleccionar al menos una muestra.');
+        return false;
+    }
+});

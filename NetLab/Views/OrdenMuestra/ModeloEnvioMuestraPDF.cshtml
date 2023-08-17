@@ -1,0 +1,223 @@
+﻿@model Model.ViewData.ReporteEnvioMuestraPDF
+@{
+    Layout = null;
+    int i = 1;
+}
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Reporte Envio de Muestras</title>
+    <link rel="stylesheet" type="text/css" href="~/Content/resultados.css" />
+</head>
+<body>
+    <div id="header" class="block">
+        <div class="block" style="border: 1px solid #000000;margin-bottom:10px;width:100%">
+            <div class="column-left" style="width: 28%; border-right: 1px solid #000000">
+                <div>
+                    <img src="~/img/Logo INS - Blanco Negro.png" class="LogoRegional" />
+                </div>
+            </div>
+            <div class="column-center2" style="margin-top: 15px !important;width: 40%">
+                <div>
+                    <span style="font-size: large; text-transform: uppercase; font-family: Arial">FORMULARIO</span>
+                    <br /> <br /><br />
+                    <span style="font-size:large;text-transform: uppercase;font-family: Arial">
+                        Reporte Envío de Muestras Derivadas
+                    </span>
+                </div>
+            </div>
+            <div class="column-right" style="width:30%">
+                <div>
+                    <span style="font-size:large;text-transform:uppercase;font-family:Arial">FOR-CNSP-XXXX</span><br />
+                    <span style="font-size:large;text-transform:uppercase;font-family:Arial">Edición Nº 01</span>
+                </div>
+            </div>
+        </div>
+
+        <table width="900px">
+            <tr>
+                <td width="40%" class="fila">Establecimiento :</td>
+                <td width="60%" class="fila">@Model.nombreEstablecimiento</td>
+            </tr>
+            <tr>
+                <td width="40%" class="fila">
+                    Usuario Reporte:
+                </td>
+                <td width="60%" class="fila">@Model.usuarioReporte</td>
+            </tr>
+            <tr>
+                <td width="40%" class="fila">
+                    Fecha Generación Reporte:
+                </td>
+                <td width="60%" class="fila">@Model.fechaReporte</td>
+            </tr>
+        </table>
+    </div>
+    <br />
+    <div>
+        <table width="900px" border="1">
+            <thead>
+                <tr>
+                    <th class="filaTabla">
+                        #
+                    </th>
+                    <th class="filaTabla">
+                        Fecha Toma de Muestra
+                    </th>
+                    <th class="filaTabla">
+                        Código de Muestra
+                    </th>
+                    <th class="filaTabla">
+                        Tipo de Muestra
+                    </th>
+                    <th class="filaTabla">
+                        Paciente
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in @Model.detalleMuestras.Distinct().ToList())
+                {
+                    <tr>
+                        <td class="filaTabla">
+                            @i
+                        </td>
+                        <td class="filaTabla">
+                            @item.fechaMuestra
+                        </td>
+
+                        <td class="filaTabla">
+                            @item.codigoMuestra
+                        </td>
+                        <td class="filaTabla">
+                            @item.tipoMuestra
+                        </td>
+                        <td class="filaTabla">
+                            @item.paciente
+                        </td>
+                    </tr>
+                    i = i + 1;
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+
+<style type="text/css">
+    .LogoRegional {
+        width: auto;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .column-left {
+        height: 150px;
+        line-height: 150px;
+        margin-left: 3px;
+    }
+
+    .column-right {
+        height: 150px;
+        line-height: 50px;
+        margin-left: 3px;
+        border-left: 1px solid #000000;
+    }
+
+    .column-inacal {
+        margin-left: 0px;
+        /*        display: flex;*/
+        align-items: center;
+        /*        width:70%;*/
+    }
+
+    .column-center2 {
+        display: inline-block;
+        width: 40%;
+    }
+
+    .LogoInstitucional {
+        width: auto;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    #fechaReporte {
+        position: fixed;
+        top: 330mm;
+        height: auto;
+        width: auto;
+        text-align: right;
+    }
+
+    #reporte {
+        width: 100%;
+        height: 325mm;
+        /*border: 1px solid #000000;*/
+        margin: auto auto auto auto;
+    }
+
+    #header {
+        position: relative;
+        top: 0px;
+        left: 0px;
+        text-align: center;
+    }
+
+    .fila {
+        border-spacing: 10px;
+        font-size: medium;
+        text-transform: uppercase;
+        font-family: Arial;
+        border: none;
+    }
+
+    .filaTabla {
+        border-spacing: 10px;
+        font-size: medium;
+        text-transform: uppercase;
+        font-family: Arial;
+        text-align: center
+    }
+
+    .fila2 {
+        border: 1px solid #000000;
+        margin-bottom: 10px;
+        height: 250px;
+        color: white;
+    }
+
+    .fila3 {
+        border: 1px solid #000000;
+        /*margin-bottom: 10px;*/
+    }
+
+    .fila4 {
+        border: 1px solid #000000;
+        margin-bottom: 10px;
+    }
+
+    .fila5 {
+        font-size: small;
+    }
+
+    /*display: block;
+    clear: both;*/
+    .page-breaker {
+        page-break-before: avoid ;
+    }
+
+    .page-breaker-after {
+        page-break-after: always;
+    }
+
+    .MarcaAgua {
+        background-image: url('../../img/marcadeagua.png');
+        background-repeat: repeat-x;
+        background-attachment: fixed;
+        background-position: center;
+    }
+</style>

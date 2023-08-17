@@ -20,6 +20,11 @@ using System.Net.Http;
 using NetLab.App_Code;
 using Rotativa.Options;
 using System.Configuration;
+using BusinessLayer.Inventario;
+using Model.InventarioMTV;
+using Rotativa;
+using Newtonsoft.Json;
+using Microsoft.Ajax.Utilities;
 
 namespace NetLab.Controllers
 {
@@ -228,7 +233,7 @@ namespace NetLab.Controllers
         /// <param name="genero"></param>
         /// <returns>, string CodigoOrdenMuestraRecepcion</returns>
         [HttpGet]
-        public ActionResult RecepcionarMuestra(string id, string codigo, string nroOficio )
+        public ActionResult RecepcionarMuestra(string id, string codigo, string nroOficio)
         {
             var idOrdenG = Guid.Parse(id);
 
@@ -288,7 +293,7 @@ namespace NetLab.Controllers
                     orden.usuarioEnvio = usuario;
                 }
             }
-            
+
             orden.ordenMaterialList = muestrasOrdenesMaterial;
             ViewBag.listaCriterios = listaCriterios;
 
@@ -535,7 +540,7 @@ namespace NetLab.Controllers
                         else
                         {
                             correo.EnviarCorreo(destinatario, asunto, contenido);
-                        }                        
+                        }
 
                         if (usuario.Celular != null || usuario.Celular != "")
                         {
@@ -2060,6 +2065,35 @@ namespace NetLab.Controllers
             });
 
             return Json(new { val1 = validacion }, JsonRequestBehavior.AllowGet);
+        }
+        //public ActionResult ImprimirCargoEnvioMuestrasPdf(List<ReporteEnvioMuestraPDF> data)
+        [HttpPost]
+        public ActionResult ImprimirCargoEnvioMuestrasPdf(string jsonvaluesReporte)
+        {   
+            List<DetalleReporteEnvioMuestraPDF> data = JsonConvert.DeserializeObject<List<DetalleReporteEnvioMuestraPDF>>(jsonvaluesReporte);
+            var Reporte = new ReporteEnvioMuestraPDF
+            {
+                usuarioReporte = Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno,
+                fechaReporte = DateTime.Now.ToShortDateString(),
+                nombreEstablecimiento = EstablecimientoSeleccionado.CodigoUnico + "-" + EstablecimientoSeleccionado.Nombre,
+                detalleMuestras = data.DistinctBy(x => x.codigoMuestra).ToList()
+            };               
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format("--print-media-type " +
+                                                  "--header-spacing \"0\" " +
+                                                  "--footer-html \"{0}\" " +
+                                                  "--footer-spacing \"10\" " +
+                                                  "--footer-line  " +
+                                                  "--footer-font-size \"10\" ", footer);
+            //solo para probar
+            return new ViewAsPdf("ModeloEnvioMuestraPDF", Reporte)
+            {
+                CustomSwitches = customSwitches,
+                PageSize = Rotativa.Options.Size.A4,
+                FileName = "ReporteMuestras.pdf",
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(10, 20, 20, 20)
+            };
         }
     }
 }
