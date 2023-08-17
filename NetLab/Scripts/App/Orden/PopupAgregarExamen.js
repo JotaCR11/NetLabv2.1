@@ -28,8 +28,23 @@ function agregarEventosPopupEnfermedadExamen(x) {
         loadingImg: URL_BASE + "Content/images/loading.gif"
     }, { placeholder_text_single: "Seleccione la Enfermedad", no_results_text: "No existen coincidencias con el texto" }).
         change(function () {
-            idEnfermedad = $("#idEnfermedad").val()
+            idEnfermedad = $(this).val()
             if (idEnfermedad.length > 0) {
+
+                $("#CodigoUnicoDestino").val("");
+                $("#idEstablecimientoDestino").val("");
+                $("#NombreEESSDestino").val("");
+
+                $.ajax({
+                    url: URL_BASE + "Orden/SetIdEnfermedad?idenfermedad=" + idEnfermedad,
+                    method: 'GET',
+                    success: function (response) {
+                        // Handle the response from the server if needed
+                    },
+                    error: function (error) {
+                        // Handle errors if the AJAX request fails
+                    }
+                });
                 $("#idExamen").ajaxChosen({
                     dataType: "json",
                     type: "GET",
@@ -484,7 +499,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                             else {
                                 $("#validacionHepatitisC2").show();
                             }
-                        });              
+                        });
                     }
                     else if (respdatos == '5') {
                         $("#validacionHepatitisC1").show();
@@ -499,13 +514,13 @@ function agregarEventosPopupEnfermedadExamen(x) {
                                 $("#validacionHepatitisB1").show();
                             }
 
-                        });                       
+                        });
                     }
                     else if (respdatos == '99') {
                         $("#validacionfechavalidada").show();
                     }
                     else {
-                        AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro,"0");
+                        AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, "0");
                     }
                 },
                 error: function (jqXHR, textStatus, exception) {
@@ -672,5 +687,5 @@ function AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObli
     }).success(function () {
         dpUI.loading.stop();
     });
-                        ////////
+    ////////
 }

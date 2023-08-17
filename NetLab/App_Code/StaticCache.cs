@@ -9,6 +9,7 @@ using BusinessLayer.Compartido.Enums;
 using System;
 using System.Linq;
 using DocumentFormat.OpenXml.Drawing;
+using Microsoft.Ajax.Utilities;
 
 namespace NetLab.App_Code
 {
@@ -170,6 +171,16 @@ namespace NetLab.App_Code
                 _establecimientosGenExpert = establecimientoBl.GetEstablecimientoGenExpert();
             }
             return _establecimientosGenExpert;
+        }
+        public static List<LaboratorioVMSelect> ObtenerLaboratoriosFiltrado()
+        {
+            if (_listaLaboratorios == null)
+            {
+                CargarLaboratorios();
+            }
+            var list = _listaLaboratorios.DistinctBy(x => x.IdEstablecimiento).ToList();
+
+            return list;
         }
     }
 }
