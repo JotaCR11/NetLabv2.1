@@ -690,5 +690,15 @@ namespace BusinessLayer
                 dal.RegistrarIntentoAccesoLog(usuario, datoadicional);
             }
         }
+
+        public List<UsuarioReporte> GetListaUsuariosPerfil(int idEstablecimiento)
+        {
+            var listaUsuario = new List<UsuarioReporte>();
+            using (var dal = new UsuarioDal())
+            {
+                listaUsuario = dal.GetListaUsuariosPerfil(idEstablecimiento);
+            }
+            return listaUsuario;
+        }
     }
 }

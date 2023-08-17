@@ -1281,5 +1281,37 @@ namespace DataLayer
 
             return UsuarioConvertTo.Usuario(Execute(objCommand));
         }
+
+        public List<UsuarioReporte> GetListaUsuariosPerfil(int idEstablecimiento)
+        {
+            var listaUsuario = new List<UsuarioReporte>();
+            var objCommand = GetSqlCommand("pNLS_DescargaUsuariosPorEstablecimiento");
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", idEstablecimiento);
+
+            DataTable dataUsuarios = Execute(objCommand);
+
+            if (dataUsuarios.Rows.Count == 0)
+                return listaUsuario;
+
+            for (int i = 0; i < dataUsuarios.Rows.Count; i++)
+            {
+                var row = dataUsuarios.Rows[i];
+                var usuario = new UsuarioReporte();
+                usuario.usuario = Converter.GetString(row, "Usuario");
+                usuario.correo = Converter.GetString(row, "correo");
+                usuario.rol = Converter.GetString(row, "Rol");
+                usuario.examenes = Converter.GetString(row, "Enfermedad_Examen");
+                usuario.departamento = Converter.GetString(row, "Departamento");
+                usuario.disa = Converter.GetString(row, "nombreDISA");
+                usuario.establecimiento = Converter.GetString(row, "EESS");
+                usuario.jurisdiccion = Converter.GetString(row, "Jurisdiccion");
+                usuario.fechaCreacion = Converter.GetString(row, "FechaCreacion");
+                usuario.fechaRenovacion = Converter.GetString(row, "FechaRenovacion");
+                usuario.fechaCaducidad = Converter.GetString(row, "FechaCaducidad");
+                usuario.estado = Converter.GetString(row, "EstadoUsuario");
+                listaUsuario.Add(usuario);
+            }
+            return listaUsuario;
+        }
     }
 }

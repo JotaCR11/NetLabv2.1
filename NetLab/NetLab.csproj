@@ -6470,6 +6470,7 @@
     <Content Include="Views\IndicadorDesempenioProductiviad\Index.cshtml" />
     <Content Include="Views\IndicadorDesempenioProductiviad\IndicadorPanel.cshtml" />
     <Content Include="Views\OrdenMuestra\ModeloEnvioMuestraPDF.cshtml" />
+    <Content Include="Views\Usuario\GetListaUsuarios.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

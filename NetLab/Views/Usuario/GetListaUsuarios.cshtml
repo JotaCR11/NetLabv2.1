@@ -1,0 +1,84 @@
+﻿@model List<Model.UsuarioReporte>
+
+@{
+    ViewBag.Title = "Reporte de Usuarios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("GetListaUsuarios", "Usuario", FormMethod.Post, new { id = "frmReporteUsuario" }))
+{
+    <fieldset class="default">
+        <legend class="default">Reporte Lista de Usuarios</legend>
+        <div class="form-group">
+            <label for="selTipo" class="col-md-1 control-label">EESS/LAB</label>
+            <div class="col-md-6">
+                @Html.TextBox("CodigoUnico", (string)ViewBag.textoLaboratorioPreSeleccionada, new { @class = "form-control" })
+                @Html.Hidden("idEstablecimiento", (string)ViewBag.valueLaboratorioPreSeleccionada)
+            </div>
+            <div>
+                <button class="btn btn-primary" id="ReporteUsuario" type="submit">Buscar</button>
+            </div>
+
+        </div>
+    </fieldset>
+}
+
+@if (Model != null)
+{
+    if (Model.Count() > 0)
+    {
+        <a href="@(Url.Action("ExportExcel", "Usuario", Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" style="height:25px" /> Descargar Excel</a>
+        <br />
+        <table id="dtReporteUsuario">
+            <thead>
+                <tr>
+                    <th>Nombre Usuario</th>
+                    <th>Correo</th>
+                    <th>Roles</th>
+                    <th>Examenes</th>
+                    <th>Departamento</th>
+                    <th>Disa</th>
+                    <th>Establecimiento</th>
+                    <th>Jurisdiccion</th>
+                    <th>Fecha Creacion</th>
+                    <th>Fecha Renovacion</th>
+                    <th>Fecha Caducidad</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.usuario)</td>
+                    <td>@Html.DisplayFor(modelItem => item.correo)</td>
+                    <td>@Html.DisplayFor(modelItem => item.rol)</td>
+                    <td>@Html.DisplayFor(modelItem => item.examenes)</td>
+                    <td>@Html.DisplayFor(modelItem => item.departamento)</td>
+                    <td>@Html.DisplayFor(modelItem => item.disa)</td>
+                    <td>@Html.DisplayFor(modelItem => item.establecimiento)</td>
+                    <td>@Html.DisplayFor(modelItem => item.jurisdiccion)</td>
+                    <td>@Html.DisplayFor(modelItem => item.fechaCreacion)</td>
+                    <td>@Html.DisplayFor(modelItem => item.fechaRenovacion)</td>
+                    <td>@Html.DisplayFor(modelItem => item.fechaCaducidad)</td>
+                    <td>@Html.DisplayFor(modelItem => item.estado)</td>
+                </tr>
+            }
+        </table>
+    }
+}
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/App/Usuario.js")
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dtReporteUsuario').DataTable({
+                "scrollY": "500px",
+                "scrollX": "100%",
+                "scrollCollapse": true,
+             });
+             $('.dataTables_length').addClass('bs-select');
+        });
+    </script>
+}
