@@ -456,7 +456,9 @@ $(document).ready(function () {
                         //jAlert('Fecha Recepción no debe ser menor a 48 horas respecto a la fecha actual.', 'Alerta');
                         //return false;
                     }
-                    
+                    if (respdatos.val6) {//
+                        $("#vfrfadivid2").show();
+                    }
                     if (respdatos.val1 || respdatos.val2 || respdatos.val3 || respdatos.val4 || duplicidad == 1) {
                         var msjes = "";
                         if (respdatos.val1) {
@@ -474,9 +476,9 @@ $(document).ready(function () {
                         if (duplicidad == 1) {
                             msjes = msjes + "\n" + "El paciente presenta examenes ingresados y/o pendiente de resultado en el sistema respecto a los examenes seleccionados.";
                         }
-                        //if (respdatos.val5) {
-                        //    msjes = msjes + "\n" + "";
-                        //}
+                        if (respdatos.val6) {
+                            msjes = msjes + "\n" + "La fecha de ingreso ROM-INS no deben tener una diferencia mayor a 7 días a la fecha actual.";
+                        }
                         jConfirm(msjes + '\n ¿Está seguro de continuar con la recepción?', 'Desea continuar', function (r) {
                             if (r) {
                                 if (ok) {

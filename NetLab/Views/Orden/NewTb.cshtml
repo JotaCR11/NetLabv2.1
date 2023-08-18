@@ -415,6 +415,18 @@
                             @Html.TextBoxFor(model => model.fechaReevaluacionFicha, "{0:dd/MM/yyyy}", new { @class = "form-control  input-sm datepickerMaxValue dateOnly", Style = "width: 105px;", autocomplete = "off", placeholder = "dd/mm/yyyy" })
                         </div>
                     </div>
+                    <br />
+                    <div style="padding-top:20px !important;">
+                        <div id="vfrfadivid" class="alert alert-danger" role="alert" style="display:none;">
+                            <strong>Inválido!</strong> La fecha de ingreso ROM-INS no deben tener una diferencia mayor a 24 horas respecto a la fecha actual.
+                        </div>
+                        <div id="vfrfafuturadivid" class="alert alert-danger" role="alert" style="display:none;">
+                            <strong>Inválido!</strong> La fecha de ingreso ROM-INS no debe ser mayor a la fecha actual.
+                        </div>
+                        <div id="vfrfadivid2" class="alert alert-danger" role="alert" style="display:none;">
+                            <strong>Inválido!</strong> La fecha de ingreso ROM-INS no deben tener una diferencia mayor a 7 días respecto a la fecha actual.
+                        </div>
+                    </div>
                 }
 
                 <br /><br /><br />
@@ -533,35 +545,6 @@
             }
 
         </fieldset>
-
-        @*<fieldset class="default">
-                <legend class="default">País de Procedencia</legend>
-                <div class="row">
-                    <div class="col-md-2">
-                        @Html.TextBox("ciudad", (string)ViewBag.textoCiudad, new { @class = "form-control", placeholder = "Ciudad - País", type = "search" })
-                        @Html.Hidden("id", (string)ViewBag.valueCiudad)
-                    </div>
-                    <div class="col-md-1">
-                        <button type="button" class="btn btn-default" id="btnAgregar">
-                            <span class="glyphicon .glyphicon-plus-sign">Agregar</span>
-                        </button>
-                    </div>
-                    <div class="col-md-5">
-                        <center>
-                            <table id="dtCiudad" style="display:none" class="table-responsive">
-                                <thead>
-                                    <tr>
-
-                                        <th style="text-align:center">Ciudad</th>
-                                        <th style="text-align:center"> </th>
-                                    </tr>
-                                </thead>
-                                <tbody id="TbCiudad"></tbody>
-                            </table>
-                        </center>
-                    </div>
-                </div>
-            </fieldset>*@
 
         @if (ViewBag.tipoRegistro == Enums.TipoRegistroOrden.EDITAR_ORDEN_DATOCLINICO)
         {
@@ -746,12 +729,7 @@
             <div id="vfrfodivid" class="alert alert-danger" role="alert" style="display:none;">
                 <strong>Inválido!</strong> La fecha de obtención y la fecha de ingreso ROM-INS no deben tener una diferencia mayor a 24 horas.
             </div>
-            <div id="vfrfadivid" class="alert alert-danger" role="alert" style="display:none;">
-                <strong>Inválido!</strong> La fecha de ingreso ROM-INS no deben tener una diferencia mayor a 24 horas respecto a la fecha actual.
-            </div>
-            <div id="vfrfafuturadivid" class="alert alert-danger" role="alert" style="display:none;">
-                <strong>Inválido!</strong> La fecha de ingreso ROM-INS no debe ser mayor a la fecha actual.
-            </div>
+           
             @if (string.IsNullOrWhiteSpace(Model.codigoOrden))
             {
                 <button class="btn btn-primary btn-lg col-xs-offset-10" id="btnGuardar" value="Guardar"> <span class="fa fa-floppy-o "></span> Guardar</button>

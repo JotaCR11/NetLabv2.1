@@ -398,6 +398,7 @@ namespace NetLab.Controllers
             bool validacion3 = false;//validar fecha fechaIngresoINS  vs fecha actual
             bool validacion4 = false;//validar fecha fechaIngresoINS  vs fecha actual, no debe ser mayor
             //bool validacion5 = false;//validar fechavalidada segun resultado(positivo/negativo) vs fecha ingreso rom
+            bool validacion6 = false;//validar fecha fechaIngresoINS  vs fecha actual, no debe ser mayor
             ordenExamenListAgregados.ToList().ForEach(oe =>
              {
                  if (oe.Examen.idExamenAgrupado == 19)//coronavirus
@@ -430,6 +431,13 @@ namespace NetLab.Controllers
                          validacion3 = (DateTime.Today - dtIngresoINS).TotalHours > 24;
                      }         
                  }
+                 else
+                 {
+                     if (!validacion6 && (Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION)
+                     {
+                         validacion6 = (DateTime.Today - dtIngresoINS).TotalHours > 168; // maximo 7 dias para cualquier muestra recepcionada en el ROM INS
+                     }
+                 }
              });
 
             if ((Enums.TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && !string.IsNullOrWhiteSpace(fechaIngresoINS) && !string.IsNullOrWhiteSpace(horaIngresoINS))
@@ -437,7 +445,7 @@ namespace NetLab.Controllers
                 validacion4 = dtIngresoINS > ahora;
             }
 
-            return Json(new { val1 = validacion1, val2 = validacion2, val3 = validacion3, val4 = validacion4 }, JsonRequestBehavior.AllowGet);
+            return Json(new { val1 = validacion1, val2 = validacion2, val3 = validacion3, val4 = validacion4, val6 = validacion6 }, JsonRequestBehavior.AllowGet);
         }
 
         public JsonResult ValidarFechasAlertas(Guid idpaciente, int tipoRegistro, string fechaIngresoINS, string horaIngresoINS, string codigos)
