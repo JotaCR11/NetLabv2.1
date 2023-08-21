@@ -62,7 +62,7 @@ namespace NetLab.Controllers
                 orden = coreBl.ObtenerOrdenPorId(ordenId);
             }
 
-            var staticEstablecimientos = StaticCache.ObtenerLaboratorios();
+            var staticEstablecimientos = StaticCache.ObtenerLaboratoriosFiltrado();
             var ordenEnSesion = new CrearOrdenVM();
             var existeOrdenEnSesion = false;
             if(Session["OrdenNuevo_OrdenCreada"] != null)

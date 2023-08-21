@@ -305,7 +305,7 @@ namespace NetLab.Controllers
 
             var laboratorioBl = new LaboratorioBl();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario);
-            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
             int idEnfermedadSeleccionado = (int)Session["idEnfermedadSelected"];
 
             //var test = laboratorioList.Where(x => x.CodigoUnico.Contains("0005617")).ToList();
@@ -407,7 +407,7 @@ namespace NetLab.Controllers
                 else
                 {
                     //laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(data, ((Usuario)Session["UsuarioLogin"]).idUsuario);
-                    laboratorioList = StaticCache.ObtenerLaboratorios();
+                    laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
                     laboratorioList = string.IsNullOrWhiteSpace(data) ? laboratorioList : laboratorioList.Where(x => x.NombreEstablecimiento.ToLower().Contains(data.Trim().ToLower())).ToList();
                 }
 
@@ -665,7 +665,7 @@ namespace NetLab.Controllers
                 ordenMuestraListAgregados = (List<OrdenMuestra>)Session["ordenMuestraListAgregados"];
 
             var laboratorioBl = new LaboratorioBl();
-            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
 
 
 
@@ -956,7 +956,7 @@ namespace NetLab.Controllers
                 ordenMuestraListAgregados = (List<OrdenMuestra>)Session["ordenMuestraListAgregados"];
 
             var laboratorioBl = new LaboratorioBl();
-            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
             //LABORATORIO
             if ((List<LaboratorioVMSelect>)Session["laboratorioList"] == null)
             {
@@ -2766,7 +2766,7 @@ namespace NetLab.Controllers
                     {*/
                         //LaboratorioBl laboratorioBl = new LaboratorioBl();
                         //ordenMaterial.Laboratorio.Nombre = laboratorioBl.GetLaboratorioById(ordenMaterial.Laboratorio.IdLaboratorio).Nombre;
-                        ordenMaterial.Laboratorio.Nombre = StaticCache.ObtenerLaboratorios().FirstOrDefault(x => x.IdEstablecimiento == ordenMaterial.Laboratorio.IdLaboratorio).NombreEstablecimiento;
+                        ordenMaterial.Laboratorio.Nombre = StaticCache.ObtenerLaboratoriosFiltrado().FirstOrDefault(x => x.IdEstablecimiento == ordenMaterial.Laboratorio.IdLaboratorio).NombreEstablecimiento;
                         //}
 
                         //ordenMaterial.Laboratorio.Nombre = Request.Params["laboratorioNombre" + idRow];

@@ -402,7 +402,7 @@ namespace NetLab.Controllers
             var listaEstablecimientos = new List<Establecimiento>();
                     
             var laboratorioBl = new LaboratorioBl();
-            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
             //Falta agregar valor para la gestion de personal
             laboratorioList = string.IsNullOrWhiteSpace(Prefix) ? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
 

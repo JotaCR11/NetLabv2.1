@@ -364,7 +364,9 @@ namespace DataLayer
                     FormatoSolicitud = row["codigoFormato"].ToString(),
                     numeroSolicitud = row["numeroSolicitud"].ToString(),
                     idEnfermedad = int.Parse(row["idEnfermedad"].ToString()),
-                    idExamenAgrupado = string.IsNullOrWhiteSpace(row["idExamenAgrupado"].ToString()) ? 0 : int.Parse(row["idExamenAgrupado"].ToString())
+                    idExamenAgrupado = string.IsNullOrWhiteSpace(row["idExamenAgrupado"].ToString()) ? 0 : int.Parse(row["idExamenAgrupado"].ToString()),
+                    catalogo = row["catalogo"].ToString(),
+                    diastranscurridos = row["diastranscurridos"].ToString(),
                 };
 
                 var muestras = int.Parse(row["muestras"].ToString());

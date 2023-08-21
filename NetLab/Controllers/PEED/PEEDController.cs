@@ -770,7 +770,7 @@ namespace NetLab.Controllers
         public JsonResult GetEstablecimientosMalaria(string nombre)
         {
             var establecimientoList = new List<Establecimiento>();
-            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
             if (laboratorioList.Any())
             {
                 //clasificacion == "PEECNACIONAL" = 1
@@ -806,7 +806,7 @@ namespace NetLab.Controllers
         public JsonResult GetEstablecimientosEvaluadorMalaria(string nombre)
         {
             var establecimientoList = new List<Establecimiento>();
-            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
             if (laboratorioList.Any())
             {
                 var key = GetSetting<string>("labevaluadores");
@@ -1053,7 +1053,7 @@ namespace NetLab.Controllers
             var rutaServidor = ConfigurationManager.AppSettings["rutaFichas"];
             List<VMPEED.ResulatdoAnterior> listaArchivos = new List<VMPEED.ResulatdoAnterior>();
 
-            var EstablecimientoPeed = StaticCache.ObtenerLaboratorios().Where(x => x.IdEstablecimiento == EstablecimientoSeleccionado.IdEstablecimiento).FirstOrDefault();
+            var EstablecimientoPeed = StaticCache.ObtenerLaboratoriosFiltrado().Where(x => x.IdEstablecimiento == EstablecimientoSeleccionado.IdEstablecimiento).FirstOrDefault();
 
             if (impersonateValidUser(userName, dominio, password))
             {

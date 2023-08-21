@@ -23,6 +23,7 @@ using NetLab.Extensions.ActionResults;
 using System.Security.Principal;
 using System.Runtime.InteropServices;
 using System.Configuration;
+using System.Runtime.Remoting.Metadata.W3cXsd2001;
 
 namespace NetLab.Controllers
 {
@@ -556,17 +557,22 @@ namespace NetLab.Controllers
             var ordenBl = new IngresoResultadosBl();
             var orden = ordenBl.DatosOrden(id);
             var idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento;
-            var examenes = ordenBl.ExamenesResultadosAnalito(id, idOrdenExamen, idArea, Logueado.idUsuario, orden.EdadAnios, orden.Genero, idEstablecimiento);
+            var examenes = new List<OrdenExamenResultadosVd>();
+            examenes = ordenBl.ExamenesResultadosAnalito(id, idOrdenExamen, idArea, Logueado.idUsuario, orden.EdadAnios, orden.Genero, idEstablecimiento);
             var fechaColeccion = DateTime.MinValue;
             Session["idGenero"] = orden.Genero.ToString();
 
-            foreach (var item in examenes)
+            if (examenes.Any())
             {
-                if (fechaColeccion < item.Muestra.fechaColeccion)
+                foreach (var item in examenes)
                 {
-                    fechaColeccion = item.Muestra.fechaColeccion;
+                    if (fechaColeccion < item.Muestra.fechaColeccion)
+                    {
+                        fechaColeccion = item.Muestra.fechaColeccion;
+                    }
                 }
             }
+
             ViewBag.examenes = examenes;
             ViewBag.EESSSeleccionado = EstablecimientoSeleccionado.IdEstablecimiento;
             return PartialView("IngresarResultados", orden);
@@ -665,7 +671,7 @@ namespace NetLab.Controllers
 
             for (var i = 0; i < ordenExamen.Length; i++)
             {
-               
+
                 if (!(estatusOrdenExamen[i] == 10 || estatusOrdenExamen[i] == 11))
                 {
                     //disabledCount = disabledCount + 1;
@@ -697,7 +703,7 @@ namespace NetLab.Controllers
                         {
                             observacionGeneral = "Resultado no concluyente. Se solicita nuevo envío de muestra para repetir la prueba";
                         }
-                        
+
                         var analito = new OrdenResultadoAnalito
                         {
                             idOrdenResultadoAnalisis = item.Key,
@@ -905,7 +911,7 @@ namespace NetLab.Controllers
             //OrdenMuestraDal examenDal = new OrdenMuestraDal();
             //ViewBag.idOrdenAnalista = idOrden;
             //var ordenExamenListAgregados = new ExamenDal().GetExamenesByIdEnfermedad()
-                //OrdenExamenByOrden(idOrden);
+            //OrdenExamenByOrden(idOrden);
             //var ordenExamen = ordenExamenListAgregados.Last();
 
             ViewBag.valueLaboratorioPreSeleccionada = EstablecimientoSeleccionado.IdEstablecimiento;
@@ -1836,8 +1842,8 @@ namespace NetLab.Controllers
                 {
                     ruta = retornaRutaFicha(file);
                 }
-            }           
-            
+            }
+
             byte[] fileBytes = System.IO.File.ReadAllBytes(ruta);
             string fileName = file.Trim() + ".pdf";
             return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, fileName);
@@ -1845,9 +1851,10 @@ namespace NetLab.Controllers
 
         public bool ValidaFicha(string ficha)
         {
-            return String.IsNullOrEmpty(retornaRutaFicha(ficha)) ? false : true;            
+            return String.IsNullOrEmpty(retornaRutaFicha(ficha)) ? false : true;
         }
-        public string retornaRutaFicha(string Ficha) {
+        public string retornaRutaFicha(string Ficha)
+        {
             string ruta = string.Empty;
             string[] Rutas = {@"\\10.120.12.60\reposit$\",@"\\10.120.12.60\Reposit202101\",@"\\10.120.12.60\Reposit202102\",@"\\10.120.12.60\Reposit202103\",
               @"\\10.120.12.60\Reposit202104\",@"\\10.120.12.60\Reposit202105\",@"\\10.120.12.60\Reposit202106\",@"\\10.120.12.60\Reposit202107\",
@@ -2195,7 +2202,7 @@ namespace NetLab.Controllers
             }
             catch (Exception ex)
             {
-                val = ex.Message;                
+                val = ex.Message;
             }
 
             return val;

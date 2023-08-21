@@ -827,7 +827,7 @@ namespace NetLab.Controllers
             var data = Request.Params["data[q]"];
             //ILaboratorioBl laboratorioBl = new LaboratorioBl();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(data, ((Usuario)Session["UsuarioLogin"]).idUsuario);
-            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
             laboratorioList = string.IsNullOrWhiteSpace(data) ? laboratorioList : laboratorioList.Where(x => x.NombreEstablecimiento.ToLower().Contains(data.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(data.Trim().ToLower())).ToList();
 
             var resultado = "{\"q\":\"" + data + "\",\"results\":[";

@@ -573,7 +573,7 @@ namespace NetLab.Controllers
             //var listaEstablecimientos = Session["loginEstablecimientoList"] as List<Establecimiento>;
             //establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario, listaEstablecimientos);
             //establecimientoList = establecimientoBl.GetEstablecimientosByTextoBusqueda(Prefix, 1);
-            var laboratorioList = StaticCache.ObtenerLaboratorios();
+            var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
             var filtrados = laboratorioList.Where(x => (x.IdLabIns == 0 || x.IdLabIns == 2) && x.NombreEstablecimiento.ToLower().Contains(Prefix.ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.ToLower()));
 
             if (filtrados.Any())

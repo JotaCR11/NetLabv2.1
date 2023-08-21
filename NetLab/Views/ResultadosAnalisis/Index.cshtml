@@ -188,6 +188,8 @@
         <table class="table table-responsive table-bordered" id="dtResultados">
             <thead>
                 <tr>
+                    <th>Dias Máx.</th>
+                    <th>Tiempo(dias)</th>
                     <th>
                         Ficha
                     </th>
@@ -270,6 +272,27 @@
 
 
                 <tr>
+                    <td>
+                        @item.catalogo
+                    </td>
+                    <td>
+                        @{
+                            int index1 = item.diastranscurridos.IndexOf('-');
+                            var valor = item.diastranscurridos.Substring(0, string.IsNullOrWhiteSpace(index1.ToString()) ? 0 : index1);
+                        }
+                        @if (item.diastranscurridos.Contains("Rojo"))
+                        {
+                            <img src="~/img/Semaforo-Rojo.png" style="width:30px;height:30px;" title='@valor' />
+                        }
+                        @if (item.diastranscurridos.Contains("Amarillo"))
+                        {
+                            <img src="~/img/Semaforo-Amarillo.png" style="width:30px;height:30px;" title='@valor' />
+                        }
+                        @if (item.diastranscurridos.Contains("Verde"))
+                        {
+                            <img src="~/img/Semaforo-Verde.png" style="width:30px;height:30px;" title='@valor' />
+                        }
+                    </td>
                     <td>
                         <a href="#" data-file="@item.codigoMuestra" class="lnkForm ficha">
                             <img src="~/img/imgPdf.gif" />
@@ -392,9 +415,9 @@
 
                     <td>
                         @*@if (item.idEnfermedad != 1005634)
-                        {
-                            @item.nroOficio
-                        }*@
+            {
+                @item.nroOficio
+            }*@
                         @item.nroOficio
                     </td>
 
@@ -440,12 +463,12 @@
 
                             <div class="alert alert-danger" role="alert">
                                 @*Por favor agregar el examen de la orden @item.codigoOrden. Click en el siguiente enlace para editar orden:
-                                    @Html.ActionLink("Registrar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-warning btn-sm btnShowPopupEditarEnfermedadExamen", id = item.idOrden })
-                                    <input type="hidden" id="idPage" value="RomINS" />
+                    @Html.ActionLink("Registrar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-warning btn-sm btnShowPopupEditarEnfermedadExamen", id = item.idOrden })
+                    <input type="hidden" id="idPage" value="RomINS" />
 
-                                    @Html.ActionLink("Completar Registro Examen", "ShowPopupNuevoEnfermedadExamenSinEx", "ResultadosAnalisis",
-                                    new { id = item.idOrden, idOrdenExamen = item.idOrdenExamen },
-                                    new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden, idOrdenExamen = item.idOrdenExamen })
+                    @Html.ActionLink("Completar Registro Examen", "ShowPopupNuevoEnfermedadExamenSinEx", "ResultadosAnalisis",
+                    new { id = item.idOrden, idOrdenExamen = item.idOrdenExamen },
+                    new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden, idOrdenExamen = item.idOrdenExamen })
 
                                 *@
 

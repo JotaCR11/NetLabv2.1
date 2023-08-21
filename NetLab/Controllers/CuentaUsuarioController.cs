@@ -79,7 +79,7 @@ namespace NetLab.Controllers
 
         public JsonResult GetEstablecimientos(string Prefix)
         {
-            var establecimientoList = App_Code.StaticCache.ObtenerLaboratorios();
+            var establecimientoList = App_Code.StaticCache.ObtenerLaboratoriosFiltrado();
             var laboratorioEnumerable = establecimientoList.Where(x => x.NombreEstablecimiento.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower()));
             return Json(laboratorioEnumerable, JsonRequestBehavior.AllowGet);
         }

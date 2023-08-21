@@ -19,7 +19,7 @@ namespace NetLab.Controllers
         {
             int labVirusResp = 995;
             ViewBag.LabVirusRespId = labVirusResp;
-            ViewBag.LabVirusRespNombre = StaticCache.ObtenerLaboratorios().FirstOrDefault(x => x.IdEstablecimiento == 995).Nombre;
+            ViewBag.LabVirusRespNombre = StaticCache.ObtenerLaboratoriosFiltrado().FirstOrDefault(x => x.IdEstablecimiento == 995).Nombre;
             return View();
         }
 
