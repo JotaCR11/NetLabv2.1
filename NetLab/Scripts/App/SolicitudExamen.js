@@ -594,24 +594,30 @@ function validaDatos(id) {
                                 }
                             }
                         }
-                        else {
-                            if (listaValidaDatos[j].tipoOperador == 'menor') {
-                                if (restaFechas(lstExamen[i].fechaResultado, ObtenerFechaHoy()) < listaValidaDatos[j].valorDato) {
-                                    mensaje += listaValidaDatos[j].mensaje + " para la muestra " + lstExamen[i].codigoMuestra + "\n";
-                                }
-                            } else if (listaValidaDatos[j].tipoOperador == 'mayor') {
-                                if (restaFechas(lstExamen[i].fechaResultado, ObtenerFechaHoy()) > listaValidaDatos[j].valorDato) {
-                                    mensaje += listaValidaDatos[j].mensaje + " para la muestra " + lstExamen[i].codigoMuestra + "\n";
-                                }
-                            }
-                            else {
-                                if (restaFechas(lstExamen[i].fechaResultado, ObtenerFechaHoy()) == listaValidaDatos[j].valorDato) {
-                                    mensaje += listaValidaDatos[j].mensaje + " para la muestra " + lstExamen[i].codigoMuestra + "\n";
-                                }
-                            }
-                        }
+                        //else {
+                        //    if (listaValidaDatos[j].tipoOperador == 'menor') {
+                        //        if (restaFechas(lstExamen[i].fechaResultado, ObtenerFechaHoy()) < listaValidaDatos[j].valorDato) {
+                        //            mensaje += listaValidaDatos[j].mensaje + " para la muestra " + lstExamen[i].codigoMuestra + "\n";
+                        //        }
+                        //    } else if (listaValidaDatos[j].tipoOperador == 'mayor') {
+                        //        if (restaFechas(lstExamen[i].fechaResultado, ObtenerFechaHoy()) > listaValidaDatos[j].valorDato) {
+                        //            mensaje += listaValidaDatos[j].mensaje + " para la muestra " + lstExamen[i].codigoMuestra + "\n";
+                        //        }
+                        //    }
+                        //    else {
+                        //        if (restaFechas(lstExamen[i].fechaResultado, ObtenerFechaHoy()) == listaValidaDatos[j].valorDato) {
+                        //            mensaje += listaValidaDatos[j].mensaje + " para la muestra " + lstExamen[i].codigoMuestra + "\n";
+                        //        }
+                        //    }
+                        //}
                     }
                 }
+
+                var diferenciaFechas = restaFechas(lstExamen[1].fechaResultado, lstExamen[0].fechaResultado);
+                if (diferenciaFechas < 42 || diferenciaFechas > 56) {
+                    mensaje += listaValidaDatos[3].mensaje;
+                }
+
             }
             else {
                 mensaje = 'No cumple con requisitos de dos mediciones para la generar la solicitud.'

@@ -401,7 +401,7 @@ $(document).ready(function () {
             minTermLength: 3,
             afterTypeDelay: 100,
             cache: false,
-            url: URL_BASE + "Orden/GetExamenes?genero=3&idenfermedad=" + $("#idEnfermedad").val()
+            url: URL_BASE + "Orden/GetExamenes?genero=3&idenfermedad=" + $("#idEnfermedad").val() + "&tipo=consulta"
         }, {
             loadingImg: URL_BASE + "Content/images/loading.gif"
         }, { placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias" });
