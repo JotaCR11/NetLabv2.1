@@ -36,7 +36,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                     minTermLength: 3,
                     afterTypeDelay: 300,
                     cache: false,
-                    url: URL_BASE + "Orden/GetExamenes?genero=" + paciente_genero + "&idenfermedad=" + idEnfermedad
+                    url: URL_BASE + "Orden/GetExamenes?genero=" + paciente_genero + "&idenfermedad=" + idEnfermedad + "&tipo=registro"
                 }, {
                     loadingImg: URL_BASE + "Content/images/loading.gif"
                 }, {

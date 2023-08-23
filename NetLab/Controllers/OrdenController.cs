@@ -2128,7 +2128,7 @@ namespace NetLab.Controllers
         /// <param name="genero"></param>
         /// <param name="idlab"></param>
         /// <returns></returns>
-        public String GetExamenes(int genero, int idenfermedad)
+        public String GetExamenes(int genero, int idenfermedad, string tipo=null)
         {
             String data = this.Request.Params["data[q]"];
 
@@ -2136,6 +2136,9 @@ namespace NetLab.Controllers
             //List<Examen> examenList = examenBl.GetExamenesByIdLaboratorio(idenfermedad, genero, data);
             var examenList = ObtenerExamenes(genero, idenfermedad);
             examenList = string.IsNullOrWhiteSpace(data) ? examenList : examenList.Where(x => x.nombre.ToLower().Contains(data.Trim().ToLower())).ToList();
+
+            examenList = (tipo == "consulta") ? examenList.Where(e => e.Estado > 0).ToList() : examenList.Where(e => e.Estado == 1).ToList();
+
             //No debe agregar MGIT desde el ROM externo
             //No debe agregar COVID SEROPREVALENCIA desde el ROM externo
             if (EstablecimientoSeleccionado.IdEstablecimiento != 991)
