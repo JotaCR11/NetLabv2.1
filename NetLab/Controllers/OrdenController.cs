@@ -2148,7 +2148,7 @@ namespace NetLab.Controllers
                 examenList = examenList.Where(e => e.idExamenAgrupado != 20 && e.idExamenAgrupado != 11).ToList();
             }
 
-            string resultado = "{\"q\":\"" + data + "\",\"results\":[";
+            string resultado = "{\"q\":\"" + data + "\",\"results\":["; 
 
             Boolean existeEnfermedad = false;
 

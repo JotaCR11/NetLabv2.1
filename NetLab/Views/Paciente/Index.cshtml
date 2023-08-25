@@ -13,6 +13,7 @@
     ViewBag.Title = "Mantenimiento de Pacientes";
     Layout = "~/Views/Shared/_Layout.cshtml";
     var reniec = ViewBag.reniec;
+    bool recpcionTBC = (bool)ViewBag.MostrarNuevaOrdenTB;
 }
 <style>
     #CodigoUnicoOrigen.ui-autocomplete-loading {
@@ -125,7 +126,7 @@
                     Fecha de Nacimiento
                 </th>
                 <th>Nueva Orden</th>
-                @if (ViewBag.MostrarNuevaOrdenTB)
+                @if (recpcionTBC)
                 {
                     <th>Nueva Orden TBC</th>
                 }
@@ -174,7 +175,7 @@
                         <td>
                             @Html.ActionLink(" Recepción", "Crear", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
                         </td>
-                        if (ViewBag.MostrarNuevaOrdenTB)
+                        if (recpcionTBC)
                         {
                             <td>1
                                 @Html.ActionLink(" Recepción TBC", "CrearTBC", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
@@ -192,7 +193,7 @@
                         <td>
                             @Html.ActionLink(" Recepción", "New", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno, tipoRegistro = "1", recepcionTbc = false }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
                         </td>
-                        if (ViewBag.MostrarNuevaOrdenTB)
+                        if (recpcionTBC)
                         {
                             <td>
                                 @Html.ActionLink(" Recepción TBC", "New", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno, tipoRegistro = "1", recepcionTbc = true }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
