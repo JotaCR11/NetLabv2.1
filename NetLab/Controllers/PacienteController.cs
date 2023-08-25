@@ -137,6 +137,7 @@ namespace NetLab.Controllers
 
             ViewBag.MostrarPlantillas = false;
             ViewBag.ficha = (ficha) ? "1" : "0";
+            ViewBag.MostrarNuevaOrdenTB = false;
             return actionResult;
         }
         /// <summary>

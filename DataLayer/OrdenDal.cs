@@ -93,7 +93,7 @@ namespace DataLayer
         /// <returns></returns>
         public void InsertOrdenVerificador(string datos, int idUsuario, int idEstablecimiento, int idProyecto, string otrocampo, string nroOficio)
         {
-            var objCommand2 = GetSqlCommand("pNLI_InsertarNuevoExamenVerificador");
+            var objCommand2 = GetSqlCommand("pNLI_InsertarNuevoExamenVerificador_2");
             InputParameterAdd.Varchar(objCommand2, "Lista", datos);
             InputParameterAdd.Int(objCommand2, "idUsuario", idUsuario);
             InputParameterAdd.Int(objCommand2, "idEstablecimiento", idEstablecimiento);
@@ -116,7 +116,7 @@ namespace DataLayer
         /// <returns></returns>
         public void InsertOrdenAnalista(string datos, int idUsuario, int idEstablecimiento)
         {
-            var objCommand2 = GetSqlCommand("pNLI_InsertarNuevoExamenAnalista");
+            var objCommand2 = GetSqlCommand("pNLI_InsertarNuevoExamenAnalista_2");
             InputParameterAdd.Varchar(objCommand2, "Lista", datos);
             InputParameterAdd.Int(objCommand2, "idUsuario", idUsuario);
             InputParameterAdd.Int(objCommand2, "idEstablecimiento", idEstablecimiento);
