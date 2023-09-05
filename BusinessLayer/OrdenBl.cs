@@ -936,11 +936,11 @@ namespace BusinessLayer
         /// </summary>
         /// <param name="idOrden"></param>
         /// <param name="nroOficio"></param>
-        public void UpdateNumeroOficio(Orden _orden)
+        public void UpdateNumeroOficio(Orden _orden, Guid idOrdenMuestraRecepcion)
         {
             using (var ordenDAL = new OrdenDal())
             {
-                ordenDAL.UpdateNumeroOficio(_orden);
+                ordenDAL.UpdateNumeroOficio(_orden, idOrdenMuestraRecepcion);
             }
         }
 

@@ -319,7 +319,7 @@
                 </tr>
                 <tr>
                     <td colspan="2" style="max-width:300px!important;"><b>INHIBIDORES DE LA PROTEASA (IP)</b></td>
-                    <td colspan="2" style="max-width:300px!important;"><b>INHIBIDORES NUCLEOSIDOS DE LA TRANSCRIPTASA RESERVA (INTR)</b></td>
+                    <td colspan="2" style="max-width:300px!important;"><b>INHIBIDORES NUCLEOSIDOS DE LA TRANSCRIPTASA REVERSA (INTR)</b></td>
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902 || p.IdAnalitoOpcionResultado == 3157))
                     {
                         <td colspan="2" style="max-width:300px!important;">INDETERMINADO</td>
@@ -502,7 +502,7 @@
                 <tr>
                     <td>SAQUINAVIR (SQV/r)</td>
                     <td>@examenes[0].ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == "2780" || p.IdAnalitoOpcionParent == "3035").Glosa.Replace(",", ", ").Replace(";", "; ")</td>
-                    <td colspan="2"><b>INHIBIDORES NO NUCLEOSIDOS TRANSCRIPTASA RESERVA (INNTR)</b></td>
+                    <td colspan="2"><b>INHIBIDORES NO NUCLEOSIDOS TRANSCRIPTASA REVERSA (INNTR)</b></td>
                     @if (examenes[0].ListJsResultados.Any(p => p.IdAnalitoOpcionResultado == 2902 || p.IdAnalitoOpcionResultado == 3157 || p.IdAnalitoOpcionResultado == 2903 || p.IdAnalitoOpcionResultado == 3158))
                     {
                         <td></td>
