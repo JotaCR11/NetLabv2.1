@@ -559,7 +559,11 @@ namespace NetLab.Controllers
             //Autor : Juan Muga 
             //Descricpion : Registro/Modificacion de campo Nro Oficio por el ROM.
             //Fecha: 26/09/2017
-            new OrdenBl().UpdateNumeroOficio(_orden);
+
+            for (int i = 0; i < idOrdenRecepcion.Length; i++)
+            {
+                new OrdenBl().UpdateNumeroOficio(_orden, Guid.Parse(idOrdenRecepcion[i]));
+            }
 
             return totalMuestrasInvalidas + "_" + id + "_" + generoOrden + "_" + idLaboratorioRecepcion + "_" + totalMuestrasxRecepcion + "_" + totalMuestrasValidas + "_" + totalMuestras;
         }

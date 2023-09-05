@@ -2050,7 +2050,7 @@ namespace DataLayer
         /// </summary>
         /// <param name="idOrden"></param>
         /// <param name="nroOficio"></param>
-        public void UpdateNumeroOficio(Orden _orden)
+        public void UpdateNumeroOficio(Orden _orden, Guid idOrdenMuestraRecepcion)
         {
             try
             {
@@ -2060,6 +2060,7 @@ namespace DataLayer
                 InputParameterAdd.Int(objCommand, "idestablecimientoEnvio", _orden.idEstablecimientoEnvio);
                 //InputParameterAdd.DateTime(objCommand, "fechaIngresoRom", _orden.fechaIngresoINS); No es necesario, para el registro se tomará la fecha de recepcion en Rom
                 InputParameterAdd.DateTime(objCommand, "fechaReevaluacionFicha", _orden.fechaReevaluacionFicha);
+                InputParameterAdd.Guid(objCommand, "idOrdenMuestraRecepcion", idOrdenMuestraRecepcion);
                 ExecuteNonQuery(objCommand);
             }
             catch (Exception ex)
