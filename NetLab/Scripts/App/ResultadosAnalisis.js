@@ -2324,67 +2324,17 @@ function RegistrarExamen(idOrden, idOrdenExamen) {
                     $("#hddidCompletarExamen").val(i.item.value);
                     $("#CompletarExamen").val(i.item.label);
                     //
-
-                    $.ajax({
-                        url: URL_BASE + "Orden/GetTiposMuestraByIdExamen?idExamen=" + i.item.value,
-                        cache: false,
-                        method: "GET"
-                    }).done(function (msg) {
-                        //$("#dvTipoMuestra").html(msg);
-                        $("#idTipoMuestraCompletar").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias con el texto" });
-                    })
-                    //$("#TipoMuestraCompletar").autocomplete({
-                    //    appendTo: $("#IngresarExamen"),
-                    //    source: function (request, response) {
-                    //        $.ajax({
-                    //            url: "Orden/GetTiposMuestraByIdExamen?idExamen=" + i.item.value,
-                    //            type: "POST",
-                    //            dataType: "json",
-                    //            contentType: "application/json; charset=utf-8",
-                    //            success: function (data) {
-                    //                response($.map(data, function (item) {
-                    //                    return { label: item.descripcion, value: item.idExamen };
-                    //                }));
-                    //            }
-                    //        });
-                    //    },
-                    //    select: function (e, i) {
-                    //        e.preventDefault();
-                    //        $("#hddidTipoMuestraCompletar").val(i.item.value);
-                    //        $("#TipoMuestraCompletar").val(i.item.label);
-                    //        //
-                    //    },
-                    //    minLength: 1
-                    //});
-                },
-                minLength: 1
+                    $('#idTipoMuestraCompletar').empty();
+                    $.getJSON(URL_BASE + "Orden/GetTipoMuestrasPorExamen?idExamen=" + i.item.value, function (data) {
+                        $.each(data, function (index, value) {
+                            console.log(value.idTipoMuestra);
+                            console.log(value.nombre);
+                            $('#idTipoMuestraCompletar').append('<option value="' + value.idTipoMuestra + '">' + value.nombre + '</option>');
+                        });
+                    });
+                }
             });
-
-            //$("#idExamenCompletar").ajaxChosen({
-            //    dataType: "json",
-            //    type: "POST",
-            //    minTermLength: 3,
-            //    afterTypeDelay: 300,
-            //    cache: false,
-            //    url: URL_BASE + "Orden/GetExamenOrdenEnfermedad?idOrden=" + idOrden + "&idEnfermedad=" + $('#hddidEnfermedad').val()
-            //}, {
-            //    loadingImg: URL_BASE + "Content/images/loading.gif"
-            //}, {
-            //    placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias"
-            //}).
-            //    change(function () {
-
-            //        idExamen = $("#idExamenCompletar").val();
-            //        $.ajax({
-            //            url: URL_BASE + "Orden/GetTiposMuestraByIdExamen?idExamen=" + idExamen,
-            //            cache: false,
-            //            method: "GET"
-            //        }).done(function (msg) {
-            //            $("#idTipoMuestraCompletar").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias con el texto" });
-            //        })
-            //    });
-
-            $("#idTipoMuestraCompletar").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias" });
+            
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.log(XMLHttpRequest);
@@ -2392,12 +2342,12 @@ function RegistrarExamen(idOrden, idOrdenExamen) {
     });
 }
 function btnCompletarRegistroExamen() {
-    console.log($("#idExamenCompletar").val());
+    console.log($("#hddidCompletarExamen").val());
     console.log($("#idTipoMuestraCompletar").val());
     console.log($("#hddidOrden").val());
     console.log($("#hddidOrdenExamen").val());
 
-    var idExamen = $("#idExamenCompletar").val();
+    var idExamen = $("#hddidCompletarExamen").val();
     var idTipoMuestra = $("#idTipoMuestraCompletar").val();
     var hddidOrden = $("#hddidOrden").val();
     var hddidOrdenExamen = $("#hddidOrdenExamen").val();

@@ -22,18 +22,14 @@
         <div class="ui-autocomplete1 col-md-6">
             @Html.TextBox("CompletarExamen", "", new { @class = "form-control" })
             @Html.Hidden("hddidCompletarExamen")
-            @*<select id="idExamenCompletar" name="idExamenCompletar" class="form-control input-sm" required>
-            </select>*@
         </div>
     </div>
     <div class="divRow">
         <div style="clear: both; float: left">
             @Html.Label("Tipo de Muestra:", htmlAttributes: new { @class = "labelPopup" })
         </div>
-        <div class="form-control">
-            @*@Html.TextBox("TipoMuestraCompletar", "", new { @class = "form-control" })
-            @Html.Hidden("hddidTipoMuestraCompletar")*@
-            <select id="idTipoMuestraCompletar" name="idTipoMuestraCompletar"  class="form-control" required>
+        <div class="col-md-6">
+            <select id="idTipoMuestraCompletar" name="idTipoMuestraCompletar"  class="form-control input-sm"  required>
             </select>
         </div>
     </div>
