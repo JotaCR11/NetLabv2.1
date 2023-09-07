@@ -85,6 +85,7 @@ namespace NetLab.Controllers
             ViewBag.ExamenFiltro = string.Empty;
             ViewBag.idExamenFiltro = string.Empty;
             ViewBag.EESSSeleccionado = EstablecimientoSeleccionado.IdEstablecimiento;
+            
             return View(new List<OrdenIngresarResultadoVd>());
         }
         /// <summary>
@@ -174,6 +175,10 @@ namespace NetLab.Controllers
                 ViewBag.ExamenFiltro = ExamenFiltro;
                 ViewBag.idExamenFiltro = hdnExamen;
                 ViewBag.EESSSeleccionado = idEstablecimientoLogin;
+
+                ViewBag.ExamenTemporal = ConfigurationManager.AppSettings["ExamenTemporal"];
+
+
                 if (!string.IsNullOrEmpty(codigoOrden))
                 {
                     ViewBag.estadoResultado = string.IsNullOrEmpty(codigoOrden) ? estadoResultadoF.ToString() : estadoResultado.ToString();

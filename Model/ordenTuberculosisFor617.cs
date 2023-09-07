@@ -59,6 +59,7 @@ namespace Model
         {
             List<SelectListItem> ListaResistencia = new List<SelectListItem>();
 
+            ListaResistencia.Add(new SelectListItem { Text = "-", Value = "-" });
             ListaResistencia.Add(new SelectListItem { Text = "MDR", Value = "MDR" });
             ListaResistencia.Add(new SelectListItem { Text = "INH-R", Value = "INH-R" });
             ListaResistencia.Add(new SelectListItem { Text = "RIF-R", Value = "RIF-R" });
@@ -69,6 +70,7 @@ namespace Model
         public List<SelectListItem> ListaCriterioRechazo()
         {         
             List<SelectListItem> ListaCriterioRechazo = new List<SelectListItem>();
+            ListaCriterioRechazo.Add(new SelectListItem { Text = "-", Value = "-" });
             ListaCriterioRechazo.Add(new SelectListItem { Text = "> 45 DÍAS", Value = "> 45 DÍAS" });
             ListaCriterioRechazo.Add(new SelectListItem { Text = "< 21 DÍAS", Value = "< 21 DÍAS" });
             ListaCriterioRechazo.Add(new SelectListItem { Text = "COLONIAS CONTAMINADAS", Value = "COLONIAS CONTAMINADAS" });
@@ -86,6 +88,7 @@ namespace Model
         public List<SelectListItem> ListaResultadoEvaluacion()
         {
             List<SelectListItem> ListaResultadoEvaluacion = new List<SelectListItem>();
+            ListaResultadoEvaluacion.Add(new SelectListItem { Text = "-", Value = "-" });
             ListaResultadoEvaluacion.Add(new SelectListItem { Text = "ACEPTABLE", Value = "ACEPTABLE" });
             ListaResultadoEvaluacion.Add(new SelectListItem { Text = "RECHAZO", Value = "RECHAZO" });
             ListaResultadoEvaluacion.Add(new SelectListItem { Text = "DUPLICIDAD", Value = "DUPLICIDAD" });
@@ -95,6 +98,7 @@ namespace Model
         {
             List<SelectListItem> ListaTipoMuestra = new List<SelectListItem>();
 
+            ListaTipoMuestra.Add(new SelectListItem { Text = "-", Value = "-" });
             ListaTipoMuestra.Add(new SelectListItem { Text = "Cultivo Solido", Value = "Cultivo Solido" });
             ListaTipoMuestra.Add(new SelectListItem { Text = "Cultivo Liquido", Value = "Cultivo Liquido" });
             ListaTipoMuestra.Add(new SelectListItem { Text = "Esputo", Value = "Esputo" });
@@ -104,6 +108,7 @@ namespace Model
         public List<SelectListItem> ListaExamen()
         {
             List<SelectListItem> ListaExamen = new List<SelectListItem>();
+            ListaExamen.Add(new SelectListItem { Text = "-", Value = "-" });
             ListaExamen.Add(new SelectListItem { Text = "LPA1", Value = "LPA1" });
             ListaExamen.Add(new SelectListItem { Text = "LPA2", Value = "LPA2" });
             ListaExamen.Add(new SelectListItem { Text = "MODS", Value = "MODS" });
