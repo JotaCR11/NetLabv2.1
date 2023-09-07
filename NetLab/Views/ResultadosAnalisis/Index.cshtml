@@ -415,9 +415,9 @@
 
                     <td>
                         @*@if (item.idEnfermedad != 1005634)
-            {
-                @item.nroOficio
-            }*@
+                            {
+                                @item.nroOficio
+                            }*@
                         @item.nroOficio
                     </td>
 
@@ -463,12 +463,12 @@
 
                             <div class="alert alert-danger" role="alert">
                                 @*Por favor agregar el examen de la orden @item.codigoOrden. Click en el siguiente enlace para editar orden:
-                    @Html.ActionLink("Registrar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-warning btn-sm btnShowPopupEditarEnfermedadExamen", id = item.idOrden })
-                    <input type="hidden" id="idPage" value="RomINS" />
+                                    @Html.ActionLink("Registrar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-warning btn-sm btnShowPopupEditarEnfermedadExamen", id = item.idOrden })
+                                    <input type="hidden" id="idPage" value="RomINS" />
 
-                    @Html.ActionLink("Completar Registro Examen", "ShowPopupNuevoEnfermedadExamenSinEx", "ResultadosAnalisis",
-                    new { id = item.idOrden, idOrdenExamen = item.idOrdenExamen },
-                    new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden, idOrdenExamen = item.idOrdenExamen })
+                                    @Html.ActionLink("Completar Registro Examen", "ShowPopupNuevoEnfermedadExamenSinEx", "ResultadosAnalisis",
+                                    new { id = item.idOrden, idOrdenExamen = item.idOrdenExamen },
+                                    new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden, idOrdenExamen = item.idOrdenExamen })
 
                                 *@
 

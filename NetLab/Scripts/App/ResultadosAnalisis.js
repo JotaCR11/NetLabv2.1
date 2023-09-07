@@ -87,6 +87,7 @@ $(document).ready(function () {
     $("#datepickerHasta").kendoDatePicker({
         culture: "es-PE"
     });
+
     $("#btnCargaExcel").on("click", function (e) {
         e.preventDefault();
         var url = URL_BASE + "ResultadosAnalisis/CargaResultadoMasivo";
@@ -1828,7 +1829,7 @@ $("body #dialog-edit, body #IngresarResultado").on("change", ".classSelect", fun
     var campoPadre = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == campoSeleccionado.IdAnalitoOpcionResultado.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
     debugger;
     var todosloshijos = campos.filter(v => v.IdAnalitoOpcionParent.toString().trim() == campoPadre.IdAnalitoOpcionParent.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
-        $.each(todosloshijos, function (i, item) {
+    $.each(todosloshijos, function (i, item) {
         if (item.IdAnalitoOpcionResultado.toString().trim() != campoSeleccionado.IdAnalitoOpcionResultado.toString().trim()) {
             var divId = "hijosde" + item.IdAnalitoOpcionResultado.toString().trim();
             divId = divId.trim();
@@ -2303,33 +2304,37 @@ function RegistrarExamen(idOrden, idOrdenExamen) {
         success: function (result) {
             $('#DatoMuestraIngresarExamen').html(result);
 
-            $("#idExamen").ajaxChosen({
-                dataType: "json",
-                type: "POST",
-                minTermLength: 3,
-                afterTypeDelay: 300,
-                cache: false,
-                url: URL_BASE + "Orden/GetExamenesByTipoMuestra?idOrden=" + idOrden + "&idEnfermedad=" + $('#hddidEnfermedad').val()
-            }, {
-                loadingImg: URL_BASE + "Content/images/loading.gif"
-            }, {
-                placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias"
-            }).
-                change(function () {
-
-                    idExamen = $("#idExamen").val();
+            $("#CompletarExamen").autocomplete({
+                appendTo: $("#IngresarExamen"),
+                source: function (request, response) {
                     $.ajax({
-                        url: URL_BASE + "Orden/GetTiposMuestraByIdExamen?idExamen=" + idExamen,
-                        cache: false,
-                        method: "GET"
-                    }).done(function (msg) {
-                        $("#dvPopupTipoMuestra").html(msg);
-                        $("#idTipoMuestra").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias con el texto" });
-                    })
-                });
-
-            $("#idExamen").chosen({ placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias" });
-            $("#idTipoMuestra").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias" });
+                        url: "Orden/GetExamenOrdenEnfermedad?idOrden=" + idOrden + "&data=" + request.term + "&idEnfermedad=" + $('#hddidEnfermedad').val(),
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item.descripcion, value: item.idExamen };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#hddidCompletarExamen").val(i.item.value);
+                    $("#CompletarExamen").val(i.item.label);
+                    //
+                    $('#idTipoMuestraCompletar').empty();
+                    $.getJSON(URL_BASE + "Orden/GetTipoMuestrasPorExamen?idExamen=" + i.item.value, function (data) {
+                        $.each(data, function (index, value) {
+                            console.log(value.idTipoMuestra);
+                            console.log(value.nombre);
+                            $('#idTipoMuestraCompletar').append('<option value="' + value.idTipoMuestra + '">' + value.nombre + '</option>');
+                        });
+                    });
+                }
+            });
+            
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.log(XMLHttpRequest);
@@ -2337,13 +2342,13 @@ function RegistrarExamen(idOrden, idOrdenExamen) {
     });
 }
 function btnCompletarRegistroExamen() {
-    console.log($("#idExamen").val());
-    console.log($("#idTipoMuestra").val());
+    console.log($("#hddidCompletarExamen").val());
+    console.log($("#idTipoMuestraCompletar").val());
     console.log($("#hddidOrden").val());
     console.log($("#hddidOrdenExamen").val());
 
-    var idExamen = $("#idExamen").val();
-    var idTipoMuestra = $("#idTipoMuestra").val();
+    var idExamen = $("#hddidCompletarExamen").val();
+    var idTipoMuestra = $("#idTipoMuestraCompletar").val();
     var hddidOrden = $("#hddidOrden").val();
     var hddidOrdenExamen = $("#hddidOrdenExamen").val();
 
@@ -2381,17 +2386,17 @@ function btnCompletarRegistroExamen() {
                             error: function (XMLHttpRequest, textStatus, errorThrown) {
                                 console.log(XMLHttpRequest);
                             }
-                        });  
+                        });
                 }
             }
         }
     }
 
 
-    
+
 }
 
-function MostrarNroColonias(nombreExamen,codigoOrden, idOrdenExamen ) {
+function MostrarNroColonias(nombreExamen, codigoOrden, idOrdenExamen) {
     $('#modalidOrdenExamen').val(idOrdenExamen);
     $('#modalcodigoOrden').val(codigoOrden);
 

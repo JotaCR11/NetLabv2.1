@@ -331,7 +331,7 @@ namespace NetLab.Controllers
                 return Json(laboratorioList, JsonRequestBehavior.AllowGet);
             }
             if ((TipoRegistroOrden)Session["tipoRegistro"] == TipoRegistroOrden.ORDEN_RECEPCION && (EstablecimientoSeleccionado.IdEstablecimiento == 991 || EstablecimientoSeleccionado.IdEstablecimiento == 23638))
-            {                
+            {
                 Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns == 1 && p.idEnfermedad == idEnfermedadSeleccionado).ToList();
                 laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1 && p.idEnfermedad == idEnfermedadSeleccionado).ToList();
                 return Json(laboratorioList, JsonRequestBehavior.AllowGet);
@@ -751,7 +751,7 @@ namespace NetLab.Controllers
                 var ordenDal = new OrdenDal();
                 var nroMuestra = 0;
                 string idPaciente = Session["idPaciente"].ToString();
-                
+
                 nroMuestra = ordenDal.GetNumeroExamenByMuestra(Guid.Parse(idPaciente), idEnfermedad, idTipoMuestra, Guid.Parse(idExamen));
                 ordenExamen.nroMuestra = nroMuestra;
                 ordenExamen.idPaciente = idPaciente;
@@ -2148,7 +2148,7 @@ namespace NetLab.Controllers
                 examenList = examenList.Where(e => e.idExamenAgrupado != 20 && e.idExamenAgrupado != 11).ToList();
             }
 
-            string resultado = "{\"q\":\"" + data + "\",\"results\":["; 
+            string resultado = "{\"q\":\"" + data + "\",\"results\":[";
 
             Boolean existeEnfermedad = false;
 
@@ -2527,7 +2527,7 @@ namespace NetLab.Controllers
                 //}
                 orden.dniEjecutor = Request.Form["dniEjecutorPr"];
                 orden.ejecutorPr = Request.Form["ejecutorPr"];
-                orden.establecimientoEjecutor = String.IsNullOrWhiteSpace(idEstablecimientoPr)? 0 : int.Parse(idEstablecimientoPr.ToString());
+                orden.establecimientoEjecutor = String.IsNullOrWhiteSpace(idEstablecimientoPr) ? 0 : int.Parse(idEstablecimientoPr.ToString());
                 lineaDeCorte = "set orden.ejecutorPr";
                 if (!string.IsNullOrEmpty(hddDatoEESSOrigen))
                 {
@@ -2939,13 +2939,13 @@ namespace NetLab.Controllers
                                 if (ordenDatoClinico.Dato.Sufijo == "HepatitisDCO")
                                 {
                                     ordenDatoClinico.Dato.Obligatorio = true;
-                                    if (ordenDatoClinico.Dato.IdTipo !=6 && ordenDatoClinico.ValorString.Trim() != "")
+                                    if (ordenDatoClinico.Dato.IdTipo != 6 && ordenDatoClinico.ValorString.Trim() != "")
                                     {
                                         formValue = "0";
                                     }
-                                }   
+                                }
                             }
-                                                                                 
+
                             //Juan Muga - inicio - 01/10/2018
                             //int Proyecto = Request.Form["Proyecto.IdProyecto"] == null ? 0 : int.Parse(Request.Form["Proyecto.IdProyecto"]);
                             //if (ordenDatoClinico.Dato.Obligatorio && String.IsNullOrEmpty(formValue) &&
@@ -3228,7 +3228,7 @@ namespace NetLab.Controllers
                             var correo = new EnvioCorreo();
                             string destinatario = usuario2.Correo;
                             string asunto = "Rechazo de muestra Neltab";
-                            string contenido = "Estimado(a) usuario: " + usuario2.Nombre + "\n" + "Se rechazó un examen con Código de Orden N° " + orden.codigoOrden + 
+                            string contenido = "Estimado(a) usuario: " + usuario2.Nombre + "\n" + "Se rechazó un examen con Código de Orden N° " + orden.codigoOrden +
                                 ", para mayor detalle revisar la bandeja de Muestras Rechazadas en Netlabv2";
 
                             //ugc2cnsp@gmail.com
@@ -4410,7 +4410,7 @@ namespace NetLab.Controllers
             var bl = new TipoMuestraBl();
             return Json(bl.GetTiposMuestraByIdExamen(Guid.Parse(idExamen)), JsonRequestBehavior.AllowGet);
         }
-        
+
         public ActionResult ShowHistorialExamenPaciente(string idPaciente, int idEnfermedad, string idExamen)
         {
             var ListaDatos = new OrdenBl().HistorialPacientebyExamen(Guid.Parse(idPaciente), idEnfermedad, Guid.Parse(idExamen));
@@ -4419,6 +4419,32 @@ namespace NetLab.Controllers
         public void SetIdEnfermedad(int idEnfermedad)
         {
             Session["idEnfermedadSelected"] = idEnfermedad;
+        }
+
+        public JsonResult GetExamenOrdenEnfermedad(string idOrden, string data, int idEnfermedad)
+        {
+            try
+            {
+                var Examenlist = new List<Examen>();
+
+                List<Examen> examenList = new ExamenBl().GetExamenesByTipoMuestra(idOrden, data, idEnfermedad);
+
+                examenList.ForEach(l =>
+                {
+                    Examenlist.Add(new Examen
+                    {
+                        idExamen = l.idExamen,
+                        descripcion = l.nombre
+                    });
+                });
+
+                return Json(Examenlist, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                new bsPage().LogError(ex, "LogNetLab", "Orden GetEstablecimientosNew", "");
+                return Json(new List<Establecimiento>(), JsonRequestBehavior.AllowGet);
+            }
         }
     }
 }
