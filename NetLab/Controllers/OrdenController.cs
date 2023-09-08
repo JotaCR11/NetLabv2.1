@@ -330,12 +330,13 @@ namespace NetLab.Controllers
                 }
                 return Json(laboratorioList, JsonRequestBehavior.AllowGet);
             }
-            if ((TipoRegistroOrden)Session["tipoRegistro"] == TipoRegistroOrden.ORDEN_RECEPCION && (EstablecimientoSeleccionado.IdEstablecimiento == 991 || EstablecimientoSeleccionado.IdEstablecimiento == 23638))
-            {
-                Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns == 1 && p.idEnfermedad == idEnfermedadSeleccionado).ToList();
-                laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1 && p.idEnfermedad == idEnfermedadSeleccionado).ToList();
-                return Json(laboratorioList, JsonRequestBehavior.AllowGet);
-            }
+            //Revisar mas de una enfermedad para un mismo establecimiento
+            //if ((TipoRegistroOrden)Session["tipoRegistro"] == TipoRegistroOrden.ORDEN_RECEPCION && (EstablecimientoSeleccionado.IdEstablecimiento == 991 || EstablecimientoSeleccionado.IdEstablecimiento == 23638))
+            //{
+            //    Session["laboratorioList"] = laboratorioList.FindAll(p => p.IdLabIns == 1 && p.idEnfermedad == idEnfermedadSeleccionado).ToList();
+            //    laboratorioList = laboratorioList.FindAll(p => p.IdLabIns == 1 && p.idEnfermedad == idEnfermedadSeleccionado).ToList();
+            //    return Json(laboratorioList, JsonRequestBehavior.AllowGet);
+            //}
             if ((TipoRegistroOrden)Session["tipoRegistro"] == TipoRegistroOrden.SOLO_ORDEN_MUESTRA)
             {
                 if (ExamenVA.ToUpper() == "VALIDADOR")
