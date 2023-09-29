@@ -161,7 +161,7 @@
                         <button class="btn btn-primary" id="btnRecepcionMasiva" value="Recepcion"><span class="fa fa-list-ol"></span> Recepción Masiva</button>
 
                         <button class="btn btn-primary" id="btnRecepcionDerivacionPre" name="btnRecepcionDerivacionPre" value="Derivacion">
-                            <span class="fa fa-certificate"></span> Generar Formato Derivación1
+                            <span class="fa fa-certificate"></span> Generar Formato Derivación
                         </button>
 
                         @*<a href="@(Url.Action("ImprimirCargoEnvioMuestrasPdf", "OrdenMuestra", null, Request.Url.Scheme))" class="lnkForm">
@@ -243,7 +243,7 @@
                     <td>
                         @if (item.EXISTE_PENDIENTE == 1)
                         {
-                            <input type='checkbox' name='idchkRecepcion' id="chkSelect" data-idOrden="@item.idOrden" value='@item.idOrden,@item.codigoMuestra,@item.fechaColeccion,@item.fechaHoraColeccion' />
+                            <input type='checkbox' name='idchkRecepcion' id="idchkRecepcion" data-idOrden="@item.idOrden" value='@item.idOrden,@item.codigoMuestra,@item.fechaColeccion,@item.fechaHoraColeccion' />
                         }
                         @if (item.EXISTE_RECIBIDO == 1)
                         {
