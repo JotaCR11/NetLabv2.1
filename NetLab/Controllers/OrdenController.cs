@@ -1728,7 +1728,9 @@ namespace NetLab.Controllers
             if (recepcionTbc.HasValue && recepcionTbc.Value)
             {
                 //23922 LRN DE MICOBACTERIAS
-                AddExamenInSession(23922, 1005634, "8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717", 265, DateTime.Now.ToString("d"),
+                var idExamenTemporal = ConfigurationManager.AppSettings["ExamenTemporal"];
+                var idLabMicobacterias = ConfigurationManager.AppSettings["idLabMicobacterias"];
+                AddExamenInSession(int.Parse(idLabMicobacterias), 1005634, idExamenTemporal, 265, DateTime.Now.ToString("d"),
                                       DateTime.Now.ToString("t"), 371, false, 0, 1, 1,
                                       DateTime.Now.ToString("d"), DateTime.Now.ToString("t"), 1, paciente.Genero.Value);
 

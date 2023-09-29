@@ -2040,7 +2040,7 @@ $('#btnRecepcionDerivacionPre').click(function (e) {
     $('input[type=checkbox]').each(function (i, item) {
         //debugger;
         if (this.checked) {
-            if (this.id == "idchkDerivado") {
+            if (this.name == "idchkDerivado") {
                 data.push({
                     "codigoMuestra": item.dataset.codigomuestra, "paciente": item.dataset.paciente, "tipoMuestra": item.dataset.tipomuestra, "fechaMuestra": item.dataset.fechamuestra
                 });
