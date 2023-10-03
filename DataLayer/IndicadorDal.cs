@@ -107,7 +107,8 @@ namespace DataLayer
                     mes = Converter.GetString(row, "mes"),
                     nroOportuno = Converter.GetInt(row, "nroOportuno"),
                     porcOportunidad = Converter.GetString(row, "porcOportunidad"),
-                    tiempoCatalogo = Converter.GetString(row, "tiempoCatalogo")
+                    tiempoCatalogo = Converter.GetString(row, "tiempoCatalogo"),
+                    tipo = Converter.GetString(row, "tipo")
                 });
             }
             foreach (DataRow row in dt1.Rows)
