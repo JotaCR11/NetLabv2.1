@@ -936,7 +936,7 @@ namespace NetLab.Controllers
                                       string fechaEnvio, string horaEnvio, int IdProyecto, int pacientegenero)
         {
             GetEnfermedadesSession("tub");
-            GetExamenes(pacientegenero, 1005634);
+            GetExamenes(3, 1005634);
             StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
             GetTiposMuestraByIdExamen(new string[] { idExamen });
             var materialBl = new MaterialBl();
@@ -1730,8 +1730,19 @@ namespace NetLab.Controllers
                 //23922 LRN DE MICOBACTERIAS
                 var idExamenTemporal = ConfigurationManager.AppSettings["ExamenTemporal"];
                 var idLabMicobacterias = ConfigurationManager.AppSettings["idLabMicobacterias"];
-                AddExamenInSession(int.Parse(idLabMicobacterias), 1005634, idExamenTemporal, 265, DateTime.Now.ToString("d"),
-                                      DateTime.Now.ToString("t"), 371, false, 0, 1, 1,
+                var idTipoMuestraTemporal = ConfigurationManager.AppSettings["idTipoMuestraTemporal"];
+                var idMaterialTemporal = ConfigurationManager.AppSettings["idMaterialTemporal"];
+
+
+                //QA
+                //AddExamenInSession(23922, 1005634, "8CA3D09C-F0C1-4CB7-BE3D-A42FAA673717", 265, DateTime.Now.ToString("d"),
+                //                      DateTime.Now.ToString("t"), 371, false, 0, 1, 1,
+                //                      DateTime.Now.ToString("d"), DateTime.Now.ToString("t"), 1, paciente.Genero.Value);
+
+                //Prod
+                AddExamenInSession(int.Parse(idLabMicobacterias), 1005634, idExamenTemporal, int.Parse(idTipoMuestraTemporal),
+                    DateTime.Now.ToString("d"),
+                                      DateTime.Now.ToString("t"), int.Parse(idMaterialTemporal), false, 0, 1, 1,
                                       DateTime.Now.ToString("d"), DateTime.Now.ToString("t"), 1, paciente.Genero.Value);
 
                 var tmporden = (Orden)Session["ordenTempTBC"];
