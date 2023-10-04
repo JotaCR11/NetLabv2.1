@@ -39,15 +39,17 @@ namespace NetLab.Controllers
             ViewBag.fechaDesde = DateTime.Now.ToDefaultDateFormatString();
             ViewBag.fechaHasta = DateTime.Now.ToDefaultDateFormatString();
 
-            return View(GetOrdenTuberculosisFor617s(DateTime.Now, DateTime.Now, "", "", ""));
+            ViewBag.ListaTipoMuestra = new DatoAdicional().ListaTipoMuestra().ToList();
+            return View(GetOrdenTuberculosisFor617s(DateTime.Now, DateTime.Now, "", "", "",""));
         }
 
         [HttpPost]
-        public ActionResult Index(string fechaDesde, string fechaHasta, string codigoMuestra, string codigoOrden, string nroOficio)
+        public ActionResult Index(string fechaDesde, string fechaHasta, string codigoMuestra, string codigoOrden, string nroOficio, string tipoMuestra)
         {
             var fechaDesdeA = new DateTime();
             var fechaHastaA = new DateTime();
 
+            
             var fechaDesdeCriteria = fechaDesde ?? string.Empty;
             var fechaHastaCriteria = fechaHasta ?? string.Empty;
 
@@ -59,13 +61,13 @@ namespace NetLab.Controllers
             ViewBag.codigoMuestra = codigoMuestra;
             ViewBag.codigoOrden = codigoOrden;
             ViewBag.nroOficio = nroOficio;
-
-            return View(GetOrdenTuberculosisFor617s(fechaDesdeA, fechaHastaA, codigoMuestra, codigoOrden, nroOficio));
+            ViewBag.ListaTipoMuestra = new DatoAdicional().ListaTipoMuestra().ToList();
+            return View(GetOrdenTuberculosisFor617s(fechaDesdeA, fechaHastaA, codigoMuestra, codigoOrden,nroOficio, tipoMuestra));
         }
 
-        public List<ordenTuberculosisFor617> GetOrdenTuberculosisFor617s(DateTime fechaDesde, DateTime fechaHasta, string codigoMuestra, string codigoOrden, string nroOficio)
+        public List<ordenTuberculosisFor617> GetOrdenTuberculosisFor617s(DateTime fechaDesde, DateTime fechaHasta, string codigoMuestra, string codigoOrden, string nroOficio, string tipoMuestra)
         {
-            var data = new FormularioTBC617Bl().GetordenTuberculosisFor617(codigoOrden, codigoMuestra, nroOficio);
+            var data = new FormularioTBC617Bl().GetordenTuberculosisFor617(codigoOrden, codigoMuestra, nroOficio, tipoMuestra);
             Session["Datos"] = data;
             return data;
         }
@@ -101,7 +103,7 @@ namespace NetLab.Controllers
 
             new FormularioTBC617Bl().RegistrarFOR617(xordenTuberculosisFor617);
 
-            return View("Index", GetOrdenTuberculosisFor617s(fechaDesdeA, fechaHastaA, xordenTuberculosisFor617.codigoMuestra, "", ""));
+            return View("Index", GetOrdenTuberculosisFor617s(fechaDesdeA, fechaHastaA, xordenTuberculosisFor617.codigoMuestra, "", "",""));
         }
         public ActionResult VerHistorialMuestra(string codigoMuestra)
         {

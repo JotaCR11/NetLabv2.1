@@ -113,6 +113,11 @@ namespace Model
             ListaExamen.Add(new SelectListItem { Text = "LPA2", Value = "LPA2" });
             ListaExamen.Add(new SelectListItem { Text = "MODS", Value = "MODS" });
             ListaExamen.Add(new SelectListItem { Text = "GENEXPERT", Value = "GENEXPERT" });
+            ListaExamen.Add(new SelectListItem { Text = "IDENTIFICACIÓN MOLECULAR", Value = "IDENTIFICACIÓN MOLECULAR" });
+            ListaExamen.Add(new SelectListItem { Text = "LPA 2 Y BACTEC", Value = "LPA 2 Y BACTEC" });
+            ListaExamen.Add(new SelectListItem { Text = "SOLO PANEL", Value = "SOLO PANEL" });
+            ListaExamen.Add(new SelectListItem { Text = "SOLO NUEVAS DROGAS", Value = "SOLO NUEVAS DROGAS" });
+
             return ListaExamen;
         }
     }

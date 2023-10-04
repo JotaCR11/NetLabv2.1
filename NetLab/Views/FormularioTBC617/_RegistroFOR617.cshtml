@@ -163,6 +163,17 @@
             @Html.Label("Caracteristicas del Cultivo", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 <input type="text" name="caracteristicasCultivo" id="caracteristicasCultivo" class="form-control" value='@Model.caracteristicasCultivo' />
+                <br />
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        M: Mucoide/Mucoso
+                    </li>
+                    <li class="list-group-item">MP: Mucopurulento</li>
+                    <li class="list-group-item">P: Purulento</li>
+                    <li class="list-group-item">ENC: Eugónico No Cromógeno</li>
+                    <li class="list-group-item">DNC: Disgónico No Cromógeno</li>
+                    <li class="list-group-item">EC: Eugónico Cromógeno</li>
+                </ul>
             </div>
         </div>
         <div class="form-group">

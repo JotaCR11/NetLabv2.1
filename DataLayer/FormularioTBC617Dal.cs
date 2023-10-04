@@ -64,12 +64,14 @@ namespace DataLayer
 
             return data;
         }
-        public List<ordenTuberculosisFor617> GetordenTuberculosisFor617(string codigoOrden, string codigoMuestra, string nroOficio)
+        public List<ordenTuberculosisFor617> GetordenTuberculosisFor617(string codigoOrden, string codigoMuestra, string nroOficio, string tipoMuestra)
         {
             var objCommand = GetSqlCommand("pNLS_ordenTuberculosisFor617");
             InputParameterAdd.Varchar(objCommand, "codigoOrden", codigoOrden);
             InputParameterAdd.Varchar(objCommand, "codigoMuestra", codigoMuestra);
             InputParameterAdd.Varchar(objCommand, "nroOficio", nroOficio);
+            InputParameterAdd.Varchar(objCommand, "tipoMuestra", tipoMuestra);
+
             var dataTable = Execute(objCommand);
 
             return (from DataRow row in dataTable.Rows
@@ -85,6 +87,7 @@ namespace DataLayer
                         Examen = Converter.GetString(row, "Examen"),
                         fechaRecepcionRom = Converter.GetDateTime(row, "fechaRecepcionRom"),
                         fechaObtencion = Converter.GetDateTime(row, "fechaObtencion"),
+                        fechaEntregaRomLab = Converter.GetDateTime(row, "fechaEntregaRomLab"),
                         diasRecepcionLab = Converter.GetInt(row, "diasLab"),
                         diasRecepcionLabSiembra = Converter.GetInt(row, "diasLabSiembra")
                     }).ToList();

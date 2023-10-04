@@ -7,11 +7,11 @@ namespace BusinessLayer
 {
     public class FormularioTBC617Bl
     {
-        public List<ordenTuberculosisFor617> GetordenTuberculosisFor617(string codigoOrden, string codigoMuestra, string nroOficio)
+        public List<ordenTuberculosisFor617> GetordenTuberculosisFor617(string codigoOrden, string codigoMuestra, string nroOficio, string tipoMuestra)
         {
             using (var FormularioTBC617Dal = new FormularioTBC617Dal())
             {
-                return FormularioTBC617Dal.GetordenTuberculosisFor617(codigoOrden, codigoMuestra, nroOficio);
+                return FormularioTBC617Dal.GetordenTuberculosisFor617(codigoOrden, codigoMuestra, nroOficio, tipoMuestra);
             }
         }
         public ordenTuberculosisFor617 GetordenTuberculosisFor617byCodigoMuestra(string codigoMuestra)
