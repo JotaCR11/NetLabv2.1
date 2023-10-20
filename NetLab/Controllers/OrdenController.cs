@@ -2161,7 +2161,7 @@ namespace NetLab.Controllers
             examenList = string.IsNullOrWhiteSpace(data) ? examenList : examenList.Where(x => x.nombre.ToLower().Contains(data.Trim().ToLower())).ToList();
             //No debe agregar MGIT desde el ROM externo
             //No debe agregar COVID SEROPREVALENCIA desde el ROM externo
-            if (EstablecimientoSeleccionado.IdEstablecimiento != 991)
+            if (EstablecimientoSeleccionado.clasificacion != "LAB INS." || EstablecimientoSeleccionado.clasificacion != "LAB INS")
             {
                 examenList = examenList.Where(e => e.idExamenAgrupado != 20 && e.idExamenAgrupado != 11).ToList();
             }
