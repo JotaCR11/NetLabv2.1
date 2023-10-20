@@ -69,6 +69,7 @@ namespace NetLab.Controllers
         {
             var data = new FormularioTBC617Bl().GetordenTuberculosisFor617(codigoOrden, codigoMuestra, nroOficio, tipoMuestra);
             Session["Datos"] = data;
+            ViewBag.ListaTipoMuestra = new DatoAdicional().ListaTipoMuestra().ToList();
             return data;
         }
         public ActionResult NuevoRegistro(string codigoMuestra)

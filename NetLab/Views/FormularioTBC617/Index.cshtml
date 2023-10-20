@@ -112,14 +112,17 @@
                         </button>
                     </td>
                     <td align="center">
-                        @Html.DisplayFor(modelItem => item.diasRecepcionLab)
-                        @if (item.diasRecepcionLab > 4)
+                        @if (item.TipoMuestraRecepcionada == "ESPUTO")
                         {
-                            <img src="~/img/Semaforo-Rojo.png" style="width:30px;height:30px;" />
-                        }
-                        else
-                        {
-                            <img src="~/img/Semaforo-Verde.png" style="width:30px;height:30px;" />
+                            @Html.DisplayFor(modelItem => item.diasRecepcionLab)
+                            if (item.diasRecepcionLab > 4)
+                            {
+                                <img src="~/img/Semaforo-Rojo.png" style="width:30px;height:30px;" />
+                            }
+                            else
+                            {
+                                <img src="~/img/Semaforo-Verde.png" style="width:30px;height:30px;" />
+                            }
                         }
                     </td>
                     <td>
@@ -160,15 +163,20 @@
                         </button>
                     </td>
                     <td align="center">
-                        @Html.DisplayFor(modelItem => item.diasRecepcionLabSiembra)
-                        @if (item.diasRecepcionLabSiembra <= 45 && item.diasRecepcionLabSiembra >= 21)
+                        @if (item.TipoMuestraRecepcionada == "AISLADO DE CULTIVO SOLIDO" || item.TipoMuestraRecepcionada == "AISLADO DE CULTIVO LIQUIDO")
                         {
-                            <img src="~/img/Semaforo-Rojo.png" style="width:30px;height:30px;" />
+                            @Html.DisplayFor(modelItem => item.diasRecepcionLabSiembra)
+                            //if (item.diasRecepcionLabSiembra >= 21 && item.diasRecepcionLabSiembra <= 45)
+                            if (item.diasRecepcionLabSiembra >= 45)
+                            {
+                                <img src="~/img/Semaforo-Rojo.png" style="width:30px;height:30px;" />
+                            }
+                            else
+                            {
+                                <img src="~/img/Semaforo-Verde.png" style="width:30px;height:30px;" />
+                            }
                         }
-                        else
-                        {
-                            <img src="~/img/Semaforo-Verde.png" style="width:30px;height:30px;" />
-                        }
+
                     </td>
                 </tr>
             }
