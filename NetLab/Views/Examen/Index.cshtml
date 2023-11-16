@@ -30,6 +30,8 @@
 
 @if (Model != null && Model.TotalItemCount > 0)
 {
+    <a href="@(Url.Action("ExportExcel", "Examen", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" /> Descargar Excel</a>
+    <br />
     <table class="table table-responsive table-bordered" id="mydata">
         <thead>
             <tr>
@@ -59,58 +61,58 @@
         </thead>
         @foreach (var item in Model)
         {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.nombre)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.descripcion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.nombreEnfermedad)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Cpt)
-        </td>
-        <td style="white-space: nowrap">
-            @Html.DisplayFor(modelItem => item.Loinc)
-        </td>
-        @*<td class="text-center">
-            @Html.DisplayFor(modelItem => item.EstadoDesc)
-        </td>*@
-        <td class="text-center">
-            @*Alexander Buchelli - inicio - fecha 7/12/18 -Se cambio el IF para poder editar el color de las celdas para que estas sean verdes cuando esta  "activo"- y rojas cuando este "inactivo"*@
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.nombre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.descripcion)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.nombreEnfermedad)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cpt)
+                </td>
+                <td style="white-space: nowrap">
+                    @Html.DisplayFor(modelItem => item.Loinc)
+                </td>
+                @*<td class="text-center">
+                        @Html.DisplayFor(modelItem => item.EstadoDesc)
+                    </td>*@
+                <td class="text-center">
+                    @*Alexander Buchelli - inicio - fecha 7/12/18 -Se cambio el IF para poder editar el color de las celdas para que estas sean verdes cuando esta  "activo"- y rojas cuando este "inactivo"*@
 
 
-            @if (item.Estado == 1)
-            {
-                <p style="color:#006f03;">Activo</p>
-            }
-            else
-            {
-                <p style="color:rgb(255,0,0);">Inactivo</p>
-            }
-        </td>
-        <td class="text-center" style="white-space: nowrap">
-            @Html.ActionLink(" ", "EditarExamen", new { id = item.idExamen, page = Model.PageNumber, ViewBag.search }, new { @class = "btn btn-default btn-block fa fa-pencil-square-o editDialog" })
-            @*@Html.ActionLink("Eliminar", "EliminarExamen", new {id = item.idExamen, page = Model.PageNumber, ViewBag.search}, new {@class = "confirmDialog"})*@
-        </td>
-        <td class="text-center">
-            @Html.ActionLink(" ", "AgregarMetodos", new { id = item.idExamen }, new { @class = "btn btn-default btn-block fa fa-flask" })
-        </td>
-        <td class="text-center">
-            @Html.ActionLink(" ", "AgregarEnfermedades", new { id = item.idExamen }, new { @class = "btn btn-default btn-block fa fa-stethoscope" })
-        </td>
-        <td class="text-center">
-            @Html.ActionLink(" ", "ExamenPlataforma", new { id = item.idExamen, examen = item.nombre }, new { @class = "btn btn-default btn-block fa fa-stethoscope" })
-        </td>
-        <td class="text-center">
-            @Html.ActionLink(" ", "AgregarAnalitos", new { id = item.idExamen }, new { @class = "btn btn-default btn-block fa fa-medkit" })
-        </td>
-        <td class="text-center">
-            @Html.ActionLink(" ", "AgregarTiposDeMuestra", new { id = item.idExamen }, new { @class = "btn btn-default btn-block fa fa-tint" })
-        </td>
-    </tr>
+                    @if (item.Estado == 1)
+                    {
+                        <p style="color:#006f03;">Activo</p>
+                    }
+                    else
+                    {
+                        <p style="color:rgb(255,0,0);">Inactivo</p>
+                    }
+                </td>
+                <td class="text-center" style="white-space: nowrap">
+                    @Html.ActionLink(" ", "EditarExamen", new { id = item.idExamen, page = Model.PageNumber, ViewBag.search }, new { @class = "btn btn-default btn-block fa fa-pencil-square-o editDialog" })
+                    @*@Html.ActionLink("Eliminar", "EliminarExamen", new {id = item.idExamen, page = Model.PageNumber, ViewBag.search}, new {@class = "confirmDialog"})*@
+                </td>
+                <td class="text-center">
+                    @Html.ActionLink(" ", "AgregarMetodos", new { id = item.idExamen }, new { @class = "btn btn-default btn-block fa fa-flask" })
+                </td>
+                <td class="text-center">
+                    @Html.ActionLink(" ", "AgregarEnfermedades", new { id = item.idExamen }, new { @class = "btn btn-default btn-block fa fa-stethoscope" })
+                </td>
+                <td class="text-center">
+                    @Html.ActionLink(" ", "ExamenPlataforma", new { id = item.idExamen, examen = item.nombre }, new { @class = "btn btn-default btn-block fa fa-stethoscope" })
+                </td>
+                <td class="text-center">
+                    @Html.ActionLink(" ", "AgregarAnalitos", new { id = item.idExamen }, new { @class = "btn btn-default btn-block fa fa-medkit" })
+                </td>
+                <td class="text-center">
+                    @Html.ActionLink(" ", "AgregarTiposDeMuestra", new { id = item.idExamen }, new { @class = "btn btn-default btn-block fa fa-tint" })
+                </td>
+            </tr>
         }
     </table>
 }
@@ -342,7 +344,7 @@ else
 
 
 
-
+        
 
 
 
@@ -352,7 +354,11 @@ else
 
 
     </script>
-
+    <style type="text/css" media="all">
+        .lnkForm img {
+            height: 26px;
+        }
+    </style>
 
 
 
