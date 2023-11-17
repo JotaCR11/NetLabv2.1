@@ -586,7 +586,7 @@ function validaDatos(id) {
                 if (restaFechas(lstExamen[1].fechaResultado, lstExamen[0].fechaResultado) >= 180) {
                     mensaje += listaValidaDatos[3].mensaje + "\n";
                 }
-                if (restaFechas(lstExamen[1].fechaResultado, ObtenerFechaHoy()) > 90) {
+                if (restaFechas(lstExamen[0].fechaResultado, ObtenerFechaHoy()) > 90) {
                     mensaje += listaValidaDatos[2].mensaje + "\n";
                 }
             }
@@ -643,10 +643,10 @@ function validaDatos(id) {
                     }
                 }
 
-                var diferenciaFechas = restaFechas(lstExamen[1].fechaResultado, lstExamen[0].fechaResultado);
-                if (diferenciaFechas < 42 || diferenciaFechas > 56) {
-                    mensaje += listaValidaDatos[3].mensaje;
-                }
+                //var diferenciaFechas = restaFechas(lstExamen[1].fechaResultado, lstExamen[0].fechaResultado);
+                //if (diferenciaFechas < 42 || diferenciaFechas > 56) {
+                //    mensaje += listaValidaDatos[3].mensaje;
+                //}
 
             }
             else {
