@@ -382,7 +382,7 @@ namespace NetLab.Controllers
         [HttpPost]
         public string RecepcionarMuestra(int? page, string id, string[] idOrdenRecepcion, string[] fechaRecepcion, string[] horaRecepcion,
                                          string[] esConforme, string[] motivoRechazo, string[] esConforme2, string generoOrden, Orden orden,
-                                         string[] idExamenMuestra, string cmbIdLabRecepcion, string nroOficio, string idestablecimientoEnvio, string hddDatoEESSEnvio, string fechaIngresoINS, string fechaReevaluacionFicha)
+                                         string[] idExamenMuestra, string cmbIdLabRecepcion, string nroOficioROM, string idestablecimientoEnvio, string hddDatoEESSEnvio, string fechaIngresoINS, string fechaReevaluacionFicha)
         {
             var idOrdenR = Guid.Parse(id);
 
@@ -423,11 +423,12 @@ namespace NetLab.Controllers
             Orden _orden = new Orden() {
                 idOrden = Guid.Parse(id),
                 fechaReevaluacionFicha = fechaReeval,
-                nroOficio = nroOficio,
+                nroOficio = nroOficioROM,
                 idEstablecimientoEnvio = int.Parse(string.IsNullOrEmpty(hddDatoEESSEnvio) ? "0" : hddDatoEESSEnvio)
             };
 
-            var listFr = new List<DateTime>();
+            //var listFr = new List<DateTime>();
+            var listFr = new List<OrdenMuestraRecepcion>();
             for (var i = 0; i < tamanioFor; i++)
             {
                 var recepcionar = Request.Params["chkOm_" + (idOrdenRecepcion[i])] != null;
@@ -440,7 +441,8 @@ namespace NetLab.Controllers
                     idExamen = Guid.Parse(idExamenMuestra[i]),
                     conforme = (recepcionar ? 1 : 0)
                 };
-                listFr.Add((DateTime)muestraRecepcion.fechaRecepcion);
+                //listFr.Add((DateTime)muestraRecepcion.fechaRecepcion);
+                listFr.Add(muestraRecepcion);
                 if (recepcionar) continue;
 
                 rechazos[i] = Request.Params["motivoRechazo" + i];
@@ -457,7 +459,8 @@ namespace NetLab.Controllers
                 //solo se recepcionaran en una primera instancia las ordenes muestra que hayan sido rechazadas, las demas pasaran a la sgte. pantalla la referencia.
                 listaMuestraRecepcion.Add(muestraRecepcion);
             }
-            Session["fechaRecepcion"] = listFr;
+            //Session["fechaRecepcion"] = listFr;
+            Session["muestraRecepcion"] = listFr;
             //registro de recepciones
             if (listaMuestraRecepcion.Count > 0)
             {
@@ -606,9 +609,12 @@ namespace NetLab.Controllers
             var listaParaRecepcionarCrear = new List<OrdenMuestraRecepcion>();
             var listaParaRecepcionarCrearSinRecepcion = new List<OrdenMuestraRecepcion>();
             var listaOrdenesDerivarMuestra = new List<OrdenMuestraRecepcion>();//juanmuga
-            var listaFechasRecepcion = new List<DateTime>();
-            listaFechasRecepcion = (List<DateTime>)Session["fechaRecepcion"];
-            Session["fechaRecepcion"] = null;
+            //var listaFechasRecepcion = new List<DateTime>();
+            //listaFechasRecepcion = (List<DateTime>)Session["fechaRecepcion"];
+            //Session["fechaRecepcion"] = null;
+            var listaFechasRecepcion = new List<OrdenMuestraRecepcion>();
+            listaFechasRecepcion = (List<OrdenMuestraRecepcion>)Session["muestraRecepcion"];
+            Session["muestraRecepcion"] = null;
 
             var totalMuestrasInvalidasR = 0;
             var totalMuestrasRecepcionadas = 0;
@@ -650,7 +656,7 @@ namespace NetLab.Controllers
                         muestraReferencia.idOrdenMuestraRecepcion = Guid.Parse(idOrdenRecepcion[i]);
                         muestraReferencia.fechaEnvio = DateTime.ParseExact(txtFechaEnvio, "dd/MM/yyyy", CultureInfo.InvariantCulture);
                         muestraReferencia.horaEnvio = DateTime.Parse(txtHoraEnvio);
-                        muestraReferencia.fechaRecepcion = listaFechasRecepcion[i];
+                        muestraReferencia.fechaRecepcion = listaFechasRecepcion[i].fechaRecepcion;
                         muestraReferencia.idLaboratorioDestino = int.Parse(cmbLabDestino);
                         muestraReferencia.idLaboratorioOrigen = EstablecimientoSeleccionado.IdEstablecimiento;
                         idOrdenMuestraPadre = muestraReferencia.idOrdenMuestraRecepcion;
@@ -691,8 +697,8 @@ namespace NetLab.Controllers
                             listaOrdenesDerivarMuestra.Add(muestraRecepcionDerivar);
 
                             muestraRecepcionDerivar.idOrdenMuestraRecepcion = Guid.Parse(idOrdenRecepcion[i]);
-                            muestraRecepcionDerivar.fechaRecepcion = listaFechasRecepcion[i];//DateTime.Now;
-                            muestraRecepcionDerivar.horaRecepcion = DateTime.Now;
+                            muestraRecepcionDerivar.fechaRecepcion = listaFechasRecepcion[i].fechaRecepcion;//DateTime.Now;
+                            muestraRecepcionDerivar.horaRecepcion = listaFechasRecepcion[i].horaRecepcion;//DateTime.Now;
                             muestraRecepcionDerivar.idExamen = Guid.Parse(idExamen[i]);
                             muestraRecepcionDerivar.conforme = 1;
                             listaOrdenesMuestraRecepcionar.Add(muestraRecepcionDerivar);
@@ -716,8 +722,8 @@ namespace NetLab.Controllers
                         if (idOrdenReferencia[i] != "")
                         {
                             muestraRecepcion.idOrdenMuestraRecepcion = Guid.Parse(idOrdenRecepcion[i]);
-                            muestraRecepcion.fechaRecepcion = listaFechasRecepcion[i];//DateTime.Now;
-                            muestraRecepcion.horaRecepcion = DateTime.Now;
+                            muestraRecepcion.fechaRecepcion = listaFechasRecepcion[i].fechaRecepcion;//DateTime.Now;
+                            muestraRecepcion.horaRecepcion = listaFechasRecepcion[i].horaRecepcion; //DateTime.Now;
                             muestraRecepcion.idExamen = Guid.Parse(idExamen[i]);
                             muestraRecepcion.conforme = 1;
                             muestraRecepcion.idTipoMuestra = ObtieneTipoMuestraOrdenMuestra(Guid.Parse(idExamen[i]), idTipoMuestra);
@@ -726,8 +732,8 @@ namespace NetLab.Controllers
                         else
                         {
                             //cuando es nueva alicuota y se recepcionará
-                            muestraRecepcion.fechaRecepcion = listaFechasRecepcion[i];//DateTime.Now;
-                            muestraRecepcion.horaRecepcion = DateTime.Now;
+                            muestraRecepcion.fechaRecepcion = listaFechasRecepcion[i].fechaRecepcion;//DateTime.Now;
+                            muestraRecepcion.horaRecepcion = listaFechasRecepcion[i].horaRecepcion; //DateTime.Now;
                             muestraRecepcion.idExamen = Guid.Parse(idExamen[i]);
                             muestraRecepcion.idOrden = Guid.Parse(id);
                             muestraRecepcion.idOrdenMuestraRecepcionPadre = idOrdenMuestraPadre;
