@@ -126,6 +126,10 @@ $("#btnBuscarProdRom").click(function (e) {
 });
 
 $(document).ready(function () {
+
+    enable_cb();
+    $("#group1").click(enable_cb);
+
     if ($("#datepickerDesde").val() == "") {
         var modDateYesterday = new Date(myDate - 86400000);
         var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
@@ -406,7 +410,6 @@ $(document).ready(function () {
             loadingImg: URL_BASE + "Content/images/loading.gif"
         }, { placeholder_text_single: "Seleccione el Examen", no_results_text: "No existen coincidencias" });
     });
-
 });
 
 $("#btnBuscar").click(function (e) {
@@ -421,3 +424,11 @@ $("#btnBuscar").click(function (e) {
     }
     $("#frmInstituciones").submit();
 });
+
+function enable_cb() {
+    if (this.checked) {
+        $("input.group1").removeAttr("disabled");
+    } else {
+        $("input.group1").attr("disabled", true);
+    }
+}

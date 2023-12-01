@@ -6471,6 +6471,7 @@
     <Content Include="Views\IndicadorDesempenioProductiviad\IndicadorPanel.cshtml" />
     <Content Include="Views\OrdenMuestra\ModeloEnvioMuestraPDF.cshtml" />
     <Content Include="Views\Usuario\GetListaUsuarios.cshtml" />
+    <Content Include="Views\ConsultaResultados\DatosNominalesHepatitisOci.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

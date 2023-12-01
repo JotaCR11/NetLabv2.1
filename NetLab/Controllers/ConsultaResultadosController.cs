@@ -1942,5 +1942,10 @@ namespace NetLab.Controllers
             return View("ConsultaResultadosPlanillaMTC", pageOfPacientes);
 
         }
+
+        public ActionResult DatosNominalesHepatitisOci()
+        {
+            return View();
+        }
     }
 }
