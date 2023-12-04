@@ -2164,10 +2164,14 @@ namespace NetLab.Controllers
 
             //No debe agregar MGIT desde el ROM externo
             //No debe agregar COVID SEROPREVALENCIA desde el ROM externo
-            if (EstablecimientoSeleccionado.clasificacion != "LAB INS." || EstablecimientoSeleccionado.clasificacion != "LAB INS")
+            if (tipo != "consulta")
             {
-                examenList = examenList.Where(e => e.idExamenAgrupado != 20 && e.idExamenAgrupado != 11).ToList();
+                if (EstablecimientoSeleccionado.clasificacion != "LAB INS." || EstablecimientoSeleccionado.clasificacion != "LAB INS")
+                {
+                    examenList = examenList.Where(e => e.idExamenAgrupado != 20 && e.idExamenAgrupado != 11).ToList();
+                }
             }
+            
 
             string resultado = "{\"q\":\"" + data + "\",\"results\":[";
 
