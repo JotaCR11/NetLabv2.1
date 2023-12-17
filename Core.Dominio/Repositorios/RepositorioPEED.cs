@@ -199,6 +199,8 @@ namespace Core.Dominio.Repositorios
                         }
                         break;
                     case 997:
+                    case 977:
+                    case 23817:
                         List<PEEDMaterial> materiales = new List<PEEDMaterial>();
                         //
                         for (int i = 1; i < 21; i++)
