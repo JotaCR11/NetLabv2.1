@@ -9,6 +9,7 @@ using NetLab.App_Code;
 using System;
 using NetLab.Extensions.Request;
 using Utilitario;
+using System.Web.Security;
 
 namespace NetLab.Controllers
 {
@@ -160,73 +161,94 @@ namespace NetLab.Controllers
 
             if (Session["mensajePassword"] != null)
             {
-
-
                 mensajePassword = (int)Session["mensajePassword"];
                 Session["mensajePassword"] = 0;
             }
 
-
             ViewBag.mensajePassword = mensajePassword;
-
 
             if (Session["UsuarioLogin"] != null)
             {
                 return RedirectToAction("Index", "Home");
-
             }
 
             string usuario = Request["txtlogin"];
             string correo = Request["txtcorreo"];
 
+            //using (var dal = new UsuarioDal())
+            //{
+            //    string asunto = "Datos de acceso - Netlab 2.0";
+            //    EnvioCorreo ec = new EnvioCorreo();
 
-            
-            using (var dal = new UsuarioDal())
+            //    if (usuario == null && correo == null)
+            //    {
+            //        Session["mensajePassword"] = 1;
+            //    }
 
+            //    if (usuario != null)
+            //    {
+            //        var rpta = dal.ActualizarPasword(1, usuario);
+
+            //        if (rpta.condicionLaboral == "1")
+            //        {
+            //            Session["mensajePassword"] = 2;
+            //        }
+            //        else
+            //        {
+            //            ec.EnviarCorreo(rpta.correo, asunto, rpta.condicionLaboral);
+            //            Session["mensajePassword"] = 3;
+            //        }
+            //    }
+
+            //    if (correo != null)
+            //    {
+            //        var rpta = dal.ActualizarPasword(2, correo);
+
+            //        if (rpta.condicionLaboral == "1")
+            //        {
+            //            Session["mensajePassword"] = 4;
+            //        }
+            //        else
+            //        {
+            //            ec.EnviarCorreo(correo, asunto, rpta.condicionLaboral);
+            //            Session["mensajePassword"] = 5;
+            //        }
+            //    }
+            //}
+            //return RedirectToAction("OlvidoContrasena", "Login");
+            var bl = new UsuarioBl();
+
+            if (usuario == null && correo == null)
             {
-                string asunto = "Datos de acceso - Netlab 2.0";
-                EnvioCorreo ec = new EnvioCorreo();
+                ViewBag.mensajePassword = 1;
+            }
+            string asunto = "Ayuda con la contraseña de Netlab 2.0";
+            string contenido = "";
+            EnvioCorreo ec = new EnvioCorreo();
+            var usercod = new UsuarioCodigoSeguridad();
 
-                if (usuario == null && correo == null)
-                {
-                    Session["mensajePassword"] = 1;
-                }
-
-                if (usuario != null)
-                {
-                    var rpta = dal.ActualizarPasword(1, usuario);
-
-                    if (rpta.condicionLaboral == "1")
-                    {
-                        Session["mensajePassword"] = 2;
-                    }
-                    else
-                    {
-                        ec.EnviarCorreo(rpta.correo, asunto, rpta.condicionLaboral);
-                        Session["mensajePassword"] = 3;
-                    }
-
-                }
-                if (correo != null)
-                {
-                    var rpta = dal.ActualizarPasword(2, correo);
-
-                    if (rpta.condicionLaboral == "1")
-                    {
-                        Session["mensajePassword"] = 4;
-                    }
-                    else
-                    {
-                        ec.EnviarCorreo(correo, asunto, rpta.condicionLaboral);
-                        Session["mensajePassword"] = 5;
-                    }
-                }
-
-
+            if (usuario != null)
+            {
+                usercod = bl.ValidaDatosResetPass(1, usuario);
+            }
+            else
+            {
+                usercod = bl.ValidaDatosResetPass(2, email);
             }
 
-
-            return RedirectToAction("OlvidoContrasena", "Login");
+            if (usercod.codigo.Length == 6)
+            {
+                contenido += "<h3 align=center>Para verificar tu identidad, usa el siguiente código:</h3>";
+                contenido += "<br /><h1 align=center><b>" + usercod.codigo + "</b></h1>";
+                contenido += "<br /><h4 align=center>Este código permanecerá activo durante 60 minutos. Si tarda más vuelva a generar un nuevo código.</h4>";
+                ec.EnviarCorreo(usercod.correo, asunto, contenido);
+                return RedirectToAction("CodigoSeguridadResetPass", "Login", new { idCodigo = usercod.Id, correo = usercod.correo, codigo = usercod.codigo, idUsuario = usercod.idUsuario });
+            }
+            else
+            {
+                ViewBag.mensajePassword = 2;
+                return RedirectToAction("OlvidoContrasena", "Login");
+            }
         }
         /// <summary>
         /// Descripcion: Metodo para direccionar a la ventan de creacion de una nueva contraseña
@@ -1044,6 +1066,59 @@ namespace NetLab.Controllers
         {
             Session["UsuarioCategoriaSeleccionado"] = usuariocategoria;
             Session["menuData"] = null;
+            return RedirectToAction("Index", "Home");
+        }
+
+        public ActionResult CodigoSeguridadResetPass(int idCodigo, string correo, string codigo, int idUsuario)
+        {
+            UsuarioCodigoSeguridad datos = new UsuarioCodigoSeguridad()
+            {
+                Id = idCodigo,
+                correo = correo,
+                codigo = codigo,
+                idUsuario = idUsuario
+            };
+
+            return View(datos);
+        }
+
+        public ActionResult ActualizaCodigoSeguridadContrasena(int id, string codigo, int idUsuario)
+        {
+            ViewBag.notFound = false;
+            ViewBag.isPost = false;
+
+            UsuarioCodigoSeguridad datos = new UsuarioCodigoSeguridad()
+            {
+                Id = id,
+                codigo = codigo,
+                idUsuario = idUsuario
+            };
+
+            var bl = new UsuarioBl();
+            bl.ActualizaCodigoSeguridadContrasena(datos);
+
+            return View(datos);
+        }
+
+        public ActionResult CambiarClave()
+        {
+            string clave = Request["txtNuevo"];
+            string confirmaclave = Request["txtConfirmar"];
+            int idUsuario = Convert.ToInt32(Request["idUsuario"]);
+
+            //string newpwd = Membership.GeneratePassword(8, 2);
+            var r = new MembershipPasswordAttribute()
+            {
+                MinRequiredPasswordLength = 8,
+                MinRequiredNonAlphanumericCharacters = 1
+            };
+            if (clave == confirmaclave)
+            {
+                using (var dal = new UsuarioDal())
+                {
+                    dal.ChangePassword(idUsuario, "", clave);
+                }
+            }
             return RedirectToAction("Index", "Home");
         }
     }

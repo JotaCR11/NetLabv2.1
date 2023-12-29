@@ -1,0 +1,107 @@
+﻿@model Model.UsuarioCodigoSeguridad
+
+@{
+    ViewBag.Title = "Cambio de contraseña";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+
+<h2>@ViewBag.Title</h2>
+<div id="divSinDocumento">
+    <div id="spanSinDocumento" class="alert alert-info">
+        <span>
+            Ingrese la contraseña y envíe [8 a 15 caracteres que contengan al menos una letra minúscula, una letra mayúscula, un dígito numérico y un carácter especial].
+        </span>
+    </div>
+</div>
+
+<form id="frmCambiarClave" method="post">
+
+    <div class="form-group">
+        <label for="txtNuevo" class="col-md-1 control-label">Nueva Contraseña</label>
+        <div class="col-md-2">
+            <input id="txtNuevo" type="password" name="txtNuevo" class="form-control" autocomplete="off" /><span></span>
+        </div>
+    </div>
+    <br />
+    <div class="form-group">
+        <label for="txtConfirmar" class="col-md-1 control-label">Confirmar Contraseña</label>
+        <div class="col-md-2">
+            <input id="txtConfirmar" type="password" name="txtConfirmar" class="form-control" autocomplete="off" /><span></span>
+        </div>
+    </div>
+    <br />
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <a id="btnCambiar" onclick="CambiarClave();">Cambiar Contraseña</a>
+        </div>
+    </div>
+</form>
+
+@if (ViewBag.isPost)
+{
+    if (ViewBag.notFound)
+    {
+        <h3 class="msg-error">La contraseña actual no es correcta.</h3>
+    }
+    else
+    {
+        <h3 class="msg-ok">La contraseña se cambio correctamente.</h3>
+    }
+}
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+}
+<style type="text/css">
+    .form-group {
+        padding-top: 15px;
+    }
+
+    #btnCambiar {
+        font-size: 14px;
+        font-weight: bold;
+    }
+</style>
+<script type="text/javascript" >
+
+    function CambiarClave() {
+        var ok = true;
+
+        var nueva = document.getElementById("txtNuevo").value;
+        var confirmar = document.getElementById("txtConfirmar").value;
+
+
+        if (nueva == undefined || nueva == "") {
+            alert("Ingrese una nueva contraseña.", "Alerta!");
+            ok = false;
+        }
+
+        if (nueva != confirmar) {
+            alert("Las contraseñas no coinciden.", "Alerta!");
+            ok = false;
+        }
+        else {
+            if (nueva && ok) {
+                let regExpStrong = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9])(?!.*\s).{8,15}$/;
+                let input_strong = nueva.match(regExpStrong);
+                if (input_strong) {
+                    alert("La contraseña es fuerte y segura", "Advertencia!");
+
+                } else {
+                    alert("La contraseña es demasiado debil, intente de nuevo.", "Advertencia!");
+                    ok = false;
+                }
+            }
+        }
+
+        if (ok) {
+            $.ajax({
+                type: "POST",
+                url: URL_BASE + "Login/CambiarClave",
+                success: function () { }
+            });
+        }
+    }
+
+</script>
