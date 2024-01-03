@@ -233,10 +233,10 @@ namespace NetLab.Controllers
             }
             else
             {
-                usercod = bl.ValidaDatosResetPass(2, email);
+                usercod = bl.ValidaDatosResetPass(2, correo);
             }
 
-            if (usercod.codigo.Length == 6)
+            if (usercod != null && usercod.codigo.Length == 6)
             {
                 contenido += "<h3 align=center>Para verificar tu identidad, usa el siguiente código:</h3>";
                 contenido += "<br /><h1 align=center><b>" + usercod.codigo + "</b></h1>";
@@ -1082,16 +1082,18 @@ namespace NetLab.Controllers
             return View(datos);
         }
 
-        public ActionResult ActualizaCodigoSeguridadContrasena(int id, string codigo, int idUsuario)
+        public ActionResult ActualizaCodigoSeguridadContrasena()//int id, string codigo, int idUsuario)
         {
+            var codigo = Request.Params["codigoSeguridad"];
+
             ViewBag.notFound = false;
             ViewBag.isPost = false;
 
             UsuarioCodigoSeguridad datos = new UsuarioCodigoSeguridad()
             {
-                Id = id,
+                Id = 1,
                 codigo = codigo,
-                idUsuario = idUsuario
+                idUsuario = 190
             };
 
             var bl = new UsuarioBl();
@@ -1100,11 +1102,11 @@ namespace NetLab.Controllers
             return View(datos);
         }
 
-        public ActionResult CambiarClave()
+        public ActionResult CambiarClave(string nuevo, string confirma, int idusuario)
         {
-            string clave = Request["txtNuevo"];
-            string confirmaclave = Request["txtConfirmar"];
-            int idUsuario = Convert.ToInt32(Request["idUsuario"]);
+            string clave = nuevo;//Request["txtNuevo"];
+            string confirmaclave = confirma;//Request["txtConfirmar"];
+            //int idUsuario = Convert.ToInt32(Request["idUsuario"]);
 
             //string newpwd = Membership.GeneratePassword(8, 2);
             var r = new MembershipPasswordAttribute()
@@ -1116,10 +1118,10 @@ namespace NetLab.Controllers
             {
                 using (var dal = new UsuarioDal())
                 {
-                    dal.ChangePassword(idUsuario, "", clave);
+                    dal.ChangePassword(idusuario, "", clave);
                 }
             }
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "Login");
         }
     }
 }

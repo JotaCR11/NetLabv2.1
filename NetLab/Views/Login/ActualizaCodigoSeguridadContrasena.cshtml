@@ -5,6 +5,7 @@
     Layout = "~/Views/Shared/_LayoutLogin.cshtml";
 }
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
 
 <h2>@ViewBag.Title</h2>
 <div id="divSinDocumento">
@@ -14,7 +15,7 @@
         </span>
     </div>
 </div>
-
+ <input type="hidden" id="idUsuario" value="@Model.idUsuario" />
 <form id="frmCambiarClave" method="post">
 
     <div class="form-group">
@@ -70,7 +71,7 @@
 
         var nueva = document.getElementById("txtNuevo").value;
         var confirmar = document.getElementById("txtConfirmar").value;
-
+        var idUsuario = document.getElementById("idUsuario").value;
 
         if (nueva == undefined || nueva == "") {
             alert("Ingrese una nueva contraseña.", "Alerta!");
@@ -96,11 +97,15 @@
         }
 
         if (ok) {
-            $.ajax({
-                type: "POST",
-                url: URL_BASE + "Login/CambiarClave",
-                success: function () { }
-            });
+            //$.ajax({
+            //    type: "POST",
+            //    url: URL_BASE + "Login/CambiarClave",
+            //    data: {nuevo: nueva, confirma: confirmar, idusuario: idUsuario},
+            //    success: function () {
+            //        alert("Contraseña cambiada");
+            //    }
+            //});
+            window.location = URL_BASE + "Login/CambiarClave?nuevo=" + nueva + "&confirma=" + confirmar + "&idusuario=" + idUsuario;
         }
     }
 

@@ -4,7 +4,7 @@
     ViewBag.Title = "Enviar Codigo Seguridad";
     Layout = "~/Views/Shared/_LayoutLogin.cshtml";
 }
-
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
 <div class="container">
     <h2>Verificación de cuenta</h2>
     <p>Por la seguridad de su cuenta tenemos que verificar la titularidad de la misma. Hemos enviado un código al correo <b>@Model.correo</b></p>
@@ -19,7 +19,7 @@
             <button type="button" class="btn btn-primary" id="EnviarCodigo">Enviar</button>
         </div>*@
     <input type="hidden" id="idCodigo" value="@Model.Id" />
-    <input type="hidden" id="codigoSeguridad" value="@Model.codigo" />
+    <input type="hidden" id="codigoSeguridad" name="codigoSeguridad" value="@Model.codigo" />
     <input type="hidden" id="idUsuario" value="@Model.idUsuario" />
 
 </div>
@@ -80,7 +80,7 @@
             var codSeg = document.getElementById('codigoSeguridad').value;
             var idUsuario = document.getElementById('idUsuario').value;
 
-            if (codSeg = this.value) {
+            if (codSeg == this.value) {
                 var id = document.getElementById("idCodigo").value;
                 clearInterval(timer);
                 ActualizaCodigoSeguridadContrasena(id, this.value, idUsuario);
@@ -90,10 +90,7 @@
 
     function ActualizaCodigoSeguridadContrasena(id, codigo, idUsuario) {
 
-        //window.location = URL_BASE + "Login/ActualizaCodigoSeguridadContrasena?id=" + id + "&codigo=" + codigo + "&idUsuario=" + idUsuario;
-        $.post('@Url.Action("ActualizaCodigoSeguridadContrasena")', { id: id, codigo: codigo, idUsuario: idUsuario },
-                function () {
-                });
+        window.location = URL_BASE + "Login/ActualizaCodigoSeguridadContrasena";//?id=" + id + "&codigo=" + codigo + "&idUsuario=" + idUsuario;
     }
 
 </script>
