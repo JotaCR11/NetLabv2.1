@@ -223,7 +223,6 @@ namespace NetLab.Controllers
                 ViewBag.mensajePassword = 1;
             }
             string asunto = "Ayuda con la contraseña de Netlab 2.0";
-            string contenido = "";
             EnvioCorreo ec = new EnvioCorreo();
             var usercod = new UsuarioCodigoSeguridad();
 
@@ -236,20 +235,17 @@ namespace NetLab.Controllers
                 usercod = bl.ValidaDatosResetPass(2, correo);
             }
 
-            if (usercod != null && usercod.codigo.Length == 6)
+            if (usercod.codigo != null && usercod.codigo.Length == 6)
             {
-                contenido += "<h3 align=center>Para verificar tu identidad, usa el siguiente código:</h3>";
-                contenido += "<br /><h1 align=center><b>" + usercod.codigo + "</b></h1>";
-                contenido += "<br /><h4 align=center>Este código permanecerá activo durante 60 segundos. Si tarda más vuelva a generar un nuevo código.</h4>";
-                ec.EnviarCorreo(usercod.correo, asunto, contenido);
+                ec.EnviarCorreo(usercod.correo, asunto, usercod.contenido);
                 return RedirectToAction("CodigoSeguridadResetPass", "Login", new { idCodigo = usercod.Id, correo = usercod.correo, codigo = usercod.codigo, idUsuario = usercod.idUsuario });
             }
             else
             {
-                ViewBag.mensajePassword = 2;
+                //ViewBag.mensajePassword = 2;
+                Session["mensajePassword"] = 2;
                 return RedirectToAction("OlvidoContrasena", "Login");
             }
-            //return RedirectToAction("CodigoSeguridadResetPass", "Login", new { idCodigo = 1, correo = "", codigo = "123456", idUsuario = 190 });
         }
         /// <summary>
         /// Descripcion: Metodo para direccionar a la ventan de creacion de una nueva contraseña

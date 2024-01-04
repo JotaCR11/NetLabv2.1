@@ -1330,6 +1330,7 @@ namespace DataLayer
             usuario.codigo = Converter.GetString(row, "Codigo");
             usuario.idUsuario = Converter.GetInt(row, "idUsuario");
             usuario.correo = Converter.GetString(row, "Correo");
+            usuario.contenido = Converter.GetString(row, "contenido");
 
             return usuario;
         }

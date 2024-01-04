@@ -212,7 +212,7 @@ namespace Model
         public DateTime fechaIngresoCodigo { get; set; }
         public int estado { get; set; }
         public string correo { get; set; }
-
+        public string contenido { get; set; }
     }
 }
 
