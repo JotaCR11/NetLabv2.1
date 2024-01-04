@@ -1313,5 +1313,33 @@ namespace DataLayer
             }
             return listaUsuario;
         }
+
+        public UsuarioCodigoSeguridad ValidaDatosResetPass(int tipo, string cuenta)
+        {
+            var usuario = new UsuarioCodigoSeguridad();
+            var objCommand = GetSqlCommand("pNLS_ValidaDatosResetPassword");
+            InputParameterAdd.Int(objCommand, "Tipo", tipo);
+            InputParameterAdd.Varchar(objCommand, "Cuenta", cuenta);
+            DataTable dataUsuarios = Execute(objCommand);
+
+            if (dataUsuarios.Rows.Count == 0)
+                return usuario;
+
+            var row = dataUsuarios.Rows[0];
+            usuario.Id = Converter.GetInt(row, "Id");
+            usuario.codigo = Converter.GetString(row, "Codigo");
+            usuario.idUsuario = Converter.GetInt(row, "idUsuario");
+            usuario.correo = Converter.GetString(row, "Correo");
+
+            return usuario;
+        }
+
+        public void ActualizaCodigoSeguridadContrasena(UsuarioCodigoSeguridad codigo)
+        {
+            var objCommand = GetSqlCommand("pNLU_ActualizaCodigoSeguridadContrasena");
+            InputParameterAdd.Int(objCommand, "Id", codigo.Id);
+            InputParameterAdd.Varchar(objCommand, "codigo", codigo.codigo);
+            ExecuteNonQuery(objCommand);
+        }
     }
 }

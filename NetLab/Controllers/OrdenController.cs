@@ -4471,5 +4471,11 @@ namespace NetLab.Controllers
                 return Json(new List<Establecimiento>(), JsonRequestBehavior.AllowGet);
             }
         }
+
+        public JsonResult GetExamenPorEnfermedad(int idEnfermedad)
+        {
+            IExamenBl examenBl = new ExamenBl();
+            return Json(examenBl.GetExamenesPorEnfermedad(idEnfermedad), JsonRequestBehavior.AllowGet);
+        }
     }
 }

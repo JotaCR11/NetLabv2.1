@@ -700,5 +700,29 @@ namespace BusinessLayer
             }
             return listaUsuario;
         }
+
+        public UsuarioCodigoSeguridad ValidaDatosResetPass(int tipo, string cuenta)
+        {
+            using (var dal = new UsuarioDal())
+            {
+                return dal.ValidaDatosResetPass(tipo, cuenta);
+            }
+        }
+
+        public void ActualizaCodigoSeguridadContrasena(UsuarioCodigoSeguridad codigo)
+        {
+            using(var dal = new UsuarioDal())
+            {
+                dal.ActualizaCodigoSeguridadContrasena(codigo);
+            }
+        }
+
+        public void ChangePassword(int idUsuario, string clave)
+        {
+            using (var dal = new UsuarioDal())
+            {
+                dal.ChangePassword(idUsuario,"", clave);
+            }
+        }
     }
 }

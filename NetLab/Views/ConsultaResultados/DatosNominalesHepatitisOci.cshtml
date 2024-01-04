@@ -1,0 +1,170 @@
+﻿@model Model.ViewData.ConsultaDatosOCI
+
+@{
+    ViewBag.Title = "Consulta de Resultados Hepatitis";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string classDatePicker = "form-control datepickerDesde datePickerWidth dateOnly";
+    classDatePicker = classDatePicker + " inFechaRec1";
+    string checkedReg = "checked";
+    string checkedCol = "";
+}
+
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+<link rel="stylesheet" href="~/Content/chosen.css">
+<link rel="stylesheet" href="~/Content/multiple-select.css">
+
+@using (Html.BeginForm("ObtenerDatosNominalesCovid", "ConsultaResultados", FormMethod.Post, new { id = "" }))
+{
+    <fieldset class="default">
+        <legend class="default">Búsqueda de Datos Nominales Covid-19:</legend>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-xs-12 col-md-2">
+                    <div class="input-group radioButtonWidthReg">
+                        <span class="input-group-addon">
+                            <input type="radio" id="rbnFechaRegistro" name="esFechaRegistro" value="1" @checkedReg>
+                        </span>
+                        <label type="text" for="rbnFechaRegistro" class="form-control radioButtonWidth">Fecha Obtención de Muestra</label>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-md-2">
+                    <div class="input-group radioButtonWidthColec">
+                        <span class="input-group-addon">
+                            <input type="radio" id="rbnFechaColeccion" name="esFechaRegistro" value="2" @checkedCol>
+                        </span>
+                        <label type="text" for="rbnFechaColeccion" class="form-control radioButtonWidth">Fecha de Resultado</label>
+                    </div>
+                </div>
+
+            </div>
+        </div><br />
+        <div id="dvBusquedaUsuario2">
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Fecha Inicio: ", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        @*Juan Muga - permitir ingreso manual de fecha*@
+                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { @id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
+                    </div>
+                    @Html.Label("Fecha Fin: ", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        @*Juan Muga - permitir ingreso manual de fecha*@
+                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { @id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
+                    </div>
+                </div>
+            </div><br />
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Enfermedad", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        <select id="idEnfermedad2" name="idEnfermedad2" class="form-control" style="height:30px;">
+                            <option value="0">Seleccione Enfermedad</option>
+                            <option value="1005689">INF. VIRUS HEPATITIS B</option>
+                            <option value="1005690">INF. VIRUS HEPATITIS C</option>
+                        </select>
+                    </div>
+                    <div class="col-md-1">
+                        <input class="form-check-input" type="checkbox" value="" id="chkAllEnf" checked>
+                        <label class="form-check-label" for="chkAllEnf">
+                            Todas
+                        </label>
+                    </div>
+                    @Html.Label("Examen:", new { @class = "control-label col-md-1" })
+                    <div class="col-md-2">
+                        <select id="idExam" name="idExam" class="form-control" style="height:30px;">
+                            
+                        </select>
+                    </div>
+                    <div class="col-md-1">
+                        <input class="form-check-input" type="checkbox" value="" id="chkAllExm" checked>
+                        <label class="form-check-label" for="chkAllExm">
+                            Todos los exámenes
+                        </label>
+                    </div>
+                </div>
+            </div><br />
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-2">
+                        <button id="btnBuscar" href="#" class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Buscar</button>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="@(Url.Action("ExportExcelNominalesCovid", "ConsultaResultados", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" style="height:35px" /> Descargar Excel</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <br />
+}
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/App/NetLab.js")
+    @Scripts.Render("~/Scripts/App/ConsultaResultados.js")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dtConsultaExterna').DataTable({
+                "scrollCollapse": true,
+                "searching": true
+            });
+            $('.dataTables_length').addClass('bs-select');
+
+            
+            //$("#idEnfermedad2").attr('disabled', 'disabled');
+            //$("#idExam").attr('disabled', 'disabled');
+            //$("#chkAllExm").attr('disabled', 'disabled');
+
+            //if ($('#chkAllEnf').is(":checked")) {
+            //    debugger;
+            //    $("#idEnfermedad2").attr('disabled', 'disabled');
+            //    $("#idExam").attr('disabled', 'disabled');
+            //    $("#chkAllExm").attr('disabled', 'disabled');
+            //}
+            //else {
+            //    debugger;
+            //    $("#idEnfermedad2").attr('enable', 'enable');
+            //    $("#chkAllExm").attr('enable', 'enable');
+            //}
+
+            $("#idEnfermedad2").change(function (e) {
+                debugger;
+                var idEnfermedad = $("#idEnfermedad2").val();
+                $.ajax({
+                    url: URL_BASE + "Orden/GetExamenPorEnfermedad",
+                    type: 'GET',
+                    contentType: 'application/json',
+                    data: { idEnfermedad: idEnfermedad },
+                    success: function (response) {
+                        var contenido = '<option value="0">Seleccione el examen</option>';
+                        for (var i = 0; i < response.length; i++) {
+                            contenido += "<option value='" + response[i].idExamen + "'>" + response[i].nombre + "</option>";
+                        }
+                        $("#idExam").html(contenido);
+                    }
+                });
+            });
+        });
+
+    </script>
+}
+
+<style type="text/css" media="all">
+    .cmbxBusqueda {
+        width: 100% !important;
+    }
+
+    .datePickerWidth {
+        width: 100px !important;
+    }
+
+    .form-group {
+        margin-bottom: 6px;
+    }
+</style>
