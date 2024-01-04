@@ -2,9 +2,9 @@
 
 @{
     ViewBag.Title = "Enviar Codigo Seguridad";
-    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+@*<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>*@
 
 @using (Html.BeginForm("ActualizaCodigoSeguridadContrasena", "Login", FormMethod.Post, new { id = "frmSeguridad" }))
 {
@@ -92,7 +92,7 @@
             }
         });
 
-        function ActualizaCodigoSeguridadContrasena(id, codigo, idUsuario) {
+        function ActualizaCodigoSeguridadContrasena() {
             $("#frmSeguridad").submit();
         }
 
