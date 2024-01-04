@@ -249,6 +249,7 @@ namespace NetLab.Controllers
                 ViewBag.mensajePassword = 2;
                 return RedirectToAction("OlvidoContrasena", "Login");
             }
+            //return RedirectToAction("CodigoSeguridadResetPass", "Login", new { idCodigo = 1, correo = "", codigo = "123456", idUsuario = 190 });
         }
         /// <summary>
         /// Descripcion: Metodo para direccionar a la ventan de creacion de una nueva contraseña
@@ -1082,18 +1083,16 @@ namespace NetLab.Controllers
             return View(datos);
         }
 
-        public ActionResult ActualizaCodigoSeguridadContrasena()//int id, string codigo, int idUsuario)
+        public ActionResult ActualizaCodigoSeguridadContrasena(int idCodigo, string codigoSeguridad, int idUsuario)
         {
-            var codigo = Request.Params["codigoSeguridad"];
-
             ViewBag.notFound = false;
             ViewBag.isPost = false;
 
             UsuarioCodigoSeguridad datos = new UsuarioCodigoSeguridad()
             {
-                Id = 1,
-                codigo = codigo,
-                idUsuario = 190
+                Id = idCodigo,
+                codigo = codigoSeguridad,
+                idUsuario = idUsuario
             };
 
             var bl = new UsuarioBl();
