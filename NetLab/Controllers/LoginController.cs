@@ -240,7 +240,7 @@ namespace NetLab.Controllers
             {
                 contenido += "<h3 align=center>Para verificar tu identidad, usa el siguiente código:</h3>";
                 contenido += "<br /><h1 align=center><b>" + usercod.codigo + "</b></h1>";
-                contenido += "<br /><h4 align=center>Este código permanecerá activo durante 60 minutos. Si tarda más vuelva a generar un nuevo código.</h4>";
+                contenido += "<br /><h4 align=center>Este código permanecerá activo durante 60 segundos. Si tarda más vuelva a generar un nuevo código.</h4>";
                 ec.EnviarCorreo(usercod.correo, asunto, contenido);
                 return RedirectToAction("CodigoSeguridadResetPass", "Login", new { idCodigo = usercod.Id, correo = usercod.correo, codigo = usercod.codigo, idUsuario = usercod.idUsuario });
             }
