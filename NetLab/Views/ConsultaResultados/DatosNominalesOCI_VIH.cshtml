@@ -1,0 +1,188 @@
+﻿
+@model IEnumerable<ConsultaDatosOCI_VIH>
+
+@using Model;
+@using NetLab.Helpers;
+@using Model.ViewData;
+
+<h2>Datos Nominales OCI VIH</h2>
+
+@{
+
+    int totalOrdenes = ViewBag.TotalOrdenes == null ? 0 : (int)ViewBag.TotalOrdenes;
+
+
+    ViewBag.Title = "Consulta de Resultados OCI";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string classDatePicker = "form-control datepickerDesde datePickerWidth dateOnly";
+
+    ViewBag.IsSearch = true;
+
+    if (!ViewBag.IsSearch)
+    {
+        classDatePicker = classDatePicker + " inFechaRec1";
+    }
+}
+
+
+
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+<link rel="stylesheet" href="~/Content/chosen.css">
+<link rel="stylesheet" href="~/Content/multiple-select.css">
+
+@using (Html.BeginForm("ObtenerDatosNominalesOCI_VIH", "ConsultaResultados", FormMethod.Post, new { id = "frmInstituciones" }))
+{
+    <fieldset class="default">
+        <legend class="default">Búsqueda de Datos Nominales VIH-Hepatitis:</legend>
+        
+        <div class="form-group">
+            <div class="row">
+              
+
+                @Html.Label("Enfermedad", new { @class = "control -label col-md-1" })
+                <div class="col-md-2">
+                    <select id="idEnfermedad" name="idEnfermedad" class="form-control">
+                        <option value="0">Seleccione Enfermedad</option>
+                        @foreach (var item in ViewBag.listaEnfermedad)
+                        {
+                            <option value="@item.idEnfermedad">@item.nombre</option>
+                        }
+                    </select>
+                </div>
+
+                @Html.Label("Examen:", new { @class = "control-label col-md-1" })
+                <input type="hidden" id="hdnExamen" name="hdnExamen" value="0" />
+                <div class="col-md-2">
+                    <select id="idExamen" name="idExamen" class="form-control ">
+                        <option value=""></option>
+                        @if (ViewBag.examen != null)
+                        {
+                            <option value=@ViewBag.examen>@ViewBag.examen</option>
+                        }
+                    </select>
+                    @*@if (ViewBag.examen != null)
+                    {
+                        <script type="text/javascript">
+                            $("#idExamen").val(@ViewBag.examen).trigger("liszt:updated");
+                        </script>
+                    }*@
+                </div>
+            </div>
+        </div>
+        <div id="dvBusquedaUsuario2">
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Fecha Inicio: ", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        @*Juan Muga - permitir ingreso manual de fecha*@
+                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { @id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
+                    </div>
+                    @Html.Label("Fecha Fin: ", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        @*Juan Muga - permitir ingreso manual de fecha*@
+                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { @id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
+                    </div>
+                    <div class="col-md-2">
+                        <button id="btnBuscar" href="#" class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Buscar</button>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="@(Url.Action("ExportExcelNominalesOCIVIH", "ConsultaResultados", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" style="height:35px" /> Descargar Excel</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+   </fieldset>
+    <br />
+}
+@if (ViewBag.IsSearch)
+{
+    if (Model == null)
+    {
+
+    }
+    else
+    {
+        if (Model.Count() > 0)
+        {
+            <br />
+            <table id="dtConsultaExterna" border="1">
+                <thead>
+                    <tr style="text-align:center">
+                        <td>Fecha de solicitud de la muestra</td>
+                        <td>Fecha de obtención de la muestra</td>
+                        <td>Establecimiento de Origen</td>
+                        <td>Institucion que procesa la muestra - institución de destino</td>
+                        <td>Tipo de Muestra</td>
+                        <td>Enfermedad</td>
+                        <td>Tipo de Examen</td>
+                        <td>Fecha de recepción de muestra</td>
+                        <td>Codigo de la Muestra</td>
+                        <td>Fecha de recepción laboratorio</td>
+                        <td>Fecha de verificación</td>
+                        <td>RESULTADO MUESTRA/RECHAZO</td>
+                        <td>Edad</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (ConsultaDatosOCI_VIH item in Model)
+                    {
+                        <tr style="vertical-align:middle; text-align:center;">
+                            <td>@Html.DisplayFor(modelItem => item.fechaSolicitud)</td>
+                            <td>@Html.DisplayFor(modelItem => item.fechaColeccion)</td>
+                            <td>@Html.DisplayFor(modelItem => item.EstablecimientoOrigen)</td>
+                            <td>@Html.DisplayFor(modelItem => item.EstablecimientoDestino)</td>
+                            <td>@Html.DisplayFor(modelItem => item.TipoMuestra)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Enfermedad)</td>
+                            <td>@Html.DisplayFor(modelItem => item.nombreExamen)</td>
+                            <td>@Html.DisplayFor(modelItem => item.FechaRecepcionROM)</td>
+                            <td>@Html.DisplayFor(modelItem => item.codigoMuestra)</td>
+                            <td>@Html.DisplayFor(modelItem => item.FechaRecepcionLAB)</td>
+                            <td>@Html.DisplayFor(modelItem => item.fechaVerificacion)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Resultado)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Edad)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            @Html.EmptyTable()
+        }
+    }
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/App/NetLab.js")
+    @Scripts.Render("~/Scripts/App/ConsultaResultados.js")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dtConsultaExterna').DataTable({
+                "scrollCollapse": true,
+                "searching": true
+            });
+            $('.dataTables_length').addClass('bs-select');
+        });
+
+    </script>
+}
+
+<style type="text/css" media="all">
+    .cmbxBusqueda {
+        width: 100% !important;
+    }
+
+    .datePickerWidth {
+        width: 100px !important;
+    }
+
+    .form-group {
+        margin-bottom: 6px;
+    }
+</style>

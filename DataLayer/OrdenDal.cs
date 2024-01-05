@@ -3878,5 +3878,71 @@ namespace DataLayer
 
             return Lista;
         }
+        public List<ConsultaDatosOCI_VIH> ObtenerDatosNominalesOCI_VIH(int idUsuario, string fechaDesde, string fechaHasta, int idEnfermedad, string idExamen)
+        {
+            var listaOrdenes = new List<ConsultaDatosOCI_VIH>();
+            var cnn = "";
+            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
+            {
+                if (c.Name.StartsWith("DefaultConnection"))
+                {
+                    cnn = c.Name;
+                }
+
+            }
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_DescargaDatosNominalesOciVIHHEpatitis", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    //comando.BeginExecuteNonQuery();
+                    comando.Parameters.Add(new SqlParameter("@FechaDesde", System.Data.SqlDbType.VarChar)).Value = fechaDesde;
+                    comando.Parameters.Add(new SqlParameter("@FechaHasta", System.Data.SqlDbType.VarChar)).Value = fechaHasta;
+                    comando.Parameters.Add(new SqlParameter("@IdUsuario", System.Data.SqlDbType.Int)).Value = idUsuario;
+                    comando.Parameters.Add(new SqlParameter("@idEnfermedad", System.Data.SqlDbType.Int)).Value = idEnfermedad;
+                    comando.Parameters.Add(new SqlParameter("@idExamen", System.Data.SqlDbType.VarChar)).Value = idExamen;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new ConsultaDatosOCI_VIH();
+
+                                obj.fechaColeccion = reader["FechaHoraColeccion"] == DBNull.Value ? "" : Convert.ToDateTime(reader["FechaHoraColeccion"]).ToShortDateString();                                
+                                obj.fechaSolicitud = reader["fechaSolicitud"] == DBNull.Value ? "" : Convert.ToDateTime(reader["fechaSolicitud"]).ToShortDateString();
+                                obj.EstablecimientoOrigen = reader["EstablecimientoOrigen"] == DBNull.Value ? "" : reader["EstablecimientoOrigen"].ToString();
+                                obj.EstablecimientoDestino = reader["EstablecimientoDestino"] == DBNull.Value ? "" : reader["EstablecimientoDestino"].ToString();
+                                obj.TipoMuestra = reader["tipoMuestra"] == DBNull.Value ? "" : reader["tipoMuestra"].ToString();
+                                obj.Enfermedad = reader["Enfermedad"] == DBNull.Value ? "" : reader["Enfermedad"].ToString();
+                                obj.nombreExamen = reader["nombreExamen"] == DBNull.Value ? "" : reader["nombreExamen"].ToString();
+                                obj.FechaRecepcionROM = reader["FechaHoraRecepcionROM"] == DBNull.Value || reader["FechaHoraRecepcionROM"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaHoraRecepcionROM"]).ToShortDateString();
+                                obj.codigoMuestra = reader["codificacion"] == DBNull.Value ? "" : reader["codificacion"].ToString();
+                                obj.FechaRecepcionLAB = reader["FechaHoraRecepcionLAB"] == DBNull.Value || reader["FechaHoraRecepcionLAB"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaHoraRecepcionLAB"]).ToShortDateString();
+                                obj.fechaVerificacion = reader["FechaHoraVerificacion"] == DBNull.Value || reader["FechaHoraVerificacion"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaHoraVerificacion"]).ToShortDateString();
+                                obj.Resultado = reader["convResultado"] == DBNull.Value ? "" : reader["convResultado"].ToString();
+                                obj.Edad = reader["Edad"] == DBNull.Value ? "" : reader["Edad"].ToString();
+                                listaOrdenes.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaOrdenes;
+        }
     }
 }

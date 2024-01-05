@@ -88,7 +88,7 @@
     <Compile Include="Entomologia\Datos.cs" />
     <Compile Include="Entomologia\EnumEntomologia.cs" />
     <Compile Include="Entomologia\Orden.cs" />
-    <Compile Include="Entomologia\Resusltado.cs" />
+    <Compile Include="Entomologia\Resultado.cs" />
     <Compile Include="Enums\EnumHelper.cs" />
     <Compile Include="Enums\MotivoLiberacion.cs" />
     <Compile Include="Enums\ReporteEnums.cs" />
