@@ -34,6 +34,7 @@ namespace Model
         public List<ValidarDatoExamenGeno> validaDatos { get; set; }
         public string validaDatosJson { get; set; }
         public string datosSolicitudExamenJson { get; set; }
+        public string fechaInicioTar { get; set; }
     }
 
     [Serializable]

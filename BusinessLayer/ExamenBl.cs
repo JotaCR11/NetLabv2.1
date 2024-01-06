@@ -3,6 +3,8 @@ using DataLayer;
 using System.Collections.Generic;
 using System;
 using Model;
+using System.Data;
+using Core.Modelo;
 
 namespace BusinessLayer
 {
@@ -242,6 +244,14 @@ namespace BusinessLayer
             using (var examenDal = new ExamenDal())
             {
                 return examenDal.GetExamenesPorEnfermedad(idEnfermedad);
+            }
+        }
+
+        public DataTable DescargaExcelListaExamen(string searchCriteria)
+        {
+            using (var examenDal = new ExamenDal())
+            {
+                return examenDal.DescargaExcelListaExamen(searchCriteria);
             }
         }
     }

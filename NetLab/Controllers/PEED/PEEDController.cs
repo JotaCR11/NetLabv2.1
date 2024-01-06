@@ -295,6 +295,7 @@ namespace NetLab.Controllers
                     _repoPEED.AsignarLaboratorioAPanelCovid(panelLab);
                     break;
                 case 977:
+                case 23817:
                     panelLab.Version = versionactual;
                     _repoPEED.AsignarLaboratorioAPanel(panelLab);
                     break;
@@ -315,12 +316,38 @@ namespace NetLab.Controllers
             ViewBag.UsuarioSoloInternacional = idsUsuariointernacionales.Any(x => x == Logueado.idUsuario);// Logueado.idUsuario == 3725 || Logueado.idUsuario == 3724 || Logueado.idUsuario == 5642 || Logueado.idUsuario == 5643;
             var permisos = (List<Model.UsuarioEESSPEEC>)Session["permisosUsuarioEESSPEEC"];
             var items = _repoPEED.ObtenerTodosPanelLaboratorio(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, tipopeec, permisos);
+            if (Logueado.idUsuario == 3669)//cabrejos
+            {
+                ViewBag.MostrarOPS = true;
+                var itemsOPS = _repoPEED.ObtenerPanelLaboratorioOPS();
+                itemsOPS.ForEach(i =>
+                {
+                    if (i.IdLaboratorioEvaluado == 977)
+                    {
+                        i.LaboratorioEvaluado.Nombre = nombreEESSMalaria;
+                    }
+                });
+
+                ViewBag.ItemsOPS = itemsOPS;
+
+                var itemsHonduras = _repoPEED.ObtenerPanelLaboratorioHonduras();
+                itemsHonduras.ForEach(i =>
+                {
+                    if (i.IdLaboratorioEvaluado == 977)
+                    {
+                        i.LaboratorioEvaluado.Nombre = nombreEESSMalaria;
+                    }
+                });
+
+                ViewBag.ItemsHonduras = itemsHonduras;
+            }
+
             //Cambiar nombre para ins - malaria
             items.ForEach(i =>
             {
                 if (i.IdLaboratorioEvaluado == 977)
                 {
-                    i.LaboratorioEvaluado.Nombre = "Instituto Nacional de Salud - Perú";
+                    i.LaboratorioEvaluado.Nombre = nombreEESSMalaria;
                 }
             });
 

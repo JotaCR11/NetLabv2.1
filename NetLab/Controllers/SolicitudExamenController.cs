@@ -177,7 +177,7 @@ namespace NetLab.Controllers
             return View(solicitud);
         }
 
-        public ActionResult RegistroSolicitudGenotipificacion(string criterio, string drogasarray, string Gestante)
+        public ActionResult RegistroSolicitudGenotipificacion(string criterio, string drogasarray, string Gestante, string FechaInicioTar)
         {
             var drogasSeleccionadas = JsonConvert.DeserializeObject<List<DrogaGeno>>(drogasarray);
             SolicitudExamen solicitud = (SolicitudExamen)Session["solicitud"];
@@ -195,6 +195,7 @@ namespace NetLab.Controllers
                     //solicitud.drogas = new DrogaGeno();
                     solicitud.Criterio = Convert.ToInt16(criterio);
                     solicitud.page = 0;
+                    solicitud.fechaInicioTar = FechaInicioTar;
                     PacienteBl pacientebl = new PacienteBl();
                     //for (int i = 0; i < ListaDrogas.Count; i++)
                     //{
@@ -312,6 +313,7 @@ namespace NetLab.Controllers
             solicitud.pFechaResultado = paciente[17].ToString();
             solicitud.fechaSolicitud = paciente[18].ToString();
             solicitud.Gestante = paciente[19].ToString();
+            solicitud.fechaInicioTar = paciente[20].ToString();
             solicitud.CodigoCD4 = solicitud.CodigoCV;
             solicitud.ResultadoCD4 = solicitud.pResultado;
             solicitud.FechaResultadoCD4 = solicitud.pFechaResultado;

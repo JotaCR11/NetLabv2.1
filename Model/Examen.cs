@@ -40,6 +40,8 @@ namespace Model
         public List<TipoMuestra> tipoMuestraList { get; set; }
         public string nombreEnfermedad { get; set; }
         public int idExamenAgrupado { get; set; }
+        [Display(Name = "Prueba Rapida")]
+        public bool chPruebaRapida { get; set; }
     }
 
     public class ExamenPlataforma:General

@@ -1942,6 +1942,7 @@ namespace NetLab.Controllers
             return View("ConsultaResultadosPlanillaMTC", pageOfPacientes);
 
         }
+        
         public ActionResult ObtenerDatosNominalesOCI_VIH(string fechaDesde, string fechaHasta, int idEnfermedad, string idExamen)
         {
             try

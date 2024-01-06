@@ -177,6 +177,12 @@
                             {
                                 if (Model.Criterio == 1 || Model.Criterio == 2 || Model.Criterio == 6)
                                 {
+                                    if (Model.fechaInicioTar != "")
+                                    {
+                                        <div class="div-row">
+                                            <span><b>FECHA INICIO TARGA: </b></span><span>@Model.fechaInicioTar</span>
+                                        </div>
+                                    }
                                     <div class="div-row">
                                         <span><b>CODIGO DE MUESTRA: </b></span><span>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().codigoMuestra</span>
                                     </div>
@@ -216,6 +222,12 @@
                             {
                                 if (Model.CodigoCD4 != "")
                                 {
+                                    if (Model.fechaInicioTar != "")
+                                    {
+                                        <div class="div-row">
+                                            <span><b>FECHA INICIO TARGA: </b></span><span>@Model.fechaInicioTar</span>
+                                        </div>
+                                    }
                                     <div class="div-row">
                                         <span><b>CODIGO DE MUESTRA: </b></span><span>@Model.CodigoCD4</span>
                                     </div>

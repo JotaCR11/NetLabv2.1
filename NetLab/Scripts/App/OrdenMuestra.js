@@ -548,7 +548,8 @@ $(document).ready(function () {
         });
 
 
-        var oficio = document.getElementsByName("nroOficio")[1].value;
+        //var oficio = document.getElementsByName("nroOficioROM")[1].value;
+        var oficio = $('#nroOficioROM').val();
         if (oficio = undefined || oficio == '' || oficio == null) {
             jAlert('El nro de oficio es obligatorio.', 'Alerta');
             return false;
