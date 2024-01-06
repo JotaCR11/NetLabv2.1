@@ -262,6 +262,12 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
 
         }
 
-
+        public List<ConsultaDatosOCI_VIH> ObtenerDatosNominalesOCI_VIH(int idUsuario, string fechaDesde, string fechaHasta, int idEnferemdad, string idExamen)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.ObtenerDatosNominalesOCI_VIH(idUsuario, fechaDesde, fechaHasta, idEnferemdad, idExamen);
+            }
+        }
     }
 }

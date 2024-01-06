@@ -281,4 +281,21 @@ namespace Model.ViewData
         public string Resultado { get; set; }
         public string Edad { get; set; }
     }
+    [Serializable]
+    public class ConsultaDatosOCI_VIH
+    {
+        public string fechaSolicitud { get; set; }
+        public string fechaColeccion { get; set; }
+        public string EstablecimientoOrigen { get; set; }
+        public string EstablecimientoDestino { get; set; }
+        public string TipoMuestra { get; set; }
+        public string Enfermedad { get; set; }
+        public string nombreExamen { get; set; }
+        public string FechaRecepcionROM { get; set; }
+        public string codigoMuestra { get; set; }
+        public string FechaRecepcionLAB { get; set; }
+        public string fechaVerificacion { get; set; }
+        public string Resultado { get; set; }
+        public string Edad { get; set; }
+    }
 }

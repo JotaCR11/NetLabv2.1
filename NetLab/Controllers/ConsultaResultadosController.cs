@@ -1942,10 +1942,97 @@ namespace NetLab.Controllers
             return View("ConsultaResultadosPlanillaMTC", pageOfPacientes);
 
         }
-
-        public ActionResult DatosNominalesHepatitisOci()
+        
+        public ActionResult ObtenerDatosNominalesOCI_VIH(string fechaDesde, string fechaHasta, int idEnfermedad, string idExamen)
         {
-            return View();
+            try
+            {
+                ViewBag.IsSearch = true;
+
+                DateTime fechaDesdeA = DateTime.Parse("2020-01-01 00:00:00");
+                DateTime fechaHastaA = DateTime.Now;
+
+                var fechaDesdeCriteria = fechaDesde ?? string.Empty;
+                var fechaHastaCriteria = fechaHasta ?? string.Empty;
+                if (!fechaDesdeCriteria.Equals(""))
+                    fechaDesdeA = DateTime.ParseExact(fechaDesdeCriteria, "dd/MM/yyyy", CultureInfo.InvariantCulture);
+                if (!fechaHastaCriteria.Equals(""))
+                    fechaHastaA = DateTime.ParseExact(fechaHastaCriteria + " 23:59:59", "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
+
+                ConsultaResultadosBl ordenBl = new ConsultaResultadosBl();
+
+                List<ConsultaDatosOCI_VIH> ordenes = new List<ConsultaDatosOCI_VIH>();
+
+                ordenes = ordenBl.ObtenerDatosNominalesOCI_VIH(Logueado.idUsuario, fechaDesde, fechaHasta, idEnfermedad,idExamen);
+
+                ViewBag.OrdenesList = ordenes;
+
+                Session["ExportExcelNominalesOCI_VIH"] = ordenes;
+
+                return View("DatosNominalesOCI_VIH", ordenes);
+            }
+            catch (Exception ex)
+            {
+                string datos = string.Format("Logueado.idUsuario:{0}, fechaDesde:{1}, fechaHasta:{2}.", Logueado.idUsuario,fechaDesde, fechaHasta);
+                new bsPage().LogError(ex, "LogNetLab", datos, " ConsultaResultadosController - ObtenerDatosNominalesCovid ");
+                throw ex;
+            }
+        }
+
+        public ActionResult ExportExcelNominalesOCI_VIH()
+        {
+            try
+            {
+                if (this.Session["ExportExcelNominalesOCI_VIH"] == null) return View();
+
+                List<ConsultaDatosOCI_VIH> ordenes = new List<ConsultaDatosOCI_VIH>();
+
+                if (this.Session["ExportExcelNominalesOCI_VIH"] != null)
+                {
+                    ordenes = (List<ConsultaDatosOCI_VIH>)this.Session["ExportExcelNominalesOCI_VIH"];
+                }
+
+                DataTable dtExportData = new DataTable("dtExportData");
+                dtExportData = ConvertToDataTable(ordenes);
+
+                dtExportData.TableName = "Registros";
+                dtExportData.Columns[0].ColumnName = "Fecha de solicitud de la muestra";
+                dtExportData.Columns[1].ColumnName = "Fecha de obtencion de la muestra";
+                dtExportData.Columns[2].ColumnName = "Establecimiento de Origen";
+                dtExportData.Columns[3].ColumnName = "Institucion que procesa la muestra - institucion de destino";
+                dtExportData.Columns[4].ColumnName = "Tipo de Muestra";
+                dtExportData.Columns[5].ColumnName = "Enfermedad";
+                dtExportData.Columns[6].ColumnName = "Tipo de Examen";
+                dtExportData.Columns[7].ColumnName = "Fecha de recepción de muestra";
+                dtExportData.Columns[8].ColumnName = "Codigo de la Muestra";
+                dtExportData.Columns[9].ColumnName = "Fecha de recepción  laboratorio";
+                dtExportData.Columns[10].ColumnName = "Fecha de verificación";
+                dtExportData.Columns[11].ColumnName = "RESULTADO MUESTRA /RECHAZO";
+                dtExportData.Columns[12].ColumnName = "Edad";
+                using (XLWorkbook wb = new XLWorkbook())
+                {
+                    wb.Worksheets.Add(dtExportData);
+                    wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    wb.Style.Font.Bold = true;
+
+                    return new ExcelResult(wb, "DatosNominales");
+                }
+            }
+            catch (Exception ex)
+            {
+                new bsPage().LogError(ex, "LogNetLab", "", " COnsultaResultadosController - ExportExcelNominalesCovid ");
+                throw ex;
+            }
+        }
+
+        public ActionResult DatosNominalesOCIVIH()
+        {
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
+            ViewBag.IsSearch = false;
+            //ViewBag.listaEnfermedad =  FALTA CARGAR LOS FILTROS EXAMEN Y ENFERMEDAD
+            //eNFEREMDAD HEPTATITIS B , HEPATITIS C Y vih
+            //
+            return View("DatosNominalesOCI_VIH");
         }
     }
 }
