@@ -2,6 +2,7 @@ using BusinessLayer;
 using BusinessLayer.Compartido;
 using BusinessLayer.Interfaces;
 using ClosedXML.Excel;
+//using Core.Modelo;
 using DataLayer;
 using Model;
 using Model.Enums;
@@ -1884,7 +1885,7 @@ namespace NetLab.Controllers
             //ViewBag.NroDocumento = NroDocumento;
             ViewBag.tipo = tipoPage;
             return View("ConsultaResultadosPlanillaINS", pageOfPacientes);
-        
+
         }
         public ActionResult ConsultaExternaResultadoPlanillaMTC(int? page, int? tipoDocumento, string NroDocumento, string nombre, string apellidoPaterno, string apellidoMaterno)
         {
@@ -1904,7 +1905,7 @@ namespace NetLab.Controllers
             NroDocumento = NroDocumento.Trim();
             pacienteList = pacienteBL.BuscarHistorialPacientePlanillaMTC(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
             if (!pacienteList.Any() && tipoDocumento == 1 && NroDocumento.Length == 8)
-            { 
+            {
                 //Buscar si existe en tabla kobos
                 if (pacienteBL.BuscarPacientePorNroDocumentoEnPRK(NroDocumento))
                 {
@@ -1942,7 +1943,7 @@ namespace NetLab.Controllers
             return View("ConsultaResultadosPlanillaMTC", pageOfPacientes);
 
         }
-        public ActionResult ObtenerDatosNominalesOCI_VIH(string fechaDesde, string fechaHasta, int idEnfermedad, string idExamen)
+        public ActionResult ObtenerDatosNominalesOCI_VIH(string fechaDesde, string fechaHasta, int idEnfermedadVIH, string idExamenVih)
         {
             try
             {
@@ -1962,17 +1963,36 @@ namespace NetLab.Controllers
 
                 List<ConsultaDatosOCI_VIH> ordenes = new List<ConsultaDatosOCI_VIH>();
 
-                ordenes = ordenBl.ObtenerDatosNominalesOCI_VIH(Logueado.idUsuario, fechaDesde, fechaHasta, idEnfermedad,idExamen);
+                ordenes = ordenBl.ObtenerDatosNominalesOCI_VIH(Logueado.idUsuario, fechaDesde, fechaHasta, idEnfermedadVIH, idExamenVih);
 
                 ViewBag.OrdenesList = ordenes;
-
+                var listaEnfermedad = new List<Enfermedad>()
+            {
+                new Enfermedad()
+                {
+                    idEnfermedad = 1005635,
+                    nombre = "VIH"
+                },
+                new Enfermedad()
+                {
+                    idEnfermedad = 1005689,
+                    nombre = "HEPATITIS B"
+                },
+                new Enfermedad()
+                {
+                    idEnfermedad = 1005690,
+                    nombre = "HEPATITIS C"
+                },
+             };
+                ViewBag.listaEnfermedad = listaEnfermedad;
+                ViewBag.idEnfermedad = idEnfermedadVIH;
                 Session["ExportExcelNominalesOCI_VIH"] = ordenes;
 
                 return View("DatosNominalesOCI_VIH", ordenes);
             }
             catch (Exception ex)
             {
-                string datos = string.Format("Logueado.idUsuario:{0}, fechaDesde:{1}, fechaHasta:{2}.", Logueado.idUsuario,fechaDesde, fechaHasta);
+                string datos = string.Format("Logueado.idUsuario:{0}, fechaDesde:{1}, fechaHasta:{2}.", Logueado.idUsuario, fechaDesde, fechaHasta);
                 new bsPage().LogError(ex, "LogNetLab", datos, " ConsultaResultadosController - ObtenerDatosNominalesCovid ");
                 throw ex;
             }
@@ -2019,7 +2039,7 @@ namespace NetLab.Controllers
             }
             catch (Exception ex)
             {
-                new bsPage().LogError(ex, "LogNetLab", "", " COnsultaResultadosController - ExportExcelNominalesCovid ");
+                new bsPage().LogError(ex, "LogNetLab", "", " ConsultaResultadosController - ExportExcelNominalesCovid ");
                 throw ex;
             }
         }
@@ -2028,10 +2048,49 @@ namespace NetLab.Controllers
         {
             //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             ViewBag.IsSearch = false;
-            //ViewBag.listaEnfermedad =  FALTA CARGAR LOS FILTROS EXAMEN Y ENFERMEDAD
-            //eNFEREMDAD HEPTATITIS B , HEPATITIS C Y vih
-            //
-            return View("DatosNominalesOCI_VIH");
+            var listaEnfermedad = new List<Enfermedad>()
+            {
+                new Enfermedad()
+                {
+                    idEnfermedad = 1005635,
+                    nombre = "VIH"
+                },
+                new Enfermedad()
+                {
+                    idEnfermedad = 1005689,
+                    nombre = "HEPATITIS B"
+                },
+                new Enfermedad()
+                {
+                    idEnfermedad = 1005690,
+                    nombre = "HEPATITIS C"
+                },
+             };
+            ViewBag.listaEnfermedad = listaEnfermedad;
+
+            return View("DatosNominalesOCI_VIH", null);
+        }
+        public string GetExamenesVIH(int idEnfermedad)
+        {
+            var examenList = new ConsultaResultadosBl().GetExamenesVih(idEnfermedad);
+            String data = this.Request.Params["data[q]"];
+            var resultado = "{\"q\":\"" + data + "\",\"results\":[";
+
+            var existeEnfermedad = false;
+
+            var examen = string.IsNullOrWhiteSpace(data) ? examenList.FirstOrDefault().examenes : examenList.FirstOrDefault().examenes.Where(x => x.nombre.ToLower().Contains(data.Trim().ToLower())).ToList();
+            foreach (var item in examen)
+            {
+                resultado += "{\"id\":\"" + item.idExamen + "\",\"text\":\"" + item.nombre + "\"},";
+                existeEnfermedad = true;
+            }
+
+            if (existeEnfermedad)
+                resultado = resultado.Substring(0, resultado.Length - 1) + "]}";
+            else
+                resultado = resultado.Substring(0, resultado.Length) + "]}";
+
+            return resultado;
         }
     }
 }

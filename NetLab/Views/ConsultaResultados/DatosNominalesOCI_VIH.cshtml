@@ -9,9 +9,6 @@
 
 @{
 
-    int totalOrdenes = ViewBag.TotalOrdenes == null ? 0 : (int)ViewBag.TotalOrdenes;
-
-
     ViewBag.Title = "Consulta de Resultados OCI";
     Layout = "~/Views/Shared/_Layout.cshtml";
     string classDatePicker = "form-control datepickerDesde datePickerWidth dateOnly";
@@ -31,18 +28,18 @@
 <link rel="stylesheet" href="~/Content/chosen.css">
 <link rel="stylesheet" href="~/Content/multiple-select.css">
 
-@using (Html.BeginForm("ObtenerDatosNominalesOCI_VIH", "ConsultaResultados", FormMethod.Post, new { id = "frmInstituciones" }))
+@using (Html.BeginForm("ObtenerDatosNominalesOCI_VIH", "ConsultaResultados", FormMethod.Post, new { id = "frmConsultaOCI" }))
 {
     <fieldset class="default">
         <legend class="default">Búsqueda de Datos Nominales VIH-Hepatitis:</legend>
-        
+
         <div class="form-group">
             <div class="row">
-              
+
 
                 @Html.Label("Enfermedad", new { @class = "control -label col-md-1" })
                 <div class="col-md-2">
-                    <select id="idEnfermedad" name="idEnfermedad" class="form-control">
+                    <select id="idEnfermedadVih" name="idEnfermedadVih" class="form-control">
                         <option value="0">Seleccione Enfermedad</option>
                         @foreach (var item in ViewBag.listaEnfermedad)
                         {
@@ -50,23 +47,28 @@
                         }
                     </select>
                 </div>
-
+                @if (ViewBag.idEnfermedad != null)
+                {
+                    <script type="text/javascript">
+                        $("#idEnfermedadVih").val(@ViewBag.idEnfermedad).trigger("liszt:updated");
+                    </script>
+                }
                 @Html.Label("Examen:", new { @class = "control-label col-md-1" })
                 <input type="hidden" id="hdnExamen" name="hdnExamen" value="0" />
                 <div class="col-md-2">
-                    <select id="idExamen" name="idExamen" class="form-control ">
+                    <select id="idExamenVih" name="idExamenVih" class="form-control ">
                         <option value=""></option>
                         @if (ViewBag.examen != null)
                         {
-                            <option value=@ViewBag.examen>@ViewBag.examen</option>
+                            <option value=@ViewBag.examenVih>@ViewBag.examenVih</option>
                         }
                     </select>
-                    @*@if (ViewBag.examen != null)
+                    @if (ViewBag.examen != null)
                     {
                         <script type="text/javascript">
-                            $("#idExamen").val(@ViewBag.examen).trigger("liszt:updated");
+                            $("#idExamenVih").val(@ViewBag.examen).trigger("liszt:updated");
                         </script>
-                    }*@
+                    }
                 </div>
             </div>
         </div>
@@ -84,16 +86,16 @@
                         @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { @id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
                     </div>
                     <div class="col-md-2">
-                        <button id="btnBuscar" href="#" class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Buscar</button>
+                        <button id="btnBuscarOCI" href="#" class="btn btn-primary" type="submit"><span class="glyphicon glyphicon-search"></span> Buscar</button>
                     </div>
                     <div class="col-md-2">
-                        <a href="@(Url.Action("ExportExcelNominalesOCIVIH", "ConsultaResultados", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" style="height:35px" /> Descargar Excel</a>
+                        <a href="@(Url.Action("ExportExcelNominalesOCI_VIH", "ConsultaResultados", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" style="height:35px" /> Descargar Excel</a>
                     </div>
 
                 </div>
             </div>
         </div>
-   </fieldset>
+    </fieldset>
     <br />
 }
 @if (ViewBag.IsSearch)
@@ -162,12 +164,52 @@
     @Scripts.Render("~/Scripts/App/ConsultaResultados.js")
 
     <script type="text/javascript">
+        $("#btnBuscarOCI").click(function (e) {
+            debugger;
+            e.preventDefault();
+            
+            $("#frmConsultaOCI").submit();
+        });
         $(document).ready(function () {
             $('#dtConsultaExterna').DataTable({
                 "scrollCollapse": true,
                 "searching": true
             });
             $('.dataTables_length').addClass('bs-select');
+            var idEnfermedadfiltro = '';
+            $("#idExamenVih").chosen({ placeholder_text_single: "----Todos----", no_results_text: "No existen coincidencias" });
+            $("#idEnfermedadVih").chosen({ placeholder_text_single: "----Todos----", no_results_text: "No existen coincidencias" });
+            $("#idEnfermedadVih").ajaxChosen({
+                loadingImg: URL_BASE + "Content/images/loading.gif"
+            }, { placeholder_text_single: "Seleccione la Enfermedad", no_results_text: "No existen coincidencias" }).change(function () {
+
+                idEnfermedadfiltro = $("#idEnfermedadVih").val();
+
+                $("#idExamenVih option[value='" + $("#idExamenVih option:selected").val() + "']").remove();
+                //$("#idExamenVih").chosen("destroy");
+                //$('.idExamenVih option').each(function () {
+
+                //    $(this).remove();
+
+                //});
+
+                //$("#idExamenVih").trigger("chosen:updated");
+                //$('#idExamenVih').trigger("liszt:updated");
+                //$("#idExamenVih").chosen({ allow_single_deselect: true, disable_search: true });
+                $("#idExamenVih").ajaxChosen({
+                    dataType: "json",
+                    type: "POST",
+                    cache: true,
+                    allow_single_deselect: true,
+                    disable_search: true,
+                    disable_search_threshold: 2,
+
+                    url: URL_BASE + "ConsultaResultados/GetExamenesVIH?idEnfermedad=" + idEnfermedadfiltro
+                }, {
+                    loadingImg: URL_BASE + "Content/images/loading.gif"
+                }, { no_results_text: "No existen coincidencias" });
+            });
+            
         });
 
     </script>
