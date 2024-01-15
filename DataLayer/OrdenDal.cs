@@ -3897,8 +3897,8 @@ namespace DataLayer
                     conexion.Open();
                     comando.CommandType = System.Data.CommandType.StoredProcedure;
                     //comando.BeginExecuteNonQuery();
-                    comando.Parameters.Add(new SqlParameter("@FechaDesde", System.Data.SqlDbType.VarChar)).Value = fechaDesde;
-                    comando.Parameters.Add(new SqlParameter("@FechaHasta", System.Data.SqlDbType.VarChar)).Value = fechaHasta;
+                    comando.Parameters.Add(new SqlParameter("@fechaInicio", System.Data.SqlDbType.VarChar)).Value = fechaDesde;
+                    comando.Parameters.Add(new SqlParameter("@fechafin", System.Data.SqlDbType.VarChar)).Value = fechaHasta;
                     comando.Parameters.Add(new SqlParameter("@IdUsuario", System.Data.SqlDbType.Int)).Value = idUsuario;
                     comando.Parameters.Add(new SqlParameter("@idEnfermedad", System.Data.SqlDbType.Int)).Value = idEnfermedad;
                     comando.Parameters.Add(new SqlParameter("@idExamen", System.Data.SqlDbType.VarChar)).Value = idExamen;
@@ -3919,10 +3919,10 @@ namespace DataLayer
                                 obj.TipoMuestra = reader["tipoMuestra"] == DBNull.Value ? "" : reader["tipoMuestra"].ToString();
                                 obj.Enfermedad = reader["Enfermedad"] == DBNull.Value ? "" : reader["Enfermedad"].ToString();
                                 obj.nombreExamen = reader["nombreExamen"] == DBNull.Value ? "" : reader["nombreExamen"].ToString();
-                                obj.FechaRecepcionROM = reader["FechaHoraRecepcionROM"] == DBNull.Value || reader["FechaHoraRecepcionROM"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaHoraRecepcionROM"]).ToShortDateString();
+                                obj.FechaRecepcionROM = reader["FechaRecepcionROM"] == DBNull.Value || reader["FechaRecepcionROM"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaRecepcionROM"]).ToShortDateString();
                                 obj.codigoMuestra = reader["codificacion"] == DBNull.Value ? "" : reader["codificacion"].ToString();
                                 obj.FechaRecepcionLAB = reader["FechaHoraRecepcionLAB"] == DBNull.Value || reader["FechaHoraRecepcionLAB"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaHoraRecepcionLAB"]).ToShortDateString();
-                                obj.fechaVerificacion = reader["FechaHoraVerificacion"] == DBNull.Value || reader["FechaHoraVerificacion"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaHoraVerificacion"]).ToShortDateString();
+                                obj.fechaVerificacion = reader["FechaHoraValidado"] == DBNull.Value || reader["FechaHoraValidado"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaHoraValidado"]).ToShortDateString();
                                 obj.Resultado = reader["convResultado"] == DBNull.Value ? "" : reader["convResultado"].ToString();
                                 obj.Edad = reader["Edad"] == DBNull.Value ? "" : reader["Edad"].ToString();
                                 listaOrdenes.Add(obj);
