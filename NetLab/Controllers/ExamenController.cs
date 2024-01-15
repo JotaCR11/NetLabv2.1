@@ -13,6 +13,9 @@ using System.Collections;
 using Newtonsoft.Json;
 using DataLayer;
 using System.Collections.Generic;
+using System.Data;
+using ClosedXML.Excel;
+using NetLab.Extensions.ActionResults;
 
 namespace NetLab.Controllers
 {
@@ -90,6 +93,7 @@ namespace NetLab.Controllers
 
 
             ViewBag.search = searchCriteria;
+            Session["searchCriteria"] = searchCriteria;
 
             return View(pageOfExamenes);
         }
@@ -146,8 +150,9 @@ namespace NetLab.Controllers
                     Cpt = model.Examen.Cpt,
                     Loinc = model.Examen.Loinc,
                     IdGenero = model.Clase.IdClase,
-                    IdUsuarioRegistro = Logueado.idUsuario
-                };
+                    IdUsuarioRegistro = Logueado.idUsuario,
+                    PruebaRapida = (model.Examen.chPruebaRapida) ? 1 : 0
+            };
 
                 _examenBl.InsertExamen(examen);
 
@@ -595,5 +600,20 @@ namespace NetLab.Controllers
             return estado;
         }
         #endregion
+
+        public ActionResult ExportExcel()
+        {
+            string searchCriteria = (string)Session["searchCriteria"];
+            DataTable dt = new ExamenBl().DescargaExcelListaExamen(searchCriteria);
+            Session["searchCriteria"] = null;
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                dt.TableName = "Lista de Examenes";
+                wb.Worksheets.Add(dt);
+                wb.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                wb.Style.Font.Bold = true;
+                return new ExcelResult(wb, "ListaExamenes");
+            }
+        }
     }
 }

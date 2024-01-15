@@ -747,6 +747,9 @@
                                     </th>
                                     @*YRCA*@
                                     <th>Edad</th>
+                                    <th>Departamento Paciente</th>
+                                    <th>Provincia Paciente</th>
+                                    <th>Distrito Paciente</th>
                                     <th>Dirección</th>
                                     <th>Sexo</th>
                                     <th>
@@ -768,8 +771,8 @@
                                         Resultado
                                     </th>
                                     @*<th>
-                                            Muestra Conforme
-                                        </th>*@
+            Muestra Conforme
+        </th>*@
                                     <th>
                                         Criterio de Rechazo
                                     </th>
@@ -799,7 +802,7 @@
                                     </th>
                                     <th>
                                         Obervaciones
-                                        </th>
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -834,6 +837,9 @@
                                     @*YRCA*@
 
                                     <td>@Html.DisplayFor(modelItem => item.ConEdad)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.DepActualPaciente)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ProvActualPaciente)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.DistActualPaciente)</td>
                                     <td>@Html.DisplayFor(modelItem => item.ConDireccionPaciente)</td>
                                     <td>@Html.DisplayFor(modelItem => item.ConSexo)</td>
 
