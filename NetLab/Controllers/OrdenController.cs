@@ -2164,7 +2164,8 @@ namespace NetLab.Controllers
 
             //No debe agregar MGIT desde el ROM externo
             //No debe agregar COVID SEROPREVALENCIA desde el ROM externo
-            if (tipo != "consulta")
+            //MGIT se podrá agregar desde la verificación
+            if (tipo != "consulta" && tipo != "Validador")
             {
                 if (EstablecimientoSeleccionado.clasificacion != "LAB INS." || EstablecimientoSeleccionado.clasificacion != "LAB INS")
                 {

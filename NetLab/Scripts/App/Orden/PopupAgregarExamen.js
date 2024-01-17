@@ -11,9 +11,10 @@
 
 function agregarEventosPopupEnfermedadExamen(x) {
     //debugger;
-
     var paciente_genero = $("#Paciente_Genero").val();
     var idEnfermedad = '';
+    var tipo = $("#idPage").val();;
+
     if (x != '') {
         paciente_genero = 3;
     }
@@ -51,7 +52,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                     minTermLength: 3,
                     afterTypeDelay: 300,
                     cache: false,
-                    url: URL_BASE + "Orden/GetExamenes?genero=" + paciente_genero + "&idenfermedad=" + idEnfermedad + "&tipo=registro"
+                    url: URL_BASE + "Orden/GetExamenes?genero=" + paciente_genero + "&idenfermedad=" + idEnfermedad + "&tipo=" + tipo
                 }, {
                     loadingImg: URL_BASE + "Content/images/loading.gif"
                 }, {
@@ -95,7 +96,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
             minTermLength: 3,
             afterTypeDelay: 300,
             cache: false,
-            url: URL_BASE + "Orden/GetExamenes?genero=" + paciente_genero + "&idenfermedad=" + idEnfermedad
+            url: URL_BASE + "Orden/GetExamenes?genero=" + paciente_genero + "&idenfermedad=" + idEnfermedad + "&tipo=" + tipo
         }, {
             loadingImg: URL_BASE + "Content/images/loading.gif"
         }, {
@@ -131,7 +132,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                     minTermLength: 3,
                     afterTypeDelay: 300,
                     cache: false,
-                    url: URL_BASE + "Orden/GetExamenes?genero=" + paciente_genero + "&idenfermedad=" + idEnfermedad
+                    url: URL_BASE + "Orden/GetExamenes?genero=" + paciente_genero + "&idenfermedad=" + idEnfermedad + "&tipo=" + tipo
                 }, {
                     loadingImg: URL_BASE + "Content/images/loading.gif"
                 }, {
@@ -154,7 +155,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
             minTermLength: 3,
             afterTypeDelay: 300,
             cache: false,
-            url: URL_BASE + "Orden/GetExamenes?genero=" + paciente_genero + "&idenfermedad=" + idEnfermedad
+            url: URL_BASE + "Orden/GetExamenes?genero=" + paciente_genero + "&idenfermedad=" + idEnfermedad + "&tipo=" + tipo
         }, {
             loadingImg: URL_BASE + "Content/images/loading.gif"
         }, {
