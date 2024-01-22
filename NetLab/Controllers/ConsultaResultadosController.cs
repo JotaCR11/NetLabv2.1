@@ -1966,6 +1966,7 @@ namespace NetLab.Controllers
                 ordenes = ordenBl.ObtenerDatosNominalesOCI_VIH(Logueado.idUsuario, fechaDesde, fechaHasta, idEnfermedadVIH, idExamenVih);
 
                 ViewBag.OrdenesList = ordenes;
+                ViewBag.examenVih = idExamenVih;
                 var listaEnfermedad = new List<Enfermedad>()
             {
                 new Enfermedad()
@@ -2070,27 +2071,16 @@ namespace NetLab.Controllers
 
             return View("DatosNominalesOCI_VIH", null);
         }
-        public string GetExamenesVIH(int idEnfermedad)
+        [HttpPost]
+        public JsonResult GetExamenesVIH(int idEnfermedad)
         {
+            var respuesta = new JsonResult();
             var examenList = new ConsultaResultadosBl().GetExamenesVih(idEnfermedad);
-            String data = this.Request.Params["data[q]"];
-            var resultado = "{\"q\":\"" + data + "\",\"results\":[";
-
-            var existeEnfermedad = false;
-
-            var examen = string.IsNullOrWhiteSpace(data) ? examenList.FirstOrDefault().examenes : examenList.FirstOrDefault().examenes.Where(x => x.nombre.ToLower().Contains(data.Trim().ToLower())).ToList();
-            foreach (var item in examen)
+            if (examenList.Any())
             {
-                resultado += "{\"id\":\"" + item.idExamen + "\",\"text\":\"" + item.nombre + "\"},";
-                existeEnfermedad = true;
+                respuesta = Json(examenList.FirstOrDefault().examenes, JsonRequestBehavior.AllowGet);
             }
-
-            if (existeEnfermedad)
-                resultado = resultado.Substring(0, resultado.Length - 1) + "]}";
-            else
-                resultado = resultado.Substring(0, resultado.Length) + "]}";
-
-            return resultado;
+            return respuesta;
         }
     }
 }
