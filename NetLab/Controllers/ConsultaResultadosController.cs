@@ -1966,7 +1966,9 @@ namespace NetLab.Controllers
                 ordenes = ordenBl.ObtenerDatosNominalesOCI_VIH(Logueado.idUsuario, fechaDesde, fechaHasta, idEnfermedadVIH, idExamenVih);
 
                 ViewBag.OrdenesList = ordenes;
-                ViewBag.examenVih = idExamenVih;
+                var examenList = new ConsultaResultadosBl().GetExamenesVih(idEnfermedadVIH);
+                ViewBag.listaExamen = examenList.FirstOrDefault().examenes;
+                ViewBag.idexamenVih = idExamenVih;
                 var listaEnfermedad = new List<Enfermedad>()
             {
                 new Enfermedad()
@@ -2068,7 +2070,7 @@ namespace NetLab.Controllers
                 },
              };
             ViewBag.listaEnfermedad = listaEnfermedad;
-
+            ViewBag.listaExamen = "";
             return View("DatosNominalesOCI_VIH", null);
         }
         [HttpPost]
