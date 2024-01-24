@@ -5,7 +5,7 @@
 
 <h2>Datos Nominales OCI VIH</h2>
 
-@{    
+@{
     Layout = "~/Views/Shared/_Layout.cshtml";
     string classDatePicker = "form-control datepickerDesde datePickerWidth dateOnly";
 
@@ -44,21 +44,22 @@
                     </script>
                 }
                 @Html.Label("Examen:", new { @class = "control-label col-md-1" })
-                <input type="hidden" id="hdnExamen" name="hdnExamen" value="0" />
+                @*<input type="hidden" id="hdnExamen" name="hdnExamen" value="0" />*@
                 <div class="col-md-2">
                     <select id="idExamenVih" name="idExamenVih" class="form-control">
                         <option value="">Seleccione Examen</option>
-                        @if (ViewBag.examen != null)
+                        @foreach (var item in ViewBag.listaExamen)
                         {
-                            <option value=@ViewBag.examenVih>@ViewBag.examenVih</option>
+                            <option value="@item.idExamen">@item.nombre</option>
                         }
                     </select>
-                    @*@if (ViewBag.examen != null)
-                        {
-                            <script type="text/javascript">
-                                $("#idExamenVih").val(@ViewBag.examenVih).trigger("liszt:updated");
-                            </script>
-                        }*@
+                    @if (ViewBag.idexamenVih != null)
+                    {
+                        string id = ViewBag.idexamenVih;
+                        <script type="text/javascript">
+                                $("#idExamenVih").val('@ViewBag.idexamenVih').trigger("liszt:updated");
+                        </script>
+                    }
                 </div>
             </div>
         </div>
@@ -67,23 +68,33 @@
                 <div class="row">
                     @Html.Label("Fecha Inicio: ", new { @class = "control -label col-md-1" })
                     <div class="col-md-2">
-                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, 
-                        new { @id = "datepickerDesde2", 
-                              @class = "form-control datepickerDesde2 datePickerWidth dateOnly datepicker readonly", autocomplete = "off" })
+                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde,
+                        new
+                             {
+                                 @id = "datepickerDesde2",
+                              @class = "form-control datepickerDesde2 datePickerWidth dateOnly datepicker onkeydown='return false'",
+                                 autocomplete = "off"
+                             })
                     </div>
                     @Html.Label("Fecha Fin: ", new { @class = "control -label col-md-1" })
                     <div class="col-md-2">
-                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, 
-                        new { @id = "datepickerHasta2", 
-                              @class = "form-control datepickerHasta2 datePickerWidth dateOnly datepicker", autocomplete = "off" })
+                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta,
+                        new
+                             {
+                                 @id = "datepickerHasta2",
+                              @class = "form-control datepickerHasta2 datePickerWidth dateOnly datepicker",
+                                 autocomplete = "off"
+                             })
                     </div>
                     <div class="col-md-2">
                         <button id="btnBuscarOCI" href="#" class="btn btn-primary" type="submit">
-                        <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                            <span class="glyphicon glyphicon-search"></span> Buscar
+                        </button>
                     </div>
                     <div class="col-md-2">
                         <a href="@(Url.Action("ExportExcelNominalesOCI_VIH", "ConsultaResultados", null, Request.Url.Scheme))" class="lnkForm">
-                        <img src="~/img/excel_download.gif" style="height:35px" /> Descargar Excel</a>
+                            <img src="~/img/excel_download.gif" style="height:35px" /> Descargar Excel
+                        </a>
                     </div>
 
                 </div>
@@ -161,10 +172,10 @@
         $("#btnBuscarOCI").click(function (e) {
             debugger;
             e.preventDefault();
-            
+
             $("#frmConsultaOCI").submit();
         });
-        
+
 
         $(document).ready(function () {
             debugger;
@@ -172,7 +183,7 @@
             var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
             var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
             var anio = myDate.getFullYear();
-            
+
             if ($("#datepickerDesde2").val() == "") {
                 var modDateYesterday = new Date(myDate - 86400000);
                 var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
@@ -181,13 +192,14 @@
                 $("#datepickerDesde2").val(diaY + "/" + mesY + "/" + anioY);
                 $("#datepickerHasta2").val(dia + "/" + mes + "/" + anio);
 
-                
+
             }
 
             $("#datepickerDesde2").kendoDatePicker({
                 culture: "es-PE",
                 min: "01/01/2020",
                 max: "02/29/2024"
+
             });
             $("#datepickerHasta2").kendoDatePicker({
                 culture: "es-PE",
@@ -195,17 +207,18 @@
                 max: "02/29/2024"
             });
 
-            var dp1 = $("#datepickerDesde2").data("kendoDatePicker");
-            dp1.readonly();
-            var dp2 = $("#datepickerHasta2").data("kendoDatePicker");
-            dp2.readonly();
+            $("#datepickerDesde2").attr("readonly", true);
+            $("#datepickerHasta2").attr("readonly", true);
 
             $('#dtConsultaExterna').DataTable({
                 "scrollCollapse": true,
                 "searching": true
             });
+
             $('.dataTables_length').addClass('bs-select');
+
             var idEnfermedadfiltro = '';
+
             $("#idEnfermedadVih").ajaxChosen({
                 loadingImg: URL_BASE + "Content/images/loading.gif"
             }, { placeholder_text_single: "Seleccione la Enfermedad", no_results_text: "No existen coincidencias" })
@@ -217,7 +230,7 @@
                     });
 
                     $("#idExamenVih").append('<option value="">Seleccionar Examen</option>');
-                    
+
                     $.ajax({
                         url: URL_BASE + "ConsultaResultados/GetExamenesVIH?idEnfermedad=" + idEnfermedadfiltro,
                         type: "POST",
