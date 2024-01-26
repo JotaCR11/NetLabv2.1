@@ -143,8 +143,10 @@ $("#btnEliminar").on("click", function (e) {
         jAlert("Debe seleccionar al menos un examen/establecimiento", "Aviso");
         return false;
     } else {
-        jAlert("¿Está seguro de eliminar los exámenes/establecimientos seleccionados?", "Alerta", function () {
-            window.location = URL_BASE + "Usuario/EliminarExamenConsulta?idUsuario=" + idUsuario + '&usuario=' + usuario + '&ids=' + ids;
+        jConfirm("¿Está seguro de eliminar los exámenes/establecimientos seleccionados?", "Eliminar", function (rpta) {
+            if (rpta) {
+                window.location = URL_BASE + "Usuario/EliminarExamenConsulta?idUsuario=" + idUsuario + '&usuario=' + usuario + '&ids=' + ids;
+            }
         });
     }
 });
@@ -152,7 +154,9 @@ $("#btnEliminar").on("click", function (e) {
 $("#btnEliminarTodos").on("click", function (e) {
     var idUsuario = $('#idUsuario').val();
     var usuario = $('#usuario').val();
-    jAlert("¿Está seguro de eliminar todos los exámenes/establecimientos del usuario?", "Alerta", function () {
-        window.location = URL_BASE + "Usuario/EliminarTotalExamen?idUsuario=" + idUsuario + '&usuario=' + usuario;
+    jConfirm("¿Está seguro de eliminar todos los exámenes/establecimientos del usuario?", "Eliminar todo", function (rpta) {
+        if (rpta) {
+            window.location = URL_BASE + "Usuario/EliminarTotalExamen?idUsuario=" + idUsuario + '&usuario=' + usuario;
+        }
     });
 });
