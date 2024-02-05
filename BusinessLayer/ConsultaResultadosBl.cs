@@ -198,7 +198,7 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
         //    {
         //        return ordenDal.GetOrdenesConsultaResultados(tipoFecha, fechaDesde, fechaHasta, idEnfermedad, idExamenAgrupado, estado);
         //    }
-            
+
         //}
 
         public DataTable GetOrdenesConsultaResultadosDC(int tipoFecha, string fechaDesde, string fechaHasta, string esDatoClinico, int idEnfermedad, int idExamenAgrupado, int estado)
@@ -248,7 +248,7 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
         {
             using (var ordenDal = new OrdenDal())
             {
-                return ordenDal.GetOrdenesConsultaExternaLabDestino(idUsuario, idEstablecimiento, tipoFecha, fechaDesde, fechaHasta, 
+                return ordenDal.GetOrdenesConsultaExternaLabDestino(idUsuario, idEstablecimiento, tipoFecha, fechaDesde, fechaHasta,
                 codigoOrden, codigoMuestra, nroDocumento, idEnfermedad, idExamen, nombrePaciente, apellidoPaterno, apellidoMaterno, esDatoClinico);
             }
         }
@@ -270,7 +270,7 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
             }
         }
         public List<EnfermedadExamenVd> GetExamenesVih(int idenfermedadVih)
-        {            
+        {
             var listaEnfermedadExamenVd = new List<EnfermedadExamenVd>();
             switch (idenfermedadVih)
             {
@@ -285,20 +285,38 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
                                 {
                                     idExamen = Guid.Parse("2A7E0060-A147-40A2-86B9-0B2DD3C1BAD1"),
                                     nombre = "Inmunoblot para Ac de VIH 1 y 2"
-                                }, 
+                                },
+                                new Examen()
+                                {
+                                    idExamen =  Guid.Parse("9D236239-C1E2-49A0-946A-1A58D578A921"),
+                                    nombre = "ELISA PARA Antigeno (Ag) p24 de VIH1/ 2"
+                                },
+                                new Examen()
+                                {
+                                    idExamen =  Guid.Parse("0562EA1D-3A2F-4A80-B1F5-552D826B22F7"),
+                                    nombre = "DIAGNOSTICO MOLECULAR DE INFECCION POR VIH - ADN Y ARN"
+                                },
+                                new Examen()
+                                {
+                                    idExamen = Guid.Parse("D432629C-D876-486A-BBCC-59A562C49ED3"),
+                                    nombre = "Inmunofluorescencia para Ac de VIH 1"
+                                },
+
+                                new Examen()
+                                {
+                                    idExamen = Guid.Parse("D7CE6B34-5861-48F7-8F9C-99A262FDC7D5"),
+                                    nombre = "ELISA PARA antigeno y anticuerpo (Ag-Ac) de VIH 1/ 2"
+                                }, new Examen()
+                                {
+                                    idExamen = Guid.Parse("5A4A5684-6FF5-48BC-AD05-79C12B66490D"),
+                                    nombre = "Cuantificación de carga viral VIH-1"
+                                }
                                 //new Examen()
                                 //{
-                                //    idExamen =  Guid.Parse("9D236239-C1E2-49A0-946A-1A58D578A921"),
-                                //    nombre = "ELISA PARA Antigeno (Ag) p24 de VIH1/ 2"
-                                //}, new Examen()
-                                //{
-                                //    idExamen =  Guid.Parse("0562EA1D-3A2F-4A80-B1F5-552D826B22F7"),
-                                //    nombre = "DIAGNOSTICO MOLECULAR DE INFECCION POR VIH - ADN Y ARN"
-                                //}, new Examen()
-                                //{
-                                //    idExamen =  Guid.Parse("D432629C-D876-486A-BBCC-59A562C49ED3"),
-                                //    nombre = "Inmunofluorescencia para Ac de VIH 1"
-                                //}, new Examen()
+                                //    idExamen = Guid.Parse("53FE349A-44EE-4255-A5F3-B792F9F229DD"),
+                                //    nombre = "Prueba rápida para Ac de VIH 1 + 2 y Ag p24 VIH1"
+                                //}, 
+                                //new Examen()
                                 //{
                                 //    idExamen = Guid.Parse("E14AA7F9-7AA3-42A6-A305-87E01064AED5"),
                                 //    nombre = "Deteccion de Ac de VIH 1 y 2 (presencia) en suero, plasma o sangre por inmunoensayo rapido"
@@ -310,20 +328,7 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
                                 //{
                                 //    idExamen = Guid.Parse("D4C8424B-F44C-4205-AE67-928A28B803E1"),
                                 //    nombre = "ELISA PARA ANTICUERPOS (Ac) VIH 1/ 2"
-                                //}, new Examen()
-                                //{
-                                //    idExamen = Guid.Parse("D7CE6B34-5861-48F7-8F9C-99A262FDC7D5"),
-                                //    nombre = "ELISA PARA antigeno y anticuerpo (Ag-Ac) de VIH 1/ 2"
-                                //}, new Examen()
-                                //{
-                                //    idExamen = Guid.Parse("53FE349A-44EE-4255-A5F3-B792F9F229DD"),
-                                //    nombre = "Prueba rápida para Ac de VIH 1 + 2 y Ag p24 VIH1"
-                                //}, 
-                                new Examen()
-                                {
-                                    idExamen = Guid.Parse("5A4A5684-6FF5-48BC-AD05-79C12B66490D"),
-                                    nombre = "Cuantificación de carga viral VIH-1"
-                                }
+                                //},
                             }
                         }
                     );
@@ -335,26 +340,26 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
                             IdEnfermedad = idenfermedadVih,
                             examenes = new List<Examen>()
                             {
-                                new Examen()
-                                {
-                                    idExamen = Guid.Parse("7C43B8A6-15B2-4D37-9B17-154903636F56"),
-                                    nombre = "Prueba rapida Anti-VHC"
-                                }, 
                                 //new Examen()
                                 //{
-                                //    idExamen =  Guid.Parse("9D82BB42-0547-4129-AF7D-1FA9F4C222E7"),
-                                //    nombre = "LIA VHC"
+                                //    idExamen = Guid.Parse("7C43B8A6-15B2-4D37-9B17-154903636F56"),
+                                //    nombre = "Prueba rapida Anti-VHC"
                                 //}, 
+                                new Examen()
+                                {
+                                    idExamen =  Guid.Parse("9D82BB42-0547-4129-AF7D-1FA9F4C222E7"),
+                                    nombre = "LIA VHC"
+                                },
                                 new Examen()
                                 {
                                     idExamen =  Guid.Parse("DEAF1339-9B6F-493D-9AEB-427D916A7618"),
                                     nombre = "Carga viral del virus de la hepatitis C"
-                                }, 
-                                //new Examen()
-                                //{
-                                //    idExamen =  Guid.Parse("EA42C6BE-3222-4307-BE6D-518EF29F59B1"),
-                                //    nombre = "ELISA Anti VHC"
-                                //}
+                                },
+                                new Examen()
+                                {
+                                    idExamen =  Guid.Parse("EA42C6BE-3222-4307-BE6D-518EF29F59B1"),
+                                    nombre = "ELISA Anti VHC"
+                                }
                             }
                         });
                     break;
@@ -371,8 +376,13 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
                                 nombre = "ELISA HBeAg"
                             }, new Examen()
                             {
-                                idExamen = Guid.Parse("29DE265C-D482-4631-9B48-A7A768A762A9"),
-                                nombre = "Carga viral del virus de la hepatitis B"
+                                idExamen = Guid.Parse("DFC3C23E-0037-4B23-BC9B-C458898B2CAF"),
+                                nombre = "ELISA HBsAg"
+                            },
+                            new Examen()
+                            {
+                                idExamen =  Guid.Parse("e2e7dd49-b3e0-4ec3-af98-4b9d0ca8a1a5"),
+                                nombre = "ELISA HBeAb"
                             }, new Examen()
                             {
                                 idExamen = Guid.Parse("CAC2A587-51F1-408C-893D-78B9309442F8"),
@@ -382,32 +392,21 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
                                 idExamen = Guid.Parse("B7888E3C-EB73-47C7-AA2E-F77AB555E92E"),
                                 nombre = "ELISA HBcAb total"
                             }
-                            //, new Examen()
-                            //{
-                            //    idExamen =  Guid.Parse("ACE0EB3D-1D97-45BB-988E-1F160E1B48DC"),
-                            //    nombre = "ELISA Cualitativa HBsAb"
-                            //}
+                            , new Examen()
+                            {
+                                idExamen =  Guid.Parse("ACE0EB3D-1D97-45BB-988E-1F160E1B48DC"),
+                                nombre = "ELISA Cualitativa HBsAb"
+                            }
                             //, new Examen()
                             //{
                             //    idExamen =  Guid.Parse("92813AF0-2460-4494-932C-20164E248ECC"),
                             //    nombre = "ELISA Cuantitativa HBsAb"
-                            //}, new Examen()
-                            //{
-                            //    idExamen =  Guid.Parse("E2E7DD49-B3E0-4EC3-AF98-4B9D0CA8A1A5"),
-                            //    nombre = "ELISA HBeAb"
-                            //}, new Examen()
+                            //}
+                            //, new Examen()
                             //{
                             //    idExamen = Guid.Parse("7A89CCE3-15C2-4F39-B8D8-993743E81687"),
                             //    nombre = "Prueba rapida HBsAg"
-                            //}, new Examen()
-                            //{
-                            //    idExamen = Guid.Parse("1F6CDDA1-5840-4EDB-902F-9A426FD65D8A"),
-                            //    nombre = "PCR VHB"
-                            //}, new Examen()
-                            //{
-                            //    idExamen = Guid.Parse("DFC3C23E-0037-4B23-BC9B-C458898B2CAF"),
-                            //    nombre = "ELISA HBsAg"
-                            //}
+                            //},
                         }
                     });
 
@@ -415,7 +414,7 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
                 default:
                     break;
             }
-            
+
             return listaEnfermedadExamenVd;
         }
     }
