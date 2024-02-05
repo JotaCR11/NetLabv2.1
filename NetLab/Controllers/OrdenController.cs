@@ -306,7 +306,7 @@ namespace NetLab.Controllers
             var laboratorioBl = new LaboratorioBl();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario);
             var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
-            int idEnfermedadSeleccionado = (int)Session["idEnfermedadSelected"];
+            //int idEnfermedadSeleccionado = (int)Session["idEnfermedadSelected"];
 
             //var test = laboratorioList.Where(x => x.CodigoUnico.Contains("0005617")).ToList();
             laboratorioList = string.IsNullOrWhiteSpace(Prefix) ? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
@@ -2553,7 +2553,7 @@ namespace NetLab.Controllers
                 //}
                 orden.dniEjecutor = Request.Form["dniEjecutorPr"];
                 orden.ejecutorPr = Request.Form["ejecutorPr"];
-                orden.establecimientoEjecutor = String.IsNullOrWhiteSpace(idEstablecimientoPr) ? 0 : int.Parse(idEstablecimientoPr.ToString());
+                orden.establecimientoEjecutor = String.IsNullOrWhiteSpace(hddDatoEESSPruebaRapida) ? 0 : int.Parse(hddDatoEESSPruebaRapida.ToString());
                 lineaDeCorte = "set orden.ejecutorPr";
                 if (!string.IsNullOrEmpty(hddDatoEESSOrigen))
                 {
