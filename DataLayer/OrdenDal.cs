@@ -3878,7 +3878,7 @@ namespace DataLayer
 
             return Lista;
         }
-        public List<ConsultaDatosOCI_VIH> ObtenerDatosNominalesOCI_VIH(int idUsuario, string fechaDesde, string fechaHasta, int idEnfermedad, string idExamen)
+        public List<ConsultaDatosOCI_VIH> ObtenerDatosNominalesOCI_VIH(int esFechaRegistro, int idUsuario, string fechaDesde, string fechaHasta, int idEnfermedad, string idExamen)
         {
             var listaOrdenes = new List<ConsultaDatosOCI_VIH>();
             var cnn = "";
@@ -3902,6 +3902,7 @@ namespace DataLayer
                     comando.Parameters.Add(new SqlParameter("@IdUsuario", System.Data.SqlDbType.Int)).Value = idUsuario;
                     comando.Parameters.Add(new SqlParameter("@idEnfermedad", System.Data.SqlDbType.Int)).Value = idEnfermedad;
                     comando.Parameters.Add(new SqlParameter("@idExamen", System.Data.SqlDbType.VarChar)).Value = idExamen;
+                    comando.Parameters.Add(new SqlParameter("@esFechaRegistro", System.Data.SqlDbType.Int)).Value = esFechaRegistro;
                     comando.CommandTimeout = 0;
                     try
                     {
