@@ -88,7 +88,6 @@
     <Compile Include="Entomologia\Datos.cs" />
     <Compile Include="Entomologia\EnumEntomologia.cs" />
     <Compile Include="Entomologia\Orden.cs" />
-    <Compile Include="Entomologia\Resultado.cs" />
     <Compile Include="Enums\EnumHelper.cs" />
     <Compile Include="Enums\MotivoLiberacion.cs" />
     <Compile Include="Enums\ReporteEnums.cs" />
@@ -217,6 +216,7 @@
     <Compile Include="ValidaResult.cs" />
     <Compile Include="ViewData\DatoVd.cs" />
     <Compile Include="ViewData\AnalitoVd.cs" />
+    <Compile Include="ViewData\EnfermedadExamenVd.cs" />
     <Compile Include="ViewData\MuestraCodificacionVd.cs" />
     <Compile Include="ViewData\MuestraResultadoVd.cs" />
     <Compile Include="ViewData\MaterialVd.cs" />

@@ -63,6 +63,7 @@
         $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
         //$("#datepickerHasta").val(fechaHoy);
         $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
+        $(".datepickerHasta").setDatePickerWithMaxValue();
     }
 
     $("#datepickerDesde").kendoDatePicker({
@@ -477,11 +478,22 @@ function validaDatos(id) {
             var lstExamen = objDatoExamen.filter(x => x.tipoExamenVih == 1);
 
             if (lstExamen.length > 0) {
+
+                var FechaInicioTar = $('#FechaInicioTar').val();
+                if (id == 1) {
+                    if (FechaInicioTar.length == 0) {
+                        mensaje += "La ingreso de la fecha de inicio TAR es obligatorio." + "\n";
+                    }
+                    if (FechaInicioTar.length < 10 && FechaInicioTar.length > 0) {
+                        mensaje += "El formato de la fecha de inicio TAR es incorrecto." + "\n";
+                    }
+                }
+                
                 lstExamen = lstExamen[0];
                 for (var j = 0; j < listaValidaDatos.length; j++) {
                     if (listaValidaDatos[j].tipoDato == 'resultado') {
 
-                        var resultado = parseInt(lstExamen.resultado.replace(/[<,>' 'A-Z/-]/gi, ''), 10);
+                        var resultado = (lstExamen.resultado!='')?parseInt(lstExamen.resultado.replace(/[<,>' 'A-Z/-]/gi, ''), 10):'';
                         var valorDato = parseInt(listaValidaDatos[j].valorDato, 10);
 
                         if (listaValidaDatos[j].tipoOperador == 'menor') {
@@ -501,17 +513,32 @@ function validaDatos(id) {
                         }
                     }
                     else {
+                        //if (listaValidaDatos[j].tipoOperador == 'menor') {
+                        //    if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) < listaValidaDatos[j].valorDato) {
+                        //        mensaje += listaValidaDatos[j].mensaje + " para la muestra " + lstExamen.codigoMuestra + "\n";
+                        //    }
+                        //} else if (listaValidaDatos[j].tipoOperador == 'mayor') {
+                        //    if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) > listaValidaDatos[j].valorDato) {
+                        //        mensaje += listaValidaDatos[j].mensaje + " para la muestra " + lstExamen.codigoMuestra + "\n";
+                        //    }
+                        //}
+                        //else {
+                        //    if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) == listaValidaDatos[j].valorDato) {
+                        //        mensaje += listaValidaDatos[j].mensaje + " para la muestra " + lstExamen.codigoMuestra + "\n";
+                        //    }
+                        //}
+
                         if (listaValidaDatos[j].tipoOperador == 'menor') {
-                            if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) < listaValidaDatos[j].valorDato) {
+                            if (restaFechas(FechaInicioTar, lstExamen.fechaResultado) < listaValidaDatos[j].valorDato) {
                                 mensaje += listaValidaDatos[j].mensaje + " para la muestra " + lstExamen.codigoMuestra + "\n";
                             }
                         } else if (listaValidaDatos[j].tipoOperador == 'mayor') {
-                            if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) > listaValidaDatos[j].valorDato) {
+                            if (restaFechas(FechaInicioTar, lstExamen.fechaResultado) > listaValidaDatos[j].valorDato) {
                                 mensaje += listaValidaDatos[j].mensaje + " para la muestra " + lstExamen.codigoMuestra + "\n";
                             }
                         }
                         else {
-                            if (restaFechas(lstExamen.fechaResultado, ObtenerFechaHoy()) == listaValidaDatos[j].valorDato) {
+                            if (restaFechas(FechaInicioTar, lstExamen.fechaResultado) == listaValidaDatos[j].valorDato) {
                                 mensaje += listaValidaDatos[j].mensaje + " para la muestra " + lstExamen.codigoMuestra + "\n";
                             }
                         }
@@ -532,7 +559,7 @@ function validaDatos(id) {
                 for (var i = 0; i < lstExamen.length; i++) {
                     for (var j = 0; j < listaValidaDatos.length; j++) {
 
-                        var resultado = parseInt(lstExamen[i].resultado.replace(/[<,>' 'A-Z/-]/gi, ''), 10);
+                        var resultado = (lstExamen[i].resultado != '')?parseInt(lstExamen[i].resultado.replace(/[<,>' 'A-Z/-]/gi, ''), 10):'';
                         var valorDato = parseInt(listaValidaDatos[j].valorDato, 10);
 
                         if (listaValidaDatos[j].tipoDato == 'resultado') {
@@ -553,11 +580,14 @@ function validaDatos(id) {
                         }
                     }
                 }
-                if (restaFechas(lstExamen[1].fechaResultado, lstExamen[0].fechaResultado) > 28) {
-                    mensaje += listaValidaDatos[2].mensaje;
+                if (restaFechas(lstExamen[1].fechaResultado, lstExamen[0].fechaResultado) <= 28) {
+                    mensaje += listaValidaDatos[3].mensaje + "\n";
                 }
-                if (restaFechas(lstExamen[1].fechaResultado, ObtenerFechaHoy()) > 90) {
-                    mensaje += listaValidaDatos[3].mensaje;
+                if (restaFechas(lstExamen[1].fechaResultado, lstExamen[0].fechaResultado) >= 180) {
+                    mensaje += listaValidaDatos[3].mensaje + "\n";
+                }
+                if (restaFechas(lstExamen[0].fechaResultado, ObtenerFechaHoy()) > 90) {
+                    mensaje += listaValidaDatos[2].mensaje + "\n";
                 }
             }
             else
@@ -575,7 +605,7 @@ function validaDatos(id) {
                     for (var j = 0; j < listaValidaDatos.length; j++) {
                         if (listaValidaDatos[j].tipoDato == 'resultado') {
 
-                            var resultado = parseInt(lstExamen[i].resultado.replace(/[<,>' 'A-Z/-]/gi, ''), 10);
+                            var resultado = (lstExamen[i].resultado!= '')?parseInt(lstExamen[i].resultado.replace(/[<,>' 'A-Z/-]/gi, ''), 10):'';
                             var valorDato = parseInt(listaValidaDatos[j].valorDato, 10);
 
                             if (listaValidaDatos[j].tipoOperador == 'menor') {
@@ -613,10 +643,10 @@ function validaDatos(id) {
                     }
                 }
 
-                var diferenciaFechas = restaFechas(lstExamen[1].fechaResultado, lstExamen[0].fechaResultado);
-                if (diferenciaFechas < 42 || diferenciaFechas > 56) {
-                    mensaje += listaValidaDatos[3].mensaje;
-                }
+                //var diferenciaFechas = restaFechas(lstExamen[1].fechaResultado, lstExamen[0].fechaResultado);
+                //if (diferenciaFechas < 42 || diferenciaFechas > 56) {
+                //    mensaje += listaValidaDatos[3].mensaje;
+                //}
 
             }
             else {
@@ -631,7 +661,7 @@ function validaDatos(id) {
                 if (lstExamen.length > 0) {
 
                     lstExamen = lstExamen[0];
-                    var resultado = parseInt(lstExamen.resultado.replace(/[<,>' 'A-Z/-]/gi, ''), 10);
+                    var resultado = (lstExamen.resultado!= '')?parseInt(lstExamen.resultado.replace(/[<,>' 'A-Z/-]/gi, ''), 10):'';
                     var valorDato = parseInt(listaValidaDatos[i].valorDato, 10);
 
                     if (listaValidaDatos[i].tipoDato == 'resultado') {
