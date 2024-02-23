@@ -15,6 +15,15 @@
     {
         classDatePicker = classDatePicker + " inFechaRec1";
     }
+    string checkedReg = "checked";
+    string checkedCol = "";
+
+    if (ViewBag.esFechaRegistro == "2")
+    {
+        checkedReg = "";
+        checkedCol = "checked";
+    }
+
 }
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 <link rel="stylesheet" href="~/Content/sumoselect.css">
@@ -24,7 +33,54 @@
 {
     <fieldset class="default">
         <legend class="default">Búsqueda de Datos Nominales VIH-Hepatitis:</legend>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-xs-12 col-md-2">
+                    <div class="input-group radioButtonWidthReg">
+                        <span class="input-group-addon">
+                            <input type="radio" id="rbnFechaColeccion" name="esFechaRegistro" value="1" @checkedReg>
+                        </span>
+                        <label type="text" for="rbnFechaColeccion" class="form-control radioButtonWidth">Fecha Obtención de Muestra</label>
+                    </div>
+                </div>
 
+                <div class="col-xs-12 col-md-2">
+                    <div class="input-group radioButtonWidthColec">
+                        <span class="input-group-addon">
+                            <input type="radio" id="rbnFechaResultado" name="esFechaRegistro" value="2" @checkedCol>
+                        </span>
+                        <label type="text" for="rbnFechaResultado" class="form-control radioButtonWidth">Fecha de Resultado</label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div id="dvBusquedaUsuario2">
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Fecha Inicio: ", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde,
+                        new
+                             {
+                                 @id = "datepickerDesde2",
+                              @class = "form-control datepickerDesde2 datePickerWidth dateOnly datepicker onkeydown='return false'",
+                                 autocomplete = "off"
+                             })
+                    </div>
+                    @Html.Label("Fecha Fin: ", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta,
+                        new
+                             {
+                                 @id = "datepickerHasta2",
+                              @class = "form-control datepickerHasta2 datePickerWidth dateOnly datepicker",
+                                 autocomplete = "off"
+                             })
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="form-group">
             <div class="row">
                 @Html.Label("Enfermedad", new { @class = "control -label col-md-1" })
@@ -61,42 +117,15 @@
                         </script>
                     }
                 </div>
-            </div>
-        </div>
-        <div id="dvBusquedaUsuario2">
-            <div class="form-group">
-                <div class="row">
-                    @Html.Label("Fecha Inicio: ", new { @class = "control -label col-md-1" })
-                    <div class="col-md-2">
-                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde,
-                        new
-                             {
-                                 @id = "datepickerDesde2",
-                              @class = "form-control datepickerDesde2 datePickerWidth dateOnly datepicker onkeydown='return false'",
-                                 autocomplete = "off"
-                             })
-                    </div>
-                    @Html.Label("Fecha Fin: ", new { @class = "control -label col-md-1" })
-                    <div class="col-md-2">
-                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta,
-                        new
-                             {
-                                 @id = "datepickerHasta2",
-                              @class = "form-control datepickerHasta2 datePickerWidth dateOnly datepicker",
-                                 autocomplete = "off"
-                             })
-                    </div>
-                    <div class="col-md-2">
-                        <button id="btnBuscarOCI" href="#" class="btn btn-primary" type="submit">
-                            <span class="glyphicon glyphicon-search"></span> Buscar
-                        </button>
-                    </div>
-                    <div class="col-md-2">
-                        <a href="@(Url.Action("ExportExcelNominalesOCI_VIH", "ConsultaResultados", null, Request.Url.Scheme))" class="lnkForm">
-                            <img src="~/img/excel_download.gif" style="height:35px" /> Descargar Excel
-                        </a>
-                    </div>
-
+                <div class="col-md-2">
+                    <button id="btnBuscarOCI" href="#" class="btn btn-primary" type="submit">
+                        <span class="glyphicon glyphicon-search"></span> Buscar
+                    </button>
+                </div>
+                <div class="col-md-2">
+                    <a href="@(Url.Action("ExportExcelNominalesOCI_VIH", "ConsultaResultados", null, Request.Url.Scheme))" class="lnkForm">
+                        <img src="~/img/excel_download.gif" style="height:35px" /> Descargar Excel
+                    </a>
                 </div>
             </div>
         </div>
@@ -128,7 +157,7 @@
                         <td>Codigo de la Muestra</td>
                         <td>Fecha de recepción laboratorio</td>
                         <td>Fecha de verificación</td>
-                        <td>RESULTADO MUESTRA/RECHAZO</td>
+                        <td>Estado Muestra</td>
                         <td>Edad</td>
                     </tr>
                 </thead>
