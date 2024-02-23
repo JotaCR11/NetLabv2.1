@@ -1944,7 +1944,7 @@ namespace NetLab.Controllers
 
         }
 
-        public ActionResult ObtenerDatosNominalesOCI_VIH(string fechaDesde, string fechaHasta, int idEnfermedadVIH, string idExamenVih)
+        public ActionResult ObtenerDatosNominalesOCI_VIH(int esFechaRegistro, string fechaDesde, string fechaHasta, int idEnfermedadVIH, string idExamenVih)
         {
             try
             {
@@ -1964,7 +1964,7 @@ namespace NetLab.Controllers
 
                 List<ConsultaDatosOCI_VIH> ordenes = new List<ConsultaDatosOCI_VIH>();
 
-                ordenes = ordenBl.ObtenerDatosNominalesOCI_VIH(Logueado.idUsuario, fechaDesde, fechaHasta, idEnfermedadVIH, idExamenVih);
+                ordenes = ordenBl.ObtenerDatosNominalesOCI_VIH(esFechaRegistro,Logueado.idUsuario, fechaDesde, fechaHasta, idEnfermedadVIH, idExamenVih);
 
                 ViewBag.OrdenesList = ordenes;
                 var examenList = new ConsultaResultadosBl().GetExamenesVih(idEnfermedadVIH);
@@ -2022,7 +2022,7 @@ namespace NetLab.Controllers
                 dtExportData.Columns[0].ColumnName = "Fecha de solicitud de la muestra";
                 dtExportData.Columns[1].ColumnName = "Fecha de obtencion de la muestra";
                 dtExportData.Columns[2].ColumnName = "Establecimiento de Origen";
-                dtExportData.Columns[3].ColumnName = "Institucion que procesa la muestra - institucion de destino";
+                dtExportData.Columns[3].ColumnName = "Institución que procesa la muestra - institucion de destino";
                 dtExportData.Columns[4].ColumnName = "Tipo de Muestra";
                 dtExportData.Columns[5].ColumnName = "Enfermedad";
                 dtExportData.Columns[6].ColumnName = "Tipo de Examen";
@@ -2030,7 +2030,7 @@ namespace NetLab.Controllers
                 dtExportData.Columns[8].ColumnName = "Codigo de la Muestra";
                 dtExportData.Columns[9].ColumnName = "Fecha de recepción  laboratorio";
                 dtExportData.Columns[10].ColumnName = "Fecha de verificación";
-                dtExportData.Columns[11].ColumnName = "RESULTADO MUESTRA /RECHAZO";
+                dtExportData.Columns[11].ColumnName = "Estado Muestra";
                 dtExportData.Columns[12].ColumnName = "Edad";
                 using (XLWorkbook wb = new XLWorkbook())
                 {
@@ -2051,6 +2051,9 @@ namespace NetLab.Controllers
         public ActionResult DatosNominalesOCIVIH()
         {
             //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
+            ViewBag.esFechaRegistro = "1";
+            ViewBag.esTipoUbigueo = "2";
+
             ViewBag.IsSearch = false;
             var listaEnfermedad = new List<Enfermedad>()
             {
