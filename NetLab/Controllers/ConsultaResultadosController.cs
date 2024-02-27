@@ -1963,8 +1963,8 @@ namespace NetLab.Controllers
 
                 List<ConsultaDatosOCI_VIH> ordenes = new List<ConsultaDatosOCI_VIH>();
 
-                ordenes = ordenBl.ObtenerDatosNominalesOCI_VIH(esFechaRegistro,Logueado.idUsuario, fechaDesde, fechaHasta, idEnfermedadVIH, idExamenVih);
-
+                ordenes = ordenBl.ObtenerDatosNominalesOCI_VIH(esFechaRegistro, Logueado.idUsuario, fechaDesde, fechaHasta, idEnfermedadVIH, idExamenVih);
+                //ordenes = ordenes.Where(o => o.Resultado != "Pendiente").ToList();
                 ViewBag.OrdenesList = ordenes;
                 var examenList = new ConsultaResultadosBl().GetExamenesVih(idEnfermedadVIH);
                 ViewBag.listaExamen = examenList.FirstOrDefault().examenes;
