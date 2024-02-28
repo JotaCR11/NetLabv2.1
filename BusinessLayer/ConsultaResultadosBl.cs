@@ -397,6 +397,11 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
                                 idExamen =  Guid.Parse("ACE0EB3D-1D97-45BB-988E-1F160E1B48DC"),
                                 nombre = "ELISA Cualitativa HBsAb"
                             }
+                            , new Examen()
+                            {
+                                idExamen =  Guid.Parse("29DE265C-D482-4631-9B48-A7A768A762A9"),
+                                nombre = "Carga viral del virus de la hepatitis B"
+                            }
                             //, new Examen()
                             //{
                             //    idExamen =  Guid.Parse("92813AF0-2460-4494-932C-20164E248ECC"),

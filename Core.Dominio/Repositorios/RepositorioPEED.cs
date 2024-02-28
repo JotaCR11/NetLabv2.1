@@ -199,6 +199,8 @@ namespace Core.Dominio.Repositorios
                         }
                         break;
                     case 997:
+                    case 977:
+                    case 23817:
                         List<PEEDMaterial> materiales = new List<PEEDMaterial>();
                         //
                         for (int i = 1; i < 21; i++)
@@ -388,6 +390,38 @@ namespace Core.Dominio.Repositorios
             }
         }
 
+        public List<PEEDPanelLaboratorio> ObtenerPanelLaboratorioOPS()
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var items2 = db.Query<PEEDPanelLaboratorio>()
+                                .Include(x => x.LaboratorioEvaluado)
+                                .Include(x => x.Panel)
+                                .Include(x => x.Panel.Evaluacion)
+                                .Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
+                                .OrderByDescending(x => x.Panel.IdEvaluacion)
+                                .OrderByDescending(x => x.IdPanel)
+                                .ToList();
+
+                var items = items2.Where(x => x.LaboratorioEvaluado.PEECInternacional).ToList();
+                return items;
+            }
+        }
+
+        public List<PEEDPanelLaboratorio> ObtenerPanelLaboratorioHonduras()
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var items = db.Query<PEEDPanelLaboratorio>()
+                                    .Include(x => x.LaboratorioEvaluado)
+                                    .Include(x => x.Panel)
+                                    .Include(x => x.Panel.Evaluacion)
+                                    .Include(x => x.Panel.Evaluacion.EstablecimientoEvaluador)
+                                    .Where(x => x.Estado == 1 && x.Panel.Evaluacion.IdLaboratorioEvaluador == 23817 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
+                                    .OrderByDescending(x => x.Panel.IdEvaluacion).OrderByDescending(x => x.IdPanel).ToList();
+                return items;
+            }
+        }
         public List<PEEDPanelLaboratorio> ObtenerTodosPanelLaboratorio(int usuarioLogueado, int idEstablecimientoSeleccionado, int tipopeec, List<Model.UsuarioEESSPEEC> permisos)
         {
             //si es administrador del tipo de peec, va a mostrar todos los laboratorios evaluados por su establecimientoSeleccionado

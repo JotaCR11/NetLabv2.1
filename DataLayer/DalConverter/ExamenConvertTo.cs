@@ -60,7 +60,7 @@ namespace DataLayer.DalConverter
                 Loinc = GetString(row, "LOINC"),
                 IdGenero = GetIntNullable(row,"idGenero"),
                 Estado = GetInt(row, "estado"),
-                PruebaRapida = GetInt(row, "pruebarapida"),
+                PruebaRapida = GetInt(row, "iPruebaRapida"),
                 Tipo = GetInt(row, "idTipo"),
                 nombreEnfermedad = GetString(row, "nombreEnfermedad"),
                 idExamenAgrupado = GetInt(row, "idExamenAgrupado")

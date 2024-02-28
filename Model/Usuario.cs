@@ -200,6 +200,20 @@ namespace Model
         public string fechaCaducidad { get; set; }
         public string estado { get; set; }
     }
+
+    [Serializable]
+    public class UsuarioCodigoSeguridad
+    {
+        public int Id { get; set; }
+        public string codigo { get; set; }
+        public int idUsuario { get; set; }
+        public DateTime fechaRegistro { get; set; }
+        public DateTime fechaCaducidad { get; set; }
+        public DateTime fechaIngresoCodigo { get; set; }
+        public int estado { get; set; }
+        public string correo { get; set; }
+        public string contenido { get; set; }
+    }
 }
 
 

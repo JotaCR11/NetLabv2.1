@@ -5,6 +5,7 @@ using DataLayer.DalConverter;
 using System;
 using Model;
 using System.Globalization;
+using System.Data;
 
 namespace DataLayer
 {
@@ -35,6 +36,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "loinc", examen.Loinc);
             InputParameterAdd.Int(objCommand, "idGenero", examen.IdGenero);
             InputParameterAdd.Int(objCommand, "idUsuarioRegistro", examen.IdUsuarioRegistro);
+            InputParameterAdd.Int(objCommand, "PruebaRapida", examen.PruebaRapida);
 
             ExecuteNonQuery(objCommand);
         }
@@ -305,6 +307,14 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
             string estado = objCommand.ExecuteScalar().ToString();
             return estado;
+        }
+
+        public DataTable DescargaExcelListaExamen(string searchCriteria)
+        {
+            var objCommand = GetSqlCommand("pNLS_DescargaListaExamenesMantenedor");
+            InputParameterAdd.Varchar(objCommand, "nombre", searchCriteria);
+            DataTable dataTable = Execute(objCommand);
+            return dataTable;
         }
     }
 }

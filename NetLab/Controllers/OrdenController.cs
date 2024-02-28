@@ -306,7 +306,7 @@ namespace NetLab.Controllers
             var laboratorioBl = new LaboratorioBl();
             //var laboratorioList = laboratorioBl.GetLaboratoriosByTextoBusqueda(Prefix, ((Usuario)Session["UsuarioLogin"]).idUsuario);
             var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
-            int idEnfermedadSeleccionado = (int)Session["idEnfermedadSelected"];
+            //int idEnfermedadSeleccionado = (int)Session["idEnfermedadSelected"];
 
             //var test = laboratorioList.Where(x => x.CodigoUnico.Contains("0005617")).ToList();
             laboratorioList = string.IsNullOrWhiteSpace(Prefix) ? laboratorioList : laboratorioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower())).ToList();
@@ -2164,7 +2164,8 @@ namespace NetLab.Controllers
 
             //No debe agregar MGIT desde el ROM externo
             //No debe agregar COVID SEROPREVALENCIA desde el ROM externo
-            if (tipo != "consulta")
+            //MGIT se podrá agregar desde la verificación
+            if (tipo != "consulta" && tipo != "Validador")
             {
                 if (EstablecimientoSeleccionado.clasificacion != "LAB INS." || EstablecimientoSeleccionado.clasificacion != "LAB INS")
                 {
@@ -2552,7 +2553,7 @@ namespace NetLab.Controllers
                 //}
                 orden.dniEjecutor = Request.Form["dniEjecutorPr"];
                 orden.ejecutorPr = Request.Form["ejecutorPr"];
-                orden.establecimientoEjecutor = String.IsNullOrWhiteSpace(idEstablecimientoPr) ? 0 : int.Parse(idEstablecimientoPr.ToString());
+                orden.establecimientoEjecutor = String.IsNullOrWhiteSpace(hddDatoEESSPruebaRapida) ? 0 : int.Parse(hddDatoEESSPruebaRapida.ToString());
                 lineaDeCorte = "set orden.ejecutorPr";
                 if (!string.IsNullOrEmpty(hddDatoEESSOrigen))
                 {
@@ -4470,6 +4471,12 @@ namespace NetLab.Controllers
                 new bsPage().LogError(ex, "LogNetLab", "Orden GetEstablecimientosNew", "");
                 return Json(new List<Establecimiento>(), JsonRequestBehavior.AllowGet);
             }
+        }
+
+        public JsonResult GetExamenPorEnfermedad(int idEnfermedad)
+        {
+            IExamenBl examenBl = new ExamenBl();
+            return Json(examenBl.GetExamenesPorEnfermedad(idEnfermedad), JsonRequestBehavior.AllowGet);
         }
     }
 }

@@ -6472,6 +6472,9 @@
     <Content Include="Views\OrdenMuestra\ModeloEnvioMuestraPDF.cshtml" />
     <Content Include="Views\Usuario\GetListaUsuarios.cshtml" />
     <Content Include="Views\ConsultaResultados\DatosNominalesOCI_VIH.cshtml" />
+    <Content Include="Views\ConsultaResultados\DatosNominalesHepatitisOci.cshtml" />
+    <Content Include="Views\Login\CodigoSeguridadResetPass.cshtml" />
+    <Content Include="Views\Login\ActualizaCodigoSeguridadContrasena.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
