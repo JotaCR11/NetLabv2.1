@@ -217,6 +217,7 @@
     <Compile Include="ValidaResult.cs" />
     <Compile Include="ViewData\DatoVd.cs" />
     <Compile Include="ViewData\AnalitoVd.cs" />
+    <Compile Include="ViewData\EnfermedadExamenVd.cs" />
     <Compile Include="ViewData\MuestraCodificacionVd.cs" />
     <Compile Include="ViewData\MuestraResultadoVd.cs" />
     <Compile Include="ViewData\MaterialVd.cs" />
