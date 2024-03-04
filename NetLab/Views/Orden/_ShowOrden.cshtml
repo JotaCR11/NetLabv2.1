@@ -318,7 +318,8 @@
         </fieldset>
         <fieldset class="default">
             <legend class="default"></legend>
-            @if (Model.ordenExamenList.Where(x => x.estatusE == 11).ToList().Count() == 0 && Origen == "BusquedaMuestrasIngresadas")
+            @*@if (Model.ordenExamenList.Where(x => x.estatusE == 11).ToList().Count() == 0 && Origen == "BusquedaMuestrasIngresadas")*@
+            @if ( Model.ordenMaterialList.Any(x => x.ordenMuestraRecepcionList.Where(y =>y.estatusP > 4).ToList().Count() == 0)  && Origen == "BusquedaMuestrasIngresadas")
             {
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <div>
