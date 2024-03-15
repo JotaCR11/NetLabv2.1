@@ -40,7 +40,7 @@
                         <span class="input-group-addon">
                             <input type="radio" id="rbnFechaColeccion" name="esFechaRegistro" value="1" @checkedReg>
                         </span>
-                        <label type="text" for="rbnFechaColeccion" class="form-control radioButtonWidth">Fecha Obtención de Muestra</label>
+                        <label type="text" for="rbnFechaColeccion" class="form-control radioButtonWidth">Fecha Recepción de Muestra en ROM INS</label>
                     </div>
                 </div>
 
@@ -226,14 +226,14 @@
 
             $("#datepickerDesde2").kendoDatePicker({
                 culture: "es-PE",
-                min: "01/01/2020",
-                max: "02/29/2024"
+                min:  "01/01/2020",
+                max: "03/11/2024"
 
             });
             $("#datepickerHasta2").kendoDatePicker({
                 culture: "es-PE",
                 min: "01/01/2020",
-                max: "02/29/2024"
+                max: "03/11/2024"
             });
 
             $("#datepickerDesde2").attr("readonly", true);
