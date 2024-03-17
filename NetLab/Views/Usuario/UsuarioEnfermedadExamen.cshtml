@@ -59,6 +59,7 @@
         <table class="table table-responsive" id="mydata">
             <thead>
                 <tr>
+                    <th>Enfermedad</th>
                     <th>
                         @Html.DisplayNameFor(model => model.Examenes.First().descripcion)
                     </th>
@@ -90,6 +91,7 @@
                 }
 
                 <tr>
+                    <td>@Html.DisplayFor(modelItem => item.nombreEnfermedad)</td>
                     <td>
                         @Html.DisplayFor(modelItem => item.nombre)
                     </td>
@@ -222,6 +224,11 @@ else
             } else {
                 x.style.display = "none";
             }
+        });
+
+        $('#chkSeleccionar').click(function (e) {
+            var table = $(e.target).closest('mydata');
+            $('td input:checkbox', table).prop('checked', this.checked);
         });
     });
 </script>

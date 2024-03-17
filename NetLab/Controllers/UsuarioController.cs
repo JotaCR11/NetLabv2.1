@@ -1474,5 +1474,10 @@ namespace NetLab.Controllers
                 return new ExcelResult(wb, "ReporteUsuarios");
             }
         }
+        public ActionResult DeleteUsuarioEnfermedadExamen(int idUsuario)
+        {
+
+            return View("UsuarioEnfermedadExamen");
+        }
     }
 }

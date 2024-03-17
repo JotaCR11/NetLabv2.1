@@ -166,7 +166,7 @@ $("#btnDeleteAll").on("click", function (e) {
 
     jConfirm("¿Está seguro de eliminar todos los exámenes del usuario?", "Eliminar todo", function (rpta) {
         if (rpta) {
-            window.location = URL_BASE + "Usuario/DeleteUsuarioEnfermedadExamen?idUsuario=" + idUsuario + '&usuario=' + usuario;
+            window.location = URL_BASE + "Usuario/DeleteUsuarioEnfermedadExamen?idUsuario=" + idUsuario;
         }
     });
 });
