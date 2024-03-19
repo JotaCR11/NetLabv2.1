@@ -43,6 +43,7 @@ namespace Model
         public Guid idOrdenMaterial { get; set; } 
         public int idUsuarioRegistro { get; set; }
         public int estatusR { get; set; }
+        public int estatusP { get; set; }
         //Juan Muga - fin
     }
 }

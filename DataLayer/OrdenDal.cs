@@ -916,6 +916,7 @@ namespace DataLayer
                     idUsuarioRegistro = Converter.GetInt(row, "idUsuarioRegistro"),
                     idLaboratorioDestino = Converter.GetInt(row, "idLaboratorioDestino"),
                     estatusR = Converter.GetInt(row, "estatusR"),
+                    estatusP = Converter.GetInt(row, "estatusP"),
                     estatus = Converter.GetInt(row, "estatus"),
                     fechaEnvio = Converter.GetDateTimeNullable(row, "fechaEnvio"),
                     horaEnvio = Converter.GetDateTimeNullable(row, "horaEnvio"),
