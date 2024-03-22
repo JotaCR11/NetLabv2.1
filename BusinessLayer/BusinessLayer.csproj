@@ -73,6 +73,7 @@
     <Compile Include="DetalleAnalitoBl.cs" />
     <Compile Include="DetalleCatalogoBl.cs" />
     <Compile Include="DisaMantBl.cs" />
+    <Compile Include="Encuesta\EncuestaBl.cs" />
     <Compile Include="EntomologiaBl.cs" />
     <Compile Include="EnvioCorreo.cs" />
     <Compile Include="FormularioTBC617Bl.cs" />

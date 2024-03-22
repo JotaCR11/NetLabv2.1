@@ -88,6 +88,7 @@
     <Compile Include="DetalleAnalitoDal.cs" />
     <Compile Include="DetalleCatalogoDal.cs" />
     <Compile Include="DisaMantDal.cs" />
+    <Compile Include="Encuesta\EncuestaDal.cs" />
     <Compile Include="EntomologiaDal.cs" />
     <Compile Include="FormularioTBC617Dal.cs" />
     <Compile Include="GestionPersonalDal.cs" />
