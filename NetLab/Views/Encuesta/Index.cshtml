@@ -4,6 +4,8 @@
     ViewBag.Title = "Evaluacion del Laboratorio";
     Layout = "~/Views/Shared/_Layout.cshtml";
     var usuario = ViewBag.usuario;
+    int categoria = 0;
+    int subcategoria = 0;
 }
 
 <fieldset class="default">
@@ -115,6 +117,19 @@
         </thead>
         @foreach (var item in Model)
         {
+            if (categoria != item.IdCategoria)
+            {
+                <tr>
+                    <td colspan="5" style="text-align:center"><b>@item.NombreCategoria</b></td>
+                </tr>
+            }
+            if (subcategoria != item.IdSubCategoria)
+            {
+                <tr>
+                    <td colspan="5" style="text-align:left"><b>@item.NombreSubCategoria</b></td>
+                </tr>
+            }
+
             <tr>
                 <td style="display:none">@item.IdPregunta</td>
                 <td>@item.ItemPregunta</td>
@@ -138,18 +153,20 @@
                     <textarea class="observacion" id="@item.IdPregunta" rows="3"></textarea>
                 </td>
                 @*<td>
-                    <input class="form-control form-control-sm FileEvidence" id="@item.IdPregunta" type="file" accept="application/pdf, .jpg, .png" onchange="GenerarBase64('@item.IdPregunta');">
-                    <textarea id="tArea @item.IdPregunta" rows="1" style="display:none"></textarea>
-                </td>*@
+                        <input class="form-control form-control-sm FileEvidence" id="@item.IdPregunta" type="file" accept="application/pdf, .jpg, .png" onchange="GenerarBase64('@item.IdPregunta');">
+                        <textarea id="tArea @item.IdPregunta" rows="1" style="display:none"></textarea>
+                    </td>*@
             </tr>
+            categoria = item.IdCategoria;
+            subcategoria = item.IdSubCategoria;
         }
     </table>
     <br />
     <h4><i>NTP-ISO 15189:2023 LABORATORIOS CLINICO. Requisitos particulares para la calidad y la competencia, 4ra edición.</i></h4>
     <br />
     <button class="btn btn-primary btn-lg col-xs-offset-5" id="btnGuardar" value="Guardar"> <span class="fa fa-floppy-o "></span> Guardar</button>
-    <a id="btnpdfhidden" href="@(Url.Action( "EvaluacionEncuestaPDF", "Encuesta", new { }))" target="_blank" class="lnkForm" style="display:none;">
-    </a>
+    <a id="btnpdfhidden" href="@(Url.Action( "EvaluacionEncuestaPDF", "Encuesta", new { }))" target="_blank" class="lnkForm" style="display:none;"></a>
+    <button class="btn btn-primary btn-lg col-xs-offset-5" id="btnNuevo" style="display:none" onclick="Cargar();">&laquo; Nueva evaluacion</button>
 </fieldset>
 
 <script type="text/javascript">

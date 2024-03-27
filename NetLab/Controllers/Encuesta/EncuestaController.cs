@@ -56,15 +56,15 @@ namespace NetLab.Controllers.Encuesta
             var encuestaBl = new EncuestaBl();
             evalua.IdEvaluacion = encuestaBl.InsertEncuestaEvaluacion(evalua);
             evalua.FechaRegistro = DateTime.Now;
-            Session["encuesta" + Logueado.idUsuario] = evalua;
+            Session["encuesta"] = evalua;
             return evalua.IdEvaluacion;
         }
 
         //[HttpPost]
         public ActionResult EvaluacionEncuestaPDF()
         {
-            Evaluacion evalua =(Evaluacion) Session["encuesta" + Logueado.idUsuario];
-            Session["encuesta" + Logueado.idUsuario] = null;
+            Evaluacion evalua =(Evaluacion) Session["encuesta"];
+            Session["encuesta"] = null;
             var encuestaBl = new EncuestaBl();
             var Laboratorio = encuestaBl.GetListaLaboratorioReferencial().Where(x => x.IdLaboratorio == evalua.IdEstablecimiento).ToList();
             ViewBag.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);

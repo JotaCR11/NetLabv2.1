@@ -8,6 +8,8 @@
     string checked0 = "";
     string checked1 = "";
     string checked2 = "";
+    int categoria = 0;
+    int subcategoria = 0;
 }
 <input type="hidden" id="IdEvaluacion" value="@evaluaEdicion.IdEvaluacion" />
 <input type="hidden" id="idEstablecimiento" value="@evaluaEdicion.IdEstablecimiento" />
@@ -34,7 +36,7 @@
                 <span><b>Laboratorio de Referencia DIRESA / GERESA / DIRIS: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="CodigoUnico" value="@evaluaEdicion.Establecimiento"  readonly/>
+                <input class="form-control" type="text" id="CodigoUnico" value="@evaluaEdicion.Establecimiento" readonly />
             </div>
         </div><br />
         <div class="row">
@@ -66,7 +68,7 @@
                 <span><b>Personal entrevistado: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="NombreEntrevistado" name="NombreEntrevistado" placeholder="Nombre del entrevistado" value="@evaluaEdicion.NombreEntrevistado"/>
+                <input class="form-control" type="text" id="NombreEntrevistado" name="NombreEntrevistado" placeholder="Nombre del entrevistado" value="@evaluaEdicion.NombreEntrevistado" />
             </div>
         </div><br />
         <div class="row">
@@ -74,7 +76,7 @@
                 <span><b>Cargo entrevistado: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="CargoEntrevistado" name="CargoEntrevistado" placeholder="Cargo" value="@evaluaEdicion.CargoEntrevistado"/>
+                <input class="form-control" type="text" id="CargoEntrevistado" name="CargoEntrevistado" placeholder="Cargo" value="@evaluaEdicion.CargoEntrevistado" />
             </div>
         </div><br />
         <div class="row">
@@ -98,7 +100,7 @@
                 <span><b>Fecha de verificación : </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
-                <input type="text" class="form-control" id="FechaRegistro" name="FechaRegistro" value="@evaluaEdicion.FechaRegistro" readonly >
+                <input type="text" class="form-control" id="FechaRegistro" name="FechaRegistro" value="@evaluaEdicion.FechaRegistro" readonly>
             </div>
         </div>
     </div>
@@ -119,16 +121,30 @@
         </thead>
         @foreach (var item in Model)
         {
-            if (evaluaEdicion.respuestas[item.ItemPregunta -1].ValorRespuesta == 0)
+            if (evaluaEdicion.respuestas[item.ItemPregunta - 1].ValorRespuesta == 0)
             {
                 checked0 = "checked";
             }
-            else if (evaluaEdicion.respuestas[item.ItemPregunta -1].ValorRespuesta == 1)
+            else if (evaluaEdicion.respuestas[item.ItemPregunta - 1].ValorRespuesta == 1)
             {
                 checked1 = "checked";
             }
-            else {
+            else
+            {
                 checked2 = "checked";
+            }
+
+            if (categoria != item.IdCategoria)
+            {
+                <tr>
+                    <td colspan="5" style="text-align:center"><b>@item.NombreCategoria</b></td>
+                </tr>
+            }
+            if (subcategoria != item.IdSubCategoria)
+            {
+                <tr>
+                    <td colspan="5" style="text-align:left"><b>@item.NombreSubCategoria</b></td>
+                </tr>
             }
             <tr>
                 <td style="display:none">@item.IdPregunta</td>
@@ -157,14 +173,16 @@
                         <textarea id="tArea @item.IdPregunta" rows="1" style="display:none"></textarea>
                     </td>*@
             </tr>
+            categoria = item.IdCategoria;
+            subcategoria = item.IdSubCategoria;
         }
     </table>
     <br />
     <h4><i>NTP-ISO 15189:2023 LABORATORIOS CLINICO. Requisitos particulares para la calidad y la competencia, 4ra edición.</i></h4>
     <br />
     <button class="btn btn-primary btn-lg col-xs-offset-5" id="btnEditar" value="Editar"> <span class="fa fa-floppy-o "></span> Editar</button>
-    <a id="btnpdfhidden" href="@(Url.Action( "EvaluacionEncuestaPDF", "Encuesta", new { }))" target="_blank" class="lnkForm" style="display:none;">
-    </a>
+    <a id="btnpdfhidden" href="@(Url.Action( "EvaluacionEncuestaPDF", "Encuesta", new { }))" target="_blank" class="lnkForm" style="display:none;"></a>
+    <button class="btn btn-primary btn-lg col-xs-offset-5" id="btnNuevo" style="display:none" onclick="Cargar();">&laquo; Nueva evaluacion</button>
 </fieldset>
 
 <script type="text/javascript">

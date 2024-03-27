@@ -27,31 +27,31 @@ $("#btnGuardar").click(function (e) {
     var Telefono = $('#Telefono').val();
     var Correo = $('#Correo').val();
 
-    if (idEstablecimiento = undefined || idEstablecimiento == '') {
+    if (idEstablecimiento == undefined || idEstablecimiento == '') {
         alert("Debe seleccionar el laboratorio","Error");
         return false;
     }
-    if (NombreGerenteSalud = undefined || NombreGerenteSalud == '') {
+    if (NombreGerenteSalud == undefined || NombreGerenteSalud == '') {
         alert("Ingrese nombre de gerente", "Error");
         return false;
     }
-    if (NombreResponsableLaboratorio = undefined || NombreResponsableLaboratorio == '') {
+    if (NombreResponsableLaboratorio == undefined || NombreResponsableLaboratorio == '') {
         alert("Ingrese nombre de responsable laboratorio", "Error");
         return false;
     }
-    if (NombreEntrevistado = undefined || NombreEntrevistado == '') {
+    if (NombreEntrevistado == undefined || NombreEntrevistado == '') {
         alert("Ingrese nombre de entrevistado", "Error");
         return false;
     }
-    if (CargoEntrevistado = undefined || CargoEntrevistado == '') {
+    if (CargoEntrevistado == undefined || CargoEntrevistado == '') {
         alert("Ingrese cargo de entrevistado", "Error");
         return false;
     }
-    if (Telefono = undefined || Telefono == '') {
+    if (Telefono == undefined || Telefono == '') {
         alert("Ingrese telefono", "Error");
         return false;
     }
-    if (Correo = undefined || Correo == '') {
+    if (Correo == undefined || Correo == '') {
         alert("Ingrese correo", "Error");
         return false;
     }
@@ -123,13 +123,15 @@ $("#btnGuardar").click(function (e) {
             success: function (response) {
                 if (response > 0) {
                     alert("Se creó la evaluacion de manera exitosa.");
+                    $("#btnGuardar").css("display", "none");
+                    $("#btnNuevo").css("display", "block");
                     console.log(evalua);
                     console.log(JSON.stringify(evalua));
                     $("#btnpdfhidden").attr('href', $("#btnpdfhidden").attr('href')); //+ '?evalua=' + JSON.stringify(evalua));
                     console.log($("#btnpdfhidden").attr('href'));
                     window.location = $("#btnpdfhidden").attr('href');
 
-
+                    
                     
                 }
             }
@@ -188,27 +190,27 @@ $("#btnEditar").click(function (e) {
     var Telefono = $('#Telefono').val();
     var Correo = $('#Correo').val();
 
-    if (NombreGerenteSalud = undefined || NombreGerenteSalud == '') {
+    if (NombreGerenteSalud == undefined || NombreGerenteSalud == '') {
         alert("Ingrese nombre de gerente", "Error");
         return false;
     }
-    if (NombreResponsableLaboratorio = undefined || NombreResponsableLaboratorio == '') {
+    if (NombreResponsableLaboratorio == undefined || NombreResponsableLaboratorio == '') {
         alert("Ingrese nombre de responsable laboratorio", "Error");
         return false;
     }
-    if (NombreEntrevistado = undefined || NombreEntrevistado == '') {
+    if (NombreEntrevistado == undefined || NombreEntrevistado == '') {
         alert("Ingrese nombre de entrevistado", "Error");
         return false;
     }
-    if (CargoEntrevistado = undefined || CargoEntrevistado == '') {
+    if (CargoEntrevistado == undefined || CargoEntrevistado == '') {
         alert("Ingrese cargo de entrevistado", "Error");
         return false;
     }
-    if (Telefono = undefined || Telefono == '') {
+    if (Telefono == undefined || Telefono == '') {
         alert("Ingrese telefono", "Error");
         return false;
     }
-    if (Correo = undefined || Correo == '') {
+    if (Correo == undefined || Correo == '') {
         alert("Ingrese correo", "Error");
         return false;
     }
@@ -254,13 +256,14 @@ $("#btnEditar").click(function (e) {
         success: function (response) {
             if (response > 0) {
                 alert("Se editó la evaluacion de manera exitosa.");
+                $("#btnEditar").css("display", "none");
+                $("#btnNuevo").css("display", "block");
                 console.log(evalua);
                 console.log(JSON.stringify(evalua));
                 $("#btnpdfhidden").attr('href', $("#btnpdfhidden").attr('href')); //+ '?evalua=' + JSON.stringify(evalua));
                 console.log($("#btnpdfhidden").attr('href'));
                 window.location = $("#btnpdfhidden").attr('href');
-
-
+                
 
             }
         }
