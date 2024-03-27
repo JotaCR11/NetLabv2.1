@@ -284,15 +284,15 @@ namespace NetLab.Controllers
             //Autor: Marcos Mejia
             //Descripción: Obtiene datos del usuario que registra la orden para enviarlo a la vista.
             //Fecha: 25-09-2018
-            var usuario = ordenMuestraBl.ConsultaDatosUsuario(idOrdenG);
-            if (usuario != null)
-            {
-                if (usuario.idUsuario != Logueado.idUsuario)
-                {
-                    orden.usuarioEnvio = new UsuarioEnvioSms();
-                    orden.usuarioEnvio = usuario;
-                }
-            }
+            //var usuario = ordenMuestraBl.ConsultaDatosUsuario(idOrdenG);
+            //if (usuario != null)
+            //{
+            //    if (usuario.idUsuario != Logueado.idUsuario)
+            //    {
+            //        orden.usuarioEnvio = new UsuarioEnvioSms();
+            //        orden.usuarioEnvio = usuario;
+            //    }
+            //}
 
             orden.ordenMaterialList = muestrasOrdenesMaterial;
             ViewBag.listaCriterios = listaCriterios;
