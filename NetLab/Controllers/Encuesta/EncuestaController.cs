@@ -118,7 +118,7 @@ namespace NetLab.Controllers.Encuesta
             var encuestaBl = new EncuestaBl();
             evalua.IdEvaluacion = encuestaBl.UpdateEncuestaEvaluacion(evalua);
             evalua.FechaEdicion = DateTime.Now;
-            Session["encuesta" + Logueado.idUsuario] = evalua;
+            Session["encuesta"] = evalua;
             return evalua.IdEvaluacion;
         }
     }
