@@ -6,210 +6,215 @@
     var usuario = ViewBag.usuario;
 }
 
-@using (Html.BeginForm("GrabarEvaluacionEncuesta", "Encuesta", FormMethod.Post))
-{
-    <fieldset class="default">
-        <legend class="default">FICHA DE VERIFICACIÓN DE GESTION DE LA CALIDAD DE LABORATORIOS</legend>
-        <div class="container">
-            <div class="row">
-                <span><b>Datos del personal responsable de la verificación </b></span>
+<fieldset class="default">
+    <legend class="default">FICHA DE VERIFICACIÓN DE GESTION DE LA CALIDAD DE LABORATORIOS</legend>
+    <div class="container">
+        <div class="row">
+            <span><b>Datos del personal responsable de la verificación </b></span>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Nombre(s) y apellidos completos: </b></span>
             </div>
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                    <span><b>Nombre(s) y apellidos completos: </b></span>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                    <span> @usuario </span>
-                </div>
-            </div>
-            <br />
-            <div class="row">
-                <span><b>Datos donde se realiza la verificación</b></span>
-            </div>
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                    <span><b>Laboratorio de Referencia DIRESA / GERESA / DIRIS: </b></span>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                    <input class="form-control" type="text" id="CodigoUnico" placeholder="Busque el Laboratorio" />
-                    <input hidden="hidden" id="idEstablecimiento" />
-                </div>
-            </div><br />
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                    <span><b>DIRESA/GERESA/DIRIS: </b></span>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                    <input class="form-control" type="text" id="nombreDisa" readonly />
-                </div>
-            </div><br />
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                    <span><b>Director/Gerente de  Salud: (DIRESA / GERESA / DIRIS): </b></span>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                    <input class="form-control" type="text" id="NombreGerenteSalud" placeholder="Nombre del Director/Gerente" />
-                </div>
-            </div><br />
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                    <span><b>Director/Jefe/Responsable del Laboratorio de Referencia: </b></span>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                    <input class="form-control" type="text" id="NombreResponsableLaboratorio" placeholder="Nombre del Director/Jefe/Responsable" />
-                </div>
-            </div><br />
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                    <span><b>Personal entrevistado: </b></span>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                    <input class="form-control" type="text" id="NombreEntrevistado" placeholder="Nombre del entrevistado" />
-                </div>
-            </div><br />
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                    <span><b>Cargo entrevistado: </b></span>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                    <input class="form-control" type="text" id="CargoEntrevistado" placeholder="Cargo" />
-                </div>
-            </div><br />
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                    <span><b>Celular/Telefono: </b></span>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                    <input class="form-control" type="text" id="Telefono" placeholder="Telefono del entrevistado" />
-                </div>
-            </div><br />
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                    <span><b>Correo: </b></span>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                    <input type="email" class="form-control" id="Correo" placeholder="Correo">
-                </div>
-            </div><br />
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                    <span><b>Fecha de verificación : </b></span>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
-                    <input type="text" class="form-control" id="FechaRegistro" readonly>
-                </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                <span> @usuario </span>
             </div>
         </div>
         <br />
-        <table class="table table-responsive table-bordered">
-            <thead>
-                <tr>
-                    <th>ITEM</th>
-                    <th>REQUISITOS</th>
-                    <th>NUMERAL NTP ISO15189:2023</th>
-                    <th>0,1,2</th>
-                    <th>OBSERVACIONES</th>
-                    <th></th>
-                </tr>
-            </thead>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td style="display:none">@item.IdPregunta</td>
-                    <td>@item.ItemPregunta</td>
-                    <td>@item.NombrePregunta</td>
-                    <td>@item.NumeralNTP</td>
-                    <td>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="@item.IdPregunta" id="Numeral @item.IdPregunta" value="0">
-                            <label class="form-check-label" for="inlineRadio1">0</label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="@item.IdPregunta" id="Numeral @item.IdPregunta" value="1">
-                            <label class="form-check-label" for="inlineRadio2">1</label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="@item.IdPregunta" id="Numeral @item.IdPregunta" value="2">
-                            <label class="form-check-label" for="inlineRadio3">2</label>
-                        </div>
-                    </td>
-                    <td>
-                        <textarea class="form-control observacion" id="Observaciones @item.IdPregunta" rows="3"></textarea>
-                    </td>
-                    <td>
-                        <input class="form-control form-control-sm" id="FileEvidencia" type="file">
-                    </td>
-                </tr>
-            }
-        </table>
-        <button class="btn btn-primary btn-lg col-xs-offset-5" id="btnGuardar" value="Guardar"> <span class="fa fa-floppy-o "></span> Guardar</button>
+        <div class="row">
+            <span><b>Datos donde se realiza la verificación</b></span>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Laboratorio de Referencia DIRESA / GERESA / DIRIS: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                <input class="form-control" type="text" id="CodigoUnico" placeholder="Busque el Laboratorio" />
+                <input hidden="hidden" id="idEstablecimiento" name="idEstablecimiento" />
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>DIRESA/GERESA/DIRIS: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                <input class="form-control" type="text" id="nombreDisa" readonly />
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Director/Gerente de  Salud: (DIRESA / GERESA / DIRIS): </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                <input class="form-control" type="text" id="NombreGerenteSalud" name="NombreGerenteSalud" placeholder="Nombre del Director/Gerente" />
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Director/Jefe/Responsable del Laboratorio de Referencia: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                <input class="form-control" type="text" id="NombreResponsableLaboratorio" name="NombreResponsableLaboratorio" placeholder="Nombre del Director/Jefe/Responsable" />
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Personal entrevistado: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                <input class="form-control" type="text" id="NombreEntrevistado" name="NombreEntrevistado" placeholder="Nombre del entrevistado" />
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Cargo entrevistado: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                <input class="form-control" type="text" id="CargoEntrevistado" name="CargoEntrevistado" placeholder="Cargo" />
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Celular/Telefono: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                <input class="form-control" type="text" id="Telefono" name="Telefono" placeholder="Telefono del entrevistado" />
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Correo: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                <input type="email" class="form-control" id="Correo" name="Correo" placeholder="Correo">
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Fecha de verificación : </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                <input type="text" class="form-control" id="FechaRegistro" name="FechaRegistro" readonly>
+            </div>
+        </div>
+    </div>
+    <br />
+    <h3>SISTEMA DE GESTION DE LA CALIDAD</h3>
+    <h4><i>Responda con la siguiente numeracion según corresponda: <b>SI(2);  EN PARTE(1);  NO(0)</b></i></h4>
+    <br />
+    <table class="table table-responsive table-bordered">
+        <thead>
+            <tr>
+                <th>ITEM</th>
+                <th>REQUISITOS</th>
+                <th>NUMERAL NTP ISO15189:2023</th>
+                <th>0,1,2</th>
+                <th>OBSERVACIONES</th>
+                @*<th></th>*@
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="display:none">@item.IdPregunta</td>
+                <td>@item.ItemPregunta</td>
+                <td>@item.NombrePregunta</td>
+                <td>@item.NumeralNTP</td>
+                <td>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="@item.IdPregunta" id="@item.IdPregunta" value="0">
+                        <label class="form-check-label" for="inlineRadio1">0</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="@item.IdPregunta" id="@item.IdPregunta" value="1">
+                        <label class="form-check-label" for="inlineRadio2">1</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="@item.IdPregunta" id="@item.IdPregunta" value="2" checked>
+                        <label class="form-check-label" for="inlineRadio3">2</label>
+                    </div>
+                </td>
+                <td>
+                    <textarea class="observacion" id="@item.IdPregunta" rows="3"></textarea>
+                </td>
+                @*<td>
+                    <input class="form-control form-control-sm FileEvidence" id="@item.IdPregunta" type="file" accept="application/pdf, .jpg, .png" onchange="GenerarBase64('@item.IdPregunta');">
+                    <textarea id="tArea @item.IdPregunta" rows="1" style="display:none"></textarea>
+                </td>*@
+            </tr>
+        }
+    </table>
+    <br />
+    <h4><i>NTP-ISO 15189:2023 LABORATORIOS CLINICO. Requisitos particulares para la calidad y la competencia, 4ra edición.</i></h4>
+    <br />
+    <button class="btn btn-primary btn-lg col-xs-offset-5" id="btnGuardar" value="Guardar"> <span class="fa fa-floppy-o "></span> Guardar</button>
+    <a id="btnpdfhidden" href="@(Url.Action( "EvaluacionEncuestaPDF", "Encuesta", new { }))" target="_blank" class="lnkForm" style="display:none;">
+    </a>
+</fieldset>
 
-    </fieldset>
-}
-    <script type="text/javascript">
+<script type="text/javascript">
+    window.onload = function () {
 
-        $(document).ready(function () {
-            //$('#tbPreguntas').DataTable({
-            //    //"scrollY": "100%,
-            //    //"scrollX": "100%",
-            //    "scrollCollapse": true,
-            //});
-            //$('.dataTables_length').addClass('bs-select');
-
-            var myDate = new Date();
-            var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
-            var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
-            var anio = myDate.getFullYear();
-            $("#FechaRegistro").val(dia + "/" + mes + "/" + anio);
-        });
-
-        $("#CodigoUnico").autocomplete({
-            source: function (request, response) {
-                $.ajax({
-                    url: URL_BASE + "Encuesta/GetListaLaboratorioReferencial?Prefix=" + request.term,
-                    type: "POST",
-                    dataType: "json",
-                    contentType: "application/json; charset=utf-8",
-                    success: function (data) {
-                        response($.map(data, function (item) {
-                            return { label: item.CodigoUnico + ' - ' + item.Nombre, value: item.IdLaboratorio, disa: item.nombreDisa };
-                        }))
+        $.ajax({
+            url: URL_BASE + "Encuesta/GetEvalucionEdicion",
+            type: "GET",
+            contentType: "application/json; charset=utf-8",
+            success: function (response) {
+                if (response > 0) {
+                    let alerta = confirm('Usted cuenta con una evaluacion pendiente por editar, ¿Desea corregirla ahora?');
+                    if (alerta) {
+                        window.location = URL_BASE + "Encuesta/EdicionEvaluacion";
                     }
-                })
-            },
-            select: function (e, i) {
-                e.preventDefault();
-                $("#idEstablecimiento").val(i.item.value);
-                $("#CodigoUnico").val(i.item.label);
-                $("#nombreDisa").val(i.item.disa);
-            },
-            minLength: 3
+                }
+            }
         });
-        $("#CodigoUnico").click(function () {
-            $("#idEstablecimiento").val("");
-            $("#CodigoUnico").val("");
-            $("#nombreDisa").val("");
-        });
+    };
+    
+    $(document).ready(function () {
+        //$('#tbPreguntas').DataTable({
+        //    //"scrollY": "100%,
+        //    //"scrollX": "100%",
+        //    "scrollCollapse": true,
+        //});
+        //$('.dataTables_length').addClass('bs-select');
+        var myDate = new Date();
+        var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+        var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+        var anio = myDate.getFullYear();
+        $("#FechaRegistro").val(dia + "/" + mes + "/" + anio);
+    });
 
-        $("#btnGuardar").click(function (e) {
+    $("#CodigoUnico").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: URL_BASE + "Encuesta/GetListaLaboratorioReferencial?Prefix=" + request.term,
+                type: "POST",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: item.CodigoUnico + ' - ' + item.Nombre, value: item.IdLaboratorio, disa: item.nombreDisa };
+                    }))
+                }
+            })
+        },
+        select: function (e, i) {
             e.preventDefault();
-            var data = '';
-            var comentarioList = [];
-            $('input[type=radio]').each(function () {
-                var Observaciones = "Observaciones " + $(this).val();
-                debugger;
-                //if (this.id == "rbnNumeral" && this.checked) {
-                //    data = $(this).val();
-                //    $.each(document.getElementsByClassName("observacion"), function (i, item) {
-                //        if (Observaciones == this.id) {
-                //            comentarioList.push({ "ItemPregunta": data, "Observaciones": item.value });
-                //            console.log(comentarioList);
-                //        }
-                //    });
-                //}
-            });
-        });
+            $("#idEstablecimiento").val(i.item.value);
+            $("#CodigoUnico").val(i.item.label);
+            $("#nombreDisa").val(i.item.disa);
+        },
+        minLength: 3
+    });
+    $("#CodigoUnico").click(function () {
+        $("#idEstablecimiento").val("");
+        $("#CodigoUnico").val("");
+        $("#nombreDisa").val("");
+    });
 
 
-    </script>
+</script>
 
+@section Scripts{
+    <script src="~/Scripts/App/Encuesta/Evaluacion.js"></script>
+}

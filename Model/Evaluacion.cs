@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,17 +11,30 @@ namespace Model
 	public class Evaluacion
 	{
 		public int IdEvaluacion { get; set; }
+		[Required(ErrorMessage = "Seleccione Laboratorio")]
 		public int IdEstablecimiento { get; set; }
+		[Required(ErrorMessage = "Nombre del Gerente es obligatorio")]
 		public string NombreGerenteSalud { get; set; }
+		[Required(ErrorMessage = "Nombre del Responsable es obligatorio")]
 		public string NombreResponsableLaboratorio { get; set; }
+		[Required(ErrorMessage = "Nombre del Entrevistado es obligatorio")]
 		public string NombreEntrevistado { get; set; }
+		[Required(ErrorMessage = "Cargo es obligatorio")]
 		public string CargoEntrevistado { get; set; }
+		[Required(ErrorMessage = "Telefono es obligatorio")]
+		public string Telefono { get; set; }
+		[Required(ErrorMessage = "Correo obligatorio")]
+		public string Correo { get; set; }
 		public int Puntaje { get; set; }
 		public int estado { get; set; }
+		public List<EvaluacionRespuesta> respuestas { get; set; }
 		public int IdUsuarioRegistro { get; set; }
 		public DateTime FechaRegistro { get; set; }
 		public int? IdUsuarioEdicion { get; set; }
 		public DateTime? FechaEdicion { get; set; }
+        public string nombreDisa { get; set; }
+		public string Establecimiento { get; set; }
+		public string usuario { get; set; }
 	}
 
 	[Serializable]

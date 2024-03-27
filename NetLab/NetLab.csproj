@@ -4604,6 +4604,7 @@
     <Content Include="Scripts\App\DetalleCatalogo.js" />
     <Content Include="Scripts\App\DisaMant.js" />
     <Content Include="Scripts\App\Dropdownlists.js" />
+    <Content Include="Scripts\App\Encuesta\Evaluacion.js" />
     <Content Include="Scripts\App\ExamenMetodo.js" />
     <Content Include="Scripts\App\IngresoResultadoExcel.js" />
     <Content Include="Scripts\App\Institucion.js" />
@@ -6477,6 +6478,9 @@
     <Content Include="Views\Login\CodigoSeguridadResetPass.cshtml" />
     <Content Include="Views\Login\ActualizaCodigoSeguridadContrasena.cshtml" />
     <Content Include="Views\Encuesta\Index.cshtml" />
+    <Content Include="Views\Encuesta\EvaluacionEncuestaPDF.cshtml" />
+    <Content Include="Views\Encuesta\MonitoreoEvaluacion.cshtml" />
+    <Content Include="Views\Encuesta\EdicionEvaluacion.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

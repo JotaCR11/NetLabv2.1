@@ -25,5 +25,117 @@ namespace BusinessLayer.Encuesta
                 return encuestaDal.GetListaLaboratorioReferencial();
             }
         }
+
+        public int InsertEncuestaEvaluacion(Evaluacion evalua)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                encuestaDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
+                try
+                { 
+                    evalua.Puntaje = evalua.respuestas.Sum(x => x.ValorRespuesta);
+                    evalua.IdEvaluacion = encuestaDal.InsertEncuestaEvaluacion(evalua);
+                    if (evalua.IdEvaluacion > 0)
+                    {
+                        InsertEncuestaEvaluacionRespuesta(evalua);
+                    }
+                    encuestaDal.Commit();
+                }
+                catch(Exception ex)
+                {
+                    encuestaDal.Rollback();
+                    throw ex;
+                }
+                finally
+                {
+                    encuestaDal.Dispose();
+                } 
+            }
+            return evalua.IdEvaluacion;
+
+        }
+
+        public void InsertEncuestaEvaluacionRespuesta(Evaluacion evalua)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                for (int i = 0; i < evalua.respuestas.Count; i++)
+                {
+                    encuestaDal.InsertEncuestaEvaluacionRespuesta(evalua.IdEvaluacion, evalua.respuestas[i]);
+                }
+            }
+        }
+
+        public List<Evaluacion> GetListaEvaluaciones(DateTime fechaDesde, DateTime fechaHasta)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.GetListaEvaluaciones(fechaDesde,fechaHasta);
+            }
+        }
+
+        public int SolicitarEdicion(int IdEvaluacion, int IdUsuario)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.SolicitarEdicion(IdEvaluacion, IdUsuario);
+            }
+        }
+
+        public Evaluacion GetEvaluacionPorId(int IdEvaluacion)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.GetEvaluacionPorId(IdEvaluacion);
+            }
+        }
+
+        public Evaluacion GetEvaluacionPorEditar(int idUsuario)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.GetEvaluacionPorEditar(idUsuario);
+            }
+        }
+
+        public int UpdateEncuestaEvaluacion(Evaluacion evalua)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                encuestaDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
+                try
+                {
+                    evalua.Puntaje = evalua.respuestas.Sum(x => x.ValorRespuesta);
+                    evalua.IdEvaluacion = encuestaDal.UpdateEncuestaEvaluacion(evalua);
+                    if (evalua.IdEvaluacion > 0)
+                    {
+                        UpdateEvaluacionRespuesta(evalua);
+                    }
+                    encuestaDal.Commit();
+                }
+                catch (Exception ex)
+                {
+                    encuestaDal.Rollback();
+                    throw ex;
+                }
+                finally
+                {
+                    encuestaDal.Dispose();
+                }
+            }
+            return evalua.IdEvaluacion;
+
+        }
+
+        public void UpdateEvaluacionRespuesta(Evaluacion evalua)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                for (int i = 0; i < evalua.respuestas.Count; i++)
+                {
+                    encuestaDal.UpdateEvaluacionRespuesta(evalua.IdEvaluacion, evalua.respuestas[i]);
+                }
+            }
+        }
     }
 }
