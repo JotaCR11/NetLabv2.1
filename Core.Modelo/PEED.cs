@@ -649,6 +649,17 @@ namespace Core.Modelo
         }
     }
 
+    public class EstablecimientoAgrupado 
+    {
+        public int idEstablecimiento { get; set; }
+        public int idEstablecimientoAgrupado { get; set; }
+        public int estado { get; set; }
+        public DateTime fechaRegistro { get; set; }
+        public int idUsuarioRegistro { get; set; }
+        public DateTime fechaEdicion { get; set; }
+        public int idUsuarioEdicion { get; set; }
+    }
+
     public class VMPEED
     {
         public class PEEDEvaluacion
@@ -1119,6 +1130,6 @@ namespace Core.Modelo
         public class PEEDAnalizadorVM {
             public int idAnalizador { get; set; }
             public string nombreAnalizador { get; set; }
-        }
+        }  
     }
 }

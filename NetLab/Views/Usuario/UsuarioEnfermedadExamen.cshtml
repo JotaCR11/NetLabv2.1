@@ -15,7 +15,7 @@
     -->
 </style>
 
-
+<input type="hidden" id="idUsuario" value="@Model.Usuario.idUsuario" />
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
 
 <h2 class="text-primary">Exámenes para el Usuario:</h2>
@@ -49,14 +49,25 @@
 {
     if (Model.Examenes != null && Model.Examenes.Count > 0)
     {
+
+        <div class="linksForm">
+            <button id="btnDeleteAll" class="btn btn-default rigthMenuItem"><i class="fa fa-trash" aria-hidden="true"></i> Eliminar Todos</button>
+            <button id="btnDelete" class="btn btn-default rigthMenuItem col-md-2"><i class="fa fa-trash-o" aria-hidden="true"></i> Eliminar Seleccionados</button>
+        </div>
+        <br />
+
         <table class="table table-responsive" id="mydata">
             <thead>
                 <tr>
+                    <th>Enfermedad</th>
                     <th>
                         @Html.DisplayNameFor(model => model.Examenes.First().descripcion)
                     </th>
                     <th>Tipo</th>
-                    <th>Eliminar</th>
+                    <th>
+                        Eliminar <br />
+                        <input type="checkbox" name="chkSeleccionar" id="chkSeleccionar" />
+                    </th>
                 </tr>
             </thead>
             @foreach (var item in Model.Examenes)
@@ -80,13 +91,17 @@
                 }
 
                 <tr>
+                    <td>@Html.DisplayFor(modelItem => item.nombreEnfermedad)</td>
                     <td>
                         @Html.DisplayFor(modelItem => item.nombre)
                     </td>
 
                     <td class="text-center">@tipo</td>
-                    <td class="text-center" style="width:20px">
-                        @Html.ActionLink(" ", "EliminarExamen", new { item.idExamen, Model.Usuario.idUsuario }, new { @class = "btn btn-default btn-block fa fa-trash confirmDialog" })
+                    @*<td class="text-center" style="width:20px">
+                            @Html.ActionLink(" ", "EliminarExamen", new { item.idExamen, Model.Usuario.idUsuario }, new { @class = "btn btn-default btn-block fa fa-trash confirmDialog" })
+                        </td>*@
+                    <td class="text-center">
+                        <input type="checkbox" name="chkEliminar" value="@item.idExamen" />
                     </td>
                 </tr>
             }
@@ -209,6 +224,11 @@ else
             } else {
                 x.style.display = "none";
             }
+        });
+
+        $('#chkSeleccionar').click(function (e) {
+            var table = $(e.target).closest('mydata');
+            $('td input:checkbox', table).prop('checked', this.checked);
         });
     });
 </script>

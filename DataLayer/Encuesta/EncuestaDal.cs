@@ -1,0 +1,197 @@
+﻿using Framework.DAL;
+using Framework.DAL.Settings.Implementations;
+using Model;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DataLayer.Encuesta
+{
+    public class EncuestaDal : DaoBase
+    {
+        public EncuestaDal(IDalSettings settings) : base(settings)
+        {
+        }
+        public EncuestaDal() : this(new NetlabSettings())
+        {
+        }
+
+        public List<EvaluacionCategoriaPregunta> GetListaCategoriaPregunta()
+        {
+            var objCommand = GetSqlCommand("pNLS_ListaCategoriaPreguntas");
+            return Execute(objCommand).AsEnumerable().Select(row => new EvaluacionCategoriaPregunta()
+            {
+                IdCategoria = Converter.GetInt(row, "IdCategoria"),
+                NombreCategoria = Converter.GetString(row, "NombreCategoria"),
+                IdSubCategoria = Converter.GetInt(row, "IdSubCategoria"),
+                NombreSubCategoria = Converter.GetString(row, "NombreSubCategoria"),
+                IdPregunta = Converter.GetInt(row, "IdPregunta"),
+                ItemPregunta = Converter.GetInt(row, "ItemPregunta"),
+                NombrePregunta = Converter.GetString(row, "NombrePregunta"),
+                NumeralNTP = Converter.GetString(row, "NumeralNTP")
+            }).ToList();
+        }
+
+        public List<Laboratorio> GetListaLaboratorioReferencial()
+        {
+            var objCommand = GetSqlCommand("pNLS_ListaLaboratorioReferencial");
+            return Execute(objCommand).AsEnumerable().Select(row => new Laboratorio()
+            {
+                IdLaboratorio = Converter.GetInt(row, "idEstablecimiento"),
+                CodigoUnico = Converter.GetString(row, "codigoUnico"),
+                Nombre = Converter.GetString(row, "establecimiento"),
+                nombreDisa = Converter.GetString(row, "nombreDISA")
+            }).ToList();
+        }
+
+        public int InsertEncuestaEvaluacion(Evaluacion evalua)
+        {
+            evalua.IdEvaluacion = 0;
+            var objCommand = GetSqlCommand("pNLI_EncuestaEvaluacion");
+            InputParameterAdd.Int(objCommand, "idEstablecimiento", evalua.IdEstablecimiento);
+            InputParameterAdd.Varchar(objCommand, "NombreGerenteSalud", evalua.NombreGerenteSalud);
+            InputParameterAdd.Varchar(objCommand, "NombreResponsableLaboratorio", evalua.NombreResponsableLaboratorio);
+            InputParameterAdd.Varchar(objCommand, "NombreEntrevistado", evalua.NombreEntrevistado);
+            InputParameterAdd.Varchar(objCommand, "CargoEntrevistado", evalua.CargoEntrevistado);
+            InputParameterAdd.Varchar(objCommand, "Telefono", evalua.Telefono);
+            InputParameterAdd.Varchar(objCommand, "Correo", evalua.Correo);
+            InputParameterAdd.Int(objCommand, "Puntaje", evalua.Puntaje);
+            InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", evalua.IdUsuarioRegistro);
+            OutputParameterAdd.Int(objCommand, "IdEvaluacion");
+            ExecuteNonQuery(objCommand);
+            evalua.IdEvaluacion = (int)objCommand.Parameters["@IdEvaluacion"].Value;
+            return evalua.IdEvaluacion;
+        }
+
+        public void InsertEncuestaEvaluacionRespuesta(int IdEvaluacion,EvaluacionRespuesta respuesta)
+        {
+            var objCommand = GetSqlCommand("pNLI_EncuestaEvaluacionRespuesta");
+            InputParameterAdd.Int(objCommand, "IdEvaluacion", IdEvaluacion);
+            InputParameterAdd.Int(objCommand, "IdPregunta", respuesta.IdPregunta);
+            InputParameterAdd.Int(objCommand, "ValorRespuesta", respuesta.ValorRespuesta);
+            InputParameterAdd.Varchar(objCommand, "Observaciones", respuesta.Observaciones);
+            ExecuteNonQuery(objCommand);
+        }
+
+        public List<Evaluacion> GetListaEvaluaciones(DateTime fechaDesde, DateTime fechaHasta)
+        {
+            var objCommand = GetSqlCommand("pNLS_ListaEvaluaciones");
+            InputParameterAdd.DateTime(objCommand, "fechaDesde", fechaDesde);
+            InputParameterAdd.DateTime(objCommand, "fechaHasta", fechaHasta);
+            return Execute(objCommand).AsEnumerable().Select(row => new Evaluacion()
+            {
+                IdEvaluacion = Converter.GetInt(row, "IdEvaluacion"),
+                nombreDisa = Converter.GetString(row, "nombreDisa"),
+                Establecimiento = Converter.GetString(row, "Establecimiento"),
+                NombreGerenteSalud = Converter.GetString(row, "NombreGerenteSalud"),
+                NombreResponsableLaboratorio = Converter.GetString(row, "NombreResponsableLaboratorio"),
+                NombreEntrevistado = Converter.GetString(row, "NombreEntrevistado"),
+                Puntaje = Converter.GetInt(row, "Puntaje"),
+                estado = Converter.GetInt(row, "estado"),
+                FechaRegistro = Converter.GetDateTime(row, "FechaRegistro")
+            }).ToList();
+        }
+
+        public int SolicitarEdicion(int IdEvaluacion, int IdUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLU_SolicitaEdicionEvaluacion");
+            InputParameterAdd.Int(objCommand, "IdEvaluacion", IdEvaluacion);
+            InputParameterAdd.Int(objCommand, "IdUsuario", IdUsuario);
+            return ExecuteEscalar(objCommand);
+        }
+
+        public Evaluacion GetEvaluacionPorId(int IdEvaluacion)
+        {
+            var objCommand = GetSqlCommand("pNLS_EvaluacionPorId");
+            InputParameterAdd.Int(objCommand, "IdEvaluacion", IdEvaluacion);
+            return Execute(objCommand).AsEnumerable().Select(row => new Evaluacion()
+            {
+                IdEvaluacion = Converter.GetInt(row, "IdEvaluacion"),
+                IdEstablecimiento = Converter.GetInt(row, "IdEstablecimiento"),
+                NombreGerenteSalud = Converter.GetString(row, "NombreGerenteSalud"),
+                NombreResponsableLaboratorio = Converter.GetString(row, "NombreResponsableLaboratorio"),
+                NombreEntrevistado = Converter.GetString(row, "NombreEntrevistado"),
+                CargoEntrevistado = Converter.GetString(row, "CargoEntrevistado"),
+                Telefono = Converter.GetString(row, "Telefono"),
+                Correo = Converter.GetString(row, "Correo"),
+                Puntaje = Converter.GetInt(row, "Puntaje"),
+                FechaRegistro = Converter.GetDateTime(row, "FechaRegistro"),
+                Establecimiento = Converter.GetString(row, "Establecimiento"),
+                nombreDisa = Converter.GetString(row, "nombreDISA"),
+                usuario = Converter.GetString(row, "usuario")
+            }).ToList().FirstOrDefault();
+        }
+
+        public Evaluacion GetEvaluacionPorEditar(int idUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLS_EvaluacionEditarPorUsuario");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            var obj = new Evaluacion();
+            try
+            {
+                var reader = objCommand.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        obj.IdEvaluacion = (int)reader["IdEvaluacion"];
+                        obj.IdEstablecimiento = (int)reader["IdEstablecimiento"];
+                        obj.NombreGerenteSalud = reader["NombreGerenteSalud"].ToString();
+                        obj.NombreResponsableLaboratorio = reader["NombreResponsableLaboratorio"].ToString();
+                        obj.NombreEntrevistado = reader["NombreEntrevistado"].ToString();
+                        obj.CargoEntrevistado = reader["CargoEntrevistado"].ToString();
+                        obj.Telefono = reader["Telefono"].ToString();
+                        obj.Correo = reader["Correo"].ToString();
+                        obj.Puntaje = (int)reader["Puntaje"];
+                        obj.FechaRegistro = (DateTime)reader["FechaRegistro"];
+                        obj.Establecimiento = reader["Establecimiento"].ToString();
+                        obj.nombreDisa = reader["nombreDISA"].ToString();
+                    }
+                    reader.NextResult();
+                    obj.respuestas = new List<EvaluacionRespuesta>();
+                    while (reader.Read())
+                    {
+                        var res = new EvaluacionRespuesta(); 
+                        res.IdPregunta = (int)reader["IdPregunta"];
+                        res.ValorRespuesta = (int)reader["ValorRespuesta"];
+                        res.Observaciones = reader["Observaciones"].ToString();
+                        obj.respuestas.Add(res);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return obj;
+        }
+
+        public int UpdateEncuestaEvaluacion(Evaluacion evalua)
+        {
+            var objCommand = GetSqlCommand("pNLU_EncuestaEvaluacion");
+            InputParameterAdd.Int(objCommand, "IdEvaluacion", evalua.IdEvaluacion);
+            InputParameterAdd.Varchar(objCommand, "NombreGerenteSalud", evalua.NombreGerenteSalud);
+            InputParameterAdd.Varchar(objCommand, "NombreResponsableLaboratorio", evalua.NombreResponsableLaboratorio);
+            InputParameterAdd.Varchar(objCommand, "NombreEntrevistado", evalua.NombreEntrevistado);
+            InputParameterAdd.Varchar(objCommand, "CargoEntrevistado", evalua.CargoEntrevistado);
+            InputParameterAdd.Varchar(objCommand, "Telefono", evalua.Telefono);
+            InputParameterAdd.Varchar(objCommand, "Correo", evalua.Correo);
+            InputParameterAdd.Int(objCommand, "Puntaje", evalua.Puntaje);
+            InputParameterAdd.Int(objCommand, "idUsuarioEdicion", evalua.IdUsuarioEdicion);
+            return ExecuteEscalar(objCommand);
+        }
+
+        public void UpdateEvaluacionRespuesta(int IdEvaluacion, EvaluacionRespuesta respuesta)
+        {
+            var objCommand = GetSqlCommand("pNLU_EncuestaEvaluacionRespuesta");
+            InputParameterAdd.Int(objCommand, "IdEvaluacion", IdEvaluacion);
+            InputParameterAdd.Int(objCommand, "IdPregunta", respuesta.IdPregunta);
+            InputParameterAdd.Int(objCommand, "ValorRespuesta", respuesta.ValorRespuesta);
+            InputParameterAdd.Varchar(objCommand, "Observaciones", respuesta.Observaciones);
+            ExecuteNonQuery(objCommand);
+        }
+    }
+}

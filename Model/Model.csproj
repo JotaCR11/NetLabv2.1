@@ -85,6 +85,7 @@
     <Compile Include="DetalleCatalogo.cs" />
     <Compile Include="DisaMant.cs" />
     <Compile Include="DTO\InsumoDTO.cs" />
+    <Compile Include="Evaluacion.cs" />
     <Compile Include="Entomologia\Datos.cs" />
     <Compile Include="Entomologia\EnumEntomologia.cs" />
     <Compile Include="Entomologia\Orden.cs" />

@@ -116,10 +116,18 @@ namespace Core.Dominio.Repositorios
                 //}
                 //else
                 //{
+                var listaEstablecimiento = new List<EstablecimientoAgrupado>();
+                listaEstablecimiento = db.Query<EstablecimientoAgrupado>().Where(x => x.idEstablecimiento == idEstablecimiento).ToList();
+
+                //paneles = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel)
+                //        .Where(x => x.Estado == 1
+                //        && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado
+                //        && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
+
                 paneles = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel)
                         .Where(x => x.Estado == 1
                         && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado
-                        && x.IdLaboratorioEvaluado == idEstablecimiento).ToList();
+                        && listaEstablecimiento.Select(s => s.idEstablecimientoAgrupado).Contains(x.IdLaboratorioEvaluado)).ToList(); 
                 //}
 
                 paneles.ForEach(panelLab =>
