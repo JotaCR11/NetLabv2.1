@@ -6,7 +6,9 @@
     NombreEntrevistado: "",
     CargoEntrevistado: "",
     Telefono: "",
-    Correo:""
+    Correo: "",
+    Establecimiento: "",
+    nombreDisa: ""
 }
 
 const _modeloRespuesta = {
@@ -26,6 +28,8 @@ $("#btnGuardar").click(function (e) {
     var CargoEntrevistado = $('#CargoEntrevistado').val();
     var Telefono = $('#Telefono').val();
     var Correo = $('#Correo').val();
+    var Establecimiento = $('#CodigoUnico').val();
+    var nombreDisa = $('#nombreDisa').val();
 
     if (idEstablecimiento == undefined || idEstablecimiento == '') {
         alert("Debe seleccionar el laboratorio","Error");
@@ -86,7 +90,9 @@ $("#btnGuardar").click(function (e) {
         CargoEntrevistado: CargoEntrevistado,
         Telefono: Telefono,
         Correo: Correo,
-        respuestas: comentarioList
+        respuestas: comentarioList,
+        Establecimiento: Establecimiento,
+        nombreDisa: nombreDisa
     }
 
     if (comentarioList.length < 95) {

@@ -1,5 +1,6 @@
 ﻿using BusinessLayer.Encuesta;
 using Model;
+using Newtonsoft.Json;
 using Rotativa;
 using Rotativa.Options;
 using System;
@@ -61,15 +62,27 @@ namespace NetLab.Controllers.Encuesta
         }
 
         //[HttpPost]
-        public ActionResult EvaluacionEncuestaPDF()
+        public ActionResult EvaluacionEncuestaPDF(int? IdEvaluacion)
         {
-            Evaluacion evalua =(Evaluacion) Session["encuesta"];
-            Session["encuesta"] = null;
             var encuestaBl = new EncuestaBl();
-            var Laboratorio = encuestaBl.GetListaLaboratorioReferencial().Where(x => x.IdLaboratorio == evalua.IdEstablecimiento).ToList();
-            ViewBag.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
-            evalua.nombreDisa = Laboratorio.FirstOrDefault().nombreDisa;
-            evalua.Establecimiento = Laboratorio.FirstOrDefault().Nombre;
+            Evaluacion evalua = null;
+            if (Session["encuesta"] != null)
+            {
+                evalua = (Evaluacion)Session["encuesta"];
+                Session["encuesta"] = null;
+                evalua.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
+            }
+            else
+            {
+                evalua = encuestaBl.GetEvaluacionPorId((int)IdEvaluacion);
+            }
+            var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
+            listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
+            var listaDatoEstadistico = new List<EvaluacionGraficoEstadistico>();
+            listaDatoEstadistico = encuestaBl.ListaDatoEstadistico(evalua.IdEvaluacion);
+            ViewBag.listaDatoEstadistico = JsonConvert.SerializeObject(listaDatoEstadistico);
+            ViewBag.listaCategeriaPregunta = listaCategeriaPregunta;
+            //return View("EvaluacionEncuestaPDF", evalua);
             return new ViewAsPdf("EvaluacionEncuestaPDF", evalua)
             {
                 FileName = "Evaluacion al " + evalua.Establecimiento + ".pdf",
@@ -96,20 +109,22 @@ namespace NetLab.Controllers.Encuesta
             return encuestaBl.SolicitarEdicion(IdEvaluacion, Logueado.idUsuario);
         }
 
-        public ActionResult EvaluacionEncuestaMonitoreoPDF(int IdEvaluacion)
-        {
-            var encuestaBl = new EncuestaBl();
-            Evaluacion evalua = encuestaBl.GetEvaluacionPorId(IdEvaluacion);
-            ViewBag.usuario = evalua.usuario;
-
-            return new ViewAsPdf("EvaluacionEncuestaPDF", evalua)
-            {
-                FileName = "Evaluacion al " + evalua.Establecimiento + ".pdf",
-                PageSize = Size.A4,
-                PageOrientation = Orientation.Portrait,
-                PageMargins = new Margins(20, 20, 20, 20)
-            };
-        }
+        //public ActionResult EvaluacionEncuestaMonitoreoPDF(int IdEvaluacion)
+        //{
+        //    var encuestaBl = new EncuestaBl();
+        //    Evaluacion evalua = encuestaBl.GetEvaluacionPorId(IdEvaluacion);
+        //    ViewBag.usuario = evalua.usuario;
+        //    var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
+        //    listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
+        //    ViewBag.listaCategeriaPregunta = listaCategeriaPregunta;
+        //    return new ViewAsPdf("EvaluacionEncuestaPDF", evalua)
+        //    {
+        //        FileName = "Evaluacion al " + evalua.Establecimiento + ".pdf",
+        //        PageSize = Size.A4,
+        //        PageOrientation = Orientation.Portrait,
+        //        PageMargins = new Margins(20, 20, 20, 20)
+        //    };
+        //}
 
         [HttpPost]
         public int EditarEvaluacionEncuesta(Evaluacion evalua)
