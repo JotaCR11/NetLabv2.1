@@ -48,7 +48,7 @@
                 <span><b>Director/Gerente de  Salud: (DIRESA / GERESA / DIRIS): </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="NombreGerenteSalud" name="NombreGerenteSalud" placeholder="Nombre del Director/Gerente" />
+                <input class="form-control" type="text" id="NombreGerenteSalud" name="NombreGerenteSalud" placeholder="Nombre del Director/Gerente" onkeydown="return /[a-z]/i.test(event.key)"/>
             </div>
         </div><br />
         <div class="row">
@@ -56,7 +56,7 @@
                 <span><b>Director/Jefe/Responsable del Laboratorio de Referencia: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="NombreResponsableLaboratorio" name="NombreResponsableLaboratorio" placeholder="Nombre del Director/Jefe/Responsable" />
+                <input class="form-control" type="text" id="NombreResponsableLaboratorio" name="NombreResponsableLaboratorio" placeholder="Nombre del Director/Jefe/Responsable" onkeydown="return /[a-z]/i.test(event.key)"/>
             </div>
         </div><br />
         <div class="row">
@@ -64,7 +64,7 @@
                 <span><b>Personal entrevistado: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="NombreEntrevistado" name="NombreEntrevistado" placeholder="Nombre del entrevistado" />
+                <input class="form-control" type="text" id="NombreEntrevistado" name="NombreEntrevistado" placeholder="Nombre del entrevistado" onkeydown="return /[a-z]/i.test(event.key)"/>
             </div>
         </div><br />
         <div class="row">
@@ -72,7 +72,7 @@
                 <span><b>Cargo entrevistado: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="CargoEntrevistado" name="CargoEntrevistado" placeholder="Cargo" />
+                <input class="form-control" type="text" id="CargoEntrevistado" name="CargoEntrevistado" placeholder="Cargo"/>
             </div>
         </div><br />
         <div class="row">
@@ -80,7 +80,7 @@
                 <span><b>Celular/Telefono: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="Telefono" name="Telefono" placeholder="Telefono del entrevistado" />
+                <input class="form-control" type="number" id="Telefono" name="Telefono" placeholder="Telefono del entrevistado" maxlength="9"/>
             </div>
         </div><br />
         <div class="row">
@@ -188,12 +188,6 @@
     };
     
     $(document).ready(function () {
-        //$('#tbPreguntas').DataTable({
-        //    //"scrollY": "100%,
-        //    //"scrollX": "100%",
-        //    "scrollCollapse": true,
-        //});
-        //$('.dataTables_length').addClass('bs-select');
         var myDate = new Date();
         var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
         var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
@@ -229,6 +223,7 @@
         $("#nombreDisa").val("");
     });
 
+    
 
 </script>
 

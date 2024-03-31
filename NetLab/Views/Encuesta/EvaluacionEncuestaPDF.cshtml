@@ -2,7 +2,7 @@
 @using Model;
 @{
     Layout = null;
-    int Puntaje = (Model.respuestas==null) ? Model.Puntaje : Model.respuestas.Sum(x => x.ValorRespuesta);
+    int Puntaje = (Model.respuestas == null) ? Model.Puntaje : Model.respuestas.Sum(x => x.ValorRespuesta);
     var Porcentaje = (Puntaje * 100) / 190;
     string letra = "A";
     string color = "green";
@@ -21,8 +21,11 @@
         letra = "B";
         color = "yellow";
     }
+    List<EvaluacionCategoriaPregunta> listaCategeriaPregunta = ViewBag.listaCategeriaPregunta;
+    int categoria = 0;
+    int subcategoria = 0;
 }
-
+<input type="hidden" id="jsonDatoEstadistico" value="@ViewBag.listaDatoEstadistico" />
 <!DOCTYPE html>
 
 <html>
@@ -36,7 +39,7 @@
     <table style="width: 100%">
         <tr>
             <td width="40%">Responsable de la verificación</td>
-            <td width="60%">@ViewBag.usuario</td>
+            <td width="60%">@Model.usuario</td>
         </tr>
         <tr>
             <td width="40%">DIRESA/GERESA/DIRIS</td>
@@ -117,6 +120,119 @@
             <td width="40%" style="text-align:center">A</td>
         </tr>
     </table>
+    <br />
+
+    @*<div class="col-sm-6">
+        <div class="card">
+            <div class="card-header"> Valor total por Sub Categoria </div>
+            <div class="card-body">
+                <canvas id="chartGrafico" style="max-height:450px"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <br />*@
+    <table style="width: 100%" border="1">
+        <thead>
+            <tr style="background-color: lightgray">
+                <th width="5%">ITEM</th>
+                <th width="50%">REQUISITOS</th>
+                <th width="10%">NUMERAL NTP ISO15189:2023</th>
+                <th width="10%">0,1,2</th>
+                <th width="25%">OBSERVACIONES</th>
+            </tr>
+        </thead>
+        @foreach (var item in listaCategeriaPregunta)
+        {
+            if (categoria != item.IdCategoria)
+            {
+                <tr>
+                    <td colspan="5" style="text-align:center"><b>@item.NombreCategoria</b></td>
+                </tr>
+            }
+            if (subcategoria != item.IdSubCategoria)
+            {
+                <tr>
+                    <td colspan="5" style="text-align:left"><b>@item.NombreSubCategoria</b></td>
+                </tr>
+            }
+
+            <tr>
+                <td width="5%" style="text-align:center">@item.ItemPregunta</td>
+                <td width="50%">@item.NombrePregunta</td>
+                <td width="10%" style="text-align:center">@item.NumeralNTP</td>
+                <td width="10%" style="text-align:center">@Model.respuestas[item.ItemPregunta - 1].ValorRespuesta</td>
+                <td width="25%">@Model.respuestas[item.ItemPregunta - 1].Observaciones</td>
+            </tr>
+
+            categoria = item.IdCategoria;
+            subcategoria = item.IdSubCategoria;
+        }
+    </table>
+    <br />
+    <table style="width: 100%" border="1">
+        <tr>
+            <td width="33%" height="100px">&nbsp;</td>
+            <td width="34%">&nbsp;</td>
+            <td width="33%">&nbsp;</td>
+        </tr>
+        <tr>
+            <td width="33%" style="text-align:center"><b>Personal responsable de la verificación</b></td>
+            <td width="34%" style="text-align:center"><b>Personal entrevistado</b></td>
+            <td width="33%" style="text-align:center"><b>Director/Jefe/Responsable del Laboratorio de Referencia</b></td>
+        </tr>
+    </table>
 
 </body>
 </html>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.8.0/chart.min.js" integrity="sha512-sW/w8s4RWTdFFSduOTGtk4isV1+190E/GghVffMA9XczdJ2MDzSzLEubKAs5h0wzgSJOQTRYyaz73L3d6RtJSg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        function ResumenDatoPorSubCategoria() {
+            debugger;
+            var dato = document.getElementById('jsonDatoEstadistico').value;
+            var datojson = JSON.parse(dato);
+
+            console.log(datojson);
+
+            const labels_pc = datojson.map((item) => { return item.NombreSubCategoria })
+            const values_pc = datojson.map((item) => { return item.Total })
+
+            const data_pc = {
+                labels: labels_pc,
+                datasets: [{
+                    label: 'NombreSubCategoria',
+                    data: values_pc,
+                    backgroundColor: 'rgb(54, 162, 235)',
+                    borderWidth: 1
+                }]
+            };
+
+            const config_pc = {
+                type: 'bar',
+                data: data_pc,
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                },
+            };
+
+            const canvasBarras = document.getElementById("chartGrafico");
+            const graficoBarras = new Chart(canvasBarras, config_pc)
+        }
+
+        $(document).ready(() => {
+            ResumenDatoPorSubCategoria()
+        })
+    </script>
+}
+<style type="text/css">
+
+    tr {
+        page-break-inside: avoid;
+    }
+</style>

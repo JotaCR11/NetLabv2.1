@@ -29,75 +29,78 @@
                 <button class="btn btn-primary" id="btnBuscar" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
             </div>
         </div>
-    </div> 
+    </div>
 </fieldset>
 
+@if (Model != null && Model.Count() > 0)
+{
+    <table class="table table-responsive table-bordered" id="dtEvaluaciones">
+        <thead>
+            <tr>
+                <th>Disa</th>
+                <th>Laboratorio</th>
+                <th>Gerente de Salud</th>
+                <th>Responsable Laboratorio</th>
+                <th>Entrevistado</th>
+                <th>Puntaje</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+                <th>Ficha Evaluacion</th>
+            </tr>
+        </thead>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.nombreDisa)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Establecimiento)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NombreGerenteSalud)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NombreResponsableLaboratorio)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NombreEntrevistado)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Puntaje)
+                </td>
+                <td>
+                    @if (item.estado == 1)
+                    {
+                        <button type="button" class="btn btn-warning" onclick="SolicitarEdicion('@item.IdEvaluacion')">
+                            Autorizar Edición
+                        </button>
+                    }
+                    else if (item.estado == 2)
+                    {
+                        <button type="button" class="btn btn-danger" onclick="PendienteEdicion('@item.IdEvaluacion')">
+                            Pendiente de Edición
+                        </button>
+                    }
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaRegistro)
+                </td>
+                <td>
+                    @if (item.estado == 1)
+                    {
+                        <a href="@(Url.Action("EvaluacionEncuestaPDF", "Encuesta", new { IdEvaluacion = item.IdEvaluacion }))" target="_blank" class="lnkForm">
+                            <img src="~/img/imgPdf.gif" />
+                        </a>
+                    }
 
-<table class="table table-responsive table-bordered" id="dtEvaluaciones">
-    <thead>
-        <tr>
-            <th>Disa</th>
-            <th>Laboratorio</th>
-            <th>Gerente de Salud</th>
-            <th>Responsable Laboratorio</th>
-            <th>Entrevistado</th>
-            <th>Puntaje</th>
-            <th>Estado</th>
-            <th>Fecha</th>
-            <th>Ficha Evaluacion</th>
-        </tr>
-    </thead>
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.nombreDisa)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Establecimiento)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.NombreGerenteSalud)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.NombreResponsableLaboratorio)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.NombreEntrevistado)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Puntaje)
-            </td>
-            <td>
-                @if (item.estado == 1)
-                {
-                    <button type="button" class="btn btn-warning" onclick="SolicitarEdicion('@item.IdEvaluacion')">
-                        Autorizar Edición
-                    </button>
-                }
-                else if (item.estado == 2)
-                {
-                    <button type="button" class="btn btn-danger" onclick="PendienteEdicion('@item.IdEvaluacion')">
-                        Pendiente de Edición
-                    </button>
-                }
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.FechaRegistro)
-            </td>
-            <td>
-                @if (item.estado == 1)
-                {
-                    <a href="@(Url.Action("EvaluacionEncuestaMonitoreoPDF", "Encuesta", new { IdEvaluacion = item.IdEvaluacion }))" target="_blank" class="lnkForm">
-                        <img src="~/img/imgPdf.gif" />
-                    </a>
-                }
+                </td>
+            </tr>
+        }
 
-            </td>
-        </tr>
-    }
+    </table>
+}
 
-</table>
 
 <script type="text/javascript">
     $(document).ready(function () {

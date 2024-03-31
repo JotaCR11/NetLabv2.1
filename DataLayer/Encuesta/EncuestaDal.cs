@@ -105,24 +105,65 @@ namespace DataLayer.Encuesta
 
         public Evaluacion GetEvaluacionPorId(int IdEvaluacion)
         {
+            //var objCommand = GetSqlCommand("pNLS_EvaluacionPorId");
+            //InputParameterAdd.Int(objCommand, "IdEvaluacion", IdEvaluacion);
+            //return Execute(objCommand).AsEnumerable().Select(row => new Evaluacion()
+            //{
+            //    IdEvaluacion = Converter.GetInt(row, "IdEvaluacion"),
+            //    IdEstablecimiento = Converter.GetInt(row, "IdEstablecimiento"),
+            //    NombreGerenteSalud = Converter.GetString(row, "NombreGerenteSalud"),
+            //    NombreResponsableLaboratorio = Converter.GetString(row, "NombreResponsableLaboratorio"),
+            //    NombreEntrevistado = Converter.GetString(row, "NombreEntrevistado"),
+            //    CargoEntrevistado = Converter.GetString(row, "CargoEntrevistado"),
+            //    Telefono = Converter.GetString(row, "Telefono"),
+            //    Correo = Converter.GetString(row, "Correo"),
+            //    Puntaje = Converter.GetInt(row, "Puntaje"),
+            //    FechaRegistro = Converter.GetDateTime(row, "FechaRegistro"),
+            //    Establecimiento = Converter.GetString(row, "Establecimiento"),
+            //    nombreDisa = Converter.GetString(row, "nombreDISA"),
+            //    usuario = Converter.GetString(row, "usuario")
+            //}).ToList().FirstOrDefault();
             var objCommand = GetSqlCommand("pNLS_EvaluacionPorId");
             InputParameterAdd.Int(objCommand, "IdEvaluacion", IdEvaluacion);
-            return Execute(objCommand).AsEnumerable().Select(row => new Evaluacion()
+            var obj = new Evaluacion();
+            try
             {
-                IdEvaluacion = Converter.GetInt(row, "IdEvaluacion"),
-                IdEstablecimiento = Converter.GetInt(row, "IdEstablecimiento"),
-                NombreGerenteSalud = Converter.GetString(row, "NombreGerenteSalud"),
-                NombreResponsableLaboratorio = Converter.GetString(row, "NombreResponsableLaboratorio"),
-                NombreEntrevistado = Converter.GetString(row, "NombreEntrevistado"),
-                CargoEntrevistado = Converter.GetString(row, "CargoEntrevistado"),
-                Telefono = Converter.GetString(row, "Telefono"),
-                Correo = Converter.GetString(row, "Correo"),
-                Puntaje = Converter.GetInt(row, "Puntaje"),
-                FechaRegistro = Converter.GetDateTime(row, "FechaRegistro"),
-                Establecimiento = Converter.GetString(row, "Establecimiento"),
-                nombreDisa = Converter.GetString(row, "nombreDISA"),
-                usuario = Converter.GetString(row, "usuario")
-            }).ToList().FirstOrDefault();
+                var reader = objCommand.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        obj.IdEvaluacion = (int)reader["IdEvaluacion"];
+                        obj.IdEstablecimiento = (int)reader["IdEstablecimiento"];
+                        obj.NombreGerenteSalud = reader["NombreGerenteSalud"].ToString();
+                        obj.NombreResponsableLaboratorio = reader["NombreResponsableLaboratorio"].ToString();
+                        obj.NombreEntrevistado = reader["NombreEntrevistado"].ToString();
+                        obj.CargoEntrevistado = reader["CargoEntrevistado"].ToString();
+                        obj.Telefono = reader["Telefono"].ToString();
+                        obj.Correo = reader["Correo"].ToString();
+                        obj.Puntaje = (int)reader["Puntaje"];
+                        obj.FechaRegistro = (DateTime)reader["FechaRegistro"];
+                        obj.Establecimiento = reader["Establecimiento"].ToString();
+                        obj.nombreDisa = reader["nombreDISA"].ToString();
+                        obj.usuario = reader["usuario"].ToString();
+                    }
+                    reader.NextResult();
+                    obj.respuestas = new List<EvaluacionRespuesta>();
+                    while (reader.Read())
+                    {
+                        var res = new EvaluacionRespuesta();
+                        res.IdPregunta = (int)reader["IdPregunta"];
+                        res.ValorRespuesta = (int)reader["ValorRespuesta"];
+                        res.Observaciones = reader["Observaciones"].ToString();
+                        obj.respuestas.Add(res);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return obj;
         }
 
         public Evaluacion GetEvaluacionPorEditar(int idUsuario)
@@ -192,6 +233,18 @@ namespace DataLayer.Encuesta
             InputParameterAdd.Int(objCommand, "ValorRespuesta", respuesta.ValorRespuesta);
             InputParameterAdd.Varchar(objCommand, "Observaciones", respuesta.Observaciones);
             ExecuteNonQuery(objCommand);
+        }
+
+        public List<EvaluacionGraficoEstadistico> ListaDatoEstadistico(int IdEvaluacion)
+        {
+            var objCommand = GetSqlCommand("pNLS_DatosParaGraficoBarras");
+            InputParameterAdd.Int(objCommand, "IdEvaluacion", IdEvaluacion);
+            return Execute(objCommand).AsEnumerable().Select(row => new EvaluacionGraficoEstadistico()
+            {
+                IdSubCategoria = Converter.GetInt(row, "IdSubCategoria"),
+                NombreSubCategoria = Converter.GetString(row, "NombreSubCategoria"),
+                Total = Converter.GetInt(row, "Total")
+            }).ToList();
         }
     }
 }

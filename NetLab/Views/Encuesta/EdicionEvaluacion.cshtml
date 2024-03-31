@@ -52,7 +52,7 @@
                 <span><b>Director/Gerente de  Salud: (DIRESA / GERESA / DIRIS): </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="NombreGerenteSalud" name="NombreGerenteSalud" value="@evaluaEdicion.NombreGerenteSalud" placeholder="Nombre del Director/Gerente" />
+                <input class="form-control" type="text" id="NombreGerenteSalud" name="NombreGerenteSalud" value="@evaluaEdicion.NombreGerenteSalud" placeholder="Nombre del Director/Gerente" onkeydown="return /[a-z]/i.test(event.key)"/>
             </div>
         </div><br />
         <div class="row">
@@ -60,7 +60,7 @@
                 <span><b>Director/Jefe/Responsable del Laboratorio de Referencia: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="NombreResponsableLaboratorio" name="NombreResponsableLaboratorio" placeholder="Nombre del Director/Jefe/Responsable" value="@evaluaEdicion.NombreResponsableLaboratorio" />
+                <input class="form-control" type="text" id="NombreResponsableLaboratorio" name="NombreResponsableLaboratorio" placeholder="Nombre del Director/Jefe/Responsable" value="@evaluaEdicion.NombreResponsableLaboratorio" onkeydown="return /[a-z]/i.test(event.key)"/>
             </div>
         </div><br />
         <div class="row">
@@ -68,7 +68,7 @@
                 <span><b>Personal entrevistado: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="NombreEntrevistado" name="NombreEntrevistado" placeholder="Nombre del entrevistado" value="@evaluaEdicion.NombreEntrevistado" />
+                <input class="form-control" type="text" id="NombreEntrevistado" name="NombreEntrevistado" placeholder="Nombre del entrevistado" value="@evaluaEdicion.NombreEntrevistado" onkeydown="return /[a-z]/i.test(event.key)"/>
             </div>
         </div><br />
         <div class="row">
@@ -84,7 +84,7 @@
                 <span><b>Celular/Telefono: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="Telefono" name="Telefono" placeholder="Telefono del entrevistado" value="@evaluaEdicion.Telefono" />
+                <input class="form-control" type="number" id="Telefono" name="Telefono" placeholder="Telefono del entrevistado" value="@evaluaEdicion.Telefono" maxlength="9"/>
             </div>
         </div><br />
         <div class="row">

@@ -137,5 +137,13 @@ namespace BusinessLayer.Encuesta
                 }
             }
         }
+
+        public List<EvaluacionGraficoEstadistico> ListaDatoEstadistico(int IdEvaluacion)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.ListaDatoEstadistico(IdEvaluacion);
+            }
+        }
     }
 }

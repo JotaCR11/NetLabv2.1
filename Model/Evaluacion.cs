@@ -81,4 +81,12 @@ namespace Model
 		public string NombrePregunta { get; set; }
 		public string NumeralNTP { get; set; }
 	}
+
+	[Serializable]
+	public class EvaluacionGraficoEstadistico
+	{
+		public int IdSubCategoria { get; set; }
+		public string NombreSubCategoria { get; set; }
+		public int Total { get; set; }
+	}
 }
