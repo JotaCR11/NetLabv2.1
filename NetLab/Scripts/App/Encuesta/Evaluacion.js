@@ -151,17 +151,7 @@ $("#btnBuscar").click(function (e) {
     var _fechaDesde = $('#datepickerDesde').val();
     var _fechaHasta = $('#datepickerHasta').val();
 
-    $.ajax({
-        url: URL_BASE + "Encuesta/MonitoreoEvaluacion",
-        type: "GET",
-        contentType: "application/json; charset=utf-8",
-        data: {
-            fechaDesde: _fechaDesde,
-            fechaHasta: _fechaHasta
-        },
-        success: function () {
-        }
-    });
+    window.location = URL_BASE + "Encuesta/MonitoreoEvaluacion?fechaDesde=" + _fechaDesde + "&fechaHasta=" + _fechaHasta;
 });
 
 function SolicitarEdicion(IdEvaluacion) {
@@ -195,6 +185,8 @@ $("#btnEditar").click(function (e) {
     var CargoEntrevistado = $('#CargoEntrevistado').val();
     var Telefono = $('#Telefono').val();
     var Correo = $('#Correo').val();
+    var Establecimiento = $('#CodigoUnico').val();
+    var nombreDisa = $('#nombreDisa').val();
 
     if (NombreGerenteSalud == undefined || NombreGerenteSalud == '') {
         alert("Ingrese nombre de gerente", "Error");
@@ -251,7 +243,9 @@ $("#btnEditar").click(function (e) {
         CargoEntrevistado: CargoEntrevistado,
         Telefono: Telefono,
         Correo: Correo,
-        respuestas: comentarioList
+        respuestas: comentarioList,
+        Establecimiento: Establecimiento,
+        nombreDisa: nombreDisa
     }
 
     $.ajax({
