@@ -1476,8 +1476,56 @@ namespace NetLab.Controllers
         }
         public ActionResult DeleteUsuarioEnfermedadExamen(int idUsuario)
         {
+            var ExamenUsuario = new ExamenUsuario()
+            {
+                idUsuario = idUsuario,
+                IdUsuarioEdicion = Logueado.idUsuario
+            };
+            try
+            {
+                new UsuarioEnfermedadExamenBl().DeleteUsuarioEnfermedadExamen(ExamenUsuario);
 
-            return View("UsuarioEnfermedadExamen");
+                var model = new UsuarioEnfermedadExamenViewModels
+                {
+                    Usuario = _usuarioBl.GetUsuarioById(idUsuario),
+                    Examenes = null
+                };
+
+
+                return View("UsuarioEnfermedadExamen", model);
+            }
+            catch
+            {
+                return View("Error");
+            }
+        }
+        public ActionResult EliminarEnfermedadExamen(string idExamen, int idUsuario)
+        {
+            string[] LidExamen = idExamen.Split(',');
+            for (int i = 0; i < LidExamen.Length; i++)
+            {
+                var ExamenUsuario = new ExamenUsuario()
+                {
+                    idUsuario = idUsuario,
+                    IdExamen = Guid.Parse(LidExamen[i]),
+                    IdUsuarioEdicion = Logueado.idUsuario
+                };
+
+                try
+                {
+                    new UsuarioEnfermedadExamenBl().UpdateExamenByUsuario(ExamenUsuario);
+                }
+                catch
+                {
+                    return View("Error");
+                }
+            }
+            var model = new UsuarioEnfermedadExamenViewModels
+            {
+                Usuario = _usuarioBl.GetUsuarioById(idUsuario),
+                Examenes = new UsuarioEnfermedadExamenBl().GetExamenByUsuarioId(idUsuario)
+            };
+            return View("UsuarioEnfermedadExamen", model); 
         }
     }
 }

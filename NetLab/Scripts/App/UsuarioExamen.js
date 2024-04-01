@@ -170,3 +170,22 @@ $("#btnDeleteAll").on("click", function (e) {
         }
     });
 });
+
+$("#btnDelete").on("click", function (e) {
+    var idUsuario = $('#idUsuario').val();
+
+    jConfirm("¿Está seguro de eliminar el/los exámenes seleccionados?", "Eliminar Examen", function (rpta) {
+        if (rpta) {
+            var selectedElements = [];
+
+            $.each($("input[name='chkEliminarExamen']:checked"), function () {
+                selectedElements.push($(this).val());
+            });
+            window.location = URL_BASE + "Usuario/EliminarEnfermedadExamen?idExamen=" + selectedElements + "&idUsuario=" + idUsuario;           
+        }
+    });
+});
+
+$("#chkSeleccionarExamen").change(function () {
+    $("input[name='chkEliminarExamen']").prop("checked", $(this).prop("checked"));
+});
