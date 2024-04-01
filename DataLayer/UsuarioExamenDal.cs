@@ -179,5 +179,14 @@ namespace DataLayer
 
             return listaExamen;
         }
+
+        public void DeleteUsuarioEnfermedadExamen(ExamenUsuario ExamenUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLU_UsuarioEnfermedadExamenTotal");
+            InputParameterAdd.Int(objCommand, "idUsuario", ExamenUsuario.idUsuario);
+            InputParameterAdd.Int(objCommand, "idUsuarioEdicion", ExamenUsuario.IdUsuarioEdicion);
+
+            ExecuteNonQuery(objCommand);
+        }
     }
 }

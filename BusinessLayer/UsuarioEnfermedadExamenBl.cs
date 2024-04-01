@@ -127,5 +127,13 @@ namespace BusinessLayer
                 return examenDal.EliminarTotalExamenUsuario(idUsuario, idUsuarioEdicion);
             }
         }
+
+        public void DeleteUsuarioEnfermedadExamen(ExamenUsuario ExamenUsuario)
+        {
+            using (var examenDal = new UsuarioExamenDal())
+            {
+                examenDal.DeleteUsuarioEnfermedadExamen(ExamenUsuario);
+            }
+        }
     }
 }
