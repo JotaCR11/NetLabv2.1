@@ -650,7 +650,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult AddExamen(int idLaboratorio, int idEnfermedad, string idExamen, int idTipoMuestra, string fechaColeccion,
                                       string horaColeccion, int idMaterial, bool noPrecisaVolumen, decimal volumen, int cantidad, int tipoMaterial,
-                                      string fechaEnvio, string horaEnvio, int IdProyecto, string DcObligatorio = null)
+                                      string fechaEnvio, string horaEnvio, int IdProyecto, string DcObligatorio = null, bool RechazoObligatorio = false)
         {
             //ENFERMEDADES AGREGADAS
             var enfermedadListAgregados = new List<Enfermedad>();
@@ -817,7 +817,7 @@ namespace NetLab.Controllers
                 }
 
                 ordenMaterialListAgregados = CreateObjectOrdenMaterial(cantidad, noPrecisaVolumen, volumen, tipoMaterial, material,
-                    fechaEnvio, horaEnvio, ordenMuestra, laboratorio, ordenExamen, ordenMaterialListAgregados, nroMuestra);
+                    fechaEnvio, horaEnvio, ordenMuestra, laboratorio, ordenExamen, ordenMaterialListAgregados, nroMuestra, RechazoObligatorio);
             }
             else //Si la ordenExamen existe entonces se verifica si se puede agregar la ordenMuestra
             {
@@ -872,7 +872,7 @@ namespace NetLab.Controllers
                     var ordenMuestraTmp = ordenMuestraListAgregados.FirstOrDefault(x => x.idTipoMuestra == Convert.ToInt32(idTipoMuestra));
 
                     ordenMaterialListAgregados = CreateObjectOrdenMaterial(cantidad, noPrecisaVolumen, volumen, tipoMaterial,
-                        material, fechaEnvio, horaEnvio, ordenMuestraTmp, laboratorio, ordenExamen, ordenMaterialListAgregados, 0);
+                        material, fechaEnvio, horaEnvio, ordenMuestraTmp, laboratorio, ordenExamen, ordenMaterialListAgregados, 0,RechazoObligatorio);
                 }
                 else
                 {
@@ -1366,6 +1366,8 @@ namespace NetLab.Controllers
         /// Fecha Creacion: 01/01/2017
         /// Fecha Modificación: 02/02/2017.
         /// Modificación: Se agregaron comentarios.
+        /// Fecha nueva modificacion: 04/04/2024
+        /// Modificacion: variable RechazoObligatorio, quita el check de conforme y habilita el criterio de rechazo para el examen de Hepatitis
         /// </summary>
         /// <param name="cantidad"></param>
         /// <param name="noPrecisaVolumen"></param>
@@ -1381,7 +1383,8 @@ namespace NetLab.Controllers
         /// <returns></returns>
         private List<OrdenMaterial> CreateObjectOrdenMaterial(int cantidad, bool noPrecisaVolumen, decimal volumen,
            int tipoMaterial, Material material, string fechaEnvio, string horaEnvio, OrdenMuestra ordenMuestra,
-           Laboratorio laboratorio, OrdenExamen ordenExamen, List<OrdenMaterial> ordenMaterialListAgregados, int nroMuestra)
+           Laboratorio laboratorio, OrdenExamen ordenExamen, List<OrdenMaterial> ordenMaterialListAgregados, int nroMuestra, 
+           bool RechazoObligatorio = false)
         {
             var ordenMaterial = new OrdenMaterial
             {
@@ -1414,7 +1417,8 @@ namespace NetLab.Controllers
                 {
                     var ordenMuestraRecepcion = new OrdenMuestraRecepcion
                     {
-                        conforme = 1,
+                        //conforme = 1,
+                        conforme = (RechazoObligatorio) ? 0 : 1,
                         idOrdenMuestraRecepcion = Guid.NewGuid()
                     };
                     int x = 0;
@@ -1431,7 +1435,8 @@ namespace NetLab.Controllers
 
                     foreach (var criterioRechazo in ordenMuestraRecepcion.criterioRechazoList)
                     {
-                        criterioRechazo.rechazado = false;
+                        //criterioRechazo.rechazado = false;
+                        criterioRechazo.rechazado = (RechazoObligatorio && criterioRechazo.IdCriterioRechazo == 75) ? true : false;
                     }
 
                     ordenMaterial.ordenMuestraRecepcionList.Add(ordenMuestraRecepcion);
