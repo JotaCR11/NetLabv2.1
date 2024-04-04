@@ -483,6 +483,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                 data: { idPaciente: $("#idPaciente").val(), idLaboratorio: idLaboratorio, idExamen: idExamen, fechaColeccion: fechaColeccion },
                 success: function (respdatos) {
                     var DcObligatorio = '';
+                    var RechazoObligatorio = false;
                     console.log("existe mismo examen de paciente: ", respdatos);
                     if (respdatos == '1') {
                         // alert
@@ -492,30 +493,34 @@ function agregarEventosPopupEnfermedadExamen(x) {
                         $("#validacionexamenpacientevih").show();
                     }
                     else if (respdatos == '6') {
-                        jConfirm("El paciente no cuenta con pruebas LIA VHC, ELISA Anti VHC o prueba rápida Anti-VHC, ¿Desea continuar con el registro?", "Confirmar solicitud", function (rpta) {
-                            if (rpta) {
-                                DcObligatorio = '1';
-                                AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio);
-                            }
-                            else {
-                                $("#validacionHepatitisC2").show();
-                            }
-                        });
+                        //jConfirm("El paciente no cuenta con pruebas LIA VHC, ELISA Anti VHC o prueba rápida Anti-VHC, ¿Desea continuar con el registro?", "Confirmar solicitud", function (rpta) {
+                        //    if (rpta) {
+                        //        DcObligatorio = '1';
+                        //        AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio);
+                        //    }
+                        //    else {
+                        //        $("#validacionHepatitisC2").show();
+                        //    }
+                        //});
+                        RechazoObligatorio = true; //Obliga al usuario rechazar la orden de Hepatitis C
+                        AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio,RechazoObligatorio);
                     }
                     else if (respdatos == '5') {
                         $("#validacionHepatitisC1").show();
                     }
                     else if (respdatos == '4') {
-                        jConfirm("El paciente no cuenta con pruebas ELISA HBsAg o prueba rápida HBsAg, ¿Desea continuar con el registro?", "Confirmar solicitud", function (rpta) {
-                            if (rpta) {
-                                DcObligatorio = '1';
-                                AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio);
-                            }
-                            else {
-                                $("#validacionHepatitisB1").show();
-                            }
+                        //jConfirm("El paciente no cuenta con pruebas ELISA HBsAg o prueba rápida HBsAg, ¿Desea continuar con el registro?", "Confirmar solicitud", function (rpta) {
+                        //    if (rpta) {
+                        //        DcObligatorio = '1';
+                        //        AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio);
+                        //    }
+                        //    else {
+                        //        $("#validacionHepatitisB1").show();
+                        //    }
 
-                        });
+                        //});
+                        RechazoObligatorio = true; //Obliga al usuario rechazar la orden de Hepatitis B
+                        AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio, RechazoObligatorio);
                     }
                     else if (respdatos == '99') {
                         $("#validacionfechavalidada").show();
@@ -534,14 +539,14 @@ function agregarEventosPopupEnfermedadExamen(x) {
 }
 
 
-function AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio) {
+function AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio, RechazoObligatorio) {
     //////
     dpUI.loading.start("Agregando ...");
     $("#dialog-open").dialog("close");
 
     /*Agrega el examen*/
     $.ajax({
-        url: URL_BASE + "Orden/AddExamen" + datos + "&DcObligatorio=" + DcObligatorio,
+        url: URL_BASE + "Orden/AddExamen" + datos + "&DcObligatorio=" + DcObligatorio + "&RechazoObligatorio=" + RechazoObligatorio,
         cache: false,
         method: "GET"
     }).done(function (msg) {
