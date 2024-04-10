@@ -361,6 +361,7 @@ namespace BusinessLayer
                 paciente.Genero = persona.Genero == Model.Enums.Genero.Masculino ? 1 : 2;
                 paciente.FechaNacimiento = persona.FechaNacimiento;
                 paciente.NombrePais = persona.Pais;
+                paciente.fechaEmision = persona.FechaEmision;
                 return paciente;
             }
 
