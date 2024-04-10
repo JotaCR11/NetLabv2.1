@@ -1051,7 +1051,13 @@ namespace NetLab.Controllers
                 PacienteDal pac = new PacienteDal();
                 foreach (var item in listaPaciente)
                 {
-                    pac.UpdateReniec(p.getReniec(item));
+                    var x = p.getReniec(item);
+                    if (x != null)
+                    {
+                        x.IdPaciente = item.IdPaciente;
+                        pac.UpdateReniec(x);
+                    }
+                    
                 }
             }
             catch (Exception ex)

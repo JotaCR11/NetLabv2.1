@@ -1218,10 +1218,8 @@ namespace DataLayer
         public void UpdateReniec(Paciente paciente)
         {
             var objCommand = GetSqlCommand("PNLU_PacienteReniec");
-            //InputParameterAdd.Int(objCommand, "idp", paciente.id);
-            InputParameterAdd.Varchar(objCommand, "apePaterno", paciente.ApellidoPaterno);
-            InputParameterAdd.Varchar(objCommand, "apeMaterno", paciente.ApellidoMaterno);
-            InputParameterAdd.Varchar(objCommand, "Nombres", paciente.Nombres);
+            InputParameterAdd.Guid(objCommand, "idpaciente", paciente.IdPaciente);
+            InputParameterAdd.DateTime(objCommand, "fechaEmision", paciente.fechaEmision);
 
             ExecuteNonQuery(objCommand);
         }
@@ -1233,7 +1231,7 @@ namespace DataLayer
             return (from DataRow row in dataTable.Rows
                     select new Paciente
                     {
-                        //id = Converter.GetInt(row, "id"),
+                        IdPaciente = Converter.GetGuid(row, "idPaciente"),
                         NroDocumento = Converter.GetString(row, "nroDocumento"),
                         tipoDocumen = Converter.GetString(row, "TipoDocumento")
                     }).ToList();
