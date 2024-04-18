@@ -89,4 +89,17 @@ namespace Model
 		public string NombreSubCategoria { get; set; }
 		public int Total { get; set; }
 	}
+
+	[Serializable]
+	public class Programacion
+	{
+		public int IdProgramacion { get; set; }
+		public string CodigoProgramacion { get; set; }
+		public string Departamento { get; set; }
+		public string Establecimiento { get; set; }
+		public string _usuarios { get; set; }
+		public List<Usuario> Comisionados { get; set; }
+		public int estado { get; set; }
+		public DateTime FechaRegistro { get; set; }
+	}
 }

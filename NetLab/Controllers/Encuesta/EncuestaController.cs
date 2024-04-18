@@ -136,5 +136,20 @@ namespace NetLab.Controllers.Encuesta
             Session["encuesta"] = evalua;
             return evalua.IdEvaluacion;
         }
+
+        public ActionResult ProgramacionComision(string fechaDesde, string fechaHasta)
+        {
+            DateTime _fechaDesde = (fechaDesde == null) ? DateTime.Now.AddDays(-1) : Convert.ToDateTime(fechaDesde);
+            DateTime _fechaHasta = (fechaHasta == null) ? DateTime.Now : Convert.ToDateTime(fechaHasta);
+            var encuestaBl = new EncuestaBl();
+            var listaProgramacion = new List<Programacion>();
+            listaProgramacion = encuestaBl.ListaProgramacionComision(_fechaDesde, _fechaHasta);
+            return View(listaProgramacion);
+        }
+
+        public ActionResult GeneraProgramacion()
+        {
+            return View();
+        }
     }
 }

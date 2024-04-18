@@ -1,0 +1,69 @@
+﻿@model Model.Programacion
+
+@{
+    ViewBag.Title = "GeneraProgramacion";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<fieldset class="default">
+    <legend class="default">Generar Programacion de Comision</legend>
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Laboratorio de Referencia DIRESA / GERESA / DIRIS: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                <input class="form-control" type="text" id="CodigoUnico" placeholder="Busque el Laboratorio" />
+                <input hidden="hidden" id="idEstablecimiento" name="idEstablecimiento" />
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Comisionado: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                <input class="form-control" type="text" id="Usuario" placeholder="Busque al usuario" />
+                <input hidden="hidden" id="IdUsuario" name="IdUsuario" />
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Desde N° Item: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                <input type="number" id="IdItem" name="IdItem" min="1" max="95" />
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Hasta N° Item: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
+                <input type="number" id="IdItemF" name="IdItemF" min="1" max="95" />
+            </div>
+        </div><br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <input type="checkbox" id="ChkAddComisionado" /> Más de 1 Comisionado
+            </div>
+        </div><br />
+        <div class="row" id="NuevoComisionado" style="display:none">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>2do. Comisionado: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                <input class="form-control" type="text" id="Usuario" placeholder="Busque al usuario" />
+                <input hidden="hidden" id="IdUsuario2" name="IdUsuario2" />
+            </div>
+        </div><br />
+        <div class="form-group">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
+                <button class="btn btn-primary" id="btnGenerar" value="Generar"> <span class="glyphicon glyphicon-search"></span> Generar</button>
+            </div>
+        </div>
+    </div>
+</fieldset>
+
+@section Scripts{
+    <script src="~/Scripts/App/Encuesta/Evaluacion.js"></script>
+}

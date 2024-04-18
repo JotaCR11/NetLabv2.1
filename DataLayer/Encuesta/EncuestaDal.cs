@@ -246,5 +246,21 @@ namespace DataLayer.Encuesta
                 Total = Converter.GetInt(row, "Total")
             }).ToList();
         }
+
+        public List<Programacion> ListaProgramacionComision(DateTime fechaDesde, DateTime fechaHasta)
+        {
+            var objCommand = GetSqlCommand("pNLS_ListaProgramacionComision");
+            InputParameterAdd.DateTime(objCommand, "fechaDesde", fechaDesde);
+            InputParameterAdd.DateTime(objCommand, "fechaHasta", fechaHasta);
+            return Execute(objCommand).AsEnumerable().Select(row => new Programacion()
+            {
+                IdProgramacion = Converter.GetInt(row, "IdProgramacion"),
+                CodigoProgramacion = Converter.GetString(row, "CodigoProgramacion"),
+                _usuarios = Converter.GetString(row, "Comisionados"),
+                Departamento = Converter.GetString(row, "Departamento"),
+                Establecimiento = Converter.GetString(row, "Establecimiento"),
+                FechaRegistro = Converter.GetDateTime(row, "FechaRegistro")
+            }).ToList();
+        }
     }
 }

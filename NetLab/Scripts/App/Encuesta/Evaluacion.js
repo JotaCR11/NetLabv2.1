@@ -270,3 +270,13 @@ $("#btnEditar").click(function (e) {
     });
 
 });
+
+$('#ChkAddComisionado').change(function () {
+
+    if ($(this).is(":checked")) {
+        $("#NuevoComisionado").show();
+    }
+    else {
+        $("#NuevoComisionado").hide();
+    }
+});

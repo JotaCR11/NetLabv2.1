@@ -145,5 +145,13 @@ namespace BusinessLayer.Encuesta
                 return encuestaDal.ListaDatoEstadistico(IdEvaluacion);
             }
         }
+
+        public List<Programacion> ListaProgramacionComision(DateTime fechaDesde, DateTime fechaHasta)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.ListaProgramacionComision(fechaDesde,fechaHasta);
+            }
+        }
     }
 }

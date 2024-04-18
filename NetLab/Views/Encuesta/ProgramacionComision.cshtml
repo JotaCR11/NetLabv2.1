@@ -1,0 +1,123 @@
+﻿@model List<Model.Programacion>
+
+@{
+    ViewBag.Title = "ProgramacionComision";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var classDatePicker = "form-control datepickerDesde datePickerWidth";
+}
+
+<fieldset class="default">
+    <h2>Programacion de Comision</h2>
+    <div class="form-group">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                @Html.Label("Fecha Desde:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-6" })
+            </div>
+            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                @Html.Label("Fecha Hasta:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-5" })
+            </div>
+            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
+            </div>
+        </div>
+        <br />
+        <div class="form-group">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
+                <button class="btn btn-primary" id="btnBuscarProgramacion" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                <a href="@Url.Action("GeneraProgramacion", "Encuesta", new { })" class="btn btn-primary">
+                    <span class="fa fa-user-plus" aria-hidden="true"></span>
+                    Generar Programacion
+                </a>
+            </div>
+        </div>
+    </div>
+</fieldset>
+
+@if (Model != null && Model.Count() > 0)
+{
+    <table class="table table-responsive table-bordered" id="dtProgramacion">
+        <thead>
+            <tr>
+                <th>Codigo Programacion</th>
+                <th>Departamento</th>
+                <th>Establecimiento</th>
+                <th>Comisionados</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CodigoProgramacion)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Departamento)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Establecimiento)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item._usuarios)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.estado)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaRegistro)
+                </td>
+                <td>
+                </td>
+            </tr>
+        }
+
+    </table>
+}
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#dtProgramacion').DataTable({
+            "scrollCollapse": true,
+        });
+        $('.dataTables_length').addClass('bs-select');
+
+        var myDate = new Date();
+        var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+        var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+        var anio = myDate.getFullYear();
+
+        if ($("#datepickerDesde").val() == "") {
+            var modDateYesterday = new Date(myDate - 86400000);
+            var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+            var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+            var anioY = modDateYesterday.getFullYear();
+            $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
+
+            $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
+        }
+
+        $("#datepickerDesde").kendoDatePicker({
+            culture: "es-PE"
+        });
+        $("#datepickerHasta").kendoDatePicker({
+            culture: "es-PE"
+        });
+    });
+</script>
+
+@section Scripts{
+    <script src="~/Scripts/App/Encuesta/Evaluacion.js"></script>
+}
+
+<style type="text/css" media="all">
+    .datePickerWidth {
+        width: 100px !important;
+    }
+</style>
+
