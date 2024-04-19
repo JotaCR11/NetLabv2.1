@@ -28,41 +28,91 @@
         </div><br />
         <div class="row">
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                <span><b>Desde N° Item: </b></span>
+                <span><b>Rol: </b></span>
             </div>
-            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
-                <input type="number" id="IdItem" name="IdItem" min="1" max="95" />
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <input class="form-control" type="text" id="rol" placeholder="Ingrese rol del comisionado" />
             </div>
         </div><br />
         <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span><b>Desde N° Item: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <input type="number" id="IdItem" name="IdItem" min="1" max="95" />
+                <span> al </span>
+                <input type="number" id="IdItemF" name="IdItemF" min="1" max="95" />
+            </div>
+        </div><br />
+        @*<div class="row">
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
                 <span><b>Hasta N° Item: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
-                <input type="number" id="IdItemF" name="IdItemF" min="1" max="95" />
+
             </div>
-        </div><br />
+        </div><br />*@
+        @*<div class="form-group" id="NuevoComisionado">
+        </div><br />*@
         <div class="row">
-            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                <input type="checkbox" id="ChkAddComisionado" /> Más de 1 Comisionado
-            </div>
+            <button type="button" class="btn btn-primary" id="btnAgregar">Agregar</button>
         </div><br />
-        <div class="row" id="NuevoComisionado" style="display:none">
-            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                <span><b>2do. Comisionado: </b></span>
+
+        <table style="display:none; width:100%;" id="dtUserPr">
+            <thead>
+                <tr>
+                    <th width="40%">Usuario</th>
+                    <th width="30%">Rol</th>
+                    <th width="25%">Rango</th>
+                    <th width="5%"></th>
+                </tr>
+            </thead>
+            <tbody id="DetalleUsuarios">
+                
+            </tbody>
+        </table>
+
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
+                    <button class="btn btn-primary" id="btnGenerar" value="Generar"> <span class="glyphicon glyphicon-search"></span> Generar</button>
+                </div>
             </div>
-            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="Usuario" placeholder="Busque al usuario" />
-                <input hidden="hidden" id="IdUsuario2" name="IdUsuario2" />
-            </div>
-        </div><br />
-        <div class="form-group">
-            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
-                <button class="btn btn-primary" id="btnGenerar" value="Generar"> <span class="glyphicon glyphicon-search"></span> Generar</button>
-            </div>
-        </div>
     </div>
 </fieldset>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        //$('#dtUserPr').DataTable({
+        //    "scrollCollapse": true,
+        //});
+        //$('.dataTables_length').addClass('bs-select'); 
+        $("#CodigoUnico").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Encuesta/GetListaLaboratorioReferencial?Prefix=" + request.term,
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.CodigoUnico + ' - ' + item.Nombre, value: item.IdLaboratorio, disa: item.nombreDisa };
+                        }))
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#idEstablecimiento").val(i.item.value);
+                $("#CodigoUnico").val(i.item.label);
+            },
+            minLength: 3
+        });
+        $("#CodigoUnico").click(function () {
+            $("#idEstablecimiento").val("");
+            $("#CodigoUnico").val("");
+        });
+    });
+</script>
 
 @section Scripts{
     <script src="~/Scripts/App/Encuesta/Evaluacion.js"></script>
