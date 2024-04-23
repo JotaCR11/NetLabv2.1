@@ -95,11 +95,37 @@ namespace Model
 	{
 		public int IdProgramacion { get; set; }
 		public string CodigoProgramacion { get; set; }
+		public int IdEstablecimiento { get; set; }
+		//public int IdUsuarioResponsable { get; set; }
+		//public string Rol { get; set; }
+		//public int IdPreguntaInicio { get; set; }
+		//public int IdPreguntaFin { get; set; }
+		public List<UsuarioProgramacion> listaUsuario { get; set; }
+		public int estado { get; set; }
+		public DateTime FechaRegistro { get; set; }
+		public int IdUsuarioRegistro { get; set; }
+		public DateTime FechaEdicion { get; set; }
+		public int IdUsuarioEdicion { get; set; }
+	}
+
+	[Serializable]
+	public class Comision
+	{
+		public string CodigoProgramacion { get; set; }
 		public string Departamento { get; set; }
 		public string Establecimiento { get; set; }
 		public string _usuarios { get; set; }
-		public List<Usuario> Comisionados { get; set; }
 		public int estado { get; set; }
 		public DateTime FechaRegistro { get; set; }
+	}
+
+	[Serializable]
+	public class UsuarioProgramacion
+	{
+		public int IdUsuarioResponsable { get; set; }
+		public string Rol { get; set; }
+		public int ItemInicio { get; set; }
+		public int ItemFin { get; set; }
+
 	}
 }

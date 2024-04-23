@@ -271,8 +271,11 @@ $("#btnEditar").click(function (e) {
 
 });
 
+var usuarioList = [];
+
 $("#btnAgregar").click(function (e) {
     var contenido = '';
+    var IdEstablecimiento = $('#idEstablecimiento').val();
     var IdUsuario = $('#IdUsuario').val();
     var Usuario = $('#Usuario').val();
     var rol = $('#rol').val();
@@ -280,21 +283,34 @@ $("#btnAgregar").click(function (e) {
     var IdItemF = $('#IdItemF').val();
     var mensaje = '';
 
-    //if (IdUsuario == '') {
-    //    mensaje = 'Debe seleccionar un usuario.' + '\n';
-    //}
-    if (rol == '') {
-        mensaje = 'Debe ingresar el rol del usuario.' + '\n';
-    }
-    if (IdItem == '' || IdItem == 0) {
-        mensaje = 'Ingrese número de la pregunta de inicio.' + '\n';
-    }
-    if (IdItemF == '' || IdItemF == 0) {
-        mensaje = 'Ingrese número de la pregunta de final.' + '\n';
+    if (IdEstablecimiento == '' || IdEstablecimiento == 0) {
+        mensaje = 'Debe seleccionar un Laboratorio.' + '\n';
     }
 
-    if (IdItem > IdItemF) {
-        mensaje = 'Pregunta de inicio debe ser menor o igual a la pregunta final';
+    if (IdUsuario == '') {
+        mensaje += 'Debe seleccionar un usuario.' + '\n';
+    }
+    if (rol == '') {
+        mensaje += 'Debe ingresar el rol del usuario.' + '\n';
+    }
+    if (IdItem == '' || IdItem == 0) {
+        mensaje += 'Ingrese número de la pregunta de inicio.' + '\n';
+    }
+    if (IdItemF == '' || IdItemF == 0) {
+        mensaje += 'Ingrese número de la pregunta de final.' + '\n';
+    }
+
+    if (parseInt(IdItem) > parseInt(IdItemF)) {
+        mensaje += 'Pregunta de inicio debe ser menor o igual a la pregunta final' + '\n';
+    }
+
+    if (usuarioList.length > 0) {
+        for (var i = 0; i < usuarioList.length; i++) {
+            if (IdUsuario == usuarioList[i].IdUsuarioResponsable ) {
+                mensaje += 'Ya agregó a este usuario.' + '\n';
+            }
+            
+        }
     }
 
     if (mensaje != '') {
@@ -302,52 +318,73 @@ $("#btnAgregar").click(function (e) {
         return false;
     }
     else {
-        contenido += '<tr>';
+        contenido += '<tr id="'+IdUsuario+'">';
         contenido += '<td>' + Usuario + '</td>';
         contenido += '<td>' + rol + '</td>';
-        contenido += '<td> De la pregunta ' + IdItem + ' a la ' + IdItemF + '</td>';
-        contenido += '<td><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">';
-        contenido += '<path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z" />';
-        contenido += '<path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z" />';
-        contenido += '</svg></td>';
+        contenido += '<td>' + IdItem + '</td>';
+        contenido += '<td>' + IdItemF + '</td>';
+        contenido += '<td><button onclick="fnEliminar('+IdUsuario+')" class="btn btn-default btn-block fa fa-trash confirmDialog"></button></td>';
         contenido += '</tr>';
-        $("#dtUserPr").css("display", "block");
+        $("#divTable").css("display", "block");
         $("#DetalleUsuarios").append(contenido);
+        document.getElementById("CodigoUnico").readOnly = true;
+        $('#Usuario').val('');
+        $('#rol').val('');
+        $('#IdItem').val(parseInt(IdItemF)+1);
+        $('#IdItemF').val('');
+
+        usuarioList.push({
+            IdUsuarioResponsable: IdUsuario,
+            Rol: rol,
+            ItemInicio: parseInt(IdItem),
+            ItemFin: parseInt(IdItemF)
+        });
+        $("#Usuario").focus();
+        console.log(usuarioList);
+    }
+})
+
+function fnEliminar(IdUsuario) {
+    debugger;
+    $('#' + IdUsuario).remove();
+    const index = usuarioList.findIndex(customer => customer.IdUsuarioResponsable == IdUsuario);
+    if (index != -1) {
+        usuarioList.splice(index, 1);
+        if (usuarioList.length == 0) {
+            $("#divTable").css("display", "none");
+            $('#IdItem').val(1);
+        }
+    }
+}
+
+$("#btnGenerar").click(function (e) {
+    var IdEstablecimiento = $('#idEstablecimiento').val();
+    var codigoUnico = $('#CodigoUnico').val().substring(4, 5);
+
+    var myDate = new Date();
+    var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+    var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+    var anio = myDate.getFullYear();
+
+    var codigoProgramacion = codigoUnico + dia + mes + anio;
+
+    const prg = {
+        IdProgramacion: 0,
+        CodigoProgramacion: codigoProgramacion,
+        IdEstablecimiento: IdEstablecimiento,
+        listaUsuario: usuarioList
     }
 
-    //contenido += '<div class="row">';
-    //contenido += '<div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">';
-    //contenido += '<span><b>Nuevo Comisionado: </b></span>';
-    //contenido += '</div>';
-    //contenido += '<div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">';
-    //contenido += '<input class="form-control" type="text" id="Usuario" placeholder="Busque al usuario" />';
-    ///*contenido += '<i class="bi bi-trash"></i>';*/
+    $.ajax({
+        url: URL_BASE + "Encuesta/GrabarProgramacion",
+        type: "POST",
+        contentType: "application/json; charset=utf-8",
+        data: JSON.stringify(prg),
+        success: function (response) {
+            if (response != '') {
+                alert("Se generó la programación de comisionados de manera exitosa.");
+            }
+        }
+    });
+});
 
-    
-
-    //contenido += '<input hidden="hidden" id="IdUsuario2" name="IdUsuario2" />';
-    //contenido += '</div>';
-    //contenido += '</div><br />';
-
-    //contenido += '<div class="row">';
-    //contenido += '<div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">';
-    //contenido += '<span><b>Rol: </b></span>';
-    //contenido += '</div>';
-    //contenido += '<div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">';
-    //contenido += '<input class="form-control" type="text" id="rol" placeholder="Ingrese rol del comisionado" />';
-    //contenido += '</div>';
-    //contenido += '</div><br />';
-
-    //contenido += '<div class="row">';
-    //contenido += '<div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">';
-    //contenido += '<span><b>Desde N° Item: </b></span>';
-    //contenido += '</div>';
-    //contenido += '<div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">';
-    //contenido += '<input type="number" id="IdItem" name="IdItem" min="1" max="95" />';
-    //contenido += '<span> al </span>';
-    //contenido += '<input type="number" id="IdItemF" name="IdItemF" min="1" max="95" />';
-    //contenido += '</div>';
-    //contenido += '</div><br />';
-
-    $('#NuevoComisionado').append(contenido);
-})

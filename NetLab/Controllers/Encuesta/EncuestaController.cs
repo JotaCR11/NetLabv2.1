@@ -142,14 +142,32 @@ namespace NetLab.Controllers.Encuesta
             DateTime _fechaDesde = (fechaDesde == null) ? DateTime.Now.AddDays(-1) : Convert.ToDateTime(fechaDesde);
             DateTime _fechaHasta = (fechaHasta == null) ? DateTime.Now : Convert.ToDateTime(fechaHasta);
             var encuestaBl = new EncuestaBl();
-            var listaProgramacion = new List<Programacion>();
+            var listaProgramacion = new List<Comision>();
             listaProgramacion = encuestaBl.ListaProgramacionComision(_fechaDesde, _fechaHasta);
             return View(listaProgramacion);
         }
 
+        public JsonResult GetListaUsuariosEncuesta(string Prefix)
+        {
+            var encuestaBl = new EncuestaBl();
+            var usuarioList = encuestaBl.GetListaUsuariosEncuesta(Prefix);
+            //var usuarioEnumerable = usuarioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower()));
+            return Json(usuarioList, JsonRequestBehavior.AllowGet);
+        }
+
+
         public ActionResult GeneraProgramacion()
         {
             return View();
+        }
+
+
+        [HttpPost]
+        public void GrabarProgramacion(Programacion prg)
+        {
+            var encuestaBl = new EncuestaBl();
+            prg.IdUsuarioRegistro = Logueado.idUsuario;
+            encuestaBl.InsertEncuestaProgramacion(prg);
         }
     }
 }

@@ -146,11 +146,27 @@ namespace BusinessLayer.Encuesta
             }
         }
 
-        public List<Programacion> ListaProgramacionComision(DateTime fechaDesde, DateTime fechaHasta)
+        public List<Comision> ListaProgramacionComision(DateTime fechaDesde, DateTime fechaHasta)
         {
             using (var encuestaDal = new EncuestaDal())
             {
                 return encuestaDal.ListaProgramacionComision(fechaDesde,fechaHasta);
+            }
+        }
+
+        public List<Usuario> GetListaUsuariosEncuesta(string texto)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.GetListaUsuariosEncuesta(texto);
+            }
+        }
+
+        public void InsertEncuestaProgramacion(Programacion prg)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+               encuestaDal.InsertEncuestaProgramacion(prg);
             }
         }
     }

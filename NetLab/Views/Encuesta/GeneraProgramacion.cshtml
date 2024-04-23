@@ -39,44 +39,37 @@
                 <span><b>Desde N° Item: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                <input type="number" id="IdItem" name="IdItem" min="1" max="95" />
+                <input type="number" id="IdItem" name="IdItem" min="1" max="95" value="1" readonly/>
                 <span> al </span>
                 <input type="number" id="IdItemF" name="IdItemF" min="1" max="95" />
             </div>
         </div><br />
-        @*<div class="row">
-            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                <span><b>Hasta N° Item: </b></span>
+        <div class="form-group">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
+                <button type="button" class="btn btn-primary" id="btnAgregar">Agregar</button>
             </div>
-            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
-
-            </div>
-        </div><br />*@
-        @*<div class="form-group" id="NuevoComisionado">
-        </div><br />*@
-        <div class="row">
-            <button type="button" class="btn btn-primary" id="btnAgregar">Agregar</button>
-        </div><br />
-
-        <table style="display:none; width:100%;" id="dtUserPr">
-            <thead>
-                <tr>
-                    <th width="40%">Usuario</th>
-                    <th width="30%">Rol</th>
-                    <th width="25%">Rango</th>
-                    <th width="5%"></th>
-                </tr>
-            </thead>
-            <tbody id="DetalleUsuarios">
-                
-            </tbody>
-        </table>
-
+        </div><br /><br />
+        <div class="form-group" id="divTable" style="display:none">
+            <table class="table table-striped" id="dtUserPr" style="width:70%;">
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Rol</th>
+                            <th>Inicio</th>
+                            <th>Fin</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="DetalleUsuarios">
+                    </tbody>
+             </table>
+            <br />
             <div class="form-group">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
                     <button class="btn btn-primary" id="btnGenerar" value="Generar"> <span class="glyphicon glyphicon-search"></span> Generar</button>
                 </div>
             </div>
+        </div>    
     </div>
 </fieldset>
 
@@ -85,7 +78,8 @@
         //$('#dtUserPr').DataTable({
         //    "scrollCollapse": true,
         //});
-        //$('.dataTables_length').addClass('bs-select'); 
+        //$('.dataTables_length').addClass('bs-select');
+
         $("#CodigoUnico").autocomplete({
             source: function (request, response) {
                 $.ajax({
@@ -95,7 +89,7 @@
                     contentType: "application/json; charset=utf-8",
                     success: function (data) {
                         response($.map(data, function (item) {
-                            return { label: item.CodigoUnico + ' - ' + item.Nombre, value: item.IdLaboratorio, disa: item.nombreDisa };
+                            return { label: item.CodigoUnico + ' - ' + item.Nombre, value: item.IdLaboratorio };
                         }))
                     }
                 })
@@ -110,6 +104,34 @@
         $("#CodigoUnico").click(function () {
             $("#idEstablecimiento").val("");
             $("#CodigoUnico").val("");
+        });
+
+        $("#Usuario").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Encuesta/GetListaUsuariosEncuesta?Prefix=" + request.term,
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return {
+                                label: item.documentoIdentidad + ' - ' + item.login + ' - ' + item.nombres, value: item.idUsuario
+                            };
+                        }))
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#IdUsuario").val(i.item.value);
+                $("#Usuario").val(i.item.label);
+            },
+            minLength: 3
+        });
+        $("#Usuario").click(function () {
+            $("#IdUsuario").val("");
+            $("#Usuario").val("");
         });
     });
 </script>
