@@ -96,11 +96,8 @@ namespace Model
 		public int IdProgramacion { get; set; }
 		public string CodigoProgramacion { get; set; }
 		public int IdEstablecimiento { get; set; }
-		//public int IdUsuarioResponsable { get; set; }
-		//public string Rol { get; set; }
-		//public int IdPreguntaInicio { get; set; }
-		//public int IdPreguntaFin { get; set; }
-		public List<UsuarioProgramacion> listaUsuario { get; set; }
+		public string Departamento { get; set; }
+		public string Establecimiento { get; set; }
 		public int estado { get; set; }
 		public DateTime FechaRegistro { get; set; }
 		public int IdUsuarioRegistro { get; set; }
@@ -126,6 +123,20 @@ namespace Model
 		public string Rol { get; set; }
 		public int ItemInicio { get; set; }
 		public int ItemFin { get; set; }
+	}
 
+	[Serializable]
+	public class ProgramacionPregunta
+    {
+		public int IdProgramacion { get; set; }
+		public string CodigoProgramacion { get; set; }
+		public int IdUsuarioResponsable { get; set; }
+		public string Usuario { get; set; }
+		public string rol { get; set; }
+		public int IdPregunta { get; set; }
+		public int itemPregunta { get; set; }
+		public string NombrePregunta { get; set; }
+		public string Establecimiento { get; set; }
+		public Boolean Obligatorio { get; set; }
 	}
 }

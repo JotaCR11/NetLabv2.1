@@ -271,6 +271,44 @@ $("#btnEditar").click(function (e) {
 
 });
 
+$('#btnGenerarProgramacion').click(function (e) {
+    var IdEstablecimiento = $('#idEstablecimiento').val();
+    var codigoUnico = $('#CodigoUnico').val().substring(3, 8);
+
+    var myDate = new Date();
+    var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+    var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+    var anio = myDate.getFullYear();
+
+    var codigoProgramacion = codigoUnico + dia + mes + anio;
+
+    const prg = {
+        CodigoProgramacion: codigoProgramacion,
+        IdEstablecimiento: IdEstablecimiento
+    }
+
+    $.ajax({
+        url: URL_BASE + "Encuesta/GrabarProgramacion",
+        type: "POST",
+        contentType: "application/json; charset=utf-8",
+        data: JSON.stringify(prg),
+        success: function (response) {
+            if (response == 1) {
+                alert("Se generó la programación de manera exitosa.");
+                Cargar();
+            }
+            else {
+                alert("Error en el registro.");
+            }
+        }
+    });
+});
+
+
+
+
+
+
 var usuarioList = [];
 
 $("#btnAgregar").click(function (e) {
@@ -298,6 +336,10 @@ $("#btnAgregar").click(function (e) {
     }
     if (IdItemF == '' || IdItemF == 0) {
         mensaje += 'Ingrese número de la pregunta de final.' + '\n';
+    }
+
+    if (IdItemF > 95) {
+        mensaje += 'El item final no debe exceder al 95.' + '\n';
     }
 
     if (parseInt(IdItem) > parseInt(IdItemF)) {
@@ -359,7 +401,7 @@ function fnEliminar(IdUsuario) {
 
 $("#btnGenerar").click(function (e) {
     var IdEstablecimiento = $('#idEstablecimiento').val();
-    var codigoUnico = $('#CodigoUnico').val().substring(4, 5);
+    var codigoUnico = $('#CodigoUnico').val().substring(3, 8);
 
     var myDate = new Date();
     var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
@@ -381,8 +423,12 @@ $("#btnGenerar").click(function (e) {
         contentType: "application/json; charset=utf-8",
         data: JSON.stringify(prg),
         success: function (response) {
-            if (response != '') {
+            if (response == 1) {
                 alert("Se generó la programación de comisionados de manera exitosa.");
+                Cargar();
+            }
+            else {
+                alert("Error en el registro.");
             }
         }
     });

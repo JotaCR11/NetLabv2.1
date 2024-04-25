@@ -247,21 +247,34 @@ namespace DataLayer.Encuesta
             }).ToList();
         }
 
-        public List<Comision> ListaProgramacionComision(DateTime fechaDesde, DateTime fechaHasta)
+        public List<Programacion> ListaProgramacion(DateTime fechaDesde, DateTime fechaHasta)
         {
-            var objCommand = GetSqlCommand("pNLS_ListaProgramacionComision");
+            var objCommand = GetSqlCommand("pNLS_ListaProgramacion");
             InputParameterAdd.DateTime(objCommand, "fechaDesde", fechaDesde);
             InputParameterAdd.DateTime(objCommand, "fechaHasta", fechaHasta);
-            return Execute(objCommand).AsEnumerable().Select(row => new Comision()
+            return Execute(objCommand).AsEnumerable().Select(row => new Programacion()
             {
+                IdProgramacion = Converter.GetInt(row, "IdProgramacion"),
                 CodigoProgramacion = Converter.GetString(row, "CodigoProgramacion"),
-                _usuarios = Converter.GetString(row, "Comisionados"),
+                IdEstablecimiento = Converter.GetInt(row, "IdEstablecimiento"),
                 Departamento = Converter.GetString(row, "Departamento"),
                 Establecimiento = Converter.GetString(row, "Establecimiento"),
                 FechaRegistro = Converter.GetDateTime(row, "FechaRegistro"),
                 estado = Converter.GetInt(row, "estado")
             }).ToList();
         }
+
+        public void InsertEncuestaProgramacion(Programacion prg)
+        {
+            var objCommand = GetSqlCommand("pNLI_EncuestaProgramacion");
+            InputParameterAdd.Varchar(objCommand, "CodigoProgramacion", prg.CodigoProgramacion);
+            InputParameterAdd.Int(objCommand, "IdEstablecimiento", prg.IdEstablecimiento);
+            InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", prg.IdUsuarioRegistro);
+            ExecuteNonQuery(objCommand);
+        }
+
+
+
 
         public List<Usuario> GetListaUsuariosEncuesta(string texto)
         {
@@ -276,27 +289,49 @@ namespace DataLayer.Encuesta
             }).ToList();
         }
 
-        public void InsertEncuestaProgramacion(Programacion prg)
+        //public int InsertEncuestaProgramacion(Programacion prg)
+        //{
+        //    int result = 0;
+        //    //try
+        //    //{
+        //    //    for (int i = 0; i < prg.listaUsuario.Count; i++)
+        //    //    {
+        //    //        var objCommand = GetSqlCommand("pNLI_EncuestaProgramacion");
+        //    //        InputParameterAdd.Varchar(objCommand, "CodigoProgramacion", prg.CodigoProgramacion);
+        //    //        InputParameterAdd.Int(objCommand, "IdEstablecimiento", prg.IdEstablecimiento);
+        //    //        InputParameterAdd.Int(objCommand, "IdUsuarioResponsable", prg.listaUsuario[i].IdUsuarioResponsable);
+        //    //        InputParameterAdd.Varchar(objCommand, "Rol", prg.listaUsuario[i].Rol);
+        //    //        InputParameterAdd.Int(objCommand, "ItemInicio", prg.listaUsuario[i].ItemInicio);
+        //    //        InputParameterAdd.Int(objCommand, "ItemFin", prg.listaUsuario[i].ItemFin);
+        //    //        InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", prg.IdUsuarioRegistro);
+        //    //        ExecuteNonQuery(objCommand);
+        //    //    }
+        //    //    result = 1;
+        //    //}
+        //    //catch(Exception ex)
+        //    //{
+        //    //    throw ex;
+        //    //}
+        //    return result;
+        //}
+
+        public List<ProgramacionPregunta> GetListaitemPreguntaCodigo(string CodigoProgramacion)
         {
-            var objCommand = GetSqlCommand("pNLI_EncuestaProgramacion");
-            try
+            var listaPreguntas = new List<ProgramacionPregunta>();
+            var objCommand = GetSqlCommand("pNLS_ListaItemPreguntaPorUsuario");
+            InputParameterAdd.Varchar(objCommand, "CodigoProgramacion", CodigoProgramacion);
+            return Execute(objCommand).AsEnumerable().Select(row => new ProgramacionPregunta()
             {
-                for (int i = 0; i < prg.listaUsuario.Count; i++)
-                {
-                    InputParameterAdd.Varchar(objCommand, "CodigoProgramacion", prg.CodigoProgramacion);
-                    InputParameterAdd.Int(objCommand, "IdEstablecimiento", prg.IdEstablecimiento);
-                    InputParameterAdd.Int(objCommand, "IdUsuarioResponsable", prg.listaUsuario[i].IdUsuarioResponsable);
-                    InputParameterAdd.Varchar(objCommand, "Rol", prg.listaUsuario[i].Rol);
-                    InputParameterAdd.Int(objCommand, "ItemInicio", prg.listaUsuario[i].ItemInicio);
-                    InputParameterAdd.Int(objCommand, "ItemFin", prg.listaUsuario[i].ItemFin);
-                    InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", prg.IdUsuarioRegistro);
-                }
-            }
-            catch(Exception ex)
-            {
-                throw ex;
-            }
-            
+                IdProgramacion = Converter.GetInt(row, "IdProgramacion"),
+                CodigoProgramacion = Converter.GetString(row, "CodigoProgramacion"),
+                IdUsuarioResponsable = Converter.GetInt(row, "IdUsuarioResponsable"),
+                Usuario = Converter.GetString(row, "Usuario"),
+                rol = Converter.GetString(row, "Rol"),
+                IdPregunta = Converter.GetInt(row, "IdPregunta"),
+                itemPregunta = Converter.GetInt(row, "ItemPregunta"),
+                NombrePregunta = Converter.GetString(row, "NombrePregunta"),
+                Establecimiento = Converter.GetString(row, "Establecimiento")
+            }).ToList();
         }
     }
 }

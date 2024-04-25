@@ -1,13 +1,13 @@
-﻿@model List<Model.Comision>
+﻿@model List<Model.Programacion>
 
 @{
-    ViewBag.Title = "ProgramacionComision";
+    ViewBag.Title = "Programacion";
     Layout = "~/Views/Shared/_Layout.cshtml";
     var classDatePicker = "form-control datepickerDesde datePickerWidth";
 }
 
 <fieldset class="default">
-    <h2>Programacion de Comision</h2>
+    <h2>Programacion</h2>
     <div class="form-group">
         <div class="row">
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
@@ -27,10 +27,13 @@
         <div class="form-group">
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
                 <button class="btn btn-primary" id="btnBuscarProgramacion" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
-                <a href="@Url.Action("GeneraProgramacion", "Encuesta", new { })" class="btn btn-primary">
+                @*<a href="@Url.Action("GeneraProgramacion", "Encuesta", new { })" class="btn btn-primary">
                     <span class="fa fa-user-plus" aria-hidden="true"></span>
                     Generar Programacion
-                </a>
+                </a>*@
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#GeneraProgramacion">
+                    <span class="fa fa-user-plus"></span> Generar Programacion
+                </button>
             </div>
         </div>
     </div>
@@ -44,7 +47,6 @@
                 <th>Codigo Programacion</th>
                 <th>Departamento</th>
                 <th>Establecimiento</th>
-                <th>Comisionados</th>
                 <th>Estado</th>
                 <th>Fecha</th>
                 <th></th>
@@ -64,21 +66,50 @@
                     @Html.DisplayFor(modelItem => item.Establecimiento)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item._usuarios)
-                </td>
-                <td>
                     @Html.DisplayFor(modelItem => item.estado)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.FechaRegistro)
                 </td>
                 <td>
+                    <button class="btn btn-default btn-block fa fa-user" id="btnAgregarUsuario"
+                            href="@Url.Action("ProgramacionUsuario", "Encuesta")" data-IdProgramacion="@item.IdProgramacion" 
+                            data-Establecimiento="@item.Establecimiento" data-IdEstablecimiento="@item.IdEstablecimiento"></button>
                 </td>
             </tr>
         }
 
     </table>
 }
+
+<div class="modal Adapterscreen-modal fade" id="GeneraProgramacion" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" style="width:55%;">
+        <div class="modal-content modal-dialog-centered" role="document">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">NetLab - Instituto Nacional de Salud</h4>
+            </div>
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="ui-autocomplete col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                    <span><b>Laboratorio de Referencia DIRESA / GERESA / DIRIS: </b></span>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+                    <input class="form-control" type="text" id="CodigoUnico" placeholder="Busque el Laboratorio" />
+                    <input hidden="hidden" id="idEstablecimiento" name="idEstablecimiento" />
+                </div>
+            </div>
+            <br />
+            <!-- Modal footer-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" id="btnGenerarProgramacion">Generar</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
 
 <script type="text/javascript">
     $(document).ready(function () {
@@ -108,6 +139,32 @@
         $("#datepickerHasta").kendoDatePicker({
             culture: "es-PE"
         });
+
+        $("#CodigoUnico").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Encuesta/GetListaLaboratorioReferencial?Prefix=" + request.term,
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.CodigoUnico + ' - ' + item.Nombre, value: item.IdLaboratorio };
+                        }))
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#idEstablecimiento").val(i.item.value);
+                $("#CodigoUnico").val(i.item.label);
+            },
+            minLength: 3
+        });
+        $("#CodigoUnico").click(function () {
+            $("#idEstablecimiento").val("");
+            $("#CodigoUnico").val("");
+        });
     });
 </script>
 
@@ -118,6 +175,9 @@
 <style type="text/css" media="all">
     .datePickerWidth {
         width: 100px !important;
+    }
+    .ui-autocomplete {
+        z-index: 9999 !important;
     }
 </style>
 

@@ -1,0 +1,33 @@
+﻿@model List<Model.ProgramacionPregunta>
+
+@{
+    ViewBag.Title = "ConfiguraPregunta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int idUsuario = 0;
+}
+
+<fieldset class="default">
+    <legend class="default">Generar Configuración de Preguntas</legend>
+    <div class="container">
+        <div class="row">
+            <span><b>@Model.FirstOrDefault().Establecimiento </b></span>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            if (idUsuario != item.IdUsuarioResponsable)
+            {
+                <span><b>@item.Usuario</b></span>
+                <br />
+                <table class="table table-responsive table-bordered">
+
+                </table>
+            }
+
+            idUsuario = item.IdUsuarioResponsable;
+        }
+
+    </div>
+</fieldset>

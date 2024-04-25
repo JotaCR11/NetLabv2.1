@@ -39,7 +39,7 @@
                 <span><b>Desde N° Item: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                <input type="number" id="IdItem" name="IdItem" min="1" max="95" value="1" readonly/>
+                <input type="number" id="IdItem" name="IdItem" min="1" max="95" value="1" readonly />
                 <span> al </span>
                 <input type="number" id="IdItemF" name="IdItemF" min="1" max="95" />
             </div>
@@ -51,25 +51,26 @@
         </div><br /><br />
         <div class="form-group" id="divTable" style="display:none">
             <table class="table table-striped" id="dtUserPr" style="width:70%;">
-                    <thead>
-                        <tr>
-                            <th>Usuario</th>
-                            <th>Rol</th>
-                            <th>Inicio</th>
-                            <th>Fin</th>
-                            <th>Eliminar</th>
-                        </tr>
-                    </thead>
-                    <tbody id="DetalleUsuarios">
-                    </tbody>
-             </table>
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Rol</th>
+                        <th>Inicio</th>
+                        <th>Fin</th>
+                        <th>Eliminar</th>
+                    </tr>
+                </thead>
+                <tbody id="DetalleUsuarios">
+                </tbody>
+            </table>
             <br />
             <div class="form-group">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
                     <button class="btn btn-primary" id="btnGenerar" value="Generar"> <span class="glyphicon glyphicon-search"></span> Generar</button>
+                    <a class="btn btn-primary btn-lg" href="javascript:window.history.back();">&laquo; Retroceder</a>
                 </div>
             </div>
-        </div>    
+        </div>
     </div>
 </fieldset>
 
@@ -98,6 +99,7 @@
                 e.preventDefault();
                 $("#idEstablecimiento").val(i.item.value);
                 $("#CodigoUnico").val(i.item.label);
+                $("#Usuario").focus();
             },
             minLength: 3
         });
@@ -126,6 +128,7 @@
                 e.preventDefault();
                 $("#IdUsuario").val(i.item.value);
                 $("#Usuario").val(i.item.label);
+                $('#rol').focus();
             },
             minLength: 3
         });

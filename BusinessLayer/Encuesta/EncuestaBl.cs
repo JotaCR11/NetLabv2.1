@@ -146,13 +146,32 @@ namespace BusinessLayer.Encuesta
             }
         }
 
-        public List<Comision> ListaProgramacionComision(DateTime fechaDesde, DateTime fechaHasta)
+        public List<Programacion> ListaProgramacion(DateTime fechaDesde, DateTime fechaHasta)
         {
             using (var encuestaDal = new EncuestaDal())
             {
-                return encuestaDal.ListaProgramacionComision(fechaDesde,fechaHasta);
+                return encuestaDal.ListaProgramacion(fechaDesde,fechaHasta);
             }
         }
+
+        public int InsertEncuestaProgramacion(Programacion prg)
+        {
+            int result = 0;
+            using (var encuestaDal = new EncuestaDal())
+            {
+                try
+                {
+                    encuestaDal.InsertEncuestaProgramacion(prg);
+                    result = 1;
+                }
+                catch(Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return result;
+        }
+
 
         public List<Usuario> GetListaUsuariosEncuesta(string texto)
         {
@@ -162,11 +181,13 @@ namespace BusinessLayer.Encuesta
             }
         }
 
-        public void InsertEncuestaProgramacion(Programacion prg)
+        
+
+        public List<ProgramacionPregunta> GetListaitemPreguntaCodigo(string CodigoProgramacion)
         {
             using (var encuestaDal = new EncuestaDal())
             {
-               encuestaDal.InsertEncuestaProgramacion(prg);
+                return encuestaDal.GetListaitemPreguntaCodigo(CodigoProgramacion);
             }
         }
     }

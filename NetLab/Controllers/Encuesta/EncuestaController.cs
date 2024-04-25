@@ -137,14 +137,27 @@ namespace NetLab.Controllers.Encuesta
             return evalua.IdEvaluacion;
         }
 
-        public ActionResult ProgramacionComision(string fechaDesde, string fechaHasta)
+        public ActionResult Programacion(string fechaDesde, string fechaHasta)
         {
             DateTime _fechaDesde = (fechaDesde == null) ? DateTime.Now.AddDays(-1) : Convert.ToDateTime(fechaDesde);
             DateTime _fechaHasta = (fechaHasta == null) ? DateTime.Now : Convert.ToDateTime(fechaHasta);
             var encuestaBl = new EncuestaBl();
-            var listaProgramacion = new List<Comision>();
-            listaProgramacion = encuestaBl.ListaProgramacionComision(_fechaDesde, _fechaHasta);
+            var listaProgramacion = new List<Programacion>();
+            listaProgramacion = encuestaBl.ListaProgramacion(_fechaDesde, _fechaHasta);
             return View(listaProgramacion);
+        }
+
+        [HttpPost]
+        public int GrabarProgramacion(Programacion prg)
+        {
+            var encuestaBl = new EncuestaBl();
+            prg.IdUsuarioRegistro = Logueado.idUsuario;
+            return encuestaBl.InsertEncuestaProgramacion(prg);
+        }
+
+        public ActionResult GeneraProgramacion()
+        {
+            return View();
         }
 
         public JsonResult GetListaUsuariosEncuesta(string Prefix)
@@ -155,19 +168,16 @@ namespace NetLab.Controllers.Encuesta
             return Json(usuarioList, JsonRequestBehavior.AllowGet);
         }
 
+        
 
-        public ActionResult GeneraProgramacion()
-        {
-            return View();
-        }
+        
 
-
-        [HttpPost]
-        public void GrabarProgramacion(Programacion prg)
+        public ActionResult ConfiguraPregunta(string CodigoProgramacion)
         {
             var encuestaBl = new EncuestaBl();
-            prg.IdUsuarioRegistro = Logueado.idUsuario;
-            encuestaBl.InsertEncuestaProgramacion(prg);
+            var listaPreguntas = new List<ProgramacionPregunta>();
+            listaPreguntas = encuestaBl.GetListaitemPreguntaCodigo(CodigoProgramacion);
+            return View(listaPreguntas);
         }
     }
 }
