@@ -72,9 +72,7 @@
                     @Html.DisplayFor(modelItem => item.FechaRegistro)
                 </td>
                 <td>
-                    <button class="btn btn-default btn-block fa fa-user" id="btnAgregarUsuario"
-                            href="@Url.Action("ProgramacionUsuario", "Encuesta")" data-IdProgramacion="@item.IdProgramacion" 
-                            data-Establecimiento="@item.Establecimiento" data-IdEstablecimiento="@item.IdEstablecimiento"></button>
+                    <a href="@Url.Action("ProgramacionUsuario", "Encuesta", new { @item.IdProgramacion,@item.Establecimiento })" class="btn btn-default btn-block fa fa-user-plus"></a>
                 </td>
             </tr>
         }

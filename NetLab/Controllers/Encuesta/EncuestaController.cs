@@ -155,9 +155,22 @@ namespace NetLab.Controllers.Encuesta
             return encuestaBl.InsertEncuestaProgramacion(prg);
         }
 
-        public ActionResult GeneraProgramacion()
+        public ActionResult ProgramacionUsuario(int IdProgramacion, string Establecimiento)
         {
-            return View();
+            var encuestaBl = new EncuestaBl();
+            var listPrgUsuario = new List<ProgramacionUsuario>();
+            listPrgUsuario = encuestaBl.ListaProgramacionUsuario(IdProgramacion);
+            ViewBag.IdProgramacion = IdProgramacion;
+            ViewBag.Establecimiento = Establecimiento;
+            return View(listPrgUsuario);
+        }
+
+        [HttpPost]
+        public int GrabarProgramacionUsuario(ProgramacionUsuario prgUser)
+        {
+            var encuestaBl = new EncuestaBl();
+            prgUser.IdUsuarioRegistro = Logueado.idUsuario;
+            return encuestaBl.InsertEncuestaProgramacionUsuario(prgUser);
         }
 
         public JsonResult GetListaUsuariosEncuesta(string Prefix)
@@ -167,17 +180,19 @@ namespace NetLab.Controllers.Encuesta
             //var usuarioEnumerable = usuarioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower()));
             return Json(usuarioList, JsonRequestBehavior.AllowGet);
         }
-
-        
-
-        
-
-        public ActionResult ConfiguraPregunta(string CodigoProgramacion)
+          
+        public ActionResult ConfiguraPregunta(int IdProgramacion, int IdUsuarioResponsable, string Usuario)
         {
             var encuestaBl = new EncuestaBl();
             var listaPreguntas = new List<ProgramacionPregunta>();
-            listaPreguntas = encuestaBl.GetListaitemPreguntaCodigo(CodigoProgramacion);
+            listaPreguntas = encuestaBl.GetListaitemPreguntaPorUsuario(IdProgramacion, IdUsuarioResponsable);
+            ViewBag.usuario = Usuario;
             return View(listaPreguntas);
+        }
+
+        public void GrabarConfiguracionPregunta(List<ProgramacionPregunta> cp)
+        {
+
         }
     }
 }

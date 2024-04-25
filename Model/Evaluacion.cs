@@ -106,37 +106,32 @@ namespace Model
 	}
 
 	[Serializable]
-	public class Comision
+	public class ProgramacionUsuario
 	{
-		public string CodigoProgramacion { get; set; }
-		public string Departamento { get; set; }
-		public string Establecimiento { get; set; }
-		public string _usuarios { get; set; }
-		public int estado { get; set; }
-		public DateTime FechaRegistro { get; set; }
-	}
-
-	[Serializable]
-	public class UsuarioProgramacion
-	{
+		public int IdProgramacion { get; set; }
 		public int IdUsuarioResponsable { get; set; }
+		public string Usuario { get; set; }
+		public string documentoIdentidad { get; set; }
+		public string login { get; set; }
 		public string Rol { get; set; }
 		public int ItemInicio { get; set; }
 		public int ItemFin { get; set; }
+		public int estado { get; set; }
+		public DateTime FechaRegistro { get; set; }
+		public int IdUsuarioRegistro { get; set; }
+		public DateTime FechaEdicion { get; set; }
+		public int IdUsuarioEdicion { get; set; }
 	}
 
 	[Serializable]
 	public class ProgramacionPregunta
     {
 		public int IdProgramacion { get; set; }
-		public string CodigoProgramacion { get; set; }
 		public int IdUsuarioResponsable { get; set; }
-		public string Usuario { get; set; }
-		public string rol { get; set; }
 		public int IdPregunta { get; set; }
 		public int itemPregunta { get; set; }
 		public string NombrePregunta { get; set; }
-		public string Establecimiento { get; set; }
 		public Boolean Obligatorio { get; set; }
+		public Boolean Visible { get; set; }
 	}
 }

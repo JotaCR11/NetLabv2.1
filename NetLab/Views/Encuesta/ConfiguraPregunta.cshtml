@@ -3,31 +3,62 @@
 @{
     ViewBag.Title = "ConfiguraPregunta";
     Layout = "~/Views/Shared/_Layout.cshtml";
-    int idUsuario = 0;
 }
 
 <fieldset class="default">
-    <legend class="default">Generar Configuración de Preguntas</legend>
+    <legend class="default">Configuración de Preguntas</legend>
     <div class="container">
         <div class="row">
-            <span><b>@Model.FirstOrDefault().Establecimiento </b></span>
+            <span>Usuario: <b>@ViewBag.usuario </b></span>
         </div>
     </div>
     <br />
     <div class="row">
-        @foreach (var item in Model)
-        {
-            if (idUsuario != item.IdUsuarioResponsable)
+        <table class="table table-responsive table-bordered" id="dtConfPregunta">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Pregunta</th>
+                    <th>
+                        Obligatorio
+                    </th>
+                    <th>
+                        Visible
+                    </th>
+                </tr>
+            </thead>
+
+            @foreach (var item in Model)
             {
-                <span><b>@item.Usuario</b></span>
-                <br />
-                <table class="table table-responsive table-bordered">
-
-                </table>
+                <tr>
+                    <td style="display:none">
+                        @Html.DisplayFor(modelItem => item.IdPregunta)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.itemPregunta)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombrePregunta)
+                    </td>
+                    <td align="center">
+                        @Html.CheckBoxFor(modelItem => item.Obligatorio)
+                    </td>
+                    <td align="center">
+                        @Html.CheckBoxFor(modelItem => item.Visible)
+                    </td>
+                </tr>
             }
+        </table>
+    </div><br />
+    <div class="form-group">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-5">
+            <button type="button" class="btn btn-primary" id="btnGrabarConfPreg">Grabar</button>
+            <a class="btn btn-default" href="javascript:window.history.back();">&laquo; Retroceder</a>
+        </div>
+    </div><br /><br />
 
-            idUsuario = item.IdUsuarioResponsable;
-        }
-
-    </div>
 </fieldset>
+
+@section Scripts{
+    <script src="~/Scripts/App/Encuesta/Evaluacion.js"></script>
+}

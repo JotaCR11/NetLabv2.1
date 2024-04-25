@@ -304,26 +304,14 @@ $('#btnGenerarProgramacion').click(function (e) {
     });
 });
 
-
-
-
-
-
-var usuarioList = [];
-
 $("#btnAgregar").click(function (e) {
-    var contenido = '';
-    var IdEstablecimiento = $('#idEstablecimiento').val();
+    var IdProgramacion = $('#IdProgramacion').val();
     var IdUsuario = $('#IdUsuario').val();
     var Usuario = $('#Usuario').val();
     var rol = $('#rol').val();
     var IdItem = $('#IdItem').val();
     var IdItemF = $('#IdItemF').val();
     var mensaje = '';
-
-    if (IdEstablecimiento == '' || IdEstablecimiento == 0) {
-        mensaje = 'Debe seleccionar un Laboratorio.' + '\n';
-    }
 
     if (IdUsuario == '') {
         mensaje += 'Debe seleccionar un usuario.' + '\n';
@@ -346,43 +334,35 @@ $("#btnAgregar").click(function (e) {
         mensaje += 'Pregunta de inicio debe ser menor o igual a la pregunta final' + '\n';
     }
 
-    if (usuarioList.length > 0) {
-        for (var i = 0; i < usuarioList.length; i++) {
-            if (IdUsuario == usuarioList[i].IdUsuarioResponsable ) {
-                mensaje += 'Ya agregó a este usuario.' + '\n';
-            }
-            
-        }
-    }
-
     if (mensaje != '') {
         alert(mensaje);
         return false;
     }
     else {
-        contenido += '<tr id="'+IdUsuario+'">';
-        contenido += '<td>' + Usuario + '</td>';
-        contenido += '<td>' + rol + '</td>';
-        contenido += '<td>' + IdItem + '</td>';
-        contenido += '<td>' + IdItemF + '</td>';
-        contenido += '<td><button onclick="fnEliminar('+IdUsuario+')" class="btn btn-default btn-block fa fa-trash confirmDialog"></button></td>';
-        contenido += '</tr>';
-        $("#divTable").css("display", "block");
-        $("#DetalleUsuarios").append(contenido);
-        document.getElementById("CodigoUnico").readOnly = true;
-        $('#Usuario').val('');
-        $('#rol').val('');
-        $('#IdItem').val(parseInt(IdItemF)+1);
-        $('#IdItemF').val('');
-
-        usuarioList.push({
+        const prgUser = {
+            IdProgramacion: IdProgramacion,
             IdUsuarioResponsable: IdUsuario,
             Rol: rol,
-            ItemInicio: parseInt(IdItem),
-            ItemFin: parseInt(IdItemF)
+            ItemInicio: IdItem,
+            ItemFin: IdItemF
+        }
+
+        $.ajax({
+            url: URL_BASE + "Encuesta/GrabarProgramacionUsuario",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(prgUser),
+            success: function (response) {
+                if (response == 1) {
+                    alert("Se registró la programación del usuario de manera exitosa.");
+                    Cargar();
+                }
+                else {
+                    alert("Error en el registro.");
+                }
+            }
         });
         $("#Usuario").focus();
-        console.log(usuarioList);
     }
 })
 
@@ -432,5 +412,9 @@ $("#btnGenerar").click(function (e) {
             }
         }
     });
+});
+
+$("#btnGrabarConfPreg").click(function (e) {
+
 });
 

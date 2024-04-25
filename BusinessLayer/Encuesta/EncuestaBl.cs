@@ -172,7 +172,6 @@ namespace BusinessLayer.Encuesta
             return result;
         }
 
-
         public List<Usuario> GetListaUsuariosEncuesta(string texto)
         {
             using (var encuestaDal = new EncuestaDal())
@@ -181,13 +180,37 @@ namespace BusinessLayer.Encuesta
             }
         }
 
-        
+        public int InsertEncuestaProgramacionUsuario(ProgramacionUsuario prgUser)
+        {
+            int result = 0;
+            using (var encuestaDal = new EncuestaDal())
+            {
+                try
+                {
+                    encuestaDal.InsertEncuestaProgramacionUsuario(prgUser);
+                    result = 1;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return result;
+        }
 
-        public List<ProgramacionPregunta> GetListaitemPreguntaCodigo(string CodigoProgramacion)
+        public List<ProgramacionUsuario> ListaProgramacionUsuario(int IdProgramacion)
         {
             using (var encuestaDal = new EncuestaDal())
             {
-                return encuestaDal.GetListaitemPreguntaCodigo(CodigoProgramacion);
+                return encuestaDal.ListaProgramacionUsuario(IdProgramacion);
+            }
+        }
+
+        public List<ProgramacionPregunta> GetListaitemPreguntaPorUsuario(int IdProgramacion, int IdUsuarioResponsable)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.GetListaitemPreguntaPorUsuario(IdProgramacion, IdUsuarioResponsable);
             }
         }
     }
