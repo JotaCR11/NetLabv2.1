@@ -271,6 +271,15 @@ $("#btnEditar").click(function (e) {
 
 });
 
+$('#btnBuscarProgramacion').click(function (e) {
+    e.preventDefault();
+    var _fechaDesde = $('#datepickerDesde').val();
+    var _fechaHasta = $('#datepickerHasta').val();
+
+    window.location = URL_BASE + "Encuesta/Programacion?fechaDesde=" + _fechaDesde + "&fechaHasta=" + _fechaHasta;
+});
+
+
 $('#btnGenerarProgramacion').click(function (e) {
     var IdEstablecimiento = $('#idEstablecimiento').val();
     var codigoUnico = $('#CodigoUnico').val().substring(3, 8);
@@ -303,6 +312,27 @@ $('#btnGenerarProgramacion').click(function (e) {
         }
     });
 });
+
+function Inactivar(IdProgramacion) {
+    let alerta = confirm('¿Desea inactivar la programación?');
+    if (alerta) {
+        $.ajax({
+            url: URL_BASE + "Encuesta/InactivarProgramacion",
+            type: "GET",
+            contentType: "application/json; charset=utf-8",
+            data: {IdProgramacion: IdProgramacion},
+            success: function (response) {
+                if (response == 1) {
+                    alert("Se inactivó la programación de manera exitosa.");
+                    Cargar();
+                }
+                else {
+                    alert("Error en la accion.");
+                }
+            }
+        });
+    }
+}
 
 $("#btnAgregar").click(function (e) {
     var IdProgramacion = $('#IdProgramacion').val();
@@ -366,19 +396,6 @@ $("#btnAgregar").click(function (e) {
     }
 })
 
-function fnEliminar(IdUsuario) {
-    debugger;
-    $('#' + IdUsuario).remove();
-    const index = usuarioList.findIndex(customer => customer.IdUsuarioResponsable == IdUsuario);
-    if (index != -1) {
-        usuarioList.splice(index, 1);
-        if (usuarioList.length == 0) {
-            $("#divTable").css("display", "none");
-            $('#IdItem').val(1);
-        }
-    }
-}
-
 $("#btnGenerar").click(function (e) {
     var IdEstablecimiento = $('#idEstablecimiento').val();
     var codigoUnico = $('#CodigoUnico').val().substring(3, 8);
@@ -414,7 +431,73 @@ $("#btnGenerar").click(function (e) {
     });
 });
 
-$("#btnGrabarConfPreg").click(function (e) {
+function EliminarUsuario(IdProgramacion, IdUsuarioResponsable) {
+    let alerta = confirm('¿Desea eliminar al usuario de la programación?');
+    if (alerta) {
+        $.ajax({
+            url: URL_BASE + "Encuesta/EliminarProgramacionUsuario",
+            type: "GET",
+            contentType: "application/json; charset=utf-8",
+            data: {
+                IdProgramacion: IdProgramacion,
+                IdUsuarioResponsable: IdUsuarioResponsable
+            },
+            success: function (response) {
+                if (response == 1) {
+                    alert("Se inactivó la programación de manera exitosa.");
+                    Cargar();
+                }
+                else {
+                    alert("Error en la accion.");
+                }
+            }
+        });
+    }
+}
 
+$("#btnGrabarConfPreg").click(function (e) {
+    debugger;
+    var ConfiguraPregunta = [];
+    var table = document.getElementById("dtConfPregunta");
+    var colmn = table.rows[0].cells;
+    var message = {
+        "IdPregunta": colmn[0].innerHTML,
+        "itemPregunta": colmn[1].innerHTML,
+        "NombrePregunta": colmn[2].innerHTML,
+        "Obligatorio": colmn[3].innerHTML,
+        "Visible": colmn[4].innerHTML
+    };
+    for (var i = 0, row; row = table.rows[i]; i++) {
+        col3mn = row.cells[i].innerText;
+    }
+    //for (var i = 1, row; row = table.rows[i]; i++) {
+    //    //iterate through rows
+    //    //rows would be accessed using the "row" variable assigned in the for loop
+    //    for (var j = 0, col; col = row.cells[j]; j++) {
+    //        //iterate through columns
+    //        //columns would be accessed using the "col" variable assigned in the for loop
+    //        if (j == 0) {
+    //            ConfiguraPregunta.push({
+    //                IdPregunta: myGeeks(row.cells[j].innerText)
+    //            });
+    //        }
+    //        if (j == 3) {
+    //            ConfiguraPregunta.push({
+    //                Obligatorio: row.cells[j].innerText
+    //            });
+    //        }
+    //        if (j == 4) {
+    //            ConfiguraPregunta.push({
+    //                Visible: row.cells[j].innerText
+    //            });
+    //        }
+    //    }
+    //}
+    console.log(ConfiguraPregunta);
 });
 
+//function myGeeks(str) {
+//    // Using match with regEx
+//    let matches = str.match(/(\d+)/);
+//    return matches;
+//}

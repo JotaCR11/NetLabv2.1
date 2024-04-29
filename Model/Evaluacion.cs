@@ -127,7 +127,7 @@ namespace Model
 	public class ProgramacionPregunta
     {
 		public int IdProgramacion { get; set; }
-		public int IdUsuarioResponsable { get; set; }
+		public int IdUsuarioRegistro { get; set; }
 		public int IdPregunta { get; set; }
 		public int itemPregunta { get; set; }
 		public string NombrePregunta { get; set; }

@@ -190,9 +190,23 @@ namespace NetLab.Controllers.Encuesta
             return View(listaPreguntas);
         }
 
-        public void GrabarConfiguracionPregunta(List<ProgramacionPregunta> cp)
+        public int InactivarProgramacion(int IdProgramacion)
         {
+            var encuestaBl = new EncuestaBl();
+            return encuestaBl.InactivarProgramacion(IdProgramacion,Logueado.idUsuario);
+        }
 
+        public int EliminarProgramacionUsuario(int IdProgramacion, int IdUsuarioResponsable)
+        {
+            var encuestaBl = new EncuestaBl();
+            return encuestaBl.EliminarProgramacionUsuario(IdProgramacion, IdUsuarioResponsable, Logueado.idUsuario);
+        }
+
+        [HttpPost]
+        public void GrabarConfiguracionPregunta(List<ProgramacionPregunta> ProgramacionPregunta)
+        {
+            var encuestaBl = new EncuestaBl();
+            encuestaBl.InsertEncuestaProgramacionPregunta(ProgramacionPregunta,Logueado.idUsuario);
         }
     }
 }

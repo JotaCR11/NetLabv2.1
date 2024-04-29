@@ -3,6 +3,8 @@
 @{
     ViewBag.Title = "Programacion Usuario";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    string estado = "";
+    estado = (Model.Max(x => x.ItemFin) >= 95) ? "disabled" : "";
 }
 
 <input type="hidden" id="IdProgramacion" value="@ViewBag.IdProgramacion" />
@@ -22,7 +24,7 @@
                 <span><b>Encuestador: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="Usuario" placeholder="Busque al usuario" />
+                <input class="form-control" type="text" id="Usuario" placeholder="Busque al usuario" @estado/>
                 <input hidden="hidden" id="IdUsuario" name="IdUsuario" />
             </div>
         </div><br />
@@ -31,7 +33,7 @@
                 <span><b>Rol: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                <input class="form-control" type="text" id="rol" placeholder="Ingrese rol del comisionado" />
+                <input class="form-control" type="text" id="rol" placeholder="Ingrese rol" @estado />
             </div>
         </div><br />
         <div class="row">
@@ -39,14 +41,14 @@
                 <span><b>Desde N° Item: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                <input type="number" id="IdItem" name="IdItem" min="1" max="95" value="@Model.Max(x=>x.ItemFin + 1)" readonly />
+                <input type="number" id="IdItem" name="IdItem" min="1" max="95" value="@Model.Max(x=>x.ItemFin + 1)" readonly @estado />
                 <span> al </span>
-                <input type="number" id="IdItemF" name="IdItemF" min="1" max="95" />
+                <input type="number" id="IdItemF" name="IdItemF" min="1" max="95" @estado />
             </div>
         </div><br />
         <div class="form-group">
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
-                <button type="button" class="btn btn-primary" id="btnAgregar">Agregar</button>
+                <button type="button" class="btn btn-primary" id="btnAgregar" @estado>Agregar</button>
             </div>
         </div><br /><br />
     </div>
@@ -63,7 +65,8 @@
                 <th>Rol</th>
                 <th>Item Inicio</th>
                 <th>Item Fin</th>
-                <th></th>
+                <th>Configuracion</th>
+                <th>Eliminar</th>
             </tr>
         </thead>
 
@@ -90,6 +93,9 @@
                 </td>
                 <td>
                     <a href="@Url.Action("ConfiguraPregunta", "Encuesta", new { @item.IdProgramacion,@item.IdUsuarioResponsable,@item.Usuario })" class="btn btn-default btn-block fa fa-gear"></a>
+                </td>
+                <td>
+                    <button type="button" class="btn btn-default btn-block fa fa-trash" onclick="EliminarUsuario(@item.IdProgramacion,@item.IdUsuarioResponsable)"></button>
                 </td>
             </tr>
         }

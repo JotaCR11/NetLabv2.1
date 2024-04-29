@@ -27,10 +27,6 @@
         <div class="form-group">
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
                 <button class="btn btn-primary" id="btnBuscarProgramacion" value="Buscar"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
-                @*<a href="@Url.Action("GeneraProgramacion", "Encuesta", new { })" class="btn btn-primary">
-                    <span class="fa fa-user-plus" aria-hidden="true"></span>
-                    Generar Programacion
-                </a>*@
                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#GeneraProgramacion">
                     <span class="fa fa-user-plus"></span> Generar Programacion
                 </button>
@@ -49,7 +45,8 @@
                 <th>Establecimiento</th>
                 <th>Estado</th>
                 <th>Fecha</th>
-                <th></th>
+                <th>Usuario</th>
+                <th>Inactivar</th>
             </tr>
         </thead>
 
@@ -66,13 +63,31 @@
                     @Html.DisplayFor(modelItem => item.Establecimiento)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.estado)
+                    @if (item.estado == 0)
+                    {
+                        <span style="color:red"><b>Inactivo</b></span>
+                    }
+                    else if (item.estado == 1)
+                    {
+                        <span style="color:darkseagreen"><i><b>En Proceso..</b></i></span>
+                    }
+                    else if (item.estado == 2)
+                    {
+                        <span style="color:blue"><b>Concluido</b></span>
+                    }
+                    else
+                    {
+                        <span style="color:blue"><b>Encuesta culminada</b></span>
+                    }
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.FechaRegistro)
                 </td>
                 <td>
                     <a href="@Url.Action("ProgramacionUsuario", "Encuesta", new { @item.IdProgramacion,@item.Establecimiento })" class="btn btn-default btn-block fa fa-user-plus"></a>
+                </td>
+                <td>
+                    <button type="button" class="btn btn-default btn-block fa fa-ban" onclick="Inactivar(@item.IdProgramacion)"></button>
                 </td>
             </tr>
         }
@@ -93,7 +108,7 @@
                 <div class="ui-autocomplete col-xs-12 col-sm-12 col-md-12 col-lg-3">
                     <span><b>Laboratorio de Referencia DIRESA / GERESA / DIRIS: </b></span>
                 </div>
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-9">
                     <input class="form-control" type="text" id="CodigoUnico" placeholder="Busque el Laboratorio" />
                     <input hidden="hidden" id="idEstablecimiento" name="idEstablecimiento" />
                 </div>

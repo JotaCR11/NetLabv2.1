@@ -213,5 +213,63 @@ namespace BusinessLayer.Encuesta
                 return encuestaDal.GetListaitemPreguntaPorUsuario(IdProgramacion, IdUsuarioResponsable);
             }
         }
+
+        public int InactivarProgramacion(int IdProgramacion, int IdUsuarioEdicion)
+        {
+            int result = 0;
+            using (var encuestaDal = new EncuestaDal())
+            {
+                try
+                {
+                    encuestaDal.InactivarProgramacion(IdProgramacion, IdUsuarioEdicion);
+                    result = 1;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return result;
+        }
+
+        public int EliminarProgramacionUsuario(int IdProgramacion, int IdUsuarioResponsable, int IdUsuarioEdicion)
+        {
+            int result = 0;
+            using (var encuestaDal = new EncuestaDal())
+            {
+                try
+                {
+                    encuestaDal.EliminarProgramacionUsuario(IdProgramacion, IdUsuarioResponsable, IdUsuarioEdicion);
+                    result = 1;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return result;
+        }
+
+        public int InsertEncuestaProgramacionPregunta(List<ProgramacionPregunta> ProgramacionPregunta, int IdUsuario)
+        {
+            int result = 0;
+            using (var encuestaDal = new EncuestaDal())
+            {
+                try
+                {
+                    for (int i = 0; i < ProgramacionPregunta.Count; i++)
+                    {
+                        ProgramacionPregunta[i].IdUsuarioRegistro = IdUsuario;
+                        encuestaDal.InsertEncuestaProgramacionPregunta(ProgramacionPregunta[i]);
+                    }
+                    result = 1;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return result;
+        }
     }
 }

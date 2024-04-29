@@ -333,5 +333,32 @@ namespace DataLayer.Encuesta
                 Visible = true
             }).ToList();
         }
+
+        public void InactivarProgramacion(int IdProgramacion, int IdUsuarioEdicion)
+        {
+            var objCommand = GetSqlCommand("pNLU_InactivarProgramacion");
+            InputParameterAdd.Int(objCommand, "IdProgramacion", IdProgramacion);
+            InputParameterAdd.Int(objCommand, "IdUsuarioEdicion", IdUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+        }
+        public void EliminarProgramacionUsuario(int IdProgramacion, int IdUsuarioResponsable, int IdUsuarioEdicion)
+        {
+            var objCommand = GetSqlCommand("pNLU_EliminarProgramacionUsuario");
+            InputParameterAdd.Int(objCommand, "IdProgramacion", IdProgramacion);
+            InputParameterAdd.Int(objCommand, "IdUsuarioResponsable", @IdUsuarioResponsable);
+            InputParameterAdd.Int(objCommand, "IdUsuarioEdicion", IdUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+        }
+
+        public int InsertEncuestaProgramacionPregunta(ProgramacionPregunta ProgramacionPregunta)
+        {
+            var objCommand = GetSqlCommand("pNLI_EncuestaProgramacionPregunta");
+            InputParameterAdd.Int(objCommand, "IdProgramacion", ProgramacionPregunta.IdProgramacion);
+            InputParameterAdd.Int(objCommand, "IdPregunta", ProgramacionPregunta.IdPregunta);
+            InputParameterAdd.Bit(objCommand, "Obligatorio", ProgramacionPregunta.Obligatorio);
+            InputParameterAdd.Bit(objCommand, "Visible", ProgramacionPregunta.Visible);
+            InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", ProgramacionPregunta.IdUsuarioRegistro);
+            return ExecuteEscalar(objCommand);
+        }
     }
 }
