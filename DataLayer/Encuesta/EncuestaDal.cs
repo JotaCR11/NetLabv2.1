@@ -329,8 +329,8 @@ namespace DataLayer.Encuesta
                 IdPregunta = Converter.GetInt(row, "IdPregunta"),
                 itemPregunta = Converter.GetInt(row, "ItemPregunta"),
                 NombrePregunta = Converter.GetString(row, "NombrePregunta"),
-                Obligatorio = true,
-                Visible = true
+                Obligatorio = Converter.GetBool(row, "Obligatorio"),
+                Visible = Converter.GetBool(row, "Visible")
             }).ToList();
         }
 
@@ -353,6 +353,7 @@ namespace DataLayer.Encuesta
         public int InsertEncuestaProgramacionPregunta(ProgramacionPregunta ProgramacionPregunta)
         {
             var objCommand = GetSqlCommand("pNLI_EncuestaProgramacionPregunta");
+            InputParameterAdd.Int(objCommand, "IdProgramacion", ProgramacionPregunta.IdProgramacion);
             InputParameterAdd.Int(objCommand, "IdProgramacion", ProgramacionPregunta.IdProgramacion);
             InputParameterAdd.Int(objCommand, "IdPregunta", ProgramacionPregunta.IdPregunta);
             InputParameterAdd.Bit(objCommand, "Obligatorio", ProgramacionPregunta.Obligatorio);

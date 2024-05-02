@@ -40,7 +40,8 @@
                     </tr>
                     @Html.HiddenFor(modelItem => Model[i].IdPregunta)
                     @Html.HiddenFor(modelItem => Model[i].IdProgramacion)
-                 }
+                    @Html.HiddenFor(modelItem => Model[i].IdUsuarioResponsable)
+                }
             </table>
         </div><br />
         <div class="form-group" style="align-content:center">
