@@ -1,4 +1,5 @@
 ﻿using BusinessLayer;
+using DocumentFormat.OpenXml.Drawing.Charts;
 using Model;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -170,6 +171,97 @@ namespace NetLab.Extensions.Request
             catch (Exception ex)
             {
                 throw ex;
+            }
+        }
+        static HttpResponseMessage MainAsyncSIGTB(ResultadoPacienteTBC data, string Token)
+        {
+            try
+            {
+                using (var client = new HttpClient())
+                {
+                    System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
+                    string uribase = ConfigurationManager.AppSettings["RegistrarPruebaUriBaseSIGTB"].ToString();
+                    string requesturi = ConfigurationManager.AppSettings["RegistrarPruebaRequestUriSIGTB"].ToString();
+                    client.BaseAddress = new Uri(uribase);
+                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Token);
+                    client.DefaultRequestHeaders.Add("ipclient", "110.110.12.1783");
+                    client.DefaultRequestHeaders.Add("username", "usr_ins_sigtb");
+
+
+                    var payload = JsonConvert.SerializeObject(data);
+                    StringContent c = new StringContent(payload, Encoding.UTF8, "application/json");
+                    var result = client.PostAsJsonAsync(requesturi, c);
+                    var resultContent = result.Result;
+                    return resultContent;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        public string EnviarResultadosSIGTB(ResultadoPacienteTBC xResultadoPacienteTBC)
+        {
+            string Token = generartokenSIGTB();
+            if (!string.IsNullOrEmpty(Token))
+            {
+                var response = MainAsyncSIGTB(xResultadoPacienteTBC, Token);
+                if (response.IsSuccessStatusCode)
+                {
+                    string resultContent = response.Content.ReadAsStringAsync().Result;
+                    //ESTA RETORNANDO VACIO
+                    //var jsonobj = JsonConvert.DeserializeObject<RespuestaObj>(resultContent);
+                    //if (string.IsNullOrWhiteSpace(jsonobj.Cod_Respuesta) && string.IsNullOrWhiteSpace(jsonobj.Des_Respuesta))
+                    //{
+                    //    return "Error en Registro - retorna objeto vacio";
+                    //}
+                    //else
+                    //{
+                    return string.Empty;
+                    //}
+                }
+                else
+                {
+                    return "Error en Registro - no exitoso";
+                }
+            }
+            return null; 
+        }
+        public string generartokenSIGTB()
+        {
+            try
+            {
+                string URL = ConfigurationManager.AppSettings["URLGenerarTokenSITB"].ToString();
+                string authorizationHeader = ConfigurationManager.AppSettings["GenerateTokenAuthorizationHeaderSIGTB"].ToString();
+                string token = string.Empty;
+                //string URL = "https://apimanager.minsa.gob.pe:8243/token";
+                HttpClient client = new HttpClient();
+                var parameters = new Dictionary<string, string>();
+                parameters.Add("username", "usr_ins_sigtb");
+                parameters.Add("password", "M1ns4$20241n5");
+                parameters.Add("grant_type", "password");
+                string urlParameters = "?username=usr_ins_sigtb&password=M1ns4$20241n5&grant_type=password";
+
+                client.BaseAddress = new Uri(URL);
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", authorizationHeader);
+                ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+                HttpResponseMessage response = client.PostAsync(urlParameters, new FormUrlEncodedContent(parameters)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+
+                    string resultContent = response.Content.ReadAsStringAsync().Result;
+                    var jsonobj = JsonConvert.DeserializeObject<TokenObj>(resultContent);
+                    token = jsonobj.Access_Token;
+                }
+
+                return token;
+            }
+            catch (Exception ex)
+            {
+                //throw ex;
+                return string.Empty;
             }
         }
     }

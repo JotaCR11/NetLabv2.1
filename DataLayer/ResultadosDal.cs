@@ -498,6 +498,41 @@ namespace DataLayer
 
             return val;
         }
+
+        public List<PacienteMuestraTBCtotal> ResultadoPacienteSIGTB(Guid idOrdenExamen)
+        {
+            var list = new List<PacienteMuestraTBCtotal>();
+            var objCommand = GetSqlCommand("Interoperabilidad.InterfazSIGTB_OrdenExamen");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            
+            DataTable dataTable = Execute(objCommand);
+            foreach (DataRow row in dataTable.Rows)
+            {
+                var resultados = new PacienteMuestraTBCtotal();
+                resultados.codigo_establecimiento = Converter.GetString(row, "codigo_establecimiento");
+                resultados.nombre_establecimiento = Converter.GetString(row, "Establecimiento");
+                resultados.codigo_establecimiento_origen = Converter.GetString(row, "codigo_establecimiento_origen");
+                resultados.nombre_establecimiento_origen = Converter.GetString(row, "nombre_establecimiento_origen");
+                resultados.codigo_diagnostico = "";
+                resultados.codigo_tipo_muestra = Converter.GetString(row, "codigo_tipo_muestra_procesada");
+                resultados.nombre_tipo_muestra_secundaria = Converter.GetString(row, "tipoMuestraSecundaria");
+                resultados.nombre_tipo_muestra = Converter.GetString(row, "nombre_tipo_muestra_procesada");
+                resultados.codigo_muestra = Converter.GetString(row, "codigo_muestra");
+                resultados.fecha_muestra = Converter.GetString(row, "fecha_muestra");
+                resultados.estado_muestra = Converter.GetString(row, "estado_muestra");
+                resultados.decripcion_rechazo_muestra = Converter.GetString(row, "decripcion_rechazo_muestra");
+                resultados.fecha_rechazo_muestra = Converter.GetString(row, "fecha_rechazo_muestra");
+                resultados.nombre_metodo = Converter.GetString(row, "nombre_metodo");
+                resultados.estado_examen = Converter.GetString(row, "estado_examen");
+                resultados.fecha_resultado = Converter.GetString(row, "fechaResultado");
+                resultados.codigo_tipo_examen = Converter.GetString(row, "cpt");
+                resultados.codigo = Converter.GetString(row, "codigo");
+                resultados.descripcion = Converter.GetString(row, "descripcion");
+                resultados.resultado = Converter.GetString(row, "Resultado");
+                list.Add(resultados);
+            }
+            return list;
+        }
     }
 
 }
