@@ -64,11 +64,12 @@ namespace DataLayer
             return dataTable.Rows.Count > 0;
         }
 
-        public List<OrdenSolicitante> GetListaSOlicitante(string textoBusqueda)
+        public List<OrdenSolicitante> GetListaSolicitante(string textoBusqueda, int idEstablecimientoOrigen)
         {
             List<OrdenSolicitante> result = new List<OrdenSolicitante>();
             var objCommand = GetSqlCommand("pNLS_Solicitantes");
             InputParameterAdd.Varchar(objCommand, "textoBusqueda", textoBusqueda);
+            InputParameterAdd.Int(objCommand, "idEstablecimientoOrigen", idEstablecimientoOrigen);
             DataTable dataTable = Execute(objCommand);
 
             foreach (DataRow row in dataTable.Rows)

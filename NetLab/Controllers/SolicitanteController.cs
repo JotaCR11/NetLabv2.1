@@ -99,13 +99,23 @@ namespace NetLab.Controllers
             return resultado;
         }
 
-        public JsonResult GetSolicitantes2(string Prefix)
+        public JsonResult GetSolicitantes2(string Prefix, string idEstablecimientoOrigen = "")
         {
             //var data = Request.Params["data[q]"];
 
             List<OrdenSolicitante> solicitantes = new List<OrdenSolicitante>();
             SolicitanteBl solicitanteBL = new SolicitanteBl();
-            solicitantes = solicitanteBL.GetListaSolicitante(Prefix);
+            var dato = idEstablecimientoOrigen;
+
+            if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
+            {
+                solicitantes = solicitanteBL.GetListaSolicitante(Prefix, String.IsNullOrEmpty(dato)? 0: int.Parse(dato));
+            }
+            else
+            {
+                solicitantes = solicitanteBL.GetListaSolicitante(Prefix, 0);
+            }
+            
 
             //var resultado = "{\"q\":\"" + data + "\",\"results\":[";
 

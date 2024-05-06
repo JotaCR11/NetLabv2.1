@@ -195,7 +195,7 @@ namespace Model
     }
 
     [Serializable]
-    public class ResultadosINS
+    public class ResultadosINS_SIGTB
     {
         public string FechaObtencionMuestra { get; set; }
         public string FechaRecepcionINS { get; set; }
@@ -210,5 +210,90 @@ namespace Model
         public string Examen { get; set; }
         public string Resultado { get; set; }
         public string Estado { get; set; }
+    }
+    [Serializable]
+    public class PacienteMuestraTBCtotal
+    {
+        public string codigo_establecimiento { get; set; }
+        public string nombre_establecimiento { get; set; }
+        public string codigo_establecimiento_origen { get; set; }
+        public string nombre_establecimiento_origen { get; set; }
+        public string codigo_diagnostico { get; set; }
+        public string codigo_tipo_muestra { get; set; }
+        public string nombre_tipo_muestra { get; set; }
+        public string codigo_muestra { get; set; }
+        public string fecha_muestra { get; set; }
+        public string estado_muestra { get; set; }
+        public string decripcion_rechazo_muestra { get; set; }
+        public string fecha_rechazo_muestra { get; set; }
+        public string nombre_metodo { get; set; }
+        public string codigo_tipo_examen { get; set; }
+        public string estado_examen { get; set; }
+        public string fecha_resultado { get; set; }
+        public string codigo { get; set; }
+        public string descripcion { get; set; }
+        public string resultado { get; set; }
+        public string nombre_tipo_muestra_secundaria { get; set; }
+    }
+    [Serializable]
+    public class ResultadoPacienteTBC
+    {
+        public string numero_solicitud { get; set; }
+        public string estado_solicitud { get; set; }
+        public List<PacienteMuestraTBC> muestra_paciente { get; set; }
+        public Error validacion { get; set; }
+        public ResultadoPacienteTBC()
+        {
+            muestra_paciente = new List<PacienteMuestraTBC>();
+            validacion = new Error();
+        }
+    }
+    [Serializable]
+    public class PacienteMuestraTBC
+    {
+        public string codigo_establecimiento { get; set; }
+        public string nombre_establecimiento { get; set; }
+        public string codigo_diagnostico { get; set; }
+        public string codigo_tipo_muestra { get; set; }
+        public string codigo_muestra { get; set; }
+        public string nombre_tipo_muestra { get; set; }
+        public string fecha_muestra { get; set; }
+        public string estado_muestra { get; set; }
+        public string decripcion_rechazo_muestra { get; set; }
+        public string fecha_rechazo_muestra { get; set; }
+        public string nombre_metodo { get; set; }
+        public string codigo_tipo_examen { get; set; }
+        public string estado_examen { get; set; }
+        public string fecha_resultado { get; set; }
+        public string nombre_tipo_muestra_secundaria { get; set; }
+        public string codigo_establecimiento_origen { get; set; }
+        public string nombre_establecimiento_origen { get; set; }
+        public List<datoResultado> lista_resultado { get; set; }
+        public PacienteMuestraTBC()
+        {
+            lista_resultado = new List<datoResultado>();
+        }
+    }
+    [Serializable]
+    public class datoResultado
+    {
+        public string codigo { get; set; }
+        public string descripcion { get; set; }
+        public string resultado { get; set; }
+    }
+    [Serializable]
+    public class Error
+    {
+        public int codigoerror { get; set; }
+        public string descripcion { get; set; }
+        public string nombrevariable { get; set; }
+        public string valor { get; set; }
+        public Error()
+        {
+            codigoerror = 0;
+            descripcion = string.Empty;
+            nombrevariable = string.Empty;
+            valor = string.Empty;
+        }
     }
 }

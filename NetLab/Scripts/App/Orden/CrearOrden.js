@@ -22,7 +22,7 @@
                 type: "POST",
                 dataType: "json",
                 contentType: "application/json; charset=utf-8",
-                data: "{ 'prefix': '" + request.term + "' }",
+                data: "{ 'prefix': '" + request.term + "'," + "'idEstablecimientoOrigen': '" + $("#hddDatoEESSOrigen").val() + "' }",
                 success: function (data) {
                     response($.map(data, function (item) {
                         return { label: item.text, value: item.id };
