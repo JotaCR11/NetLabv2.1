@@ -484,12 +484,12 @@ namespace NetLab.Controllers
 
                 var ordenResultadoAnalito = ordenBl.GetOrdenResultadoAnalito(ordenExamen[i]);
 
-                var lista = new List<OrdenResultadoAnalito>();
+                var lista = new List<Model.OrdenResultadoAnalito>();
                 foreach (var item in deserializedObject.GroupBy(x => x.IdOrdenResultadoAnalito))
                 {
                     string serializedObject = JsonConvert.SerializeObject(item.ToList());
 
-                    var analito = new OrdenResultadoAnalito
+                    var analito = new Model.OrdenResultadoAnalito
                     {
                         idOrdenResultadoAnalisis = item.Key,
                         resultado = serializedObject,
@@ -520,14 +520,14 @@ namespace NetLab.Controllers
 
                 ordenBl.RegistrarResultadosOrdenAnalito(lista, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
 
-                var detalle = new List<OrdenResultadoAnalito>();
-                OrdenResultadoAnalito analitoDetalle = null;
+                var detalle = new List<Model.OrdenResultadoAnalito>();
+                Model.OrdenResultadoAnalito analitoDetalle = null;
 
                 foreach (var item in resul)
                 {
                     if (item.idAnalitoCabeceraVariable != 0)
                     {
-                        analitoDetalle = new OrdenResultadoAnalito
+                        analitoDetalle = new Model.OrdenResultadoAnalito
                         {
                             idOrdenResultadoAnalisis = ordenResultadoAnalito[0],
                             idAnalisis = item.idAnalitoCabeceraVariable,
@@ -705,7 +705,7 @@ namespace NetLab.Controllers
                             }
 
                             //var data = resultadoBl.ObtenerResultadoCovidPorOrdenExamen(Guid.Parse(comentarioList[i].idOrdenExamen));
-                            var data = resultadoBl.ResultadoPacienteSIGTB(Guid.Parse(comentarioList[i].idOrdenExamen);
+                            var data = resultadoBl.ResultadoPacienteSIGTB(Guid.Parse(comentarioList[i].idOrdenExamen));
                             if (data.validacion.codigoerror == 0)
                             {
                                 corte = " Masivo - despues de ObtenerResultadoCovidPorOrden";
