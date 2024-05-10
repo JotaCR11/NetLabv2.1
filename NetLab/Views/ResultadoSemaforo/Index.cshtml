@@ -195,14 +195,17 @@
                     <td>
                         @if (item.ConColor == "1")
                         {
+                            item.ConColor = "Rojo";
                             <img src="~/img/Semaforo-Rojo.png" style="width:30px;height:30px;" />
                         }
                         else if (item.ConColor == "2")
                         {
+                            item.ConColor = "Amarillo";
                             <img src="~/img/Semaforo-Amarillo.png" style="width:30px;height:30px;" />
                         }
                         else
                         {
+                            item.ConColor = "Verde";
                             <img src="~/img/Semaforo-Verde.png" style="width:30px;height:30px;" />
                         }
                     </td>
@@ -281,16 +284,16 @@
    
     <script type="text/javascript">
 
-        $('#btnBuscar').click(function () {
+        //$('#btnBuscar').click(function () {
 
-            debugger;
-            var selectedenf = $('#idEnfermedad').val();
-            $('#hdnEnfermedad').val(selectedenf);
+        //    debugger;
+        //    var selectedenf = $('#idEnfermedad').val();
+        //    $('#hdnEnfermedad').val(selectedenf);
 
-            var selectedexa = $('#idExamen').val();
-            $('#hdnExamen').val(selectedexa);
+        //    var selectedexa = $('#idExamen').val();
+        //    $('#hdnExamen').val(selectedexa);
 
-        });
+        //});
 
 
         $('#dtSemaforo').DataTable({

@@ -165,6 +165,27 @@ namespace NetLab.Controllers
             dtExportData.Columns.Remove("FechaSiembraCultivo");
             dtExportData.Columns.Remove("Telefono");
             dtExportData.Columns.Remove("ConInstitucionOrigen");
+            dtExportData.Columns.Remove("horaColeccion");
+            dtExportData.Columns.Remove("ConTipoMuestra");
+            dtExportData.Columns.Remove("FormatoSolicitud");
+            dtExportData.Columns.Remove("TipoEESSTomaMuestra");
+            dtExportData.Columns.Remove("NombreEESSTipoMuestra");
+            dtExportData.Columns.Remove("LugarTomaMuestra");
+            dtExportData.Columns.Remove("numeroSolicitud");
+            dtExportData.Columns.Remove("DepReniecPaciente");
+            dtExportData.Columns.Remove("ProvReniecPaciente");
+            dtExportData.Columns.Remove("DistReniecPaciente");
+            dtExportData.Columns.Remove("DepActualPaciente");
+            dtExportData.Columns.Remove("ProvActualPaciente");
+            dtExportData.Columns.Remove("DistActualPaciente");
+            dtExportData.Columns.Remove("celular2");
+            dtExportData.Columns.Remove("telefono");
+            dtExportData.Columns.Remove("direccionReniec");
+            dtExportData.Columns.Remove("ConObservacion");
+            dtExportData.Columns.Remove("idOrdenResultadoAnalito");
+            dtExportData.Columns.Remove("idExamenAgrupado");
+            dtExportData.Columns.Remove("idEnfermedad");
+            dtExportData.Columns.Remove("diastranscurridos");
 
             dtExportData.TableName = "Registros";
 
@@ -205,20 +226,20 @@ namespace NetLab.Controllers
         /// Modificación: Se agregaron comentarios.
         /// </summary>
         /// <returns></returns>
-        [AllowAnonymous]
+        //[AllowAnonymous]
         public ActionResult SelectFilter(string fechaDesde, string fechaHasta, string codigoOrden, string codigoMuestra, string nroOficio, 
-           string nroDocumento, string hdnEnfermedad, string hdnExamen, string nombrePaciente, string apellidoPaciente, string apellidoPaciente2,
+           string nroDocumento, int idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaciente, string apellidoPaciente2,
             string tipoOrdenacion, string Semaforo, string esTipoDato)
         {
             int tipoConsulta = Convert.ToInt16(esTipoDato);
-            int idEnfermedad = (hdnEnfermedad == "") ? 0 : Convert.ToInt32(hdnEnfermedad);
+            //int idEnfermedad = (hdnEnfermedad == "") ? 0 : Convert.ToInt32(hdnEnfermedad);
             int tipoOrden = Convert.ToInt16(tipoOrdenacion);
             int CSemaforo = Convert.ToInt16(Semaforo);
 
             var ordenBl = new ConsultaResultadosBl();
             List<OrdenIngresarResultadoVd> ordenes = new List<OrdenIngresarResultadoVd>();
-            ordenes = ordenBl.ConsultaSemaforoResultados(tipoConsulta, EstablecimientoSeleccionado.IdEstablecimiento, fechaDesde, fechaHasta, codigoOrden, codigoMuestra, nroOficio, idEnfermedad, 
-                                                                hdnExamen, nroDocumento, nombrePaciente, apellidoPaciente, apellidoPaciente2, tipoOrden, CSemaforo, Logueado.idUsuario);
+             ordenes = ordenBl.ConsultaSemaforoResultados(tipoConsulta, EstablecimientoSeleccionado.IdEstablecimiento, fechaDesde, fechaHasta, codigoOrden, codigoMuestra, nroOficio, idEnfermedad,
+                                                                idExamen, nroDocumento, nombrePaciente, apellidoPaciente, apellidoPaciente2, tipoOrden, CSemaforo, Logueado.idUsuario);
 
             ViewBag.OrdenesList = ordenes;
             Session["CER_Ordenes"] = ordenes;

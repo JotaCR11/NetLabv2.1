@@ -1820,7 +1820,7 @@ namespace DataLayer
                                 obj.ConHoraColeccion = reader["HoraColeccion"] == DBNull.Value ? "" : reader["HoraColeccion"].ToString().Substring(0, 5);
                                 //obj.ConFechaHoraRecepcionInsROM = reader["FechaRecepcionInsRom"] == DBNull.Value ? "" : reader["FechaRecepcionInsRom"].ToString().Substring(0, 10);
                                 obj.ConFechaHoraRecepcionROM = reader["FechaRecepcionROM"] == DBNull.Value ? "" : reader["FechaRecepcionROM"].ToString().Substring(0, 10);
-                                //obj.ConHoraRecepcionROM = reader["HoraRecepcionROM"] == DBNull.Value ? "" : reader["HoraRecepcionROM"].ToString().Substring(0, 5);
+                                obj.ConHoraRecepcionROM = reader["HoraRecepcionROM"] == DBNull.Value ? "" : reader["HoraRecepcionROM"].ToString().Substring(0, 5);
                                 obj.ConFechaHoraRecepcionLAB = reader["FechaRecepcionLAB"] == DBNull.Value ? "" : reader["FechaRecepcionLAB"].ToString().Substring(0, 10);
                                 obj.ConHoraRecepcionLAB = reader["HoraRecepcionLAB"] == DBNull.Value ? "" : reader["HoraRecepcionLAB"].ToString().Substring(0, 5);
                                 obj.ConMuestraConforme = reader["MuestraConforme"] == DBNull.Value ? "" : reader["MuestraConforme"].ToString();
