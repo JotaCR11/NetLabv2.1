@@ -203,10 +203,11 @@ namespace NetLab.Controllers.Encuesta
         }
 
         [HttpPost]
-        public void GrabarConfiguracionPregunta(List<ProgramacionPregunta> ProgramacionPregunta)
+        public ActionResult GrabarConfiguracionPregunta(List<ProgramacionPregunta> ProgramacionPregunta)
         {
             var encuestaBl = new EncuestaBl();
             encuestaBl.InsertEncuestaProgramacionPregunta(ProgramacionPregunta,Logueado.idUsuario);
+            return RedirectToAction("ProgramacionUsuario", new{ IdProgramacion= ProgramacionPregunta[0].IdProgramacion, Establecimiento="" });
         }
     }
 }

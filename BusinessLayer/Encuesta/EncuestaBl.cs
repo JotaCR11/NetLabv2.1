@@ -250,11 +250,11 @@ namespace BusinessLayer.Encuesta
             return result;
         }
 
-        public int InsertEncuestaProgramacionPregunta(List<ProgramacionPregunta> ProgramacionPregunta, int IdUsuario)
+        public void InsertEncuestaProgramacionPregunta(List<ProgramacionPregunta> ProgramacionPregunta, int IdUsuario)
         {
-            int result = 0;
             using (var encuestaDal = new EncuestaDal())
             {
+                encuestaDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
                 try
                 {
                     for (int i = 0; i < ProgramacionPregunta.Count; i++)
@@ -262,14 +262,18 @@ namespace BusinessLayer.Encuesta
                         ProgramacionPregunta[i].IdUsuarioRegistro = IdUsuario;
                         encuestaDal.InsertEncuestaProgramacionPregunta(ProgramacionPregunta[i]);
                     }
-                    result = 1;
+                    encuestaDal.Commit();
                 }
                 catch (Exception ex)
                 {
+                    encuestaDal.Rollback();
                     throw ex;
                 }
+                finally
+                {
+                    encuestaDal.Dispose();
+                }
             }
-            return result;
         }
     }
 }

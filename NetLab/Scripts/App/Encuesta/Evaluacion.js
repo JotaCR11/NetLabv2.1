@@ -454,9 +454,3 @@ function EliminarUsuario(IdProgramacion, IdUsuarioResponsable) {
         });
     }
 }
-
-//$("#btnGrabarConfPreg").click(function (e) {
-//    debugger;
-    
-//    console.log(ConfiguraPregunta);
-//});

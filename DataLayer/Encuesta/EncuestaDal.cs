@@ -350,16 +350,16 @@ namespace DataLayer.Encuesta
             ExecuteNonQuery(objCommand);
         }
 
-        public int InsertEncuestaProgramacionPregunta(ProgramacionPregunta ProgramacionPregunta)
+        public void InsertEncuestaProgramacionPregunta(ProgramacionPregunta ProgramacionPregunta)
         {
             var objCommand = GetSqlCommand("pNLI_EncuestaProgramacionPregunta");
             InputParameterAdd.Int(objCommand, "IdProgramacion", ProgramacionPregunta.IdProgramacion);
-            InputParameterAdd.Int(objCommand, "IdProgramacion", ProgramacionPregunta.IdProgramacion);
+            InputParameterAdd.Int(objCommand, "IdUsuarioResponsable", ProgramacionPregunta.IdUsuarioResponsable);
             InputParameterAdd.Int(objCommand, "IdPregunta", ProgramacionPregunta.IdPregunta);
             InputParameterAdd.Bit(objCommand, "Obligatorio", ProgramacionPregunta.Obligatorio);
             InputParameterAdd.Bit(objCommand, "Visible", ProgramacionPregunta.Visible);
             InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", ProgramacionPregunta.IdUsuarioRegistro);
-            return ExecuteEscalar(objCommand);
+            ExecuteNonQuery(objCommand);
         }
     }
 }
