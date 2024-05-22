@@ -1,6 +1,7 @@
 ﻿const _modeloEvaluacion = {
     IdEvaluacion: 0,
-    IdEstablecimiento: 0,
+    //IdEstablecimiento: 0,
+    IdProgramacion: 0,
     NombreGerenteSalud: "",
     NombreResponsableLaboratorio: "",
     NombreEntrevistado: "",
@@ -16,23 +17,25 @@ const _modeloRespuesta = {
     IdPregunta: 0,
     ValorRespuesta: 0,
     Observaciones: "",
+    Obligatoro: 0,
     FileEvidencia: ""
 }
 
 $("#btnGuardar").click(function (e) {
     e.preventDefault();
-    var idEstablecimiento = $('#idEstablecimiento').val();
+    //var idEstablecimiento = $('#idEstablecimiento').val();
+    var IdProgramacion = $('#IdProgramacion').val();
     var NombreGerenteSalud = $('#NombreGerenteSalud').val();
     var NombreResponsableLaboratorio = $('#NombreResponsableLaboratorio').val();
     var NombreEntrevistado = $('#NombreEntrevistado').val();
     var CargoEntrevistado = $('#CargoEntrevistado').val();
     var Telefono = $('#Telefono').val();
     var Correo = $('#Correo').val();
-    var Establecimiento = $('#CodigoUnico').val();
-    var nombreDisa = $('#nombreDisa').val();
+    //var Establecimiento = $('#CodigoUnico').val();
+    //var nombreDisa = $('#nombreDisa').val();
 
-    if (idEstablecimiento == undefined || idEstablecimiento == '') {
-        alert("Debe seleccionar el laboratorio","Error");
+    if (IdProgramacion == undefined || IdProgramacion == '') {
+        alert("La encuesta no presenta una programación previa","Error");
         return false;
     }
     if (NombreGerenteSalud == undefined || NombreGerenteSalud == '') {
@@ -62,88 +65,127 @@ $("#btnGuardar").click(function (e) {
 
     var ValorRespuesta = '';
     var IdPregunta = '';
+    var obligatorio = '';
     var comentario = ''
     var comentarioList = [];
+    var comentarioListNoCh = [];
+    var ok = true;
 
-        $('input[type=radio]').each(function () {
-            if (this.checked) {
-                ValorRespuesta = $(this).val();
-                IdPregunta = this.id;
-                $.each(document.getElementsByClassName("observacion"), function (i, item) {
-                    if (IdPregunta == this.id) {
-                        comentario = item.value;
-                        comentarioList.push({
-                            IdPregunta: IdPregunta,
-                            ValorRespuesta: ValorRespuesta,
-                            Observaciones: item.value
-                        })
-                    }
-                });
-            }
-        });
-    const evalua = {
-        IdEvaluacion: _modeloEvaluacion.IdEvaluacion,
-        idEstablecimiento: idEstablecimiento,
-        NombreGerenteSalud: NombreGerenteSalud,
-        NombreResponsableLaboratorio: NombreResponsableLaboratorio,
-        NombreEntrevistado: NombreEntrevistado,
-        CargoEntrevistado: CargoEntrevistado,
-        Telefono: Telefono,
-        Correo: Correo,
-        respuestas: comentarioList,
-        Establecimiento: Establecimiento,
-        nombreDisa: nombreDisa
-    }
-
-    if (comentarioList.length < 95) {
-        alert("Debe responder las 95 preguntas", "Error");
-        return false;
-    }
-
-    if (_modeloEvaluacion.IdEvaluacion == 0) {
-        //fetch("/Encuesta/GrabarEvaluacionEncuesta", {
-        //    method: "POST",
-        //    headers: { "Content-Type": "application/json; charset=utf-8" },
-        //    body: JSON.stringify(evalua)
-        //}).then(response => {
-        //    return response.ok ? response.json() : Promise.reject(response)
-        //}).then(responseJson => {
-        //    //alert('Se creó la evaluacion de manera exitosa.');
-        //    jConfirm("Se creó la evaluacion de manera exitosa.", "Registro Evaluacion", function (rpta) {
-        //        if (rpta) {
-        //            fetch("/Encuesta/ResultadoEvaluacion", {
-        //                method: "POST",
-        //                headers: { "Content-Type": "application/json; charset=utf-8" },
-        //                body: JSON.stringify(evalua)
-        //            }).then(response => {
-        //                return response.ok ? response.json() : Promise.reject(response)
-        //            })
-        //        }
-        //    })
-        //});
-        $.ajax({
-            url: URL_BASE + "Encuesta/GrabarEvaluacionEncuesta",
-            type: "POST",
-            contentType: "application/json; charset=utf-8",
-            data: JSON.stringify(evalua),
-            success: function (response) {
-                if (response > 0) {
-                    alert("Se creó la evaluacion de manera exitosa.");
-                    $("#btnGuardar").css("display", "none");
-                    $("#btnNuevo").css("display", "block");
-                    console.log(evalua);
-                    console.log(JSON.stringify(evalua));
-                    $("#btnpdfhidden").attr('href', $("#btnpdfhidden").attr('href')); //+ '?evalua=' + JSON.stringify(evalua));
-                    console.log($("#btnpdfhidden").attr('href'));
-                    window.location = $("#btnpdfhidden").attr('href');
-
-                    
-                    
+    $('input[type=radio]').each(function () {
+        ValorRespuesta = $(this).val();
+        IdPregunta = this.id;
+        obligatorio = this.name.slice(5);
+        if (this.checked) {
+            $.each(document.getElementsByClassName("observacion"), function (i, item) {
+                if (IdPregunta == this.id.replace('obs', '')) {
+                    comentario = item.value;
+                    comentarioList.push({
+                        IdPregunta: IdPregunta,
+                        ValorRespuesta: ValorRespuesta,
+                        Observaciones: item.value,
+                        Obligatorio: obligatorio
+                    })
                 }
-            }
-        });
+            });
+        }
+        else {
+            $.each(document.getElementsByClassName("observacion"), function (i, item) {
+                if (IdPregunta == this.id.replace('obs', '')) {
+                    comentario = item.value;
+                    comentarioListNoCh.push({
+                        IdPregunta: IdPregunta,
+                        ValorRespuesta: ValorRespuesta,
+                        Observaciones: item.value,
+                        Obligatorio: obligatorio
+                    })
+                }
+            });
+        }
+    });
+
+    for (var i = 0; i < comentarioList.length; i++) {
+        var IdPregunta = comentarioList[i].IdPregunta;
+        comentarioListNoCh = comentarioListNoCh.filter((item) => item.IdPregunta != IdPregunta && item.Obligatorio == "True");
     }
-   
+    console.log(comentarioListNoCh);
+    if (comentarioListNoCh.length > 2) {
+        ok = false;
+    }
+
+    if (ok) {
+        const evalua = {
+            IdEvaluacion: _modeloEvaluacion.IdEvaluacion,
+            //idEstablecimiento: idEstablecimiento,
+            IdProgramacion: IdProgramacion,
+            NombreGerenteSalud: NombreGerenteSalud,
+            NombreResponsableLaboratorio: NombreResponsableLaboratorio,
+            NombreEntrevistado: NombreEntrevistado,
+            CargoEntrevistado: CargoEntrevistado,
+            Telefono: Telefono,
+            Correo: Correo,
+            respuestas: comentarioList
+            //Establecimiento: Establecimiento,
+            //nombreDisa: nombreDisa
+        }
+
+        if (_modeloEvaluacion.IdEvaluacion == 0) {
+            //fetch("/Encuesta/GrabarEvaluacionEncuesta", {
+            //    method: "POST",
+            //    headers: { "Content-Type": "application/json; charset=utf-8" },
+            //    body: JSON.stringify(evalua)
+            //}).then(response => {
+            //    return response.ok ? response.json() : Promise.reject(response)
+            //}).then(responseJson => {
+            //    //alert('Se creó la evaluacion de manera exitosa.');
+            //    jConfirm("Se creó la evaluacion de manera exitosa.", "Registro Evaluacion", function (rpta) {
+            //        if (rpta) {
+            //            fetch("/Encuesta/ResultadoEvaluacion", {
+            //                method: "POST",
+            //                headers: { "Content-Type": "application/json; charset=utf-8" },
+            //                body: JSON.stringify(evalua)
+            //            }).then(response => {
+            //                return response.ok ? response.json() : Promise.reject(response)
+            //            })
+            //        }
+            //    })
+            //});
+            $.ajax({
+                url: URL_BASE + "Encuesta/GrabarEvaluacionEncuesta",
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(evalua),
+                success: function (response) {
+                    if (response > 0) {
+                        $.ajax({
+                            url: URL_BASE + "Encuesta/ValidaTerminoEncuesta",
+                            type: "GET",
+                            contentType: "application/json; charset=utf-8",
+                            data: { IdEvaluacion: response },
+                            success: function (valida) {
+                                if (valida == 'True') {
+                                    alert("Se creó la evaluacion de manera exitosa.");
+                                    $("#btnGuardar").css("display", "none");
+                                    //$("#btnNuevo").css("display", "block");
+                                    console.log(evalua);
+                                    console.log(JSON.stringify(evalua));
+                                    $("#btnpdfhidden").attr('href', $("#btnpdfhidden").attr('href')); //+ '?evalua=' + JSON.stringify(evalua));
+                                    console.log($("#btnpdfhidden").attr('href'));
+                                    window.location = $("#btnpdfhidden").attr('href');
+                                }
+                                else {
+                                    alert("Se registraron sus respuestas pero aun existen preguntas por responder.");
+                                    $("#btnGuardar").css("display", "none");
+                                }
+                            }
+                        });
+                    }
+                }
+            });
+        }
+    }
+    else {
+        alert('Existen preguntas que debe responder de forma obligatoria', 'Error');
+    }
 });
 
 $("#btnBuscar").click(function (e) {
@@ -302,12 +344,12 @@ $('#btnGenerarProgramacion').click(function (e) {
         contentType: "application/json; charset=utf-8",
         data: JSON.stringify(prg),
         success: function (response) {
-            if (response == 1) {
+            if (response > 0) {
                 alert("Se generó la programación de manera exitosa.");
                 Cargar();
             }
             else {
-                alert("Error en el registro.");
+                alert("Aún hay una encuesta y/o programación sin concluir para el mismo Laboratorio.");
             }
         }
     });
@@ -388,7 +430,7 @@ $("#btnAgregar").click(function (e) {
                     Cargar();
                 }
                 else {
-                    alert("Error en el registro.");
+                    alert("El usuario aun no culmina su actual encuesta.");
                 }
             }
         });
@@ -453,4 +495,12 @@ function EliminarUsuario(IdProgramacion, IdUsuarioResponsable) {
             }
         });
     }
+}
+
+function handleChange(src) {
+    //alert(src.value);
+    if (src.value == 0) {
+        var name = "obs" + src.id;
+        document.getElementById(name).innerHTML = "No se evidencia cumplimiento del requisito";
+    }    
 }

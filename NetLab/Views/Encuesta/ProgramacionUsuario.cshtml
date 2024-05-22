@@ -4,7 +4,13 @@
     ViewBag.Title = "Programacion Usuario";
     Layout = "~/Views/Shared/_Layout.cshtml";
     string estado = "";
-    estado = (Model.Max(x => x.ItemFin) >= 95) ? "disabled" : "";
+    int inicio = 1;
+    if (Model.Count > 0)
+    {
+        estado = (Model.Max(x => x.ItemFin) >= 95) ? "disabled" : "";
+        inicio = Model.Max(x => x.ItemFin + 1);
+    }
+
 }
 
 <input type="hidden" id="IdProgramacion" value="@ViewBag.IdProgramacion" />
@@ -41,7 +47,7 @@
                 <span><b>Desde N° Item: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                <input type="number" id="IdItem" name="IdItem" min="1" max="95" value="@Model.Max(x=>x.ItemFin + 1)" readonly @estado />
+                <input type="number" id="IdItem" name="IdItem" min="1" max="95" value="@inicio" readonly @estado />
                 <span> al </span>
                 <input type="number" id="IdItemF" name="IdItemF" min="1" max="95" @estado />
             </div>
@@ -65,6 +71,7 @@
                 <th>Rol</th>
                 <th>Item Inicio</th>
                 <th>Item Fin</th>
+                <th>Estado</th>
                 <th>Configuracion</th>
                 <th>Eliminar</th>
             </tr>
@@ -92,10 +99,24 @@
                     @Html.DisplayFor(modelItem => item.ItemFin)
                 </td>
                 <td>
+                    @if (item.estado == 0)
+                    {
+                        <span style="color:darkseagreen"><i><b>En Proceso..</b></i></span>
+                    }
+                    else
+                    {
+                        <span style="color:blue"><b>Concluído</b></span>
+                    }
+                </td>
+                <td>
                     <a href="@Url.Action("ConfiguraPregunta", "Encuesta", new { @item.IdProgramacion,@item.IdUsuarioResponsable,@item.Usuario })" class="btn btn-default btn-block fa fa-gear"></a>
                 </td>
                 <td>
-                    <button type="button" class="btn btn-default btn-block fa fa-trash" onclick="EliminarUsuario(@item.IdProgramacion,@item.IdUsuarioResponsable)"></button>
+                    @if (item.EstadoProgramacion != 3)
+                    {
+                        <button type="button" class="btn btn-default btn-block fa fa-trash" onclick="EliminarUsuario(@item.IdProgramacion,@item.IdUsuarioResponsable)"></button>
+                    }
+
                 </td>
             </tr>
         }

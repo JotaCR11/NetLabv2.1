@@ -26,21 +26,21 @@ namespace NetLab.Controllers.Encuesta
         {
             var encuestaBl = new EncuestaBl();
             var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
-            listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
+            listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta(Logueado.idUsuario);
             ViewBag.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
             return View(listaCategeriaPregunta);
         }
 
-        public ActionResult EdicionEvaluacion()
-        {
-            var encuestaBl = new EncuestaBl();
-            var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
-            listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
-            ViewBag.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
-            ViewBag.edicion = (Evaluacion)Session["EvaluaEdicion"];
-            Session["EvaluaEdicion"] = null;
-            return View(listaCategeriaPregunta);
-        }
+        //public ActionResult EdicionEvaluacion()
+        //{
+        //    var encuestaBl = new EncuestaBl();
+        //    var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
+        //    listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
+        //    ViewBag.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
+        //    ViewBag.edicion = (Evaluacion)Session["EvaluaEdicion"];
+        //    Session["EvaluaEdicion"] = null;
+        //    return View(listaCategeriaPregunta);
+        //}
 
         public JsonResult GetListaLaboratorioReferencial(string Prefix)
         {
@@ -66,22 +66,30 @@ namespace NetLab.Controllers.Encuesta
         {
             var encuestaBl = new EncuestaBl();
             Evaluacion evalua = null;
+            int Id = 0;
             if (Session["encuesta"] != null)
             {
                 evalua = (Evaluacion)Session["encuesta"];
+                Id = evalua.IdEvaluacion;
                 Session["encuesta"] = null;
-                evalua.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
+                evalua = null;
+                //evalua.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
             }
             else
             {
-                evalua = encuestaBl.GetEvaluacionPorId((int)IdEvaluacion);
+                Id = (int)IdEvaluacion;
             }
-            var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
-            listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
+            //else
+            //{
+            //    evalua = encuestaBl.GetEvaluacionPorId((int)IdEvaluacion);
+            //}
+            //var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
+            //listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
+            evalua = encuestaBl.GetListaCategoriaPreguntasPorEvaluacion(Id);
             var listaDatoEstadistico = new List<EvaluacionGraficoEstadistico>();
             listaDatoEstadistico = encuestaBl.ListaDatoEstadistico(evalua.IdEvaluacion);
             ViewBag.listaDatoEstadistico = JsonConvert.SerializeObject(listaDatoEstadistico);
-            ViewBag.listaCategeriaPregunta = listaCategeriaPregunta;
+            //ViewBag.listaCategeriaPregunta = listaCategeriaPregunta;
             //return View("EvaluacionEncuestaPDF", evalua);
             return new ViewAsPdf("EvaluacionEncuestaPDF", evalua)
             {
@@ -207,7 +215,14 @@ namespace NetLab.Controllers.Encuesta
         {
             var encuestaBl = new EncuestaBl();
             encuestaBl.InsertEncuestaProgramacionPregunta(ProgramacionPregunta,Logueado.idUsuario);
-            return RedirectToAction("ProgramacionUsuario", new{ IdProgramacion= ProgramacionPregunta[0].IdProgramacion, Establecimiento="" });
+            string Laboratorio = encuestaBl.EstablecimientoPorProgramacion(ProgramacionPregunta[0].IdProgramacion);
+            return RedirectToAction("ProgramacionUsuario", new{ IdProgramacion= ProgramacionPregunta[0].IdProgramacion, Establecimiento=Laboratorio });
+        }
+
+        public bool ValidaTerminoEncuesta(int IdEvaluacion)
+        {
+            var encuestaBl = new EncuestaBl();
+            return encuestaBl.ValidaTerminoEncuesta(IdEvaluacion);
         }
     }
 }

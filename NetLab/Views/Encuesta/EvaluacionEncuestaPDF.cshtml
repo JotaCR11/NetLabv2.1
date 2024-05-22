@@ -2,8 +2,8 @@
 @using Model;
 @{
     Layout = null;
-    int Puntaje = (Model.respuestas == null) ? Model.Puntaje : Model.respuestas.Sum(x => x.ValorRespuesta);
-    var Porcentaje = (Puntaje * 100) / 190;
+    //int Puntaje = (Model.respuestas == null) ? Model.Puntaje : Model.respuestas.Sum(x => x.ValorRespuesta);
+    var Porcentaje = (Model.Puntaje * 100) / Model.PuntajeMaximo;
     string letra = "A";
     string color = "green";
     if (Porcentaje < 56)
@@ -21,9 +21,10 @@
         letra = "B";
         color = "yellow";
     }
-    List<EvaluacionCategoriaPregunta> listaCategeriaPregunta = ViewBag.listaCategeriaPregunta;
+    //List<EvaluacionCategoriaPregunta> listaCategeriaPregunta = ViewBag.listaCategeriaPregunta;
     int categoria = 0;
     int subcategoria = 0;
+    int contador = 0;
 }
 <input type="hidden" id="jsonDatoEstadistico" value="@ViewBag.listaDatoEstadistico" />
 <!DOCTYPE html>
@@ -85,7 +86,7 @@
                 PUNTAJE FINAL DEL DIAGNÓSTICO DE LA NTP-ISO 15189:2023
             </th>
             <th width="30%">
-                @Puntaje
+                @Model.Puntaje
             </th>
         </tr>
     </table>
@@ -123,15 +124,15 @@
     <br />
 
     @*<div class="col-sm-6">
-        <div class="card">
-            <div class="card-header"> Valor total por Sub Categoria </div>
-            <div class="card-body">
-                <canvas id="chartGrafico" style="max-height:450px"></canvas>
+            <div class="card">
+                <div class="card-header"> Valor total por Sub Categoria </div>
+                <div class="card-body">
+                    <canvas id="chartGrafico" style="max-height:450px"></canvas>
+                </div>
             </div>
         </div>
-    </div>
 
-    <br />*@
+        <br />*@
     <table style="width: 100%" border="1">
         <thead>
             <tr style="background-color: lightgray">
@@ -142,7 +143,7 @@
                 <th width="25%">OBSERVACIONES</th>
             </tr>
         </thead>
-        @foreach (var item in listaCategeriaPregunta)
+        @foreach (var item in Model.listaCategeriaPregunta)
         {
             if (categoria != item.IdCategoria)
             {
@@ -161,12 +162,13 @@
                 <td width="5%" style="text-align:center">@item.ItemPregunta</td>
                 <td width="50%">@item.NombrePregunta</td>
                 <td width="10%" style="text-align:center">@item.NumeralNTP</td>
-                <td width="10%" style="text-align:center">@Model.respuestas[item.ItemPregunta - 1].ValorRespuesta</td>
-                <td width="25%">@Model.respuestas[item.ItemPregunta - 1].Observaciones</td>
+                <td width="10%" style="text-align:center">@Model.respuestas[contador].ValorRespuesta</td>
+                <td width="25%">@Model.respuestas[contador].Observaciones</td>
             </tr>
 
             categoria = item.IdCategoria;
             subcategoria = item.IdSubCategoria;
+            contador++;
         }
     </table>
     <br />

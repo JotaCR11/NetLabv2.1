@@ -5,7 +5,7 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-@using (Html.BeginForm("GrabarConfiguracionPregunta", "Encuesta", FormMethod.Post))
+@using (Html.BeginForm("GrabarConfiguracionPregunta", "Encuesta", FormMethod.Post, new { id = "frmConfiguracionPregunta" }))
 {
     <fieldset class="default">
         <legend class="default">Configuración de Preguntas</legend>
@@ -34,8 +34,17 @@
                     <tr>
                         <td>@Html.DisplayFor(modelItem => Model[i].itemPregunta)</td>
                         <td>@Html.DisplayFor(modelItem => Model[i].NombrePregunta)</td>
-                        <td align="center">@Html.CheckBoxFor(modelItem => Model[i].Obligatorio)</td>
-                        <td align="center">@Html.CheckBoxFor(modelItem => Model[i].Visible)</td>
+
+                        @if (Model.FirstOrDefault().estado == 0)
+                        {
+                            <td align="center">@Html.CheckBoxFor(modelItem => Model[i].Obligatorio)</td>
+                            <td align="center">@Html.CheckBoxFor(modelItem => Model[i].Visible)</td>
+                        }
+                        else
+                        {
+                            <td align="center">@Html.DisplayFor(modelItem => Model[i].Obligatorio)</td>
+                            <td align="center">@Html.DisplayFor(modelItem => Model[i].Visible)</td>
+                        }
 
                     </tr>
                     @Html.HiddenFor(modelItem => Model[i].IdPregunta)
@@ -46,7 +55,10 @@
         </div><br />
         <div class="form-group" style="align-content:center">
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-5">
-                <button type="submit" class="btn btn-primary" id="btnGrabarConfPreg">Grabar</button>
+                @if (Model.FirstOrDefault().estado == 0)
+                {
+                    <button type="submit" class="btn btn-primary" id="btnGrabarConfPreg">Grabar</button>
+                }
                 <a class="btn btn-default" href="javascript:window.history.back();">&laquo; Retroceder</a>
             </div>
         </div><br /><br />

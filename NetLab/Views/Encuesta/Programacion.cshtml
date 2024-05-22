@@ -84,10 +84,17 @@
                     @Html.DisplayFor(modelItem => item.FechaRegistro)
                 </td>
                 <td>
-                    <a href="@Url.Action("ProgramacionUsuario", "Encuesta", new { @item.IdProgramacion,@item.Establecimiento })" class="btn btn-default btn-block fa fa-user-plus"></a>
+                    @if (item.estado > 0)
+                    {
+                        <a href="@Url.Action("ProgramacionUsuario", "Encuesta", new { @item.IdProgramacion,@item.Establecimiento })" class="btn btn-default btn-block fa fa-user-plus"></a>
+                    }
                 </td>
                 <td>
-                    <button type="button" class="btn btn-default btn-block fa fa-ban" onclick="Inactivar(@item.IdProgramacion)"></button>
+                    @if (item.estado == 1 || item.estado == 2)
+                    {
+                        <button type="button" class="btn btn-default btn-block fa fa-ban" onclick="Inactivar(@item.IdProgramacion)"></button>
+                    }
+
                 </td>
             </tr>
         }

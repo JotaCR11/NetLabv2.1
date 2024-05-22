@@ -10,11 +10,11 @@ namespace BusinessLayer.Encuesta
 {
     public class EncuestaBl
     {
-        public List<EvaluacionCategoriaPregunta> GetListaCategoriaPregunta()
+        public List<EvaluacionCategoriaPregunta> GetListaCategoriaPregunta(int IdUsuarioResponsable)
         {
             using (var encuestaDal = new EncuestaDal())
             {
-                return encuestaDal.GetListaCategoriaPregunta();
+                return encuestaDal.GetListaCategoriaPregunta(IdUsuarioResponsable);
             }
         }
 
@@ -33,7 +33,7 @@ namespace BusinessLayer.Encuesta
                 encuestaDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
                 try
                 { 
-                    evalua.Puntaje = evalua.respuestas.Sum(x => x.ValorRespuesta);
+                    evalua.Puntaje = evalua.respuestas.Where(x=>x.Obligatorio == "True").Sum(x => x.ValorRespuesta); //evalua.respuestas.Sum(x => x.ValorRespuesta);
                     evalua.IdEvaluacion = encuestaDal.InsertEncuestaEvaluacion(evalua);
                     if (evalua.IdEvaluacion > 0)
                     {
@@ -61,7 +61,7 @@ namespace BusinessLayer.Encuesta
             {
                 for (int i = 0; i < evalua.respuestas.Count; i++)
                 {
-                    encuestaDal.InsertEncuestaEvaluacionRespuesta(evalua.IdEvaluacion, evalua.respuestas[i]);
+                    encuestaDal.InsertEncuestaEvaluacionRespuesta(evalua.IdEvaluacion, evalua.respuestas[i], evalua.IdUsuarioRegistro);
                 }
             }
         }
@@ -161,8 +161,7 @@ namespace BusinessLayer.Encuesta
             {
                 try
                 {
-                    encuestaDal.InsertEncuestaProgramacion(prg);
-                    result = 1;
+                    result = encuestaDal.InsertEncuestaProgramacion(prg);
                 }
                 catch(Exception ex)
                 {
@@ -187,8 +186,7 @@ namespace BusinessLayer.Encuesta
             {
                 try
                 {
-                    encuestaDal.InsertEncuestaProgramacionUsuario(prgUser);
-                    result = 1;
+                    result = encuestaDal.InsertEncuestaProgramacionUsuario(prgUser);
                 }
                 catch (Exception ex)
                 {
@@ -262,6 +260,7 @@ namespace BusinessLayer.Encuesta
                         ProgramacionPregunta[i].IdUsuarioRegistro = IdUsuario;
                         encuestaDal.InsertEncuestaProgramacionPregunta(ProgramacionPregunta[i]);
                     }
+                    
                     encuestaDal.Commit();
                 }
                 catch (Exception ex)
@@ -273,6 +272,31 @@ namespace BusinessLayer.Encuesta
                 {
                     encuestaDal.Dispose();
                 }
+            }
+        }
+
+        public string EstablecimientoPorProgramacion(int IdProgramacion)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.EstablecimientoPorProgramacion(IdProgramacion);
+            }
+        }
+
+        public bool ValidaTerminoEncuesta(int IdEvaluacion)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return (bool)encuestaDal.ValidaTerminoEncuesta(IdEvaluacion);
+            }
+           
+        }
+
+        public Evaluacion GetListaCategoriaPreguntasPorEvaluacion(int IdEvaluacion)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.GetListaCategoriaPreguntasPorEvaluacion(IdEvaluacion);
             }
         }
     }
