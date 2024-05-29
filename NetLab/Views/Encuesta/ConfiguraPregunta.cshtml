@@ -1,0 +1,81 @@
+﻿@model List<Model.ProgramacionPregunta>
+
+@{
+    ViewBag.Title = "ConfiguraPregunta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("GrabarConfiguracionPregunta", "Encuesta", FormMethod.Post, new { id = "frmConfiguracionPregunta" }))
+{
+    <fieldset class="default">
+        <legend class="default">Configuración de Preguntas</legend>
+        <div class="container">
+            <div class="row">
+                <span>Usuario: <b>@ViewBag.usuario </b></span>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <table class="table table-striped" id="dtConfPregunta">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Pregunta</th>
+                        <th>
+                            Obligatorio
+                        </th>
+                        <th>
+                            Visible
+                        </th>
+                    </tr>
+                </thead>
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => Model[i].itemPregunta)</td>
+                        <td>@Html.DisplayFor(modelItem => Model[i].NombrePregunta)</td>
+
+                        @if (Model.FirstOrDefault().estado == 0)
+                        {
+                            <td align="center">@Html.CheckBoxFor(modelItem => Model[i].Obligatorio)</td>
+                            <td align="center">@Html.CheckBoxFor(modelItem => Model[i].Visible)</td>
+                        }
+                        else
+                        {
+                            <td align="center">@Html.DisplayFor(modelItem => Model[i].Obligatorio)</td>
+                            <td align="center">@Html.DisplayFor(modelItem => Model[i].Visible)</td>
+                        }
+
+                    </tr>
+                    @Html.HiddenFor(modelItem => Model[i].IdPregunta)
+                    @Html.HiddenFor(modelItem => Model[i].IdProgramacion)
+                    @Html.HiddenFor(modelItem => Model[i].IdUsuarioResponsable)
+                }
+            </table>
+        </div><br />
+        <div class="form-group" style="align-content:center">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-5">
+                @if (Model.FirstOrDefault().estado == 0)
+                {
+                    <button type="submit" class="btn btn-primary" id="btnGrabarConfPreg">Grabar</button>
+                }
+                <a class="btn btn-default" href="javascript:window.history.back();">&laquo; Retroceder</a>
+            </div>
+        </div><br /><br />
+
+    </fieldset>
+}
+
+
+@section Scripts{
+    <script src="~/Scripts/App/Encuesta/Evaluacion.js"></script>
+}
+
+<style type="text/css" media="all">
+    .table {
+        border: 1px solid black;
+        margin-left: auto;
+        margin-right: auto;
+        width: 70%;
+    }
+</style>

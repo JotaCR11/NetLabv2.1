@@ -6481,6 +6481,9 @@
     <Content Include="Views\Encuesta\EvaluacionEncuestaPDF.cshtml" />
     <Content Include="Views\Encuesta\MonitoreoEvaluacion.cshtml" />
     <Content Include="Views\Encuesta\EdicionEvaluacion.cshtml" />
+    <Content Include="Views\Encuesta\Programacion.cshtml" />
+    <Content Include="Views\Encuesta\ConfiguraPregunta.cshtml" />
+    <Content Include="Views\Encuesta\ProgramacionUsuario.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

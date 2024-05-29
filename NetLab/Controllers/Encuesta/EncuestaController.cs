@@ -26,21 +26,21 @@ namespace NetLab.Controllers.Encuesta
         {
             var encuestaBl = new EncuestaBl();
             var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
-            listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
+            listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta(Logueado.idUsuario);
             ViewBag.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
             return View(listaCategeriaPregunta);
         }
 
-        public ActionResult EdicionEvaluacion()
-        {
-            var encuestaBl = new EncuestaBl();
-            var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
-            listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
-            ViewBag.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
-            ViewBag.edicion = (Evaluacion)Session["EvaluaEdicion"];
-            Session["EvaluaEdicion"] = null;
-            return View(listaCategeriaPregunta);
-        }
+        //public ActionResult EdicionEvaluacion()
+        //{
+        //    var encuestaBl = new EncuestaBl();
+        //    var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
+        //    listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
+        //    ViewBag.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
+        //    ViewBag.edicion = (Evaluacion)Session["EvaluaEdicion"];
+        //    Session["EvaluaEdicion"] = null;
+        //    return View(listaCategeriaPregunta);
+        //}
 
         public JsonResult GetListaLaboratorioReferencial(string Prefix)
         {
@@ -66,22 +66,30 @@ namespace NetLab.Controllers.Encuesta
         {
             var encuestaBl = new EncuestaBl();
             Evaluacion evalua = null;
+            int Id = 0;
             if (Session["encuesta"] != null)
             {
                 evalua = (Evaluacion)Session["encuesta"];
+                Id = evalua.IdEvaluacion;
                 Session["encuesta"] = null;
-                evalua.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
+                evalua = null;
+                //evalua.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
             }
             else
             {
-                evalua = encuestaBl.GetEvaluacionPorId((int)IdEvaluacion);
+                Id = (int)IdEvaluacion;
             }
-            var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
-            listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
+            //else
+            //{
+            //    evalua = encuestaBl.GetEvaluacionPorId((int)IdEvaluacion);
+            //}
+            //var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
+            //listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
+            evalua = encuestaBl.GetListaCategoriaPreguntasPorEvaluacion(Id);
             var listaDatoEstadistico = new List<EvaluacionGraficoEstadistico>();
             listaDatoEstadistico = encuestaBl.ListaDatoEstadistico(evalua.IdEvaluacion);
             ViewBag.listaDatoEstadistico = JsonConvert.SerializeObject(listaDatoEstadistico);
-            ViewBag.listaCategeriaPregunta = listaCategeriaPregunta;
+            //ViewBag.listaCategeriaPregunta = listaCategeriaPregunta;
             //return View("EvaluacionEncuestaPDF", evalua);
             return new ViewAsPdf("EvaluacionEncuestaPDF", evalua)
             {
@@ -135,6 +143,93 @@ namespace NetLab.Controllers.Encuesta
             evalua.FechaEdicion = DateTime.Now;
             Session["encuesta"] = evalua;
             return evalua.IdEvaluacion;
+        }
+
+        public ActionResult Programacion(string fechaDesde, string fechaHasta)
+        {
+            DateTime _fechaDesde = (fechaDesde == null) ? DateTime.Now.AddDays(-1) : Convert.ToDateTime(fechaDesde);
+            DateTime _fechaHasta = (fechaHasta == null) ? DateTime.Now : Convert.ToDateTime(fechaHasta);
+            var encuestaBl = new EncuestaBl();
+            var listaProgramacion = new List<Programacion>();
+            listaProgramacion = encuestaBl.ListaProgramacion(_fechaDesde, _fechaHasta);
+            return View(listaProgramacion);
+        }
+
+        [HttpPost]
+        public int GrabarProgramacion(Programacion prg)
+        {
+            var encuestaBl = new EncuestaBl();
+            prg.IdUsuarioRegistro = Logueado.idUsuario;
+            return encuestaBl.InsertEncuestaProgramacion(prg);
+        }
+
+        public ActionResult ProgramacionUsuario(int IdProgramacion, string Establecimiento)
+        {
+            var encuestaBl = new EncuestaBl();
+            var listPrgUsuario = new List<ProgramacionUsuario>();
+            listPrgUsuario = encuestaBl.ListaProgramacionUsuario(IdProgramacion);
+            ViewBag.IdProgramacion = IdProgramacion;
+            ViewBag.Establecimiento = Establecimiento;
+            return View(listPrgUsuario);
+        }
+
+        [HttpPost]
+        public int GrabarProgramacionUsuario(ProgramacionUsuario prgUser)
+        {
+            var encuestaBl = new EncuestaBl();
+            prgUser.IdUsuarioRegistro = Logueado.idUsuario;
+            return encuestaBl.InsertEncuestaProgramacionUsuario(prgUser);
+        }
+
+        public JsonResult GetListaUsuariosEncuesta(string Prefix)
+        {
+            var encuestaBl = new EncuestaBl();
+            var usuarioList = encuestaBl.GetListaUsuariosEncuesta(Prefix);
+            //var usuarioEnumerable = usuarioList.Where(x => x.Nombre.ToLower().Contains(Prefix.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(Prefix.Trim().ToLower()));
+            return Json(usuarioList, JsonRequestBehavior.AllowGet);
+        }
+          
+        public ActionResult ConfiguraPregunta(int IdProgramacion, int IdUsuarioResponsable, string Usuario)
+        {
+            var encuestaBl = new EncuestaBl();
+            var listaPreguntas = new List<ProgramacionPregunta>();
+            listaPreguntas = encuestaBl.GetListaitemPreguntaPorUsuario(IdProgramacion, IdUsuarioResponsable);
+            ViewBag.usuario = Usuario;
+            return View(listaPreguntas);
+        }
+
+        public int InactivarProgramacion(int IdProgramacion)
+        {
+            var encuestaBl = new EncuestaBl();
+            return encuestaBl.InactivarProgramacion(IdProgramacion,Logueado.idUsuario);
+        }
+
+        public int EliminarProgramacionUsuario(int IdProgramacion, int IdUsuarioResponsable)
+        {
+            var encuestaBl = new EncuestaBl();
+            return encuestaBl.EliminarProgramacionUsuario(IdProgramacion, IdUsuarioResponsable, Logueado.idUsuario);
+        }
+
+        [HttpPost]
+        public ActionResult GrabarConfiguracionPregunta(List<ProgramacionPregunta> ProgramacionPregunta)
+        {
+            var encuestaBl = new EncuestaBl();
+            encuestaBl.InsertEncuestaProgramacionPregunta(ProgramacionPregunta,Logueado.idUsuario);
+            string Laboratorio = encuestaBl.EstablecimientoPorProgramacion(ProgramacionPregunta[0].IdProgramacion);
+            return RedirectToAction("ProgramacionUsuario", new{ IdProgramacion= ProgramacionPregunta[0].IdProgramacion, Establecimiento=Laboratorio });
+        }
+
+        public bool ValidaTerminoEncuesta(int IdEvaluacion)
+        {
+            var encuestaBl = new EncuestaBl();
+            return encuestaBl.ValidaTerminoEncuesta(IdEvaluacion);
+        }
+
+        public void InsertEncuestaTMPEvaluacion(EvaluacionRespuesta TmpEval)
+        {
+            var encuestaBl = new EncuestaBl();
+            TmpEval.IdUsuarioRegistro = Logueado.idUsuario;
+            encuestaBl.InsertEncuestaTMPEvaluacion(TmpEval);
         }
     }
 }
