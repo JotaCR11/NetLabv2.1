@@ -224,5 +224,12 @@ namespace NetLab.Controllers.Encuesta
             var encuestaBl = new EncuestaBl();
             return encuestaBl.ValidaTerminoEncuesta(IdEvaluacion);
         }
+
+        public void InsertEncuestaTMPEvaluacion(EvaluacionRespuesta TmpEval)
+        {
+            var encuestaBl = new EncuestaBl();
+            TmpEval.IdUsuarioRegistro = Logueado.idUsuario;
+            encuestaBl.InsertEncuestaTMPEvaluacion(TmpEval);
+        }
     }
 }

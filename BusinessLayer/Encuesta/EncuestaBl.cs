@@ -299,5 +299,13 @@ namespace BusinessLayer.Encuesta
                 return encuestaDal.GetListaCategoriaPreguntasPorEvaluacion(IdEvaluacion);
             }
         }
+
+        public void InsertEncuestaTMPEvaluacion(EvaluacionRespuesta evaluacion)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                encuestaDal.InsertEncuestaTMPEvaluacion(evaluacion);
+            }
+        }
     }
 }

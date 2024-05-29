@@ -136,6 +136,22 @@
                     </tr>
                 }
 
+                string chkd0 = "";
+                string chkd1 = "";
+                string chkd2 = "";
+                if (item.ValorRespuesta == 0)
+                {
+                    chkd0 = "checked";
+                }
+                if (item.ValorRespuesta == 1)
+                {
+                    chkd1 = "checked";
+                }
+                if (item.ValorRespuesta == 2)
+                {
+                    chkd2 = "checked";
+                }
+
                 <tr>
                     <td style="display:none">@item.IdPregunta</td>
                     <td width="5%" style="text-align:center">@item.ItemPregunta</td>
@@ -143,20 +159,20 @@
                     <td width="10%" style="text-align:center">@item.NumeralNTP</td>
                     <td width="10%" style="text-align:center">
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="@(item.IdPregunta+ "-"+ item.Obligatorio)" id="@item.IdPregunta" value="0" onchange="handleChange(this);">
+                            <input class="form-check-input" type="radio" name="@(item.IdPregunta+ "-"+ item.Obligatorio)" id="@item.IdPregunta" value="0" onchange="handleChange(this);" @chkd0>
                             <label class="form-check-label" for="inlineRadio1">0</label>
                         </div>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="@(item.IdPregunta+ "-"+ item.Obligatorio)" id="@item.IdPregunta" value="1" checked>
+                            <input class="form-check-input" type="radio" name="@(item.IdPregunta+ "-"+ item.Obligatorio)" id="@item.IdPregunta" value="1" onchange="handleChange(this);" @chkd1>
                             <label class="form-check-label" for="inlineRadio2">1</label>
                         </div>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="@(item.IdPregunta+ "-"+ item.Obligatorio)" id="@item.IdPregunta" value="2">
+                            <input class="form-check-input" type="radio" name="@(item.IdPregunta+ "-"+ item.Obligatorio)" id="@item.IdPregunta" value="2" onchange="handleChange(this);" @chkd2>
                             <label class="form-check-label" for="inlineRadio3">2</label>
                         </div>
                     </td>
                     <td width="25%">
-                        <textarea class="observacion" id="@("obs"+item.IdPregunta)" rows="3" style="width:100%"></textarea>
+                        <textarea class="observacion" id="@("obs"+item.IdPregunta)" rows="3" style="width:100%">@item.Observaciones</textarea>
                     </td>
                 </tr>
                 categoria = item.IdCategoria;
@@ -179,22 +195,21 @@ else
 
 
 <script type="text/javascript">
-    window.onload = function () {
-
-        $.ajax({
-            url: URL_BASE + "Encuesta/GetEvalucionEdicion",
-            type: "GET",
-            contentType: "application/json; charset=utf-8",
-            success: function (response) {
-                if (response > 0) {
-                    let alerta = confirm('Usted cuenta con una evaluacion pendiente por editar, ¿Desea corregirla ahora?');
-                    if (alerta) {
-                        window.location = URL_BASE + "Encuesta/EdicionEvaluacion";
-                    }
-                }
-            }
-        });
-    };
+    //window.onload = function () { 
+    //    $.ajax({
+    //        url: URL_BASE + "Encuesta/GetEvalucionEdicion",
+    //        type: "GET",
+    //        contentType: "application/json; charset=utf-8",
+    //        success: function (response) {
+    //            if (response > 0) {
+    //                let alerta = confirm('Usted cuenta con una evaluacion pendiente por editar, ¿Desea corregirla ahora?');
+    //                if (alerta) {
+    //                    window.location = URL_BASE + "Encuesta/EdicionEvaluacion";
+    //                }
+    //            }
+    //        }
+    //    });
+    //};
 
     $(document).ready(function () {
         var myDate = new Date();

@@ -36,7 +36,9 @@ namespace DataLayer.Encuesta
                 nombreDisa = Converter.GetString(row, "nombreDisa"),
                 Establecimiento = Converter.GetString(row, "Establecimiento"),
                 IdProgramacion = Converter.GetInt(row, "IdProgramacion"),
-                Obligatorio = Converter.GetBool(row, "Obligatorio")
+                Obligatorio = Converter.GetBool(row, "Obligatorio"),
+                ValorRespuesta = Converter.GetInt(row, "ValorRespuesta"),
+                Observaciones = Converter.GetString(row, "Observaciones")
             }).ToList();
         }
 
@@ -454,6 +456,17 @@ namespace DataLayer.Encuesta
                 throw ex;
             }
             return obj;
+        }
+
+        public void InsertEncuestaTMPEvaluacion(EvaluacionRespuesta evaluacion)
+        {
+            var objCommand = GetSqlCommand("pNLI_EncuestaTMPEvaluacion");
+            InputParameterAdd.Int(objCommand, "IdProgramacion", evaluacion.IdEvaluacion);
+            InputParameterAdd.Int(objCommand, "IdPregunta", evaluacion.IdPregunta);
+            InputParameterAdd.Int(objCommand, "ValorRespuesta", evaluacion.ValorRespuesta);
+            InputParameterAdd.Varchar(objCommand, "Observaciones", evaluacion.Observaciones);
+            InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", evaluacion.IdUsuarioRegistro);
+            ExecuteNonQuery(objCommand);
         }
     }
 }

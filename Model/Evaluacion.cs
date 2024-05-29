@@ -88,6 +88,8 @@ namespace Model
 		public int IdProgramacion { get; set; }
 		public Boolean Obligatorio { get; set; }
 		public Boolean Visible { get; set; }
+		public int ValorRespuesta { get; set; }
+		public string Observaciones { get; set; }
 	}
 
 	[Serializable]

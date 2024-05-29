@@ -299,7 +299,7 @@ $("#btnEditar").click(function (e) {
             if (response > 0) {
                 alert("Se editó la evaluacion de manera exitosa.");
                 $("#btnEditar").css("display", "none");
-                $("#btnNuevo").css("display", "block");
+                //$("#btnNuevo").css("display", "block");
                 console.log(evalua);
                 console.log(JSON.stringify(evalua));
                 $("#btnpdfhidden").attr('href', $("#btnpdfhidden").attr('href')); //+ '?evalua=' + JSON.stringify(evalua));
@@ -498,9 +498,25 @@ function EliminarUsuario(IdProgramacion, IdUsuarioResponsable) {
 }
 
 function handleChange(src) {
-    //alert(src.value);
-    if (src.value == 0) {
-        var name = "obs" + src.id;
+    var name = "obs" + src.id;
+    if (src.value == 0) {   
         document.getElementById(name).innerHTML = "No se evidencia cumplimiento del requisito";
-    }    
+    }
+
+    const TmpEval = {
+        IdEvaluacion: $('#IdProgramacion').val(),
+        IdPregunta: src.id,
+        ValorRespuesta: src.value,
+        Observaciones: document.getElementById(name).innerHTML
+    }
+
+    $.ajax({
+        url: URL_BASE + "Encuesta/InsertEncuestaTMPEvaluacion",
+        type: "POST",
+        contentType: "application/json; charset=utf-8",
+        data: JSON.stringify(TmpEval),
+        success: function () {
+            
+        }
+    });
 }
