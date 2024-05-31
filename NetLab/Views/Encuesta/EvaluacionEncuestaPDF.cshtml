@@ -89,12 +89,26 @@
                 @Model.Puntaje
             </th>
         </tr>
-    </table>
-    <table style="width: 100%">
         <tr style="background-color: lightgray">
             <th width="70%">
+                PUNTAJE IDEAL
+            </th>
+            <th width="30%">
+                @Model.PuntajeMaximo
+            </th>
+        </tr>
+    </table>
+    <br />
+    <table style="width: 100%">
+        <tr style="background-color: lightgray">
+            <th width="70%" rowspan="2">
                 PORCENTAJE DE CUMPLIMIENTO DEL DIAGNÓSTICO DE LA NTP-ISO 15189:2023
             </th>
+            <th width="30%">
+                @Porcentaje %
+            </th>
+        </tr>
+        <tr>
             <th width="30%" style="background-color:@color">
                 @letra
             </th>
