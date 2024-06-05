@@ -97,7 +97,8 @@ namespace Model
 	{
 		public int IdSubCategoria { get; set; }
 		public string NombreSubCategoria { get; set; }
-		public int Total { get; set; }
+		public int TotalPuntaje { get; set; }
+		public double Porcentaje { get; set; }
 	}
 
 	[Serializable]

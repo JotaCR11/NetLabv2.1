@@ -86,9 +86,6 @@ namespace NetLab.Controllers.Encuesta
             //var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
             //listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
             evalua = encuestaBl.GetListaCategoriaPreguntasPorEvaluacion(Id);
-            var listaDatoEstadistico = new List<EvaluacionGraficoEstadistico>();
-            listaDatoEstadistico = encuestaBl.ListaDatoEstadistico(evalua.IdEvaluacion);
-            ViewBag.listaDatoEstadistico = JsonConvert.SerializeObject(listaDatoEstadistico);
             //ViewBag.listaCategeriaPregunta = listaCategeriaPregunta;
             //return View("EvaluacionEncuestaPDF", evalua);
             return new ViewAsPdf("EvaluacionEncuestaPDF", evalua)
@@ -230,6 +227,37 @@ namespace NetLab.Controllers.Encuesta
             var encuestaBl = new EncuestaBl();
             TmpEval.IdUsuarioRegistro = Logueado.idUsuario;
             encuestaBl.InsertEncuestaTMPEvaluacion(TmpEval);
+        }
+
+        public ActionResult Reportes()
+        {
+            //var ListaResumen = new List<EvaluacionGraficoEstadistico>();
+            //if (_IdProgramacion != null)
+            //{
+            //    int IdProgramacion = Convert.ToInt32(_IdProgramacion);
+            //    var encuestaBl = new EncuestaBl();
+            //    ListaResumen = encuestaBl.ResumenResumenPorCategoria(IdProgramacion);
+            //}
+            return View();
+        }
+
+        public JsonResult ListaCodigoProgramacion(int IdEstablecimiento)
+        {
+            var encuestaBl = new EncuestaBl();
+            var CodigoList = encuestaBl.ListaCodigoProgramacion(IdEstablecimiento);
+            return Json(CodigoList, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult GetResumenReporte(string _IdProgramacion)
+        {
+            var ListaResumen = new List<EvaluacionGraficoEstadistico>();
+            if (_IdProgramacion != null)
+            {
+                int IdProgramacion = Convert.ToInt32(_IdProgramacion);
+                var encuestaBl = new EncuestaBl();
+                ListaResumen = encuestaBl.ResumenResumenPorCategoria(IdProgramacion);
+            }
+            return Json(ListaResumen, JsonRequestBehavior.AllowGet);
         }
     }
 }

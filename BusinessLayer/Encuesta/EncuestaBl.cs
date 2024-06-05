@@ -138,14 +138,6 @@ namespace BusinessLayer.Encuesta
             }
         }
 
-        public List<EvaluacionGraficoEstadistico> ListaDatoEstadistico(int IdEvaluacion)
-        {
-            using (var encuestaDal = new EncuestaDal())
-            {
-                return encuestaDal.ListaDatoEstadistico(IdEvaluacion);
-            }
-        }
-
         public List<Programacion> ListaProgramacion(DateTime fechaDesde, DateTime fechaHasta)
         {
             using (var encuestaDal = new EncuestaDal())
@@ -305,6 +297,22 @@ namespace BusinessLayer.Encuesta
             using (var encuestaDal = new EncuestaDal())
             {
                 encuestaDal.InsertEncuestaTMPEvaluacion(evaluacion);
+            }
+        }
+
+        public List<Programacion> ListaCodigoProgramacion(int IdEstablecimiento)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.ListaCodigoProgramacion(IdEstablecimiento);
+            }
+        }
+
+        public List<EvaluacionGraficoEstadistico> ResumenResumenPorCategoria(int IdProgramacion)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.ResumenResumenPorCategoria(IdProgramacion);
             }
         }
     }

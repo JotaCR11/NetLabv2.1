@@ -1,0 +1,135 @@
+﻿@{
+    ViewBag.Title = "Reportes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<fieldset class="default">
+    <h2>Reportes de Evaluaciones</h2>
+    <br />
+    <div class="container">
+        <div class="row">
+            <div class="ui-autocomplete col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span>Laboratorio de Referencia DIRESA / GERESA / DIRIS: </span>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-9">
+                <input class="form-control" type="text" id="CodigoUnico" placeholder="Busque el Laboratorio" />
+                <input hidden="hidden" id="idEstablecimiento" name="idEstablecimiento" />
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <span>Código Programación: </span>
+            </div>
+            <div id="listaCodigos" class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                <button class="btn btn-primary" id="btnVerReporte" value="Ver" style="display:none"> <span class="glyphicon glyphicon-eye-open"></span> Buscar</button>
+            </div>
+        </div>
+    </div>
+</fieldset>
+
+<table class="table table-responsive table-bordered" style="display:none" id="dtResumenReporte">
+    <thead>
+        <tr>
+            <th width="30%">CATEGORIAS</th>
+            <th width="15%">TOTAL PUNTAJE</th>
+            <th width="15%">PORCENTAJE</th>
+            <th width="10%">ESTADO</th>
+            <th width="30%"></th>
+        </tr>
+    </thead>
+    <tbody id="Resumen">
+
+    </tbody>
+    @*@foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.NombreSubCategoria</td>
+            <td>@item.TotalPuntaje</td>
+            <td>@item.Porcentaje</td>
+            <td>
+                @if (item.Porcentaje > 50)
+                {
+                    <span style="color:blue"><b>Apto</b></span>
+                }
+                else
+                {
+                    <span style="color:red"><b>Por mejorar</b></span>
+                }
+            </td>
+            <td></td>
+        </tr>
+    }*@
+</table>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#CodigoUnico").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Encuesta/GetListaLaboratorioReferencial?Prefix=" + request.term,
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.Nombre, value: item.IdLaboratorio };
+                        }))
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#CodigoUnico").val(i.item.label);
+                $.ajax({
+                    url: URL_BASE + "Encuesta/ListaCodigoProgramacion",
+                    type: "GET",
+                    contentType: "application/json; charset=utf-8",
+                    data: { IdEstablecimiento: i.item.value },
+                    success: function (data) {
+                        var contenido = '';
+                        contenido += '<select id = "CodigoProgramacion">';
+                        for (var i = 0; i < data.length; i++) {
+                            contenido += '<option value=' + data[i].IdProgramacion + '>' + data[i].CodigoProgramacion + '</option>'
+                        }
+                        contenido += '</select>';
+                        $('#listaCodigos').html(contenido);
+                        $("#btnVerReporte").css("display", "block");
+                    }
+                });
+            },
+            minLength: 3
+        });
+        $("#CodigoUnico").click(function () {
+            $("#idEstablecimiento").val("");
+            $("#CodigoUnico").val("");
+            $('#listaCodigos').html("");
+            $("#btnVerReporte").css("display", "none");
+        });
+    });
+</script>
+
+@section Scripts{
+    <script src="~/Scripts/App/Encuesta/Evaluacion.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+}
+
+<style type="text/css" media="all">
+    select {
+        appearance: none;
+        /*  safari  */
+        -webkit-appearance: none;
+        /*  other styles for aesthetics */
+        width: 100%;
+        font-size: 1.15rem;
+        padding: 0.675em 6em 0.675em 1em;
+        background-color: #fff;
+        /*border: 1px solid #caced1;*/
+        border-radius: 0.5rem;
+        color: #000;
+        cursor: pointer;
+    }
+</style>
