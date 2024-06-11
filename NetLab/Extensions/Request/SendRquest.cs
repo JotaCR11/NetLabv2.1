@@ -1,6 +1,9 @@
 ﻿using BusinessLayer;
+using BusinessLayer.Interfaces;
+using Core.Modelo;
 using DocumentFormat.OpenXml.Drawing.Charts;
 using Model;
+using Model.Entidades;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -12,6 +15,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Web;
+using System.Web.UI.WebControls;
 using static Model.ResultadoWebService;
 
 namespace NetLab.Extensions.Request
@@ -55,8 +59,9 @@ namespace NetLab.Extensions.Request
 
         public class RespuestaObj
         {
-            public string Cod_Respuesta { get; set; }
-            public string Des_Respuesta { get; set; }
+            public string codigo { get; set; }
+            public string mensaje { get; set; }
+            public string datos { get; set; }
         }
 
         public string generartoken()
@@ -138,7 +143,7 @@ namespace NetLab.Extensions.Request
                     System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
                     string uribase = ConfigurationManager.AppSettings["RegistrarPruebaUriBase"].ToString();
                     string requesturi = ConfigurationManager.AppSettings["RegistrarPruebaRequestUri"].ToString();
-                    client.BaseAddress = new Uri(uribase); 
+                    client.BaseAddress = new Uri(uribase);
                     client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                     //var content = new FormUrlEncodedContent(new[]
                     //{
@@ -193,6 +198,7 @@ namespace NetLab.Extensions.Request
                     StringContent c = new StringContent(payload, Encoding.UTF8, "application/json");
                     var result = client.PostAsJsonAsync(requesturi, c);
                     var resultContent = result.Result;
+
                     return resultContent;
                 }
             }
@@ -201,32 +207,74 @@ namespace NetLab.Extensions.Request
                 throw ex;
             }
         }
-        public string EnviarResultadosSIGTB(ResultadoPacienteTBC xResultadoPacienteTBC)
+        public void EnviarResultadosSIGTB(ResultadoPacienteTBC xResultadoPacienteTBC)
         {
+            var resultadoBl = new ResultadosBl();
             string Token = generartokenSIGTB();
-            if (!string.IsNullOrEmpty(Token))
+
+            //Inicio Registro LOG
+            int idTrama = resultadoBl.RegistrarTramaAuditoria(new TramaLog
             {
+                IdEnfermedadTrama = 1005634,//TB
+                IdEstadoTrama = 0,//Primer Registro - Registro Temporal
+                IdOrigenTrama = 2,//INS - NETLABv2
+                CodigoOrden = xResultadoPacienteTBC.codigo_prueba_resultado,
+                Num_solicitud = xResultadoPacienteTBC.codigo_prueba_resultado,
+                Trama = JsonConvert.SerializeObject(xResultadoPacienteTBC)
+            });
+            //FIN
+            if (!string.IsNullOrEmpty(Token))
+            {                //Envio 
                 var response = MainAsyncSIGTB(xResultadoPacienteTBC, Token);
                 if (response.IsSuccessStatusCode)
                 {
-                    string resultContent = response.Content.ReadAsStringAsync().Result;
-                    //ESTA RETORNANDO VACIO
-                    //var jsonobj = JsonConvert.DeserializeObject<RespuestaObj>(resultContent);
-                    //if (string.IsNullOrWhiteSpace(jsonobj.Cod_Respuesta) && string.IsNullOrWhiteSpace(jsonobj.Des_Respuesta))
-                    //{
-                    //    return "Error en Registro - retorna objeto vacio";
-                    //}
-                    //else
-                    //{
-                    return string.Empty;
-                    //}
+                    string resultContent = response.Content.ReadAsStringAsync().Result;                   
+                    var jsonobj = JsonConvert.DeserializeObject<RespuestaObj>(resultContent);
+                    if (jsonobj.codigo == "0000")
+                    {
+                        resultadoBl.ActualizarTramaAuditoria(new TramaLog
+                        {
+                            IdEstadoTrama = 1,//Data Enviada
+                            Num_solicitud = xResultadoPacienteTBC.codigo_prueba_resultado,
+                            IdTrama = idTrama,
+                            CodigoOrden = xResultadoPacienteTBC.codigo_prueba_resultado
+                        });
+                    }
+                    else
+                    {
+                        resultadoBl.RegistrarTramaError(new TramaErrorExecption
+                        {
+                            IdError = int.Parse(jsonobj.codigo),
+                            IdTrama = idTrama,
+                            MensajeExcepcion = jsonobj.mensaje,
+                            StackTrace = jsonobj.datos,
+                            TipoExecption = "Error SIGTB"
+                        });
+                    }
                 }
                 else
                 {
-                    return "Error en Registro - no exitoso";
+                    resultadoBl.RegistrarTramaError(new TramaErrorExecption
+                    {
+                        IdError = -500,//ERROR DE VALIDACION CON RENIEC
+                        IdTrama = idTrama,
+                        MensajeExcepcion = "Error no contrlado",
+                        StackTrace = "Error no contrlado",
+                        TipoExecption = "Error SIGTB"
+                    });
                 }
             }
-            return null; 
+            else
+            {
+                resultadoBl.RegistrarTramaError(new TramaErrorExecption
+                {
+                    IdError = -501,//
+                    IdTrama = idTrama,
+                    MensajeExcepcion = "Error: Token no generado",
+                    StackTrace = "Error no contrlado",
+                    TipoExecption = "Error SIGTB"
+                });
+            }
         }
         public string generartokenSIGTB()
         {

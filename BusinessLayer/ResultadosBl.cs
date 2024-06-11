@@ -262,6 +262,20 @@ namespace BusinessLayer
 
             return retorno;
         }
+        public int RegistrarTramaAuditoria(TramaLog oTramaLog)
+        {
+            try
+            {
+                using (var oTrama = new ResultadosDal())
+                {
+                  return  oTrama.RegistrarTramaAuditoria(oTramaLog);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
         public ResultadoPacienteTBC ResultadoPacienteSIGTB(Guid idOrdenExamen)
         {
             var resultado = new ResultadoPacienteTBC();
@@ -276,9 +290,9 @@ namespace BusinessLayer
                         //ListaTotal.Where(o => o.estado_examen == "03").GroupBy(l => l.nombre_metodo).Select(l => l).ToList().ForEach(x =>
                         ListaTotal.GroupBy(l => l.nombre_metodo).Select(l => l).ToList().ForEach(x =>
                         {
-                            xmuestraPaciente.numero_solicitud = "";
-                            xmuestraPaciente.estado_solicitud = "";
 
+                            xmuestraPaciente.estado_solicitud = "06";
+                            
                             var ls = new List<datoResultado>();
                             foreach (var data in x)
                             {
@@ -290,7 +304,6 @@ namespace BusinessLayer
                                 {
                                     if (!string.IsNullOrEmpty(data.descripcion))
                                     {
-
                                         if (data.codigo.Length < 8)
                                         {
                                             ls.Add(new datoResultado { codigo = data.codigo, descripcion = data.descripcion, resultado = data.resultado });
@@ -299,13 +312,16 @@ namespace BusinessLayer
                                 }
                             }
                             var dato = ListaTotal.Where(a => a.nombre_metodo == x.Key).First();
-                            xmuestraPaciente.muestra_paciente.Add(new PacienteMuestraTBC
+
+                            xmuestraPaciente.codigo_prueba_resultado = dato.codigoOrden;
+                            xmuestraPaciente.uuid = dato.uuid;
+                            xmuestraPaciente.lista_prueba_muestra.Add(new PacienteMuestraTBC
                             {
-                                codigo_establecimiento = dato.codigo_establecimiento,
-                                nombre_establecimiento = dato.nombre_establecimiento,
+                                codigo_establecimiento_procesador = dato.codigo_establecimiento,
+                                nombre_establecimiento_procesador = dato.nombre_establecimiento,
                                 codigo_establecimiento_origen = dato.codigo_establecimiento_origen,
                                 nombre_establecimiento_origen = dato.nombre_establecimiento_origen,
-                                codigo_diagnostico = "",
+                                nombre_componente = dato.componente,
                                 nombre_tipo_muestra_secundaria = dato.nombre_tipo_muestra_secundaria,
                                 codigo_tipo_muestra = dato.codigo_tipo_muestra,
                                 nombre_tipo_muestra = dato.nombre_tipo_muestra,
@@ -314,7 +330,7 @@ namespace BusinessLayer
                                 estado_muestra = dato.estado_muestra,
                                 decripcion_rechazo_muestra = dato.decripcion_rechazo_muestra,
                                 fecha_rechazo_muestra = dato.fecha_rechazo_muestra,
-                                nombre_metodo = dato.nombre_metodo,
+                                nombre_examen = dato.nombre_metodo,
                                 codigo_tipo_examen = dato.codigo_tipo_examen,
                                 estado_examen = dato.estado_examen,
                                 fecha_resultado = dato.estado_examen == "03" ? dato.fecha_resultado : "",
@@ -336,6 +352,35 @@ namespace BusinessLayer
                 return resultado;
             }
             return resultado;
+        }
+
+        public void ActualizarTramaAuditoria(TramaLog oTramaLog)
+        {
+            try
+            {
+                using (var oTrama = new ResultadosDal())
+                {
+                    oTrama.ActualizarTramaAuditoria(oTramaLog);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        public void RegistrarTramaError(TramaErrorExecption oTramaException)
+        {
+            try
+            {
+                using (var oTrama = new ResultadosDal())
+                {
+                    oTrama.RegistrarTramaError(oTramaException);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
     }
 }
