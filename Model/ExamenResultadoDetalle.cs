@@ -42,6 +42,7 @@ namespace Model
         public string convResultado { get; set; }
         public int idExamenAgrupado { get; set; }
         public string NroMuestra { get; set; }
+        public int codigoInterno { get; set; }
     }
 
     [Serializable]
