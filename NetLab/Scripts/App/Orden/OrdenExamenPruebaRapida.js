@@ -70,6 +70,17 @@ function verDetalle() {
     document.getElementById("divDetalle").innerHTML = "";
     var selectedElements = [];
 
+    var metodos = [];
+    $.each(document.getElementsByClassName("metodoplataforma"), function (i, item) {
+        metodos.push({ "Metodo": item.value });
+    });
+
+    if (metodos[0].Metodo == -1 ) {
+        jAlert('Seleccione Metodo de procesamiento', 'Alerta!');
+        $("#resultados").attr('checked', false);
+        return false;
+    }
+
     var idPlataforma = $('#ListaPlataforma').val();
     if (idPlataforma == -1) {
         jAlert('Seleccione Plataforma de procesamiento', 'Alerta!');
@@ -112,29 +123,31 @@ $(document).ready(function () {
     var esPruebaRapida = $("#esPruebaRapida").val();
     if (!isNaN(esPruebaRapida) || esPruebaRapida != undefined) {
         if (getBool(esPruebaRapida)) {
-            jConfirm('Existen exámenes categorizados como Prueba Rápida, ¿Desea Ingresar Resultados ahora?',
-                'Registro Prueba Rápida', function (r) {
+            //jConfirm('Existen exámenes categorizados como Prueba Rápida, ¿Desea Ingresar Resultados ahora?',
+            //    'Registro Prueba Rápida', function (r) {
+            //        debugger;
+            //        if (r) {
+                        
+            //        };
+            //    });
+            $.ajax({
+                url: URL_BASE + "Orden/RecepcionEESSandRecepcionLab",
+                cache: false,
+                method: "POST",
+                data: { idOrden: IdOrden },
+                success: function (response) {
                     debugger;
-                    if (r) {
-                        $.ajax({
-                            url: URL_BASE + "Orden/RecepcionEESSandRecepcionLab",
-                            cache: false,
-                            method: "POST",
-                            data: { idOrden: IdOrden },
-                            success: function (response) {
-                                debugger;
-                                var idOrdenExamen = response;
-                                if (idOrdenExamen != null || idOrdenExamen != undefined) {
-                                    //$('#SeleccionarAP').modal('show');
-                                    $('#IngresarResultado').modal('show');
-                                    var idArea = -1;//PAra traer mas de un examen cambiar a -1
-                                    //SeleccionarAPClick(idOrdenExamen, 1);
-                                    IngresarResultadoClick(IdOrden, idOrdenExamen, idArea)
-                                }
-                            },
-                        });
-                    };
-                });
+                    var idOrdenExamen = response;
+                    if (idOrdenExamen != null || idOrdenExamen != undefined) {
+                        //$('#SeleccionarAP').modal('show');
+                        $('#IngresarResultado').modal('show');
+/*                        $('#IngresarResultado').modal({ backdrop: 'static', keyboard: false })*/
+                        var idArea = -1;//PAra traer mas de un examen cambiar a -1
+                        //SeleccionarAPClick(idOrdenExamen, 1);
+                        IngresarResultadoClick(IdOrden, idOrdenExamen, idArea)
+                    }
+                },
+            });
         }
     }
 
@@ -306,7 +319,9 @@ $(document).ready(function () {
                                     data: JSON.stringify(selectedElements),
                                     contentType: "application/json; charset=utf-8",
                                     success: function (resultLab) {
-                                        //Impresión de resultados. 
+                                        console.log(resultLab);
+                                        console.log(selectedElements);
+                                        //Impresión de resultados.
                                         if (selectedElements.length > 0) {
                                             //$("#CerrarPopUpIngresoResultados").click();
                                             $(window).attr('location', URL_BASE + "ReporteResultados/ImprimirResultadosPruebaRapida?idOrden=" + IdOrden + "&idLaboratorio=" + resultLab +
