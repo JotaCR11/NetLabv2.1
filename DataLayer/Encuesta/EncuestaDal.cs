@@ -243,18 +243,6 @@ namespace DataLayer.Encuesta
             ExecuteNonQuery(objCommand);
         }
 
-        public List<EvaluacionGraficoEstadistico> ListaDatoEstadistico(int IdEvaluacion)
-        {
-            var objCommand = GetSqlCommand("pNLS_DatosParaGraficoBarras");
-            InputParameterAdd.Int(objCommand, "IdEvaluacion", IdEvaluacion);
-            return Execute(objCommand).AsEnumerable().Select(row => new EvaluacionGraficoEstadistico()
-            {
-                IdSubCategoria = Converter.GetInt(row, "IdSubCategoria"),
-                NombreSubCategoria = Converter.GetString(row, "NombreSubCategoria"),
-                Total = Converter.GetInt(row, "Total")
-            }).ToList();
-        }
-
         public List<Programacion> ListaProgramacion(DateTime fechaDesde, DateTime fechaHasta)
         {
             var objCommand = GetSqlCommand("pNLS_ListaProgramacion");
@@ -467,6 +455,54 @@ namespace DataLayer.Encuesta
             InputParameterAdd.Varchar(objCommand, "Observaciones", evaluacion.Observaciones);
             InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", evaluacion.IdUsuarioRegistro);
             ExecuteNonQuery(objCommand);
+        }
+
+        public List<Programacion> ListaCodigoProgramacion(int IdEstablecimiento)
+        {
+            var objCommand = GetSqlCommand("pNLS_EncuestaListaCodigoProgramacion");
+            InputParameterAdd.Int(objCommand, "IdEstablecimiento", IdEstablecimiento);
+            return Execute(objCommand).AsEnumerable().Select(row => new Programacion()
+            {
+                IdProgramacion = Converter.GetInt(row,"IdProgramacion"),
+                CodigoProgramacion = Converter.GetString(row, "CodigoProgramacion")
+            }).ToList();
+        }
+
+        public List<EvaluacionGraficoEstadistico> ResumenPorCategoria(DateTime fechaDesde, DateTime fechaHasta, int IdProgramacion,
+                                                                      int IdCategoria, string IdSubCagoria, int estado)
+        {
+            var objCommand = GetSqlCommand("pNLS_EncuestaResumenPorCategoria");
+            InputParameterAdd.DateTime(objCommand, "fechaDesde", fechaDesde);
+            InputParameterAdd.DateTime(objCommand, "fechaHasta", fechaHasta);
+            InputParameterAdd.Int(objCommand, "IdProgramacion", IdProgramacion);
+            InputParameterAdd.Int(objCommand, "IdCategoria", IdCategoria);
+            InputParameterAdd.Varchar(objCommand, "IdSubCagoria", IdSubCagoria);
+            InputParameterAdd.Int(objCommand, "estado", estado);
+            return Execute(objCommand).AsEnumerable().Select(row => new EvaluacionGraficoEstadistico()
+            {
+                IdEvaluacion = Converter.GetInt(row, "IdEvaluacion"),
+                IdCategoria = Converter.GetInt(row, "IdCategoria"),
+                NombreCategoria = Converter.GetString(row, "NombreCategoria"),
+                Cantidad = Converter.GetInt(row, "Cantidad"),
+                IdSubCategoria = Converter.GetInt(row, "IdSubCategoria"),
+                NombreSubCategoria = Converter.GetString(row, "NombreSubCategoria"),
+                TotalPuntaje = Converter.GetInt(row, "TotalPuntaje"),
+                Porcentaje = Converter.GetDouble(row, "Porcentaje"),
+                Establecimiento = Converter.GetString(row, "Establecimiento"),
+                CodigoProgramacion = Converter.GetString(row, "CodigoProgramacion"),
+                PorcentajeCumplimiento = Converter.GetInt(row, "PorcentajeCumplimiento"),
+            }).ToList();
+        }
+
+        public List<EvaluacionCategoria> ListaGrupoRequisitos(int IdCategoria)
+        {
+            var objCommand = GetSqlCommand("pNLS_GetListaRequisitosGrupo");
+            InputParameterAdd.Int(objCommand, "IdCategoria", IdCategoria);
+            return Execute(objCommand).AsEnumerable().Select(row => new EvaluacionCategoria()
+            {
+                IdSubCategoria = Converter.GetInt(row, "IdSubCategoria"),
+                NombreSubCategoria = Converter.GetString(row, "NombreSubCategoria")
+            }).ToList();
         }
     }
 }

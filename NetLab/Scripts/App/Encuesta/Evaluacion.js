@@ -520,3 +520,51 @@ function handleChange(src) {
         }
     });
 }
+
+$("#btnVerReporte").click(function (e) {
+    debugger;
+    var IdProgramacion = $('#CodigoProgramacion').val();
+    var fechaDesde = $('#datepickerDesde').val();
+    var fechaHasta = $('#datepickerHasta').val();
+    var IdCategoria = $('#sRequisito').val();
+
+    var listaRequisitos = [];
+    $('#listaRequisitos input:checked').each(function () {
+        listaRequisitos.push($(this).attr('id'));
+    });
+    var estado = $('#estado').val();
+
+    if (IdProgramacion == undefined) {
+        IdProgramacion = 0;
+    }
+
+    var parametes = '?page=1&_IdProgramacion=' + IdProgramacion +
+        '&fechaDesde=' + fechaDesde +
+        '&fechaHasta=' + fechaHasta +
+        '&IdCategoria=' + IdCategoria +
+        '&IdSubCagoria=' + listaRequisitos +
+        '&estado=' + estado
+            
+    window.location = URL_BASE + "Encuesta/Reportes" + parametes;
+});
+
+function GetListaRequisitos(IdCategoria) {
+    $.ajax({
+        url: URL_BASE + "Encuesta/ListaGrupoRequisitos",
+        type: "GET",
+        contentType: "application/json; charset=utf-8",
+        data: {
+            IdCategoria: IdCategoria
+        },
+        success: function (data) {
+            var contenido = '';
+            for (var i = 0; i < data.length; i++) {
+                contenido += '<input class="form-check-input" type="checkbox" value="" id="' + data[i].IdSubCategoria + '">&nbsp' + data[i].NombreSubCategoria + '<br />';
+            }
+            $(".listaSelect").css("display", "block");
+            $('#listaRequisitos').html(contenido);
+            
+        }
+    });
+}
+        

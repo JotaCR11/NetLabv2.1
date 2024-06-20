@@ -86,9 +86,6 @@ namespace NetLab.Controllers.Encuesta
             //var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
             //listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta();
             evalua = encuestaBl.GetListaCategoriaPreguntasPorEvaluacion(Id);
-            var listaDatoEstadistico = new List<EvaluacionGraficoEstadistico>();
-            listaDatoEstadistico = encuestaBl.ListaDatoEstadistico(evalua.IdEvaluacion);
-            ViewBag.listaDatoEstadistico = JsonConvert.SerializeObject(listaDatoEstadistico);
             //ViewBag.listaCategeriaPregunta = listaCategeriaPregunta;
             //return View("EvaluacionEncuestaPDF", evalua);
             return new ViewAsPdf("EvaluacionEncuestaPDF", evalua)
@@ -230,6 +227,62 @@ namespace NetLab.Controllers.Encuesta
             var encuestaBl = new EncuestaBl();
             TmpEval.IdUsuarioRegistro = Logueado.idUsuario;
             encuestaBl.InsertEncuestaTMPEvaluacion(TmpEval);
+        }
+
+        public ActionResult Reportes(int? page, string _IdProgramacion,
+            string fechaDesde, string fechaHasta, string IdCategoria,string IdSubCagoria, string estado)
+        {
+            var ListaResumen = new List<EvaluacionGraficoEstadistico>();
+            if (page != null)
+            {
+                int IdProgramacion = Convert.ToInt32(_IdProgramacion);
+                var encuestaBl = new EncuestaBl();
+                ListaResumen = encuestaBl.ResumenPorCategoria(Convert.ToDateTime(fechaDesde), Convert.ToDateTime(fechaHasta), 
+                                         IdProgramacion, Convert.ToInt32(IdCategoria), IdSubCagoria, Convert.ToInt32(estado));
+
+                if (Convert.ToInt32(IdCategoria) > 0)
+                {
+                    if (!string.IsNullOrEmpty(IdSubCagoria))
+                    {
+                        string[] uniqueChars = IdSubCagoria.Split(',');
+                        //int[] arregloInt2 = uniqueChars.Select(x => Convert.ToInt32(x)).ToArray();
+                        //ListaResumen = ListaResumen
+                        //    .Where(idc => idc.IdSubCategoria.ToString()
+                        //    .Select(arrayElement => arrayElement.ToString())
+                        //    .Any(value => uniqueChars.Contains(value))).ToList();
+
+                        ListaResumen = ListaResumen.Where(x => uniqueChars.Any(y => y == x.IdSubCategoria.ToString())).ToList();
+                    }
+                    else
+                    {
+                        if (Convert.ToInt32(IdCategoria) != 3)
+                        {
+                            ListaResumen = ListaResumen.Where(i => i.IdCategoria.ToString() == IdCategoria).ToList();
+                        }     
+                    }
+                }
+                
+                if (Convert.ToInt32(estado) > 0)
+                {
+                    ListaResumen = (Convert.ToInt32(estado) == 1) ? ListaResumen.Where(x => x.Porcentaje > 50).ToList() :
+                        ListaResumen.Where(x => x.Porcentaje <= 50).ToList();
+                }
+            }
+            return View(ListaResumen);
+        }
+
+        public JsonResult ListaCodigoProgramacion(int IdEstablecimiento)
+        {
+            var encuestaBl = new EncuestaBl();
+            var CodigoList = encuestaBl.ListaCodigoProgramacion(IdEstablecimiento);
+            return Json(CodigoList, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult ListaGrupoRequisitos(int IdCategoria)
+        {
+            var encuestaBl = new EncuestaBl();
+            var listaRequisitos = encuestaBl.ListaGrupoRequisitos(IdCategoria);
+            return Json(listaRequisitos, JsonRequestBehavior.AllowGet);
         }
     }
 }
