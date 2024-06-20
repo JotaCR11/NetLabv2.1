@@ -95,10 +95,17 @@ namespace Model
 	[Serializable]
 	public class EvaluacionGraficoEstadistico
 	{
+		public int IdEvaluacion { get; set; }
+		public int IdCategoria { get; set; }
+		public string NombreCategoria { get; set; }
+		public int Cantidad { get; set; }
 		public int IdSubCategoria { get; set; }
 		public string NombreSubCategoria { get; set; }
 		public int TotalPuntaje { get; set; }
 		public double Porcentaje { get; set; }
+		public string Establecimiento { get; set; }
+		public string CodigoProgramacion { get; set; }
+		public int PorcentajeCumplimiento { get; set; }
 	}
 
 	[Serializable]

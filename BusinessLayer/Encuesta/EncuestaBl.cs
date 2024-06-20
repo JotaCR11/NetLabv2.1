@@ -308,11 +308,20 @@ namespace BusinessLayer.Encuesta
             }
         }
 
-        public List<EvaluacionGraficoEstadistico> ResumenResumenPorCategoria(int IdProgramacion)
+        public List<EvaluacionGraficoEstadistico> ResumenPorCategoria(DateTime fechaDesde, DateTime fechaHasta, int IdProgramacion,
+                                                                      int IdCategoria, string IdSubCagoria, int estado)
         {
             using (var encuestaDal = new EncuestaDal())
             {
-                return encuestaDal.ResumenResumenPorCategoria(IdProgramacion);
+                return encuestaDal.ResumenPorCategoria(fechaDesde,fechaHasta,IdProgramacion,IdCategoria,IdSubCagoria,estado);
+            }
+        }
+
+        public List<EvaluacionCategoria> ListaGrupoRequisitos(int IdCategoria)
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.ListaGrupoRequisitos(IdCategoria);
             }
         }
     }

@@ -522,98 +522,49 @@ function handleChange(src) {
 }
 
 $("#btnVerReporte").click(function (e) {
+    debugger;
     var IdProgramacion = $('#CodigoProgramacion').val();
-    var contenido = '';
+    var fechaDesde = $('#datepickerDesde').val();
+    var fechaHasta = $('#datepickerHasta').val();
+    var IdCategoria = $('#sRequisito').val();
+
+    var listaRequisitos = [];
+    $('#listaRequisitos input:checked').each(function () {
+        listaRequisitos.push($(this).attr('id'));
+    });
+    var estado = $('#estado').val();
+
+    if (IdProgramacion == undefined) {
+        IdProgramacion = 0;
+    }
+
+    var parametes = '?page=1&_IdProgramacion=' + IdProgramacion +
+        '&fechaDesde=' + fechaDesde +
+        '&fechaHasta=' + fechaHasta +
+        '&IdCategoria=' + IdCategoria +
+        '&IdSubCagoria=' + listaRequisitos +
+        '&estado=' + estado
+            
+    window.location = URL_BASE + "Encuesta/Reportes" + parametes;
+});
+
+function GetListaRequisitos(IdCategoria) {
     $.ajax({
-        url: URL_BASE + "Encuesta/GetResumenReporte",
+        url: URL_BASE + "Encuesta/ListaGrupoRequisitos",
         type: "GET",
         contentType: "application/json; charset=utf-8",
         data: {
-            _IdProgramacion: IdProgramacion
+            IdCategoria: IdCategoria
         },
-        success: function (resumen) {
-            if (resumen.length > 0) {
-                for (var i = 0; i < resumen.length; i++) {
-                    contenido += '<tr>';
-                    contenido += '<td>' + resumen[i].NombreSubCategoria + '</td>';
-                    contenido += '<td>' + resumen[i].TotalPuntaje + '</td>';
-                    contenido += '<td>' + resumen[i].Porcentaje + ' %</td>';
-                    if (parseFloat(resumen[i].Porcentaje) > 50) {
-                        contenido += '<td><span style="color:blue"><b>Apto</b></span></td>';
-                    }
-                    else {
-                        contenido += '<td><span style="color:red"><b>Por mejorar</b></span></td>';
-                    }
-                    contenido += '<td>'+ CreaGrafico() +'</td>';
-                    contenido += '</tr >'
-                }
-                $("#dtResumenReporte").css("display", "block");
-                $("#Resumen").html(contenido);
+        success: function (data) {
+            var contenido = '';
+            for (var i = 0; i < data.length; i++) {
+                contenido += '<input class="form-check-input" type="checkbox" value="" id="' + data[i].IdSubCategoria + '">&nbsp' + data[i].NombreSubCategoria + '<br />';
             }
+            $(".listaSelect").css("display", "block");
+            $('#listaRequisitos').html(contenido);
+            
         }
     });
-});
-
-function CreaGrafico() {
-    var options = {
-        series: [76],
-        chart: {
-            type: 'radialBar',
-            offsetY: -20,
-            sparkline: {
-                enabled: true
-            }
-        },
-        plotOptions: {
-            radialBar: {
-                startAngle: -90,
-                endAngle: 90,
-                track: {
-                    background: "#e7e7e7",
-                    strokeWidth: '97%',
-                    margin: 5, // margin is in pixels
-                    dropShadow: {
-                        enabled: true,
-                        top: 2,
-                        left: 0,
-                        color: '#999',
-                        opacity: 1,
-                        blur: 2
-                    }
-                },
-                dataLabels: {
-                    name: {
-                        show: false
-                    },
-                    value: {
-                        offsetY: -2,
-                        fontSize: '22px'
-                    }
-                }
-            }
-        },
-        grid: {
-            padding: {
-                top: -10
-            }
-        },
-        fill: {
-            type: 'gradient',
-            gradient: {
-                shade: 'light',
-                shadeIntensity: 0.4,
-                inverseColors: false,
-                opacityFrom: 1,
-                opacityTo: 1,
-                stops: [0, 50, 53, 91]
-            },
-        },
-        labels: ['Average Results'],
-    };
-
-    var chart = new ApexCharts(document.querySelector("#chart"), options);
-    chart.render();
 }
-
-            
         
