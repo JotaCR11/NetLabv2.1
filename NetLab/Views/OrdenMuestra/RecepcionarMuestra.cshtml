@@ -187,7 +187,10 @@
                                     <th>@Html.Label(item1.presentacionNombreNro)</th>
                                     <td class="left" hidden="hidden">@Html.Hidden("idOrdenRecepcion", item1.idOrdenMuestraRecepcion)</td>
                                     <td>@Html.Label(item1.codigoMuestra)</td>
-                                    <td>@Html.Raw(item1.fechaHoraColeccionStr)</td>
+                                    <td>
+                                        @Html.Raw(item1.fechaHoraColeccionStr)
+                                        <input id="fechaColeccionMuestra" name="fechaColeccionMuestra[]" type="hidden" value="@item1.fechaHoraColeccionStr" />
+                                    </td>
                                     <td>
                                         @Html.Label(item1.examenNombre)
                                         @Html.Hidden("idExamenMuestra", item1.idExamen, new { @id = "idExamenMuestra" })
@@ -268,7 +271,7 @@
         $("#btnGuardarRecepcion").click(function (e) {
             e.preventDefault();
             $("#vfecharecdivid").hide();
-            debugger;
+            var fechaColeccionMuestra = $("input[name^='fechaColeccionMuestra']").map(function () { return $(this).val(); }).get();
             //var fechasrecepcion = [];
             //$("input[name^='fechaRecepcion']").map(function () { return $(this).val(); }).get();
             //$("input[name^='horaRecepcion']").map(function () { return $(this).val(); }).get();
@@ -284,7 +287,13 @@
             //    jAlert('El nro de oficio es obligatorio.', 'Alerta');
             //    return false;
             //}
-
+            for (var i = 1; i < fechasrecepcion.length; i++) {
+                var resta = restaFechas(fechaColeccionMuestra[i-1].substring(0,10), fechasrecepcion[i]);
+                if (resta < 0) {
+                    alert('La fecha de colección no puede ser mayor a la fecha de recepción de la muestra', 'Alerta');
+                    return false;
+                }
+            }
 
             $.ajax({
                 url: URL_BASE + "OrdenMuestra/ValidarFechas",
