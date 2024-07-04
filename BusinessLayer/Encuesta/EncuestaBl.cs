@@ -90,32 +90,32 @@ namespace BusinessLayer.Encuesta
             }
         }
 
-        public Evaluacion GetEvaluacionPorEditar(int idUsuario)
-        {
-            using (var encuestaDal = new EncuestaDal())
-            {
-                return encuestaDal.GetEvaluacionPorEditar(idUsuario);
-            }
-        }
+        //public Evaluacion GetEvaluacionPorEditar(int idUsuario)
+        //{
+        //    using (var encuestaDal = new EncuestaDal())
+        //    {
+        //        return encuestaDal.GetEvaluacionPorEditar(idUsuario);
+        //    }
+        //}
 
         public int UpdateEncuestaEvaluacion(Evaluacion evalua)
         {
             using (var encuestaDal = new EncuestaDal())
             {
-                encuestaDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
+                //encuestaDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
                 try
                 {
-                    evalua.Puntaje = evalua.respuestas.Sum(x => x.ValorRespuesta);
-                    evalua.IdEvaluacion = encuestaDal.UpdateEncuestaEvaluacion(evalua);
-                    if (evalua.IdEvaluacion > 0)
+                    //evalua.Puntaje = evalua.respuestas.Sum(x => x.ValorRespuesta);
+                    //evalua.IdEvaluacion = encuestaDal.UpdateEncuestaEvaluacion(evalua);
+                    if (evalua.IdEvaluacion > 0 && evalua.respuestas.Count > 0)
                     {
                         UpdateEvaluacionRespuesta(evalua);
                     }
-                    encuestaDal.Commit();
+                    //encuestaDal.Commit();
                 }
                 catch (Exception ex)
                 {
-                    encuestaDal.Rollback();
+                    //encuestaDal.Rollback();
                     throw ex;
                 }
                 finally
@@ -275,11 +275,11 @@ namespace BusinessLayer.Encuesta
             }
         }
 
-        public bool ValidaTerminoEncuesta(int IdEvaluacion)
+        public bool ValidaTerminoEncuesta(int IdEvaluacion, int tipo)
         {
             using (var encuestaDal = new EncuestaDal())
             {
-                return (bool)encuestaDal.ValidaTerminoEncuesta(IdEvaluacion);
+                return (bool)encuestaDal.ValidaTerminoEncuesta(IdEvaluacion,tipo);
             }
            
         }
@@ -292,7 +292,7 @@ namespace BusinessLayer.Encuesta
             }
         }
 
-        public void InsertEncuestaTMPEvaluacion(EvaluacionRespuesta evaluacion)
+        public void InsertEncuestaTMPEvaluacion(TmpEvaluacion evaluacion)
         {
             using (var encuestaDal = new EncuestaDal())
             {
