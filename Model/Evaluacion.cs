@@ -88,8 +88,11 @@ namespace Model
 		public int IdProgramacion { get; set; }
 		public Boolean Obligatorio { get; set; }
 		public Boolean Visible { get; set; }
-		public int ValorRespuesta { get; set; }
-		public string Observaciones { get; set; }
+		//public int ValorRespuesta { get; set; }
+		//public string Observaciones { get; set; }
+		public TmpEvaluacion tmpEvaluacion { get; set; }
+		public int tipoConsulta { get; set; }
+		public int IdEvaluacion { get; set; }
 	}
 
 	[Serializable]
@@ -154,5 +157,21 @@ namespace Model
 		public Boolean Obligatorio { get; set; }
 		public Boolean Visible { get; set; }
 		public int estado { get; set; }
+	}
+
+	[Serializable]
+	public class TmpEvaluacion
+    {
+		public int IdProgramacion { get; set; }
+		public string NombreGerenteSalud { get; set; }
+		public string NombreResponsableLaboratorio { get; set; }
+		public string NombreEntrevistado { get; set; }
+		public string CargoEntrevistado { get; set; }
+		public string Telefono { get; set; }
+		public string Correo { get; set; }
+		public int IdPregunta { get; set; }
+		public int ValorRespuesta { get; set; }
+		public string Observaciones { get; set; }
+		public int IdUsuarioRegistro { get; set; }
 	}
 }

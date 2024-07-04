@@ -36,10 +36,23 @@ namespace DataLayer.Encuesta
                 nombreDisa = Converter.GetString(row, "nombreDisa"),
                 Establecimiento = Converter.GetString(row, "Establecimiento"),
                 IdProgramacion = Converter.GetInt(row, "IdProgramacion"),
+                tmpEvaluacion = new TmpEvaluacion
+                {
+                    NombreGerenteSalud = Converter.GetString(row, "NombreGerenteSalud"),
+                    NombreResponsableLaboratorio = Converter.GetString(row, "NombreResponsableLaboratorio"),
+                    NombreEntrevistado = Converter.GetString(row, "NombreEntrevistado"),
+                    CargoEntrevistado = Converter.GetString(row, "CargoEntrevistado"),
+                    Telefono = Converter.GetString(row, "Telefono"),
+                    Correo = Converter.GetString(row, "Correo"),
+                    ValorRespuesta = Converter.GetInt(row, "ValorRespuesta"),
+                    Observaciones = Converter.GetString(row, "Observaciones")
+                },
                 Obligatorio = Converter.GetBool(row, "Obligatorio"),
-                ValorRespuesta = Converter.GetInt(row, "ValorRespuesta"),
-                Observaciones = Converter.GetString(row, "Observaciones")
-            }).ToList();
+                tipoConsulta = Converter.GetInt(row, "tipoConsulta"),
+                IdEvaluacion = Converter.GetInt(row, "IdEvaluacion")
+            //ValorRespuesta = Converter.GetInt(row, "ValorRespuesta"),
+            //Observaciones = Converter.GetString(row, "Observaciones")
+        }).ToList();
         }
 
         public List<Laboratorio> GetListaLaboratorioReferencial()
@@ -174,64 +187,64 @@ namespace DataLayer.Encuesta
             return obj;
         }
 
-        public Evaluacion GetEvaluacionPorEditar(int idUsuario)
-        {
-            var objCommand = GetSqlCommand("pNLS_EvaluacionEditarPorUsuario");
-            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
-            var obj = new Evaluacion();
-            try
-            {
-                var reader = objCommand.ExecuteReader();
-                if (reader.HasRows)
-                {
-                    while (reader.Read())
-                    {
-                        obj.IdEvaluacion = (int)reader["IdEvaluacion"];
-                        //obj.IdEstablecimiento = (int)reader["IdEstablecimiento"];
-                        obj.NombreGerenteSalud = reader["NombreGerenteSalud"].ToString();
-                        obj.NombreResponsableLaboratorio = reader["NombreResponsableLaboratorio"].ToString();
-                        obj.NombreEntrevistado = reader["NombreEntrevistado"].ToString();
-                        obj.CargoEntrevistado = reader["CargoEntrevistado"].ToString();
-                        obj.Telefono = reader["Telefono"].ToString();
-                        obj.Correo = reader["Correo"].ToString();
-                        obj.Puntaje = (int)reader["Puntaje"];
-                        obj.FechaRegistro = (DateTime)reader["FechaRegistro"];
-                        obj.Establecimiento = reader["Establecimiento"].ToString();
-                        obj.nombreDisa = reader["nombreDISA"].ToString();
-                    }
-                    reader.NextResult();
-                    obj.respuestas = new List<EvaluacionRespuesta>();
-                    while (reader.Read())
-                    {
-                        var res = new EvaluacionRespuesta(); 
-                        res.IdPregunta = (int)reader["IdPregunta"];
-                        res.ValorRespuesta = (int)reader["ValorRespuesta"];
-                        res.Observaciones = reader["Observaciones"].ToString();
-                        obj.respuestas.Add(res);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return obj;
-        }
+        //public Evaluacion GetEvaluacionPorEditar(int idUsuario)
+        //{
+        //    var objCommand = GetSqlCommand("pNLS_EvaluacionEditarPorUsuario");
+        //    InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+        //    var obj = new Evaluacion();
+        //    try
+        //    {
+        //        var reader = objCommand.ExecuteReader();
+        //        if (reader.HasRows)
+        //        {
+        //            while (reader.Read())
+        //            {
+        //                obj.IdEvaluacion = (int)reader["IdEvaluacion"];
+        //                //obj.IdEstablecimiento = (int)reader["IdEstablecimiento"];
+        //                obj.NombreGerenteSalud = reader["NombreGerenteSalud"].ToString();
+        //                obj.NombreResponsableLaboratorio = reader["NombreResponsableLaboratorio"].ToString();
+        //                obj.NombreEntrevistado = reader["NombreEntrevistado"].ToString();
+        //                obj.CargoEntrevistado = reader["CargoEntrevistado"].ToString();
+        //                obj.Telefono = reader["Telefono"].ToString();
+        //                obj.Correo = reader["Correo"].ToString();
+        //                obj.Puntaje = (int)reader["Puntaje"];
+        //                obj.FechaRegistro = (DateTime)reader["FechaRegistro"];
+        //                obj.Establecimiento = reader["Establecimiento"].ToString();
+        //                obj.nombreDisa = reader["nombreDISA"].ToString();
+        //            }
+        //            reader.NextResult();
+        //            obj.respuestas = new List<EvaluacionRespuesta>();
+        //            while (reader.Read())
+        //            {
+        //                var res = new EvaluacionRespuesta(); 
+        //                res.IdPregunta = (int)reader["IdPregunta"];
+        //                res.ValorRespuesta = (int)reader["ValorRespuesta"];
+        //                res.Observaciones = reader["Observaciones"].ToString();
+        //                obj.respuestas.Add(res);
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw ex;
+        //    }
+        //    return obj;
+        //}
 
-        public int UpdateEncuestaEvaluacion(Evaluacion evalua)
-        {
-            var objCommand = GetSqlCommand("pNLU_EncuestaEvaluacion");
-            InputParameterAdd.Int(objCommand, "IdEvaluacion", evalua.IdEvaluacion);
-            InputParameterAdd.Varchar(objCommand, "NombreGerenteSalud", evalua.NombreGerenteSalud);
-            InputParameterAdd.Varchar(objCommand, "NombreResponsableLaboratorio", evalua.NombreResponsableLaboratorio);
-            InputParameterAdd.Varchar(objCommand, "NombreEntrevistado", evalua.NombreEntrevistado);
-            InputParameterAdd.Varchar(objCommand, "CargoEntrevistado", evalua.CargoEntrevistado);
-            InputParameterAdd.Varchar(objCommand, "Telefono", evalua.Telefono);
-            InputParameterAdd.Varchar(objCommand, "Correo", evalua.Correo);
-            InputParameterAdd.Int(objCommand, "Puntaje", evalua.Puntaje);
-            InputParameterAdd.Int(objCommand, "idUsuarioEdicion", evalua.IdUsuarioEdicion);
-            return ExecuteEscalar(objCommand);
-        }
+        //public int UpdateEncuestaEvaluacion(Evaluacion evalua)
+        //{
+        //    var objCommand = GetSqlCommand("pNLU_EncuestaEvaluacion");
+        //    InputParameterAdd.Int(objCommand, "IdEvaluacion", evalua.IdEvaluacion);
+        //    InputParameterAdd.Varchar(objCommand, "NombreGerenteSalud", evalua.NombreGerenteSalud);
+        //    InputParameterAdd.Varchar(objCommand, "NombreResponsableLaboratorio", evalua.NombreResponsableLaboratorio);
+        //    InputParameterAdd.Varchar(objCommand, "NombreEntrevistado", evalua.NombreEntrevistado);
+        //    InputParameterAdd.Varchar(objCommand, "CargoEntrevistado", evalua.CargoEntrevistado);
+        //    InputParameterAdd.Varchar(objCommand, "Telefono", evalua.Telefono);
+        //    InputParameterAdd.Varchar(objCommand, "Correo", evalua.Correo);
+        //    InputParameterAdd.Int(objCommand, "Puntaje", evalua.Puntaje);
+        //    InputParameterAdd.Int(objCommand, "idUsuarioEdicion", evalua.IdUsuarioEdicion);
+        //    return ExecuteEscalar(objCommand);
+        //}
 
         public void UpdateEvaluacionRespuesta(int IdEvaluacion, EvaluacionRespuesta respuesta)
         {
@@ -373,10 +386,11 @@ namespace DataLayer.Encuesta
             return objCommand.ExecuteScalar().ToString();
         }
 
-        public bool ValidaTerminoEncuesta(int IdEvaluacion)
+        public bool ValidaTerminoEncuesta(int IdEvaluacion, int tipo)
         {
             var objCommand = GetSqlCommand("pNLS_ValidaTotalRespuestaEncuesta");
             InputParameterAdd.Int(objCommand, "IdEvaluacion", IdEvaluacion);
+            InputParameterAdd.Int(objCommand, "tipo", tipo);
             return (bool)objCommand.ExecuteScalar();
         }
 
@@ -446,10 +460,16 @@ namespace DataLayer.Encuesta
             return obj;
         }
 
-        public void InsertEncuestaTMPEvaluacion(EvaluacionRespuesta evaluacion)
+        public void InsertEncuestaTMPEvaluacion(TmpEvaluacion evaluacion)
         {
             var objCommand = GetSqlCommand("pNLI_EncuestaTMPEvaluacion");
-            InputParameterAdd.Int(objCommand, "IdProgramacion", evaluacion.IdEvaluacion);
+            InputParameterAdd.Int(objCommand, "IdProgramacion", evaluacion.IdProgramacion);
+            InputParameterAdd.Varchar(objCommand, "NombreGerenteSalud", evaluacion.NombreGerenteSalud);
+            InputParameterAdd.Varchar(objCommand, "NombreResponsableLaboratorio", evaluacion.NombreResponsableLaboratorio);
+            InputParameterAdd.Varchar(objCommand, "NombreEntrevistado", evaluacion.NombreEntrevistado);
+            InputParameterAdd.Varchar(objCommand, "CargoEntrevistado", evaluacion.CargoEntrevistado);
+            InputParameterAdd.Varchar(objCommand, "Telefono", evaluacion.Telefono);
+            InputParameterAdd.Varchar(objCommand, "Correo", evaluacion.Correo);
             InputParameterAdd.Int(objCommand, "IdPregunta", evaluacion.IdPregunta);
             InputParameterAdd.Int(objCommand, "ValorRespuesta", evaluacion.ValorRespuesta);
             InputParameterAdd.Varchar(objCommand, "Observaciones", evaluacion.Observaciones);

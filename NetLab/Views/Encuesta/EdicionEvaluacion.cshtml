@@ -4,17 +4,12 @@
     ViewBag.Title = "Edición de Evaluacion del Laboratorio";
     Layout = "~/Views/Shared/_Layout.cshtml";
     var usuario = ViewBag.usuario;
-    Evaluacion evaluaEdicion = ViewBag.edicion;
-    string checked0 = "";
-    string checked1 = "";
-    string checked2 = "";
     int categoria = 0;
     int subcategoria = 0;
 }
-<input type="hidden" id="IdEvaluacion" value="@evaluaEdicion.IdEvaluacion" />
-<input type="hidden" id="idEstablecimiento" value="@evaluaEdicion.IdEstablecimiento" />
+<input type="hidden" id="IdEvaluacion" value="@Model.FirstOrDefault().IdEvaluacion" />
 <fieldset class="default">
-    <legend class="default">FICHA DE VERIFICACIÓN DE GESTION DE LA CALIDAD DE LABORATORIOS</legend>
+    <legend class="default">EDICION DE LA FICHA DE VERIFICACIÓN DE GESTION DE LA CALIDAD DE LABORATORIOS</legend>
     <div class="container">
         <div class="row">
             <span><b>Datos del personal responsable de la verificación </b></span>
@@ -36,7 +31,7 @@
                 <span><b>Laboratorio de Referencia DIRESA / GERESA / DIRIS: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="CodigoUnico" value="@evaluaEdicion.Establecimiento" readonly />
+                <span>@Model.FirstOrDefault().Establecimiento</span>
             </div>
         </div><br />
         <div class="row">
@@ -44,7 +39,7 @@
                 <span><b>DIRESA/GERESA/DIRIS: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="nombreDisa" value="@evaluaEdicion.nombreDisa" readonly />
+                <span>@Model.FirstOrDefault().nombreDisa</span>
             </div>
         </div><br />
         <div class="row">
@@ -52,7 +47,7 @@
                 <span><b>Director/Gerente de  Salud: (DIRESA / GERESA / DIRIS): </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="NombreGerenteSalud" name="NombreGerenteSalud" value="@evaluaEdicion.NombreGerenteSalud" placeholder="Nombre del Director/Gerente" onkeydown="return /[a-z]/i.test(event.key)"/>
+                <span>@Model.FirstOrDefault().tmpEvaluacion.NombreGerenteSalud</span>
             </div>
         </div><br />
         <div class="row">
@@ -60,7 +55,7 @@
                 <span><b>Director/Jefe/Responsable del Laboratorio de Referencia: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="NombreResponsableLaboratorio" name="NombreResponsableLaboratorio" placeholder="Nombre del Director/Jefe/Responsable" value="@evaluaEdicion.NombreResponsableLaboratorio" onkeydown="return /[a-z]/i.test(event.key)"/>
+                <span>@Model.FirstOrDefault().tmpEvaluacion.NombreResponsableLaboratorio</span>
             </div>
         </div><br />
         <div class="row">
@@ -68,7 +63,7 @@
                 <span><b>Personal entrevistado: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="NombreEntrevistado" name="NombreEntrevistado" placeholder="Nombre del entrevistado" value="@evaluaEdicion.NombreEntrevistado" onkeydown="return /[a-z]/i.test(event.key)"/>
+                <span>@Model.FirstOrDefault().tmpEvaluacion.NombreEntrevistado</span>
             </div>
         </div><br />
         <div class="row">
@@ -76,7 +71,7 @@
                 <span><b>Cargo entrevistado: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="text" id="CargoEntrevistado" name="CargoEntrevistado" placeholder="Cargo" value="@evaluaEdicion.CargoEntrevistado" />
+                <span>@Model.FirstOrDefault().tmpEvaluacion.CargoEntrevistado</span>
             </div>
         </div><br />
         <div class="row">
@@ -84,7 +79,7 @@
                 <span><b>Celular/Telefono: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input class="form-control" type="number" id="Telefono" name="Telefono" placeholder="Telefono del entrevistado" value="@evaluaEdicion.Telefono" maxlength="9"/>
+                <span>@Model.FirstOrDefault().tmpEvaluacion.Telefono</span>
             </div>
         </div><br />
         <div class="row">
@@ -92,7 +87,7 @@
                 <span><b>Correo: </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
-                <input type="email" class="form-control" id="Correo" name="Correo" placeholder="Correo" value="@evaluaEdicion.Correo">
+                <span>@Model.FirstOrDefault().tmpEvaluacion.Correo</span>
             </div>
         </div><br />
         <div class="row">
@@ -100,7 +95,7 @@
                 <span><b>Fecha de verificación : </b></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-1">
-                <input type="text" class="form-control" id="FechaRegistro" name="FechaRegistro" value="@evaluaEdicion.FechaRegistro" readonly>
+                <input type="text" class="form-control" id="FechaEdicion" name="FechaEdicion" readonly>
             </div>
         </div>
     </div>
@@ -121,19 +116,6 @@
         </thead>
         @foreach (var item in Model)
         {
-            if (evaluaEdicion.respuestas[item.ItemPregunta - 1].ValorRespuesta == 0)
-            {
-                checked0 = "checked";
-            }
-            else if (evaluaEdicion.respuestas[item.ItemPregunta - 1].ValorRespuesta == 1)
-            {
-                checked1 = "checked";
-            }
-            else
-            {
-                checked2 = "checked";
-            }
-
             if (categoria != item.IdCategoria)
             {
                 <tr>
@@ -146,6 +128,23 @@
                     <td colspan="5" style="text-align:left"><b>@item.NombreSubCategoria</b></td>
                 </tr>
             }
+
+            string chkd0 = "";
+            string chkd1 = "";
+            string chkd2 = "";
+            if (item.tmpEvaluacion.ValorRespuesta == 0)
+            {
+                chkd0 = "checked";
+            }
+            if (item.tmpEvaluacion.ValorRespuesta == 1)
+            {
+                chkd1 = "checked";
+            }
+            if (item.tmpEvaluacion.ValorRespuesta == 2)
+            {
+                chkd2 = "checked";
+            }
+
             <tr>
                 <td style="display:none">@item.IdPregunta</td>
                 <td width="5%" style="text-align:center">@item.ItemPregunta</td>
@@ -153,25 +152,21 @@
                 <td width="10%" style="text-align:center">@item.NumeralNTP</td>
                 <td width="10%" style="text-align:center">
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="@item.IdPregunta" id="@item.IdPregunta" value="0" @checked0>
+                        <input class="form-check-input" type="radio" name="@(item.IdPregunta+ "-"+ item.Obligatorio)" id="@item.IdPregunta" value="0" onchange="handleChange(this);" @chkd0>
                         <label class="form-check-label" for="inlineRadio1">0</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="@item.IdPregunta" id="@item.IdPregunta" value="1" @checked1>
+                        <input class="form-check-input" type="radio" name="@(item.IdPregunta+ "-"+ item.Obligatorio)" id="@item.IdPregunta" value="1" onchange="handleChange(this);" @chkd1>
                         <label class="form-check-label" for="inlineRadio2">1</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="@item.IdPregunta" id="@item.IdPregunta" value="2" @checked2>
+                        <input class="form-check-input" type="radio" name="@(item.IdPregunta+ "-"+ item.Obligatorio)" id="@item.IdPregunta" value="2" onchange="handleChange(this);" @chkd2>
                         <label class="form-check-label" for="inlineRadio3">2</label>
                     </div>
                 </td>
                 <td width="25%">
-                    <textarea class="observacion" id="@item.IdPregunta" rows="3" style="width:100%">@evaluaEdicion.respuestas[item.ItemPregunta -1].Observaciones  </textarea>
+                    <textarea class="observacion" id="@("obs"+item.IdPregunta)" rows="3" style="width:100%">@item.tmpEvaluacion.Observaciones</textarea>
                 </td>
-                @*<td>
-                        <input class="form-control form-control-sm FileEvidence" id="@item.IdPregunta" type="file" accept="application/pdf, .jpg, .png" onchange="GenerarBase64('@item.IdPregunta');">
-                        <textarea id="tArea @item.IdPregunta" rows="1" style="display:none"></textarea>
-                    </td>*@
             </tr>
             categoria = item.IdCategoria;
             subcategoria = item.IdSubCategoria;
@@ -182,11 +177,16 @@
     <br />
     <button class="btn btn-primary btn-lg col-xs-offset-5" id="btnEditar" value="Editar"> <span class="fa fa-floppy-o "></span> Editar</button>
     <a id="btnpdfhidden" href="@(Url.Action( "EvaluacionEncuestaPDF", "Encuesta", new { }))" target="_blank" class="lnkForm" style="display:none;"></a>
-    <button class="btn btn-primary btn-lg col-xs-offset-5" id="btnNuevo" style="display:none" onclick="Cargar();">&laquo; Nueva evaluacion</button>
 </fieldset>
 
 <script type="text/javascript">
-
+    $(document).ready(function () {
+        var myDate = new Date();
+        var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+        var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+        var anio = myDate.getFullYear();
+        $("#FechaEdicion").val(dia + "/" + mes + "/" + anio);
+    });
 </script>
 
 @section Scripts{

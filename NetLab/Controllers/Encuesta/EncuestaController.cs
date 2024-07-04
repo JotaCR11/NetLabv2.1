@@ -14,13 +14,13 @@ namespace NetLab.Controllers.Encuesta
     public class EncuestaController : ParentController
     {
         // GET: Encuesta
-        public int GetEvalucionEdicion()
-        {
-            var encuestaBl = new EncuestaBl();
-            var EvaluaEdicion = encuestaBl.GetEvaluacionPorEditar(Logueado.idUsuario);
-            Session["EvaluaEdicion"] = EvaluaEdicion;
-            return EvaluaEdicion.IdEvaluacion;
-        }
+        //public int GetEvalucionEdicion()
+        //{
+        //    var encuestaBl = new EncuestaBl();
+        //    var EvaluaEdicion = encuestaBl.GetEvaluacionPorEditar(Logueado.idUsuario);
+        //    Session["EvaluaEdicion"] = EvaluaEdicion;
+        //    return EvaluaEdicion.IdEvaluacion;
+        //}
 
         public ActionResult Index()
         {
@@ -28,7 +28,12 @@ namespace NetLab.Controllers.Encuesta
             var listaCategeriaPregunta = new List<EvaluacionCategoriaPregunta>();
             listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta(Logueado.idUsuario);
             ViewBag.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
-            return View(listaCategeriaPregunta);
+            string vista = "Index";
+            if (listaCategeriaPregunta.FirstOrDefault().tipoConsulta == 2)
+            {
+                vista = "EdicionEvaluacion";
+            }
+            return View(vista,listaCategeriaPregunta);
         }
 
         //public ActionResult EdicionEvaluacion()
@@ -137,7 +142,7 @@ namespace NetLab.Controllers.Encuesta
             evalua.IdUsuarioEdicion = Logueado.idUsuario;
             var encuestaBl = new EncuestaBl();
             evalua.IdEvaluacion = encuestaBl.UpdateEncuestaEvaluacion(evalua);
-            evalua.FechaEdicion = DateTime.Now;
+            evalua.IdUsuarioEdicion = Logueado.idUsuario;
             Session["encuesta"] = evalua;
             return evalua.IdEvaluacion;
         }
@@ -216,13 +221,13 @@ namespace NetLab.Controllers.Encuesta
             return RedirectToAction("ProgramacionUsuario", new{ IdProgramacion= ProgramacionPregunta[0].IdProgramacion, Establecimiento=Laboratorio });
         }
 
-        public bool ValidaTerminoEncuesta(int IdEvaluacion)
+        public bool ValidaTerminoEncuesta(int IdEvaluacion, int tipo)
         {
             var encuestaBl = new EncuestaBl();
-            return encuestaBl.ValidaTerminoEncuesta(IdEvaluacion);
+            return encuestaBl.ValidaTerminoEncuesta(IdEvaluacion,tipo);
         }
 
-        public void InsertEncuestaTMPEvaluacion(EvaluacionRespuesta TmpEval)
+        public void InsertEncuestaTMPEvaluacion(TmpEvaluacion TmpEval)
         {
             var encuestaBl = new EncuestaBl();
             TmpEval.IdUsuarioRegistro = Logueado.idUsuario;
