@@ -21,7 +21,7 @@ namespace BusinessLayer
                 return Indicador.GetOportunidadResultadoCovid(tipoIdicador, fechaDesde, fechaHasta, idExamenAgrupado, idLaboratorio);
             }
         }
-        public List<RechazosINS> GetRechazosRom(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
+        public vdRechazoLaboratorio GetRechazosRom(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
         {
             using (var Indicador = new IndicadorDal())
             {

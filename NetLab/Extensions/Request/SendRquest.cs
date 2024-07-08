@@ -188,15 +188,17 @@ namespace NetLab.Extensions.Request
                     string uribase = ConfigurationManager.AppSettings["RegistrarPruebaUriBaseSIGTB"].ToString();
                     string requesturi = ConfigurationManager.AppSettings["RegistrarPruebaRequestUriSIGTB"].ToString();
                     client.BaseAddress = new Uri(uribase);
-                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("*/*"));
+                    
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Token);
+                    client.DefaultRequestHeaders.Connection.Add("keep-live");
                     client.DefaultRequestHeaders.Add("ipclient", "110.110.12.1783");
                     client.DefaultRequestHeaders.Add("username", "usr_ins_sigtb");
 
 
                     var payload = JsonConvert.SerializeObject(data);
                     StringContent c = new StringContent(payload, Encoding.UTF8, "application/json");
-                    var result = client.PostAsJsonAsync(requesturi, c);
+                    var result = client.PostAsync(requesturi, c);
                     var resultContent = result.Result;
 
                     return resultContent;
@@ -224,11 +226,12 @@ namespace NetLab.Extensions.Request
             });
             //FIN
             if (!string.IsNullOrEmpty(Token))
-            {                //Envio 
+            {
+                //Envio 
                 var response = MainAsyncSIGTB(xResultadoPacienteTBC, Token);
                 if (response.IsSuccessStatusCode)
                 {
-                    string resultContent = response.Content.ReadAsStringAsync().Result;                   
+                    string resultContent = response.Content.ReadAsStringAsync().Result;
                     var jsonobj = JsonConvert.DeserializeObject<RespuestaObj>(resultContent);
                     if (jsonobj.codigo == "0000")
                     {
