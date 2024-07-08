@@ -252,7 +252,7 @@ namespace NetLab.Controllers
             //Session["tipoIndicador"] = tipoIndicador;
 
             var indicadorBl = new IndicadorBl();
-            var resultado = new List<RechazosINS>();
+            var resultado = new vdRechazoLaboratorio();
             {
                 resultado = indicadorBl.GetRechazosRom(fechaDesdeA, fechaHastaA, idExamenAgrupado);
             }

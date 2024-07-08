@@ -1,11 +1,12 @@
-﻿@model List<Model.ViewData.RechazosINS>
+﻿@model  Model.ViewData.vdRechazoLaboratorio
+
 @using System.Globalization
 @using NetLab.Helpers;
 
 @{
     ViewBag.Title = "Indicador";
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Dataset = Model;
+    ViewBag.Dataset = Model.ListaRechazos;
 }
 <link rel="stylesheet" href="~/Content/chosen.css">
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
@@ -19,7 +20,7 @@
     <fieldset class="default">
         <legend class="default">INDICADOR - @ViewBag.Examen</legend>
         <div id="dvBusquedaUsuario2">
-            <div class="form-group">               
+            <div class="form-group">
                 <br /><br />
                 <div class="row">
                     @Html.Label("Fecha Desde: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
@@ -43,96 +44,114 @@
     </fieldset>
 }
 <br />
-<br />
 @if (Model != null)
 {
-    <input type="hidden" id="hddImg" name="hddImg" />
-    <a href="@(Url.Action("ExportarExcelRechazo", "Indicador", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" style="height:25px" /> Descargar Excel</a>
-    @*<a href="@(Url.Action("ExportarReportePDFRechazo", "Indicador", null  , Request.Url.Scheme))" target="_blank" class="lnkForm"><img src="~/img/imgPdf.gif" /> Exportar PDF</a>*@
-    <br />
-    <br />
-    <br />
-    <table class="table table-responsive table-bordered" id="dataTable">
-        <thead>
-            <tr>
-                <th>
-                    Mes
-                </th>
-                <th>
-                    Muestras Registradas
-                </th>
-                <th>
-                    Nro de Rechazos
-                </th>
-                <th>
-                    Porcentaje
-                </th>
-            </tr>
-        </thead>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.mes)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.total)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.nroRechazo)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.porcRechazo)
-                </td>
-            </tr>
-        }
-    </table>
-    <br />
-    <br />
-    <br />
     <br />
     <div class="block">
-        <div class="column2-leftIndicador" style="margin-top: 25px !important;">
-            <div class="row">
-                <canvas id="myChart"></canvas>
-            </div>
+        <div class="column2-leftIndicador">
+            <canvas id="myChart"></canvas>
         </div>
-        <br /><br /><br />
-        <div class="column2-rightIndicador" style="margin-top: 25px !important;">
-            <div class="row">
-                <span style="padding-left:10px;padding-right:10px; font-size:large;text-transform:uppercase;text-align:center">LEYENDA:</span>
-                <table class="table table-responsive table-bordered">
-                    <tr>
-                        <th>
-                            Mes
-                        </th>
-                        <th>
-                            Rechazo (%)
-                        </th>
-                        <th>
-                            Meta
-                        </th>
-                    </tr>
-                    @foreach (var item in Model)
-                    {
+
+        <div class="column2-rightIndicador">
+            @*<div style="border-block:solid">
+                    <span style="padding-left:10px;padding-right:10px; font-size:large;text-transform:uppercase;text-align:center">LEYENDA:</span>
+                    <table class="table table-responsive table-bordered">
                         <tr>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.mes)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.porcRechazo)
-                            </td>
-                            <td>5%-10%</td>
+                            <th>
+                                Año
+                            </th>
+                            <th>
+                                Mes
+                            </th>
+                            <th>
+                                Rechazo (%)
+                            </th>
+                            <th>
+                                Meta
+                            </th>
                         </tr>
+                        @foreach (var item in Model.ListaRechazos)
+                        {
+                            <tbody style="text-align:center">
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.anio)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.mes)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.porcRechazo) %
+                                    </td>
+                                    <td>5%-10%</td>
+                                </tr>
+                            </tbody>
+                        }
+                    </table>
+                </div>*@
+            <div style="border-block:solid">
+                <input type="hidden" id="hddImg" name="hddImg" />
+                <a href="@(Url.Action("ExportarExcelRechazo", "Indicador", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" style="height:25px" /> Descargar Excel</a>
+
+                <table class="table table-responsive table-bordered" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>
+                                Año
+                            </th>
+                            <th>
+                                Mes
+                            </th>
+                            <th>
+                                Muestras Registradas
+                            </th>
+                            <th>
+                                Nro de Rechazos
+                            </th>
+                            <th>
+                                Porcentaje
+                            </th>
+                        </tr>
+                    </thead>                    
+                    @foreach (var item in Model.ListaRechazos.OrderBy(f => f.anio).ToList())
+                    {
+                        <tbody style="text-align:center">
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.anio)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.mes)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.total)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.nroRechazo)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.porcRechazo) %
+                                </td>
+                            </tr>
+                        </tbody>
                     }
                 </table>
+
+                @if (@ViewBag.Examen == "RECUENTO DE LINFOCITOS T CD4,CD8,CD3")
+                {
+                    <div>
+                        <span>
+                            <b>
+                                El reporte está configurado con la plataforma COBAS 6800
+                            </b>
+                        </span>
+                    </div>
+                }
             </div>
         </div>
+
     </div>
-    <br />
-    <br />
-    <br />
-    <br />
+
 }
 @section Scripts {
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
@@ -154,14 +173,37 @@
         };
         var Lista = @Html.Raw(Json.Encode(@ViewBag.Dataset));
 
-        var labels = Lista.map(function (e) {
-            return e.mes;
-        });
+        const AnioValues = Object.groupBy(Lista, e => e.anio);
 
-        var values = Lista.map(function (e) {
-            return e.porcOportunidad;
-        });
 
+        function processData(data) {
+            const anios = [...new Set(data.map(item => item.anio))];
+            const months = [...new Set(data.map(item => item.mes))];
+            const datasets = anios.map(x => {
+                return {
+                    label: x,
+                    data: months.map(month => {
+                        const item = data.find(d => d.anio === x && d.mes === month);
+                        return item ? item.porcRechazo : 0;
+                    }),
+                    borderColor: getRandomColor(),
+                    borderWidth: 2,
+                    //backgroundColor: getRandomColor(),
+                    fill: true
+                };
+            });
+            return { months, datasets };
+        }
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        const processedData = processData(Lista);
         var chartPluginLineaHorizontal = {
             afterDraw: function(chartobj) {
                 if (chartobj.options.lines) {
@@ -191,18 +233,28 @@
             }
         }
         Chart.pluginService.register(chartPluginLineaHorizontal);
-
+        //datasets: [
+        //    {
+        //        label: 'Dataset 1',
+        //        data: Utils.numbers(NUMBER_CFG),
+        //        borderColor: Utils.CHART_COLORS.red,
+        //        backgroundColor: Utils.transparentize(Utils.CHART_COLORS.red, 0.5),
+        //        yAxisID: 'y',
+        //    },
+        //    {
+        //        label: 'Dataset 2',
+        //        data: Utils.numbers(NUMBER_CFG),
+        //        borderColor: Utils.CHART_COLORS.blue,
+        //        backgroundColor: Utils.transparentize(Utils.CHART_COLORS.blue, 0.5),
+        //        yAxisID: 'y1',
+        //    }
+        //]
         var ctx = document.getElementById('myChart').getContext('2d');
         var myChart = new Chart(ctx, {
             type: 'line',
             data: {
-                labels: labels,
-                datasets: [{
-                    label: "Reporte de Rechazos",
-                    data: values,
-                    borderColor: window.chartColors.orange,
-                    backgroundColor: window.chartColors.orange,
-                    borderWidth: 1}],fill: true,
+                labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                datasets: processedData.datasets
             },
             options: {
                 scales: {
@@ -213,26 +265,31 @@
                         },
                         ticks: {
                             beginAtZero: true,
-                            max: 100,
-                        min: 0,
-                        stepSize: 20,
-                        suggestedMin: 50,
-                        suggestedMax: 100
+                            max: 30,
+                            min: 0,
+                            stepSize: 0,
+                            suggestedMin: 1,
+                            suggestedMax: 30
                         },
                         scaleLabel: {
                             display: true,
                             labelString: 'Porcentaje Rechazos'
-                        }
+                        },
+                        type: 'linear',
+
                     }]},
                 lines: [
                   {
                       type: "horizontal",
-                      y: 95,
+                      y: 10,
                       color: "red",
                       label: "meta"
                   }]
             }
         });
+
+        myChart.data.datasets[0].data = data;
+        myChart.update();
     </script>
 
 }
@@ -241,19 +298,19 @@
         width: 100px !important;
     }
 
-    .chart-container {
-        width: 80%;
-        height: 480px;
-        margin: 0 auto;
-    }
 
     .column2-leftIndicador {
         float: left;
-        width: 70%;
+        width: 55%;
+    }
+
+    .column2-centerIndicador {
+        float: initial;
+        width: 20%;
     }
 
     .column2-rightIndicador {
         float: right;
-        width: 25%;
+        width: 40%;
     }
 </style>

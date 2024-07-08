@@ -420,7 +420,8 @@ namespace NetLab.Controllers
             //Falta asingar fecha en nullll
             var listaRechazosCriterioTmp = new List<List<CriterioRechazo>>();
             var listaRechazosRegistrar = new List<List<CriterioRechazo>>();
-            Orden _orden = new Orden() {
+            Orden _orden = new Orden()
+            {
                 idOrden = Guid.Parse(id),
                 fechaReevaluacionFicha = fechaReeval,
                 nroOficio = nroOficioROM,
@@ -1175,11 +1176,12 @@ namespace NetLab.Controllers
             int idUsuario = Logueado.idUsuario;
             if (datos != null)
             {
-                if (ordenMuestraBl.RecepcionarMuestrasMasivo(datos, idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, nroOficio, hddDatoEESSEnvio2, fechaRecepcion, horaRecepcion, idLaboratorio))
-                {
-
-                    rpta = "ok";
-                }
+                ordenMuestraBl.RecepcionarMuestrasMasivo(datos, idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, nroOficio, hddDatoEESSEnvio2, fechaRecepcion, horaRecepcion, idLaboratorio);
+                rpta = "ok";
+                //if (ordenMuestraBl.RecepcionarMuestrasMasivo(datos, idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, nroOficio, hddDatoEESSEnvio2, fechaRecepcion, horaRecepcion, idLaboratorio))
+                //{
+                //    rpta = "ok";
+                //}
             }
             return rpta;
         }
@@ -2079,7 +2081,7 @@ namespace NetLab.Controllers
         //public ActionResult ImprimirCargoEnvioMuestrasPdf(List<ReporteEnvioMuestraPDF> data)
         [HttpPost]
         public ActionResult ImprimirCargoEnvioMuestrasPdf(string jsonvaluesReporte)
-        {   
+        {
             List<DetalleReporteEnvioMuestraPDF> data = JsonConvert.DeserializeObject<List<DetalleReporteEnvioMuestraPDF>>(jsonvaluesReporte);
             var Reporte = new ReporteEnvioMuestraPDF
             {
@@ -2087,7 +2089,7 @@ namespace NetLab.Controllers
                 fechaReporte = DateTime.Now.ToShortDateString(),
                 nombreEstablecimiento = EstablecimientoSeleccionado.CodigoUnico + "-" + EstablecimientoSeleccionado.Nombre,
                 detalleMuestras = data.DistinctBy(x => x.codigoMuestra).ToList()
-            };               
+            };
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string customSwitches = string.Format("--print-media-type " +
                                                   "--header-spacing \"0\" " +

@@ -180,26 +180,12 @@ namespace BusinessLayer
         /// </summary>
         /// <param name="datos"></param>
 
-        public bool RecepcionarMuestrasMasivo(string datos, int idUsuario, int idEstablecimiento, string nroOficio, string hddDatoEESSEnvio2, string fechaRecepcion, string horaRecepcion, string idLaboratorio)
+        public void RecepcionarMuestrasMasivo(string datos, int idUsuario, int idEstablecimiento, string nroOficio, string hddDatoEESSEnvio2, string fechaRecepcion, string horaRecepcion, string idLaboratorio)
         {
-
-            bool strOk = false;
-            var ordenMuestraDal = new OrdenMuestraDal();
-            ordenMuestraDal.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
-            try
+            using (var ordenMuestraDal = new OrdenMuestraDal())
             {
                 ordenMuestraDal.RecepcionarMuestrasMasivo(datos, idUsuario, idEstablecimiento, nroOficio, hddDatoEESSEnvio2, fechaRecepcion, horaRecepcion, idLaboratorio);
-                ordenMuestraDal.Commit();
-                strOk = true;
-            }
-            catch (Exception ex)
-            {
-                var mensaje = ex.Message;
-                ordenMuestraDal.Rollback();
-            }
-
-
-            return strOk;
+            }          
         }
 
         /// <summary>
