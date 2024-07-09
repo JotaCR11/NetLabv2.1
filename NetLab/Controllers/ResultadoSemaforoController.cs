@@ -196,16 +196,16 @@ namespace NetLab.Controllers
             dtExportData.Columns[4].ColumnName = "Fecha Nacimiento";
             dtExportData.Columns[5].ColumnName = "Paciente";
             dtExportData.Columns[6].ColumnName = "Codigo Muestra";
-            dtExportData.Columns[7].ColumnName = "Codigo Cultivo";
-            dtExportData.Columns[8].ColumnName = "Enfermedad";
-            dtExportData.Columns[9].ColumnName = "Examen";
-            dtExportData.Columns[10].ColumnName = "Fecha - Hora Colección";
-            dtExportData.Columns[11].ColumnName = "Fecha - Hora Recepción ROM";
-            dtExportData.Columns[12].ColumnName = "Fecha - Hora Recepción LAB";
-            dtExportData.Columns[13].ColumnName = "Fecha - Hora Verificación";
-            dtExportData.Columns[14].ColumnName = "Color";
-            dtExportData.Columns[15].ColumnName = "Días";
-            dtExportData.Columns[16].ColumnName = "Catálogo";
+            //dtExportData.Columns[7].ColumnName = "Codigo Cultivo";
+            dtExportData.Columns[7].ColumnName = "Enfermedad";
+            dtExportData.Columns[8].ColumnName = "Examen";
+            dtExportData.Columns[9].ColumnName = "Fecha - Hora Colección";
+            dtExportData.Columns[10].ColumnName = "Fecha - Hora Recepción ROM";
+            dtExportData.Columns[11].ColumnName = "Fecha - Hora Recepción LAB";
+            dtExportData.Columns[12].ColumnName = "Fecha - Hora Verificación";
+            dtExportData.Columns[13].ColumnName = "Color";
+            dtExportData.Columns[14].ColumnName = "Días";
+            dtExportData.Columns[15].ColumnName = "Catálogo";
 
 
             using (XLWorkbook wb = new XLWorkbook())
@@ -228,17 +228,18 @@ namespace NetLab.Controllers
         /// <returns></returns>
         //[AllowAnonymous]
         public ActionResult SelectFilter(string fechaDesde, string fechaHasta, string codigoOrden, string codigoMuestra, string nroOficio, 
-           string nroDocumento, int idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaciente, string apellidoPaciente2,
+           string nroDocumento, string idEnfermedad, string idExamen, string nombrePaciente, string apellidoPaciente, string apellidoPaciente2,
             string tipoOrdenacion, string Semaforo, string esTipoDato)
         {
             int tipoConsulta = Convert.ToInt16(esTipoDato);
             //int idEnfermedad = (hdnEnfermedad == "") ? 0 : Convert.ToInt32(hdnEnfermedad);
+            int _IdEnfermedad = (idEnfermedad == "") ? 0 : Convert.ToInt32(idEnfermedad);
             int tipoOrden = Convert.ToInt16(tipoOrdenacion);
             int CSemaforo = Convert.ToInt16(Semaforo);
 
             var ordenBl = new ConsultaResultadosBl();
             List<OrdenIngresarResultadoVd> ordenes = new List<OrdenIngresarResultadoVd>();
-             ordenes = ordenBl.ConsultaSemaforoResultados(tipoConsulta, EstablecimientoSeleccionado.IdEstablecimiento, fechaDesde, fechaHasta, codigoOrden, codigoMuestra, nroOficio, idEnfermedad,
+             ordenes = ordenBl.ConsultaSemaforoResultados(tipoConsulta, EstablecimientoSeleccionado.IdEstablecimiento, fechaDesde, fechaHasta, codigoOrden, codigoMuestra, nroOficio, _IdEnfermedad,
                                                                 idExamen, nroDocumento, nombrePaciente, apellidoPaciente, apellidoPaciente2, tipoOrden, CSemaforo, Logueado.idUsuario);
 
             ViewBag.OrdenesList = ordenes;
