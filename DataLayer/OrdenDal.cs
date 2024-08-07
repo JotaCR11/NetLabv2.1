@@ -1059,7 +1059,7 @@ namespace DataLayer
             int idCategoriaDato = 0;
             Enfermedad enfermedad = null;
             CategoriaDato categoriaDato = null;
-            foreach (DataRow row in ordenExamenDataTable.Rows)
+            foreach (DataRow row in enfermedadDataTable.Rows)
             {
                 //   List<Enfermedad> enfermedadList = new List<Enfermedad>();
 
