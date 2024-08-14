@@ -562,7 +562,7 @@ function handleChange(src) {
         url: URL_BASE + "Encuesta/InsertEncuestaTMPEvaluacion",
         type: "POST",
         contentType: "application/json; charset=utf-8",
-        data: JSON.stringify(TmpEval, TmpResponsables),
+        data: JSON.stringify(TmpEval),
         success: function () {
             
         }

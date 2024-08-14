@@ -29,9 +29,12 @@ namespace NetLab.Controllers.Encuesta
             listaCategeriaPregunta = encuestaBl.GetListaCategoriaPregunta(Logueado.idUsuario);
             ViewBag.usuario = (Logueado.nombres + " " + Logueado.apellidoPaterno + " " + Logueado.apellidoMaterno);
             string vista = "Index";
-            if (listaCategeriaPregunta.FirstOrDefault().tipoConsulta == 2)
+            if (listaCategeriaPregunta.Count() > 0)
             {
-                vista = "EdicionEvaluacion";
+                if (listaCategeriaPregunta.FirstOrDefault().tipoConsulta == 2)
+                {
+                    vista = "EdicionEvaluacion";
+                }
             }
             return View(vista,listaCategeriaPregunta);
         }
