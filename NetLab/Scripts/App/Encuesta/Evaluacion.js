@@ -164,6 +164,7 @@ $("#btnGuardar").click(function (e) {
                             success: function (valida) {
                                 if (valida == 'True') {
                                     alert("Se creó la evaluacion de manera exitosa.");
+                                    $(':radio').attr('disabled', true);
                                     $("#btnGuardar").css("display", "none");
                                     //$("#btnNuevo").css("display", "block");
                                     console.log(evalua);
