@@ -13,6 +13,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Web.Mvc;
 using Utilitario;
+using NetLab.Helpers;
 
 namespace NetLab.Controllers
 {
@@ -238,7 +239,7 @@ namespace NetLab.Controllers
                 throw ex;
             }
         }
-
+        
         public JsonResult ValidarExamen(Guid idPaciente, int idLaboratorio, Guid idExamen, string fechaColeccion)
         {
             string existeExamen = string.Empty;
@@ -469,6 +470,26 @@ namespace NetLab.Controllers
             string xCodigo = new OrdenBl().GetCodigoMuestraLineal(codigos);
 
             return Json(new { val5 = validacion5, cod = xCodigo }, JsonRequestBehavior.AllowGet);
+        }
+        public JsonResult ValidarFichasINS(string codigos)
+        {
+            int respuesta = 0;
+            Dictionary<string, int> Drespuesta = new Dictionary<string, int>();
+            if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
+            {
+                foreach (var item in codigos.Split('|'))
+                {
+                    if (new FileServer().ExisteFicha(item))
+                    {
+                        Drespuesta.Add(item, respuesta += 1);
+                    }
+                    else
+                    {
+                        Drespuesta.Add(item, 0);
+                    }
+                }
+            }
+            return Json(Drespuesta, JsonRequestBehavior.AllowGet);
         }
     }
 }
