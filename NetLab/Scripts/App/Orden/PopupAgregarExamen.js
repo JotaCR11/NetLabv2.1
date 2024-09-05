@@ -502,7 +502,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                         //        $("#validacionHepatitisC2").show();
                         //    }
                         //});
-                        RechazoObligatorio = true; //Obliga al usuario rechazar la orden de Hepatitis C
+                        //RechazoObligatorio = true; //Obliga al usuario rechazar la orden de Hepatitis C
                         AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio,RechazoObligatorio);
                     }
                     else if (respdatos == '5') {
@@ -519,7 +519,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                         //    }
 
                         //});
-                        RechazoObligatorio = true; //Obliga al usuario rechazar la orden de Hepatitis B
+                        //RechazoObligatorio = true; //Obliga al usuario rechazar la orden de Hepatitis B
                         AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio, RechazoObligatorio);
                     }
                     else if (respdatos == '99') {
