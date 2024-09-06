@@ -1834,9 +1834,9 @@ namespace NetLab.Controllers
 
         public ActionResult VerArchivo(string file)
         {
-            string ruta = Session[file].ToString();
+            //string ruta = Session[file].ToString();
             
-            var f = new FileServer().retornaRutaFicha(ruta);
+            var f = new FileServer().retornaRutaFicha(file);
             byte[] fileBytes = System.IO.File.ReadAllBytes(f);
             string fileName = file.Trim() + ".pdf";
             return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, fileName);
