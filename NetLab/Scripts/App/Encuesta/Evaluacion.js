@@ -441,8 +441,8 @@ $("#btnAgregar").click(function (e) {
         mensaje += 'Ingrese número de la pregunta de final.' + '\n';
     }
 
-    if (IdItemF > 95) {
-        mensaje += 'El item final no debe exceder al 95.' + '\n';
+    if (IdItemF > 96) {
+        mensaje += 'El item final no debe exceder al 96.' + '\n';
     }
 
     if (parseInt(IdItem) > parseInt(IdItemF)) {
