@@ -175,6 +175,7 @@ namespace NetLab.Controllers.Encuesta
             listPrgUsuario = encuestaBl.ListaProgramacionUsuario(IdProgramacion);
             ViewBag.IdProgramacion = IdProgramacion;
             ViewBag.Establecimiento = Establecimiento;
+            ViewBag.TotalPreguntas = encuestaBl.GetMaximaCantidadPreguntas();
             return View(listPrgUsuario);
         }
 
@@ -263,7 +264,7 @@ namespace NetLab.Controllers.Encuesta
                     }
                     else
                     {
-                        if (Convert.ToInt32(IdCategoria) != 3)
+                        if (Convert.ToInt32(IdCategoria) != 100)
                         {
                             ListaResumen = ListaResumen.Where(i => i.IdCategoria.ToString() == IdCategoria).ToList();
                         }     
