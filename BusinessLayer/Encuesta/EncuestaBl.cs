@@ -324,5 +324,13 @@ namespace BusinessLayer.Encuesta
                 return encuestaDal.ListaGrupoRequisitos(IdCategoria);
             }
         }
+
+        public int GetMaximaCantidadPreguntas()
+        {
+            using (var encuestaDal = new EncuestaDal())
+            {
+                return encuestaDal.GetMaximaCantidadPreguntas();
+            }
+        }
     }
 }

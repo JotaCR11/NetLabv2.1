@@ -43,6 +43,7 @@
                 <th>Codigo Programacion</th>
                 <th>Departamento</th>
                 <th>Establecimiento</th>
+                <th>Observacion</th>
                 <th>Estado</th>
                 <th>Fecha</th>
                 <th>Usuario</th>
@@ -61,6 +62,9 @@
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.Establecimiento)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Observacion)
                 </td>
                 <td>
                     @if (item.estado == 0)
@@ -112,13 +116,26 @@
             </div>
             <!-- Modal body -->
             <div class="modal-body">
-                <div class="ui-autocomplete col-xs-12 col-sm-12 col-md-12 col-lg-3">
-                    <span><b>Laboratorio de Referencia DIRESA / GERESA / DIRIS: </b></span>
-                </div>
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-9">
-                    <input class="form-control" type="text" id="CodigoUnico" placeholder="Busque el Laboratorio" />
-                    <input hidden="hidden" id="idEstablecimiento" name="idEstablecimiento" />
-                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="ui-autocomplete col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                            <span><b>Laboratorio de Referencia DIRESA / GERESA / DIRIS: </b></span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-9">
+                            <input class="form-control" type="text" id="CodigoUnico" placeholder="Busque el Laboratorio" />
+                            <input hidden="hidden" id="idEstablecimiento" name="idEstablecimiento" />
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                            <span><b>Observaciones: </b></span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-9">
+                            <textarea class="form-control" type="text" id="observacion" placeholder="Ingrese su observación..." ></textarea>
+                        </div>
+                    </div>
+                </div>   
             </div>
             <br />
             <!-- Modal footer-->

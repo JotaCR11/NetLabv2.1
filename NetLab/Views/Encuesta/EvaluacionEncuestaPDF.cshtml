@@ -37,18 +37,18 @@
     @*<h2 style="text-align:center">RESULTADOS DE LA FICHA DE VERIFICACIÓN DE GESTION DE LA CALIDAD DE LABORATORIOS </h2>*@
     <table style="width: 100%" border="1">
         <tr>
-            <td width="20%" rowspan="3">
+            <td width="20%" rowspan="2">
                 <img src="~/img/001_01a.png" alt="" width="100" height="100" />
             </td>
             <td style="text-align:center">
-                <span>FICHA DE VERIFICACIÓN DE GESTION DE LA CALIDAD DE LABORATORIOS</span>
+                <span>FICHA DE VERIFICACIÓN DE REQUISITOS DE GESTION DE LA CALIDAD EN LOS LABORATORIOS DE REFERENCIA DE SALUD PUBLICA</span>
             </td>
         </tr>
-        <tr>
+        @*<tr>
             <td style="text-align:center">
                 <span>LABORATORIOS DE REFERENCIA DE SALUD PUBLICA</span>
             </td>
-        </tr>
+        </tr>*@
         <tr>
             <td style="text-align:center">
                 <span>DIRECCION DE LABORATORIOS - DILAB</span>
@@ -95,6 +95,10 @@
         <tr>
             <td width="40%">Fecha evaluacion</td>
             <td width="60%">@Model.FechaRegistro</td>
+        </tr>
+        <tr>
+            <td width="40%">Observacion</td>
+            <td width="60%">@Model.observacion</td>
         </tr>
     </table>
     <br />
@@ -175,7 +179,7 @@
                 <th width="5%">ITEM</th>
                 <th width="50%">REQUISITOS</th>
                 <th width="10%">NUMERAL NTP ISO15189:2023</th>
-                <th width="10%">0,1,2</th>
+                <th width="10%">Puntaje (0,1,2)</th>
                 <th width="25%">OBSERVACIONES</th>
             </tr>
         </thead>

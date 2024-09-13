@@ -269,7 +269,8 @@ namespace DataLayer.Encuesta
                 Departamento = Converter.GetString(row, "Departamento"),
                 Establecimiento = Converter.GetString(row, "Establecimiento"),
                 FechaRegistro = Converter.GetDateTime(row, "FechaRegistro"),
-                estado = Converter.GetInt(row, "estado")
+                estado = Converter.GetInt(row, "estado"),
+                Observacion = Converter.GetString(row, "observacion")
             }).ToList();
         }
 
@@ -279,6 +280,7 @@ namespace DataLayer.Encuesta
             InputParameterAdd.Varchar(objCommand, "CodigoProgramacion", prg.CodigoProgramacion);
             InputParameterAdd.Int(objCommand, "IdEstablecimiento", prg.IdEstablecimiento);
             InputParameterAdd.Int(objCommand, "IdUsuarioRegistro", prg.IdUsuarioRegistro);
+            InputParameterAdd.Varchar(objCommand, "Observacion", prg.Observacion);
             OutputParameterAdd.Int(objCommand, "IdProgramacion");
             ExecuteNonQuery(objCommand);
             prg.IdProgramacion = (int)objCommand.Parameters["@IdProgramacion"].Value;
@@ -419,6 +421,7 @@ namespace DataLayer.Encuesta
                         obj.Establecimiento = reader["Establecimiento"].ToString();
                         obj.nombreDisa = reader["nombreDISA"].ToString();
                         obj.PuntajeMaximo = (int)reader["PuntajeMaximo"];
+                        obj.observacion = reader["observacion"].ToString();
                     }
                     reader.NextResult();
                     obj.respuestas = new List<EvaluacionRespuesta>();
@@ -523,6 +526,12 @@ namespace DataLayer.Encuesta
                 IdSubCategoria = Converter.GetInt(row, "IdSubCategoria"),
                 NombreSubCategoria = Converter.GetString(row, "NombreSubCategoria")
             }).ToList();
+        }
+
+        public int GetMaximaCantidadPreguntas()
+        {
+            var objCommand = GetSqlCommand("pNLS_GetMaximaCantidadPreguntas");
+            return Convert.ToInt32(objCommand.ExecuteScalar().ToString());
         }
     }
 }

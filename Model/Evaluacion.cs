@@ -37,6 +37,7 @@ namespace Model
 		public string usuario { get; set; }
 		public List<EvaluacionCategoriaPregunta> listaCategeriaPregunta { get; set; }
 		public int PuntajeMaximo { get; set; }
+		public string observacion { get; set; }
 	}
 
 	[Serializable]
@@ -124,6 +125,7 @@ namespace Model
 		public int IdUsuarioRegistro { get; set; }
 		public DateTime FechaEdicion { get; set; }
 		public int IdUsuarioEdicion { get; set; }
+		public string Observacion { get; set; }
 	}
 
 	[Serializable]
