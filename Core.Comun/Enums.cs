@@ -1,4 +1,6 @@
-﻿namespace Core.Comun
+﻿using System.Configuration;
+
+namespace Core.Comun
 {
     public static class Enums
     {
@@ -50,7 +52,8 @@
         {
             Malaria = 1005682,
             Covid = 1005680,//Enf. Respiratoria (ER) ... si se crea peed para otra ER, cambiar estrategia
-            Bioquimica = 1005684
+            Bioquimica = 1005684,
+            RAM = 1005699
         }
 
         public enum GenOpciones

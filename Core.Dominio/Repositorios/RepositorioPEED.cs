@@ -127,7 +127,7 @@ namespace Core.Dominio.Repositorios
                 paneles = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel)
                         .Where(x => x.Estado == 1
                         && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado
-                        && listaEstablecimiento.Select(s => s.idEstablecimientoAgrupado).Contains(x.IdLaboratorioEvaluado)).ToList(); 
+                        && listaEstablecimiento.Select(s => s.idEstablecimientoAgrupado).Contains(x.IdLaboratorioEvaluado)).ToList();
                 //}
 
                 paneles.ForEach(panelLab =>
@@ -248,6 +248,24 @@ namespace Core.Dominio.Repositorios
                         {
                             throw ex;
                         }
+                        break;
+                    case 24092:
+                        List<PEEDMaterialRam> material = new List<PEEDMaterialRam>();
+                        //
+                        for (int i = 1; i <= 5; i++)
+                        {
+
+                            material.Add(new PEEDMaterialRam
+                            {
+                                IdPanel = panel.IdPanel,
+                                NroCodigo = $"PEED-BACLI-{i:00}",
+                                FechaRegistro = panel.FechaRegistro,
+                                UsuarioRegistro = panel.UsuarioRegistro,
+                                Orden = i,
+                                Antibiotico = panel.Antibioticos                            
+                            });
+                        }
+                        db.InsertBatch(material);
                         break;
                     default:
                         break;
@@ -498,6 +516,20 @@ namespace Core.Dominio.Repositorios
                                                   .OrderByDescending(x => x.IdPanel).ToList();
 
                     return query2;
+                }
+                else if (tipopeec == 4)//ram
+                {
+                    var query3 = db.Query<PEEDPanelLaboratorio>()
+                                                  .Include(x => x.LaboratorioEvaluado)
+                                                  .Include(x => x.Panel)
+                                                  .Include(x => x.Panel.Evaluacion)
+                                                  .Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
+                                                  .Where(x => (tipopeec == 4 && x.Panel.Evaluacion.IdEnfermedad == 1005699))
+                                                  //.OrderByDescending(x => x.IdPanelLaboratorio)
+                                                  .OrderByDescending(x => x.Panel.IdEvaluacion)
+                                                  .OrderByDescending(x => x.IdPanel).ToList();
+
+                    return query3;
                 }
                 else
                 {
@@ -2720,7 +2752,7 @@ namespace Core.Dominio.Repositorios
 
                         PanelAnalizador = material.idAnalizadorEvaluado == 0 ? "" : db.SingleById<PEEDAnalizador>(material.idAnalizadorEvaluado).nombreAnalizador,
                         PanelReactivo = material.idReactivoEvaluado == 0 ? "" : db.SingleById<PEEDReactivo>(material.idReactivoEvaluado).nombreReactivo,
-                        PanelMetodo = material.idMetodoEvaluado == 0? "": db.SingleById<PEEDMetodo>(material.idMetodoEvaluado).nombreMetodo
+                        PanelMetodo = material.idMetodoEvaluado == 0 ? "" : db.SingleById<PEEDMetodo>(material.idMetodoEvaluado).nombreMetodo
                     };
 
                     resultados.Add(item);
@@ -2753,6 +2785,203 @@ namespace Core.Dominio.Repositorios
                 panellab.UsuarioEdicion = panellabrecepcion.IdUsuarioRegistro;
                 db.Insert(panellabrecepcion);
                 db.Update(panellab, x => new { x.EstadoEvaluacion, x.FechaEdicion, x.UsuarioEdicion });
+            }
+        }
+
+        public List<PEEDMaterialRam> ObtenerMaterialesRam(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMaterialRam>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel).ToList();
+            }
+        }
+
+        public List<PEEDMaterialRam> ObtenerMaterialesRam(int idPanel, string nroCodigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMaterialRam>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
+            }
+        }
+
+        public PEEDMaterialRam ObtenerPrimerMaterialRam(int idPanel)
+        {
+            var muestra = new PEEDMaterialRam();
+            using (var db = DBContext.GetInstance())
+            {
+                muestra = db.Single<PEEDMaterialRam>(" where IdPanel = @0 and orden = @1", idPanel, 1);
+            }
+
+            return muestra;
+        }
+
+        public PEEDMaterialRam ObtenerSiguienteMaterialPorIdAnteriorRam(int idMaterialRam)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var ultimoMaterial = db.SingleById<PEEDMaterialRam>(idMaterialRam);
+                int nuevoOrden = ultimoMaterial.Orden == 5 ? 1 : ultimoMaterial.Orden + 1;
+
+                return db.Single<PEEDMaterialRam>(" where idPanel = @0 and orden = @1", ultimoMaterial.IdPanel, nuevoOrden);
+            }
+        }
+        public void EditarMaterialRam(PEEDMaterialRam materialRam)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var dbmaterial = db.SingleById<PEEDMaterialRam>(materialRam.IdMaterialRam);
+                dbmaterial.tipoIdentificacion = materialRam.tipoIdentificacion;
+                dbmaterial.especie = materialRam.especie;
+                dbmaterial.genero = materialRam.genero;
+                dbmaterial.Antibiotico = materialRam.Antibiotico;
+                dbmaterial.mecanismoResistencia = materialRam.mecanismoResistencia;
+                db.Update(dbmaterial);
+            }
+        }
+
+        public PEEDMaterialRam ObtenerMaterialPorIdRam(int idMaterialRam)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.SingleById<PEEDMaterialRam>(idMaterialRam);
+            }
+        }
+
+        public void AsignarLaboratorioAPanelRam(VMPEED.PEEDPanelLaboratorioVM panelLab)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var panel = db.Query<PEEDPanel>().Where(x => x.NroCodigo.ToLower().Trim() == panelLab.NroCodigo.ToLower().Trim() && x.Ordenamiento == panelLab.Ordenamiento && x.Estado == 1).FirstOrDefault();
+                var nuevoPanelLab = new PEEDPanelLaboratorio
+                {
+                    IdLaboratorioEvaluado = panelLab.IdLaboratorioEvaluado,
+                    IdPanel = panel.IdPanel,
+                    UsuarioRegistro = panelLab.UsuarioRegistro,
+                    FechaRegistro = DateTime.Now,
+                    Estado = 1,
+                    EstadoEvaluacion = EstadoEvaluacion.Registrado,
+                    FechaFinRegistro = panelLab.FechaFinRegistro,
+                    FechaInicioRegistro = panelLab.FechaInicioRegistro
+                };
+
+                db.Insert(nuevoPanelLab);
+
+                List<PEEDMaterialRam> materialesEvaluador = new List<PEEDMaterialRam>();
+                materialesEvaluador = db.Query<PEEDMaterialRam>().Where(x => x.IdPanel == nuevoPanelLab.IdPanel).ToList();
+                List<PEEDPanelLaboratorioMaterialRam> materiales = new List<PEEDPanelLaboratorioMaterialRam>();
+                for (int i = 1; i <= 5; i++)
+                {
+                    materiales.Add(new PEEDPanelLaboratorioMaterialRam
+                    {
+                        IdPanelLaboratorio = nuevoPanelLab.IdPanelLaboratorio,
+                        IdMaterialRam = materialesEvaluador.Any(x => x.Orden == i) ? materialesEvaluador.First(x => x.Orden == i).IdMaterialRam : 0,
+                        NroCodigo = i.ToString(),
+                        FechaRegistro = nuevoPanelLab.FechaRegistro,
+                        UsuarioRegistro = nuevoPanelLab.UsuarioRegistro,
+                        Orden = i,
+                        Antibiotico = panel.Antibioticos
+                    });
+                }
+                try
+                {
+                    db.InsertBatch(materiales);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+
+            }
+
+            //
+        }
+        public PEEDPanelLaboratorioMaterialRam ObtenerSiguienteMaterialRamPorIdAnteriorEvaluado(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var ultimoMaterial = db.SingleById<PEEDPanelLaboratorioMaterialRam>(idMaterial);
+                if (ultimoMaterial.Orden == 20)
+                {
+                    return new PEEDPanelLaboratorioMaterialRam();
+                }
+
+                int nuevoOrden = ultimoMaterial.Orden + 1;
+
+                return db.Single<PEEDPanelLaboratorioMaterialRam>(" where IdPanelLaboratorio = @0 and orden = @1", ultimoMaterial.IdPanelLaboratorio, nuevoOrden);
+            }
+        }
+        public PEEDPanelLaboratorioMaterialRam ObtenerPrimerMaterialRamEvaluado(int idPanelLaboratorio)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Single<PEEDPanelLaboratorioMaterialRam>(" where IdPanelLaboratorio = @0 and orden = @1", idPanelLaboratorio, 1);
+            }
+        }
+
+        public List<PEEDPanelLaboratorioMaterialRam> ObtenerMaterialesRamEvaluado(int idPanelLaboratorio)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorioMaterialRam>().Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+            }
+        }
+        public List<PEEDPanelLaboratorioMaterialRam> ObtenerMaterialesRamEvaluado(int idPanelLaboratorio, string nroCodigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorioMaterialRam>().Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
+            }
+        }
+        public PEEDPanelLaboratorioMaterialRam ObtenerMaterialRamEvaluadoPorId(int idPanelLaboratorioMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var f = db.Query<PEEDPanelLaboratorioMaterialRam>()
+                    .Include(x => x.MaterialEvaluador)
+                    .Where(x => x.IdPanelLaboratorioMaterialRam == idPanelLaboratorioMaterial).ToList();
+
+
+
+                return db.Query<PEEDPanelLaboratorioMaterialRam>()
+                    .Include(x => x.MaterialEvaluador)
+                    .Where(x => x.IdPanelLaboratorioMaterialRam == idPanelLaboratorioMaterial).FirstOrDefault();
+            }
+        }
+        public void EditarMaterialRamEvaluado(PEEDPanelLaboratorioMaterialRam material)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var dbmaterial = db.SingleById<PEEDPanelLaboratorioMaterialRam>(material.IdPanelLaboratorioMaterialRam);
+
+                dbmaterial.tipoIdentificacion = material.tipoIdentificacion;
+                dbmaterial.especie = material.especie;
+                dbmaterial.genero = material.genero;
+                dbmaterial.Antibiotico = material.Antibiotico;
+                dbmaterial.mecanismoResistencia = material.mecanismoResistencia;
+                
+                db.Update(dbmaterial);
+            }
+        }
+        public bool VerificarIngresoResultadosRamEvaluado(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var materiales = db.Fetch<PEEDPanelLaboratorioMaterialRam>(" where IdPanelLaboratorio = @0 and especie = 0 and genero = 0 and mecanismoResistencia = 0", idPanel);
+                return materiales.Any();
+            }
+        }
+        public void FinalizarPanelEvaluadoRam(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
+                item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
+
+                item.FechaFinalizacion = fecharecepcionpanel ?? DateTime.Now;
+                item.UsuarioFinalizacion = usuarioFinalizacion;
+                item.Concordancia = 0;
+
+                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion, x.Analista, x.ResponsableLabDiagnostico, x.ResponsableLabReferenciaRegional, x.Concordancia });
             }
         }
     }

@@ -1,7 +1,7 @@
 ﻿@{
     ViewBag.Title = "PEEC";
     int panelId = ViewBag.IdPanel;
-    int panelfinalizado = ViewBag.Finalizado?1:0;
+    int panelfinalizado = ViewBag.Finalizado ? 1 : 0;
     int IdEstablecimientoUsuario = ViewBag.IdEstablecimientoUsuario;
     bool nuevaversion = ViewBag.NuevaVersion;
 }
@@ -24,24 +24,24 @@
 
 @if (!ViewBag.Finalizado && ViewBag.MostrarImportacion)
 {
-<div class="form-group">
-    <div class="control-text text-info">
-        <p style="display:inline;">¿Cargar resultados de panel?</p>
-        <input type="checkbox" id="chbxcargarexcel" name="chbxcargarexcel" />
+    <div class="form-group">
+        <div class="control-text text-info">
+            <p style="display:inline;">¿Cargar resultados de panel?</p>
+            <input type="checkbox" id="chbxcargarexcel" name="chbxcargarexcel" />
+        </div>
+        <div id="divcargarexcel" style="display:none; padding-top:10px !important;">
+            @using (Html.BeginForm("CargarPanelExcel", "PEED", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                <input type="hidden" id="excelpanelid" name="excelpanelid" value="@panelId" />
+                <input type="file" id="fileUpload" name="fileUpload" size="23" style="width: 80%;" />
+                <div style="padding-top:5px !important;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-print"></i> Cargar
+                    </button>
+                </div>
+            }
+        </div>
     </div>
-    <div id="divcargarexcel" style="display:none; padding-top:10px !important;">
-        @using (Html.BeginForm("CargarPanelExcel", "PEED", FormMethod.Post, new { enctype = "multipart/form-data" }))
-        {
-            <input type="hidden" id="excelpanelid" name="excelpanelid" value="@panelId" />
-            <input type="file" id="fileUpload" name="fileUpload" size="23" style="width: 80%;" />
-            <div style="padding-top:5px !important;">
-                <button type="submit" class="btn btn-primary">
-                    <i class="fa fa-print"></i> Cargar
-                </button>
-            </div>
-        }
-    </div>
-</div>
 }
 
 <div id="diveditarmaterial" style="padding-top:10px;">
@@ -87,6 +87,9 @@
                 case 23893:
                     ObtenerMaterialesBioquimica(true);
                     break;
+                case 24092:
+                    ObtenerMaterialesRam(true);
+                    break;
                 default:
                     ObtenerMateriales(true);
                     break;
@@ -104,6 +107,9 @@
                         break;
                     case 23893:
                         ObtenerMaterialesBioquimica(true);
+                        break;
+                    case 24092:
+                        ObtenerMaterialesRam(true);
                         break;
                     default:
                         ObtenerMateriales(true);
@@ -345,7 +351,7 @@
                 var EspecieF = document.getElementById("EspecieF").checked;
                 var EspecieV = document.getElementById("EspecieV").checked;
                 var EspecieM = document.getElementById("EspecieM") == null ? false : document.getElementById("EspecieM").checked;
-                var EspecieX = document.getElementById("EspecieX") == null ? false :document.getElementById("EspecieX").checked;
+                var EspecieX = document.getElementById("EspecieX") == null ? false : document.getElementById("EspecieX").checked;
                 var EspecieNegativo = document.getElementById("EspecieNegativo").checked;
                 //
                 var EstadioFS = document.getElementById("EstadioFS").checked;
@@ -856,6 +862,164 @@
             $(".editarmaterialcovid").click(function (e) {
                 e.preventDefault();
                 EditarMaterialBioquimica($(this).data("materialid"));
+            });
+        }
+
+
+        //RAM
+        function ObtenerMaterialesRam(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerMaterialesRam",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
+                success: function (response) {
+                    $("#divmateriales").html(response);
+                    if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
+                        EditarPrimerMaterialRam();
+                    }
+
+                    CargarEditarMaterialRam();
+                }
+            });
+        }
+        function EditarPrimerMaterialRam() {
+            //debugger;
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterialRam",
+                type: "GET",
+                cache: false,
+                data: { idPanel: $("#panelId").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialRam();
+                    CancelarCrearMaterialRam();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+        function CargarEditarMaterialRam() {
+            //Revisar boton edicion covid
+            $(".editarmaterialRam").click(function (e) {
+                e.preventDefault();
+                EditarMaterialRam($(this).data("materialid"));
+            });
+        }
+        function EditarMaterialRam(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarEditarMaterialRam",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialRam();
+                    CancelarCrearMaterialRam();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+        function AgregarMaterialRam() {
+            $("#btnGuardarMaterialRam").click(function (e) {
+                e.preventDefault();
+                console.log()
+                let antibioticosSeleccionados = [];
+                
+                // Obtener todos los checkboxes de antibióticos seleccionados
+                $('input[name="antibioticos"]:checked').each(function () {
+                    let antibiotico = $(this).val(); // Obtener el valor del antibiótico (ej. "Ampicilina")
+                    let interpretacion = '';
+
+                    // Buscar la fila correspondiente al checkbox seleccionado
+                    let fila = $(this).closest('tr');
+
+
+                    let valorDD = fila.find('input[type="text"][id^="ValorDD"]').val() || ''; // Campo Valor DD
+                    let valorCIM = fila.find('input[type="text"][id^="ValorCIM"]').val() || ''; // Campo Valor CIM
+
+
+                    // Obtener los checkboxes de interpretación (S, R, I) que están seleccionados dentro de la misma fila
+                    fila.find('td:eq(5) input[type="checkbox"]:checked').each(function () {
+                        interpretacion += $(this).val() + "/";
+                    });
+
+                    // Agregar el antibiótico y su interpretación al arreglo
+                    antibioticosSeleccionados.push({
+                        nombreAntibiotico: antibiotico,
+                        valorDD: valorDD, // Valor DD (mm)
+                        valorCIM: valorCIM, // Valor CIM (ug/mL)
+                        interpretacion: interpretacion.trim() // Eliminar espacios innecesarios
+                    });
+                });
+
+                if (antibioticosSeleccionados.length === 0) {
+                    // Inicializar con valores serializados vacíos
+                    antibioticosSeleccionados = JSON.stringify([
+                        {
+                            nombreAntibiotico: "",
+                            valorDD: "",
+                            valorCIM: "",
+                            interpretacion: ""
+                        }
+                    ]);                 
+                }
+
+                let jsonResult = JSON.stringify(antibioticosSeleccionados)
+                // Mostrar los resultados en consola
+                console.log(antibioticosSeleccionados);
+                console.log(jsonResult);
+                console.log($("#idmaterialeditar").val());
+                $.ajax({
+                    url: "/PEED/EditarMaterialRam",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        //Revisar valores para Ram
+                        idMaterialRam: $("#idmaterialeditar").val(),
+                        IdPanel: $("#panelId").val(),
+                        //
+                        tipoIdentificacion: $("#ddltipoIdentificacion").val(),
+                        Orden: $("#indxmaterialeditar").val(),
+                        especie: $("#txtEspecie").val(),
+                        genero: $("#txtGenero").val(),
+                        Antibiotico: jsonResult,
+                        mecanismoResistencia: $("#txtMecanismo").val()
+                    },
+                    success: function (response) {
+                        $("#divmateriales").html(response);
+                        $("#divindex").show();
+                        CargarEditarMaterialRam();
+                        $("#diveditarmaterial").hide();
+                        EditarSiguienteMaterialRam($("#idmaterialeditar").val());
+                        return false;
+                    }
+                });
+            });
+        }
+        function CancelarCrearMaterialRam() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                EditarMaterialRam($(this).data("materialid"), 1);
+                ScrollearHastaArriba();
+            });
+        }
+        function EditarSiguienteMaterialRam(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarSiguienteEditarMaterialRam",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialRam();
+                    CancelarCrearMaterialRam();
+                    ScrollearHastaArriba();
+                }
             });
         }
     </script>

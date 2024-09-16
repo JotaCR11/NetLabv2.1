@@ -127,7 +127,7 @@ namespace NetLab.Controllers
         //Registrador - Ingreso de Resultados
         public ActionResult RegistroEvaluacion(int param1)
         {
-            ViewBag.covid = param1;// Bioquimica:2, malaria: 0, covid:1
+            ViewBag.covid = param1;//RAM: 3, Bioquimica:2, malaria: 0, covid:1
             return View();
         }
 
@@ -151,6 +151,11 @@ namespace NetLab.Controllers
                     view = "_Evaluaciones_Registradas_Bioquimica";
                     lista = lista.Where(x => x.Panel.Evaluacion.EstablecimientoEvaluador.CodigoUnico == "INSPACLI").ToList();
                     break;
+                case "3":
+                    view = "_Evaluaciones_Registradas";
+                    //view = "_Evaluaciones_Registradas_RAM";
+                    //lista = lista.Where(x => x.Panel.Evaluacion.EstablecimientoEvaluador.CodigoUnico == "INSBCCLI").ToList();
+                    break;
                 default:
                     view = "_Evaluaciones_Registradas";
                     break;
@@ -173,6 +178,12 @@ namespace NetLab.Controllers
             ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
             ViewBag.FechaFinalizacion = panelLab.FechaFinalizacion;
             ViewBag.Version = panelLab.Panel.Version;
+
+            if (panelLab.Panel.Evaluacion.IdEnfermedad == 1005699)
+            {
+                return View("IngresarResultadosRam");
+            }
+
             return View();
         }
 
@@ -277,7 +288,7 @@ namespace NetLab.Controllers
             }).ToList();
 
             ViewBag.Ordenamiento = ordenamientoSelectListItem;
-            ViewBag.TipoPeec = param1;//malaria: 1,bioquimica: 2, covid: 3
+            ViewBag.TipoPeec = param1;//malaria: 1,bioquimica: 2, covid: 3, RAM: 4
             return View();
         }
         [HttpPost]
@@ -302,6 +313,9 @@ namespace NetLab.Controllers
                 case 23893:
                     _repoPEED.AsignarLaboratorioAPanelBioquimica(panelLab);
                     break;
+                case 24092:
+                    _repoPEED.AsignarLaboratorioAPanelRam(panelLab);
+                    break;
                 default:
                     break;
             }
@@ -316,7 +330,7 @@ namespace NetLab.Controllers
             ViewBag.UsuarioSoloInternacional = idsUsuariointernacionales.Any(x => x == Logueado.idUsuario);// Logueado.idUsuario == 3725 || Logueado.idUsuario == 3724 || Logueado.idUsuario == 5642 || Logueado.idUsuario == 5643;
             var permisos = (List<Model.UsuarioEESSPEEC>)Session["permisosUsuarioEESSPEEC"];
             var items = _repoPEED.ObtenerTodosPanelLaboratorio(Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento, tipopeec, permisos);
-            if (Logueado.idUsuario == 3669)//cabrejos
+            if (Logueado.idUsuario == 3669)//
             {
                 ViewBag.MostrarOPS = true;
                 var itemsOPS = _repoPEED.ObtenerPanelLaboratorioOPS();
@@ -352,7 +366,7 @@ namespace NetLab.Controllers
             });
 
             ViewBag.idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento;//(PEEDEnfermedad)EstablecimientoSeleccionado.IdEstablecimiento;
-            ViewBag.TipoPeec = tipopeec;//malaria: 1, covid: 3, bioquimica: 2
+            ViewBag.TipoPeec = tipopeec;//malaria: 1, covid: 3, bioquimica: 2, RAM: 4
             //Para diferenciar si es peec covid 
             ViewBag.PEECCovid = EstablecimientoSeleccionado.IdEstablecimiento == 995 || EstablecimientoSeleccionado.IdEstablecimiento == 23928;
             return PartialView("_PanelLaboratorio_Todos", items);
@@ -838,6 +852,9 @@ namespace NetLab.Controllers
             {
                 var key = GetSetting<string>("labevaluadores");
                 List<int> labEvaluadores = key.Split(',').Select(Int32.Parse).ToList();
+
+                //labEvaluadores.Add(EstablecimientoSeleccionado.IdEstablecimiento);//Peed RAM -LABORATORIO DE REFERENCIA NACIONAL DE BACTERIOLOGIA CLINICA                
+
                 var laboratorioEnumerable = laboratorioList.Where(x => labEvaluadores.Any(y => y == x.IdEstablecimiento)).ToList();
                 laboratorioEnumerable = laboratorioEnumerable.Where(x => x.NombreEstablecimiento.ToLower().Contains(nombre.Trim().ToLower()) || x.CodigoUnico.ToLower().Contains(nombre.Trim().ToLower())).ToList();
 
@@ -1511,15 +1528,207 @@ namespace NetLab.Controllers
                 PanelLaboratorio = panellab
             };
 
-            return View("RetiroEvaluacion",panellabRecepcion);
+            return View("RetiroEvaluacion", panellabRecepcion);
         }
         public ActionResult DownloadFile(string rutaArchivo)
         {
 
             //string fileName = rutaArchivo.;
             var fileBytes = System.IO.File.ReadAllBytes(rutaArchivo);
-            return File(fileBytes, "application/octet-stream","");
+            return File(fileBytes, "application/octet-stream", "");
         }
+        #endregion
+
+
+        #region RAM
+        public ActionResult ObtenerMaterialesRam(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesRam(idPanel) : _repoPEED.ObtenerMaterialesRam(idPanel, filtro);
+            ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
+
+            var listaVM = new List<VMPEED.PEEDMaterialRamVM>();
+
+            lista.ForEach(x =>
+            {                
+                var m = new VMPEED.PEEDMaterialRamVM()
+                {
+                    idMaterialRam = x.IdMaterialRam,
+                    idPanel = x.IdPanel,
+                    NroCodigo = x.NroCodigo,
+                    antibiotico = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(x.Antibiotico),
+                    mecanismoResistencia = x.mecanismoResistencia,
+                    tipoIdentificacion = x.tipoIdentificacion,
+                    especie = x.especie,
+                    genero = x.genero
+                };
+                listaVM.Add(m);
+            });
+
+
+            return PartialView("_MaterialesRam", listaVM);
+        }
+        public ActionResult CargarPrimerEditarMaterialRam(int idPanel)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialRam(idPanel);
+
+            var m = new VMPEED.PEEDMaterialRamVM()
+            {
+                idMaterialRam = material.IdMaterialRam,
+                idPanel = material.IdPanel,
+                NroCodigo = material.NroCodigo,
+                antibiotico = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.Antibiotico),
+                mecanismoResistencia = material.mecanismoResistencia,
+                tipoIdentificacion = material.tipoIdentificacion,
+                especie = material.especie,
+                genero = material.genero
+            };
+
+            return PartialView("_Editar_MaterialRam", m);
+        }
+        [HttpPost]
+        public ActionResult EditarMaterialRam(PEEDMaterialRam model)
+        {
+            _repoPEED.EditarMaterialRam(model);
+
+            return RedirectToAction("ObtenerMaterialesRam", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+        }
+        public ActionResult CargarSiguienteEditarMaterialRam(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnteriorRam(idMaterial);
+
+            if (material.IdMaterialRam == 0)
+            {
+                return Json(0, JsonRequestBehavior.AllowGet);
+            }
+            var m = new VMPEED.PEEDMaterialRamVM()
+            {
+                idMaterialRam = material.IdMaterialRam,
+                idPanel = material.IdPanel,
+                NroCodigo = material.NroCodigo,
+                antibiotico = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.Antibiotico),
+                mecanismoResistencia = material.mecanismoResistencia,
+                tipoIdentificacion = material.tipoIdentificacion,
+                especie = material.especie,
+                genero = material.genero
+            };
+            //material.Version = version;
+            return PartialView("_Editar_MaterialRam", m);
+        }
+        public ActionResult CargarEditarMaterialRam(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerMaterialPorIdRam(idMaterial);
+            //material.Version = version;
+            
+
+            var m = new VMPEED.PEEDMaterialRamVM()
+            {
+                idMaterialRam = material.IdMaterialRam,
+                idPanel = material.IdPanel,
+                NroCodigo = material.NroCodigo,
+                antibiotico = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.Antibiotico),
+                mecanismoResistencia = material.mecanismoResistencia,
+                tipoIdentificacion = material.tipoIdentificacion,
+                especie = material.especie,
+                genero = material.genero
+            };
+            return PartialView("_Editar_MaterialRam", m);
+        }
+        public ActionResult ObtenerMaterialesRamSoloLectura(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesRam(idPanel) : _repoPEED.ObtenerMaterialesRam(idPanel, filtro);
+            var listaVM = new List<VMPEED.PEEDMaterialRamVM>();
+
+            lista.ForEach(x =>
+            {
+                var m = new VMPEED.PEEDMaterialRamVM()
+                {
+                    idMaterialRam = x.IdMaterialRam,
+                    idPanel = x.IdPanel,
+                    nroPanel = x.Panel.NroCodigo,
+                    NroCodigo = x.NroCodigo,
+                    antibiotico = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(x.Antibiotico),
+                    mecanismoResistencia = x.mecanismoResistencia,
+                    tipoIdentificacion = x.tipoIdentificacion,
+                    especie = x.especie,
+                    genero = x.genero
+                };
+                listaVM.Add(m);
+            });
+            return PartialView("_MaterialRam_SoloLectura", listaVM);
+        }
+        public ActionResult CargarSiguienteEditarMaterialRamEvaluado(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialRamPorIdAnteriorEvaluado(idMaterial);
+            if (material.IdPanelLaboratorioMaterialRam == 0)
+            {
+                return Json(0, JsonRequestBehavior.AllowGet);
+            }
+            ViewBag.ListaAntibioticos = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.Antibiotico);
+            
+            return PartialView("_Editar_MaterialRam_Evaluado", material);
+        }
+        public ActionResult CargarPrimerEditarMaterialRamEvaluado(int idPanelLaboratorio)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialRamEvaluado(idPanelLaboratorio);
+            ViewBag.ListaAntibioticos = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.Antibiotico);
+
+            return PartialView("_Editar_MaterialRam_Evaluado", material);
+        }
+        
+        public ActionResult ObtenerMaterialesRamEvaluado(int IdPanelLaboratorio, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesRamEvaluado(IdPanelLaboratorio) : _repoPEED.ObtenerMaterialesRamEvaluado(IdPanelLaboratorio, filtro);
+
+            var listaVM = new List<VMPEED.PEEDPanelLaboratorioMaterialRamVM>();
+
+            lista.ForEach(x =>
+            {
+                var m = new VMPEED.PEEDPanelLaboratorioMaterialRamVM()
+                {
+                    IdPanelLaboratorioMaterialRam = x.IdPanelLaboratorioMaterialRam,
+                    idMaterialRam = x.IdMaterialRam,
+                    IdPanelLaboratorio = x.IdPanelLaboratorio,
+                    nroPanel = x.NroCodigo,
+                    NroCodigo = x.NroCodigo,
+                    antibiotico = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(x.Antibiotico),
+                    mecanismoResistencia = x.mecanismoResistencia,
+                    tipoIdentificacion = x.tipoIdentificacion,
+                    especie = x.especie,
+                    genero = x.genero
+                };
+                listaVM.Add(m);
+            });
+
+            //enviar el vm
+            return PartialView("_MaterialesRam_Evaluado", listaVM);
+        }
+        public ActionResult CargarEditarMaterialRamEvaluado(int idPanelLaboratorioMaterial)
+        {
+            var material = _repoPEED.ObtenerMaterialRamEvaluadoPorId(idPanelLaboratorioMaterial);
+            ViewBag.ListaAntibioticos = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.Antibiotico);
+            return PartialView("_Editar_MaterialRam_Evaluado", material);
+        }
+        [HttpPost]
+        public ActionResult EditarMaterialRamEvaluado(PEEDPanelLaboratorioMaterialRam model)
+        {
+            model.UsuarioRegistroEvaluado = Logueado.idUsuario;
+            model.FechaRegistroEvaluado = DateTime.Now;
+            _repoPEED.EditarMaterialRamEvaluado(model);
+
+            return RedirectToAction("ObtenerMaterialesRamEvaluado", new { IdPanelLaboratorio = model.IdPanelLaboratorio, inicial = true, filtro = string.Empty });
+        }
+        public JsonResult VerificarExisteMaterialRamSinResultadoIngresado(int idPanel)
+        {
+            var resultado = _repoPEED.VerificarIngresoResultadosRamEvaluado(idPanel);
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult FinalizarPanelEvaluadoRam(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos, string analista, string resp1, string resp2)
+        {
+            _repoPEED.FinalizarPanelEvaluadoBioquimica(IdPanelLaboratorio, Logueado.idUsuario, analista, resp1, resp2);
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 3 });
+
+        }
+        //
         #endregion
     }
 }

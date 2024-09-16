@@ -1,7 +1,9 @@
-﻿using NPoco;
+﻿using Newtonsoft.Json;
+using NPoco;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -76,7 +78,7 @@ namespace Core.Modelo
             [ForeignKey("IdPanelLaboratorio")]
             public int IdPanelLaboratorio { get; set; }
             //Material Evaluador - para obtener la relacion entre evaluador y evaluado
-            [Reference(ReferenceType.OneToOne, ColumnName ="IdMaterial", ReferenceMemberName ="IdMaterial")]
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterial", ReferenceMemberName = "IdMaterial")]
             public PEEDMaterial MaterialEvaluador { get; set; }
             [ForeignKey("IdMaterial")]
             public int IdMaterial { get; set; }
@@ -127,7 +129,7 @@ namespace Core.Modelo
 
             [ForeignKey("IdPanel")]
             public int IdPanel { get; set; }
-            
+
             public EstadoEvaluacion EstadoEvaluacion { get; set; }
             public int Estado { get; set; }//1 activo - 0 inactivo
             public DateTime? FechaFinalizacion { get; set; }
@@ -214,20 +216,6 @@ namespace Core.Modelo
             }
         }
 
-        [PrimaryKey("idMaterialCovid", AutoIncrement = true)]
-        public class PEEDMaterialCOVID : PEEDBase
-        {
-            public int idMaterialCovid { get; set; }
-            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
-            public PEEDPanel Panel { get; set; }
-            [ForeignKey("IdPanel")]
-            public int IdPanel { get; set; }
-            public string NroCodigo { get; set; }
-            public string Respuesta { get; set; }
-            public int Estado { get; set; }
-            public int Orden { get; set; }
-
-        }
         [PrimaryKey("IdPanel", AutoIncrement = true)]
         public class PEEDPanel : PEEDBase
         {
@@ -259,6 +247,21 @@ namespace Core.Modelo
             public EstadoEvaluacion EstadoEvaluacion { get; set; }
             public DateTime? FechaFinalizacion { get; set; }
             public int UsuarioFinalizacion { get; set; }
+            [Ignore]
+            public string Antibioticos
+            {
+                get
+                {
+                    var antibioticos = ConfigurationManager.AppSettings["Antibioticos"].ToString().Split(',');
+                    var Listantibioticos = new List<Antibiotico>();
+                    foreach (var item in antibioticos)
+                    {
+                        Listantibioticos.Add(new Antibiotico { nombreAntibiotico = item, valorDD = "", valorCIM = "", interpretacion = "" });
+                    }
+                    return JsonConvert.SerializeObject(Listantibioticos, Formatting.Indented);
+                }
+                set { }
+            }
         }
 
         [PrimaryKey("IdEvaluacion", AutoIncrement = true)]
@@ -527,7 +530,7 @@ namespace Core.Modelo
             public string[] Especie { get; set; }
             public string[] Estadio { get; set; }
             public string[] Densidad { get; set; }
-            public Dictionary<string,string> LabAbreviaturas { get; set; }
+            public Dictionary<string, string> LabAbreviaturas { get; set; }
         }
 
         public class ConcordanciaItemObjeto
@@ -647,9 +650,70 @@ namespace Core.Modelo
             [Ignore]
             public string nombreEquipoEvaluado { get; set; }
         }
+
+        [PrimaryKey("IdMaterialRam", AutoIncrement = true)]
+        public class PEEDMaterialRam : PEEDBase
+        {
+            public int IdMaterialRam { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
+            public PEEDPanel Panel { get; set; }
+            [ForeignKey("IdPanel")]
+            public int IdPanel { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public int tipoIdentificacion { get; set; }
+            public string especie { get; set; }
+            public string genero { get; set; }
+            public string Antibiotico { get; set; }
+            public string mecanismoResistencia { get; set; }
+            public int estado { get; set; }
+            public DateTime? FechaRegistro { get; set; }
+            public int UsuarioRegistro { get; set; }
+
+            public DateTime? FechaEdicion { get; set; }
+            public int UsuarioEdicion { get; set; }
+        }
+        public class Antibiotico
+        {
+            public string nombreAntibiotico { get; set; }
+            public string valorDD { get; set; }
+            public string valorCIM { get; set; }
+            public string interpretacion { get; set; }
+        }
+        [PrimaryKey("IdPanelLaboratorioMaterialRam", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioMaterialRam : PEEDBase
+        {
+            public int IdPanelLaboratorioMaterialRam { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            //Material Evaluador - para obtener la relacion entre evaluador y evaluado
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterialRam", ReferenceMemberName = "IdMaterialRam")]
+            public PEEDMaterialRam MaterialEvaluador { get; set; }
+            [ForeignKey("IdMaterialRam")]
+            public int IdMaterialRam { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public int tipoIdentificacion { get; set; }
+            public string especie { get; set; }
+            public string genero { get; set; }
+            public string Antibiotico { get; set; }
+            public string mecanismoResistencia { get; set; }
+            public DateTime? FechaRegistroEvaluado { get; set; }
+            public int UsuarioRegistroEvaluado { get; set; }
+            public DateTime? FechaRegistro { get; set; }
+            public int UsuarioRegistro { get; set; }
+
+            public DateTime? FechaEdicion { get; set; }
+            public int UsuarioEdicion { get; set; }
+
+        }
     }
 
-    public class EstablecimientoAgrupado 
+    public class EstablecimientoAgrupado
     {
         public int idEstablecimiento { get; set; }
         public int idEstablecimientoAgrupado { get; set; }
@@ -1038,7 +1102,7 @@ namespace Core.Modelo
             public string Analista { get; set; }
             public string ResponsableLabDiagnostico { get; set; }
             public string ResponsableLabReferenciaRegional { get; set; }
-           
+
             public DateTime? FechaFinRegistro { get; set; }
             public int Version { get; set; }
             [Ignore]
@@ -1054,7 +1118,7 @@ namespace Core.Modelo
             }
             [Ignore]
             public string FechaInicioString
-            { 
+            {
                 get
                 {
                     return FechaInicio.HasValue ? FechaInicio.Value.ToString("dd/MM/yyyy") : string.Empty;
@@ -1127,9 +1191,61 @@ namespace Core.Modelo
             public int idReactivo { get; set; }
             public string nombreReactivo { get; set; }
         }
-        public class PEEDAnalizadorVM {
+        public class PEEDAnalizadorVM
+        {
             public int idAnalizador { get; set; }
             public string nombreAnalizador { get; set; }
-        }  
+        }
+        
+        public class PEEDMaterialRamVM
+        {
+            public int idMaterialRam { get; set; }
+            public int idPanel { get; set; }
+            public string nroPanel { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public int tipoIdentificacion { get; set; }
+            public string especie { get; set; }
+            public string genero { get; set; }
+            public List<Antibiotico> antibiotico { get; set; }
+            public string mecanismoResistencia { get; set; }
+            public int estado { get; set; }
+            public DateTime? FechaRegistro { get; set; }
+            public int UsuarioRegistro { get; set; }
+
+            public DateTime? FechaEdicion { get; set; }
+            public int UsuarioEdicion { get; set; }
+        }
+
+        public class Antibiotico
+        {
+            public string nombreAntibiotico { get; set; }
+            public string valorDD { get; set; }
+            public string valorCIM { get; set; }
+            public string interpretacion { get; set; }
+        }
+        public class PEEDPanelLaboratorioMaterialRamVM
+        {
+            public int IdPanelLaboratorioMaterialRam { get; set; }
+            //            
+            //public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+            //public PEEDMaterialRam MaterialEvaluador { get; set; }
+            public int IdPanelLaboratorio { get; set; }
+            public int idMaterialRam { get; set; }
+            public string nroPanel { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public int tipoIdentificacion { get; set; }
+            public string especie { get; set; }
+            public string genero { get; set; }
+            public List<Antibiotico> antibiotico { get; set; }
+            public string mecanismoResistencia { get; set; }
+            public int estado { get; set; }
+            public DateTime? FechaRegistro { get; set; }
+            public int UsuarioRegistro { get; set; }
+
+            public DateTime? FechaEdicion { get; set; }
+            public int UsuarioEdicion { get; set; }
+        }
     }
 }

@@ -1,0 +1,66 @@
+﻿@using Core.Modelo;
+@model PEED.PEEDPanelLaboratorioMaterialRam
+<input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.IdMaterialRam" />
+<input type="hidden" id="idpanellaboratoriomaterialeditar" name="idpanellaboratoriomaterialeditar" value="@Model.IdPanelLaboratorioMaterialRam" />
+
+<div style="clear:both;">
+    <fieldset class="default">
+        <legend class="default">
+            <span><text id="groupMateriales">Material/Muestra</text> - @Model.NroCodigo</span>
+        </legend>
+        <div class="container mt-5 responsive">
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="col-12 col-md-3">
+                    <fieldset class="border p-3 rounded">
+                        <legend class="w-auto px-2">Identificación Bacteriana</legend>
+                        <div class="form-group">
+                            <label for="ddltipoIdentificacion">Tipo Identificación:</label>
+                            <select id="ddltipoIdentificacion" class="form-control">
+                                <option value="0" @(Model.tipoIdentificacion == 0 ? "selected" : "")>Automatizado</option>
+                                <option value="1" @(Model.tipoIdentificacion == 1 ? "selected" : "")>Manual</option>
+                                <option value="2" @(Model.tipoIdentificacion == 2 ? "selected" : "")>Ambas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="txtEspecie">Especie:</label>
+                            <input type="text" id="txtEspecie" class="form-control" value="@Model.especie" placeholder="Introduce la especie" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="txtGenero">Género:</label>
+                            <input type="text" id="txtGenero" class="form-control" value="@Model.genero" placeholder="Introduce el género" required />
+                        </div>
+                    </fieldset>
+                </div>
+                <!-- Susceptibilidad Antimicrobiana -->
+                <div class="col-12 col-md-4">
+                    <fieldset class="border p-3 rounded">
+                        <legend class="w-auto px-2">Susceptibilidad Antimicrobiana</legend>
+                        <div class="d-flex justify-content-center">
+                            <div class="form-group">
+                                @Html.Partial("_Antibioticos", (List<VMPEED.Antibiotico>)ViewBag.ListaAntibioticos)
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-12 col-md-3">
+                    <fieldset class="border p-3 rounded">
+                        <legend class="w-auto px-2">Mecanismo de Resistencia</legend>
+                        <div class="form-group">
+                            <label for="txtMecanismo">Mecanismo:</label>
+                            <input type="text" id="txtMecanismo" class="form-control" value="@Model.mecanismoResistencia" placeholder="Introduce el mecanismo de resistencia" required />
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <!--Botones-->
+            <div class="row mt-2">
+                <div class="col-12 col-md-2 offset-md-2">
+                    <button type="button" id="btnGuardarMaterialRam" class="btn btn-primary btn-sm text-center">
+                        <i class="fas fa-check"></i> Guardar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+</div>

@@ -1,0 +1,254 @@
+﻿@using Core.Modelo;
+@*@model int
+    @{
+        string nombre = (string)ViewData["nombre"];
+        List<int> seleccionados = new List<int>();
+        if (ViewBag.antibioticos != null)
+        {
+            seleccionados = (List<int>)ViewBag.antibioticos;
+        }
+
+        if (ViewData["Antibioticosseleccionados"] != null)
+        {
+            seleccionados = (List<int>)ViewData["Antibioticosseleccionados"];
+        }
+    }
+    @Html.DropDownList(nombre, new List<SelectListItem>
+    {
+    new SelectListItem{ Text="Ninguno", Value = "-1", Selected = Model == -1, Disabled = seleccionados.Any(x=> x == -1) },
+    new SelectListItem{ Text="Ampicilina", Value = "0", Selected = Model == 0, Disabled = seleccionados.Any(x=> x == 0) },
+    new SelectListItem{ Text="Cloramfenicol", Value = "1", Selected = Model == 1, Disabled = seleccionados.Any(x=> x == 1) },
+    new SelectListItem{ Text="Ciprofloxacina", Value = "2", Selected = Model == 2, Disabled = seleccionados.Any(x=> x == 2) },
+    new SelectListItem{ Text="Sulfametoxazol/Trimetoprima", Value = "3", Selected = Model == 3, Disabled = seleccionados.Any(x=> x == 3) },
+    new SelectListItem{ Text="Acido Nalidxico", Value = "4", Selected = Model == 4, Disabled = seleccionados.Any(x=> x == 4) },
+    new SelectListItem{ Text="Nitrofurantoina", Value = "5", Selected = Model == 5, Disabled = seleccionados.Any(x=> x == 5) },
+    new SelectListItem{ Text="Ceftazidima", Value = "6", Selected = Model == 6, Disabled = seleccionados.Any(x=> x == 6) },
+    new SelectListItem{ Text="Cefotaxima", Value = "7", Selected = Model == 7, Disabled = seleccionados.Any(x=> x == 7) },
+    new SelectListItem{ Text="Amoxicilina/Ac. Clavulanico", Value = "8", Selected = Model == 8, Disabled = seleccionados.Any(x=> x == 8) },
+    new SelectListItem{ Text="Tetraciclina", Value = "9", Selected = Model == 9, Disabled = seleccionados.Any(x=> x == 9) },
+    new SelectListItem{ Text="Azitromicina", Value = "10", Selected = Model == 10, Disabled = seleccionados.Any(x=> x == 10) },
+    new SelectListItem{ Text="Imipenem", Value = "11", Selected = Model == 11, Disabled = seleccionados.Any(x=> x == 11) },
+    new SelectListItem{ Text="Meropenem", Value = "12", Selected = Model == 12, Disabled = seleccionados.Any(x=> x == 12) },
+    new SelectListItem{ Text="Cefoxitin", Value = "13", Selected = Model == 13, Disabled = seleccionados.Any(x=> x == 13) }
+    }, new { @id = nombre })*@
+@model IEnumerable<VMPEED.Antibiotico>
+<div class="d-flex justify-content-center align-items-center">
+    <table class="table table-bordered table-hover align-content-center">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">Seleccionar</th>
+                <th scope="col">Antibiótico</th>
+                <th scope="col">Abreviatura</th>
+                <th scope="col">Valor DD (mm)</th>
+                <th scope="col">Valor CIM (ug/mL)</th>
+                <th scope="col">Interpretación</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var antibiotico in Model)
+            {
+                <tr>
+                    <td>
+                        <input type="checkbox" name="antibioticos" value="@antibiotico.nombreAntibiotico" checked>
+                    </td>
+                    <td>@antibiotico.nombreAntibiotico</td>
+                    <td></td>
+                    <td>
+                        <input type="text" id="ValorDD_@antibiotico.nombreAntibiotico" name="ValorDD_@antibiotico.nombreAntibiotico" value="@antibiotico.valorDD" />
+                    </td>
+                    <td>
+                        <input type="text" id="ValorCIM_@antibiotico.nombreAntibiotico" name="ValorCIM_@antibiotico.nombreAntibiotico" value="@antibiotico.valorCIM" />
+                    </td>
+                    <td>
+                        <input type="checkbox" name="S_@antibiotico.nombreAntibiotico" value="S" @(antibiotico.interpretacion.Contains("S") ? "checked" : "")> S
+                        <input type="checkbox" name="R_@antibiotico.nombreAntibiotico" value="R" @(antibiotico.interpretacion.Contains("R") ? "checked" : "")> R
+                        <input type="checkbox" name="I_@antibiotico.nombreAntibiotico" value="I" @(antibiotico.interpretacion.Contains("I") ? "checked" : "")> I
+                    </td>
+                </tr>
+            }
+        </tbody>
+        @*<tbody>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Ampicilina" checked></td>
+                    <td>Ampicilina</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDAmx" /></td>
+                    <td><input type="text" id="ValorCIMAmx" /></td>
+                    <td>
+                        <input type="checkbox" name="AmoxSensible" value="S" checked>S
+                        <input type="checkbox" name="AmoxResistente" value="R">R
+                        <input type="checkbox" name="AmoxIntermedio" value="I"> I
+
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Cloramfenicol" checked></td>
+                    <td>Cloramfenicol</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDClora" /></td>
+                    <td><input type="text" id="ValorCIMClora" /></td>
+                    <td>
+                        <input type="checkbox" name="CloraSensible" value="S" checked>S
+                        <input type="checkbox" name="CloraResistente" value="R">R
+                        <input type="checkbox" name="CloraIntermedio" value="I"> I
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Ciprofloxacina" checked></td>
+                    <td>Ciprofloxacina</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDCipr" /></td>
+                    <td><input type="text" id="ValorCIMCipr" /></td>
+                    <td>
+                        <input type="checkbox" name="CiprSensible" value="S" checked>S
+                        <input type="checkbox" name="CiprResistente" value="R">R
+                        <input type="checkbox" name="CiprIntermedio" value="I"> I
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Sulfametoxazol/Trimetoprima" checked></td>
+                    <td>Sulfametoxazol/Trimetoprima</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDSul" /></td>
+                    <td><input type="text" id="ValorCIMSul" /></td>
+                    <td>
+                        <input type="checkbox" name="SulSensible" value="S" checked>S
+                        <input type="checkbox" name="SulResistente" value="R">R
+                        <input type="checkbox" name="SulIntermedio" value="I"> I
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Acido Nalidxico" checked></td>
+                    <td>Acido Nalidxico</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDNal" /></td>
+                    <td><input type="text" id="ValorCIMNal" /></td>
+                    <td>
+                        <input type="checkbox" name="NalSensible" value="S" checked>S
+                        <input type="checkbox" name="NalResistente" value="R">R
+                        <input type="checkbox" name="NalIntermedio" value="I"> I
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Nitrofurantoina" checked></td>
+                    <td>Nitrofurantoina</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDNitr" /></td>
+                    <td><input type="text" id="ValorCIMNitr" /></td>
+                    <td>
+                        <input type="checkbox" name="NitrSensible" value="S" checked>S
+                        <input type="checkbox" name="NitrResistente" value="R">R
+                        <input type="checkbox" name="NitrIntermedio" value="I"> I
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Ceftazidima" checked></td>
+                    <td>Ceftazidima</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDCeft" /></td>
+                    <td><input type="text" id="ValorCIMCeft" /></td>
+                    <td>
+                        <input type="checkbox" name="CeftSensible" value="S" checked>S
+                        <input type="checkbox" name="CeftResistente" value="R">R
+                        <input type="checkbox" name="CeftIntermedio" value="I"> I
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Cefotaxima" checked></td>
+                    <td>Cefotaxima</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDCefo" /></td>
+                    <td><input type="text" id="ValorCIMCefo" /></td>
+                    <td>
+                        <input type="checkbox" name="CefoSensible" value="S" checked>S
+                        <input type="checkbox" name="CefoResistente" value="R">R
+                        <input type="checkbox" name="CefoIntermedio" value="I"> I
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Amoxicilina/Ac. Clavulanico" checked></td>
+                    <td>Amoxicilina/Ac. Clavulanico</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDAmo" /></td>
+                    <td><input type="text" id="ValorCIMAmo" /></td>
+                    <td>
+                        <input type="checkbox" name="AmoSensible" value="S" checked>S
+                        <input type="checkbox" name="AmoResistente" value="R">R
+                        <input type="checkbox" name="AmoIntermedio" value="I"> I
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Tetraciclina" checked></td>
+                    <td>Tetraciclina</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDTet" /></td>
+                    <td><input type="text" id="ValorCIMTet" /></td>
+                    <td>
+                        <input type="checkbox" name="TetSensible" value="S" checked>S
+                        <input type="checkbox" name="TetResistente" value="R">R
+                        <input type="checkbox" name="TetIntermedio" value="I"> I
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Azitromicina" checked></td>
+                    <td>Azitromicina</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDAzi" /></td>
+                    <td><input type="text" id="ValorCIMAzi" /></td>
+                    <td>
+                        <input type="checkbox" name="AziSensible" value="S" checked>S
+                        <input type="checkbox" name="AziResistente" value="R">R
+                        <input type="checkbox" name="AziIntermedio" value="I"> I
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Imipenem" checked></td>
+                    <td>Imipenem</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDImi" /></td>
+                    <td><input type="text" id="ValorCIMImi" /></td>
+                    <td>
+                        <input type="checkbox" name="TmiSensible" value="S" checked>S
+                        <input type="checkbox" name="TmiResistente" value="R">R
+                        <input type="checkbox" name="TmiIntermedio" value="I"> I
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Meropenem" checked></td>
+                    <td>Meropenem</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDMer" /></td>
+                    <td><input type="text" id="ValorCIMMer" /></td>
+                    <td>
+                        <input type="checkbox" name="MerSensible" value="S" checked>S
+                        <input type="checkbox" name="MerResistente" value="R">R
+                        <input type="checkbox" name="MerIntermedio" value="I"> I
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" name="antibioticos" value="Cefoxitin" checked></td>
+                    <td>Cefoxitin</td>
+                    <td></td>
+                    <td><input type="text" id="ValorDDCef" /></td>
+                    <td><input type="text" id="ValorCIMCef" /></td>
+                    <td>
+                        <input type="checkbox" name="CefSensible" value="S" checked>S
+                        <input type="checkbox" name="CefResistente" value="R">R
+                        <input type="checkbox" name="CefIntermedio" value="I"> I
+                    </td>
+                </tr>
+            </tbody>*@
+    </table>
+    @*<button type="button" class="btn btn-primary" onclick="submitForm()">Enviar Selección</button>*@
+</div>
+<script>
+    function submitForm() {
+        var seleccionados = [];
+        var checkboxes = document.querySelectorAll('input[name="antibioticos"]:checked');
+        checkboxes.forEach((checkbox) => {
+            seleccionados.push(checkbox.value);
+        });
+
+        document.getElementById('seleccionados').innerText = seleccionados.join(", ");
+    }
+</script>

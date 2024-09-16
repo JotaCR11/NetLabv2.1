@@ -108,5 +108,23 @@ namespace Core.Dominio.Interfaces
         void FinalizarPanelEvaluadoBioquimica(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
         Tuple<VM.PEEDConcordancia, List<VM.PEEDBioquimicaResultados>, List<PEEDPanelLaboratorioMaterialBioquimica>> ObtenerResultadosDePanelBioquimica(int idPanelLaboratorio);
         void RetirarPanelBioquimica(PEEDPanelLaboratorioRecepcion panellabrecepcion);
+
+        //RAM
+
+        List<PEEDMaterialRam> ObtenerMaterialesRam(int idPanel);
+        List<PEEDMaterialRam> ObtenerMaterialesRam(int idPanel, string nroCodigo);
+
+        PEEDMaterialRam ObtenerPrimerMaterialRam(int idPanel);
+        PEEDMaterialRam ObtenerSiguienteMaterialPorIdAnteriorRam(int idMaterialRam);
+        void EditarMaterialRam(PEEDMaterialRam materialRam);
+        PEEDMaterialRam ObtenerMaterialPorIdRam(int idMaterialRam);
+        void AsignarLaboratorioAPanelRam(VMPEED.PEEDPanelLaboratorioVM panelLab);
+        PEEDPanelLaboratorioMaterialRam ObtenerSiguienteMaterialRamPorIdAnteriorEvaluado(int idMaterial);
+        PEEDPanelLaboratorioMaterialRam ObtenerPrimerMaterialRamEvaluado(int idPanelLaboratorio);
+        List<PEEDPanelLaboratorioMaterialRam> ObtenerMaterialesRamEvaluado(int idPanelLaboratorio);
+        List<PEEDPanelLaboratorioMaterialRam> ObtenerMaterialesRamEvaluado(int idPanelLaboratorio, string nroCodigo);
+        PEEDPanelLaboratorioMaterialRam ObtenerMaterialRamEvaluadoPorId(int idPanelLaboratorioMaterial);
+        void EditarMaterialRamEvaluado(PEEDPanelLaboratorioMaterialRam material);
+        bool VerificarIngresoResultadosRamEvaluado(int idPanel);
     }
 }
