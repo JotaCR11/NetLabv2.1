@@ -39,11 +39,11 @@ namespace BusinessLayer
                 return SolicitanteDal.GetCodigoSolicitantePorCodigo(codigoColegio, profesion, idEstablecimiento);
             }
         }
-        public List<OrdenSolicitante> GetListaSolicitante(string textoBusqueda)
+        public List<OrdenSolicitante> GetListaSolicitante(string textoBusqueda, int idEstablecimientoOrigen = 0)
         {
             using (var solicitanteDAL = new SolicitanteDal())
             {
-                return solicitanteDAL.GetListaSOlicitante(textoBusqueda);
+                return solicitanteDAL.GetListaSolicitante(textoBusqueda, idEstablecimientoOrigen);
             }
         }
 

@@ -2,8 +2,8 @@
 @using Model;
 @{
     Layout = null;
-    int Puntaje = (Model.respuestas == null) ? Model.Puntaje : Model.respuestas.Sum(x => x.ValorRespuesta);
-    var Porcentaje = (Puntaje * 100) / 190;
+    //int Puntaje = (Model.respuestas == null) ? Model.Puntaje : Model.respuestas.Sum(x => x.ValorRespuesta);
+    var Porcentaje = (Model.Puntaje * 100) / Model.PuntajeMaximo;
     string letra = "A";
     string color = "green";
     if (Porcentaje < 56)
@@ -21,11 +21,11 @@
         letra = "B";
         color = "yellow";
     }
-    List<EvaluacionCategoriaPregunta> listaCategeriaPregunta = ViewBag.listaCategeriaPregunta;
+    //List<EvaluacionCategoriaPregunta> listaCategeriaPregunta = ViewBag.listaCategeriaPregunta;
     int categoria = 0;
     int subcategoria = 0;
+    int contador = 0;
 }
-<input type="hidden" id="jsonDatoEstadistico" value="@ViewBag.listaDatoEstadistico" />
 <!DOCTYPE html>
 
 <html>
@@ -34,8 +34,27 @@
     <title>EvaluacionEncuestaPDF</title>
 </head>
 <body>
-    <h2 style="text-align:center">RESULTADOS DE LA FICHA DE VERIFICACIÓN DE GESTION DE LA CALIDAD DE LABORATORIOS </h2>
-
+    @*<h2 style="text-align:center">RESULTADOS DE LA FICHA DE VERIFICACIÓN DE GESTION DE LA CALIDAD DE LABORATORIOS </h2>*@
+    <table style="width: 100%" border="1">
+        <tr>
+            <td width="20%" rowspan="2">
+                <img src="~/img/001_01a.png" alt="" width="100" height="100" />
+            </td>
+            <td style="text-align:center">
+                <span>FICHA DE VERIFICACIÓN DE REQUISITOS DE GESTION DE LA CALIDAD EN LOS LABORATORIOS DE REFERENCIA DE SALUD PUBLICA</span>
+            </td>
+        </tr>
+        @*<tr>
+            <td style="text-align:center">
+                <span>LABORATORIOS DE REFERENCIA DE SALUD PUBLICA</span>
+            </td>
+        </tr>*@
+        <tr>
+            <td style="text-align:center">
+                <span>DIRECCION DE LABORATORIOS - DILAB</span>
+            </td>
+        </tr>
+    </table>
     <table style="width: 100%">
         <tr>
             <td width="40%">Responsable de la verificación</td>
@@ -77,6 +96,10 @@
             <td width="40%">Fecha evaluacion</td>
             <td width="60%">@Model.FechaRegistro</td>
         </tr>
+        <tr>
+            <td width="40%">Observacion</td>
+            <td width="60%">@Model.observacion</td>
+        </tr>
     </table>
     <br />
     <table style="width: 100%">
@@ -85,14 +108,31 @@
                 PUNTAJE FINAL DEL DIAGNÓSTICO DE LA NTP-ISO 15189:2023
             </th>
             <th width="30%">
-                @Puntaje
+                @Model.Puntaje
+            </th>
+        </tr>
+        <tr style="background-color: lightgray">
+            <th width="70%">
+                PUNTAJE IDEAL
+            </th>
+            <th width="30%">
+                @Model.PuntajeMaximo
             </th>
         </tr>
     </table>
+    <br />
     <table style="width: 100%">
         <tr style="background-color: lightgray">
             <th width="70%">
                 PORCENTAJE DE CUMPLIMIENTO DEL DIAGNÓSTICO DE LA NTP-ISO 15189:2023
+            </th>
+            <th width="30%">
+                @Porcentaje %
+            </th>
+        </tr>
+        <tr style="background-color: lightgray">
+            <th width="70%">
+                NIVEL OBTENIDO SEGUN CALIFICACION
             </th>
             <th width="30%" style="background-color:@color">
                 @letra
@@ -100,7 +140,8 @@
         </tr>
     </table>
     <br />
-    <h3 style="text-align:center">NIVEL DE IMPLEMENTACIÓN TOTAL DEL SGC DE LA NTP-ISO 15189:2023</h3>
+    @*<h3 style="text-align:center">NIVEL DE IMPLEMENTACIÓN TOTAL DEL SGC DE LA NTP-ISO 15189:2023</h3>*@
+    <h3 style="text-align:center">ESCALA DE CALIFICACION POR NIVELES</h3>
     <br />
     <table style="width: 100%">
         <tr style="background-color:red">
@@ -123,26 +164,26 @@
     <br />
 
     @*<div class="col-sm-6">
-        <div class="card">
-            <div class="card-header"> Valor total por Sub Categoria </div>
-            <div class="card-body">
-                <canvas id="chartGrafico" style="max-height:450px"></canvas>
+            <div class="card">
+                <div class="card-header"> Valor total por Sub Categoria </div>
+                <div class="card-body">
+                    <canvas id="chartGrafico" style="max-height:450px"></canvas>
+                </div>
             </div>
         </div>
-    </div>
 
-    <br />*@
+        <br />*@
     <table style="width: 100%" border="1">
         <thead>
             <tr style="background-color: lightgray">
                 <th width="5%">ITEM</th>
                 <th width="50%">REQUISITOS</th>
                 <th width="10%">NUMERAL NTP ISO15189:2023</th>
-                <th width="10%">0,1,2</th>
+                <th width="10%">Puntaje (0,1,2)</th>
                 <th width="25%">OBSERVACIONES</th>
             </tr>
         </thead>
-        @foreach (var item in listaCategeriaPregunta)
+        @foreach (var item in Model.listaCategeriaPregunta)
         {
             if (categoria != item.IdCategoria)
             {
@@ -161,12 +202,13 @@
                 <td width="5%" style="text-align:center">@item.ItemPregunta</td>
                 <td width="50%">@item.NombrePregunta</td>
                 <td width="10%" style="text-align:center">@item.NumeralNTP</td>
-                <td width="10%" style="text-align:center">@Model.respuestas[item.ItemPregunta - 1].ValorRespuesta</td>
-                <td width="25%">@Model.respuestas[item.ItemPregunta - 1].Observaciones</td>
+                <td width="10%" style="text-align:center">@Model.respuestas[contador].ValorRespuesta</td>
+                <td width="25%">@Model.respuestas[contador].Observaciones</td>
             </tr>
 
             categoria = item.IdCategoria;
             subcategoria = item.IdSubCategoria;
+            contador++;
         }
     </table>
     <br />
@@ -186,7 +228,7 @@
 </body>
 </html>
 
-@section Scripts {
+@*@section Scripts {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.8.0/chart.min.js" integrity="sha512-sW/w8s4RWTdFFSduOTGtk4isV1+190E/GghVffMA9XczdJ2MDzSzLEubKAs5h0wzgSJOQTRYyaz73L3d6RtJSg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
         function ResumenDatoPorSubCategoria() {
@@ -229,7 +271,7 @@
             ResumenDatoPorSubCategoria()
         })
     </script>
-}
+}*@
 <style type="text/css">
 
     tr {

@@ -244,8 +244,28 @@ $(document).ready(function () {
         //console.log("procedencia:", procedencia);
         //console.log("JSON.stringify(procedencia):", JSON.stringify(procedencia));
         //$('#procPaciente').val(JSON.stringify(procedencia));
+        //console.log(codigos);
 
         var ok = true;
+        var resultadoFileServer = "";
+        if (codigos.length > 1) {
+            $.ajax({
+                url: URL_BASE + "Orden/ValidarFichasINS",
+                type: 'GET',
+                contentType: 'application/json',
+                dataType: "json",
+                data: { codigos: codigos },
+                success: function (respdatos) {
+                    $.each(respdatos, function (key, value) {
+                        var existe = value > 0 ? "SI" : "NO";
+                        resultadoFileServer += "Codigo de Muestra: " + key + ", Ficha Escaneada: " + existe + "\n";
+                    });
+                }
+            });
+        }
+
+
+
         //Juan Muga - inicio - validar fecha manual
         var val_date = $('#fechaSolicitud').val();
         ok = ValidarFecha(val_date);
@@ -631,7 +651,8 @@ $(document).ready(function () {
                                             if (r) {
                                                 //var xarchivo = $('#Archivo').val();
                                                 if (valcodigoOrden == "") {
-                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + '?', 'Confirmar Registro', function (r) {
+                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + '?' + "\n" +
+                                                        resultadoFileServer, 'Confirmar Registro', function (r) {
                                                         if (r) {
                                                             if (validaRegistroHepBC == 1) {
                                                                 jConfirm('El paciente no cuenta con antecedentes serológicos y/o pruebas rápidas reactivo o positivo', '¿Desea continuar?', function (q) {
@@ -674,7 +695,8 @@ $(document).ready(function () {
                                     } else {
                                         //var xarchivo = $('#Archivo').val();
                                         if (valcodigoOrden == "") {
-                                            jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?', 'Confirmar Registro', function (r) {
+                                            jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?' + "\n" +
+                                                resultadoFileServer, 'Confirmar Registro', function (r) {
                                                 if (r) {
                                                     if (validaRegistroHepBC == 1) {
                                                         jConfirm('El paciente no cuenta con antecedentes serológicos y/o pruebas rápidas reactivo o positivo', '¿Desea continuar?', function (q) {
@@ -745,7 +767,8 @@ $(document).ready(function () {
                             jConfirm(respuesta, 'Alerta duplicidad', function (r) {
                                 if (r) {
                                     if (valcodigoOrden == "") {
-                                        jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?', 'Confirmar Registro', function (r) {
+                                        jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?' + "\n" +
+                                            resultadoFileServer, 'Confirmar Registro', function (r) {
                                             if (r) {
                                                 if (validaRegistroHepBC == 1) {
                                                     jConfirm('El paciente no cuenta con antecedentes serológicos y/o pruebas rápidas reactivo o positivo', '¿Desea continuar?', function (q) {
@@ -788,7 +811,8 @@ $(document).ready(function () {
                         } else {
                             //var xarchivo = $('#Archivo').val();
                             if (valcodigoOrden == "") {
-                                jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?', 'Confirmar Registro', function (r) {
+                                jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?' + "\n" +
+                                    resultadoFileServer, 'Confirmar Registro', function (r) {
                                     if (r) {
                                         if (validaRegistroHepBC == 1) {
                                             jConfirm('El paciente no cuenta con antecedentes serológicos y/o pruebas rápidas reactivo o positivo', '¿Desea continuar?', function (q) {

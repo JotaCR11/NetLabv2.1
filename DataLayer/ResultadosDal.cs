@@ -29,7 +29,7 @@ namespace DataLayer
         /// <param name="idOrden"></param>
         /// <param name="idLaboratorioUsuario"></param>
         /// <returns></returns>
-        public Orden GetOrdenById(Guid idOrden, string idOrdenExamen,int idLaboratorioUsuario, int idusuario)
+        public Orden GetOrdenById(Guid idOrden, string idOrdenExamen, int idLaboratorioUsuario, int idusuario)
         {
             var objCommand = GetSqlCommand("pNLS_ValidarResultados");
             InputParameterAdd.Guid(objCommand, "idOrden", idOrden);
@@ -227,7 +227,7 @@ namespace DataLayer
             }
             return ResultAnalito;
         }
-            
+
         public String AddExamenAnalistaPlantilla(Guid idOrden, int idEstablecimiento, int idUsuario, int idplantilla)
         {
             string result = string.Empty;
@@ -442,7 +442,7 @@ namespace DataLayer
             string result = "";
             var objCommand = GetSqlCommand("pNLI_CodigoLinealProtocoloMASED");
             InputParameterAdd.Varchar(objCommand, "codigoLineal", oProtocolo.codigoMuestra);
-            InputParameterAdd.Varchar(objCommand, "nroProtocolo",oProtocolo.nroProtocolo);
+            InputParameterAdd.Varchar(objCommand, "nroProtocolo", oProtocolo.nroProtocolo);
             InputParameterAdd.Int(objCommand, "tipoMetodo", int.Parse(oProtocolo.kit));
             InputParameterAdd.Int(objCommand, "idUsuarioRegistro", idUsuario);
             InputParameterAdd.Varchar(objCommand, "observacion", oProtocolo.observacion);
@@ -474,9 +474,9 @@ namespace DataLayer
             }
             catch (Exception ex)
             {
-                val = 0;                
+                val = 0;
             }
-            
+
             return val;
         }
         public int ActualizarNroColonias(string idOrdenExamen, string nroColonias, int idUsuario)
@@ -497,6 +497,102 @@ namespace DataLayer
             }
 
             return val;
+        }
+        public int RegistrarTramaAuditoria(TramaLog oTramaLog)
+        {
+            try
+            {
+                var objCommand = GetSqlCommand("pNLS_ITrama");
+                InputParameterAdd.Int(objCommand, "IdEstadoTrama", oTramaLog.IdEstadoTrama);
+                InputParameterAdd.Int(objCommand, "IdEnfermedadTrama", oTramaLog.IdEnfermedadTrama);
+                InputParameterAdd.Int(objCommand, "IdOrigenTrama", oTramaLog.IdOrigenTrama);
+                InputParameterAdd.Varchar(objCommand, "CodigoOrden", oTramaLog.CodigoOrden);
+                InputParameterAdd.Varchar(objCommand, "Trama", oTramaLog.Trama);
+                InputParameterAdd.Varchar(objCommand, "num_solicitud", oTramaLog.Num_solicitud);
+                OutputParameterAdd.Int(objCommand, "IdTrama");
+
+                ExecuteNonQuery(objCommand);
+
+                return (int)objCommand.Parameters["@IdTrama"].Value;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        public void ActualizarTramaAuditoria(TramaLog oTramaLog)
+        {
+            try
+            {
+                var objCommand = GetSqlCommand("pNLS_UTrama");
+                InputParameterAdd.Int(objCommand, "IdEstadoTrama", oTramaLog.IdEstadoTrama);
+                InputParameterAdd.Int(objCommand, "IdTrama", oTramaLog.IdTrama);
+                InputParameterAdd.Varchar(objCommand, "NroDocSolicitante", oTramaLog.num_doc_solicitante);
+                InputParameterAdd.Guid(objCommand, "IdPaciente", oTramaLog.IdPaciente);
+                InputParameterAdd.Varchar(objCommand, "CodigoOrden", oTramaLog.CodigoOrden == null ? "0" : oTramaLog.CodigoOrden);
+                ExecuteNonQuery(objCommand);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        public void RegistrarTramaError(TramaErrorExecption oTramaException)
+        {
+            try
+            {
+                var objCommand = GetSqlCommand("pNLS_ITramaLog");
+                InputParameterAdd.Int(objCommand, "IdTrama", oTramaException.IdTrama);
+                InputParameterAdd.Int(objCommand, "IdError", oTramaException.IdError);
+                InputParameterAdd.Varchar(objCommand, "TipoExcepcion", oTramaException.TipoExecption);
+                InputParameterAdd.Varchar(objCommand, "MensajeExcepcion", oTramaException.MensajeExcepcion);
+                InputParameterAdd.Varchar(objCommand, "StackTrace", oTramaException.StackTrace);
+                ExecuteNonQuery(objCommand);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        public List<PacienteMuestraTBCtotal> ResultadoPacienteSIGTB(Guid idOrdenExamen)
+        {
+            var list = new List<PacienteMuestraTBCtotal>();
+            var objCommand = GetSqlCommand("Interoperabilidad.InterfazSIGTB_OrdenExamen");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+
+            DataTable dataTable = Execute(objCommand);
+            foreach (DataRow row in dataTable.Rows)
+            {
+                var resultados = new PacienteMuestraTBCtotal()
+                {
+                    codigoOrden = Converter.GetString(row, "codigoOrden"),
+                    uuid = Converter.GetString(row, "uuid"),
+                    codigo_establecimiento = Converter.GetString(row, "codigo_establecimiento"),
+                    nombre_establecimiento = Converter.GetString(row, "Establecimiento"),
+                    codigo_establecimiento_origen = Converter.GetString(row, "codigo_establecimiento_origen"),
+                    nombre_establecimiento_origen = Converter.GetString(row, "nombre_establecimiento_origen"),
+                    
+                    codigo_tipo_muestra = Converter.GetString(row, "codigo_tipo_muestra_procesada"),
+                    nombre_tipo_muestra_secundaria = Converter.GetString(row, "tipoMuestraSecundaria"),
+                    nombre_tipo_muestra = Converter.GetString(row, "nombre_tipo_muestra_procesada"),
+                    codigo_muestra = Converter.GetString(row, "codigo_muestra"),
+                    fecha_muestra = Converter.GetString(row, "fecha_muestra"),
+                    estado_muestra = Converter.GetString(row, "estado_muestra"),
+                    decripcion_rechazo_muestra = Converter.GetString(row, "decripcion_rechazo_muestra"),
+                    fecha_rechazo_muestra = Converter.GetString(row, "fecha_rechazo_muestra"),
+                    nombre_metodo = Converter.GetString(row, "nombre_metodo"),
+                    estado_examen = Converter.GetString(row, "estado_examen"),
+                    fecha_resultado = Converter.GetString(row, "fechaResultado"),
+                    codigo_tipo_examen = Converter.GetString(row, "cpt"),
+                    codigo = Converter.GetString(row, "codigo"),
+                    descripcion = Converter.GetString(row, "descripcion"),
+                    resultado = Converter.GetString(row, "Resultado"),
+                    componente = Converter.GetString(row, "Componente")
+                };
+
+                list.Add(resultados);
+            }
+            return list;
         }
     }
 

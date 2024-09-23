@@ -131,16 +131,37 @@ namespace DataLayer
 
             return new vdOportunidadLaboratorio() { ListaOportunidadResultado = OportunidadResultadoList, ListaOportunidadLaboratorioNominal = OportunidadResultadoNominalList };
         }
-        public List<Model.ViewData.RechazosINS> GetRechazosRom(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
+        public vdRechazoLaboratorio GetRechazosRom(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
         {
             var objCommand = GetSqlCommand("pNLS_RechazoROMINS");
             InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
             InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
             InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
-            DataTable dataTable = Execute(objCommand);
-            List<Model.ViewData.RechazosINS> LstRechazosINS = new List<Model.ViewData.RechazosINS>();
+            //DataTable dataTable = Execute(objCommand);
+            DataSet ds = ExecuteDataSet(objCommand);
+            DataTable dt = ds.Tables[0];
+            DataTable dt1 = ds.Tables[1];
 
-            foreach (DataRow row in dataTable.Rows)
+
+            List<RechazosINS> LstRechazosINS = new List<Model.ViewData.RechazosINS>();
+            List<RechazoNominal> LstRechazoNominal = new List<Model.ViewData.RechazoNominal>();
+           
+
+            foreach (DataRow row in dt.Rows)
+            {
+                LstRechazoNominal.Add(new RechazoNominal
+                {
+                    Anio = Converter.GetString(row, "Anio"),
+                    Mes = Converter.GetString(row, "Mes"),
+                    codigoOrden = Converter.GetString(row, "codigoOrden"),
+                    codigoMuestra = Converter.GetString(row, "codificacion"),
+                    rechazo = Converter.GetString(row, "Rechazo"),
+                    tipoMuestra = Converter.GetString(row, "TipoMuestra"),
+                    establecimientoOrigen = Converter.GetString(row, "EstablecimientoOrigen"),
+                    establecimientoEnvio = Converter.GetString(row, "EstablecimientoEnvio")
+                });
+            }
+            foreach (DataRow row in dt1.Rows)
             {
                 Model.ViewData.RechazosINS RechazosINS = new Model.ViewData.RechazosINS
                 {
@@ -152,7 +173,7 @@ namespace DataLayer
                 };
                 LstRechazosINS.Add(RechazosINS);
             }
-            return LstRechazosINS;
+            return new vdRechazoLaboratorio() { ListaRechazos = LstRechazosINS, ListaRechazosNominal = LstRechazoNominal };
         }
         public vdRechazoLaboratorio GetRechazosLab(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
         {

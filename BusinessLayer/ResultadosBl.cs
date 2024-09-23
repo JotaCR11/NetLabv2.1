@@ -3,6 +3,7 @@ using System;
 using Model;
 using System.Collections.Generic;
 using BusinessLayer.DatoClinico;
+using System.Linq;
 //using Model.Entidades;
 
 namespace BusinessLayer
@@ -260,6 +261,126 @@ namespace BusinessLayer
             else { retorno = "Registro actualizado correctamene."; }
 
             return retorno;
+        }
+        public int RegistrarTramaAuditoria(TramaLog oTramaLog)
+        {
+            try
+            {
+                using (var oTrama = new ResultadosDal())
+                {
+                  return  oTrama.RegistrarTramaAuditoria(oTramaLog);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        public ResultadoPacienteTBC ResultadoPacienteSIGTB(Guid idOrdenExamen)
+        {
+            var resultado = new ResultadoPacienteTBC();
+            try
+            {
+                using (var dal = new ResultadosDal())
+                {
+                    var ListaTotal = dal.ResultadoPacienteSIGTB(idOrdenExamen);
+                    var xmuestraPaciente = new ResultadoPacienteTBC();
+                    if (ListaTotal.Count() > 0)
+                    {
+                        //ListaTotal.Where(o => o.estado_examen == "03").GroupBy(l => l.nombre_metodo).Select(l => l).ToList().ForEach(x =>
+                        ListaTotal.GroupBy(l => l.nombre_metodo).Select(l => l).ToList().ForEach(x =>
+                        {
+
+                            xmuestraPaciente.estado_solicitud = "06";
+                            
+                            var ls = new List<datoResultado>();
+                            foreach (var data in x)
+                            {
+                                if (x.Count() == 1)
+                                {
+                                    ls.Add(new datoResultado { codigo = data.codigo, descripcion = data.descripcion, resultado = data.resultado });
+                                }
+                                else
+                                {
+                                    if (!string.IsNullOrEmpty(data.descripcion))
+                                    {
+                                        if (data.codigo.Length < 8)
+                                        {
+                                            ls.Add(new datoResultado { codigo = data.codigo, descripcion = data.descripcion, resultado = data.resultado });
+                                        }
+                                    }
+                                }
+                            }
+                            var dato = ListaTotal.Where(a => a.nombre_metodo == x.Key).First();
+
+                            xmuestraPaciente.codigo_prueba_resultado = dato.codigoOrden;
+                            xmuestraPaciente.uuid = dato.uuid;
+                            xmuestraPaciente.lista_prueba_muestra.Add(new PacienteMuestraTBC
+                            {
+                                codigo_establecimiento_procesador = dato.codigo_establecimiento,
+                                nombre_establecimiento_procesador = dato.nombre_establecimiento,
+                                codigo_establecimiento_origen = dato.codigo_establecimiento_origen,
+                                nombre_establecimiento_origen = dato.nombre_establecimiento_origen,
+                                nombre_componente = dato.componente,
+                                nombre_tipo_muestra_secundaria = dato.nombre_tipo_muestra_secundaria,
+                                codigo_tipo_muestra = dato.codigo_tipo_muestra,
+                                nombre_tipo_muestra = dato.nombre_tipo_muestra,
+                                codigo_muestra = dato.codigo_muestra,
+                                fecha_muestra = dato.fecha_muestra,
+                                estado_muestra = dato.estado_muestra,
+                                decripcion_rechazo_muestra = dato.decripcion_rechazo_muestra,
+                                fecha_rechazo_muestra = dato.fecha_rechazo_muestra,
+                                nombre_examen = dato.nombre_metodo,
+                                codigo_tipo_examen = dato.codigo_tipo_examen,
+                                estado_examen = dato.estado_examen,
+                                fecha_resultado = dato.estado_examen == "03" ? dato.fecha_resultado : "",
+                                lista_resultado = dato.estado_examen == "03" ? ls : null
+                            });
+                        });
+                        return xmuestraPaciente;
+                    }
+                    else
+                    {
+                        resultado.validacion = new Error { descripcion = "El paciente no cuenta con muestras registradas.", codigoerror = 1 };
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                resultado.validacion = new Error { descripcion = ex.StackTrace, codigoerror = 500 };
+                return resultado;
+            }
+            return resultado;
+        }
+
+        public void ActualizarTramaAuditoria(TramaLog oTramaLog)
+        {
+            try
+            {
+                using (var oTrama = new ResultadosDal())
+                {
+                    oTrama.ActualizarTramaAuditoria(oTramaLog);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        public void RegistrarTramaError(TramaErrorExecption oTramaException)
+        {
+            try
+            {
+                using (var oTrama = new ResultadosDal())
+                {
+                    oTrama.RegistrarTramaError(oTramaException);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
     }
 }

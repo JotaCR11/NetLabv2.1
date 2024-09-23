@@ -13,6 +13,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Web.Mvc;
 using Utilitario;
+using NetLab.Helpers;
 
 namespace NetLab.Controllers
 {
@@ -238,7 +239,7 @@ namespace NetLab.Controllers
                 throw ex;
             }
         }
-
+        
         public JsonResult ValidarExamen(Guid idPaciente, int idLaboratorio, Guid idExamen, string fechaColeccion)
         {
             string existeExamen = string.Empty;
@@ -248,10 +249,11 @@ namespace NetLab.Controllers
             var dt = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]), Convert.ToInt32(fecha[0]));
             
             existeExamen = ordenBL.ValidaRegistroExamenPaciente(idPaciente, idLaboratorio, idExamen, dt);
-            var ListaPacienteHepatitis = pacBL.GetDatosPacienteNetLab1(pacBL.getPacienteById(idPaciente).NroDocumento, "");
+            List<Model.Paciente> ListaPacienteHepatitis = new List<Model.Paciente>();
             
             if (existeExamen == "4")
-            {
+            {                
+                ListaPacienteHepatitis = pacBL.GetDatosPacienteNetLab1(pacBL.getPacienteById(idPaciente).NroDocumento, "");
                 //126 ELISA HBsAg
                 //389 PRUEBA RAPIDA HBSAG
                 foreach (var item in ListaPacienteHepatitis.Where(x => x.cCodPrueba == 126 || x.cCodPrueba == 389))
@@ -272,6 +274,7 @@ namespace NetLab.Controllers
                 //127 ELISA Anti HBc Total
                 //133 LIA PRUEBA CONFIRMATORIA HCV
                 //132 ELISA ANTI HCV
+                ListaPacienteHepatitis = pacBL.GetDatosPacienteNetLab1(pacBL.getPacienteById(idPaciente).NroDocumento, "");
                 foreach (var item in ListaPacienteHepatitis.Where(x => x.cCodPrueba == 127 || x.cCodPrueba == 133 || x.cCodPrueba == 132))
                 {
                     if (item.sResultado.Trim().ToUpper() == "REACTIVO" || item.sResultado.Trim().ToUpper() == "POSITIVO")
@@ -475,6 +478,26 @@ namespace NetLab.Controllers
             string xCodigo = new OrdenBl().GetCodigoMuestraLineal(codigos);
 
             return Json(new { val5 = validacion5, cod = xCodigo }, JsonRequestBehavior.AllowGet);
+        }
+        public JsonResult ValidarFichasINS(string codigos)
+        {
+            int respuesta = 0;
+            Dictionary<string, int> Drespuesta = new Dictionary<string, int>();
+            if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
+            {
+                foreach (var item in codigos.Split('|'))
+                {
+                    if (new FileServer().ExisteFicha(item))
+                    {
+                        Drespuesta.Add(item, respuesta += 1);
+                    }
+                    else
+                    {
+                        Drespuesta.Add(item, 0);
+                    }
+                }
+            }
+            return Json(Drespuesta, JsonRequestBehavior.AllowGet);
         }
     }
 }

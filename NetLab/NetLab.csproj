@@ -300,6 +300,7 @@
     <Compile Include="Helpers\Encriptacion.cs" />
     <Compile Include="Helpers\Extensions.cs" />
     <Compile Include="Helpers\FileHelpers.cs" />
+    <Compile Include="Helpers\FileServer.cs" />
     <Compile Include="Helpers\Validaciones.cs" />
     <Compile Include="Models\AccountViewModels.cs" />
     <Compile Include="Models\AnalitoValorViewModels.cs" />
@@ -6481,6 +6482,10 @@
     <Content Include="Views\Encuesta\EvaluacionEncuestaPDF.cshtml" />
     <Content Include="Views\Encuesta\MonitoreoEvaluacion.cshtml" />
     <Content Include="Views\Encuesta\EdicionEvaluacion.cshtml" />
+    <Content Include="Views\Encuesta\Programacion.cshtml" />
+    <Content Include="Views\Encuesta\ConfiguraPregunta.cshtml" />
+    <Content Include="Views\Encuesta\ProgramacionUsuario.cshtml" />
+    <Content Include="Views\Encuesta\Reportes.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

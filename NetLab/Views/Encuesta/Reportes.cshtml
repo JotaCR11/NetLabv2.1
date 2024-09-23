@@ -1,0 +1,354 @@
+﻿@model List<Model.EvaluacionGraficoEstadistico>
+
+@{
+    ViewBag.Title = "Reportes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    //int IdCategoria = 0;
+    var classDatePicker = "form-control datepickerDesde datePickerWidth";
+    //var Evaluaciones = Model.Select(x => x.IdEvaluacion).Distinct().ToList();
+    var Evaluaciones = Model.Select(p => new { p.Establecimiento, p.CodigoProgramacion, p.PorcentajeCumplimiento }).Distinct().ToList();
+    var CumplimientoNumeral = Model.GroupBy(x => new { x.NombreCategoria}).Select(x => new { x.Key.NombreCategoria, Porcentaje = x.Select(y=>y.Porcentaje).Average()}).ToList();
+}
+<fieldset class="default">
+    <h2>Reportes de Evaluaciones</h2>
+    <br />
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                @Html.Label("Fecha Desde:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-6" })
+            </div>
+            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                @Html.Label("Fecha Hasta:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-5" })
+            </div>
+            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                @Html.Label("Requisito:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-6" })
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+                <select id="sRequisito" onchange="GetListaRequisitos(this.value);">
+                    <option value="0">--- Seleccione ---</option>
+                    <option value="1">Requisitos de Gestión</option>
+                    <option value="2">Requisitos Técnicos</option>
+                    <option value="3">Requerimientos generales</option>
+                    <option value="4">Requisitos estructurales y de gobernanza</option>
+                    <option value="5">Requisitos de los recursos</option>
+                    <option value="6">Requisitos del proceso</option>
+                    <option value="7">Requisitos del sistema de gestión</option>
+                    <option value="100">Todos</option>
+                </select>
+            </div>
+            <div id="listaRequisitos" class="listaSelect col-xs-12 col-sm-9 col-md-6 col-lg-3">
+
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-9 col-md-6 col-lg-2">
+                @Html.Label("Estado:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-6" })
+            </div>
+            <div class="col-xs-12 col-sm-9 col-md-6 col-lg-3">
+                <select id="estado">
+                    <option value="0">Total</option>
+                    <option value="1"> > a 50%</option>
+                    <option value="2"> <= a 50%</option>
+                </select>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="ui-autocomplete col-xs-12 col-sm-9 col-md-6 col-lg-2">
+                <span><b>Laboratorio de Referencia DIRESA / GERESA / DIRIS: </b></span>
+            </div>
+            <div class="col-xs-12 col-sm-9 col-md-6 col-lg-6">
+                <input class="form-control" type="text" id="CodigoUnico" placeholder="Busque el Laboratorio" />
+                <input hidden="hidden" id="idEstablecimiento" name="idEstablecimiento" />
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                <span><b>Código Programación: </b></span>
+            </div>
+            <div id="listaCodigos" class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+
+            </div>
+        </div>
+        <br />
+        <div class="form-group">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
+                <button class="btn btn-primary" id="btnVerReporte" value="Ver"> 
+                <span class="glyphicon glyphicon-search"></span> Buscar</button>
+            </div>
+        </div>
+    </div>
+ </fieldset>
+<br />
+
+@if (Model != null && Model.Count > 0)
+{
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-2 col-sm-2 col-md-3 col-lg-3">
+                <table class="table table-responsive table-bordered" id="dtEvaluaciones">
+                    <thead>
+                        <tr>
+                            <th>Codigo Programacion</th>
+                            <th>Laboratorio</th>
+                            <th>Cumplimiento %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Evaluaciones)
+                        {
+                            <tr>
+                                <td>@item.CodigoProgramacion</td>
+                                <td>@item.Establecimiento</td>
+                                <td>@item.PorcentajeCumplimiento</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="col-xs-2 col-sm-4 col-md-6 col-lg-6">
+                <table class="table table-responsive table-bordered" id="dtResumenReporteEvaluaciones">
+                    <thead>
+                        <tr>
+                            <th>Codigo Programacion</th>
+                            <th>Laboratorio</th>
+                            <th>Estado</th>
+                            <th>Cumplimiento Numeral</th>
+                            <th>Requisitos</th>
+                            <th>Puntaje</th>
+                            <th>Cumplimiento %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.CodigoProgramacion</td>
+                                <td>@item.Establecimiento</td>
+                                <td>
+                                    @if (item.Porcentaje > 50)
+                                    {
+                                        <img src="~/img/Semaforo-Verde.png" style="width:30px;height:30px; text-align:center;">
+                                        <span style="display:none">Verde</span>
+                                    }
+                                    else
+                                    {
+                                        <img src="~/img/Semaforo-Rojo.png" style="width:30px;height:30px; text-align:center;">
+                                        <span style="display:none">Rojo</span>
+                                    }
+                                </td>
+                                <td>@item.NombreCategoria</td>
+                                <td>@item.NombreSubCategoria</td>
+                                <td>@item.TotalPuntaje</td>
+                                <td>@item.Porcentaje</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="col-xs-2 col-sm-2 col-md-3 col-lg-3">
+                <table class="table table-responsive table-bordered" id="dtResumenCumplimiento">
+                    <thead>
+                        <tr>
+                            <th>Requisitos</th>
+                            <th>Cumplimiento %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in CumplimientoNumeral)
+                        {
+                            <tr>
+                                <td>@item.NombreCategoria</td>
+                                <td>@Math.Round(item.Porcentaje,2)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+
+
+}
+
+@section Scripts{
+    @Scripts.Render("~/Scripts/CharDataTable.js")
+    <script src="~/Scripts/App/Encuesta/Evaluacion.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/plug-ins/1.13.4/dataRender/percentageBars.js"></script>
+}
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        var myDate = new Date();
+        var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+        var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+        var anio = myDate.getFullYear();
+
+        if ($("#datepickerDesde").val() == "") {
+            var modDateYesterday = new Date(myDate - 86400000);
+            var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+            var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+            var anioY = modDateYesterday.getFullYear();
+            $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
+
+            $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
+        }
+
+        $("#datepickerDesde").kendoDatePicker({
+            culture: "es-PE"
+        });
+        $("#datepickerHasta").kendoDatePicker({
+            culture: "es-PE"
+        });
+
+        $("#CodigoUnico").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "Encuesta/GetListaLaboratorioReferencial?Prefix=" + request.term,
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.Nombre, value: item.IdLaboratorio };
+                        }))
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#CodigoUnico").val(i.item.label);
+                $.ajax({
+                    url: URL_BASE + "Encuesta/ListaCodigoProgramacion",
+                    type: "GET",
+                    contentType: "application/json; charset=utf-8",
+                    data: { IdEstablecimiento: i.item.value },
+                    success: function (data) {
+                        var contenido = '';
+                        contenido += '<select id = "CodigoProgramacion">';
+                        for (var i = 0; i < data.length; i++) {
+                            contenido += '<option value=' + data[i].IdProgramacion + '>' + data[i].CodigoProgramacion + '</option>'
+                        }
+                        contenido += '</select>';
+                        $('#listaCodigos').html(contenido);
+                    }
+                });
+            },
+            minLength: 3
+        });
+        $("#CodigoUnico").click(function () {
+            $("#idEstablecimiento").val("");
+            $("#CodigoUnico").val("");
+            $('#listaCodigos').html("");
+        });
+
+        tblResumen();
+    });
+
+    function tblResumen() {
+        $('#dtEvaluaciones').DataTable({
+            "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+            "iDisplayLength": 50,
+            //"scrollY": false,
+            //"scrollX": true,
+            "dom": 'Bfrtip',
+            "columnDefs": [
+                {
+                    targets: 2,
+                    render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                }
+            ],
+            "buttons": [
+                'copy', 'excel', 'pdf', 'print'
+            ]
+        });
+
+        $('#dtResumenReporteEvaluaciones').DataTable({
+            "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+            "iDisplayLength": 50,
+            //"scrollY": false,
+            //"scrollX": true,
+            "dom": 'Bfrtip',
+            "columnDefs": [
+                {
+                    targets: 6,
+                    render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                }
+            ],
+            "buttons": [
+                'copy', 'excel', 'pdf', 'print'
+            ]
+        });
+
+        $('#dtResumenCumplimiento').DataTable({
+            "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+            "iDisplayLength": 50,
+            //"scrollY": false,
+            //"scrollX": true,
+            "dom": 'Bfrtip',
+            "columnDefs": [
+                {
+                    targets: 1,
+                    render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                }
+            ],
+            "buttons": [
+                'copy', 'excel', 'pdf', 'print'
+            ]
+        });
+        //$('#dtResumenReporte').DataTable();
+        //$('.dataTables_length').addClass('bs-select');
+    }
+</script>
+
+<style type="text/css" media="all">
+    select {
+        appearance: none;
+        /*  safari  */
+        -webkit-appearance: none;
+        /*  other styles for aesthetics */
+        width: 100%;
+        font-size: 1.15rem;
+        padding: 0.675em 6em 0.675em 1em;
+        background-color: #fff;
+        /*border: 1px solid #caced1;*/
+        border-radius: 0.5rem;
+        color: #000;
+        cursor: pointer;
+    }
+
+    .listaSelect {
+        font-size: 1.15rem;
+        /*padding: 0.675em 6em 0.675em 1em;*/
+        background-color: #c5c5c53d;
+        border: 1px solid #caced1;
+        border-radius: 0.5rem;
+        color: #000;
+        cursor: pointer;
+        /*margin: 1%;*/
+        /*width: 23%;*/
+        display:none;
+    }
+
+</style>

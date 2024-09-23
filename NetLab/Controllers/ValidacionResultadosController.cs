@@ -22,6 +22,10 @@ using Utilitario;
 using System.Diagnostics;
 using System.Configuration;
 using Model.Enums;
+using static Model.ResultadoWebService;
+using BusinessLayer.Interfaces;
+//using Model.Entidades;
+//using Model.Entidades;
 
 namespace NetLab.Controllers
 {
@@ -253,40 +257,26 @@ namespace NetLab.Controllers
                         EnviarCorreo(datos);
                         corte = "despues de enviarCorreo()";
                     }
-                    
-                    if (datos.Envio == 1 && datos.CelularPaciente != "")
-                    {
-                        var sendSms = new EnvioCorreo();
-                        string message = datos.Resultado;
-                        string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente,message);
-                        corte = "despues de SendAlertaPaciente - resultado: " + send;
-                    }
+
+                    //if (datos.Envio == 1 && datos.CelularPaciente != "")
+                    //{
+                    //    var sendSms = new EnvioCorreo();
+                    //    string message = datos.Resultado;
+                    //    string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente,message);
+                    //    corte = "despues de SendAlertaPaciente - resultado: " + send;
+                    //}
 
                     //Enviar Resultados MINSA EQHALI
-                    corte = "antes de ObtenerResultadosCovidPorOrden";
+                    EnvioDatosSIGTB(idOrdenExamen);
+                    //Envío para SIGTB
+                    corte = "antes de ObtenerResultadosPorOrden";
                     //new NetLab.Extensions.Request.SendRquest().EnviarResultados(idOrden.ToString());
-                    var data = resultadoBl.ObtenerResultadoCovidPorOrden(Guid.Parse(idOrden));
-                    if (!string.IsNullOrWhiteSpace(data.tip_prueba))
-                    {
-                        corte = "despues de ObtenerResultadoCovidPorOrden";
-                        var enviocorrecto = new SendRquest().EnviarResultadosCovid(data);
-                        corte = "resultado de envio webservice: " + enviocorrecto;
-                        if (!string.IsNullOrWhiteSpace(enviocorrecto))
-                        {
-                            corte = "antes de InsertarResultadoCovidFallido";
-                            resultadoBl.InsertarResultadoCovidFallido(data, Logueado.idUsuario, enviocorrecto);
-                            corte = "despues de InsertarResultadoCovidFallido";
-                        }
-                        else
-                        {
-                            infoData = string.Format("{0} - EnvioCorrecto a WebService MINSA", infoData);
-                            new bsPage().LogInfoValidacionResultados("ValidacionResultados.Update", "envio correcto SendRquest().EnviarResultadosCovid", infoData);
-                        }
-                    }
+                    //var data = resultadoBl.ObtenerResultadoCovidPorOrden(Guid.Parse(idOrden));
+                    
                 }
                 catch (Exception ex)
                 {
-                    new bsPage().LogErrorValidacionResultados(ex, "LogNetLab", "ValidacionResultados.Update", corte);
+                    new bsPage().LogErrorValidacionResultados(ex, "LogNetLab", "ValidacionResultados.Update.SIGTB", corte);
                 }
                 //
             }
@@ -480,12 +470,12 @@ namespace NetLab.Controllers
 
                 var ordenResultadoAnalito = ordenBl.GetOrdenResultadoAnalito(ordenExamen[i]);
 
-                var lista = new List<OrdenResultadoAnalito>();
+                var lista = new List<Model.OrdenResultadoAnalito>();
                 foreach (var item in deserializedObject.GroupBy(x => x.IdOrdenResultadoAnalito))
                 {
                     string serializedObject = JsonConvert.SerializeObject(item.ToList());
 
-                    var analito = new OrdenResultadoAnalito
+                    var analito = new Model.OrdenResultadoAnalito
                     {
                         idOrdenResultadoAnalisis = item.Key,
                         resultado = serializedObject,
@@ -516,14 +506,14 @@ namespace NetLab.Controllers
 
                 ordenBl.RegistrarResultadosOrdenAnalito(lista, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
 
-                var detalle = new List<OrdenResultadoAnalito>();
-                OrdenResultadoAnalito analitoDetalle = null;
+                var detalle = new List<Model.OrdenResultadoAnalito>();
+                Model.OrdenResultadoAnalito analitoDetalle = null;
 
                 foreach (var item in resul)
                 {
                     if (item.idAnalitoCabeceraVariable != 0)
                     {
-                        analitoDetalle = new OrdenResultadoAnalito
+                        analitoDetalle = new Model.OrdenResultadoAnalito
                         {
                             idOrdenResultadoAnalisis = ordenResultadoAnalito[0],
                             idAnalisis = item.idAnalitoCabeceraVariable,
@@ -700,23 +690,12 @@ namespace NetLab.Controllers
                                 new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivo", $" - Masivo - fin sms - indice registro: {i} -tiempo transcurrido: {ms} ms ", infoData);
                             }
 
-                            var data = resultadoBl.ObtenerResultadoCovidPorOrdenExamen(Guid.Parse(comentarioList[i].idOrdenExamen));
-                            if (!string.IsNullOrWhiteSpace(data.tip_prueba))
+                            //var data = resultadoBl.ObtenerResultadoCovidPorOrdenExamen(Guid.Parse(comentarioList[i].idOrdenExamen));
+                            var data = resultadoBl.ResultadoPacienteSIGTB(Guid.Parse(comentarioList[i].idOrdenExamen));
+                            if (data.validacion.codigoerror == 0)
                             {
                                 corte = " Masivo - despues de ObtenerResultadoCovidPorOrden";
-                                var enviocorrecto = new SendRquest().EnviarResultadosCovid(data);
-                                corte = " Masivo - resultado de envio webservice: " + enviocorrecto;
-                                if (!string.IsNullOrWhiteSpace(enviocorrecto))
-                                {
-                                    corte = " Masivo - antes de InsertarResultadoCovidFallido";
-                                    resultadoBl.InsertarResultadoCovidFallido(data, Logueado.idUsuario, enviocorrecto);
-                                    corte = " Masivo - despues de InsertarResultadoCovidFallido";
-                                }
-                                else
-                                {
-                                    infoData = string.Format("{0} -  Masivo - EnvioCorrecto a WebService MINSA", infoData);
-                                    new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivo", " - Masivo - envio correcto SendRquest().EnviarResultadosCovid", infoData);
-                                }
+                                new SendRquest().EnviarResultadosSIGTB(data);
                             }
                         }
 
@@ -907,24 +886,27 @@ namespace NetLab.Controllers
                             new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", $" - Masivo - fin sms - indice registro: {i} -tiempo transcurrido: {ms} ms ", infoData);
                         }
 
-                        var data = resultadoBl.ObtenerResultadoCovidPorOrdenExamen(Guid.Parse(comentarioList[i].idOrdenExamen));
-                        if (!string.IsNullOrWhiteSpace(data.tip_prueba))
-                        {
-                            corte = " Masivo - despues de ObtenerResultadoCovidPorOrden";
-                            var enviocorrecto = new SendRquest().EnviarResultadosCovid(data);
-                            corte = " Masivo - resultado de envio webservice: " + enviocorrecto;
-                            if (!string.IsNullOrWhiteSpace(enviocorrecto))
-                            {
-                                corte = " Masivo - antes de InsertarResultadoCovidFallido";
-                                resultadoBl.InsertarResultadoCovidFallido(data, Logueado.idUsuario, enviocorrecto);
-                                corte = " Masivo - despues de InsertarResultadoCovidFallido";
-                            }
-                            else
-                            {
-                                infoData = string.Format("{0} -  Masivo - EnvioCorrecto a WebService MINSA", infoData);
-                                new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", " - Masivo - envio correcto SendRquest().EnviarResultadosCovid", infoData);
-                            }
-                        }
+                        //var data = resultadoBl.ObtenerResultadoCovidPorOrdenExamen(Guid.Parse(comentarioList[i].idOrdenExamen));
+                        //if (!string.IsNullOrWhiteSpace(data.tip_prueba))
+                        //{
+                        //    corte = " Masivo - despues de ObtenerResultadoCovidPorOrden";
+                        //    var enviocorrecto = new SendRquest().EnviarResultadosCovid(data);
+                        //    corte = " Masivo - resultado de envio webservice: " + enviocorrecto;
+                        //    if (!string.IsNullOrWhiteSpace(enviocorrecto))
+                        //    {
+                        //        corte = " Masivo - antes de InsertarResultadoCovidFallido";
+                        //        resultadoBl.InsertarResultadoCovidFallido(data, Logueado.idUsuario, enviocorrecto);
+                        //        corte = " Masivo - despues de InsertarResultadoCovidFallido";
+                        //    }
+                        //    else
+                        //    {
+                        //        infoData = string.Format("{0} -  Masivo - EnvioCorrecto a WebService MINSA", infoData);
+                        //        new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", " - Masivo - envio correcto SendRquest().EnviarResultadosCovid", infoData);
+                        //    }
+                        //}
+
+                        EnvioDatosSIGTB(Guid.Parse(comentarioList[i].idOrdenExamen));
+
                         i++;
                     }
 
@@ -1019,6 +1001,24 @@ namespace NetLab.Controllers
             var _FechaRecepcionMuestra = DateTime.Parse(FechaRecepcionMuestra);
             new OrdenBl().UpdateFechaHoraRecepcionMuestra(idOrdenExamen, _FechaRecepcionMuestra, HoraRecepcionMuestra, Logueado.idUsuario);
             return new EmptyResult();
+        }
+        public void EnvioDatosSIGTB(Guid idOrdenExamen)
+        {
+            try
+            {
+                var resultadoBl = new ResultadosBl();
+                var data = resultadoBl.ResultadoPacienteSIGTB(idOrdenExamen);
+
+                if (data.validacion.codigoerror == 0)
+                {
+                    new SendRquest().EnviarResultadosSIGTB(data);
+                }
+            }
+            catch (Exception ex)
+            {
+                new bsPage().LogInfoValidacionResultados("ValidacionResultados.EnvioDatosSIGTB", "1005",ex.Message);
+            }
+            
         }
     }
 }

@@ -570,12 +570,16 @@ namespace BusinessLayer
 
                 if (!string.IsNullOrWhiteSpace(orden.ejecutorPr))
                 {
-                    foreach (var item in orden.ordenExamenList)
+                    //foreach (var item in orden.ordenExamenList)
+                    //{
+                    //    if (item.Examen.PruebaRapida == 1)
+                    //    {
+                    //        ordenDal.InsertOrdenEjecutorPruebaRapida(orden);
+                    //    }
+                    //}
+                    if (orden.ordenExamenList.Where(x=>x.Examen.PruebaRapida == 1).Any())
                     {
-                        if (item.Examen.PruebaRapida == 1)
-                        {
-                            ordenDal.InsertOrdenEjecutorPruebaRapida(orden);
-                        }
+                        ordenDal.InsertOrdenEjecutorPruebaRapida(orden);
                     }
                 }
             }
