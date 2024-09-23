@@ -482,7 +482,7 @@ function agregarEventosPopupEnfermedadExamen(x) {
                 dataType: "json",
                 data: { idPaciente: $("#idPaciente").val(), idLaboratorio: idLaboratorio, idExamen: idExamen, fechaColeccion: fechaColeccion },
                 success: function (respdatos) {
-                    var DcObligatorio = '';
+                    var DcObligatorio = respdatos;
                     var RechazoObligatorio = false;
                     console.log("existe mismo examen de paciente: ", respdatos);
                     if (respdatos == '1') {
@@ -520,13 +520,15 @@ function agregarEventosPopupEnfermedadExamen(x) {
 
                         //});
                         //RechazoObligatorio = true; //Obliga al usuario rechazar la orden de Hepatitis B
+                        DcObligatorio = respdatos;
                         AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio, RechazoObligatorio);
                     }
                     else if (respdatos == '99') {
                         $("#validacionfechavalidada").show();
                     }
                     else {
-                        AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, "0");
+                        //AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, "0");
+                        AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObligatorio, RechazoObligatorio);
                     }
                 },
                 error: function (jqXHR, textStatus, exception) {
