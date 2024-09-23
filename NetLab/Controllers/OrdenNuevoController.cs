@@ -260,7 +260,11 @@ namespace NetLab.Controllers
                 {
                     if (item.sResultado.Trim().ToUpper() == "REACTIVO" || item.sResultado.Trim().ToUpper() == "POSITIVO")
                     {
-                        existeExamen = "";
+                        int dias = (Convert.ToDateTime(fechaColeccion) - item.dFechaObtencionMuestra).Days;
+                        if (dias <= 365)
+                        {
+                            existeExamen = "";
+                        }  
                     }
                 }
             }
@@ -275,7 +279,11 @@ namespace NetLab.Controllers
                 {
                     if (item.sResultado.Trim().ToUpper() == "REACTIVO" || item.sResultado.Trim().ToUpper() == "POSITIVO")
                     {
-                        existeExamen = "";
+                        int dias = (Convert.ToDateTime(fechaColeccion) - item.dFechaObtencionMuestra).Days;
+                        if (dias <= 180)
+                        {
+                            existeExamen = "";
+                        }
                     }
                 }
             }

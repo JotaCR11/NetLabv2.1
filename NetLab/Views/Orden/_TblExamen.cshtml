@@ -62,6 +62,7 @@
                         }
                         @{enfermedadExamenStr = enfermedadExamenStr.Equals("") ? "" : enfermedadExamenStr.Substring(0, enfermedadExamenStr.Length - 2); }
                         @Html.Raw(enfermedadExamenStr)
+                        <input hidden="hidden" id="DCObligatorio" value="@Model.FirstOrDefault().DcObligatorio" />
                     </td>
                     <td style="display:none">
                         @if (item.Examen.PruebaRapida == 1)
