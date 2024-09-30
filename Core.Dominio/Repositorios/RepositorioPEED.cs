@@ -12,6 +12,7 @@ using System.IO;
 using System.Linq;
 using static Core.Comun.Enums;
 using static Core.Modelo.PEED;
+using static Model.ResultadoWebService;
 using VM = Core.Modelo.VMPEED;
 
 namespace Core.Dominio.Repositorios
@@ -3116,6 +3117,7 @@ namespace Core.Dominio.Repositorios
                 db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion });
             }
         }
+        /*
         public PEEDResultadoCabeceraRam ObtenerResultadosRam(int idPanelLaboratorio)
         {
             var materiales = new List<PEEDPanelLaboratorioMaterialRam>();
@@ -3153,6 +3155,7 @@ namespace Core.Dominio.Repositorios
 
             return resultado;
         }
+        */
         public Tuple<VM.PEEDConcordanciaRam, List<VM.PEEDResultadosRam>, List<PEEDPanelLaboratorioMaterialRam>> ObtenerResultadosDePanelRam(int idPanelLaboratorio)
         {
             return null;
@@ -3430,10 +3433,108 @@ namespace Core.Dominio.Repositorios
             //return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>>(concordancia, resultados, materiales);
         }
 
-        Tuple<VM.PEEDConcordanciaRam, List<VM.PEEDResultadosRam>, List<PEEDPanelLaboratorioMaterialRam>> IRepositorioPEED.ObtenerResultadosRam(int idPanelLaboratorio)
+        public Tuple<List<VM.PEEDResultadosRam>, List<PEEDPanelLaboratorioMaterialRam>> ObtenerResultadosRam(int idPanelLaboratorio)
         {
-            throw new NotImplementedException();
-        }
+            var materiales = new List<PEEDPanelLaboratorioMaterialRam>();
+            var resultados = new List<VM.PEEDResultadosRam>();
+            string labEvaluado = string.Empty;
+            string labEvaluadoCodigo = string.Empty;
+            DateTime? fechafinalizacionPanel = null;
+            DateTime? fechafinalizacionPanelLab = null;
+            DateTime? fecharegistroresultadosPanelLab = null;
+            DateTime? fecharrecepcionPanelLab = null;
+            string codigoPanel = string.Empty;
+            string analista = string.Empty;
+            string resp1 = string.Empty;
+            string resp2 = string.Empty;
+            string strevaluacion = string.Empty;
 
+            using (var db = DBContext.GetInstance())
+            {
+                var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+                //var items = db.Fetch<PEEDResultadoCabeceraRam>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1);
+                ////si existe, retornar esos valores
+                //if (items.Any())
+                //{
+                //    resultado = items.First();
+                //    resultado.Lista = db.Fetch<PEEDResultadosListaRam>().Where(x => x.IdCabeceraRam == resultado.IdCabeceraRam && x.Estado == 1).ToList();
+                //}
+
+                var panelalboratoriorecepcion = db.Query<PEEDPanelLaboratorioRecepcion>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+
+                var evaluacion = db.Query<PEEDEvaluacion>()
+                        .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
+                labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;
+                labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
+
+                materiales = db.Query<PEEDPanelLaboratorioMaterialRam>().Include(x=> x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+
+                fechafinalizacionPanelLab = panelalboratoriorecepcion == null ? (DateTime?)null : panelalboratoriorecepcion.FechaRecepcion;//panelLaboratorio.FechaFinalizacion;
+                fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
+                codigoPanel = panelLaboratorio.Panel.NroCodigo;
+                analista = panelLaboratorio.Analista;
+                resp1 = panelLaboratorio.ResponsableLabDiagnostico;
+                resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
+                fecharegistroresultadosPanelLab = panelLaboratorio.FechaFinalizacion;//.FechaFinRegistro;
+                strevaluacion = evaluacion.Nombre;
+                fecharrecepcionPanelLab = panelalboratoriorecepcion.FechaRecepcion;
+                List<PEEDRamGenero> generoList = ObtenerGenero();
+                materiales.ForEach(material =>
+                {
+                    List<VMPEED.Antibiotico> antibioticoEvaluado = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.Antibiotico);
+                    List<VMPEED.Antibiotico> antibioticoEvaluador = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.MaterialEvaluador.Antibiotico);
+                    List<VMPEED.PEEDMecanismo> mecanismoEvaluado = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(material.mecanismoResistencia);
+                    List<VMPEED.PEEDMecanismo> mecanismoEvaluador = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(material.MaterialEvaluador.mecanismoResistencia);
+                    string identificacionEvaluado = generoList.FirstOrDefault(x => x.Codigo == material.tipoIdentificacion.ToString()).Glosa;
+                    string identificacionEvaluador = generoList.FirstOrDefault(x => x.Codigo == material.MaterialEvaluador.tipoIdentificacion.ToString()).Glosa;
+                    string especieEvaluado = ObtenerGeneroEspecie(material.tipoIdentificacion).FirstOrDefault(x => x.Codigo == material.especie).Glosa;
+                    string especieEvaluador = ObtenerGeneroEspecie(material.tipoIdentificacion).FirstOrDefault(x => x.Codigo == material.especie).Glosa;
+                    var item = new VM.PEEDResultadosRam
+                    {
+                        NroCodigo = material.NroCodigo,
+                        antibioticoEvaluado = antibioticoEvaluado.Where(x => x.selected == 1).ToList(),
+                        antibioticoEvaluador = antibioticoEvaluador.Where(x => x.selected == 1).ToList(),
+                        mecanismoEvaluado = mecanismoEvaluado.Where(x => x.selected == 1).ToList(),
+                        mecanismoEvaluador = mecanismoEvaluador.Where(x => x.selected == 1).ToList(),
+                        identificacionEvaluado = identificacionEvaluado,
+                        identificacionEvaluador = identificacionEvaluador,
+                        especieEvaluado = especieEvaluado,
+                        especieEvaluador = especieEvaluador
+                    };
+
+                    resultados.Add(item);
+                });
+            }
+
+            //Concordancia
+            resultados.ForEach(material =>
+            {
+                //concordancia antibiotico (ca)
+                material.concordanciaAntibiotico = 100;
+                foreach (VMPEED.Antibiotico item in material.antibioticoEvaluador)
+                {
+                    if(!material.antibioticoEvaluado.Any(x => x.nombreAntibiotico == item.nombreAntibiotico)) {
+                        material.concordanciaAntibiotico = 0;
+                        break; 
+                    }
+                }
+
+                //concordancia mecanismo (cm)
+                material.concordanciaMecanismo = 100;
+                foreach (VMPEED.PEEDMecanismo item in material.mecanismoEvaluador)
+                {
+                    if (!material.mecanismoEvaluado.Any(x => x.Glosa == item.Glosa)) {
+                        material.concordanciaMecanismo = 0;
+                        break; 
+                    }
+                }
+
+                //concordancia genero y especie (ge)
+                material.concordanciaGeneroEspecie = material.identificacionEvaluado == material.identificacionEvaluador && material.especieEvaluado == material.especieEvaluador ? 100 : 0;
+            });
+
+
+            return new Tuple<List<VM.PEEDResultadosRam>, List<PEEDPanelLaboratorioMaterialRam>>(resultados, materiales);
+        }
     }
 }

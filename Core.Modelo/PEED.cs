@@ -1433,11 +1433,21 @@ namespace Core.Modelo
         {
             public string NroCodigo { get; set; }
             //Seccion Resultado
-            public string ResultadoMatch { get; set; }
-
-            public string IdentificacioPc { get; set; }
-            public string AntibioticoPc { get; set; }
-            public string MecanismoPc { get; set; }
+            //public string ResultadoMatch { get; set; }
+            //public string IdentificacioPc { get; set; }
+            //public string AntibioticoPc { get; set; }
+            //public string MecanismoPc { get; set; }
+            public List<Antibiotico> antibioticoEvaluado { get; set; }
+            public List<Antibiotico> antibioticoEvaluador { get; set; }
+            public List<PEEDMecanismo> mecanismoEvaluado { get; set; }
+            public List<PEEDMecanismo> mecanismoEvaluador { get; set; }
+            public string identificacionEvaluado { get; set; }
+            public string identificacionEvaluador { get; set; }
+            public string especieEvaluado { get; set; }
+            public string especieEvaluador { get; set; }
+            public decimal concordanciaAntibiotico { get; set; }
+            public decimal concordanciaMecanismo { get; set; }
+            public decimal concordanciaGeneroEspecie { get; set; }
         }
     }
 }
