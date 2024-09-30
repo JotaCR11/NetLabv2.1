@@ -17,18 +17,44 @@
                         <div class="form-group">
                             <label for="ddltipoIdentificacion">Tipo Identificación:</label>
                             <select id="ddltipoIdentificacion" class="form-control">
+                                <option value="-1" @(Model.tipoIdentificacion == -1 ? "selected" : "")>Seleccionar</option>
                                 <option value="0" @(Model.tipoIdentificacion == 0 ? "selected" : "")>Automatizado</option>
-                                <option value="1" @(Model.tipoIdentificacion== 1 ? "selected" : "")>Manual</option>
+                                <option value="1" @(Model.tipoIdentificacion == 1 ? "selected" : "")>Manual</option>
                                 <option value="2" @(Model.tipoIdentificacion == 2 ? "selected" : "")>Ambas</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="txtEspecie">Especie:</label>
-                            <input type="text" id="txtEspecie" class="form-control" value="@Model.especie" placeholder="Introduce la especie" required />
+                            <label for="ddltipoIdentificacionAutomatizada">Identificación Bioquímica:</label>
+                            <select id="ddltipoIdentificacionAutomatizada" class="form-control" disabled>
+                                <option value="-1" @(Model.tipoIdentificacionAutomatizada == -1 ? "selected" : "")>Seleccionar</option>
+                                <option value="0" @(Model.tipoIdentificacionAutomatizada == 0 ? "selected" : "")>Vitek</option>
+                                <option value="1" @(Model.tipoIdentificacionAutomatizada == 1 ? "selected" : "")>Microscan</option>
+                                <option value="2" @(Model.tipoIdentificacionAutomatizada == 2 ? "selected" : "")>Phoenix</option>
+                                <option value="3" @(Model.tipoIdentificacionAutomatizada == 3 ? "selected" : "")>Api</option>
+                                <option value="4" @(Model.tipoIdentificacionAutomatizada == 4 ? "selected" : "")>Cristal</option>
+                                <option value="5" @(Model.tipoIdentificacionAutomatizada == 5 ? "selected" : "")>Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" disabled id="txtOtros" class="form-control" value="@Model.otros" placeholder="Introduce la nuevo tipo de identificación." required />
+                        </div>
+                        <div class="form-group">
+                            <label for="txtresumen">Resumen de historia clínica:</label>
+                            <input type="text" id="txtresumen" class="form-control" value="@Model.resumen" />
+                        </div>
+                        <div class="form-group">
+                            <label for="txtobservaciones">Observaciones:</label>
+                            <input type="text" id="txtobservaciones" class="form-control" value="@Model.observaciones" />
                         </div>
                         <div class="form-group">
                             <label for="txtGenero">Género:</label>
-                            <input type="text" id="txtGenero" class="form-control" value="@Model.genero" placeholder="Introduce el género" required />
+                            @Html.DropDownList("Genero", new SelectList(ViewBag.Generos, "Id", "Codigo"), "Seleccionar Género", new { @id = "selectGenero", @class = "form-control" })
+                        </div>
+                        <div class="form-group">
+                            <label for="txtEspecie">Especie:</label>
+                            <select id="selectEspecie" class="form-control">
+                                <option value="">Seleccionar Especie</option>
+                            </select>
                         </div>
                     </fieldset>
                 </div>
@@ -47,8 +73,7 @@
                     <fieldset class="border p-3 rounded">
                         <legend class="w-auto px-2">Mecanismo de Resistencia</legend>
                         <div class="form-group">
-                            <label for="txtMecanismo">Mecanismo:</label>
-                            <input type="text" id="txtMecanismo" class="form-control" value="@Model.mecanismoResistencia" placeholder="Introduce el mecanismo de resistencia" required />
+                            @Html.Partial("_Mecanismos", (List<VMPEED.PEEDMecanismo>)Model.mecanismos)
                         </div>
                     </fieldset>
                 </div>
@@ -65,115 +90,53 @@
     </fieldset>
 </div>
 
-@*<script type="text/javascript">
+<script>
+    $(document).ready(function () {
+        // Cuando el género es seleccionado
+        $('#selectGenero').change(function () {
+            var generoId = $(this).val();
 
-    function cargargen3() {
-        console.log("cargar gen3");
-        console.log("gen1: ", $("#Gen1").val());
-        console.log("gen2: ", $("#Gen2").val());
-        $.ajax({
-            url: "/PEED/CargarGenOpcionesPartial",
-            data: { nombre: "Gen3", gen1: $("#Gen1").val(), gen2: $("#Gen2").val() },
-            type: "GET",
-            cache: false,
-            success: function (response) {
-                console.log("gen3 response: ", response);
-                $("#divgen3").html(response);
-                $("#divgen3").show();
+            // Limpia el select de especies
+            $('#selectEspecie').empty();
+            $('#selectEspecie').append('<option value="">Seleccionar Especie</option>');
+
+            if (generoId) {
+                // Realiza la llamada AJAX para obtener las especies del género seleccionado
+                $.ajax({
+                    url: "/PEED/GetEspeciesByGenero",
+                    type: "GET",
+                    cache: false,
+                    data: { generoId: generoId },
+                    success: function (response) {
+                        $.each(response, function (i, especie) {
+                            $('#selectEspecie').append('<option value="' + especie.Id + '">' + especie.Codigo + '</option>');
+                        });
+                    }
+                });
             }
         });
-    }
+        $('#ddltipoIdentificacion').change(function () {
+            debugger;
+            if ($(this).val() == 0 || $(this).val() == 2) {
+                // Habilitar el select si se selecciona alguna opción
+                $('#ddltipoIdentificacionAutomatizada').prop('disabled', false);
+            } else {
+                // Deshabilitar el select si no hay opción seleccionada
+                $('#ddltipoIdentificacionAutomatizada').prop('disabled', true);
+            }
+            $('#ddltipoIdentificacionAutomatizada').val("-1");
 
-    function gen2Change() {
-        $("#Gen2").change(function (e) {
-            e.preventDefault();
-            $("#divgen3").hide();
-            cargargen3();
         });
-    }
-
-    $(function () {
-        var valor = $("#Respuesta").val();
-
-        if (valor != null && valor != '') {
-            $('#ddlResultadoMuestraCovid').val(valor);
-        }
-        else {
-            $('#ddlResultadoMuestraCovid').val('1');
-        }
-
-        $("#Gen1").change(function (e) {
-            e.preventDefault();
-            console.log("gen1 change");
-            console.log("gen1: ", $("#Gen1").val());
-            console.log("gen2: ", $("#Gen2").val());
-            $("#divgen2, #divgen3").hide();
-            $.ajax({
-                url: "/PEED/CargarGenOpcionesPartial",
-                data: { nombre: "Gen2", gen1: $("#Gen1").val() },
-                type: "GET",
-                cache: false,
-                success: function (response) {
-                    console.log("gen2 response: ", response);
-                    $("#divgen2").html(response);
-                    $("#divgen2").show();
-                    gen2Change();
-                    cargargen3();
-                }
-            });
-        });
-
-        $('.solodecimales').keypress(function (event) {
-            //console.log("this.val() :", $(this).val());
-            //console.log("this.val().length :", $(this).val().length);
-            //console.log("this.val().indexOf . :", $(this).val().indexOf('.'));
-            //console.log("event.which :", event.which);
-            //var decimales = ($(this).val().match(/./g) || []).length;
-            //console.log("decimales . : ", decimales);
-            //if (decimales > 1 || (($(this).val().length == 0 && event.which == 46 && $(this).val().indexOf('.') == -1) &&
-            //    ((event.which < 48 || event.which > 57) &&
-            //        (event.which != 0 && event.which != 8)))) {
-            //    console.log("222222");
-            //    $(this).val().slice(0, -1)
-            //    event.preventDefault();
-            //}
-
-            //var text = $(this).val();
-            //console.log("text: ", text);
-            //console.log("text.indexOf . :", text.indexOf('.').length);
-            //if ((text.indexOf('.') != -1) &&
-            //    (text.substring(text.indexOf('.')).length > 2) &&
-            //    (event.which != 0 && event.which != 8) &&
-            //    ($(this)[0].selectionStart >= text.length - 2)) {
-            //    event.preventDefault();
-            //}
-            ////var separados = $(this).val().split('.');
-
-            ////if ((event.which != 46 || $(this).val().indexOf('.') != -1) &&
-            ////    ((event.which < 48 || event.which > 57) &&
-            ////        (event.which != 0 && event.which != 8))) {
-            ////    event.preventDefault();
-            ////}
-
-            ////var text = $(this).val();
-
-            ////if ((text.indexOf('.') != -1) &&
-            ////    (text.substring(text.indexOf('.')).length > 2) &&
-            ////    (event.which != 0 && event.which != 8) &&
-            ////    ($(this)[0].selectionStart >= text.length - 2)) {
-            ////    event.preventDefault();
-            ////}
-            var input = $(this);
-            var oldVal = input.val();
-            var regex = new RegExp(input.attr('pattern'), 'g');
-
-            setTimeout(function () {
-                var newVal = input.val();
-                if (!regex.test(newVal)) {
-                    input.val(oldVal);
-                }
-            }, 0);
+        $('#ddltipoIdentificacionAutomatizada').change(function () {
+            debugger;
+            if ($(this).val() == 5) {
+                // Habilitar el select si se selecciona alguna opción
+                $('#txtOtros').prop('disabled', false);
+            } else {
+                // Deshabilitar el select si no hay opción seleccionada
+                $('#txtOtros').prop('disabled', true);
+            }
         });
     });
 
-</script>*@
+</script>

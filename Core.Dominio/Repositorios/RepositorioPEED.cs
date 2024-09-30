@@ -3,9 +3,11 @@ using Core.Dominio.Interfaces;
 using Core.Modelo;
 using Core.Persistencia;
 using ExcelDataReader;
+using Newtonsoft.Json;
 using NPoco;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.IO;
 using System.Linq;
 using static Core.Comun.Enums;
@@ -262,7 +264,8 @@ namespace Core.Dominio.Repositorios
                                 FechaRegistro = panel.FechaRegistro,
                                 UsuarioRegistro = panel.UsuarioRegistro,
                                 Orden = i,
-                                Antibiotico = panel.Antibioticos                            
+                                Antibiotico = AntibioticoInicial(db),
+                                mecanismoResistencia = MecanismoInicial(db)
                             });
                         }
                         db.InsertBatch(material);
@@ -952,10 +955,12 @@ namespace Core.Dominio.Repositorios
 
             materiales.ForEach(material =>
             {
+                //item ₧ Lista detalle
                 var item = new VM.PEEDResultados
                 {
                     NroCodigo = material.NroCodigo,
                     ResultadoMatch = material.MaterialEvaluador.EspecieNegativo ? (material.MaterialEvaluador.EspecieNegativo == material.EspecieNegativoEvaluado ? "NN" : "PN") : (material.MaterialEvaluador.EspecieF == material.EspecieFEvaluado && material.MaterialEvaluador.EspecieV == material.EspecieVEvaluado ? "PP" : (!material.MaterialEvaluador.EspecieNegativo && !material.EspecieNegativoEvaluado ? "PP" : "NP")),
+
                     CEtVA = material.MaterialEvaluador.EstadioVA && material.EstadioVAEvaluado ? "PP" : (material.MaterialEvaluador.EstadioVA ? "NP" : (material.EstadioVAEvaluado ? "PN" : "NN")),
                     CEtVS = material.MaterialEvaluador.EstadioVS && material.EstadioVSEvaluado ? "PP" : (material.MaterialEvaluador.EstadioVS ? "NP" : (material.EstadioVSEvaluado ? "PN" : "NN")),
                     CEtFA = material.MaterialEvaluador.EstadioFA && material.EstadioFAEvaluado ? "PP" : (material.MaterialEvaluador.EstadioFA ? "NP" : (material.EstadioFAEvaluado ? "PN" : "NN")),
@@ -2827,18 +2832,124 @@ namespace Core.Dominio.Repositorios
         }
         public void EditarMaterialRam(PEEDMaterialRam materialRam)
         {
+            //var Antibiotios = new PEEDPanel().Antibioticos;
+
             using (var db = DBContext.GetInstance())
             {
+                //var antibioticos = ConfigurationManager.AppSettings["Antibioticos"].ToString().Split(',');
+                var Listantibioticos = new List<Antibiotico>();
+
                 var dbmaterial = db.SingleById<PEEDMaterialRam>(materialRam.IdMaterialRam);
+
+                //var dbAntibioticos = db.Fetch<PEEDAntibiotico>("WHERE IdMaterialRam = @0", materialRam.IdMaterialRam);
+
+                // Convertir las listas a conjuntos para facilitar la comparación
+                //var nuevosAntibioticos = new HashSet<string>(materialRam.Antibiotico); // lista de antibióticos del material
+                //var antiguosAntibioticos = new HashSet<string>(dbAntibioticos.Select(a => a.Nombre));
+
+                //// Eliminar antibióticos que ya no están en la nueva lista
+                //foreach (var antibiotico in antiguosAntibioticos)
+                //{
+                //    if (!nuevosAntibioticos.Contains(antibiotico))
+                //    {
+                //        // Eliminar el antibiótico de la base de datos
+                //        db.Execute("DELETE FROM PEEDAntibiotico WHERE IdMaterialRam = @0 AND Nombre = @1", materialRam.IdMaterialRam, antibiotico);
+                //    }
+                //}
+
+
                 dbmaterial.tipoIdentificacion = materialRam.tipoIdentificacion;
                 dbmaterial.especie = materialRam.especie;
                 dbmaterial.genero = materialRam.genero;
                 dbmaterial.Antibiotico = materialRam.Antibiotico;
                 dbmaterial.mecanismoResistencia = materialRam.mecanismoResistencia;
+                dbmaterial.resumen = materialRam.resumen;
+                dbmaterial.observaciones = materialRam.observaciones;
+                dbmaterial.identificacionBioquimica = materialRam.identificacionBioquimica;
+
                 db.Update(dbmaterial);
             }
         }
+        public List<PEEDRamGenero> ObtenerGenero()
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDRamGenero>().Where(x => x.Estado == 1).ToList();
+            }
+        }
+        public List<PEEDRamGenero> ObtenerGenero(int id)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDRamGenero>().Where(x => x.Id == id && x.Estado == 1).ToList();
+            }
+        }
+        public List<PEEDRamEspecie> ObtenerGeneroEspecie(int id)
+        {
+            var a = new PEEDRamEspecie();
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDRamEspecie>()
+                     .Where(x => x.GeneroId == id && x.Estado == 1)
+                     .Distinct()
+                     .ToList();
+            }
+        }
+        public List<PEEDRamEspecie> ObtenerGeneroEspecie(int idEspecie, int idGenero)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDRamEspecie>()
+                     .Where(x => x.GeneroId == idGenero && x.Id == idEspecie && x.Estado == 1)
+                     .Distinct()
+                     .ToList();
+            }
+        }
+        public List<PEEDMecanismo> ObtenerMecanismo()
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMecanismo>().Where(x => x.Estado == 1).ToList();
+            }
+        }
+        //public PEEDRamGenero ObtenerGeneroConEspecies(int generoId)
+        //{
+        //    PEEDRamGenero genero = new PEEDRamGenero();
+        //    using (var db = DBContext.GetInstance())
+        //    {
+        //        var sql = @"SELECT g.IdGenero, g.Nombre AS GeneroNombre, 
+        //               e.EspecieId, e.Nombre AS EspecieNombre  FROM PEEDRamGenero g INNER JOIN PEEDRamEspecie e ON g.IdGenero = e.IdGenero WHERE g.IdGenero = @0";
 
+
+        //        //var results = db.FetchOneToMany<PEEDRamGenero, PEEDRamEspecie>(x => x.Especies, sql, generoId);
+
+        //        var lookup = new Dictionary<int, PEEDRamGenero>();
+
+        //        db.Fetch<PEEDRamGenero, PEEDRamEspecie, PEEDRamGenero>((g, e) =>
+        //        {
+        //            // Si el genero aún no está en el diccionario, lo agregamos
+        //            if (!lookup.TryGetValue(g.IdGenero, out var genero))
+        //            {
+        //                genero = g;
+        //                genero.Especies = new List<PEEDRamEspecie>(); // Inicializamos la lista de especies
+        //                lookup.Add(g.IdGenero, genero);
+        //            }
+
+        //            // Si la especie no es nula, la añadimos a la lista de especies del genero
+        //            if (e != null)
+        //            {
+        //                genero.Especies.Add(e);
+        //            }
+
+        //            return genero; // El valor de retorno no es muy importante aquí
+        //        }, sql, generoId);
+
+        //    }
+
+
+        //    // Usamos `FetchOneToMany` para mapear la relación uno a muchos
+        //    return genero;
+        //}
         public PEEDMaterialRam ObtenerMaterialPorIdRam(int idMaterialRam)
         {
             using (var db = DBContext.GetInstance())
@@ -2869,17 +2980,19 @@ namespace Core.Dominio.Repositorios
                 List<PEEDMaterialRam> materialesEvaluador = new List<PEEDMaterialRam>();
                 materialesEvaluador = db.Query<PEEDMaterialRam>().Where(x => x.IdPanel == nuevoPanelLab.IdPanel).ToList();
                 List<PEEDPanelLaboratorioMaterialRam> materiales = new List<PEEDPanelLaboratorioMaterialRam>();
+
                 for (int i = 1; i <= 5; i++)
                 {
                     materiales.Add(new PEEDPanelLaboratorioMaterialRam
                     {
                         IdPanelLaboratorio = nuevoPanelLab.IdPanelLaboratorio,
                         IdMaterialRam = materialesEvaluador.Any(x => x.Orden == i) ? materialesEvaluador.First(x => x.Orden == i).IdMaterialRam : 0,
-                        NroCodigo = i.ToString(),
+                        NroCodigo = materialesEvaluador.First(x => x.Orden == i).NroCodigo,
                         FechaRegistro = nuevoPanelLab.FechaRegistro,
                         UsuarioRegistro = nuevoPanelLab.UsuarioRegistro,
                         Orden = i,
-                        Antibiotico = panel.Antibioticos
+                        Antibiotico = AntibioticoInicial(db),
+                        mecanismoResistencia= MecanismoInicial(db)
                     });
                 }
                 try
@@ -2895,12 +3008,32 @@ namespace Core.Dominio.Repositorios
 
             //
         }
+        string AntibioticoInicial(Database db)
+        {
+            var Listantibioticos = new List<Antibiotico>();
+
+            foreach (var item in db.Query<PEEDAntibiotico>().ToList())
+            {
+                Listantibioticos.Add(new Antibiotico { nombreAntibiotico = item.Nombre, valorDD = "", valorCIM = "", interpretacion = "", selected = 1 });
+            }
+            return JsonConvert.SerializeObject(Listantibioticos, Formatting.Indented);
+        }
+        string MecanismoInicial(Database db)
+        {
+            var ListaMecanismo = new List<Mecanismo>();
+
+            foreach (var item in db.Query<PEEDMecanismo>().ToList())
+            {
+                ListaMecanismo.Add(new Mecanismo { Id = item.Id, Glosa = item.Glosa, selected = 0 });
+            }
+            return JsonConvert.SerializeObject(ListaMecanismo, Formatting.Indented);
+        }
         public PEEDPanelLaboratorioMaterialRam ObtenerSiguienteMaterialRamPorIdAnteriorEvaluado(int idMaterial)
         {
             using (var db = DBContext.GetInstance())
             {
                 var ultimoMaterial = db.SingleById<PEEDPanelLaboratorioMaterialRam>(idMaterial);
-                if (ultimoMaterial.Orden == 20)
+                if (ultimoMaterial.Orden == 5)
                 {
                     return new PEEDPanelLaboratorioMaterialRam();
                 }
@@ -2958,7 +3091,7 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.genero = material.genero;
                 dbmaterial.Antibiotico = material.Antibiotico;
                 dbmaterial.mecanismoResistencia = material.mecanismoResistencia;
-                
+
                 db.Update(dbmaterial);
             }
         }
@@ -2966,23 +3099,341 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var materiales = db.Fetch<PEEDPanelLaboratorioMaterialRam>(" where IdPanelLaboratorio = @0 and especie = 0 and genero = 0 and mecanismoResistencia = 0", idPanel);
+                var materiales = db.Fetch<PEEDPanelLaboratorioMaterialRam>(" where IdPanelLaboratorio = @0 and especie is null and genero = 0 and mecanismoResistencia is null", idPanel);
                 return materiales.Any();
             }
         }
-        public void FinalizarPanelEvaluadoRam(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null)
+        public void FinalizarPanelEvaluadoRam(int IdPanelLaboratorio, int usuarioFinalizacion, DateTime? fecharecepcionpanel)
         {
             using (var db = DBContext.GetInstance())
             {
                 var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
                 item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
-
+                item.FechaRecepcion = fecharecepcionpanel ?? DateTime.Now;
                 item.FechaFinalizacion = fecharecepcionpanel ?? DateTime.Now;
                 item.UsuarioFinalizacion = usuarioFinalizacion;
-                item.Concordancia = 0;
 
-                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion, x.Analista, x.ResponsableLabDiagnostico, x.ResponsableLabReferenciaRegional, x.Concordancia });
+                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion });
             }
         }
+        public PEEDResultadoCabeceraRam ObtenerResultadosRam(int idPanelLaboratorio)
+        {
+            var materiales = new List<PEEDPanelLaboratorioMaterialRam>();
+            var resultados = new List<VM.PEEDResultadosRam>();
+            string labEvaluado = string.Empty;
+            string labEvaluadoCodigo = string.Empty;
+            DateTime? fechafinalizacionPanel = null;
+            DateTime? fechafinalizacionPanelLab = null;
+            DateTime? fecharegistroresultadosPanelLab = null;
+            DateTime? fecharrecepcionPanelLab = null;
+            string codigoPanel = string.Empty;
+            string analista = string.Empty;
+            string resp1 = string.Empty;
+            string resp2 = string.Empty;
+            string strevaluacion = string.Empty;
+            var resultado = new PEEDResultadoCabeceraRam();
+            var panelLaboratorio = new PEEDPanelLaboratorio();
+            using (var db = DBContext.GetInstance())
+            {
+                panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+                var items = db.Fetch<PEEDResultadoCabeceraRam>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1);
+                //si existe, retornar esos valores
+                if (items.Any())
+                {
+                    resultado = items.First();
+                    resultado.Lista = db.Fetch<PEEDResultadosListaRam>().Where(x => x.IdCabeceraRam == resultado.IdCabeceraRam && x.Estado == 1).ToList();
+                }
+            }
+            //Concordancia
+            if (resultado.IdPanelLaboratorio == 0)
+            {
+                var tuple = ObtenerResultadosDePanelRam(idPanelLaboratorio);
+                //resultado = RegistrarResultadosReporteRam(idPanelLaboratorio, tuple);
+            }
+
+            return resultado;
+        }
+        public Tuple<VM.PEEDConcordanciaRam, List<VM.PEEDResultadosRam>, List<PEEDPanelLaboratorioMaterialRam>> ObtenerResultadosDePanelRam(int idPanelLaboratorio)
+        {
+            return null;
+            //var materiales = new List<PEEDPanelLaboratorioMaterialRam>();
+            //var resultados = new List<VM.PEEDResultadosRam>();
+            //string labEvaluado = string.Empty;
+            //string labEvaluadoCodigoEess = string.Empty;//abreviatura para reporte general
+            //string labEvaluadoCodigo = string.Empty;
+            //DateTime? fechafinalizacionPanel = null;
+            //DateTime? fechafinalizacionPanelLab = null;
+            //string codigoPanel = string.Empty;
+            //string analista = string.Empty;
+            //string resp1 = string.Empty;
+            //string resp2 = string.Empty;
+            //int peec = 0;
+            //bool evaluacionInternacional = false;
+            //using (var db = DBContext.GetInstance())
+            //{
+            //    var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+
+            //    var evaluacion = db.Query<PEEDEvaluacion>().Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
+            //    labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;// + " - " + panelLaboratorio.LaboratorioEvaluado.Direccion;
+            //    labEvaluadoCodigoEess = panelLaboratorio.LaboratorioEvaluado.CodigoEess;
+            //    labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
+            //    materiales = db.Query<PEEDPanelLaboratorioMaterialRam>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+            //    fechafinalizacionPanelLab = panelLaboratorio.FechaFinalizacion;
+            //    fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
+            //    codigoPanel = panelLaboratorio.Panel.NroCodigo;
+            //    analista = panelLaboratorio.Analista;
+            //    resp1 = panelLaboratorio.ResponsableLabDiagnostico;
+            //    resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
+            //    peec = db.SingleById<Establecimiento>(panelLaboratorio.IdLaboratorioEvaluado).Peec ?? 0;
+            //    evaluacionInternacional = evaluacion.EsInternacional;
+            //}
+
+            //materiales.ForEach(material =>
+            //{
+            //    var item = new VM.PEEDResultadosRam///
+            //    {
+            //        NroCodigo = material.NroCodigo,
+            //ResultadoMatch =
+
+            //!string.IsNullOrEmpty(material.MaterialEvaluador.especie.ToString()) ?
+
+            //(material.MaterialEvaluador.especie == material.especie ? "NN" : "PN") :
+
+            //(material.MaterialEvaluador.EspecieF == material.EspecieFEvaluado && material.MaterialEvaluador.EspecieV == material.EspecieVEvaluado ? "PP" :
+
+            //(!material.MaterialEvaluador.EspecieNegativo && !material.EspecieNegativoEvaluado ? "PP" : "NP")),
+
+
+            //CEtVA = material.MaterialEvaluador.EstadioVA && material.EstadioVAEvaluado ? "PP" : (material.MaterialEvaluador.EstadioVA ? "NP" : (material.EstadioVAEvaluado ? "PN" : "NN")),
+
+            //CEtVS = material.MaterialEvaluador.EstadioVS && material.EstadioVSEvaluado ? "PP" : (material.MaterialEvaluador.EstadioVS ? "NP" : (material.EstadioVSEvaluado ? "PN" : "NN")),
+
+            //CEtFA = material.MaterialEvaluador.EstadioFA && material.EstadioFAEvaluado ? "PP" : (material.MaterialEvaluador.EstadioFA ? "NP" : (material.EstadioFAEvaluado ? "PN" : "NN")),
+
+            //CEtFS = material.MaterialEvaluador.EstadioFS && material.EstadioFSEvaluado ? "PP" : (material.MaterialEvaluador.EstadioFS ? "NP" : (material.EstadioFSEvaluado ? "PN" : "NN")),
+
+            //EspeciePV = material.EstadioVAEvaluado || material.EstadioVSEvaluado ?
+            //(material.MaterialEvaluador.EstadioVA || material.MaterialEvaluador.EstadioVS ? "PP" : "PN")
+            //:
+            //(material.MaterialEvaluador.EstadioVA || material.MaterialEvaluador.EstadioVS ? "NP" : "NN"),
+
+            //EspeciePF = material.EstadioFAEvaluado || material.EstadioFSEvaluado ?
+            //(material.MaterialEvaluador.EstadioFA || material.MaterialEvaluador.EstadioFS ? "PP" : "PN")
+            //:
+            //(material.MaterialEvaluador.EstadioFA || material.MaterialEvaluador.EstadioFS ? "NP" : "NN")
+            //    };
+
+            //    if (item.ResultadoMatch == "PP")
+            //    {
+            //        if (material.MaterialEvaluador.DensidadVA == 0)
+            //        {
+            //            item.DensidadPV = material.DensidadVAEvaluado == 0 ? 0.5m : 0;
+            //        }
+            //        else
+            //        {
+            //            if (material.MaterialEvaluador.DensidadVA >= 1 && material.MaterialEvaluador.DensidadVA <= 50)
+            //            {
+            //                item.DensidadPV = material.DensidadVAEvaluado >= 1 && material.DensidadVAEvaluado <= 75 ? 0.5m : 0;
+            //            }
+            //            else
+            //            {
+            //                item.DensidadPV = material.DensidadVAEvaluado <= (material.MaterialEvaluador.DensidadVA * 1.25) && material.DensidadVAEvaluado >= material.MaterialEvaluador.DensidadVA * 0.75 ? 0.5m : 0;
+            //            }
+            //        }
+
+            //        if (material.MaterialEvaluador.DensidadFA == 0)
+            //        {
+            //            item.DensidadPF = material.DensidadFAEvaluado == 0 ? 0.5m : 0;
+            //        }
+            //        else
+            //        {
+            //            if (material.MaterialEvaluador.DensidadFA >= 1 && material.MaterialEvaluador.DensidadFA <= 50)
+            //            {
+            //                item.DensidadPF = material.DensidadFAEvaluado >= 1 && material.DensidadFAEvaluado <= 75 ? 0.5m : 0;
+            //            }
+            //            else
+            //            {
+            //                item.DensidadPF = material.DensidadFAEvaluado <= (material.MaterialEvaluador.DensidadFA * 1.25) && material.DensidadFAEvaluado >= material.MaterialEvaluador.DensidadFA * 0.75 ? 0.5m : 0;
+            //            }
+            //        }
+            //    }
+
+            //    resultados.Add(item);
+            //});
+
+            ////Concordancia
+            //VM.PEEDConcordanciaRam concordancia = new VM.PEEDConcordanciaRam();
+            //concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;
+            //concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("dd/MM/yyyy") : string.Empty;
+            //concordancia.PanelCodigo = codigoPanel;
+            //concordancia.LaboratorioEvaluado = labEvaluado;
+            //concordancia.LaboratorioEvaluadoCodigoEess = labEvaluadoCodigoEess;//abreviatura para reporte general
+            //concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
+            //concordancia.Resultado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.ResultadoValor ? 1 : 0)) / 20, 4);
+            //concordancia.Estadio = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.CEtValor.HasValue ? x.CEtValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
+            //concordancia.Especie = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.EspecieValor.HasValue ? x.EspecieValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
+            //concordancia.Densidad = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.DensidadValor.HasValue ? x.DensidadValor.Value : 0)) / (20 - materiales.Count(x => x.MaterialEvaluador.EspecieNegativo)), 4);
+            ////
+
+            ////
+            //decimal resultadoNN = resultados.Count(x => x.ResultadoMatch == "NN");
+            //decimal resultadoNP = resultados.Count(x => x.ResultadoMatch == "NP");
+            //decimal resultadoPN = resultados.Count(x => x.ResultadoMatch == "PN");
+            //decimal resultadoPP = resultados.Count(x => x.ResultadoMatch == "PP");
+
+            //////Sumatorias Horizontales
+            //decimal resultadoSumNNNPH = resultadoNN + resultadoNP;
+            //decimal resultadoSumPNPPH = resultadoPN + resultadoPP;
+
+            //////Sumatorias Verticales
+            //decimal resultadoSumNNNPV = resultadoNN + resultadoPN;
+            //decimal resultadoSumPNPPV = resultadoNP + resultadoPP;
+
+            //////Sumatoria Diagonal
+            //decimal resultadoSumPNPPD = resultadoSumNNNPV + resultadoSumPNPPV;
+
+            //decimal p0 = resultadoSumPNPPD == 0 ? 0 : Math.Round((resultadoNN + resultadoPP) / resultadoSumPNPPD, 4);
+            //decimal p1 = resultadoSumPNPPD == 0 ? 0 : (Math.Round((resultadoSumNNNPH / resultadoSumPNPPD), 4) * Math.Round((resultadoSumNNNPV / resultadoSumPNPPD), 4)) + (Math.Round((resultadoSumPNPPH / resultadoSumPNPPD), 4) * Math.Round((resultadoSumPNPPV / resultadoSumPNPPD), 4));
+
+            //concordancia.ResultadoVPN = resultadoNN + resultadoNP == 0 ? 0 : Math.Round(resultadoNN / (resultadoNN + resultadoNP), 4);
+            //concordancia.ResultadoVPP = resultadoPN + resultadoPP == 0 ? 0 : Math.Round(resultadoPP / (resultadoPN + resultadoPP), 4);
+            //concordancia.ResultadoKappa = Math.Round((p0 - p1) / (1 - p1), 1);
+
+            ////Concordancia P.Vivax
+            //decimal resultadoPVNN = resultados.Count(x => x.EspeciePV == "NN");
+            //decimal resultadoPVNP = resultados.Count(x => x.EspeciePV == "NP");
+            //decimal resultadoPVPN = resultados.Count(x => x.EspeciePV == "PN");
+            //decimal resultadoPVPP = resultados.Count(x => x.EspeciePV == "PP");
+
+            //////Sumatorias Horizontales
+            //decimal resultadoSumPVNNNPH = resultadoPVNN + resultadoPVNP;
+            //decimal resultadoSumPVPNPPH = resultadoPVPN + resultadoPVPP;
+
+            //////Sumatorias Verticales
+            //decimal resultadoSumPVNNNPV = resultadoPVNN + resultadoPVPN;
+            //decimal resultadoSumPVPNPPV = resultadoPVNP + resultadoPVPP;
+
+            //////Sumatoria Diagonal
+            //decimal resultadoSumPVPNPPD = resultadoSumPVNNNPV + resultadoSumPVPNPPV;
+
+            //decimal pPV0 = resultadoSumPVPNPPD == 0 ? 0 : Math.Round((resultadoPVNN + resultadoPVPP) / resultadoSumPVPNPPD, 4);
+            //decimal pPV1 = resultadoSumPVPNPPD == 0 ? 0 : Math.Round((resultadoSumPVNNNPH / resultadoSumPVPNPPD), 4) * Math.Round((resultadoSumPVNNNPV / resultadoSumPVPNPPD), 4) + Math.Round((resultadoSumPVPNPPH / resultadoSumPVPNPPD), 4) * Math.Round((resultadoSumPVPNPPV / resultadoSumPVPNPPD), 4);
+
+            //concordancia.PVVPN = resultadoPVNN + resultadoPVNP == 0 ? 0 : Math.Round(resultadoPVNN / (resultadoPVNN + resultadoPVNP), 4);
+            //concordancia.PVVPP = resultadoPVPN + resultadoPVPP == 0 ? 0 : Math.Round(resultadoPVPP / (resultadoPVPN + resultadoPVPP), 4);
+            //concordancia.PVKappa = Math.Round((pPV0 - pPV1) / (1 - pPV1), 1);
+
+            ////Concordancia por Especies
+            //concordancia.ConcordanciaV = resultadoPVNN + resultadoPVPP == 0 || resultadoSumPVPNPPD == 0 ? 0 : Math.Round((resultadoPVNN + resultadoPVPP) / resultadoSumPVPNPPD, 4);
+
+            ////Concordancia P.Falciparum
+            //decimal resultadoPFNN = resultados.Count(x => x.EspeciePF == "NN");
+            //decimal resultadoPFNP = resultados.Count(x => x.EspeciePF == "NP");
+            //decimal resultadoPFPN = resultados.Count(x => x.EspeciePF == "PN");
+            //decimal resultadoPFPP = resultados.Count(x => x.EspeciePF == "PP");
+
+            //////Sumatorias Horizontales
+            //decimal resultadoSumPFNNNPH = resultadoPFNN + resultadoPFNP;
+            //decimal resultadoSumPFPNPPH = resultadoPFPN + resultadoPFPP;
+
+            //////Sumatorias Verticales
+            //decimal resultadoSumPFNNNPV = resultadoPFNN + resultadoPFPN;
+            //decimal resultadoSumPFPNPPV = resultadoPFNP + resultadoPFPP;
+
+            //////Sumatoria Diagonal
+            //decimal resultadoSumPFPNPPD = resultadoSumPFNNNPV + resultadoSumPFPNPPV;
+
+            //decimal pPF0 = resultadoSumPFPNPPD == 0 ? 0 : Math.Round((resultadoPFNN + resultadoPFPP) / resultadoSumPFPNPPD, 4);
+            //decimal pPF1 = resultadoSumPFPNPPD == 0 ? 0 : Math.Round((resultadoSumPFNNNPH / resultadoSumPFPNPPD), 4) * Math.Round((resultadoSumPFNNNPV / resultadoSumPFPNPPD), 4) + Math.Round((resultadoSumPFPNPPH / resultadoSumPFPNPPD), 4) * Math.Round((resultadoSumPFPNPPV / resultadoSumPFPNPPD), 4);
+
+            //concordancia.PFVPN = resultadoPFNN + resultadoPFNP == 0 ? 0 : Math.Round(resultadoPFNN / (resultadoPFNN + resultadoPFNP), 4);
+            //concordancia.PFVPP = resultadoPFPN + resultadoPFPP == 0 ? 0 : Math.Round(resultadoPFPP / (resultadoPFPN + resultadoPFPP), 4);
+            //concordancia.PFKappa = Math.Round((pPF0 - pPF1) / (1 - pPF1), 1);
+
+            ////Concordancia por Especies
+            //concordancia.ConcordanciaF = resultadoPFNN + resultadoPFPP == 0 || resultadoSumPFPNPPD == 0 ? 0 : Math.Round((resultadoPFNN + resultadoPFPP) / resultadoSumPFPNPPD, 4);
+            ////////////////////////////////Estadio
+
+            //// Vivax Asexuado
+            //decimal vaNN = resultados.Count(x => x.CEtVA == "NN");
+            //decimal vaNP = resultados.Count(x => x.CEtVA == "NP");
+            //decimal vaPN = resultados.Count(x => x.CEtVA == "PN");
+            //decimal vaPP = resultados.Count(x => x.CEtVA == "PP");
+
+            //concordancia.EstadioVAsexualVPN = vaNN + vaNP == 0 ? 0 : Math.Round(vaNN / (vaNN + vaNP), 4);
+            //concordancia.EstadioVAsexualVPP = vaPN + vaPP == 0 ? 0 : Math.Round(vaPP / (vaPN + vaPP), 4);
+
+            //////Sumatoria Diagonal
+            //decimal vaSumDiagonal = vaNN + vaNP + vaPN + vaPP;
+
+            //decimal p0EVA = vaSumDiagonal == 0 ? 0 : Math.Round((vaNN + vaPP) / vaSumDiagonal, 4);
+            //decimal p1EVA = vaSumDiagonal == 0 ? 0 : Math.Round(((vaNN + vaNP) / vaSumDiagonal), 4) * Math.Round(((vaNN + vaPN) / vaSumDiagonal), 4) + Math.Round(((vaPN + vaPP) / vaSumDiagonal), 4) * Math.Round(((vaNP + vaPP) / vaSumDiagonal), 4);
+
+            //concordancia.EstadioKVAsexual = Math.Round((p0EVA - p1EVA) / (1 - p1EVA), 1);
+
+            //// Vivax Sexuado
+            //decimal vsNN = resultados.Count(x => x.CEtVS == "NN");
+            //decimal vsNP = resultados.Count(x => x.CEtVS == "NP");
+            //decimal vsPN = resultados.Count(x => x.CEtVS == "PN");
+            //decimal vsPP = resultados.Count(x => x.CEtVS == "PP");
+
+            //concordancia.EstadioVSexualVPN = vsNN + vsNP == 0 ? 0 : Math.Round(vsNN / (vsNN + vsNP), 4);
+            //concordancia.EstadioVSexualVPP = vsPN + vsPP == 0 ? 0 : Math.Round(vsPP / (vsPN + vsPP), 4);
+
+            //////Sumatoria Diagonal
+            //decimal vsSumDiagonal = vsNN + vsNP + vsPN + vsPP;
+            //decimal p0EVS = vsSumDiagonal == 0 ? 0 : Math.Round((vsNN + vsPP) / vsSumDiagonal, 4);
+            //decimal p1EVS = vsSumDiagonal == 0 ? 0 : Math.Round(((vsNN + vsNP) / vsSumDiagonal), 4) * Math.Round(((vsNN + vsPN) / vsSumDiagonal), 4) + Math.Round(((vsPN + vsPP) / vsSumDiagonal), 4) * Math.Round(((vsNP + vsPP) / vsSumDiagonal), 4);
+
+            //concordancia.EstadioKVSexual = Math.Round((p0EVS - p1EVS) / (1 - p1EVS), 1);
+
+            //// Falciparum Asexuado
+            //decimal faNN = resultados.Count(x => x.CEtFA == "NN");
+            //decimal faNP = resultados.Count(x => x.CEtFA == "NP");
+            //decimal faPN = resultados.Count(x => x.CEtFA == "PN");
+            //decimal faPP = resultados.Count(x => x.CEtFA == "PP");
+
+            //concordancia.EstadioFAsexualVPN = faNN + faNP == 0 ? 0 : Math.Round(faNN / (faNN + faNP), 4);
+            //concordancia.EstadioFAsexualVPP = faPN + faPP == 0 ? 0 : Math.Round(faPP / (faPN + faPP), 4);
+
+            //////Sumatoria Diagonal
+            //decimal faSumDiagonal = faNN + faNP + faPN + faPP;
+
+            //decimal p0EFA = faSumDiagonal == 0 ? 0 : Math.Round((faNN + faPP) / faSumDiagonal, 4);
+            //decimal p1EFA = faSumDiagonal == 0 ? 0 : Math.Round(((faNN + faNP) / faSumDiagonal), 4) * Math.Round(((faNN + faPN) / faSumDiagonal), 4) + Math.Round(((faPN + faPP) / faSumDiagonal), 4) * Math.Round(((faNP + faPP) / faSumDiagonal), 4);
+
+            //concordancia.EstadioKFAsexual = 1 - p1EFA == 0 ? 0 : Math.Round((p0EFA - p1EFA) / (1 - p1EFA), 1);
+
+            //// Falciparum Sexuado
+            //decimal fsNN = resultados.Count(x => x.CEtFS == "NN");
+            //decimal fsNP = resultados.Count(x => x.CEtFS == "NP");
+            //decimal fsPN = resultados.Count(x => x.CEtFS == "PN");
+            //decimal fsPP = resultados.Count(x => x.CEtFS == "PP");
+
+            //concordancia.EstadioFSexualVPN = fsNN + fsNP == 0 ? 0 : Math.Round(fsNN / (fsNN + fsNP), 4);
+            //concordancia.EstadioFSexualVPP = fsPN + fsPP == 0 ? 0 : Math.Round(fsPP / (fsPN + fsPP), 4);
+
+            //////Sumatoria Diagonal
+            //decimal fsSumDiagonal = fsNN + fsNP + fsPN + fsPP;
+            //decimal p0EFS = fsSumDiagonal == 0 ? 0 : Math.Round((fsNN + fsPP) / fsSumDiagonal, 4);
+            //decimal p1EFS = fsSumDiagonal == 0 ? 0 : Math.Round(((fsNN + fsNP) / fsSumDiagonal), 4) * Math.Round(((fsNN + fsPN) / fsSumDiagonal), 4) + Math.Round(((fsPN + fsPP) / fsSumDiagonal), 4) * Math.Round(((fsNP + fsPP) / fsSumDiagonal), 4);
+
+            //concordancia.EstadioKFSexual = Math.Round((p0EFS - p1EFS) / (1 - p1EFS), 1);
+
+            //concordancia.Analista = analista;
+            //concordancia.ResponsableLabDiagnostico = resp1;
+            //concordancia.ResponsableLabReferenciaRegional = resp2;
+            //concordancia.Peec = peec;
+            //concordancia.ConcordanciaM = -1;
+            //concordancia.ConcordanciaX = -1;
+            //concordancia.EvaluacionInternacional = evaluacionInternacional;
+            //return new Tuple<VM.PEEDConcordancia, List<VM.PEEDResultados>, List<PEEDPanelLaboratorioMaterial>>(concordancia, resultados, materiales);
+        }
+
+        Tuple<VM.PEEDConcordanciaRam, List<VM.PEEDResultadosRam>, List<PEEDPanelLaboratorioMaterialRam>> IRepositorioPEED.ObtenerResultadosRam(int idPanelLaboratorio)
+        {
+            throw new NotImplementedException();
+        }
+
     }
 }

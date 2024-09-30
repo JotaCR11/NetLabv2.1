@@ -14,9 +14,10 @@
                 <th>Tipo Identificación</th>
                 <th>Identificación</th>
                 <th colspan="3">Susceptibilidad Antimicrobiana</th>
-                @*<th>Abreviatura</th>
-                *@
                 <th>Mecanismo de resistencia</th>
+                <th>Resumen</th>
+                <th>Identficación Bioquimica</th>
+                <th>Observaciones</th>
                 <th>edicion</th>
             </tr>
         </thead>
@@ -55,7 +56,7 @@
                             }
                         </td>
                         <td class="d-flex justify-content-center">
-                            <span class="text-primary">@($"{item.genero} {item.especie}")</span>
+                            @*<span class="text-primary">@($"{item.genero} {item.especie}")</span>*@
                         </td>
                         <td colspan="3" class="d-flex justify-content-center">
                             <table class="table table-bordered table-hover align-content-center">
@@ -83,13 +84,28 @@
                                             <span class="text-primary">@antibioticos.interpretacion</span>
                                         </td>
                                     </tr>
+                                }
+                            </table>
+                        </td>
+                        <td class="d-flex justify-content-center table-responsive">
+                            <table class="table table-bordered table-hover align-content-center">
+                                @foreach (var a in item.mecanismos)
+                                {
+                                    <tr>
+                                        @if (a.selected == 1)
+                                        {
+                                            <td>
+                                                <span class="text-primary">@a.Glosa</span>
+                                            </td>
+                                        }
+                                    </tr>
 
                                 }
                             </table>
                         </td>
-                        <td class="d-flex justify-content-center">
-                            <span class="text-primary">@item.mecanismoResistencia</span>
-                        </td>
+                        <td>@item.resumen</td>
+                        <td>@item.identificacionBioquimica</td>
+                        <td>@item.observaciones</td>
                         @if (!ViewBag.Finalizado)
                         {
                             <td class="d-flex justify-content-center">

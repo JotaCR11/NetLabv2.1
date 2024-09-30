@@ -247,21 +247,21 @@ namespace Core.Modelo
             public EstadoEvaluacion EstadoEvaluacion { get; set; }
             public DateTime? FechaFinalizacion { get; set; }
             public int UsuarioFinalizacion { get; set; }
-            [Ignore]
-            public string Antibioticos
-            {
-                get
-                {
-                    var antibioticos = ConfigurationManager.AppSettings["Antibioticos"].ToString().Split(',');
-                    var Listantibioticos = new List<Antibiotico>();
-                    foreach (var item in antibioticos)
-                    {
-                        Listantibioticos.Add(new Antibiotico { nombreAntibiotico = item, valorDD = "", valorCIM = "", interpretacion = "" });
-                    }
-                    return JsonConvert.SerializeObject(Listantibioticos, Formatting.Indented);
-                }
-                set { }
-            }
+            //[Ignore]
+            //public string Antibioticos
+            //{
+            //    get
+            //    {
+            //        var antibioticos = ConfigurationManager.AppSettings["Antibioticos"].ToString().Split(',');
+            //        var Listantibioticos = new List<Antibiotico>();
+            //        foreach (var item in antibioticos)
+            //        {
+            //            Listantibioticos.Add(new Antibiotico { nombreAntibiotico = item, valorDD = "", valorCIM = "", interpretacion = "" });
+            //        }
+            //        return JsonConvert.SerializeObject(Listantibioticos, Formatting.Indented);
+            //    }
+            //    set { }
+            //}
         }
 
         [PrimaryKey("IdEvaluacion", AutoIncrement = true)]
@@ -666,12 +666,54 @@ namespace Core.Modelo
             public string genero { get; set; }
             public string Antibiotico { get; set; }
             public string mecanismoResistencia { get; set; }
+            public string resumen { get; set; }
+            public string identificacionBioquimica { get; set; }
+            public string observaciones { get; set; }
             public int estado { get; set; }
-            public DateTime? FechaRegistro { get; set; }
-            public int UsuarioRegistro { get; set; }
+            //public DateTime? FechaRegistro { get; set; }
+            //public int UsuarioRegistro { get; set; }
 
-            public DateTime? FechaEdicion { get; set; }
-            public int UsuarioEdicion { get; set; }
+            //public DateTime? FechaEdicion { get; set; }
+            //public int UsuarioEdicion { get; set; }
+        }
+
+        [PrimaryKey("Id", AutoIncrement = true)]
+        public class PEEDAntibiotico
+        {
+            public int Id { get; set; }
+            public string Nombre { get; set; }
+            //[ResultColumn]
+            //public List<PEEDAntibiotico> ListaAntibioticos { get; set; } = new List<PEEDAntibiotico>();
+        }
+        [PrimaryKey("Id", AutoIncrement = true)]
+        public class PEEDMecanismo
+        {
+            public int Id { get; set; }
+            public string Glosa { get; set; }
+            public int Estado { get; set; }
+        }
+        [PrimaryKey("Id", AutoIncrement = true)]
+        public class PEEDRamGenero
+        {
+            public int Id { get; set; }
+            public string Codigo { get; set; }
+            public string Glosa { get; set; }
+            public int Estado { get; set; }
+
+            [Ignore]
+            public List<PEEDRamGenero> Generos { get; set; } = new List<PEEDRamGenero>();
+        }
+        [PrimaryKey("Id", AutoIncrement = true)]
+        public class PEEDRamEspecie
+        {
+            public int Id { get; set; }
+            public int GeneroId { get; set; }
+            public string Codigo { get; set; }
+            public string Glosa { get; set; }
+            public int Estado { get; set; }
+
+            //[Reference(ReferenceType.Foreign, ColumnName = "GeneroId", ReferenceMemberName = "Id")]
+            //public PEEDRamGenero Genero { get; set; }
         }
         public class Antibiotico
         {
@@ -679,6 +721,13 @@ namespace Core.Modelo
             public string valorDD { get; set; }
             public string valorCIM { get; set; }
             public string interpretacion { get; set; }
+            public int selected { get; set; }
+        }
+        public class Mecanismo
+        {
+            public int Id { get; set; }
+            public string Glosa { get; set; }
+            public int selected { get; set; }
         }
         [PrimaryKey("IdPanelLaboratorioMaterialRam", AutoIncrement = true)]
         public class PEEDPanelLaboratorioMaterialRam : PEEDBase
@@ -704,15 +753,65 @@ namespace Core.Modelo
             public string mecanismoResistencia { get; set; }
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
-            public DateTime? FechaRegistro { get; set; }
-            public int UsuarioRegistro { get; set; }
+            //public DateTime? FechaRegistro { get; set; }
+            //public int UsuarioRegistro { get; set; }
 
-            public DateTime? FechaEdicion { get; set; }
-            public int UsuarioEdicion { get; set; }
-
+            //public DateTime? FechaEdicion { get; set; }
+            //public int UsuarioEdicion { get; set; }
         }
-    }
+        [PrimaryKey("IdCabeceraRam", AutoIncrement = true)]
+        public class PEEDResultadoCabeceraRam : PEEDBase
+        {
+            public int IdCabeceraRam { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
 
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            public string LaboratorioEvaluado { get; set; }
+            public string LaboratorioEvaluadoCodigoEess { get; set; }
+            public string FechaRecepcion { get; set; }
+            public string PanelCodigo { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            //Concordancia General
+            public string ConcordanciaResultado { get; set; }
+            public string ConcordanciaIdentificacion { get; set; }
+            public string ConcordanciaSusceptibilidad { get; set; }
+            public string ConcordanciaMecanismo { get; set; }
+            public int Estado { get; set; }
+            public List<PEEDResultadosListaRam> Lista { get; set; }
+            public PEEDResultadoCabeceraRam()
+            {
+                Lista = new List<PEEDResultadosListaRam>();
+            }
+        }
+        [PrimaryKey("IdLista", AutoIncrement = true)]
+        public class PEEDResultadosListaRam
+        {
+            public int IdLista { get; set; }
+            public int IdCabeceraRam { get; set; }
+            public int IdPeedPanelLaboratorio { get; set; }
+            public string NroCodigo { get; set; }
+            public int? Orden { get; set; }
+            public string IdentificacionEvaluado { get; set; }
+            public string AntibioticoEvaluado { get; set; }
+            public string MecanismoEvaluado { get; set; }
+            public string IdentificacionEvaluador { get; set; }
+            public string AntibioticoEvaluador { get; set; }
+            public string MecanismoEvaluador { get; set; }
+
+            public string IdentificacionPc { get; set; }
+            public string AntibioticoPc { get; set; }
+            public string MecanismoPc { get; set; }
+
+            public int Estado { get; set; }
+
+            // Relación con PEEDResultadoCabeceraRam
+            [Reference(ReferenceType.Foreign, ColumnName = "IdCabeceraRam", ReferenceMemberName = "IdCabeceraRam")]
+            public PEEDResultadoCabeceraRam PEEDResultadoCabeceraRam { get; set; }
+        }
+
+    }
     public class EstablecimientoAgrupado
     {
         public int idEstablecimiento { get; set; }
@@ -1196,7 +1295,7 @@ namespace Core.Modelo
             public int idAnalizador { get; set; }
             public string nombreAnalizador { get; set; }
         }
-        
+
         public class PEEDMaterialRamVM
         {
             public int idMaterialRam { get; set; }
@@ -1205,11 +1304,18 @@ namespace Core.Modelo
             public string NroCodigo { get; set; }
             public int Orden { get; set; }
             public int tipoIdentificacion { get; set; }
+            public int tipoIdentificacionAutomatizada { get; set; }
             public string especie { get; set; }
             public string genero { get; set; }
+            public string EspecieGenero { get; set; }
             public List<Antibiotico> antibiotico { get; set; }
             public string mecanismoResistencia { get; set; }
+            public List<PEEDMecanismo> mecanismos { get; set; }
             public int estado { get; set; }
+            public string otros { get; set; }
+            public string resumen { get; set; }
+            public string identificacionBioquimica { get; set; }
+            public string observaciones { get; set; }
             public DateTime? FechaRegistro { get; set; }
             public int UsuarioRegistro { get; set; }
 
@@ -1223,6 +1329,25 @@ namespace Core.Modelo
             public string valorDD { get; set; }
             public string valorCIM { get; set; }
             public string interpretacion { get; set; }
+            public int selected { get; set; }
+        }
+        public class PEEDMecanismo
+        {
+            public int Id { get; set; }
+            public string Glosa { get; set; }
+            public int selected { get; set; }
+        }
+        public class PEEDMecanismoVM
+        {
+            public List<PEEDMecanismo> Mecanismos { get; set; }
+            public List<int> SelectedMecanismoIds { get; set; } = new List<int>();
+        }
+        public class AntibioticoPc
+        {
+            public string nombreAntibiotico { get; set; }
+            public string interpretacionEvaluado { get; set; }
+            public string interpretacionEvaluador { get; set; }
+            public string concordanciaPc { get; set; }
         }
         public class PEEDPanelLaboratorioMaterialRamVM
         {
@@ -1238,14 +1363,81 @@ namespace Core.Modelo
             public int tipoIdentificacion { get; set; }
             public string especie { get; set; }
             public string genero { get; set; }
+            public string EspecieGenero { get; set; }
             public List<Antibiotico> antibiotico { get; set; }
-            public string mecanismoResistencia { get; set; }
+            public List<PEEDMecanismo> mecanismoResistencia { get; set; }
             public int estado { get; set; }
             public DateTime? FechaRegistro { get; set; }
             public int UsuarioRegistro { get; set; }
 
             public DateTime? FechaEdicion { get; set; }
             public int UsuarioEdicion { get; set; }
+        }
+
+        public class PEEDConcordanciaRam
+        {
+            public string LaboratorioEvaluadoCodigo { get; set; }
+            public string LaboratorioEvaluado { get; set; }
+            public string LaboratorioEvaluadoCodigoEess { get; set; }
+            public decimal Resultado { get; set; }//Concordancia en Resultado
+            public decimal Especie { get; set; }//Concordancia en Especie
+            public decimal Estadio { get; set; }
+            public decimal Densidad { get; set; }
+            public decimal ResultadoVPN { get; set; }
+            public decimal ResultadoVPP { get; set; }
+            public decimal ResultadoKappa { get; set; }
+            public decimal PVVPN { get; set; }//P. Vivax VPN
+            public decimal PVVPP { get; set; }
+            public decimal PVKappa { get; set; }
+            public decimal PFVPN { get; set; }//P. Falciparum VPN
+            public decimal PFVPP { get; set; }
+            public decimal PFKappa { get; set; }
+            public decimal PMVPN { get; set; }//P. Malariae VPN
+            public decimal PMVPP { get; set; }
+            public decimal PMKappa { get; set; }
+            public decimal PXVPN { get; set; }//P. X VPN
+            public decimal PXVPP { get; set; }
+            public decimal PXKappa { get; set; }
+            public decimal EstadioVAsexualVPN { get; set; }//Estadio Vivax Sexuado VPN
+            public decimal EstadioVAsexualVPP { get; set; }
+            public decimal EstadioVSexualVPN { get; set; }
+            public decimal EstadioVSexualVPP { get; set; }
+            public decimal EstadioFAsexualVPN { get; set; }//Estadio Falciparum Sexuado VPN
+            public decimal EstadioFAsexualVPP { get; set; }
+            public decimal EstadioFSexualVPN { get; set; }
+            public decimal EstadioFSexualVPP { get; set; }
+            public decimal EstadioMAsexualVPN { get; set; }//Estadio Malariae Sexuado VPN
+            public decimal EstadioMAsexualVPP { get; set; }
+            public decimal EstadioMSexualVPN { get; set; }
+            public decimal EstadioMSexualVPP { get; set; }
+            public decimal EstadioXAsexualVPN { get; set; }//Estadio X Sexuado VPN
+            public decimal EstadioXAsexualVPP { get; set; }
+            public decimal EstadioXSexualVPN { get; set; }
+            public decimal EstadioXSexualVPP { get; set; }
+            public decimal EstadioKVAsexual { get; set; }//Estadio Kappa P.Vivax Asexual
+            public decimal EstadioKVSexual { get; set; }
+            public decimal EstadioKFAsexual { get; set; }//Estadio Kappa P.Falciparum Asexual
+            public decimal EstadioKFSexual { get; set; }
+            public decimal EstadioKMAsexual { get; set; }//Estadio Kappa P.Malariae Asexual
+            public decimal EstadioKMSexual { get; set; }
+            public decimal EstadioKXAsexual { get; set; }//Estadio Kappa P.X Asexual
+            public decimal EstadioKXSexual { get; set; }
+            //Fecha cuando evaluador finaliza el panel y queda listo para que evaluado ingrese sus resultados
+            public string FechaRecepcion { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            public string FechaRegistroResultadosEvaluado { get; set; }
+            public string PanelCodigo { get; set; }
+
+        }
+        public class PEEDResultadosRam
+        {
+            public string NroCodigo { get; set; }
+            //Seccion Resultado
+            public string ResultadoMatch { get; set; }
+
+            public string IdentificacioPc { get; set; }
+            public string AntibioticoPc { get; set; }
+            public string MecanismoPc { get; set; }
         }
     }
 }

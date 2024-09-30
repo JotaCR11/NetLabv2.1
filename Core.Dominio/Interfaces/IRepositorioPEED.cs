@@ -110,7 +110,11 @@ namespace Core.Dominio.Interfaces
         void RetirarPanelBioquimica(PEEDPanelLaboratorioRecepcion panellabrecepcion);
 
         //RAM
-
+        List<PEEDRamGenero> ObtenerGenero();
+        List<PEEDRamGenero> ObtenerGenero(int id);
+        List<PEEDRamEspecie> ObtenerGeneroEspecie(int id);
+        List<PEEDRamEspecie> ObtenerGeneroEspecie(int idEspecie, int idGenero);
+        List<PEEDMecanismo> ObtenerMecanismo();
         List<PEEDMaterialRam> ObtenerMaterialesRam(int idPanel);
         List<PEEDMaterialRam> ObtenerMaterialesRam(int idPanel, string nroCodigo);
 
@@ -126,5 +130,7 @@ namespace Core.Dominio.Interfaces
         PEEDPanelLaboratorioMaterialRam ObtenerMaterialRamEvaluadoPorId(int idPanelLaboratorioMaterial);
         void EditarMaterialRamEvaluado(PEEDPanelLaboratorioMaterialRam material);
         bool VerificarIngresoResultadosRamEvaluado(int idPanel);
+        void FinalizarPanelEvaluadoRam(int IdPanelLaboratorio, int usuarioFinalizacion, DateTime? fecharecepcionpanel);
+        Tuple<VM.PEEDConcordanciaRam, List<VM.PEEDResultadosRam>, List<PEEDPanelLaboratorioMaterialRam>> ObtenerResultadosRam(int idPanelLaboratorio);
     }
 }

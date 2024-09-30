@@ -922,48 +922,63 @@
             });
         }
         function AgregarMaterialRam() {
+            debugger;
             $("#btnGuardarMaterialRam").click(function (e) {
                 e.preventDefault();
                 console.log()
                 let antibioticosSeleccionados = [];
+                let mecanismosSeleccionados = [];
                 
                 // Obtener todos los checkboxes de antibióticos seleccionados
-                $('input[name="antibioticos"]:checked').each(function () {
-                    let antibiotico = $(this).val(); // Obtener el valor del antibiótico (ej. "Ampicilina")
-                    let interpretacion = '';
+                $('#TblAntibiotico tbody tr').each(function () {
 
+                    debugger;
+                    let antibiotico = $(this).find('input[name="chkantibioticos"]').val(); // Obtener el valor del antibiótico (ej. "Ampicilina")
+                    let interpretacion = '';
                     // Buscar la fila correspondiente al checkbox seleccionado
                     let fila = $(this).closest('tr');
-
 
                     let valorDD = fila.find('input[type="text"][id^="ValorDD"]').val() || ''; // Campo Valor DD
                     let valorCIM = fila.find('input[type="text"][id^="ValorCIM"]').val() || ''; // Campo Valor CIM
 
-
                     // Obtener los checkboxes de interpretación (S, R, I) que están seleccionados dentro de la misma fila
-                    fila.find('td:eq(5) input[type="checkbox"]:checked').each(function () {
+                    fila.find('td:eq(4) input[type="checkbox"]:checked').each(function () {
                         interpretacion += $(this).val() + "/";
                     });
-
+                    //if (interpretacion.endsWith('/')) {
+                    //    interpretacion = interpretacion.slice(0, - 1);
+                    //}
                     // Agregar el antibiótico y su interpretación al arreglo
                     antibioticosSeleccionados.push({
                         nombreAntibiotico: antibiotico,
                         valorDD: valorDD, // Valor DD (mm)
                         valorCIM: valorCIM, // Valor CIM (ug/mL)
-                        interpretacion: interpretacion.trim() // Eliminar espacios innecesarios
+                        interpretacion: interpretacion.trim(), // Eliminar espacios innecesarios
+                        selected: $(this).find('input[name="chkantibioticos"]').is(':checked') ? 1 : 0 // Si el checkbox está seleccionado o no
                     });
                 });
 
-                if (antibioticosSeleccionados.length === 0) {
-                    // Inicializar con valores serializados vacíos
-                    antibioticosSeleccionados = JSON.stringify([
-                        {
-                            nombreAntibiotico: "",
-                            valorDD: "",
-                            valorCIM: "",
-                            interpretacion: ""
+                // Obtener todos los checkboxes seleccionados
+                $('#TblMecanismo tbody tr').each(function () {
+                    mecanismosSeleccionados.push({
+                        Id: $(this).find('input[name="chkmecanismo"]').val(),
+                        Glosa: $(this).closest('tr').find('td:nth-child(2)').text(),
+                        selected: $(this).find('input[name="chkmecanismo"]').is(':checked') ? 1 : 0 // Si el checkbox está seleccionado o no
+                    });
+                });
+                let faltanInterpretaciones = false;
+                antibioticosSeleccionados.forEach(function (antibiotico) {
+                    // Verificar si el antibiótico está seleccionado (selected = 1)
+                    if (antibiotico.selected === 1) {
+                        // Verificar si la interpretación está vacía
+                        if (antibiotico.interpretacion.trim() === "") {
+                            alert(`Debe seleccionar la interpretación para el antibiótico: ${antibiotico.nombreAntibiotico}`);
+                            faltanInterpretaciones = true; // Marcar que falta al menos una interpretación
                         }
-                    ]);                 
+                    }
+                });
+                if (faltanInterpretaciones) {
+                    return; // Detener el proceso si falta alguna interpretación
                 }
 
                 let jsonResult = JSON.stringify(antibioticosSeleccionados)
@@ -971,6 +986,7 @@
                 console.log(antibioticosSeleccionados);
                 console.log(jsonResult);
                 console.log($("#idmaterialeditar").val());
+                debugger;
                 $.ajax({
                     url: "/PEED/EditarMaterialRam",
                     type: "POST",
@@ -982,10 +998,13 @@
                         //
                         tipoIdentificacion: $("#ddltipoIdentificacion").val(),
                         Orden: $("#indxmaterialeditar").val(),
-                        especie: $("#txtEspecie").val(),
-                        genero: $("#txtGenero").val(),
+                        especie: $("#selectEspecie").val(),
+                        genero: $("#selectGenero").val(),
+                        resumen: $("#txtresumen").val(),
+                        identificacionBioquimica: $("#ddltipoIdentificacionAutomatizada").val(),
+                        observaciones: $("#txtobservaciones").val(),
                         Antibiotico: jsonResult,
-                        mecanismoResistencia: $("#txtMecanismo").val()
+                        mecanismoResistencia: JSON.stringify(mecanismosSeleccionados)
                     },
                     success: function (response) {
                         $("#divmateriales").html(response);

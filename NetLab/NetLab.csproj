@@ -6495,6 +6495,8 @@
     <Content Include="Views\PEED\RAM\_Editar_MaterialRam_Evaluado.cshtml" />
     <Content Include="Views\PEED\RAM\IngresarResultadosRam.cshtml" />
     <Content Include="Views\PEED\RAM\_MaterialesRam_Evaluado.cshtml" />
+    <Content Include="Views\PEED\RAM\ReporteResultadoRam.cshtml" />
+    <Content Include="Views\PEED\RAM\_Mecanismos.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
