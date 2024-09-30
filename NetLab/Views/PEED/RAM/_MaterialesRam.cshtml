@@ -48,15 +48,16 @@
                                         AMBOS
                                     </span>
                                     break;
-                                default:
+                                @*default:
                                     <span class="text-primary">
                                         AMBOS
                                     </span>
-                                    break;
+                                    break;*@
                             }
                         </td>
                         <td class="d-flex justify-content-center">
                             @*<span class="text-primary">@($"{item.genero} {item.especie}")</span>*@
+                            <span class="text-primary">@item.EspecieGenero</span>
                         </td>
                         <td colspan="3" class="d-flex justify-content-center">
                             <table class="table table-bordered table-hover align-content-center">
