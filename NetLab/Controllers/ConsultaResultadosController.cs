@@ -2088,5 +2088,16 @@ namespace NetLab.Controllers
             }
             return respuesta;
         }
+
+        public ActionResult DatosNominalesCitologia(int?page, string tipoFecha, string fechaDesde, string fechaHasta)
+        {
+            var consultaResultadoBl = new ConsultaResultadosBl();
+            var listaConsultaDatoCitologia = new List<ConsultaDatoCitologia>();
+            if (page == 1)
+            {
+                listaConsultaDatoCitologia = consultaResultadoBl.GetListaDatosCitologia(Convert.ToInt32(tipoFecha), Convert.ToDateTime(fechaDesde), Convert.ToDateTime(fechaHasta), Logueado.Establecimiento);
+            }
+            return View(listaConsultaDatoCitologia);
+        }
     }
 }

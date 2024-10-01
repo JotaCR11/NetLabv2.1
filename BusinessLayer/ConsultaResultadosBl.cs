@@ -422,5 +422,13 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
 
             return listaEnfermedadExamenVd;
         }
+
+        public List<ConsultaDatoCitologia> GetListaDatosCitologia(int tipo, DateTime fechaDesde, DateTime fechaHasta, int IdLaboratorioDestino)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.GetListaDatosCitologia(tipo, fechaDesde, fechaHasta, IdLaboratorioDestino);
+            }
+        }
     }
 }
