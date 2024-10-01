@@ -6486,6 +6486,7 @@
     <Content Include="Views\Encuesta\ConfiguraPregunta.cshtml" />
     <Content Include="Views\Encuesta\ProgramacionUsuario.cshtml" />
     <Content Include="Views\Encuesta\Reportes.cshtml" />
+    <Content Include="Views\ConsultaResultados\DatosNominalesCitologia.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

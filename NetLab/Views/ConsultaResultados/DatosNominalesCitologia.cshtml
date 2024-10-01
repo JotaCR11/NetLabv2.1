@@ -1,0 +1,361 @@
+﻿@model List<Model.ViewData.ConsultaDatoCitologia>
+
+@{
+    ViewBag.Title = "DatosNominalesCitologia";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var classDatePicker = "form-control datepickerDesde datePickerWidth";
+    var chkSolicitud = "checked";
+    var chkColeccion = "";
+    var chkRecepcion = "";
+    var chkResultado = "";
+    int tipoFecha = ViewBag.tipoFecha;
+    switch (tipoFecha)
+    {
+        case 2:
+            chkColeccion = "checked";
+            break;
+        case 3:
+            chkRecepcion = "checked";
+            break;
+        case 4:
+            chkResultado = "checked";
+            break;
+    }
+}
+<fieldset class="default">
+    <h2>Datos Nominales Citologia</h2>
+    <br />
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-2 divWidth">
+                <div class="input-group radioButtonWidthReg">
+                    <span class="input-group-addon">
+                        <input type="radio" id="rbnFechaRegistro" name="esFechaRegistro" value="1" @chkSolicitud>
+                    </span>
+                    <label type="text" for="rbnFechaRegistro" class="form-control radioButtonWidth">Fecha Solicitud</label>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="input-group radioButtonWidthColec">
+                    <span class="input-group-addon">
+                        <input type="radio" id="rbnFechaColeccion" name="esFechaRegistro" value="2" @chkColeccion>
+                    </span>
+                    <label type="text" for="rbnFechaColeccion" class="form-control radioButtonWidth">Fecha Obtención</label>
+                </div>
+            </div>
+            <div class="col-sm-3" style="margin-left: 10px;">
+                <div class="input-group radioButtonWidthColec">
+                    <span class="input-group-addon">
+                        <input type="radio" id="rbnFechaResultadoROM" name="esFechaRegistro" value="3" @chkRecepcion>
+                    </span>
+                    <label type="text" for="rbnFechaResultadoROM" class="form-control radioButtonWidth">Fecha Recepción ROM</label>
+                </div>
+            </div>
+            <div class="col-sm-2" style="margin-left: 10px;">
+                <div class="input-group radioButtonWidthColec">
+                    <span class="input-group-addon">
+                        <input type="radio" id="rbnFechaResultado" name="esFechaRegistro" value="4" @chkResultado>
+                    </span>
+                    <label type="text" for="rbnFechaResultado" class="form-control radioButtonWidth">Fecha Resultado</label>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                @Html.Label("Fecha Desde:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-6" })
+            </div>
+            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                @Html.Label("Fecha Hasta:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-5" })
+            </div>
+            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
+            </div>
+        </div>
+        <br />
+        <div class="form-group">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
+                <button class="btn btn-primary" id="btnCitologia">
+                    <span class="glyphicon glyphicon-search"></span> Buscar
+                </button>
+            </div>
+        </div>
+    </div>
+
+</fieldset>
+<br />
+@if (Model != null)
+{
+    if (Model.Count > 0)
+    {
+        <table class="table table-responsive table-bordered" id="dtCitologia">
+            <thead>
+                <tr>
+                    <th>Digitador</th>
+                    <th>FechaRecepcion</th>
+                    <th>NroRegistro</th>
+                    <th>CodigoQR</th>
+                    <th>Paciente</th>
+                    <th>HistoriaClinica</th>
+                    <th>NombreApellidoPaciente</th>
+                    <th>Documento</th>
+                    <th>TipoDocumento</th>
+                    <th>Edad</th>
+                    <th>EstablecimientoSalud</th>
+                    <th>Celular</th>
+                    <th>Adecuación de la Muestra</th>
+                    <th>Satisfactorio para Evaluación</th>
+                    <th>Limitado por</th>
+                    <th>Insatisfactorio para Evaluación</th>
+                    <th>Muestra rechazada no procesada por</th>
+                    <th>Muestra procesada y examinada pero inadecuada por</th>
+                    <th>Categorización General</th>
+                    <th>Otros hallazgos</th>
+                    <th>Microorganismos</th>
+                    <th>Otros Microorganismos</th>
+                    <th>Anormalidad en Celulas Epiteliales</th>
+                    <th>Celulas Escamosas</th>
+                    <th>LEIBG: VPH, NIC1, DISPLASIA LEVE</th>
+                    <th>LEIAG: NIC 2, NIC3, CIS, DISPLASIA MODERADA Y SEVERA</th>
+                    <th>Celulas Glandulares</th>
+                    <th>Celulas glandulares atipicas</th>
+                    <th>Celulas glandulares con atipias a favor de neoplasia</th>
+                    <th>Adenocarcinoma</th>
+                    <th>MuestraInadecuadaNoProcesada</th>
+                    <th>FUR</th>
+                    <th>Gestacion</th>
+                    <th>MAC</th>
+                    <th>AntecedentesUltimoPap</th>
+                    <th>ResultadoAnterior</th>
+                    <th>TipoResultadoPositivo</th>
+                    <th>NroRegistroAnterior</th>
+                    <th>Lugar</th>
+                    <th>FechaTomaMuestra</th>
+                    <th>FechaResultado</th>
+                    <th>DiferenciaRecepcionFechaTomaMuestra</th>
+                    <th>AreaLectura</th>
+                    <th>DiferenciaFechaRecepcionFechaResultado</th>
+                    <th>DiferenciaFechaResultadoFechaTomaMuestra</th>
+                    <th>Observacion</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Digitador)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FechaRecepcion)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NroRegistro)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CodigoQR)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Paciente)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.HistoriaClinica)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NombreApellidoPaciente)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Documento)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.TipoDocumento)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Edad)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.EstablecimientoSalud)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Celular)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.AdecuacionMuestra)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.SatisfactorioEvaluacion)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LimitadoPor)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.InsatisfactorioParaEvaluación)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.MuestraRechazadaNoProcesadaPor)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.MuestraProcesadaExaminadaPeroInadecuadaPor)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CategorizacionGeneral)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.OtrosHallazgos)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Microorganismos)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.OtrosMicroorganismos)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.AnormalidadCelulasEpiteliales)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CelulasEscamosas)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LEIBG)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LEIAG)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CelulasGlandulares)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CelulasGlandularesAtipicas)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CelulasGlandularesConAtipiasFavorNeoplasia)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Adenocarcinoma)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.MuestraInadecuadaNoProcesada)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FUR)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Gestacion)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.MAC)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.AntecedentesUltimoPap)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ResultadoAnterior)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.TipoResultadoPositivo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NroRegistroAnterior)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Lugar)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FechaTomaMuestra)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FechaResultado)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DiferenciaRecepcionFechaTomaMuestra)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.AreaLectura)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DiferenciaFechaRecepcionFechaResultado)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DiferenciaFechaResultadoFechaTomaMuestra)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Observacion)
+                        </td>
+                    </tr>
+                }
+
+            </tbody>    
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-danger">No existe información en el periodo seleccionado</div>
+    }
+}
+
+
+@section Scripts{
+    @Scripts.Render("~/Scripts/CharDataTable.js")
+    <script src="~/Scripts/App/ConsultaResultados.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+}
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        var myDate = new Date();
+        var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+        var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+        var anio = myDate.getFullYear();
+
+        if ($("#datepickerDesde").val() == "") {
+            var modDateYesterday = new Date(myDate - 86400000);
+            var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+            var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+            var anioY = modDateYesterday.getFullYear();
+            $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
+
+            $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
+        }
+
+        $("#datepickerDesde").kendoDatePicker({
+            culture: "es-PE"
+        });
+        $("#datepickerHasta").kendoDatePicker({
+            culture: "es-PE"
+        });
+
+        CitologiaDataTables();
+    });
+
+    function CitologiaDataTables() {
+        $('#dtCitologia').DataTable({
+            "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+            "iDisplayLength": 50,
+            //"scrollY": false,
+            "scrollX": true,
+            "dom": 'Bfrtip',
+            //"columnDefs": [
+            //    {
+            //        targets: 6,
+            //        render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+            //    }
+            //],
+            "buttons": [
+                'copy', 'excel', 'pdf', 'print'
+            ]
+        });
+    }
+
+
+</script>

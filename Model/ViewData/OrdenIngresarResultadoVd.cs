@@ -298,4 +298,56 @@ namespace Model.ViewData
         public string Resultado { get; set; }
         public string Edad { get; set; }
     }
+
+    [Serializable]
+    public class ConsultaDatoCitologia
+    {
+        public string Digitador { get; set; }
+        public string FechaRecepcion { get; set; }
+        public string NroRegistro { get; set; }
+        public string CodigoQR { get; set; }
+        public string Paciente { get; set; }
+        public string HistoriaClinica { get; set; }
+        public string NombreApellidoPaciente { get; set; }
+        public string Documento { get; set; }
+        public string TipoDocumento { get; set; }
+        public string Edad { get; set; }
+        public string EstablecimientoSalud { get; set; }
+        public string Celular { get; set; }
+        public string AdecuacionMuestra { get; set; }
+        public string SatisfactorioEvaluacion { get; set; }
+        public string LimitadoPor { get; set; }
+        public string InsatisfactorioParaEvaluación { get; set; }
+        public string MuestraRechazadaNoProcesadaPor { get; set; }
+        public string MuestraProcesadaExaminadaPeroInadecuadaPor { get; set; }
+        public string CategorizacionGeneral { get; set; }
+        public string OtrosHallazgos { get; set; }
+        public string Microorganismos { get; set; }
+        public string OtrosMicroorganismos { get; set; }
+        public string AnormalidadCelulasEpiteliales { get; set; }
+        public string CelulasEscamosas { get; set; }
+        public string LEIBG { get; set; }
+        public string LEIAG { get; set; }
+        public string CelulasGlandulares { get; set; }
+        public string CelulasGlandularesAtipicas { get; set; }
+        public string CelulasGlandularesConAtipiasFavorNeoplasia { get; set; }
+        public string Adenocarcinoma { get; set; }
+        public string MuestraInadecuadaNoProcesada { get; set; }
+        public string FUR { get; set; }
+        public string Gestacion { get; set; }
+        public string MAC { get; set; }
+        public string AntecedentesUltimoPap { get; set; }
+        public string ResultadoAnterior { get; set; }
+        public string TipoResultadoPositivo { get; set; }
+        public string NroRegistroAnterior { get; set; }
+        public string Lugar { get; set; }
+        public string FechaTomaMuestra { get; set; }
+        public string FechaResultado { get; set; }
+        public string DiferenciaRecepcionFechaTomaMuestra { get; set; }
+        public string AreaLectura { get; set; }
+        public string DiferenciaFechaRecepcionFechaResultado { get; set; }
+        public string DiferenciaFechaResultadoFechaTomaMuestra { get; set; }
+        public string Observacion { get; set; }
+
+    }
 }
