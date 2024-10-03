@@ -1,0 +1,230 @@
+﻿@using Core.Modelo;
+@model PEED.PEEDResultadoCabeceraRam
+@{
+    Layout = null;
+    ViewBag.Title = "Resultados Ram";
+}
+<style type="text/css">
+    table {
+        width: 100%;
+        text-align: center;
+        border-collapse: collapse;
+        margin: 0 0 1em 0;
+        caption-side: top;
+        font-size: 20px !important;
+    }
+
+    caption, td, th {
+        padding: 0.3em;
+    }
+
+    th, td {
+        border-bottom: 1px solid #999;
+    }
+
+    caption {
+        font-weight: bold;
+        font-style: italic;
+    }
+
+    .LogoRegional {
+        width: auto;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .column-left {
+        height: 100px;
+        line-height: 100px;
+        margin-left: 0px;
+    }
+
+    .column-right {
+        height: 100px;
+        line-height: 100px;
+    }
+
+    .LogoInstitucional {
+        width: 30%;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    #fechaReporte {
+        position: fixed;
+        top: 330mm;
+        height: auto;
+        width: auto;
+        text-align: right;
+    }
+
+    #reporte {
+        width: 100%;
+        height: 325mm;
+        /*border: 1px solid #000000;*/
+        margin: auto auto auto auto;
+    }
+
+    #header {
+        position: relative;
+        top: 0px;
+        left: 0px;
+    }
+
+    .column2-leftIndicador {
+        float: left;
+        width: 70%;
+    }
+
+    .column2-rightIndicador {
+        float: right;
+        width: 25%;
+    }
+
+    .page-breaker {
+        display: block;
+        clear: both;
+        page-break-after: always;
+    }
+
+    .MarcaAgua {
+        background-image: url('../../img/Marcadeagua.png');
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+    }
+
+    .page-header {
+        margin-top: 0px !important;
+    }
+
+    .body-content {
+        padding-top: 0px !important;
+    }
+
+    body {
+        padding-top: 60px !important;
+    }
+
+    .table tbody > tr > td {
+        font-size: 20px !important;
+    }
+
+    span {
+        font-size: 20px !important;
+    }
+
+    .table thead > tr > th {
+        font-size: 20px !important;
+    }
+</style>
+<div class="page-header">
+    <h1 style="text-align: center !important;">
+        Programa de Evaluación Externa de la Calidad para el Diagnóstico<br />
+        Resistencia Antimicrobiana
+    </h1>
+</div>
+
+<div class="row clearboth">
+    <div class="page-header" style="text-align: left !important; clear: both !important;">
+        <div class="div-row">
+            @Html.Label("Laboratorio:", new { @class = " col-md-1 col-xs-12 " })
+            <div class="col-md-5 col-xs-12"><span>@Model.LaboratorioEvaluado</span></div>
+            @Html.Label("Fecha de Recepción:", new { @class = " col-md-1 col-xs-12 " })
+            <div class="col-md-5 col-xs-12"><span>@Model.FechaRecepcion</span></div>
+        </div>
+    </div>
+    <div class="page-header" style="text-align: left !important; clear: both !important;">
+        <div class="div-row">
+            @Html.Label("Código de Panel:", new { @class = " col-md-1 col-xs-12 " })
+            <div class="col-md-5 col-xs-12"><span>@Model.PanelCodigo</span></div>
+            @Html.Label("Fecha de Proceso:", new { @class = " col-md-1 col-xs-12 " })
+            <div class="col-md-5 col-xs-12"><span>@Model.FechaFinalizacionEvaluado</span></div>
+        </div>
+    </div>
+</div>
+<div class="row page-breaker">
+    <div class="clearboth">
+        <div class="table-responsive2 col-md-10 col-xs-12">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th colspan="4" class="bg-info">Resultado Laboratorio Evaluado</th>
+                        <th colspan="3" class="bg-info">Resultado Laboratorio Evaluador</th>
+                    </tr>
+                    <tr>
+                        <th>Código de panel</th>
+                        <th>Identificación</th>
+                        <th>Susceptibilidad Antimicrobiana</th>
+                        <th>Mecanismo de resistencia</th>
+                        <th>Identificación</th>
+                        <th>Susceptibilidad Antimicrobiana</th>
+                        <th>Mecanismo de resistencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Lista.OrderBy(x => x.Orden))
+                    {
+                        <tr>
+                            <td>
+                                @item.NroCodigo
+                            </td>
+                            <td>
+                                @item.IdentificacionEvaluado
+                            </td>
+                            <td>
+                                @item.AntibioticoEvaluado
+                            </td>
+                            <td>
+                                @item.MecanismoEvaluado
+                            </td>
+                            <td>
+                                @item.IdentificacionEvaluador
+                            </td>
+                            <td>
+                                @item.AntibioticoEvaluador
+                            </td>
+                            <td>
+                                @item.MecanismoEvaluador
+                                @*@foreach (var mec in item.MecanismoEvaluador)
+                                    {
+                                        if (mec.selected == 1)
+                                        {
+                                        <td>
+                                            <span class="text-primary">@mec.Glosa</span>
+                                        </td>
+                                         }
+                                    }*@
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row">
+        <div class="clearboth">
+            <div class="col-md-12 col-xs-12" style="padding-top:10px !important;">
+                <h3>RESULTADO DE LA EVALUACIÓN</h3>
+                <div class="table-responsive col-md-5 col-xs-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Concordancia en el Resultado</th>
+                                <th>Concordancia de Identificación</th>
+                                <th>Concordancia de Susceptibilidad Antimicrobiana</th>
+                                <th>Concordancia de Mecanimos de Resistencia</th>
+                            </tr>
+                        </thead>
+                        <tr>
+                            <td>@Model.ConcordanciaFinalResultado</td>
+                            <td>@Model.ConcordanciaIdentificacion</td>
+                            <td>@Model.ConcordanciaSusceptibilidad</td>
+                            <td>@Model.ConcordanciaMecanismo</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

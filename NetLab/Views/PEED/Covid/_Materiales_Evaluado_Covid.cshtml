@@ -63,7 +63,7 @@
                 <td style="text-align: right;padding-right: 20px;">@(item.ControlInternoExEvaluado == Core.Comun.Enums.GenControlInternoOpciones.SinSeleccionar ? string.Empty : item.ControlInternoExEvaluado == Core.Comun.Enums.GenControlInternoOpciones.Exogeno ? item.ControlInternoExEvaluado.ToString() : string.Format("Gen {0}", item.ControlInternoExEvaluado)) @(item.ControlInternoExEvaluado == Core.Comun.Enums.GenControlInternoOpciones.SinSeleccionar ? string.Empty : string.Format("- Ct: {0}", item.ControlInternoExCtEvaluado))</td>
                 <td style="text-align: center;">
                     <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdPanelLaboratorioMaterialCovid" data-orden="@indx"></a>
-                </td>
+                </td>d
             </tr>
                 }
             }

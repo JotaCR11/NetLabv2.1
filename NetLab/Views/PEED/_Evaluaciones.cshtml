@@ -1,52 +1,52 @@
 ﻿@using Core.Modelo;
 @model List<PEED.PEEDEvaluacion>
 
-    @*<style type="text/css">
+@*<style type="text/css">
         tbody > tr > td{
             vertical-align: middle !important;
         }
     </style>*@
 
-    <div class="table-responsive">
-        <table class="table" id="tblevaluaciones">
-            <thead>
-                <tr>
-                    <th>Nombre Evaluación</th>
-                    <th>Laboratorio Evaluador</th>
-                    <th>Enfermedad</th>
-                    @* <th>Editar</th>*@
-                    <th>Ver Paneles</th>
-                    <th>Agregar Panel</th>
-                </tr>
-            </thead>
-            <tbody>
-                @if (Model.Any())
-                {
-                    foreach (var item in Model)
-                    {
-                <tr>
-                    <td>@item.Nombre</td>
-                    <td>@item.EstablecimientoEvaluador.Nombre</td>
-                    <td>@item.Enfermedad.Nombre</td>
-                    @*<td>*@
-                        @*@Html.ActionLink(" ", "EditarEvaluacion", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-pencil editarevaluacion", @title = "Editar Evaluación" })*@
-                       @* <a class="btn fa fa-pencil editarevaluacion" href="" title="Editar Evaluación" data-evaluacionid="@item.IdEvaluacion"></a>*@
-                    @*</td>*@
-                    <td>
-                        <a class="btn fa fa-eye verpaneles" href="" title="Ver Paneles" data-evaluacionid="@item.IdEvaluacion"></a>
-                    </td>
-                    <td>
-                        @Html.ActionLink(" ", "Panel", "PEED", new { idEvaluacion = item.IdEvaluacion, idEstablecimientoEvaluador = item.IdLaboratorioEvaluador }, new { @class = "btn fa fa-plus-circle agregarpanellink", @title = "Agregar Panel" })
-                    </td>
-                </tr>
-                    }
-                }
-                else
+<div class="table-responsive">
+    <table class="table" id="tblevaluaciones">
+        <thead>
+            <tr>
+                <th>Nombre Evaluación</th>
+                <th>Laboratorio Evaluador</th>
+                <th>Enfermedad</th>
+                @* <th>Editar</th>*@
+                <th>Ver Paneles</th>
+                <th>Agregar Panel</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
                 {
                     <tr>
-                        <td colspan="7">No existen registros.</td>
+                        <td>@item.Nombre</td>
+                        <td>@item.EstablecimientoEvaluador.Nombre</td>
+                        <td>@item.Enfermedad.Nombre</td>
+                        @*<td>*@
+                        @*@Html.ActionLink(" ", "EditarEvaluacion", "PEED", new { idEvaluacion = item.IdEvaluacion }, new { @class = "btn fa fa-pencil editarevaluacion", @title = "Editar Evaluación" })*@
+                        @* <a class="btn fa fa-pencil editarevaluacion" href="" title="Editar Evaluación" data-evaluacionid="@item.IdEvaluacion"></a>*@
+                        @*</td>*@
+                        <td>
+                            <a class="btn fa fa-eye verpaneles" href="" title="Ver Paneles" data-evaluacionid="@item.IdEvaluacion"></a>
+                        </td>
+                        <td>
+                            @Html.ActionLink(" ", "Panel", "PEED", new { idEvaluacion = item.IdEvaluacion, idEstablecimientoEvaluador = item.IdLaboratorioEvaluador }, new { @class = "btn fa fa-plus-circle agregarpanellink", @title = "Agregar Panel" })
+                        </td>
                     </tr>
                 }
-            </tbody>
-        </table>
-    </div>
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

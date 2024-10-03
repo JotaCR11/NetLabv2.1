@@ -240,6 +240,7 @@
     <Compile Include="Controllers\ReactivoController.cs" />
     <Compile Include="Controllers\RecepcionController.cs" />
     <Compile Include="Controllers\RecepcionMuestraKoboController.cs" />
+    <Compile Include="Controllers\RecepcionRomIns\RecpecionRomController.cs" />
     <Compile Include="Controllers\RedController.cs" />
     <Compile Include="Controllers\RegistroPacienteController.cs" />
     <Compile Include="Controllers\ReporteController.cs" />
@@ -6486,7 +6487,20 @@
     <Content Include="Views\Encuesta\ConfiguraPregunta.cshtml" />
     <Content Include="Views\Encuesta\ProgramacionUsuario.cshtml" />
     <Content Include="Views\Encuesta\Reportes.cshtml" />
+
+    <Content Include="Views\RecpecionRom\Index.cshtml" />
+    <Content Include="Views\PEED\RAM\_MaterialesRam.cshtml" />
+    <Content Include="Views\PEED\RAM\_Editar_MaterialRam.cshtml" />
+    <Content Include="Views\PEED\RAM\_Antibioticos.cshtml" />
+    <Content Include="Views\PEED\RAM\_MaterialRam_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\RAM\_Editar_MaterialRam_Evaluado.cshtml" />
+    <Content Include="Views\PEED\RAM\IngresarResultadosRam.cshtml" />
+    <Content Include="Views\PEED\RAM\_MaterialesRam_Evaluado.cshtml" />
+    <Content Include="Views\PEED\RAM\ReporteResultadoRam.cshtml" />
+    <Content Include="Views\PEED\RAM\_Mecanismos.cshtml" />
+
     <Content Include="Views\ConsultaResultados\DatosNominalesCitologia.cshtml" />
+
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
