@@ -432,3 +432,25 @@ function enable_cb() {
         $("input.group1").attr("disabled", true);
     }
 }
+
+
+$("#btnCitologia").click(function (e) {
+    debugger;
+    e.preventDefault();
+    var tipoFecha = document.querySelector('input[name="esFechaRegistro"]:checked').value;
+    var fechaDesde = $('#datepickerDesde').val();
+    var fechaHasta = $('#datepickerHasta').val();
+
+    var dFechas = restaFechas(fechaDesde, fechaHasta);
+    if (dFechas >= 31) {
+        jAlert("La búsqueda no debe ser mayor a un mes", "Alerta");
+        return false;
+    }
+
+    var parametes = '?page=1&tipoFecha=' + tipoFecha +
+        '&fechaDesde=' + fechaDesde +
+        '&fechaHasta=' + fechaHasta;
+
+    window.location = URL_BASE + "ConsultaResultados/DatosNominalesCitologia" + parametes;
+});
+

@@ -224,9 +224,8 @@ $(document).ready(function () {
 
     ///INICIO Evento Guardar Orden
     $("#btnGuardar").on("click", function (e) {
-        debugger;
         e.preventDefault();
-
+       
         var Contain = "";
         $("#dvTblOrdenMuestra :text").each(function () {
             Contain += $(this).val() + "|";
@@ -434,6 +433,15 @@ $(document).ready(function () {
             //fechaIngresoINSval = $('[name="fechaIngresoINS"]').val();
         }
 
+        var validaRegistroHepBC = -1;
+        if (ordenrecepcion == 1) {
+            validaRegistroHepBC = validaRegistroHepatitisINS();
+            if (validaRegistroHepBC == 0) {
+                jAlert('El valor de los datos clínos "Evaluación y seguimiento para iniciar el tratamiento" y "Control periódico de paciente con tratamiento" no deben ser iguales', 'Alerta');
+                return false;
+            }
+        }
+
         $("#vfrdivid").hide();
         $("#vfrfodivid").hide();
         $("#vfrfadivid").hide();
@@ -526,30 +534,39 @@ $(document).ready(function () {
                                                     if (r) {
                                                         //var xarchivo = $('#Archivo').val();
                                                         if (valcodigoOrden == "") {
-                                                            jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + '?' + "\n" +
-                                                                resultadoFileServer, 'Confirmar Registro', function (r) {
-                                                                    if (r) {
+                                                            jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + '?', 'Confirmar Registro', function (r) {
+                                                                if (r) {
+                                                                    if (validaRegistroHepBC == 1) {
+                                                                        jConfirm('El paciente no cuenta con antecedentes serológicos y/o pruebas rápidas reactivo o positivo', '¿Desea continuar?', function (q) {
+                                                                            if (q) {
+                                                                                dpUI.loading.start("Registrando Orden ...");
+                                                                                $("#frmOrden").submit();
+                                                                            }
+                                                                        });
+                                                                    } else {
                                                                         dpUI.loading.start("Registrando Orden ...");
                                                                         $("#frmOrden").submit();
-                                                                        //jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
-                                                                        //    if (q) {
-                                                                        //        $("#GuardarFinalizar").val('1');
-                                                                        //        dpUI.loading.start("Registrando Orden ...");
-
-                                                                        //        $("#frmOrden").submit();
-                                                                        //    } else {
-                                                                        //        dpUI.loading.start("Creando Orden ...");
-
-                                                                        //        $("#frmOrden").submit();
-                                                                        //    }
-                                                                        //});
                                                                     }
 
-                                                                    if (valcodigoOrden != "") {
-                                                                        dpUI.loading.start("Creando Orden ...");
-                                                                        $("#frmOrden").submit();
-                                                                    }
-                                                                });
+                                                                    //jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
+                                                                    //    if (q) {
+                                                                    //        $("#GuardarFinalizar").val('1');
+                                                                    //        dpUI.loading.start("Registrando Orden ...");
+
+                                                                    //        $("#frmOrden").submit();
+                                                                    //    } else {
+                                                                    //        dpUI.loading.start("Creando Orden ...");
+
+                                                                    //        $("#frmOrden").submit();
+                                                                    //    }
+                                                                    //});
+                                                                }
+
+                                                                if (valcodigoOrden != "") {
+                                                                    dpUI.loading.start("Creando Orden ...");
+                                                                    $("#frmOrden").submit();
+                                                                }
+                                                            });
                                                         }
                                                     } else {
                                                         return false;
@@ -558,30 +575,41 @@ $(document).ready(function () {
                                             } else {
                                                 //var xarchivo = $('#Archivo').val();
                                                 if (valcodigoOrden == "") {
-                                                    jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + '?' + "\n" +
-                                                        resultadoFileServer, 'Confirmar Registro', function (r) {
-                                                            if (r) {
+                                                    jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + '?', 'Confirmar Registro', function (r) {
+                                                        if (r) {
+                                                            if (validaRegistroHepBC == 1) {
+                                                                jConfirm('El paciente no cuenta con antecedentes serológicos y/o pruebas rápidas reactivo o positivo', '¿Desea continuar?', function (q) {
+                                                                    if (q) {
+                                                                        dpUI.loading.start("Registrando Orden ...");
+                                                                        $("#frmOrden").submit();
+                                                                    }
+                                                                });
+                                                            } else {
                                                                 dpUI.loading.start("Registrando Orden ...");
                                                                 $("#frmOrden").submit();
-                                                                //jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
-                                                                //    if (q) {
-                                                                //        $("#GuardarFinalizar").val('1');
-                                                                //        dpUI.loading.start("Registrando Orden ...");
-
-                                                                //        $("#frmOrden").submit();
-                                                                //    } else {
-                                                                //        dpUI.loading.start("Creando Orden ...");
-
-                                                                //        $("#frmOrden").submit();
-                                                                //    }
-                                                                //});
                                                             }
+                                                            //dpUI.loading.start("Registrando Orden ...");
+                                                            //$("#frmOrden").submit();
 
-                                                            if (valcodigoOrden != "") {
-                                                                dpUI.loading.start("Creando Orden ...");
-                                                                $("#frmOrden").submit();
-                                                            }
-                                                        });
+                                                            //jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
+                                                            //    if (q) {
+                                                            //        $("#GuardarFinalizar").val('1');
+                                                            //        dpUI.loading.start("Registrando Orden ...");
+
+                                                            //        $("#frmOrden").submit();
+                                                            //    } else {
+                                                            //        dpUI.loading.start("Creando Orden ...");
+
+                                                            //        $("#frmOrden").submit();
+                                                            //    }
+                                                            //});
+                                                        }
+
+                                                        if (valcodigoOrden != "") {
+                                                            dpUI.loading.start("Creando Orden ...");
+                                                            $("#frmOrden").submit();
+                                                        }
+                                                    });
                                                 }
                                             }
                                         }
@@ -626,8 +654,20 @@ $(document).ready(function () {
                                                     jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + '?' + "\n" +
                                                         resultadoFileServer, 'Confirmar Registro', function (r) {
                                                         if (r) {
-                                                            dpUI.loading.start("Registrando Orden ...");
-                                                            $("#frmOrden").submit();
+                                                            if (validaRegistroHepBC == 1) {
+                                                                jConfirm('El paciente no cuenta con antecedentes serológicos y/o pruebas rápidas reactivo o positivo', '¿Desea continuar?', function (q) {
+                                                                    if (q) {
+                                                                        dpUI.loading.start("Registrando Orden ...");
+                                                                        $("#frmOrden").submit();
+                                                                    }
+                                                                });
+                                                            } else {
+                                                                dpUI.loading.start("Registrando Orden ...");
+                                                                $("#frmOrden").submit();
+                                                            }
+                                                            //dpUI.loading.start("Registrando Orden ...");
+                                                            //$("#frmOrden").submit();
+
                                                             //jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
                                                             //    if (q) {
                                                             //        $("#GuardarFinalizar").val('1');
@@ -658,8 +698,20 @@ $(document).ready(function () {
                                             jConfirm('¿Está seguro de guardar la orden con el establecimineto seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?' + "\n" +
                                                 resultadoFileServer, 'Confirmar Registro', function (r) {
                                                 if (r) {
-                                                    dpUI.loading.start("Registrando Orden ...");
-                                                    $("#frmOrden").submit();
+                                                    if (validaRegistroHepBC == 1) {
+                                                        jConfirm('El paciente no cuenta con antecedentes serológicos y/o pruebas rápidas reactivo o positivo', '¿Desea continuar?', function (q) {
+                                                            if (q) {
+                                                                dpUI.loading.start("Registrando Orden ...");
+                                                                $("#frmOrden").submit();
+                                                            }
+                                                        });
+                                                    } else {
+                                                        dpUI.loading.start("Registrando Orden ...");
+                                                        $("#frmOrden").submit();
+                                                    }
+                                                    //dpUI.loading.start("Registrando Orden ...");
+                                                    //$("#frmOrden").submit();
+
                                                     //jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
                                                     //    if (q) {
                                                     //        $("#GuardarFinalizar").val('1');
@@ -718,8 +770,20 @@ $(document).ready(function () {
                                         jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?' + "\n" +
                                             resultadoFileServer, 'Confirmar Registro', function (r) {
                                             if (r) {
-                                                dpUI.loading.start("Registrando Orden ...");
-                                                $("#frmOrden").submit();
+                                                if (validaRegistroHepBC == 1) {
+                                                    jConfirm('El paciente no cuenta con antecedentes serológicos y/o pruebas rápidas reactivo o positivo', '¿Desea continuar?', function (q) {
+                                                        if (q) {
+                                                            dpUI.loading.start("Registrando Orden ...");
+                                                            $("#frmOrden").submit();
+                                                        }
+                                                    });
+                                                } else {
+                                                    dpUI.loading.start("Registrando Orden ...");
+                                                    $("#frmOrden").submit();
+                                                }
+                                                //dpUI.loading.start("Registrando Orden ...");
+                                                //$("#frmOrden").submit();
+
                                                 //jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
                                                 //    if (q) {
                                                 //        $("#GuardarFinalizar").val('1');
@@ -750,8 +814,20 @@ $(document).ready(function () {
                                 jConfirm('¿Está seguro de guardar la orden con el establecimiento seleccionado: ' + textoEstablecimiento + ' con códigos de muestra ' + codigos + ' ?' + "\n" +
                                     resultadoFileServer, 'Confirmar Registro', function (r) {
                                     if (r) {
-                                        dpUI.loading.start("Registrando Orden ...");
-                                        $("#frmOrden").submit();
+                                        if (validaRegistroHepBC == 1) {
+                                            jConfirm('El paciente no cuenta con antecedentes serológicos y/o pruebas rápidas reactivo o positivo', '¿Desea continuar?', function (q) {
+                                                if (q) {
+                                                    dpUI.loading.start("Registrando Orden ...");
+                                                    $("#frmOrden").submit();
+                                                }
+                                            });
+                                        } else {
+                                            dpUI.loading.start("Registrando Orden ...");
+                                            $("#frmOrden").submit();
+                                        }
+                                        //dpUI.loading.start("Registrando Orden ...");
+                                        //$("#frmOrden").submit();
+
                                         //jConfirm('¿Desea guardar y finalizar la orden?', 'Confirmar Registro', function (q) {
                                         //    if (q) {
                                         //        $("#GuardarFinalizar").val('1');
@@ -1493,3 +1569,50 @@ $('body').on('click', '#btnHistorialPaciente', function (e) {
 
 
 })
+
+function validaRegistroHepatitisINS() {
+    debugger;
+    var salida = -1;
+    var EvaluacionHB = $('#valueDato10056891252').val();
+    var ControlHB = $('#valueDato10056891253').val();
+    var DCObligatorio = $('#DCObligatorio').val();
+    /*
+     * DCObligatorio: 4. No existe elisas Hepatitis B
+     *                6. No existe elisas Hepatiris C 
+     *                7. Solicitan registrar Examen CV HB
+     *                8. Solicitan registrar Examen CV HC
+     * Salida: 0. Valor de Datos clinicos no pueden ser iguales.
+     *         1. Sin pruebas serologicas
+     */
+
+    if (DCObligatorio == 4 || DCObligatorio == 7) {
+        if (EvaluacionHB == ControlHB) {
+            salida = 0;
+            return false;
+        }
+
+        if (ControlHB == 2) {
+            if (EvaluacionHB == 1 && DCObligatorio == 4) {
+                salida = 1;
+            }
+        }
+    }
+
+    var EvaluacionHC = $('#valueDato10056901254').val();
+    var ControlHC = $('#valueDato10056901255').val();
+
+    if (DCObligatorio == 6 || DCObligatorio == 8) {
+        if (EvaluacionHC == ControlHC) {
+            salida = 0;
+            return false;
+        }
+
+        if (ControlHC == 2) {
+            if (EvaluacionHC == 1 && DCObligatorio == 6) {
+                salida = 1;
+            }
+        }
+    }
+
+    return salida;
+}

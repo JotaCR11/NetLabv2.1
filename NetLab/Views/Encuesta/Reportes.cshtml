@@ -7,6 +7,7 @@
     var classDatePicker = "form-control datepickerDesde datePickerWidth";
     //var Evaluaciones = Model.Select(x => x.IdEvaluacion).Distinct().ToList();
     var Evaluaciones = Model.Select(p => new { p.Establecimiento, p.CodigoProgramacion, p.PorcentajeCumplimiento }).Distinct().ToList();
+    var CumplimientoNumeral = Model.GroupBy(x => new { x.NombreCategoria}).Select(x => new { x.Key.NombreCategoria, Porcentaje = x.Select(y=>y.Porcentaje).Average()}).ToList();
 }
 <fieldset class="default">
     <h2>Reportes de Evaluaciones</h2>
@@ -36,7 +37,12 @@
                     <option value="0">--- Seleccione ---</option>
                     <option value="1">Requisitos de Gestión</option>
                     <option value="2">Requisitos Técnicos</option>
-                    <option value="3">Todos</option>
+                    <option value="3">Requerimientos generales</option>
+                    <option value="4">Requisitos estructurales y de gobernanza</option>
+                    <option value="5">Requisitos de los recursos</option>
+                    <option value="6">Requisitos del proceso</option>
+                    <option value="7">Requisitos del sistema de gestión</option>
+                    <option value="100">Todos</option>
                 </select>
             </div>
             <div id="listaRequisitos" class="listaSelect col-xs-12 col-sm-9 col-md-6 col-lg-3">
@@ -90,7 +96,7 @@
 {
     <div class="container">
         <div class="row">
-            <div class="col-xs-2 col-sm-2 col-md-3 col-lg-4">
+            <div class="col-xs-2 col-sm-2 col-md-3 col-lg-3">
                 <table class="table table-responsive table-bordered" id="dtEvaluaciones">
                     <thead>
                         <tr>
@@ -112,7 +118,7 @@
                 </table>
             </div>
 
-            <div class="col-xs-2 col-sm-4 col-md-6 col-lg-8">
+            <div class="col-xs-2 col-sm-4 col-md-6 col-lg-6">
                 <table class="table table-responsive table-bordered" id="dtResumenReporteEvaluaciones">
                     <thead>
                         <tr>
@@ -147,6 +153,26 @@
                                 <td>@item.NombreSubCategoria</td>
                                 <td>@item.TotalPuntaje</td>
                                 <td>@item.Porcentaje</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="col-xs-2 col-sm-2 col-md-3 col-lg-3">
+                <table class="table table-responsive table-bordered" id="dtResumenCumplimiento">
+                    <thead>
+                        <tr>
+                            <th>Requisitos</th>
+                            <th>Cumplimiento %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in CumplimientoNumeral)
+                        {
+                            <tr>
+                                <td>@item.NombreCategoria</td>
+                                <td>@Math.Round(item.Porcentaje,2)</td>
                             </tr>
                         }
                     </tbody>
@@ -275,7 +301,22 @@
             ]
         });
 
-
+        $('#dtResumenCumplimiento').DataTable({
+            "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+            "iDisplayLength": 50,
+            //"scrollY": false,
+            //"scrollX": true,
+            "dom": 'Bfrtip',
+            "columnDefs": [
+                {
+                    targets: 1,
+                    render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                }
+            ],
+            "buttons": [
+                'copy', 'excel', 'pdf', 'print'
+            ]
+        });
         //$('#dtResumenReporte').DataTable();
         //$('.dataTables_length').addClass('bs-select');
     }

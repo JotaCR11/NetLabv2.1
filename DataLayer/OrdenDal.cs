@@ -3959,5 +3959,94 @@ namespace DataLayer
             }
             return listaOrdenes;
         }
+
+        public List<ConsultaDatoCitologia> GetListaDatosCitologia(int tipo, DateTime fechaDesde, DateTime fechaHasta, int IdLaboratorioDestino)
+        {
+            var listaConsultaDatoCitologia = new List<ConsultaDatoCitologia>();
+            var cnn = ConfigurationManager.AppSettings["cnn"]; ;
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_DescargaBaseCitologia", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@tipo", System.Data.SqlDbType.Int)).Value = tipo;
+                    comando.Parameters.Add(new SqlParameter("@fechaDesde", System.Data.SqlDbType.Date)).Value = fechaDesde;
+                    comando.Parameters.Add(new SqlParameter("@fechaHasta", System.Data.SqlDbType.Date)).Value = fechaHasta;
+                    comando.Parameters.Add(new SqlParameter("@IdLaboratorioDestino", System.Data.SqlDbType.Int)).Value = IdLaboratorioDestino;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new ConsultaDatoCitologia();
+                                obj.Digitador = reader["Digitador"].ToString();
+                                obj.FechaRecepcion = reader["FechaRecepcion"].ToString();
+                                obj.NroRegistro = reader["NroRegistro"].ToString();
+                                obj.CodigoQR = reader["CodigoQR"].ToString();
+                                obj.Paciente = reader["Paciente"].ToString();
+                                obj.HistoriaClinica = reader["HistoriaClinica"].ToString();
+                                obj.NombreApellidoPaciente = reader["NombreApellidoPaciente"].ToString();
+                                obj.Documento = reader["Documento"].ToString();
+                                obj.TipoDocumento = reader["TipoDocumento"].ToString();
+                                obj.Edad = reader["Edad"].ToString();
+                                obj.EstablecimientoSalud = reader["EstablecimientoSalud"].ToString();
+                                obj.Celular = reader["Celular"].ToString();
+                                obj.AdecuacionMuestra = reader["Adecuación de la Muestra"].ToString();
+                                obj.SatisfactorioEvaluacion = reader["Satisfactorio para Evaluación"].ToString();
+                                obj.LimitadoPor = reader["Limitado por"].ToString();
+                                obj.InsatisfactorioParaEvaluación = reader["Insatisfactorio para Evaluación"].ToString();
+                                obj.MuestraRechazadaNoProcesadaPor = reader["Muestra rechazada no procesada por"].ToString();
+                                obj.MuestraProcesadaExaminadaPeroInadecuadaPor = reader["Muestra procesada y examinada pero inadecuada por"].ToString();
+                                obj.CategorizacionGeneral = reader["Categorización General"].ToString();
+                                obj.OtrosHallazgos = reader["Otros hallazgos"].ToString();
+                                obj.Microorganismos = reader["Microorganismos"].ToString();
+                                obj.OtrosMicroorganismos = reader["Otros Microorganismos"].ToString();
+                                obj.AnormalidadCelulasEpiteliales = reader["Anormalidad en Celulas Epiteliales"].ToString();
+                                obj.CelulasEscamosas = reader["Celulas Escamosas"].ToString();
+                                obj.LEIBG = reader["Lesión intraepitelial escamosa de bajo grado (LEIBG): VPH, NIC1, DISPLASIA LEVE"].ToString();
+                                obj.LEIAG = reader["Lesión intraepitelial escamosa de alto grado (LEIAG): NIC 2, NIC3, CIS, DISPLASIA MODERADA Y SEVERA"].ToString();
+                                obj.CelulasGlandulares = reader["Celulas Glandulares"].ToString();
+                                obj.CelulasGlandularesAtipicas = reader["Celulas glandulares atipicas"].ToString();
+                                obj.CelulasGlandularesConAtipiasFavorNeoplasia = reader["Celulas glandulares con atipias a favor de neoplasia"].ToString();
+                                obj.Adenocarcinoma = reader["Adenocarcinoma"].ToString();
+                                obj.MuestraInadecuadaNoProcesada = reader["MuestraInadecuadaNoProcesada"].ToString();
+                                obj.FUR = reader["FUR"].ToString();
+                                obj.Gestacion = reader["Gestacion"].ToString();
+                                obj.MAC = reader["MAC"].ToString();
+                                obj.AntecedentesUltimoPap = reader["AntecedentesUltimoPap"].ToString();
+                                obj.ResultadoAnterior = reader["ResultadoAnterior"].ToString();
+                                obj.TipoResultadoPositivo = reader["TipoResultadoPositivo"].ToString();
+                                obj.NroRegistroAnterior = reader["NroRegistroAnterior"].ToString();
+                                obj.Lugar = reader["Lugar"].ToString();
+                                obj.FechaTomaMuestra = reader["FechaTomaMuestra"].ToString();
+                                obj.FechaResultado = reader["FechaResultado"].ToString();
+                                obj.DiferenciaRecepcionFechaTomaMuestra = reader["DiferenciaRecepcionFechaTomaMuestra"].ToString();
+                                obj.AreaLectura = reader["AreaLectura"].ToString();
+                                obj.DiferenciaFechaRecepcionFechaResultado = reader["DiferenciaFechaRecepcionFechaResultado"].ToString();
+                                obj.DiferenciaFechaResultadoFechaTomaMuestra = reader["DiferenciaFechaResultadoFechaTomaMuestra"].ToString();
+                                obj.Observacion = reader["Observacion"].ToString();
+                                listaConsultaDatoCitologia.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaConsultaDatoCitologia;
+        }
     }
 }

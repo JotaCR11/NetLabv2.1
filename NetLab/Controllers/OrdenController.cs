@@ -2918,7 +2918,7 @@ namespace NetLab.Controllers
                     lineaDeCorte = "antes de foreachDatosClinicos";
 
                     //Dato Clinico obligatorio para CV hepatitis B y C
-                    var existeDatoObligatorio = ordenExamenListAgregados.Any(x => x.DcObligatorio == "1");
+                    var existeDatoObligatorio = ordenExamenListAgregados.Any(x => x.DcObligatorio != "0");
 
                     foreach (var ordenDatoClinico in datosClinicos)
                     {
@@ -2973,6 +2973,10 @@ namespace NetLab.Controllers
                                     if (ordenDatoClinico.Dato.IdTipo != 6 && ordenDatoClinico.ValorString.Trim() != "")
                                     {
                                         formValue = "0";
+                                    }
+                                    if (ordenDatoClinico.Dato.IdTipo == 3 && ordenDatoClinico.ValorString.Trim() == "")
+                                    {
+                                        formValue = "";
                                     }
                                 }
                             }

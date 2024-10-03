@@ -368,6 +368,7 @@ $('#btnBuscarProgramacion').click(function (e) {
 $('#btnGenerarProgramacion').click(function (e) {
     var IdEstablecimiento = $('#idEstablecimiento').val();
     var codigoUnico = $('#CodigoUnico').val().substring(3, 8);
+    var observacion = $('#observacion').val();
 
     var myDate = new Date();
     var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
@@ -378,7 +379,8 @@ $('#btnGenerarProgramacion').click(function (e) {
 
     const prg = {
         CodigoProgramacion: codigoProgramacion,
-        IdEstablecimiento: IdEstablecimiento
+        IdEstablecimiento: IdEstablecimiento,
+        Observacion: observacion
     }
 
     $.ajax({
@@ -427,6 +429,7 @@ $("#btnAgregar").click(function (e) {
     var IdItem = $('#IdItem').val();
     var IdItemF = $('#IdItemF').val();
     var mensaje = '';
+    var MaxPreguntas = $('#MaxPreguntas').val();
 
     if (IdUsuario == '') {
         mensaje += 'Debe seleccionar un usuario.' + '\n';
@@ -441,8 +444,8 @@ $("#btnAgregar").click(function (e) {
         mensaje += 'Ingrese número de la pregunta de final.' + '\n';
     }
 
-    if (IdItemF > 95) {
-        mensaje += 'El item final no debe exceder al 95.' + '\n';
+    if (IdItemF > parseInt(MaxPreguntas)) {
+        mensaje += 'El item final no debe exceder al ' + MaxPreguntas + '.' + '\n';
     }
 
     if (parseInt(IdItem) > parseInt(IdItemF)) {
