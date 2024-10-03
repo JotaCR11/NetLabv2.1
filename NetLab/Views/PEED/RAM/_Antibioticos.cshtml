@@ -1,0 +1,61 @@
+﻿@using Core.Modelo;
+@model IEnumerable<VMPEED.Antibiotico>
+
+<div class="d-flex justify-content-center align-items-center">
+    <table id="TblAntibiotico" class="table table-bordered table-hover align-content-center">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">Seleccionar</th>
+                <th scope="col">Antibiótico</th>
+                <th scope="col">Valor DD (mm)</th>
+                <th scope="col">Valor CIM (ug/mL)</th>
+                <th scope="col">Interpretación</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var antibiotico in Model)
+            {
+                <tr>
+                    <td>
+                        @if (antibiotico.selected == 1)
+                        {
+                            <input type="checkbox" name="chkantibioticos" value="@antibiotico.nombreAntibiotico" checked>
+                        }
+                        else
+                        {
+                            <input type="checkbox" name="chkantibioticos" value="@antibiotico.nombreAntibiotico">
+                        }
+                    </td>
+                    <td>@antibiotico.nombreAntibiotico</td>
+                    <td>
+                        <input type="text" id="ValorDD_@antibiotico.nombreAntibiotico" name="ValorDD_@antibiotico.nombreAntibiotico" value="@antibiotico.valorDD" />
+                    </td>
+                    <td>
+                        <input type="text" id="ValorCIM_@antibiotico.nombreAntibiotico" name="ValorCIM_@antibiotico.nombreAntibiotico" value="@antibiotico.valorCIM" />
+                    </td>
+                    <td>
+                        <input type="checkbox" name="S_@antibiotico.nombreAntibiotico" value="S" @(antibiotico.interpretacion.Contains("S") ? "checked" : "")> S
+                        <input type="checkbox" name="R_@antibiotico.nombreAntibiotico" value="R" @(antibiotico.interpretacion.Contains("R") ? "checked" : "")> R
+                        <input type="checkbox" name="I_@antibiotico.nombreAntibiotico" value="I" @(antibiotico.interpretacion.Contains("I") ? "checked" : "")> I
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @*<button type="button" class="btn btn-primary" onclick="submitForm()">Enviar Selección</button>*@
+</div>
+<script>
+    //$(document).ready(function () {
+    //    // Cuando se hace clic en un checkbox dentro de la columna de interpretación
+    //    $('input[name^="S_"], input[name^="R_"], input[name^="I_"]').on('change', function () {
+    //        // Obtener la fila donde está el checkbox marcado
+    //        var currentRow = $(this).closest('tr');
+
+    //        // Desmarcar todos los checkboxes de la columna de interpretación de la misma fila
+    //        currentRow.find('input[name^="S_"], input[name^="R_"], input[name^="I_"]').prop('checked', false);
+
+    //        // Marcar solo el checkbox que fue clicado
+    //        $(this).prop('checked', true);
+    //    });
+    //});
+</script>

@@ -191,6 +191,18 @@
                     break;
                 case 23893:
                     break;
+                case 24092:
+                    $.ajax({
+                        url: URL_BASE + "PEED/ObtenerMaterialesRamSoloLectura",
+                        type: 'GET',
+                        contentType: 'application/json',
+                        data: { idPanel: panelId, inicial: true },
+                        success: function (response) {
+                            $("#divmateriales").html(response);
+                            $("#divmateriales").show();
+                        }
+                    });
+                    break;
                 default:
             }
         }

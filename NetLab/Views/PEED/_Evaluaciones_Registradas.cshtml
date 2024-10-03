@@ -16,29 +16,61 @@
         <tbody>
             @if (Model.Any())
             {
-                foreach (var item in Model)
+                if (Model.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005699).Any())
                 {
-            <tr>
-                <td>@item.Panel.Evaluacion.Nombre</td>
-                <td>@item.Panel.Evaluacion.EstablecimientoEvaluador.Nombre</td>
-                <td>@item.Panel.NroCodigo</td>
-                <td>@item.Panel.Evaluacion.Enfermedad.Nombre</td>
-                <td class="tbEstadoEvaluacion"><span id="SEstadoEvaluacion">@item.EstadoEvaluacion.ToString()</span></td>
-                <td>
-                    @if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado || item.EstadoEvaluacion == Enums.EstadoEvaluacion.Recepcionado)
+
+                    foreach (var item in Model)
                     {
-                        @Html.ActionLink(" ", "IngresarResultados", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-pencil", @title = "Ingresar Resultados" })
+                        <tr>
+                            <td>@item.Panel.Evaluacion.Nombre</td>
+                            <td>@item.Panel.Evaluacion.EstablecimientoEvaluador.Nombre</td>
+                            <td>@item.Panel.NroCodigo</td>
+                            <td>@item.Panel.Evaluacion.Enfermedad.Nombre</td>
+                            <td class="tbEstadoEvaluacion"><span id="SEstadoEvaluacion">@item.EstadoEvaluacion.ToString()</span></td>
+                            <td>
+                                @if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado || item.EstadoEvaluacion == Enums.EstadoEvaluacion.Recepcionado)
+                                {
+                                    @Html.ActionLink(" ", "IngresarResultados", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-pencil", @title = "Ingresar Resultados" })
+                                }
+                                else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Finalizado)
+                                {
+                                    @*@Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })*@
+                                    @Html.ActionLink(" ", "VerReporteResultadoRam", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
+                                    @Html.ActionLink(" ", "DescargarReporteRam", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                                    @*@Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Constancia" })
+                                    @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })*@
+                                }
+                            </td>
+                        </tr>
                     }
-                    else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Finalizado)
+                }
+                else
+                {
+
+                    foreach (var item in Model)
                     {
-                        @*@Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })*@
-                        @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
-                        @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
-                        @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Constancia" })
-                        @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
-                      }
-                        </td>
-                    </tr>
+                        <tr>
+                            <td>@item.Panel.Evaluacion.Nombre</td>
+                            <td>@item.Panel.Evaluacion.EstablecimientoEvaluador.Nombre</td>
+                            <td>@item.Panel.NroCodigo</td>
+                            <td>@item.Panel.Evaluacion.Enfermedad.Nombre</td>
+                            <td class="tbEstadoEvaluacion"><span id="SEstadoEvaluacion">@item.EstadoEvaluacion.ToString()</span></td>
+                            <td>
+                                @if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado || item.EstadoEvaluacion == Enums.EstadoEvaluacion.Recepcionado)
+                                {
+                                    @Html.ActionLink(" ", "IngresarResultados", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-pencil", @title = "Ingresar Resultados" })
+                                }
+                                else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Finalizado)
+                                {
+                                    @*@Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Constancia" })*@
+                                    @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
+                                    @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio, }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                                    @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Constancia" })
+                                    @Html.ActionLink(" ", "DownloadCertificate", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Download Certificate" })
+                                }
+                            </td>
+                        </tr>
+                    }
                 }
             }
             else

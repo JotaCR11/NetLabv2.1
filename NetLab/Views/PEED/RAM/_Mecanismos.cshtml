@@ -1,0 +1,31 @@
+﻿@using Core.Modelo;
+@model  IEnumerable<VMPEED.PEEDMecanismo>
+
+<div class="d-flex justify-content-center align-items-center">
+    <table id="TblMecanismo" class="table table-bordered table-hover align-content-center">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">Seleccionar</th>
+                <th scope="col">Mecanismo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var mecanismo in Model)
+            {
+                <tr>
+                    <td>
+                        @if (mecanismo.selected == 1)
+                        {
+                            <input type="checkbox" name="chkmecanismo" value="@mecanismo.Id" checked>
+                        }
+                        else
+                        {
+                            <input type="checkbox" name="chkmecanismo" value="@mecanismo.Id">
+                        }
+                    </td>
+                    <td>@mecanismo.Glosa</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

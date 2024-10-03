@@ -1,0 +1,110 @@
+﻿
+@using Core.Modelo;
+@model List<VMPEED.PEEDMaterialRamVM>
+@{
+    string panelCodigo = Model.Any() ? Model.First().nroPanel : string.Empty;
+}
+
+@if (Model.Any())
+{
+    <h3>@panelCodigo</h3>
+    <div class="table-responsive">
+        <table class="table" id="tblmateriales2">
+            <thead>
+                <tr>
+                    <th>Nro</th>
+                    <th>Tipo Identificación</th>
+                    <th>Identificación</th>
+                    <th colspan="3">Susceptibilidad Antimicrobiana</th>
+                    @*<th>Abreviatura</th>
+                    *@
+                    <th>Mecanismo de resistencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    int indx = 0;
+                    foreach (var item in Model)
+                    {
+                        indx = indx++;
+                        <tr>
+                            <td class="d-flex justify-content-center">@item.NroCodigo</td>
+                            <td class="d-flex justify-content-center">
+                                @switch (item.tipoIdentificacion)
+                                {
+                                    case 0:
+                                        <span class="text-primary">
+                                            AUTOMATIZADO
+                                        </span>
+                                        break;
+                                    case 1:
+                                        <span class="text-primary">
+                                            MANUAL
+                                        </span>
+                                        break;
+                                    case 2:
+                                        <span class="text-primary">
+                                            AMBOS
+                                        </span>
+                                        break;
+                                    default:
+                                        <span class="text-primary">
+                                            AMBOS
+                                        </span>
+                                        break;
+                                }
+                            </td>
+                            <td class="d-flex justify-content-center">
+                                <span class="text-primary">@($"{item.genero} {item.especie}")</span>
+                            </td>
+                            <td colspan="3" class="d-flex justify-content-center">
+                                <table class="table table-bordered table-hover align-content-center">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>Antibiotico</th>
+                                            <th>Valor DD (mm)</th>
+                                            <th>Valor CIM (ug/mL)</th>
+                                            <th>Interpretación</th>
+                                        </tr>
+                                    </thead>
+                                    @foreach (var antibioticos in item.antibiotico)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span class="text-primary">@antibioticos.nombreAntibiotico</span>
+                                            </td>
+                                            <td>
+                                                <span class="text-primary">@antibioticos.valorDD</span>
+                                            </td>
+                                            <td>
+                                                <span class="text-primary">@antibioticos.valorCIM</span>
+                                            </td>
+                                            <td>
+                                                <span class="text-primary">@antibioticos.interpretacion</span>
+                                            </td>
+                                        </tr>
+
+                                    }
+                                </table>
+                            </td>
+                            <td class="d-flex justify-content-center">
+                                <span class="text-primary">@item.mecanismoResistencia</span>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3">No existen registros.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <h3>No hay registros para este panel</h3>
+}
