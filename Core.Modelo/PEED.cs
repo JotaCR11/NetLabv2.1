@@ -751,13 +751,26 @@ namespace Core.Modelo
             public string genero { get; set; }
             public string Antibiotico { get; set; }
             public string mecanismoResistencia { get; set; }
+            public string mecanismoResistenciajs { get; set; }
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
-            //public DateTime? FechaRegistro { get; set; }
-            //public int UsuarioRegistro { get; set; }
+            public DateTime? FechaRegistro { get; set; }
+            public int UsuarioRegistro { get; set; }
 
-            //public DateTime? FechaEdicion { get; set; }
-            //public int UsuarioEdicion { get; set; }
+            public DateTime? FechaEdicion { get; set; }
+            public int UsuarioEdicion { get; set; }
+            [Ignore]
+            public string resumen { get; set; }
+            [Ignore]
+            public int tipoIdentificacionAutomatizada { get; set; }
+            [Ignore]
+            public string otros { get; set; }
+            [Ignore]
+            public string observaciones { get; set; }
+            [Ignore]
+            public List<VMPEED.PEEDMecanismo> mecanismos { get; set; }
+            [Ignore]
+            public List<VMPEED.Antibiotico> _antibiotico { get; set; }
         }
         [PrimaryKey("IdCabeceraRam", AutoIncrement = true)]
         public class PEEDResultadoCabeceraRam : PEEDBase
@@ -769,16 +782,19 @@ namespace Core.Modelo
             [ForeignKey("IdPanelLaboratorio")]
             public int IdPanelLaboratorio { get; set; }
             public string LaboratorioEvaluado { get; set; }
+            public string LaboratorioEvaluadoCodigo { get; set; }
             public string LaboratorioEvaluadoCodigoEess { get; set; }
             public string FechaRecepcion { get; set; }
             public string PanelCodigo { get; set; }
             public string FechaFinalizacionEvaluado { get; set; }
             //Concordancia General
-            public string ConcordanciaResultado { get; set; }
+            
+            public string ConcordanciaFinalResultado { get; set; }
             public string ConcordanciaIdentificacion { get; set; }
             public string ConcordanciaSusceptibilidad { get; set; }
             public string ConcordanciaMecanismo { get; set; }
             public int Estado { get; set; }
+            [Ignore]
             public List<PEEDResultadosListaRam> Lista { get; set; }
             public PEEDResultadoCabeceraRam()
             {
@@ -792,22 +808,26 @@ namespace Core.Modelo
             public int IdCabeceraRam { get; set; }
             public int IdPeedPanelLaboratorio { get; set; }
             public string NroCodigo { get; set; }
-            public int? Orden { get; set; }
+            public int Orden { get; set; }
             public string IdentificacionEvaluado { get; set; }
             public string AntibioticoEvaluado { get; set; }
             public string MecanismoEvaluado { get; set; }
             public string IdentificacionEvaluador { get; set; }
             public string AntibioticoEvaluador { get; set; }
             public string MecanismoEvaluador { get; set; }
-
+            public int Estado { get; set; }
+            [Ignore]
             public string IdentificacionPc { get; set; }
+            [Ignore]
             public string AntibioticoPc { get; set; }
+            [Ignore]
             public string MecanismoPc { get; set; }
 
-            public int Estado { get; set; }
 
             // Relación con PEEDResultadoCabeceraRam
             [Reference(ReferenceType.Foreign, ColumnName = "IdCabeceraRam", ReferenceMemberName = "IdCabeceraRam")]
+
+            [Ignore] 
             public PEEDResultadoCabeceraRam PEEDResultadoCabeceraRam { get; set; }
         }
 
@@ -1380,49 +1400,10 @@ namespace Core.Modelo
             public string LaboratorioEvaluado { get; set; }
             public string LaboratorioEvaluadoCodigoEess { get; set; }
             public decimal Resultado { get; set; }//Concordancia en Resultado
-            public decimal Especie { get; set; }//Concordancia en Especie
-            public decimal Estadio { get; set; }
-            public decimal Densidad { get; set; }
-            public decimal ResultadoVPN { get; set; }
-            public decimal ResultadoVPP { get; set; }
-            public decimal ResultadoKappa { get; set; }
-            public decimal PVVPN { get; set; }//P. Vivax VPN
-            public decimal PVVPP { get; set; }
-            public decimal PVKappa { get; set; }
-            public decimal PFVPN { get; set; }//P. Falciparum VPN
-            public decimal PFVPP { get; set; }
-            public decimal PFKappa { get; set; }
-            public decimal PMVPN { get; set; }//P. Malariae VPN
-            public decimal PMVPP { get; set; }
-            public decimal PMKappa { get; set; }
-            public decimal PXVPN { get; set; }//P. X VPN
-            public decimal PXVPP { get; set; }
-            public decimal PXKappa { get; set; }
-            public decimal EstadioVAsexualVPN { get; set; }//Estadio Vivax Sexuado VPN
-            public decimal EstadioVAsexualVPP { get; set; }
-            public decimal EstadioVSexualVPN { get; set; }
-            public decimal EstadioVSexualVPP { get; set; }
-            public decimal EstadioFAsexualVPN { get; set; }//Estadio Falciparum Sexuado VPN
-            public decimal EstadioFAsexualVPP { get; set; }
-            public decimal EstadioFSexualVPN { get; set; }
-            public decimal EstadioFSexualVPP { get; set; }
-            public decimal EstadioMAsexualVPN { get; set; }//Estadio Malariae Sexuado VPN
-            public decimal EstadioMAsexualVPP { get; set; }
-            public decimal EstadioMSexualVPN { get; set; }
-            public decimal EstadioMSexualVPP { get; set; }
-            public decimal EstadioXAsexualVPN { get; set; }//Estadio X Sexuado VPN
-            public decimal EstadioXAsexualVPP { get; set; }
-            public decimal EstadioXSexualVPN { get; set; }
-            public decimal EstadioXSexualVPP { get; set; }
-            public decimal EstadioKVAsexual { get; set; }//Estadio Kappa P.Vivax Asexual
-            public decimal EstadioKVSexual { get; set; }
-            public decimal EstadioKFAsexual { get; set; }//Estadio Kappa P.Falciparum Asexual
-            public decimal EstadioKFSexual { get; set; }
-            public decimal EstadioKMAsexual { get; set; }//Estadio Kappa P.Malariae Asexual
-            public decimal EstadioKMSexual { get; set; }
-            public decimal EstadioKXAsexual { get; set; }//Estadio Kappa P.X Asexual
-            public decimal EstadioKXSexual { get; set; }
-            //Fecha cuando evaluador finaliza el panel y queda listo para que evaluado ingrese sus resultados
+            public decimal Suceptibilidad { get; set; }//Concordancia en Resultado
+            public decimal Identificacion { get; set; }//Concordancia en Resultado
+            public decimal Mecanismo { get; set; }//Concordancia en Resultado
+
             public string FechaRecepcion { get; set; }
             public string FechaFinalizacionEvaluado { get; set; }
             public string FechaRegistroResultadosEvaluado { get; set; }

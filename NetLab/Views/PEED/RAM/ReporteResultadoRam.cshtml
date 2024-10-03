@@ -1,6 +1,7 @@
 ﻿@using Core.Modelo;
-@model PEED.PEEDResultadoCabecera
+@model PEED.PEEDResultadoCabeceraRam
 @{
+    Layout = null;
     ViewBag.Title = "Resultados Ram";
 }
 <style type="text/css">
@@ -139,6 +140,91 @@
             <div class="col-md-5 col-xs-12"><span>@Model.PanelCodigo</span></div>
             @Html.Label("Fecha de Proceso:", new { @class = " col-md-1 col-xs-12 " })
             <div class="col-md-5 col-xs-12"><span>@Model.FechaFinalizacionEvaluado</span></div>
+        </div>
+    </div>
+</div>
+<div class="row page-breaker">
+    <div class="clearboth">
+        <div class="table-responsive2 col-md-10 col-xs-12">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th colspan="4" class="bg-info">Resultado Laboratorio Evaluado</th>
+                        <th colspan="3" class="bg-info">Resultado Laboratorio Evaluador</th>
+                    </tr>
+                    <tr>
+                        <th>Código de panel</th>
+                        <th>Identificación</th>
+                        <th>Susceptibilidad Antimicrobiana</th>
+                        <th>Mecanismo de resistencia</th>
+                        <th>Identificación</th>
+                        <th>Susceptibilidad Antimicrobiana</th>
+                        <th>Mecanismo de resistencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Lista.OrderBy(x => x.Orden))
+                    {
+                        <tr>
+                            <td>
+                                @item.NroCodigo
+                            </td>
+                            <td>
+                                @item.IdentificacionEvaluado
+                            </td>
+                            <td>
+                                @item.AntibioticoEvaluado
+                            </td>
+                            <td>
+                                @item.MecanismoEvaluado
+                            </td>
+                            <td>
+                                @item.IdentificacionEvaluador
+                            </td>
+                            <td>
+                                @item.AntibioticoEvaluador
+                            </td>
+                            <td>
+                                @item.MecanismoEvaluador
+                                @*@foreach (var mec in item.MecanismoEvaluador)
+                                    {
+                                        if (mec.selected == 1)
+                                        {
+                                        <td>
+                                            <span class="text-primary">@mec.Glosa</span>
+                                        </td>
+                                         }
+                                    }*@
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row">
+        <div class="clearboth">
+            <div class="col-md-12 col-xs-12" style="padding-top:10px !important;">
+                <h3>RESULTADO DE LA EVALUACIÓN</h3>
+                <div class="table-responsive col-md-5 col-xs-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Concordancia en el Resultado</th>
+                                <th>Concordancia de Identificación</th>
+                                <th>Concordancia de Susceptibilidad Antimicrobiana</th>
+                                <th>Concordancia de Mecanimos de Resistencia</th>
+                            </tr>
+                        </thead>
+                        <tr>
+                            <td>@Model.ConcordanciaFinalResultado</td>
+                            <td>@Model.ConcordanciaIdentificacion</td>
+                            <td>@Model.ConcordanciaSusceptibilidad</td>
+                            <td>@Model.ConcordanciaMecanismo</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 </div>

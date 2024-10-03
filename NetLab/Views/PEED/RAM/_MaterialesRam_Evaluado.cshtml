@@ -47,13 +47,13 @@
                                     break;
                                 default:
                                     <span class="text-primary">
-                                        AMBOS
+                                        -
                                     </span>
                                     break;
                             }
                         </td>
                         <td class="d-flex justify-content-center">
-                            <span class="text-primary">@($"{item.genero} {item.especie}")</span>
+                            <span class="text-primary">@item.EspecieGenero</span>
                         </td>
                         <td colspan="3" class="d-flex justify-content-center">
                             <table class="table table-bordered table-hover align-content-center">
@@ -86,16 +86,20 @@
                             </table>
                         </td>
                         <td class="d-flex justify-content-center">
-                            @*<span class="text-primary">@item.mecanismoResistencia</span>*@
-                            <table class="table table-bordered table-hover align-content-center">                               
-                                @foreach (var antibioticos in item.mecanismoResistencia)
+                            <table class="table table-bordered table-hover align-content-center">
+                                @if (item.mecanismoResistencia != null)
                                 {
-                                    <tr>
-                                        <td>
-                                            <span class="text-primary">@antibioticos.Glosa</span>
-                                        </td>
-                                    </tr>
-
+                                    foreach (var mec in item.mecanismoResistencia)
+                                    {
+                                        if (mec.selected == 1)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <span class="text-primary">@mec.Glosa</span>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
                                 }
                             </table>
                         </td>

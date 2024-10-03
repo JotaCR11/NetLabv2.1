@@ -1,5 +1,6 @@
 ﻿@using Core.Modelo;
 @model IEnumerable<VMPEED.Antibiotico>
+
 <div class="d-flex justify-content-center align-items-center">
     <table id="TblAntibiotico" class="table table-bordered table-hover align-content-center">
         <thead class="table-dark">
@@ -44,13 +45,17 @@
     @*<button type="button" class="btn btn-primary" onclick="submitForm()">Enviar Selección</button>*@
 </div>
 <script>
-    //function submitForm() {
-    //    var seleccionados = [];
-    //    var checkboxes = document.querySelectorAll('input[name="antibioticos"]:checked');
-    //    checkboxes.forEach((checkbox) => {
-    //        seleccionados.push(checkbox.value);
-    //    });
+    //$(document).ready(function () {
+    //    // Cuando se hace clic en un checkbox dentro de la columna de interpretación
+    //    $('input[name^="S_"], input[name^="R_"], input[name^="I_"]').on('change', function () {
+    //        // Obtener la fila donde está el checkbox marcado
+    //        var currentRow = $(this).closest('tr');
 
-    //    document.getElementById('seleccionados').innerText = seleccionados.join(", ");
-    //}
+    //        // Desmarcar todos los checkboxes de la columna de interpretación de la misma fila
+    //        currentRow.find('input[name^="S_"], input[name^="R_"], input[name^="I_"]').prop('checked', false);
+
+    //        // Marcar solo el checkbox que fue clicado
+    //        $(this).prop('checked', true);
+    //    });
+    //});
 </script>
