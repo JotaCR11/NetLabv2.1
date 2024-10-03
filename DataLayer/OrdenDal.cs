@@ -3963,7 +3963,7 @@ namespace DataLayer
         public List<ConsultaDatoCitologia> GetListaDatosCitologia(int tipo, DateTime fechaDesde, DateTime fechaHasta, int IdLaboratorioDestino)
         {
             var listaConsultaDatoCitologia = new List<ConsultaDatoCitologia>();
-            var cnn = ConfigurationManager.AppSettings["cnn"]; ;
+            var cnn = ConfigurationManager.AppSettings["cnn"]; 
             using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_DescargaBaseCitologia", conexion))
