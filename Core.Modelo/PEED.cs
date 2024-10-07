@@ -829,6 +829,14 @@ namespace Core.Modelo
 
             [Ignore] 
             public PEEDResultadoCabeceraRam PEEDResultadoCabeceraRam { get; set; }
+            [Ignore]
+            public List<VMPEED.PEEDMecanismo> ListamecanismosEvaluado { get; set; }
+            [Ignore]
+            public List<VMPEED.PEEDMecanismo> ListamecanismosEvaluador { get; set; }
+            [Ignore]
+            public List<VMPEED.Antibiotico> ListaAntibioticoEvaluado { get; set; }
+            [Ignore]
+            public List<VMPEED.Antibiotico> ListaAntibioticoEvaluador { get; set; }
         }
 
     }
@@ -1392,6 +1400,7 @@ namespace Core.Modelo
 
             public DateTime? FechaEdicion { get; set; }
             public int UsuarioEdicion { get; set; }
+            public string resumen { get; set; }
         }
 
         public class PEEDConcordanciaRam

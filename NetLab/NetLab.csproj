@@ -5905,6 +5905,7 @@
     <Content Include="Views\GestionPersonal\Personal\_ExperienciaLaboral.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_GradoInstruccion.cshtml" />
     <Content Include="Views\MuestrasOdkCollect\Index.cshtml" />
+    <Content Include="Views\PEED\RAM\Header.html" />
     <Content Include="Views\ProcesoDesatendido\RegistroPacientes.cshtml" />
     <Content Include="Views\ProtocoloLaboratorio\Protocolo.cshtml" />
     <Content Include="Views\RecepcionMuestraKobo\Index.cshtml" />

@@ -1,8 +1,12 @@
 ﻿@using Core.Modelo;
 @model VMPEED.PEEDMaterialRamVM
+@{
+    ViewData["LabEvaluador"] = ViewBag.LabEvaluador;
+}
 <input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.idMaterialRam" />
 <input type="hidden" id="Respuesta" name="Respuesta" value="" />
 <input type="hidden" id="indxmaterialeditar" name="indxmaterialeditar" value="@Model.Orden" />
+<input type="hidden" id="idespecie" name="idespecie" value="@Model.especie" />
 <div style="clear:both;">
     <fieldset class="default">
         <legend class="default">
@@ -41,6 +45,7 @@
                         <div class="form-group">
                             <label for="txtresumen">Resumen de historia clínica:</label>
                             <input type="text" id="txtresumen" class="form-control" value="@Model.resumen" />
+                            <textarea id="resumen" name="resumen" class="form-control" rows="6" style="font-size:xx-large; resize: none;">@Model.resumen</textarea>
                         </div>
                         <div class="form-group">
                             <label for="txtobservaciones">Observaciones:</label>
@@ -93,6 +98,38 @@
 <script>
     $(document).ready(function () {
         // Cuando el género es seleccionado
+        console.log($('#selectGenero').val());
+        console.log('idEspecie: ' + $('#idespecie').val);
+        var generoInicio = $('#selectGenero').val();
+
+        if (generoInicio > -1) {
+            $.ajax({
+                url: "/PEED/GetEspeciesByGenero",
+                type: "GET",
+                cache: false,
+                data: { generoId: generoInicio },
+                success: function (response) {
+                    $.each(response, function (i, especie) {
+                        $('#selectEspecie').append('<option value="' + especie.Id + '">' + especie.Codigo + '</option>');
+                    });
+                    $('#selectEspecie').val($('#idespecie').val());
+                }
+            });
+            //$.ajax({
+            //    url: "/PEED/GetEspeciesByGeneroEspecie",
+            //    type: "GET",
+            //    cache: false,
+            //    data: { generoId: generoInicio, especieId: $('#idespecie').val() },
+            //    success: function (response) {
+            //        $('#selectEspecie').
+            //        $.each(response, function (i, especie) {
+            //            $('#selectEspecie').append('<option value="' + especie.Id + '">' + especie.Codigo + '</option>');
+            //        });
+            //    }
+            //});
+        }
+
+
         $('#selectGenero').change(function () {
             var generoId = $(this).val();
 
