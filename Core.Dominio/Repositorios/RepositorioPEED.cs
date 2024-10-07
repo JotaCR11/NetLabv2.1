@@ -3032,7 +3032,7 @@ namespace Core.Dominio.Repositorios
             var Listantibioticos = new List<Antibiotico>();
             foreach (var item in db.Query<PEEDAntibiotico>().ToList())
             {
-                Listantibioticos.Add(new Antibiotico { nombreAntibiotico = item.Nombre, valorDD = "", valorCIM = "", interpretacion = "", selected = 1 });
+                Listantibioticos.Add(new Antibiotico { nombreAntibiotico = item.Nombre, valorDD = "", valorCIM = "", interpretacion = "", selected = 0 });
             }
 
             return JsonConvert.SerializeObject(Listantibioticos, Formatting.Indented);
@@ -3069,7 +3069,13 @@ namespace Core.Dominio.Repositorios
                 return db.Single<PEEDPanelLaboratorioMaterialRam>(" where IdPanelLaboratorio = @0 and orden = @1", idPanelLaboratorio, 1);
             }
         }
-
+        public string ObtenerResumenMaterial(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Single<PEEDMaterialRam>(" where idMaterialRam = @0", idMaterial).resumen;
+            }
+        }
         public List<PEEDPanelLaboratorioMaterialRam> ObtenerMaterialesRamEvaluado(int idPanelLaboratorio)
         {
             using (var db = DBContext.GetInstance())
@@ -3088,12 +3094,6 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var f = db.Query<PEEDPanelLaboratorioMaterialRam>()
-                    .Include(x => x.MaterialEvaluador)
-                    .Where(x => x.IdPanelLaboratorioMaterialRam == idPanelLaboratorioMaterial).ToList();
-
-
-
                 return db.Query<PEEDPanelLaboratorioMaterialRam>()
                     .Include(x => x.MaterialEvaluador)
                     .Where(x => x.IdPanelLaboratorioMaterialRam == idPanelLaboratorioMaterial).FirstOrDefault();
@@ -3503,10 +3503,10 @@ namespace Core.Dominio.Repositorios
                     List<VMPEED.Antibiotico> antibioticoEvaluador = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.MaterialEvaluador.Antibiotico);
                     List<VMPEED.PEEDMecanismo> mecanismoEvaluado = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(material.mecanismoResistenciajs);
                     List<VMPEED.PEEDMecanismo> mecanismoEvaluador = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(material.MaterialEvaluador.mecanismoResistencia);
-                    string identificacionEvaluado = generoList.FirstOrDefault(x => x.Id == int.Parse(material.genero)).Glosa;
-                    string identificacionEvaluador = generoList.FirstOrDefault(x => x.Id == int.Parse(material.genero)).Glosa;
-                    string especieEvaluado = ObtenerGeneroEspecie(int.Parse(material.genero)).FirstOrDefault(x => x.Id == int.Parse(material.especie)).Glosa;
-                    string especieEvaluador = ObtenerGeneroEspecie(int.Parse(material.genero)).FirstOrDefault(x => x.Id == int.Parse(material.especie)).Glosa;
+                    string identificacionEvaluado = generoList.FirstOrDefault(x => x.Id == int.Parse(material.genero)).Codigo;
+                    string identificacionEvaluador = generoList.FirstOrDefault(x => x.Id == int.Parse(material.genero)).Codigo;
+                    string especieEvaluado = ObtenerGeneroEspecie(int.Parse(material.genero)).FirstOrDefault(x => x.Id == int.Parse(material.especie)).Codigo;
+                    string especieEvaluador = ObtenerGeneroEspecie(int.Parse(material.genero)).FirstOrDefault(x => x.Id == int.Parse(material.especie)).Codigo;
                     var item = new VM.PEEDResultadosRam
                     {
                         NroCodigo = material.NroCodigo,
@@ -3528,16 +3528,16 @@ namespace Core.Dominio.Repositorios
             resultados.ForEach(material =>
             {
                 //concordancia antibiotico (ca)
-                material.concordanciaAntibiotico = 100;
+                int sumaAntibiotico = 0; // Suma de respuestas acertadas.
+                                         // material.concordanciaAntibiotico = 100;
                 foreach (VMPEED.Antibiotico item in material.antibioticoEvaluador)
                 {
-                    if (!material.antibioticoEvaluado.Any(x => x.nombreAntibiotico == item.nombreAntibiotico))
+                    if (material.antibioticoEvaluado.Any(x => x.nombreAntibiotico == item.nombreAntibiotico))
                     {
-                        material.concordanciaAntibiotico = 0;
-                        break;
+                        sumaAntibiotico = sumaAntibiotico + retornaPuntajeAntibiotico(material.antibioticoEvaluado.Where(x => x.nombreAntibiotico == item.nombreAntibiotico).FirstOrDefault().interpretacion, item.interpretacion);
                     }
                 }
-
+                material.concordanciaAntibiotico = sumaAntibiotico / material.antibioticoEvaluador.Count();
                 //concordancia mecanismo (cm)
                 material.concordanciaMecanismo = 100;
                 foreach (VMPEED.PEEDMecanismo item in material.mecanismoEvaluador)
@@ -3550,7 +3550,8 @@ namespace Core.Dominio.Repositorios
                 }
 
                 //concordancia genero y especie (ge)
-                material.concordanciaGeneroEspecie = material.identificacionEvaluado == material.identificacionEvaluador && material.especieEvaluado == material.especieEvaluador ? 100 : 0;
+                material.concordanciaGeneroEspecie = material.identificacionEvaluado == material.identificacionEvaluador && material.especieEvaluado == material.especieEvaluador ? 100 :
+                material.identificacionEvaluado == material.identificacionEvaluador ? 50 : 0;
             });
             VM.PEEDConcordanciaRam concordancia = new VM.PEEDConcordanciaRam();
             concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;
@@ -3569,6 +3570,30 @@ namespace Core.Dominio.Repositorios
 
             return new Tuple<VM.PEEDConcordanciaRam, List<VM.PEEDResultadosRam>, List<PEEDPanelLaboratorioMaterialRam>>(concordancia, resultados, materiales);
         }
+        private int retornaPuntajeAntibiotico(string respuestaEvaluado, string respuestaEvaluador)
+        {
+            int valorInicial = 100;
+            string valorEvaluado = respuestaEvaluado.Replace("/", "").ToString();
+            if (respuestaEvaluador.Contains(valorEvaluado))
+            {
+                valorInicial = valorInicial - 0;
+            }
+            //Restar -25 si cumple con las condiciones 
+            else if ((valorEvaluado == "S" && respuestaEvaluador.Contains("I")) || (valorEvaluado == "R" && respuestaEvaluador.Contains("I")) || (valorEvaluado == "I" && respuestaEvaluador.Contains("S")) || (valorEvaluado == "I" && respuestaEvaluador.Contains("R")))
+            {
+                valorInicial = valorInicial - 25;
+            }
+            //Restar -50 si cumple con las condiciones 
+            else if (respuestaEvaluador.Contains("S") && valorEvaluado == "R")
+            {
+                valorInicial = valorInicial - 50;
+            }
+            else if (respuestaEvaluador.Contains("R") && valorEvaluado == "S")
+            {
+                valorInicial = valorInicial - 100;
+            }
+            return valorInicial;
+        }
         public PEEDResultadoCabeceraRam ObtenerResultadosRam(int idPanelLaboratorio)
         {
             var resultado = new PEEDResultadoCabeceraRam();
@@ -3583,6 +3608,13 @@ namespace Core.Dominio.Repositorios
                 {
                     resultado = items.First();
                     resultado.Lista = db.Fetch<PEEDResultadosListaRam>().Where(x => x.IdCabeceraRam == resultado.IdCabeceraRam && x.Estado == 1).ToList();
+                    resultado.Lista.ForEach(x =>
+                    {
+                        x.ListaAntibioticoEvaluado = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(x.AntibioticoEvaluado);
+                        x.ListaAntibioticoEvaluador = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(x.AntibioticoEvaluador);
+                        x.ListamecanismosEvaluado = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(x.MecanismoEvaluado);
+                        x.ListamecanismosEvaluador = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(x.MecanismoEvaluador);
+                    });
                 }
             }
 
@@ -3623,13 +3655,17 @@ namespace Core.Dominio.Repositorios
                 {
                     Orden = i + 1,
                     NroCodigo = item3.NroCodigo,
-                    
-                    IdentificacionEvaluado = item2.identificacionEvaluado,
-                    IdentificacionEvaluador = item2.identificacionEvaluador,
+
+                    IdentificacionEvaluado = item2.identificacionEvaluado + '-' + item2.especieEvaluado,
+                    IdentificacionEvaluador = item2.identificacionEvaluador + '-' + item2.especieEvaluador,
                     AntibioticoEvaluado = JsonConvert.SerializeObject(item2.antibioticoEvaluado),
                     AntibioticoEvaluador = JsonConvert.SerializeObject(item2.antibioticoEvaluador),
                     MecanismoEvaluado = JsonConvert.SerializeObject(item2.mecanismoEvaluado),
                     MecanismoEvaluador = JsonConvert.SerializeObject(item2.mecanismoEvaluador),
+                    ListaAntibioticoEvaluado = item2.antibioticoEvaluado,
+                    ListaAntibioticoEvaluador = item2.antibioticoEvaluador,
+                    ListamecanismosEvaluado = item2.mecanismoEvaluado,
+                    ListamecanismosEvaluador = item2.mecanismoEvaluador,
                     Estado = 1
                 });
             }
