@@ -6486,7 +6486,6 @@
     <Content Include="Views\Encuesta\ConfiguraPregunta.cshtml" />
     <Content Include="Views\Encuesta\ProgramacionUsuario.cshtml" />
     <Content Include="Views\Encuesta\Reportes.cshtml" />
-    <Content Include="Views\RecpecionRom\Index.cshtml" />
     <Content Include="Views\PEED\RAM\_MaterialesRam.cshtml" />
     <Content Include="Views\PEED\RAM\_Editar_MaterialRam.cshtml" />
     <Content Include="Views\PEED\RAM\_Antibioticos.cshtml" />
