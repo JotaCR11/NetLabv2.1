@@ -133,5 +133,6 @@ namespace Core.Dominio.Interfaces
         void FinalizarPanelEvaluadoRam(int IdPanelLaboratorio, int usuarioFinalizacion, DateTime? fecharecepcionpanel);
         Tuple<VM.PEEDConcordanciaRam,List<VM.PEEDResultadosRam>, List<PEEDPanelLaboratorioMaterialRam>> ObtenerResultadosPanelRam(int idPanelLaboratorio);
         PEEDResultadoCabeceraRam ObtenerResultadosRam(int idPanelLaboratorio);
+        string ObtenerResumenMaterial(int idMaterial);
     }
 }
