@@ -40,17 +40,17 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <input type="text" disabled id="txtOtros" class="form-control" value="@Model.otros" placeholder="Introduce la nuevo tipo de identificación." required />
+                            <input type="text" disabled id="txtOtros" class="form-control" value="@Model.otros" placeholder="Introduce la nuevo tipo de identificación." />
                         </div>
                         <div class="form-group">
                             <label for="txtresumen">Resumen de historia clínica:</label>
-                            <input type="text" id="txtresumen" class="form-control" value="@Model.resumen" />
+                            @*<input type="text" id="txtresumen" class="form-control" value="@Model.resumen" />*@
                             <textarea id="resumen" name="resumen" class="form-control" rows="6" style="font-size:xx-large; resize: none;">@Model.resumen</textarea>
                         </div>
-                        <div class="form-group">
+                        @*<div class="form-group">
                             <label for="txtobservaciones">Observaciones:</label>
                             <input type="text" id="txtobservaciones" class="form-control" value="@Model.observaciones" />
-                        </div>
+                        </div>*@
                         <div class="form-group">
                             <label for="txtGenero">Género:</label>
                             @Html.DropDownList("Genero", new SelectList(ViewBag.Generos, "Id", "Codigo"), "Seleccionar Género", new { @id = "selectGenero", @class = "form-control" })
@@ -101,7 +101,15 @@
         console.log($('#selectGenero').val());
         console.log('idEspecie: ' + $('#idespecie').val);
         var generoInicio = $('#selectGenero').val();
+        var tipoIdentificacionAutomatizada = $('#ddltipoIdentificacionAutomatizada').val();
+        
 
+        if (tipoIdentificacionAutomatizada > 0) {
+            $('#ddltipoIdentificacionAutomatizada').prop('disabled', false);
+        }
+        if (tipoIdentificacionAutomatizada == 5) {
+            $('#txtOtros').prop('disabled', false);
+        }
         if (generoInicio > -1) {
             $.ajax({
                 url: "/PEED/GetEspeciesByGenero",
@@ -115,21 +123,7 @@
                     $('#selectEspecie').val($('#idespecie').val());
                 }
             });
-            //$.ajax({
-            //    url: "/PEED/GetEspeciesByGeneroEspecie",
-            //    type: "GET",
-            //    cache: false,
-            //    data: { generoId: generoInicio, especieId: $('#idespecie').val() },
-            //    success: function (response) {
-            //        $('#selectEspecie').
-            //        $.each(response, function (i, especie) {
-            //            $('#selectEspecie').append('<option value="' + especie.Id + '">' + especie.Codigo + '</option>');
-            //        });
-            //    }
-            //});
         }
-
-
         $('#selectGenero').change(function () {
             var generoId = $(this).val();
 

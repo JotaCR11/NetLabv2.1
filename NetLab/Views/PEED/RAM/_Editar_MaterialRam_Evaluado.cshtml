@@ -45,7 +45,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <input type="text" disabled id="txtOtrosEval" class="form-control" value="@Model.otros" placeholder="Observaciones." required />
+                            <input type="text" disabled id="txtOtrosEval" class="form-control" value="@Model.otroTipoIdentiicacion" placeholder="Otros Tipo de Identificacion." required />
                         </div>
                         <div class="form-group">
                             <label for="txtGenero">Género:</label>
@@ -123,6 +123,15 @@
         console.log($('#selectGenero').val());
         console.log('idEspecie: ' + $('#idespecie').val);
         var generoInicio = $('#selectGeneroEval').val();
+        var tipoIdentificacionAutomatizada = $('#ddltipoIdentificacionAutomatizada').val();
+
+
+        if (tipoIdentificacionAutomatizada > 0) {
+            $('#ddltipoIdentificacionAutomatizada').prop('disabled', false);
+        }
+        if (tipoIdentificacionAutomatizada == 5) {
+            $('#txtOtros').prop('disabled', false);
+        }
 
         if (generoInicio > -1) {
             $.ajax({

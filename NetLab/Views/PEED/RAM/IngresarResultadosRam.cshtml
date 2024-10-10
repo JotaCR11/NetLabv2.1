@@ -229,7 +229,7 @@
                         observaciones: $("#txtobservacionesEval").val(),
                         Antibiotico:  JSON.stringify(antibioticosSeleccionados),
                         mecanismoResistencia: "",
-                        mecanismoResistenciajs: JSON.stringify(mecanismosSeleccionados)
+                        mecanismoResistenciajs: JSON.stringify(mecanismosSeleccionados)                        
                     },
                     success: function (response) {
                         $("#divmateriales").html(response);
