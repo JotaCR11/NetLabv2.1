@@ -1000,11 +1000,12 @@
                         Orden: $("#indxmaterialeditar").val(),
                         especie: $("#selectEspecie").val(),
                         genero: $("#selectGenero").val(),
-                        resumen: $("#txtresumen").val(),
+                        resumen: $("#resumen").val(),
                         identificacionBioquimica: $("#ddltipoIdentificacionAutomatizada").val(),
                         observaciones: $("#txtobservaciones").val(),
                         Antibiotico: jsonResult,
-                        mecanismoResistencia: JSON.stringify(mecanismosSeleccionados)
+                        mecanismoResistencia: JSON.stringify(mecanismosSeleccionados),
+                        otroTipoIdentiicacion: $("#txtOtros").val()
                     },
                     success: function (response) {
                         $("#divmateriales").html(response);

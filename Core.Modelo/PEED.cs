@@ -670,6 +670,8 @@ namespace Core.Modelo
             public string identificacionBioquimica { get; set; }
             public string observaciones { get; set; }
             public int estado { get; set; }
+            public int tipoIdentificacionAutomatizada { get; set; }
+            public string otroTipoIdentiicacion { get; set; }
             //public DateTime? FechaRegistro { get; set; }
             //public int UsuarioRegistro { get; set; }
 
@@ -752,6 +754,13 @@ namespace Core.Modelo
             public string Antibiotico { get; set; }
             public string mecanismoResistencia { get; set; }
             public string mecanismoResistenciajs { get; set; }
+
+            public int tipoIdentificacionAutomatizada { get; set; }
+
+            public string otroTipoIdentiicacion { get; set; }
+
+            public string observaciones { get; set; }
+
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
             public DateTime? FechaRegistro { get; set; }
@@ -761,12 +770,7 @@ namespace Core.Modelo
             public int UsuarioEdicion { get; set; }
             [Ignore]
             public string resumen { get; set; }
-            [Ignore]
-            public int tipoIdentificacionAutomatizada { get; set; }
-            [Ignore]
-            public string otros { get; set; }
-            [Ignore]
-            public string observaciones { get; set; }
+           
             [Ignore]
             public List<VMPEED.PEEDMecanismo> mecanismos { get; set; }
             [Ignore]
@@ -1401,6 +1405,7 @@ namespace Core.Modelo
             public DateTime? FechaEdicion { get; set; }
             public int UsuarioEdicion { get; set; }
             public string resumen { get; set; }
+            public string IdentificacionBiquimica { get; set; }
         }
 
         public class PEEDConcordanciaRam

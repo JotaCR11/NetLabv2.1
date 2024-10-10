@@ -1557,10 +1557,16 @@ namespace NetLab.Controllers
 
             var listaVM = new List<VMPEED.PEEDMaterialRamVM>();
 
+            List<IdentificacionBioquimica> listaIdentificaciones = Enum.GetValues(typeof(IdentificacionBioquimica))
+                                                                  .Cast<IdentificacionBioquimica>()
+                                                                  .ToList();
+
             lista.ForEach(x =>
             {
+                IdentificacionBioquimica valor = (IdentificacionBioquimica)int.Parse(x.identificacionBioquimica);
                 var m = new VMPEED.PEEDMaterialRamVM()
                 {
+
                     idMaterialRam = x.IdMaterialRam,
                     idPanel = x.IdPanel,
                     NroCodigo = x.NroCodigo,
@@ -1572,7 +1578,7 @@ namespace NetLab.Controllers
                     mecanismos = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(x.mecanismoResistencia),
                     resumen = x.resumen,
                     observaciones = x.observaciones,
-                    identificacionBioquimica = x.identificacionBioquimica,
+                    identificacionBioquimica = valor.ToString(),
                     EspecieGenero = retornaEspecioGenero(x.especie, x.genero)
                 };
                 listaVM.Add(m);
@@ -1604,13 +1610,15 @@ namespace NetLab.Controllers
                 antibiotico = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.Antibiotico),
                 mecanismoResistencia = material.mecanismoResistencia,
                 tipoIdentificacion = material.tipoIdentificacion,
+                tipoIdentificacionAutomatizada = int.Parse(material.identificacionBioquimica),
                 especie = material.especie,
                 genero = material.genero,
                 mecanismos = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(material.mecanismoResistencia),
                 resumen = material.resumen,
                 observaciones = material.observaciones,
                 identificacionBioquimica = material.identificacionBioquimica,
-                EspecieGenero = retornaEspecioGenero(material.especie, material.genero)
+                EspecieGenero = retornaEspecioGenero(material.especie, material.genero),
+                otros = material.otroTipoIdentiicacion
             };
 
             return PartialView("_Editar_MaterialRam", m);
@@ -1648,7 +1656,9 @@ namespace NetLab.Controllers
                 resumen = material.resumen,
                 observaciones = material.observaciones,
                 identificacionBioquimica = material.identificacionBioquimica,
-                EspecieGenero = retornaEspecioGenero(material.especie, material.genero)
+                EspecieGenero = retornaEspecioGenero(material.especie, material.genero),
+                tipoIdentificacionAutomatizada = int.Parse(material.identificacionBioquimica),
+                otros = material.otroTipoIdentiicacion
             };
             //material.Version = version;
             return PartialView("_Editar_MaterialRam", m);
@@ -1657,6 +1667,7 @@ namespace NetLab.Controllers
         {
             var material = _repoPEED.ObtenerMaterialPorIdRam(idMaterial);
             //material.Version = version;
+            ViewBag.LabEvaluador = EstablecimientoSeleccionado.CodigoUnico;
 
             ViewBag.Generos = _repoPEED.ObtenerGenero();
 
@@ -1668,13 +1679,15 @@ namespace NetLab.Controllers
                 antibiotico = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.Antibiotico),
                 mecanismoResistencia = material.mecanismoResistencia,
                 tipoIdentificacion = material.tipoIdentificacion,
+                tipoIdentificacionAutomatizada = int.Parse(material.identificacionBioquimica),
                 especie = material.especie,
                 genero = material.genero,
                 mecanismos = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(material.mecanismoResistencia),
                 resumen = material.resumen,
                 observaciones = material.observaciones,
                 identificacionBioquimica = material.identificacionBioquimica,
-                EspecieGenero = retornaEspecioGenero(material.especie, material.genero)
+                EspecieGenero = retornaEspecioGenero(material.especie, material.genero),
+                otros = material.otroTipoIdentiicacion
             };
             return PartialView("_Editar_MaterialRam", m);
         }
@@ -1741,9 +1754,11 @@ namespace NetLab.Controllers
             var listaVM = new List<VMPEED.PEEDPanelLaboratorioMaterialRamVM>();
 
             ViewBag.Generos = _repoPEED.ObtenerGenero();
+            ViewBag.LabEvaluador = EstablecimientoSeleccionado.CodigoUnico;
 
             lista.ForEach(x =>
             {
+                IdentificacionBioquimica valor = (IdentificacionBioquimica)x.tipoIdentificacionAutomatizada;
                 var m = new VMPEED.PEEDPanelLaboratorioMaterialRamVM()
                 {
                     IdPanelLaboratorioMaterialRam = x.IdPanelLaboratorioMaterialRam,
@@ -1755,7 +1770,8 @@ namespace NetLab.Controllers
                     antibiotico = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(x.Antibiotico),
                     mecanismoResistencia = string.IsNullOrWhiteSpace(x.mecanismoResistenciajs) ? null : JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(x.mecanismoResistenciajs),
                     tipoIdentificacion = x.tipoIdentificacion,
-                    EspecieGenero = retornaEspecioGenero(x.especie == "-1" ? "" : x.especie, x.genero == "-1" ? "" : x.genero)
+                    EspecieGenero = retornaEspecioGenero(x.especie == "-1" ? "" : x.especie, x.genero == "-1" ? "" : x.genero),
+                    IdentificacionBiquimica = valor.ToString()
                 };
                 listaVM.Add(m);
             });

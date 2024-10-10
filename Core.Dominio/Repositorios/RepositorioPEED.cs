@@ -255,7 +255,7 @@ namespace Core.Dominio.Repositorios
                     case 24092:
                         List<PEEDMaterialRam> material = new List<PEEDMaterialRam>();
                         //
-                        for (int i = 1; i <= 5; i++)
+                        for (int i = 19; i <= 23; i++)//revisar para que sea autoamtico
                         {
 
                             material.Add(new PEEDMaterialRam
@@ -2838,7 +2838,7 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 //var antibioticos = ConfigurationManager.AppSettings["Antibioticos"].ToString().Split(',');
-                var Listantibioticos = new List<Antibiotico>();
+                //var Listantibioticos = new List<Antibiotico>();
 
                 var dbmaterial = db.SingleById<PEEDMaterialRam>(materialRam.IdMaterialRam);
 
@@ -2868,6 +2868,9 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.observaciones = materialRam.observaciones;
                 dbmaterial.identificacionBioquimica = materialRam.identificacionBioquimica;
 
+                dbmaterial.otroTipoIdentiicacion = materialRam.otroTipoIdentiicacion;
+                
+                
                 db.Update(dbmaterial);
             }
         }
@@ -2994,7 +2997,8 @@ namespace Core.Dominio.Repositorios
                         Orden = i,
                         especie = "-1",
                         genero = "-1",
-                        tipoIdentificacion = -1,
+                        tipoIdentificacion = -1,                       
+
                         Antibiotico = materialesEvaluador.Any(x => x.Orden == i) ? AntibioticoInicialEvaluado(materialesEvaluador.First(x => x.Orden == i).Antibiotico) :
                         AntibioticoInicial(db),
                         mecanismoResistenciajs = MecanismoInicial(db)
@@ -3110,6 +3114,9 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.genero = material.genero;
                 dbmaterial.Antibiotico = material.Antibiotico;
                 dbmaterial.mecanismoResistenciajs = material.mecanismoResistenciajs;
+                dbmaterial.tipoIdentificacionAutomatizada = material.tipoIdentificacionAutomatizada;
+                dbmaterial.otroTipoIdentiicacion = material.otroTipoIdentiicacion;
+                dbmaterial.observaciones = material.observaciones;
 
                 db.Update(dbmaterial);
             }

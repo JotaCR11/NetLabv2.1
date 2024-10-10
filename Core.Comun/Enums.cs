@@ -74,5 +74,15 @@ namespace Core.Comun
             GAPDH = 2,
             Exogeno = 3
         }
+        public enum IdentificacionBioquimica
+        {
+            Seleccionar = -1,
+            Vitek = 0,
+            Microscan = 1,
+            Phoenix = 2,
+            Api = 3,
+            Cristal = 4,
+            Otro = 5,
+        }
     }
 }
