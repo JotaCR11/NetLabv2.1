@@ -458,19 +458,7 @@ namespace Core.Dominio.Repositorios
             //si no es administrador del tipo de peec, SOLO mostrar como laboratorio evaluado = establecimientoSeleccionado
             var admin = permisos.Any(x => x.IdUsuario == usuarioLogueado && x.Peec == tipopeec && x.Administrador);
             var eessAdmin = permisos.Where(x => x.IdUsuario == usuarioLogueado && x.Administrador).Select(x => x.IdEstablecimiento).ToList();
-            //if (tipopeec == 1)//malaria
-            //{
-
-            //}
-            //else if(tipopeec == 3)//covid
-            //{
-
-            //}
-            //var listaPecc = permisos.Where(x => x.IdUsuario == usuarioLogueado && x.IdEstablecimiento == idEstablecimientoSeleccionado).ToList();
-            //var listaEESS = permisos.Where(x => x.IdUsuario == usuarioLogueado).Select(x => x.IdEstablecimiento).ToList();
-
-            //if (listaPecc.Any())
-            //{
+            
             using (var db = DBContext.GetInstance())
             {
                 if (usuarioLogueado == 3725)//ops - solo ver evaluaciones internacionales
@@ -3511,9 +3499,9 @@ namespace Core.Dominio.Repositorios
                     List<VMPEED.PEEDMecanismo> mecanismoEvaluado = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(material.mecanismoResistenciajs);
                     List<VMPEED.PEEDMecanismo> mecanismoEvaluador = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(material.MaterialEvaluador.mecanismoResistencia);
                     string identificacionEvaluado = generoList.FirstOrDefault(x => x.Id == int.Parse(material.genero)).Codigo;
-                    string identificacionEvaluador = generoList.FirstOrDefault(x => x.Id == int.Parse(material.genero)).Codigo;
+                    string identificacionEvaluador = generoList.FirstOrDefault(x => x.Id == int.Parse(material.MaterialEvaluador.genero)).Codigo;
                     string especieEvaluado = ObtenerGeneroEspecie(int.Parse(material.genero)).FirstOrDefault(x => x.Id == int.Parse(material.especie)).Codigo;
-                    string especieEvaluador = ObtenerGeneroEspecie(int.Parse(material.genero)).FirstOrDefault(x => x.Id == int.Parse(material.especie)).Codigo;
+                    string especieEvaluador = ObtenerGeneroEspecie(int.Parse(material.MaterialEvaluador.genero)).FirstOrDefault(x => x.Id == int.Parse(material.MaterialEvaluador.especie)).Codigo;
                     var item = new VM.PEEDResultadosRam
                     {
                         NroCodigo = material.NroCodigo,
@@ -3547,12 +3535,30 @@ namespace Core.Dominio.Repositorios
                 material.concordanciaAntibiotico = sumaAntibiotico / material.antibioticoEvaluador.Count();
                 //concordancia mecanismo (cm)
                 material.concordanciaMecanismo = 100;
+                int sumaMecanismo = 0;
                 foreach (VMPEED.PEEDMecanismo item in material.mecanismoEvaluador)
                 {
-                    if (!material.mecanismoEvaluado.Any(x => x.Glosa == item.Glosa))
+                    if (material.mecanismoEvaluado.Any(x => x.Glosa == item.Glosa))
                     {
-                        material.concordanciaMecanismo = 0;
-                        break;
+                        sumaMecanismo = sumaMecanismo + 1;
+                    }
+                }
+
+                if (sumaMecanismo == 0)
+                {
+                    material.concordanciaMecanismo = 0;
+                }
+                else
+                {
+                    int errores = 0;
+                    errores = sumaMecanismo - material.mecanismoEvaluador.Count();
+                    if (errores == 1)
+                    {
+                        material.concordanciaMecanismo = 75;
+                    }
+                    if (errores >= 2)
+                    {
+                        material.concordanciaMecanismo = 50;
                     }
                 }
 
