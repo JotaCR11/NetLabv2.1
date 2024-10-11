@@ -34,7 +34,9 @@
                         </div>
                         <div class="form-group">
                             <label for="ddltipoIdentificacionAutomatizadaEval">Identificación Bioquímica:</label>
-                            <select id="ddltipoIdentificacionAutomatizadaEval" class="form-control" disabled>
+
+                            @Html.DropDownList("ddltipoIdentificacionAutomatizadaEval", ViewBag.ListaIdentificaciones as SelectList, new { @id = "ddltipoIdentificacionAutomatizadaEval", @class = "form-control", @required = "required", @disabled = "disabled" })
+                            @*<select id="ddltipoIdentificacionAutomatizadaEval" class="form-control" disabled>
                                 <option value="-1" @(Model.tipoIdentificacionAutomatizada == -1 ? "selected" : "")>Seleccionar</option>
                                 <option value="0" @(Model.tipoIdentificacionAutomatizada == 0 ? "selected" : "")>Vitek</option>
                                 <option value="1" @(Model.tipoIdentificacionAutomatizada == 1 ? "selected" : "")>Microscan</option>
@@ -42,7 +44,8 @@
                                 <option value="3" @(Model.tipoIdentificacionAutomatizada == 3 ? "selected" : "")>Api</option>
                                 <option value="4" @(Model.tipoIdentificacionAutomatizada == 4 ? "selected" : "")>Cristal</option>
                                 <option value="5" @(Model.tipoIdentificacionAutomatizada == 5 ? "selected" : "")>Otro</option>
-                            </select>
+                                <option value="6" @(Model.tipoIdentificacionAutomatizada == 6 ? "selected" : "")>Convencional</option>
+                            </select>*@
                         </div>
                         <div class="form-group">
                             <input type="text" disabled id="txtOtrosEval" class="form-control" value="@Model.otroTipoIdentiicacion" placeholder="Otros Tipo de Identificacion." required />
@@ -123,15 +126,16 @@
         console.log($('#selectGenero').val());
         console.log('idEspecie: ' + $('#idespecie').val);
         var generoInicio = $('#selectGeneroEval').val();
+        $('#ddltipoIdentificacionAutomatizadaEval').val("-1");
         var tipoIdentificacionAutomatizada = $('#ddltipoIdentificacionAutomatizada').val();
 
 
         if (tipoIdentificacionAutomatizada > 0) {
             $('#ddltipoIdentificacionAutomatizada').prop('disabled', false);
         }
-        if (tipoIdentificacionAutomatizada == 5) {
-            $('#txtOtros').prop('disabled', false);
-        }
+        //if (tipoIdentificacionAutomatizada == 5) {
+        //    $('#txtOtros').prop('disabled', false);
+        //}
 
         if (generoInicio > -1) {
             $.ajax({
@@ -174,19 +178,35 @@
         });
         $('#ddltipoIdentificacionEval').change(function () {
             debugger;
-            if ($(this).val() == 0 || $(this).val() == 2) {
-                // Habilitar el select si se selecciona alguna opción
-                $('#ddltipoIdentificacionAutomatizadaEval').prop('disabled', false);
-            } else {
-                // Deshabilitar el select si no hay opción seleccionada
-                $('#ddltipoIdentificacionAutomatizadaEval').prop('disabled', true);
+            //$('#ddltipoIdentificacionAutomatizadaEval').prop('disabled', false);
+            //if ($(this).val() == 0 || $(this).val() == 2) {
+            //    // Habilitar el select si se selecciona alguna opción
+            //    $('#ddlIdentificacionManual').html('<option value="3">API</option><option value="6">Convencional</option>');
+            //} else {
+            //    $('#ddlIdentificacionManual').html('<option value="0">Vitek</option><option value="1">Microscan</option> <option value="2">Phoenix</option><option value="4">Cristal</option>');
+            //}
+            //$('#ddltipoIdentificacionAutomatizadaEval').val("-1");
+            var selectedValue = $(this).val();
+            if (selectedValue === "Manual") {
+                $('#ddlIdentificacionManual option').each(function () {
+                    var text = $(this).text();
+
+                    // Habilitar solo las opciones "API" y "Convencional"
+                    if (text === "API" || text === "Convencional") {
+                        $(this).prop('disabled', false);  // Habilitar
+                    } else {
+                        $(this).prop('disabled', true);   // Deshabilitar
+                    }
+                });
             }
-            $('#ddltipoIdentificacionAutomatizadaEval').val("-1");
+            else {
+                $('#ddlIdentificacionManual option').prop('disabled', false);
+            }
 
         });
         $('#ddltipoIdentificacionAutomatizadaEval').change(function () {
             debugger;
-            if ($(this).val() == 5) {
+            if ($(this).val() == 5 || $(this).val() == 6 || $(this).val() == 3) {
                 // Habilitar el select si se selecciona alguna opción
                 $('#txtOtrosEval').prop('disabled', false);
             } else {

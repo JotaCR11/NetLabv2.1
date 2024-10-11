@@ -3563,8 +3563,16 @@ namespace Core.Dominio.Repositorios
                 }
 
                 //concordancia genero y especie (ge)
+                //baumani y baumani complex 
+                if ((material.identificacionEvaluado.Contains("baumannii complex") && material.identificacionEvaluador.Contains("baumannii")) ||
+                    (material.identificacionEvaluador.Contains("baumannii complex") && material.identificacionEvaluado.Contains("baumannii")))
+                {
+                    material.concordanciaGeneroEspecie = 100;
+                }
+
                 material.concordanciaGeneroEspecie = material.identificacionEvaluado == material.identificacionEvaluador && material.especieEvaluado == material.especieEvaluador ? 100 :
                 material.identificacionEvaluado == material.identificacionEvaluador ? 50 : 0;
+
             });
             VM.PEEDConcordanciaRam concordancia = new VM.PEEDConcordanciaRam();
             concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;
