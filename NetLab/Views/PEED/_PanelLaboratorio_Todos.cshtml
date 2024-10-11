@@ -510,7 +510,6 @@ else if (ViewBag.TipoPeec == 4)
                         <th>Ordenamiento</th>
                         <th>Laboratorio Evaluado</th>
                         <th>Acciones</th>
-                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -531,16 +530,16 @@ else if (ViewBag.TipoPeec == 4)
                                     <td>
                                         @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
                                         {
-                                            @Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })
-                                            @Html.ActionLink(" ", "DescargarReporte", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
-                                            @Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
+                                            @*@Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })*@
+                                            @Html.ActionLink(" ", "DescargarReporteRam", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                                            @*@Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })*@
                                         }
                                         else
                                         {
                                             @Html.ActionLink(" ", "EliminarAsignacionPanelLaboratorio", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio, idPanel = item.IdPanel, tipopeec = tipopeec }, new { @class = "btn fa fa-trash eliminarasignacion", @title = "Eliminar Asignación", data_panellaboratorioid = item.IdPanelLaboratorio, data_tipopeec = tipopeec })
                                         }
                                     </td>
-                                    <td>
+                                    @*<td>
                                         @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
                                         {
                                             @Html.ActionLink(" ", "SeeResultsReport", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "See Results" })
@@ -551,7 +550,7 @@ else if (ViewBag.TipoPeec == 4)
                                         {
                                             @Html.ActionLink(" ", "EliminarAsignacionPanelLaboratorio", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio, idPanel = item.IdPanel, tipopeec = tipopeec }, new { @class = "btn fa fa-trash eliminarasignacion", @title = "Remove Panel Assignment", data_panellaboratorioid = item.IdPanelLaboratorio, data_tipopeec = tipopeec })
                                         }
-                                    </td>
+                                    </td>*@
                                 </tr>
                             }
                         }
