@@ -3706,6 +3706,9 @@ namespace Core.Dominio.Repositorios
                     ListaAntibioticoEvaluador = item2.antibioticoEvaluador,
                     ListamecanismosEvaluado = item2.mecanismoEvaluado,
                     ListamecanismosEvaluador = item2.mecanismoEvaluador,
+                    concordanciaGeneroEspecie = item2.concordanciaGeneroEspecie.ToString(),
+                    concordanciaAntibiotico = item2.concordanciaAntibiotico.ToString(),
+                    concordanciaMecanismo = item2.concordanciaMecanismo.ToString(),
                     Estado = 1
                 });
             }
