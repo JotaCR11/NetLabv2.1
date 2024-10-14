@@ -1573,8 +1573,8 @@ $('body').on('click', '#btnHistorialPaciente', function (e) {
 function validaRegistroHepatitisINS() {
     debugger;
     var salida = -1;
-    var EvaluacionHB = $('#valueDato10056891252').val();
-    var ControlHB = $('#valueDato10056891253').val();
+    var EvaluacionHB = $('#valueDato10056891314').val(); //1252 QA
+    var ControlHB = $('#valueDato10056891315').val(); //1253
     var DCObligatorio = $('#DCObligatorio').val();
     /*
      * DCObligatorio: 4. No existe elisas Hepatitis B
@@ -1598,8 +1598,8 @@ function validaRegistroHepatitisINS() {
         }
     }
 
-    var EvaluacionHC = $('#valueDato10056901254').val();
-    var ControlHC = $('#valueDato10056901255').val();
+    var EvaluacionHC = $('#valueDato10056901316').val(); //1254
+    var ControlHC = $('#valueDato10056901317').val(); //1255
 
     if (DCObligatorio == 6 || DCObligatorio == 8) {
         if (EvaluacionHC == ControlHC) {
