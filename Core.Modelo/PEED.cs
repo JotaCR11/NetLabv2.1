@@ -825,6 +825,9 @@ namespace Core.Modelo
             public string IdentificacionEvaluador { get; set; }
             public string AntibioticoEvaluador { get; set; }
             public string MecanismoEvaluador { get; set; }
+            public string concordanciaGeneroEspecie { get; set; }
+            public string concordanciaAntibiotico { get; set; }
+            public string concordanciaMecanismo { get; set; }
             public int Estado { get; set; }
             [Ignore]
             public string IdentificacionPc { get; set; }
