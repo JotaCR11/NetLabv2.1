@@ -3105,6 +3105,7 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.tipoIdentificacionAutomatizada = material.tipoIdentificacionAutomatizada;
                 dbmaterial.otroTipoIdentiicacion = material.otroTipoIdentiicacion;
                 dbmaterial.observaciones = material.observaciones;
+                dbmaterial.FechaRegistroEvaluado = material.FechaRegistroEvaluado;
 
                 db.Update(dbmaterial);
             }
@@ -3522,45 +3523,6 @@ namespace Core.Dominio.Repositorios
             //Concordancia
             resultados.ForEach(material =>
             {
-                //concordancia antibiotico (ca)
-                int sumaAntibiotico = 0; // Suma de respuestas acertadas.
-                                         // material.concordanciaAntibiotico = 100;
-                foreach (VMPEED.Antibiotico item in material.antibioticoEvaluador)
-                {
-                    if (material.antibioticoEvaluado.Any(x => x.nombreAntibiotico == item.nombreAntibiotico))
-                    {
-                        sumaAntibiotico = sumaAntibiotico + retornaPuntajeAntibiotico(material.antibioticoEvaluado.Where(x => x.nombreAntibiotico == item.nombreAntibiotico).FirstOrDefault().interpretacion, item.interpretacion);
-                    }
-                }
-                material.concordanciaAntibiotico = sumaAntibiotico / material.antibioticoEvaluador.Count();
-                //concordancia mecanismo (cm)
-                material.concordanciaMecanismo = 100;
-                int sumaMecanismo = 0;
-                foreach (VMPEED.PEEDMecanismo item in material.mecanismoEvaluador)
-                {
-                    if (material.mecanismoEvaluado.Any(x => x.Glosa == item.Glosa))
-                    {
-                        sumaMecanismo = sumaMecanismo + 1;
-                    }
-                }
-
-                if (sumaMecanismo == 0)
-                {
-                    material.concordanciaMecanismo = 0;
-                }
-                else
-                {
-                    int errores = 0;
-                    errores = sumaMecanismo - material.mecanismoEvaluador.Count();
-                    if (errores == 1)
-                    {
-                        material.concordanciaMecanismo = 75;
-                    }
-                    if (errores >= 2)
-                    {
-                        material.concordanciaMecanismo = 50;
-                    }
-                }
 
                 //concordancia genero y especie (ge)
                 //baumani y baumani complex 
@@ -3573,6 +3535,53 @@ namespace Core.Dominio.Repositorios
                 material.concordanciaGeneroEspecie = material.identificacionEvaluado == material.identificacionEvaluador && material.especieEvaluado == material.especieEvaluador ? 100 :
                 material.identificacionEvaluado == material.identificacionEvaluador ? 50 : 0;
 
+                if (material.concordanciaGeneroEspecie == 0)
+                {
+                    material.concordanciaAntibiotico = 0;
+                    material.concordanciaMecanismo = 0;
+                }
+                else
+                {
+                    //concordancia antibiotico (ca)
+                    int sumaAntibiotico = 0; // Suma de respuestas acertadas.
+                                             // material.concordanciaAntibiotico = 100;
+                    foreach (VMPEED.Antibiotico item in material.antibioticoEvaluador)
+                    {
+                        if (material.antibioticoEvaluado.Any(x => x.nombreAntibiotico == item.nombreAntibiotico))
+                        {
+                            sumaAntibiotico = sumaAntibiotico + retornaPuntajeAntibiotico(material.antibioticoEvaluado.Where(x => x.nombreAntibiotico == item.nombreAntibiotico).FirstOrDefault().interpretacion, item.interpretacion);
+                        }
+                    }
+                    material.concordanciaAntibiotico = sumaAntibiotico / material.antibioticoEvaluador.Count();
+                    //concordancia mecanismo (cm)
+                    material.concordanciaMecanismo = 100;
+                    int sumaMecanismo = 0;
+                    foreach (VMPEED.PEEDMecanismo item in material.mecanismoEvaluador)
+                    {
+                        if (material.mecanismoEvaluado.Any(x => x.Glosa == item.Glosa))
+                        {
+                            sumaMecanismo = sumaMecanismo + 1;
+                        }
+                    }
+
+                    if (sumaMecanismo == 0)
+                    {
+                        material.concordanciaMecanismo = 0;
+                    }
+                    else
+                    {
+                        int errores = 0;
+                        errores = sumaMecanismo - material.mecanismoEvaluador.Count();
+                        if (errores == 1)
+                        {
+                            material.concordanciaMecanismo = 75;
+                        }
+                        if (errores >= 2)
+                        {
+                            material.concordanciaMecanismo = 50;
+                        }
+                    }
+                }
             });
             VM.PEEDConcordanciaRam concordancia = new VM.PEEDConcordanciaRam();
             concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;

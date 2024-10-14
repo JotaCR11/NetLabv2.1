@@ -1803,7 +1803,14 @@ namespace NetLab.Controllers
             ViewBag.ListaAntibioticos = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.Antibiotico);
 
             ViewBag.Mecanismos = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(material.mecanismoResistenciajs);
-
+            var listaEnum = Enum.GetValues(typeof(IdentificacionBioquimica))
+                                                                 .Cast<IdentificacionBioquimica>()
+                                                                 .Select(e => new
+                                                                 {
+                                                                     Id = (int)e,   // Usamos el valor del enum como Id
+                                                                      Codigo = e.ToString()  // Usamos el nombre del enum como Código
+                                                                  }).ToList();
+            ViewBag.ListaIdentificaciones = new SelectList(listaEnum, "Id", "Codigo");
             ViewBag.Generos = _repoPEED.ObtenerGenero();
             material.resumen = _repoPEED.ObtenerResumenMaterial(material.IdMaterialRam);
             return PartialView("_Editar_MaterialRam_Evaluado", material);

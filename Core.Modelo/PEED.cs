@@ -760,7 +760,13 @@ namespace Core.Modelo
             public string otroTipoIdentiicacion { get; set; }
 
             public string observaciones { get; set; }
-
+            public int EDTA_SMA { get; set; }
+            public int APB { get; set; }
+            public int Test_Modificado_Hodge { get; set; }
+            public int BLEE { get; set; }
+            public string Spot_Colistin { get; set; }
+            public string Inmunolateralidad { get; set; }
+            public string Blue_Carba { get; set; }
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
             public DateTime? FechaRegistro { get; set; }

@@ -142,7 +142,9 @@
         }
 
         function AgregarMaterial() {
+            debugger;
             console.log($("#idpanellaboratoriomaterialeditar").val());
+            console.log($("#EDTA_SMA").val());
             $("#btnGuardarMaterialRam").click(function (e) {
                 e.preventDefault();
                 let antibioticosSeleccionados = [];
@@ -210,6 +212,15 @@
                 if (faltanInterpretaciones) {
                     return; // Detener el proceso si falta alguna interpretación
                 }
+                //
+                $('.row').each(function () {
+                    var testName = $(this).find('input.chkTest').first().attr('name');
+                    var selectedValue = $(this).find('input.chkTest:checked').val();
+                    debugger;
+                    if (testName) {
+                        selectedValues[testName] = selectedValue;
+                    }
+                });
                 $.ajax({
                     url: "/PEED/EditarMaterialRamEvaluado",
                     type: "POST",
@@ -219,17 +230,21 @@
                         IdPanelLaboratorioMaterialRam: $("#idpanellaboratoriomaterialeditar").val(),
                         IdMaterialRam: $("#idmaterialeditar").val(),
                         IdPanelLaboratorio: $("#IdPanelLaboratorio").val(),
-                        //
-                        tipoIdentificacion: "1",// $("#ddltipoIdentificacion").val(),
+                        //ddltipoIdentificacionEval
+                        tipoIdentificacion: $("#ddltipoIdentificacionEval").val(),
                         Orden:  $("#indxmaterialeditarEval").val(),
                         especie: $("#selectEspecieEval").val(),
                         genero: $("#selectGeneroEval").val(),
                         resumen: $("#txtresumenEval").val(),
-                        identificacionBioquimica: $("#ddltipoIdentificacionAutomatizadaEval").val(),
+                        tipoIdentificacionAutomatizada: $("#ddltipoIdentificacionAutomatizadaEval").val(),
                         observaciones: $("#txtobservacionesEval").val(),
                         Antibiotico:  JSON.stringify(antibioticosSeleccionados),
                         mecanismoResistencia: "",
-                        mecanismoResistenciajs: JSON.stringify(mecanismosSeleccionados)                        
+                        mecanismoResistenciajs: JSON.stringify(mecanismosSeleccionados),
+                        otroTipoIdentiicacion: $("#txtOtrosEval").val(),
+                        Spot_Colistin: $("#SpotColistin").val(),
+                        Inmunolateralidad: $("#BlueCarba").val(),
+                        Blue_Carba: $("#txtOtrosEval").val()
                     },
                     success: function (response) {
                         $("#divmateriales").html(response);
