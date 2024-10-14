@@ -58,6 +58,7 @@
     <Compile Include="PEED.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Disa.cs" />
+    <Compile Include="RecepcionRom.cs" />
     <Compile Include="Red.cs" />
     <Compile Include="ReporteResultadosDescargados.cs" />
   </ItemGroup>

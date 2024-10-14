@@ -19,7 +19,7 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-12 col-md-3">
+                <div class="col-12 col-md-2">
                     <fieldset class="border p-3 rounded">
                         <legend class="w-auto px-2">Identificación Bacteriana</legend>
 
@@ -34,18 +34,12 @@
                         </div>
                         <div class="form-group">
                             <label for="ddltipoIdentificacionAutomatizadaEval">Identificación Bioquímica:</label>
-                            <select id="ddltipoIdentificacionAutomatizadaEval" class="form-control" disabled>
-                                <option value="-1" @(Model.tipoIdentificacionAutomatizada == -1 ? "selected" : "")>Seleccionar</option>
-                                <option value="0" @(Model.tipoIdentificacionAutomatizada == 0 ? "selected" : "")>Vitek</option>
-                                <option value="1" @(Model.tipoIdentificacionAutomatizada == 1 ? "selected" : "")>Microscan</option>
-                                <option value="2" @(Model.tipoIdentificacionAutomatizada == 2 ? "selected" : "")>Phoenix</option>
-                                <option value="3" @(Model.tipoIdentificacionAutomatizada == 3 ? "selected" : "")>Api</option>
-                                <option value="4" @(Model.tipoIdentificacionAutomatizada == 4 ? "selected" : "")>Cristal</option>
-                                <option value="5" @(Model.tipoIdentificacionAutomatizada == 5 ? "selected" : "")>Otro</option>
-                            </select>
+
+                            @Html.DropDownList("tipoIdentificacionAutomatizada", ViewBag.ListaIdentificaciones as SelectList, new { @id = "ddltipoIdentificacionAutomatizadaEval", @class = "form-control", @required = "required", @disabled = "disabled" })
+                            
                         </div>
                         <div class="form-group">
-                            <input type="text" disabled id="txtOtrosEval" class="form-control" value="@Model.otroTipoIdentiicacion" placeholder="Otros Tipo de Identificacion." required />
+                            <input type="text" disabled id="txtOtrosEval" class="form-control" value="@Model.otroTipoIdentiicacion" placeholder="Otros Tipo de Identificación." required />
                         </div>
                         <div class="form-group">
                             <label for="txtGenero">Género:</label>
@@ -61,22 +55,6 @@
                             <label for="txtobservacionesEval">Observaciones:</label>
                             <input type="text" id="txtobservacionesEval" class="form-control" value="@Model.observaciones" />
                         </div>
-                        @*<div class="form-group">
-                                <label for="ddltipoIdentificacion">Tipo Identificación:</label>
-                                <select id="ddltipoIdentificacion" class="form-control">
-                                    <option value="0" @(Model.tipoIdentificacion == 0 ? "selected" : "")>Automatizado</option>
-                                    <option value="1" @(Model.tipoIdentificacion == 1 ? "selected" : "")>Manual</option>
-                                    <option value="2" @(Model.tipoIdentificacion == 2 ? "selected" : "")>Ambas</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="txtEspecie">Especie:</label>
-                                <input type="text" id="txtEspecie" class="form-control" value="@Model.especie" placeholder="Introduce la especie" required />
-                            </div>
-                            <div class="form-group">
-                                <label for="txtGenero">Género:</label>
-                                <input type="text" id="txtGenero" class="form-control" value="@Model.genero" placeholder="Introduce el género" required />
-                            </div>*@
                     </fieldset>
                 </div>
                 <!-- Susceptibilidad Antimicrobiana -->
@@ -105,9 +83,84 @@
                         </div>
                     </fieldset>
                 </div>
+                <div class="col-12 col-md-3">
+                    <fieldset class="border p-3 rounded">
+                        <legend class="w-auto px-2">Pruebas Adicionales</legend>
+                        <div class="form-group">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-4"><strong>Prueba</strong></div>
+                                    <div class="col-md-2"><strong>Positivo</strong></div>
+                                    <div class="col-md-2"><strong>Negativo</strong></div>
+                                    <div class="col-md-4"><strong>No realizado</strong></div>
+                                </div>
+
+                                <div class="row" id="divEDTA">
+                                    <div class="col-md-4">EDTA/SMA</div>
+                                    <div class="col-md-2 checkbox-container"><input type="checkbox" class="chkTest" name="EDTA_SMA" value="0" @(Model.EDTA_SMA == 0 ? "checked" : "") /></div>
+                                    <div class="col-md-2 checkbox-container"><input type="checkbox" class="chkTest" name="EDTA_SMA" value="1" @(Model.EDTA_SMA == 1 ? "checked" : "") /></div>
+                                    <div class="col-md-2 checkbox-container"><input type="checkbox" class="chkTest" name="EDTA_SMA" value="2" @(Model.EDTA_SMA == 2 ? "checked" : "") /></div>
+                                </div>
+
+                                <div class="row" id="divAPB">
+                                    <div class="col-md-4">APB</div>
+                                    <div class="col-md-2 checkbox-container"><input type="checkbox" class="chkTest" name="APB" value="0" @(Model.APB == 0 ? "checked" : "") /></div>
+                                    <div class="col-md-2 checkbox-container"><input type="checkbox" class="chkTest" name="APB" value="1" @(Model.APB == 1 ? "checked" : "") /></div>
+                                    <div class="col-md-2 checkbox-container"><input type="checkbox" class="chkTest" name="APB" value="2" @(Model.APB == 2 ? "checked" : "") /></div>
+                                </div>
+
+                                <div class="row" id="divTestMod">
+                                    <div class="col-md-4">Test Modificado de Hodge</div>
+                                    <div class="col-md-2 checkbox-container"><input type="checkbox" class="chkTest" name="TestModificadoHodge" value="0" @(Model.Test_Modificado_Hodge == 0 ? "checked" : "") /></div>
+                                    <div class="col-md-2 checkbox-container"><input type="checkbox" class="chkTest" name="TestModificadoHodge" value="1" @(Model.Test_Modificado_Hodge == 1 ? "checked" : "") /></div>
+                                    <div class="col-md-2 checkbox-container"><input type="checkbox" class="chkTest" name="TestModificadoHodge" value="2" @(Model.Test_Modificado_Hodge == 2 ? "checked" : "") /></div>
+                                </div>
+
+                                <div class="row" id="divBlee">
+                                    <div class="col-md-4">BLEE</div>
+                                    <div class="col-md-2 checkbox-container"><input type="checkbox" class="chkTest" name="BLEE" value="0" @(Model.BLEE == 0 ? "checked" : "") /></div>
+                                    <div class="col-md-2 checkbox-container"><input type="checkbox" class="chkTest" name="BLEE" value="1" @(Model.BLEE == 1 ? "checked" : "") /></div>
+                                    <div class="col-md-2 checkbox-container"><input type="checkbox" class="chkTest" name="BLEE" value="2" @(Model.BLEE == 2 ? "checked" : "") /></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-6"><strong>Otras pruebas realizadas</strong></div>
+                                    <div class="col-md-6 checkbox-container"><strong>Resultado</strong></div>
+                                </div>
+
+                                <!-- Fila 1 -->
+                                <div class="row">
+                                    <div class="col-md-6">Spot Colistin</div>
+                                    <div class="col-md-6 checkbox-container">
+                                        <input type="text" class="result-input" id="SpotColistin" name="SpotColistin" value="@Model.Spot_Colistin" />
+                                    </div>
+                                </div>
+                                <br />
+                                <!-- Fila 2 -->
+                                <div class="row">
+                                    <div class="col-md-6">Inmunolateralidad</div>
+                                    <div class="col-md-6 checkbox-container">
+                                        <input type="text" class="result-input" id="Inmunolateralidad" name="Inmunolateralidad" value="@Model.Inmunolateralidad" />
+                                    </div>
+                                </div>
+                                <br />
+                                <!-- Fila 3 -->
+                                <div class="row">
+                                    <div class="col-md-6">Blue Carba</div>
+                                    <div class="col-md-6 checkbox-container">
+                                        <input type="text" class="result-input" id="BlueCarba" name="BlueCarba" value="@Model.Blue_Carba" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
             </div>
             <!--Botones-->
-            <div class="row mt-2">
+            <div class="row">
                 <div class="col-12 col-md-2 offset-md-2">
                     <button type="button" id="btnGuardarMaterialRam" class="btn btn-primary btn-sm text-center">
                         <i class="fas fa-check"></i> Guardar
@@ -117,20 +170,34 @@
         </div>
     </fieldset>
 </div>
+<style>
+    .checkbox-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .result-input {
+        text-align: center;
+        width: 100px;
+    }
+</style>
 <script>
     $(document).ready(function () {
-
+        debugger;
         console.log($('#selectGenero').val());
         console.log('idEspecie: ' + $('#idespecie').val);
         var generoInicio = $('#selectGeneroEval').val();
-        var tipoIdentificacionAutomatizada = $('#ddltipoIdentificacionAutomatizada').val();
+
+        var tipoIdentificacionAutomatizada = $('#ddltipoIdentificacionAutomatizadaEval').val();
 
 
-        if (tipoIdentificacionAutomatizada > 0) {
-            $('#ddltipoIdentificacionAutomatizada').prop('disabled', false);
-        }
-        if (tipoIdentificacionAutomatizada == 5) {
-            $('#txtOtros').prop('disabled', false);
+        if (tipoIdentificacionAutomatizada >= 0) {
+            $('#ddltipoIdentificacionAutomatizadaEval').prop('disabled', false);
+
+            if (tipoIdentificacionAutomatizada == 5 || tipoIdentificacionAutomatizada == 6 || tipoIdentificacionAutomatizada == 3) {
+                // Habilitar el select si se selecciona alguna opción
+                $('#txtOtrosEval').prop('disabled', false);
+            }
         }
 
         if (generoInicio > -1) {
@@ -151,7 +218,7 @@
         // Cuando el género es seleccionado
         $('#selectGeneroEval').change(function () {
             var generoId = $(this).val();
-
+            debugger;
             // Limpia el select de especies
             $('#selectEspecieEval').empty();
             $('#selectEspecieEval').append('<option value="">Seleccionar Especie</option>');
@@ -167,6 +234,13 @@
                         $.each(response, function (i, especie) {
                             $('#selectEspecieEval').append('<option value="' + especie.Id + '">' + especie.Codigo + '</option>');
                         });
+                        if (generoId == '54') {
+                            alert('Esta opción invalidará el ingreso de la Susceptibilidad Antimicrobiana y el Mecanismo de Resistencia.');
+                            $('#selectEspecieEval').val('197');
+                        } if (generoId == '55') {
+                            alert('Esta opción invalidará el ingreso de la Susceptibilidad Antimicrobiana y el Mecanismo de Resistencia.');
+                            $('#selectEspecieEval').val('198');
+                        }
                     },
 
                 });
@@ -174,25 +248,48 @@
         });
         $('#ddltipoIdentificacionEval').change(function () {
             debugger;
-            if ($(this).val() == 0 || $(this).val() == 2) {
-                // Habilitar el select si se selecciona alguna opción
+            var selectedValue = $(this).val();
+            if (selectedValue === "1") {
                 $('#ddltipoIdentificacionAutomatizadaEval').prop('disabled', false);
-            } else {
-                // Deshabilitar el select si no hay opción seleccionada
-                $('#ddltipoIdentificacionAutomatizadaEval').prop('disabled', true);
+                $('#ddltipoIdentificacionAutomatizadaEval option').each(function () {
+                    var text = $(this).text();
+                    debugger;
+                    // Habilitar solo las opciones "API" y "Convencional"
+                    if (text === "Api" || text === "Convencional") {
+                        $(this).prop('disabled', false);  // Habilitar
+                    } else {
+                        $(this).prop('disabled', true);   // Deshabilitar
+                    }
+                });
             }
-            $('#ddltipoIdentificacionAutomatizadaEval').val("-1");
+            else {
+                $('#ddltipoIdentificacionAutomatizadaEval').prop('disabled', false);
+                $('#ddltipoIdentificacionAutomatizadaEval option').each(function () {
+                    if (text === "Api" || text === "Convencional") {
+                        $(this).prop('disabled', true);  // Habilitar
+                    } else {
+                        $(this).prop('disabled', false);   // Deshabilitar
+                    }
+                });
+            }
 
         });
         $('#ddltipoIdentificacionAutomatizadaEval').change(function () {
             debugger;
-            if ($(this).val() == 5) {
+            if ($(this).val() == 5 || $(this).val() == 6 || $(this).val() == 3) {
                 // Habilitar el select si se selecciona alguna opción
                 $('#txtOtrosEval').prop('disabled', false);
             } else {
                 // Deshabilitar el select si no hay opción seleccionada
                 $('#txtOtrosEval').prop('disabled', true);
             }
+        });
+        $('input[type="checkbox"]').on('change', function () {
+            var name = $(this).attr('name');
+            // Desmarcar todos los checkboxes del mismo grupo
+            $('input[name="' + name + '"]').prop('checked', false);
+            // Marcar solo el checkbox seleccionado
+            $(this).prop('checked', true);
         });
     });
 

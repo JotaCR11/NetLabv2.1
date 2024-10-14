@@ -83,6 +83,7 @@ namespace Core.Comun
             Api = 3,
             Cristal = 4,
             Otro = 5,
+            Convencional = 6
         }
     }
 }

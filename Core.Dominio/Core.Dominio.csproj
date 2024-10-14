@@ -61,11 +61,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Interfaces\IRepositorioRecepcionRom.cs" />
     <Compile Include="Interfaces\IRepositorioOrdenCovid.cs" />
     <Compile Include="Interfaces\IRepositorioPEED.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositorios\RepositorioOrdenCovid.cs" />
     <Compile Include="Repositorios\RepositorioPEED.cs" />
+    <Compile Include="Repositorios\RepositorioRom.cs" />
     <Compile Include="Validacion\RepositorioValidacion.cs" />
   </ItemGroup>
   <ItemGroup>
