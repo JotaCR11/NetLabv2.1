@@ -252,7 +252,7 @@ namespace Core.Dominio.Repositorios
                             throw ex;
                         }
                         break;
-                    case 24092:
+                    case 24129://QA 24092:
                         List<PEEDMaterialRam> material = new List<PEEDMaterialRam>();
                         //
                         for (int i = 19; i <= 23; i++)//revisar para que sea autoamtico

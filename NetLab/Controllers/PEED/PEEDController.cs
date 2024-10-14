@@ -317,7 +317,7 @@ namespace NetLab.Controllers
                     _repoPEED.AsignarLaboratorioAPanelBioquimica(panelLab);
                     tipopeec = 2;
                     break;
-                case 24092:
+                case 24129://QA 24092:
                     _repoPEED.AsignarLaboratorioAPanelRam(panelLab);
                     tipopeec = 4;
                     break;
