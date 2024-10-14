@@ -3105,6 +3105,16 @@ namespace Core.Dominio.Repositorios
                 dbmaterial.tipoIdentificacionAutomatizada = material.tipoIdentificacionAutomatizada;
                 dbmaterial.otroTipoIdentiicacion = material.otroTipoIdentiicacion;
                 dbmaterial.observaciones = material.observaciones;
+
+                dbmaterial.Spot_Colistin = material.Spot_Colistin;
+                dbmaterial.Inmunolateralidad = material.Inmunolateralidad;
+                dbmaterial.Blue_Carba = material.Blue_Carba;
+
+                dbmaterial.EDTA_SMA = material.EDTA_SMA;
+                dbmaterial.APB = material.APB;
+                dbmaterial.Test_Modificado_Hodge = material.Test_Modificado_Hodge;
+                dbmaterial.BLEE = material.BLEE;
+
                 dbmaterial.FechaRegistroEvaluado = material.FechaRegistroEvaluado;
 
                 db.Update(dbmaterial);

@@ -197,7 +197,7 @@
                         }
                     ]);
                 }
-                debugger;
+                //debugger;
                 let faltanInterpretaciones = false;
                 antibioticosSeleccionados.forEach(function (antibiotico) {
                     // Verificar si el antibiótico está seleccionado (selected = 1)
@@ -213,14 +213,7 @@
                     return; // Detener el proceso si falta alguna interpretación
                 }
                 //
-                $('.row').each(function () {
-                    var testName = $(this).find('input.chkTest').first().attr('name');
-                    var selectedValue = $(this).find('input.chkTest:checked').val();
-                    debugger;
-                    if (testName) {
-                        selectedValues[testName] = selectedValue;
-                    }
-                });
+                
                 $.ajax({
                     url: "/PEED/EditarMaterialRamEvaluado",
                     type: "POST",
@@ -243,8 +236,12 @@
                         mecanismoResistenciajs: JSON.stringify(mecanismosSeleccionados),
                         otroTipoIdentiicacion: $("#txtOtrosEval").val(),
                         Spot_Colistin: $("#SpotColistin").val(),
-                        Inmunolateralidad: $("#BlueCarba").val(),
-                        Blue_Carba: $("#txtOtrosEval").val()
+                        Inmunolateralidad: $("#Inmunolateralidad").val(),
+                        Blue_Carba: $("#BlueCarba").val(),
+                        EDTA_SMA: $('#divEDTA').find('input.chkTest:checked').val(),
+                        APB: $('#divAPB').find('input.chkTest:checked').val(),
+                        Test_Modificado_Hodge: $('#divTestMod').find('input.chkTest:checked').val(),
+                        BLEE: $('#divBlee').find('input.chkTest:checked').val()
                     },
                     success: function (response) {
                         $("#divmateriales").html(response);
