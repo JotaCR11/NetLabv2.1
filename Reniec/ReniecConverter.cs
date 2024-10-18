@@ -92,7 +92,7 @@ namespace Reniec
                 //DonacionOrgano = GetDonacionOrgano(personaArray[20]),
                 Genero = GetGenero(personaArray[19]),
                 FechaNacimiento = GetFechaNacimientoNew(personaArray[20]),
-                FechaEmision = GetFechaNacimientoNew(personaArray[21]),
+                FechaEmision = GetFechaEmision(personaArray[21]),
                 Pais = personaArray[13]
             };
         }
@@ -108,16 +108,28 @@ namespace Reniec
         }
         private static DateTime GetFechaNacimientoNew(string fecha)
         {
+            return DateTime.ParseExact(fecha, "dd/MM/yyyy", null);
+        }
+        private static DateTime? GetFechaEmision(string fecha)
+        {
             string formato = "dd/MM/yyyy";
             DateTime fechaValida;
+            DateTime? retorno;
             bool esValida = DateTime.TryParseExact(
                                                    fecha,
                                                    formato,
                                                    CultureInfo.InvariantCulture,
                                                    DateTimeStyles.None,
                                                    out fechaValida);
-
-            return DateTime.ParseExact(fecha, "dd/MM/yyyy", null);
+            if (esValida)
+            {
+                retorno =  DateTime.ParseExact(fecha, "dd/MM/yyyy", null);
+            }
+            else
+            {
+                retorno = null;
+            }
+            return retorno;
         }
 
     }
