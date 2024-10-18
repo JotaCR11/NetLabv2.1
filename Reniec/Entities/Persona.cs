@@ -14,6 +14,6 @@ namespace Reniec.Entities
         public DonacionOrgano DonacionOrgano { get; set; }
         public Direccion Direccion { get; set; }
         public string Pais { get; set; }
-        public DateTime FechaEmision { get; set; }
+        public DateTime? FechaEmision { get; set; }
     }
 }
