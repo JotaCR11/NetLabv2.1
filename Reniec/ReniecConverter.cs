@@ -4,6 +4,7 @@ using Reniec.Entities.Enums;
 using System;
 using System.Collections.Generic;
 using Model.Enums;
+using System.Globalization;
 
 namespace Reniec
 {
@@ -107,6 +108,15 @@ namespace Reniec
         }
         private static DateTime GetFechaNacimientoNew(string fecha)
         {
+            string formato = "dd/MM/yyyy";
+            DateTime fechaValida;
+            bool esValida = DateTime.TryParseExact(
+                                                   fecha,
+                                                   formato,
+                                                   CultureInfo.InvariantCulture,
+                                                   DateTimeStyles.None,
+                                                   out fechaValida);
+
             return DateTime.ParseExact(fecha, "dd/MM/yyyy", null);
         }
 
