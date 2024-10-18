@@ -229,7 +229,7 @@ namespace Core.Dominio.Repositorios
                         break;
                     case 23893:
                         List<PEEDMaterialBioquimica> materialesBioquimica = new List<PEEDMaterialBioquimica>();
-                        var ListaAnalito = db.Query<PEEDAnalito>().Where(x => x.activo == 1).OrderBy(b => b.idAnalito).ToList();
+                        var ListaAnalito = db.Query<PEEDAnalito>().Where(x => x.activo == 1).OrderBy(a => a.idAnalito).ToList();
                         //
                         foreach (var item in ListaAnalito)
                         {
