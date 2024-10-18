@@ -185,7 +185,7 @@ namespace Model
         public string FechaRecepROM { get; set; }
         public int idExamenAgrupado { get; set; }
         public string EstadoDescargaFicha { get; set; }
-        public DateTime fechaEmision { get; set; }
+        public DateTime? fechaEmision { get; set; }
     }
 
     [Serializable]
