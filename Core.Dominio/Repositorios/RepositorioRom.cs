@@ -16,7 +16,7 @@ namespace Core.Dominio.Repositorios
 {
     public class RepositorioRom : IRepositorioRecepcionRom
     {
-        private readonly IDatabase _db;
+        private readonly IDatabase _db; 
 
         // Constructor para la inyección de dependencia de la base de datos
         public RepositorioRom(IDatabase db)

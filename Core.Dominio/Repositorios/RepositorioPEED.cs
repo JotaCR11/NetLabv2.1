@@ -255,7 +255,7 @@ namespace Core.Dominio.Repositorios
                     case 24129://QA 24092:
                         List<PEEDMaterialRam> material = new List<PEEDMaterialRam>();
                         //
-                        int a = 1;
+                        int r = 1;
                         for (int i = 19; i <= 23; i++)//revisar para que sea autoamtico
                         {                            
                             material.Add(new PEEDMaterialRam
@@ -264,11 +264,11 @@ namespace Core.Dominio.Repositorios
                                 NroCodigo = $"PEED-BACLI-{i:00}",
                                 FechaRegistro = panel.FechaRegistro,
                                 UsuarioRegistro = panel.UsuarioRegistro,
-                                Orden = a,
+                                Orden = r,
                                 Antibiotico = AntibioticoInicial(db),
                                 mecanismoResistencia = MecanismoInicial(db)
                             });
-                            a++;
+                            r++;
                         }
                         db.InsertBatch(material);
                         break;
