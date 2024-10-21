@@ -85,5 +85,39 @@ namespace Core.Comun
             Otro = 5,
             Convencional = 6
         }
+        public enum TipoMuestraColeccion
+        {
+            Seleccionar = 0,
+            Huamno = 1,
+            Animal = 2,
+            Ambiental = 3,
+            Vectores= 4
+        }
+        public enum Sede
+        {
+            Seleccionar = 0,
+            RomJesuaMaria= 1,
+            RomChorrillos = 2,
+            RomCovid19 = 3
+        }
+        public enum motivoMuestra
+        {
+            Seleccionar = 0,
+            Diagnostico = 1,
+            Investigacion = 2,
+            ControlCalidad = 3,
+            Vigilancia = 4,
+            Confirmación = 5,
+            PEED_PEEC = 6
+        }
+        public enum tipoEmpaque
+        {
+            Seleccionar = 0,
+            Tecnopor = 1,
+            Biopack = 2,
+            Cooler = 3,
+            Kst = 4,
+            Otros = 5
+        }
     }
 }

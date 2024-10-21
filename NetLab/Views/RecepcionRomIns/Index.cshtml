@@ -4,5 +4,1817 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2>Index</h2>
+12345678900
+<div id="ocultarValidacionID">
+    <div class="row">
 
+        <div class="col-md-3">
+            <div class="form-floating mb-3 ">
+                <select type="text" name="sede" id="sede" class="form-select" placeholder=" " required="">
+                    <option selected=""></option>
+                    <option value="ROM JESÚS MARÍA">ROM JESÚS MARÍA</option>
+                    <option value="ROM CHORRILLOS">ROM CHORRILLOS</option>
+                    <option value="ROM COVID-19">ROM COVID-19</option>
+                </select>
+
+                <label for="sede">Sede </label>
+                <div class="invalid-feedback">
+                    *Campo obligatorio
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="form-floating mb-3 ">
+                <input id="personalRecepcion" name="personalRecepcion" list="datalistPersonalRecepcion" class="form-control" data-placeholder="" required="">
+                @*<datalist id="datalistPersonalRecepcion">
+                    <option value="AMELIS ARIAS BUSTAMANTE" data-referencia="Auxiliar de Laboratorio">Auxiliar de Laboratorio</option>
+                    <option value="CARLOS MANUEL OLIVERA MISPIRETA" data-referencia="Auxiliar de Laboratorio">Auxiliar de Laboratorio</option>
+                    <option value="CINTHIA MONICA SALVATIERRA RAMOS" data-referencia="Auxiliar de Laboratorio">Auxiliar de Laboratorio</option>
+                    <option value="CRISTINA TELLO FALCON" data-referencia="Auxiliar de Laboratorio">Auxiliar de Laboratorio</option>
+                    <option value="EDWARD ESTUARDO BRICEÑO BRICEÑO" data-referencia="Auxiliar de Laboratorio">Auxiliar de Laboratorio</option>
+                    <option value="ELSA CAMPOS VELASQUEZ" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="ERIKA DEL ROSARIO HUAMÁN COLLAZOS" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="GLADYS ROSSANA CUNIBERTTI CAJACURI" data-referencia="Auxiliar de Laboratorio">Auxiliar de Laboratorio</option>
+                    <option value="HECTOR WILLIE TERRONES VILCHEZ" data-referencia="Auxiliar de Laboratorio">Auxiliar de Laboratorio</option>
+                    <option value="IDANIA ALEJANDRINA ESQUECHE ANGEL" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="JANET ROXANA ORÉ MARCAS" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="JOEL CENTENO RAMOS" data-referencia="Auxiliar de Laboratorio">Auxiliar de Laboratorio</option>
+                    <option value="JORGE FERNANDEZ GIL" data-referencia="Tecnólogo Médico">Tecnólogo Médico</option>
+                    <option value="JULIANA PILAR HUAROTE REYNOSO" data-referencia="Auxiliar de Laboratorio">Auxiliar de Laboratorio</option>
+                    <option value="KAREN NAHID ULLOA MARREROS" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="KELLY GRACE PASTRANA ESPINOZA" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="LESLYE YHERLIN TELLO JARAMILLO" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="MAGALY ROQUE ACOSTA" data-referencia="Auxiliar de Laboratorio">Auxiliar de Laboratorio</option>
+                    <option value="MAURO WILBER DURAND OCAÑA" data-referencia="Tecnólogo Médico">Tecnólogo Médico</option>
+                    <option value="MERCY GABRIELA AYUQUE QUISPE" data-referencia="Tecnólogo Médico">Tecnólogo Médico</option>
+                    <option value="MILAGRITOS DEL ROSARIO ROJAS CHAVEZ" data-referencia="Auxiliar de Laboratorio">Auxiliar de Laboratorio</option>
+                    <option value="MARCELA OLIVARES SANCHEZ" data-referencia="Tecnólogo Médico">Tecnólogo Médico</option>
+                    <option value="OFELIA VEITEMILLA" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="RAFAEL RIOS ROJAS" data-referencia="Tecnico Administrativo">Tecnico Administrativo</option>
+                    <option value="ROGELIO GABRIEL CARDOZO OROPEZA" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="ROSARIO NANCY SALAZAR CRUZ" data-referencia="Biólogo">Biólogo</option>
+                    <option value="RUTH MARVELLI TRIGOSO PEÑA" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="TAMARA ROQUE LLERENA" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="YSABEL FERNANDEZ SILVA" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="MYRIAM MARISOL LOPEZ OCHOA" data-referencia="Técnico de Laboratorio">Técnico de Laboratorio</option>
+                    <option value="LRN DE VIRUS INMUNOPREVENIBLES" data-referencia="Laboratorio">Laboratorio</option>
+                    <option value="JUAN MUGA" data-referencia=""></option>
+                    <option value="ESPACIO LIBRE PARA AGREGAR USUARIO NUEVO" data-referencia=""></option>
+                    <option value="ESPACIO LIBRE PARA AGREGAR USUARIO NUEVO" data-referencia=""></option>
+                    <option value="ESPACIO LIBRE PARA AGREGAR USUARIO NUEVO" data-referencia=""></option>
+                    <option value="ESPACIO LIBRE PARA AGREGAR USUARIO NUEVO" data-referencia=""></option>
+                    <option value="ESPACIO LIBRE PARA AGREGAR USUARIO NUEVO" data-referencia=""></option>
+                    <option value="ESPACIO LIBRE PARA AGREGAR USUARIO NUEVO" data-referencia=""></option>
+                    <option value="ESPACIO LIBRE PARA AGREGAR USUARIO NUEVO" data-referencia=""></option>
+                    <option value="ESPACIO LIBRE PARA AGREGAR USUARIO NUEVO" data-referencia=""></option>
+                </datalist>*@
+                <label for="personalRecepcion">Personal de Recepción </label>
+                <div class="invalid-feedback">
+                    *Campo obligatorio
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-floating mb-3 ">
+                <input style="background-color: #EDEDED; border-color: #B0B0B0" name="personalRegistro" id="personalRegistro" class="form-control" data-placeholder="" readonly="">
+                <label for="personalRegistro">Personal que registra </label>
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div id="alertaValidacionP" style="margin-top:-0.9%" class="alert alert-warning" role="alert" hidden="">
+                Revisa el campo de Personal de Recepcion e ingresa un dato válido!
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div id="alertaValidacionUser" style="margin-top:-0.9%" class="alert alert-warning" role="alert" hidden="">
+                No se ha identificado correctamente su usuario. Por favor actualiza la pagina!
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="form-floating mb-3 ">
+                <input type="date" name="fechaSolicitud" id="fechaSolicitud" class="form-control" onkeydown="return false" data-placeholder="" required="">
+                <label for="fechaSolicitud">Fecha de Solicitud de Oficio </label>
+                <div class="invalid-feedback">
+                    *Campo obligatorio
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div id="alertaValidacionUser" style="margin-top:-0.9%" class="alert alert-warning" role="alert" hidden="">
+                //Este es un div Hidden para completar el espacio del row
+                Este es un div Hidden para completar el espacio del row
+            </div>
+        </div>
+
+
+        <div class="col-md-8">
+            <div class="form-floating mb-3 ">
+                <input id="procedencia" name="procedencia" list="datalistOptionsPv1" class="form-control" data-placeholder="" onchange="actualizarInfop1(this)" required="">
+                Lista de establecimientos
+                <label for="procedencia">Procedencia </label>
+                <div class="invalid-feedback">
+                    *Campo obligatorio
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating mb-3 ">
+                <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="labRef" id="labRef" class="form-control" data-placeholder="" readonly="">
+                <label for="labRef">Institución / DISA</label> 
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div id="alertaValidacion" style="margin-top:-0.9%" class="alert alert-warning" role="alert" hidden="">
+                Revisa el campo de procedencia e ingresa un dato válido!
+            </div>
+        </div>
+
+        <a>Marca la opción correspondiente, en caso la muestra se haya tomado en el INS</a>
+
+        <div style="margin-bottom: 1%" class="col-md-12">
+
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="flexRadioDefault" value="Null" id="flexRadioDefault1" checked="">
+                <label class="form-check-label" for="flexRadioDefault1">
+                    N/A
+                </label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="flexRadioDefault" value="Particular" id="flexRadioDefault2">
+                <label class="form-check-label" for="flexRadioDefault2">
+                    Particular
+                </label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="flexRadioDefault" value="Exonerado" id="flexRadioDefault3">
+                <label class="form-check-label" for="flexRadioDefault3">
+                    Exonerado
+                </label>
+            </div>
+        </div>
+
+
+        <div class="col-md-6">
+            <div class="form-floating mb-3 ">
+                <input id="enfermedad" name="enfermedad" list="datalistOptionsEnfermedad" class="form-control" data-placeholder="" onchange="actualizarInfoEnfermedad(this)" required="">
+                <datalist id="datalistOptionsEnfermedad">
+                    <option value="ADENOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="ANATOMÍA PATOLÓGICA" data-referencia="LRN DE ANATOMÍA PATOLÓGICA">LRN DE ANATOMÍA PATOLÓGICA</option>
+                    <option value="AMEBAS DE VIDA LIBRE" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                    <option value="ANTRAX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                    <option value="ASPERGILOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                    <option value="BRUCELLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                    <option value="BOTULISMO" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                    <option value="CARGA VIRAL VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                    <option value="CD4" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                    <option value="CHIKUNGUNYA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                    <option value="CISTICERCOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                    <option value="CITOMEGALOVIRUS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                    <option value="CLAMIDIASIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                    <option value="CHLAMYDIA PNEUMONIAE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="CRIPTOCOCOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                    <option value="DENGUE SEROLOGIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                    <option value="DENGUE PCR" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                    <option value="DIFTERIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                    <option value="ENCEFALITIS EQUINA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                    <option value="ENF. DE ARAÑAZO DE GATO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                    <option value="EHRLICHIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                    <option value="ENFERMEDAD DE CARRIÓN" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                    <option value="ENFERMEDAD DE CHAGAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                    <option value="ENF. DE LYME (BORRELIA BURGDORFERI)" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                    <option value="ENTEROPARÁSITOS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                    <option value="ENTEROPATÓGENOS" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                    <option value="COXACKIE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="ENTEROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="ENTOMOLOGÍA" data-referencia="LRN DE ENTOMOLOGÍA">LRN DE ENTOMOLOGÍA</option>
+                    <option value="EPSTEIN BARR" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="FASCIOLOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                    <option value="FIEBRE AMARILLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                    <option value="FILARIASIS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                    <option value="GENOTIPIFICACIÓN" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                    <option value="GONORREA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                    <option value="SÍNDROME I. HEMORRÁGICO" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                    <option value="SÍNDROME GUILLIAN BARRÉ" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                    <option value="HISTOPLASMOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                    <option value="HANTAVIRUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                    <option value="HEPATITIS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                    <option value="HERPES" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="HIDATIDOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                    <option value="HLAB *5701" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                    <option value="HTLV" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                    <option value="INFECCIÓN BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                    <option value="INF. RESPIRATORIA AGUDA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                    <option value="INFLUENZA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="LEISHMANIASIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                    <option value="LEPTOSPIROSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                    <option value="MALARIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                    <option value="MAYARO / OROPOUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                    <option value="MENINGITIS BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                    <option value="MAYARO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                    <option value="MICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                    <option value="MYCOPLASMA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="MYCOBACTERIUM LEPRAE" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                    <option value="NOROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="OROPUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                    <option value="PANEL VIRAL(covid + influenza)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="PARACOCCIDIOMICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                    <option value="PARÁLISIS FLÁCIDA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="PAROTIDITIS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="PARVOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="PCR - VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                    <option value="PESTE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                    <option value="RABIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                    <option value="RICKETTSIAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                    <option value="ROTAVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="RUBEOLA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="SARAMPIÓN" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="SARS-COV-2 (COVID-19)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="SECUENCIAMIENTO GENÓMICO (SARS-COV-2)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="SIFILIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                    <option value="SÍNDROME FEBRIL" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                    <option value="GONORREA / CLAMIDIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                    <option value="TOS FERINA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                    <option value="TOXOPLASMOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                    <option value="TOXOCARA" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                    <option value="TRIOPLEX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                    <option value="TROPISMO VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                    <option value="TUBERCULOSIS" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                    <option value="VARICELA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                    <option value="VIRUELA DE MONO" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                    <option value="ZIKA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                    <option value="COLERA (EDA)" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                    <option value="PARAGONIMUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                    <option value="VPH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                </datalist>
+                <label for="enfermedad">Enfermedad </label>
+                <div class="invalid-feedback">
+                    *Campo obligatorio
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-floating mb-3 ">
+                <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="labDes" id="labDes" class="form-control" data-placeholder="" readonly="">
+                <label for="labDes">Laboratorio de Destino</label>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div id="alertaValidacionlabDes" style="margin-top: -0.9%" class="alert alert-warning" role="alert" hidden="">
+                Revisa el campo de enfermedad e ingresa un dato válido!
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating mb-3 ">
+                <select type="text" name="tipoMuestra" id="tipoMuestra" class="form-select" placeholder=" " required="">
+
+                    <option value=""></option>
+                    <option value="AGUA">AGUA</option>
+                    <option value="ALÍCUOTA">ALÍCUOTA</option>
+                    <option value="ASPIRADO BRONQUIAL">ASPIRADO BRONQUIAL</option>
+                    <option value="ASPIRADO TRAQUEAL">ASPIRADO TRAQUEAL</option>
+                    <option value="ASPIRADO DE BUBÓN">ASPIRADO DE BUBÓN</option>
+                    <option value="ASPIRADO DE GANGLIO CERVICAL">ASPIRADO DE GANGLIO CERVICAL</option>
+                    <option value="ASPIRADO GÁSTRICO">ASPIRADO GÁSTRICO</option>
+                    <option value="ASPIRADO NASOFARÍNGEO">ASPIRADO NASOFARÍNGEO</option>
+                    <option value="ABSCESO INGUINAL">ABSCESO INGUINAL</option>
+                    <option value="BIOPSIA">BIOPSIA</option>
+                    <option value="CEPA">CEPA</option>
+                    <option value="CEPA PARA CONTROL DE CALIDAD">CEPA PARA CONTROL DE CALIDAD</option>
+                    <option value="CEREBRO">CEREBRO</option>
+                    <option value="DRENAJE DE NEFROSTOMIA">DRENAJE DE NEFROSTOMIA</option>
+                    <option value="ESPUTO">ESPUTO</option>
+                    <option value="FROTIS">FROTIS</option>
+                    <option value="HISOPADO">HISOPADO</option>
+                    <option value="HISOPADO CÉRVIX">HISOPADO CÉRVIX</option>
+                    <option value="HISOPADO DE COSTRA">HISOPADO DE COSTRA</option>
+                    <option value="HISOPADO DÉRMICO">HISOPADO DÉRMICO</option>
+                    <option value="HISOPADO NASAL Y FARÍNGEO">HISOPADO NASAL Y FARÍNGEO</option>
+                    <option value="HISOPADO NASOFARÍNGEO">HISOPADO NASOFARÍNGEO</option>
+                    <option value="HISOPADO OROFARÍNGEO">HISOPADO OROFARÍNGEO</option>
+                    <option value="HISOPADO RECTAL">HISOPADO RECTAL</option>
+                    <option value="HISOPADO URETRAL">HISOPADO URETRAL</option>
+                    <option value="HISOPADO VAGINAL">HISOPADO VAGINAL</option>
+                    <option value="LÁMINA">LÁMINA</option>
+                    <option value="LAVADO ALVEOLAR">LAVADO ALVEOLAR</option>
+                    <option value="LINFA LEPRA">LINFA LEPRA</option>
+                    <option value="LÍQUIDO CEFALORRAQUÍDEO (LCR)">LÍQUIDO CEFALORRAQUÍDEO (LCR)</option>
+                    <option value="LÍQUIDO PLEURAL">LÍQUIDO PLEURAL</option>
+                    <option value="LÍQUIDO ASCÍTICO">LÍQUIDO ASCÍTICO</option>
+                    <option value="MEDIO DE CULTIVO OGAWA">MEDIO DE CULTIVO OGAWA</option>
+                    <option value="ORINA">ORINA</option>
+                    <option value="ORGANO">ORGANO</option>
+                    <option value="HIGADO">HIGADO</option>
+                    <option value="INSECTO">INSECTO</option>
+                    <option value="BAZO">BAZO</option>
+                    <option value="RIÑON">RIÑON</option>
+                    <option value="PANEL">PANEL</option>
+                    <option value="PLASMA">PLASMA</option>
+                    <option value="RASPADO DE PIEL">RASPADO DE PIEL</option>
+                    <option value="RASPADO DE UÑA">RASPADO DE UÑA</option>
+                    <option value="RASPADO DE CUERO CABELLUDO">RASPADO DE CUERO CABELLUDO</option>
+                    <option value="CULTIVO">CULTIVO</option>
+                    <option value="TEJIDO">TEJIDO</option>
+                    <option value="LARVA">LARVA</option>
+                    <option value="ORGANO / SUERO">ORGANO / SUERO</option>
+                    <option value="SALIVA">SALIVA</option>
+                    <option value="SANGRE TOTAL">SANGRE TOTAL</option>
+                    <option value="SANGRE SECA EN PAPEL FILTRO">SANGRE SECA EN PAPEL FILTRO</option>
+                    <option value="SANGRE /PLASMA">SANGRE /PLASMA</option>
+                    <option value="SANGRE TOTAL / SANGRE PAPEL FILTRO">SANGRE TOTAL / SANGRE PAPEL FILTRO</option>
+                    <option value="SEMEN">SEMEN</option>
+                    <option value="SECRECION DE HERIDA">SECRECION DE HERIDA</option>
+                    <option value="SUERO">SUERO</option>
+                    <option value="SUERO / PLASMA">SUERO / PLASMA</option>
+                    <option value="SUERO / HNF">SUERO / HNF</option>
+                    <option value="SUERO / HECES">SUERO / HECES</option>
+                    <option value="SUERO / SANGRE">SUERO / SANGRE</option>
+                    <option value="SUERO / SANGRE / PLASMA">SUERO / SANGRE / PLASMA</option>
+                    <option value="SUERO / ORINA">SUERO / ORINA</option>
+                    <option value="SUERO / LÁMINA">SUERO / LÁMINA</option>
+                    <option value="SUERO / ST / HNF / LCR / HECES / ORINA">SUERO / ST / HNF / LCR / HECES / ORINA</option>
+                    <option value="SUERO / FROTIS">SUERO / FROTIS</option>
+                    <option value="SUERO / FROTIS / CULTIVO / TEJIDO">SUERO / FROTIS / CULTIVO / TEJIDO</option>
+                    <option value="HECES">HECES</option>
+                    <option value="HECES / ORINA">HECES / ORINA</option>
+                    <option value="HECES / LCR">HECES / LCR</option>
+                    <option value="HNF / LCR">HNF / LCR</option>
+                    <option value="HLD / PEC / HNF">HLD / PEC / HNF</option>
+                    <option value="HLD / HNF">HLD / HNF</option>
+                    <option value="HLD / PEC">HLD / PEC</option>
+                    <option value="HNF / LCR / HECES / ORINA">HNF / LCR / HECES / ORINA</option>
+                </select>
+                <label for="tipoMuestra">Tipo de Muestra </label>
+                <div class="invalid-feedback">
+                    *Campo obligatorio
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-floating mb-3 ">
+                <select type="text" name="origenMuestra" id="origenMuestra" class="form-select" placeholder=" " required="">
+                    <option selected=""></option>
+                    <option value="HUMANO">HUMANO</option>
+                    <option value="ANIMAL">ANIMAL</option>
+                    <option value="AMBIENTAL">AMBIENTAL</option>
+                    <option value="VECTORES">VECTORES</option>
+                </select>
+                <label for="origenMuestra">Origen de Muestra </label>
+                <div class="invalid-feedback">
+                    *Campo obligatorio
+                </div>
+            </div>
+        </div>
+
+        <div class="form-check form-switch">
+
+            <input class="form-check-input" type="checkbox" value="yes" id="checkSubEnfermedad" disabled="">
+            <label class="form-check-label" for="checkSubEnfermedad"><span style="color: #FFFFFF">...</span>Agregar varias enfermedades</label><br>
+        </div>
+        <a style="color: #0F9D58">*Solo para el caso de: TORCH, TORCHS, SF, SIH o SGB</a>
+        <br><br><br>
+        <div id="enfermedadesGrupales" style="display:none">
+            <div id="subCampos1" class="row">
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 ">
+                        <input id="subEnfermedad1" name="subEnfermedad1" list="datalistOptionsEnfermedad1" class="form-control" data-placeholder="" onchange="actualizarInfoEnfermedad1(this)">
+                        <datalist id="datalistOptionsEnfermedad1">
+                            <option value="ADENOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ANATOMÍA PATOLÓGICA" data-referencia="LRN DE ANATOMÍA PATOLÓGICA">LRN DE ANATOMÍA PATOLÓGICA</option>
+                            <option value="AMEBAS DE VIDA LIBRE" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="ANTRAX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ASPERGILOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="BRUCELLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="BOTULISMO" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="CARGA VIRAL VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CD4" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CHIKUNGUNYA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="CISTICERCOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="CITOMEGALOVIRUS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CLAMIDIASIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="CHLAMYDIA PNEUMONIAE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="CRIPTOCOCOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="DENGUE SEROLOGIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="DENGUE PCR" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="DIFTERIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="ENCEFALITIS EQUINA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="ENF. DE ARAÑAZO DE GATO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="EHRLICHIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENFERMEDAD DE CARRIÓN" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENFERMEDAD DE CHAGAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="ENF. DE LYME (BORRELIA BURGDORFERI)" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENTEROPARÁSITOS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="ENTEROPATÓGENOS" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="COXACKIE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ENTEROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ENTOMOLOGÍA" data-referencia="LRN DE ENTOMOLOGÍA">LRN DE ENTOMOLOGÍA</option>
+                            <option value="EPSTEIN BARR" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="FASCIOLOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="FIEBRE AMARILLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="FILARIASIS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="GENOTIPIFICACIÓN" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="GONORREA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="SÍNDROME I. HEMORRÁGICO" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="SÍNDROME GUILLIAN BARRÉ" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="HISTOPLASMOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="HANTAVIRUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="HEPATITIS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="HERPES" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="HIDATIDOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="HLAB *5701" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="HTLV" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="INFECCIÓN BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="INF. RESPIRATORIA AGUDA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="INFLUENZA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="LEISHMANIASIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="LEPTOSPIROSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="MALARIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="MAYARO / OROPOUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="MENINGITIS BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="MAYARO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="MICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="MYCOPLASMA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="MYCOBACTERIUM LEPRAE" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                            <option value="NOROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="OROPUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="PANEL VIRAL(covid + influenza)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PARACOCCIDIOMICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="PARÁLISIS FLÁCIDA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PAROTIDITIS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PARVOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PCR - VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="PESTE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="RABIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="RICKETTSIAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ROTAVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="RUBEOLA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SARAMPIÓN" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SARS-COV-2 (COVID-19)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SECUENCIAMIENTO GENÓMICO (SARS-COV-2)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SIFILIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="SÍNDROME FEBRIL" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="GONORREA / CLAMIDIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="TOS FERINA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="TOXOPLASMOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="TOXOCARA" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="TRIOPLEX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="TROPISMO VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="TUBERCULOSIS" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                            <option value="VARICELA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="VIRUELA DE MONO" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ZIKA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="COLERA (EDA)" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="PARAGONIMUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="VPH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                        </datalist>
+                        <label for="subEnfermedad1">1era Enfermedad </label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 ">
+                        <select type="text" name="subTipomuestras1" id="subTipomuestras1" class="form-select" placeholder=" ">
+
+                            <option value=""></option>
+                            <option value="AGUA">AGUA</option>
+                            <option value="ALÍCUOTA">ALÍCUOTA</option>
+                            <option value="ASPIRADO BRONQUIAL">ASPIRADO BRONQUIAL</option>
+                            <option value="ASPIRADO TRAQUEAL">ASPIRADO TRAQUEAL</option>
+                            <option value="ASPIRADO DE BUBÓN">ASPIRADO DE BUBÓN</option>
+                            <option value="ASPIRADO DE GANGLIO CERVICAL">ASPIRADO DE GANGLIO CERVICAL</option>
+                            <option value="ASPIRADO GÁSTRICO">ASPIRADO GÁSTRICO</option>
+                            <option value="ASPIRADO NASOFARÍNGEO">ASPIRADO NASOFARÍNGEO</option>
+                            <option value="ABSCESO INGUINAL">ABSCESO INGUINAL</option>
+                            <option value="BIOPSIA">BIOPSIA</option>
+                            <option value="CEPA">CEPA</option>
+                            <option value="CEPA PARA CONTROL DE CALIDAD">CEPA PARA CONTROL DE CALIDAD</option>
+                            <option value="CEREBRO">CEREBRO</option>
+                            <option value="DRENAJE DE NEFROSTOMIA">DRENAJE DE NEFROSTOMIA</option>
+                            <option value="ESPUTO">ESPUTO</option>
+                            <option value="FROTIS">FROTIS</option>
+                            <option value="HISOPADO">HISOPADO</option>
+                            <option value="HISOPADO CÉRVIX">HISOPADO CÉRVIX</option>
+                            <option value="HISOPADO DE COSTRA">HISOPADO DE COSTRA</option>
+                            <option value="HISOPADO DÉRMICO">HISOPADO DÉRMICO</option>
+                            <option value="HISOPADO NASAL Y FARÍNGEO">HISOPADO NASAL Y FARÍNGEO</option>
+                            <option value="HISOPADO NASOFARÍNGEO">HISOPADO NASOFARÍNGEO</option>
+                            <option value="HISOPADO OROFARÍNGEO">HISOPADO OROFARÍNGEO</option>
+                            <option value="HISOPADO RECTAL">HISOPADO RECTAL</option>
+                            <option value="HISOPADO URETRAL">HISOPADO URETRAL</option>
+                            <option value="HISOPADO VAGINAL">HISOPADO VAGINAL</option>
+                            <option value="LÁMINA">LÁMINA</option>
+                            <option value="LAVADO ALVEOLAR">LAVADO ALVEOLAR</option>
+                            <option value="LINFA LEPRA">LINFA LEPRA</option>
+                            <option value="LÍQUIDO CEFALORRAQUÍDEO (LCR)">LÍQUIDO CEFALORRAQUÍDEO (LCR)</option>
+                            <option value="LÍQUIDO PLEURAL">LÍQUIDO PLEURAL</option>
+                            <option value="LÍQUIDO ASCÍTICO">LÍQUIDO ASCÍTICO</option>
+                            <option value="MEDIO DE CULTIVO OGAWA">MEDIO DE CULTIVO OGAWA</option>
+                            <option value="ORINA">ORINA</option>
+                            <option value="ORGANO">ORGANO</option>
+                            <option value="HIGADO">HIGADO</option>
+                            <option value="INSECTO">INSECTO</option>
+                            <option value="BAZO">BAZO</option>
+                            <option value="RIÑON">RIÑON</option>
+                            <option value="PANEL">PANEL</option>
+                            <option value="PLASMA">PLASMA</option>
+                            <option value="RASPADO DE PIEL">RASPADO DE PIEL</option>
+                            <option value="RASPADO DE UÑA">RASPADO DE UÑA</option>
+                            <option value="RASPADO DE CUERO CABELLUDO">RASPADO DE CUERO CABELLUDO</option>
+                            <option value="CULTIVO">CULTIVO</option>
+                            <option value="TEJIDO">TEJIDO</option>
+                            <option value="LARVA">LARVA</option>
+                            <option value="ORGANO / SUERO">ORGANO / SUERO</option>
+                            <option value="SALIVA">SALIVA</option>
+                            <option value="SANGRE TOTAL">SANGRE TOTAL</option>
+                            <option value="SANGRE SECA EN PAPEL FILTRO">SANGRE SECA EN PAPEL FILTRO</option>
+                            <option value="SANGRE /PLASMA">SANGRE /PLASMA</option>
+                            <option value="SANGRE TOTAL / SANGRE PAPEL FILTRO">SANGRE TOTAL / SANGRE PAPEL FILTRO</option>
+                            <option value="SEMEN">SEMEN</option>
+                            <option value="SECRECION DE HERIDA">SECRECION DE HERIDA</option>
+                            <option value="SUERO">SUERO</option>
+                            <option value="SUERO / PLASMA">SUERO / PLASMA</option>
+                            <option value="SUERO / HNF">SUERO / HNF</option>
+                            <option value="SUERO / HECES">SUERO / HECES</option>
+                            <option value="SUERO / SANGRE">SUERO / SANGRE</option>
+                            <option value="SUERO / SANGRE / PLASMA">SUERO / SANGRE / PLASMA</option>
+                            <option value="SUERO / ORINA">SUERO / ORINA</option>
+                            <option value="SUERO / LÁMINA">SUERO / LÁMINA</option>
+                            <option value="SUERO / ST / HNF / LCR / HECES / ORINA">SUERO / ST / HNF / LCR / HECES / ORINA</option>
+                            <option value="SUERO / FROTIS">SUERO / FROTIS</option>
+                            <option value="SUERO / FROTIS / CULTIVO / TEJIDO">SUERO / FROTIS / CULTIVO / TEJIDO</option>
+                            <option value="HECES">HECES</option>
+                            <option value="HECES / ORINA">HECES / ORINA</option>
+                            <option value="HECES / LCR">HECES / LCR</option>
+                            <option value="HNF / LCR">HNF / LCR</option>
+                            <option value="HLD / PEC / HNF">HLD / PEC / HNF</option>
+                            <option value="HLD / HNF">HLD / HNF</option>
+                            <option value="HLD / PEC">HLD / PEC</option>
+                            <option value="HNF / LCR / HECES / ORINA">HNF / LCR / HECES / ORINA</option>
+                        </select>
+                        <label for="subTipomuestras1">Tipo de muestras </label>
+                        <div class="invalid-feedback">
+                            *Campo obligatorio
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <div class="form-floating mb-3 ">
+                        <input type="number" min="1" max="999" name="subCantidadMuestras1" id="subCantidadMuestras1" class="form-control" data-placeholder="">
+                        <label for="subCantidadMuestras1">Cantidad </label>
+                        <div class="invalid-feedback">
+                            *Campo obligatorio
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating mb-3 ">
+                        <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="labDes1" id="labDes1" class="form-control" data-placeholder="" readonly="">
+                        <label for="labDes1">Laboratorio de Destino</label>
+                    </div>
+                </div>
+                <div class="col-md-2" hidden="">
+                    <div class="form-floating mb-3 ">
+                        <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="subCodigoID1" id="subCodigoID1" class="form-control" placeholder=" " readonly="">
+                        <label for="subCodigoID1">Sub código ID </label>
+                    </div>
+                </div>
+            </div>
+            <div id="subCampos2" class="row">
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 ">
+                        <input id="subEnfermedad2" name="subEnfermedad2" list="datalistOptionsEnfermedad2" class="form-control" data-placeholder="" onchange="actualizarInfoEnfermedad2(this)">
+                        <datalist id="datalistOptionsEnfermedad2">
+                            <option value="ADENOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ANATOMÍA PATOLÓGICA" data-referencia="LRN DE ANATOMÍA PATOLÓGICA">LRN DE ANATOMÍA PATOLÓGICA</option>
+                            <option value="AMEBAS DE VIDA LIBRE" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="ANTRAX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ASPERGILOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="BRUCELLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="BOTULISMO" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="CARGA VIRAL VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CD4" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CHIKUNGUNYA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="CISTICERCOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="CITOMEGALOVIRUS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CLAMIDIASIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="CHLAMYDIA PNEUMONIAE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="CRIPTOCOCOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="DENGUE SEROLOGIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="DENGUE PCR" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="DIFTERIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="ENCEFALITIS EQUINA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="ENF. DE ARAÑAZO DE GATO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="EHRLICHIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENFERMEDAD DE CARRIÓN" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENFERMEDAD DE CHAGAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="ENF. DE LYME (BORRELIA BURGDORFERI)" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENTEROPARÁSITOS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="ENTEROPATÓGENOS" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="COXACKIE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ENTEROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ENTOMOLOGÍA" data-referencia="LRN DE ENTOMOLOGÍA">LRN DE ENTOMOLOGÍA</option>
+                            <option value="EPSTEIN BARR" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="FASCIOLOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="FIEBRE AMARILLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="FILARIASIS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="GENOTIPIFICACIÓN" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="GONORREA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="SÍNDROME I. HEMORRÁGICO" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="SÍNDROME GUILLIAN BARRÉ" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="HISTOPLASMOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="HANTAVIRUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="HEPATITIS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="HERPES" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="HIDATIDOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="HLAB *5701" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="HTLV" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="INFECCIÓN BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="INF. RESPIRATORIA AGUDA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="INFLUENZA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="LEISHMANIASIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="LEPTOSPIROSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="MALARIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="MAYARO / OROPOUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="MENINGITIS BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="MAYARO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="MICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="MYCOPLASMA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="MYCOBACTERIUM LEPRAE" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                            <option value="NOROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="OROPUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="PANEL VIRAL(covid + influenza)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PARACOCCIDIOMICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="PARÁLISIS FLÁCIDA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PAROTIDITIS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PARVOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PCR - VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="PESTE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="RABIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="RICKETTSIAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ROTAVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="RUBEOLA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SARAMPIÓN" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SARS-COV-2 (COVID-19)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SECUENCIAMIENTO GENÓMICO (SARS-COV-2)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SIFILIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="SÍNDROME FEBRIL" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="GONORREA / CLAMIDIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="TOS FERINA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="TOXOPLASMOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="TOXOCARA" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="TRIOPLEX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="TROPISMO VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="TUBERCULOSIS" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                            <option value="VARICELA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="VIRUELA DE MONO" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ZIKA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="COLERA (EDA)" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="PARAGONIMUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="VPH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                        </datalist>
+                        <label for="subEnfermedad2">2da Enfermedad </label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 ">
+                        <select type="text" name="subTipomuestras2" id="subTipomuestras2" class="form-select" placeholder=" ">
+
+                            <option value=""></option>
+                            <option value="AGUA">AGUA</option>
+                            <option value="ALÍCUOTA">ALÍCUOTA</option>
+                            <option value="ASPIRADO BRONQUIAL">ASPIRADO BRONQUIAL</option>
+                            <option value="ASPIRADO TRAQUEAL">ASPIRADO TRAQUEAL</option>
+                            <option value="ASPIRADO DE BUBÓN">ASPIRADO DE BUBÓN</option>
+                            <option value="ASPIRADO DE GANGLIO CERVICAL">ASPIRADO DE GANGLIO CERVICAL</option>
+                            <option value="ASPIRADO GÁSTRICO">ASPIRADO GÁSTRICO</option>
+                            <option value="ASPIRADO NASOFARÍNGEO">ASPIRADO NASOFARÍNGEO</option>
+                            <option value="ABSCESO INGUINAL">ABSCESO INGUINAL</option>
+                            <option value="BIOPSIA">BIOPSIA</option>
+                            <option value="CEPA">CEPA</option>
+                            <option value="CEPA PARA CONTROL DE CALIDAD">CEPA PARA CONTROL DE CALIDAD</option>
+                            <option value="CEREBRO">CEREBRO</option>
+                            <option value="DRENAJE DE NEFROSTOMIA">DRENAJE DE NEFROSTOMIA</option>
+                            <option value="ESPUTO">ESPUTO</option>
+                            <option value="FROTIS">FROTIS</option>
+                            <option value="HISOPADO">HISOPADO</option>
+                            <option value="HISOPADO CÉRVIX">HISOPADO CÉRVIX</option>
+                            <option value="HISOPADO DE COSTRA">HISOPADO DE COSTRA</option>
+                            <option value="HISOPADO DÉRMICO">HISOPADO DÉRMICO</option>
+                            <option value="HISOPADO NASAL Y FARÍNGEO">HISOPADO NASAL Y FARÍNGEO</option>
+                            <option value="HISOPADO NASOFARÍNGEO">HISOPADO NASOFARÍNGEO</option>
+                            <option value="HISOPADO OROFARÍNGEO">HISOPADO OROFARÍNGEO</option>
+                            <option value="HISOPADO RECTAL">HISOPADO RECTAL</option>
+                            <option value="HISOPADO URETRAL">HISOPADO URETRAL</option>
+                            <option value="HISOPADO VAGINAL">HISOPADO VAGINAL</option>
+                            <option value="LÁMINA">LÁMINA</option>
+                            <option value="LAVADO ALVEOLAR">LAVADO ALVEOLAR</option>
+                            <option value="LINFA LEPRA">LINFA LEPRA</option>
+                            <option value="LÍQUIDO CEFALORRAQUÍDEO (LCR)">LÍQUIDO CEFALORRAQUÍDEO (LCR)</option>
+                            <option value="LÍQUIDO PLEURAL">LÍQUIDO PLEURAL</option>
+                            <option value="LÍQUIDO ASCÍTICO">LÍQUIDO ASCÍTICO</option>
+                            <option value="MEDIO DE CULTIVO OGAWA">MEDIO DE CULTIVO OGAWA</option>
+                            <option value="ORINA">ORINA</option>
+                            <option value="ORGANO">ORGANO</option>
+                            <option value="HIGADO">HIGADO</option>
+                            <option value="INSECTO">INSECTO</option>
+                            <option value="BAZO">BAZO</option>
+                            <option value="RIÑON">RIÑON</option>
+                            <option value="PANEL">PANEL</option>
+                            <option value="PLASMA">PLASMA</option>
+                            <option value="RASPADO DE PIEL">RASPADO DE PIEL</option>
+                            <option value="RASPADO DE UÑA">RASPADO DE UÑA</option>
+                            <option value="RASPADO DE CUERO CABELLUDO">RASPADO DE CUERO CABELLUDO</option>
+                            <option value="CULTIVO">CULTIVO</option>
+                            <option value="TEJIDO">TEJIDO</option>
+                            <option value="LARVA">LARVA</option>
+                            <option value="ORGANO / SUERO">ORGANO / SUERO</option>
+                            <option value="SALIVA">SALIVA</option>
+                            <option value="SANGRE TOTAL">SANGRE TOTAL</option>
+                            <option value="SANGRE SECA EN PAPEL FILTRO">SANGRE SECA EN PAPEL FILTRO</option>
+                            <option value="SANGRE /PLASMA">SANGRE /PLASMA</option>
+                            <option value="SANGRE TOTAL / SANGRE PAPEL FILTRO">SANGRE TOTAL / SANGRE PAPEL FILTRO</option>
+                            <option value="SEMEN">SEMEN</option>
+                            <option value="SECRECION DE HERIDA">SECRECION DE HERIDA</option>
+                            <option value="SUERO">SUERO</option>
+                            <option value="SUERO / PLASMA">SUERO / PLASMA</option>
+                            <option value="SUERO / HNF">SUERO / HNF</option>
+                            <option value="SUERO / HECES">SUERO / HECES</option>
+                            <option value="SUERO / SANGRE">SUERO / SANGRE</option>
+                            <option value="SUERO / SANGRE / PLASMA">SUERO / SANGRE / PLASMA</option>
+                            <option value="SUERO / ORINA">SUERO / ORINA</option>
+                            <option value="SUERO / LÁMINA">SUERO / LÁMINA</option>
+                            <option value="SUERO / ST / HNF / LCR / HECES / ORINA">SUERO / ST / HNF / LCR / HECES / ORINA</option>
+                            <option value="SUERO / FROTIS">SUERO / FROTIS</option>
+                            <option value="SUERO / FROTIS / CULTIVO / TEJIDO">SUERO / FROTIS / CULTIVO / TEJIDO</option>
+                            <option value="HECES">HECES</option>
+                            <option value="HECES / ORINA">HECES / ORINA</option>
+                            <option value="HECES / LCR">HECES / LCR</option>
+                            <option value="HNF / LCR">HNF / LCR</option>
+                            <option value="HLD / PEC / HNF">HLD / PEC / HNF</option>
+                            <option value="HLD / HNF">HLD / HNF</option>
+                            <option value="HLD / PEC">HLD / PEC</option>
+                            <option value="HNF / LCR / HECES / ORINA">HNF / LCR / HECES / ORINA</option>
+                        </select>
+                        <label for="subTipomuestras2">Tipo de muestras </label>
+                        <div class="invalid-feedback">
+                            *Campo obligatorio
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <div class="form-floating mb-3 ">
+                        <input type="number" min="1" max="999" name="subCantidadMuestras2" id="subCantidadMuestras2" class="form-control" data-placeholder="">
+                        <label for="subCantidadMuestras2">Cantidad </label>
+                        <div class="invalid-feedback">
+                            *Campo obligatorio
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating mb-3 ">
+                        <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="labDes2" id="labDes2" class="form-control" data-placeholder="" readonly="">
+                        <label for="labDes2">Laboratorio de Destino</label>
+                    </div>
+                </div>
+                <div class="col-md-2" hidden="">
+                    <div class="form-floating mb-3 ">
+                        <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="subCodigoID2" id="subCodigoID2" class="form-control" placeholder=" " readonly="">
+                        <label for="subCodigoID2">Sub código ID </label>
+                    </div>
+                </div>
+            </div>
+            <div id="subCampos3" class="row">
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 ">
+                        <input id="subEnfermedad3" name="subEnfermedad3" list="datalistOptionsEnfermedad3" class="form-control" data-placeholder="" onchange="actualizarInfoEnfermedad3(this)">
+                        <datalist id="datalistOptionsEnfermedad3">
+                            <option value="ADENOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ANATOMÍA PATOLÓGICA" data-referencia="LRN DE ANATOMÍA PATOLÓGICA">LRN DE ANATOMÍA PATOLÓGICA</option>
+                            <option value="AMEBAS DE VIDA LIBRE" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="ANTRAX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ASPERGILOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="BRUCELLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="BOTULISMO" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="CARGA VIRAL VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CD4" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CHIKUNGUNYA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="CISTICERCOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="CITOMEGALOVIRUS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CLAMIDIASIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="CHLAMYDIA PNEUMONIAE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="CRIPTOCOCOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="DENGUE SEROLOGIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="DENGUE PCR" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="DIFTERIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="ENCEFALITIS EQUINA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="ENF. DE ARAÑAZO DE GATO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="EHRLICHIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENFERMEDAD DE CARRIÓN" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENFERMEDAD DE CHAGAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="ENF. DE LYME (BORRELIA BURGDORFERI)" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENTEROPARÁSITOS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="ENTEROPATÓGENOS" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="COXACKIE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ENTEROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ENTOMOLOGÍA" data-referencia="LRN DE ENTOMOLOGÍA">LRN DE ENTOMOLOGÍA</option>
+                            <option value="EPSTEIN BARR" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="FASCIOLOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="FIEBRE AMARILLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="FILARIASIS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="GENOTIPIFICACIÓN" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="GONORREA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="SÍNDROME I. HEMORRÁGICO" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="SÍNDROME GUILLIAN BARRÉ" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="HISTOPLASMOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="HANTAVIRUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="HEPATITIS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="HERPES" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="HIDATIDOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="HLAB *5701" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="HTLV" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="INFECCIÓN BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="INF. RESPIRATORIA AGUDA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="INFLUENZA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="LEISHMANIASIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="LEPTOSPIROSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="MALARIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="MAYARO / OROPOUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="MENINGITIS BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="MAYARO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="MICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="MYCOPLASMA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="MYCOBACTERIUM LEPRAE" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                            <option value="NOROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="OROPUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="PANEL VIRAL(covid + influenza)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PARACOCCIDIOMICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="PARÁLISIS FLÁCIDA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PAROTIDITIS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PARVOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PCR - VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="PESTE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="RABIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="RICKETTSIAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ROTAVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="RUBEOLA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SARAMPIÓN" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SARS-COV-2 (COVID-19)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SECUENCIAMIENTO GENÓMICO (SARS-COV-2)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SIFILIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="SÍNDROME FEBRIL" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="GONORREA / CLAMIDIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="TOS FERINA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="TOXOPLASMOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="TOXOCARA" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="TRIOPLEX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="TROPISMO VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="TUBERCULOSIS" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                            <option value="VARICELA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="VIRUELA DE MONO" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ZIKA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="COLERA (EDA)" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="PARAGONIMUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="VPH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                        </datalist>
+                        <label for="subEnfermedad3">3era Enfermedad </label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 ">
+                        <select type="text" name="subTipomuestras3" id="subTipomuestras3" class="form-select" placeholder=" ">
+
+                            <option value=""></option>
+                            <option value="AGUA">AGUA</option>
+                            <option value="ALÍCUOTA">ALÍCUOTA</option>
+                            <option value="ASPIRADO BRONQUIAL">ASPIRADO BRONQUIAL</option>
+                            <option value="ASPIRADO TRAQUEAL">ASPIRADO TRAQUEAL</option>
+                            <option value="ASPIRADO DE BUBÓN">ASPIRADO DE BUBÓN</option>
+                            <option value="ASPIRADO DE GANGLIO CERVICAL">ASPIRADO DE GANGLIO CERVICAL</option>
+                            <option value="ASPIRADO GÁSTRICO">ASPIRADO GÁSTRICO</option>
+                            <option value="ASPIRADO NASOFARÍNGEO">ASPIRADO NASOFARÍNGEO</option>
+                            <option value="ABSCESO INGUINAL">ABSCESO INGUINAL</option>
+                            <option value="BIOPSIA">BIOPSIA</option>
+                            <option value="CEPA">CEPA</option>
+                            <option value="CEPA PARA CONTROL DE CALIDAD">CEPA PARA CONTROL DE CALIDAD</option>
+                            <option value="CEREBRO">CEREBRO</option>
+                            <option value="DRENAJE DE NEFROSTOMIA">DRENAJE DE NEFROSTOMIA</option>
+                            <option value="ESPUTO">ESPUTO</option>
+                            <option value="FROTIS">FROTIS</option>
+                            <option value="HISOPADO">HISOPADO</option>
+                            <option value="HISOPADO CÉRVIX">HISOPADO CÉRVIX</option>
+                            <option value="HISOPADO DE COSTRA">HISOPADO DE COSTRA</option>
+                            <option value="HISOPADO DÉRMICO">HISOPADO DÉRMICO</option>
+                            <option value="HISOPADO NASAL Y FARÍNGEO">HISOPADO NASAL Y FARÍNGEO</option>
+                            <option value="HISOPADO NASOFARÍNGEO">HISOPADO NASOFARÍNGEO</option>
+                            <option value="HISOPADO OROFARÍNGEO">HISOPADO OROFARÍNGEO</option>
+                            <option value="HISOPADO RECTAL">HISOPADO RECTAL</option>
+                            <option value="HISOPADO URETRAL">HISOPADO URETRAL</option>
+                            <option value="HISOPADO VAGINAL">HISOPADO VAGINAL</option>
+                            <option value="LÁMINA">LÁMINA</option>
+                            <option value="LAVADO ALVEOLAR">LAVADO ALVEOLAR</option>
+                            <option value="LINFA LEPRA">LINFA LEPRA</option>
+                            <option value="LÍQUIDO CEFALORRAQUÍDEO (LCR)">LÍQUIDO CEFALORRAQUÍDEO (LCR)</option>
+                            <option value="LÍQUIDO PLEURAL">LÍQUIDO PLEURAL</option>
+                            <option value="LÍQUIDO ASCÍTICO">LÍQUIDO ASCÍTICO</option>
+                            <option value="MEDIO DE CULTIVO OGAWA">MEDIO DE CULTIVO OGAWA</option>
+                            <option value="ORINA">ORINA</option>
+                            <option value="ORGANO">ORGANO</option>
+                            <option value="HIGADO">HIGADO</option>
+                            <option value="INSECTO">INSECTO</option>
+                            <option value="BAZO">BAZO</option>
+                            <option value="RIÑON">RIÑON</option>
+                            <option value="PANEL">PANEL</option>
+                            <option value="PLASMA">PLASMA</option>
+                            <option value="RASPADO DE PIEL">RASPADO DE PIEL</option>
+                            <option value="RASPADO DE UÑA">RASPADO DE UÑA</option>
+                            <option value="RASPADO DE CUERO CABELLUDO">RASPADO DE CUERO CABELLUDO</option>
+                            <option value="CULTIVO">CULTIVO</option>
+                            <option value="TEJIDO">TEJIDO</option>
+                            <option value="LARVA">LARVA</option>
+                            <option value="ORGANO / SUERO">ORGANO / SUERO</option>
+                            <option value="SALIVA">SALIVA</option>
+                            <option value="SANGRE TOTAL">SANGRE TOTAL</option>
+                            <option value="SANGRE SECA EN PAPEL FILTRO">SANGRE SECA EN PAPEL FILTRO</option>
+                            <option value="SANGRE /PLASMA">SANGRE /PLASMA</option>
+                            <option value="SANGRE TOTAL / SANGRE PAPEL FILTRO">SANGRE TOTAL / SANGRE PAPEL FILTRO</option>
+                            <option value="SEMEN">SEMEN</option>
+                            <option value="SECRECION DE HERIDA">SECRECION DE HERIDA</option>
+                            <option value="SUERO">SUERO</option>
+                            <option value="SUERO / PLASMA">SUERO / PLASMA</option>
+                            <option value="SUERO / HNF">SUERO / HNF</option>
+                            <option value="SUERO / HECES">SUERO / HECES</option>
+                            <option value="SUERO / SANGRE">SUERO / SANGRE</option>
+                            <option value="SUERO / SANGRE / PLASMA">SUERO / SANGRE / PLASMA</option>
+                            <option value="SUERO / ORINA">SUERO / ORINA</option>
+                            <option value="SUERO / LÁMINA">SUERO / LÁMINA</option>
+                            <option value="SUERO / ST / HNF / LCR / HECES / ORINA">SUERO / ST / HNF / LCR / HECES / ORINA</option>
+                            <option value="SUERO / FROTIS">SUERO / FROTIS</option>
+                            <option value="SUERO / FROTIS / CULTIVO / TEJIDO">SUERO / FROTIS / CULTIVO / TEJIDO</option>
+                            <option value="HECES">HECES</option>
+                            <option value="HECES / ORINA">HECES / ORINA</option>
+                            <option value="HECES / LCR">HECES / LCR</option>
+                            <option value="HNF / LCR">HNF / LCR</option>
+                            <option value="HLD / PEC / HNF">HLD / PEC / HNF</option>
+                            <option value="HLD / HNF">HLD / HNF</option>
+                            <option value="HLD / PEC">HLD / PEC</option>
+                            <option value="HNF / LCR / HECES / ORINA">HNF / LCR / HECES / ORINA</option>
+                        </select>
+                        <label for="subTipomuestras3">Tipo de muestras </label>
+                        <div class="invalid-feedback">
+                            *Campo obligatorio
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <div class="form-floating mb-3 ">
+                        <input type="number" min="1" max="999" name="subCantidadMuestras3" id="subCantidadMuestras3" class="form-control" data-placeholder="">
+                        <label for="subCantidadMuestras3">Cantidad </label>
+                        <div class="invalid-feedback">
+                            *Campo obligatorio
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating mb-3 ">
+                        <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="labDes3" id="labDes3" class="form-control" data-placeholder="" readonly="">
+                        <label for="labDes3">Laboratorio de Destino</label>
+                    </div>
+                </div>
+                <div class="col-md-2" hidden="">
+                    <div class="form-floating mb-3 ">
+                        <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="subCodigoID3" id="subCodigoID3" class="form-control" placeholder=" " readonly="">
+                        <label for="subCodigoID3">Sub código ID </label>
+                    </div>
+                </div>
+            </div>
+            <div id="subCampos4" class="row">
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 ">
+                        <input id="subEnfermedad4" name="subEnfermedad4" list="datalistOptionsEnfermedad4" class="form-control" data-placeholder="" onchange="actualizarInfoEnfermedad4(this)">
+                        <datalist id="datalistOptionsEnfermedad4">
+                            <option value="ADENOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ANATOMÍA PATOLÓGICA" data-referencia="LRN DE ANATOMÍA PATOLÓGICA">LRN DE ANATOMÍA PATOLÓGICA</option>
+                            <option value="AMEBAS DE VIDA LIBRE" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="ANTRAX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ASPERGILOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="BRUCELLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="BOTULISMO" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="CARGA VIRAL VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CD4" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CHIKUNGUNYA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="CISTICERCOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="CITOMEGALOVIRUS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CLAMIDIASIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="CHLAMYDIA PNEUMONIAE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="CRIPTOCOCOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="DENGUE SEROLOGIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="DENGUE PCR" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="DIFTERIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="ENCEFALITIS EQUINA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="ENF. DE ARAÑAZO DE GATO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="EHRLICHIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENFERMEDAD DE CARRIÓN" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENFERMEDAD DE CHAGAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="ENF. DE LYME (BORRELIA BURGDORFERI)" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENTEROPARÁSITOS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="ENTEROPATÓGENOS" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="COXACKIE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ENTEROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ENTOMOLOGÍA" data-referencia="LRN DE ENTOMOLOGÍA">LRN DE ENTOMOLOGÍA</option>
+                            <option value="EPSTEIN BARR" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="FASCIOLOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="FIEBRE AMARILLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="FILARIASIS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="GENOTIPIFICACIÓN" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="GONORREA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="SÍNDROME I. HEMORRÁGICO" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="SÍNDROME GUILLIAN BARRÉ" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="HISTOPLASMOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="HANTAVIRUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="HEPATITIS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="HERPES" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="HIDATIDOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="HLAB *5701" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="HTLV" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="INFECCIÓN BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="INF. RESPIRATORIA AGUDA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="INFLUENZA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="LEISHMANIASIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="LEPTOSPIROSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="MALARIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="MAYARO / OROPOUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="MENINGITIS BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="MAYARO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="MICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="MYCOPLASMA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="MYCOBACTERIUM LEPRAE" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                            <option value="NOROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="OROPUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="PANEL VIRAL(covid + influenza)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PARACOCCIDIOMICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="PARÁLISIS FLÁCIDA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PAROTIDITIS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PARVOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PCR - VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="PESTE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="RABIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="RICKETTSIAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ROTAVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="RUBEOLA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SARAMPIÓN" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SARS-COV-2 (COVID-19)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SECUENCIAMIENTO GENÓMICO (SARS-COV-2)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SIFILIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="SÍNDROME FEBRIL" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="GONORREA / CLAMIDIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="TOS FERINA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="TOXOPLASMOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="TOXOCARA" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="TRIOPLEX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="TROPISMO VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="TUBERCULOSIS" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                            <option value="VARICELA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="VIRUELA DE MONO" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ZIKA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="COLERA (EDA)" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="PARAGONIMUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="VPH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                        </datalist>
+                        <label for="subEnfermedad4">4ta Enfermedad </label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 ">
+                        <select type="text" name="subTipomuestras4" id="subTipomuestras4" class="form-select" placeholder=" ">
+
+                            <option value=""></option>
+                            <option value="AGUA">AGUA</option>
+                            <option value="ALÍCUOTA">ALÍCUOTA</option>
+                            <option value="ASPIRADO BRONQUIAL">ASPIRADO BRONQUIAL</option>
+                            <option value="ASPIRADO TRAQUEAL">ASPIRADO TRAQUEAL</option>
+                            <option value="ASPIRADO DE BUBÓN">ASPIRADO DE BUBÓN</option>
+                            <option value="ASPIRADO DE GANGLIO CERVICAL">ASPIRADO DE GANGLIO CERVICAL</option>
+                            <option value="ASPIRADO GÁSTRICO">ASPIRADO GÁSTRICO</option>
+                            <option value="ASPIRADO NASOFARÍNGEO">ASPIRADO NASOFARÍNGEO</option>
+                            <option value="ABSCESO INGUINAL">ABSCESO INGUINAL</option>
+                            <option value="BIOPSIA">BIOPSIA</option>
+                            <option value="CEPA">CEPA</option>
+                            <option value="CEPA PARA CONTROL DE CALIDAD">CEPA PARA CONTROL DE CALIDAD</option>
+                            <option value="CEREBRO">CEREBRO</option>
+                            <option value="DRENAJE DE NEFROSTOMIA">DRENAJE DE NEFROSTOMIA</option>
+                            <option value="ESPUTO">ESPUTO</option>
+                            <option value="FROTIS">FROTIS</option>
+                            <option value="HISOPADO">HISOPADO</option>
+                            <option value="HISOPADO CÉRVIX">HISOPADO CÉRVIX</option>
+                            <option value="HISOPADO DE COSTRA">HISOPADO DE COSTRA</option>
+                            <option value="HISOPADO DÉRMICO">HISOPADO DÉRMICO</option>
+                            <option value="HISOPADO NASAL Y FARÍNGEO">HISOPADO NASAL Y FARÍNGEO</option>
+                            <option value="HISOPADO NASOFARÍNGEO">HISOPADO NASOFARÍNGEO</option>
+                            <option value="HISOPADO OROFARÍNGEO">HISOPADO OROFARÍNGEO</option>
+                            <option value="HISOPADO RECTAL">HISOPADO RECTAL</option>
+                            <option value="HISOPADO URETRAL">HISOPADO URETRAL</option>
+                            <option value="HISOPADO VAGINAL">HISOPADO VAGINAL</option>
+                            <option value="LÁMINA">LÁMINA</option>
+                            <option value="LAVADO ALVEOLAR">LAVADO ALVEOLAR</option>
+                            <option value="LINFA LEPRA">LINFA LEPRA</option>
+                            <option value="LÍQUIDO CEFALORRAQUÍDEO (LCR)">LÍQUIDO CEFALORRAQUÍDEO (LCR)</option>
+                            <option value="LÍQUIDO PLEURAL">LÍQUIDO PLEURAL</option>
+                            <option value="LÍQUIDO ASCÍTICO">LÍQUIDO ASCÍTICO</option>
+                            <option value="MEDIO DE CULTIVO OGAWA">MEDIO DE CULTIVO OGAWA</option>
+                            <option value="ORINA">ORINA</option>
+                            <option value="ORGANO">ORGANO</option>
+                            <option value="HIGADO">HIGADO</option>
+                            <option value="INSECTO">INSECTO</option>
+                            <option value="BAZO">BAZO</option>
+                            <option value="RIÑON">RIÑON</option>
+                            <option value="PANEL">PANEL</option>
+                            <option value="PLASMA">PLASMA</option>
+                            <option value="RASPADO DE PIEL">RASPADO DE PIEL</option>
+                            <option value="RASPADO DE UÑA">RASPADO DE UÑA</option>
+                            <option value="RASPADO DE CUERO CABELLUDO">RASPADO DE CUERO CABELLUDO</option>
+                            <option value="CULTIVO">CULTIVO</option>
+                            <option value="TEJIDO">TEJIDO</option>
+                            <option value="LARVA">LARVA</option>
+                            <option value="ORGANO / SUERO">ORGANO / SUERO</option>
+                            <option value="SALIVA">SALIVA</option>
+                            <option value="SANGRE TOTAL">SANGRE TOTAL</option>
+                            <option value="SANGRE SECA EN PAPEL FILTRO">SANGRE SECA EN PAPEL FILTRO</option>
+                            <option value="SANGRE /PLASMA">SANGRE /PLASMA</option>
+                            <option value="SANGRE TOTAL / SANGRE PAPEL FILTRO">SANGRE TOTAL / SANGRE PAPEL FILTRO</option>
+                            <option value="SEMEN">SEMEN</option>
+                            <option value="SECRECION DE HERIDA">SECRECION DE HERIDA</option>
+                            <option value="SUERO">SUERO</option>
+                            <option value="SUERO / PLASMA">SUERO / PLASMA</option>
+                            <option value="SUERO / HNF">SUERO / HNF</option>
+                            <option value="SUERO / HECES">SUERO / HECES</option>
+                            <option value="SUERO / SANGRE">SUERO / SANGRE</option>
+                            <option value="SUERO / SANGRE / PLASMA">SUERO / SANGRE / PLASMA</option>
+                            <option value="SUERO / ORINA">SUERO / ORINA</option>
+                            <option value="SUERO / LÁMINA">SUERO / LÁMINA</option>
+                            <option value="SUERO / ST / HNF / LCR / HECES / ORINA">SUERO / ST / HNF / LCR / HECES / ORINA</option>
+                            <option value="SUERO / FROTIS">SUERO / FROTIS</option>
+                            <option value="SUERO / FROTIS / CULTIVO / TEJIDO">SUERO / FROTIS / CULTIVO / TEJIDO</option>
+                            <option value="HECES">HECES</option>
+                            <option value="HECES / ORINA">HECES / ORINA</option>
+                            <option value="HECES / LCR">HECES / LCR</option>
+                            <option value="HNF / LCR">HNF / LCR</option>
+                            <option value="HLD / PEC / HNF">HLD / PEC / HNF</option>
+                            <option value="HLD / HNF">HLD / HNF</option>
+                            <option value="HLD / PEC">HLD / PEC</option>
+                            <option value="HNF / LCR / HECES / ORINA">HNF / LCR / HECES / ORINA</option>
+                        </select>
+                        <label for="subTipomuestras4">Tipo de muestras </label>
+                        <div class="invalid-feedback">
+                            *Campo obligatorio
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <div class="form-floating mb-3 ">
+                        <input type="number" min="1" max="999" name="subCantidadMuestras4" id="subCantidadMuestras4" class="form-control" data-placeholder="">
+                        <label for="subCantidadMuestras4">Cantidad </label>
+                        <div class="invalid-feedback">
+                            *Campo obligatorio
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating mb-3 ">
+                        <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="labDes4" id="labDes4" class="form-control" data-placeholder="" readonly="">
+                        <label for="labDes4">Laboratorio de Destino</label>
+                    </div>
+                </div>
+                <div class="col-md-2" hidden="">
+                    <div class="form-floating mb-3 ">
+                        <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="subCodigoID4" id="subCodigoID4" class="form-control" placeholder=" " readonly="">
+                        <label for="subCodigoID4">Sub código ID </label>
+                    </div>
+                </div>
+            </div>
+            <div id="subCampos5" class="row">
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 ">
+                        <input id="subEnfermedad5" name="subEnfermedad5" list="datalistOptionsEnfermedad5" class="form-control" data-placeholder="" onchange="actualizarInfoEnfermedad5(this)">
+                        <datalist id="datalistOptionsEnfermedad5">
+                            <option value="ADENOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ANATOMÍA PATOLÓGICA" data-referencia="LRN DE ANATOMÍA PATOLÓGICA">LRN DE ANATOMÍA PATOLÓGICA</option>
+                            <option value="AMEBAS DE VIDA LIBRE" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="ANTRAX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ASPERGILOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="BRUCELLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="BOTULISMO" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="CARGA VIRAL VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CD4" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CHIKUNGUNYA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="CISTICERCOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="CITOMEGALOVIRUS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CLAMIDIASIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="CHLAMYDIA PNEUMONIAE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="CRIPTOCOCOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="DENGUE SEROLOGIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="DENGUE PCR" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="DIFTERIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="ENCEFALITIS EQUINA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="ENF. DE ARAÑAZO DE GATO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="EHRLICHIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENFERMEDAD DE CARRIÓN" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENFERMEDAD DE CHAGAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="ENF. DE LYME (BORRELIA BURGDORFERI)" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENTEROPARÁSITOS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="ENTEROPATÓGENOS" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="COXACKIE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ENTEROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ENTOMOLOGÍA" data-referencia="LRN DE ENTOMOLOGÍA">LRN DE ENTOMOLOGÍA</option>
+                            <option value="EPSTEIN BARR" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="FASCIOLOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="FIEBRE AMARILLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="FILARIASIS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="GENOTIPIFICACIÓN" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="GONORREA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="SÍNDROME I. HEMORRÁGICO" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="SÍNDROME GUILLIAN BARRÉ" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="HISTOPLASMOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="HANTAVIRUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="HEPATITIS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="HERPES" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="HIDATIDOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="HLAB *5701" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="HTLV" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="INFECCIÓN BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="INF. RESPIRATORIA AGUDA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="INFLUENZA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="LEISHMANIASIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="LEPTOSPIROSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="MALARIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="MAYARO / OROPOUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="MENINGITIS BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="MAYARO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="MICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="MYCOPLASMA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="MYCOBACTERIUM LEPRAE" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                            <option value="NOROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="OROPUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="PANEL VIRAL(covid + influenza)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PARACOCCIDIOMICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="PARÁLISIS FLÁCIDA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PAROTIDITIS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PARVOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PCR - VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="PESTE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="RABIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="RICKETTSIAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ROTAVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="RUBEOLA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SARAMPIÓN" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SARS-COV-2 (COVID-19)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SECUENCIAMIENTO GENÓMICO (SARS-COV-2)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SIFILIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="SÍNDROME FEBRIL" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="GONORREA / CLAMIDIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="TOS FERINA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="TOXOPLASMOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="TOXOCARA" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="TRIOPLEX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="TROPISMO VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="TUBERCULOSIS" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                            <option value="VARICELA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="VIRUELA DE MONO" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ZIKA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="COLERA (EDA)" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="PARAGONIMUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="VPH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                        </datalist>
+                        <label for="subEnfermedad5">5ta Enfermedad </label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 ">
+                        <select type="text" name="subTipomuestras5" id="subTipomuestras5" class="form-select" placeholder=" ">
+
+                            <option value=""></option>
+                            <option value="AGUA">AGUA</option>
+                            <option value="ALÍCUOTA">ALÍCUOTA</option>
+                            <option value="ASPIRADO BRONQUIAL">ASPIRADO BRONQUIAL</option>
+                            <option value="ASPIRADO TRAQUEAL">ASPIRADO TRAQUEAL</option>
+                            <option value="ASPIRADO DE BUBÓN">ASPIRADO DE BUBÓN</option>
+                            <option value="ASPIRADO DE GANGLIO CERVICAL">ASPIRADO DE GANGLIO CERVICAL</option>
+                            <option value="ASPIRADO GÁSTRICO">ASPIRADO GÁSTRICO</option>
+                            <option value="ASPIRADO NASOFARÍNGEO">ASPIRADO NASOFARÍNGEO</option>
+                            <option value="ABSCESO INGUINAL">ABSCESO INGUINAL</option>
+                            <option value="BIOPSIA">BIOPSIA</option>
+                            <option value="CEPA">CEPA</option>
+                            <option value="CEPA PARA CONTROL DE CALIDAD">CEPA PARA CONTROL DE CALIDAD</option>
+                            <option value="CEREBRO">CEREBRO</option>
+                            <option value="DRENAJE DE NEFROSTOMIA">DRENAJE DE NEFROSTOMIA</option>
+                            <option value="ESPUTO">ESPUTO</option>
+                            <option value="FROTIS">FROTIS</option>
+                            <option value="HISOPADO">HISOPADO</option>
+                            <option value="HISOPADO CÉRVIX">HISOPADO CÉRVIX</option>
+                            <option value="HISOPADO DE COSTRA">HISOPADO DE COSTRA</option>
+                            <option value="HISOPADO DÉRMICO">HISOPADO DÉRMICO</option>
+                            <option value="HISOPADO NASAL Y FARÍNGEO">HISOPADO NASAL Y FARÍNGEO</option>
+                            <option value="HISOPADO NASOFARÍNGEO">HISOPADO NASOFARÍNGEO</option>
+                            <option value="HISOPADO OROFARÍNGEO">HISOPADO OROFARÍNGEO</option>
+                            <option value="HISOPADO RECTAL">HISOPADO RECTAL</option>
+                            <option value="HISOPADO URETRAL">HISOPADO URETRAL</option>
+                            <option value="HISOPADO VAGINAL">HISOPADO VAGINAL</option>
+                            <option value="LÁMINA">LÁMINA</option>
+                            <option value="LAVADO ALVEOLAR">LAVADO ALVEOLAR</option>
+                            <option value="LINFA LEPRA">LINFA LEPRA</option>
+                            <option value="LÍQUIDO CEFALORRAQUÍDEO (LCR)">LÍQUIDO CEFALORRAQUÍDEO (LCR)</option>
+                            <option value="LÍQUIDO PLEURAL">LÍQUIDO PLEURAL</option>
+                            <option value="LÍQUIDO ASCÍTICO">LÍQUIDO ASCÍTICO</option>
+                            <option value="MEDIO DE CULTIVO OGAWA">MEDIO DE CULTIVO OGAWA</option>
+                            <option value="ORINA">ORINA</option>
+                            <option value="ORGANO">ORGANO</option>
+                            <option value="HIGADO">HIGADO</option>
+                            <option value="INSECTO">INSECTO</option>
+                            <option value="BAZO">BAZO</option>
+                            <option value="RIÑON">RIÑON</option>
+                            <option value="PANEL">PANEL</option>
+                            <option value="PLASMA">PLASMA</option>
+                            <option value="RASPADO DE PIEL">RASPADO DE PIEL</option>
+                            <option value="RASPADO DE UÑA">RASPADO DE UÑA</option>
+                            <option value="RASPADO DE CUERO CABELLUDO">RASPADO DE CUERO CABELLUDO</option>
+                            <option value="CULTIVO">CULTIVO</option>
+                            <option value="TEJIDO">TEJIDO</option>
+                            <option value="LARVA">LARVA</option>
+                            <option value="ORGANO / SUERO">ORGANO / SUERO</option>
+                            <option value="SALIVA">SALIVA</option>
+                            <option value="SANGRE TOTAL">SANGRE TOTAL</option>
+                            <option value="SANGRE SECA EN PAPEL FILTRO">SANGRE SECA EN PAPEL FILTRO</option>
+                            <option value="SANGRE /PLASMA">SANGRE /PLASMA</option>
+                            <option value="SANGRE TOTAL / SANGRE PAPEL FILTRO">SANGRE TOTAL / SANGRE PAPEL FILTRO</option>
+                            <option value="SEMEN">SEMEN</option>
+                            <option value="SECRECION DE HERIDA">SECRECION DE HERIDA</option>
+                            <option value="SUERO">SUERO</option>
+                            <option value="SUERO / PLASMA">SUERO / PLASMA</option>
+                            <option value="SUERO / HNF">SUERO / HNF</option>
+                            <option value="SUERO / HECES">SUERO / HECES</option>
+                            <option value="SUERO / SANGRE">SUERO / SANGRE</option>
+                            <option value="SUERO / SANGRE / PLASMA">SUERO / SANGRE / PLASMA</option>
+                            <option value="SUERO / ORINA">SUERO / ORINA</option>
+                            <option value="SUERO / LÁMINA">SUERO / LÁMINA</option>
+                            <option value="SUERO / ST / HNF / LCR / HECES / ORINA">SUERO / ST / HNF / LCR / HECES / ORINA</option>
+                            <option value="SUERO / FROTIS">SUERO / FROTIS</option>
+                            <option value="SUERO / FROTIS / CULTIVO / TEJIDO">SUERO / FROTIS / CULTIVO / TEJIDO</option>
+                            <option value="HECES">HECES</option>
+                            <option value="HECES / ORINA">HECES / ORINA</option>
+                            <option value="HECES / LCR">HECES / LCR</option>
+                            <option value="HNF / LCR">HNF / LCR</option>
+                            <option value="HLD / PEC / HNF">HLD / PEC / HNF</option>
+                            <option value="HLD / HNF">HLD / HNF</option>
+                            <option value="HLD / PEC">HLD / PEC</option>
+                            <option value="HNF / LCR / HECES / ORINA">HNF / LCR / HECES / ORINA</option>
+                        </select>
+                        <label for="subTipomuestras5">Tipo de muestras </label>
+                        <div class="invalid-feedback">
+                            *Campo obligatorio
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <div class="form-floating mb-3 ">
+                        <input type="number" min="1" max="999" name="subCantidadMuestras5" id="subCantidadMuestras5" class="form-control" data-placeholder="">
+                        <label for="subCantidadMuestras5">Cantidad </label>
+                        <div class="invalid-feedback">
+                            *Campo obligatorio
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating mb-3 ">
+                        <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="labDes5" id="labDes5" class="form-control" data-placeholder="" readonly="">
+                        <label for="labDes5">Laboratorio de Destino</label>
+                    </div>
+                </div>
+                <div class="col-md-2" hidden="">
+                    <div class="form-floating mb-3 ">
+                        <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="subCodigoID5" id="subCodigoID5" class="form-control" placeholder=" " readonly="">
+                        <label for="subCodigoID5">Sub código ID </label>
+                    </div>
+                </div>
+            </div>
+            <div id="subCampos6" class="row">
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 ">
+                        <input id="subEnfermedad6" name="subEnfermedad6" list="datalistOptionsEnfermedad6" class="form-control" data-placeholder="" onchange="actualizarInfoEnfermedad6(this)">
+                        <datalist id="datalistOptionsEnfermedad6">
+                            <option value="ADENOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ANATOMÍA PATOLÓGICA" data-referencia="LRN DE ANATOMÍA PATOLÓGICA">LRN DE ANATOMÍA PATOLÓGICA</option>
+                            <option value="AMEBAS DE VIDA LIBRE" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="ANTRAX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ASPERGILOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="BRUCELLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="BOTULISMO" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="CARGA VIRAL VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CD4" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CHIKUNGUNYA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="CISTICERCOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="CITOMEGALOVIRUS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="CLAMIDIASIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="CHLAMYDIA PNEUMONIAE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="CRIPTOCOCOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="DENGUE SEROLOGIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="DENGUE PCR" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="DIFTERIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="ENCEFALITIS EQUINA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="ENF. DE ARAÑAZO DE GATO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="EHRLICHIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENFERMEDAD DE CARRIÓN" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENFERMEDAD DE CHAGAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="ENF. DE LYME (BORRELIA BURGDORFERI)" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ENTEROPARÁSITOS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="ENTEROPATÓGENOS" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="COXACKIE" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ENTEROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ENTOMOLOGÍA" data-referencia="LRN DE ENTOMOLOGÍA">LRN DE ENTOMOLOGÍA</option>
+                            <option value="EPSTEIN BARR" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="FASCIOLOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="FIEBRE AMARILLA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="FILARIASIS" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="GENOTIPIFICACIÓN" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="GONORREA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="SÍNDROME I. HEMORRÁGICO" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="SÍNDROME GUILLIAN BARRÉ" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="HISTOPLASMOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="HANTAVIRUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="HEPATITIS" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="HERPES" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="HIDATIDOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="HLAB *5701" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="HTLV" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="INFECCIÓN BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="INF. RESPIRATORIA AGUDA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="INFLUENZA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="LEISHMANIASIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="LEPTOSPIROSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="MALARIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="MAYARO / OROPOUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="MENINGITIS BACTERIANA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="MAYARO" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="MICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="MYCOPLASMA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="MYCOBACTERIUM LEPRAE" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                            <option value="NOROVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="OROPUCHE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="PANEL VIRAL(covid + influenza)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PARACOCCIDIOMICOSIS" data-referencia="LRN DE MICOLOGÍA">LRN DE MICOLOGÍA</option>
+                            <option value="PARÁLISIS FLÁCIDA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PAROTIDITIS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PARVOVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="PCR - VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="PESTE" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="RABIA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="RICKETTSIAS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS">LRN DE METAXÉNICAS Y ZOONOSIS BACTERIANAS</option>
+                            <option value="ROTAVIRUS" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="RUBEOLA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SARAMPIÓN" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SARS-COV-2 (COVID-19)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SECUENCIAMIENTO GENÓMICO (SARS-COV-2)" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="SIFILIS" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="SÍNDROME FEBRIL" data-referencia="VARIOS LABORATORIOS">VARIOS LABORATORIOS</option>
+                            <option value="GONORREA / CLAMIDIA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="TOS FERINA" data-referencia="LRN DE BACTERIOLOGÍA ESPECIAL">LRN DE BACTERIOLOGÍA ESPECIAL</option>
+                            <option value="TOXOPLASMOSIS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="TOXOCARA" data-referencia="LRN DE PARASITOLOGÍA ESPECIAL">LRN DE PARASITOLOGÍA ESPECIAL</option>
+                            <option value="TRIOPLEX" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="TROPISMO VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="TUBERCULOSIS" data-referencia="LRN DE MICOBACTERIAS">LRN DE MICOBACTERIAS</option>
+                            <option value="VARICELA" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="VIH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                            <option value="VIRUELA DE MONO" data-referencia="LRN DE VIRUS INMUNOPREVENIBLES">LRN DE VIRUS INMUNOPREVENIBLES</option>
+                            <option value="ZIKA" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS VIRALES">LRN DE METAXÉNICAS Y ZOONOSIS VIRALES</option>
+                            <option value="COLERA (EDA)" data-referencia="LRN DE BACTERIOLOGÍA CLÍNICA">LRN DE BACTERIOLOGÍA CLÍNICA</option>
+                            <option value="PARAGONIMUS" data-referencia="LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA">LRN DE METAXÉNICAS Y ZOONOSIS PARASITARIA</option>
+                            <option value="VPH" data-referencia="LRN DE VIRUS DE TRANSMISIÓN SEXUAL">LRN DE VIRUS DE TRANSMISIÓN SEXUAL</option>
+                        </datalist>
+                        <label for="subEnfermedad6">6ta Enfermedad </label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 ">
+                        <select type="text" name="subTipomuestras6" id="subTipomuestras6" class="form-select" placeholder=" ">
+
+                            <option value=""></option>
+                            <option value="AGUA">AGUA</option>
+                            <option value="ALÍCUOTA">ALÍCUOTA</option>
+                            <option value="ASPIRADO BRONQUIAL">ASPIRADO BRONQUIAL</option>
+                            <option value="ASPIRADO TRAQUEAL">ASPIRADO TRAQUEAL</option>
+                            <option value="ASPIRADO DE BUBÓN">ASPIRADO DE BUBÓN</option>
+                            <option value="ASPIRADO DE GANGLIO CERVICAL">ASPIRADO DE GANGLIO CERVICAL</option>
+                            <option value="ASPIRADO GÁSTRICO">ASPIRADO GÁSTRICO</option>
+                            <option value="ASPIRADO NASOFARÍNGEO">ASPIRADO NASOFARÍNGEO</option>
+                            <option value="ABSCESO INGUINAL">ABSCESO INGUINAL</option>
+                            <option value="BIOPSIA">BIOPSIA</option>
+                            <option value="CEPA">CEPA</option>
+                            <option value="CEPA PARA CONTROL DE CALIDAD">CEPA PARA CONTROL DE CALIDAD</option>
+                            <option value="CEREBRO">CEREBRO</option>
+                            <option value="DRENAJE DE NEFROSTOMIA">DRENAJE DE NEFROSTOMIA</option>
+                            <option value="ESPUTO">ESPUTO</option>
+                            <option value="FROTIS">FROTIS</option>
+                            <option value="HISOPADO">HISOPADO</option>
+                            <option value="HISOPADO CÉRVIX">HISOPADO CÉRVIX</option>
+                            <option value="HISOPADO DE COSTRA">HISOPADO DE COSTRA</option>
+                            <option value="HISOPADO DÉRMICO">HISOPADO DÉRMICO</option>
+                            <option value="HISOPADO NASAL Y FARÍNGEO">HISOPADO NASAL Y FARÍNGEO</option>
+                            <option value="HISOPADO NASOFARÍNGEO">HISOPADO NASOFARÍNGEO</option>
+                            <option value="HISOPADO OROFARÍNGEO">HISOPADO OROFARÍNGEO</option>
+                            <option value="HISOPADO RECTAL">HISOPADO RECTAL</option>
+                            <option value="HISOPADO URETRAL">HISOPADO URETRAL</option>
+                            <option value="HISOPADO VAGINAL">HISOPADO VAGINAL</option>
+                            <option value="LÁMINA">LÁMINA</option>
+                            <option value="LAVADO ALVEOLAR">LAVADO ALVEOLAR</option>
+                            <option value="LINFA LEPRA">LINFA LEPRA</option>
+                            <option value="LÍQUIDO CEFALORRAQUÍDEO (LCR)">LÍQUIDO CEFALORRAQUÍDEO (LCR)</option>
+                            <option value="LÍQUIDO PLEURAL">LÍQUIDO PLEURAL</option>
+                            <option value="LÍQUIDO ASCÍTICO">LÍQUIDO ASCÍTICO</option>
+                            <option value="MEDIO DE CULTIVO OGAWA">MEDIO DE CULTIVO OGAWA</option>
+                            <option value="ORINA">ORINA</option>
+                            <option value="ORGANO">ORGANO</option>
+                            <option value="HIGADO">HIGADO</option>
+                            <option value="INSECTO">INSECTO</option>
+                            <option value="BAZO">BAZO</option>
+                            <option value="RIÑON">RIÑON</option>
+                            <option value="PANEL">PANEL</option>
+                            <option value="PLASMA">PLASMA</option>
+                            <option value="RASPADO DE PIEL">RASPADO DE PIEL</option>
+                            <option value="RASPADO DE UÑA">RASPADO DE UÑA</option>
+                            <option value="RASPADO DE CUERO CABELLUDO">RASPADO DE CUERO CABELLUDO</option>
+                            <option value="CULTIVO">CULTIVO</option>
+                            <option value="TEJIDO">TEJIDO</option>
+                            <option value="LARVA">LARVA</option>
+                            <option value="ORGANO / SUERO">ORGANO / SUERO</option>
+                            <option value="SALIVA">SALIVA</option>
+                            <option value="SANGRE TOTAL">SANGRE TOTAL</option>
+                            <option value="SANGRE SECA EN PAPEL FILTRO">SANGRE SECA EN PAPEL FILTRO</option>
+                            <option value="SANGRE /PLASMA">SANGRE /PLASMA</option>
+                            <option value="SANGRE TOTAL / SANGRE PAPEL FILTRO">SANGRE TOTAL / SANGRE PAPEL FILTRO</option>
+                            <option value="SEMEN">SEMEN</option>
+                            <option value="SECRECION DE HERIDA">SECRECION DE HERIDA</option>
+                            <option value="SUERO">SUERO</option>
+                            <option value="SUERO / PLASMA">SUERO / PLASMA</option>
+                            <option value="SUERO / HNF">SUERO / HNF</option>
+                            <option value="SUERO / HECES">SUERO / HECES</option>
+                            <option value="SUERO / SANGRE">SUERO / SANGRE</option>
+                            <option value="SUERO / SANGRE / PLASMA">SUERO / SANGRE / PLASMA</option>
+                            <option value="SUERO / ORINA">SUERO / ORINA</option>
+                            <option value="SUERO / LÁMINA">SUERO / LÁMINA</option>
+                            <option value="SUERO / ST / HNF / LCR / HECES / ORINA">SUERO / ST / HNF / LCR / HECES / ORINA</option>
+                            <option value="SUERO / FROTIS">SUERO / FROTIS</option>
+                            <option value="SUERO / FROTIS / CULTIVO / TEJIDO">SUERO / FROTIS / CULTIVO / TEJIDO</option>
+                            <option value="HECES">HECES</option>
+                            <option value="HECES / ORINA">HECES / ORINA</option>
+                            <option value="HECES / LCR">HECES / LCR</option>
+                            <option value="HNF / LCR">HNF / LCR</option>
+                            <option value="HLD / PEC / HNF">HLD / PEC / HNF</option>
+                            <option value="HLD / HNF">HLD / HNF</option>
+                            <option value="HLD / PEC">HLD / PEC</option>
+                            <option value="HNF / LCR / HECES / ORINA">HNF / LCR / HECES / ORINA</option>
+                        </select>
+                        <label for="subTipomuestras6">Tipo de muestras </label>
+                        <div class="invalid-feedback">
+                            *Campo obligatorio
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <div class="form-floating mb-3 ">
+                        <input type="number" min="1" max="999" name="subCantidadMuestras6" id="subCantidadMuestras6" class="form-control" data-placeholder="">
+                        <label for="subCantidadMuestras6">Cantidad </label>
+                        <div class="invalid-feedback">
+                            *Campo obligatorio
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-floating mb-3 ">
+                        <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="labDes6" id="labDes6" class="form-control" data-placeholder="" readonly="">
+                        <label for="labDes6">Laboratorio de Destino</label>
+                    </div>
+                </div>
+                <div class="col-md-2" hidden="">
+                    <div class="form-floating mb-3 ">
+                        <input style="background-color: #EDEDED; border-color: #B0B0B0" type="text" name="subCodigoID6" id="subCodigoID6" class="form-control" placeholder=" " readonly="">
+                        <label for="subCodigoID6">Sub código ID </label>
+                    </div>
+                </div>
+            </div>
+
+            <br><br>
+        </div>
+
+        <div class="col-md-3">
+            <div class="form-floating mb-3 ">
+                <input type="text" name="nroOficio" id="nroOficio" class="form-control" data-placeholder="" required="">
+                <label for="nroOficio">Número de Oficio </label>
+                <div class="invalid-feedback">
+                    *Campo obligatorio
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-floating mb-3 ">
+                <select type="text" name="motivoMuestra" id="motivoMuestra" class="form-select" placeholder=" " required="">
+                    <option selected=""></option>
+                    <option value="DIAGNÓSTICO">DIAGNÓSTICO</option>
+                    <option value="INVESTIGACIÓN">INVESTIGACIÓN</option>
+                    <option value="CONTROL DE CALIDAD">CONTROL DE CALIDAD</option>
+                    <option value="VIGILANCIA">VIGILANCIA</option>
+                    <option value="CONFIRMACIÓN">CONFIRMACIÓN</option>
+                    <option value="PEED/PEEC">PEED/PEEC</option>
+                </select>
+                <label for="motivoMuestra">Motivo de Muestra </label>
+                <div class="invalid-feedback">
+                    *Campo obligatorio
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="input-group input-group-sm mb-3">
+
+                <div class="form-floating mb-3 ">
+
+                    <input type="number" step="any" min="-20" max="30" name="temperatura" id="temperatura" class="form-control" data-placeholder="" required="">
+
+                    <label for="temperatura">Temperatura </label>
+                    <div class="invalid-feedback">
+                        *Campo obligatorio
+                    </div>
+                </div>
+                <div id="gradosC">
+                    <label class="input-group-text" for="inputGroupSelect02"> °C</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2">
+                <div class="form-floating mb-3 ">
+                    <select type="text" name="tipoEmpaque" id="tipoEmpaque" class="form-select" placeholder=" " required="">
+                        <option selected=""></option>
+                        <option value="TECNOPOR">TECNOPOR</option>
+                        <option value="BIOPACK">BIOPACK</option>
+                        <option value="COOLER">COOLER</option>
+                        <option value="KST">KST</option>
+                        <option value="OTROS">OTROS</option>
+                    </select>
+                    <label for="tipoEmpaque">Tipo de empaque </label>
+                    <div class="invalid-feedback">
+                        *Campo obligatorio
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-floating mb-3 ">
+                    <select type="text" name="tripleEmpaque" id="tripleEmpaque" class="form-select" placeholder=" " required="">
+                        <option selected=""></option>
+                        <option value="SI">SI</option>
+                        <option value="NO">NO</option>
+                    </select>
+                    <label for="tripleEmpaque">¿Triple Embajale? </label>
+                    <div class="invalid-feedback">
+                        *Campo obligatorio
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-floating mb-3 ">
+                    <select type="text" name="condicionEmpaque" id="condicionEmpaque" class="form-select" placeholder=" " required="">
+                        <option selected=""></option>
+                        <option value="ADECUADO">ADECUADO</option>
+                        <option value="INADECUADO">INADECUADO</option>
+                    </select>
+                    <label for="condicionEmpaque">Condición de Empaque </label>
+                    <div class="invalid-feedback">
+                        *Campo obligatorio
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <div class="col-md-2">
+                <div class="form-floating mb-3 ">
+                    <select type="text" name="empaqueQuestion" id="empaqueQuestion" class="form-select" onchange="handleEmpaquesProps(this)" placeholder=" " required="">
+                        <option selected=""></option>
+                        <option value="SI">SI</option>
+                        <option value="NO">NO</option>
+                        <option value="REGISTRADO EN OTRO CÓDIGO">REGISTRADO EN OTRO CÓDIGO</option>
+                    </select>
+                    <label for="empaqueQuestion"><span style="color:rgb(121, 5, 5)"> ¿Deja empaque en custodia? </span> </label>
+                    <div class="invalid-feedback">
+                        *Campo obligatorio
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-2" id="divCantEMPAQUES" hidden="">
+                <div class="form-floating mb-3 ">
+                    <input type="number" min="1" max="999" name="cantEMPAQUES" id="cantEMPAQUES" class="form-control" data-placeholder="" required="">
+                    <label for="cantEMPAQUES">Cant. de<span style="font-weight: 800"> EMPAQUES </span> </label>
+                    <div class="invalid-feedback">
+                        *Campo obligatorio
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2" id="divCantREFRIGERANTES" hidden="">
+                <div class="form-floating mb-3 ">
+                    <input type="number" min="1" max="999" name="cantREFRIGERANTES" id="cantREFRIGERANTES" class="form-control" data-placeholder="" required="">
+                    <label for="cantREFRIGERANTES">Cant. de<span style="font-weight: 800"> REFRIGERANTES </span> </label>
+                    <div class="invalid-feedback">
+                        *Campo obligatorio
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+        <div class="col-md-2">
+            <div class="form-floating mb-3 ">
+                <input type="number" min="1" max="999" name="cantidadMuestras" id="cantidadMuestras" class="form-control" data-placeholder="" required="">
+                <label for="cantidadMuestras">Cant. de<span style="font-weight: 800"> PACIENTES (fichas)</span> </label>
+                <div class="invalid-feedback">
+                    *Campo obligatorio
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="form-floating mb-3 ">
+                <input type="number" min="1" max="999" name="cantidadMuestrasMX" id="cantidadMuestrasMX" class="form-control" data-placeholder="" required="">
+                <label for="cantidadMuestrasMX">Cant. de<span style="font-weight: 800"> MUESTRAS </span> </label>
+                <div class="invalid-feedback">
+                    *Campo obligatorio
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-floating mb-3 ">
+                <input type="datetime-local" name="fechaRecepcion" id="fechaRecepcion" class="form-control" onkeydown="return false" data-placeholder="" required="">
+                <label for="fechaRecepcion">Fecha de Recepción </label>
+                <div class="invalid-feedback">
+                    *Campo obligatorio
+                </div>
+            </div>
+        </div>
+
+
+
+        <a style="color: #0F9D58">
+            *La cantidad total de fichas y muestras incluye tanto las CONFORMES como las NO
+            CONFORMES
+        </a>
+
+    </div>
+    <br>
+
+    <div class="col-md-2">
+        <div class="form-floating mb-3 ">
+            <input type="number" min="0" max="999999" name="cmp" id="cmp" class="form-control" data-placeholder="" required="">
+            <label for="cmp">CMP</label>
+            <div class="invalid-feedback">
+                *Campo obligatorio
+            </div>9
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-floating">
+                <textarea class="form-control" data-placeholder="" id="comentarioTextarea" name="comentarioTextarea" style="height: 100px"></textarea>
+                <label for="comentarioTextarea">Comentarios</label>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row" hidden="">
+        <div class="col-md-6" hidden="">
+            <div class="form-floating" hidden="">
+                <input class="form-control" data-placeholder="" id="numeroUsuarioID" name="numeroUsuarioID" hidden="">
+                <label for="numeroUsuarioID">numeroUsuarioID</label>
+            </div>
+        </div>
+
+    </div>
+    <br>
+
+
+
+    <br>
+    <br>
+</div>
