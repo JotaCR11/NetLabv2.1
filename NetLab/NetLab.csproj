@@ -240,6 +240,7 @@
     <Compile Include="Controllers\ReactivoController.cs" />
     <Compile Include="Controllers\RecepcionController.cs" />
     <Compile Include="Controllers\RecepcionMuestraKoboController.cs" />
+    <Compile Include="Controllers\RecepcionRomIns\RecepcionRomInsController.cs" />
     <Compile Include="Controllers\RedController.cs" />
     <Compile Include="Controllers\RegistroPacienteController.cs" />
     <Compile Include="Controllers\ReporteController.cs" />
@@ -6497,12 +6498,12 @@
     <Content Include="Views\PEED\RAM\ReporteResultadoRam.cshtml" />
     <Content Include="Views\PEED\RAM\_Mecanismos.cshtml" />
     <Content Include="Views\ConsultaResultados\DatosNominalesCitologia.cshtml" />
+    <Content Include="Views\RecepcionRomIns\Index.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Controllers\RecepcionRomIns\" />
     <Folder Include="Extensions\ClientIp\" />
     <Folder Include="ImprimirCodigosExcel\" />
     <Folder Include="Views\ActualizaEstado\" />

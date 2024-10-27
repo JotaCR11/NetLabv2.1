@@ -28,6 +28,7 @@ namespace Core.Modelo
             public string sede { get; set; }
             public int idEstablecimientoOrigen { get; set; }
             public int idEstablecimientoDestino { get; set; }
+            public int origenMuestra { get; set; } // Anmial/humano/ambiental/Vectores
             public string enfermedad { get; set; }
             public string tipoIngreso { get; set; }
             public string nroComprobante { get; set; }

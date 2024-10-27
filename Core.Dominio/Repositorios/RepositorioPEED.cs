@@ -255,7 +255,7 @@ namespace Core.Dominio.Repositorios
                     case 24129://QA 24092:
                         List<PEEDMaterialRam> material = new List<PEEDMaterialRam>();
                         //
-                        int a = 1;
+                        int r = 1;
                         for (int i = 19; i <= 23; i++)//revisar para que sea autoamtico
                         {                            
                             material.Add(new PEEDMaterialRam
@@ -264,11 +264,11 @@ namespace Core.Dominio.Repositorios
                                 NroCodigo = $"PEED-BACLI-{i:00}",
                                 FechaRegistro = panel.FechaRegistro,
                                 UsuarioRegistro = panel.UsuarioRegistro,
-                                Orden = a,
+                                Orden = r,
                                 Antibiotico = AntibioticoInicial(db),
                                 mecanismoResistencia = MecanismoInicial(db)
                             });
-                            a++;
+                            r++;
                         }
                         db.InsertBatch(material);
                         break;
@@ -3512,7 +3512,7 @@ namespace Core.Dominio.Repositorios
                     List<VMPEED.PEEDMecanismo> mecanismoEvaluador = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(material.MaterialEvaluador.mecanismoResistencia);
                     string identificacionEvaluado = generoList.FirstOrDefault(x => x.Id == int.Parse(material.genero)).Codigo;
                     string identificacionEvaluador = generoList.FirstOrDefault(x => x.Id == int.Parse(material.MaterialEvaluador.genero)).Codigo;
-                    string especieEvaluado = ObtenerGeneroEspecie(int.Parse(material.genero)).FirstOrDefault(x => x.Id == int.Parse(material.especie)).Codigo;
+                    string especieEvaluado = string.IsNullOrEmpty(material.especie) ? "" : ObtenerGeneroEspecie(int.Parse(material.genero)).FirstOrDefault(x => x.Id == int.Parse(material.especie)).Codigo;
                     string especieEvaluador = ObtenerGeneroEspecie(int.Parse(material.MaterialEvaluador.genero)).FirstOrDefault(x => x.Id == int.Parse(material.MaterialEvaluador.especie)).Codigo;
                     var item = new VM.PEEDResultadosRam
                     {
@@ -3534,7 +3534,6 @@ namespace Core.Dominio.Repositorios
             //Concordancia
             resultados.ForEach(material =>
             {
-
                 //concordancia genero y especie (ge)
                 //baumani y baumani complex 
                 if ((material.identificacionEvaluado.Contains("baumannii complex") && material.identificacionEvaluador.Contains("baumannii")) ||
