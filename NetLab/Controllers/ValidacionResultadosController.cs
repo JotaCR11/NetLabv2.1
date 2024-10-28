@@ -265,10 +265,14 @@ namespace NetLab.Controllers
                     //    string send = sendSms.NewSendAlertaPaciente(datos.CelularPaciente,message);
                     //    corte = "despues de SendAlertaPaciente - resultado: " + send;
                     //}
+                    var cnn = ConfigurationManager.AppSettings["cnn"];
+                    if (cnn == "DefaultConnectionProd")
+                    {
+                        //Enviar Resultados MINSA EQHALI
+                        EnvioDatosSIGTB(idOrdenExamen);
+                        //Envío para SIGTB
+                    }
 
-                    //Enviar Resultados MINSA EQHALI
-                    EnvioDatosSIGTB(idOrdenExamen);
-                    //Envío para SIGTB
                     corte = "antes de ObtenerResultadosPorOrden";
                     //new NetLab.Extensions.Request.SendRquest().EnviarResultados(idOrden.ToString());
                     //var data = resultadoBl.ObtenerResultadoCovidPorOrden(Guid.Parse(idOrden));
@@ -904,8 +908,11 @@ namespace NetLab.Controllers
                         //        new bsPage().LogInfoValidacionResultados("ValidacionResultados.ValidarMuestrasMasivoNuevo", " - Masivo - envio correcto SendRquest().EnviarResultadosCovid", infoData);
                         //    }
                         //}
-
-                        EnvioDatosSIGTB(Guid.Parse(comentarioList[i].idOrdenExamen));
+                        var cnn = ConfigurationManager.AppSettings["cnn"];
+                        if (cnn == "DefaultConnectionProd")
+                        {
+                            EnvioDatosSIGTB(Guid.Parse(comentarioList[i].idOrdenExamen));
+                        }
 
                         i++;
                     }

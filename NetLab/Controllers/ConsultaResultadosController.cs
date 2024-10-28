@@ -2091,12 +2091,14 @@ namespace NetLab.Controllers
 
         public ActionResult DatosNominalesCitologia(int?page, string tipoFecha, string fechaDesde, string fechaHasta)
         {
+            //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             var consultaResultadoBl = new ConsultaResultadosBl();
             var listaConsultaDatoCitologia = new List<ConsultaDatoCitologia>();
             if (page == 1)
             {
-                listaConsultaDatoCitologia = consultaResultadoBl.GetListaDatosCitologia(Convert.ToInt32(tipoFecha), Convert.ToDateTime(fechaDesde), Convert.ToDateTime(fechaHasta), Logueado.Establecimiento);
+                listaConsultaDatoCitologia = consultaResultadoBl.GetListaDatosCitologia(Convert.ToInt32(tipoFecha), Convert.ToDateTime(fechaDesde), Convert.ToDateTime(fechaHasta), EstablecimientoSeleccionado.IdEstablecimiento);
             }
+            ViewBag.tipoFecha = Convert.ToInt32(tipoFecha);
             return View(listaConsultaDatoCitologia);
         }
     }

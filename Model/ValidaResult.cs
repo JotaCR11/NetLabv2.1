@@ -80,6 +80,7 @@ namespace Model
         public List<ResultAnalito> newResultado { get; set; }
         public int catalogo { get; set; }
         public string diastranscurridos { get; set; }
+        public int PermiteVerificacion { get; set; }
     }
     [Serializable]
     public class ValidaResultadoMasivo

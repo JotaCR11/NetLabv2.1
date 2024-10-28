@@ -332,17 +332,17 @@
                                     </b>
                                 </td>
                                 <td>
-                                    @xresultado.Where(x => x.IdAnalitoOpcionParent == "4244").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                    @xresultado.Where(x => x.IdAnalitoOpcionParent == "4063").Select(x => x.Glosa).DefaultIfEmpty("").First() 
                                 </td>
-                                @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4253").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4072").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                 {
                                     <td align="left" colspan="10">
-                                        @xresultado.Where(x => x.IdAnalitoOpcionParent == "4253").Select(x => x.Glosa).DefaultIfEmpty("").First():
+                                        @xresultado.Where(x => x.IdAnalitoOpcionParent == "4072").Select(x => x.Glosa).DefaultIfEmpty("").First():
 
-                                        @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4257").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                        @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4076").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                         {
                                             <ul>
-                                                @foreach (var item in @xresultado.Where(x => x.IdAnalitoOpcionParent == "4257").ToList())
+                                                @foreach (var item in @xresultado.Where(x => x.IdAnalitoOpcionParent == "4076").ToList())
                                                 {
                                                     <li>
                                                         @item.Glosa
@@ -353,21 +353,21 @@
                                     </td>
 
                                 }
-                                @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4254").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4073").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                 {
                                     <td>
-                                        @xresultado.Where(x => x.IdAnalitoOpcionParent == "4254").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                        @xresultado.Where(x => x.IdAnalitoOpcionParent == "4073").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                     </td>
-                                    if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4264").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                    if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4083").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                     {
                                         <td align="left" colspan="10">
-                                            @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4264").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                            @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4083").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                         </td>
                                     }
-                                    if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4265").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                    if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4084").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                     {
                                         <td align="left" colspan="10">
-                                            @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4265").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                            @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4084").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                         </td>
                                     }
                                 }
@@ -381,18 +381,18 @@
                                 </td>
                             </tr>
                             <tr>
-                                @if (!String.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4268").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                @if (!String.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4089").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                 {
                                     <td>
                                         <b>
-                                            @xresultado.Where(x => x.IdAnalitoOpcionParent == "4245").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                            @xresultado.Where(x => x.IdAnalitoOpcionParent == "4064").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                         </b>
                                         <br />
                                     </td>
                                     <td colspan="10">
                                         <br />
                                         <b>
-                                            @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4271").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                            @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4090").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                         </b>
                                         <br />
                                     </td>
@@ -402,7 +402,7 @@
                                     <td colspan="10">
                                         <br />
                                         <b>
-                                            @xresultado.Where(x => x.IdAnalitoOpcionParent == "4245").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                            @xresultado.Where(x => x.IdAnalitoOpcionParent == "4064").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                         </b>
                                         <br />
                                     </td>
@@ -423,18 +423,18 @@
                                 <td style="background-color: lightgray"><b>HALLAZGOS NO NEOPLASICOS</b></td>
 
 
-                                @if (!string.IsNullOrEmpty(xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4286").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                @if (!string.IsNullOrEmpty(xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4107").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                 {
-                                    <td colspan="10" align="left">@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4288").Select(x => x.Glosa).DefaultIfEmpty("").First()</td>
+                                    <td colspan="10" align="left">@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4109").Select(x => x.Glosa).DefaultIfEmpty("").First()</td>
                                 }
                                 else
                                 {
-                                    if (!string.IsNullOrEmpty(xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4272").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                    if (!string.IsNullOrEmpty(xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4091").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                     {
                                         <td align="left" colspan="10">
-                                            @xresultado.Where(x => x.IdAnalitoOpcionParent == "4246").Select(x => x.Glosa).DefaultIfEmpty("").First():
+                                            @xresultado.Where(x => x.IdAnalitoOpcionParent == "4065").Select(x => x.Glosa).DefaultIfEmpty("").First():
                                             <ul>
-                                                @foreach (var item in xresultado.Where(x => x.IdAnalitoOpcionParent == "4272").ToList())
+                                                @foreach (var item in xresultado.Where(x => x.IdAnalitoOpcionParent == "4091").ToList())
                                                 {
                                                     <li>
                                                         @item.Glosa
@@ -445,18 +445,18 @@
                                     }
                                 }
 
-                                @if (!string.IsNullOrEmpty(xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4290").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                @if (!string.IsNullOrEmpty(xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4109").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                 {
-                                    <td colspan="10">@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4290").Select(x => x.Glosa).DefaultIfEmpty("").First()</td>
+                                    <td colspan="10">@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4109").Select(x => x.Glosa).DefaultIfEmpty("").First()</td>
                                 }
                                 else
                                 {
-                                    if (!string.IsNullOrEmpty(xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4273").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                    if (!string.IsNullOrEmpty(xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4092").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                     {
                                         <td colspan="10" align="left">
-                                            @xresultado.Where(x => x.IdAnalitoOpcionParent == "4246").Select(x => x.Glosa).DefaultIfEmpty("").First():
+                                            @xresultado.Where(x => x.IdAnalitoOpcionParent == "4065").Select(x => x.Glosa).DefaultIfEmpty("").First():
                                             <ul>
-                                                @foreach (var item in xresultado.Where(x => x.IdAnalitoOpcionParent == "4273").ToList())
+                                                @foreach (var item in xresultado.Where(x => x.IdAnalitoOpcionParent == "4092").ToList())
                                                 {
                                                     <li>
                                                         @item.Glosa
@@ -470,15 +470,15 @@
                             <tr>
                                 <td style="background-color: lightgray"><b>MICROORGANISMOS</b></td>
 
-                                @if (!string.IsNullOrEmpty(xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4298").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                @if (!string.IsNullOrEmpty(xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4117").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                 {
-                                    <td colspan="10" align="left">@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4298").Select(x => x.Glosa).DefaultIfEmpty("").First()</td>
+                                    <td colspan="10" align="left">@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4117").Select(x => x.Glosa).DefaultIfEmpty("").First()</td>
                                 }
                                 else
                                 {
                                     <td colspan="10" align="left">
                                         <ul>
-                                            @foreach (var item in xresultado.Where(x => x.IdAnalitoOpcionParent == "4247").ToList())
+                                            @foreach (var item in xresultado.Where(x => x.IdAnalitoOpcionParent == "4066").ToList())
                                             {
                                                 <li>
                                                     @item.Glosa
@@ -491,40 +491,40 @@
                             <tr>
                                 <td style="background-color: lightgray"><b>ANORMALIDAD EN CELULAS EPITELIALES</b></td>
                                 <td colspan="10" align="left">
-                                    @xresultado.Where(x => x.IdAnalitoOpcionParent == "4248").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                    @xresultado.Where(x => x.IdAnalitoOpcionParent == "4067").Select(x => x.Glosa).DefaultIfEmpty("").First()
 
-                                    @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4307").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                    @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4126").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                     {
-                                        @*@xresultado.Where(x => x.IdAnalitoOpcionParent == "4300").Select(x => x.Glosa).DefaultIfEmpty("").First():*@
-                                        @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4307").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                        @*@xresultado.Where(x => x.IdAnalitoOpcionParent == "4119").Select(x => x.Glosa).DefaultIfEmpty("").First():*@
+                                        @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4126").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                     }
-                                    @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4308").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                    @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4127").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                     {
-                                        @*@xresultado.Where(x => x.IdAnalitoOpcionParent == "4300").Select(x => x.Glosa).DefaultIfEmpty("").First():*@
-                                        @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4308").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                        @*@xresultado.Where(x => x.IdAnalitoOpcionParent == "4119").Select(x => x.Glosa).DefaultIfEmpty("").First():*@
+                                        @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4127").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                     }
 
-                                    @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4300").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                    @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4119").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                     {
                                         <ul>
                                             <li>
-                                                @xresultado.Where(x => x.IdAnalitoOpcionParent == "4300").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                                @xresultado.Where(x => x.IdAnalitoOpcionParent == "4119").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                             </li>
                                         </ul>
                                     }
-                                    @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4301").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                    @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4120").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                     {
-                                        if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4312").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                        if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4130").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                         {
                                             <strong>
-                                                @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4312").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                                @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4130").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                             </strong>
                                         }
                                         else
                                         {
                                             <ul>
                                                 <li>
-                                                    @xresultado.Where(x => x.IdAnalitoOpcionParent == "4301").Select(x => x.Glosa).DefaultIfEmpty("").First() : @xresultado.Where(x => x.IdAnalitoOpcionParent == "4309" || x.IdAnalitoOpcionParent == "4310" || x.IdAnalitoOpcionParent == "4311").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                                    @xresultado.Where(x => x.IdAnalitoOpcionParent == "4120").Select(x => x.Glosa).DefaultIfEmpty("").First() : @xresultado.Where(x => x.IdAnalitoOpcionParent == "4309" || x.IdAnalitoOpcionParent == "4310" || x.IdAnalitoOpcionParent == "4311").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                                 </li>
                                             </ul>
                                         }
@@ -534,19 +534,19 @@
                             <tr>
                                 <td style="background-color: lightgray"><b>OTRAS NEOPLASIAS MALIGNAS</b></td>
                                 <td colspan="10" align="left">
-                                    <strong> @xresultado.Where(x => x.IdAnalitoOpcionParent == "4249").Select(x => x.Glosa).DefaultIfEmpty("").First()</strong>
+                                    <strong> @xresultado.Where(x => x.IdAnalitoOpcionParent == "4068").Select(x => x.Glosa).DefaultIfEmpty("").First()</strong>
                                 </td>
                             </tr>
                             <tr>
                                 <td style="background-color: lightgray"><b>EVALUACIÓN AUTOMATIZADA</b></td>
                                 <td colspan="10" align="left">
-                                    @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4250").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                    @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionParent == "4069").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                     {
-                                        <strong>@xresultado.Where(x => x.IdAnalitoOpcionParent == "4350").Select(x => x.Glosa).DefaultIfEmpty("").First()</strong>
+                                        <strong>@xresultado.Where(x => x.IdAnalitoOpcionParent == "4069").Select(x => x.Glosa).DefaultIfEmpty("").First()</strong>
                                     }
-                                    @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4324").Select(x => x.Glosa).DefaultIfEmpty("").First()))
+                                    @if (!string.IsNullOrEmpty(@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4143").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                     {
-                                        <strong>@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4324").Select(x => x.Glosa).DefaultIfEmpty("").First()</strong>
+                                        <strong>@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4143").Select(x => x.Glosa).DefaultIfEmpty("").First()</strong>
                                     }
                                 </td>
                             </tr>
@@ -554,7 +554,7 @@
                                 <td style="background-color: lightgray"><b>OTROS ESTUDIOS</b></td>
                                 <td colspan="10" align="left">
                                     <strong>
-                                        @xresultado.Where(x => x.IdAnalitoOpcionParent == "4251").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                        @xresultado.Where(x => x.IdAnalitoOpcionParent == "4070").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                     </strong>
                                 </td>
                             </tr>
@@ -562,7 +562,7 @@
                                 <td style="background-color: lightgray"><b>SUGERENCIAS</b></td>
                                 <td colspan="10" align="left">
                                     <strong>
-                                        @xresultado.Where(x => x.IdAnalitoOpcionParent == "4252").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                        @xresultado.Where(x => x.IdAnalitoOpcionParent == "4071").Select(x => x.Glosa).DefaultIfEmpty("").First()
                                     </strong>
                                 </td>
                             </tr>

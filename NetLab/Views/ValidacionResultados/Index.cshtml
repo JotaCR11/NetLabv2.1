@@ -29,7 +29,7 @@
     {
         checkedFColeccion = true;
     }
-
+    string conforme = "";
 }
 
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
@@ -249,11 +249,19 @@
                                     @if (item.EXISTE_PENDIENTE == 1)
                                     {
                                         <input type="hidden" name="PorValidar" value="0" id="PorValidar" />
-                                        <button type="button" class="btn btn-danger"
-                                                onclick="ValidarResultadosClick('@item.idOrden','@item.idOrdenExamen','@TipoValidacionResultado.PorValidar')"
-                                                data-toggle="modal" data-target="#ValidarResultados" data-id="@item.idOrden" data-tipoValidacion="0">
-                                            Resultado por Verificar
-                                        </button>
+                                        if (item.PermiteVerificacion == 1)
+                                        {
+                                            <button type="button" class="btn btn-danger"
+                                                    onclick="ValidarResultadosClick('@item.idOrden','@item.idOrdenExamen','@TipoValidacionResultado.PorValidar')"
+                                                    data-toggle="modal" data-target="#ValidarResultados" data-id="@item.idOrden" data-tipoValidacion="0">
+                                                Resultado por Verificar
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <span>No se puede verificar el resultado</span>
+                                        }
+                                        
                                     }
                                     @if (item.EXISTE_VALIDADO == 1)
                                     {
@@ -265,10 +273,14 @@
                                 <td>
                                     @if (item.EXISTE_PENDIENTE == 1)
                                     {
+                                        if (item.PermiteVerificacion == 0)
+                                        {
+                                            conforme = "disabled";
+                                        }
                                         <div>
                                             <div class="input-group radioButtonWidthReg">
                                                 <span class="input-group-addon">
-                                                    <input type="radio" value='@item.idOrdenExamen' name='@item.idOrdenExamen' class="rdbtnconforme" id="rbConformeMasivo">
+                                                    <input type="radio" value='@item.idOrdenExamen' name='@item.idOrdenExamen' class="rdbtnconforme" id="rbConformeMasivo" @conforme>
                                                 </span>
                                                 <label type="text" class="form-control radioButtonWidth">Conforme</label>
                                             </div>
