@@ -267,7 +267,7 @@ namespace NetLab.Controllers
                     //}
 
                     //Enviar Resultados MINSA EQHALI
-                    //EnvioDatosSIGTB(idOrdenExamen);
+                    EnvioDatosSIGTB(idOrdenExamen);
                     //Envío para SIGTB
                     corte = "antes de ObtenerResultadosPorOrden";
                     //new NetLab.Extensions.Request.SendRquest().EnviarResultados(idOrden.ToString());
@@ -905,7 +905,7 @@ namespace NetLab.Controllers
                         //    }
                         //}
 
-                        //EnvioDatosSIGTB(Guid.Parse(comentarioList[i].idOrdenExamen));
+                        EnvioDatosSIGTB(Guid.Parse(comentarioList[i].idOrdenExamen));
 
                         i++;
                     }
