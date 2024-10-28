@@ -1234,6 +1234,12 @@ $("#dialog-edit").on("click", "#lnkRegistrarResultados", function (e) {
         ok = true;
     });
 
+
+    if (!ValidarResultadoGenexpert(jsonvalues)) {
+        jAlert("No se puede editar el resultado", "Alerta!");
+        return false;
+    }
+    
     if (ok) {
 
         $(".resultadoAnalito").each(function () {
@@ -1761,4 +1767,35 @@ function GuardarEditFechaRecepcionMuestra(idOrdenExamen) {
             });
         }
     });
+}
+
+function ValidarResultadoGenexpert(jsonValues) {
+    debugger;
+    var valida = true;
+    if (jsonValues.length == 1) {
+        var IdAnalito = jsonValues[0].AnalitoId;
+        var value = jsonValues[0].Value;
+
+        /* Genexpert XDR
+         * 2625: Inválido
+         * 2989: Error
+         * 2990: Sin resultado
+         */
+        if (IdAnalito.toUpperCase() == '045254D5-DAFB-400F-AD18-79C4CC9E418E') {
+            if (value == '2625' || value == '2989' || value == '2990') {
+                valida = false;
+            }
+        }
+        /* Genexpert RIF
+         * 3949: No válido
+         * 3950: Error
+         * 3951: Sin resultado
+         */
+        if (IdAnalito.toUpperCase() == 'AEBE4CF8-62D0-4FEC-9ECE-9CB466DC3FA6') {
+            if (value == '3949' || value == '3950' || value == '3951') {
+                valida = false;
+            }
+        }
+    }
+    return valida;
 }
