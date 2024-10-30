@@ -1,0 +1,41 @@
+﻿@model List<Core.Modelo.PEED.PEEDResultadoCabeceraRam>
+
+@{
+    ViewBag.Title = "PEEDResultadoCabeceraRam";
+}
+
+<fieldset class="default">
+    <h2>Reportes PEED RAM</h2>
+
+</fieldset>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table table-responsive table-bordered" id="dtPEEDRAM">
+        <thead>
+            <tr>
+                <th>Laboratorio</th>
+                <th>Fecha Recepcion</th>
+                <th>Fecha Finalizacion</th>
+                <th>Concordancia Final</th>
+                <th>Concordancia Identificacion</th>
+                <th>Concordancia Susceptibilidad</th>
+                <th>Concordancia Mecanismo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.LaboratorioEvaluado</td>
+                    <td>@item.FechaRecepcion</td>
+                    <td>@item.FechaFinalizacionEvaluado</td>
+                    <td>@item.ConcordanciaFinalResultado</td>
+                    <td>@item.ConcordanciaIdentificacion</td>
+                    <td>@item.ConcordanciaSusceptibilidad</td>
+                    <td>@item.ConcordanciaMecanismo</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

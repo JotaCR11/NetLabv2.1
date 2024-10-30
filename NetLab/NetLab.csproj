@@ -6499,6 +6499,7 @@
     <Content Include="Views\PEED\RAM\_Mecanismos.cshtml" />
     <Content Include="Views\ConsultaResultados\DatosNominalesCitologia.cshtml" />
     <Content Include="Views\RecepcionRomIns\Index.cshtml" />
+    <Content Include="Views\PEED\PEEDResultadoCabeceraRam.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
