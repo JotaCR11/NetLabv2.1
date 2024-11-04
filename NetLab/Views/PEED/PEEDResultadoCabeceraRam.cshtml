@@ -5,7 +5,7 @@
 }
 
 <fieldset class="default">
-    <h2>Reportes PEED RAM</h2>
+    <h2>Indicador PEED RAM</h2>
 
 </fieldset>
 
@@ -18,9 +18,6 @@
                 <th>Fecha Recepcion</th>
                 <th>Fecha Finalizacion</th>
                 <th>Concordancia Final</th>
-                <th>Concordancia Identificacion</th>
-                <th>Concordancia Susceptibilidad</th>
-                <th>Concordancia Mecanismo</th>
             </tr>
         </thead>
         <tbody>
@@ -31,11 +28,41 @@
                     <td>@item.FechaRecepcion</td>
                     <td>@item.FechaFinalizacionEvaluado</td>
                     <td>@item.ConcordanciaFinalResultado</td>
-                    <td>@item.ConcordanciaIdentificacion</td>
-                    <td>@item.ConcordanciaSusceptibilidad</td>
-                    <td>@item.ConcordanciaMecanismo</td>
                 </tr>
             }
         </tbody>
     </table>
 }
+
+@section Scripts{
+    @Scripts.Render("~/Scripts/CharDataTable.js")
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/plug-ins/1.13.4/dataRender/percentageBars.js"></script>
+}
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#dtPEEDRAM').DataTable({
+            "lengthMenu": [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+            "iDisplayLength": 50,
+            //"scrollY": false,
+            //"scrollX": true,
+            "dom": 'Bfrtip',
+            "columnDefs": [
+                {
+                    targets: 3,
+                    render: $.fn.dataTable.render.percentBar('round', '#FFF', '#269ABC', '#31B0D5', '#286090', 2, 'solid')
+                }
+            ],
+            "buttons": [
+                'copy', 'excel', 'pdf', 'print'
+            ]
+        });
+    });
+</script>
