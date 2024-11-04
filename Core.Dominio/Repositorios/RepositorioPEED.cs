@@ -3557,7 +3557,7 @@ namespace Core.Dominio.Repositorios
                                              // material.concordanciaAntibiotico = 100;
                     foreach (VMPEED.Antibiotico item in material.antibioticoEvaluador)
                     {
-                        if (material.antibioticoEvaluado.Any(x => x.nombreAntibiotico == item.nombreAntibiotico))
+                        if (material.antibioticoEvaluado.Any(x => x.nombreAntibiotico == item.nombreAntibiotico && x.selected.ToString() == "1"))
                         {
                             sumaAntibiotico = sumaAntibiotico + retornaPuntajeAntibiotico(material.antibioticoEvaluado.Where(x => x.nombreAntibiotico == item.nombreAntibiotico).FirstOrDefault().interpretacion, item.interpretacion);
                         }
@@ -3678,7 +3678,7 @@ namespace Core.Dominio.Repositorios
                 LaboratorioEvaluadoCodigoEess = model.Item1.LaboratorioEvaluadoCodigoEess,
                 FechaRecepcion = model.Item1.FechaRecepcion,
                 PanelCodigo = model.Item1.PanelCodigo,
-                FechaFinalizacionEvaluado = model.Item1.FechaFinalizacionEvaluado,
+                FechaFinalizacionEvaluado = model.Item1.FechaFinalizacionEvaluado?? DateTime.Now.ToShortDateString(),
                 Lista = lista,
                 ConcordanciaFinalResultado = string.Format("{0:0.##} %", model.Item1.Resultado),
                 ConcordanciaIdentificacion = string.Format("{0:0.##} %", model.Item1.Identificacion),

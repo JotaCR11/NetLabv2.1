@@ -29,7 +29,6 @@
     {
         checkedFColeccion = true;
     }
-    string conforme = "";
 }
 
 <link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
@@ -259,7 +258,9 @@
                                         }
                                         else
                                         {
-                                            <span>No se puede verificar el resultado</span>
+                                            <button type="button" class="btn btn-danger"
+                                                    onclick="RechazaResultadoInvalido('@item.idOrdenExamen')">
+                                                Rechazar el resultado</button>
                                         }
                                         
                                     }
@@ -275,25 +276,36 @@
                                     {
                                         if (item.PermiteVerificacion == 0)
                                         {
-                                            conforme = "disabled";
+                                            <div>
+                                                <div class="input-group radioButtonWidthReg">
+                                                    <span class="input-group-addon">
+                                                        <input type="radio" value='@item.idOrdenExamen' name='@item.idOrdenExamen' id="rbNoConformeMasivo" checked>
+                                                    </span>
+                                                    <label type="text" class="form-control radioButtonWidth">No es Conforme</label>
+                                                </div>
+                                            </div>
                                         }
-                                        <div>
-                                            <div class="input-group radioButtonWidthReg">
-                                                <span class="input-group-addon">
-                                                    <input type="radio" value='@item.idOrdenExamen' name='@item.idOrdenExamen' class="rdbtnconforme" id="rbConformeMasivo" @conforme>
-                                                </span>
-                                                <label type="text" class="form-control radioButtonWidth">Conforme</label>
+                                        else
+                                        {
+                                            <div>
+                                                <div class="input-group radioButtonWidthReg">
+                                                    <span class="input-group-addon">
+                                                        <input type="radio" value='@item.idOrdenExamen' name='@item.idOrdenExamen' class="rdbtnconforme" id="rbConformeMasivo">
+                                                    </span>
+                                                    <label type="text" class="form-control radioButtonWidth">Conforme</label>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <br />
-                                        <div>
-                                            <div class="input-group radioButtonWidthReg">
-                                                <span class="input-group-addon">
-                                                    <input type="radio" value='@item.idOrdenExamen' name='@item.idOrdenExamen' id="rbNoConformeMasivo">
-                                                </span>
-                                                <label type="text" class="form-control radioButtonWidth">No es Conforme</label>
+                                            <br />
+                                            <div>
+                                                <div class="input-group radioButtonWidthReg">
+                                                    <span class="input-group-addon">
+                                                        <input type="radio" value='@item.idOrdenExamen' name='@item.idOrdenExamen' id="rbNoConformeMasivo">
+                                                    </span>
+                                                    <label type="text" class="form-control radioButtonWidth">No es Conforme</label>
+                                                </div>
                                             </div>
-                                        </div>
+                                        }
+
                                     }
                                     else
                                     {
@@ -607,6 +619,29 @@ else
                 data: { id: id, idOrdenExamen: idordenexamen, tipoValidacion: "1" },
                 success: function (result) {
                     $('#DatoImprimirResultados').html(result);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+
+        function RechazaResultadoInvalido(idOrdenExamen) {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "ValidacionResultados/Update",
+                data: {
+                    idOrdenExamen: idOrdenExamen,
+                    comentario: '',
+                    esConforme: 0,
+                    idOrden: '',
+                    fechavalidacionstring: '',
+                    OcultaResultado: ''
+                },
+                success: function () {
+                    alert('Se rechazó el resultado', 'Alerta');
+                    location.reload(true);
                 },
                 error: function (XMLHttpRequest, textStatus, errorThrown) {
                     console.log(XMLHttpRequest);
