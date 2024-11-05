@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using static Core.Comun.Enums;
 
 namespace NetLab.Controllers.RecepcionRomIns
 {
@@ -11,6 +12,14 @@ namespace NetLab.Controllers.RecepcionRomIns
         // GET: RecepcionRomIns
         public ActionResult Index()
         {
+            var listaSede = Enum.GetValues(typeof(Sede))
+                                           .Cast<Sede>()
+                                           .Select(e => new
+                                           {
+                                            Id = (int)e,   // Usamos el valor del enum como Id
+                                            Codigo = e.ToString()  // Usamos el nombre del enum como Código
+                                           }).ToList();
+            ViewBag.listaSede = new SelectList(listaSede, "Id", "Codigo");
             return View();
         }
 

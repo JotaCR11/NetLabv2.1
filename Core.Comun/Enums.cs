@@ -96,7 +96,7 @@ namespace Core.Comun
         public enum Sede
         {
             Seleccionar = 0,
-            RomJesuaMaria= 1,
+            RomJesusMaria= 1,
             RomChorrillos = 2,
             RomCovid19 = 3
         }

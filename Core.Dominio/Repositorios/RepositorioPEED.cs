@@ -3609,7 +3609,7 @@ namespace Core.Dominio.Repositorios
 
 
             return new Tuple<VM.PEEDConcordanciaRam, List<VM.PEEDResultadosRam>, List<PEEDPanelLaboratorioMaterialRam>>(concordancia, resultados, materiales);
-        }
+        } 
         private int retornaPuntajeAntibiotico(string respuestaEvaluado, string respuestaEvaluador)
         {
             int valorInicial = 100;
