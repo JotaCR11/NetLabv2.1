@@ -261,8 +261,14 @@
                                             <button type="button" class="btn btn-danger"
                                                     onclick="RechazaResultadoInvalido('@item.idOrdenExamen')">
                                                 Rechazar el resultado</button>
+                                            <div>&emsp;</div>
+                                            <div class="IconQuestion">
+                                                <a href="~/Documentos/INSTRUCTIVO GENEXPERT.pdf" target="_blank"><img src="~/img/001_76.png" title="Clic aquí para decargar instructivo" /></a>
+                                            </div>  
+
+
                                         }
-                                        
+
                                     }
                                     @if (item.EXISTE_VALIDADO == 1)
                                     {
@@ -722,6 +728,12 @@ else
 
     h4.center {
         text-align: center !important;
+    }
+
+    .IconQuestion {
+        display:flex; 
+        justify-content:center; 
+        align-items:center;
     }
 </style>
 
