@@ -5,17 +5,33 @@
 <h2>Búsqueda de Recepciones</h2>
 
 <form asp-action="SearchResults" method="post">
-    <div class="form-group">
-        <label for="codigoRecepcion">Código de Recepción</label>
-        <input type="text" class="form-control" id="codigoRecepcion" name="codigoRecepcion" />
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-2">
+                <div class="form-group">
+                    <label for="codigoRecepcion">Código de Recepción</label>
+                    <input type="text" class="form-control" id="codigoRecepcion" name="codigoRecepcion" />
+                </div>
+                @*<div class="form-group">
+                    <label for="sede">Sede</label>
+                    <select class="form-control" id="sede" name="sede">
+                        <option value="0" selected="">Seleccionar</option>
+                        <option value="1">ROM JESÚS MARÍA</option>
+                        <option value="2">ROM CHORRILLOS</option>
+                        <option value="3">ROM COVID-19</option>
+                    </select>
+                </div>*@
+            </div>
+            <div class="col-12 col-md-3">
+                <div id="DatoRecepcion">
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-2">
+                <button type="submit" class="btn btn-primary">Buscar</button>
+            </div>
+        </div>
     </div>
-    <div class="form-group">
-        <label for="sede">Sede</label>
-        <input type="text" class="form-control" id="sede" name="sede" />
-    </div>
-    <div class="form-group">
-        <label for="fechaRecepcion">Fecha de Recepción</label>
-        <input type="date" class="form-control" id="fechaRecepcion" name="fechaRecepcion" />
-    </div>
-    <button type="submit" class="btn btn-primary">Buscar</button>
 </form>
