@@ -3510,9 +3510,9 @@ namespace Core.Dominio.Repositorios
                     List<VMPEED.Antibiotico> antibioticoEvaluador = JsonConvert.DeserializeObject<List<VMPEED.Antibiotico>>(material.MaterialEvaluador.Antibiotico);
                     List<VMPEED.PEEDMecanismo> mecanismoEvaluado = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(material.mecanismoResistenciajs);
                     List<VMPEED.PEEDMecanismo> mecanismoEvaluador = JsonConvert.DeserializeObject<List<VMPEED.PEEDMecanismo>>(material.MaterialEvaluador.mecanismoResistencia);
-                    string identificacionEvaluado = generoList.FirstOrDefault(x => x.Id == int.Parse(material.genero)).Codigo;
+                    string identificacionEvaluado = material.genero == "-1" ? "": generoList.FirstOrDefault(x => x.Id == int.Parse(material.genero)).Codigo;
                     string identificacionEvaluador = generoList.FirstOrDefault(x => x.Id == int.Parse(material.MaterialEvaluador.genero)).Codigo;
-                    string especieEvaluado = string.IsNullOrEmpty(material.especie) ? "" : ObtenerGeneroEspecie(int.Parse(material.genero)).FirstOrDefault(x => x.Id == int.Parse(material.especie)).Codigo;
+                    string especieEvaluado = string.IsNullOrEmpty(material.especie) || material.genero == "-1" ? "" : ObtenerGeneroEspecie(int.Parse(material.genero)).FirstOrDefault(x => x.Id == int.Parse(material.especie)).Codigo;
                     string especieEvaluador = ObtenerGeneroEspecie(int.Parse(material.MaterialEvaluador.genero)).FirstOrDefault(x => x.Id == int.Parse(material.MaterialEvaluador.especie)).Codigo;
                     var item = new VM.PEEDResultadosRam
                     {

@@ -1863,7 +1863,7 @@ namespace NetLab.Controllers
             return new ViewAsPdf("ReporteResultadoRam", resultado)
             {
                 //                FileName = string.Format("Reporte-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
-                FileName = string.Format("Reporte-{0}-{1}.pdf", "2024-01", DateTime.Now.Ticks),
+                FileName = string.Format("{0}.pdf", resultado.LaboratorioEvaluadoCodigo),
                 //PageSize = Size.A4,
                 PageOrientation = Orientation.Portrait,
                 PageMargins = new Margins(30, 5, 5, 30),
