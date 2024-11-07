@@ -3724,6 +3724,13 @@ namespace Core.Dominio.Repositorios
             return rrcabecera;
         }
 
+        public List<PEEDResultadoCabeceraRam> ObtenerPEEDResultadoCabeceraRam()
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDResultadoCabeceraRam>().ToList();
+            }
+        }
     }
 }
 

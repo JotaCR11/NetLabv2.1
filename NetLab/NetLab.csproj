@@ -5777,6 +5777,7 @@
     <Content Include="fonts\glyphicons-halflings-regular.woff" />
     <Content Include="fonts\glyphicons-halflings-regular.ttf" />
     <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Documentos\INSTRUCTIVO GENEXPERT.pdf" />
     <None Include="Properties\PublishProfiles\deploy.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\NetLab.pubxml" />
@@ -6500,6 +6501,7 @@
     <Content Include="Views\ConsultaResultados\DatosNominalesCitologia.cshtml" />
     <Content Include="Views\RecepcionRomIns\Index.cshtml" />
     <Content Include="Views\RecepcionRomIns\_EditarRecepcion.cshtml" />
+    <Content Include="Views\PEED\PEEDResultadoCabeceraRam.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

@@ -134,5 +134,6 @@ namespace Core.Dominio.Interfaces
         Tuple<VM.PEEDConcordanciaRam,List<VM.PEEDResultadosRam>, List<PEEDPanelLaboratorioMaterialRam>> ObtenerResultadosPanelRam(int idPanelLaboratorio);
         PEEDResultadoCabeceraRam ObtenerResultadosRam(int idPanelLaboratorio);
         string ObtenerResumenMaterial(int idMaterial);
+        List<PEEDResultadoCabeceraRam> ObtenerPEEDResultadoCabeceraRam();
     }
 }

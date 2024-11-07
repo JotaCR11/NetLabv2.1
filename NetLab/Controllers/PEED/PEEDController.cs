@@ -1882,5 +1882,12 @@ namespace NetLab.Controllers
         }
         //
         #endregion
+
+        public ActionResult PEEDResultadoCabeceraRam()
+        {
+            var listaPEEDResultadoCabeceraRam = new List<PEEDResultadoCabeceraRam>();
+            listaPEEDResultadoCabeceraRam = _repoPEED.ObtenerPEEDResultadoCabeceraRam();
+            return View(listaPEEDResultadoCabeceraRam);
+        }
     }
 }
