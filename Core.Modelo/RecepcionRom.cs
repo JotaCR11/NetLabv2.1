@@ -1,12 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using NPoco;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
+using Core.Comun;
+using static Core.Comun.Enums;
 
 namespace Core.Modelo
 {
@@ -25,12 +21,12 @@ namespace Core.Modelo
         {
             public int idRecepcionRomIns { get; set; }
             public string codigoRecepcion { get; set; }
-            public string sede { get; set; }
+            public int sede { get; set; }
             public int idEstablecimientoOrigen { get; set; }
             public int idEstablecimientoDestino { get; set; }
             public int origenMuestra { get; set; } // Anmial/humano/ambiental/Vectores
             public string enfermedad { get; set; }
-            public string tipoIngreso { get; set; }
+            public int tipoIngreso { get; set; }
             public string nroComprobante { get; set; }
             public DateTime fechaSolicitud { get; set; }
             public string nroOficio { get; set; }
@@ -55,7 +51,18 @@ namespace Core.Modelo
             public string sedeR3 { get; set; }
             public int idUsuarioR3 { get; set; }
             public DateTime fechaR3 { get; set; }
-           
+            [Ignore]
+            public List<Establecimiento> EstablecimientoOrigen { get; set; }
+            [Ignore]
+            public List<Establecimiento> EstablecimientoDestino { get; set; }
+            [Ignore]
+            public List<Sede> Sede { get; set; }
+            [Ignore]
+            public List<TipoMuestraColeccion> TipoMuestraColeccion { get; set; }
+            [Ignore]
+            public List<motivoMuestra> motivoMuestra { get; set; }
+            [Ignore]
+            public List<tipoEmpaque> tipoEmpaque { get; set; }
         }
 
     }
