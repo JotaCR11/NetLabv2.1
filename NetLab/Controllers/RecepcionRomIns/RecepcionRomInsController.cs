@@ -12,17 +12,28 @@ namespace NetLab.Controllers.RecepcionRomIns
         // GET: RecepcionRomIns
         public ActionResult Index()
         {
-            var listaSede = Enum.GetValues(typeof(Sede))
-                                           .Cast<Sede>()
-                                           .Select(e => new
-                                           {
-                                            Id = (int)e,   // Usamos el valor del enum como Id
-                                            Codigo = e.ToString()  // Usamos el nombre del enum como Código
-                                           }).ToList();
-            ViewBag.listaSede = new SelectList(listaSede, "Id", "Codigo");
+            //var listaSede = Enum.GetValues(typeof(Sede))
+            //                               .Cast<Sede>()
+            //                               .Select(e => new
+            //                               {
+            //                                Id = (int)e,   // Usamos el valor del enum como Id
+            //                                Codigo = e.ToString()  // Usamos el nombre del enum como Código
+            //                               }).ToList();
+            //ViewBag.listaSede = new SelectList(listaSede, "Id", "Codigo");
             return View();
         }
-
+        public ActionResult SearchResults()
+        {
+            //var listaSede = Enum.GetValues(typeof(Sede))
+            //                               .Cast<Sede>()
+            //                               .Select(e => new
+            //                               {
+            //                                Id = (int)e,   // Usamos el valor del enum como Id
+            //                                Codigo = e.ToString()  // Usamos el nombre del enum como Código
+            //                               }).ToList();
+            //ViewBag.listaSede = new SelectList(listaSede, "Id", "Codigo");
+            return View();
+        }
         // GET: RecepcionRomIns/Details/5
         public ActionResult Details(int id)
         {

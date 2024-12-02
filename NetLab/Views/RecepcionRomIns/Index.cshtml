@@ -3,7 +3,8 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 <h2>Búsqueda de Recepciones</h2>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <form asp-action="SearchResults" method="post">
     <div class="container">
         <div class="row">
@@ -11,20 +12,6 @@
                 <div class="form-group">
                     <label for="codigoRecepcion">Código de Recepción</label>
                     <input type="text" class="form-control" id="codigoRecepcion" name="codigoRecepcion" />
-                </div>
-                @*<div class="form-group">
-                    <label for="sede">Sede</label>
-                    <select class="form-control" id="sede" name="sede">
-                        <option value="0" selected="">Seleccionar</option>
-                        <option value="1">ROM JESÚS MARÍA</option>
-                        <option value="2">ROM CHORRILLOS</option>
-                        <option value="3">ROM COVID-19</option>
-                    </select>
-                </div>*@
-            </div>
-            <div class="col-12 col-md-3">
-                <div id="DatoRecepcion">
-
                 </div>
             </div>
         </div>
@@ -34,4 +21,219 @@
             </div>
         </div>
     </div>
+    <div id="DataContainer">
+        <div class="container form-container">
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="sede" class="form-label">Sede</label>
+                    <select id="sede" class="form-select">
+                        <option selected>Choose...</option>
+                        <option value="sede1">Sede 1</option>
+                        <option value="sede2">Sede 2</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="recepcion" class="form-label">Personal de Recepción</label>
+                    <input type="text" class="form-control" id="recepcion">
+                </div>
+                <div class="col-md-4">
+                    <label for="registra" class="form-label">Personal que registra</label>
+                    <input type="text" class="form-control" id="registra" value="JUAN MUGA" readonly>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="fecha" class="form-label">Fecha de Solicitud de Oficio</label>
+                    <input type="date" class="form-control" id="fecha">
+                </div>
+                <div class="col-md-4">
+                    <label for="procedencia" class="form-label">Procedencia</label>
+                    <input type="text" class="form-control" id="procedencia">
+                </div>
+                <div class="col-md-4">
+                    <label for="institucion" class="form-label">Institución / DISA</label>
+                    <input type="text" class="form-control" id="institucion" readonly>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="enfermedad" class="form-label">Enfermedad</label>
+                    <input type="text" class="form-control" id="enfermedad" value="CARGA VIRAL VIH" readonly>
+                </div>
+                <div class="col-md-6">
+                    <label for="laboratorio" class="form-label">Laboratorio de Destino</label>
+                    <input type="text" class="form-control" id="laboratorio" value="LRN DE VIRUS DE TRANSMISIÓN SEXUAL" readonly>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="tipoMuestra" class="form-label">Tipo de Muestra</label>
+                    <select id="tipoMuestra" class="form-select" required>
+                        <option value="">Choose...</option>
+                        <option value="hisopado" selected>HISOPADO DÉRMICO</option>
+                        <option value="sangre">SANGRE</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a sample type.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="origenMuestra" class="form-label">Origen de Muestra</label>
+                    <select id="origenMuestra" class="form-select" required>
+                        <option value="">Choose...</option>
+                        <option value="vectores" selected>VECTORES</option>
+                        <option value="humano">HUMANO</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a sample origin.</div>
+                </div>
+            </div>
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="agregarEnfermedades">
+                <label class="form-check-label" for="agregarEnfermedades">Agregar varias enfermedades</label>
+            </div>
+
+            <p class="form-text">*Solo para el caso de: TORCH, TORCHS, SF, SIH o SGB</p>
+
+            <div class="mb-3">
+                <label class="form-label">Marca la opción correspondiente, en caso la muestra se haya tomado en el INS</label>
+                <div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1">
+                        <label class="form-check-label" for="inlineRadio1">N/A</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2" checked>
+                        <label class="form-check-label" for="inlineRadio2">Particular</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3">
+                        <label class="form-check-label" for="inlineRadio3">Exonerado</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="numeroOficio" class="form-label">Número de Oficio</label>
+                    <input type="text" class="form-control" id="numeroOficio">
+                </div>
+                <div class="col-md-4">
+                    <label for="motivoMuestra" class="form-label">Motivo de Muestra</label>
+                    <select id="motivoMuestra" class="form-select" required>
+                        <option value="">Choose...</option>
+                        <option value="motivo1">Motivo 1</option>
+                        <option value="motivo2">Motivo 2</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a reason.</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="temperatura" class="form-label">Temperatura</label>
+                    <div class="input-group">
+                        <input type="number" class="form-control" id="temperatura" required>
+                        <span class="input-group-text">°C</span>
+                    </div>
+                    <div class="invalid-feedback">Please enter a valid temperature.</div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <label for="tipoEmpaque" class="form-label">Tipo de empaque</label>
+                    <select id="tipoEmpaque" class="form-select" required>
+                        <option value="">Choose...</option>
+                        <option value="tipo1">Tipo 1</option>
+                        <option value="tipo2">Tipo 2</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a package type.</div>
+                </div>
+                <div class="col-md-3">
+                    <label for="tripleEmbalaje" class="form-label">¿Triple Embalaje?</label>
+                    <select id="tripleEmbalaje" class="form-select" required>
+                        <option value="">Choose...</option>
+                        <option value="si">Sí</option>
+                        <option value="no">No</option>
+                    </select>
+                    <div class="invalid-feedback">Please select an option.</div>
+                </div>
+                <div class="col-md-3">
+                    <label for="condicionEmpaque" class="form-label">Condición de Empaq...</label>
+                    <select id="condicionEmpaque" class="form-select" required>
+                        <option value="">Choose...</option>
+                        <option value="buena">Buena</option>
+                        <option value="mala">Mala</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a condition.</div>
+                </div>
+                <div class="col-md-3">
+                    <label for="dejaEmpaque" class="form-label">¿Deja empaque en c...</label>
+                    <select id="dejaEmpaque" class="form-select" required>
+                        <option value="">Choose...</option>
+                        <option value="si">Sí</option>
+                        <option value="no">No</option>
+                    </select>
+                    <div class="invalid-feedback">Please select an option.</div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="cantPacientes" class="form-label">Cant. de PACIENTES </label>
+                    <input type="number" class="form-control" id="cantPacientes" required>
+                    <div class="invalid-feedback">Please enter a valid number.</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="cantMuestras" class="form-label">Cant. de MUESTRAS</label>
+                    <input type="number" class="form-control" id="cantMuestras" required>
+                    <div class="invalid-feedback">Please enter a valid number.</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="fechaRecepcion" class="form-label">Fecha de Recepción</label>
+                    <input type="date" class="form-control" id="fechaRecepcion" required>
+                    <div class="invalid-feedback">Please select a date.</div>
+                </div>
+            </div>
+
+            <p class="form-text">*La cantidad total de fichas y muestras incluye tanto las CONFORMES como las NO CONFORMES</p>
+
+            <div class="mb-3">
+                <label for="cmp" class="form-label">CMP</label>
+                <input type="text" class="form-control" id="cmp">
+            </div>
+            <!-- Add more form fields here... -->
+
+            <div class="mb-3">
+                <label for="comentarios" class="form-label">Comentarios</label>
+                <textarea class="form-control" id="comentarios" rows="3" maxlength="500"></textarea>
+                <div id="charCount" class="form-text">500 characters remaining</div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    </div>
 </form>
+
+@section Scripts{
+    @Scripts.Render("~/bundles/jqueryalert")
+    <script type="text/javascript">
+        function updateProgressBar() {
+            var inputs = document.querySelectorAll('input:required, select:required');
+            var filledInputs = Array.from(inputs).filter(input => input.value !== '');
+            var progress = (filledInputs.length / inputs.length) * 100;
+            var progressBar = document.querySelector('.progress-bar');
+            progressBar.style.width = progress + '%';
+            progressBar.setAttribute('aria-valuenow', progress);
+        }
+
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('change', updateProgressBar);
+        });
+        flatpickr("#fechaRecepcion", {
+            dateFormat: "Y-m-d",
+            maxDate: "today"
+        });
+        var comentarios = document.getElementById('comentarios');
+        var charCount = document.getElementById('charCount');
+        comentarios.addEventListener('input', function () {
+            var remaining = 500 - this.value.length;
+            charCount.textContent = remaining + ' characters remaining';
+        });
+    </script>
+}
