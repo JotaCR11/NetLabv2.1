@@ -443,7 +443,7 @@ $("#btnCitologia").click(function (e) {
 
     var dFechas = restaFechas(fechaDesde, fechaHasta);
     if (dFechas >= 31) {
-        jAlert("La búsqueda no debe ser mayor a un mes", "Alerta");
+        alert("La búsqueda no debe ser mayor a un mes", "Alerta");
         return false;
     }
 
