@@ -3276,6 +3276,11 @@ namespace NetLab.Controllers
                             {
                                 correo.EnviarCorreo(destinatario, asunto, contenido);
                             }
+
+                            if (!string.IsNullOrEmpty(usuario2.CorreoSolicitante))
+                            {
+                                correo.EnviarCorreo(usuario2.CorreoSolicitante, asunto, contenido);
+                            }
                         }
 
                         if (chkActualizarUbicacion)
