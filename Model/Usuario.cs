@@ -128,6 +128,7 @@ namespace Model
         /*Usuario Receptor de Orden*/
         public string idUsuarioReceptor { get; set; }
         public string mensaje { get; set; }
+        public string CorreoSolicitante { get; set; }
 
     }
 
