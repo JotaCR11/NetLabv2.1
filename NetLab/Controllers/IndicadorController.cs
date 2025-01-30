@@ -61,6 +61,9 @@ namespace NetLab.Controllers
                 case 27:
                     ViewBag.Examen = "AMPLIFICACIÓN AUTOMATIZADA DEL ÁCIDO NUCLEICO EN TIEMPO REAL PARA LA DETECCIÓN DE LA RESISTENCIA A DROGAS ANTI-TUBERCULOSIS DE PRIMERA Y SEGUNDA LÍNEA (GENEXPERT MTB/XDR)";
                     break;
+                case 23:
+                    ViewBag.Examen = "Monkey Pox";
+                    break;
                 default:
                     break;
             }
