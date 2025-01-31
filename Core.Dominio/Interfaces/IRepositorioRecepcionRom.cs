@@ -1,21 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using Core.Modelo;
-using static Core.Comun.Enums;
-using static Core.Modelo.PEED;
-using VM = Core.Modelo.VMPEED;
+using static Core.Modelo.VMRecpecionRom;
 
 namespace Core.Dominio.Interfaces
 {
     public interface IRepositorioRecepcionRom
     {
-        List<RecepcionRom> ObtenerRecepcionRom();
-        RecepcionRom ObtenerRecepcionRomporCodigo(int idRecepcionRom);
-        void RegistrarRecepcion(RecepcionRom entity);
-        void ModificarRecepcion(RecepcionRom entity);
+        List<RecepcionRomIns> ObtenerRecepcionRom();
+        RecepcionRomIns ObtenerRecepcionRomporCodigo(int idRecepcionRom);
+        void RegistrarRecepcion(RecepcionRomIns entity);
+        void ModificarRecepcion(RecepcionRomIns entity);
         void EliminarRecepcion(int idRecepcionRom);
+        List<Usuario> ListarUsuarios(string login);
+        List<EnfermedadDestinoSedeDTO> ListarEnfermedadDestinoSede(string enfermedad, int idsede);
+        List<TipoMuestradto> ListarTipoMuestra(string prefix);
+
     }
 }

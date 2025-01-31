@@ -39,16 +39,23 @@ namespace NetLab.Helpers
                 }
             }
             ruta = "";
-            if (impersonateValidUser(userName, dominio, password))
+            if (Directory.Exists(@"\\192.168.128.181\reposit\"))
             {
-                foreach (var itemRuta in lstrutas)
+                if (impersonateValidUser(userName, dominio, password))
                 {
-                    if (File.Exists(Path.Combine(itemRuta, Ficha + ".pdf")))
+                    foreach (var itemRuta in lstrutas)
                     {
-                        ruta = Path.Combine(itemRuta, Ficha + ".pdf");
-                        break;
+                        if (File.Exists(Path.Combine(itemRuta, Ficha + ".pdf")))
+                        {
+                            ruta = Path.Combine(itemRuta, Ficha + ".pdf");
+                            break;
+                        }
                     }
                 }
+            }
+            else
+            {
+                ruta = "Destino inaccesible";
             }
             return ruta;
         }

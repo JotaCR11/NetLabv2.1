@@ -55,12 +55,14 @@ namespace NetLab.Controllers
                 case 11:
                     ViewBag.Examen = "PANEL DE SENSIBILIDAD A DROGAS ANTITUBERCULOSIS EN MEDIO DE CULTIVO LÍQUIDO CON INDICADOR DE CRECIMIENTO PARA MICOBACTERIAS";
                     break;
+
                 case 26:
                     ViewBag.Examen = "COMPLEJO MYCOBACTERIUM TUBERCULOSIS [IDENTIFICACIÓN] Y RIFAMPICINA [SUSCEPTIBILIDAD] POR METODO DE AMPLIFICACIÓN AUTOMATIZADA DEL ÁCIDO NUCLEICO EN TIEMPO REAL PARA LA DETECCIÓN SIMULTÁNEA DE LA TUBERCULOSIS (GENEXPERT MTB/RIF)";
                     break;
                 case 27:
                     ViewBag.Examen = "AMPLIFICACIÓN AUTOMATIZADA DEL ÁCIDO NUCLEICO EN TIEMPO REAL PARA LA DETECCIÓN DE LA RESISTENCIA A DROGAS ANTI-TUBERCULOSIS DE PRIMERA Y SEGUNDA LÍNEA (GENEXPERT MTB/XDR)";
                     break;
+
                 case 23:
                     ViewBag.Examen = "Monkey Pox";
                     break;
@@ -195,6 +197,9 @@ namespace NetLab.Controllers
                     break;
                 case 19:
                     ViewBag.Examen = "SARS COV19";
+                    break;
+                case 23:
+                    ViewBag.Examen = "Monkey Pox";
                     break;
                 default:
                     break;
