@@ -2,238 +2,579 @@
     ViewBag.Title = "Index";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<h2>Búsqueda de Recepciones</h2>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-<form asp-action="SearchResults" method="post">
+<h2>Registro de Recepciones</h2>
+
+@Styles.Render("~/Content/loginChosen")
+<form asp-action="Save" method="post">
+    <div class="line"></div>
     <div class="container">
         <div class="row">
-            <div class="col-12 col-md-2">
+            <div class="col-12 col-md-2 align-content-md-end">
+                <div class="form-group text-capitalize">
+                    <label for="codigoRecepcion">Código Recepción</label>
+                </div>
+            </div>
+            <div class="col-12 col-md-4 align-content-md-stretch">
                 <div class="form-group">
-                    <label for="codigoRecepcion">Código de Recepción</label>
                     <input type="text" class="form-control" id="codigoRecepcion" name="codigoRecepcion" />
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-12 col-md-2">
+            <div class="col-12 col-md-6 align-content-md-stretch">
                 <button type="submit" class="btn btn-primary">Buscar</button>
             </div>
         </div>
     </div>
+    <div class="line"></div>
     <div id="DataContainer">
         <div class="container form-container">
-
             <div class="row mb-3">
-                <div class="col-md-4">
-                    <label for="sede" class="form-label">Sede</label>
-                    <select id="sede" class="form-select">
-                        <option selected>Choose...</option>
-                        <option value="sede1">Sede 1</option>
-                        <option value="sede2">Sede 2</option>
-                    </select>
-                </div>
-                <div class="col-md-4">
-                    <label for="recepcion" class="form-label">Personal de Recepción</label>
-                    <input type="text" class="form-control" id="recepcion">
-                </div>
-                <div class="col-md-4">
-                    <label for="registra" class="form-label">Personal que registra</label>
-                    <input type="text" class="form-control" id="registra" value="JUAN MUGA" readonly>
-                </div>
+                <h4><b>Datos de la Muestra</b></h4>
+                <div class="line"></div>
             </div>
             <div class="row mb-3">
                 <div class="col-md-4">
-                    <label for="fecha" class="form-label">Fecha de Solicitud de Oficio</label>
-                    <input type="date" class="form-control" id="fecha">
+                    <label for="sede" class="form-label">Sede</label>
+                    @Html.DropDownList("Sede", ViewBag.listaSede as SelectList, new { @id = "SedeSave", @class = "form-control", @required = "required" })
                 </div>
                 <div class="col-md-4">
+                    <label for="recepcion" class="form-label">Personal de Recepción</label>
+                    <input class="form-control" type="text" id="usuarioRecepcion" placeholder="Usuario" />
+                    <input hidden="hidden" id="IdUsuario" name="IdUsuario" />
+                </div>
+                <div class="col-md-4">
+                    <label for="registra" class="form-label">Personal que registra</label>
+                    <input type="text" class="form-control" id="registra" value='@ViewBag.usuario' readonly>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="numeroOficio" class="form-label">Número de Oficio</label>
+                    <input type="text" class="form-control" id="numeroOficio" required>
+                </div>
+                <div class="col-md-2">
+                    <label for="fecha" class="form-label">Fecha de Solicitud de Oficio</label>
+                    <input type="date" class="form-control" id="fechaSolicitud">
+                </div>
+                <div class="col-md-4">
+                    <label for="motivoMuestra" class="form-label">Motivo de Muestra</label>
+                    @Html.DropDownList("MotivoMuestra", ViewBag.listaMotivoMuestra as SelectList, new { @id = "MotivoMuestra", @class = "form-control", @required = "required" })
+
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-8">
                     <label for="procedencia" class="form-label">Procedencia</label>
-                    <input type="text" class="form-control" id="procedencia">
+                    @Html.TextBox("procedencia", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control" })
+                    @Html.Hidden("hddprocedencia", (string)ViewBag.idEstablecimiento)
                 </div>
                 <div class="col-md-4">
                     <label for="institucion" class="form-label">Institución / DISA</label>
-                    <input type="text" class="form-control" id="institucion" readonly>
+                    <input type="text" class="form-control" id="institucion" name="institucion" readonly>
                 </div>
             </div>
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label for="enfermedad" class="form-label">Enfermedad</label>
-                    <input type="text" class="form-control" id="enfermedad" value="CARGA VIRAL VIH" readonly>
+                    @Html.TextBox("enfermedad", (string)ViewBag.descripcion, new { @class = "form-control" })
+                    @Html.Hidden("hddenfermedad", (string)ViewBag.idEnfermedad)
                 </div>
                 <div class="col-md-6">
                     <label for="laboratorio" class="form-label">Laboratorio de Destino</label>
-                    <input type="text" class="form-control" id="laboratorio" value="LRN DE VIRUS DE TRANSMISIÓN SEXUAL" readonly>
+                    <input type="text" class="form-control" id="laboratorio" name="laboratorio" readonly>
                 </div>
             </div>
             <div class="row mb-3">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <label for="tipoMuestra" class="form-label">Tipo de Muestra</label>
-                    <select id="tipoMuestra" class="form-select" required>
-                        <option value="">Choose...</option>
-                        <option value="hisopado" selected>HISOPADO DÉRMICO</option>
-                        <option value="sangre">SANGRE</option>
+                    <select id="selTipoMuestra" name="selTipoMuestra" class="form-control">
+                        @foreach (var item in ViewBag.listaTipoMuestraExamen)
+                        {
+                            <option value="@item.idTipoMuestra">@item.Nombre</option>
+                        }
                     </select>
-                    <div class="invalid-feedback">Please select a sample type.</div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <label for="origenMuestra" class="form-label">Origen de Muestra</label>
-                    <select id="origenMuestra" class="form-select" required>
-                        <option value="">Choose...</option>
-                        <option value="vectores" selected>VECTORES</option>
-                        <option value="humano">HUMANO</option>
-                    </select>
-                    <div class="invalid-feedback">Please select a sample origin.</div>
+                    @Html.DropDownList("TipoMuestraColeccion", ViewBag.listaTipoMuestra as SelectList, new { @id = "TipoMuestraColeccion", @class = "form-control", @required = "required" })
+                </div>
+
+                <div class="col-md-2">
+                    <label for="temperatura" class="form-label">Temperatura °C</label>
+                    <div class="input-group">
+                        <input type="number" class="form-control" id="temperatura" required>
+                    </div>
+                </div>
+                <div class="col-md-2" id="divBotonEnfermedad">
+                    <label for="fechaRecepcion" class="form-label">Ingresar Enfermedades</label>
+                    <input type="button" id="btnAddEnfermedad" name="btnAddEnfermedad" class="btn btn-primary" value="Agregar Enfermedad" />
                 </div>
             </div>
-            <div class="mb-3 form-check">
-                <input type="checkbox" class="form-check-input" id="agregarEnfermedades">
-                <label class="form-check-label" for="agregarEnfermedades">Agregar varias enfermedades</label>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="cantPacientes" class="form-label">Cant. de pacientes </label>
+                    <input type="number" class="form-control" id="cantPacientes" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="cantMuestras" class="form-label">Cant. de muestras</label>
+                    <input type="number" class="form-control" id="cantMuestras" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="fechaRecepcion" class="form-label">Fecha de Recepción</label>
+                    <br />
+                    <div class="col-md-4">
+                        <input type="date" class="form-control" id="fechaRecepcion"  name="fechaRecepcion"required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="time" class="form-control"  id="horaRecepcion" name="horaRecepcion" required>
+                    </div>
+                    
+                </div>
+                <div class="col-md-2">
+                    
+                </div>
             </div>
-
-            <p class="form-text">*Solo para el caso de: TORCH, TORCHS, SF, SIH o SGB</p>
-
-            <div class="mb-3">
-                <label class="form-label">Marca la opción correspondiente, en caso la muestra se haya tomado en el INS</label>
-                <div>
+            <div id="divEnfermedades">
+                <div class="line"></div>
+                <div class="row mb-3 justify-content-center">
+                    <div class="col-md-4" justify-content-center>
+                        <table id="TblEnfermedad" class="table table-bordered table-hover align-content-center">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th scope="col">Enfermedad</th>
+                                    <th scope="col">Tipo Muestra</th>
+                                    <th scope="col">Cantidad</th>
+                                    <th scope="col">Laboratorio</th>
+                                    <th scope="col">Quitar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-4"></div>
+                </div>
+                <div class="line"></div>
+            </div>
+            <label class="form-label">Marca la opción correspondiente, en caso la muestra se haya tomado en el INS</label>
+            <div class="row mb-3">
+                <div class="col-md-2">
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1">
+                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="1">
                         <label class="form-check-label" for="inlineRadio1">N/A</label>
                     </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2" checked>
-                        <label class="form-check-label" for="inlineRadio2">Particular</label>
+                </div>
+                <div class="col-md-2">
+                    <div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="2" checked>
+                            <label class="form-check-label" for="inlineRadio2">Particular</label>
+                        </div>
                     </div>
+                </div>
+                <div class="col-md-2">
+
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3">
+                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="3">
                         <label class="form-check-label" for="inlineRadio3">Exonerado</label>
                     </div>
                 </div>
             </div>
             <div class="row mb-3">
-                <div class="col-md-4">
-                    <label for="numeroOficio" class="form-label">Número de Oficio</label>
-                    <input type="text" class="form-control" id="numeroOficio">
-                </div>
-                <div class="col-md-4">
-                    <label for="motivoMuestra" class="form-label">Motivo de Muestra</label>
-                    <select id="motivoMuestra" class="form-select" required>
-                        <option value="">Choose...</option>
-                        <option value="motivo1">Motivo 1</option>
-                        <option value="motivo2">Motivo 2</option>
-                    </select>
-                    <div class="invalid-feedback">Please select a reason.</div>
-                </div>
-                <div class="col-md-4">
-                    <label for="temperatura" class="form-label">Temperatura</label>
-                    <div class="input-group">
-                        <input type="number" class="form-control" id="temperatura" required>
-                        <span class="input-group-text">°C</span>
-                    </div>
-                    <div class="invalid-feedback">Please enter a valid temperature.</div>
-                </div>
+                <div class="line"></div>
+            </div>
+            <div class="row mb-3">
+                <h4><b>Empaques y Muestras</b></h4>
+                <div class="line"></div>
             </div>
 
             <div class="row mb-3">
                 <div class="col-md-3">
                     <label for="tipoEmpaque" class="form-label">Tipo de empaque</label>
-                    <select id="tipoEmpaque" class="form-select" required>
-                        <option value="">Choose...</option>
-                        <option value="tipo1">Tipo 1</option>
-                        <option value="tipo2">Tipo 2</option>
-                    </select>
-                    <div class="invalid-feedback">Please select a package type.</div>
+                    @Html.DropDownList("TipoEmpaque", ViewBag.listaTipoEmpaque as SelectList, new { @id = "TipoEmpaque", @class = "form-control", @required = "required" })
+
                 </div>
                 <div class="col-md-3">
                     <label for="tripleEmbalaje" class="form-label">¿Triple Embalaje?</label>
-                    <select id="tripleEmbalaje" class="form-select" required>
-                        <option value="">Choose...</option>
-                        <option value="si">Sí</option>
-                        <option value="no">No</option>
-                    </select>
-                    <div class="invalid-feedback">Please select an option.</div>
+                    @Html.DropDownList("tripleEmbalaje", ViewBag.listaSiNo as SelectList, new { @id = "tripleEmbalaje", @class = "form-control", @required = "required" })
                 </div>
                 <div class="col-md-3">
-                    <label for="condicionEmpaque" class="form-label">Condición de Empaq...</label>
-                    <select id="condicionEmpaque" class="form-select" required>
-                        <option value="">Choose...</option>
-                        <option value="buena">Buena</option>
-                        <option value="mala">Mala</option>
-                    </select>
-                    <div class="invalid-feedback">Please select a condition.</div>
+                    <label for="condicionEmpaque" class="form-label">Condición de Empaque</label>
+                    @Html.DropDownList("condicionEmpaque", ViewBag.listaCondicion as SelectList, new { @id = "condicionEmpaque", @class = "form-control", @required = "required" })
                 </div>
                 <div class="col-md-3">
                     <label for="dejaEmpaque" class="form-label">¿Deja empaque en c...</label>
-                    <select id="dejaEmpaque" class="form-select" required>
-                        <option value="">Choose...</option>
-                        <option value="si">Sí</option>
-                        <option value="no">No</option>
-                    </select>
-                    <div class="invalid-feedback">Please select an option.</div>
+                    @Html.DropDownList("dejaEmpaque", ViewBag.listaSiNo as SelectList, new { @id = "dejaEmpaque", @class = "form-control", @required = "required" })
                 </div>
             </div>
-
+            <br />
+            <p class="alert-danger font-weight-bold">*La cantidad total de fichas y muestras incluye tanto las CONFORMES como las NO CONFORMES</p>
+            <br />
             <div class="row mb-3">
-                <div class="col-md-4">
-                    <label for="cantPacientes" class="form-label">Cant. de PACIENTES </label>
-                    <input type="number" class="form-control" id="cantPacientes" required>
-                    <div class="invalid-feedback">Please enter a valid number.</div>
-                </div>
-                <div class="col-md-4">
-                    <label for="cantMuestras" class="form-label">Cant. de MUESTRAS</label>
-                    <input type="number" class="form-control" id="cantMuestras" required>
-                    <div class="invalid-feedback">Please enter a valid number.</div>
-                </div>
-                <div class="col-md-4">
-                    <label for="fechaRecepcion" class="form-label">Fecha de Recepción</label>
-                    <input type="date" class="form-control" id="fechaRecepcion" required>
-                    <div class="invalid-feedback">Please select a date.</div>
-                </div>
+                <div class="line"></div>
             </div>
-
-            <p class="form-text">*La cantidad total de fichas y muestras incluye tanto las CONFORMES como las NO CONFORMES</p>
-
-            <div class="mb-3">
-                <label for="cmp" class="form-label">CMP</label>
-                <input type="text" class="form-control" id="cmp">
+            <div class="row mb-3">
+                <h4><b>Datos Adicionales</b></h4>
+                <div class="line"></div>
             </div>
-            <!-- Add more form fields here... -->
-
-            <div class="mb-3">
-                <label for="comentarios" class="form-label">Comentarios</label>
-                <textarea class="form-control" id="comentarios" rows="3" maxlength="500"></textarea>
-                <div id="charCount" class="form-text">500 characters remaining</div>
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <div id="divSolicitante">
+                        @Html.Partial("_Solicitante")
+                        <input type="hidden" name="hddSolicitante" id="hddSolicitante"/>
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <a href="@Url.Action("ShowPopupSolicitante", "Orden")" id="btnShowPopupSolicitante" title="Agregar Solicitante" class="btn btn-default">
+                        <span class="fa fa-user-plus" aria-hidden="true"></span>
+                        Agregar
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <label for="comentarios" class="form-label">Comentarios</label>
+                    <textarea class="form-control" id="comentarios" rows="5" maxlength="500"></textarea>
+                    <div id="charCount" class="form-text">200 caracteres</div>
+                </div>
             </div>
         </div>
-
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     </div>
+    <div class="container">
+        <div class="row">
+            <button type="button" id="btnGrabar" class="btn btn-primary">Grabar</button>
+        </div>
+    </div>
+
+        <div id="dialog-open" style="display: none">
+        </div>
+        <div id="divTblMultiple" style="display: none">
+        </div>
 </form>
+<style>
+    .line {
+        height: 2px; /* Adjust thickness */
+        background-color: #000; /* Adjust color */
+        margin: 20px 0; /* Adjust spacing */
+        width: 100%; /* Adjust length */
+    }
+</style>
 
 @section Scripts{
-    @Scripts.Render("~/bundles/jqueryalert")
+
+    @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/Solicitante.js?updated={0}", new Random().Next(0, 999))))
     <script type="text/javascript">
-        function updateProgressBar() {
-            var inputs = document.querySelectorAll('input:required, select:required');
-            var filledInputs = Array.from(inputs).filter(input => input.value !== '');
-            var progress = (filledInputs.length / inputs.length) * 100;
-            var progressBar = document.querySelector('.progress-bar');
-            progressBar.style.width = progress + '%';
-            progressBar.setAttribute('aria-valuenow', progress);
+
+        $(document).ready(function () {
+            $("#selTipoMuestra").chosen({ placeholder_text_single: "Seleccionar tipo de muestra", no_results_text: "No existen coincidencias" });
+            $("#divBotonEnfermedad").hide();
+            $("#divEnfermedades").hide();
+            $("#btnShowPopupSolicitante").on("click", function (e) {
+                e.preventDefault();
+                var url = $(this).attr("href");
+                $("#dialog-open").dialog({
+                    title: "Nuevo Solicitante",
+                    autoOpen: false,
+                    resizable: true,
+                    height: 430,
+                    width: 600,
+                    show: { effect: "drop", direction: "up" },
+                    modal: true,
+                    draggable: true,
+                    open: function () {
+                        $(this).load(url, function () {
+                            agregarEventosPopupSolicitante();
+                        });
+                    },
+                    close: function (event, ui) {
+                        $(this).dialog('close');
+                    }
+                });
+                $("#dialog-open").dialog("open");
+                return false;
+            });
+
+            LoadSolicitantes();
+        });
+        function LoadSolicitantes() {
+            $("#SolicitanteTextbox").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: URL_BASE + "Solicitante/GetSolicitantes2",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        data: "{ 'prefix': '" + request.term + "'," + "'idEstablecimientoOrigen': '' }",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item.text, value: item.id };
+                            }));
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    e.preventDefault();
+                    $("#solicitante").val(i.item.value);
+                    $("#hddSolicitante").val(i.item.value);
+                    $("#SolicitanteTextbox").val(i.item.label);
+                },
+                minLength: 3
+            });
+
+            $("#SolicitanteTextbox").click(function () {
+                document.getElementById("SolicitanteTextbox").value = "";
+                $("#solicitante").val('');
+            });
         }
 
-        document.querySelectorAll('input, select').forEach(input => {
-            input.addEventListener('change', updateProgressBar);
+        $("#enfermedad").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "RecepcionRomINS/GetListaEnfermedad?prefix=" + request.term + "&idSede=" + $("#SedeSave").val(),
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return {
+                                value: item.Id,
+                                label: item.Enfermedad,
+                                destino: item.LaboratorioDestino
+                            };
+                        }))
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#hddenfermedad").val(i.item.value);
+                $("#enfermedad").val(i.item.label);
+                $("#laboratorio").val(i.item.destino);
+                if (i.item.destino == "VARIOS LABORATORIOS") {
+                    if ($("#TblEnfermedad tbody tr").length == 0) {
+                        var nuevaFila = '<tr><td>' + i.item.label + '</td><td>Varios</td><td>0</td><td>Varios Laboratorios</td><td><button class="btnEliminar">Quitar</button></td></tr>';
+                        $("#TblEnfermedad tbody").append(nuevaFila);
+
+                    }
+                    $("#divBotonEnfermedad").show();
+                    $("#divEnfermedades").show();
+                }
+            },
+            minLength: 3
         });
-        flatpickr("#fechaRecepcion", {
-            dateFormat: "Y-m-d",
-            maxDate: "today"
+        $("#TblEnfermedad").on("click", ".btnEliminar", function () {
+            $(this).closest("tr").remove();
+
         });
+        $("#btnAddEnfermedad").on("click", function () {
+            var existe = false;
+            var valorMuestra = $("#cantMuestras").val(); // Obtiene el valor
+            var valorTipoMuestra = $("#selTipoMuestra").text();
+
+            if (valorMuestra == null && valorMuestra == undefined && valorMuestra.trim() == "") {
+                alert("Por favor ingresar el total de muestras.");
+                return false;
+            }
+            if (valorTipoMuestra == null && valorTipoMuestra == undefined && valorTipoMuestra.trim() == "") {
+                alert("Por favor seleccionar el tipo de muestra.");
+                return false;
+            }
+            var count = 0; 
+            var nuevaFila = '<tr><td>' + $("#enfermedad").val() + '</td><td>' + $('#selTipoMuestra option:selected').text() + '</td><td>' + valorMuestra + '</td><td>' + $("#laboratorio").val() + '</td><td><button class="btnEliminar">Quitar</button></td></tr>';
+            $("#TblEnfermedad tbody tr").each(function () {
+                var valorCelda = $(this).find("td:first").text(); // Obtiene el valor de la primera celda (ID)
+                if (valorCelda == $("#enfermedad").val()) {
+                    existe = true;
+                }
+                var valorColumna = $(this).find("td:eq(1)").text().trim(); // Obtener el texto de la segunda columna
+                if (valorColumna === "VARIOS") {
+                    count++;
+                }
+            });
+            if (count > 1) {
+                alert("Ya existe un síndrome agregado.");
+                return false;
+            }
+            if (existe) {
+                alert("Valor existente: " + $("#enfermedad").val());
+                return false;
+            } else {
+                $("#TblEnfermedad tbody").append(nuevaFila);
+            }
+
+
+            $("#hddenfermedad").val("");
+            $("#enfermedad").val("");
+            $("#laboratorio").val("");
+            $("#TipoMuestraColeccion").val("");
+            $("#cantPacientes").val("");
+            $("#cantMuestras").val("");
+        });
+        $("#procedencia").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "RecepcionRomINS/GetLaboratoriosNew?prefix=" + request.term,
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        //console.log("Datos recibidos:", data);
+                        response($.map(data, function (item) {
+                            //console.log("Procesando item:", item);
+                            return {
+                                label: item.Nombre,
+                                value: item.IdEstablecimiento,
+                                disa: item.InstitucionDisa
+                            };
+                        }));
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error al cargar los datos: ", error);
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                console.log(i.item);
+                $("#hddprocedencia").val(i.item.value);
+                $("#procedencia").val(i.item.label);
+                $("#institucion").val(i.item.disa);
+            },
+            minLength: 3
+        });
+        $("#procedencia").on("click", function () {
+            $(this).val("");
+            $("#hddprocedencia").val("");
+            $("#procedencia").val("");
+            $("#institucion").val("");
+        });
+        $("#enfermedad").on("click", function () {
+            $(this).val("");
+            $("#hddenfermedad").val("");
+            $("#laboratorio").val("");
+        });
+        $("#usuarioRecepcion").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: URL_BASE + "RecepcionRomIns/GetListaUsuariosRomIns?prefix=" + request.term,
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return {
+                                label: item.login + ' - ' + item.Nombres, value: item.idUsuario
+                            };
+                        }))
+                    }
+                })
+            },
+            select: function (e, i) {
+                e.preventDefault();
+                $("#IdUsuario").val(i.item.value);
+                $("#usuarioRecepcion").val(i.item.label);
+            },
+            minLength: 3
+        });
+        $("#usuarioRecepcion").click(function () {
+            $("#IdUsuario").val("");
+            $("#usuarioRecepcion").val("");
+        });
+       
         var comentarios = document.getElementById('comentarios');
         var charCount = document.getElementById('charCount');
         comentarios.addEventListener('input', function () {
-            var remaining = 500 - this.value.length;
-            charCount.textContent = remaining + ' characters remaining';
+            var remaining = 200 - this.value.length;
+            charCount.textContent = remaining + ' caracteres faltantes.';
         });
+
+        $("#btnGrabar").click(function () {
+            //cargar json de enfermedades adicionales siempre y cuando exista la tabla con datos
+            var codigo = $("#codigoRecepcion").val(); 
+            var sede = $("#SedeSave").val();
+            var usuarioRecepcion = $("#IdUsuario").val();
+            var nroOficio = $("#numeroOficio").val();
+            var fechaSolicitud = $("#fechaSolicitud").val();
+            var MotivoMuestra = $("#MotivoMuestra").val();
+            var hddprocedencia = $("#hddprocedencia").val();
+            var hddenfermedad = $("#hddenfermedad").val();
+            var laboratorio = $("#laboratorio").val();
+            var TipoMuestra = $("#selTipoMuestra").val();
+            var TipoMuestraColeccion = $("#TipoMuestraColeccion").val();
+            var temperatura = $("#temperatura").val();
+            var totalPacientes = $("#cantPacientes").val();
+            var totalMuestras = $("#cantMuestras").val();
+            var fechaRecepcion = $("#fechaRecepcion").val();
+            var horaRecepcion = $("#horaRecepcion").val();
+            var TipoEmpaque = $("#TipoEmpaque").val();
+            var tripleEmbalaje = $("#tripleEmbalaje").val();
+            var condicionEmpaque = $("#condicionEmpaque").val();
+            var solicitante = $("#hddSolicitante").val();
+            var dejaEmpaque = $("#dejaEmpaque").val();
+            var comentarios = $("#comentarios").val();
+            var tipoPago = $("input[name='inlineRadioOptions']:checked").val();
+            let EnfermedadSindrome = [];
+            let jsonEnfermedadSindrome = '';
+            if ($("#TblEnfermedad tbody tr").length > 0) {
+                $("#TblEnfermedad tbody tr").each(function () {
+                    // Crear un objeto para almacenar los datos de cada fila
+                    let fila = {
+                        enfermedad: $(this).find("td:nth-child(1)").text().trim(),
+                        tipoMuestra: $(this).find("td:nth-child(2)").text().trim(),
+                        cantidad: $(this).find("td:nth-child(3)").text().trim(),
+                    };
+                    // Agregar la fila al array
+                    EnfermedadSindrome.push(fila);
+                });
+
+                // Convertir el array en un objeto JSON
+                jsonEnfermedadSindrome = JSON.stringify(EnfermedadSindrome);
+            }
+            else {
+                
+            }
+            console.log(solicitante);
+            let formData = {
+                codigoRecepcion: codigo,
+                Sede: sede,
+                UsuarioRecepcion: usuarioRecepcion,
+                HddProcedencia: hddprocedencia,
+                Laboratorio: EnfermedadSindrome.length > 0 ? "VARIOS LABORATORIOS" : laboratorio,
+                TipoMuestraColeccion: TipoMuestraColeccion,
+                HddEnfermedad: hddenfermedad,
+                EnfermedadSindrome: EnfermedadSindrome.length > 0 ? JSON.parse(jsonEnfermedadSindrome) : "",
+                FechaSolicitud: fechaSolicitud,
+                NroOficio: nroOficio,
+                MotivoMuestra: MotivoMuestra,
+                TipoMuestra: TipoMuestra,
+                solicitante: solicitante,
+                TotalPacientes: totalPacientes,
+                TotalMuestras: totalMuestras,
+                FechaRecepcion: fechaRecepcion,
+                Comentarios: comentarios,
+                Temperatura: temperatura,
+                HoraRecepcion: horaRecepcion,
+                TipoEmpaque: TipoEmpaque,
+                TripleEmbalaje: tripleEmbalaje,
+                DejaEmpaque: dejaEmpaque,
+                TipoPago: tipoPago,
+                CondicionEmpaque: condicionEmpaque
+            };
+
+            let jsonDatosRecepcion = JSON.stringify(formData);
+            console.log(jsonDatosRecepcion);
+            $.ajax({
+                url: URL_BASE + "RecepcionRomIns/Create", // Reemplaza con tu URL de destino
+                type: "POST",
+                contentType: "application/json",
+                data: jsonDatosRecepcion,
+                success: function (response) {
+                    console.log("Datos enviados correctamente:", response);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error al enviar los datos:", error);
+                }
+            });
+        });
+
+
     </script>
 }

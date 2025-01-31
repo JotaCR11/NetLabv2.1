@@ -343,7 +343,8 @@ namespace DataLayer
                         IdLabIns = Converter.GetIntNullable(row, "idLabIns"),
                         Peec = Converter.GetIntNullable(row, "peec"),
                         ruta = Converter.GetString(row, "ruta"),
-                        idEnfermedad = Converter.GetInt(row, "idEnfermedad")
+                        //idEnfermedad = Converter.GetInt(row, "idEnfermedad"),
+                        InstitucionDisa = Converter.GetString(row, "InstitucionDisa")
                     }).ToList();
         }
 
