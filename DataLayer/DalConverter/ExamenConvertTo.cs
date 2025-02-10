@@ -112,5 +112,20 @@ namespace DataLayer.DalConverter
                 nombre = GetString(row, "nombre"),
             };
         }
+
+        public static List<EnfermedadExamenAgrupado> EnfermedadExamenAgrupado(DataTable dataTable)
+        {
+            return dataTable.AsEnumerable().Select(GetEnfermedadExamenAgrupado).ToList();
+        }
+        private static EnfermedadExamenAgrupado GetEnfermedadExamenAgrupado(DataRow row)
+        {
+            return new EnfermedadExamenAgrupado
+            {
+                idEnfermedad = GetInt(row, "idEnfermedad"),
+                Enfermedad = GetString(row, "Enfermedad"),
+                idExamenAgrupado = GetInt(row, "idExamenAgrupado"),
+                ExamenAgrupado = GetString(row, "Examen")
+            };
+        }
     }
 }

@@ -43,7 +43,7 @@ namespace Model
         [Display(Name = "Prueba Rapida")]
         public bool chPruebaRapida { get; set; }
     }
-
+    [Serializable]
     public class ExamenPlataforma:General
     {
         public Guid idExamen { get; set; }
@@ -51,7 +51,7 @@ namespace Model
         public string Examen { get; set; }
         public string Plataforma { get; set; }
     }
-
+    [Serializable]
     public class ExamenConsulta : General
     {
         public Guid idExamen { get; set; }
@@ -66,5 +66,14 @@ namespace Model
         public List<Examen> listaExamen { get; set; }
         public int idUsuarioConsultaExamen { get; set; }
         //public List<Establecimiento> listaEstablecimiento { get; set; }
+    }
+
+    [Serializable]
+    public class EnfermedadExamenAgrupado
+    {
+        public int idEnfermedad { get; set; }
+        public string Enfermedad { get; set; }
+        public int idExamenAgrupado { get; set; }
+        public string ExamenAgrupado { get; set; }
     }
 }

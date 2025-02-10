@@ -546,6 +546,29 @@ namespace NetLab.Controllers
                 return null;
             }
         }
+
+        public ActionResult IndicadorOportunidadLaboratorioINS(string page, string fechaDesde, string fechaHasta, string idExamenAgrupado)
+        {
+            if (page != null)
+            {
+                var bl = new IndicadorBl();
+                var oportunidad = bl.GetOportunidadResultadoLabINS(fechaDesde, fechaHasta, idExamenAgrupado);
+                Session["resultado"] = oportunidad;
+                return View(oportunidad);
+            }
+            else
+            {
+                return View();
+            } 
+        }
+
+        public JsonResult GetEnfermedadExamenAgrupado()
+        {
+            var ExamenBl = new ExamenBl();
+            var lista = ExamenBl.GetEnfermedadExamenAgrupado();
+            return Json(lista, JsonRequestBehavior.AllowGet);
+        }
+
         #region ExcelCodificacion
         public ActionResult ExportarExcelRechazoCodificacionIndicador()
         {

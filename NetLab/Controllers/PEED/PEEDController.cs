@@ -1889,5 +1889,10 @@ namespace NetLab.Controllers
             listaPEEDResultadoCabeceraRam = _repoPEED.ObtenerPEEDResultadoCabeceraRam();
             return View(listaPEEDResultadoCabeceraRam);
         }
+
+        #region Baciloscopia
+        
+
+        #endregion
     }
 }
