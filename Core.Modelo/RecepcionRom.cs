@@ -55,6 +55,7 @@ namespace Core.Modelo
         public string codigoFin { get; set; }
         public int idUsuarioDigitacion { get; set; }
         public string fechaDigitacion { get; set; }
+
         public bool estatusR2 { get; set; }
         public string sedeR2 { get; set; }
         public int idUsuarioR2 { get; set; }
@@ -63,6 +64,7 @@ namespace Core.Modelo
         public string sedeR3 { get; set; }
         public int idUsuarioR3 { get; set; }
         public string fechaR3 { get; set; }
+
         public int idUsuarioRecepcion { get; set; }
         [Ignore]
         public List<Establecimiento> EstablecimientoOrigen { get; set; }

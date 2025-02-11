@@ -5,7 +5,7 @@
 <h2>Registro de Recepciones</h2>
 
 @Styles.Render("~/Content/loginChosen")
-<form asp-action="Save" method="post">
+<form asp-action="Save" method="post" id="frmNewRecepcion">
     <div class="line"></div>
     <div class="container">
         <div class="row">
@@ -16,11 +16,11 @@
             </div>
             <div class="col-12 col-md-4 align-content-md-stretch">
                 <div class="form-group">
-                    <input type="text" class="form-control" id="codigoRecepcion" name="codigoRecepcion" />
+                    <input type="text" class="form-control" id="codigoRecepcion" name="codigoRecepcion" maxlength="20" />
                 </div>
             </div>
             <div class="col-12 col-md-6 align-content-md-stretch">
-                <button type="submit" class="btn btn-primary">Buscar</button>
+                <button class="btn btn-primary" id="btnBuscar">Buscar</button>
             </div>
         </div>
     </div>
@@ -123,15 +123,15 @@
                     <label for="fechaRecepcion" class="form-label">Fecha de Recepción</label>
                     <br />
                     <div class="col-md-4">
-                        <input type="date" class="form-control" id="fechaRecepcion"  name="fechaRecepcion"required>
+                        <input type="date" class="form-control" id="fechaRecepcion" name="fechaRecepcion" required>
                     </div>
                     <div class="col-md-3">
-                        <input type="time" class="form-control"  id="horaRecepcion" name="horaRecepcion" required>
+                        <input type="time" class="form-control" id="horaRecepcion" name="horaRecepcion" required>
                     </div>
-                    
+
                 </div>
                 <div class="col-md-2">
-                    
+
                 </div>
             </div>
             <div id="divEnfermedades">
@@ -221,7 +221,7 @@
                 <div class="col-md-3">
                     <div id="divSolicitante">
                         @Html.Partial("_Solicitante")
-                        <input type="hidden" name="hddSolicitante" id="hddSolicitante"/>
+                        <input type="hidden" name="hddSolicitante" id="hddSolicitante" />
                     </div>
                 </div>
                 <div class="col-md-1">
@@ -232,22 +232,43 @@
                 </div>
                 <div class="col-md-4">
                     <label for="comentarios" class="form-label">Comentarios</label>
-                    <textarea class="form-control" id="comentarios" rows="5" maxlength="500"></textarea>
+                    <textarea class="form-control" id="comentarios" rows="5" maxlength="200"></textarea>
                     <div id="charCount" class="form-text">200 caracteres</div>
                 </div>
             </div>
         </div>
     </div>
     <div class="container">
-        <div class="row">
+        <div class="col-md-12">
             <button type="button" id="btnGrabar" class="btn btn-primary">Grabar</button>
         </div>
     </div>
-
-        <div id="dialog-open" style="display: none">
+    <div id="divEspera" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 9999; text-align: center;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 10px;">
+            <img src="/img/carga.gif" alt="Procesando..." width="80">
+            <p class="mt-2">Procesando solicitud, por favor espere...</p>
         </div>
-        <div id="divTblMultiple" style="display: none">
+    </div>
+    <div id="dialog-open" style="display: none">
+    </div>
+    <div id="divTblMultiple" style="display: none">
+    </div>
+    <div class="modal fade" id="alertaModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">¡Éxito!</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    El registro se guardó correctamente.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-dismiss="modal">Aceptar</button>
+                </div>
+            </div>
         </div>
+    </div>
 </form>
 <style>
     .line {
@@ -262,8 +283,52 @@
 
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/Solicitante.js?updated={0}", new Random().Next(0, 999))))
     <script type="text/javascript">
+        function validarFormulario() {
+            let campos = ["#codigoRecepcion", "#SedeSave", "#IdUsuario", "#numeroOficio",
+                "#fechaSolicitud", "#MotivoMuestra", "#hddprocedencia",
+                "#selTipoMuestra",
+                "#TipoMuestraColeccion", "#temperatura", "#cantPacientes",
+                "#cantMuestras", "#fechaRecepcion", "#horaRecepcion",
+                "#TipoEmpaque", "#tripleEmbalaje", "#condicionEmpaque",
+                "#dejaEmpaque", "#comentarios"];
 
+            for (let campo of campos) {
+                if ($(campo).val().trim() === "") {
+                    console.log("error 1");
+                    setTimeout(function () {
+                        alert("Todos los campos son obligatorios.");
+                    }, 1000);
+                    
+                    $(campo).focus();
+                    return false;
+                }
+            }
+
+            if ($("#TblEnfermedad tbody tr").length === 0) {
+                if ($("#hddenfermedad").val().trim() === "" || $("#laboratorio").val().trim() === "") {
+                    console.log("error 2");
+                    setTimeout(function () {
+                        alert("Todos los campos son obligatorios.");
+                    }, 1000);
+                    $(campo).focus();
+                    return false;
+                }
+            }
+            console.log("error 3");
+            return true;
+        }
+
+        function mostrarDivEspera() {
+            $("#divEspera").fadeIn();
+        }
+
+        function ocultarDivEspera() {
+            setTimeout(function () {
+                $("#divEspera").fadeOut();
+            }, 3000); // Espera 5 segundos antes de ocultarlo
+        }
         $(document).ready(function () {
+
             $("#selTipoMuestra").chosen({ placeholder_text_single: "Seleccionar tipo de muestra", no_results_text: "No existen coincidencias" });
             $("#divBotonEnfermedad").hide();
             $("#divEnfermedades").hide();
@@ -293,6 +358,7 @@
             });
 
             LoadSolicitantes();
+
         });
         function LoadSolicitantes() {
             $("#SolicitanteTextbox").autocomplete({
@@ -377,7 +443,7 @@
                 alert("Por favor seleccionar el tipo de muestra.");
                 return false;
             }
-            var count = 0; 
+            var count = 0;
             var nuevaFila = '<tr><td>' + $("#enfermedad").val() + '</td><td>' + $('#selTipoMuestra option:selected').text() + '</td><td>' + valorMuestra + '</td><td>' + $("#laboratorio").val() + '</td><td><button class="btnEliminar">Quitar</button></td></tr>';
             $("#TblEnfermedad tbody tr").each(function () {
                 var valorCelda = $(this).find("td:first").text(); // Obtiene el valor de la primera celda (ID)
@@ -478,103 +544,170 @@
             $("#IdUsuario").val("");
             $("#usuarioRecepcion").val("");
         });
-       
+
         var comentarios = document.getElementById('comentarios');
         var charCount = document.getElementById('charCount');
         comentarios.addEventListener('input', function () {
             var remaining = 200 - this.value.length;
             charCount.textContent = remaining + ' caracteres faltantes.';
         });
-
-        $("#btnGrabar").click(function () {
-            //cargar json de enfermedades adicionales siempre y cuando exista la tabla con datos
-            var codigo = $("#codigoRecepcion").val(); 
-            var sede = $("#SedeSave").val();
-            var usuarioRecepcion = $("#IdUsuario").val();
-            var nroOficio = $("#numeroOficio").val();
-            var fechaSolicitud = $("#fechaSolicitud").val();
-            var MotivoMuestra = $("#MotivoMuestra").val();
-            var hddprocedencia = $("#hddprocedencia").val();
-            var hddenfermedad = $("#hddenfermedad").val();
-            var laboratorio = $("#laboratorio").val();
-            var TipoMuestra = $("#selTipoMuestra").val();
-            var TipoMuestraColeccion = $("#TipoMuestraColeccion").val();
-            var temperatura = $("#temperatura").val();
-            var totalPacientes = $("#cantPacientes").val();
-            var totalMuestras = $("#cantMuestras").val();
-            var fechaRecepcion = $("#fechaRecepcion").val();
-            var horaRecepcion = $("#horaRecepcion").val();
-            var TipoEmpaque = $("#TipoEmpaque").val();
-            var tripleEmbalaje = $("#tripleEmbalaje").val();
-            var condicionEmpaque = $("#condicionEmpaque").val();
-            var solicitante = $("#hddSolicitante").val();
-            var dejaEmpaque = $("#dejaEmpaque").val();
-            var comentarios = $("#comentarios").val();
-            var tipoPago = $("input[name='inlineRadioOptions']:checked").val();
-            let EnfermedadSindrome = [];
-            let jsonEnfermedadSindrome = '';
-            if ($("#TblEnfermedad tbody tr").length > 0) {
-                $("#TblEnfermedad tbody tr").each(function () {
-                    // Crear un objeto para almacenar los datos de cada fila
-                    let fila = {
-                        enfermedad: $(this).find("td:nth-child(1)").text().trim(),
-                        tipoMuestra: $(this).find("td:nth-child(2)").text().trim(),
-                        cantidad: $(this).find("td:nth-child(3)").text().trim(),
-                    };
-                    // Agregar la fila al array
-                    EnfermedadSindrome.push(fila);
-                });
-
-                // Convertir el array en un objeto JSON
-                jsonEnfermedadSindrome = JSON.stringify(EnfermedadSindrome);
+        $("#btnBuscar").click(function () {
+            var codigo = $("#codigoRecepcion").val().trim();
+            mostrarDivEspera();
+            if (!codigo) {
+                setTimeout(function () {
+                    alert('Código de recepción obligatorio.');
+                }, 1000); // Espera 100ms para actualizar la UI
+                ocultarDivEspera();
             }
             else {
-                
+                $.ajax({
+                    url: URL_BASE + "RecepcionRomIns/Search?codigo=" + codigo,
+                    type: "POST",
+                    contentType: "application/json",
+                    success: function (response) {
+                        //alert(response);
+                        if (response > 0) {
+                            setTimeout(function () {
+                                alert('Código de recepción existente.');
+                            }, 1000);
+                            $("#frmNewRecepcion")[0].reset();
+                            $("#TblEnfermedad tbody").empty();
+                        }
+                        ocultarDivEspera();
+                    },
+                    error: function (xhr, status, error) {
+                        ocultarDivEspera();
+                        alert("Error al consultar: " + xhr.responseText);
+                        console.error("Error al enviar los datos:", error);
+                    }
+                });
             }
-            console.log(solicitante);
-            let formData = {
-                codigoRecepcion: codigo,
-                Sede: sede,
-                UsuarioRecepcion: usuarioRecepcion,
-                HddProcedencia: hddprocedencia,
-                Laboratorio: EnfermedadSindrome.length > 0 ? "VARIOS LABORATORIOS" : laboratorio,
-                TipoMuestraColeccion: TipoMuestraColeccion,
-                HddEnfermedad: hddenfermedad,
-                EnfermedadSindrome: EnfermedadSindrome.length > 0 ? JSON.parse(jsonEnfermedadSindrome) : "",
-                FechaSolicitud: fechaSolicitud,
-                NroOficio: nroOficio,
-                MotivoMuestra: MotivoMuestra,
-                TipoMuestra: TipoMuestra,
-                solicitante: solicitante,
-                TotalPacientes: totalPacientes,
-                TotalMuestras: totalMuestras,
-                FechaRecepcion: fechaRecepcion,
-                Comentarios: comentarios,
-                Temperatura: temperatura,
-                HoraRecepcion: horaRecepcion,
-                TipoEmpaque: TipoEmpaque,
-                TripleEmbalaje: tripleEmbalaje,
-                DejaEmpaque: dejaEmpaque,
-                TipoPago: tipoPago,
-                CondicionEmpaque: condicionEmpaque
-            };
 
-            let jsonDatosRecepcion = JSON.stringify(formData);
-            console.log(jsonDatosRecepcion);
+        })
+
+        $("#btnGrabar").click(function () {
+            var codigoOk = 1;
+            mostrarDivEspera();
             $.ajax({
-                url: URL_BASE + "RecepcionRomIns/Create", // Reemplaza con tu URL de destino
+                url: URL_BASE + "RecepcionRomIns/Search?codigo=" + $("#codigoRecepcion").val(),
                 type: "POST",
                 contentType: "application/json",
-                data: jsonDatosRecepcion,
                 success: function (response) {
-                    console.log("Datos enviados correctamente:", response);
+                    //alert(response);
+                    if (response > 0) {
+                        setTimeout(function () {
+                            alert('Código de recepción duplicado.');
+                        }, 1000);
+                        return;
+                    }
+                    if (!validarFormulario()) {
+                        ocultarDivEspera();
+                        console.log('1');
+                        return;
+                    }
+
+                    console.log('2');
+                    //cargar json de enfermedades adicionales siempre y cuando exista la tabla con datos
+                    var codigo = $("#codigoRecepcion").val();
+                    var sede = $("#SedeSave").val();
+                    var usuarioRecepcion = $("#IdUsuario").val();
+                    var nroOficio = $("#numeroOficio").val();
+                    var fechaSolicitud = $("#fechaSolicitud").val();
+                    var MotivoMuestra = $("#MotivoMuestra").val();
+                    var hddprocedencia = $("#hddprocedencia").val();
+                    var hddenfermedad = $("#hddenfermedad").val();
+                    var laboratorio = $("#laboratorio").val();
+                    var TipoMuestra = $("#selTipoMuestra").val();
+                    var TipoMuestraColeccion = $("#TipoMuestraColeccion").val();
+                    var temperatura = $("#temperatura").val();
+                    var totalPacientes = $("#cantPacientes").val();
+                    var totalMuestras = $("#cantMuestras").val();
+                    var fechaRecepcion = $("#fechaRecepcion").val();
+                    var horaRecepcion = $("#horaRecepcion").val();
+                    var TipoEmpaque = $("#TipoEmpaque").val();
+                    var tripleEmbalaje = $("#tripleEmbalaje").val();
+                    var condicionEmpaque = $("#condicionEmpaque").val();
+                    var solicitante = $("#hddSolicitante").val();
+                    var dejaEmpaque = $("#dejaEmpaque").val();
+                    var comentarios = $("#comentarios").val();
+                    var tipoPago = $("input[name='inlineRadioOptions']:checked").val();
+                    let EnfermedadSindrome = [];
+                    let jsonEnfermedadSindrome = '';
+                    if ($("#TblEnfermedad tbody tr").length > 0) {
+                        $("#TblEnfermedad tbody tr").each(function () {
+                            // Crear un objeto para almacenar los datos de cada fila
+                            let fila = {
+                                enfermedad: $(this).find("td:nth-child(1)").text().trim(),
+                                tipoMuestra: $(this).find("td:nth-child(2)").text().trim(),
+                                cantidad: $(this).find("td:nth-child(3)").text().trim(),
+                            };
+                            // Agregar la fila al array
+                            EnfermedadSindrome.push(fila);
+                        });
+
+                        // Convertir el array en un objeto JSON
+                        jsonEnfermedadSindrome = JSON.stringify(EnfermedadSindrome);
+                    } 
+
+                    console.log(solicitante);
+                    let formData = {
+                        codigoRecepcion: codigo,
+                        Sede: sede,
+                        UsuarioRecepcion: usuarioRecepcion,
+                        HddProcedencia: hddprocedencia,
+                        Laboratorio: EnfermedadSindrome.length > 0 ? "VARIOS LABORATORIOS" : laboratorio,
+                        TipoMuestraColeccion: TipoMuestraColeccion,
+                        HddEnfermedad: hddenfermedad,
+                        EnfermedadSindrome: EnfermedadSindrome.length > 0 ? JSON.parse(jsonEnfermedadSindrome) : "",
+                        FechaSolicitud: fechaSolicitud,
+                        NroOficio: nroOficio,
+                        MotivoMuestra: MotivoMuestra,
+                        TipoMuestra: TipoMuestra,
+                        solicitante: solicitante,
+                        TotalPacientes: totalPacientes,
+                        TotalMuestras: totalMuestras,
+                        FechaRecepcion: fechaRecepcion,
+                        Comentarios: comentarios,
+                        Temperatura: temperatura,
+                        HoraRecepcion: horaRecepcion,
+                        TipoEmpaque: TipoEmpaque,
+                        TripleEmbalaje: tripleEmbalaje,
+                        DejaEmpaque: dejaEmpaque,
+                        TipoPago: tipoPago,
+                        CondicionEmpaque: condicionEmpaque
+                    };
+
+                    let jsonDatosRecepcion = JSON.stringify(formData);
+                    console.log(jsonDatosRecepcion);
+                    $.ajax({
+                        url: URL_BASE + "RecepcionRomIns/Create",
+                        type: "POST",
+                        contentType: "application/json",
+                        data: jsonDatosRecepcion,
+                        success: function (response) {
+
+                            console.log('3');
+                            setTimeout(function () {
+                                alert('Registro Exitoso.');
+                            }, 1000);
+                            ocultarDivEspera();
+                            $("#frmNewRecepcion")[0].reset();
+                            $("#TblEnfermedad tbody").empty();
+                        },
+                        error: function (xhr, status, error) {
+                            ocultarDivEspera();
+                            alert("Error al guardar la recepción: " + xhr.responseText);
+                            console.error("Error al enviar los datos:", error);
+                        }
+                    });
                 },
                 error: function (xhr, status, error) {
+                    ocultarDivEspera();
+                    alert("Error al consultar: " + xhr.responseText);
                     console.error("Error al enviar los datos:", error);
                 }
             });
         });
-
-
     </script>
 }
