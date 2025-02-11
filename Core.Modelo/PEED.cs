@@ -852,6 +852,18 @@ namespace Core.Modelo
             public List<VMPEED.Antibiotico> ListaAntibioticoEvaluador { get; set; }
         }
 
+        [PrimaryKey("IdMaterialBk", AutoIncrement = true)]
+        public class PEEDMaterialBaciloscopia : PEEDBase
+        {
+            public int idMaterialBk { get; set; }
+            public int idPanel { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string ObservacionMicroscopica { get; set; }
+            public string Resultado { get; set; }
+            public int Estado { get; set; }
+        }
+
     }
     public class EstablecimientoAgrupado
     {

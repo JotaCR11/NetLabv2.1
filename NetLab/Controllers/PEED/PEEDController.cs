@@ -1891,7 +1891,12 @@ namespace NetLab.Controllers
         }
 
         #region Baciloscopia
-        
+        public ActionResult ObtenerMaterialesBaciloscopia(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMateriales(idPanel) : _repoPEED.ObtenerMateriales(idPanel, filtro);
+            ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
+            return PartialView("_MaterialesBaciloscopia", lista);
+        }
 
         #endregion
     }

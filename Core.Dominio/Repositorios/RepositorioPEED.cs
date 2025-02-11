@@ -272,6 +272,22 @@ namespace Core.Dominio.Repositorios
                         }
                         db.InsertBatch(material);
                         break;
+                    case 24023:
+                        List<PEEDMaterialBaciloscopia> materialesBk = new List<PEEDMaterialBaciloscopia>();
+                        //
+                        for (int i = 1; i < 6; i++)
+                        {
+                            materialesBk.Add(new PEEDMaterialBaciloscopia
+                            {
+                                idPanel = panel.IdPanel,
+                                NroCodigo = $"PEED-BK-{i:00}",
+                                FechaRegistro = panel.FechaRegistro,
+                                UsuarioRegistro = panel.UsuarioRegistro,
+                                Orden = i
+                            });
+                        }
+                        db.InsertBatch(materialesBk);
+                        break;
                     default:
                         break;
                 }
