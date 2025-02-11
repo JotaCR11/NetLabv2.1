@@ -41,16 +41,23 @@ namespace Core.Dominio.Repositorios
 
         }
 
-        public RecepcionRomIns ObtenerRecepcionRomporCodigo(int idRecepcionRom)
+        public RecepcionRomIns ObtenerRecepcionRomporCodigo(string codigo)
         {
             using (var db = DBContext.GetInstance())
             {
-                var sql = "SELECT * FROM RecepcionRomIns WHERE idRecepcionRomIns = @0";
-                return db.SingleOrDefault<RecepcionRomIns>(sql, idRecepcionRom);
+                var sql = "SELECT * FROM RecepcionRomIns WHERE codigo = @0";
+                return db.SingleOrDefault<RecepcionRomIns>(sql, codigo);
             }
 
         }
+        public bool ExisteCodigoRecepcion(string codigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.ExecuteScalar<int>("SELECT COUNT(1) FROM RecepcionRomIns WHERE codigoRecepcion = @0", codigo) > 0;
+            }
 
+        }
         public void RegistrarRecepcion(RecepcionRomIns entity)
         {
             using (var db = DBContext.GetInstance())
@@ -101,7 +108,7 @@ namespace Core.Dominio.Repositorios
 
         }
 
-        List<RecepcionRomIns> IRepositorioRecepcionRom.ObtenerRecepcionRom()
+        public RecepcionRomIns ObtenerRecepcionRomporCodigo(int idRecepcionRom)
         {
             throw new NotImplementedException();
         }

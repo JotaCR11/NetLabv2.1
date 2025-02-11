@@ -207,9 +207,14 @@ namespace NetLab.Controllers.RecepcionRomIns
         {
             return Json(_repoRom.ListarEnfermedadDestinoSede(prefix, idSede), JsonRequestBehavior.AllowGet);
         }
-        public ActionResult SearchResults()
+        public int Search(string codigo)
         {
-            return View();
+            int Existe = 0;
+            if (_repoRom.ExisteCodigoRecepcion(codigo))
+            {
+                Existe = 1;
+            }
+            return Existe;
         }
         // GET: RecepcionRomIns/Details/5
         public ActionResult Details(int id)

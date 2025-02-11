@@ -66,6 +66,12 @@ namespace NetLab.Controllers
                 case 23:
                     ViewBag.Examen = "Monkey Pox";
                     break;
+                case 28:
+                    ViewBag.Examen = "ELISA para detección de Rotavirus";
+                    break;
+                case 29:
+                    ViewBag.Examen = "RT-PCR en tiempo real para Enterovirus";
+                    break;
                 default:
                     break;
             }
