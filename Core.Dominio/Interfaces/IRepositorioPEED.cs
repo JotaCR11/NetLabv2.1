@@ -135,5 +135,10 @@ namespace Core.Dominio.Interfaces
         PEEDResultadoCabeceraRam ObtenerResultadosRam(int idPanelLaboratorio);
         string ObtenerResumenMaterial(int idMaterial);
         List<PEEDResultadoCabeceraRam> ObtenerPEEDResultadoCabeceraRam();
+
+        //Baciloscopia
+        List<PEEDMaterialBaciloscopia> ObtenerMaterialesBaciloscopia(int idPanel);
+        List<PEEDMaterialBaciloscopia> ObtenerMaterialesBaciloscopia(int idPanel, string nroCodigo);
+        PEEDMaterialBaciloscopia ObtenerPrimerMaterialBaciloscopia(int idPanel);
     }
 }

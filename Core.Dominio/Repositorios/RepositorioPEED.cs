@@ -272,14 +272,14 @@ namespace Core.Dominio.Repositorios
                         }
                         db.InsertBatch(material);
                         break;
-                    case 24023:
+                    case 24020:
                         List<PEEDMaterialBaciloscopia> materialesBk = new List<PEEDMaterialBaciloscopia>();
                         //
                         for (int i = 1; i < 6; i++)
                         {
                             materialesBk.Add(new PEEDMaterialBaciloscopia
                             {
-                                idPanel = panel.IdPanel,
+                                IdPanel = panel.IdPanel,
                                 NroCodigo = $"PEED-BK-{i:00}",
                                 FechaRegistro = panel.FechaRegistro,
                                 UsuarioRegistro = panel.UsuarioRegistro,
@@ -3745,6 +3745,28 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 return db.Query<PEEDResultadoCabeceraRam>().ToList();
+            }
+        }
+
+        public List<PEEDMaterialBaciloscopia> ObtenerMaterialesBaciloscopia(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMaterialBaciloscopia>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel).ToList();
+            }
+        }
+        public List<PEEDMaterialBaciloscopia> ObtenerMaterialesBaciloscopia(int idPanel, string nroCodigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMaterialBaciloscopia>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
+            }
+        }
+        public PEEDMaterialBaciloscopia ObtenerPrimerMaterialBaciloscopia(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Single<PEEDMaterialBaciloscopia>(" where IdPanel = @0 and orden = @1", idPanel, 1);
             }
         }
     }

@@ -6503,6 +6503,7 @@
     <Content Include="Views\PEED\PEEDResultadoCabeceraRam.cshtml" />
     <Content Include="Views\Indicador\IndicadorOportunidadLaboratorioINS.cshtml" />
     <Content Include="Views\PEED\Baciloscopia\_MaterialesBaciloscopia.cshtml" />
+    <Content Include="Views\PEED\Baciloscopia\_Editar_Material_Baciloscopia.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

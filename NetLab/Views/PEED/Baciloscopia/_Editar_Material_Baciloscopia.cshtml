@@ -1,0 +1,128 @@
+﻿@using Core.Modelo;
+@model PEED.PEEDMaterialBaciloscopia
+
+<input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.IdMaterialBk" />
+<input type="hidden" id="indxmaterialeditar" name="indxmaterialeditar" value="@Model.Orden" />
+<div style="clear:both;">
+    <fieldset class="default">
+        <legend class="default">
+            <span>Configurar Muestra - @Model.NroCodigo</span>
+        </legend>
+        <div>
+            <div class="row">
+                <div class="col-xs-12 col-md-4">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>OBSERVACION MICROSCOPICA</span>
+                            </legend>
+                            <div>
+                                <div class="row">
+                                    <div class="col-xs-qw col-md-10">
+                                        <select class="form-select" aria-label="Default select example" id="IdObsMcr" onchange="ObsMcrChange();">
+                                            <option value="0" selected>Seleccione una opción</option>
+                                            <option value="1111">NO SE OBSERVAN BACILOS ÁCIDO - ALCOHOL RESISTENTES</option>
+                                            <option value="1112">MENOR O IGUAL A 9 BAAR</option>
+                                            <option value="1113">POSITIVO</option>
+                                        </select>
+                                    </div> 
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>RESULTADO</span>
+                            </legend>
+                            <div>
+                                <div class="row baar">
+                                    <div class="col-xs-qw col-md-10">
+                                        <select class="form-select" aria-label="Default select example" id="baar">
+                                            <option value="0" selected></option>
+                                            <option value="1329">1 BAAR</option>
+                                            <option value="1331">2 BAAR</option>
+                                            <option value="1332">3 BAAR</option>
+                                            <option value="1333">4 BAAR</option>
+                                            <option value="1334">5 BAAR</option>
+                                            <option value="1335">6 BAAR</option>
+                                            <option value="1336">7 BAAR</option>
+                                            <option value="1337">8 BAAR</option>
+                                            <option value="1338">9 BAAR</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row positivo">
+                                    <div class="col-xs-qw col-md-10">
+                                        <select class="form-select" aria-label="Default select example" id="positivo">
+                                            <option value="0" selected></option>
+                                            <option value="1114">+</option>
+                                            <option value="1115">++</option>
+                                            <option value="1116">+++</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>  
+            </div>
+            
+            <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
+            </div>
+            <!--Botones-->
+            <div class="row" style="padding-top:5px;">
+                @*<div class="col-xs-12 col-md-10">
+                    <div class="row">*@
+
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" id="btnGuardarMaterial" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
+
+                </div>
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.IdMaterialBk" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
+                </div>
+                @*</div>
+                    </div>*@
+            </div>
+        </div>
+    </fieldset>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        //var baar = document.getElementById('baar');
+        //baar.style.visibility = 'hidden';
+        //var positivo = document.getElementById('positivo');
+        //positivo.style.visibility = 'hidden';
+        $(".baar").css("display", "none");
+        $(".positivo").css("display", "none");
+
+        ObsMcrChange();
+    });
+
+    function ObsMcrChange() {
+        var valor = $('#IdObsMcr').val();
+        if (valor == 1112) {
+            //baar.style.visibility = 'visible';
+            //positivo.style.visibility = 'hidden';
+            $(".baar").css("display", "block");
+            $(".positivo").css("display", "none");
+        }
+        else if (valor == 1113) {
+            //positivo.style.visibility = 'visible';
+            //baar.style.visibility = 'hidden';
+            $(".baar").css("display", "none");
+            $(".positivo").css("display", "block");
+        }
+        else {
+            //baar.style.visibility = 'hidden';
+            //positivo.style.visibility = 'hidden';
+            $(".baar").css("display", "none");
+            $(".positivo").css("display", "none");
+        }
+    }
+</script>

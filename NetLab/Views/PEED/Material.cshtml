@@ -90,6 +90,9 @@
                 case 24129: //Qa 24092:
                     ObtenerMaterialesRam(true);
                     break;
+                case 24020:
+                    ObtenerMaterialesBaciloscopia(true);
+                    break;
                 default:
                     ObtenerMateriales(true);
                     break;
@@ -1042,5 +1045,39 @@
                 }
             });
         }
+
+        function ObtenerMaterialesBaciloscopia(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerMaterialesBaciloscopia",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
+                success: function (response) {
+                    debugger;
+                    $("#divmateriales").html(response);
+                    if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
+                        EditarPrimerMaterialBaciloscopia();
+                    }
+                    //CargarEditarMaterial();
+                }
+            });
+        }
+
+        function EditarPrimerMaterialBaciloscopia() {
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterialBaciloscopia",
+                type: "GET",
+                cache: false,
+                data: { idPanel: $("#panelId").val(), version: $("#versionpanel").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterial();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
     </script>
 }
