@@ -114,6 +114,9 @@
                     case 24129: //Qa 24092:
                         ObtenerMaterialesRam(true);
                         break;
+                    case 24020:
+                        ObtenerMaterialesBaciloscopia(true);
+                        break;
                     default:
                         ObtenerMateriales(true);
                 }
@@ -1058,7 +1061,7 @@
                     if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
                         EditarPrimerMaterialBaciloscopia();
                     }
-                    //CargarEditarMaterial();
+                    CargarEditarMaterialBaciloscopia();
                 }
             });
         }
@@ -1072,10 +1075,97 @@
                 success: function (response) {
                     $("#diveditarmaterial").html(response);
                     $("#diveditarmaterial").show();
-                    AgregarMaterial();
-                    CancelarCrearMaterial();
+                    AgregarMaterialBaciloscopia();
+                    CancelarCrearMaterialBaciloscopia();
                     ScrollearHastaArriba();
                 }
+            });
+        }
+
+        function CargarEditarMaterialBaciloscopia() {
+            $(".editarmaterial").click(function (e) {
+                e.preventDefault();
+                EditarMaterialBaciloscopia($(this).data("materialid"));
+            });
+        }
+
+        function AgregarMaterialBaciloscopia() {
+            debugger;
+            $("#btnGuardarMaterialBk").click(function (e) {
+                e.preventDefault();
+                debugger;
+                var om = document.getElementById('IdObsMcr');
+                var obsmicr = om.options[om.selectedIndex].text;
+                var res = document.getElementById('resultado');
+                var resultado = (res.value != '')?res.options[res.selectedIndex].text:'';
+
+                $.ajax({
+                    url: "/PEED/EditarMaterialBaciloscopia",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        IdMaterialBk: $("#idmaterialeditar").val(),
+                        IdPanel: $("#panelId").val(),
+                        ObservacionMicroscopica: obsmicr,
+                        Resultado: resultado,
+                        Orden: $("#indxmaterialeditar").val()
+                    },
+                    success: function (response) {
+                        $("#divmateriales").html(response);
+                        $("#divindex").show();
+                        CargarEditarMaterialBaciloscopia();
+                        $("#diveditarmaterial").hide();
+                        EditarSiguienteMaterialBaciloscopia($("#idmaterialeditar").val());
+                        return false;
+                    }
+                });
+            });
+        }
+
+        function EditarSiguienteMaterialBaciloscopia(idmaterial) {
+            debugger;
+            $.ajax({
+                url: "/PEED/CargarSiguienteEditarMaterialBaciloscopia",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial, version: $("#versionpanel").val() },
+                success: function (response) {
+                    if (response == 0 || response == "0") {
+                        ScrollearHastaArriba();
+                    } else {
+                        $("#diveditarmaterial").html(response);
+                        $("#diveditarmaterial").show();
+                        AgregarMaterialBaciloscopia();
+                        CancelarCrearMaterialBaciloscopia();
+                        ScrollearHastaArriba();
+                    }
+                }
+            });
+        }
+
+        function EditarMaterialBaciloscopia(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarEditarMaterialBaciloscopia",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial, version: $("#versionpanel").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialBaciloscopia();
+                    CancelarCrearMaterialBaciloscopia();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function CancelarCrearMaterialBaciloscopia() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                EditarMaterialBaciloscopia($(this).data("materialid"), 1);
+                ScrollearHastaArriba();
             });
         }
 

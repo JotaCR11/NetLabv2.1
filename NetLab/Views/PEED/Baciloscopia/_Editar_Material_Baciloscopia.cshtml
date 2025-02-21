@@ -19,13 +19,12 @@
                             <div>
                                 <div class="row">
                                     <div class="col-xs-qw col-md-10">
-                                        <select class="form-select" aria-label="Default select example" id="IdObsMcr" onchange="ObsMcrChange();">
-                                            <option value="0" selected>Seleccione una opción</option>
+                                        <select class="Listas form-select" aria-label="Default select example" id="IdObsMcr" onchange="ObsMcrChange();">
                                             <option value="1111">NO SE OBSERVAN BACILOS ÁCIDO - ALCOHOL RESISTENTES</option>
                                             <option value="1112">MENOR O IGUAL A 9 BAAR</option>
                                             <option value="1113">POSITIVO</option>
                                         </select>
-                                    </div> 
+                                    </div>
                                 </div>
                             </div>
                         </fieldset>
@@ -39,11 +38,10 @@
                                 <span>RESULTADO</span>
                             </legend>
                             <div>
-                                <div class="row baar">
+                                <div class="row ListaOpciones">
                                     <div class="col-xs-qw col-md-10">
-                                        <select class="form-select" aria-label="Default select example" id="baar">
-                                            <option value="0" selected></option>
-                                            <option value="1329">1 BAAR</option>
+                                        <select class="Listas form-select" aria-label="Default select example" id="resultado">
+                                            @*<option value="1329">1 BAAR</option>
                                             <option value="1331">2 BAAR</option>
                                             <option value="1332">3 BAAR</option>
                                             <option value="1333">4 BAAR</option>
@@ -51,26 +49,25 @@
                                             <option value="1335">6 BAAR</option>
                                             <option value="1336">7 BAAR</option>
                                             <option value="1337">8 BAAR</option>
-                                            <option value="1338">9 BAAR</option>
+                                            <option value="1338">9 BAAR</option>*@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="row positivo">
+                                @*<div class="row">
                                     <div class="col-xs-qw col-md-10">
-                                        <select class="form-select" aria-label="Default select example" id="positivo">
-                                            <option value="0" selected></option>
+                                        <select class="Listas form-select" aria-label="Default select example" id="resultado">
                                             <option value="1114">+</option>
                                             <option value="1115">++</option>
                                             <option value="1116">+++</option>
                                         </select>
                                     </div>
-                                </div>
+                                </div>*@
                             </div>
                         </fieldset>
                     </div>
-                </div>  
+                </div>
             </div>
-            
+
             <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
             </div>
             <!--Botones-->
@@ -79,7 +76,7 @@
                     <div class="row">*@
 
                 <div class="col-sm-offset-2 col-xs-6 col-md-1">
-                    <button type="button" id="btnGuardarMaterial" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
+                    <button type="button" id="btnGuardarMaterialBk" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
 
                 </div>
                 <div class="col-sm-offset-2 col-xs-6 col-md-1">
@@ -94,35 +91,62 @@
 
 <script type="text/javascript">
     $(function () {
-        //var baar = document.getElementById('baar');
-        //baar.style.visibility = 'hidden';
-        //var positivo = document.getElementById('positivo');
-        //positivo.style.visibility = 'hidden';
-        $(".baar").css("display", "none");
-        $(".positivo").css("display", "none");
-
+        $(".ListaOpciones").css("display", "none");
         ObsMcrChange();
     });
 
     function ObsMcrChange() {
         var valor = $('#IdObsMcr').val();
+        var contenido = '';
         if (valor == 1112) {
-            //baar.style.visibility = 'visible';
-            //positivo.style.visibility = 'hidden';
-            $(".baar").css("display", "block");
-            $(".positivo").css("display", "none");
+            $(".ListaOpciones").css("display", "block");
+
+            contenido += '<option value="1329">1 BAAR</option>';
+            contenido += '<option value="1331">2 BAAR</option >';
+            contenido += '<option value="1332">3 BAAR</option>';
+            contenido += '<option value="1333">4 BAAR</option>';
+            contenido += '<option value="1334">5 BAAR</option>';
+            contenido += '<option value="1335">6 BAAR</option>';
+            contenido += '<option value="1336">7 BAAR</option>';
+            contenido += '<option value="1337">8 BAAR</option>';
+            contenido += '<option value="1338">9 BAAR</option>';
         }
         else if (valor == 1113) {
-            //positivo.style.visibility = 'visible';
-            //baar.style.visibility = 'hidden';
-            $(".baar").css("display", "none");
-            $(".positivo").css("display", "block");
+            $(".ListaOpciones").css("display", "block");
+            contenido += '<option value="1114">+</option>';
+            contenido += '<option value="1115">++</option>';
+            contenido += '<option value="1116">+++</option>';
         }
         else {
-            //baar.style.visibility = 'hidden';
-            //positivo.style.visibility = 'hidden';
-            $(".baar").css("display", "none");
-            $(".positivo").css("display", "none");
+            $(".ListaOpciones").css("display", "none");
+
         }
+        $('#resultado').html(contenido);
     }
 </script>
+
+<style type="text/css" media="all">
+    .Listas {
+        position: relative;
+        min-width: 200px;
+    }
+
+    select {
+        -webkit-appearance: none;
+        padding: 7px 40px 7px 12px;
+        width: 100%;
+        border: 1px solid #E8EAED;
+        border-radius: 5px;
+        background: white;
+        box-shadow: 0 1px 3px -2px #9098A9;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 16px;
+        transition: all 150ms ease;
+        color: #5A667F;
+    }
+
+    option {
+        color: #223254;
+    }
+</style>

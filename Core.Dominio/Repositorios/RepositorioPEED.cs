@@ -540,6 +540,20 @@ namespace Core.Dominio.Repositorios
 
                     return query3;
                 }
+                else if (tipopeec == 5) //Baciloscopia
+                {
+                    var query5 = db.Query<PEEDPanelLaboratorio>()
+                                                  .Include(x => x.LaboratorioEvaluado)
+                                                  .Include(x => x.Panel)
+                                                  .Include(x => x.Panel.Evaluacion)
+                                                  .Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
+                                                  .Where(x => (tipopeec == 5 && x.Panel.Evaluacion.IdEnfermedad == 1005634))
+                                                  //.OrderByDescending(x => x.IdPanelLaboratorio)
+                                                  .OrderByDescending(x => x.Panel.IdEvaluacion)
+                                                  .OrderByDescending(x => x.IdPanel).ToList();
+
+                    return query5;
+                }
                 else
                 {
                     var query = db.Query<PEEDPanelLaboratorio>()
@@ -3767,6 +3781,76 @@ namespace Core.Dominio.Repositorios
             using (var db = DBContext.GetInstance())
             {
                 return db.Single<PEEDMaterialBaciloscopia>(" where IdPanel = @0 and orden = @1", idPanel, 1);
+            }
+        }
+        public void EditarMaterialBaciloscopia(PEEDMaterialBaciloscopia material)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var dbmaterial = db.SingleById<PEEDMaterialBaciloscopia>(material.IdMaterialBk);
+                dbmaterial.ObservacionMicroscopica = material.ObservacionMicroscopica;
+                dbmaterial.Resultado = material.Resultado;
+                db.Update(dbmaterial);
+            }
+        }
+        public PEEDMaterialBaciloscopia ObtenerMaterialBaciloscopiaPorId(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var material = db.SingleById<PEEDMaterialBaciloscopia>(idMaterial);
+                return material;
+            }
+        }
+        public PEEDMaterialBaciloscopia ObtenerSiguienteMaterialBaciloscopiaPorIdAnterior(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var ultimoMaterial = db.SingleById<PEEDMaterialBaciloscopia>(idMaterial);
+                if (ultimoMaterial.Orden == 5)
+                {
+                    return new PEEDMaterialBaciloscopia();
+                }
+
+                int nuevoOrden = ultimoMaterial.Orden + 1;
+
+                return db.Single<PEEDMaterialBaciloscopia>(" where idPanel = @0 and orden = @1", ultimoMaterial.IdPanel, nuevoOrden);
+            }
+        }
+
+        public void AsignarLaboratorioAPanelBaciloscopia(VMPEED.PEEDPanelLaboratorioVM panelLab)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var panel = db.Query<PEEDPanel>().Where(x => x.NroCodigo.ToLower().Trim() == panelLab.NroCodigo.ToLower().Trim() && x.Ordenamiento == panelLab.Ordenamiento && x.Estado == 1).FirstOrDefault();
+                var nuevoPanelLab = new PEEDPanelLaboratorio
+                {
+                    IdLaboratorioEvaluado = panelLab.IdLaboratorioEvaluado,
+                    IdPanel = panel.IdPanel,
+                    UsuarioRegistro = panelLab.UsuarioRegistro,
+                    FechaRegistro = DateTime.Now,
+                    Estado = 1,
+                    EstadoEvaluacion = EstadoEvaluacion.Registrado,
+                    Version = panelLab.Version
+                };
+
+                db.Insert(nuevoPanelLab);
+                List<PEEDMaterialBaciloscopia> materialesEvaluador = new List<PEEDMaterialBaciloscopia>();
+                materialesEvaluador = db.Query<PEEDMaterialBaciloscopia>().Where(x => x.IdPanel == nuevoPanelLab.IdPanel).ToList();
+                List<PEEDPanelLaboratorioMaterialBaciloscopia> materialesBk = new List<PEEDPanelLaboratorioMaterialBaciloscopia>();
+                for (int i = 1; i < 6; i++)
+                {
+                    materialesBk.Add(new PEEDPanelLaboratorioMaterialBaciloscopia
+                    {
+                        IdPanelLaboratorio = nuevoPanelLab.IdPanelLaboratorio,
+                        IdMaterialBk = materialesEvaluador.Any(x => x.Orden == i) ? materialesEvaluador.First(x => x.Orden == i).IdMaterialBk : 0,
+                        NroCodigo = $"PEED-BK-{i:00}",
+                        FechaRegistro = nuevoPanelLab.FechaRegistro,
+                        UsuarioRegistro = nuevoPanelLab.UsuarioRegistro,
+                        Orden = i
+                    });
+                }
+
+                db.InsertBatch(materialesBk);
             }
         }
     }

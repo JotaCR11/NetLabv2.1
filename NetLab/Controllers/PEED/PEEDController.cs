@@ -192,7 +192,7 @@ namespace NetLab.Controllers
 
         #region Panel
         [Route("PEED/Panel/{idEvaluacion}")]
-        public ActionResult Panel(int idEvaluacion, int idEstablecimientoEvaluador)
+        public ActionResult Panel(int idEvaluacion, int? idEstablecimientoEvaluador)
         {
             ViewBag.IdEvaluacion = idEvaluacion;
             ViewBag.NombreEvaluacion = _repoPEED.ObtenerNombreEvaluacion(idEvaluacion);
@@ -289,7 +289,7 @@ namespace NetLab.Controllers
             }).ToList();
 
             ViewBag.Ordenamiento = ordenamientoSelectListItem;
-            ViewBag.TipoPeec = param1;//malaria: 1,bioquimica: 2, covid: 3, RAM: 4
+            ViewBag.TipoPeec = param1;//malaria: 1,bioquimica: 2, covid: 3, RAM: 4, Baciloscipia: 5
             return View();
         }
         [HttpPost]
@@ -320,6 +320,11 @@ namespace NetLab.Controllers
                 case 24129://QA 24092:
                     _repoPEED.AsignarLaboratorioAPanelRam(panelLab);
                     tipopeec = 4;
+                    break;
+                case 24020:
+                    panelLab.Version = versionactual;
+                    _repoPEED.AsignarLaboratorioAPanelBaciloscopia(panelLab);
+                    tipopeec = 5;
                     break;
                 default:
                     break;
@@ -371,7 +376,7 @@ namespace NetLab.Controllers
             });
 
             ViewBag.idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento;//(PEEDEnfermedad)EstablecimientoSeleccionado.IdEstablecimiento;
-            ViewBag.TipoPeec = tipopeec;//malaria: 1, covid: 3, bioquimica: 2, RAM: 4
+            ViewBag.TipoPeec = tipopeec;//malaria: 1, covid: 3, bioquimica: 2, RAM: 4, Baciloscopia: 5
             //Para diferenciar si es peec covid 
             ViewBag.PEECCovid = EstablecimientoSeleccionado.IdEstablecimiento == 995 || EstablecimientoSeleccionado.IdEstablecimiento == 23928;
             return PartialView("_PanelLaboratorio_Todos", items);
@@ -1905,6 +1910,38 @@ namespace NetLab.Controllers
             return PartialView("_Editar_Material_Baciloscopia", material);
         }
 
+        public ActionResult AgregarMaterialBaciloscopia (PEEDMaterialBaciloscopia model)
+        {
+            _repoPEED.EditarMaterialBaciloscopia(model);
+            return RedirectToAction("ObtenerMaterialesBaciloscopia", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+        }
+
+        [HttpPost]
+        public ActionResult EditarMaterialBaciloscopia(PEEDMaterialBaciloscopia model)
+        {
+            _repoPEED.EditarMaterialBaciloscopia(model);
+            return RedirectToAction("ObtenerMaterialesBaciloscopia", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+        }
+
+        public ActionResult CargarEditarMaterialBaciloscopia(int idMaterial, int version)
+        {
+            var material = _repoPEED.ObtenerMaterialBaciloscopiaPorId(idMaterial);
+            material.Version = version;
+            return PartialView("_Editar_Material_Baciloscopia", material);
+        }
+
+        public ActionResult CargarSiguienteEditarMaterialBaciloscopia(int idMaterial, int version)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialBaciloscopiaPorIdAnterior(idMaterial);
+
+            if (material.IdMaterialBk == 0)
+            {
+                return Json(0, JsonRequestBehavior.AllowGet);
+            }
+
+            material.Version = version;
+            return PartialView("_Editar_Material_Baciloscopia", material);
+        }
         #endregion
     }
 }

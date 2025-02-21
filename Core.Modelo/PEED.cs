@@ -869,6 +869,34 @@ namespace Core.Modelo
             public int Version { get; set; }
         }
 
+        [PrimaryKey("IdPanelLaboratorioMaterialBk", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioMaterialBaciloscopia : PEEDBase
+        {
+            public int IdPanelLaboratorioMaterialBk { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            //Material Evaluador - para obtener la relacion entre evaluador y evaluado
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterial", ReferenceMemberName = "IdMaterial")]
+            public PEEDMaterialBaciloscopia MaterialEvaluador { get; set; }
+            [ForeignKey("IdMaterialBk")]
+            public int IdMaterialBk { get; set; }
+
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string ObservacionMicroscopicaEvaluado { get; set; }
+            public string ResultadoEvaluado { get; set; }
+            public DateTime? FechaRegistroEvaluado { get; set; }
+            public int UsuarioRegistroEvaluado { get; set; }
+            [Ignore]
+            public int IdPanel { get; set; }
+            [Ignore]
+            public int Version { get; set; }
+        }
+
     }
     public class EstablecimientoAgrupado
     {

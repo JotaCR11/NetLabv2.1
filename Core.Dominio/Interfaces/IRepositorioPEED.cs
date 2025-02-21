@@ -140,5 +140,9 @@ namespace Core.Dominio.Interfaces
         List<PEEDMaterialBaciloscopia> ObtenerMaterialesBaciloscopia(int idPanel);
         List<PEEDMaterialBaciloscopia> ObtenerMaterialesBaciloscopia(int idPanel, string nroCodigo);
         PEEDMaterialBaciloscopia ObtenerPrimerMaterialBaciloscopia(int idPanel);
+        void EditarMaterialBaciloscopia(PEEDMaterialBaciloscopia model);
+        PEEDMaterialBaciloscopia ObtenerSiguienteMaterialBaciloscopiaPorIdAnterior(int idMaterial);
+        PEEDMaterialBaciloscopia ObtenerMaterialBaciloscopiaPorId(int idMaterial);
+        void AsignarLaboratorioAPanelBaciloscopia(VMPEED.PEEDPanelLaboratorioVM panelLab);
     }
 }
