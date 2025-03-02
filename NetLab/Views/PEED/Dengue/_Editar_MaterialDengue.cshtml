@@ -1,0 +1,278 @@
+﻿
+@using Core.Modelo;
+@model PEED.PEEDMaterialDengue
+<input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.IdMaterialDengue" />
+<input type="hidden" id="Respuesta" name="Respuesta" value="@Model.Respuesta" />
+<input type="hidden" id="indxmaterialeditar" name="indxmaterialeditar" value="@Model.Orden" />
+<div style="clear:both;">
+    <fieldset class="default">
+        <legend class="default">
+            <span>Configurar Muestra - @Model.NroCodigo</span>
+        </legend>
+        <div>
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="col-xs-12 col-md-3">
+                    <fieldset class="default">
+                        <legend class="default">
+                            <span id="SEspecie">RESULTADO</span>
+                        </legend>
+                        <div>
+                            <div class="row">
+                                <div class="col-xs-10 col-md-10">
+                                    @Html.DropDownList("ddlResultadoMuestraDengue", new List<SelectListItem>
+                                    {
+                                    new SelectListItem{ Text="POSITIVO", Value = "1" },
+                                    new SelectListItem{ Text="NEGATIVO", Value = "2" }
+                                    })
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-4">
+                    <fieldset class="default">
+                        <legend class="default">
+                            <span id="SEstadio">GEN</span>
+                        </legend>
+                        <div class="row">
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Gen 1</label>
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen1, new ViewDataDictionary { { "nombre", "Gen1" } })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Gen 2</label>
+                                </div>
+                                <div id="divgen2" class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen2, new ViewDataDictionary { { "nombre", "Gen2" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1 } } })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Gen 3</label>
+                                </div>
+                                <div id="divgen3" class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen3, new ViewDataDictionary { { "nombre", "Gen3" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1, (int)Model.Gen2 } } })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Gen 4</label>
+                                </div>
+                                <div id="divgen4" class="col-xs-6 col-md-8">
+                                    @Html.Partial("_GenOpciones", (int)Model.Gen3, new ViewDataDictionary { { "nombre", "Gen4" }, { "genesseleccionados", new List<int>() { (int)Model.Gen1, (int)Model.Gen2 } } })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Control Interno Endógeno</label>
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    @Html.DropDownList("ControlInternoEn", new List<SelectListItem>
+                                    {
+                                    new SelectListItem{ Text="Ninguno", Value = "-1", Selected = Model.ControlInternoEn == Core.Comun.Enums.GenControlInternoOpciones.Ninguno },
+                                    new SelectListItem{ Text="Gen RNasaP", Value = "1", Selected = Model.ControlInternoEn == Core.Comun.Enums.GenControlInternoOpciones.RNasaP },
+                                    new SelectListItem{ Text="Gen GAPDH", Value = "2", Selected = Model.ControlInternoEn == Core.Comun.Enums.GenControlInternoOpciones.GAPDH }
+                                    })
+                                </div>
+                            </div>
+                            <div style="clear:both;">
+                                <div class="col-xs-6 col-md-4">
+                                    <label>Control Interno Exógeno</label>
+                                </div>
+                                <div class="col-xs-6 col-md-8">
+                                    @Html.DropDownList("ControlInternoEx", new List<SelectListItem>
+                                    {
+                                    new SelectListItem{ Text="Ninguno", Value = "-1", Selected = Model.ControlInternoEx == Core.Comun.Enums.GenControlInternoOpciones.Ninguno },
+                                    new SelectListItem{ Text="Exógeno", Value = "3", Selected = Model.ControlInternoEx == Core.Comun.Enums.GenControlInternoOpciones.Exogeno }
+                                    })
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <fieldset class="default">
+                        <legend class="default">
+                            <span id="SDensidad">Ct</span>
+                        </legend>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Gen 1</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control solodecimales" id="Gen1Ct" name="Gen1Ct" value="@Model.Gen1Ct" autocomplete="off" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Gen 2</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="number" min="0" max="100" pattern="^\d*(\.\d{0,2})?$" class="form-control solodecimales" id="Gen2Ct" name="Gen2Ct" value="@Model.Gen2Ct" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Gen 3</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="Gen3Ct" name="Gen3Ct" value="@Model.Gen3Ct" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Gen 4</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="Gen4Ct" name="Gen4Ct" value="@Model.Gen4Ct" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Control Interno Endógeno</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="ControlInternoEnCt" name="ControlInternoEnCt" value="@Model.ControlInternoEnCt" />
+                            </div>
+                        </div>
+                        <div style="clear:both;">
+                            <div class="col-xs-6 col-md-4">
+                                <label>Control Interno Exógeno</label>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <input type="text" class="form-control" id="ControlInternoExCt" name="ControlInternoExCt" value="@Model.ControlInternoExCt" />
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <!--Botones-->
+            <div class="row" style="padding-top:5px;">
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" id="btnGuardarMaterialDengue" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
+                </div>
+                @*<div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.idMaterialDengue" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
+                </div>*@
+            </div>
+        </div>
+    </fieldset>
+</div>
+<script type="text/javascript">
+    function cargargen3() {
+        console.log("cargar gen3");
+        console.log("gen1: ", $("#Gen1").val());
+        console.log("gen2: ", $("#Gen2").val());
+        $.ajax({
+            url: "/PEED/CargarGenOpcionesPartial",
+            data: { nombre: "Gen3", gen1: $("#Gen1").val(), gen2: $("#Gen2").val() },
+            type: "GET",
+            cache: false,
+            success: function (response) {
+                console.log("gen3 response: ", response);
+                $("#divgen3").html(response);
+                $("#divgen3").show();
+            }
+        });
+    }
+
+    function gen2Change() {
+        $("#Gen2").change(function (e) {
+            e.preventDefault();
+            $("#divgen3").hide();
+            cargargen3();
+        });
+    }
+
+    $(function () {
+        var valor = $("#Respuesta").val();
+
+        if (valor != null && valor != '') {
+            $('#ddlResultadoMuestraDengue').val(valor);
+        }
+        else {
+            $('#ddlResultadoMuestraDengue').val('1');
+        }
+
+        $("#Gen1").change(function (e) {
+            e.preventDefault();
+            console.log("gen1 change");
+            console.log("gen1: ", $("#Gen1").val());
+            console.log("gen2: ", $("#Gen2").val());
+            $("#divgen2, #divgen3").hide();
+            $.ajax({
+                url: "/PEED/CargarGenOpcionesPartial",
+                data: { nombre: "Gen2", gen1: $("#Gen1").val() },
+                type: "GET",
+                cache: false,
+                success: function (response) {
+                    console.log("gen2 response: ", response);
+                    $("#divgen2").html(response);
+                    $("#divgen2").show();
+                    gen2Change();
+                    cargargen3();
+                }
+            });
+        });
+
+        $('.solodecimales').keypress(function (event) {
+            //console.log("this.val() :", $(this).val());
+            //console.log("this.val().length :", $(this).val().length);
+            //console.log("this.val().indexOf . :", $(this).val().indexOf('.'));
+            //console.log("event.which :", event.which);
+            //var decimales = ($(this).val().match(/./g) || []).length;
+            //console.log("decimales . : ", decimales);
+            //if (decimales > 1 || (($(this).val().length == 0 && event.which == 46 && $(this).val().indexOf('.') == -1) &&
+            //    ((event.which < 48 || event.which > 57) &&
+            //        (event.which != 0 && event.which != 8)))) {
+            //    console.log("222222");
+            //    $(this).val().slice(0, -1)
+            //    event.preventDefault();
+            //}
+
+            //var text = $(this).val();
+            //console.log("text: ", text);
+            //console.log("text.indexOf . :", text.indexOf('.').length);
+            //if ((text.indexOf('.') != -1) &&
+            //    (text.substring(text.indexOf('.')).length > 2) &&
+            //    (event.which != 0 && event.which != 8) &&
+            //    ($(this)[0].selectionStart >= text.length - 2)) {
+            //    event.preventDefault();
+            //}
+            ////var separados = $(this).val().split('.');
+
+            ////if ((event.which != 46 || $(this).val().indexOf('.') != -1) &&
+            ////    ((event.which < 48 || event.which > 57) &&
+            ////        (event.which != 0 && event.which != 8))) {
+            ////    event.preventDefault();
+            ////}
+
+            ////var text = $(this).val();
+
+            ////if ((text.indexOf('.') != -1) &&
+            ////    (text.substring(text.indexOf('.')).length > 2) &&
+            ////    (event.which != 0 && event.which != 8) &&
+            ////    ($(this)[0].selectionStart >= text.length - 2)) {
+            ////    event.preventDefault();
+            ////}
+            var input = $(this);
+            var oldVal = input.val();
+            var regex = new RegExp(input.attr('pattern'), 'g');
+
+            setTimeout(function () {
+                var newVal = input.val();
+                if (!regex.test(newVal)) {
+                    input.val(oldVal);
+                }
+            }, 0);
+        });
+    });
+</script>

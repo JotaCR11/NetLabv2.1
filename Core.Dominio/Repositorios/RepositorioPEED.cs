@@ -3731,14 +3731,195 @@ namespace Core.Dominio.Repositorios
                 return db.Query<PEEDResultadoCabeceraRam>().ToList();
             }
         }
+
+        #region Dengue
+        public List<PEEDMaterialDengue> ObtenerMaterialesDengue(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMaterialDengue>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel).ToList();
+            }
+        }
+        public List<PEEDMaterialDengue> ObtenerMaterialesDengue(int idPanel, string nroCodigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMaterialDengue>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
+            }
+        }
+        public PEEDMaterialDengue ObtenerSiguienteMaterialPorIdAnteriorDengue(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var ultimoMaterial = db.SingleById<PEEDMaterialDengue>(idMaterial);
+                int nuevoOrden = ultimoMaterial.Orden == 18 ? 1 : ultimoMaterial.Orden + 1;
+
+                return db.Single<PEEDMaterialDengue>(" where idPanel = @0 and orden = @1", ultimoMaterial.IdPanel, nuevoOrden);
+            }
+        }
+        public PEEDMaterialDengue ObtenerMaterialPorIdDengue(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.SingleById<PEEDMaterialDengue>(idMaterial);
+            }
+        }
+        public PEEDMaterialDengue ObtenerPrimerMaterialDengue(int idPanel)
+        {
+            var muestra = new PEEDMaterialDengue();
+            using (var db = DBContext.GetInstance())
+            {
+                muestra = db.Single<PEEDMaterialDengue>(" where IdPanel = @0 and orden = @1", idPanel, 1);
+            }
+
+            return muestra;
+        }
+        public void EditarMaterialDengue(PEEDMaterialDengue material)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var dbmaterial = db.SingleById<PEEDMaterialDengue>(material.IdMaterialDengue);
+                dbmaterial.Resultado = material.Resultado;
+                dbmaterial.Observaciones = material.Observaciones;
+
+                db.Update(dbmaterial);
+            }
+        }
+        public void AsignarLaboratorioAPanelDengue(VMPEED.PEEDPanelLaboratorioVM panelLab)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var panel = db.Query<PEEDPanel>().Where(x => x.NroCodigo.ToLower().Trim() == panelLab.NroCodigo.ToLower().Trim() && x.Ordenamiento == panelLab.Ordenamiento && x.Estado == 1).FirstOrDefault();
+                var nuevoPanelLab = new PEEDPanelLaboratorio
+                {
+                    IdLaboratorioEvaluado = panelLab.IdLaboratorioEvaluado,
+                    IdPanel = panel.IdPanel,
+                    UsuarioRegistro = panelLab.UsuarioRegistro,
+                    FechaRegistro = DateTime.Now,
+                    Estado = 1,
+                    EstadoEvaluacion = EstadoEvaluacion.Registrado,
+                    FechaFinRegistro = panelLab.FechaFinRegistro,
+                    FechaInicioRegistro = panelLab.FechaInicioRegistro
+                };
+
+                db.Insert(nuevoPanelLab);
+                List<PEEDMaterialDengue> materialesEvaluador = new List<PEEDMaterialDengue>();
+                materialesEvaluador = db.Query<PEEDMaterialDengue>().Where(x => x.IdPanel == nuevoPanelLab.IdPanel).ToList();
+                List<PEEDPanelLaboratorioMaterialDengue> materiales = new List<PEEDPanelLaboratorioMaterialDengue>();
+                for (int i = 1; i <= 5; i++)
+                {
+                    materiales.Add(new PEEDPanelLaboratorioMaterialDengue
+                    {
+                        IdPanelLaboratorio = nuevoPanelLab.IdPanelLaboratorio,
+                        IdMaterialDengue = materialesEvaluador.Any(x => x.Orden == i) ? materialesEvaluador.First(x => x.Orden == i).IdMaterialDengue : 0,
+                        NroCodigo = i.ToString(),
+                        FechaRegistro = nuevoPanelLab.FechaRegistro,
+                        UsuarioRegistro = nuevoPanelLab.UsuarioRegistro,
+                        Orden = i
+                    });
+                }
+                try
+                {
+                    db.InsertBatch(materiales);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+
+            }
+
+            //
+        }
+        public bool VerificarIngresoResultadosEvaluadoDengue(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var materiales = db.Fetch<PEEDPanelLaboratorioMaterialDengue>(" where IdPanelLaboratorio = @0 and Respuesta is null", idPanel);
+                return materiales.Any();
+            }
+        }
+        public List<PEEDPanelLaboratorioMaterialDengue> ObtenerMaterialesEvaluadoDengue(int idPanelLaboratorio)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorioMaterialDengue>().Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+            }
+        }
+        public List<PEEDPanelLaboratorioMaterialDengue> ObtenerMaterialesEvaluadoDengue(int idPanelLaboratorio, string nroCodigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorioMaterialDengue>().Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
+            }
+        }
+        public PEEDPanelLaboratorioMaterialDengue ObtenerMaterialEvaluadoDenguePorId(int idPanelLaboratorioMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorioMaterialDengue>()
+                    .Where(x => x.IdPanelLaboratorioMaterialDengue == idPanelLaboratorioMaterial).FirstOrDefault();
+            }
+        }
+        public PEEDPanelLaboratorioMaterialDengue ObtenerPrimerMaterialEvaluadoDengue(int idPanelLaboratorio)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Single<PEEDPanelLaboratorioMaterialDengue>(" where IdPanelLaboratorio = @0 and orden = @1", idPanelLaboratorio, 1);
+            }
+        }
+        public PEEDPanelLaboratorioMaterialDengue ObtenerSiguienteMaterialPorIdAnteriorEvaluadoDengue(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var ultimoMaterial = db.SingleById<PEEDPanelLaboratorioMaterialDengue>(idMaterial);
+                int nuevoOrden = ultimoMaterial.Orden == 18 ? 1 : ultimoMaterial.Orden + 1;
+
+                return db.Single<PEEDPanelLaboratorioMaterialDengue>(" where IdPanelLaboratorio = @0 and orden = @1", ultimoMaterial.IdPanelLaboratorio, nuevoOrden);
+            }
+        }
+        public void RecepcionarPanelDengue(PEEDPanelLaboratorioRecepcion panellabrecepcion)
+        {
+            var hora = DateTime.Now;
+            panellabrecepcion.FechaRecepcion = panellabrecepcion.FechaRecepcion.Add(new TimeSpan(hora.Hour, hora.Minute, hora.Second));
+            panellabrecepcion.FechaRegistro = DateTime.Now;
+
+            using (var db = DBContext.GetInstance())
+            {
+                var panellab = db.SingleById<PEEDPanelLaboratorio>(panellabrecepcion.IdPanelLaboratorio);
+                panellab.EstadoEvaluacion = EstadoEvaluacion.Recepcionado;
+                panellab.FechaEdicion = DateTime.Now;
+                panellab.UsuarioEdicion = panellabrecepcion.IdUsuarioRegistro;
+                db.Insert(panellabrecepcion);
+                db.Update(panellab, x => new { x.EstadoEvaluacion, x.FechaEdicion, x.UsuarioEdicion });
+            }
+        }
+        public void FinalizarPanelEvaluadoDengue(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
+                item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
+
+                item.FechaFinalizacion = fecharecepcionpanel ?? DateTime.Now;
+                item.UsuarioFinalizacion = usuarioFinalizacion;
+                item.Concordancia = 0;
+
+                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion, x.Analista, x.ResponsableLabDiagnostico, x.ResponsableLabReferenciaRegional, x.Concordancia });
+            }
+        }
+        public void EditarMaterialEvaluadoDengue(PEEDPanelLaboratorioMaterialDengue material)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var dbmaterial = db.SingleById<PEEDPanelLaboratorioMaterialDengue>(material.IdPanelLaboratorioMaterialDengue);
+                dbmaterial.Resultado = material.Resultado;
+                dbmaterial.DensidadOpcion = material.DensidadOpcion;
+                dbmaterial.ValorCorte = material.ValorCorte;
+                dbmaterial.DO_VC = material.DO_VC;
+                db.Update(dbmaterial);
+            }
+        }
+        #endregion
     }
 }
-
-
-
-
-
-
-
-
-

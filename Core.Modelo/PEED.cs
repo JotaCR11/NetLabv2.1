@@ -210,6 +210,17 @@ namespace Core.Modelo
             public DateTime? FechaEdicion { get; set; }
             public int? IdUsuarioEdicion { get; set; }
             public string NoParticipacion { get; set; }
+            //Dengue-Chiku
+            public string NombreEnsayo { get; set; }
+            public string NombreMarcaKit { get; set; }
+            public decimal ControlPositivo { get; set; }
+            public decimal ControlNegativo1 { get; set; }
+            public decimal ControlNegativo2 { get; set; }
+            public decimal ControlNegativo3 { get; set; }
+            public decimal Calibradores1 { get; set; }
+            public decimal Calibradores2 { get; set; }
+            public decimal Calibradores3 { get; set; }
+            public string SueroControlInterno { get; set; }
             public PEEDPanelLaboratorioRecepcion()
             {
                 FechaRecepcion = DateTime.Today;
@@ -782,6 +793,7 @@ namespace Core.Modelo
             [Ignore]
             public List<VMPEED.Antibiotico> _antibiotico { get; set; }
         }
+
         [PrimaryKey("IdCabeceraRam", AutoIncrement = true)]
         public class PEEDResultadoCabeceraRam : PEEDBase
         {
@@ -852,6 +864,51 @@ namespace Core.Modelo
             public List<VMPEED.Antibiotico> ListaAntibioticoEvaluador { get; set; }
         }
 
+        //Dengue + Chiku
+        [PrimaryKey("IdMaterialDengue", AutoIncrement = true)]
+        public class PEEDMaterialDengue : PEEDBase
+        {
+            public int IdMaterialDengue { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
+            public PEEDPanel Panel { get; set; }
+            [ForeignKey("IdPanel")]
+            public int IdPanel { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            //public decimal DensidadOpcion { get; set; }
+            //public decimal ValorCorte { get; set; }
+            //public decimal DO_VC { get; set; }
+            public decimal Resultado { get; set; }//ResultadoINS
+            public string Observaciones { get; set; }
+            public int Estado { get; set; }
+        }
+
+        [PrimaryKey("IdPanelLaboratorioMaterialDengue", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioMaterialDengue : PEEDBase
+        {
+            public int IdPanelLaboratorioMaterialDengue { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            //Material Evaluador - para obtener la relacion entre evaluador y evaluado
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterialDengue", ReferenceMemberName = "IdMaterialDengue")]
+            public PEEDMaterialDengue MaterialEvaluador { get; set; }
+            [ForeignKey("IdMaterialDengue")]
+            public int IdMaterialDengue { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public decimal DensidadOpcion { get; set; }
+            public decimal ValorCorte { get; set; }
+            public decimal DO_VC { get; set; }
+            public decimal Resultado { get; set; }//Resultado Lab Evaluado
+            public string Observaciones { get; set; }
+            public int Estado { get; set; }
+            public DateTime? FechaRegistroEvaluado { get; set; }
+            public int UsuarioRegistroEvaluado { get; set; }
+        }
     }
     public class EstablecimientoAgrupado
     {

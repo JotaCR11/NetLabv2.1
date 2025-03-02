@@ -6502,6 +6502,19 @@
     <Content Include="Views\RecepcionRomIns\Index.cshtml" />
     <Content Include="Views\RecepcionRomIns\_EditarRecepcion.cshtml" />
     <Content Include="Views\PEED\PEEDResultadoCabeceraRam.cshtml" />
+    <Content Include="Views\PEED\Dengue\IngresarResultadosDengue.cshtml" />
+    <Content Include="Views\PEED\Dengue\RecepcionarPanelDengue.cshtml" />
+    <Content Include="Views\PEED\Dengue\ReporteResultadoDengue.cshtml" />
+    <Content Include="Views\PEED\Dengue\_Editar_MaterialDengue.cshtml" />
+    <Content Include="Views\PEED\Dengue\_Editar_Material_Evaluado_Dengue.cshtml" />
+    <Content Include="Views\PEED\Dengue\_Evaluaciones_Registradas_Dengue.cshtml" />
+    <Content Include="Views\PEED\Dengue\_GenOpciones.cshtml" />
+    <Content Include="Views\PEED\Dengue\_MaterialDengue_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\Dengue\_MaterialesDengue.cshtml" />
+    <Content Include="Views\PEED\Dengue\_MaterialesDengue_Evaluado.cshtml" />
+    <Content Include="Views\PEED\Dengue\_Materiales_Evaluado_Dengue.cshtml" />
+    <Content Include="Views\PEED\Dengue\_OtrosDatosPanelEvaluado.cshtml" />
+    <Content Include="Views\PEED\Dengue\_ReporteConstanciaDengue.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
