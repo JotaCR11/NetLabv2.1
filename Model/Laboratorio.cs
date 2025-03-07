@@ -17,6 +17,7 @@ namespace Model
         public int? Peec { get; set; }
         public string ruta { get; set; } // Ruta de archivo de resultados anteriores PEEC MALARIA
         public int idEnfermedad { get; set; }
+        public string InstitucionDisa { get; set; }
     } 
 
     [Serializable]

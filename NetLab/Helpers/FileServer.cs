@@ -29,26 +29,33 @@ namespace NetLab.Helpers
             List<int> listaAnios = Enumerable.Range(añoInicio, añoActual - añoInicio + 1).ToList();
             string ruta = "";
             List<string> lstrutas = new List<string>();
-            lstrutas.Add(@"\\10.120.12.60\reposit$\");
+            lstrutas.Add(@"\\192.168.128.181\reposit\reposit\");
             foreach (int anio in listaAnios)
             {
                 for (int i = 1; i <= 12; i++)
                 {
-                    ruta = @"\\10.120.12.60\Reposit" + anio.ToString() + ((i <= 10) ? i.ToString("D2") : i.ToString()) + "\\";
+                    ruta = @"\\192.168.128.181\reposit\" + anio.ToString() + ((i <= 10) ? i.ToString("D2") : i.ToString()) + "\\";
                     lstrutas.Add(ruta);
                 }
             }
             ruta = "";
-            if (impersonateValidUser(userName, dominio, password))
+            if (Directory.Exists(@"\\192.168.128.181\reposit\"))
             {
-                foreach (var itemRuta in lstrutas)
+                if (impersonateValidUser(userName, dominio, password))
                 {
-                    if (File.Exists(Path.Combine(itemRuta, Ficha + ".pdf")))
+                    foreach (var itemRuta in lstrutas)
                     {
-                        ruta = Path.Combine(itemRuta, Ficha + ".pdf");
-                        break;
+                        if (File.Exists(Path.Combine(itemRuta, Ficha + ".pdf")))
+                        {
+                            ruta = Path.Combine(itemRuta, Ficha + ".pdf");
+                            break;
+                        }
                     }
                 }
+            }
+            else
+            {
+                ruta = "Destino inaccesible";
             }
             return ruta;
         }

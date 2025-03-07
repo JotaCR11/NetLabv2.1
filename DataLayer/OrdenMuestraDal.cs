@@ -2540,6 +2540,7 @@ namespace DataLayer
                 usuario.Correo = row["correo"].ToString();
                 usuario.codigoOrden = row["codigoOrden"].ToString();
                 usuario.idUsuarioReceptor = row["idUsuarioReceptor"].ToString();
+                usuario.CorreoSolicitante = row["correoSolicitante"].ToString();
             }
             return usuario;
         }
