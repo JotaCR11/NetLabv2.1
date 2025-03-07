@@ -803,5 +803,56 @@ namespace DataLayer
 
             return xIndicadorDesempenioProductividadPanel;
         }
+
+        public vdOportunidadLaboratorio GetOportunidadResultadoLabINS(DateTime fechaDesde, DateTime fechaHasta, int idExamenAgrupado)
+        {
+            var objCommand = GetSqlCommand("pNLS_IndicadorOportunidadResultadoLabINS");
+            InputParameterAdd.DateTime(objCommand, "fechaini", fechaDesde);
+            InputParameterAdd.DateTime(objCommand, "fechafin", fechaHasta);
+            InputParameterAdd.Int(objCommand, "idExamenAgrupado", idExamenAgrupado);
+
+            var OportunidadResultadoList = new List<OportunidadResultado>();
+            var OportunidadResultadoNominalList = new List<OportunidadLaboratorioNominal>();
+
+            DataSet ds = ExecuteDataSet(objCommand);
+            int totalTables = ds.Tables.Count;
+            DataTable dt = ds.Tables[0];
+            DataTable dt1 = ds.Tables[1];
+            //DataTable dt2 = null;
+            foreach (DataRow row in dt.Rows)
+            {
+                OportunidadResultadoList.Add(new OportunidadResultado
+                {
+                    total = Converter.GetInt(row, "total"),
+                    anio = Converter.GetInt(row, "anio"),
+                    mes = Converter.GetString(row, "mes"),
+                    nroOportuno = Converter.GetInt(row, "nroOportuno"),
+                    porcOportunidad = Converter.GetString(row, "porcOportunidad"),
+                    tiempoCatalogo = Converter.GetString(row, "tiempoCatalogo")
+                });
+            }
+            foreach (DataRow row in dt1.Rows)
+            {
+                OportunidadResultadoNominalList.Add(new OportunidadLaboratorioNominal
+                {
+                    codigoOrden = Converter.GetString(row, "codigoOrden"),
+                    anio = Converter.GetString(row, "Anio"),
+                    nroMes = Converter.GetInt(row, "iMes"),
+                    nombreMes = Converter.GetString(row, "Mes"),
+                    oportuno = Converter.GetInt(row, "Oportuno"),
+                    EstablecimientoOrigen = Converter.GetString(row, "EstablecimientoOrigen"),
+                    EstablecimientoDestino = Converter.GetString(row, "EstablecimientoDestino"),
+                    codigoMuestra = Converter.GetString(row, "codigoMuestra"),
+                    fechaAgregarExamen = Converter.GetString(row, "FechaAgregarExamen"),
+                    fechaRecepcionRom = Converter.GetString(row, "FechaRecepcionRom"),
+                    fechaVerificacion = Converter.GetString(row, "FechaVerificacion")
+                });
+            }
+            return new vdOportunidadLaboratorio() 
+            { 
+                ListaOportunidadResultado = OportunidadResultadoList, 
+                ListaOportunidadLaboratorioNominal = OportunidadResultadoNominalList 
+            };
+        }
     }
 }

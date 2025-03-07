@@ -135,5 +135,23 @@ namespace Core.Dominio.Interfaces
         PEEDResultadoCabeceraRam ObtenerResultadosRam(int idPanelLaboratorio);
         string ObtenerResumenMaterial(int idMaterial);
         List<PEEDResultadoCabeceraRam> ObtenerPEEDResultadoCabeceraRam();
+
+        //Baciloscopia
+        List<PEEDMaterialBaciloscopia> ObtenerMaterialesBaciloscopia(int idPanel);
+        List<PEEDMaterialBaciloscopia> ObtenerMaterialesBaciloscopia(int idPanel, string nroCodigo);
+        PEEDMaterialBaciloscopia ObtenerPrimerMaterialBaciloscopia(int idPanel);
+        void EditarMaterialBaciloscopia(PEEDMaterialBaciloscopia model);
+        PEEDMaterialBaciloscopia ObtenerSiguienteMaterialBaciloscopiaPorIdAnterior(int idMaterial);
+        PEEDMaterialBaciloscopia ObtenerMaterialBaciloscopiaPorId(int idMaterial);
+        void AsignarLaboratorioAPanelBaciloscopia(VMPEED.PEEDPanelLaboratorioVM panelLab);
+        List<PEEDPanelLaboratorioMaterialBaciloscopia> ObtenerMaterialesEvaluadoBaciloscopia(int idPanelLaboratorio);
+        List<PEEDPanelLaboratorioMaterialBaciloscopia> ObtenerMaterialesEvaluadoBaciloscopia(int idPanelLaboratorio, string nroCodigo);
+        PEEDPanelLaboratorioMaterialBaciloscopia ObtenerPrimerMaterialEvaluadoBaciloscopia(int idPanelLaboratorio);
+        void EditarMaterialEvaluadoBaciloscopia(PEEDPanelLaboratorioMaterialBaciloscopia material);
+        PEEDPanelLaboratorioMaterialBaciloscopia ObtenerMaterialEvaluadoBaciloscopiaPorId(int idPanelLaboratorioMaterial);
+        bool VerificarIngresoResultadosEvaluadoBaciloscopia(int idPanel);
+        PEEDPanelLaboratorioMaterialBaciloscopia ObtenerSiguienteMaterialBaciloscopiaPorIdAnteriorEvaluado(int idMaterial);
+        void FinalizarPanelEvaluadoBaciloscopia(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
+        PEEDResultadoCabeceraBaciloscopia ObtenerResultadosBaciloscopia(int idPanelLaboratorio);
     }
 }

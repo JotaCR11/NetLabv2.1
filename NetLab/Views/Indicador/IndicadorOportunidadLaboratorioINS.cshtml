@@ -1,0 +1,348 @@
+﻿@model Model.ViewData.vdOportunidadLaboratorio
+@{
+    ViewBag.Title = "IndicadorOportunidadLaboratorioINS";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var classDatePicker = "form-control datepickerDesde datePickerWidth";
+
+}
+
+<input type="hidden" id="LisExamen" />
+@using (Html.BeginForm("IndicadorOportunidadLaboratorioINS", "Indicador", FormMethod.Post))
+{
+    <input type="hidden" name="page" value="1" />
+    <fieldset class="default">
+        <legend class="default">INDICADOR DE OPORTUNIDAD DE RESULTADOS</legend>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.Label("Fecha Desde:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-6" })
+                </div>
+                <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                    @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde, new { id = "datepickerDesde", @class = classDatePicker, autocomplete = "off" })
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.Label("Fecha Hasta:", new { @class = "-label col-xs-6 col-sm-3 col-md-1 col-lg-5" })
+                </div>
+                <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                    @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta, new { id = "datepickerHasta", @class = classDatePicker, autocomplete = "off" })
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.Label("Enfermedad", new { @class = "control -label col-md-1" })
+                </div>
+                <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                    <select id="idEnfermedad" name="idEnfermedad" class="form-control" onchange="GetExamen();">
+                        <option value="0">Seleccione Enfermedad</option>
+                    </select>
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2">
+                    @Html.Label("Examen", new { @class = "control -label col-md-1" })
+                </div>
+                <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                    <select id="idExamenAgrupado" name="idExamenAgrupado" class="form-control">
+                    </select>
+                </div>
+                <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2 alert alert-danger" role="alert" style="display:none" id="alerta">
+                    Seleccione el Examen
+                </div>
+                <input type="hidden" id="ExamenAgrupado" name="ExamenAgrupado" />
+            </div>
+            <br />
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  col-sm-offset-5 col-md-offset-5 col-lg-offset-3">
+                    <button class="btn btn-primary" id="btnBuscar" value="Buscar" onclick="ConsultarOportunidad();"> <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+}
+
+@if (Model != null)
+{
+    ViewBag.Dataset = Model.ListaOportunidadResultado;
+    ViewBag.DatasetAnterior = Model.ListaOportunidadResultadoAnterior;
+
+    <h2>INDICADOR DE OPORTUNIDAD DE RESULTADOS DEL EXAMEN DE @ViewBag.ExamenAgrupado </h2>
+    <br />
+    <a href="@(Url.Action("ExportarExcel", "Indicador", null, Request.Url.Scheme))" class="lnkForm"><img src="~/img/excel_download.gif" style="height:25px" /> Descargar Excel</a>
+    <a href="@(Url.Action("ExportarReportePDF", "Indicador", null  , Request.Url.Scheme))" target="_blank" class="lnkForm"><img src="~/img/imgPdf.gif" /> Exportar PDF</a>
+    <br />
+    <br />
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-2 col-sm-2 col-md-3 col-lg-6">
+                <table class="table table-responsive table-bordered" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>
+                                Año
+                            </th>
+                            <th>
+                                Mes
+                            </th>
+                            <th>
+                                Muestras Registradas con Resultado Verificado
+                            </th>
+                            <th>
+                                Tiempo Catalogo
+                            </th>
+                            <th>
+                                Muestras dentro del Tiempo en Catalogo
+                            </th>
+                            <th>
+                                Porcentaje
+                            </th>
+                        </tr>
+                    </thead>
+                    @foreach (var item in Model.ListaOportunidadResultado)
+                    {
+                        <tr>
+                            <td align="center">
+                                @Html.DisplayFor(modelItem => item.anio)
+                            </td>
+                            <td align="center">
+                                @Html.DisplayFor(modelItem => item.mes)
+                            </td>
+                            <td align="center">
+                                @Html.DisplayFor(modelItem => item.total)
+                            </td>
+                            <td align="center">
+                                @Html.DisplayFor(modelItem => item.tiempoCatalogo)
+                            </td>
+                            <td align="center">
+                                @Html.DisplayFor(modelItem => item.nroOportuno)
+                            </td>
+                            <td align="center">
+                                @Html.DisplayFor(modelItem => item.porcOportunidad) %
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+            <br />
+            <div class="col-xs-2 col-sm-2 col-md-3 col-lg-6">
+                <canvas id="myChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+}
+
+@section Scripts{
+    @Scripts.Render("~/Scripts/CharDataTable.js")
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.min.js"></script>
+}
+
+<script type="text/javascript">
+        window.onload = function () {
+            loadPage();
+        };
+
+        $(document).ready(function () {
+            CargarFechas();
+            $("#btnBuscar").click(function (e) {
+                var idExamenAgrupado = $('#idExamenAgrupado').val();
+                if (idExamenAgrupado == null) {
+                    $('#alerta').fadeIn(1000);
+                    setTimeout(function () {
+                        $('#alerta').fadeOut(1000);
+                    }, 2000);
+                    return false;
+                }
+            });
+
+            tbl1();
+        });
+
+        function loadPage() {
+            $.ajax({
+                url: URL_BASE + "Indicador/GetEnfermedadExamenAgrupado",
+                type: "GET",
+                contentType: "application/json; charset=utf-8",
+                success: function (response) {
+                    const arrayString = JSON.stringify(response);
+                    document.getElementById('LisExamen').value = arrayString;
+
+                    const newArray = response.map(item => ({
+                        idEnfermedad: item.idEnfermedad,
+                        Enfermedad: item.Enfermedad
+                    }));
+                    let set = new Set(newArray.map(JSON.stringify))
+                    let LisEnfermedad = Array.from(set).map(JSON.parse);
+                    var option = '';
+                    for (var i = 0; i < LisEnfermedad.length; i++) {
+                        option += '<option value=' + LisEnfermedad[i].idEnfermedad + '>' + LisEnfermedad[i].Enfermedad + '</option>'
+                    }
+                    $('#idEnfermedad').append(option);
+                }
+            });
+        }
+        function CargarFechas() {
+            var myDate = new Date();
+            var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+            var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+            var anio = myDate.getFullYear();
+
+            if ($("#datepickerDesde").val() == "") {
+                var modDateYesterday = new Date(myDate - 86400000);
+                var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+                var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+                var anioY = modDateYesterday.getFullYear();
+                $("#datepickerDesde").val(diaY + "/" + mesY + "/" + anioY);
+
+                $("#datepickerHasta").val(dia + "/" + mes + "/" + anio);
+            }
+
+            $("#datepickerDesde").kendoDatePicker({
+                culture: "es-PE"
+            });
+            $("#datepickerHasta").kendoDatePicker({
+                culture: "es-PE"
+            });
+        }
+        function GetExamen() {
+            var arrayString = $('#LisExamen').val();
+            var idEnfermedad = $('#idEnfermedad').val();
+            var array = JSON.parse(arrayString)
+            var ListaExamen = array.filter(arr => arr.idEnfermedad == idEnfermedad);
+            var option = '';
+            for (var i = 0; i < ListaExamen.length; i++) {
+                option += '<option value=' + ListaExamen[i].idExamenAgrupado + '>' + ListaExamen[i].ExamenAgrupado + '</option>'
+            }
+            $('#idExamenAgrupado').html(option);
+        }
+        function tbl1() {
+            var table = $('#dataTable').DataTable({
+                dom: 'Pfrtip'
+            });
+
+            window.chartColors = {
+                red: 'rgb(255, 99, 132)',
+                orange: 'rgb(255, 159, 64)',
+                yellow: 'rgb(255, 205, 86)',
+                green: 'rgb(75, 192, 192)',
+                blue: 'rgb(54, 162, 235)',
+                purple: 'rgb(153, 102, 255)',
+                grey: 'rgb(201, 203, 207)'
+            };
+            var Lista = @Html.Raw(Json.Encode(@ViewBag.Dataset));
+            var labels = Lista.map(function (e) {
+                var valor = e.anio + ' ' + e.mes;
+                return valor;
+            });
+
+            //console.log(labels);
+            var values = Lista.map(function (e) {
+                return e.porcOportunidad;
+            });
+
+            var chartPluginLineaHorizontal = {
+                afterDraw: function (chartobj) {
+                    if (chartobj.options.lines) {
+                        var ctx = chartobj.chart.ctx;
+                        for (var idx = 0; idx < chartobj.options.lines.length; idx++) {
+                            var line = chartobj.options.lines[idx];
+                            line.iniCoord = [0, 0];
+                            line.endCoord = [0, 0];
+                            line.color = line.color ? line.color : "red";
+                            line.label = line.label ? line.label : "";
+                            if (line.type == "horizontal" && line.y) {
+                                line.iniCoord[1] = line.endCoord[1] = chartobj.scales["y-axis-0"].getPixelForValue(line.y);
+                                line.endCoord[0] = chartobj.chart.width;
+                            } else if (line.type == "vertical" && line.x) {
+                                line.iniCoord[0] = line.endCoord[0] = chartobj.scales["x-axis-0"].getPixelForValue(line.x);
+                                line.endCoord[1] = chartobj.chart.height;
+                            }
+                            ctx.beginPath();
+                            ctx.moveTo(line.iniCoord[0], line.iniCoord[1]);
+                            ctx.lineTo(line.endCoord[0], line.endCoord[1]);
+                            ctx.strokeStyle = line.color;
+                            ctx.stroke();
+                            ctx.fillStyle = line.color;
+                            ctx.fillText(line.label, line.iniCoord[0] + 3, line.iniCoord[1] + 3);
+                        }
+                    }
+                }
+            }
+            Chart.pluginService.register(chartPluginLineaHorizontal);
+
+            var ctx = document.getElementById('myChart').getContext('2d');
+            var myChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: "Oportunidad de Resultado",
+                        data: values,
+                        borderColor: window.chartColors.orange,
+                        backgroundColor: window.chartColors.orange,
+                        borderWidth: 1
+                    }], fill: true,
+                },
+                options: {
+                    scales: {
+                        yAxes: [{
+                            gridLines: {
+                                display: false,
+                                color: "black"
+                            },
+                            ticks: {
+                                beginAtZero: true,
+                                max: 100,
+                                min: 0,
+                                stepSize: 20,
+                                suggestedMin: 50,
+                                suggestedMax: 100
+                            },
+                            scaleLabel: {
+                                display: true,
+                                labelString: 'Porcentaje Oportunidad de Resultado'
+                            }
+                        }]
+                    },
+                    lines: [
+                        {
+                            type: "horizontal",
+                            y: 95,
+                            color: "red",
+                            label: "meta"
+                        }]
+                }
+            });
+            table.on('draw', function () {
+                chart.series[0].setData(chartData(table));
+            });
+        }
+        function chartData(table) {
+            var counts = {};
+            var obj = [];
+            // Count the number of entries for each position
+            table
+                .column(0, { search: 'applied' })
+                .data()
+                .each(function (val) {
+                    if (counts[val]) {
+                        counts[val] += 1;
+                    } else {
+                        counts[val] = 1;
+                    }
+                });
+            // And map it to the format highcharts uses
+            $.map(counts, function (val, key) {
+                var porc = "";
+                table.rows().data().each(function (titem) {
+                    console.log(titem[4]);
+                    if (titem[0] == key) {
+                        porc = parseFloat(titem[4]);
+                    }
+                });
+                obj.push({ name: key, y: porc });
+            });
+            return obj;
+        }
+</script>

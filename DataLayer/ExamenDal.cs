@@ -316,5 +316,11 @@ namespace DataLayer
             DataTable dataTable = Execute(objCommand);
             return dataTable;
         }
+
+        public List<EnfermedadExamenAgrupado> GetEnfermedadExamenAgrupado()
+        {
+            var objCommand = GetSqlCommand("pNLS_ListaEnfermedadExamenAgrupado");
+            return ExamenConvertTo.EnfermedadExamenAgrupado(Execute(objCommand));
+        }
     }
 }
