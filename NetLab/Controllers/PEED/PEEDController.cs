@@ -128,7 +128,7 @@ namespace NetLab.Controllers
         //Registrador - Ingreso de Resultados
         public ActionResult RegistroEvaluacion(int param1)
         {
-            ViewBag.covid = param1;//RAM: 3, Bioquimica:2, malaria: 0, covid:1
+            ViewBag.covid = param1;//RAM: 3, Bioquimica:2, malaria: 0, covid:1, Baciloscopia: 5
             return View();
         }
 
@@ -156,6 +156,11 @@ namespace NetLab.Controllers
                     view = "_Evaluaciones_Registradas";
                     //view = "_Evaluaciones_Registradas_RAM";
                     lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005699).ToList();
+                    break;
+                case "5":
+                    view = "_Evaluaciones_Registradas_Baciloscopia";
+                    //view = "_Evaluaciones_Registradas_RAM";
+                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
                     break;
                 default:
                     view = "_Evaluaciones_Registradas";
@@ -1942,6 +1947,127 @@ namespace NetLab.Controllers
             material.Version = version;
             return PartialView("_Editar_Material_Baciloscopia", material);
         }
+        public ActionResult IngresarResultadosBaciloscopia(int idPanelLaboratorio)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            ViewBag.PanelLabFinalizado = panelLab.EstadoEvaluacion == EstadoEvaluacion.Finalizado;
+            ViewBag.NombreEvaluacion = panelLab.Panel.Evaluacion.Nombre;
+            ViewBag.IdPanelLaboratorio = panelLab.IdPanelLaboratorio;
+            ViewBag.IdPanel = panelLab.IdPanel;
+            ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
+            ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
+            ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
+            ViewBag.FechaRecepcion = panelLab.FechaRecepcion;
+            return View();
+        }
+        public ActionResult ObtenerMaterialesEvaluadoBaciloscopia(int IdPanelLaboratorio, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesEvaluadoBaciloscopia(IdPanelLaboratorio) : _repoPEED.ObtenerMaterialesEvaluadoBaciloscopia(IdPanelLaboratorio, filtro);
+            return PartialView("_Materiales_Evaluado_Baciloscopia", lista);
+        }
+        public ActionResult CargarPrimerEditarMaterialEvaluadoBaciloscopia(int idPanelLaboratorio, int version)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialEvaluadoBaciloscopia(idPanelLaboratorio);
+            return PartialView("_Editar_Material_Evaluado_Baciloscopia", material);
+        }
+        [HttpPost]
+        public ActionResult EditarMaterialEvaluadoBaciloscopia(PEEDPanelLaboratorioMaterialBaciloscopia model)
+        {
+            model.UsuarioRegistroEvaluado = Logueado.idUsuario;
+            model.FechaRegistroEvaluado = DateTime.Now;
+            _repoPEED.EditarMaterialEvaluadoBaciloscopia(model);
+            return RedirectToAction("ObtenerMaterialesEvaluadoBaciloscopia", new { IdPanelLaboratorio = model.IdPanelLaboratorio, inicial = true, filtro = string.Empty });
+        }
+        public ActionResult CargarEditarMaterialEvaluadoBaciloscopia(int idPanelLaboratorioMaterial, int version)
+        {
+            var material = _repoPEED.ObtenerMaterialEvaluadoBaciloscopiaPorId(idPanelLaboratorioMaterial);
+            return PartialView("_Editar_Material_Evaluado_Baciloscopia", material);
+        }
+        public JsonResult VerificarExisteMaterialSinResultadoIngresadoBaciloscopia(int idPanel)
+        {
+            var resultado = _repoPEED.VerificarIngresoResultadosEvaluadoBaciloscopia(idPanel);
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult CargarSiguienteEditarMaterialEvaluadoBaciloscopia(int idMaterial, int version)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialBaciloscopiaPorIdAnteriorEvaluado(idMaterial);
+            if (material.IdPanelLaboratorioMaterialBk == 0)
+            {
+                return Json(0, JsonRequestBehavior.AllowGet);
+            }
+
+            //material.Version = version;
+            return PartialView("_Editar_Material_Evaluado_Baciloscopia", material);
+        }
+        public ActionResult FinalizarPanelEvaluadoBaciloscopia(int IdPanelLaboratorio, string fecharecepcionpanel1)
+        {
+            DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
+            _repoPEED.FinalizarPanelEvaluadoBaciloscopia(IdPanelLaboratorio, Logueado.idUsuario, string.Empty, string.Empty, string.Empty, fecharecepcionpanel);
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 5 });
+        }
+        public ActionResult DescargarReporteBaciloscopia(int idPanel)
+        {
+            var resultado = _repoPEED.ObtenerResultadosBaciloscopia(idPanel);
+
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string header = Server.MapPath("~/Views/PEED/Baciloscopia/Header.html");
+
+            string customSwitches = string.Format(
+                                             "--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                             "--header-html \"{0}\" " +
+                                             "--header-spacing \"2\" " +
+                                             "--margin-bottom \"30mm\" " +
+                                             "--footer-html \"{1}\" " +
+                                             "--footer-spacing \"10\" " +
+                                             "--footer-line  " +
+                                             "--footer-font-size \"10\" ", header, footer);
+
+            return new ViewAsPdf("ReporteResultadoBaciloscopia", resultado)
+            {
+                FileName = string.Format("Reporte-PEED-BK-{0}-{1}.pdf", resultado.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+                //FileName = string.Format("Reporte-{0}-{1}.pdf", "2024-01", DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(30, 5, 5, 30),
+                CustomSwitches = customSwitches
+            };
+        }
+        public ActionResult ObtenerMaterialesbaciloscopiaSoloLectura(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesBaciloscopia(idPanel) : _repoPEED.ObtenerMaterialesBaciloscopia(idPanel, filtro);
+            return PartialView("_MaterialBaciloscopia_SoloLectura", lista);
+        }
+
+        public ActionResult DescargarConstanciaBaciloscopia(int idPanel)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            if (panelLab.FechaFinalizacion.HasValue)
+            {
+                ViewBag.Fecha = string.Format("{0} de {1}", panelLab.FechaFinalizacion.Value.ToString("MMMM"), panelLab.FechaFinalizacion.Value.Year);
+            }
+            else
+            {
+                ViewBag.Fecha = string.Empty;
+            }
+
+            ViewBag.Evaluacion = panelLab.Panel.Evaluacion.Nombre;
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                        "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+            return new ViewAsPdf("_ReporteConstanciaBaciloscopia")
+            {
+                FileName = string.Format("Constancia-PEED-Bk-{0}-{1}.pdf", panelLab.LaboratorioEvaluado.CodigoUnico, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Landscape,
+                PageMargins = new Margins(10, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
+        }
+
         #endregion
     }
 }

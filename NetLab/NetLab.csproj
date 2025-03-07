@@ -5907,6 +5907,7 @@
     <Content Include="Views\GestionPersonal\Personal\_ExperienciaLaboral.cshtml" />
     <Content Include="Views\GestionPersonal\Personal\_GradoInstruccion.cshtml" />
     <Content Include="Views\MuestrasOdkCollect\Index.cshtml" />
+    <Content Include="Views\PEED\Baciloscopia\Header.html" />
     <Content Include="Views\PEED\RAM\Header.html" />
     <Content Include="Views\ProcesoDesatendido\RegistroPacientes.cshtml" />
     <Content Include="Views\ProtocoloLaboratorio\Protocolo.cshtml" />
@@ -6504,6 +6505,13 @@
     <Content Include="Views\Indicador\IndicadorOportunidadLaboratorioINS.cshtml" />
     <Content Include="Views\PEED\Baciloscopia\_MaterialesBaciloscopia.cshtml" />
     <Content Include="Views\PEED\Baciloscopia\_Editar_Material_Baciloscopia.cshtml" />
+    <Content Include="Views\PEED\Baciloscopia\_Evaluaciones_Registradas_Baciloscopia.cshtml" />
+    <Content Include="Views\PEED\Baciloscopia\_Materiales_Evaluado_Baciloscopia.cshtml" />
+    <Content Include="Views\PEED\Baciloscopia\_Editar_Material_Evaluado_Baciloscopia.cshtml" />
+    <Content Include="Views\PEED\Baciloscopia\IngresarResultadosBaciloscopia.cshtml" />
+    <Content Include="Views\PEED\Baciloscopia\ReporteResultadoBaciloscopia.cshtml" />
+    <Content Include="Views\PEED\Baciloscopia\_MaterialBaciloscopia_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\Baciloscopia\_ReporteConstanciaBaciloscopia.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

@@ -598,8 +598,8 @@ else if (ViewBag.tipoPeec == 5)
                                         @if (item.EstadoEvaluacion == Core.Comun.Enums.EstadoEvaluacion.Finalizado)
                                         {
                                             @*@Html.ActionLink(" ", "VerReporteResultado", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-eye", @title = "Ver Resultados" })*@
-                                            @Html.ActionLink(" ", "DescargarReporteRam", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
-                                            @*@Html.ActionLink(" ", "DescargarConstancia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })*@
+                                            @Html.ActionLink(" ", "DescargarReporteBaciloscopia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                                            @Html.ActionLink(" ", "DescargarConstanciaBaciloscopia", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Certificado" })
                                         }
                                         else
                                         {
