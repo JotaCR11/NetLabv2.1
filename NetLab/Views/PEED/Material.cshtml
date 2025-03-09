@@ -93,6 +93,10 @@
                 case 24020:
                     ObtenerMaterialesBaciloscopia(true);
                     break;
+                case 12345: //cambiar idestablecimeinto (igual en el controller):
+                    ObtenerMaterialesDengue(true);
+                case 12346: //cambiar idestablecimeinto (igual en el controller):
+                    ObtenerMaterialesLeptospirosis(true);
                 default:
                     ObtenerMateriales(true);
                     break;
@@ -117,6 +121,10 @@
                     case 24020:
                         ObtenerMaterialesBaciloscopia(true);
                         break;
+                    case 12345: //cambiar idestablecimeinto (igual en el controller):
+                        ObtenerMaterialesDengue(true);
+                    case 12345: //cambiar idestablecimeinto (igual en el controller):
+                        ObtenerMaterialesLeptospirosis(true);
                     default:
                         ObtenerMateriales(true);
                 }
@@ -1049,6 +1057,7 @@
             });
         }
 
+        //Baciloscopia - inicio
         function ObtenerMaterialesBaciloscopia(inicial) {
             $.ajax({
                 url: URL_BASE + "PEED/ObtenerMaterialesBaciloscopia",
@@ -1097,7 +1106,7 @@
                 var om = document.getElementById('IdObsMcr');
                 var obsmicr = om.options[om.selectedIndex].text;
                 var res = document.getElementById('resultado');
-                var resultado = (res.value != '')?res.options[res.selectedIndex].text:'';
+                var resultado = (res.value != '') ? res.options[res.selectedIndex].text : '';
 
                 $.ajax({
                     url: "/PEED/EditarMaterialBaciloscopia",
@@ -1168,6 +1177,244 @@
                 ScrollearHastaArriba();
             });
         }
+        //Baciloscopia - fin
 
+        //Dengue - inicio
+        function ObtenerMaterialesDengue(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerMaterialesDengue",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
+                success: function (response) {
+                    $("#divmateriales").html(response);
+                    if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
+                        EditarPrimerMaterialDengue();
+                    }
+
+                    CargarEditarMaterialDengue();
+                }
+            });
+        }
+
+        function EditarPrimerMaterialDengue() {
+            //debugger;
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterialDengue",
+                type: "GET",
+                cache: false,
+                data: { idPanel: $("#panelId").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialDengue();
+                    CancelarCrearMaterialDengue();
+                }
+            });
+        }
+
+        function CargarEditarMaterialDengue() {
+            //Revisar boton edicion covid
+            $(".editarmaterialDengue").click(function (e) {
+                e.preventDefault();
+                EditarMaterialDengue($(this).data("materialid"));
+            });
+        }
+
+        function EditarMaterialDengue(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarEditarMaterialDengue",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialDengue();
+                    CancelarCrearMaterialDengue();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function AgregarMaterialDengue() {
+            debugger;
+            $("#btnGuardarMaterialDengue").click(function (e) {
+                e.preventDefault();
+                console.log()
+                let antibioticosSeleccionados = [];
+                let mecanismosSeleccionados = [];
+                debugger;
+                $.ajax({
+                    url: "/PEED/EditarMaterialDengue",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        //Revisar valores para Dengue
+                        idMaterialDengue: $("#idmaterialeditar").val(),
+                        IdPanel: $("#panelId").val(),
+                        //
+                        tipoIdentificacion: $("#ddltipoIdentificacion").val(),
+                        Orden: $("#indxmaterialeditar").val(),
+                        especie: $("#selectEspecie").val(),
+                        genero: $("#selectGenero").val(),
+                        resumen: $("#resumen").val(),
+                        identificacionBioquimica: $("#ddltipoIdentificacionAutomatizada").val(),
+                        observaciones: $("#txtobservaciones").val(),
+                        Antibiotico: jsonResult,
+                        mecanismoResistencia: JSON.stringify(mecanismosSeleccionados),
+                        otroTipoIdentiicacion: $("#txtOtros").val()
+                    }
+                });
+            });
+        }
+
+        function CancelarCrearMaterialDengue() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                EditarMaterialDengue($(this).data("materialid"), 1);
+                ScrollearHastaArriba();
+            });
+        }
+
+        function EditarSiguienteMaterialDengue(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarSiguienteEditarMaterialDengue",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialDengue();
+                    CancelarCrearMaterialDengue();
+                }
+            });
+        }
+        //Dengue - fin
+
+        //Leptospirosis - inicio
+        function ObtenerMaterialesLeptospirosis(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerMaterialesLeptospirosis",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
+                success: function (response) {
+                    debugger;
+                    $("#divmateriales").html(response);
+                    if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
+                        EditarPrimerMaterialLeptospirosis();
+                    }
+                    CargarEditarMaterialLeptospirosis();
+                }
+            });
+        }
+
+        function EditarPrimerMaterialLeptospirosis() {
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterialLeptospirosis",
+                type: "GET",
+                cache: false,
+                data: { idPanel: $("#panelId").val(), version: $("#versionpanel").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialLeptospirosis();
+                    CancelarCrearMaterialLeptospirosis();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function CargarEditarMaterialLeptospirosis() {
+            $(".editarmaterial").click(function (e) {
+                e.preventDefault();
+                EditarMaterialLeptospirosis($(this).data("materialid"));
+            });
+        }
+
+        function AgregarMaterialLeptospirosis() {
+            debugger;
+            $("#btnGuardarMaterialBk").click(function (e) {
+                e.preventDefault();
+                debugger;
+                var om = document.getElementById('IdObsMcr');
+                var obsmicr = om.options[om.selectedIndex].text;
+                var res = document.getElementById('resultado');
+                var resultado = (res.value != '') ? res.options[res.selectedIndex].text : '';
+
+                $.ajax({
+                    url: "/PEED/EditarMaterialLeptospirosis",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        IdMaterialBk: $("#idmaterialeditar").val(),
+                        IdPanel: $("#panelId").val(),
+                        ObservacionMicroscopica: obsmicr,
+                        Resultado: resultado,
+                        Orden: $("#indxmaterialeditar").val()
+                    },
+                    success: function (response) {
+                        $("#divmateriales").html(response);
+                        $("#divindex").show();
+                        CargarEditarMaterialLeptospirosis();
+                        $("#diveditarmaterial").hide();
+                        EditarSiguienteMaterialLeptospirosis($("#idmaterialeditar").val());
+                        return false;
+                    }
+                });
+            });
+        }
+
+        function EditarSiguienteMaterialLeptospirosis(idmaterial) {
+            debugger;
+            $.ajax({
+                url: "/PEED/CargarSiguienteEditarMaterialLeptospirosis",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial, version: $("#versionpanel").val() },
+                success: function (response) {
+                    if (response == 0 || response == "0") {
+                        ScrollearHastaArriba();
+                    } else {
+                        $("#diveditarmaterial").html(response);
+                        $("#diveditarmaterial").show();
+                        AgregarMaterialLeptospirosis();
+                        CancelarCrearMaterialLeptospirosis();
+                        ScrollearHastaArriba();
+                    }
+                }
+            });
+        }
+
+        function EditarMaterialLeptospirosis(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarEditarMaterialLeptospirosis",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial, version: $("#versionpanel").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialLeptospirosis();
+                    CancelarCrearMaterialLeptospirosis();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function CancelarCrearMaterialLeptospirosis() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                EditarMaterialLeptospirosis($(this).data("materialid"), 1);
+                ScrollearHastaArriba();
+            });
+        }
+        //Leptospirosis - fin
     </script>
 }

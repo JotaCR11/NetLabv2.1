@@ -1,0 +1,23 @@
+﻿@model int
+    @{ 
+        string nombre = (string)ViewData["nombre"];
+        List<int> seleccionados = new List<int>();
+        if(ViewBag.genes != null)
+        {
+            seleccionados = (List<int>)ViewBag.genes;
+        }
+
+        if(ViewData["genesseleccionados"] != null)
+        {
+            seleccionados = (List<int>)ViewData["genesseleccionados"];
+        }
+    }
+@Html.DropDownList(nombre, new List<SelectListItem>
+{
+new SelectListItem{ Text="Ninguno", Value = "-1", Selected = Model == -1, Disabled = seleccionados.Any(x=> x == -1) },
+new SelectListItem{ Text="Gen N", Value = "0", Selected = Model == 0, Disabled = seleccionados.Any(x=> x == 0) },
+new SelectListItem{ Text="Gen RdRp", Value = "1", Selected = Model == 1, Disabled = seleccionados.Any(x=> x == 1) },
+new SelectListItem{ Text="Gen S", Value = "2", Selected = Model == 2, Disabled = seleccionados.Any(x=> x == 2) },
+new SelectListItem{ Text="Gen ORF 1ab", Value = "3", Selected = Model == 3, Disabled = seleccionados.Any(x=> x == 3) },
+new SelectListItem{ Text="Gen E", Value = "4", Selected = Model == 4, Disabled = seleccionados.Any(x=> x == 4) }
+}, new { @id=nombre })

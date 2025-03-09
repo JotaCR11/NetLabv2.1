@@ -153,5 +153,44 @@ namespace Core.Dominio.Interfaces
         PEEDPanelLaboratorioMaterialBaciloscopia ObtenerSiguienteMaterialBaciloscopiaPorIdAnteriorEvaluado(int idMaterial);
         void FinalizarPanelEvaluadoBaciloscopia(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
         PEEDResultadoCabeceraBaciloscopia ObtenerResultadosBaciloscopia(int idPanelLaboratorio);
+
+        #region Dengue
+        List<PEEDMaterialDengue> ObtenerMaterialesDengue(int idPanel);
+        List<PEEDMaterialDengue> ObtenerMaterialesDengue(int idPanel, string nroCodigo);
+        PEEDMaterialDengue ObtenerSiguienteMaterialPorIdAnteriorDengue(int idMaterial);
+        PEEDMaterialDengue ObtenerMaterialPorIdDengue(int idMaterial);
+        PEEDMaterialDengue ObtenerPrimerMaterialDengue(int idPanel);
+        void EditarMaterialDengue(PEEDMaterialDengue material);
+        void AsignarLaboratorioAPanelDengue(VMPEED.PEEDPanelLaboratorioVM panelLab);
+        bool VerificarIngresoResultadosEvaluadoDengue(int idPanel);
+        List<PEEDPanelLaboratorioMaterialDengue> ObtenerMaterialesEvaluadoDengue(int idPanelLaboratorio);
+        List<PEEDPanelLaboratorioMaterialDengue> ObtenerMaterialesEvaluadoDengue(int idPanelLaboratorio, string nroCodigo);
+        PEEDPanelLaboratorioMaterialDengue ObtenerMaterialEvaluadoDenguePorId(int idPanelLaboratorioMaterial);
+        PEEDPanelLaboratorioMaterialDengue ObtenerPrimerMaterialEvaluadoDengue(int idPanelLaboratorio);
+        PEEDPanelLaboratorioMaterialDengue ObtenerSiguienteMaterialPorIdAnteriorEvaluadoDengue(int idMaterial);
+        void RecepcionarPanelDengue(PEEDPanelLaboratorioRecepcion panellabrecepcion);
+        void FinalizarPanelEvaluadoDengue(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
+        void EditarMaterialEvaluadoDengue(PEEDPanelLaboratorioMaterialDengue material);
+        PEEDResultadoCabeceraDengue ObtenerResultadoDengue(int idPanelLaboratorio);
+        #endregion
+
+        #region Leptospirosis
+        List<PEEDMaterialLeptospirosis> ObtenerMaterialesLeptospirosis(int idPanel);
+        List<PEEDMaterialLeptospirosis> ObtenerMaterialesLeptospirosis(int idPanel, string nroCodigo);
+        PEEDMaterialLeptospirosis ObtenerPrimerMaterialLeptospirosis(int idPanel);
+        void EditarMaterialLeptospirosis(PEEDMaterialLeptospirosis model);
+        PEEDMaterialLeptospirosis ObtenerSiguienteMaterialLeptospirosisPorIdAnterior(int idMaterial);
+        PEEDMaterialLeptospirosis ObtenerMaterialLeptospirosisPorId(int idMaterial);
+        void AsignarLaboratorioAPanelLeptospirosis(VMPEED.PEEDPanelLaboratorioVM panelLab);
+        List<PEEDPanelLaboratorioMaterialLeptospirosis> ObtenerMaterialesEvaluadoLeptospirosis(int idPanelLaboratorio);
+        List<PEEDPanelLaboratorioMaterialLeptospirosis> ObtenerMaterialesEvaluadoLeptospirosis(int idPanelLaboratorio, string nroCodigo);
+        PEEDPanelLaboratorioMaterialLeptospirosis ObtenerPrimerMaterialEvaluadoLeptospirosis(int idPanelLaboratorio);
+        void EditarMaterialEvaluadoLeptospirosis(PEEDPanelLaboratorioMaterialLeptospirosis material);
+        PEEDPanelLaboratorioMaterialLeptospirosis ObtenerMaterialEvaluadoLeptospirosisPorId(int idPanelLaboratorioMaterial);
+        bool VerificarIngresoResultadosEvaluadoLeptospirosis(int idPanel);
+        PEEDPanelLaboratorioMaterialLeptospirosis ObtenerSiguienteMaterialLeptospirosisPorIdAnteriorEvaluado(int idMaterial);
+        void FinalizarPanelEvaluadoLeptospirosis(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
+        PEEDResultadoCabeceraLeptospirosis ObtenerResultadosLeptospirosis(int idPanelLaboratorio);
+        #endregion
     }
 }
