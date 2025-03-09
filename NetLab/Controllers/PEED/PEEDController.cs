@@ -128,7 +128,7 @@ namespace NetLab.Controllers
         //Registrador - Ingreso de Resultados
         public ActionResult RegistroEvaluacion(int param1)
         {
-            ViewBag.covid = param1;//RAM: 3, Bioquimica:2, malaria: 0, covid:1, Baciloscopia: 5
+            ViewBag.covid = param1;//RAM: 3, Bioquimica:2, malaria: 0, covid:1, Baciloscopia: 5, Dengue: 6, Lepto: 7
             return View();
         }
 
@@ -160,6 +160,14 @@ namespace NetLab.Controllers
                 case "5":
                     view = "_Evaluaciones_Registradas_Baciloscopia";
                     //view = "_Evaluaciones_Registradas_RAM";
+                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
+                    break;
+                case "6":
+                    view = "_Evaluaciones_Registradas_Dengue";
+                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
+                    break;
+                case "7":
+                    view = "_Evaluaciones_Registradas_Leptospirosis";
                     lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
                     break;
                 default:
@@ -331,6 +339,16 @@ namespace NetLab.Controllers
                     _repoPEED.AsignarLaboratorioAPanelBaciloscopia(panelLab);
                     tipopeec = 5;
                     break;
+                case 12345:
+                    panelLab.Version = versionactual;
+                    _repoPEED.AsignarLaboratorioAPanelDengue(panelLab);
+                    tipopeec = 6;
+                    break;
+                case 23456:
+                    panelLab.Version = versionactual;
+                    _repoPEED.AsignarLaboratorioAPanelLeptospirosis(panelLab);
+                    tipopeec = 7;
+                    break;
                 default:
                     break;
             }
@@ -381,7 +399,7 @@ namespace NetLab.Controllers
             });
 
             ViewBag.idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento;//(PEEDEnfermedad)EstablecimientoSeleccionado.IdEstablecimiento;
-            ViewBag.TipoPeec = tipopeec;//malaria: 1, covid: 3, bioquimica: 2, RAM: 4, Baciloscopia: 5
+            ViewBag.TipoPeec = tipopeec;//malaria: 1, covid: 3, bioquimica: 2, RAM: 4, Baciloscopia: 5, Dengue: 6, Lepto: 7
             //Para diferenciar si es peec covid 
             ViewBag.PEECCovid = EstablecimientoSeleccionado.IdEstablecimiento == 995 || EstablecimientoSeleccionado.IdEstablecimiento == 23928;
             return PartialView("_PanelLaboratorio_Todos", items);
@@ -2061,6 +2079,167 @@ namespace NetLab.Controllers
             return new ViewAsPdf("_ReporteConstanciaBaciloscopia")
             {
                 FileName = string.Format("Constancia-PEED-Bk-{0}-{1}.pdf", panelLab.LaboratorioEvaluado.CodigoUnico, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Landscape,
+                PageMargins = new Margins(10, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
+        }
+
+        #endregion
+
+        #region Dengue
+        public ActionResult RecepcionarPanelDengue(int idPanelLaboratorio)
+        {
+            var panellab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            var panellabRecepcion = new PEEDPanelLaboratorioRecepcion
+            {
+                PanelLaboratorio = panellab
+            };
+
+            return View(panellabRecepcion);
+        }
+        [HttpPost]
+        public ActionResult RecepcionarPanelDengue(PEEDPanelLaboratorioRecepcion panellabrecepcion)
+        {
+            panellabrecepcion.IdUsuarioRecepcion = Logueado.idUsuario;
+            panellabrecepcion.IdUsuarioRegistro = Logueado.idUsuario;
+            _repoPEED.RecepcionarPanelDengue(panellabrecepcion);
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 4 });
+        }
+
+        public ActionResult FinalizarPanelEvaluadoDengue(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos, string analista, string resp1, string resp2)
+        {
+            _repoPEED.FinalizarPanelEvaluadoDengue(IdPanelLaboratorio, Logueado.idUsuario, analista, resp1, resp2);
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 4 });
+        }
+
+        public ActionResult ObtenerMaterialesDengue(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesDengue(idPanel) : _repoPEED.ObtenerMaterialesDengue(idPanel, filtro);
+            ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
+            return PartialView("_MaterialesDengue", lista);
+        }
+
+        public ActionResult ObtenerMaterialesDengueSoloLectura(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesDengue(idPanel) : _repoPEED.ObtenerMaterialesDengue(idPanel, filtro);
+            return PartialView("_MaterialDengue_SoloLectura", lista);
+        }
+        public ActionResult CargarSiguienteEditarMaterialDengue(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnteriorDengue(idMaterial);
+            return PartialView("_Editar_MaterialDengue", material);
+        }
+        public ActionResult CargarEditarMaterialDengue(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerMaterialPorIdDengue(idMaterial);
+            return PartialView("_Editar_MaterialDengue", material);
+        }
+        [HttpPost]
+        public ActionResult EditarMaterialDengue(PEEDMaterialDengue model)
+        {
+            _repoPEED.EditarMaterialDengue(model);
+            return RedirectToAction("ObtenerMaterialesDengue", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+        }
+
+        public ActionResult CargarPrimerEditarMaterialDengue(int idPanel)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialDengue(idPanel);
+            return PartialView("_Editar_MaterialDengue", material);
+        }
+
+        public ActionResult CargarEditarMaterialEvaluadoDengue(int idPanelLaboratorioMaterial)
+        {
+            var material = _repoPEED.ObtenerMaterialEvaluadoDenguePorId(idPanelLaboratorioMaterial);
+            return PartialView("_Editar_Material_Evaluado_Dengue", material);
+        }
+
+        public ActionResult IngresarResultadosDengue(int idPanelLaboratorio)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            ViewBag.PanelLabFinalizado = panelLab.EstadoEvaluacion == EstadoEvaluacion.Finalizado;
+            ViewBag.NombreEvaluacion = panelLab.Panel.Evaluacion.Nombre;
+            ViewBag.IdPanelLaboratorio = panelLab.IdPanelLaboratorio;
+            ViewBag.IdPanel = panelLab.IdPanel;
+            ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
+            ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
+            ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
+            ViewBag.FechaRecepcion = panelLab.FechaRecepcion;
+
+            return View();
+        }
+        public ActionResult CargarSiguienteEditarMaterialEvaluadoDengue(int idMaterial)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialPorIdAnteriorEvaluadoDengue(idMaterial);
+            return PartialView("_Editar_Material_Evaluado_Dengue", material);
+        }
+        public ActionResult ObtenerMaterialesEvaluadoDengue(int IdPanelLaboratorio, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesEvaluadoDengue(IdPanelLaboratorio) : _repoPEED.ObtenerMaterialesEvaluadoDengue(IdPanelLaboratorio, filtro);
+            return PartialView("_Materiales_Evaluado_Dengue", lista);
+        }
+        public ActionResult CargarPrimerEditarMaterialEvaluadoDengue(int idPanelLaboratorio)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialEvaluadoDengue(idPanelLaboratorio);
+            return PartialView("_Editar_Material_Evaluado_Dengue", material);
+        }
+
+        public JsonResult VerificarExisteMaterialSinResultadoIngresadoDengue(int idPanel)
+        {
+            var resultado = _repoPEED.VerificarIngresoResultadosEvaluadoDengue(idPanel);
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+        [HttpPost]
+        public ActionResult EditarMaterialEvaluadoDengue(PEEDPanelLaboratorioMaterialDengue model)
+        {
+            model.UsuarioRegistroEvaluado = Logueado.idUsuario;
+            model.FechaRegistroEvaluado = DateTime.Now;
+            _repoPEED.EditarMaterialEvaluadoDengue(model);
+            return RedirectToAction("ObtenerMaterialesEvaluadoDengue", new { IdPanelLaboratorio = model.IdPanelLaboratorio, inicial = true, filtro = string.Empty });
+        }
+        //public ActionResult DescargarReporteDengue(int idPanel)
+        //{
+        //    var resultado = _repoPEED.ObtenerResultadosDePanelDengue(idPanel);
+        //    string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+        //    string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+        //                                                "--footer-html \"{0}\" " +
+        //                                               "--footer-spacing \"10\" " +
+        //                                               "--footer-line  " +
+        //                                               "--footer-font-size \"10\" ", footer);
+
+        //    return new ViewAsPdf("ReporteResultadoDengue", resultado)
+        //    {
+        //        FileName = string.Format("Reporte-PEEC-Dengue-{0}-{1}.pdf", resultado.Item1.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+        //        PageSize = Size.A4,
+        //        PageOrientation = Orientation.Landscape,
+        //        PageMargins = new Margins(2, 10, 30, 10),
+        //        CustomSwitches = customSwitches
+        //    };
+        //}
+        public ActionResult DescargarConstanciaDengue(int idPanel)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            if (panelLab.FechaFinalizacion.HasValue)
+            {
+                ViewBag.Fecha = string.Format("{0} de {1}", panelLab.FechaFinalizacion.Value.ToString("MMMM"), panelLab.FechaFinalizacion.Value.Year);
+            }
+            else
+            {
+                ViewBag.Fecha = string.Empty;
+            }
+
+            ViewBag.Evaluacion = panelLab.Panel.Evaluacion.Nombre;
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                        "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+            return new ViewAsPdf("_ReporteConstanciaDengue")
+            {
+                FileName = string.Format("Constancia-PEEC-Dengue-{0}-{1}.pdf", panelLab.LaboratorioEvaluado.CodigoUnico, DateTime.Now.Ticks),
                 PageSize = Size.A4,
                 PageOrientation = Orientation.Landscape,
                 PageMargins = new Margins(10, 10, 30, 10),
