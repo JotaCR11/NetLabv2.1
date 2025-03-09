@@ -292,7 +292,7 @@ namespace NetLab.Controllers
             }).ToList();
 
             ViewBag.Ordenamiento = ordenamientoSelectListItem;
-            ViewBag.TipoPeec = param1;//malaria: 1,bioquimica: 2, covid: 3, RAM: 4
+            ViewBag.TipoPeec = param1;//malaria: 1,bioquimica: 2, covid: 3, RAM: 4, Baciloscipia: 5, Dengue: 6
             return View();
         }
         [HttpPost]
@@ -323,6 +323,10 @@ namespace NetLab.Controllers
                 case 24129://QA 24092:
                     _repoPEED.AsignarLaboratorioAPanelRam(panelLab);
                     tipopeec = 4;
+                    break;
+                case 12345://dengue (obtener idEstablecimeinto
+                    _repoPEED.AsignarLaboratorioAPanelDengue(panelLab);
+                    tipopeec = 6;
                     break;
                 default:
                     break;
@@ -374,7 +378,7 @@ namespace NetLab.Controllers
             });
 
             ViewBag.idEstablecimiento = EstablecimientoSeleccionado.IdEstablecimiento;//(PEEDEnfermedad)EstablecimientoSeleccionado.IdEstablecimiento;
-            ViewBag.TipoPeec = tipopeec;//malaria: 1, covid: 3, bioquimica: 2, RAM: 4
+            ViewBag.TipoPeec = tipopeec;//malaria: 1, covid: 3, bioquimica: 2, RAM: 4, Baciloscopia: 5, Dengue: 6
             //Para diferenciar si es peec covid 
             ViewBag.PEECCovid = EstablecimientoSeleccionado.IdEstablecimiento == 995 || EstablecimientoSeleccionado.IdEstablecimiento == 23928;
             return PartialView("_PanelLaboratorio_Todos", items);
