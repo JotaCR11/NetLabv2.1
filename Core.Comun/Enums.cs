@@ -91,14 +91,14 @@ namespace Core.Comun
             Huamno = 1,
             Animal = 2,
             Ambiental = 3,
-            Vectores= 4
+            Vectores = 4
         }
         public enum Sede
         {
             Seleccionar = 0,
-            RomJesusMaria= 1,
-            RomChorrillos = 2,
-            RomCovid19 = 3
+            JesusMaria = 1,
+            Chorrillos = 2,
+            Covid19 = 3
         }
         public enum motivoMuestra
         {
@@ -119,5 +119,17 @@ namespace Core.Comun
             Kst = 4,
             Otros = 5
         }
+        public enum SeleccionSiNo
+        {
+            Seleccionar = 0,
+            Si = 1,
+            No = 2
+        }
+        public enum Condicion
+        {
+            Seleccionar = 0,
+            Buena = 1,
+            Mala = 2
+        } 
     }
 }

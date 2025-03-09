@@ -55,6 +55,23 @@ namespace NetLab.Controllers
                 case 11:
                     ViewBag.Examen = "PANEL DE SENSIBILIDAD A DROGAS ANTITUBERCULOSIS EN MEDIO DE CULTIVO LÍQUIDO CON INDICADOR DE CRECIMIENTO PARA MICOBACTERIAS";
                     break;
+
+                case 26:
+                    ViewBag.Examen = "COMPLEJO MYCOBACTERIUM TUBERCULOSIS [IDENTIFICACIÓN] Y RIFAMPICINA [SUSCEPTIBILIDAD] POR METODO DE AMPLIFICACIÓN AUTOMATIZADA DEL ÁCIDO NUCLEICO EN TIEMPO REAL PARA LA DETECCIÓN SIMULTÁNEA DE LA TUBERCULOSIS (GENEXPERT MTB/RIF)";
+                    break;
+                case 27:
+                    ViewBag.Examen = "AMPLIFICACIÓN AUTOMATIZADA DEL ÁCIDO NUCLEICO EN TIEMPO REAL PARA LA DETECCIÓN DE LA RESISTENCIA A DROGAS ANTI-TUBERCULOSIS DE PRIMERA Y SEGUNDA LÍNEA (GENEXPERT MTB/XDR)";
+                    break;
+
+                case 23:
+                    ViewBag.Examen = "Monkey Pox";
+                    break;
+                case 28:
+                    ViewBag.Examen = "ELISA para detección de Rotavirus";
+                    break;
+                case 29:
+                    ViewBag.Examen = "RT-PCR en tiempo real para Enterovirus";
+                    break;
                 default:
                     break;
             }
@@ -186,6 +203,9 @@ namespace NetLab.Controllers
                     break;
                 case 19:
                     ViewBag.Examen = "SARS COV19";
+                    break;
+                case 23:
+                    ViewBag.Examen = "Monkey Pox";
                     break;
                 default:
                     break;
@@ -540,6 +560,29 @@ namespace NetLab.Controllers
                 return null;
             }
         }
+
+        public ActionResult IndicadorOportunidadLaboratorioINS(string page, string fechaDesde, string fechaHasta, string idExamenAgrupado)
+        {
+            if (page != null)
+            {
+                var bl = new IndicadorBl();
+                var oportunidad = bl.GetOportunidadResultadoLabINS(fechaDesde, fechaHasta, idExamenAgrupado);
+                Session["resultado"] = oportunidad;
+                return View(oportunidad);
+            }
+            else
+            {
+                return View();
+            } 
+        }
+
+        public JsonResult GetEnfermedadExamenAgrupado()
+        {
+            var ExamenBl = new ExamenBl();
+            var lista = ExamenBl.GetEnfermedadExamenAgrupado();
+            return Json(lista, JsonRequestBehavior.AllowGet);
+        }
+
         #region ExcelCodificacion
         public ActionResult ExportarExcelRechazoCodificacionIndicador()
         {

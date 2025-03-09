@@ -210,17 +210,6 @@ namespace Core.Modelo
             public DateTime? FechaEdicion { get; set; }
             public int? IdUsuarioEdicion { get; set; }
             public string NoParticipacion { get; set; }
-            //Dengue-Chiku
-            public string NombreEnsayo { get; set; }
-            public string NombreMarcaKit { get; set; }
-            public decimal ControlPositivo { get; set; }
-            public decimal ControlNegativo1 { get; set; }
-            public decimal ControlNegativo2 { get; set; }
-            public decimal ControlNegativo3 { get; set; }
-            public decimal Calibradores1 { get; set; }
-            public decimal Calibradores2 { get; set; }
-            public decimal Calibradores3 { get; set; }
-            public string SueroControlInterno { get; set; }
             public PEEDPanelLaboratorioRecepcion()
             {
                 FechaRecepcion = DateTime.Today;
@@ -793,7 +782,6 @@ namespace Core.Modelo
             [Ignore]
             public List<VMPEED.Antibiotico> _antibiotico { get; set; }
         }
-
         [PrimaryKey("IdCabeceraRam", AutoIncrement = true)]
         public class PEEDResultadoCabeceraRam : PEEDBase
         {
@@ -864,29 +852,27 @@ namespace Core.Modelo
             public List<VMPEED.Antibiotico> ListaAntibioticoEvaluador { get; set; }
         }
 
-        //Dengue + Chiku
-        [PrimaryKey("IdMaterialDengue", AutoIncrement = true)]
-        public class PEEDMaterialDengue : PEEDBase
+        [PrimaryKey("IdMaterialBk", AutoIncrement = true)]
+        public class PEEDMaterialBaciloscopia : PEEDBase
         {
-            public int IdMaterialDengue { get; set; }
+            public int IdMaterialBk { get; set; }
             [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
             public PEEDPanel Panel { get; set; }
             [ForeignKey("IdPanel")]
             public int IdPanel { get; set; }
             public string NroCodigo { get; set; }
             public int Orden { get; set; }
-            //public decimal DensidadOpcion { get; set; }
-            //public decimal ValorCorte { get; set; }
-            //public decimal DO_VC { get; set; }
-            public decimal Resultado { get; set; }//ResultadoINS
-            public string Observaciones { get; set; }
+            public string ObservacionMicroscopica { get; set; }
+            public string Resultado { get; set; }
             public int Estado { get; set; }
+            [Ignore]
+            public int Version { get; set; }
         }
 
-        [PrimaryKey("IdPanelLaboratorioMaterialDengue", AutoIncrement = true)]
-        public class PEEDPanelLaboratorioMaterialDengue : PEEDBase
+        [PrimaryKey("IdPanelLaboratorioMaterialBk", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioMaterialBaciloscopia : PEEDBase
         {
-            public int IdPanelLaboratorioMaterialDengue { get; set; }
+            public int IdPanelLaboratorioMaterialBk { get; set; }
             //
             [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
             public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
@@ -894,20 +880,65 @@ namespace Core.Modelo
             [ForeignKey("IdPanelLaboratorio")]
             public int IdPanelLaboratorio { get; set; }
             //Material Evaluador - para obtener la relacion entre evaluador y evaluado
-            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterialDengue", ReferenceMemberName = "IdMaterialDengue")]
-            public PEEDMaterialDengue MaterialEvaluador { get; set; }
-            [ForeignKey("IdMaterialDengue")]
-            public int IdMaterialDengue { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterialBk", ReferenceMemberName = "IdMaterialBk")]
+            public PEEDMaterialBaciloscopia MaterialEvaluador { get; set; }
+            [ForeignKey("IdMaterialBk")]
+            public int IdMaterialBk { get; set; }
+
             public string NroCodigo { get; set; }
             public int Orden { get; set; }
-            public decimal DensidadOpcion { get; set; }
-            public decimal ValorCorte { get; set; }
-            public decimal DO_VC { get; set; }
-            public decimal Resultado { get; set; }//Resultado Lab Evaluado
-            public string Observaciones { get; set; }
-            public int Estado { get; set; }
+            public string ObservacionMicroscopicaEvaluado { get; set; }
+            public string ResultadoEvaluado { get; set; }
             public DateTime? FechaRegistroEvaluado { get; set; }
             public int UsuarioRegistroEvaluado { get; set; }
+            [Ignore]
+            public int IdPanel { get; set; }
+        }
+        [PrimaryKey("IdCabeceraBk", AutoIncrement = true)]
+        public class PEEDResultadoCabeceraBaciloscopia : PEEDBase
+        {
+            public int IdCabeceraBk { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            public string LaboratorioEvaluado { get; set; }
+            public string PanelCodigo { get; set; }
+            public string LaboratorioEvaluadoCodigo { get; set; }
+            public string FechaRecepcion { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            public string ConcordanciaFinalObsMicroscopica { get; set; }
+            public string ConcordanciaFinalResultado { get; set; }
+            public int Estado { get; set; }
+            [Ignore]
+            public List<PEEDResultadosListaBaciloscopia> Lista { get; set; }
+            public PEEDResultadoCabeceraBaciloscopia()
+            {
+                Lista = new List<PEEDResultadosListaBaciloscopia>();
+            }
+        }
+        [PrimaryKey("IdLista", AutoIncrement = true)]
+        public class PEEDResultadosListaBaciloscopia
+        {
+            public int IdLista { get; set; }
+            public int IdCabeceraBk { get; set; }
+            public int IdPeedPanelLaboratorio { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string ObservacionMicroscopicaEvaluado { get; set; }
+            public string ResultadoEvaluado { get; set; }
+            public string ObservacionMicroscopicaEvaluador { get; set; }
+            public string ResultadoEvaluador { get; set; }
+            public string ConcordanciaObsMicroscopica { get; set; }
+            public string ConcordanciaResultado { get; set; }
+            public int Estado { get; set; }
+
+            // Relación con PEEDResultadoCabeceraRam
+            [Reference(ReferenceType.Foreign, ColumnName = "IdCabeceraBk", ReferenceMemberName = "IdCabeceraBk")]
+
+            [Ignore]
+            public PEEDResultadoCabeceraBaciloscopia PEEDResultadoCabeceraBaciloscopia { get; set; }
         }
     }
     public class EstablecimientoAgrupado
@@ -1510,5 +1541,31 @@ namespace Core.Modelo
             public decimal concordanciaMecanismo { get; set; }
             public decimal concordanciaGeneroEspecie { get; set; }
         }
+
+        public class PEEDConcordanciaBaciloscopia
+        {
+            public string LaboratorioEvaluadoCodigo { get; set; }
+            public string LaboratorioEvaluado { get; set; }
+            //public string LaboratorioEvaluadoCodigoEess { get; set; }
+            public decimal ObservacionMicroscopica { get; set; }//Concordancia en Resultado
+            public decimal Resultado { get; set; }//Concordancia en Resultado
+            
+            public string FechaRecepcion { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            public string FechaRegistroResultadosEvaluado { get; set; }
+            public string PanelCodigo { get; set; }
+
+        }
+        public class PEEDResultadosBaciloscopia
+        {
+            public string NroCodigo { get; set; }
+            public string ObservacionMicroscopicaEvaluado { get; set; }
+            public string ObservacionMicroscopicaEvaluador { get; set; }
+            public string ResultadoEvaluado { get; set; }
+            public string ResultadoEvaluador { get; set; }
+            public decimal concordanciaObsMicroscopica { get; set; }
+            public decimal concordanciaResultado { get; set; }
+        }
     }
 }
+

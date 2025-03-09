@@ -161,6 +161,7 @@
         }
 
         function ObtenerMateriales(panelId) {
+            debugger;
             $("#divmateriales").hide();
             console.log("IdEstablecimientoUsuario: ", @IdEstablecimientoUsuario);
             switch (@IdEstablecimientoUsuario) {
@@ -194,6 +195,18 @@
                 case 24129:// qa 24092:
                     $.ajax({
                         url: URL_BASE + "PEED/ObtenerMaterialesRamSoloLectura",
+                        type: 'GET',
+                        contentType: 'application/json',
+                        data: { idPanel: panelId, inicial: true },
+                        success: function (response) {
+                            $("#divmateriales").html(response);
+                            $("#divmateriales").show();
+                        }
+                    });
+                    break;
+                case 24020:
+                    $.ajax({
+                        url: URL_BASE + "PEED/ObtenerMaterialesbaciloscopiaSoloLectura",
                         type: 'GET',
                         contentType: 'application/json',
                         data: { idPanel: panelId, inicial: true },
