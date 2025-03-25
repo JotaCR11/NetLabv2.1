@@ -6,7 +6,7 @@
 }
 <input type="hidden" id="evaluacionId" name="evaluacionId" value="@evaluacionId" />
 <input type="hidden" id="IdEstablecimientoUsuario" name="IdEstablecimientoUsuario" value="@IdEstablecimientoUsuario" />
-
+<input type="hidden" id="tipoPeed" value="@ViewBag.tipoPeed" />
 
 <h2 class="text-primary">Configuración de Panel</h2>
 
@@ -108,7 +108,8 @@
                                         IdEvaluacion: $("#evaluacionId").val(),
                                         NroCodigo: $("#NroCodigo").val(),
                                         Ordenamiento: $("#OrdenamientoEnum").val(),
-                                        RutaArchivo: $("#hddRutaArchivo").val()
+                                        RutaArchivo: $("#hddRutaArchivo").val(),
+                                        tipoPeed: $("#tipoPeed").val()
                                     },
                                     success: function (response) {
                                         $("#divpaneles").html(response);
@@ -205,8 +206,13 @@
                     });
                     break;
                 case 24020:
+                    var tipoPeed = $("#tipoPeed").val();
+                    var controlador = 'ObtenerMaterialesbaciloscopiaSoloLectura';
+                    if (tipoPeed == 8) {
+                        controlador = 'ObtenerMaterialesGenexpertRifSoloLectura'
+                    }
                     $.ajax({
-                        url: URL_BASE + "PEED/ObtenerMaterialesbaciloscopiaSoloLectura",
+                        url: URL_BASE + "PEED/" + controlador,
                         type: 'GET',
                         contentType: 'application/json',
                         data: { idPanel: panelId, inicial: true },

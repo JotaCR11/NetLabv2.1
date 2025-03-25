@@ -36,7 +36,7 @@
                             <a class="btn fa fa-eye verpaneles" href="" title="Ver Paneles" data-evaluacionid="@item.IdEvaluacion"></a>
                         </td>
                         <td>
-                            @Html.ActionLink(" ", "Panel", "PEED", new { idEvaluacion = item.IdEvaluacion, idEstablecimientoEvaluador = item.IdLaboratorioEvaluador }, new { @class = "btn fa fa-plus-circle agregarpanellink", @title = "Agregar Panel" })
+                            @Html.ActionLink(" ", "Panel", "PEED", new { idEvaluacion = item.IdEvaluacion, idEstablecimientoEvaluador = item.IdLaboratorioEvaluador, tipoPeed = item.tipoPeed }, new { @class = "btn fa fa-plus-circle agregarpanellink", @title = "Agregar Panel" })
                         </td>
                     </tr>
                 }

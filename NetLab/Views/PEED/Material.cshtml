@@ -10,6 +10,7 @@
 <input type="hidden" id="IdEstablecimientoUsuario" name="IdEstablecimientoUsuario" value="@IdEstablecimientoUsuario" />
 <input type="hidden" id="versionpanel" name="versionpanel" value="@ViewBag.Version" />
 <input type="hidden" id="nuevaversion" name="nuevaversion" value="@nuevaversion" />
+<input type="hidden" id="tipoPeed" name="tipoPeed" value="@ViewBag.tipoPeed" />
 
 <div class="hidden" style="padding-top:10px;padding-bottom:10px;">
     <h2 class="text-primary">Laboratorios</h2>
@@ -91,7 +92,14 @@
                     ObtenerMaterialesRam(true);
                     break;
                 case 24020:
-                    ObtenerMaterialesBaciloscopia(true);
+                    var tipoPeed = $('#tipoPeed').val();
+                    if (tipoPeed == 8) {
+                        ObtenerMaterialesGenexpertRif(true);
+                    }
+                    else {
+                        ObtenerMaterialesBaciloscopia(true);
+                    }
+                    
                     break;
                 case 12345: //cambiar idestablecimeinto (igual en el controller):
                     ObtenerMaterialesDengue(true);
@@ -119,7 +127,13 @@
                         ObtenerMaterialesRam(true);
                         break;
                     case 24020:
-                        ObtenerMaterialesBaciloscopia(true);
+                        var tipoPeed = $('#tipoPeed').val();
+                        if (tipoPeed == 8) {
+                            ObtenerMaterialesGenexpertRif(true);
+                        }
+                        else {
+                            ObtenerMaterialesBaciloscopia(true);
+                        }
                         break;
                     case 12345: //cambiar idestablecimeinto (igual en el controller):
                         ObtenerMaterialesDengue(true);
@@ -1416,5 +1430,131 @@
             });
         }
         //Leptospirosis - fin
+
+        //GenexpertRif - inicio
+        function ObtenerMaterialesGenexpertRif(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerMaterialesGenexpertRif",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
+                success: function (response) {
+                    debugger;
+                    $("#divmateriales").html(response);
+                    if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
+                        EditarPrimerMaterialGenexpertRif();
+                    }
+                    CargarEditarMaterialGenexpertRif();
+                }
+            });
+        }
+
+        function EditarPrimerMaterialGenexpertRif() {
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterialGenexpertRif",
+                type: "GET",
+                cache: false,
+                data: { idPanel: $("#panelId").val(), version: $("#versionpanel").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialGenexpertRif();
+                    CancelarCrearMaterialGenexpertRif();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function CargarEditarMaterialGenexpertRif() {
+            $(".editarmaterial").click(function (e) {
+                e.preventDefault();
+                EditarMaterialGenexpertRif($(this).data("materialid"));
+            });
+        }
+
+        function AgregarMaterialGenexpertRif() {
+            debugger;
+            $("#btnGuardarMaterialGenexpertRif").click(function (e) {
+                e.preventDefault();
+                debugger;
+                var mt = document.getElementById('MycTub');
+                var MycTub = mt.options[mt.selectedIndex].text;
+                var nv = document.getElementById('Nivel');
+                var Nivel = (nv.value != '') ? nv.options[nv.selectedIndex].text : '';
+                var rs = document.getElementById('resistencia');
+                var resistencia = (rs.value != '') ? rs.options[rs.selectedIndex].text : '';
+
+                $.ajax({
+                    url: "/PEED/EditarMaterialGenexpertRif",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        IdMaterialGenexpertRif: $("#idmaterialeditar").val(),
+                        IdPanel: $("#panelId").val(),
+                        MycobacteriumTuberculosis: MycTub,
+                        NivelDetectado: Nivel,
+                        Resistencia: resistencia,
+                        Orden: $("#indxmaterialeditar").val()
+                    },
+                    success: function (response) {
+                        $("#divmateriales").html(response);
+                        $("#divindex").show();
+                        CargarEditarMaterialGenexpertRif();
+                        $("#diveditarmaterial").hide();
+                        EditarSiguienteMaterialGenexpertRif($("#idmaterialeditar").val());
+                        return false;
+                    }
+                });
+            });
+        }
+
+        function EditarSiguienteMaterialGenexpertRif(idmaterial) {
+            debugger;
+            $.ajax({
+                url: "/PEED/CargarSiguienteEditarMaterialGenexpertRif",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial, version: $("#versionpanel").val() },
+                success: function (response) {
+                    if (response == 0 || response == "0") {
+                        ScrollearHastaArriba();
+                    } else {
+                        $("#diveditarmaterial").html(response);
+                        $("#diveditarmaterial").show();
+                        AgregarMaterialGenexpertRif();
+                        CancelarCrearMaterialGenexpertRif();
+                        ScrollearHastaArriba();
+                    }
+                }
+            });
+        }
+
+        function EditarMaterialGenexpertRif(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarEditarMaterialGenexpertRif",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial, version: $("#versionpanel").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialGenexpertRif();
+                    CancelarCrearMaterialGenexpertRif();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function CancelarCrearMaterialGenexpertRif() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                EditarMaterialGenexpertRif($(this).data("materialid"), 1);
+                ScrollearHastaArriba();
+            });
+        }
+        //GenexpertRif - fin
+
     </script>
 }
