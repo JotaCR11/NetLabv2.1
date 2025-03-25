@@ -262,6 +262,8 @@ namespace Core.Modelo
             //    }
             //    set { }
             //}
+            [Ignore]
+            public int tipoPeed { get; set; }
         }
 
         [PrimaryKey("IdEvaluacion", AutoIncrement = true)]
@@ -289,6 +291,7 @@ namespace Core.Modelo
             public int Version { get; set; }
             public string NombreIngles { get; set; }
             public bool EsInternacional { get; set; }
+            public int tipoPeed { get; set; }
             [Ignore]
             public string EstadoString
             {
@@ -852,9 +855,8 @@ namespace Core.Modelo
             public List<VMPEED.Antibiotico> ListaAntibioticoEvaluador { get; set; }
         }
 
-        [PrimaryKey("IdMaterialBk", AutoIncrement = true)]
-
         #region Baciloscopia
+        [PrimaryKey("IdMaterialBk", AutoIncrement = true)]
         public class PEEDMaterialBaciloscopia : PEEDBase
         {
             public int IdMaterialBk { get; set; }
@@ -1126,6 +1128,102 @@ namespace Core.Modelo
 
             [Ignore]
             public PEEDResultadoCabeceraLeptospirosis PEEDResultadoCabeceraLeptospirosis { get; set; }
+        }
+        #endregion
+
+        #region GenexpertRif
+        [PrimaryKey("IdMaterialGenexpertRif", AutoIncrement = true)]
+        public class PEEDMaterialGenexpertRif : PEEDBase
+        {
+            public int IdMaterialGenexpertRif { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
+            public PEEDPanel Panel { get; set; }
+            [ForeignKey("IdPanel")]
+            public int IdPanel { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string MycobacteriumTuberculosis { get; set; }
+            public string NivelDetectado { get; set; }
+            public string Resistencia { get; set; }
+            public int Estado { get; set; }
+            [Ignore]
+            public int Version { get; set; }
+        }
+
+        [PrimaryKey("IdPanelLaboratorioMaterialGenexpertRif", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioMaterialGenexpertRif : PEEDBase
+        {
+            public int IdPanelLaboratorioMaterialGenexpertRif { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            //Material Evaluador - para obtener la relacion entre evaluador y evaluado
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterialGenexpertRif", ReferenceMemberName = "IdMaterialGenexpertRif")]
+            public PEEDMaterialGenexpertRif MaterialEvaluador { get; set; }
+            [ForeignKey("IdMaterialGenexpertRif")]
+            public int IdMaterialGenexpertRif { get; set; }
+
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string MycobacteriumTuberculosisEvaluado { get; set; }
+            public string NivelDetectadoEvaluado { get; set; }
+            public string ResistenciaEvaluado { get; set; }
+            public DateTime? FechaRegistroEvaluado { get; set; }
+            public int UsuarioRegistroEvaluado { get; set; }
+            [Ignore]
+            public int IdPanel { get; set; }
+        }
+        [PrimaryKey("IdCabeceraGenexpertRif", AutoIncrement = true)]
+        public class PEEDResultadoCabeceraGenexpertRif : PEEDBase
+        {
+            public int IdCabeceraGenexpertRif { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            public string LaboratorioEvaluado { get; set; }
+            public string PanelCodigo { get; set; }
+            public string LaboratorioEvaluadoCodigo { get; set; }
+            public string FechaRecepcion { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            public string ConcordanciaFinalMycobacteriumTuberculosis { get; set; }
+            public string ConcordanciaFinalNivelDetectado { get; set; }
+            public string ConcordanciaFinalResistencia { get; set; }
+            public int Estado { get; set; }
+            [Ignore]
+            public List<PEEDResultadosListaGenexpertRif> Lista { get; set; }
+            public PEEDResultadoCabeceraGenexpertRif()
+            {
+                Lista = new List<PEEDResultadosListaGenexpertRif>();
+            }
+        }
+        [PrimaryKey("IdLista", AutoIncrement = true)]
+        public class PEEDResultadosListaGenexpertRif
+        {
+            public int IdLista { get; set; }
+            public int IdCabeceraGenexpertRif { get; set; }
+            public int IdPeedPanelLaboratorio { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string MycobacteriumTuberculosisEvaluado { get; set; }
+            public string NivelDetectadoEvaluado { get; set; }
+            public string ResistenciaEvaluado { get; set; }
+            public string MycobacteriumTuberculosisEvaluador { get; set; }
+            public string NivelDetectadoEvaluador { get; set; }
+            public string ResistenciaEvaluador { get; set; }
+            public string ConcordanciaMycobacteriumTuberculosis { get; set; }
+            public string ConcordanciaNivelDetectado { get; set; }
+            public string ConcordanciaResistencia { get; set; }
+            public int Estado { get; set; }
+
+            [Reference(ReferenceType.Foreign, ColumnName = "IdCabeceraGenexpertRif", ReferenceMemberName = "IdCabeceraGenexpertRif")]
+
+            [Ignore]
+            public PEEDResultadoCabeceraGenexpertRif PEEDResultadoCabeceraGenexpertRif { get; set; }
         }
         #endregion
     }
@@ -1430,6 +1528,8 @@ namespace Core.Modelo
             public DateTime? FechaInicioRegistro { get; set; }
             public DateTime? FechaFinRegistro { get; set; }
             public int Version { get; set; }
+            [Ignore]
+            public int tipoPeed { get; set; }
         }
 
         public class PEEDCOVIDOtrosDatos
@@ -1808,6 +1908,35 @@ namespace Core.Modelo
             public string ResultadoEvaluador { get; set; }
             public decimal concordanciaObsMicroscopica { get; set; }
             public decimal concordanciaResultado { get; set; }
+        }
+        #endregion
+
+        #region GenexpertRif
+        public class PEEDConcordanciaGenexpertRif
+        {
+            public string LaboratorioEvaluadoCodigo { get; set; }
+            public string LaboratorioEvaluado { get; set; }
+            public decimal MycobacteriumTuberculosis { get; set; }//Concordancia en Resultado
+            public decimal NivelDetectado { get; set; }//Concordancia en Resultado
+            public decimal Resistencia { get; set; }//Concordancia en Resultado
+            public string FechaRecepcion { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            public string FechaRegistroResultadosEvaluado { get; set; }
+            public string PanelCodigo { get; set; }
+
+        }
+        public class PEEDResultadosGenexpertRif
+        {
+            public string NroCodigo { get; set; }
+            public string MycobacteriumTuberculosisEvaluado { get; set; }
+            public string MycobacteriumTuberculosisEvaluador { get; set; }
+            public string NivelDetectadoEvaluado { get; set; }
+            public string NivelDetectadoEvaluador { get; set; }
+            public string ResistenciaEvaluado { get; set; }
+            public string ResistenciaEvaluador { get; set; }
+            public decimal concordanciaMycobacteriumTuberculosis { get; set; }
+            public decimal concordanciaNivelDetectado { get; set; }
+            public decimal concordanciaResistencia { get; set; }
         }
         #endregion
     }

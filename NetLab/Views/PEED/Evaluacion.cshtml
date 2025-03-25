@@ -4,7 +4,7 @@
 }
 
 <h2 class="text-primary">Configuración de Evaluación</h2>
-
+<input type="hidden" id="tipoPeed" value="@ViewBag.tipoPeed" />
 <div id="divindex">
     <fieldset class="default">
         <legend class="default">
@@ -97,7 +97,8 @@
                             //Ordenamiento: $("#Ordenamiento").val(),
                             IdEnfermedad: $("#EnfermedadId").val(),
                             NombreIngles: $("#NombreIngles").val(),
-                            EsInternacional: $("#esInternacional").is(":checked")
+                            EsInternacional: $("#esInternacional").is(":checked"),
+                            tipoPeed: $("#tipoPeed").val()
                         },
                         success: function (response) {
                             console.log("2: ", new Date());

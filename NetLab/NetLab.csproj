@@ -5908,6 +5908,7 @@
     <Content Include="Views\GestionPersonal\Personal\_GradoInstruccion.cshtml" />
     <Content Include="Views\MuestrasOdkCollect\Index.cshtml" />
     <Content Include="Views\PEED\Baciloscopia\Header.html" />
+    <Content Include="Views\PEED\GenexpertRIF\Header.html" />
     <Content Include="Views\PEED\RAM\Header.html" />
     <Content Include="Views\ProcesoDesatendido\RegistroPacientes.cshtml" />
     <Content Include="Views\ProtocoloLaboratorio\Protocolo.cshtml" />
@@ -6527,6 +6528,15 @@
     <Content Include="Views\PEED\Baciloscopia\_MaterialBaciloscopia_SoloLectura.cshtml" />
     <Content Include="Views\PEED\Baciloscopia\_ReporteConstanciaBaciloscopia.cshtml" />
     <Content Include="Views\RecepcionRomIns\RecepcionAdicional.cshtml" />
+    <Content Include="Views\PEED\GenexpertRIF\_MaterialesGenexpertRif.cshtml" />
+    <Content Include="Views\PEED\GenexpertRIF\_Editar_Material_GenexpertRif.cshtml" />
+    <Content Include="Views\PEED\GenexpertRIF\_Evaluaciones_Registradas_GenexpertRif.cshtml" />
+    <Content Include="Views\PEED\GenexpertRIF\_Materiales_Evaluado_GenexpertRif.cshtml" />
+    <Content Include="Views\PEED\GenexpertRIF\_Editar_Material_Evaluado_GenexpertRif.cshtml" />
+    <Content Include="Views\PEED\GenexpertRIF\ReporteResultadoGenexpertRif.cshtml" />
+    <Content Include="Views\PEED\GenexpertRIF\_MaterialGenexpertRif_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\GenexpertRIF\_ReporteConstanciaGenexpertRif.cshtml" />
+    <Content Include="Views\PEED\GenexpertRIF\IngresarResultadosGenexpertRif.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

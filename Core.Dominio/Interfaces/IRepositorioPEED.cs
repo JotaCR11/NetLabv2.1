@@ -192,5 +192,24 @@ namespace Core.Dominio.Interfaces
         void FinalizarPanelEvaluadoLeptospirosis(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
         PEEDResultadoCabeceraLeptospirosis ObtenerResultadosLeptospirosis(int idPanelLaboratorio);
         #endregion
+
+        #region GenexpertRif
+        List<PEEDMaterialGenexpertRif> ObtenerMaterialesGenexpertRif(int idPanel);
+        List<PEEDMaterialGenexpertRif> ObtenerMaterialesGenexpertRif(int idPanel, string nroCodigo);
+        PEEDMaterialGenexpertRif ObtenerPrimerMaterialGenexpertRif(int idPanel);
+        void EditarMaterialGenexpertRif(PEEDMaterialGenexpertRif model);
+        PEEDMaterialGenexpertRif ObtenerSiguienteMaterialGenexpertRifPorIdAnterior(int idMaterial);
+        PEEDMaterialGenexpertRif ObtenerMaterialGenexpertRifPorId(int idMaterial);
+        void AsignarLaboratorioAPanelGenexpertRif(VMPEED.PEEDPanelLaboratorioVM panelLab);
+        List<PEEDPanelLaboratorioMaterialGenexpertRif> ObtenerMaterialesEvaluadoGenexpertRif(int idPanelLaboratorio);
+        List<PEEDPanelLaboratorioMaterialGenexpertRif> ObtenerMaterialesEvaluadoGenexpertRif(int idPanelLaboratorio, string nroCodigo);
+        PEEDPanelLaboratorioMaterialGenexpertRif ObtenerPrimerMaterialEvaluadoGenexpertRif(int idPanelLaboratorio);
+        void EditarMaterialEvaluadoGenexpertRif(PEEDPanelLaboratorioMaterialGenexpertRif material);
+        PEEDPanelLaboratorioMaterialGenexpertRif ObtenerMaterialEvaluadoGenexpertRifPorId(int idPanelLaboratorioMaterial);
+        bool VerificarIngresoResultadosEvaluadoGenexpertRif(int idPanel);
+        PEEDPanelLaboratorioMaterialGenexpertRif ObtenerSiguienteMaterialGenexpertRifPorIdAnteriorEvaluado(int idMaterial);
+        void FinalizarPanelEvaluadoGenexpertRif(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
+        PEEDResultadoCabeceraGenexpertRif ObtenerResultadosPanelGenexpertRif(int idPanelLaboratorio);
+        #endregion
     }
 }

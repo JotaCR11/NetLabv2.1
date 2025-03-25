@@ -273,20 +273,40 @@ namespace Core.Dominio.Repositorios
                         db.InsertBatch(material);
                         break;
                     case 24020:
-                        List<PEEDMaterialBaciloscopia> materialesBk = new List<PEEDMaterialBaciloscopia>();
-                        //
-                        for (int i = 1; i < 6; i++)
+                        if (panel.tipoPeed == 8)
                         {
-                            materialesBk.Add(new PEEDMaterialBaciloscopia
+                            List<PEEDMaterialGenexpertRif> materialesGenexpertRif = new List<PEEDMaterialGenexpertRif>();
+                            //
+                            for (int i = 1; i < 6; i++)
                             {
-                                IdPanel = panel.IdPanel,
-                                NroCodigo = $"PEED-BK-{i:00}",
-                                FechaRegistro = panel.FechaRegistro,
-                                UsuarioRegistro = panel.UsuarioRegistro,
-                                Orden = i
-                            });
+                                materialesGenexpertRif.Add(new PEEDMaterialGenexpertRif
+                                {
+                                    IdPanel = panel.IdPanel,
+                                    NroCodigo = $"PEED-GRIF-{i:00}",
+                                    FechaRegistro = panel.FechaRegistro,
+                                    UsuarioRegistro = panel.UsuarioRegistro,
+                                    Orden = i
+                                });
+                            }
+                            db.InsertBatch(materialesGenexpertRif);
                         }
-                        db.InsertBatch(materialesBk);
+                        else
+                        {
+                            List<PEEDMaterialBaciloscopia> materialesBk = new List<PEEDMaterialBaciloscopia>();
+                            //
+                            for (int i = 1; i < 6; i++)
+                            {
+                                materialesBk.Add(new PEEDMaterialBaciloscopia
+                                {
+                                    IdPanel = panel.IdPanel,
+                                    NroCodigo = $"PEED-BK-{i:00}",
+                                    FechaRegistro = panel.FechaRegistro,
+                                    UsuarioRegistro = panel.UsuarioRegistro,
+                                    Orden = i
+                                });
+                            }
+                            db.InsertBatch(materialesBk);
+                        }
                         break;
                     case 12345:
                         List<PEEDMaterialLeptospirosis> materialesLeptospirosis = new List<PEEDMaterialLeptospirosis>();
@@ -608,6 +628,20 @@ namespace Core.Dominio.Repositorios
                                                   .Include(x => x.Panel.Evaluacion)
                                                   .Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
                                                   .Where(x => (tipopeec == 7 && x.Panel.Evaluacion.IdEnfermedad == 1005634))
+                                                  //.OrderByDescending(x => x.IdPanelLaboratorio)
+                                                  .OrderByDescending(x => x.Panel.IdEvaluacion)
+                                                  .OrderByDescending(x => x.IdPanel).ToList();
+
+                    return query5;
+                }
+                else if (tipopeec == 8) //GenexpertRif
+                {
+                    var query5 = db.Query<PEEDPanelLaboratorio>()
+                                                  .Include(x => x.LaboratorioEvaluado)
+                                                  .Include(x => x.Panel)
+                                                  .Include(x => x.Panel.Evaluacion)
+                                                  .Where(x => x.Estado == 1 && x.Panel.EstadoEvaluacion == EstadoEvaluacion.Finalizado)
+                                                  .Where(x => (tipopeec == 8 && x.Panel.Evaluacion.IdEnfermedad == 1005634))
                                                   //.OrderByDescending(x => x.IdPanelLaboratorio)
                                                   .OrderByDescending(x => x.Panel.IdEvaluacion)
                                                   .OrderByDescending(x => x.IdPanel).ToList();
@@ -4714,6 +4748,360 @@ namespace Core.Dominio.Repositorios
             return rrcabecera;
         }
 
+        #endregion
+
+        #region GenexpertRif
+        public List<PEEDMaterialGenexpertRif> ObtenerMaterialesGenexpertRif(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMaterialGenexpertRif>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel).ToList();
+            }
+        }
+        public List<PEEDMaterialGenexpertRif> ObtenerMaterialesGenexpertRif(int idPanel, string nroCodigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDMaterialGenexpertRif>().Include(x => x.Panel).Where(x => x.IdPanel == idPanel && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
+            }
+        }
+        public PEEDMaterialGenexpertRif ObtenerPrimerMaterialGenexpertRif(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Single<PEEDMaterialGenexpertRif>(" where IdPanel = @0 and orden = @1", idPanel, 1);
+            }
+        }
+        public void EditarMaterialGenexpertRif(PEEDMaterialGenexpertRif material)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var dbmaterial = db.SingleById<PEEDMaterialGenexpertRif>(material.IdMaterialGenexpertRif);
+                dbmaterial.MycobacteriumTuberculosis = material.MycobacteriumTuberculosis;
+                dbmaterial.NivelDetectado = material.NivelDetectado;
+                dbmaterial.Resistencia = material.Resistencia;
+                db.Update(dbmaterial);
+            }
+        }
+        public PEEDMaterialGenexpertRif ObtenerMaterialGenexpertRifPorId(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var material = db.SingleById<PEEDMaterialGenexpertRif>(idMaterial);
+                return material;
+            }
+        }
+        public PEEDMaterialGenexpertRif ObtenerSiguienteMaterialGenexpertRifPorIdAnterior(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var ultimoMaterial = db.SingleById<PEEDMaterialGenexpertRif>(idMaterial);
+                if (ultimoMaterial.Orden == 5)
+                {
+                    return new PEEDMaterialGenexpertRif();
+                }
+
+                int nuevoOrden = ultimoMaterial.Orden + 1;
+
+                return db.Single<PEEDMaterialGenexpertRif>(" where idPanel = @0 and orden = @1", ultimoMaterial.IdPanel, nuevoOrden);
+            }
+        }
+
+        public void AsignarLaboratorioAPanelGenexpertRif(VMPEED.PEEDPanelLaboratorioVM panelLab)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var panel = db.Query<PEEDPanel>().Where(x => x.NroCodigo.ToLower().Trim() == panelLab.NroCodigo.ToLower().Trim() && x.Ordenamiento == panelLab.Ordenamiento && x.Estado == 1).FirstOrDefault();
+                var nuevoPanelLab = new PEEDPanelLaboratorio
+                {
+                    IdLaboratorioEvaluado = panelLab.IdLaboratorioEvaluado,
+                    IdPanel = panel.IdPanel,
+                    UsuarioRegistro = panelLab.UsuarioRegistro,
+                    FechaRegistro = DateTime.Now,
+                    Estado = 1,
+                    EstadoEvaluacion = EstadoEvaluacion.Registrado,
+                    Version = panelLab.Version
+                };
+
+                db.Insert(nuevoPanelLab);
+                List<PEEDMaterialGenexpertRif> materialesEvaluador = new List<PEEDMaterialGenexpertRif>();
+                materialesEvaluador = db.Query<PEEDMaterialGenexpertRif>().Where(x => x.IdPanel == nuevoPanelLab.IdPanel).ToList();
+                List<PEEDPanelLaboratorioMaterialGenexpertRif> materialesGenexpertRif = new List<PEEDPanelLaboratorioMaterialGenexpertRif>();
+                for (int i = 1; i < 6; i++)
+                {
+                    materialesGenexpertRif.Add(new PEEDPanelLaboratorioMaterialGenexpertRif
+                    {
+                        IdPanelLaboratorio = nuevoPanelLab.IdPanelLaboratorio,
+                        IdMaterialGenexpertRif = materialesEvaluador.Any(x => x.Orden == i) ? materialesEvaluador.First(x => x.Orden == i).IdMaterialGenexpertRif : 0,
+                        NroCodigo = $"PEED-GRIF-{i:00}",
+                        FechaRegistro = nuevoPanelLab.FechaRegistro,
+                        UsuarioRegistro = nuevoPanelLab.UsuarioRegistro,
+                        Orden = i
+                    });
+                }
+
+                db.InsertBatch(materialesGenexpertRif);
+            }
+        }
+        public List<PEEDPanelLaboratorioMaterialGenexpertRif> ObtenerMaterialesEvaluadoGenexpertRif(int idPanelLaboratorio)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorioMaterialGenexpertRif>().Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+            }
+        }
+        public List<PEEDPanelLaboratorioMaterialGenexpertRif> ObtenerMaterialesEvaluadoGenexpertRif(int idPanelLaboratorio, string nroCodigo)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorioMaterialGenexpertRif>().Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.NroCodigo.ToLower().Contains(nroCodigo.ToLower())).ToList();
+            }
+        }
+        public PEEDPanelLaboratorioMaterialGenexpertRif ObtenerPrimerMaterialEvaluadoGenexpertRif(int idPanelLaboratorio)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Single<PEEDPanelLaboratorioMaterialGenexpertRif>(" where IdPanelLaboratorio = @0 and orden = @1", idPanelLaboratorio, 1);
+            }
+        }
+        public void EditarMaterialEvaluadoGenexpertRif(PEEDPanelLaboratorioMaterialGenexpertRif material)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var dbmaterial = db.SingleById<PEEDPanelLaboratorioMaterialGenexpertRif>(material.IdPanelLaboratorioMaterialGenexpertRif);
+                dbmaterial.MycobacteriumTuberculosisEvaluado = material.MycobacteriumTuberculosisEvaluado;
+                dbmaterial.NivelDetectadoEvaluado = material.NivelDetectadoEvaluado;
+                dbmaterial.ResistenciaEvaluado = material.ResistenciaEvaluado;
+                db.Update(dbmaterial);
+            }
+        }
+        public PEEDPanelLaboratorioMaterialGenexpertRif ObtenerMaterialEvaluadoGenexpertRifPorId(int idPanelLaboratorioMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                return db.Query<PEEDPanelLaboratorioMaterialGenexpertRif>()
+                    .Include(x => x.MaterialEvaluador)
+                    .Where(x => x.IdPanelLaboratorioMaterialGenexpertRif == idPanelLaboratorioMaterial).FirstOrDefault();
+            }
+        }
+        public bool VerificarIngresoResultadosEvaluadoGenexpertRif(int idPanel)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var materiales = db.Fetch<PEEDPanelLaboratorioMaterialGenexpertRif>(" where IdPanelLaboratorio = @0 and MycobacteriumTuberculosisEvaluado is null", idPanel);
+                return materiales.Any();
+            }
+        }
+        public PEEDPanelLaboratorioMaterialGenexpertRif ObtenerSiguienteMaterialGenexpertRifPorIdAnteriorEvaluado(int idMaterial)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var ultimoMaterial = db.SingleById<PEEDPanelLaboratorioMaterialGenexpertRif>(idMaterial);
+                if (ultimoMaterial.Orden == 5)
+                {
+                    return new PEEDPanelLaboratorioMaterialGenexpertRif();
+                }
+
+                int nuevoOrden = ultimoMaterial.Orden + 1;
+
+                return db.Single<PEEDPanelLaboratorioMaterialGenexpertRif>(" where IdPanelLaboratorio = @0 and orden = @1", ultimoMaterial.IdPanelLaboratorio, nuevoOrden);
+            }
+        }
+        public void FinalizarPanelEvaluadoGenexpertRif(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null)
+        {
+            using (var db = DBContext.GetInstance())
+            {
+                var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
+                item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
+
+                item.FechaFinalizacion = fecharecepcionpanel ?? DateTime.Now;
+                item.UsuarioFinalizacion = usuarioFinalizacion;
+                item.Analista = analista;
+                item.ResponsableLabDiagnostico = resp1;
+                item.ResponsableLabReferenciaRegional = resp2;
+                item.Concordancia = ObtenerPorcentajeConcordanciaGenexpertRif(IdPanelLaboratorio);
+                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion, x.Plataforma, x.PSemiAutomatica, x.KitExtraccion, x.KitAmplificador, x.Analista, x.ResponsableLabDiagnostico, x.ResponsableLabReferenciaRegional, x.Concordancia, x.OtrosEquipo, x.OtrosExtractor, x.OtrosKitAmplificacion, x.OtrosKitExtraccion, x.OtrosTermociclador });
+            }
+        }
+        private decimal ObtenerPorcentajeConcordanciaGenexpertRif(int idPanelLaboratorio)
+        {
+            var materiales = new List<PEEDPanelLaboratorioMaterialGenexpertRif>();
+            using (var db = DBContext.GetInstance())
+            {
+                materiales = db.Query<PEEDPanelLaboratorioMaterialGenexpertRif>().Include(x => x.MaterialEvaluador).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+            }
+
+            var valorPorcentajeConcordancia = 100 / (materiales.Count * 3);
+            decimal PorcentajeConcordancia = 0;
+
+            materiales.ForEach(material =>
+            {
+                if (material.MycobacteriumTuberculosisEvaluado == material.MaterialEvaluador.MycobacteriumTuberculosis)
+                {
+                    PorcentajeConcordancia = PorcentajeConcordancia + valorPorcentajeConcordancia;
+                }
+                if (material.NivelDetectadoEvaluado == material.MaterialEvaluador.NivelDetectado)
+                {
+                    PorcentajeConcordancia = PorcentajeConcordancia + valorPorcentajeConcordancia;
+                }
+                if (material.ResistenciaEvaluado == material.MaterialEvaluador.Resistencia)
+                {
+                    PorcentajeConcordancia = PorcentajeConcordancia + valorPorcentajeConcordancia;
+                }
+            });
+
+            PorcentajeConcordancia = Math.Round(PorcentajeConcordancia, 2);
+
+            return PorcentajeConcordancia;
+        }
+        public PEEDResultadoCabeceraGenexpertRif ObtenerResultadosGenexpertRif(int idPanelLaboratorio)
+        {
+            var resultado = new PEEDResultadoCabeceraGenexpertRif();
+            var panelLaboratorio = new PEEDPanelLaboratorio();
+            using (var db = DBContext.GetInstance())
+            {
+                panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+                var items = db.Fetch<PEEDResultadoCabeceraGenexpertRif>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1);
+
+                //si existe, retornar esos valores
+                if (items.Any())
+                {
+                    resultado = items.First();
+                    resultado.Lista = db.Fetch<PEEDResultadosListaGenexpertRif>().Where(x => x.IdCabeceraGenexpertRif == resultado.IdCabeceraGenexpertRif && x.Estado == 1).ToList();
+
+                }
+            }
+
+            if (resultado.IdPanelLaboratorio == 0)
+            {
+                var tuple = ObtenerResultadosPanelGenexpertRif(idPanelLaboratorio);
+                resultado = RegistrarResultadosGenexpertRifReporte(idPanelLaboratorio, tuple);
+            }
+
+            return resultado;
+        }
+
+        public Tuple<VM.PEEDConcordanciaGenexpertRif, List<VM.PEEDResultadosGenexpertRif>, List<PEEDPanelLaboratorioMaterialGenexpertRif>> ObtenerResultadosPanelGenexpertRif(int idPanelLaboratorio)
+        {
+            var materiales = new List<PEEDPanelLaboratorioMaterialGenexpertRif>();
+            var resultados = new List<VM.PEEDResultadosGenexpertRif>();
+            string labEvaluado = string.Empty;
+            string labEvaluadoCodigo = string.Empty;
+            DateTime? fechafinalizacionPanel = null;
+            DateTime? fechafinalizacionPanelLab = null;
+            DateTime? fecharegistroresultadosPanelLab = null;
+            DateTime? fecharrecepcionPanelLab = null;
+            string codigoPanel = string.Empty;
+            string analista = string.Empty;
+            string resp1 = string.Empty;
+            string resp2 = string.Empty;
+            string strevaluacion = string.Empty;
+
+            using (var db = DBContext.GetInstance())
+            {
+                var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+
+                var panelalboratoriorecepcion = db.Query<PEEDPanelLaboratorioRecepcion>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+
+                var evaluacion = db.Query<PEEDEvaluacion>()
+                        .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
+                labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;
+                labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
+
+                materiales = db.Query<PEEDPanelLaboratorioMaterialGenexpertRif>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+
+                fechafinalizacionPanelLab = panelalboratoriorecepcion == null ? (DateTime?)null : panelalboratoriorecepcion.FechaRecepcion;//panelLaboratorio.FechaFinalizacion;
+                fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
+                codigoPanel = panelLaboratorio.Panel.NroCodigo;
+                analista = panelLaboratorio.Analista;
+                resp1 = panelLaboratorio.ResponsableLabDiagnostico;
+                resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
+                fecharegistroresultadosPanelLab = panelLaboratorio.FechaFinalizacion;//.FechaFinRegistro;
+                strevaluacion = evaluacion.Nombre;
+                //fecharrecepcionPanelLab = panelalboratoriorecepcion.FechaRecepcion;//Error no existe el campo
+                materiales.ForEach(material =>
+                {
+                    var item = new VM.PEEDResultadosGenexpertRif
+                    {
+                        NroCodigo = material.NroCodigo,
+                        MycobacteriumTuberculosisEvaluado = material.MycobacteriumTuberculosisEvaluado,
+                        MycobacteriumTuberculosisEvaluador = material.MaterialEvaluador.MycobacteriumTuberculosis,
+                        NivelDetectadoEvaluado = material.NivelDetectadoEvaluado,
+                        NivelDetectadoEvaluador = material.MaterialEvaluador.NivelDetectado,
+                        ResistenciaEvaluado = material.ResistenciaEvaluado,
+                        ResistenciaEvaluador = material.MaterialEvaluador.Resistencia,
+                        concordanciaMycobacteriumTuberculosis = (material.MycobacteriumTuberculosisEvaluado == material.MaterialEvaluador.MycobacteriumTuberculosis) ? 100 : 0,
+                        concordanciaNivelDetectado = (material.NivelDetectadoEvaluado == material.MaterialEvaluador.NivelDetectado) ? 100 : 0,
+                        concordanciaResistencia = (material.ResistenciaEvaluado == material.MaterialEvaluador.Resistencia) ? 100 : 0
+                    };
+                    resultados.Add(item);
+                });
+            }
+
+            //Concordancia
+            VM.PEEDConcordanciaGenexpertRif concordancia = new VM.PEEDConcordanciaGenexpertRif();
+            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;
+            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("dd/MM/yyyy") : string.Empty;
+            concordancia.PanelCodigo = codigoPanel;
+            concordancia.LaboratorioEvaluado = labEvaluado;
+            concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
+            concordancia.MycobacteriumTuberculosis = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaMycobacteriumTuberculosis)) / (resultados.Count * 3), 4);//70
+            concordancia.NivelDetectado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaNivelDetectado)) / (resultados.Count * 3), 4);//70
+            concordancia.Resistencia = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaResistencia)) / (resultados.Count * 3), 4);//70
+
+            return new Tuple<VM.PEEDConcordanciaGenexpertRif, List<VM.PEEDResultadosGenexpertRif>, List<PEEDPanelLaboratorioMaterialGenexpertRif>>(concordancia, resultados, materiales);
+        }
+
+        private PEEDResultadoCabeceraGenexpertRif RegistrarResultadosGenexpertRifReporte(int idPanelLaboratorio, Tuple<VM.PEEDConcordanciaGenexpertRif, List<VM.PEEDResultadosGenexpertRif>, List<PEEDPanelLaboratorioMaterialGenexpertRif>> model)
+        {
+            var lista = new List<PEEDResultadosListaGenexpertRif>();
+
+            var rrcabecera = new PEEDResultadoCabeceraGenexpertRif
+            {
+                IdPanelLaboratorio = idPanelLaboratorio,
+                LaboratorioEvaluado = model.Item1.LaboratorioEvaluado,
+                LaboratorioEvaluadoCodigo = model.Item1.LaboratorioEvaluadoCodigo,
+                FechaRecepcion = model.Item1.FechaRecepcion,
+                PanelCodigo = model.Item1.PanelCodigo,
+                FechaFinalizacionEvaluado = model.Item1.FechaFinalizacionEvaluado ?? DateTime.Now.ToShortDateString(),
+                Lista = lista,
+                ConcordanciaFinalMycobacteriumTuberculosis = string.Format("{0:0.##} %", model.Item1.MycobacteriumTuberculosis),
+                ConcordanciaFinalNivelDetectado = string.Format("{0:0.##} %", model.Item1.NivelDetectado),
+                ConcordanciaFinalResistencia = string.Format("{0:0.##} %", model.Item1.Resistencia),
+                Estado = 1
+            };
+
+            for (int i = 0; i < model.Item2.Count; i++)
+            {
+                var item2 = model.Item2[i];
+                var item3 = model.Item3[i];
+                lista.Add(new PEEDResultadosListaGenexpertRif
+                {
+                    Orden = i + 1,
+                    NroCodigo = item3.NroCodigo,
+                    MycobacteriumTuberculosisEvaluado = item2.MycobacteriumTuberculosisEvaluado,
+                    NivelDetectadoEvaluado = item2.NivelDetectadoEvaluado,
+                    ResistenciaEvaluado = item2.ResistenciaEvaluado,
+                    MycobacteriumTuberculosisEvaluador = item2.MycobacteriumTuberculosisEvaluador,
+                    NivelDetectadoEvaluador = item2.NivelDetectadoEvaluador,
+                    ResistenciaEvaluador = item2.ResistenciaEvaluador,
+                    ConcordanciaMycobacteriumTuberculosis = item2.concordanciaMycobacteriumTuberculosis.ToString(),
+                    ConcordanciaNivelDetectado = item2.concordanciaNivelDetectado.ToString(),
+                    ConcordanciaResistencia = item2.concordanciaResistencia.ToString(),
+                    Estado = 1
+                });
+            }
+
+            using (var db = DBContext.GetInstance())
+            {
+                db.Insert(rrcabecera);
+
+                lista.ForEach(item => { item.IdCabeceraGenexpertRif = rrcabecera.IdCabeceraGenexpertRif; item.Estado = 1; });
+                db.InsertBatch(lista);
+            }
+
+            return rrcabecera;
+        }
         #endregion
     }
 }

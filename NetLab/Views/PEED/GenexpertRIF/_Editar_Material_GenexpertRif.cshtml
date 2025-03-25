@@ -1,0 +1,173 @@
+﻿@using Core.Modelo;
+@model PEED.PEEDMaterialGenexpertRif
+
+<input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.IdMaterialGenexpertRif" />
+<input type="hidden" id="indxmaterialeditar" name="indxmaterialeditar" value="@Model.Orden" />
+<div style="clear:both;">
+    <fieldset class="default">
+        <legend class="default">
+            <span>Configurar Muestra - @Model.NroCodigo</span>
+        </legend>
+        <div>
+            <div class="row">
+                <div class="col-xs-12 col-md-4">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>MYCOBACTERIUM TUBERCULOSOS</span>
+                            </legend>
+                            <div>
+                                <div class="row">
+                                    <div class="col-xs-qw col-md-10">
+                                        <select class="Listas form-select" aria-label="Default select example" id="MycTub" onchange="MycTubChange();">
+                                            <option value="0">Mycobacterium Tuberculosis Detectado</option>
+                                            <option value="1">Mycobacterium Tuberculosis No Detectado</option>
+                                            <option value="2">Inválido</option>
+                                            <option value="3">Error</option>
+                                            <option value="4">Sin resultado</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>NIVEL DETECTADO</span>
+                            </legend>
+                            <div>
+                                <div class="row ListaOpcionesNivel">
+                                    <div class="col-xs-qw col-md-10">
+                                        <select class="Listas form-select" aria-label="Default select example" id="Nivel" onchange="NivelDetChange();">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>RESISTENCIA</span>
+                            </legend>
+                            <div>
+                                <div class="row ListaOpcionesResistencia">
+                                    <div class="col-xs-qw col-md-10">
+                                        <select class="Listas form-select" aria-label="Default select example" id="resistencia">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
+            </div>
+            <!--Botones-->
+            <div class="row" style="padding-top:5px;">
+                @*<div class="col-xs-12 col-md-10">
+                    <div class="row">*@
+
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" id="btnGuardarMaterialGenexpertRif" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
+
+                </div>
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.IdMaterialGenexpertRif" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
+                </div>
+                @*</div>
+                    </div>*@
+            </div>
+        </div>
+    </fieldset>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        $(".ListaOpcionesNivel").css("display", "none");
+        $(".ListaOpcionesResistencia").css("display", "none");
+        MycTubChange();
+        //NivelDetChange();
+    });
+
+    function MycTubChange() {
+        debugger;
+        var valor = $('#MycTub').val();
+        var contenido = '', contenido2 = '';
+        if (valor == 0) {
+            $(".ListaOpcionesNivel").css("display", "block");
+            $(".ListaOpcionesResistencia").css("display", "block");
+
+            contenido += '<option value="5">Muy bajo</option>';
+            contenido += '<option value="6">Bajo</option >';
+            contenido += '<option value="7">Medio</option>';
+            contenido += '<option value="8">Alto</option>';
+            contenido += '<option value="9">Trazas</option>';
+
+            contenido2 += '<option value="10">Resistencia a Rifampicina detectada</option>';
+            contenido2 += '<option value="11">Resistencia a Rifampicina no detectada</option >';
+            contenido2 += '<option value="12">Resistencia a Rifampicina Indeterminada</option>';
+        }
+        else {
+            $(".ListaOpcionesNivel").css("display", "none");
+            $(".ListaOpcionesResistencia").css("display", "none");
+        }
+
+        $('#Nivel').html(contenido);
+        $('#resistencia').html(contenido2);
+    }
+
+    function NivelDetChange() {
+        debugger;
+        var valor = $('#Nivel').val();
+        var contenido = '';
+        if (valor != 9) {
+            $(".ListaOpcionesResistencia").css("display", "block");
+
+            contenido += '<option value="10">Resistencia a Rifampicina detectada</option>';
+            contenido += '<option value="11">Resistencia a Rifampicina no detectada</option >';
+            contenido += '<option value="12">Resistencia a Rifampicina Indeterminada</option>';
+        }
+        else {
+            contenido += '<option value="13">Resistencia a Rifampicina Indeterminada</option>';
+        }
+
+        $('#resistencia').html(contenido);
+    }
+
+</script>
+
+<style type="text/css" media="all">
+    .Listas {
+        position: relative;
+        min-width: 200px;
+    }
+
+    select {
+        -webkit-appearance: none;
+        padding: 7px 40px 7px 12px;
+        width: 100%;
+        border: 1px solid #E8EAED;
+        border-radius: 5px;
+        background: white;
+        box-shadow: 0 1px 3px -2px #9098A9;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 16px;
+        transition: all 150ms ease;
+        color: #5A667F;
+    }
+
+    option {
+        color: #223254;
+    }
+</style>
