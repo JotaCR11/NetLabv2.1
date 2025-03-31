@@ -1,0 +1,152 @@
+﻿@using Core.Modelo
+@model PEED.PEEDResultadoCabeceraGenexpertRif
+@{
+    Layout = null;
+    ViewBag.Title = "Resultados Genexpert RIF";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <link href="~/Content/site.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Reporte de Resultados</title>
+    <link rel="stylesheet" type="text/css" href="~/Content/resultados.css" />
+</head>
+<body class="MarcaAgua">
+    <div class="row">
+        <table id="datos">
+            <tr>
+                <td>Laboratorio: </td>
+                <td>@Model.LaboratorioEvaluado</td>
+            </tr>
+            <tr>
+                <td>Fecha de Recepción: </td>
+                <td>@Model.FechaRecepcion</td>
+            </tr>
+            <tr>
+                <td>Código de Panel: </td>
+                <td>@Model.PanelCodigo</td>
+            </tr>
+            <tr>
+                <td>Fecha de Proceso: </td>
+                <td>@Model.FechaFinalizacionEvaluado</td>
+            </tr>
+        </table>
+    </div>
+    <div class="row">
+        <div class="clearboth">
+            <div class="table-responsive2 col-md-10 col-xs-12">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th colspan="3" class="bg-info">Resultado Laboratorio Evaluado</th>
+                            <th colspan="2" class="bg-info">Resultado Laboratorio Evaluador</th>
+                        </tr>
+                        <tr>
+                            <th>Código de panel</th>
+                            <th>Mycobacterium Tuberculosis</th>
+                            <th>Nivel Detectado</th>
+                            <th>Resistencia</th>
+                            <th>Mycobacterium Tuberculosis</th>
+                            <th>Nivel Detectado</th>
+                            <th>Resistencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Lista.OrderBy(x => x.Orden))
+                        {
+                            <tr>
+                                <td>@item.NroCodigo</td>
+                                <td>@item.MycobacteriumTuberculosisEvaluado</td>
+                                <td>@item.NivelDetectadoEvaluado</td>
+                                <td>@item.ResistenciaEvaluado</td>
+                                <td>@item.MycobacteriumTuberculosisEvaluador</td>
+                                <td>@item.NivelDetectadoEvaluador</td>
+                                <td>@item.ResistenciaEvaluador</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="clearboth">
+        <div class="col-md-12 col-xs-12" style="padding-top:10px !important;">
+            <h3>RESULTADO DE LA EVALUACIÓN</h3>
+            <div class="table-responsive col-md-5 col-xs-12">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Concordancia de Mycobacterium Tuberculosis</th>
+                            <th>Concordancia de Nivel Detectado</th>
+                            <th>Concordancia de Resistencia</th>
+                        </tr>
+                    </thead>
+                    <tr>
+                        <td>@Model.ConcordanciaFinalMycobacteriumTuberculosis</td>
+                        <td>@Model.ConcordanciaFinalNivelDetectado</td>
+                        <td>@Model.ConcordanciaFinalResistencia</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<style type="text/css">
+    table {
+        width: 100%;
+        text-align: center;
+        border-collapse: collapse;
+        margin: 0 0 1em 0;
+        caption-side: top;
+        page-break-inside: auto;
+    }
+
+    .table th, .table td {
+        border: 1px solid black;
+        padding: 5px;
+        text-align: left;
+    }
+
+    #datos, #datos tr, #datos td {
+        border: hidden;
+        text-align: left;
+    }
+
+
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    .thead {
+        display: table-header-group;
+    }
+
+    .tbody {
+        display: table-row-group;
+    }
+
+    .MarcaAgua {
+        background-image: url(../../../img/Marcadeagua.png);
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+    }
+
+    .page-header {
+        margin-top: 0px !important;
+    }
+
+    .body-content {
+        padding-top: 0px !important;
+    }
+
+    body {
+        padding-top: 10px !important;
+    }
+</style>

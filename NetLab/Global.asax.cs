@@ -70,6 +70,8 @@ namespace NetLab
             EnhancedViewLocator.AddFolder("views/PEED/RAM");
             EnhancedViewLocator.AddFolder("views/PEED/Covid");
             EnhancedViewLocator.AddFolder("views/PEED/BioquimicaClinica");
+            EnhancedViewLocator.AddFolder("views/PEED/Baciloscopia");
+            EnhancedViewLocator.AddFolder("views/PEED/GenexpertRIF");
             EnhancedViewLocator.AddFolder("views/GestionPersonal/Personal");
             EnhancedViewLocator.AddFolder("views/GestionPersonal/Induccion");
 

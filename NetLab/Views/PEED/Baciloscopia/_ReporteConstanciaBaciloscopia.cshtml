@@ -1,0 +1,89 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificado PEED</title>
+    <link rel="stylesheet" type="text/css" href="~/Content/resultados.css" />
+</head>
+<body>
+    <div id="reporte" style="text-align: center;">
+        <div class="page-breakerxxx">
+            <div id="header" class="block">
+                <div class="block">
+                    <div class="logos"><img src="~/img/peec/logominsa.jpeg" alt="" height="75" /></div>
+                    <div class="logos"><img src="~/img/peec/logoins.jpeg" alt="" height="75" /></div>
+                </div>
+            </div>
+            <div class="block">
+                <div>
+                    <div class="row" style="text-align:center !important; font-size:30px;">
+                        <h1>CERTIFICADO DE PARTICIPACIÓN</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div style="text-align:center !important; font-size:27px;">
+                    <p>El Programa de Evaluación Externa de la Calidad de la prueba de </p>
+                    <p>Baciloscopia</p>
+                    <p>Otorga el presente certificado a:</p>
+                    <p>@ViewBag.LabEvaluado</p>
+                    <p>Por su participación en @ViewBag.Evaluacion</p><br />
+                    <p>@ViewBag.Fecha</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<style type="text/css">
+    .logos {
+        width: 24% !important;
+        display: inline-block !important;
+    }
+
+    .logoops {
+        width: 27% !important;
+        display: inline-block !important;
+    }
+    /*.logos img, .logoops img{
+        width: 100% !important;
+        height: 100px !important;
+    }*/
+
+    .LogoInstitucional {
+        width: auto;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    #fechaReporte {
+        position: fixed;
+        top: 330mm;
+        height: auto;
+        width: auto;
+        text-align: right;
+    }
+
+    #reporte {
+        width: 100%;
+        height: 325mm;
+        /*border: 1px solid #000000;*/
+        margin: auto auto auto auto;
+    }
+
+    #header {
+        position: relative;
+        top: 0px;
+        left: 0px;
+    }
+
+    .page-breaker {
+        display: block;
+        clear: both;
+        page-break-after: always;
+    }
+</style>
+

@@ -1,0 +1,55 @@
+﻿
+@using Core.Modelo;
+@model PEED.PEEDMaterialDengue
+<input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.IdMaterialDengue" />
+<input type="hidden" id="indxmaterialeditar" name="indxmaterialeditar" value="@Model.Orden" />
+<div style="clear:both;">
+    <fieldset class="default">
+        <legend class="default">
+            <span>Configurar Muestra - @Model.NroCodigo</span>
+        </legend>
+        <div>
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="col-xs-12 col-md-3">
+                    <fieldset class="default">
+                        <legend class="default">
+                            <span id="SEspecie">RESULTADO</span>
+                        </legend>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-xs-2 col-md-2"><label for="resultado">Resultado:</label></div>
+                                <div class="col-xs-10 col-md-10">
+                                    <input type="text" disabled id="Resultados" class="form-control" value="@Model.Resultado" placeholder="Introduce el resultado." />
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+            <!--Botones-->
+            <div class="row" style="padding-top:5px;">
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" id="btnGuardarMaterialDengue" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
+                </div>
+                @*<div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.idMaterialDengue" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
+                </div>*@
+            </div>
+        </div>
+    </fieldset>
+</div>
+<script type="text/javascript">
+
+    $(function () {
+        var valor = $("#Respuesta").val();
+
+        if (valor != null && valor != '') {
+            $('#ddlResultadoMuestraDengue').val(valor);
+        }
+        else {
+            $('#ddlResultadoMuestraDengue').val('1');
+        }
+    });
+</script>

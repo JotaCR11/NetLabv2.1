@@ -207,8 +207,8 @@
                         if (response != "") {
                             jAlert(response, 'Alerta');
                         } else {
-                            alert($("#dtInicioregistro").val());
-                            alert($("#dtfinregistro").val());
+                            //alert($("#dtInicioregistro").val());
+                            //alert($("#dtfinregistro").val());
                             $.ajax({
                                 url: "/PEED/CrearPanelLaboratorio",
                                 type: "POST",
@@ -219,7 +219,8 @@
                                     IdLaboratorioEvaluado: $("#IdLaboratorioEvaluado").val(),
                                     Ordenamiento: $("#cmbTipoOrdenamiento").val(),
                                     FechaInicioRegistro: $("#dtInicioregistro").val(),
-                                    FechaFinRegistro: $("#dtfinregistro").val()
+                                    FechaFinRegistro: $("#dtfinregistro").val(),
+                                    tipoPeed: $("#tipopeec").val()
                                 },
                                 success: function (response) {
                                     ObtenerPaneles();

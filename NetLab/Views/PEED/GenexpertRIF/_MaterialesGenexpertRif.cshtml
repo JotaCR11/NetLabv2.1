@@ -1,0 +1,53 @@
+﻿@using Core.Modelo;
+@model List<PEED.PEEDMaterialGenexpertRif>
+
+<div class="table-responsive">
+    <table class="table" id="tblmateriales">
+        <thead>
+            <tr>
+                <th>Código de panel</th>
+                <th>Mycobacterium Tuberculosis</th>
+                <th>Nivel Detectado</th>
+                <th>Resistencia</th>
+                @if (!ViewBag.Finalizado)
+                {
+                    <th>Acciones</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                int indx = 0;
+                foreach (var item in Model)
+                {
+                    indx = indx++;
+                    <tr>
+                        <td>@item.NroCodigo</td>
+                        <td>
+                            <span class="text-primary"><text style="font-style:italic;">@item.MycobacteriumTuberculosis</text></span><br />
+                        </td>
+                        <td>
+                            <span class="text-primary"><text style="font-style:italic;">@item.NivelDetectado</text></span><br />
+                        </td>
+                        <td>
+                            <span class="text-primary"><text style="font-style:italic;">@item.Resistencia</text></span><br />
+                        </td>
+                        @if (!ViewBag.Finalizado)
+                        {
+                            <td>
+                                <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdMaterialGenexpertRif" data-orden="@indx"></a>
+                            </td>
+                        }
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
