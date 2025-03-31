@@ -7,6 +7,8 @@ using System.Configuration;
 using System.Runtime.Remoting.Metadata.W3cXsd2001;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
+using Core.Modelo;
+using NetLab.App_Code;
 
 namespace NetLab.Helpers
 {
@@ -15,10 +17,33 @@ namespace NetLab.Helpers
         private static string userName = ConfigurationManager.AppSettings["usuario"];
         private static string password = ConfigurationManager.AppSettings["password"];
         private static string dominio = ConfigurationManager.AppSettings["dominio"];
+        public string rutaPEED = @"\\192.168.128.181\reposit\Reposit\PEED MALARIA CERTIFICADOS\Resultados Anteriores PEEC MALARIA\";
+
 
         public bool ExisteFicha(string ficha)
         {
             return String.IsNullOrEmpty(retornaRutaFicha(ficha)) ? false : true;
+        }
+        public List<VMPEED.ResulatdoAnterior> retornaRutaMalaria(int idEstablecimiento)
+        {
+            List<VMPEED.ResulatdoAnterior> listaArchivos = new List<VMPEED.ResulatdoAnterior>();
+            var EstablecimientoPeed = StaticCache.ObtenerLaboratoriosFiltrado().Where(x => x.IdEstablecimiento == idEstablecimiento).FirstOrDefault();
+            var rutaServidor = @"\\192.168.128.181\reposit\Reposit\";
+            if (impersonateValidUser(userName, dominio, password))
+            {
+                foreach (string f in Directory.EnumerateFiles(rutaServidor + EstablecimientoPeed.ruta, "*", SearchOption.AllDirectories))
+                {
+                    string[] partes = f.Replace(rutaServidor, "").Replace('/', Path.DirectorySeparatorChar).Split(Path.DirectorySeparatorChar);
+                    string resultado = Path.Combine(partes[partes.Length - 3], partes[partes.Length - 2]);
+                    listaArchivos.Add(new VMPEED.ResulatdoAnterior
+                    {
+                        ruta = resultado,
+                        nombreArchivo = Path.GetFileName(f)
+                    });
+                }
+            }
+
+            return listaArchivos;
         }
         public string retornaRutaFicha(string Ficha)
         {

@@ -10,6 +10,7 @@ using Model;
 using NetLab.App_Code;
 using NetLab.Models;
 using NetLab.Models.Shared;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,6 +34,29 @@ namespace NetLab.Controllers.RecepcionRomIns
         {
             _repoRom = new RepositorioRom();
         }
+        public ActionResult RecepcionAdicional()
+        {
+            return View();
+        }
+        [HttpGet]
+        public JsonResult SearchRecepcion(string codigo)
+        {
+            var datos = _repoRom.ObtenerRecepcionRomporCodigo(codigo);
+
+            if (!string.IsNullOrWhiteSpace(datos.sindrome))
+            {
+                datos.enfermedad = "Varios";                
+            }
+
+            return Json(datos, JsonRequestBehavior.AllowGet);
+        }
+        [HttpGet]
+        public JsonResult SearchRecepcionById(int id)
+        {
+            var dato = _repoRom.ObtenerRecepcionRomporCodigo(id);
+            return Json(dato, JsonRequestBehavior.AllowGet);
+        }
+
         // GET: RecepcionRomIns
         public ActionResult Index()
         {
@@ -263,8 +287,7 @@ namespace NetLab.Controllers.RecepcionRomIns
                     tripleEmbalaje = collection.TripleEmbalaje,
                     dejaEmpaque = int.Parse(collection.DejaEmpaque),
                     idUsuarioRegistro = Logueado.idUsuario,
-                    fechaRegistro = DateTime.Now,
-                
+                    fechaRegistro = DateTime.Now
                 };
                 _repoRom.RegistrarRecepcion(x);
                 return RedirectToAction("Index");
@@ -278,13 +301,7 @@ namespace NetLab.Controllers.RecepcionRomIns
         {
             SolicitanteBl solicitanteBL = new SolicitanteBl();
             string solicitantenombres = solicitanteBL.GetSolicitanteById(idSolicitante);
-            //List<SelectListItem> solicitanteLista = new List<SelectListItem>();
-            //solicitanteLista.Add(new SelectListItem
-            //{
-            //    Text = solicitantenombres,
-            //    Value = idSolicitante
-            //});
-
+          
             Session["SolicitanteSeleccionadoId"] = idSolicitante;
             Session["SolicitanteSeleccionadoNombre"] = solicitantenombres;
         }
@@ -296,17 +313,45 @@ namespace NetLab.Controllers.RecepcionRomIns
 
         // POST: RecepcionRomIns/Edit/5
         [HttpPost]
-        public ActionResult Edit(int id, FormCollection collection)
+        public void Edit(RecepcionRequest collection)
         {
             try
             {
-                // TODO: Add update logic here
+                Core.Modelo.RecepcionRomIns x = new Core.Modelo.RecepcionRomIns()
+                {
+                    codigoRecepcion = collection.codigoRecepcion,
+                    sede = int.Parse(collection.Sede),
+                    idEstablecimientoOrigen = int.Parse(collection.HddProcedencia),
+                    laboratorio = collection.Laboratorio,
+                    origenMuestra = int.Parse(collection.Sede),
+                    idUsuarioRecepcion = int.Parse(collection.UsuarioRecepcion),
+                    enfermedad = collection.HddEnfermedad,
+                    sindrome = collection.EnfermedadSindrome,
+                    fechaSolicitud = collection.FechaSolicitud,
+                    tipoIngreso = int.Parse(collection.TipoPago),
+                    nroOficio = collection.NroOficio,
+                    idMotivo = int.Parse(collection.MotivoMuestra),
+                    idTipoMuestra = int.Parse(collection.TipoMuestra),
+                    idSolicitante = collection.solicitante,
+                    conservacion = collection.CondicionEmpaque,
+                    totalFichas = collection.TotalPacientes,
+                    totalMuestras = collection.TotalMuestras,
+                    fechaRecepcion = collection.FechaRecepcion,
+                    horaRecepcion = collection.HoraRecepcion,
+                    comentarios = collection.Comentarios,
+                    temperatura = collection.Temperatura,
+                    TipoEmpaque = collection.TipoEmpaque,
+                    tripleEmbalaje = collection.TripleEmbalaje,
+                    dejaEmpaque = int.Parse(collection.DejaEmpaque),
+                    idUsuarioRegistro = Logueado.idUsuario,
+                    fechaRegistro = DateTime.Now,
 
-                return RedirectToAction("Index");
+                };
+                _repoRom.ModificarRecepcion(x);
             }
             catch
             {
-                return View();
+               
             }
         }
 

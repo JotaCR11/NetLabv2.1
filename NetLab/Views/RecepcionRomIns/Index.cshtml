@@ -96,7 +96,7 @@
                 </div>
                 <div class="col-md-4">
                     <label for="origenMuestra" class="form-label">Origen de Muestra</label>
-                    @Html.DropDownList("TipoMuestraColeccion", ViewBag.listaTipoMuestra as SelectList, new { @id = "TipoMuestraColeccion", @class = "form-control", @required = "required" })
+                    @Html.DropDownList("TipoMuestraColeccion", ViewBag.listaTipoMuestra as SelectList, new { @id = "TipoMuestraColeccion", @class = "form-control"})
                 </div>
 
                 <div class="col-md-2">
@@ -284,15 +284,17 @@
     @Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/Solicitante.js?updated={0}", new Random().Next(0, 999))))
     <script type="text/javascript">
         function validarFormulario() {
+            // sacar TipoMuestraColeccion
             let campos = ["#codigoRecepcion", "#SedeSave", "#IdUsuario", "#numeroOficio",
                 "#fechaSolicitud", "#MotivoMuestra", "#hddprocedencia",
                 "#selTipoMuestra",
                 "#TipoMuestraColeccion", "#temperatura", "#cantPacientes",
                 "#cantMuestras", "#fechaRecepcion", "#horaRecepcion",
                 "#TipoEmpaque", "#tripleEmbalaje", "#condicionEmpaque",
-                "#dejaEmpaque", "#comentarios"];
+                "#dejaEmpaque"];
 
             for (let campo of campos) {
+                console.log(campo);
                 if ($(campo).val().trim() === "") {
                     console.log("error 1");
                     setTimeout(function () {
@@ -327,6 +329,7 @@
                 $("#divEspera").fadeOut();
             }, 3000); // Espera 5 segundos antes de ocultarlo
         }
+
         $(document).ready(function () {
 
             $("#selTipoMuestra").chosen({ placeholder_text_single: "Seleccionar tipo de muestra", no_results_text: "No existen coincidencias" });
@@ -444,7 +447,7 @@
                 return false;
             }
             var count = 0;
-            var nuevaFila = '<tr><td>' + $("#enfermedad").val() + '</td><td>' + $('#selTipoMuestra option:selected').text() + '</td><td>' + valorMuestra + '</td><td>' + $("#laboratorio").val() + '</td><td><button class="btnEliminar">Quitar</button></td></tr>';
+            var nuevaFila = '<tr><td>' + $("#enfermedad").val() + '</td><td>' + $('#selTipoMuestra option:selected').text() + '</td><td>' + valorMuestra + '</td><td>' + $("#cantMuestras").val() + '</td><td>' + $("#laboratorio").val() + '</td><td><button class="btnEliminar">Quitar</button></td></tr>';
             $("#TblEnfermedad tbody tr").each(function () {
                 var valorCelda = $(this).find("td:first").text(); // Obtiene el valor de la primera celda (ID)
                 if (valorCelda == $("#enfermedad").val()) {
@@ -470,7 +473,7 @@
             $("#hddenfermedad").val("");
             $("#enfermedad").val("");
             $("#laboratorio").val("");
-            $("#TipoMuestraColeccion").val("");
+            //$("#TipoMuestraColeccion").val("");
             $("#cantPacientes").val("");
             $("#cantMuestras").val("");
         });
@@ -641,6 +644,7 @@
                                 enfermedad: $(this).find("td:nth-child(1)").text().trim(),
                                 tipoMuestra: $(this).find("td:nth-child(2)").text().trim(),
                                 cantidad: $(this).find("td:nth-child(3)").text().trim(),
+                                //cantidadTotal: $(this).find("td:nth-child(4)").text().trim(),
                             };
                             // Agregar la fila al array
                             EnfermedadSindrome.push(fila);
@@ -648,9 +652,9 @@
 
                         // Convertir el array en un objeto JSON
                         jsonEnfermedadSindrome = JSON.stringify(EnfermedadSindrome);
-                    } 
-
-                    console.log(solicitante);
+                    }
+                    debugger;
+                    console.log(jsonEnfermedadSindrome);
                     let formData = {
                         codigoRecepcion: codigo,
                         Sede: sede,
@@ -659,7 +663,7 @@
                         Laboratorio: EnfermedadSindrome.length > 0 ? "VARIOS LABORATORIOS" : laboratorio,
                         TipoMuestraColeccion: TipoMuestraColeccion,
                         HddEnfermedad: hddenfermedad,
-                        EnfermedadSindrome: EnfermedadSindrome.length > 0 ? JSON.parse(jsonEnfermedadSindrome) : "",
+                        EnfermedadSindrome: EnfermedadSindrome.length > 0 ? jsonEnfermedadSindrome : null,
                         FechaSolicitud: fechaSolicitud,
                         NroOficio: nroOficio,
                         MotivoMuestra: MotivoMuestra,
