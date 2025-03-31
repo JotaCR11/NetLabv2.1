@@ -39,7 +39,7 @@ namespace NetLab.Controllers
             return View(new List<AdministrarFichas>());
         }
         [HttpPost]
-        public ActionResult Index(string esFechaRegistro,string fechaDesde, string fechaHasta, string codigoMuestra)
+        public ActionResult Index(string esFechaRegistro, string fechaDesde, string fechaHasta, string codigoMuestra)
         {
             int idUsuario = Logueado.idUsuario;
             var usuarioBl = new UsuarioBl();
@@ -59,9 +59,9 @@ namespace NetLab.Controllers
             if (!fechaHastaCriteria.Equals(""))
                 fechaHastaA = DateTime.Parse(fechaHastaCriteria, CultureInfo.CreateSpecificCulture("es-PE"));
             int tipo = int.Parse(esFechaRegistro);
-            
 
-            var LstData = new AdministrarFichasBl().GetAdministrarFichas(tipo,idUsuario,fechaDesdeA, fechaHastaA,codigoMuestra);
+
+            var LstData = new AdministrarFichasBl().GetAdministrarFichas(tipo, idUsuario, fechaDesdeA, fechaHastaA, codigoMuestra);
 
             return View(LstData);
         }
@@ -72,9 +72,13 @@ namespace NetLab.Controllers
             //string ruta = Session[file].ToString();
 
             var f = new FileServer().retornaRutaFicha(file);
-            byte[] fileBytes = System.IO.File.ReadAllBytes(f);
-            string fileName = file.Trim() + ".pdf";
-            return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, fileName);
+            if (f != "Destino inaccesible")
+            {
+                byte[] fileBytes = System.IO.File.ReadAllBytes(f);
+                string fileName = file.Trim() + ".pdf";
+                return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, fileName);
+            }
+            return View();
         }
 
         public bool ValidaFicha(string ficha)

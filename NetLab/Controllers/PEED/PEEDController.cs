@@ -27,6 +27,7 @@ using static Core.Comun.Enums;
 using static Core.Modelo.PEED;
 //using static Core.Dominio.Modelos;
 
+
 namespace NetLab.Controllers
 {
     public class PEEDController : ParentController
@@ -1144,33 +1145,16 @@ namespace NetLab.Controllers
         }
         public ActionResult ObtenerEvaluacionesAnteriores()
         {
-            var rutaServidor = ConfigurationManager.AppSettings["rutaFichas"];
-            List<VMPEED.ResulatdoAnterior> listaArchivos = new List<VMPEED.ResulatdoAnterior>();
-
-            var EstablecimientoPeed = StaticCache.ObtenerLaboratoriosFiltrado().Where(x => x.IdEstablecimiento == EstablecimientoSeleccionado.IdEstablecimiento).FirstOrDefault();
-
-            if (impersonateValidUser(userName, dominio, password))
-            {
-                foreach (string f in Directory.GetFiles(rutaServidor + EstablecimientoPeed.ruta, "*", SearchOption.AllDirectories))
-                {
-                    var archivo = new VMPEED.ResulatdoAnterior();
-                    archivo.ruta = f.Replace(rutaServidor, string.Empty).Replace(Path.GetFileName(f), string.Empty);
-                    archivo.nombreArchivo = Path.GetFileName(f);
-                    listaArchivos.Add(archivo);
-                }
-            }
-
-            return PartialView("_ResultadosAnteriores", listaArchivos);
+            return PartialView("_ResultadosAnteriores", new Helpers.FileServer().retornaRutaMalaria(EstablecimientoSeleccionado.IdEstablecimiento));
         }
 
         public ActionResult DescargarArchivoResultadoAnterior(string ruta, string file)
         {
-            string rutaServidor = ConfigurationManager.AppSettings["rutaFichas"];
+            string rutaServidor = new Helpers.FileServer().rutaPEED;
             string rutaDescarga = "";
             if (impersonateValidUser(userName, dominio, password))
             {
-                rutaDescarga = rutaServidor + ruta + file;
-
+                rutaDescarga = Path.Combine(rutaServidor,ruta,file);
             }
             return File(System.IO.File.ReadAllBytes(rutaDescarga), System.Net.Mime.MediaTypeNames.Application.Octet, file);
         }

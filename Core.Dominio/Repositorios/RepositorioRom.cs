@@ -41,14 +41,13 @@ namespace Core.Dominio.Repositorios
 
         }
 
-        public RecepcionRomIns ObtenerRecepcionRomporCodigo(string codigo)
+        public RecepcionAdicionalDTO ObtenerRecepcionRomporCodigo(string codigo)
         {
             using (var db = DBContext.GetInstance())
             {
-                var sql = "SELECT * FROM RecepcionRomIns WHERE codigo = @0";
-                return db.SingleOrDefault<RecepcionRomIns>(sql, codigo);
+                var sql = "select idRecepcionRomIns,codigoRecepcion,Sede = case When Sede = 1 then 'Jesús María' When Sede = 2 then 'Chorrillos' When Sede = 3 then 'Lab. Covid' else 'Varios' End,Procedencia = b.establecimiento,Disa = b.Institucion + '/' + b.nombreDisa,Destino = laboratorio,tipoMuestra = t.Nombre,origen = (Case when origenMuestra = 1 then 'Humano' when origenMuestra = 2 then 'Animal' when origenMuestra = 3 then 'Ambiental' when origenMuestra = 4 then 'Vectores' else '' end), enfermedad = (select Enfermedad from RecepcionRom.EnfermedadDestinoSede x where x.Id = a.enfermedad and x.LaboratorioDestino = a.laboratorio ),sindrome,nroOficio,Motivo = (Case  when idMotivo = 1 Then 'Diagnóstico' when idMotivo = 2 Then 'Investigación' when idMotivo = 3 Then 'Control de Calidad' when idMotivo = 4 Then 'Vigilancia' when idMotivo = 5 Then 'Confirmación' when idMotivo = 6 Then 'PEED/PEEC' else '' End), conservacion,totalFichas,totalMuestras,comentarios,temperatura,tipoEmpaque = (Case when tipoEmpaque = 1 then 'Tecnopor' when tipoEmpaque = 2 then 'Biopack' when tipoEmpaque = 3 then 'Cooler' when tipoEmpaque = 4 then 'Kst' when tipoEmpaque = 5 then 'Otros' else '' end),estatusR2,sedeR2,idUsuarioR2,fechaR2,estatusR3,sedeR3,idUsuarioR3,fechaR3 from recepcionRomINS a inner join EstablecimientoNominal b With(nolock) on a.idEstablecimientoOrigen = b.idEstablecimiento inner join RecepcionRom.TipoMuestra t  With(nolock) on a.idTipoMuestra = t.idTipoMuestra WHERE codigoRecepcion = @0";
+                return db.SingleOrDefault<RecepcionAdicionalDTO>(sql, codigo);
             }
-
         }
         public bool ExisteCodigoRecepcion(string codigo)
         {
@@ -110,7 +109,11 @@ namespace Core.Dominio.Repositorios
 
         public RecepcionRomIns ObtenerRecepcionRomporCodigo(int idRecepcionRom)
         {
-            throw new NotImplementedException();
+            using (var db = DBContext.GetInstance())
+            {
+                var sql = "SELECT * FROM RecepcionRomIns WHERE idRecepcionRomIns = @0";
+                return db.SingleOrDefault<RecepcionRomIns>(sql, idRecepcionRom);
+            }
         }
     }
 }

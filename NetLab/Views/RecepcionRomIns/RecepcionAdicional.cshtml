@@ -1,359 +1,243 @@
 ﻿@using System.Globalization
 @using NetLab.Helpers;
 @{
-    ViewBag.Title = "RecepcionAdicional";
+    ViewBag.Title = "Recepcion Adicional";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 <h2>Registro de Recepciones</h2>
 
-<form asp-action="search" method="post">
-    <div class="line"></div>
-    <div class="container">
-        <div class="row">
-            <div class="col-12 col-md-2 align-content-md-end">
-                <div class="form-group text-capitalize">
-                    <label for="codigoRecepcion">Código Recepción</label>
-                </div>
+<div class="line"></div>
+<div class="container">
+    <div class="row">
+        <div class="col-12 col-md-2 align-content-md-end">
+            <div class="form-group text-capitalize">
+                <label for="codigoRecepcion">Código Recepción</label>
             </div>
-            <div class="col-12 col-md-4 align-content-md-stretch">
+        </div>
+        <div class="col-12 col-md-4 align-content-md-stretch">
+            <div class="form-group">
+                <input type="text" class="form-control" id="codigoRecepcion" name="codigoRecepcion" maxlength="20" />
+            </div>
+        </div>
+        <div class="col-12 col-md-6 align-content-md-stretch">
+            <button class="btn btn-primary" id="btnBuscar">Buscar</button>
+        </div>
+    </div>
+</div>
+<div class="line"></div>
+<div class="row mb-3">
+    <div class="col-md-4">
+        <label for="Sede" class="form-label">Sede</label>
+        <input type="text" class="form-control" id="Sede" name="Sede">
+        <label for="estatusR2" class="form-label">Usuario Recepción</label>
+        <input type="text" class="form-control" id="usuarioRecepcion" name="usuarioRecepcion"0>
+        <label for="idUsuarioR2" class="form-label">Fecha Recepción</label>
+        <input type="text" class="form-control" id="idUsuarioR2" name="idUsuarioR2" placeholder="Ingrese ID Usuario R2">      
+    </div>
+    <div class="col-md-4">
+        <label for="idUsuarioR2" class="form-label">ID Usuario R2</label>
+        <input type="text" class="form-control" id="idUsuarioR2" name="idUsuarioR2" placeholder="Ingrese ID Usuario R2">
+        <label for="fechaR2" class="form-label">Fecha R2</label>
+        <input type="date" class="form-control" id="fechaR2" name="fechaR2">
+    </div>
+    <div class="col-md-4">
+        <label for="estatusR2" class="form-label">Estatus R2</label>
+        <input type="text" class="form-control" id="estatusR2" name="estatusR2" placeholder="Ingrese estatus R2">
+        <label for="idUsuarioR2" class="form-label">ID Usuario R2</label>
+        <input type="text" class="form-control" id="idUsuarioR2" name="idUsuarioR2" placeholder="Ingrese ID Usuario R2">
+        <label for="fechaR2" class="form-label">Fecha R2</label>
+        <input type="date" class="form-control" id="fechaR2" name="fechaR2">
+    </div>
+</div>
+<br />
+<div class="line"></div>
+
+<table class="table table-bordered" id="TblRecepcion">
+    <thead>
+        <tr>
+        <tr>
+            <th>Editar</th>
+            @*<th>ID</th>*@
+            <th>Código Recepción</th>
+            <th>Sede</th>
+            <th>Procedencia</th>
+            <th>Disa</th>
+            <th>Enfermedad</th>
+            <th>Destino</th>
+            <th>Tipo Muestra</th>
+            <th>Origen</th>
+            <th>Nro Oficio</th>
+            <th>Motivo</th>
+            <th>Tipo Empaque</th>
+            <th>Temperatura</th>
+            <th>Total Muestras</th>
+            <th>Total Fichas</th>
+            <th>Comentarios</th>
+            @*<th>Estatus R2</th>
+                <th>Sede R2</th>
+                <th>Usuario R2</th>
+                <th>Fecha R2</th>
+                <th>Estatus R3</th>
+                <th>Sede R3</th>
+                <th>Usuario R3</th>
+                <th>Fecha R3</th>*@
+            <th>Recepción</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Editar Recepción</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="idRecepcionRomIns">
                 <div class="form-group">
-                    <input type="text" class="form-control" id="codigoRecepcion" name="codigoRecepcion" maxlength="20" />
+                    <label for="codigoRecepcionEdit">Código Recepción</label>
+                    <input type="text" class="form-control" id="codigoRecepcionEdit">
+                </div>
+                <div class="form-group">
+                    <label for="laboratorioEdit">Laboratorio</label>
+                    <input type="text" class="form-control" id="laboratorioEdit">
+                </div>
+                <div class="form-group">
+                    <label for="enfermedadEdit">Enfermedad</label>
+                    <input type="text" class="form-control" id="enfermedadEdit">
+                </div>
+                <div class="form-group">
+                    <label for="comentariosEdit">Comentarios</label>
+                    <textarea class="form-control" id="comentariosEdit"></textarea>
                 </div>
             </div>
-            <div class="col-12 col-md-6 align-content-md-stretch">
-                <button class="btn btn-primary" id="btnBuscar">Buscar</button>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="btnGuardar">Guardar cambios</button>
             </div>
         </div>
     </div>
-    <div class="line"></div>
+</div>
+<div id="divEspera" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 9999; text-align: center;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 10px;">
+        <img src="/img/carga.gif" alt="Procesando..." width="80">
+        <p class="mt-2">Procesando solicitud, por favor espere...</p>
+    </div>
+</div>
 
 
+@section Scripts{
 
+    <script type="text/javascript">
 
-    @if (ViewBag.IsSearch)
-    {
-        if (Model != null && Model.Count() > 0)
-        {
-            <br />
-            <table class="table table-responsive table-bordered" id="dtResultados">
-                <thead>
-                    <tr>
-                        <th>Dias Máx.</th>
-                        <th>Tiempo(dias)</th>
-                        <th>
-                            Ficha
-                        </th>
-                        <th>
-                            @*Fecha de Solicitud*@ Fecha Obtención de Muestra
-                        </th>
-                        <th>
-                            Código de Orden
-                        </th>
-                        <th>
-                            Código de Muestra - Código Lineal
-                        </th>
-                        @if (cantSolicitud > 0)
-                        {
-                            <th>
-                                Código de Solicitud
-                            </th>
-                        }
-
-                        <th>
-                            Paciente
-                        </th>
-                        <th>
-                            Documento Identidad
-                        </th>
-                        <th>
-                            Historial Paciente
-                        </th>
-                        <th>
-                            Estado
-                        </th>
-                        <th>Agregar Grupo Exámen</th>
-                        <th>
-                            Exámen
-                        </th>
-                        <th>
-                            EESS/LAB Origen
-                        </th>
-                        <th>
-                            Documento Referencia
-                        </th>
-                        <th>
-                            Resultado
-                        </th>
-                        <th>Agregar Exámen</th>
-                        <th>Agregar Nro de Colonias</th>
-
-                    </tr>
-                </thead>
-                @foreach (var item in Model)
-                {
-                    var hiddenIngresar = "display: none;";
-                    var hiddenValidar = "display: none;";
-                    var hiddenRecepcionPendiente = "display: none;";
-                    var hiddenValidarMuestra = "display: none;";
-                    var hiddenMuestraValidada = "display: none;";
-
-                    if (item.statusP == 4)
-                    {
-                        hiddenRecepcionPendiente = "";
-
-                    }
-                    else if (item.statusP == 5)
-                    {
-                        hiddenValidarMuestra = "";
-                    }
-                    else
-                    {
-                        hiddenMuestraValidada = "";
-                    }
-
-                    if (item.step == 1)
-                    {
-                        hiddenIngresar = "";
-                    }
-                    else
-                    {
-                        hiddenValidar = "";
-                    }
-
-
-                    <tr>
-                        <td>
-                            @item.catalogo
-                        </td>
-                        <td>
-                            @{
-                                int index1 = item.diastranscurridos.IndexOf('-');
-                                var valor = item.diastranscurridos.Substring(0, string.IsNullOrWhiteSpace(index1.ToString()) ? 0 : index1);
-                            }
-                            @if (item.diastranscurridos.Contains("Rojo"))
-                            {
-                                <img src="~/img/Semaforo-Rojo.png" style="width:30px;height:30px;" title='@valor' />
-                            }
-                            @if (item.diastranscurridos.Contains("Amarillo"))
-                            {
-                                <img src="~/img/Semaforo-Amarillo.png" style="width:30px;height:30px;" title='@valor' />
-                            }
-                            @if (item.diastranscurridos.Contains("Verde"))
-                            {
-                                <img src="~/img/Semaforo-Verde.png" style="width:30px;height:30px;" title='@valor' />
-                            }
-                        </td>
-                        <td>
-                            <a href="#" data-file="@item.codigoMuestra" class="lnkForm ficha">
-                                <img src="~/img/imgPdf.gif" />
-                            </a>
-                            @*<a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = @item.fechaColeccion.ToString("MMyyyy") + "\\" + item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>*@
-                            <a href="@(Url.Action("VerArchivo", "ResultadosAnalisis", new { file = item.codigoMuestra }))" class="@("lnkForm DescargarFicha" + item.codigoMuestra)" target="_blank" style="display:none;"></a>
-                        </td>
-
-                        <td>
-                            @*@item.fechaSolicitud.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)*@
-                            @item.fechaColeccion.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)
-                            @*<input type="hidden" id="periodo" name="periodo" value="@item.fechaColeccion.ToString("MMyyyy")" />*@
-                        </td>
-                        <td>
-                            <button type="button" class="btn-link" onclick="VerOrden('@item.idOrden','Index','ResultadosAnalisis','@item.codigoOrden')" data-toggle="modal"
-                                    data-target="#VerOrden2" data-idOrden="@item.idOrden" data-Origen="Index" data-Controlador="ResultadosAnalisis" data-Codigo="@item.codigoOrden">
-                                @item.codigoOrden
-                            </button>
-                        </td>
-                        <td>
-                            @item.codigoMuestra - @item.ConnombreExamen
-                        </td>
-                        @if (cantSolicitud > 0)
-                        {
-                            <td>
-                                @item.FormatoSolicitud
-                            </td>
-                        }
-
-                        <td>
-                            @item.nombrePaciente
-                        </td>
-                        <td>
-                            @item.tipoDocumento @item.nroDocumento
-                        </td>
-                        <td>
-                            <button type="button" class="btn btn-primary" onclick="HPacienteClick('@item.nroDocumento')" data-toggle="modal" data-target="#myModal" data-NroDocumento="@item.nroDocumento">
-                                Hist. Paciente
-                            </button>
-
-                        </td>
-
-                        <td>
-                            @if (item.idExamen == Guid.Parse(idExamenTemporal))
-                            {
-                                <div class="alert alert-danger" role="alert">
-                                    Por favor agregar el examen de la orden @item.codigoOrden.
-                                </div>
-                            }
-                            else
-                            {
-                                switch (@item.statusP)
-                                {
-                                    case 4:
-                                        <button type="button" class="btn btn-danger" onclick="RecepcionPendienteClick('@item.idOrden', '@item.idExamen')" data-toggle="modal"
-                                                data-target="#myModal" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                            Recepción pendiente LAB
-                                        </button>
-                                        break;
-                                    case 5:
-                                        <button type="button" class="btn btn-warning" onclick="ValidarMuestrasClick('@item.idOrden', '@item.idExamen')" data-toggle="modal"
-                                                data-target="#ValidarMuestra" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                            Validar Muestras
-                                        </button>
-                                        break;
-                                    default:
-
-                                        if (String.IsNullOrEmpty(@item.validado) && @item.estatusE < 10 && @item.conformeP == 1)
-                                        {
-                                            hiddenValidarMuestra = "";
-                                            <button type="button" class="btn btn-warning" onclick="ValidarMuestrasClick('@item.idOrden', '@item.idExamen')" data-toggle="modal"
-                                                    data-target="#ValidarMuestra" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                                Rechazar Examen
-                                            </button>
-                                        }
-
-                                        if (item.conformeP == 0)
-                                        {
-                                            <button type="button" class="btn btn-warning" onclick="MuestraValidadaClick('@item.idOrden', '@item.idExamen')" data-toggle="modal"
-                                                    data-target="#MuestraValidada" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                                Rechazo en Lab.
-                                            </button>
-                                        }
-                                        break;
-                                }
-                            }
-                        </td>
-
-                        <td>
-                            <button type="button" class="btn btn-info" onclick="ShowPLantillaSelector('@item.idOrden')" data-toggle="modal" data-target="#Plantilla" data-idOrden="@item.idOrden">
-                                Plantilla
-                            </button>
-                        </td>
-                        <td>
-                            @if (String.IsNullOrEmpty(@item.validado) && @item.estatusE < 10 && @item.conformeP == 1 && item.tipoExamen == 1 && item.FechaSiembraCultivo == "")
-                            {
-                                <button type="button" class="btn-link" data-toggle="modal" data-target="#RegistrarFechaSiembra" onclick="IngresarFechaSiembra('@item.idOrdenExamen','@item.nombreExamen','@item.codigoOrden')">
-                                    @item.nombreExamen
-                                </button>
-                            }
-                            else if (item.FechaSiembraCultivo != "" && item.tipoExamen == 1)
-                            {
-                                <button type="button" class="btn-link" data-toggle="modal" data-target="#RegistrarFechaSiembra" onclick="MostrarFechaSiembra('@item.nombreExamen','@item.codigoOrden','@item.FechaSiembraCultivo')">
-                                    @item.nombreExamen
-                                </button>
-                            }
-                            else if (!string.IsNullOrEmpty(item.numeroSolicitud))
-                            {
-                                @Html.ActionLink(item.nombreExamen, "ImprimirSolicitudExamen", "SolicitudExamen", new { idPaciente = item.idPaciente, idExamen = item.idExamen, numeroSolicitud = Convert.ToInt32(item.numeroSolicitud), codigo = item.codigoMuestra }, new { @class = "btn-link", title = "Imprimir Solicitud de Examen" })
-                            }
-                            else
-                            {
-                                @item.nombreExamen
-                            }
-
-                        </td>
-                        <td>
-                            @item.nombreEstablecimiento
-                        </td>
-
-                        <td>
-                            @*@if (item.idEnfermedad != 1005634)
-                                {
-                                    @item.nroOficio
-                                }*@
-                            @item.nroOficio
-                        </td>
-
-                        <td>
-                            @if (item.idExamen == Guid.Parse(idExamenTemporal))
-                            {
-                                <div class="alert alert-danger" role="alert">
-                                    Por favor agregar el examen de la orden @item.codigoOrden.
-                                </div>
-                            }
-                            else
-                            {
-                                if (item.statusP == 6 && item.flagResultado == 1)
-                                {
-                                    if (@item.validado == "0")
-                                    {
-                                        <button type="button" class="btn btn-danger" onclick="SeleccionarAPClick('@item.idOrdenExamen')" data-toggle="modal"
-                                                data-target="#SeleccionarAP" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                            Resultados No conforme
-                                        </button>
-                                    }
-                                    if (String.IsNullOrEmpty(@item.validado) && @item.estatusE < 10 && @item.conformeP == 1)
-                                    {
-                                        <button type="button" class="btn btn-danger" onclick="SeleccionarAPClick('@item.idOrdenExamen')" data-toggle="modal"
-                                                data-target="#SeleccionarAP">
-                                            Resultado Pendiente
-                                        </button>
-                                        hiddenValidarMuestra = "";
-                                    }
-                                    if (String.IsNullOrEmpty(@item.validado) && @item.estatusE >= 10 && @item.conformeP == 1)
-                                    {
-                                        <button type="button" class="btn btn-info" onclick="SeleccionarAPClick('@item.idOrdenExamen')" data-toggle="modal"
-                                                data-target="#SeleccionarAP" data-idOrden="@item.idOrden" data-idExamen="@item.idExamen">
-                                            Resultado Ingresado
-                                        </button>
-                                    }
-                                }
-                            }
-                        </td>
-                        <td>
-                            @if (item.idExamen == Guid.Parse(idExamenTemporal))
-                            {
-
-                                <div class="alert alert-danger" role="alert">
-                                    @*Por favor agregar el examen de la orden @item.codigoOrden. Click en el siguiente enlace para editar orden:
-                                        @Html.ActionLink("Registrar Examen", "ShowPopupNuevoEnfermedadExamen", "Orden", new { id = item.idOrden }, new { @class = "btn btn-warning btn-sm btnShowPopupEditarEnfermedadExamen", id = item.idOrden })
-                                        <input type="hidden" id="idPage" value="RomINS" />
-
-                                        @Html.ActionLink("Completar Registro Examen", "ShowPopupNuevoEnfermedadExamenSinEx", "ResultadosAnalisis",
-                                        new { id = item.idOrden, idOrdenExamen = item.idOrdenExamen },
-                                        new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden, idOrdenExamen = item.idOrdenExamen })
-
-                                    *@
-
-                                    <button type="button" class="btn btn-danger" onclick="RegistrarExamen('@item.idOrden','@item.idOrdenExamen');" data-toggle="modal" data-target="#IngresarExamen">
-                                        <span class="glyphicon glyphicon-tint"></span>   Completar Registro Examen
-                                    </button>
-                                </div>
-
-                            }
-                            else
-                            {
-                                @Html.ActionLink("Agregar Examen", "ShowPopupNuevoEnfermedadExamen", "ResultadosAnalisis", new { id = item.idOrden }, new { @class = "btn btn-default btn-sm btnShowPopupEnfermedadExamen", id = item.idOrden })
-                            }
-                        </td>
-                        <td>
-                            @if ((item.idExamenAgrupado == 5 || item.idExamenAgrupado == 6) && item.estatusE == 10 && @item.conformeP == 1)
-                            {
-                                <button type="button" class="btn-link"
-                                        data-toggle="modal" data-target="#RegistrarNroColonias"
-                                        onclick="MostrarNroColonias('@item.nombreExamen','@item.codigoOrden','@item.idOrdenExamen')">
-                                    <img src="~/img/colonias.png" style="height:50px;" />
-                                </button>
-                            }
-                        </td>
-                    </tr>
-                }
-            </table>
-
-            @*
-                </div>*@
+        function mostrarDivEspera() {
+            $("#divEspera").fadeIn();
         }
-        else
-        {
-            @Html.EmptyTable()
-        }
-    }
 
-</form>
+        function ocultarDivEspera() {
+            setTimeout(function () {
+                $("#divEspera").fadeOut();
+            }, 2000); // Espera 5 segundos antes de ocultarlo
+        }
+
+        $(document).ready(function () {
+            // Buscar datos
+            $("#btnBuscar").click(function () {
+                mostrarDivEspera();
+                var codigo = $("#codigoRecepcion").val();
+                $.ajax({
+                    url: URL_BASE + "RecepcionRomIns/SearchRecepcion?codigo=" + codigo,
+                    type: "GET",
+                    success: function (data) {
+
+                        ocultarDivEspera();
+                        var tbody = $("#TblRecepcion tbody");
+                        tbody.empty();
+                        let nuevaFila2 = "";
+                        $.each(data.LstEnfermedadSindrome, function (index, item) {
+                            nuevaFila2 = "<tr><td><button class='btn btn-primary btnEditar' data-id='" + data.idRecepcionRomIns + "'><i class='bi bi-pencil-square'></i> Editar</button></td><td>" + data.codigoRecepcion + "</td><td>"
+                                + data.Sede + "</td><td>"
+                                + data.Procedencia + "</td><td>"
+                                + data.Disa + "</td><td>"
+                                + item.enfermedad + "</td><td>"
+                                + data.Destino + "</td><td>"
+                                + item.tipoMuestra + "</td><td>"
+                                + data.origen + "</td><td>"
+                                + data.nroOficio + "</td><td>"
+                                + data.Motivo + "</td><td>"
+                                + data.tipoEmpaque + "</td><td>"
+                                + data.temperatura + "°C</td><td>"
+                                + data.cantidad + "</td><td>"
+                                + data.totalFichas + "</td><td>"
+                                + data.comentarios + "</td><td><button class='btn btn-warning btnAgregarRecepcion' data-id='" + data.idRecepcionRomIns + "'> Agregar Recepción</button></td></tr> ";
+                            $("#TblRecepcion tbody").append(nuevaFila2);
+                            console.log("Enfermedad: " + item.enfermedad + ", Tipo de muestra: " + item.tipoMuestra + ", Cantidad: " + item.cantidad);
+                        });
+                        if (nuevaFila2.length > 0) {
+                            let nuevaFila = "<tr><td><button class='btn btn-primary btnEditar' data-id='" + data.idRecepcionRomIns + "'><i class='bi bi-pencil-square'></i> Editar</button></td><td>" + data.codigoRecepcion + "</td><td>"
+                                + data.Sede + "</td><td>"
+                                + data.Procedencia + "</td><td>"
+                                + data.Disa + "</td><td>"
+                                + data.enfermedad + "</td><td>"
+                                + data.Destino + "</td><td>"
+                                + data.tipoMuestra + "</td><td>"
+                                + data.origen + "</td><td>"
+                                + data.nroOficio + "</td><td>"
+                                + data.Motivo + "</td><td>"
+                                + data.tipoEmpaque + "</td><td>"
+                                + data.temperatura + "°C</td><td>"
+                                + data.totalMuestras + "</td><td>"
+                                + data.totalFichas + "</td><td>"
+                                + data.comentarios + "</td><td><button class='btn btn-warning btnAgregarRecepcion' data-id='" + data.idRecepcionRomIns + "'> Agregar Recepción</button></td></tr> ";
+                            $("#TblRecepcion tbody").append(nuevaFila);
+                        }
+                    }
+                });
+            });
+
+            // Abrir modal de edición
+            $(document).on("click", ".btnEditar", function () {
+                var id = $(this).data("id");
+                $.ajax({
+                    url: URL_BASE + "RecepcionRomIns/SearchRecepcionById?id=" + id,
+                    type: "GET",
+                    success: function (data) {
+                        $("#idRecepcionRomIns").val(data.idRecepcionRomIns);
+                        $("#codigoRecepcionEdit").val(data.codigoRecepcion);
+                        $("#laboratorioEdit").val(data.laboratorio);
+                        $("#enfermedadEdit").val(data.enfermedad);
+                        $("#comentariosEdit").val(data.comentarios);
+                        $("#editModal").modal("show");
+                    }
+                });
+            });
+
+            // Guardar cambios
+            $("#btnGuardar").click(function () {
+                var formData = {
+                    idRecepcionRomIns: $("#idRecepcionRomIns").val(),
+                    codigoRecepcion: $("#codigoRecepcionEdit").val(),
+                    laboratorio: $("#laboratorioEdit").val(),
+                    enfermedad: $("#enfermedadEdit").val(),
+                    comentarios: $("#comentariosEdit").val()
+                };
+
+                $.ajax({
+                    url: URL_BASE + "RecepcionRomIns/Update",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(formData),
+                    success: function (data) {
+                        $("#editModal").modal("hide");
+                        $("#btnBuscar").click();
+                    }
+                });
+            });
+        });
+
+    </script>
+}
