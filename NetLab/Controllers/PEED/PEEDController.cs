@@ -2298,7 +2298,7 @@ namespace NetLab.Controllers
         }
         public ActionResult ObtenerMaterialesEvaluadoGenexpertRif(int IdPanelLaboratorio, bool inicial, string filtro)
         {
-            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesEvaluadoBaciloscopia(IdPanelLaboratorio) : _repoPEED.ObtenerMaterialesEvaluadoBaciloscopia(IdPanelLaboratorio, filtro);
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesEvaluadoGenexpertRif(IdPanelLaboratorio) : _repoPEED.ObtenerMaterialesEvaluadoGenexpertRif(IdPanelLaboratorio, filtro);
             return PartialView("_Materiales_Evaluado_GenexpertRif", lista);
         }
         public ActionResult CargarPrimerEditarMaterialEvaluadoGenexpertRif(int idPanelLaboratorio, int version)
@@ -2343,7 +2343,7 @@ namespace NetLab.Controllers
         }
         public ActionResult DescargarReporteGenexpertRif(int idPanel)
         {
-            var resultado = _repoPEED.ObtenerResultadosPanelGenexpertRif(idPanel);
+            var resultado = _repoPEED.ObtenerResultadosGenexpertRif(idPanel);
 
             string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
             string header = Server.MapPath("~/Views/PEED/GenexpertRIF/Header.html");
