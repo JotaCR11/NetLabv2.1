@@ -209,7 +209,7 @@ namespace Core.Dominio.Interfaces
         bool VerificarIngresoResultadosEvaluadoGenexpertRif(int idPanel);
         PEEDPanelLaboratorioMaterialGenexpertRif ObtenerSiguienteMaterialGenexpertRifPorIdAnteriorEvaluado(int idMaterial);
         void FinalizarPanelEvaluadoGenexpertRif(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
-        PEEDResultadoCabeceraGenexpertRif ObtenerResultadosPanelGenexpertRif(int idPanelLaboratorio);
+        PEEDResultadoCabeceraGenexpertRif ObtenerResultadosGenexpertRif(int idPanelLaboratorio);
         #endregion
     }
 }
