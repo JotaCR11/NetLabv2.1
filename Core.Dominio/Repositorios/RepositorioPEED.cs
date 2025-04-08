@@ -308,7 +308,7 @@ namespace Core.Dominio.Repositorios
                             db.InsertBatch(materialesBk);
                         }
                         break;
-                    case 12345:
+                    case 123:
                         List<PEEDMaterialLeptospirosis> materialesLeptospirosis = new List<PEEDMaterialLeptospirosis>();
                         //
                         for (int i = 1; i < 6; i++)
@@ -324,7 +324,7 @@ namespace Core.Dominio.Repositorios
                         }
                         db.InsertBatch(materialesLeptospirosis);
                         break;
-                    case 23456:
+                    case 24022:
                         List<PEEDMaterialDengue> materialesDengue = new List<PEEDMaterialDengue>();
                         //
                         for (int i = 1; i < 6; i++)
@@ -332,9 +332,10 @@ namespace Core.Dominio.Repositorios
                             materialesDengue.Add(new PEEDMaterialDengue
                             {
                                 IdPanel = panel.IdPanel,
-                                NroCodigo = $"PEED-BK-{i:00}",
-                                FechaRegistro = panel.FechaRegistro,
-                                UsuarioRegistro = panel.UsuarioRegistro,
+                                NroCodigo = $"PEED-DN-{i:00}",
+                                //REVISAR: DEBE AGREGAR ESTOS CAMPOS COMENTADOS
+                                //FechaRegistro = panel.FechaRegistro,
+                                //UsuarioRegistro = panel.UsuarioRegistro,
                                 Orden = i
                             });
                         }
@@ -5101,6 +5102,11 @@ namespace Core.Dominio.Repositorios
             }
 
             return rrcabecera;
+        }
+
+        PEEDResultadoCabeceraGenexpertRif IRepositorioPEED.ObtenerResultadosPanelGenexpertRif(int idPanelLaboratorio)
+        {
+            throw new NotImplementedException();
         }
         #endregion
     }

@@ -130,7 +130,7 @@ namespace NetLab.Controllers
         //Registrador - Ingreso de Resultados
         public ActionResult RegistroEvaluacion(int param1)
         {
-            ViewBag.covid = param1;//RAM: 3, Bioquimica:2, malaria: 0, covid:1, Baciloscopia: 5, Dengue: 6, Lepto: 7, Genexpert Rif: 8
+            ViewBag.covid = param1;//RAM: 3, Bioquimica:2, malaria: 0, covid:1, Baciloscopia: 5, Dengue: 6, Lepto: 7, Genexpert Rif: 8, CHIK : 9
             return View();
         }
 
@@ -161,20 +161,23 @@ namespace NetLab.Controllers
                     break;
                 case "5":
                     view = "_Evaluaciones_Registradas_Baciloscopia";
-                    //view = "_Evaluaciones_Registradas_RAM";
                     lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
                     break;
                 case "6":
                     view = "_Evaluaciones_Registradas_Dengue";
-                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
+                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005632).ToList();
                     break;
                 case "7":
                     view = "_Evaluaciones_Registradas_Leptospirosis";
-                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
+                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005668).ToList();
                     break;
                 case "8":
                     view = "_Evaluaciones_Registradas_GenexpertRif";
                     lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
+                    break;
+                case "9":
+                    view = "_Evaluaciones_Registradas_Chikungunya";
+                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005627).ToList();
                     break;
                 default:
                     view = "_Evaluaciones_Registradas";
@@ -354,7 +357,7 @@ namespace NetLab.Controllers
                         tipopeec = 5;
                     }
                     break;
-                case 12345:
+                case 24022:
                     panelLab.Version = versionactual;
                     _repoPEED.AsignarLaboratorioAPanelDengue(panelLab);
                     tipopeec = 6;
@@ -2098,13 +2101,13 @@ namespace NetLab.Controllers
             panellabrecepcion.IdUsuarioRecepcion = Logueado.idUsuario;
             panellabrecepcion.IdUsuarioRegistro = Logueado.idUsuario;
             _repoPEED.RecepcionarPanelDengue(panellabrecepcion);
-            return RedirectToAction("RegistroEvaluacion", new { param1 = 4 });
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 6 });
         }
 
         public ActionResult FinalizarPanelEvaluadoDengue(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos, string analista, string resp1, string resp2)
         {
             _repoPEED.FinalizarPanelEvaluadoDengue(IdPanelLaboratorio, Logueado.idUsuario, analista, resp1, resp2);
-            return RedirectToAction("RegistroEvaluacion", new { param1 = 4 });
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 6 });
         }
 
         public ActionResult ObtenerMaterialesDengue(int idPanel, bool inicial, string filtro)

@@ -291,6 +291,7 @@ namespace Core.Modelo
             public int Version { get; set; }
             public string NombreIngles { get; set; }
             public bool EsInternacional { get; set; }
+            [Ignore]
             public int tipoPeed { get; set; }
             [Ignore]
             public string EstadoString
@@ -949,7 +950,7 @@ namespace Core.Modelo
         #region Dengue
         //Dengue + Chiku
         [PrimaryKey("IdMaterialDengue", AutoIncrement = true)]
-        public class PEEDMaterialDengue : PEEDBase
+        public class PEEDMaterialDengue //: PEEDBase
         {
             public int IdMaterialDengue { get; set; }
             [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
