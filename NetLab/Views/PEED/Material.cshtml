@@ -77,7 +77,7 @@
             console.log($("#IdEstablecimientoUsuario").val());
             var idEstablecimiento = $("#IdEstablecimientoUsuario").val();
             console.log($("#IdEstablecimientoUsuario").val());
-
+            alert($("#IdEstablecimientoUsuario").val());
             switch (parseInt(idEstablecimiento)) {
                 case 995:
                     ObtenerMaterialesCovid(true);;
@@ -101,12 +101,14 @@
                     }
                     
                     break;
-                case 12345: //cambiar idestablecimeinto (igual en el controller):
+                case 24022: //cambiar idestablecimeinto (igual en el controller):
                     ObtenerMaterialesDengue(true);
                 case 12346: //cambiar idestablecimeinto (igual en el controller):
-                    ObtenerMaterialesLeptospirosis(true);
+                    //ObtenerMaterialesLeptospirosis(true);
                 default:
-                    ObtenerMateriales(true);
+                    alert('default');
+                    ObtenerMaterialesDengue(true);
+                    //ObtenerMateriales(true);
                     break;
             }
 
@@ -135,12 +137,13 @@
                             ObtenerMaterialesBaciloscopia(true);
                         }
                         break;
-                    case 12345: //cambiar idestablecimeinto (igual en el controller):
+                    case 24022: //cambiar idestablecimeinto (igual en el controller):
                         ObtenerMaterialesDengue(true);
                     case 12345: //cambiar idestablecimeinto (igual en el controller):
-                        ObtenerMaterialesLeptospirosis(true);
+                        //ObtenerMaterialesLeptospirosis(true);
                     default:
-                        ObtenerMateriales(true);
+                        alert('default 2');
+                       // ObtenerMateriales(true);
                 }
             });
 
@@ -1268,16 +1271,16 @@
                         idMaterialDengue: $("#idmaterialeditar").val(),
                         IdPanel: $("#panelId").val(),
                         //
-                        tipoIdentificacion: $("#ddltipoIdentificacion").val(),
-                        Orden: $("#indxmaterialeditar").val(),
-                        especie: $("#selectEspecie").val(),
-                        genero: $("#selectGenero").val(),
-                        resumen: $("#resumen").val(),
-                        identificacionBioquimica: $("#ddltipoIdentificacionAutomatizada").val(),
-                        observaciones: $("#txtobservaciones").val(),
-                        Antibiotico: jsonResult,
-                        mecanismoResistencia: JSON.stringify(mecanismosSeleccionados),
-                        otroTipoIdentiicacion: $("#txtOtros").val()
+                        //tipoIdentificacion: $("#ddltipoIdentificacion").val(),
+                        //Orden: $("#indxmaterialeditar").val(),
+                        //especie: $("#selectEspecie").val(),
+                        //genero: $("#selectGenero").val(),
+                        //resumen: $("#resumen").val(),
+                        //identificacionBioquimica: $("#ddltipoIdentificacionAutomatizada").val(),
+                        //observaciones: $("#txtobservaciones").val(),
+                        //Antibiotico: jsonResult,
+                        //mecanismoResistencia: JSON.stringify(mecanismosSeleccionados),
+                        //otroTipoIdentiicacion: $("#txtOtros").val()
                     }
                 });
             });
@@ -1311,20 +1314,20 @@
 
         //Leptospirosis - inicio
         function ObtenerMaterialesLeptospirosis(inicial) {
-            $.ajax({
-                url: URL_BASE + "PEED/ObtenerMaterialesLeptospirosis",
-                type: 'GET',
-                contentType: 'application/json',
-                data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
-                success: function (response) {
-                    debugger;
-                    $("#divmateriales").html(response);
-                    if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
-                        EditarPrimerMaterialLeptospirosis();
-                    }
-                    CargarEditarMaterialLeptospirosis();
-                }
-            });
+            //$.ajax({
+            //    url: URL_BASE + "PEED/ObtenerMaterialesLeptospirosis",
+            //    type: 'GET',
+            //    contentType: 'application/json',
+            //    data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
+            //    success: function (response) {
+            //        debugger;
+            //        $("#divmateriales").html(response);
+            //        if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
+            //            EditarPrimerMaterialLeptospirosis();
+            //        }
+            //        CargarEditarMaterialLeptospirosis();
+            //    }
+            //});
         }
 
         function EditarPrimerMaterialLeptospirosis() {

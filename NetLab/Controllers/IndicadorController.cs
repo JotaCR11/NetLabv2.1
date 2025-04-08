@@ -72,6 +72,9 @@ namespace NetLab.Controllers
                 case 29:
                     ViewBag.Examen = "RT-PCR en tiempo real para Enterovirus";
                     break;
+                case 30:
+                    ViewBag.Examen = "RT-PCR en tiempo real Influenza A, B, SARS-CoV-2, VSR (PANEL)";
+                    break;
                 default:
                     break;
             }
