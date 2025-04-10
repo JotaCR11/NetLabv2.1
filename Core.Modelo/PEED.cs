@@ -291,7 +291,6 @@ namespace Core.Modelo
             public int Version { get; set; }
             public string NombreIngles { get; set; }
             public bool EsInternacional { get; set; }
-            [Ignore]
             public int tipoPeed { get; set; }
             [Ignore]
             public string EstadoString

@@ -2342,7 +2342,7 @@ namespace NetLab.Controllers
         {
             DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
             _repoPEED.FinalizarPanelEvaluadoGenexpertRif(IdPanelLaboratorio, Logueado.idUsuario, string.Empty, string.Empty, string.Empty, fecharecepcionpanel);
-            return RedirectToAction("RegistroEvaluacion", new { param1 = 5 });
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 8 });
         }
         public ActionResult DescargarReporteGenexpertRif(int idPanel)
         {
