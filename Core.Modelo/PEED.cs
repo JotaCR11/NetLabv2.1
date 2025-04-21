@@ -1226,6 +1226,103 @@ namespace Core.Modelo
             public PEEDResultadoCabeceraGenexpertRif PEEDResultadoCabeceraGenexpertRif { get; set; }
         }
         #endregion
+
+        #region GenexpertXDR
+        [PrimaryKey("IdMaterialGenexpertXDR", AutoIncrement = true)]
+        public class PEEDMaterialGenexpertXDR : PEEDBase
+        {
+            public int IdMaterialGenexpertXDR { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
+            public PEEDPanel Panel { get; set; }
+            [ForeignKey("IdPanel")]
+            public int IdPanel { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string MTB { get; set; }
+            public string Antibiotico { get; set; }
+            public string Resistencia { get; set; }
+            public int Estado { get; set; }
+            [Ignore]
+            public int Version { get; set; }
+        }
+
+        [PrimaryKey("IdPanelLaboratorioMaterialGenexpertXDR", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioMaterialGenexpertXDR : PEEDBase
+        {
+            public int IdPanelLaboratorioMaterialGenexpertXDR { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            //Material Evaluador - para obtener la relacion entre evaluador y evaluado
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterialGenexpertXDR", ReferenceMemberName = "IdMaterialGenexpertXDR")]
+            public PEEDMaterialGenexpertXDR MaterialEvaluador { get; set; }
+            [ForeignKey("IdMaterialGenexpertXDR")]
+            public int IdMaterialGenexpertXDR { get; set; }
+
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string MTBEvaluado { get; set; }
+            public string AntibioticoEvaluado { get; set; }
+            public string ResistenciaEvaluado { get; set; }
+            public DateTime? FechaRegistroEvaluado { get; set; }
+            public int UsuarioRegistroEvaluado { get; set; }
+            [Ignore]
+            public int IdPanel { get; set; }
+        }
+        [PrimaryKey("IdCabeceraGenexpertXDR", AutoIncrement = true)]
+        public class PEEDResultadoCabeceraGenexpertXDR : PEEDBase
+        {
+            public int IdCabeceraGenexpertXDR { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            public string LaboratorioEvaluado { get; set; }
+            public string PanelCodigo { get; set; }
+            public string LaboratorioEvaluadoCodigo { get; set; }
+            public string FechaRecepcion { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            public string ConcordanciaFinalMTB { get; set; }
+            public string ConcordanciaFinalAntibiotico { get; set; }
+            public string ConcordanciaFinalResistencia { get; set; }
+            public int Estado { get; set; }
+            [Ignore]
+            public List<PEEDResultadosListaGenexpertXDR> Lista { get; set; }
+            public PEEDResultadoCabeceraGenexpertXDR()
+            {
+                Lista = new List<PEEDResultadosListaGenexpertXDR>();
+            }
+        }
+        [PrimaryKey("IdLista", AutoIncrement = true)]
+        public class PEEDResultadosListaGenexpertXDR
+        {
+            public int IdLista { get; set; }
+            public int IdCabeceraGenexpertXDR { get; set; }
+            public int IdPeedPanelLaboratorio { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string MTBEvaluado { get; set; }
+            public string AntibioticoEvaluado { get; set; }
+            public string ResistenciaEvaluado { get; set; }
+            public string MTBEvaluador { get; set; }
+            public string AntibioticoEvaluador { get; set; }
+            public string ResistenciaEvaluador { get; set; }
+            public string ConcordanciaMTB { get; set; }
+            public string ConcordanciaAntibiotico { get; set; }
+            public string ConcordanciaResistencia { get; set; }
+            public int Estado { get; set; }
+
+            [Reference(ReferenceType.Foreign, ColumnName = "IdCabeceraGenexpertXDR", ReferenceMemberName = "IdCabeceraGenexpertXDR")]
+
+            [Ignore]
+            public PEEDResultadoCabeceraGenexpertXDR PEEDResultadoCabeceraGenexpertXDR { get; set; }
+        }
+
+        #endregion
     }
     public class EstablecimientoAgrupado
     {
