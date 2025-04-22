@@ -75,6 +75,7 @@ namespace NetLab
             EnhancedViewLocator.AddFolder("views/PEED/GenexpertXDR");
             EnhancedViewLocator.AddFolder("views/GestionPersonal/Personal");
             EnhancedViewLocator.AddFolder("views/GestionPersonal/Induccion");
+            EnhancedViewLocator.AddFolder("views/PEED/Dengue");
 
 
             // Finally, have the locator install a custom view

@@ -325,7 +325,7 @@ namespace Core.Dominio.Repositorios
                             db.InsertBatch(materialesBk);
                         }
                         break;
-                    case 12345:
+                    case 123:
                         List<PEEDMaterialLeptospirosis> materialesLeptospirosis = new List<PEEDMaterialLeptospirosis>();
                         //
                         for (int i = 1; i < 6; i++)
@@ -341,7 +341,7 @@ namespace Core.Dominio.Repositorios
                         }
                         db.InsertBatch(materialesLeptospirosis);
                         break;
-                    case 23456:
+                    case 24022:
                         List<PEEDMaterialDengue> materialesDengue = new List<PEEDMaterialDengue>();
                         //
                         for (int i = 1; i < 6; i++)
@@ -349,9 +349,10 @@ namespace Core.Dominio.Repositorios
                             materialesDengue.Add(new PEEDMaterialDengue
                             {
                                 IdPanel = panel.IdPanel,
-                                NroCodigo = $"PEED-BK-{i:00}",
-                                FechaRegistro = panel.FechaRegistro,
-                                UsuarioRegistro = panel.UsuarioRegistro,
+                                NroCodigo = $"PEED-DN-{i:00}",
+                                //REVISAR: DEBE AGREGAR ESTOS CAMPOS COMENTADOS
+                                //FechaRegistro = panel.FechaRegistro,
+                                //UsuarioRegistro = panel.UsuarioRegistro,
                                 Orden = i
                             });
                         }
@@ -4945,13 +4946,25 @@ namespace Core.Dominio.Repositorios
                 var item = db.SingleById<PEEDPanelLaboratorio>(IdPanelLaboratorio);
                 item.EstadoEvaluacion = EstadoEvaluacion.Finalizado;
 
-                item.FechaFinalizacion = fecharecepcionpanel ?? DateTime.Now;
+                item.FechaFinalizacion = DateTime.Now;
                 item.UsuarioFinalizacion = usuarioFinalizacion;
                 item.Analista = analista;
                 item.ResponsableLabDiagnostico = resp1;
                 item.ResponsableLabReferenciaRegional = resp2;
+                item.FechaEdicion = DateTime.Now;
+                item.UsuarioEdicion = usuarioFinalizacion;
                 item.Concordancia = ObtenerPorcentajeConcordanciaGenexpertRif(IdPanelLaboratorio);
-                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion, x.Plataforma, x.PSemiAutomatica, x.KitExtraccion, x.KitAmplificador, x.Analista, x.ResponsableLabDiagnostico, x.ResponsableLabReferenciaRegional, x.Concordancia, x.OtrosEquipo, x.OtrosExtractor, x.OtrosKitAmplificacion, x.OtrosKitExtraccion, x.OtrosTermociclador });
+                db.Update(item, x => new { x.EstadoEvaluacion, x.FechaFinalizacion, x.UsuarioFinalizacion, x.Plataforma, x.PSemiAutomatica, x.KitExtraccion, x.KitAmplificador, x.Analista, x.ResponsableLabDiagnostico, x.ResponsableLabReferenciaRegional, x.Concordancia, x.OtrosEquipo, x.OtrosExtractor, x.OtrosKitAmplificacion, x.OtrosKitExtraccion, x.OtrosTermociclador, x.FechaEdicion, x.UsuarioEdicion });
+
+                //recepcion
+                PEEDPanelLaboratorioRecepcion panellabrecepcion = new PEEDPanelLaboratorioRecepcion();
+                panellabrecepcion.IdPanelLaboratorio = item.IdPanelLaboratorio;
+                panellabrecepcion.FechaRecepcion = (DateTime)fecharecepcionpanel;
+                panellabrecepcion.CriterioRecepcion = 0;
+                panellabrecepcion.IdUsuarioRecepcion = item.UsuarioFinalizacion;
+                panellabrecepcion.FechaRegistro = DateTime.Now;
+                panellabrecepcion.IdUsuarioRegistro = item.UsuarioFinalizacion;
+                db.Insert(panellabrecepcion);  
             }
         }
         private decimal ObtenerPorcentajeConcordanciaGenexpertRif(int idPanelLaboratorio)
@@ -4962,8 +4975,9 @@ namespace Core.Dominio.Repositorios
                 materiales = db.Query<PEEDPanelLaboratorioMaterialGenexpertRif>().Include(x => x.MaterialEvaluador).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
             }
 
-            var valorPorcentajeConcordancia = 100 / (materiales.Count * 3);
-            decimal PorcentajeConcordancia = 0;
+            double valorPorcentajeConcordancia = 0; 
+            valorPorcentajeConcordancia = 100.00 / (materiales.Count * 3);
+            double PorcentajeConcordancia = 0;
 
             materiales.ForEach(material =>
             {
@@ -4983,7 +4997,7 @@ namespace Core.Dominio.Repositorios
 
             PorcentajeConcordancia = Math.Round(PorcentajeConcordancia, 2);
 
-            return PorcentajeConcordancia;
+            return Convert.ToDecimal(PorcentajeConcordancia);
         }
         public PEEDResultadoCabeceraGenexpertRif ObtenerResultadosGenexpertRif(int idPanelLaboratorio)
         {
@@ -5076,9 +5090,9 @@ namespace Core.Dominio.Repositorios
             concordancia.PanelCodigo = codigoPanel;
             concordancia.LaboratorioEvaluado = labEvaluado;
             concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
-            concordancia.MycobacteriumTuberculosis = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaMycobacteriumTuberculosis)) / (resultados.Count * 3), 4);//70
-            concordancia.NivelDetectado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaNivelDetectado)) / (resultados.Count * 3), 4);//70
-            concordancia.Resistencia = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaResistencia)) / (resultados.Count * 3), 4);//70
+            concordancia.MycobacteriumTuberculosis = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaMycobacteriumTuberculosis)) / (resultados.Count), 2);//70
+            concordancia.NivelDetectado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaNivelDetectado)) / (resultados.Count), 2);//70
+            concordancia.Resistencia = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaResistencia)) / (resultados.Count), 2);//70
 
             return new Tuple<VM.PEEDConcordanciaGenexpertRif, List<VM.PEEDResultadosGenexpertRif>, List<PEEDPanelLaboratorioMaterialGenexpertRif>>(concordancia, resultados, materiales);
         }
@@ -5094,7 +5108,7 @@ namespace Core.Dominio.Repositorios
                 LaboratorioEvaluadoCodigo = model.Item1.LaboratorioEvaluadoCodigo,
                 FechaRecepcion = model.Item1.FechaRecepcion,
                 PanelCodigo = model.Item1.PanelCodigo,
-                FechaFinalizacionEvaluado = model.Item1.FechaFinalizacionEvaluado ?? DateTime.Now.ToShortDateString(),
+                FechaFinalizacionEvaluado = DateTime.Now.ToShortDateString(),
                 Lista = lista,
                 ConcordanciaFinalMycobacteriumTuberculosis = string.Format("{0:0.##} %", model.Item1.MycobacteriumTuberculosis),
                 ConcordanciaFinalNivelDetectado = string.Format("{0:0.##} %", model.Item1.NivelDetectado),
@@ -5133,6 +5147,10 @@ namespace Core.Dominio.Repositorios
 
             return rrcabecera;
         }
+        //PEEDResultadoCabeceraGenexpertRif IRepositorioPEED.ObtenerResultadosPanelGenexpertRif(int idPanelLaboratorio)
+        //{
+        //    throw new NotImplementedException();
+        //}
         #endregion
 
         #region Genexpert XDR

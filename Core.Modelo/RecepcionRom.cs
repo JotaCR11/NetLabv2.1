@@ -4,6 +4,8 @@ using NPoco;
 using Core.Comun;
 using static Core.Comun.Enums;
 using System.ComponentModel.DataAnnotations.Schema;
+using Newtonsoft.Json;
+using System.Linq;
 
 namespace Core.Modelo
 {
@@ -106,6 +108,13 @@ namespace Core.Modelo
         public string Comentarios { get; set; }
         public string TipoPago { get; set; }
         public string EnfermedadSindrome { get; set; }
+        public List<EnfermedadSindrome> LstEnfermedadSindrome { get; set; }
+    }
+    public class EnfermedadSindrome
+    {
+        public string enfermedad { get; set; }
+        public string tipoMuestra { get; set; }
+        public string cantidad { get; set; }
     }
     public class UsuarioEstablecimiento
     {
@@ -135,6 +144,47 @@ namespace Core.Modelo
             public int idSede { get; set; }
             public string Sede { get; set; }
         }
+        public class RecepcionAdicionalDTO
+        {
+            public int idRecepcionRomIns { get; set; }
+            public string codigoRecepcion { get; set; }
+            public string Sede { get; set; }
+            public string Procedencia { get; set; }
+            public string Disa { get; set; }
+            public string Destino { get; set; }
+            public string tipoMuestra { get; set; }
+            public string origen { get; set; }
+            public string enfermedad { get; set; }
+            public string sindrome { get; set; }
+            public string nroOficio { get; set; }
+            public string Motivo { get; set; }
+            public string conservacion { get; set; }
+            public int totalFichas { get; set; }
+            public int totalMuestras { get; set; }
+            public string comentarios { get; set; }
+            public string temperatura { get; set; }
+            public string tipoEmpaque { get; set; }
+            public int estatusR2 { get; set; }
+            public int sedeR2 { get; set; }
+            public int idUsuarioR2 { get; set; }
+            public string fechaR2 { get; set; }
+            public int estatusR3 { get; set; }
+            public int sedeR3 { get; set; }
+            public int idUsuarioR3 { get; set; }
+            public string fechaR3 { get; set; }
+            public List<EnfermedadSindrome> LstEnfermedadSindrome
+            {
+                get
+                {
+                    var x = new List<EnfermedadSindrome>();
+                    if (!string.IsNullOrEmpty(sindrome))
+                    {  
+                        x = JsonConvert.DeserializeObject<List<EnfermedadSindrome>>(sindrome);
+                    }
+                    return x.Where(a => a.enfermedad != "Varios").ToList();
+                }
+            }
 
+        }
     }
 }

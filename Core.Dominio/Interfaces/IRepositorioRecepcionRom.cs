@@ -8,7 +8,7 @@ namespace Core.Dominio.Interfaces
     {
         List<RecepcionRomIns> ObtenerRecepcionRom();
         RecepcionRomIns ObtenerRecepcionRomporCodigo(int idRecepcionRom);
-        RecepcionRomIns ObtenerRecepcionRomporCodigo(string codigo);
+        RecepcionAdicionalDTO ObtenerRecepcionRomporCodigo(string codigo);
         bool ExisteCodigoRecepcion(string codigo);
         void RegistrarRecepcion(RecepcionRomIns entity);
         void ModificarRecepcion(RecepcionRomIns entity);

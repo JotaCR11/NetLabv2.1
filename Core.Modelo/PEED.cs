@@ -949,7 +949,7 @@ namespace Core.Modelo
         #region Dengue
         //Dengue + Chiku
         [PrimaryKey("IdMaterialDengue", AutoIncrement = true)]
-        public class PEEDMaterialDengue : PEEDBase
+        public class PEEDMaterialDengue //: PEEDBase
         {
             public int IdMaterialDengue { get; set; }
             [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]

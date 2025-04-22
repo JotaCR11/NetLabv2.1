@@ -6544,6 +6544,7 @@
     <Content Include="Views\PEED\IngresarResultadosGenexpertXDR.cshtml" />
     <Content Include="Views\PEED\GenexpertXDR\_Materiales_Evaluado_GenexpertXDR.cshtml" />
     <Content Include="Views\PEED\GenexpertXDR\_Editar_Material_Evaluado_GenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\Chikungunya\_Evaluaciones_Registradas_Chikungunya.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

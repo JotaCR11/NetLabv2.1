@@ -27,6 +27,7 @@ using static Core.Comun.Enums;
 using static Core.Modelo.PEED;
 //using static Core.Dominio.Modelos;
 
+
 namespace NetLab.Controllers
 {
     public class PEEDController : ParentController
@@ -129,7 +130,7 @@ namespace NetLab.Controllers
         //Registrador - Ingreso de Resultados
         public ActionResult RegistroEvaluacion(int param1)
         {
-            ViewBag.covid = param1;//RAM: 3, Bioquimica:2, malaria: 0, covid:1, Baciloscopia: 5, Dengue: 6, Lepto: 7, Genexpert Rif: 8, Genexpert XDR
+            ViewBag.covid = param1;//RAM: 3, Bioquimica:2, malaria: 0, covid:1, Baciloscopia: 5, Dengue: 6, Lepto: 7, Genexpert Rif: 8, Genexpert XDR: 9, CHIK : 10
             return View();
         }
 
@@ -160,16 +161,15 @@ namespace NetLab.Controllers
                     break;
                 case "5":
                     view = "_Evaluaciones_Registradas_Baciloscopia";
-                    //view = "_Evaluaciones_Registradas_RAM";
                     lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
                     break;
                 case "6":
                     view = "_Evaluaciones_Registradas_Dengue";
-                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
+                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005632).ToList();
                     break;
                 case "7":
                     view = "_Evaluaciones_Registradas_Leptospirosis";
-                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
+                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005668).ToList();
                     break;
                 case "8":
                     view = "_Evaluaciones_Registradas_GenexpertRif";
@@ -178,6 +178,10 @@ namespace NetLab.Controllers
                 case "9":
                     view = "_Evaluaciones_Registradas_GenexpertXDR";
                     lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
+					break;
+				case "10":
+                    view = "_Evaluaciones_Registradas_Chikungunya";
+                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005627).ToList();
                     break;
                 default:
                     view = "_Evaluaciones_Registradas";
@@ -368,7 +372,7 @@ namespace NetLab.Controllers
                         }
                     }
                     break;
-                case 12345:
+                case 24022:
                     panelLab.Version = versionactual;
                     _repoPEED.AsignarLaboratorioAPanelDengue(panelLab);
                     tipopeec = 6;
@@ -1159,33 +1163,16 @@ namespace NetLab.Controllers
         }
         public ActionResult ObtenerEvaluacionesAnteriores()
         {
-            var rutaServidor = ConfigurationManager.AppSettings["rutaFichas"];
-            List<VMPEED.ResulatdoAnterior> listaArchivos = new List<VMPEED.ResulatdoAnterior>();
-
-            var EstablecimientoPeed = StaticCache.ObtenerLaboratoriosFiltrado().Where(x => x.IdEstablecimiento == EstablecimientoSeleccionado.IdEstablecimiento).FirstOrDefault();
-
-            if (impersonateValidUser(userName, dominio, password))
-            {
-                foreach (string f in Directory.GetFiles(rutaServidor + EstablecimientoPeed.ruta, "*", SearchOption.AllDirectories))
-                {
-                    var archivo = new VMPEED.ResulatdoAnterior();
-                    archivo.ruta = f.Replace(rutaServidor, string.Empty).Replace(Path.GetFileName(f), string.Empty);
-                    archivo.nombreArchivo = Path.GetFileName(f);
-                    listaArchivos.Add(archivo);
-                }
-            }
-
-            return PartialView("_ResultadosAnteriores", listaArchivos);
+            return PartialView("_ResultadosAnteriores", new Helpers.FileServer().retornaRutaMalaria(EstablecimientoSeleccionado.IdEstablecimiento));
         }
 
         public ActionResult DescargarArchivoResultadoAnterior(string ruta, string file)
         {
-            string rutaServidor = ConfigurationManager.AppSettings["rutaFichas"];
+            string rutaServidor = new Helpers.FileServer().rutaPEED;
             string rutaDescarga = "";
             if (impersonateValidUser(userName, dominio, password))
             {
-                rutaDescarga = rutaServidor + ruta + file;
-
+                rutaDescarga = Path.Combine(rutaServidor,ruta,file);
             }
             return File(System.IO.File.ReadAllBytes(rutaDescarga), System.Net.Mime.MediaTypeNames.Application.Octet, file);
         }
@@ -2129,13 +2116,13 @@ namespace NetLab.Controllers
             panellabrecepcion.IdUsuarioRecepcion = Logueado.idUsuario;
             panellabrecepcion.IdUsuarioRegistro = Logueado.idUsuario;
             _repoPEED.RecepcionarPanelDengue(panellabrecepcion);
-            return RedirectToAction("RegistroEvaluacion", new { param1 = 4 });
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 6 });
         }
 
         public ActionResult FinalizarPanelEvaluadoDengue(int IdPanelLaboratorio, string fecharecepcionpanel1, string valoresotrosdatos, string analista, string resp1, string resp2)
         {
             _repoPEED.FinalizarPanelEvaluadoDengue(IdPanelLaboratorio, Logueado.idUsuario, analista, resp1, resp2);
-            return RedirectToAction("RegistroEvaluacion", new { param1 = 4 });
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 6 });
         }
 
         public ActionResult ObtenerMaterialesDengue(int idPanel, bool inicial, string filtro)
