@@ -209,7 +209,9 @@
                     var tipoPeed = $("#tipoPeed").val();
                     var controlador = 'ObtenerMaterialesbaciloscopiaSoloLectura';
                     if (tipoPeed == 8) {
-                        controlador = 'ObtenerMaterialesGenexpertRifSoloLectura'
+                        controlador = 'ObtenerMaterialesGenexpertRifSoloLectura';
+                    } else if (tipoPeed == 9) {
+                        controlador = 'ObtenerMaterialesGenexpertXDRSoloLectura';
                     }
                     $.ajax({
                         url: URL_BASE + "PEED/" + controlador,

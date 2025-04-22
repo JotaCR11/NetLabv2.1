@@ -211,5 +211,25 @@ namespace Core.Dominio.Interfaces
         void FinalizarPanelEvaluadoGenexpertRif(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
         PEEDResultadoCabeceraGenexpertRif ObtenerResultadosGenexpertRif(int idPanelLaboratorio);
         #endregion
+
+        #region GenexpertXDR
+        List<PEEDMaterialGenexpertXDR> ObtenerMaterialesGenexpertXDR(int idPanel);
+        List<PEEDMaterialGenexpertXDR> ObtenerMaterialesGenexpertXDR(int idPanel, string nroCodigo);
+        PEEDMaterialGenexpertXDR ObtenerPrimerMaterialGenexpertXDR(int idPanel);
+        void EditarMaterialGenexpertXDR(PEEDMaterialGenexpertXDR model);
+        PEEDMaterialGenexpertXDR ObtenerSiguienteMaterialGenexpertXDRPorIdAnterior(int idMaterial);
+        PEEDMaterialGenexpertXDR ObtenerMaterialGenexpertXDRPorId(int idMaterial);
+        void AsignarLaboratorioAPanelGenexpertXDR(VMPEED.PEEDPanelLaboratorioVM panelLab);
+        List<PEEDPanelLaboratorioMaterialGenexpertXDR> ObtenerMaterialesEvaluadoGenexpertXDR(int idPanelLaboratorio);
+        List<PEEDPanelLaboratorioMaterialGenexpertXDR> ObtenerMaterialesEvaluadoGenexpertXDR(int idPanelLaboratorio, string nroCodigo);
+        PEEDPanelLaboratorioMaterialGenexpertXDR ObtenerPrimerMaterialEvaluadoGenexpertXDR(int idPanelLaboratorio);
+        void EditarMaterialEvaluadoGenexpertXDR(PEEDPanelLaboratorioMaterialGenexpertXDR material);
+        PEEDPanelLaboratorioMaterialGenexpertXDR ObtenerMaterialEvaluadoGenexpertXDRPorId(int idPanelLaboratorioMaterial);
+        bool VerificarIngresoResultadosEvaluadoGenexpertXDR(int idPanel);
+        PEEDPanelLaboratorioMaterialGenexpertXDR ObtenerSiguienteMaterialGenexpertXDRPorIdAnteriorEvaluado(int idMaterial);
+        void FinalizarPanelEvaluadoGenexpertXDR(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
+        //PEEDResultadoCabeceraGenexpertXDR ObtenerResultadosGenexpertXDR(int idPanelLaboratorio);
+        #endregion
+        bool RetornaIdEstablecimientoAgrupado(int IdLaboratorioEvaluado);
     }
 }

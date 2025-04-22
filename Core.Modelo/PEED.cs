@@ -1331,8 +1331,8 @@ namespace Core.Modelo
         public int estado { get; set; }
         public DateTime fechaRegistro { get; set; }
         public int idUsuarioRegistro { get; set; }
-        public DateTime fechaEdicion { get; set; }
-        public int idUsuarioEdicion { get; set; }
+        public DateTime? fechaEdicion { get; set; }
+        public int? idUsuarioEdicion { get; set; }
     }
 
     public class VMPEED

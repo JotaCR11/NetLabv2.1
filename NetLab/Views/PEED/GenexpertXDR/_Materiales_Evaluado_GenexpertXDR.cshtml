@@ -1,0 +1,49 @@
+﻿@using Core.Modelo;
+@model List<PEED.PEEDPanelLaboratorioMaterialGenexpertXDR>
+
+<div class="table-responsive">
+    <table class="table" id="tblmateriales">
+        <thead>
+            <tr>
+                <th><text id="tblCodigo">Código</text></th>
+                <th><text id="tblEspecie">Mycobacterium Tuberculosis</text></th>
+                <th><text id="tblEstadio">Antibiotico</text></th>
+                <th><text id="tblEstadio">Resistencia</text></th>
+                <th><text id="tblAcciones">Acciones</text></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.NroCodigo</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.MTBEvaluado))
+                            {
+                                <span class="text-primary"><text style="font-style:italic;">@item.MTBEvaluado</text></span><br />
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.AntibioticoEvaluado))
+                            {
+                                <span class="text-primary"><text style="font-style:italic;">@item.AntibioticoEvaluado</text></span><br />
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.ResistenciaEvaluado))
+                            {
+                                <span class="text-primary"><text style="font-style:italic;">@item.ResistenciaEvaluado</text></span><br />
+                            }
+                        </td>
+                        <td>
+                            <a class="btn fa fa-pencil editarmaterial" href="" title="Editar Material" data-materialid="@item.IdPanelLaboratorioMaterialGenexpertXDR"></a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+

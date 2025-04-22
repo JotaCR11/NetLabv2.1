@@ -4414,6 +4414,7 @@
     <Content Include="img\es.gif" />
     <Content Include="img\excel_download.gif" />
     <Content Include="img\firma.png" />
+    <Content Include="img\FirmaSelloCitologia.png" />
     <Content Include="img\Folder.png" />
     <Content Include="img\FolderDocuments.png" />
     <Content Include="img\FolderGrey.png" />
@@ -6537,6 +6538,12 @@
     <Content Include="Views\PEED\GenexpertRIF\_MaterialGenexpertRif_SoloLectura.cshtml" />
     <Content Include="Views\PEED\GenexpertRIF\_ReporteConstanciaGenexpertRif.cshtml" />
     <Content Include="Views\PEED\GenexpertRIF\IngresarResultadosGenexpertRif.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\_MaterialesGenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\_Editar_Material_GenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\_Evaluaciones_Registradas_GenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\IngresarResultadosGenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\_Materiales_Evaluado_GenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\_Editar_Material_Evaluado_GenexpertXDR.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

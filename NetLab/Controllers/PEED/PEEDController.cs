@@ -129,7 +129,7 @@ namespace NetLab.Controllers
         //Registrador - Ingreso de Resultados
         public ActionResult RegistroEvaluacion(int param1)
         {
-            ViewBag.covid = param1;//RAM: 3, Bioquimica:2, malaria: 0, covid:1, Baciloscopia: 5, Dengue: 6, Lepto: 7, Genexpert Rif: 8
+            ViewBag.covid = param1;//RAM: 3, Bioquimica:2, malaria: 0, covid:1, Baciloscopia: 5, Dengue: 6, Lepto: 7, Genexpert Rif: 8, Genexpert XDR
             return View();
         }
 
@@ -173,6 +173,10 @@ namespace NetLab.Controllers
                     break;
                 case "8":
                     view = "_Evaluaciones_Registradas_GenexpertRif";
+                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
+                    break;
+                case "9":
+                    view = "_Evaluaciones_Registradas_GenexpertXDR";
                     lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
                     break;
                 default:
@@ -308,7 +312,7 @@ namespace NetLab.Controllers
             }).ToList();
 
             ViewBag.Ordenamiento = ordenamientoSelectListItem;
-            ViewBag.TipoPeec = param1;//malaria: 1,bioquimica: 2, covid: 3, RAM: 4, Baciloscipia: 5, Genexpert Rif: 8
+            ViewBag.TipoPeec = param1;//malaria: 1,bioquimica: 2, covid: 3, RAM: 4, Baciloscipia: 5, Genexpert Rif: 8, Genexpert XDR: 9
             return View();
         }
         [HttpPost]
@@ -342,15 +346,26 @@ namespace NetLab.Controllers
                     break;
                 case 24020:
                     panelLab.Version = versionactual;
-                    if (panelLab.tipoPeed == 8)
+                    if (panelLab.IdLaboratorioEvaluado != 0)
                     {
-                        _repoPEED.AsignarLaboratorioAPanelGenexpertRif(panelLab);
-                        tipopeec = panelLab.tipoPeed;
-                    }
-                    else
-                    {
-                        _repoPEED.AsignarLaboratorioAPanelBaciloscopia(panelLab);
-                        tipopeec = 5;
+                        if (_repoPEED.RetornaIdEstablecimientoAgrupado(panelLab.IdLaboratorioEvaluado)) //Registra Id en EstablecimientoAgrupado
+                        {
+                            if (panelLab.tipoPeed == 8)
+                            {
+                                _repoPEED.AsignarLaboratorioAPanelGenexpertRif(panelLab);
+                                tipopeec = panelLab.tipoPeed;
+                            }
+                            else if (panelLab.tipoPeed == 9)
+                            {
+                                _repoPEED.AsignarLaboratorioAPanelGenexpertXDR(panelLab);
+                                tipopeec = panelLab.tipoPeed;
+                            }
+                            else
+                            {
+                                _repoPEED.AsignarLaboratorioAPanelBaciloscopia(panelLab);
+                                tipopeec = 5;
+                            }
+                        }
                     }
                     break;
                 case 12345:
@@ -2355,7 +2370,7 @@ namespace NetLab.Controllers
         {
             DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
             _repoPEED.FinalizarPanelEvaluadoGenexpertRif(IdPanelLaboratorio, Logueado.idUsuario, string.Empty, string.Empty, string.Empty, fecharecepcionpanel);
-            return RedirectToAction("RegistroEvaluacion", new { param1 = 5 });
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 8 });
         }
         public ActionResult DescargarReporteGenexpertRif(int idPanel)
         {
@@ -2411,6 +2426,169 @@ namespace NetLab.Controllers
                                                        "--footer-line  " +
                                                        "--footer-font-size \"10\" ", footer);
             return new ViewAsPdf("_ReporteConstanciaGenexpertRif")
+            {
+                FileName = string.Format("Constancia-PEED-GE-{0}-{1}.pdf", panelLab.LaboratorioEvaluado.CodigoUnico, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Landscape,
+                PageMargins = new Margins(10, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
+        }
+        #endregion
+
+        #region GenexpertXDR
+        public ActionResult ObtenerMaterialesGenexpertXDR(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesGenexpertXDR(idPanel) : _repoPEED.ObtenerMaterialesGenexpertXDR(idPanel, filtro);
+            ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
+            return PartialView("_MaterialesGenexpertXDR", lista);
+        }
+
+        public ActionResult CargarPrimerEditarMaterialGenexpertXDR(int idPanel, int version)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialGenexpertXDR(idPanel);
+            material.Version = version;
+            return PartialView("_Editar_Material_GenexpertXDR", material);
+        }
+
+        [HttpPost]
+        public ActionResult EditarMaterialGenexpertXDR(PEEDMaterialGenexpertXDR model)
+        {
+            _repoPEED.EditarMaterialGenexpertXDR(model);
+            return RedirectToAction("ObtenerMaterialesGenexpertXDR", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+        }
+
+        public ActionResult CargarEditarMaterialGenexpertXDR(int idMaterial, int version)
+        {
+            var material = _repoPEED.ObtenerMaterialGenexpertXDRPorId(idMaterial);
+            material.Version = version;
+            return PartialView("_Editar_Material_GenexpertXDR", material);
+        }
+
+        public ActionResult CargarSiguienteEditarMaterialGenexpertXDR(int idMaterial, int version)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialGenexpertXDRPorIdAnterior(idMaterial);
+
+            if (material.IdMaterialGenexpertXDR == 0)
+            {
+                return Json(0, JsonRequestBehavior.AllowGet);
+            }
+
+            material.Version = version;
+            return PartialView("_Editar_Material_GenexpertXDR", material);
+        }
+        public ActionResult IngresarResultadosGenexpertXDR(int idPanelLaboratorio)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            ViewBag.PanelLabFinalizado = panelLab.EstadoEvaluacion == EstadoEvaluacion.Finalizado;
+            ViewBag.NombreEvaluacion = panelLab.Panel.Evaluacion.Nombre;
+            ViewBag.IdPanelLaboratorio = panelLab.IdPanelLaboratorio;
+            ViewBag.IdPanel = panelLab.IdPanel;
+            ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
+            ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
+            ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
+            ViewBag.FechaRecepcion = panelLab.FechaRecepcion;
+            return View();
+        }
+        public ActionResult ObtenerMaterialesEvaluadoGenexpertXDR(int IdPanelLaboratorio, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesEvaluadoGenexpertXDR(IdPanelLaboratorio) : _repoPEED.ObtenerMaterialesEvaluadoGenexpertXDR(IdPanelLaboratorio, filtro);
+            return PartialView("_Materiales_Evaluado_GenexpertXDR", lista);
+        }
+        public ActionResult CargarPrimerEditarMaterialEvaluadoGenexpertXDR(int idPanelLaboratorio, int version)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialEvaluadoGenexpertXDR(idPanelLaboratorio);
+            return PartialView("_Editar_Material_Evaluado_GenexpertXDR", material);
+        }
+        [HttpPost]
+        public ActionResult EditarMaterialEvaluadoGenexpertXDR(PEEDPanelLaboratorioMaterialGenexpertXDR model)
+        {
+            model.UsuarioRegistroEvaluado = Logueado.idUsuario;
+            model.FechaRegistroEvaluado = DateTime.Now;
+            _repoPEED.EditarMaterialEvaluadoGenexpertXDR(model);
+            return RedirectToAction("ObtenerMaterialesEvaluadoGenexpertXDR", new { IdPanelLaboratorio = model.IdPanelLaboratorio, inicial = true, filtro = string.Empty });
+        }
+        public ActionResult CargarEditarMaterialEvaluadoGenexpertXDR(int idPanelLaboratorioMaterial, int version)
+        {
+            var material = _repoPEED.ObtenerMaterialEvaluadoGenexpertXDRPorId(idPanelLaboratorioMaterial);
+            return PartialView("_Editar_Material_Evaluado_GenexpertXDR", material);
+        }
+        public JsonResult VerificarExisteMaterialSinResultadoIngresadoGenexpertXDR(int idPanel)
+        {
+            var resultado = _repoPEED.VerificarIngresoResultadosEvaluadoGenexpertXDR(idPanel);
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult CargarSiguienteEditarMaterialEvaluadoGenexpertXDR(int idMaterial, int version)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialGenexpertXDRPorIdAnteriorEvaluado(idMaterial);
+            if (material.IdPanelLaboratorioMaterialGenexpertXDR == 0)
+            {
+                return Json(0, JsonRequestBehavior.AllowGet);
+            }
+
+            //material.Version = version;
+            return PartialView("_Editar_Material_Evaluado_GenexpertXDR", material);
+        }
+        public ActionResult FinalizarPanelEvaluadoGenexpertXDR(int IdPanelLaboratorio, string fecharecepcionpanel1)
+        {
+            DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
+            _repoPEED.FinalizarPanelEvaluadoGenexpertXDR(IdPanelLaboratorio, Logueado.idUsuario, string.Empty, string.Empty, string.Empty, fecharecepcionpanel);
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 9 });
+        }
+        //public ActionResult DescargarReporteGenexpertXDR(int idPanel)
+        //{
+        //    var resultado = _repoPEED.ObtenerResultadosGenexpertXDR(idPanel);
+
+        //    string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+        //    string header = Server.MapPath("~/Views/PEED/GenexpertXDR/Header.html");
+
+        //    string customSwitches = string.Format(
+        //                                     "--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+        //                                     "--header-html \"{0}\" " +
+        //                                     "--header-spacing \"2\" " +
+        //                                     "--margin-bottom \"30mm\" " +
+        //                                     "--footer-html \"{1}\" " +
+        //                                     "--footer-spacing \"10\" " +
+        //                                     "--footer-line  " +
+        //                                     "--footer-font-size \"10\" ", header, footer);
+
+        //    return new ViewAsPdf("ReporteResultadoGenexpertXDR", resultado)
+        //    {
+        //        FileName = string.Format("Reporte-PEED-GE-{0}-{1}.pdf", resultado.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+        //        //FileName = string.Format("Reporte-{0}-{1}.pdf", "2024-01", DateTime.Now.Ticks),
+        //        PageSize = Size.A4,
+        //        PageOrientation = Orientation.Portrait,
+        //        PageMargins = new Margins(30, 5, 5, 30),
+        //        CustomSwitches = customSwitches
+        //    };
+        //}
+        public ActionResult ObtenerMaterialesGenexpertXDRSoloLectura(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesGenexpertXDR(idPanel) : _repoPEED.ObtenerMaterialesGenexpertXDR(idPanel, filtro);
+            return PartialView("_MaterialGenexpertXDR_SoloLectura", lista);
+        }
+
+        public ActionResult DescargarConstanciaGenexpertXDR(int idPanel)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            if (panelLab.FechaFinalizacion.HasValue)
+            {
+                ViewBag.Fecha = string.Format("{0} de {1}", panelLab.FechaFinalizacion.Value.ToString("MMMM"), panelLab.FechaFinalizacion.Value.Year);
+            }
+            else
+            {
+                ViewBag.Fecha = string.Empty;
+            }
+
+            ViewBag.Evaluacion = panelLab.Panel.Evaluacion.Nombre;
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                        "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+            return new ViewAsPdf("_ReporteConstanciaGenexpertXDR")
             {
                 FileName = string.Format("Constancia-PEED-GE-{0}-{1}.pdf", panelLab.LaboratorioEvaluado.CodigoUnico, DateTime.Now.Ticks),
                 PageSize = Size.A4,
