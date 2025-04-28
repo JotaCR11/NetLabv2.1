@@ -43,6 +43,7 @@ namespace Model
         public int idExamenAgrupado { get; set; }
         public string NroMuestra { get; set; }
         public int codigoInterno { get; set; }
+        public string codigoExamen { get; set; } // nro de muestra correspondiente al codigo lineal o al codigo de muestra agregado en el campo nro de Muestra al momento de registrar una orden.
     }
 
     [Serializable]

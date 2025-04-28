@@ -753,7 +753,7 @@ namespace NetLab.Controllers
                 if (tipoMuestra == null || (tipoMuestra != null && tipoMuestra.idTipoMuestra == 0)) tipoMuestra = new TipoMuestra { idTipoMuestra = idTipoMuestra };
                 //Se busca la muestra si no existe se agrega
                 var ordenMuestra = ordenMuestraListAgregados.FirstOrDefault(x => x.TipoMuestra.idTipoMuestra == Convert.ToInt32(idTipoMuestra));
-                //SOTERO BUSTAMANTE: OBTENER NUMERO DE MUESTRA POR PACIENTE  SEGUN ENFERMEDAD Y TIPODE MUESTRA
+                //SOTERO BUSTAMANTE: OBTENER NUMERO DE MUESTRA POR PACIENTE  SEGUN ENFERMEDAD Y TIPO DE MUESTRA
 
 
                 var ordenDal = new OrdenDal();
@@ -2437,7 +2437,7 @@ namespace NetLab.Controllers
             String idEstablecimientoFrecuente, String hddDatoEESSEnvio, String CodigoUnicoEnvio,
             String[] fechaMuestra, String[] horaMuestra, int[] idDato,
             String codigoOrdenTmp, String ActualDepartamento, String ActualProvincia, String ActualDistrito,
-            String idOrdenTmp, String[] codificacion,
+            String idOrdenTmp, String[] codificacion, String[] nroMuestra,
             String idEstablecimientoPr, String hddDatoEESSPruebaRapida, String CodigoUnicoPruebaRapida,
             //Boolean eesstomamuestrachbx, int eesstomamuestraselect, String eesstomamuestranombre,
             Boolean chkActualizarUbicacion = false)
@@ -2676,8 +2676,11 @@ namespace NetLab.Controllers
                 List<OrdenExamen> ordenExamenListAgregados = new List<OrdenExamen>();
                 if (this.Session["ordenExamenListAgregados"] != null)
                 {
-                    ordenExamenListAgregados = (List<OrdenExamen>)this.Session["ordenExamenListAgregados"];
-
+                    ordenExamenListAgregados = (List<OrdenExamen>)this.Session["ordenExamenListAgregados"];                             
+                }
+                if (nroMuestra.Any())
+                {
+                    ordenExamenListAgregados.ForEach(x => { x.codigoExamen = nroMuestra[0]; });
                 }
                 orden.ordenExamenList = ordenExamenListAgregados;
 
@@ -3233,6 +3236,7 @@ namespace NetLab.Controllers
                         lineaDeCorte = "antes de ordenBl.InsertOrden(orden, tipoRegistro)";
 
                         //Session["orden"] = orden;
+                        
                         ordenBl.InsertOrden(orden, tipoRegistro);
                         //ordenBl.ProcesarOrden(orden, tipoRegistro);
                         Session["orden"] = orden;
@@ -3270,7 +3274,7 @@ namespace NetLab.Controllers
                             //evalencia@ins.gob.pe
                             if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
                             {
-                                correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com,evalencia@ins.gob.pe,jfernandez@ins.gob.pe,rsalazar@ins.gob.pe");
+                                correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com,jfernandez@ins.gob.pe,rsalazar@ins.gob.pe");
                             }
                             else
                             {
@@ -3463,7 +3467,7 @@ namespace NetLab.Controllers
                             if (EstablecimientoSeleccionado.IdEstablecimiento == 991)
                             {
                                 correo.EnviarCorreo(destinatario, asunto, contenido, "ugc2cnsp@gmail.com");
-                                correo.EnviarCorreo("evalencia@ins.gob.pe", "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario2.Nombre);
+                                //correo.EnviarCorreo("evalencia@ins.gob.pe", "Copia - " + asunto, contenido + ". Correo enviado al usuario: " + usuario2.Nombre);
                             }
                             else
                             {
