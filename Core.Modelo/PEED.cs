@@ -2036,6 +2036,35 @@ namespace Core.Modelo
             public decimal concordanciaResistencia { get; set; }
         }
         #endregion
+
+        #region GenexpertXDR
+        public class PEEDConcordanciaGenexpertXDR
+        {
+            public string LaboratorioEvaluadoCodigo { get; set; }
+            public string LaboratorioEvaluado { get; set; }
+            public decimal MTB { get; set; }//Concordancia en Resultado
+            public decimal Antibiotico { get; set; }//Concordancia en Resultado
+            public decimal Resistencia { get; set; }//Concordancia en Resultado
+            public string FechaRecepcion { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            public string FechaRegistroResultadosEvaluado { get; set; }
+            public string PanelCodigo { get; set; }
+
+        }
+        public class PEEDResultadosGenexpertXDR
+        {
+            public string NroCodigo { get; set; }
+            public string MTBEvaluado { get; set; }
+            public string MTBEvaluador { get; set; }
+            public string AntibioticoEvaluado { get; set; }
+            public string AntibioticoEvaluador { get; set; }
+            public string ResistenciaEvaluado { get; set; }
+            public string ResistenciaEvaluador { get; set; }
+            public decimal concordanciaMTB { get; set; }
+            public decimal concordanciaAntibiotico { get; set; }
+            public decimal concordanciaResistencia { get; set; }
+        }
+        #endregion
     }
 }
 

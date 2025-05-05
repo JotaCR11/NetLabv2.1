@@ -311,7 +311,7 @@ namespace Core.Dominio.Repositorios
                         {
                             List<PEEDMaterialBaciloscopia> materialesBk = new List<PEEDMaterialBaciloscopia>();
                             //
-                            for (int i = 1; i < 6; i++)
+                            for (int i = 1; i < 11; i++)
                             {
                                 materialesBk.Add(new PEEDMaterialBaciloscopia
                                 {
@@ -3963,7 +3963,7 @@ namespace Core.Dominio.Repositorios
                 List<PEEDMaterialBaciloscopia> materialesEvaluador = new List<PEEDMaterialBaciloscopia>();
                 materialesEvaluador = db.Query<PEEDMaterialBaciloscopia>().Where(x => x.IdPanel == nuevoPanelLab.IdPanel).ToList();
                 List<PEEDPanelLaboratorioMaterialBaciloscopia> materialesBk = new List<PEEDPanelLaboratorioMaterialBaciloscopia>();
-                for (int i = 1; i < 6; i++)
+                for (int i = 1; i < 11; i++)
                 {
                     materialesBk.Add(new PEEDPanelLaboratorioMaterialBaciloscopia
                     {
@@ -5287,11 +5287,11 @@ namespace Core.Dominio.Repositorios
                     .Where(x => x.IdPanelLaboratorioMaterialGenexpertXDR == idPanelLaboratorioMaterial).FirstOrDefault();
             }
         }
-        public bool VeXDRicarIngresoResultadosEvaluadoGenexpertXDR(int idPanel)
+        public bool VerificarIngresoResultadosEvaluadoGenexpertXDR(int idPanel)
         {
             using (var db = DBContext.GetInstance())
             {
-                var materiales = db.Fetch<PEEDPanelLaboratorioMaterialGenexpertXDR>(" where IdPanelLaboratorio = @0 and MycobacteriumTuberculosisEvaluado is null", idPanel);
+                var materiales = db.Fetch<PEEDPanelLaboratorioMaterialGenexpertXDR>(" where IdPanelLaboratorio = @0 and MTBEvaluado is null", idPanel);
                 return materiales.Any();
             }
         }
@@ -5357,154 +5357,154 @@ namespace Core.Dominio.Repositorios
 
             return PorcentajeConcordancia;
         }
-        //public PEEDResultadoCabeceraGenexpertXDR ObtenerResultadosGenexpertXDR(int idPanelLaboratorio)
-        //{
-        //    var resultado = new PEEDResultadoCabeceraGenexpertXDR();
-        //    var panelLaboratorio = new PEEDPanelLaboratorio();
-        //    using (var db = DBContext.GetInstance())
-        //    {
-        //        panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
-        //        var items = db.Fetch<PEEDResultadoCabeceraGenexpertXDR>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1);
+        public PEEDResultadoCabeceraGenexpertXDR ObtenerResultadosGenexpertXDR(int idPanelLaboratorio)
+        {
+            var resultado = new PEEDResultadoCabeceraGenexpertXDR();
+            var panelLaboratorio = new PEEDPanelLaboratorio();
+            using (var db = DBContext.GetInstance())
+            {
+                panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+                var items = db.Fetch<PEEDResultadoCabeceraGenexpertXDR>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio && x.Estado == 1);
 
-        //        //si existe, retornar esos valores
-        //        if (items.Any())
-        //        {
-        //            resultado = items.First();
-        //            resultado.Lista = db.Fetch<PEEDResultadosListaGenexpertXDR>().Where(x => x.IdCabeceraGenexpertXDR == resultado.IdCabeceraGenexpertXDR && x.Estado == 1).ToList();
+                //si existe, retornar esos valores
+                if (items.Any())
+                {
+                    resultado = items.First();
+                    resultado.Lista = db.Fetch<PEEDResultadosListaGenexpertXDR>().Where(x => x.IdCabeceraGenexpertXDR == resultado.IdCabeceraGenexpertXDR && x.Estado == 1).ToList();
 
-        //        }
-        //    }
+                }
+            }
 
-        //    if (resultado.IdPanelLaboratorio == 0)
-        //    {
-        //        var tuple = ObtenerResultadosPanelGenexpertXDR(idPanelLaboratorio);
-        //        resultado = RegistrarResultadosGenexpertXDRReporte(idPanelLaboratorio, tuple);
-        //    }
+            if (resultado.IdPanelLaboratorio == 0)
+            {
+                var tuple = ObtenerResultadosPanelGenexpertXDR(idPanelLaboratorio);
+                resultado = RegistrarResultadosGenexpertXDRReporte(idPanelLaboratorio, tuple);
+            }
 
-        //    return resultado;
-        //}
+            return resultado;
+        }
 
-        //public Tuple<VM.PEEDConcordanciaGenexpertXDR, List<VM.PEEDResultadosGenexpertXDR>, List<PEEDPanelLaboratorioMaterialGenexpertXDR>> ObtenerResultadosPanelGenexpertXDR(int idPanelLaboratorio)
-        //{
-        //    var materiales = new List<PEEDPanelLaboratorioMaterialGenexpertXDR>();
-        //    var resultados = new List<VM.PEEDResultadosGenexpertXDR>();
-        //    string labEvaluado = string.Empty;
-        //    string labEvaluadoCodigo = string.Empty;
-        //    DateTime? fechafinalizacionPanel = null;
-        //    DateTime? fechafinalizacionPanelLab = null;
-        //    DateTime? fecharegistroresultadosPanelLab = null;
-        //    DateTime? fecharrecepcionPanelLab = null;
-        //    string codigoPanel = string.Empty;
-        //    string analista = string.Empty;
-        //    string resp1 = string.Empty;
-        //    string resp2 = string.Empty;
-        //    string strevaluacion = string.Empty;
+        public Tuple<VM.PEEDConcordanciaGenexpertXDR, List<VM.PEEDResultadosGenexpertXDR>, List<PEEDPanelLaboratorioMaterialGenexpertXDR>> ObtenerResultadosPanelGenexpertXDR(int idPanelLaboratorio)
+        {
+            var materiales = new List<PEEDPanelLaboratorioMaterialGenexpertXDR>();
+            var resultados = new List<VM.PEEDResultadosGenexpertXDR>();
+            string labEvaluado = string.Empty;
+            string labEvaluadoCodigo = string.Empty;
+            DateTime? fechafinalizacionPanel = null;
+            DateTime? fechafinalizacionPanelLab = null;
+            DateTime? fecharegistroresultadosPanelLab = null;
+            DateTime? fecharrecepcionPanelLab = null;
+            string codigoPanel = string.Empty;
+            string analista = string.Empty;
+            string resp1 = string.Empty;
+            string resp2 = string.Empty;
+            string strevaluacion = string.Empty;
 
-        //    using (var db = DBContext.GetInstance())
-        //    {
-        //        var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+            using (var db = DBContext.GetInstance())
+            {
+                var panelLaboratorio = db.Query<PEEDPanelLaboratorio>().Include(x => x.Panel).Include(x => x.LaboratorioEvaluado).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
 
-        //        var panelalboratoriorecepcion = db.Query<PEEDPanelLaboratorioRecepcion>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
+                var panelalboratoriorecepcion = db.Query<PEEDPanelLaboratorioRecepcion>().Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).FirstOrDefault();
 
-        //        var evaluacion = db.Query<PEEDEvaluacion>()
-        //                .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
-        //        labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;
-        //        labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
+                var evaluacion = db.Query<PEEDEvaluacion>()
+                        .Where(x => x.IdEvaluacion == panelLaboratorio.Panel.IdEvaluacion).FirstOrDefault();
+                labEvaluado = panelLaboratorio.LaboratorioEvaluado.Nombre;
+                labEvaluadoCodigo = panelLaboratorio.LaboratorioEvaluado.CodigoUnico;
 
-        //        materiales = db.Query<PEEDPanelLaboratorioMaterialGenexpertXDR>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
+                materiales = db.Query<PEEDPanelLaboratorioMaterialGenexpertXDR>().Include(x => x.MaterialEvaluador).Include(x => x.PanelLaboratorio).Where(x => x.IdPanelLaboratorio == idPanelLaboratorio).ToList();
 
-        //        fechafinalizacionPanelLab = panelalboratoriorecepcion == null ? (DateTime?)null : panelalboratoriorecepcion.FechaRecepcion;//panelLaboratorio.FechaFinalizacion;
-        //        fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
-        //        codigoPanel = panelLaboratorio.Panel.NroCodigo;
-        //        analista = panelLaboratorio.Analista;
-        //        resp1 = panelLaboratorio.ResponsableLabDiagnostico;
-        //        resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
-        //        fecharegistroresultadosPanelLab = panelLaboratorio.FechaFinalizacion;//.FechaFinRegistro;
-        //        strevaluacion = evaluacion.Nombre;
-        //        //fecharrecepcionPanelLab = panelalboratoriorecepcion.FechaRecepcion;//Error no existe el campo
-        //        materiales.ForEach(material =>
-        //        {
-        //            var item = new VM.PEEDResultadosGenexpertXDR
-        //            {
-        //                NroCodigo = material.NroCodigo,
-        //                MycobacteriumTuberculosisEvaluado = material.MycobacteriumTuberculosisEvaluado,
-        //                MycobacteriumTuberculosisEvaluador = material.MaterialEvaluador.MycobacteriumTuberculosis,
-        //                NivelDetectadoEvaluado = material.NivelDetectadoEvaluado,
-        //                NivelDetectadoEvaluador = material.MaterialEvaluador.NivelDetectado,
-        //                ResistenciaEvaluado = material.ResistenciaEvaluado,
-        //                ResistenciaEvaluador = material.MaterialEvaluador.Resistencia,
-        //                concordanciaMycobacteriumTuberculosis = (material.MycobacteriumTuberculosisEvaluado == material.MaterialEvaluador.MycobacteriumTuberculosis) ? 100 : 0,
-        //                concordanciaNivelDetectado = (material.NivelDetectadoEvaluado == material.MaterialEvaluador.NivelDetectado) ? 100 : 0,
-        //                concordanciaResistencia = (material.ResistenciaEvaluado == material.MaterialEvaluador.Resistencia) ? 100 : 0
-        //            };
-        //            resultados.Add(item);
-        //        });
-        //    }
+                fechafinalizacionPanelLab = panelalboratoriorecepcion == null ? (DateTime?)null : panelalboratoriorecepcion.FechaRecepcion;//panelLaboratorio.FechaFinalizacion;
+                fechafinalizacionPanel = panelLaboratorio.Panel.FechaFinalizacion;
+                codigoPanel = panelLaboratorio.Panel.NroCodigo;
+                analista = panelLaboratorio.Analista;
+                resp1 = panelLaboratorio.ResponsableLabDiagnostico;
+                resp2 = panelLaboratorio.ResponsableLabReferenciaRegional;
+                fecharegistroresultadosPanelLab = panelLaboratorio.FechaFinalizacion;//.FechaFinRegistro;
+                strevaluacion = evaluacion.Nombre;
+                //fecharrecepcionPanelLab = panelalboratoriorecepcion.FechaRecepcion;//Error no existe el campo
+                materiales.ForEach(material =>
+                {
+                    var item = new VM.PEEDResultadosGenexpertXDR
+                    {
+                        NroCodigo = material.NroCodigo,
+                        MTBEvaluado = material.MTBEvaluado,
+                        MTBEvaluador = material.MaterialEvaluador.MTB,
+                        AntibioticoEvaluado = material.AntibioticoEvaluado,
+                        AntibioticoEvaluador = material.MaterialEvaluador.Antibiotico,
+                        ResistenciaEvaluado = material.ResistenciaEvaluado,
+                        ResistenciaEvaluador = material.MaterialEvaluador.Resistencia,
+                        concordanciaMTB = (material.MTBEvaluado == material.MaterialEvaluador.MTB) ? 100 : 0,
+                        concordanciaAntibiotico = (material.AntibioticoEvaluado == material.MaterialEvaluador.Antibiotico) ? 100 : 0,
+                        concordanciaResistencia = (material.ResistenciaEvaluado == material.MaterialEvaluador.Resistencia) ? 100 : 0
+                    };
+                    resultados.Add(item);
+                });
+            }
 
-        //    //Concordancia
-        //    VM.PEEDConcordanciaGenexpertXDR concordancia = new VM.PEEDConcordanciaGenexpertXDR();
-        //    concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;
-        //    concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("dd/MM/yyyy") : string.Empty;
-        //    concordancia.PanelCodigo = codigoPanel;
-        //    concordancia.LaboratorioEvaluado = labEvaluado;
-        //    concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
-        //    concordancia.MycobacteriumTuberculosis = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaMycobacteriumTuberculosis)) / (resultados.Count * 3), 4);//70
-        //    concordancia.NivelDetectado = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaNivelDetectado)) / (resultados.Count * 3), 4);//70
-        //    concordancia.Resistencia = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaResistencia)) / (resultados.Count * 3), 4);//70
+            //Concordancia
+            VM.PEEDConcordanciaGenexpertXDR concordancia = new VM.PEEDConcordanciaGenexpertXDR();
+            concordancia.FechaRecepcion = fechafinalizacionPanel.HasValue ? fechafinalizacionPanel.Value.ToString("dd/MM/yyyy") : string.Empty;
+            concordancia.FechaFinalizacionEvaluado = fechafinalizacionPanelLab.HasValue ? fechafinalizacionPanelLab.Value.ToString("dd/MM/yyyy") : string.Empty;
+            concordancia.PanelCodigo = codigoPanel;
+            concordancia.LaboratorioEvaluado = labEvaluado;
+            concordancia.LaboratorioEvaluadoCodigo = labEvaluadoCodigo;
+            concordancia.MTB = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaMTB)) / (resultados.Count), 2);//70
+            concordancia.Antibiotico = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaAntibiotico)) / (resultados.Count), 2);//70
+            concordancia.Resistencia = Math.Round(Convert.ToDecimal(resultados.Sum(x => x.concordanciaResistencia)) / (resultados.Count), 2);//70
 
-        //    return new Tuple<VM.PEEDConcordanciaGenexpertXDR, List<VM.PEEDResultadosGenexpertXDR>, List<PEEDPanelLaboratorioMaterialGenexpertXDR>>(concordancia, resultados, materiales);
-        //}
+            return new Tuple<VM.PEEDConcordanciaGenexpertXDR, List<VM.PEEDResultadosGenexpertXDR>, List<PEEDPanelLaboratorioMaterialGenexpertXDR>>(concordancia, resultados, materiales);
+        }
 
-        //private PEEDResultadoCabeceraGenexpertXDR RegistrarResultadosGenexpertXDRReporte(int idPanelLaboratorio, Tuple<VM.PEEDConcordanciaGenexpertXDR, List<VM.PEEDResultadosGenexpertXDR>, List<PEEDPanelLaboratorioMaterialGenexpertXDR>> model)
-        //{
-        //    var lista = new List<PEEDResultadosListaGenexpertXDR>();
+        private PEEDResultadoCabeceraGenexpertXDR RegistrarResultadosGenexpertXDRReporte(int idPanelLaboratorio, Tuple<VM.PEEDConcordanciaGenexpertXDR, List<VM.PEEDResultadosGenexpertXDR>, List<PEEDPanelLaboratorioMaterialGenexpertXDR>> model)
+        {
+            var lista = new List<PEEDResultadosListaGenexpertXDR>();
 
-        //    var rrcabecera = new PEEDResultadoCabeceraGenexpertXDR
-        //    {
-        //        IdPanelLaboratorio = idPanelLaboratorio,
-        //        LaboratorioEvaluado = model.Item1.LaboratorioEvaluado,
-        //        LaboratorioEvaluadoCodigo = model.Item1.LaboratorioEvaluadoCodigo,
-        //        FechaRecepcion = model.Item1.FechaRecepcion,
-        //        PanelCodigo = model.Item1.PanelCodigo,
-        //        FechaFinalizacionEvaluado = model.Item1.FechaFinalizacionEvaluado ?? DateTime.Now.ToShortDateString(),
-        //        Lista = lista,
-        //        ConcordanciaFinalMycobacteriumTuberculosis = string.Format("{0:0.##} %", model.Item1.MycobacteriumTuberculosis),
-        //        ConcordanciaFinalNivelDetectado = string.Format("{0:0.##} %", model.Item1.NivelDetectado),
-        //        ConcordanciaFinalResistencia = string.Format("{0:0.##} %", model.Item1.Resistencia),
-        //        Estado = 1
-        //    };
+            var rrcabecera = new PEEDResultadoCabeceraGenexpertXDR
+            {
+                IdPanelLaboratorio = idPanelLaboratorio,
+                LaboratorioEvaluado = model.Item1.LaboratorioEvaluado,
+                LaboratorioEvaluadoCodigo = model.Item1.LaboratorioEvaluadoCodigo,
+                FechaRecepcion = model.Item1.FechaRecepcion,
+                PanelCodigo = model.Item1.PanelCodigo,
+                FechaFinalizacionEvaluado = model.Item1.FechaFinalizacionEvaluado ?? DateTime.Now.ToShortDateString(),
+                Lista = lista,
+                ConcordanciaFinalMTB = string.Format("{0:0.##} %", model.Item1.MTB),
+                ConcordanciaFinalAntibiotico = string.Format("{0:0.##} %", model.Item1.Antibiotico),
+                ConcordanciaFinalResistencia = string.Format("{0:0.##} %", model.Item1.Resistencia),
+                Estado = 1
+            };
 
-        //    for (int i = 0; i < model.Item2.Count; i++)
-        //    {
-        //        var item2 = model.Item2[i];
-        //        var item3 = model.Item3[i];
-        //        lista.Add(new PEEDResultadosListaGenexpertXDR
-        //        {
-        //            Orden = i + 1,
-        //            NroCodigo = item3.NroCodigo,
-        //            MycobacteriumTuberculosisEvaluado = item2.MycobacteriumTuberculosisEvaluado,
-        //            NivelDetectadoEvaluado = item2.NivelDetectadoEvaluado,
-        //            ResistenciaEvaluado = item2.ResistenciaEvaluado,
-        //            MycobacteriumTuberculosisEvaluador = item2.MycobacteriumTuberculosisEvaluador,
-        //            NivelDetectadoEvaluador = item2.NivelDetectadoEvaluador,
-        //            ResistenciaEvaluador = item2.ResistenciaEvaluador,
-        //            ConcordanciaMycobacteriumTuberculosis = item2.concordanciaMycobacteriumTuberculosis.ToString(),
-        //            ConcordanciaNivelDetectado = item2.concordanciaNivelDetectado.ToString(),
-        //            ConcordanciaResistencia = item2.concordanciaResistencia.ToString(),
-        //            Estado = 1
-        //        });
-        //    }
+            for (int i = 0; i < model.Item2.Count; i++)
+            {
+                var item2 = model.Item2[i];
+                var item3 = model.Item3[i];
+                lista.Add(new PEEDResultadosListaGenexpertXDR
+                {
+                    Orden = i + 1,
+                    NroCodigo = item3.NroCodigo,
+                    MTBEvaluado = item2.MTBEvaluado,
+                    AntibioticoEvaluado = item2.AntibioticoEvaluado,
+                    ResistenciaEvaluado = item2.ResistenciaEvaluado,
+                    MTBEvaluador = item2.MTBEvaluador,
+                    AntibioticoEvaluador = item2.AntibioticoEvaluador,
+                    ResistenciaEvaluador = item2.ResistenciaEvaluador,
+                    ConcordanciaMTB = item2.concordanciaMTB.ToString(),
+                    ConcordanciaAntibiotico = item2.concordanciaAntibiotico.ToString(),
+                    ConcordanciaResistencia = item2.concordanciaResistencia.ToString(),
+                    Estado = 1
+                });
+            }
 
-        //    using (var db = DBContext.GetInstance())
-        //    {
-        //        db.Insert(rrcabecera);
+            using (var db = DBContext.GetInstance())
+            {
+                db.Insert(rrcabecera);
 
-        //        lista.ForEach(item => { item.IdCabeceraGenexpertXDR = rrcabecera.IdCabeceraGenexpertXDR; item.Estado = 1; });
-        //        db.InsertBatch(lista);
-        //    }
+                lista.ForEach(item => { item.IdCabeceraGenexpertXDR = rrcabecera.IdCabeceraGenexpertXDR; item.Estado = 1; });
+                db.InsertBatch(lista);
+            }
 
-        //    return rrcabecera;
-        //}
+            return rrcabecera;
+        }
         #endregion
         public bool RetornaIdEstablecimientoAgrupado(int IdLaboratorioEvaluado)
         {

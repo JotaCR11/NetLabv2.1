@@ -1,0 +1,237 @@
+﻿@using Core.Comun;
+@{
+    bool ingresoResultados = ViewBag.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado || ViewBag.EstadoEvaluacion == Enums.EstadoEvaluacion.Recepcionado;
+    ViewBag.Title = "PEED - Ingreso Resultados";
+    int IdPanelLaboratorio = ViewBag.IdPanelLaboratorio;
+    int IdPanel = ViewBag.IdPanel;
+    int panelLabFinalizado = ViewBag.PanelLabFinalizado ? 1 : 0;
+}
+<input type="hidden" id="panellabfinalizado" name="panellabfinalizado" value="@panelLabFinalizado" />
+<input type="hidden" id="IdPanelLaboratorio" name="IdPanelLaboratorio" value="@IdPanelLaboratorio" />
+<input type="hidden" id="IdPanel" name="IdPanel" value="@IdPanel" />
+@*<input type="hidden" id="versionpanel" name="versionpanel" value="@ViewBag.Version" />*@
+<h2 class="text-primary"><text id="tituloRegistroResultado">Registro de Resultados para Evaluación:</text> @ViewBag.NombreEvaluacion <text id="tituloRegistroResultado2">y</text> Panel: @ViewBag.NombrePanel</h2>
+
+<div class="row">
+    @Html.Label("Fecha Recepción de panel: ", new { @class = "col-md-2 col-xs-12", id = "lblfecharecepcionpanel" })
+    <div class="col-md-6 col-xs-12" style="padding-bottom: 20px !important;">
+        @Html.TextBox("FechaRecepcionPanel", (DateTime?)ViewBag.FechaFinalizacion, new { @class = "form-control input-sm datepickerMaxValue dateOnly", autocomplete = "off", placeholder = "dd/mm/yyyy" })
+    </div>
+</div>
+@if (panelLabFinalizado == 0)
+{
+    <div id="diveditarmaterial" style="padding-top:10px;">
+    </div>
+
+    <div id="divindex" style="padding-top:25px;">
+        <div id="divmateriales" style="padding-top:25px;"></div>
+        @if (ingresoResultados)
+        {
+            @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanelEvaluadoGenexpertXDR", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+            <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
+        }
+    </div>
+}
+<div style="padding-top:20px;">
+    @Html.RouteLink("Volver a Evaluaciones", new { controller = "PEED", action = "RegistroEvaluacion" }, new { @class = "btn btn-primary", id = "btnvolverevaluaciones" })
+</div>
+
+@section Scripts{
+    @Scripts.Render("~/bundles/jqueryalert")
+    <script type="text/javascript">
+        $(function () {
+            //console.log("panellabfinalizado: ", $("#panellabfinalizado").val());
+            if ($("#panellabfinalizado").val() == 1 || $("#panellabfinalizado").val() == "1") {
+                jAlert('Este panel ya fue finalizado!', 'Alerta');
+            } else {
+                ObtenerMateriales(true);
+            }
+
+            FinalizarEvaluacion();
+
+            //ValidarExpecieNegativo();
+            //ValidacionEstadio();
+            $(".datepickerMaxValue").setDatePickerWithMaxValue();
+        });
+
+        function FinalizarEvaluacion() {
+
+            $("#btnfinalizarevaluacion").click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "/PEED/VerificarExisteMaterialSinResultadoIngresadoGenexpertXDR",
+                    type: "GET",
+                    cache: false,
+                    data: { idPanel: $("#IdPanelLaboratorio").val() },
+                    success: function (response) {
+                        if (response) {
+                            jAlert('Existen Muestras sin resultados ingresados!', 'Alerta');
+                        } else {
+
+                            if ($("#FechaRecepcionPanel").val() == "") {
+                                jAlert('Ingrese fecha de recepción de panel!', 'Alerta');
+                                return;
+                            }
+
+                            jConfirm('¿Está seguro de finalizar la evaluación?', 'Confirmar Finalización', function (r) {
+                                if (r) {
+                                    //console.log("href: ", $("#btnfinalizarevaluacionhdn").prop("href"));
+                                    //fecharecepcionpanel: $("#FechaRecepcionPanel").val()
+                                    window.location = $("#btnfinalizarevaluacionhdn").prop("href") + "&fecharecepcionpanel1=" + $("#FechaRecepcionPanel").val();
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+
+        }
+
+        function CargarEditarMaterial() {
+            $(".editarmaterial").click(function (e) {
+                e.preventDefault();
+                EditarMaterial($(this).data("materialid"));
+            });
+        }
+
+        function EditarMaterial(idPanelLaboratorioMaterial) {
+            console.log("editarMaerial: idPanelLaboratorioMaterial - ", idPanelLaboratorioMaterial);
+            $.ajax({
+                url: "/PEED/CargarEditarMaterialEvaluadoGenexpertXDR",
+                type: "GET",
+                cache: false,
+                data: { idPanelLaboratorioMaterial: idPanelLaboratorioMaterial, version: 1 },// $("#versionpanel").val() },
+                success: function (response) {
+                    let aux = $("#txtidioma").val();
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterial();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
+                    //IniciarValores();
+
+                    if (aux == 1) {
+                        $("#btnInglesReg").click();
+                    } else {
+                        $("#btnEspanolReg").click();
+                    }
+                }
+            });
+        }
+
+        function CancelarCrearMaterial() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                EditarMaterial($(this).data("idpanellaboratoriomaterial"));
+            });
+        }
+
+        //function CancelarCrearMaterial() {
+        //    $("#btnCancelar").click(function (e) {
+        //        e.preventDefault();
+        //        $("#divindex").show();
+        //        $("#divagregarpanel").hide();
+        //        EditarMaterial($(this).data("idpanellaboratoriomaterial"));
+        //    });
+        //}
+
+        function AgregarMaterial() {
+            debugger;
+            $("#btnGuardarMaterialGenexpertXDR").click(function (e) {
+                e.preventDefault();
+                var mt = document.getElementById('MycTub');
+                var MycTub = mt.options[mt.selectedIndex].text;
+                var nv = document.getElementById('Nivel');
+                var Nivel = (nv.value != '') ? nv.options[nv.selectedIndex].text : '';
+                var rs = document.getElementById('resistencia');
+                var resistencia = (rs.value != '') ? rs.options[rs.selectedIndex].text : '';
+
+                $.ajax({
+                    url: "/PEED/EditarMaterialEvaluadoGenexpertXDR",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        IdMaterialGenexpertXDR: $("#idmaterialeditar").val(),
+                        IdPanel: $("#IdPanel").val(),
+                        IdPanelLaboratorioMaterialGenexpertXDR: $("#idpanellaboratoriomaterialeditar").val(),
+                        IdPanelLaboratorio: $("#IdPanelLaboratorio").val(),
+                        MTBEvaluado: MycTub,
+                        AntibioticoEvaluado: Nivel,
+                        ResistenciaEvaluado: resistencia
+                        //Orden: $("#indxmaterialeditar").val()
+                    },
+                    success: function (response) {
+                        debugger;
+                        $("#divmateriales").html(response);
+                        $("#divindex").show();
+                        $("#diveditarmaterial").hide();
+                        CargarEditarMaterial();
+                        EditarSiguienteMaterial($("#idpanellaboratoriomaterialeditar").val());
+                        return false;
+                    }
+                });
+            });
+        }
+
+        function ScrollearHastaArriba() {
+            document.body.scrollTop = 0; // For Safari
+            document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+        }
+
+        function EditarSiguienteMaterial(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarSiguienteEditarMaterialEvaluadoGenexpertXDR",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial, version: 1 }, // $("#versionpanel").val() },
+                success: function (response) {
+                    if (response == 0 || response == "0") {
+                        ScrollearHastaArriba();
+                    } else {
+                        $("#diveditarmaterial").html(response);
+                        $("#diveditarmaterial").show();
+                        AgregarMaterial();
+                        CancelarCrearMaterial();
+                        ScrollearHastaArriba();
+                    }
+                }
+            });
+        }
+
+        function ObtenerMateriales(inicial) {
+            debugger;
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerMaterialesEvaluadoGenexpertXDR",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { IdPanelLaboratorio: $("#IdPanelLaboratorio").val(), inicial: inicial, filtro: "" },
+                success: function (response) {
+                    $("#divmateriales").html(response);
+                    EditarPrimerMaterial();
+                    CargarEditarMaterial();
+                }
+            });
+        }
+
+        function EditarPrimerMaterial() {
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterialEvaluadoGenexpertXDR",
+                type: "GET",
+                cache: false,
+                data: { idPanelLaboratorio: $("#IdPanelLaboratorio").val(), version: 1 }, //$("#versionpanel").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterial();
+                    CancelarCrearMaterial();
+                    ScrollearHastaArriba();
+                    //setTimeout(function () {
+                    //    IniciarValores();
+                    //}, 500);
+                }
+            });
+        }
+    </script>
+}
