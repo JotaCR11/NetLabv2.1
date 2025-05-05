@@ -71,7 +71,8 @@ namespace DataLayer.DalConverter
                 convResultado = GetString(row,"convResultado"),
                 idExamenAgrupado = GetInt(row, "idExamenAgrupado"),
                 NroMuestra = GetString(row, "NroMuestra"),
-                codigoInterno = GetInt(row,"nroSecuencia")
+                codigoInterno = GetInt(row,"nroSecuencia"),
+                codigoExamen = GetString(row, "codigoExamen")
             };
         }
 

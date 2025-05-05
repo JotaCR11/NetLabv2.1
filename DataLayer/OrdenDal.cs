@@ -483,7 +483,8 @@ namespace DataLayer
                 InputParameterAdd.Int(objCommand, "idEnfermedad", ordenExamen.Enfermedad.idEnfermedad);
                 InputParameterAdd.Int(objCommand, "idTipoMuestra", ordenExamen.IdTipoMuestra);
                 InputParameterAdd.Int(objCommand, "idUsuarioRegistro", ordenExamen.IdUsuarioRegistro);
-                InputParameterAdd.Int(objCommand, "estatus", ordenExamen.estatus);
+                InputParameterAdd.Int(objCommand, "estatus", ordenExamen.estatus); 
+                InputParameterAdd.Varchar(objCommand, "codigoExamen", ordenExamen.codigoExamen);
                 OutputParameterAdd.UniqueIdentifier(objCommand, "newIdOrdenExamen");
                 ExecuteNonQuery(objCommand);
                 return (Guid)objCommand.Parameters["@newIdOrdenExamen"].Value;

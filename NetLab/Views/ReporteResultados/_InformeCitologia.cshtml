@@ -243,6 +243,7 @@
                 int nrosecuencia = 0;
                 if (rows.Any())
                 {
+                    string codigoExamen = rows.FirstOrDefault().codigoExamen;
                     <div class="block">
                         <table style="width: 900px">
                             <tr style="background-color: lightgray">
@@ -262,6 +263,10 @@
                                     CÓDIGO DE MUESTRA:
                                     <label>
                                         @Html.DisplayFor(modelItem => muestras.codigomuestra)
+                                    </label>
+                                    -
+                                    <label>
+                                        @codigoExamen
                                     </label>
                                 </th>
                             </tr>
