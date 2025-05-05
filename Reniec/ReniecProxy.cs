@@ -35,8 +35,8 @@ namespace Reniec
             {
                 app = "INS",
                 usuario = "41272665",
-                clave = "@56%#.90+Z01"
-
+                //clave = "@56%#.90+Z01"
+                clave = "2ZTtG4mz4"
             };
             var client = new serviciomqSoapClient();
             var personaArray = client.obtenerDatosBasicos(cm, dni);
