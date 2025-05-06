@@ -872,7 +872,7 @@ namespace NetLab.Controllers
                     var ordenMuestraTmp = ordenMuestraListAgregados.FirstOrDefault(x => x.idTipoMuestra == Convert.ToInt32(idTipoMuestra));
 
                     ordenMaterialListAgregados = CreateObjectOrdenMaterial(cantidad, noPrecisaVolumen, volumen, tipoMaterial,
-                        material, fechaEnvio, horaEnvio, ordenMuestraTmp, laboratorio, ordenExamen, ordenMaterialListAgregados, 0,RechazoObligatorio);
+                        material, fechaEnvio, horaEnvio, ordenMuestraTmp, laboratorio, ordenExamen, ordenMaterialListAgregados, 0, RechazoObligatorio);
                 }
                 else
                 {
@@ -1383,7 +1383,7 @@ namespace NetLab.Controllers
         /// <returns></returns>
         private List<OrdenMaterial> CreateObjectOrdenMaterial(int cantidad, bool noPrecisaVolumen, decimal volumen,
            int tipoMaterial, Material material, string fechaEnvio, string horaEnvio, OrdenMuestra ordenMuestra,
-           Laboratorio laboratorio, OrdenExamen ordenExamen, List<OrdenMaterial> ordenMaterialListAgregados, int nroMuestra, 
+           Laboratorio laboratorio, OrdenExamen ordenExamen, List<OrdenMaterial> ordenMaterialListAgregados, int nroMuestra,
            bool RechazoObligatorio = false)
         {
             var ordenMaterial = new OrdenMaterial
@@ -2156,7 +2156,7 @@ namespace NetLab.Controllers
         /// <param name="genero"></param>
         /// <param name="idlab"></param>
         /// <returns></returns>
-        public String GetExamenes(int genero, int idenfermedad, string tipo=null)
+        public String GetExamenes(int genero, int idenfermedad, string tipo = null)
         {
             String data = this.Request.Params["data[q]"];
 
@@ -2177,7 +2177,7 @@ namespace NetLab.Controllers
                     examenList = examenList.Where(e => e.idExamenAgrupado != 20 && e.idExamenAgrupado != 11).ToList();
                 }
             }
-            
+
 
             string resultado = "{\"q\":\"" + data + "\",\"results\":[";
 
@@ -2676,11 +2676,15 @@ namespace NetLab.Controllers
                 List<OrdenExamen> ordenExamenListAgregados = new List<OrdenExamen>();
                 if (this.Session["ordenExamenListAgregados"] != null)
                 {
-                    ordenExamenListAgregados = (List<OrdenExamen>)this.Session["ordenExamenListAgregados"];                             
+                    ordenExamenListAgregados = (List<OrdenExamen>)this.Session["ordenExamenListAgregados"];
                 }
-                if (nroMuestra.Any())
+                if (nroMuestra != null)
                 {
-                    ordenExamenListAgregados.ForEach(x => { x.codigoExamen = nroMuestra[0]; });
+                    if (nroMuestra.Any())
+                    {
+                        ordenExamenListAgregados.ForEach(x => { x.codigoExamen = nroMuestra[0]; });
+                    }
+
                 }
                 orden.ordenExamenList = ordenExamenListAgregados;
 
@@ -3236,7 +3240,7 @@ namespace NetLab.Controllers
                         lineaDeCorte = "antes de ordenBl.InsertOrden(orden, tipoRegistro)";
 
                         //Session["orden"] = orden;
-                        
+
                         ordenBl.InsertOrden(orden, tipoRegistro);
                         //ordenBl.ProcesarOrden(orden, tipoRegistro);
                         Session["orden"] = orden;
