@@ -2585,5 +2585,168 @@ namespace NetLab.Controllers
             };
         }
         #endregion
+
+        #region CargaViralVih
+        public ActionResult ObtenerMaterialesCargaViralVih(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesCargaViralVih(idPanel) : _repoPEED.ObtenerMaterialesCargaViralVih(idPanel, filtro);
+            ViewBag.Finalizado = _repoPEED.VerificarPanelLaboratorioFinalizado(idPanel);
+            return PartialView("_MaterialesCargaViralVih", lista);
+        }
+
+        public ActionResult CargarPrimerEditarMaterialCargaViralVih(int idPanel, int version)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialCargaViralVih(idPanel);
+            material.Version = version;
+            return PartialView("_Editar_Material_CargaViralVih", material);
+        }
+
+        [HttpPost]
+        public ActionResult EditarMaterialCargaViralVih(PEEDMaterialCargaViralVih model)
+        {
+            _repoPEED.EditarMaterialCargaViralVih(model);
+            return RedirectToAction("ObtenerMaterialesCargaViralVih", new { idPanel = model.IdPanel, inicial = true, filtro = string.Empty });
+        }
+
+        public ActionResult CargarEditarMaterialCargaViralVih(int idMaterial, int version)
+        {
+            var material = _repoPEED.ObtenerMaterialCargaViralVihPorId(idMaterial);
+            material.Version = version;
+            return PartialView("_Editar_Material_CargaViralVih", material);
+        }
+
+        public ActionResult CargarSiguienteEditarMaterialCargaViralVih(int idMaterial, int version)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialCargaViralVihPorIdAnterior(idMaterial);
+
+            if (material.IdMaterialCargaViralVih == 0)
+            {
+                return Json(0, JsonRequestBehavior.AllowGet);
+            }
+
+            material.Version = version;
+            return PartialView("_Editar_Material_CargaViralVih", material);
+        }
+        public ActionResult IngresarResultadosCargaViralVih(int idPanelLaboratorio)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanelLaboratorio);
+            ViewBag.PanelLabFinalizado = panelLab.EstadoEvaluacion == EstadoEvaluacion.Finalizado;
+            ViewBag.NombreEvaluacion = panelLab.Panel.Evaluacion.Nombre;
+            ViewBag.IdPanelLaboratorio = panelLab.IdPanelLaboratorio;
+            ViewBag.IdPanel = panelLab.IdPanel;
+            ViewBag.NombrePanel = panelLab.Panel.NroCodigo;
+            ViewBag.IdEvaluacion = panelLab.Panel.IdEvaluacion;
+            ViewBag.EstadoEvaluacion = panelLab.EstadoEvaluacion;
+            ViewBag.FechaRecepcion = panelLab.FechaRecepcion;
+            return View();
+        }
+        public ActionResult ObtenerMaterialesEvaluadoCargaViralVih(int IdPanelLaboratorio, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesEvaluadoCargaViralVih(IdPanelLaboratorio) : _repoPEED.ObtenerMaterialesEvaluadoCargaViralVih(IdPanelLaboratorio, filtro);
+            return PartialView("_Materiales_Evaluado_CargaViralVih", lista);
+        }
+        public ActionResult CargarPrimerEditarMaterialEvaluadoCargaViralVih(int idPanelLaboratorio, int version)
+        {
+            var material = _repoPEED.ObtenerPrimerMaterialEvaluadoCargaViralVih(idPanelLaboratorio);
+            return PartialView("_Editar_Material_Evaluado_CargaViralVih", material);
+        }
+        [HttpPost]
+        public ActionResult EditarMaterialEvaluadoCargaViralVih(PEEDPanelLaboratorioMaterialCargaViralVih model)
+        {
+            model.UsuarioRegistroEvaluado = Logueado.idUsuario;
+            model.FechaRegistroEvaluado = DateTime.Now;
+            _repoPEED.EditarMaterialEvaluadoCargaViralVih(model);
+            return RedirectToAction("ObtenerMaterialesEvaluadoCargaViralVih", new { IdPanelLaboratorio = model.IdPanelLaboratorio, inicial = true, filtro = string.Empty });
+        }
+        public ActionResult CargarEditarMaterialEvaluadoCargaViralVih(int idPanelLaboratorioMaterial, int version)
+        {
+            var material = _repoPEED.ObtenerMaterialEvaluadoCargaViralVihPorId(idPanelLaboratorioMaterial);
+            return PartialView("_Editar_Material_Evaluado_CargaViralVih", material);
+        }
+        public JsonResult VerificarExisteMaterialSinResultadoIngresadoCargaViralVih(int idPanel)
+        {
+            var resultado = _repoPEED.VerificarIngresoResultadosEvaluadoCargaViralVih(idPanel);
+            return Json(resultado, JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult CargarSiguienteEditarMaterialEvaluadoCargaViralVih(int idMaterial, int version)
+        {
+            var material = _repoPEED.ObtenerSiguienteMaterialCargaViralVihPorIdAnteriorEvaluado(idMaterial);
+            if (material.IdPanelLaboratorioMaterialCargaViralVih == 0)
+            {
+                return Json(0, JsonRequestBehavior.AllowGet);
+            }
+
+            //material.Version = version;
+            return PartialView("_Editar_Material_Evaluado_CargaViralVih", material);
+        }
+        public ActionResult FinalizarPanelEvaluadoCargaViralVih(int IdPanelLaboratorio, string fecharecepcionpanel1)
+        {
+            DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
+            _repoPEED.FinalizarPanelEvaluadoCargaViralVih(IdPanelLaboratorio, Logueado.idUsuario, string.Empty, string.Empty, string.Empty, fecharecepcionpanel);
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 9 });
+        }
+        //public ActionResult DescargarReporteCargaViralVih(int idPanel)
+        //{
+        //    var resultado = _repoPEED.ObtenerResultadosCargaViralVih(idPanel);
+
+        //    string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+        //    string header = Server.MapPath("~/Views/PEED/CargaViralVih/Header.html");
+
+        //    string customSwitches = string.Format(
+        //                                     "--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+        //                                     "--header-html \"{0}\" " +
+        //                                     "--header-spacing \"2\" " +
+        //                                     "--margin-bottom \"30mm\" " +
+        //                                     "--footer-html \"{1}\" " +
+        //                                     "--footer-spacing \"10\" " +
+        //                                     "--footer-line  " +
+        //                                     "--footer-font-size \"10\" ", header, footer);
+
+        //    return new ViewAsPdf("ReporteResultadoCargaViralVih", resultado)
+        //    {
+        //        FileName = string.Format("Reporte-PEED-GE-{0}-{1}.pdf", resultado.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+        //        //FileName = string.Format("Reporte-{0}-{1}.pdf", "2024-01", DateTime.Now.Ticks),
+        //        PageSize = Size.A4,
+        //        PageOrientation = Orientation.Portrait,
+        //        PageMargins = new Margins(30, 5, 5, 30),
+        //        CustomSwitches = customSwitches
+        //    };
+        //}
+        public ActionResult ObtenerMaterialesCargaViralVihSoloLectura(int idPanel, bool inicial, string filtro)
+        {
+            var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesCargaViralVih(idPanel) : _repoPEED.ObtenerMaterialesCargaViralVih(idPanel, filtro);
+            return PartialView("_MaterialCargaViralVih_SoloLectura", lista);
+        }
+
+        public ActionResult DescargarConstanciaCargaViralVih(int idPanel)
+        {
+            var panelLab = _repoPEED.ObtenerPanelLaboratorioPorId(idPanel);
+            ViewBag.LabEvaluado = panelLab.LaboratorioEvaluado.Nombre;
+            if (panelLab.FechaFinalizacion.HasValue)
+            {
+                ViewBag.Fecha = string.Format("{0} de {1}", panelLab.FechaFinalizacion.Value.ToString("MMMM"), panelLab.FechaFinalizacion.Value.Year);
+            }
+            else
+            {
+                ViewBag.Fecha = string.Empty;
+            }
+
+            ViewBag.Evaluacion = panelLab.Panel.Evaluacion.Nombre;
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string customSwitches = string.Format("--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                                        "--footer-html \"{0}\" " +
+                                                       "--footer-spacing \"10\" " +
+                                                       "--footer-line  " +
+                                                       "--footer-font-size \"10\" ", footer);
+            return new ViewAsPdf("_ReporteConstanciaCargaViralVih")
+            {
+                FileName = string.Format("Constancia-PEED-GE-{0}-{1}.pdf", panelLab.LaboratorioEvaluado.CodigoUnico, DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Landscape,
+                PageMargins = new Margins(10, 10, 30, 10),
+                CustomSwitches = customSwitches
+            };
+        }
+        #endregion
     }
 }

@@ -6550,6 +6550,11 @@
     <Content Include="Views\PEED\GenexpertXDR\_ReporteConstanciaGenexpertXDR.cshtml" />
     <Content Include="Views\PEED\GenexpertXDR\IngresarResultadosGenexpertXDR.cshtml" />
     <Content Include="Views\PEED\GenexpertXDR\ReporteResultadoGenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\_MaterialesCargaViralVih.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\_Editar_Material_CargaViralVih.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\_Materiales_Evaluado_CargaViralVih.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\_Editar_Material_Evaluado_CargaViralVih.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\_MaterialCargaViralVih_SoloLectura.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

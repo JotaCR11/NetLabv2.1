@@ -1323,6 +1323,102 @@ namespace Core.Modelo
         }
 
         #endregion
+
+        #region CargaViralVIH
+        [PrimaryKey("IdMaterialCargaViralVih", AutoIncrement = true)]
+        public class PEEDMaterialCargaViralVih : PEEDBase
+        {
+            public int IdMaterialCargaViralVih { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanel", ReferenceMemberName = "IdPanel")]
+            public PEEDPanel Panel { get; set; }
+            [ForeignKey("IdPanel")]
+            public int IdPanel { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string ArnVih { get; set; }
+            public string CopiasArnCpMl { get; set; }
+            public string CopiasArnLog10 { get; set; }
+            public int Estado { get; set; }
+            [Ignore]
+            public int Version { get; set; }
+        }
+
+        [PrimaryKey("IdPanelLaboratorioMaterialCargaViralVih", AutoIncrement = true)]
+        public class PEEDPanelLaboratorioMaterialCargaViralVih : PEEDBase
+        {
+            public int IdPanelLaboratorioMaterialCargaViralVih { get; set; }
+            //
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            //Material Evaluador - para obtener la relacion entre evaluador y evaluado
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdMaterialCargaViralVih", ReferenceMemberName = "IdMaterialCargaViralVih")]
+            public PEEDMaterialCargaViralVih MaterialEvaluador { get; set; }
+            [ForeignKey("IdMaterialCargaViralVih")]
+            public int IdMaterialCargaViralVih { get; set; }
+
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string ArnVihEvaluado { get; set; }
+            public string CopiasArnCpMlEvaluado { get; set; }
+            public string CopiasArnLog10Evaluado { get; set; }
+            public DateTime? FechaRegistroEvaluado { get; set; }
+            public int UsuarioRegistroEvaluado { get; set; }
+            [Ignore]
+            public int IdPanel { get; set; }
+        }
+        [PrimaryKey("IdCabeceraCargaViralVih", AutoIncrement = true)]
+        public class PEEDResultadoCabeceraCargaViralVih : PEEDBase
+        {
+            public int IdCabeceraCargaViralVih { get; set; }
+            [Reference(ReferenceType.OneToOne, ColumnName = "IdPanelLaboratorio", ReferenceMemberName = "IdPanelLaboratorio")]
+            public PEEDPanelLaboratorio PanelLaboratorio { get; set; }
+
+            [ForeignKey("IdPanelLaboratorio")]
+            public int IdPanelLaboratorio { get; set; }
+            public string LaboratorioEvaluado { get; set; }
+            public string PanelCodigo { get; set; }
+            public string LaboratorioEvaluadoCodigo { get; set; }
+            public string FechaRecepcion { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            public string ConcordanciaFinalArnVih { get; set; }
+            public string ConcordanciaFinalCopiasArnCpMl { get; set; }
+            public string ConcordanciaFinalCopiasArnLog10 { get; set; }
+            public int Estado { get; set; }
+            [Ignore]
+            public List<PEEDResultadosListaCargaViralVih> Lista { get; set; }
+            public PEEDResultadoCabeceraCargaViralVih()
+            {
+                Lista = new List<PEEDResultadosListaCargaViralVih>();
+            }
+        }
+        [PrimaryKey("IdLista", AutoIncrement = true)]
+        public class PEEDResultadosListaCargaViralVih
+        {
+            public int IdLista { get; set; }
+            public int IdCabeceraCargaViralVih { get; set; }
+            public int IdPeedPanelLaboratorio { get; set; }
+            public string NroCodigo { get; set; }
+            public int Orden { get; set; }
+            public string ArnVihEvaluado { get; set; }
+            public string CopiasArnCpMlEvaluado { get; set; }
+            public string CopiasArnLog10Evaluado { get; set; }
+            public string ArnVihEvaluador { get; set; }
+            public string CopiasArnCpMlEvaluador { get; set; }
+            public string CopiasArnLog10Evaluador { get; set; }
+            public string ConcordanciaArnVih { get; set; }
+            public string ConcordanciaCopiasArnCpMl { get; set; }
+            public string ConcordanciaCopiasArnLog10 { get; set; }
+            public int Estado { get; set; }
+
+            [Reference(ReferenceType.Foreign, ColumnName = "IdCabeceraCargaViralVih", ReferenceMemberName = "IdCabeceraCargaViralVih")]
+
+            [Ignore]
+            public PEEDResultadoCabeceraCargaViralVih PEEDResultadoCabeceraCargaViralVih { get; set; }
+        }
+        #endregion
     }
     public class EstablecimientoAgrupado
     {
@@ -2063,6 +2159,35 @@ namespace Core.Modelo
             public decimal concordanciaMTB { get; set; }
             public decimal concordanciaAntibiotico { get; set; }
             public decimal concordanciaResistencia { get; set; }
+        }
+        #endregion
+
+        #region CargaViralVih
+        public class PEEDConcordanciaCargaViralVih
+        {
+            public string LaboratorioEvaluadoCodigo { get; set; }
+            public string LaboratorioEvaluado { get; set; }
+            public decimal ArnVih { get; set; }//Concordancia en Resultado
+            public decimal CopiasArnCpMl { get; set; }//Concordancia en Resultado
+            public decimal CopiasArnLog10 { get; set; }//Concordancia en Resultado
+            public string FechaRecepcion { get; set; }
+            public string FechaFinalizacionEvaluado { get; set; }
+            public string FechaRegistroResultadosEvaluado { get; set; }
+            public string PanelCodigo { get; set; }
+
+        }
+        public class PEEDResultadosCargaViralVih
+        {
+            public string NroCodigo { get; set; }
+            public string ArnVihEvaluado { get; set; }
+            public string ArnVihEvaluador { get; set; }
+            public string CopiasArnCpMlEvaluado { get; set; }
+            public string CopiasArnCpMlEvaluador { get; set; }
+            public string CopiasArnLog10Evaluado { get; set; }
+            public string CopiasArnLog10Evaluador { get; set; }
+            public decimal concordanciaArnVih { get; set; }
+            public decimal concordanciaCopiasArnCpMl { get; set; }
+            public decimal concordanciaCopiasArnLog10 { get; set; }
         }
         #endregion
     }

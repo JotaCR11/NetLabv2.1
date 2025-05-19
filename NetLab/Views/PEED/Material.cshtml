@@ -77,7 +77,7 @@
             console.log($("#IdEstablecimientoUsuario").val());
             var idEstablecimiento = $("#IdEstablecimientoUsuario").val();
             console.log($("#IdEstablecimientoUsuario").val());
-            alert($("#IdEstablecimientoUsuario").val());
+            //alert($("#IdEstablecimientoUsuario").val());
             switch (parseInt(idEstablecimiento)) {
                 case 995:
                     ObtenerMaterialesCovid(true);;
@@ -108,6 +108,12 @@
                     ObtenerMaterialesDengue(true);
                 case 12346: //cambiar idestablecimeinto (igual en el controller):
                     //ObtenerMaterialesLeptospirosis(true);
+                case 24021:
+                    var tipoPeed = $('#tipoPeed').val();
+                    if (tipoPeed == 10) {
+                        ObtenerMaterialesCargaViralVih(true);
+                    }
+                    break;
                 default:
                     //alert('default');
                     //ObtenerMaterialesDengue(true);
@@ -147,6 +153,12 @@
                         ObtenerMaterialesDengue(true);
                     case 12345: //cambiar idestablecimeinto (igual en el controller):
                         //ObtenerMaterialesLeptospirosis(true);
+                    case 24021:
+                        var tipoPeed = $('#tipoPeed').val();
+                        if (tipoPeed == 10) {
+                            ObtenerMaterialesCargaViralVih(true);
+                        }
+                        break;
                     default:
                        //alert('default 2');
                        ObtenerMateriales(true);
@@ -1688,7 +1700,130 @@
                 ScrollearHastaArriba();
             });
         }
-        //GenexpertRif - fin
+        //GenexpertXDR - fin
+
+        //CargaViralVih - inicio
+        function ObtenerMaterialesCargaViralVih(inicial) {
+            $.ajax({
+                url: URL_BASE + "PEED/ObtenerMaterialesCargaViralVih",
+                type: 'GET',
+                contentType: 'application/json',
+                data: { idPanel: $("#panelId").val(), inicial: inicial, filtro: $("#nrocodigofiltro").val() },
+                success: function (response) {
+                    debugger;
+                    $("#divmateriales").html(response);
+                    if ($("#panelfinalizado").val() == "0" || $("#panelfinalizado").val() === 0) {
+                        EditarPrimerMaterialCargaViralVih();
+                    }
+                    CargarEditarMaterialCargaViralVih();
+                }
+            });
+        }
+
+        function EditarPrimerMaterialCargaViralVih() {
+            $.ajax({
+                url: "/PEED/CargarPrimerEditarMaterialCargaViralVih",
+                type: "GET",
+                cache: false,
+                data: { idPanel: $("#panelId").val(), version: $("#versionpanel").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialCargaViralVih();
+                    CancelarCrearMaterialCargaViralVih();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function CargarEditarMaterialCargaViralVih() {
+            $(".editarmaterial").click(function (e) {
+                e.preventDefault();
+                EditarMaterialCargaViralVih($(this).data("materialid"));
+            });
+        }
+
+        function AgregarMaterialCargaViralVih() {
+            debugger;
+            $("#btnGuardarMaterialCargaViralVih").click(function (e) {
+                e.preventDefault();
+                debugger;
+                var IdArn = document.getElementById('IdArn');
+                var Arn = IdArn.options[IdArn.selectedIndex].text;
+                var CopiasCpMl = document.getElementById('CopiasCpMl').value;
+                var CopiasLog = document.getElementById('CopiasLog').value;
+                
+                $.ajax({
+                    url: "/PEED/EditarMaterialCargaViralVih",
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        IdMaterialCargaViralVih: $("#idmaterialeditar").val(),
+                        IdPanel: $("#panelId").val(),
+                        ArnVih: Arn,
+                        CopiasArnCpMl: CopiasCpMl,
+                        CopiasArnLog10: CopiasLog,
+                        Orden: $("#indxmaterialeditar").val()
+                    },
+                    success: function (response) {
+                        $("#divmateriales").html(response);
+                        $("#divindex").show();
+                        CargarEditarMaterialCargaViralVih();
+                        $("#diveditarmaterial").hide();
+                        EditarSiguienteMaterialCargaViralVih($("#idmaterialeditar").val());
+                        return false;
+                    }
+                });
+            });
+        }
+
+        function EditarSiguienteMaterialCargaViralVih(idmaterial) {
+            debugger;
+            $.ajax({
+                url: "/PEED/CargarSiguienteEditarMaterialCargaViralVih",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial, version: $("#versionpanel").val() },
+                success: function (response) {
+                    if (response == 0 || response == "0") {
+                        ScrollearHastaArriba();
+                    } else {
+                        $("#diveditarmaterial").html(response);
+                        $("#diveditarmaterial").show();
+                        AgregarMaterialCargaViralVih();
+                        CancelarCrearMaterialCargaViralVih();
+                        ScrollearHastaArriba();
+                    }
+                }
+            });
+        }
+
+        function EditarMaterialCargaViralVih(idmaterial) {
+            $.ajax({
+                url: "/PEED/CargarEditarMaterialCargaViralVih",
+                type: "GET",
+                cache: false,
+                data: { idMaterial: idmaterial, version: $("#versionpanel").val() },
+                success: function (response) {
+                    $("#diveditarmaterial").html(response);
+                    $("#diveditarmaterial").show();
+                    AgregarMaterialCargaViralVih();
+                    CancelarCrearMaterialCargaViralVih();
+                    ScrollearHastaArriba();
+                }
+            });
+        }
+
+        function CancelarCrearMaterialCargaViralVih() {
+            $("#btnCancelar").click(function (e) {
+                e.preventDefault();
+                $("#divindex").show();
+                $("#divagregarpanel").hide();
+                EditarMaterialCargaViralVih($(this).data("materialid"), 1);
+                ScrollearHastaArriba();
+            });
+        }
+        //CargaViralVih - fin
 
     </script>
 }

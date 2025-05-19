@@ -1664,7 +1664,7 @@ namespace NetLab.Controllers
         {
             //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
             var enfermerdad = new DataLayer.EnfermedadDal();
-            var enfermedades = enfermerdad.GetEnfermedades();
+            var enfermedades = enfermerdad.GetEnfermedadesByUsuario(Logueado.idUsuario);
             ViewBag.enfermedad = enfermedades;
             return View();
         }
