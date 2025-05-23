@@ -211,5 +211,44 @@ namespace Core.Dominio.Interfaces
         void FinalizarPanelEvaluadoGenexpertRif(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
         PEEDResultadoCabeceraGenexpertRif ObtenerResultadosGenexpertRif(int idPanelLaboratorio);
         #endregion
+
+        #region GenexpertXDR
+        List<PEEDMaterialGenexpertXDR> ObtenerMaterialesGenexpertXDR(int idPanel);
+        List<PEEDMaterialGenexpertXDR> ObtenerMaterialesGenexpertXDR(int idPanel, string nroCodigo);
+        PEEDMaterialGenexpertXDR ObtenerPrimerMaterialGenexpertXDR(int idPanel);
+        void EditarMaterialGenexpertXDR(PEEDMaterialGenexpertXDR model);
+        PEEDMaterialGenexpertXDR ObtenerSiguienteMaterialGenexpertXDRPorIdAnterior(int idMaterial);
+        PEEDMaterialGenexpertXDR ObtenerMaterialGenexpertXDRPorId(int idMaterial);
+        void AsignarLaboratorioAPanelGenexpertXDR(VMPEED.PEEDPanelLaboratorioVM panelLab);
+        List<PEEDPanelLaboratorioMaterialGenexpertXDR> ObtenerMaterialesEvaluadoGenexpertXDR(int idPanelLaboratorio);
+        List<PEEDPanelLaboratorioMaterialGenexpertXDR> ObtenerMaterialesEvaluadoGenexpertXDR(int idPanelLaboratorio, string nroCodigo);
+        PEEDPanelLaboratorioMaterialGenexpertXDR ObtenerPrimerMaterialEvaluadoGenexpertXDR(int idPanelLaboratorio);
+        void EditarMaterialEvaluadoGenexpertXDR(PEEDPanelLaboratorioMaterialGenexpertXDR material);
+        PEEDPanelLaboratorioMaterialGenexpertXDR ObtenerMaterialEvaluadoGenexpertXDRPorId(int idPanelLaboratorioMaterial);
+        bool VerificarIngresoResultadosEvaluadoGenexpertXDR(int idPanel);
+        PEEDPanelLaboratorioMaterialGenexpertXDR ObtenerSiguienteMaterialGenexpertXDRPorIdAnteriorEvaluado(int idMaterial);
+        void FinalizarPanelEvaluadoGenexpertXDR(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
+        //PEEDResultadoCabeceraGenexpertXDR ObtenerResultadosGenexpertXDR(int idPanelLaboratorio);
+        #endregion
+
+        #region CargaViralVih
+        List<PEEDMaterialCargaViralVih> ObtenerMaterialesCargaViralVih(int idPanel);
+        List<PEEDMaterialCargaViralVih> ObtenerMaterialesCargaViralVih(int idPanel, string nroCodigo);
+        PEEDMaterialCargaViralVih ObtenerPrimerMaterialCargaViralVih(int idPanel);
+        void EditarMaterialCargaViralVih(PEEDMaterialCargaViralVih model);
+        PEEDMaterialCargaViralVih ObtenerSiguienteMaterialCargaViralVihPorIdAnterior(int idMaterial);
+        PEEDMaterialCargaViralVih ObtenerMaterialCargaViralVihPorId(int idMaterial);
+        void AsignarLaboratorioAPanelCargaViralVih(VMPEED.PEEDPanelLaboratorioVM panelLab);
+        List<PEEDPanelLaboratorioMaterialCargaViralVih> ObtenerMaterialesEvaluadoCargaViralVih(int idPanelLaboratorio);
+        List<PEEDPanelLaboratorioMaterialCargaViralVih> ObtenerMaterialesEvaluadoCargaViralVih(int idPanelLaboratorio, string nroCodigo);
+        PEEDPanelLaboratorioMaterialCargaViralVih ObtenerPrimerMaterialEvaluadoCargaViralVih(int idPanelLaboratorio);
+        void EditarMaterialEvaluadoCargaViralVih(PEEDPanelLaboratorioMaterialCargaViralVih material);
+        PEEDPanelLaboratorioMaterialCargaViralVih ObtenerMaterialEvaluadoCargaViralVihPorId(int idPanelLaboratorioMaterial);
+        bool VerificarIngresoResultadosEvaluadoCargaViralVih(int idPanel);
+        PEEDPanelLaboratorioMaterialCargaViralVih ObtenerSiguienteMaterialCargaViralVihPorIdAnteriorEvaluado(int idMaterial);
+        void FinalizarPanelEvaluadoCargaViralVih(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
+        PEEDResultadoCabeceraCargaViralVih ObtenerResultadosCargaViralVih(int idPanelLaboratorio);
+        #endregion
+        bool RetornaIdEstablecimientoAgrupado(int IdLaboratorioEvaluado);
     }
 }

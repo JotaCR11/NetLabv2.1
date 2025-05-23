@@ -72,5 +72,11 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "idOrden", idOrden);
             return EnfermedadConvertTo.Enfermedades(Execute(objCommand));
         }
+        public List<Enfermedad> GetEnfermedadesByUsuario(int IdUsuario)
+        {
+            var objCommand = GetSqlCommand("pNLS_EnfermedadPorIdUsuario");
+            InputParameterAdd.Int(objCommand, "IdUsuario", IdUsuario);
+            return EnfermedadConvertTo.Enfermedades(Execute(objCommand));
+        }
     }
 }

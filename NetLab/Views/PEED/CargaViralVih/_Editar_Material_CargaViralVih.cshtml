@@ -1,0 +1,114 @@
+﻿@using Core.Modelo;
+@model PEED.PEEDMaterialCargaViralVih
+
+<input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.IdMaterialCargaViralVih" />
+<input type="hidden" id="indxmaterialeditar" name="indxmaterialeditar" value="@Model.Orden" />
+
+<div style="clear:both;">
+    <fieldset class="default">
+        <legend class="default">
+            <span>Configurar Muestra - @Model.NroCodigo</span>
+        </legend>
+        <div>
+            <div class="row">
+                <div class="col-xs-12 col-md-4">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>ARN Virus de Inmunodeficiencia Humana</span>
+                            </legend>
+                            <div>
+                                <div class="row">
+                                    <div class="col-xs-qw col-md-10">
+                                        <select class="Listas form-select" aria-label="Default select example" id="IdArn" onchange="ArnChange();">
+                                            <option value="1">-</option>
+                                            <option value="2">Inválido(*)</option>
+                                            <option value="3">VIH-1 NO DETECTADO</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>Copias ARN</span>
+                            </legend>
+                            <div>
+                                <div class="row ResultadosArn">
+                                    <div class="col-xs-qw col-md-10" id="resultado">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
+            </div>
+            <!--Botones-->
+            <div class="row" style="padding-top:5px;">
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" id="btnGuardarMaterialCargaViralVih" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
+                </div>
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.IdMaterialCargaViralVih" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        $(".ResultadosArn").css("display", "none");
+        ArnChange();
+    });
+
+    function ArnChange() {
+        var valor = $('#IdArn').val();
+        var contenido = '';
+        if (valor == 1) {
+            $(".ResultadosArn").css("display", "block");
+            contenido += '<input class="form-control" type="text" placeholder="Copias ARN (cp/mL)" aria-label="default input example" id="CopiasCpMl"><br />';
+            contenido += '<input class="form-control" type="text" placeholder="Copias ARN (log 10)" aria-label="default input example" id="CopiasLog">';
+        }
+        else {
+            $(".ResultadosArn").css("display", "none");
+
+        }
+        $('#resultado').html(contenido);
+    }
+</script>
+
+<style type="text/css" media="all">
+    .Listas {
+        position: relative;
+        min-width: 200px;
+    }
+
+    select {
+        -webkit-appearance: none;
+        padding: 7px 40px 7px 12px;
+        width: 100%;
+        border: 1px solid #E8EAED;
+        border-radius: 5px;
+        background: white;
+        box-shadow: 0 1px 3px -2px #9098A9;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 16px;
+        transition: all 150ms ease;
+        color: #5A667F;
+    }
+
+    option {
+        color: #223254;
+    }
+</style>

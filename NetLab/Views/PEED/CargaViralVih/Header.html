@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <script>
+        function subst() {
+            var vars = {};
+            var x = document.location.search.substring(1).split('&');
+            for (var i in x) { var z = x[i].split('=', 2); vars[z[0]] = unescape(z[1]); }
+            var x = ['frompage', 'topage', 'page', 'webpage', 'section', 'subsection', 'subsubsection', 'date', 'isodate', 'time', 'idFooter'];
+            for (var i in x) {
+                var y = document.getElementsByClassName(x[i]);
+                for (var j = 0; j < y.length; ++j) y[j].textContent = vars[x[i]];
+            }
+        }
+    </script>
+</head>
+<body onload="subst()">
+    <table style="border: 1px solid #000000; border-radius: 20px 20px 20px 20px; margin-bottom: 10px; width: 100%;">
+        <tr>
+            <td style="width:30%">
+                <img src="../../../img/Membrete-02 cambio.png" style="width:100%" />
+            </td>
+            <td style="text-align:center; width:40%">
+                <span style="font-size:large;text-transform:uppercase;text-align:center">
+                    Programa de Evaluación Externa de la Calidad para el Diagnóstico
+                    Cuantificación de carga viral VIH-1
+                </span>
+            </td>
+            <td style="text-align:center; width:20%">
+                <img src="../../../img/Logo INS - Blanco Negro.png" style="height:80%; align-content:end" />
+            </td>
+        </tr>
+        <tr>
+            <td><span class="id"></span></td>
+        </tr>
+    </table>
+
+</body>
+</html>

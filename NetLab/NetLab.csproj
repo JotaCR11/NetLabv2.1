@@ -4414,6 +4414,7 @@
     <Content Include="img\es.gif" />
     <Content Include="img\excel_download.gif" />
     <Content Include="img\firma.png" />
+    <Content Include="img\FirmaSelloCitologia.png" />
     <Content Include="img\Folder.png" />
     <Content Include="img\FolderDocuments.png" />
     <Content Include="img\FolderGrey.png" />
@@ -5908,7 +5909,9 @@
     <Content Include="Views\GestionPersonal\Personal\_GradoInstruccion.cshtml" />
     <Content Include="Views\MuestrasOdkCollect\Index.cshtml" />
     <Content Include="Views\PEED\Baciloscopia\Header.html" />
+    <Content Include="Views\PEED\CargaViralVih\Header.html" />
     <Content Include="Views\PEED\GenexpertRIF\Header.html" />
+    <Content Include="Views\PEED\GenexpertXDR\Header.html" />
     <Content Include="Views\PEED\RAM\Header.html" />
     <Content Include="Views\ProcesoDesatendido\RegistroPacientes.cshtml" />
     <Content Include="Views\ProtocoloLaboratorio\Protocolo.cshtml" />
@@ -6537,7 +6540,25 @@
     <Content Include="Views\PEED\GenexpertRIF\_MaterialGenexpertRif_SoloLectura.cshtml" />
     <Content Include="Views\PEED\GenexpertRIF\_ReporteConstanciaGenexpertRif.cshtml" />
     <Content Include="Views\PEED\GenexpertRIF\IngresarResultadosGenexpertRif.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\_MaterialesGenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\_Editar_Material_GenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\_Evaluaciones_Registradas_GenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\_Materiales_Evaluado_GenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\_Editar_Material_Evaluado_GenexpertXDR.cshtml" />
     <Content Include="Views\PEED\Chikungunya\_Evaluaciones_Registradas_Chikungunya.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\_MaterialGenexpertXDR_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\_ReporteConstanciaGenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\IngresarResultadosGenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\GenexpertXDR\ReporteResultadoGenexpertXDR.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\_MaterialesCargaViralVih.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\_Editar_Material_CargaViralVih.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\_Materiales_Evaluado_CargaViralVih.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\_Editar_Material_Evaluado_CargaViralVih.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\_MaterialCargaViralVih_SoloLectura.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\_Evaluaciones_Registradas_CargaViralVih.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\IngresarResultadosCargaViralVih.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\ReporteResultadoCargaViralVih.cshtml" />
+    <Content Include="Views\PEED\CargaViralVih\_ReporteConstanciaCargaViralVih.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
