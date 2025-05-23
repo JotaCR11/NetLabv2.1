@@ -5676,7 +5676,7 @@ namespace Core.Dominio.Repositorios
         {
             using (var db = DBContext.GetInstance())
             {
-                var materiales = db.Fetch<PEEDPanelLaboratorioMaterialCargaViralVih>(" where IdPanelLaboratorio = @0 and MTBEvaluado is null", idPanel);
+                var materiales = db.Fetch<PEEDPanelLaboratorioMaterialCargaViralVih>(" where IdPanelLaboratorio = @0 and ArnVihEvaluado is null", idPanel);
                 return materiales.Any();
             }
         }

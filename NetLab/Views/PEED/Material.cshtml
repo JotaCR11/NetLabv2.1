@@ -1750,8 +1750,16 @@
                 debugger;
                 var IdArn = document.getElementById('IdArn');
                 var Arn = IdArn.options[IdArn.selectedIndex].text;
-                var CopiasCpMl = document.getElementById('CopiasCpMl').value;
-                var CopiasLog = document.getElementById('CopiasLog').value;
+                var CopiasCpMl = '';
+                var CopiasLog = '';
+                if (Arn == '-') {
+                    CopiasCpMl = document.getElementById('CopiasCpMl').value;
+                    CopiasLog = document.getElementById('CopiasLog').value;
+                    if (CopiasCpMl == '' || CopiasLog == '') {
+                        jAlert('Ingrese el número de copias.', 'Alerta');
+                        return false;
+                    }
+                }
                 
                 $.ajax({
                     url: "/PEED/EditarMaterialCargaViralVih",

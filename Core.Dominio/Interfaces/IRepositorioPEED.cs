@@ -247,7 +247,7 @@ namespace Core.Dominio.Interfaces
         bool VerificarIngresoResultadosEvaluadoCargaViralVih(int idPanel);
         PEEDPanelLaboratorioMaterialCargaViralVih ObtenerSiguienteMaterialCargaViralVihPorIdAnteriorEvaluado(int idMaterial);
         void FinalizarPanelEvaluadoCargaViralVih(int IdPanelLaboratorio, int usuarioFinalizacion, string analista, string resp1, string resp2, DateTime? fecharecepcionpanel = null);
-        //PEEDResultadoCabeceraCargaViralVih ObtenerResultadosCargaViralVih(int idPanelLaboratorio);
+        PEEDResultadoCabeceraCargaViralVih ObtenerResultadosCargaViralVih(int idPanelLaboratorio);
         #endregion
         bool RetornaIdEstablecimientoAgrupado(int IdLaboratorioEvaluado);
     }

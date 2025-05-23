@@ -179,7 +179,11 @@ namespace NetLab.Controllers
                     view = "_Evaluaciones_Registradas_GenexpertXDR";
                     lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).ToList();
 					break;
-				case "10":
+                case "10":
+                    view = "_Evaluaciones_Registradas_CargaViralVih";
+                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005635).ToList();
+                    break;
+                case "11":
                     view = "_Evaluaciones_Registradas_Chikungunya";
                     lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005627).ToList();
                     break;
@@ -381,6 +385,19 @@ namespace NetLab.Controllers
                     panelLab.Version = versionactual;
                     _repoPEED.AsignarLaboratorioAPanelLeptospirosis(panelLab);
                     tipopeec = 7;
+                    break;
+                case 24021:
+                    if (panelLab.IdLaboratorioEvaluado != 0)
+                    {
+                        if (_repoPEED.RetornaIdEstablecimientoAgrupado(panelLab.IdLaboratorioEvaluado)) //Registra Id en EstablecimientoAgrupado
+                        {
+                            if (panelLab.tipoPeed == 10)
+                            {
+                                _repoPEED.AsignarLaboratorioAPanelCargaViralVih(panelLab);
+                                tipopeec = panelLab.tipoPeed;
+                            }
+                        }
+                    }
                     break;
                 default:
                     break;
@@ -2683,35 +2700,35 @@ namespace NetLab.Controllers
         {
             DateTime fecharecepcionpanel = Convert.ToDateTime(fecharecepcionpanel1);
             _repoPEED.FinalizarPanelEvaluadoCargaViralVih(IdPanelLaboratorio, Logueado.idUsuario, string.Empty, string.Empty, string.Empty, fecharecepcionpanel);
-            return RedirectToAction("RegistroEvaluacion", new { param1 = 9 });
+            return RedirectToAction("RegistroEvaluacion", new { param1 = 10 });
         }
-        //public ActionResult DescargarReporteCargaViralVih(int idPanel)
-        //{
-        //    var resultado = _repoPEED.ObtenerResultadosCargaViralVih(idPanel);
+        public ActionResult DescargarReporteCargaViralVih(int idPanel)
+        {
+            var resultado = _repoPEED.ObtenerResultadosCargaViralVih(idPanel);
 
-        //    string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
-        //    string header = Server.MapPath("~/Views/PEED/CargaViralVih/Header.html");
+            string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
+            string header = Server.MapPath("~/Views/PEED/CargaViralVih/Header.html");
 
-        //    string customSwitches = string.Format(
-        //                                     "--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
-        //                                     "--header-html \"{0}\" " +
-        //                                     "--header-spacing \"2\" " +
-        //                                     "--margin-bottom \"30mm\" " +
-        //                                     "--footer-html \"{1}\" " +
-        //                                     "--footer-spacing \"10\" " +
-        //                                     "--footer-line  " +
-        //                                     "--footer-font-size \"10\" ", header, footer);
+            string customSwitches = string.Format(
+                                             "--debug-javascript --javascript-delay 1000 --enable-javascript --no-stop-slow-scripts  " +
+                                             "--header-html \"{0}\" " +
+                                             "--header-spacing \"2\" " +
+                                             "--margin-bottom \"30mm\" " +
+                                             "--footer-html \"{1}\" " +
+                                             "--footer-spacing \"10\" " +
+                                             "--footer-line  " +
+                                             "--footer-font-size \"10\" ", header, footer);
 
-        //    return new ViewAsPdf("ReporteResultadoCargaViralVih", resultado)
-        //    {
-        //        FileName = string.Format("Reporte-PEED-GE-{0}-{1}.pdf", resultado.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
-        //        //FileName = string.Format("Reporte-{0}-{1}.pdf", "2024-01", DateTime.Now.Ticks),
-        //        PageSize = Size.A4,
-        //        PageOrientation = Orientation.Portrait,
-        //        PageMargins = new Margins(30, 5, 5, 30),
-        //        CustomSwitches = customSwitches
-        //    };
-        //}
+            return new ViewAsPdf("ReporteResultadoCargaViralVih", resultado)
+            {
+                FileName = string.Format("Reporte-PEED-CV-{0}-{1}.pdf", resultado.LaboratorioEvaluadoCodigo, DateTime.Now.Ticks),
+                //FileName = string.Format("Reporte-{0}-{1}.pdf", "2024-01", DateTime.Now.Ticks),
+                PageSize = Size.A4,
+                PageOrientation = Orientation.Portrait,
+                PageMargins = new Margins(30, 5, 5, 30),
+                CustomSwitches = customSwitches
+            };
+        }
         public ActionResult ObtenerMaterialesCargaViralVihSoloLectura(int idPanel, bool inicial, string filtro)
         {
             var lista = inicial || string.IsNullOrWhiteSpace(filtro) ? _repoPEED.ObtenerMaterialesCargaViralVih(idPanel) : _repoPEED.ObtenerMaterialesCargaViralVih(idPanel, filtro);

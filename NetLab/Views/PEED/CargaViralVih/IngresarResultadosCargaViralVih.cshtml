@@ -27,7 +27,7 @@
         <div id="divmateriales" style="padding-top:25px;"></div>
         @if (ingresoResultados)
         {
-            @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanelEvaluadoGenexpertXDR", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
+            @Html.RouteLink(" ", new { controller = "PEED", action = "FinalizarPanelEvaluadoCargaViralVih", IdPanelLaboratorio = ViewBag.IdPanelLaboratorio }, new { id = "btnfinalizarevaluacionhdn", @style = "display:none;" })
             <a id="btnfinalizarevaluacion" class="btn btn-primary" href="#">Finalizar Evaluación</a>
         }
     </div>
@@ -59,7 +59,7 @@
             $("#btnfinalizarevaluacion").click(function (e) {
                 e.preventDefault();
                 $.ajax({
-                    url: "/PEED/VerificarExisteMaterialSinResultadoIngresadoGenexpertXDR",
+                    url: "/PEED/VerificarExisteMaterialSinResultadoIngresadoCargaViralVih",
                     type: "GET",
                     cache: false,
                     data: { idPanel: $("#IdPanelLaboratorio").val() },
@@ -97,7 +97,7 @@
         function EditarMaterial(idPanelLaboratorioMaterial) {
             console.log("editarMaerial: idPanelLaboratorioMaterial - ", idPanelLaboratorioMaterial);
             $.ajax({
-                url: "/PEED/CargarEditarMaterialEvaluadoGenexpertXDR",
+                url: "/PEED/CargarEditarMaterialEvaluadoCargaViralVih",
                 type: "GET",
                 cache: false,
                 data: { idPanelLaboratorioMaterial: idPanelLaboratorioMaterial, version: 1 },// $("#versionpanel").val() },
@@ -139,27 +139,33 @@
 
         function AgregarMaterial() {
             debugger;
-            $("#btnGuardarMaterialGenexpertXDR").click(function (e) {
+            $("#btnGuardarMaterialCargaViralVih").click(function (e) {
                 e.preventDefault();
-                var mt = document.getElementById('MycTub');
-                var MycTub = mt.options[mt.selectedIndex].text;
-                var nv = document.getElementById('Nivel');
-                var Nivel = (nv.value != '') ? nv.options[nv.selectedIndex].text : '';
-                var rs = document.getElementById('resistencia');
-                var resistencia = (rs.value != '') ? rs.options[rs.selectedIndex].text : '';
+                var IdArn = document.getElementById('IdArn');
+                var Arn = IdArn.options[IdArn.selectedIndex].text;
+                var CopiasCpMl = '';
+                var CopiasLog = '';
+                if (Arn == '-') {
+                    CopiasCpMl = document.getElementById('CopiasCpMl').value;
+                    CopiasLog = document.getElementById('CopiasLog').value;
+                    if (CopiasCpMl == '' || CopiasLog == '') {
+                        jAlert('Ingrese el número de copias.', 'Alerta');
+                        return false;
+                    }
+                }
 
                 $.ajax({
-                    url: "/PEED/EditarMaterialEvaluadoGenexpertXDR",
+                    url: "/PEED/EditarMaterialEvaluadoCargaViralVih",
                     type: "POST",
                     cache: false,
                     data: {
-                        IdMaterialGenexpertXDR: $("#idmaterialeditar").val(),
+                        IdMaterialCargaViralVih: $("#idmaterialeditar").val(),
                         IdPanel: $("#IdPanel").val(),
-                        IdPanelLaboratorioMaterialGenexpertXDR: $("#idpanellaboratoriomaterialeditar").val(),
+                        IdPanelLaboratorioMaterialCargaViralVih: $("#idpanellaboratoriomaterialeditar").val(),
                         IdPanelLaboratorio: $("#IdPanelLaboratorio").val(),
-                        MTBEvaluado: MycTub,
-                        AntibioticoEvaluado: Nivel,
-                        ResistenciaEvaluado: resistencia
+                        ArnVihEvaluado: Arn,
+                        CopiasArnCpMlEvaluado: CopiasCpMl,
+                        CopiasArnLog10Evaluado: CopiasLog
                         //Orden: $("#indxmaterialeditar").val()
                     },
                     success: function (response) {
@@ -182,7 +188,7 @@
 
         function EditarSiguienteMaterial(idmaterial) {
             $.ajax({
-                url: "/PEED/CargarSiguienteEditarMaterialEvaluadoGenexpertXDR",
+                url: "/PEED/CargarSiguienteEditarMaterialEvaluadoCargaViralVih",
                 type: "GET",
                 cache: false,
                 data: { idMaterial: idmaterial, version: 1 }, // $("#versionpanel").val() },
@@ -203,7 +209,7 @@
         function ObtenerMateriales(inicial) {
             debugger;
             $.ajax({
-                url: URL_BASE + "PEED/ObtenerMaterialesEvaluadoGenexpertXDR",
+                url: URL_BASE + "PEED/ObtenerMaterialesEvaluadoCargaViralVih",
                 type: 'GET',
                 contentType: 'application/json',
                 data: { IdPanelLaboratorio: $("#IdPanelLaboratorio").val(), inicial: inicial, filtro: "" },
@@ -217,7 +223,7 @@
 
         function EditarPrimerMaterial() {
             $.ajax({
-                url: "/PEED/CargarPrimerEditarMaterialEvaluadoGenexpertXDR",
+                url: "/PEED/CargarPrimerEditarMaterialEvaluadoCargaViralVih",
                 type: "GET",
                 cache: false,
                 data: { idPanelLaboratorio: $("#IdPanelLaboratorio").val(), version: 1 }, //$("#versionpanel").val() },

@@ -1,1 +1,43 @@
-﻿
+﻿@using Core.Modelo;
+@model List<PEED.PEEDMaterialCargaViralVih>
+@{
+    string panelCodigo = Model.Any() ? Model.First().Panel.NroCodigo : string.Empty;
+}
+
+@if (Model.Any())
+{
+    <h3>@panelCodigo</h3>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Codigo Muestra</th>
+                    <th>ARN Virus de Inmunodeficiencia Humana</th>
+                    <th>Copias ARN (cp/mL)</th>
+                    <th>Copias ARN (log 10)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.NroCodigo</td>
+                        <td>
+                            <span class="text-primary">@item.ArnVih</span>
+                        </td>
+                        <td>
+                            <span class="text-primary">@item.CopiasArnCpMl</span>
+                        </td>
+                        <td>
+                            <span class="text-primary">@item.CopiasArnLog10</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <h3>No hay registros para este panel</h3>
+}
