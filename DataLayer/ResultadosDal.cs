@@ -594,6 +594,43 @@ namespace DataLayer
             }
             return list;
         }
+        public List<PacienteMuestraVIHtotal> ResultadoPacienteDPVIH(Guid idOrdenExamen)
+        {
+            var list = new List<PacienteMuestraVIHtotal>();
+            var objCommand = GetSqlCommand("Interoperabilidad.ObtenerResultados");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+
+            DataTable dataTable = Execute(objCommand);
+            foreach (DataRow row in dataTable.Rows)
+            {
+                var resultados = new PacienteMuestraVIHtotal()
+                {
+                    //idOrdenExamen = Converter.GetString(row, "idOrdenExamen"),
+                    codigoOrden = Converter.GetString(row, "codigoOrden"),
+                    uuid = Converter.GetString(row, "uuid"),
+                    etnia = Converter.GetString(row, "etnia"),
+                    idExamen = Converter.GetString(row, "idExamen"),
+                    nombreExamen = Converter.GetString(row, "nombreExamen"),
+                    EESSOrigen = Converter.GetString(row, "EESSOrigen"),
+                    EESSDestino = Converter.GetString(row, "EESSDestino"),
+                    fechaResultado = Converter.GetString(row, "fechaResultado"),
+                    fechaObtencion = Converter.GetString(row, "fechaObtencion"),
+                    cd4 = Converter.GetString(row, "cd4"),
+                    cd8 = Converter.GetString(row, "cd8"),
+                    cd3 = Converter.GetString(row, "cd3"),
+                    cd4_cd8 = Converter.GetString(row, "cd4_cd8"),
+                    cd4_cd3 = Converter.GetString(row, "cd4_cd3"),
+                    cd8_cd3 = Converter.GetString(row, "cd8_cd3"),
+                    copias_arn = Converter.GetString(row, "copias_arn"),
+                    loga = Converter.GetString(row, "loga"),
+                    UnidadesInternacionales = Converter.GetString(row, "UnidadesInternacionales"),
+                    Resultado = Converter.GetString(row, "Resultado"),
+                };
+
+                list.Add(resultados);
+            }
+            return list;
+        }
     }
 
 }

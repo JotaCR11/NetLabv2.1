@@ -315,5 +315,98 @@ namespace NetLab.Extensions.Request
                 return string.Empty;
             }
         }
+
+        #region Envio DPVIH
+        public void EnviarResultadosDPVIH(ResultadoPacienteVIH dato)
+        {
+            var resultadoBl = new ResultadosBl();
+
+            //var datoEnvio = 
+
+
+            //Inicio Registro LOG
+            int idTrama = resultadoBl.RegistrarTramaAuditoria(new TramaLog
+            {
+                IdEnfermedadTrama = 1005633,//VIH
+                IdEstadoTrama = 0,//Primer Registro - Registro Temporal
+                IdOrigenTrama = 2,//INS - NETLABv2
+                CodigoOrden = dato.resultadoExamen.First().codigoOrden,
+                Num_solicitud = dato.resultadoExamen.First().codigoMuestra,
+                Trama = JsonConvert.SerializeObject(dato)
+            });
+            //FIN
+            //Envio  
+            var response =MainAsyncDPVIH(dato);
+            if (response.IsSuccessStatusCode)
+            {
+                string resultContent = response.Content.ReadAsStringAsync().Result;
+                var jsonobj = JsonConvert.DeserializeObject<RespuestaObj>(resultContent);
+                if (jsonobj.codigo == "0000")
+                {
+                    resultadoBl.ActualizarTramaAuditoria(new TramaLog
+                    {
+                        IdEstadoTrama = 1,//Data Enviada
+                        Num_solicitud = dato.resultadoExamen.First().codigoMuestra,
+                        IdTrama = idTrama,
+                        CodigoOrden = dato.resultadoExamen.First().codigoOrden
+                    });
+                }
+                else
+                {
+                    resultadoBl.RegistrarTramaError(new TramaErrorExecption
+                    {
+                        IdError = int.Parse(jsonobj.codigo),
+                        IdTrama = idTrama,
+                        MensajeExcepcion = jsonobj.mensaje,
+                        StackTrace = jsonobj.datos,
+                        TipoExecption = "Error DPVIH"
+                    });
+                }
+            }
+            else
+            {
+                resultadoBl.RegistrarTramaError(new TramaErrorExecption
+                {
+                    IdError = -500,
+                    IdTrama = idTrama,
+                    MensajeExcepcion = "Error no contrlado",
+                    StackTrace = "Error no contrlado",
+                    TipoExecption = "Error DPVIH"
+                });
+            }
+        }
+        static HttpResponseMessage MainAsyncDPVIH(ResultadoPacienteVIH data)
+        {
+            try
+            {
+                using (var client = new HttpClient())
+                {
+                    System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
+                    string uribase = ConfigurationManager.AppSettings["RegistrarPruebaUriBaseSIGTB"].ToString();
+                    string requesturi = ConfigurationManager.AppSettings["RegistrarPruebaRequestUriSIGTB"].ToString();
+                    client.BaseAddress = new Uri(uribase);
+                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("*/*"));
+                                        
+                    client.DefaultRequestHeaders.Connection.Add("keep-live");
+                    //Falta comprobar el IP, generar reunion con OGTI 
+                    client.DefaultRequestHeaders.Add("ipclient", "110.110.12.1783");
+                    client.DefaultRequestHeaders.Add("username", "usr_ins_sigtb");
+
+
+                    var payload = JsonConvert.SerializeObject(data);
+                    StringContent c = new StringContent(payload, Encoding.UTF8, "application/json");
+                    var result = client.PostAsync(requesturi, c);
+                    var resultContent = result.Result;
+
+                    return resultContent;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
     }
 }
