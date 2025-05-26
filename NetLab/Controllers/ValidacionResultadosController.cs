@@ -266,11 +266,16 @@ namespace NetLab.Controllers
                     //    corte = "despues de SendAlertaPaciente - resultado: " + send;
                     //}
                     var cnn = ConfigurationManager.AppSettings["cnn"];
+                    var apiDPVIH = ConfigurationManager.AppSettings["apiDPVIH"];
                     if (cnn == "DefaultConnectionProd")
                     {
-                        //Enviar Resultados MINSA EQHALI
+                        //Enviar SIGTB
                         EnvioDatosSIGTB(idOrdenExamen);
-                        //Envío para SIGTB
+                        //Envío para DPVIH
+                        if (apiDPVIH == "1")
+                        {
+                            EnvioDatosDPVIH(idOrdenExamen);
+                        }                        
                     }
 
                     corte = "antes de ObtenerResultadosPorOrden";
@@ -909,9 +914,15 @@ namespace NetLab.Controllers
                         //    }
                         //}
                         var cnn = ConfigurationManager.AppSettings["cnn"];
+                        var apiDPVIH = ConfigurationManager.AppSettings["apiDPVIH"];
                         if (cnn == "DefaultConnectionProd")
                         {
                             EnvioDatosSIGTB(Guid.Parse(comentarioList[i].idOrdenExamen));
+                            //Envío para DPVIH
+                            if (apiDPVIH == "1")
+                            {
+                                EnvioDatosDPVIH(Guid.Parse(comentarioList[i].idOrdenExamen));
+                            }
                         }
 
                         i++;
@@ -1026,6 +1037,24 @@ namespace NetLab.Controllers
                 new bsPage().LogInfoValidacionResultados("ValidacionResultados.EnvioDatosSIGTB", "1005",ex.Message);
             }
             
+        }
+        public void EnvioDatosDPVIH(Guid idOrdenExamen)
+        {
+            try
+            {
+                var resultadoBl = new ResultadosBl();
+                var data = resultadoBl.ResultadoPacienteDPVIH(idOrdenExamen);
+
+                if (data.validacion.codigoerror == 0)
+                {
+                    new SendRquest().EnviarResultadosDPVIH(data);
+                }
+            }
+            catch (Exception ex)
+            {
+                new bsPage().LogInfoValidacionResultados("ValidacionResultados.EnvioDatosDPVIH", "1005", ex.Message);
+            }
+
         }
     }
 }

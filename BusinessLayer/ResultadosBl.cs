@@ -268,7 +268,7 @@ namespace BusinessLayer
             {
                 using (var oTrama = new ResultadosDal())
                 {
-                  return  oTrama.RegistrarTramaAuditoria(oTramaLog);
+                    return oTrama.RegistrarTramaAuditoria(oTramaLog);
                 }
             }
             catch (Exception ex)
@@ -292,7 +292,7 @@ namespace BusinessLayer
                         {
 
                             xmuestraPaciente.estado_solicitud = "06";
-                            
+
                             var ls = new List<datoResultado>();
                             foreach (var data in x)
                             {
@@ -381,6 +381,71 @@ namespace BusinessLayer
             {
                 throw ex;
             }
+        }
+
+        public ResultadoPacienteVIH ResultadoPacienteDPVIH(Guid idOrdenExamen)
+        {
+            var resultado = new ResultadoPacienteVIH();
+            try
+            {
+                using (var dal = new ResultadosDal())
+                {
+                    var ListaTotal = dal.ResultadoPacienteDPVIH(idOrdenExamen);
+                    var xmuestraPaciente = new ResultadoPacienteVIH();
+                    if (ListaTotal.Count() > 0)
+                    {
+                        ListaTotal.ForEach(x =>
+                        {
+                            //Culimnar con el json....
+                            var ls = new List<datoResultadoVIH>();
+                            var paciente = new PacienteResultado()
+                            {
+                                uuid = x.uuid,
+                                grupoPoblacional = "",
+                                fechaDefuncion = "",
+                                etnia = x.etnia
+                            };
+                            ls.Add(new datoResultadoVIH() { codigo = "resultado_general", valor = x.Resultado });
+                            ls.Add(new datoResultadoVIH() { codigo = "cd3", valor = x.cd3 });
+                            ls.Add(new datoResultadoVIH() { codigo = "cd4", valor = x.cd4 });
+                            ls.Add(new datoResultadoVIH() { codigo = "cd8", valor = x.cd8 });
+                            ls.Add(new datoResultadoVIH() { codigo = "log", valor = x.loga });
+                            ls.Add(new datoResultadoVIH() { codigo = "carga_arn", valor = x.copias_arn });
+                            ls.Add(new datoResultadoVIH() { codigo = "cd4_cd3", valor = x.cd4_cd3 });
+                            ls.Add(new datoResultadoVIH() { codigo = "cd4_cd8", valor = x.cd4_cd8 });
+                            ls.Add(new datoResultadoVIH() { codigo = "cd8_cd3", valor = x.cd8_cd3 });
+                            ls.Add(new datoResultadoVIH() { codigo = "unidades internacionales", valor = x.UnidadesInternacionales });
+
+                            xmuestraPaciente.paciente = paciente;
+
+                            xmuestraPaciente.resultadoExamen.Add(new PacienteMuestraVIH
+                            {
+                                codigoMuestra = x.codificacion,
+                                codigoOrden = x.codigoOrden,
+                                fechaObtencion = x.fechaObtencion,
+                                idExamen = x.idExamen,
+                                descripcionExamen = x.nombreExamen,
+                                codigoUnicoEessDestino = x.EESSDestino,
+                                codigoUnicoEessOrigen = x.EESSOrigen,
+                                fechaResultado = x.fechaResultado,
+                                resultado = ls
+                            });
+                        });
+                        return xmuestraPaciente;
+                    }
+                    else
+                    {
+                        resultado.validacion = new Error { descripcion = "El paciente no cuenta con muestras registradas.", codigoerror = 1 };
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                resultado.validacion = new Error { descripcion = ex.StackTrace, codigoerror = 500 };
+                return resultado;
+            }
+            return resultado;
         }
     }
 }

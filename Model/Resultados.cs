@@ -252,6 +252,75 @@ namespace Model
             validacion = new Error();
         }
     }
+
+    //DPVIH
+    [Serializable]
+    public class PacienteMuestraVIHtotal
+    {
+        public string idOrdenExamen { get; set; }
+        public string codigoOrden { get; set; }
+        public string codificacion { get; set; }
+        public string etnia { get; set; }
+        public string uuid { get; set; }
+        public string idExamen { get; set; }
+        public string nombreExamen { get; set; }
+        public string EESSOrigen { get; set; }
+        public string EESSDestino { get; set; }
+        public string fechaResultado { get; set; }
+        public string fechaObtencion { get; set; }
+        public string Resultado { get; set; }
+        public string cd4 { get; set; }
+        public string cd8 { get; set; }
+        public string cd3 { get; set; }
+        public string cd4_cd8 { get; set; }
+        public string cd4_cd3 { get; set; }
+        public string cd8_cd3 { get; set; }
+        public string copias_arn { get; set; }
+        public string loga { get; set; }
+        public string UnidadesInternacionales { get; set; }
+
+
+    }
+    [Serializable]
+    public class PacienteMuestraVIH
+    {
+        public string codigoMuestra { get; set; }
+        public string codigoOrden { get; set; }
+        public string fechaObtencion { get; set; }
+        public string idExamen { get; set; }
+        public string descripcionExamen { get; set; }
+        public string codigoUnicoEessOrigen { get; set; }
+        public string codigoUnicoEessDestino { get; set; }
+        public string fechaResultado { get; set; }
+        public List<datoResultadoVIH> resultado { get; set; }
+        public PacienteMuestraVIH()
+        {
+            resultado = new List<datoResultadoVIH>();
+        }
+    }
+
+    [Serializable]
+    public class ResultadoPacienteVIH
+    {
+        public PacienteResultado paciente { get; set; }
+        public List<PacienteMuestraVIH> resultadoExamen { get; set; }
+        public Error validacion { get; set; }
+        public ResultadoPacienteVIH()
+        {
+            paciente = new PacienteResultado();
+            resultadoExamen = new List<PacienteMuestraVIH>();
+            validacion = new Error();
+        }
+    }
+    [Serializable]
+    public class PacienteResultado
+    {
+        public string uuid { get; set; }
+        public string grupoPoblacional { get; set; }
+        public string fechaDefuncion { get; set; }
+        public string etnia { get; set; }
+    }
+
     [Serializable]
     public class PacienteMuestraTBC
     {
@@ -278,6 +347,13 @@ namespace Model
             lista_resultado = new List<datoResultado>();
         }
     }
+    [Serializable]
+    public class datoResultadoVIH
+    {
+        public string codigo { get; set; }
+        public string valor { get; set; }
+    }
+
     [Serializable]
     public class datoResultado
     {
@@ -324,3 +400,4 @@ namespace Model
         public string MensajeExcepcion { get; set; }
     }
 }
+

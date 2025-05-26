@@ -127,10 +127,23 @@ namespace NetLab.Controllers
             return RedirectToAction("ObtenerEvaluaciones", new { inicial = true });
         }
 
-        //Registrador - Ingreso de Resultados
+        /// <summary>
+        /// Registrador - Ingreso de Resultados
+        /// </summary>
+        /// <param name="param1">
+        /// malaria: 0
+        /// covid:1
+        /// Bioquimica:2
+        /// RAM: 3
+        /// Baciloscopia: 5
+        /// Dengue: 6
+        /// Lepto: 7
+        /// Genexpert Rif: 8
+        /// CHIK : 9</param>
+        /// <returns></returns>
         public ActionResult RegistroEvaluacion(int param1)
         {
-            ViewBag.covid = param1;//RAM: 3, Bioquimica:2, malaria: 0, covid:1, Baciloscopia: 5, Dengue: 6, Lepto: 7, Genexpert Rif: 8, Genexpert XDR: 9, CHIK : 10
+            ViewBag.covid = param1;
             return View();
         }
 
@@ -187,8 +200,9 @@ namespace NetLab.Controllers
                     view = "_Evaluaciones_Registradas_Chikungunya";
                     lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005627).ToList();
                     break;
-                default:
+                default://Malaria
                     view = "_Evaluaciones_Registradas";
+                    lista = lista.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005682).ToList();
                     break;
             }
 
