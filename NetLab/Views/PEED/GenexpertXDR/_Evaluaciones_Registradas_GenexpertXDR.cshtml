@@ -1,0 +1,54 @@
+﻿@using Core.Modelo;
+@using Core.Comun;
+@model List<PEED.PEEDPanelLaboratorio>
+<div class="table-responsive">
+    <table class="table" id="tblevaluaciones">
+        <thead>
+            <tr>
+                <th><span id="SEvaluacion">Evaluación</span></th>
+                <th><span id="SLabEvaluador">Laboratorio Evaluador</span></th>
+                <th><span id="SPanel">Panel</span></th>
+                <th><span id="SEnfermedad">Enfermedad</span></th>
+                <th><span id="SEstado">Estado</span></th>
+                <th><span id="SAcciones">Acciones</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                if (Model.Where(x => x.Panel.Evaluacion.Enfermedad.IdEnfermedad == 1005634).Any())
+                {
+
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Panel.Evaluacion.Nombre</td>
+                            <td>@item.Panel.Evaluacion.EstablecimientoEvaluador.Nombre</td>
+                            <td>@item.Panel.NroCodigo</td>
+                            <td>@item.Panel.Evaluacion.Enfermedad.Nombre</td>
+                            <td class="tbEstadoEvaluacion"><span id="SEstadoEvaluacion">@item.EstadoEvaluacion.ToString()</span></td>
+                            <td>
+                                @if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Registrado || item.EstadoEvaluacion == Enums.EstadoEvaluacion.Recepcionado)
+                                {
+                                    @Html.ActionLink(" ", "IngresarResultadosGenexpertXDR", "PEED", new { idPanelLaboratorio = item.IdPanelLaboratorio }, new { @class = "btn fa fa-pencil", @title = "Ingresar Resultados" })
+                                }
+                                else if (item.EstadoEvaluacion == Enums.EstadoEvaluacion.Finalizado)
+                                {
+                                    @Html.ActionLink(" ", "DescargarReporteGenexpertXDR", "PEED", new { idPanel = item.IdPanelLaboratorio, }, new { @class = "btn fa fa-download", @title = "Descargar Resultados" })
+                                    @Html.ActionLink(" ", "DescargarConstanciaGenexpertXDR", "PEED", new { idPanel = item.IdPanelLaboratorio }, new { @class = "btn fa fa-check", @title = "Ver Constancia" })
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6">No existen registros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

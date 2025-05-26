@@ -72,10 +72,11 @@ namespace NetLab
             EnhancedViewLocator.AddFolder("views/PEED/BioquimicaClinica");
             EnhancedViewLocator.AddFolder("views/PEED/Baciloscopia");
             EnhancedViewLocator.AddFolder("views/PEED/GenexpertRIF");
+            EnhancedViewLocator.AddFolder("views/PEED/GenexpertXDR");
             EnhancedViewLocator.AddFolder("views/GestionPersonal/Personal");
             EnhancedViewLocator.AddFolder("views/GestionPersonal/Induccion");
             EnhancedViewLocator.AddFolder("views/PEED/Dengue");
-
+            EnhancedViewLocator.AddFolder("views/PEED/CargaViralVih");
 
             // Finally, have the locator install a custom view
             // engine to manage the lookups.

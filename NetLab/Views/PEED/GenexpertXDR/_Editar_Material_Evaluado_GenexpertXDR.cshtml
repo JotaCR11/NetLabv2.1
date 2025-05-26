@@ -1,0 +1,197 @@
+﻿@using Core.Modelo;
+@model PEED.PEEDPanelLaboratorioMaterialGenexpertXDR
+
+<input type="hidden" id="idmaterialeditar" name="idmaterialeditar" value="@Model.IdMaterialGenexpertXDR" />
+<input type="hidden" id="idpanellaboratoriomaterialeditar" name="idpanellaboratoriomaterialeditar" value="@Model.IdPanelLaboratorioMaterialGenexpertXDR" />
+<div style="clear:both;">
+    <fieldset class="default">
+        <legend class="default">
+            <span><text id="groupMateriales">Material/Muestra</text> - @Model.NroCodigo</span>
+        </legend>
+        <div>
+            <div class="row">
+                <div class="col-xs-12 col-md-4">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>MYCOBACTERIUM TUBERCULOSOS</span>
+                            </legend>
+                            <div>
+                                <div class="row">
+                                    <div class="col-xs-qw col-md-10">
+                                        <select class="Listas form-select" aria-label="Default select example" id="MycTub" onchange="MycTubChange();">
+                                            <option value="0">MTB no detectado</option>
+                                            <option value="1">MTB detectado</option>
+                                            <option value="2">No válido</option>
+                                            <option value="3">Error</option>
+                                            <option value="4">Sin resultado</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>ANTIBIOTICO</span>
+                            </legend>
+                            <div>
+                                <div class="row ListaOpcionesNivel">
+                                    <div class="col-xs-qw col-md-10">
+                                        <select class="Listas form-select" aria-label="Default select example" id="Nivel" onchange="NivelDetChange();">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="row22">
+                        <fieldset class="default">
+                            <legend class="default">
+                                <span>RESISTENCIA</span>
+                            </legend>
+                            <div>
+                                <div class="row ListaOpcionesResistencia">
+                                    <div class="col-xs-qw col-md-10">
+                                        <select class="Listas form-select" aria-label="Default select example" id="resistencia">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-danger alerta-todos" role="alert" id="divErrores" style="display:none;">
+            </div>
+            <!--Botones-->
+            <div class="row" style="padding-top:5px;">
+                @*<div class="col-xs-12 col-md-10">
+                    <div class="row">*@
+
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" id="btnGuardarMaterialGenexpertXDR" class="btn btn-default btn-sm" style="text-align:center;"><span class="glyphicon glyphicon-ok "></span> Guardar</button>
+
+                </div>
+                <div class="col-sm-offset-2 col-xs-6 col-md-1">
+                    <button type="button" value="cancelar" id="btnCancelar" data-materialid="@Model.IdMaterialGenexpertXDR" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-remove"></span> Limpiar</button>
+                </div>
+                @*</div>
+                    </div>*@
+            </div>
+        </div>
+    </fieldset>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        $(".ListaOpcionesNivel").css("display", "none");
+        $(".ListaOpcionesResistencia").css("display", "none");
+        MycTubChange();
+        //NivelDetChange();
+    });
+
+    function MycTubChange() {
+        debugger;
+        var valor = $('#MycTub').val();
+        var contenido = '', contenido2 = '';
+        if (valor == 1) {
+            $(".ListaOpcionesNivel").css("display", "block");
+            $(".ListaOpcionesResistencia").css("display", "block");
+
+            contenido += '<option value="5">Isoniacida (H)</option>';
+            contenido += '<option value="6">Fluoroquinolonas (FLQ)</option >';
+            contenido += '<option value="7">Amikacina (Am)</option>';
+            contenido += '<option value="8">Kanamicina (Kn)</option>';
+            contenido += '<option value="9">Capreomicina (Cm)</option>';
+            contenido += '<option value="10">Etionamida (Eto)</option>';
+
+            contenido2 += '<option value="10">Resistencia a isoniacida NO DETECTADA</option>';
+            contenido2 += '<option value="11">Resistencia a isoniacida DETECTADA</option >';
+            contenido2 += '<option value="12">Resistencia a isoniacida DETECTADA (Resistencia de baja concentración)</option>';
+            contenido2 += '<option value="13">Resistencia a isoniacida INDETERMINADA</option>';
+        }
+        else {
+            $(".ListaOpcionesNivel").css("display", "none");
+            $(".ListaOpcionesResistencia").css("display", "none");
+        }
+
+        $('#Nivel').html(contenido);
+        $('#resistencia').html(contenido2);
+    }
+
+    function NivelDetChange() {
+        var valor = $('#Nivel').val();
+        var contenido = '';
+        if (valor == 5) {
+            /*            $(".ListaOpcionesResistencia").css("display", "block");*/
+            contenido += '<option value="10">Resistencia a isoniacida NO DETECTADA</option>';
+            contenido += '<option value="11">Resistencia a isoniacida DETECTADA</option >';
+            contenido += '<option value="12">Resistencia a isoniacida DETECTADA (Resistencia de baja concentración)</option>';
+            contenido += '<option value="13">Resistencia a isoniacida INDETERMINADA</option>';
+        }
+        else if (valor == 6) {
+            contenido += '<option value="10">Resistencia a fluoroquinolonas NO DETECTADA</option>';
+            contenido += '<option value="11">Resistencia a fluoroquinolonas DETECTADA</option >';
+            contenido += '<option value="12">Resistencia a fluoroquinolonas DETECTADA (Resistencia de baja concentración)</option>';
+            contenido += '<option value="13">Resistencia a fluoroquinolonas INDETERMINADA</option>';
+        }
+        else if (valor == 7) {
+            contenido += '<option value="10">Resistencia a amikacina NO DETECTADA</option>';
+            contenido += '<option value="11">Resistencia a amikacina DETECTADA</option >';
+            contenido += '<option value="12">Resistencia a amikacina INDETERMINADA</option>';
+        }
+        else if (valor == 8) {
+            contenido += '<option value="10">Resistencia a kanamicina NO DETECTADA</option>';
+            contenido += '<option value="11">Resistencia a kanamicina DETECTADA</option >';
+            contenido += '<option value="12">Resistencia a kanamicina INDETERMINADA</option>';
+        }
+        else if (valor == 9) {
+            contenido += '<option value="10">Resistencia a capreomicina NO DETECTADA</option>';
+            contenido += '<option value="11">Resistencia a capreomicina DETECTADA</option >';
+            contenido += '<option value="12">Resistencia a capreomicina INDETERMINADA</option>';
+        }
+        else {
+            contenido += '<option value="10">Resistencia a etionamida NO DETECTADA</option>';
+            contenido += '<option value="11">Resistencia a etionamida DETECTADA</option>';
+        }
+        $('#resistencia').html(contenido);
+    }
+
+</script>
+
+<style type="text/css" media="all">
+    .Listas {
+        position: relative;
+        min-width: 200px;
+    }
+
+    select {
+        -webkit-appearance: none;
+        padding: 7px 40px 7px 12px;
+        width: 100%;
+        border: 1px solid #E8EAED;
+        border-radius: 5px;
+        background: white;
+        box-shadow: 0 1px 3px -2px #9098A9;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 16px;
+        transition: all 150ms ease;
+        color: #5A667F;
+    }
+
+    option {
+        color: #223254;
+    }
+</style>
+
+
