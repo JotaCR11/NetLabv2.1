@@ -6559,6 +6559,7 @@
     <Content Include="Views\PEED\CargaViralVih\IngresarResultadosCargaViralVih.cshtml" />
     <Content Include="Views\PEED\CargaViralVih\ReporteResultadoCargaViralVih.cshtml" />
     <Content Include="Views\PEED\CargaViralVih\_ReporteConstanciaCargaViralVih.cshtml" />
+    <Content Include="Views\ReporteResultados\PrintHeaderReport.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
@@ -6566,6 +6567,7 @@
     <Folder Include="App_Data\" />
     <Folder Include="Extensions\ClientIp\" />
     <Folder Include="ImprimirCodigosExcel\" />
+    <Folder Include="Temp\" />
     <Folder Include="Views\ActualizaEstado\" />
     <Folder Include="Views\GestionPersonal\Evaluacion\" />
     <Folder Include="Views\OrdenNuevo\" />

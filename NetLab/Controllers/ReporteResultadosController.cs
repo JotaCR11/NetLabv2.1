@@ -1,29 +1,31 @@
-﻿using System;
-using System.Web.Mvc;
-using BusinessLayer;
+﻿using BusinessLayer;
 using BusinessLayer.Interfaces;
 using BusinessLayer.Reportes;
-using NetLab.Models.Reportes;
-using Rotativa;
-using Newtonsoft.Json;
-using Rotativa.Options;
-using System.IO;
-using Model;
-using NetLab.Helpers;
-using Utilitario;
-using System.Configuration;
-using System.Linq;
-using System.Web;
-using QRCoder;
-using System.Drawing;
-using Size = Rotativa.Options.Size;
-using iTextSharp.xmp.impl;
 using Core.Dominio.Validacion;
 using Core.Modelo;
+using iTextSharp.xmp.impl;
+using Model;
+using NetLab.Helpers;
+using NetLab.Models.Reportes;
+using Newtonsoft.Json;
+using QRCoder;
+using Rotativa;
+using Rotativa.Options;
+using System;
 using System.Collections.Generic;
-using System.Text;
-using System.Security.Principal;
+using System.Configuration;
+using System.Drawing;
+using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
+using System.Security.Principal;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Web;
+using System.Web.Hosting;
+using System.Web.Mvc;
+using Utilitario;
+using Size = Rotativa.Options.Size;
 /*****************************/
 //using iTextSharp.text;
 //using iTextSharp.text.pdf;
@@ -64,7 +66,7 @@ namespace NetLab.Controllers
         /// <param name="idLaboratorio"></param>
         /// <param name="idexamen"></param>
         /// <returns></returns>
-        
+
         private string GenerarCodigoValidacionQR(string idexamen, OrdenResultado ordenResultado, MuestraResultado muestra, List<ExamenResultadoDetalle> examenlist)
         {
             //agregar en web.config
@@ -294,7 +296,7 @@ namespace NetLab.Controllers
                                                       "--footer-line  " +
                                                       "--footer-font-size \"10\" ", footer);
 
-                var control = examenes.Where(x => x.idExamen.ToString().ToUpper() == idhla || x.idExamen.ToString().ToUpper()==idGenoIntegresa || 
+                var control = examenes.Where(x => x.idExamen.ToString().ToUpper() == idhla || x.idExamen.ToString().ToUpper() == idGenoIntegresa ||
                                              x.idExamen.ToString().ToUpper() == idexamengeno || x.idExamen.ToString().ToUpper() == idTropismo).ToList();
                 ordenResultado.control = (control.Count > 0) ? 1 : 0;
 
@@ -312,7 +314,7 @@ namespace NetLab.Controllers
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
 
                 string vista = "Index";
-                if(examenes.Any(x=> x.idExamen.Trim().ToUpper() == idexamengeno || x.idExamen.Trim().ToUpper() == idGenoIntegresa))
+                if (examenes.Any(x => x.idExamen.Trim().ToUpper() == idexamengeno || x.idExamen.Trim().ToUpper() == idGenoIntegresa))
                 {
                     //ViewBag.conexion = ConfigurationManager.AppSettings["cnn"];
                     vista = "ReporteGenotipificacion";
@@ -321,10 +323,10 @@ namespace NetLab.Controllers
                 {
                     vista = "ReporteResultadosDiabetes";
                 }
-                
+
                 ViewBag.idhla = idhla;
-                ViewBag.Secuenciacion = examenes.Where(x => x.idExamen.ToString().ToUpper() == idSecuenciacionGenomica).Count(); 
-                
+                ViewBag.Secuenciacion = examenes.Where(x => x.idExamen.ToString().ToUpper() == idSecuenciacionGenomica).Count();
+
                 return new ViewAsPdf(vista, model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
@@ -348,7 +350,7 @@ namespace NetLab.Controllers
         public ActionResult Print(Guid idOrden, int idLaboratorio, string[] resultados)
         {
             string idOrdenExamen = resultados.First().ToString();
-            var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio,idOrdenExamen);
+            var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio, idOrdenExamen);
 
             if (laboratorioUsuario == null) return null;
 
@@ -358,7 +360,7 @@ namespace NetLab.Controllers
 
             var examenes = _reporteResultadosBl.GetDetalleExamenes(idOrden, idLaboratorio, resultados);
             var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(idLaboratorio, examenes.First().FechaHoraEmision);
-                    
+
             var model = new ReporteResultadoViewModels
             {
                 Orden = ordenResultado,
@@ -382,6 +384,60 @@ namespace NetLab.Controllers
         /// <param name="idLaboratorio"></param>
         /// <param name="resultados"></param>
         /// <returns></returns>
+        /// 
+
+
+        //var PrintCabeceraEESS = "";
+        //var PrintCabeceraPaciente = "";
+        //#region CabeceraEESS            
+        //if (model.Laboratorio.LogoRegional != null)
+        //{
+        //    PrintCabeceraEESS = PrintCabeceraEESS + "logoregional=" + model.Laboratorio.LogoRegional;
+        //}
+        //else
+        //{
+        //    PrintCabeceraEESS = PrintCabeceraEESS + "logoregional=" + "~/img/logo regional.png";
+        //}
+        //if (model.Laboratorio.CodigoInstitucion == 12)
+        //{
+        //    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion=GOBIERNO REGIONAL DE " + model.Laboratorio.UbigeoLaboratorio.Departamento;
+        //}
+        //else if (model.Laboratorio.CodigoInstitucion == 20)
+        //{
+        //    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion1=GOBIERNO REGIONAL DE " + model.Laboratorio.UbigeoLaboratorio.Departamento;
+        //    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion2=ORGANISMO PÚBLICO EJECUTOR DEL SECTOR SALUD";
+        //    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion3=Investigar para proteger la salud";
+        //    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion4=CENTRO NACIONAL DE SALUD PÚBLICA";
+        //}
+        //else
+        //{
+        //    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion5=" + model.Laboratorio.Nombre;
+        //}
+        //if (model.Laboratorio.IdDisa != "0 ")
+        //{
+        //    PrintCabeceraEESS = PrintCabeceraEESS + "&nombreDisa=" + model.Laboratorio.nombreDisa;
+        //}
+        //if (model.Laboratorio.Logo != null)
+        //{
+        //    PrintCabeceraEESS = PrintCabeceraEESS + "&LogoInstitucional=" + ViewBag.ImageData;
+        //}
+        //else
+        //{
+        //    PrintCabeceraEESS = PrintCabeceraEESS + "&LogoInstitucional=~/img/logo.png";
+        //}
+        //PrintCabeceraEESS = PrintCabeceraEESS + "&NroInforme=" + model.Orden.NumeroInforme;
+        //#endregion
+        //#region CabeceraPaciente
+        //PrintCabeceraPaciente = PrintCabeceraPaciente + "&nombrePaciente=" + model.Orden.nombrePaciente;
+        //PrintCabeceraPaciente = PrintCabeceraPaciente + "&DocIdentidad=" + model.Orden.DocIdentidad;
+        //PrintCabeceraPaciente = PrintCabeceraPaciente + "&Edad=" + model.Orden.Edad;
+        //PrintCabeceraPaciente = PrintCabeceraPaciente + "&Sexo=" + model.Orden.Sexo;
+        //PrintCabeceraPaciente = PrintCabeceraPaciente + "&Direccion=" + model.Orden.Direccion;
+        //PrintCabeceraPaciente = PrintCabeceraPaciente + "&Telefono=" + model.Orden.Telefono;
+        //PrintCabeceraPaciente = PrintCabeceraPaciente + "&codigoOrden=" + model.Orden.codigoOrden;
+        //#endregion
+
+
         [HttpPost]
         public ActionResult ImprimirResultado(Guid idOrden, int idLaboratorio, string[] resultados)
         {
@@ -398,15 +454,10 @@ namespace NetLab.Controllers
                 var laboratorioUsuario = _laboratorioBl.GetLaboratorioById(idLaboratorio, idOrdenExamen);
 
                 if (laboratorioUsuario == null) return null;
-
                 var ordenResultado = _reporteResultadosBl.GetOrdenResultado(idOrden, idLaboratorio, resultados, Logueado.idUsuario);
-
                 var muestras = _reporteResultadosBl.GetMuestrasbyIdOrden(idOrden, idLaboratorio, resultados);
-
                 var examenes = _reporteResultadosBl.GetDetalleExamenes(idOrden, idLaboratorio, resultados);
-
                 //var interpretacion = _reporteResultadosBl.GetInterpretacionExamen(resultados);
-
                 var cargoUsuarioEstablecimiento = _reporteResultadosBl.CargoUsuarioEstablecimiento(idLaboratorio, examenes.First().FechaHoraEmision);
                 string imageBase64Data = string.Empty;
                 string imageDataURL = string.Empty;
@@ -453,80 +504,128 @@ namespace NetLab.Controllers
                     CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento,
                     QRValidacion = qrbase64
                 };
-                var PrintCabeceraEESS = "";
-                var PrintCabeceraPaciente = "";
-                #region CabeceraEESS            
+
+
+                // 1. Ruta del archivo plantilla
+                string templatePath = Server.MapPath("~/Views/ReporteResultados/PrintHeader.html");
+
+                // 2. Leer el contenido HTML del archivo
+                string htmlHeader = System.IO.File.ReadAllText(templatePath);
+
+                // 3. Reemplazar el placeholder por el dato real
+                #region ValidacionPlaceholder
+
+
+                if (model.Orden.Inacal == 1 && model.Examenes[0].Inacal == 1)
+                {
+
+                    string imagePath = HostingEnvironment.MapPath("~/img/LogoInacal.jpg");
+                    byte[] imageBytes = System.IO.File.ReadAllBytes(imagePath);
+                    string base64Image = Convert.ToBase64String(imageBytes);
+                    htmlHeader = htmlHeader.Replace("{{#inacal}}", "").Replace("{{/inacal}}", "");
+                    htmlHeader = htmlHeader.Replace("{{logoInacal}}", $"data:image/jpeg;base64,{base64Image}");
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#inacal}}.*?{{/inacal}}", "", RegexOptions.Singleline);
+                }
+
+                // Logo Regional
                 if (model.Laboratorio.LogoRegional != null)
-                {
-                    PrintCabeceraEESS = PrintCabeceraEESS + "logoregional=" + model.Laboratorio.LogoRegional;
-                }
+                    htmlHeader = htmlHeader.Replace("{{#logoRegional}}", "").Replace("{{/logoRegional}}", "")
+                                           .Replace("{{logoRegional}}", string.Format("data:image/png;base64,{0}", Convert.ToBase64String(laboratorioUsuario.LogoRegional)));
                 else
-                {
-                    PrintCabeceraEESS = PrintCabeceraEESS + "logoregional=" + "~/img/logo regional.png";
-                }
-                if (model.Laboratorio.CodigoInstitucion == 12)
-                {
-                    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion=GOBIERNO REGIONAL DE " + model.Laboratorio.UbigeoLaboratorio.Departamento;
-                }
-                else if (model.Laboratorio.CodigoInstitucion == 20)
-                {
-                    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion1=GOBIERNO REGIONAL DE " + model.Laboratorio.UbigeoLaboratorio.Departamento;
-                    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion2=ORGANISMO PÚBLICO EJECUTOR DEL SECTOR SALUD";
-                    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion3=Investigar para proteger la salud";
-                    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion4=CENTRO NACIONAL DE SALUD PÚBLICA";
-                }
-                else
-                {
-                    PrintCabeceraEESS = PrintCabeceraEESS + "&Institucion5=" + model.Laboratorio.Nombre;
-                }
-                if (model.Laboratorio.IdDisa != "0 ")
-                {
-                    PrintCabeceraEESS = PrintCabeceraEESS + "&nombreDisa=" + model.Laboratorio.nombreDisa;
-                }
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#logoRegional}}.*?{{/logoRegional}}", "", RegexOptions.Singleline);
+
+                // Logo Institucional
                 if (model.Laboratorio.Logo != null)
+                    htmlHeader = htmlHeader.Replace("{{#logoInstitucional}}", "").Replace("{{/logoInstitucional}}", "")
+                                           .Replace("{{logoInstitucional}}", string.Format("data:image/png;base64,{0}", Convert.ToBase64String(laboratorioUsuario.Logo)));
+                else
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#logoInstitucional}}.*?{{/logoInstitucional}}", "", RegexOptions.Singleline);
+
+                // Gobierno Regional
+                if (model.Laboratorio.CodigoInstitucion == 12 && model.Laboratorio.UbigeoLaboratorio != null)
                 {
-                    PrintCabeceraEESS = PrintCabeceraEESS + "&LogoInstitucional=" + ViewBag.ImageData;
+                    htmlHeader = htmlHeader.Replace("{{#gobiernoRegional}}", "").Replace("{{/gobiernoRegional}}", "")
+                                           .Replace("{{departamento}}", model.Laboratorio.UbigeoLaboratorio.Departamento.ToUpper());
                 }
                 else
                 {
-                    PrintCabeceraEESS = PrintCabeceraEESS + "&LogoInstitucional=~/img/logo.png";
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#gobiernoRegional}}.*?{{/gobiernoRegional}}", "", RegexOptions.Singleline);
                 }
-                PrintCabeceraEESS = PrintCabeceraEESS + "&NroInforme=" + model.Orden.NumeroInforme;
-                #endregion
-                #region CabeceraPaciente
-                PrintCabeceraPaciente = PrintCabeceraPaciente + "&nombrePaciente=" + model.Orden.nombrePaciente;
-                PrintCabeceraPaciente = PrintCabeceraPaciente + "&DocIdentidad=" + model.Orden.DocIdentidad;
-                PrintCabeceraPaciente = PrintCabeceraPaciente + "&Edad=" + model.Orden.Edad;
-                PrintCabeceraPaciente = PrintCabeceraPaciente + "&Sexo=" + model.Orden.Sexo;
-                PrintCabeceraPaciente = PrintCabeceraPaciente + "&Direccion=" + model.Orden.Direccion;
-                PrintCabeceraPaciente = PrintCabeceraPaciente + "&Telefono=" + model.Orden.Telefono;
-                PrintCabeceraPaciente = PrintCabeceraPaciente + "&codigoOrden=" + model.Orden.codigoOrden;
 
-                //Session["PrintCabeceraPaciente"] = "Juan Muga";
+                // Institución INS
+                if (model.Laboratorio.CodigoInstitucion == 20)
+                {
+                    htmlHeader = htmlHeader.Replace("{{#institucionINS}}", "").Replace("{{/institucionINS}}", "")
+                                           .Replace("{{nombreInstitucion}}", model.Laboratorio.nombreInstitucion);
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#institucionINS}}.*?{{/institucionINS}}", "", RegexOptions.Singleline);
+                }
+
+                // DISA (no INS)
+                if (model.Laboratorio.CodigoInstitucion != 20)
+                {
+                    htmlHeader = htmlHeader.Replace("{{#noINS}}", "").Replace("{{/noINS}}", "")
+                                           .Replace("{{nombreDisa}}", model.Laboratorio.nombreDisa);
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#noINS}}.*?{{/noINS}}", "", RegexOptions.Singleline);
+                }
+
+                // Centro Nacional
+                if (model.Laboratorio.CodigoInstitucion == 20)
+                    htmlHeader = htmlHeader.Replace("{{#centroNacional}}", "").Replace("{{/centroNacional}}", "");
+                else
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#centroNacional}}.*?{{/centroNacional}}", "", RegexOptions.Singleline);
+
+                // Red de Salud
+                if (!string.IsNullOrEmpty(model.Laboratorio.nombreRed) && model.Laboratorio.IdRed != "0 ")
+                {
+                    htmlHeader = htmlHeader.Replace("{{#nombreRed}}", "").Replace("{{/nombreRed}}", "")
+                                           .Replace("{{nombreRed}}", model.Laboratorio.nombreRed);
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#espacioVacioRed}}.*?{{/espacioVacioRed}}", "", RegexOptions.Singleline);
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#nombreRed}}.*?{{/nombreRed}}", "", RegexOptions.Singleline);
+                    htmlHeader = htmlHeader.Replace("{{#espacioVacioRed}}", "").Replace("{{/espacioVacioRed}}", "");
+                }
+
+                // Nombre del laboratorio
+                htmlHeader = htmlHeader.Replace("{{nombreLaboratorio}}", model.Laboratorio.Nombre);
+
+                // UNILABS
+                if (model.Laboratorio.CodigoUnico == "00018522" && model.Laboratorio.Estado == 0)
+                    htmlHeader = htmlHeader.Replace("{{#unilabs}}", "").Replace("{{/unilabs}}", "");
+                else
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#unilabs}}.*?{{/unilabs}}", "", RegexOptions.Singleline);
+
+                // Número de informe
+                htmlHeader = htmlHeader.Replace("{{numeroInforme}}", Convert.ToString(model.Orden.NumeroInforme));
                 #endregion
-                //string header = Server.MapPath("~/Views/ReporteResultados/PrintHeader.html");//Path of PrintHeader.html FileUrl.Action("PrintHeader","ReporteResultados",model)
-                string header = Server.MapPath("~/Views/ReporteResultados/PrintHeader.html");
+
+                // 4. Guardar el nuevo HTML en una ruta temporal
+                string tempHeaderPath = Server.MapPath("~/Temp/TempHeader.html"); // Asegúrate que esta carpeta exista y tenga permisos
+                System.IO.File.WriteAllText(tempHeaderPath, htmlHeader);
+
+                // 5. Ruta del footer 
                 string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");//Path of PrintFooter.html File"/ReporteResultados/PrintHeader.html?" + PrintCabeceraEESS + PrintCabeceraPaciente
-                String absoluteDir = Server.MapPath("~");
-                String myRelativePath = "Views/ReporteResultados/PrintHeader.html".Replace("/", "\\");
 
-                string absolutePath = Path.Combine(absoluteDir, myRelativePath);
-                //Path.Combine(absoluteDir, myRelativePath);
-                //"--load-error-handling \"ignore\" " +
-                //string customSwitches = string.Format("--header-html  \"{0}\" " +
-                //                                       "--header-spacing \"0\" " +
-                //                                       "--footer-html \"{1}\" " +
-                //                                       "--footer-spacing \"10\" " +
-                //                                       "--footer-font-size \"10\" " +
-                //                                       "--custom-header Cookie \"Web_SessionId=PruebaCookies\" " +
-                //                                       "--enable-javascript " +
-                //                                       "--header-font-size \"10\" " , absolutePath, footer);
-                //Url.Action("PrintHeader", "Home", model, this.Request.Url.Scheme)
-                //Url.Action("PrintHeaderReport", "ReporteResultados", model)1
-                string customSwitches = string.Format("--footer-html \"{0}\" " +
-                                                       "--footer-spacing \"10\" " +
-                                                       "--footer-line  " +
-                                                       "--footer-font-size \"10\" ", footer);
+                // 6. Crear las opciones personalizadas para Rotativa
+                string customSwitches = string.Format(
+                                      "--header-html \"{0}\" " +
+                                      "--header-spacing \"5\" " +
+                                      "--footer-html \"{1}\" " +
+                                      "--footer-spacing \"10\" " +
+                                      "--footer-line " +
+                                      "--footer-font-size \"10\" ",
+                                      tempHeaderPath, footer);
+
 
                 //string vista = "Index";
                 //vista = (resultados[0].ToString() == "3CB38222-93D3-46BC-A8BB-A36ADC5971D1") ? "ReporteGenotipificacion" : vista; 
@@ -545,12 +644,16 @@ namespace NetLab.Controllers
                     vista = "ReporteResultadosDiabetes";
                 }
                 ViewBag.Secuenciacion = examenes.Where(x => x.idExamen.ToString().ToUpper() == idSecuenciacionGenomica).Count();
+
+                var marginTopHeader = (model.Orden.Inacal == 1 && model.Examenes[0].Inacal == 1) ? 75 : 45;
+
+                // 7. Ejecutar Rotativa
                 return new ViewAsPdf(vista, model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
                     PageSize = Size.A4,
                     PageOrientation = Orientation.Portrait,
-                    PageMargins = new Margins(10, 10, 30, 10),
+                    PageMargins = new Margins(marginTopHeader, 10, 30, 10), // 1er valor es el alto de la cabeceera y debe ser variable segun si hay valor en inacal
                     CustomSwitches = customSwitches
                 };
             }
@@ -560,6 +663,16 @@ namespace NetLab.Controllers
                 throw ex;
             }
         }
+
+
+
+
+
+
+
+
+
+
         [AllowAnonymous]
         public ActionResult PrintHeader(ReporteResultadoViewModels model)
         {
@@ -1193,7 +1306,7 @@ namespace NetLab.Controllers
                         fileStream.Write(applicationPDFData, 0, applicationPDFData.Length);
                     }
                 }
-            }      
+            }
         }
         #endregion
     }
