@@ -106,77 +106,100 @@
     {
     <div id="reporte" style="text-align: center">
         <div class="block">
-            <div class="block" style="border: 1px solid #000000;border-radius: 10px 10px 10px 10px;margin-bottom:20px;">
-                <div>
-                    <div style="float:left;">
-                        <div>
-                            <div class="row">
-                                <div class="column2">
-                                    <div class="row">
-                                        <span><b>IDENTIFICACIÓN DEL PACIENTE: </b></span><label>@Model.Orden.nombrePaciente</label>
-                                    </div>
+
+
+            <div class="block" style="border: 1px solid #000000; border-radius: 10px; margin-bottom: 20px; overflow: hidden;">
+                <div style="display: flex; justify-content: space-between">
+
+                    <!-- Información del paciente a la izquierda -->
+                    <div style="float: left; width: 700px; padding-top: 7px; padding-bottom: 7px;  ">
+                        <div class="row">
+                            <div class="column2">
+                                <div class="row">
+                                    <span><b>IDENTIFICACIÓN DEL PACIENTE: </b></span>
+                                    <label>@Model.Orden.nombrePaciente</label>
                                 </div>
                             </div>
                         </div>
-                        <div>
-                            <div class="row">
-                                <div class="column2-left">
-                                    <div class="row">
-                                        <span><b>TIPO DOCUMENTO: </b></span><label>@Model.Orden.TipoDocumento</label>
-                                    </div>
+
+                        <div class="row">
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>TIPO DOCUMENTO: </b></span>
+                                    <label>@Model.Orden.TipoDocumento</label>
                                 </div>
-                                <div class="column2-left">
-                                    <div class="row">
-                                        <span><b>NRO DOCUMENTO: </b></span><label>@Model.Orden.DocIdentidad</label>
-                                    </div>
-                                </div>
-                                <div class="column2-left">
-                                    <div class="row">
-                                        <span><b>EDAD: </b></span><label>@Model.Orden.Edad</label>
-                                    </div>
-                                </div>
-                                <div class="column2-right">
-                                    <div class="row">
-                                        <span><b>SEXO: </b></span><span>@Model.Orden.Sexo</span>
-                                    </div>
+                            </div>
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>NRO DOCUMENTO: </b></span>
+                                    <label>@Model.Orden.DocIdentidad</label>
                                 </div>
                             </div>
                         </div>
-                        <div>
-                            <div class="row">
-                                <div class="column2-right">
-                                    <div class="row">
-                                        @if (!string.IsNullOrWhiteSpace(Model.Orden.Telefono))
-                                        {
-                                            <span><b>TELEFONO: </b></span><span>@Model.Orden.Telefono</span>
-                                        }
-                                    </div>
+
+                        <div class="row">
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>EDAD: </b></span>
+                                    <label>@Model.Orden.Edad</label>
                                 </div>
-                                <div class="column2-right">
-                                    <div class="row">
-                                        <span><b>CÓDIGO DE ORDEN: </b></span><span>@Model.Orden.codigoOrden</span>
-                                    </div>
+                            </div>
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>SEXO: </b></span>
+                                    <label>@Model.Orden.Sexo</label>
                                 </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="column2-left">
+                                <div class="row">
+                                    <span><b>CÓDIGO DE ORDEN: </b></span>
+                                    <label>@Model.Orden.codigoOrden</label>
+                                </div>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(Model.Orden.Telefono))
+                            {
                                 <div class="column2-left">
                                     <div class="row">
-                                        <span><b>DIRECCIÓN/UBICACIÓN: </b></span><label>@Model.Orden.Direccion</label>
+                                        <span><b>TELEFONO: </b></span>
+                                        <label>@Model.Orden.Telefono</label>
                                     </div>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="row">
+                            <div class="column2">
+                                <div class="row">
+                                    <span><b>DIRECCIÓN/UBICACIÓN: </b></span>
+                                    <label>@Model.Orden.Direccion</label>
                                 </div>
                             </div>
                         </div>
                     </div>
+
+       
+                    <!-- Código QR a la derecha -->
                     @if (!string.IsNullOrWhiteSpace(Model.QRValidacion))
                     {
-                        <div style="float:right;">
-                            <div class="row">
-                                <div style="float:right; padding-right: 10px; padding-top:10px;">
-                                    <img src="data:image/png;base64, @Model.QRValidacion" width="125" height="125" />
-                                </div>
-                            </div>
+                        <div style="float: right; padding: 5px;">
+                            <img src="data:image/png;base64, @Model.QRValidacion" width="125" height="125" />
                         </div>
                     }
+
+
                 </div>
             </div>
+
+
+
+    
+
+
+
+
             <div class="block" style="border: 1px solid #000000; border-radius: 10px 10px 10px 10px;">
                 <div>
                     <div class="row">
@@ -255,8 +278,13 @@
         </div>
 
 
-        @*<br />
-        <br />*@
+        <br />
+        <br />
+
+
+
+
+
         @*@for (int i = 0; i < 25; i++)
         {
             <p>
@@ -781,9 +809,8 @@
                 }
 
             </div>
-        </div>
 
-        <div class="column2-right" style="margin-top: 25px !important;">
+        <div class="column2-right" style="margin-top: 0px !important;">
             <div class="row">
                 <div style="display: inline-block">
                     @if (Model.Laboratorio.CodigoUnico == "00008720")
@@ -797,8 +824,9 @@
                 </div>
             </div>
         </div>
-        <div class="column2-left" style="margin-top: 25px !important;"></div>
 
+
+        </div>
     </div>
         if (bSars == 1 && Model.Laboratorio.Nombre == "LRN DE INMUNOPREVENIBLES")
         {
@@ -841,7 +869,7 @@
 
     #reporte {
         width: 100%;
-        height: 325mm;
+        /*height: 325mm;*/
         /*border: 1px solid #000000;*/
         margin: auto auto auto auto;
     }
