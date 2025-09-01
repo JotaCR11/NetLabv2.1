@@ -275,8 +275,24 @@ namespace NetLab.Controllers
                         if (apiDPVIH == "1")
                         {
                             EnvioDatosDPVIH(idOrdenExamen);
-                        }                        
+                        }
+                        //DengueCDC
+                        var apiDengueCDC = ConfigurationManager.AppSettings["apiDengueCDC"];
+                        if (apiDengueCDC == "1")
+                        {
+                            ResultadoDatoNotiwebNetlab(idOrdenExamen);
+                        }
                     }
+                    
+                    //if (cnn == "DefaultConnectionDev")
+                    //{
+                    //    var apiDengueCDC = ConfigurationManager.AppSettings["apiDengueCDC"];
+                    //    if (apiDengueCDC == "1")
+                    //    {
+                    //        ResultadoDatoNotiwebNetlab(idOrdenExamen);
+                    //    }
+                        
+                    //}
 
                     corte = "antes de ObtenerResultadosPorOrden";
                     //new NetLab.Extensions.Request.SendRquest().EnviarResultados(idOrden.ToString());
@@ -534,6 +550,12 @@ namespace NetLab.Controllers
                 }
 
                 ordenBl.RegistoResultadoAnalitoDetalle(detalle);
+
+                var apiDengueCDC = ConfigurationManager.AppSettings["apiDengueCDC"];
+                if (apiDengueCDC == "1")
+                {
+                    ResultadoDatoNotiwebNetlab(ordenExamen[i]);
+                }
             }
 
             try
@@ -738,6 +760,11 @@ namespace NetLab.Controllers
             foreach (var element in idOrdenExamen)
             {
                 sIdOrden = resultadoBl.UpdateResultadoPruebaRapida(Guid.Parse(element), "Registro prueba rápida.", 1, Logueado.idUsuario);
+                var apiDengueCDC = ConfigurationManager.AppSettings["apiDengueCDC"];
+                if (apiDengueCDC == "1")
+                {
+                    ResultadoDatoNotiwebNetlab(Guid.Parse(element));
+                }
             }
             var datos = resultadoBl.GetDatosCorreo(idOrdenExamen[0].ToString());
             if (datos.CorreoSolicitante != "")
@@ -923,7 +950,15 @@ namespace NetLab.Controllers
                             {
                                 EnvioDatosDPVIH(Guid.Parse(comentarioList[i].idOrdenExamen));
                             }
+                            ResultadoDatoNotiwebNetlab(Guid.Parse(comentarioList[i].idOrdenExamen));
                         }
+
+                        var apiDengueCDC = ConfigurationManager.AppSettings["apiDengueCDC"];
+                        if (apiDengueCDC == "1")
+                        {
+                            ResultadoDatoNotiwebNetlab(Guid.Parse(comentarioList[i].idOrdenExamen));
+                        }
+
 
                         i++;
                     }
@@ -1055,6 +1090,28 @@ namespace NetLab.Controllers
                 new bsPage().LogInfoValidacionResultados("ValidacionResultados.EnvioDatosDPVIH", "1005", ex.Message);
             }
 
+        }
+
+        public void ResultadoDatoNotiwebNetlab(Guid idOrdenExamen)
+        {
+            try
+            {
+                var resultadoBl = new ResultadosBl();
+                var data = resultadoBl.ResultadoDatoNotiwebNetlab(idOrdenExamen);
+                if (data != null)
+                {
+                    string respuesta = new SendRquest().EnviarResultadosCDCDengue(data);
+                    if (respuesta == "OK")
+                    {
+                        resultadoBl.UpdateEstadoInteroperabilidad(data.codigo_cdc);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                new bsPage().LogInfoValidacionResultados("ValidacionResultados.EnvioDatosNotiwebDengue", "1005", ex.Message);
+            }
+            
         }
     }
 }

@@ -631,6 +631,40 @@ namespace DataLayer
             }
             return list;
         }
+
+        public DatoNotiwebNetlab ResultadoDatoNotiwebNetlab(Guid idOrdenExamen)
+        {
+            DatoNotiwebNetlab datoNotiwebNetlab = null;
+            var objCommand = GetSqlCommand("pNLS_ConsultaDataOrdenInteropNotiwebNetlab");
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            DataTable dataTable = Execute(objCommand);
+            foreach (DataRow row in dataTable.Rows)
+            {
+                datoNotiwebNetlab = new DatoNotiwebNetlab
+                {
+                    CodigoLoinc = Converter.GetString(row, "LOINC"),
+                    Examen = Converter.GetString(row, "nombre"),
+                    FechaResultado = Converter.GetString(row, "FechaResultado"),
+                    codigo_cdc = Converter.GetString(row, "codigo_cdc"),
+                    codigo_INS = Converter.GetString(row, "codigo_INS"),
+                    TipoMuestra = Converter.GetString(row, "TipoMuestra"),
+                    ListaResultado = new List<datoResultadoDengue>()
+                };
+                datoNotiwebNetlab.ListaResultado.Add(new datoResultadoDengue
+                {
+                    codigo = "Resultado",
+                    valor = Converter.GetString(row, "Resultado")
+                });
+            }
+            return datoNotiwebNetlab;
+        }
+
+        public void UpdateEstadoInteroperabilidad(string codigo_cdc)
+        {
+            var objCommand = GetSqlCommand("pNLU_EstadoInteroperabilidadCDC");
+            InputParameterAdd.Varchar(objCommand, "codigo_cdc", codigo_cdc);
+            ExecuteNonQuery(objCommand);
+        }
     }
 
 }

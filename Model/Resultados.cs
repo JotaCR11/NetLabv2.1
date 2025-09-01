@@ -399,5 +399,73 @@ namespace Model
         public string StackTrace { get; set; }
         public string MensajeExcepcion { get; set; }
     }
+
+    [Serializable]
+    public class DatoNotiwebNetlab
+    {
+        public string codigo_cdc { get; set; }
+        public string codigo_INS { get; set; }
+        public string CodigoLoinc { get; set; }
+        public string Examen { get; set; }
+        public string FechaResultado { get; set; }
+        public string TipoMuestra { get; set; }
+        public List<datoResultadoDengue> ListaResultado { get; set; }
+        public DatoNotiwebNetlab()
+        {
+            ListaResultado = new List<datoResultadoDengue>();
+        }
+    }
+
+    [Serializable]
+    public class datoResultadoDengue
+    {
+        public string codigo { get; set; }
+        public string valor { get; set; }
+    }
+    
+    [Serializable]
+    public class EnvioDataDengueCDC
+    {
+        public string codigo_cdc { get; set; }
+        public string codigo_INS { get; set; }
+        public string CodigoLoinc { get; set; }
+        public string Examen { get; set; }
+        public string FechaResultado { get; set; }
+        public string TipoMuestra { get; set; }
+        public string ListaResultado { get; set; }
+    }
+    [Serializable]
+    public class ApiResponseTokenCDC
+    {
+        //[JsonPropertyName("statusCode")]
+        public int statusCode { get; set; }
+
+        //[JsonPropertyName("success")]
+        public bool success { get; set; }
+
+        //[JsonPropertyName("message")]
+        public string message { get; set; }
+
+        //[JsonPropertyName("data")]
+        public DataResponse data { get; set; }
+
+        //[JsonPropertyName("timestamp")]
+        public DateTime timestamp { get; set; }
+
+        //[JsonPropertyName("errors")]
+        public List<string> errors { get; set; }
+    }
+    [Serializable]
+    public class DataResponse
+    {
+        //[JsonPropertyName("token")]
+        public string token { get; set; }
+
+        //[JsonPropertyName("nombreUsuario")]
+        public string nombreUsuario { get; set; }
+
+        //[JsonPropertyName("roles")]
+        public List<string> roles { get; set; }
+    }
 }
 
