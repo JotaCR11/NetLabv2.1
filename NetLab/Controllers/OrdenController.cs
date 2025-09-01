@@ -2995,18 +2995,20 @@ namespace NetLab.Controllers
 
                             if (ordenDatoClinico.Dato.Obligatorio)
                             {
-                                if (string.IsNullOrWhiteSpace(formValue))
+                                if (string.IsNullOrWhiteSpace(formValue)
+                                    || formValue == "NO INDICA"  || formValue == "NO PRECISA"
+                                    )
                                 {
                                     ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
                                 }
-                                else
-                                {
-                                    int NoIndica_NoPrecisa = new DatoBl().GetDatosByIdOpcionDato(formValue);
-                                    if (NoIndica_NoPrecisa >= 1)
-                                    {
-                                        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                    }
-                                }
+                                //else
+                                //{
+                                //    int NoIndica_NoPrecisa = new DatoBl().GetDatosByIdOpcionDato(formValue);
+                                //    if (NoIndica_NoPrecisa >= 1)
+                                //    {
+                                //        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
+                                //    }
+                                //}
 
 
                                 //switch (ordenDatoClinico.Dato.idProyecto)
@@ -3706,10 +3708,10 @@ namespace NetLab.Controllers
             using (var muestraDal = new MuestraDal())
             {
 
-                if ((TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && ordenExamenList.Any(p => p.Examen.idExamenAgrupado == 19))
-                {
-                    return muestraDal.ExisteCodigo(codificacion);
-                }
+                //if ((TipoRegistroOrden)tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION && ordenExamenList.Any(p => p.Examen.idExamenAgrupado == 19))
+                //{
+                //    return muestraDal.ExisteCodigo(codificacion);
+                //}
 
                 var muestraCodificacion = muestraDal.CodificacionByCodigo(codificacion, idEstablecimiento);
 
