@@ -277,18 +277,22 @@ namespace NetLab.Controllers
                             EnvioDatosDPVIH(idOrdenExamen);
                         }
                         //DengueCDC
-                        //ResultadoDatoNotiwebNetlab(idOrdenExamen);
-                    }
-                    
-                    if (cnn == "DefaultConnectionDev")
-                    {
                         var apiDengueCDC = ConfigurationManager.AppSettings["apiDengueCDC"];
                         if (apiDengueCDC == "1")
                         {
                             ResultadoDatoNotiwebNetlab(idOrdenExamen);
                         }
-                        
                     }
+                    
+                    //if (cnn == "DefaultConnectionDev")
+                    //{
+                    //    var apiDengueCDC = ConfigurationManager.AppSettings["apiDengueCDC"];
+                    //    if (apiDengueCDC == "1")
+                    //    {
+                    //        ResultadoDatoNotiwebNetlab(idOrdenExamen);
+                    //    }
+                        
+                    //}
 
                     corte = "antes de ObtenerResultadosPorOrden";
                     //new NetLab.Extensions.Request.SendRquest().EnviarResultados(idOrden.ToString());
