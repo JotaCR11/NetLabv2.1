@@ -470,7 +470,7 @@ namespace BusinessLayer
                         Examen = datoNotiwebNetlab.Examen,
                         FechaResultado = datoNotiwebNetlab.FechaResultado,
                         TipoMuestra = datoNotiwebNetlab.TipoMuestra,
-                        ListaResultado = JsonConvert.SerializeObject(datoNotiwebNetlab)
+                        ListaResultado = JsonConvert.SerializeObject(datoNotiwebNetlab.ListaResultado)
                     };
                 }
             }

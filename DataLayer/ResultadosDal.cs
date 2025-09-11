@@ -637,7 +637,11 @@ namespace DataLayer
             DatoNotiwebNetlab datoNotiwebNetlab = null;
             var objCommand = GetSqlCommand("pNLS_ConsultaDataOrdenInteropNotiwebNetlab");
             InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
-            DataTable dataTable = Execute(objCommand);
+            //DataTable dataTable = Execute(objCommand);
+            DataSet dataSet = ExecuteDataSet(objCommand);
+            DataTable dataTable = dataSet.Tables[0];
+            DataTable LisResultado = dataSet.Tables[1];
+
             foreach (DataRow row in dataTable.Rows)
             {
                 datoNotiwebNetlab = new DatoNotiwebNetlab
@@ -650,12 +654,21 @@ namespace DataLayer
                     TipoMuestra = Converter.GetString(row, "TipoMuestra"),
                     ListaResultado = new List<datoResultadoDengue>()
                 };
+                //datoNotiwebNetlab.ListaResultado.Add(new datoResultadoDengue
+                //{
+                //    codigo = "Resultado",
+                //    valor = Converter.GetString(row, "Resultado")
+                //});
+            }
+            foreach (DataRow row in LisResultado.Rows)
+            {
                 datoNotiwebNetlab.ListaResultado.Add(new datoResultadoDengue
                 {
-                    codigo = "Resultado",
-                    valor = Converter.GetString(row, "Resultado")
+                    codigo = Converter.GetString(row, "codigo"),
+                    valor = Converter.GetString(row, "valor")
                 });
             }
+
             return datoNotiwebNetlab;
         }
 

@@ -449,14 +449,12 @@ namespace NetLab.Extensions.Request
                 {
                     string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
                     string requesturi = ConfigurationManager.AppSettings["RequestCdcUriBase"].ToString();
-                    HttpResponseMessage respuesta = null;
                     var cliente = new HttpClient();
                     cliente.BaseAddress = new Uri(uribase);
                     cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
                     var content = new StringContent(JsonConvert.SerializeObject(data), Encoding.UTF8, "application/json");
-                    var response = cliente.PostAsync(requesturi, content);
-                    respuesta = response.Result;                    
-                    return respuesta.StatusCode.ToString();
+                    var response = cliente.PostAsync(requesturi, content).Result;                   
+                    return response.StatusCode.ToString();
                 }
             }
             catch (Exception ex)
