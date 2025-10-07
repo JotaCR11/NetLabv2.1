@@ -625,6 +625,7 @@ namespace DataLayer
                     loga = Converter.GetString(row, "loga"),
                     UnidadesInternacionales = Converter.GetString(row, "UnidadesInternacionales"),
                     Resultado = Converter.GetString(row, "Resultado"),
+                    codificacion = Converter.GetString(row, "codificacion")
                 };
 
                 list.Add(resultados);

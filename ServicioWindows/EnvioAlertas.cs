@@ -61,7 +61,7 @@ namespace ServicioWindows
 
                 contenido += "<li> Por medidas de seguridad de la información  considerada en el marco de la NTP 27001 si usted requiere tener la opción para descargar el formato del informe individual del resultado, en versión PDF imprimible ";
                 contenido += "(Opción Seguimiento de pacientes), deberá adjuntar un documento donde se indique que usted será el encargado de la descarga e impresión de resultados del paciente e indicará cual será el destino de los resultados";
-                contenido += "de pacientes impresos, este documento también deberá estar firmado por la autoridad competente de su de su lugar de trabajo. </li></ul> ";
+                contenido += "de pacientes impresos, este documento también deberá estar firmado por la autoridad competente de su de lugar de trabajo. </li></ul> ";
                 contenido += "<br /> Estaremos atentos al envío de los documentos para realizar el proceso de <b>RENOVACIÓN</b> de usuario y contraseña.";
                 contenido += "</body></html>";
                 mail = usuario[i].correo;

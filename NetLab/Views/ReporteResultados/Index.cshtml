@@ -19,6 +19,7 @@
     string LugarTomaMuestra = "";
     string examenCitologia = "";
     string cabeceraINS = "ORGANISMO PÚBLICO EJECUTOR DEL SECTOR SALUD";
+    string cabeceraINS2 = "ORGANISMO TÉCNICO ESPECIALIZADO DEL SECTOR SALUD";
 
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
     {
@@ -86,10 +87,10 @@
         examenCitologia = "s";
     }
 
-    //if (Model.Examenes.FirstOrDefault().FechaEmision > new DateTime(2023, 08, 07))
-    //{
-    //    cabeceraINS = "ORGANISMO PÚBLICO TÉCNICO ESPECIALIZADO";
-    //}
+    if (Model.Examenes.FirstOrDefault().FechaEmision > new DateTime(2025, 04, 28))
+    {
+        cabeceraINS = "ORGANISMO PÚBLICO TÉCNICO ESPECIALIZADO DEL SECTOR SALUD";
+    }
 }
 <!DOCTYPE html>
 <html>
@@ -150,34 +151,6 @@
                             }
                         </div>
                         <div>
-                            @*@if (Model.Laboratorio.CodigoInstitucion == 12)
-                                {
-                                    if (Model.Laboratorio.CodigoUnico == "00011875")
-                                    {
-                                        <span style="font-size:medium;text-transform:uppercase">GERENCIA REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                                    }
-                                    else if (Model.Laboratorio.IdDisa != "6 ")
-                                    {
-                                        <span style="font-size:medium;text-transform:uppercase">DIRECCION REGIONAL DE SALUD @Model.Laboratorio.nombreDisa</span>
-                                    }
-                                    else
-                                    {
-                                        <span style="font-size:medium;text-transform:uppercase">DIRESA CALLAO</span>
-                                    }
-                                }
-                                else if (Model.Laboratorio.CodigoInstitucion == 17)
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">LABORATORIO PRIVADO</span>
-                                }
-
-                                else if (Model.Laboratorio.IdDisa != "0 " && Model.Laboratorio.CodigoUnico != "00008720" && Model.Laboratorio.CodigoUnico != "00008265" && Model.Laboratorio.CodigoUnico != "00008652")
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">@Model.Laboratorio.nombreDisa</span>
-                                }
-                                else if (Model.Laboratorio.CodigoUnico == "00008720" || Model.Laboratorio.CodigoUnico == "00008265" && Model.Laboratorio.CodigoUnico != "00008652")
-                                {
-                                    <span style="font-size:medium;text-transform:uppercase">SEGURO SOCIAL DE SALUD - ESSALUD</span>
-                                }*@
 
                             @if (Model.Laboratorio.CodigoInstitucion != 20)
                             {
@@ -198,14 +171,6 @@
                             {
                                 <span style="font-size:medium">@Model.Laboratorio.nombreRed </span>
                             }
-                            @*else if (Model.Laboratorio.CodigoInstitucion == 13)
-                                                {
-                                                    <span style="font-size:medium">@Model.Laboratorio.nombreRed </span>
-                                                }
-                                                else
-                                                {
-                                                    <span style="font-size:medium">RED DE SALUD @Model.Laboratorio.nombreRed </span>
-                                }*@
                         </div>
                         <div>
                             <span style="font-size:small">@Model.Laboratorio.Nombre</span>
