@@ -4,6 +4,7 @@ using Model;
 using System.Collections.Generic;
 using BusinessLayer.DatoClinico;
 using System.Linq;
+using Newtonsoft.Json;
 //using Model.Entidades;
 
 namespace BusinessLayer
@@ -458,6 +459,45 @@ namespace BusinessLayer
                 return resultado;
             }
             return resultado;
+        }
+
+        public EnvioDataDengueCDC ResultadoDatoNotiwebNetlab(Guid idOrdenExamen)
+        {
+            var datoNotiwebNetlab = new DatoNotiwebNetlab();
+            EnvioDataDengueCDC EnvioDataDengueCDC = null;
+            try
+            {
+                using (var dal = new ResultadosDal())
+                {
+                    datoNotiwebNetlab = dal.ResultadoDatoNotiwebNetlab(idOrdenExamen);
+                }
+
+                if (datoNotiwebNetlab != null)
+                {
+                    EnvioDataDengueCDC = new EnvioDataDengueCDC()
+                    {
+                        codigo_cdc = datoNotiwebNetlab.codigo_cdc,
+                        codigo_INS = datoNotiwebNetlab.codigo_INS,
+                        CodigoLoinc = datoNotiwebNetlab.CodigoLoinc,
+                        Examen = datoNotiwebNetlab.Examen,
+                        FechaResultado = datoNotiwebNetlab.FechaResultado,
+                        TipoMuestra = datoNotiwebNetlab.TipoMuestra,
+                        ListaResultado = JsonConvert.SerializeObject(datoNotiwebNetlab.ListaResultado)
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                new Error { descripcion = ex.StackTrace, codigoerror = 400 };
+            }
+            return EnvioDataDengueCDC;
+        }
+        public void UpdateEstadoInteroperabilidad(string codigo_cdc)
+        {
+            using (var dal = new ResultadosDal())
+            {
+                dal.UpdateEstadoInteroperabilidad(codigo_cdc);
+            }
         }
     }
 }

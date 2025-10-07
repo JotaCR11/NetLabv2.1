@@ -14,6 +14,7 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.UI.WebControls;
 using static Model.ResultadoWebService;
@@ -398,6 +399,61 @@ namespace NetLab.Extensions.Request
                     var resultContent = result.Result;
 
                     return resultContent;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+        #region EnvioDengueCDC
+        public string EnviarResultadosCDCDengue(EnvioDataDengueCDC data)
+        {
+            string respuesta = string.Empty;
+            string token = TokenCDC();
+            if (!string.IsNullOrEmpty(token))
+            {
+                respuesta = MainAsyncDengueCDC(data, token);
+            }
+            return respuesta;
+        }
+        public string TokenCDC()
+        {
+            string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(uribase);
+
+            var credenciales = new Dictionary<string, string>();
+            credenciales.Add("login", "mmejia");
+            credenciales.Add("password", "123");
+            string token = string.Empty;
+            var content = new StringContent(JsonConvert.SerializeObject(credenciales), Encoding.UTF8, "application/json");
+            HttpResponseMessage response = cliente.PostAsync("/api/auth/login/", content).Result;
+            if (response.IsSuccessStatusCode)
+            {
+
+                string resultContent = response.Content.ReadAsStringAsync().Result;
+                ApiResponseTokenCDC objToken = JsonConvert.DeserializeObject<ApiResponseTokenCDC>(resultContent);
+                token = objToken.data.token;
+            }
+
+            return token;
+        }
+        static string MainAsyncDengueCDC(EnvioDataDengueCDC data, string token)
+        {
+            try
+            {
+                using (var client = new HttpClient())
+                {
+                    string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
+                    string requesturi = ConfigurationManager.AppSettings["RequestCdcUriBase"].ToString();
+                    var cliente = new HttpClient();
+                    cliente.BaseAddress = new Uri(uribase);
+                    cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    var content = new StringContent(JsonConvert.SerializeObject(data), Encoding.UTF8, "application/json");
+                    var response = cliente.PostAsync(requesturi, content).Result;                   
+                    return response.StatusCode.ToString();
                 }
             }
             catch (Exception ex)

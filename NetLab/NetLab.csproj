@@ -5898,6 +5898,7 @@
     <Content Include="Scripts\telerik\kendo.all.min.js" />
     <Content Include="Scripts\telerik\messages\kendo.messages.es-ES.min.js" />
     <Content Include="Scripts\_references.js" />
+    <Content Include="Temp\TempHeader.html" />
     <Content Include="Views\CuentaUsuario\SeguimientoEstadoSolicitud.cshtml" />
     <Content Include="Views\DashboardGenExpert\CabHeader.html" />
     <Content Include="Views\GestionPersonal\Induccion\footer.html" />
@@ -6559,6 +6560,7 @@
     <Content Include="Views\PEED\CargaViralVih\IngresarResultadosCargaViralVih.cshtml" />
     <Content Include="Views\PEED\CargaViralVih\ReporteResultadoCargaViralVih.cshtml" />
     <Content Include="Views\PEED\CargaViralVih\_ReporteConstanciaCargaViralVih.cshtml" />
+    <Content Include="Views\ReporteResultados\PrintHeaderReport.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
