@@ -1102,7 +1102,18 @@ namespace NetLab.Controllers
             {
                 var resultadoBl = new ResultadosBl();
                 var data = resultadoBl.ResultadoDatoNotiwebNetlab(idOrdenExamen);
-                if (data != null)
+
+                if (string.IsNullOrEmpty(data.codigo_cdc))
+                {
+                    //se envia al API CDC Createficha
+                    //data.codigo_cdc = new SendRquest().EnviarFichaCDCDengue(data) retorno API CreateFicha
+                    string respuesta = new SendRquest().EnviarResultadosCDCDengue(data);
+                    if (respuesta == "OK")
+                    {
+                        resultadoBl.UpdateEstadoInteroperabilidad(data.codigo_cdc);
+                    }
+                }
+                else
                 {
                     string respuesta = new SendRquest().EnviarResultadosCDCDengue(data);
                     if (respuesta == "OK")
@@ -1110,6 +1121,17 @@ namespace NetLab.Controllers
                         resultadoBl.UpdateEstadoInteroperabilidad(data.codigo_cdc);
                     }
                 }
+
+
+                
+                //if (data != null)
+                //{
+                //    string respuesta = new SendRquest().EnviarResultadosCDCDengue(data);
+                //    if (respuesta == "OK")
+                //    {
+                //        resultadoBl.UpdateEstadoInteroperabilidad(data.codigo_cdc);
+                //    }
+                //}
             }
             catch (Exception ex)
             {

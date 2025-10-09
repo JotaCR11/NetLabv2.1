@@ -409,7 +409,7 @@ namespace NetLab.Extensions.Request
         }
         #endregion
         #region EnvioDengueCDC
-        public string EnviarResultadosCDCDengue(EnvioDataDengueCDC data)
+        public string EnviarResultadosCDCDengue(DatoNotiwebNetlab data)
         {
             string respuesta = string.Empty;
             string token = TokenCDC();
@@ -421,6 +421,7 @@ namespace NetLab.Extensions.Request
         }
         public string TokenCDC()
         {
+            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
             string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
             string GeneraTokenCDC = ConfigurationManager.AppSettings["GeneraTokenCDC"].ToString();
             var cliente = new HttpClient();
@@ -440,19 +441,22 @@ namespace NetLab.Extensions.Request
             }
             return token;
         }
-        static string MainAsyncDengueCDC(EnvioDataDengueCDC data, string token)
+        static string MainAsyncDengueCDC(DatoNotiwebNetlab data, string token)
         {
             try
             {
                 using (var client = new HttpClient())
                 {
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
                     string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
                     string requesturi = ConfigurationManager.AppSettings["RequestCdcUriBase"].ToString();
                     var cliente = new HttpClient();
                     cliente.BaseAddress = new Uri(uribase);
                     cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-                    var content = new StringContent(JsonConvert.SerializeObject(data), Encoding.UTF8, "application/json");
-                    var response = cliente.PostAsync(requesturi, content).Result;                   
+                    var _data = JsonConvert.SerializeObject(data);
+                    var content = new StringContent(_data, Encoding.UTF8, "application/json");
+                    var response = cliente.PostAsync(requesturi, content).Result;
+
                     return response.StatusCode.ToString();
                 }
             }

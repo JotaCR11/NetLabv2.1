@@ -449,10 +449,10 @@ namespace BusinessLayer
             return resultado;
         }
 
-        public EnvioDataDengueCDC ResultadoDatoNotiwebNetlab(Guid idOrdenExamen)
+        public DatoNotiwebNetlab ResultadoDatoNotiwebNetlab(Guid idOrdenExamen)
         {
             var datoNotiwebNetlab = new DatoNotiwebNetlab();
-            EnvioDataDengueCDC EnvioDataDengueCDC = null;
+            //EnvioDataDengueCDC EnvioDataDengueCDC = null;
             try
             {
                 using (var dal = new ResultadosDal())
@@ -460,25 +460,26 @@ namespace BusinessLayer
                     datoNotiwebNetlab = dal.ResultadoDatoNotiwebNetlab(idOrdenExamen);
                 }
 
-                if (datoNotiwebNetlab != null)
-                {
-                    EnvioDataDengueCDC = new EnvioDataDengueCDC()
-                    {
-                        codigo_cdc = datoNotiwebNetlab.codigo_cdc,
-                        codigo_INS = datoNotiwebNetlab.codigo_INS,
-                        CodigoLoinc = datoNotiwebNetlab.CodigoLoinc,
-                        Examen = datoNotiwebNetlab.Examen,
-                        FechaResultado = datoNotiwebNetlab.FechaResultado,
-                        TipoMuestra = datoNotiwebNetlab.TipoMuestra,
-                        ListaResultado = JsonConvert.SerializeObject(datoNotiwebNetlab.ListaResultado)
-                    };
-                }
+                //if (datoNotiwebNetlab != null)
+                //{
+                //    EnvioDataDengueCDC = new EnvioDataDengueCDC()
+                //    {
+                //        codigo_cdc = datoNotiwebNetlab.codigo_cdc,
+                //        codigo_INS = datoNotiwebNetlab.codigo_INS,
+                //        CodigoLoinc = datoNotiwebNetlab.CodigoLoinc,
+                //        Examen = datoNotiwebNetlab.Examen,
+                //        FechaResultado = datoNotiwebNetlab.FechaResultado,
+                //        TipoMuestra = datoNotiwebNetlab.TipoMuestra,
+                //        ListaResultado = JsonConvert.SerializeObject(datoNotiwebNetlab.ListaResultado)
+                //    };
+                //}
             }
             catch (Exception ex)
             {
                 new Error { descripcion = ex.StackTrace, codigoerror = 400 };
             }
-            return EnvioDataDengueCDC;
+            //return EnvioDataDengueCDC;
+            return datoNotiwebNetlab;
         }
         public void UpdateEstadoInteroperabilidad(string codigo_cdc)
         {
