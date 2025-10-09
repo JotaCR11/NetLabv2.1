@@ -422,23 +422,22 @@ namespace NetLab.Extensions.Request
         public string TokenCDC()
         {
             string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
+            string GeneraTokenCDC = ConfigurationManager.AppSettings["GeneraTokenCDC"].ToString();
             var cliente = new HttpClient();
             cliente.BaseAddress = new Uri(uribase);
-
             var credenciales = new Dictionary<string, string>();
-            credenciales.Add("login", "mmejia");
-            credenciales.Add("password", "123");
+            credenciales.Add("grant_type", "client_credentials");
+            credenciales.Add("client_id", "883EF71108CBB087A1714EB79EF2B25C");
+            credenciales.Add("client_secret", "A46D81647E8D34E832790EE40C13048C");
             string token = string.Empty;
             var content = new StringContent(JsonConvert.SerializeObject(credenciales), Encoding.UTF8, "application/json");
-            HttpResponseMessage response = cliente.PostAsync("/api/auth/login/", content).Result;
+            HttpResponseMessage response = cliente.PostAsync(GeneraTokenCDC, content).Result;
             if (response.IsSuccessStatusCode)
             {
-
                 string resultContent = response.Content.ReadAsStringAsync().Result;
                 ApiResponseTokenCDC objToken = JsonConvert.DeserializeObject<ApiResponseTokenCDC>(resultContent);
                 token = objToken.data.token;
             }
-
             return token;
         }
         static string MainAsyncDengueCDC(EnvioDataDengueCDC data, string token)
