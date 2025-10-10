@@ -409,7 +409,7 @@ namespace NetLab.Extensions.Request
         }
         #endregion
         #region EnvioDengueCDC
-        public string EnviarResultadosCDCDengue(DatoNotiwebNetlab data)
+        public string EnviarResultadosCDCDengue(DatoResultadoNotiwebNetlab data)
         {
             string respuesta = string.Empty;
             string token = TokenCDC();
@@ -423,7 +423,7 @@ namespace NetLab.Extensions.Request
         {
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
             string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
-            string GeneraTokenCDC = ConfigurationManager.AppSettings["GeneraTokenCDC"].ToString();
+            string URLGeneraTokenCDC = ConfigurationManager.AppSettings["URLGeneraTokenCDC"].ToString();
             var cliente = new HttpClient();
             cliente.BaseAddress = new Uri(uribase);
             var credenciales = new Dictionary<string, string>();
@@ -432,7 +432,7 @@ namespace NetLab.Extensions.Request
             credenciales.Add("client_secret", "A46D81647E8D34E832790EE40C13048C");
             string token = string.Empty;
             var content = new StringContent(JsonConvert.SerializeObject(credenciales), Encoding.UTF8, "application/json");
-            HttpResponseMessage response = cliente.PostAsync(GeneraTokenCDC, content).Result;
+            HttpResponseMessage response = cliente.PostAsync(URLGeneraTokenCDC, content).Result;
             if (response.IsSuccessStatusCode)
             {
                 string resultContent = response.Content.ReadAsStringAsync().Result;
@@ -441,7 +441,7 @@ namespace NetLab.Extensions.Request
             }
             return token;
         }
-        static string MainAsyncDengueCDC(DatoNotiwebNetlab data, string token)
+        static string MainAsyncDengueCDC(DatoResultadoNotiwebNetlab data, string token)
         {
             try
             {
@@ -449,14 +449,49 @@ namespace NetLab.Extensions.Request
                 {
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
                     string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
-                    string requesturi = ConfigurationManager.AppSettings["RequestCdcUriBase"].ToString();
+                    string URLRegistraResultado = ConfigurationManager.AppSettings["URLRegistraResultado"].ToString();
                     var cliente = new HttpClient();
                     cliente.BaseAddress = new Uri(uribase);
                     cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
                     var _data = JsonConvert.SerializeObject(data);
                     var content = new StringContent(_data, Encoding.UTF8, "application/json");
-                    var response = cliente.PostAsync(requesturi, content).Result;
+                    var response = cliente.PostAsync(URLRegistraResultado, content).Result;
 
+                    return response.StatusCode.ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public string EnviarDatosFichaCDCDengue(DatoNotiwebNetlab data)
+        {
+            string respuesta = string.Empty;
+            string token = TokenCDC();
+            if (!string.IsNullOrEmpty(token))
+            {
+                respuesta = FichaIndividualDengueNetlabNotiweb(data, token);
+            }
+            return respuesta;
+        }
+
+        static string FichaIndividualDengueNetlabNotiweb(DatoNotiwebNetlab data, string token)
+        {
+            try
+            {
+                using (var client = new HttpClient())
+                {
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
+                    string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
+                    string URLRegistraFicha = ConfigurationManager.AppSettings["URLRegistraFicha"].ToString();
+                    var cliente = new HttpClient();
+                    cliente.BaseAddress = new Uri(uribase);
+                    cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    var _data = JsonConvert.SerializeObject(data);
+                    var content = new StringContent(_data, Encoding.UTF8, "application/json");
+                    var response = cliente.PostAsync(URLRegistraFicha, content).Result;
                     return response.StatusCode.ToString();
                 }
             }

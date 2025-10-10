@@ -449,37 +449,21 @@ namespace BusinessLayer
             return resultado;
         }
 
-        public DatoNotiwebNetlab ResultadoDatoNotiwebNetlab(Guid idOrdenExamen)
+        public EnvioDataDengueCDC ResultadoDatoNotiwebNetlab(Guid idOrdenExamen)
         {
-            var datoNotiwebNetlab = new DatoNotiwebNetlab();
-            //EnvioDataDengueCDC EnvioDataDengueCDC = null;
+            EnvioDataDengueCDC EnvioDataDengueCDC = null;
             try
             {
                 using (var dal = new ResultadosDal())
                 {
-                    datoNotiwebNetlab = dal.ResultadoDatoNotiwebNetlab(idOrdenExamen);
+                    EnvioDataDengueCDC = dal.ResultadoDatoNotiwebNetlab(idOrdenExamen);
                 }
-
-                //if (datoNotiwebNetlab != null)
-                //{
-                //    EnvioDataDengueCDC = new EnvioDataDengueCDC()
-                //    {
-                //        codigo_cdc = datoNotiwebNetlab.codigo_cdc,
-                //        codigo_INS = datoNotiwebNetlab.codigo_INS,
-                //        CodigoLoinc = datoNotiwebNetlab.CodigoLoinc,
-                //        Examen = datoNotiwebNetlab.Examen,
-                //        FechaResultado = datoNotiwebNetlab.FechaResultado,
-                //        TipoMuestra = datoNotiwebNetlab.TipoMuestra,
-                //        ListaResultado = JsonConvert.SerializeObject(datoNotiwebNetlab.ListaResultado)
-                //    };
-                //}
             }
             catch (Exception ex)
             {
                 new Error { descripcion = ex.StackTrace, codigoerror = 400 };
             }
-            //return EnvioDataDengueCDC;
-            return datoNotiwebNetlab;
+            return EnvioDataDengueCDC;
         }
         public void UpdateEstadoInteroperabilidad(string codigo_cdc)
         {
