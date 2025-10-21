@@ -492,12 +492,18 @@ namespace NetLab.Extensions.Request
                     var _data = JsonConvert.SerializeObject(data);
                     var content = new StringContent(_data, Encoding.UTF8, "application/json");
                     var response = cliente.PostAsync(URLRegistraFicha, content).Result;
-                    return response.StatusCode.ToString();
+                    var jsonResponse = response.Content.ReadAsStringAsync().Result;
+                    if (!response.IsSuccessStatusCode)
+                        throw new Exception($"Error HTTP: {response.StatusCode} - {jsonResponse}");
+
+                    dynamic result = JsonConvert.DeserializeObject(jsonResponse);
+                    string codigoCdc = result?.data?.codigo_cdc;
+                    return codigoCdc ?? "No se encontró codigo_cdc";
                 }
             }
             catch (Exception ex)
             {
-                throw ex;
+                throw new Exception($"Error al registrar ficha: {ex.Message}");
             }
         }
         #endregion

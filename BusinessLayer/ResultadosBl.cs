@@ -472,5 +472,12 @@ namespace BusinessLayer
                 dal.UpdateEstadoInteroperabilidad(codigo_cdc);
             }
         }
+        public void UpdateCodigoCDCInteriperabilidad(string codigo_cdc, string codigo_INS)
+        {
+            using (var dal = new ResultadosDal())
+            {
+                dal.UpdateCodigoCDCInteriperabilidad(codigo_cdc, codigo_INS);
+            }
+        }
     }
 }

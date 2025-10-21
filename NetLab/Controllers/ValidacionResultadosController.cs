@@ -1102,6 +1102,7 @@ namespace NetLab.Controllers
             {
                 var resultadoBl = new ResultadosBl();
                 var data = resultadoBl.ResultadoDatoNotiwebNetlab(idOrdenExamen);
+                string respuesta = "";
 
                 if (data != null)
                 {
@@ -1110,39 +1111,23 @@ namespace NetLab.Controllers
                     {
                         //Envio data a API URLRegistraFicha (fichaIndividual)
                         data.datoNotiwebNetlab.codigo_cdc = new SendRquest().EnviarDatosFichaCDCDengue(data.datoNotiwebNetlab);
+                        if (!string.IsNullOrEmpty(data.datoNotiwebNetlab.codigo_cdc))
+                        {
+                            data.datoResultadoNotiwebNetlab.codigo_cdc = data.datoNotiwebNetlab.codigo_cdc;
+                            resultadoBl.UpdateCodigoCDCInteriperabilidad(data.datoNotiwebNetlab.codigo_cdc, data.datoNotiwebNetlab.codigo_Extrerno);
+                            respuesta = new SendRquest().EnviarResultadosCDCDengue(data.datoResultadoNotiwebNetlab);
+                        }
+                    }
+                    else
+                    {
+                        respuesta = new SendRquest().EnviarResultadosCDCDengue(data.datoResultadoNotiwebNetlab);
+                    }
 
+                    if (respuesta == "OK")
+                    {
+                        resultadoBl.UpdateEstadoInteroperabilidad(data.datoResultadoNotiwebNetlab.codigo_cdc);
                     }
                 }
-
-                //if (string.IsNullOrEmpty(data.codigo_cdc))
-                //{
-                //    //se envia al API CDC Createficha
-                //    //data.codigo_cdc = new SendRquest().EnviarFichaCDCDengue(data) retorno API CreateFicha
-                //    string respuesta = new SendRquest().EnviarResultadosCDCDengue(data);
-                //    if (respuesta == "OK")
-                //    {
-                //        resultadoBl.UpdateEstadoInteroperabilidad(data.codigo_cdc);
-                //    }
-                //}
-                //else
-                //{
-                //    string respuesta = new SendRquest().EnviarResultadosCDCDengue(data);
-                //    if (respuesta == "OK")
-                //    {
-                //        resultadoBl.UpdateEstadoInteroperabilidad(data.codigo_cdc);
-                //    }
-                //}
-
-
-                
-                //if (data != null)
-                //{
-                //    string respuesta = new SendRquest().EnviarResultadosCDCDengue(data);
-                //    if (respuesta == "OK")
-                //    {
-                //        resultadoBl.UpdateEstadoInteroperabilidad(data.codigo_cdc);
-                //    }
-                //}
             }
             catch (Exception ex)
             {

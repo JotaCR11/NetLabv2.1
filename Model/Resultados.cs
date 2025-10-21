@@ -403,7 +403,6 @@ namespace Model
     [Serializable]
     public class DatoNotiwebNetlab
     {
-        public int Id { get; set; }
         public string cod_estab_salud_est { get; set; }
         public string cod_tipo_doc_pac { get; set; }
         public string nro_doc_pac { get; set; }
@@ -439,18 +438,13 @@ namespace Model
         public string protegido_diag { get; set; }
         public string tipo_muestra_diag { get; set; }
         public string gestante_diag { get; set; }
-        public string fecha_ini_sint { get; set; }
+        public DateTime fecha_ini_sint { get; set; }
         public string fecha_ini_def { get; set; }
         public string cod_dengue_def { get; set; }
-        public string fecha_not { get; set; }
+        public DateTime fecha_not { get; set; }
         public string codigo_cdc { get; set; }
-        public string codigo_INS { get; set; }
+        public string codigo_Extrerno { get; set; }
         public string codigoOrden { get; set; }
-        //public string CodigoLoinc { get; set; }
-        //public string Examen { get; set; }
-        //public string FechaResultado { get; set; }
-        //public string TipoMuestra { get; set; }
-        //public List<datoResultadoDengue> ListaResultado { get; set; }
     }
 
     [Serializable]

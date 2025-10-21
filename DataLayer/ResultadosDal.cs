@@ -681,12 +681,12 @@ namespace DataLayer
                     protegido_diag = Converter.GetString(row, "protegido_diag"),
                     tipo_muestra_diag = Converter.GetString(row, "tipo_muestra_diag"),
                     gestante_diag = Converter.GetString(row, "gestante_diag"),
-                    fecha_ini_sint = Converter.GetString(row, "fecha_ini_sint"),
+                    fecha_ini_sint = Converter.GetDateTime(row, "fecha_ini_sint"),
                     fecha_ini_def = Converter.GetString(row, "fecha_ini_def"),
                     cod_dengue_def = Converter.GetString(row, "cod_dengue_def"),
-                    fecha_not = Converter.GetString(row, "fecha_not"),
+                    fecha_not = Converter.GetDateTime(row, "fecha_not"),
                     codigo_cdc = Converter.GetString(row, "codigo_cdc"),
-                    codigo_INS = Converter.GetString(row, "codigo_INS"),
+                    codigo_Extrerno = Converter.GetString(row, "codigo_INS"),
                     codigoOrden = Converter.GetString(row, "codigoOrden")
                 };
 
@@ -726,6 +726,14 @@ namespace DataLayer
         {
             var objCommand = GetSqlCommand("pNLU_EstadoInteroperabilidadCDC");
             InputParameterAdd.Varchar(objCommand, "codigo_cdc", codigo_cdc);
+            ExecuteNonQuery(objCommand);
+        }
+
+        public void UpdateCodigoCDCInteriperabilidad(string codigo_cdc, string codigo_INS)
+        {
+            var objCommand = GetSqlCommand("pNLU_CodigoCDCInteroperabilidadCDC");
+            InputParameterAdd.Varchar(objCommand, "codigo_cdc", codigo_cdc);
+            InputParameterAdd.Varchar(objCommand, "codigo_INS", codigo_INS);
             ExecuteNonQuery(objCommand);
         }
     }
