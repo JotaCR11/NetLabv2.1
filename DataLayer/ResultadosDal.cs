@@ -1,11 +1,13 @@
-﻿using Framework.DAL;
+﻿using DataLayer.DalConverter;
+using Framework.DAL;
 using Framework.DAL.Settings.Implementations;
-using DataLayer.DalConverter;
-using System;
 using Model;
+using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Odbc;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace DataLayer
 {
@@ -734,6 +736,21 @@ namespace DataLayer
             var objCommand = GetSqlCommand("pNLU_CodigoCDCInteroperabilidadCDC");
             InputParameterAdd.Varchar(objCommand, "codigo_cdc", codigo_cdc);
             InputParameterAdd.Varchar(objCommand, "codigo_INS", codigo_INS);
+            ExecuteNonQuery(objCommand);
+        }
+
+        public void RegistrarLogInteriperabilidad(LogAcceso log)
+        {
+            var objCommand = GetSqlCommand("pNLI_LogAcceso");
+            InputParameterAdd.Int(objCommand, "IdUsuario", log.IdUsuario);
+            InputParameterAdd.Varchar(objCommand, "Ruta", log.Ruta);
+            InputParameterAdd.Varchar(objCommand, "Metodo", log.Metodo);
+            InputParameterAdd.Varchar(objCommand, "IpCliente", log.IpCliente);
+            InputParameterAdd.Bit(objCommand, "EsExitoso", log.EsExitoso);
+            InputParameterAdd.Varchar(objCommand, "Mensaje", log.Mensaje);
+            InputParameterAdd.Varchar(objCommand, "Request", log.Request);
+            InputParameterAdd.Varchar(objCommand, "StackTrace", log.StackTrace);
+            InputParameterAdd.Int(objCommand, "StatusCode", log.StatusCode);
             ExecuteNonQuery(objCommand);
         }
     }
