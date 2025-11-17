@@ -1,0 +1,293 @@
+﻿@model IEnumerable<ConsultaDatosOCI_VIH>
+
+@using NetLab.Helpers;
+@using Model.ViewData;
+
+<h2>Datos Nominales OCI</h2>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string classDatePicker = "form-control datepickerDesde datePickerWidth dateOnly";
+
+    ViewBag.IsSearch = true;
+
+    if (!ViewBag.IsSearch)
+    {
+        classDatePicker = classDatePicker + " inFechaRec1";
+    }
+    string checkedReg = "checked";
+    string checkedCol = "";
+
+    if (ViewBag.esFechaRegistro == "2")
+    {
+        checkedReg = "";
+        checkedCol = "checked";
+    }
+
+}
+<link rel="stylesheet" href="~/Scripts/jquery.alerts/jquery.alerts.css">
+<link rel="stylesheet" href="~/Content/sumoselect.css">
+<link rel="stylesheet" href="~/Content/chosen.css">
+
+@using (Html.BeginForm("ObtenerDatosNominalesOCI", "ConsultaResultados", FormMethod.Post, new { id = "frmConsultaOCI" }))
+{
+    <fieldset class="default">
+        <legend class="default">Búsqueda de Datos Nominales:</legend>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-xs-12 col-md-3">
+                    <div class="input-group radioButtonWidthReg">
+                        <span class="input-group-addon">
+                            <input type="radio" id="rbnFechaColeccion" name="esFechaRegistro" value="1" @checkedReg>
+                        </span>
+                        <label type="text" for="rbnFechaColeccion" class="form-control radioButtonWidth">Fecha Recepción de Muestra en ROM INS</label>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-md-3">
+                    <div class="input-group radioButtonWidthColec">
+                        <span class="input-group-addon">
+                            <input type="radio" id="rbnFechaResultado" name="esFechaRegistro" value="2" @checkedCol>
+                        </span>
+                        <label type="text" for="rbnFechaResultado" class="form-control radioButtonWidth">Fecha de Resultado</label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div id="dvBusquedaUsuario2">
+            <div class="form-group">
+                <div class="row">
+                    @Html.Label("Fecha Inicio: ", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        @Html.TextBox("fechaDesde", (string)ViewBag.fechaDesde,
+                        new
+                             {
+                                 @id = "datepickerDesde2",
+                              @class = "form-control datepickerDesde2 datePickerWidth dateOnly datepicker onkeydown='return false'",
+                                 autocomplete = "off"
+                             })
+                    </div>
+                    @Html.Label("Fecha Fin: ", new { @class = "control -label col-md-1" })
+                    <div class="col-md-2">
+                        @Html.TextBox("fechaHasta", (string)ViewBag.fechaHasta,
+                        new
+                             {
+                                 @id = "datepickerHasta2",
+                              @class = "form-control datepickerHasta2 datePickerWidth dateOnly datepicker",
+                                 autocomplete = "off"
+                             })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="row">
+                @Html.Label("Enfermedad", new { @class = "control -label col-md-1" })
+                <div class="col-md-2">
+                    <select id="idEnfermedadVih" name="idEnfermedadVih" class="form-control">
+                        <option value="0">Seleccione Enfermedad</option>
+                        @foreach (var item in ViewBag.listaEnfermedad)
+                        {
+                            <option value="@item.idEnfermedad">@item.nombre</option>
+                        }
+                    </select>
+                </div>
+                @if (ViewBag.idEnfermedad != null)
+                {
+                    <script type="text/javascript">
+                        $("#idEnfermedadVih").val(@ViewBag.idEnfermedad).trigger("liszt:updated");
+                    </script>
+                }
+                @Html.Label("Examen:", new { @class = "control-label col-md-1" })
+                @*<input type="hidden" id="hdnExamen" name="hdnExamen" value="0" />*@
+                <div class="col-md-2">
+                    <select id="idExamenVih" name="idExamenVih" class="form-control">
+                        <option value="">Seleccione Examen</option>
+                        @foreach (var item in ViewBag.listaExamen)
+                        {
+                            <option value="@item.idExamen">@item.nombre</option>
+                        }
+                    </select>
+                    @if (ViewBag.idexamenVih != null)
+                    {
+                        string id = ViewBag.idexamenVih;
+                        <script type="text/javascript">
+                                $("#idExamenVih").val('@ViewBag.idexamenVih').trigger("liszt:updated");
+                        </script>
+                    }
+                </div>
+                <div class="col-md-2">
+                    <button id="btnBuscarOCI" href="#" class="btn btn-primary" type="submit">
+                        <span class="glyphicon glyphicon-search"></span> Buscar
+                    </button>
+                </div>
+                <div class="col-md-2">
+                    <a href="@(Url.Action("ExportExcelNominalesOCI_VIH", "ConsultaResultados", null, Request.Url.Scheme))" class="lnkForm">
+                        <img src="~/img/excel_download.gif" style="height:35px" /> Descargar Excel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <br />
+}
+@if (ViewBag.IsSearch)
+{
+    if (Model == null)
+    {
+
+    }
+    else
+    {
+        if (Model.Count() > 0)
+        {
+            <br />
+            <table id="dtConsultaExterna" border="1">
+                <thead>
+                    <tr style="text-align:center">
+                        <td>Fecha de solicitud de la muestra</td>
+                        <td>Fecha de obtención de la muestra</td>
+                        <td>Establecimiento de Origen</td>
+                        <td>Institucion que procesa la muestra - institución de destino</td>
+                        <td>Tipo de Muestra</td>
+                        <td>Enfermedad</td>
+                        <td>Tipo de Examen</td>
+                        <td>Fecha de recepción de muestra</td>
+                        <td>Codigo de la Muestra</td>
+                        <td>Fecha de recepción laboratorio</td>
+                        <td>Fecha de verificación</td>
+                        <td>Estado Muestra</td>
+                        <td>Edad</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (ConsultaDatosOCI_VIH item in Model)
+                    {
+                        <tr style="vertical-align:middle; text-align:center;">
+                            <td>@Html.DisplayFor(modelItem => item.fechaSolicitud)</td>
+                            <td>@Html.DisplayFor(modelItem => item.fechaColeccion)</td>
+                            <td>@Html.DisplayFor(modelItem => item.EstablecimientoOrigen)</td>
+                            <td>@Html.DisplayFor(modelItem => item.EstablecimientoDestino)</td>
+                            <td>@Html.DisplayFor(modelItem => item.TipoMuestra)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Enfermedad)</td>
+                            <td>@Html.DisplayFor(modelItem => item.nombreExamen)</td>
+                            <td>@Html.DisplayFor(modelItem => item.FechaRecepcionROM)</td>
+                            <td>@Html.DisplayFor(modelItem => item.codigoMuestra)</td>
+                            <td>@Html.DisplayFor(modelItem => item.FechaRecepcionLAB)</td>
+                            <td>@Html.DisplayFor(modelItem => item.fechaVerificacion)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Resultado)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Edad)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            @Html.EmptyTable()
+        }
+    }
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
+    @Scripts.Render("~/Scripts/App/NetLab.js")
+    @*@Scripts.Render("~/Scripts/App/ConsultaResultados.js")*@
+
+    <script type="text/javascript">
+        $("#btnBuscarOCI").click(function (e) {
+            debugger;
+            e.preventDefault();
+
+            $("#frmConsultaOCI").submit();
+        });
+
+        $(document).ready(function () {
+            debugger;
+            //var myDate = new Date();
+            //var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+            //var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+            //var anio = myDate.getFullYear();
+
+            //if ($("#datepickerDesde2").val() == "") {
+            //    var modDateYesterday = new Date(myDate - 86400000);
+            //    var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+            //    var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+            //    var anioY = modDateYesterday.getFullYear();
+            //    $("#datepickerDesde2").val(diaY + "/" + mesY + "/" + anioY);
+            //    $("#datepickerHasta2").val(dia + "/" + mes + "/" + anio);
+            //}
+            if ($("#datepickerDesde2").val() == "") {
+                $("#datepickerDesde2").val("30/12/2024");
+                $("#datepickerHasta2").val("31/12/2024");
+            }
+
+            $("#datepickerDesde2").kendoDatePicker({
+                culture: "es-PE",
+                min: "01/01/2022",
+                max: "12/31/2024"
+
+            });
+            $("#datepickerHasta2").kendoDatePicker({
+                culture: "es-PE",
+                min: "01/01/2022",
+                max: "12/31/2024"
+            });
+
+            $("#datepickerDesde2").attr("readonly", true);
+            $("#datepickerHasta2").attr("readonly", true);
+
+            $('#dtConsultaExterna').DataTable({
+                "scrollCollapse": true,
+                "searching": true
+            });
+
+            $('.dataTables_length').addClass('bs-select');
+
+            var idEnfermedadfiltro = '';
+
+            $("#idEnfermedadVih").ajaxChosen({
+                loadingImg: URL_BASE + "Content/images/loading.gif"
+            }, { placeholder_text_single: "Seleccione la Enfermedad", no_results_text: "No existen coincidencias" })
+                .change(function () {
+                    debugger;
+                    idEnfermedadfiltro = $("#idEnfermedadVih").val();
+                    $('#idExamenVih option').each(function () {
+                        $(this).remove();
+                    });
+
+                    $("#idExamenVih").append('<option value="">Seleccionar Examen</option>');
+
+                    $.ajax({
+                        url: URL_BASE + "ConsultaResultados/GetExamenesOci?idEnfermedad=" + idEnfermedadfiltro,
+                        type: "GET",
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            $.each(data, function (i, val) {
+                                $("#idExamenVih").append('<option value="' + val.idExamen + '">' + val.nombre + '</option>');
+                            })
+                        }
+                    });
+                });
+        });
+
+    </script>
+}
+
+<style type="text/css" media="all">
+    .cmbxBusqueda {
+        width: 100% !important;
+    }
+
+    .datePickerWidth {
+        width: 100px !important;
+    }
+
+    .form-group {
+        margin-bottom: 6px;
+    }
+</style>
