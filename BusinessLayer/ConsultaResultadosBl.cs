@@ -430,5 +430,29 @@ public List<OrdenExamenResultadosVd> ExamenesResultadosAnalito(Guid idOrden, int
                 return ordenDal.GetListaDatosCitologia(tipo, fechaDesde, fechaHasta, IdLaboratorioDestino);
             }
         }
+
+        public List<Enfermedad> ListaEnfermedadOci()
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.ListaEnfermedadOci();
+            }
+        }
+
+        public List<Examen> ListaExamenOci(int idEnfermedad)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.ListaExamenOci(idEnfermedad);
+            }
+        }
+
+        public List<ConsultaDatosOCI_VIH> ObtenerDatosNominalesOCI(int esFechaRegistro, int idUsuario, string fechaDesde, string fechaHasta, int idEnferemdad, string idExamen)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                return ordenDal.ObtenerDatosNominalesOCI(esFechaRegistro, idUsuario, fechaDesde, fechaHasta, idEnferemdad, idExamen);
+            }
+        }
     }
 }

@@ -1,11 +1,13 @@
-﻿using Framework.DAL;
+﻿using DataLayer.DalConverter;
+using Framework.DAL;
 using Framework.DAL.Settings.Implementations;
-using DataLayer.DalConverter;
-using System;
 using Model;
+using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Odbc;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace DataLayer
 {
@@ -632,12 +634,12 @@ namespace DataLayer
             return list;
         }
 
-        public DatoNotiwebNetlab ResultadoDatoNotiwebNetlab(Guid idOrdenExamen)
+        public EnvioDataDengueCDC ResultadoDatoNotiwebNetlab(Guid idOrdenExamen)
         {
             DatoNotiwebNetlab datoNotiwebNetlab = null;
+            DatoResultadoNotiwebNetlab datoResultadoNotiwebNetlab = null;
             var objCommand = GetSqlCommand("pNLS_ConsultaDataOrdenInteropNotiwebNetlab");
             InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
-            //DataTable dataTable = Execute(objCommand);
             DataSet dataSet = ExecuteDataSet(objCommand);
             DataTable dataTable = dataSet.Tables[0];
             DataTable LisResultado = dataSet.Tables[1];
@@ -646,36 +648,109 @@ namespace DataLayer
             {
                 datoNotiwebNetlab = new DatoNotiwebNetlab
                 {
-                    CodigoLoinc = Converter.GetString(row, "LOINC"),
-                    Examen = Converter.GetString(row, "nombre"),
-                    FechaResultado = Converter.GetString(row, "FechaResultado"),
+                    cod_estab_salud_est = Converter.GetString(row, "cod_estab_salud_est"),
+                    cod_tipo_doc_pac = Converter.GetString(row, "cod_tipo_doc_pac"),
+                    nro_doc_pac = Converter.GetString(row, "nro_doc_pac"),
+                    apepat_pac = Converter.GetString(row, "apepat_pac"),
+                    apemat_pac = Converter.GetString(row, "apemat_pac"),
+                    nombres_pac = Converter.GetString(row, "nombres_pac"),
+                    sexo_pac = Converter.GetString(row, "sexo_pac"),
+                    cod_nacionalidad_pac = Converter.GetString(row, "cod_nacionalidad_pac"),
+                    cod_etnia_pac = Converter.GetString(row, "cod_etnia_pac"),
+                    cod_etniaproc_pac = Converter.GetString(row, "cod_etniaproc_pac"),
+                    otroetniaproc_pac = Converter.GetString(row, "otroetniaproc_pac"),
+                    hist_clinica_pac = Converter.GetString(row, "hist_clinica_pac"),
+                    fecha_hos_pac = Converter.GetString(row, "fecha_hos_pac"),
+                    tipo_edad_pac = Converter.GetString(row, "tipo_edad_pac"),
+                    edad_pac = Converter.GetString(row, "edad_pac"),
+                    cod_pais_dir_pac = Converter.GetString(row, "cod_pais_dir_pac"),
+                    ubigeo_dir_pac = Converter.GetString(row, "ubigeo_dir_pac"),
+                    cod_procede_pac = Converter.GetString(row, "cod_procede_pac"),
+                    tipo_via_pac = Converter.GetString(row, "tipo_via_pac"),
+                    num_puerta_pac = Converter.GetString(row, "num_puerta_pac"),
+                    agrup_rural_pac = Converter.GetString(row, "agrup_rural_pac"),
+                    nombre_agrup_pac = Converter.GetString(row, "nombre_agrup_pac"),
+                    num_manzana_pac = Converter.GetString(row, "num_manzana_pac"),
+                    num_block_pac = Converter.GetString(row, "num_block_pac"),
+                    num_interior_pac = Converter.GetString(row, "num_interior_pac"),
+                    num_kilometro_pac = Converter.GetString(row, "num_kilometro_pac"),
+                    num_lote_pac = Converter.GetString(row, "num_lote_pac"),
+                    referencia_pac = Converter.GetString(row, "referencia_pac"),
+                    cod_ubigeo_pac = Converter.GetString(row, "cod_ubigeo_pac"),
+                    cod_local_pac = Converter.GetString(row, "cod_local_pac"),
+                    cod_diag = Converter.GetString(row, "cod_diag"),
+                    cod_tipo_diag = Converter.GetString(row, "cod_tipo_diag"),
+                    protegido_diag = Converter.GetString(row, "protegido_diag"),
+                    tipo_muestra_diag = Converter.GetString(row, "tipo_muestra_diag"),
+                    gestante_diag = Converter.GetString(row, "gestante_diag"),
+                    fecha_ini_sint = Converter.GetDateTime(row, "fecha_ini_sint"),
+                    fecha_ini_def = Converter.GetString(row, "fecha_ini_def"),
+                    cod_dengue_def = Converter.GetString(row, "cod_dengue_def"),
+                    fecha_not = Converter.GetDateTime(row, "fecha_not"),
+                    codigo_cdc = Converter.GetString(row, "codigo_cdc"),
+                    codigo_Extrerno = Converter.GetString(row, "codigo_INS"),
+                    codigoOrden = Converter.GetString(row, "codigoOrden")
+                };
+
+                datoResultadoNotiwebNetlab = new DatoResultadoNotiwebNetlab
+                {
                     codigo_cdc = Converter.GetString(row, "codigo_cdc"),
                     codigo_INS = Converter.GetString(row, "codigo_INS"),
+                    CodigoLoinc = Converter.GetString(row, "CodigoLoinc"),
+                    Examen = Converter.GetString(row, "Examen"),
+                    FechaResultado = Converter.GetString(row, "FechaResultado"),
                     TipoMuestra = Converter.GetString(row, "TipoMuestra"),
                     ListaResultado = new List<datoResultadoDengue>()
                 };
-                //datoNotiwebNetlab.ListaResultado.Add(new datoResultadoDengue
-                //{
-                //    codigo = "Resultado",
-                //    valor = Converter.GetString(row, "Resultado")
-                //});
             }
             foreach (DataRow row in LisResultado.Rows)
             {
-                datoNotiwebNetlab.ListaResultado.Add(new datoResultadoDengue
+                datoResultadoNotiwebNetlab.ListaResultado.Add(new datoResultadoDengue
                 {
                     codigo = Converter.GetString(row, "codigo"),
                     valor = Converter.GetString(row, "valor")
                 });
             }
 
-            return datoNotiwebNetlab;
+            //EnvioDataDengueCDC envioDataDengueCDC = new EnvioDataDengueCDC()
+            //{
+            //    datoNotiwebNetlab = datoNotiwebNetlab,
+            //    datoResultadoNotiwebNetlab = datoResultadoNotiwebNetlab
+            //};
+            return new EnvioDataDengueCDC
+            {
+                datoNotiwebNetlab = datoNotiwebNetlab,
+                datoResultadoNotiwebNetlab = datoResultadoNotiwebNetlab
+            };
         }
 
         public void UpdateEstadoInteroperabilidad(string codigo_cdc)
         {
             var objCommand = GetSqlCommand("pNLU_EstadoInteroperabilidadCDC");
             InputParameterAdd.Varchar(objCommand, "codigo_cdc", codigo_cdc);
+            ExecuteNonQuery(objCommand);
+        }
+
+        public void UpdateCodigoCDCInteriperabilidad(string codigo_cdc, string codigo_INS)
+        {
+            var objCommand = GetSqlCommand("pNLU_CodigoCDCInteroperabilidadCDC");
+            InputParameterAdd.Varchar(objCommand, "codigo_cdc", codigo_cdc);
+            InputParameterAdd.Varchar(objCommand, "codigo_INS", codigo_INS);
+            ExecuteNonQuery(objCommand);
+        }
+
+        public void RegistrarLogInteriperabilidad(LogAcceso log)
+        {
+            var objCommand = GetSqlCommand("pNLI_LogAcceso");
+            InputParameterAdd.Int(objCommand, "IdUsuario", log.IdUsuario);
+            InputParameterAdd.Varchar(objCommand, "Ruta", log.Ruta);
+            InputParameterAdd.Varchar(objCommand, "Metodo", log.Metodo);
+            InputParameterAdd.Varchar(objCommand, "IpCliente", log.IpCliente);
+            InputParameterAdd.Bit(objCommand, "EsExitoso", log.EsExitoso);
+            InputParameterAdd.Varchar(objCommand, "Mensaje", log.Mensaje);
+            InputParameterAdd.Varchar(objCommand, "Request", log.Request);
+            InputParameterAdd.Varchar(objCommand, "StackTrace", log.StackTrace);
+            InputParameterAdd.Int(objCommand, "StatusCode", log.StatusCode);
             ExecuteNonQuery(objCommand);
         }
     }

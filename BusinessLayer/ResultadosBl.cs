@@ -451,27 +451,12 @@ namespace BusinessLayer
 
         public EnvioDataDengueCDC ResultadoDatoNotiwebNetlab(Guid idOrdenExamen)
         {
-            var datoNotiwebNetlab = new DatoNotiwebNetlab();
             EnvioDataDengueCDC EnvioDataDengueCDC = null;
             try
             {
                 using (var dal = new ResultadosDal())
                 {
-                    datoNotiwebNetlab = dal.ResultadoDatoNotiwebNetlab(idOrdenExamen);
-                }
-
-                if (datoNotiwebNetlab != null)
-                {
-                    EnvioDataDengueCDC = new EnvioDataDengueCDC()
-                    {
-                        codigo_cdc = datoNotiwebNetlab.codigo_cdc,
-                        codigo_INS = datoNotiwebNetlab.codigo_INS,
-                        CodigoLoinc = datoNotiwebNetlab.CodigoLoinc,
-                        Examen = datoNotiwebNetlab.Examen,
-                        FechaResultado = datoNotiwebNetlab.FechaResultado,
-                        TipoMuestra = datoNotiwebNetlab.TipoMuestra,
-                        ListaResultado = JsonConvert.SerializeObject(datoNotiwebNetlab.ListaResultado)
-                    };
+                    EnvioDataDengueCDC = dal.ResultadoDatoNotiwebNetlab(idOrdenExamen);
                 }
             }
             catch (Exception ex)
@@ -485,6 +470,13 @@ namespace BusinessLayer
             using (var dal = new ResultadosDal())
             {
                 dal.UpdateEstadoInteroperabilidad(codigo_cdc);
+            }
+        }
+        public void UpdateCodigoCDCInteriperabilidad(string codigo_cdc, string codigo_INS)
+        {
+            using (var dal = new ResultadosDal())
+            {
+                dal.UpdateCodigoCDCInteriperabilidad(codigo_cdc, codigo_INS);
             }
         }
     }

@@ -409,7 +409,7 @@ namespace NetLab.Extensions.Request
         }
         #endregion
         #region EnvioDengueCDC
-        public string EnviarResultadosCDCDengue(EnvioDataDengueCDC data)
+        public string EnviarResultadosCDCDengue(DatoResultadoNotiwebNetlab data)
         {
             string respuesta = string.Empty;
             string token = TokenCDC();
@@ -421,45 +421,89 @@ namespace NetLab.Extensions.Request
         }
         public string TokenCDC()
         {
+            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
             string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
+            string URLGeneraTokenCDC = ConfigurationManager.AppSettings["URLGeneraTokenCDC"].ToString();
             var cliente = new HttpClient();
             cliente.BaseAddress = new Uri(uribase);
-
             var credenciales = new Dictionary<string, string>();
-            credenciales.Add("login", "mmejia");
-            credenciales.Add("password", "123");
+            credenciales.Add("grant_type", "client_credentials");
+            credenciales.Add("client_id", "883EF71108CBB087A1714EB79EF2B25C");
+            credenciales.Add("client_secret", "A46D81647E8D34E832790EE40C13048C");
             string token = string.Empty;
             var content = new StringContent(JsonConvert.SerializeObject(credenciales), Encoding.UTF8, "application/json");
-            HttpResponseMessage response = cliente.PostAsync("/api/auth/login/", content).Result;
+            HttpResponseMessage response = cliente.PostAsync(URLGeneraTokenCDC, content).Result;
             if (response.IsSuccessStatusCode)
             {
-
                 string resultContent = response.Content.ReadAsStringAsync().Result;
                 ApiResponseTokenCDC objToken = JsonConvert.DeserializeObject<ApiResponseTokenCDC>(resultContent);
                 token = objToken.data.token;
             }
-
             return token;
         }
-        static string MainAsyncDengueCDC(EnvioDataDengueCDC data, string token)
+        static string MainAsyncDengueCDC(DatoResultadoNotiwebNetlab data, string token)
         {
             try
             {
                 using (var client = new HttpClient())
                 {
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
                     string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
-                    string requesturi = ConfigurationManager.AppSettings["RequestCdcUriBase"].ToString();
+                    string URLRegistraResultado = ConfigurationManager.AppSettings["URLRegistraResultado"].ToString();
                     var cliente = new HttpClient();
                     cliente.BaseAddress = new Uri(uribase);
                     cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-                    var content = new StringContent(JsonConvert.SerializeObject(data), Encoding.UTF8, "application/json");
-                    var response = cliente.PostAsync(requesturi, content).Result;                   
+                    var _data = JsonConvert.SerializeObject(data);
+                    var content = new StringContent(_data, Encoding.UTF8, "application/json");
+                    var response = cliente.PostAsync(URLRegistraResultado, content).Result;
+
                     return response.StatusCode.ToString();
                 }
             }
             catch (Exception ex)
             {
                 throw ex;
+            }
+        }
+
+        public string EnviarDatosFichaCDCDengue(DatoNotiwebNetlab data)
+        {
+            string respuesta = string.Empty;
+            string token = TokenCDC();
+            if (!string.IsNullOrEmpty(token))
+            {
+                respuesta = FichaIndividualDengueNetlabNotiweb(data, token);
+            }
+            return respuesta;
+        }
+
+        static string FichaIndividualDengueNetlabNotiweb(DatoNotiwebNetlab data, string token)
+        {
+            try
+            {
+                using (var client = new HttpClient())
+                {
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
+                    string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
+                    string URLRegistraFicha = ConfigurationManager.AppSettings["URLRegistraFicha"].ToString();
+                    var cliente = new HttpClient();
+                    cliente.BaseAddress = new Uri(uribase);
+                    cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    var _data = JsonConvert.SerializeObject(data);
+                    var content = new StringContent(_data, Encoding.UTF8, "application/json");
+                    var response = cliente.PostAsync(URLRegistraFicha, content).Result;
+                    var jsonResponse = response.Content.ReadAsStringAsync().Result;
+                    if (!response.IsSuccessStatusCode)
+                        throw new Exception($"Error HTTP: {response.StatusCode} - {jsonResponse}");
+
+                    dynamic result = JsonConvert.DeserializeObject(jsonResponse);
+                    string codigoCdc = result?.data?.codigo_cdc;
+                    return codigoCdc ?? "No se encontró codigo_cdc";
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error al registrar ficha: {ex.Message}");
             }
         }
         #endregion

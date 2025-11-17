@@ -403,17 +403,48 @@ namespace Model
     [Serializable]
     public class DatoNotiwebNetlab
     {
+        public string cod_estab_salud_est { get; set; }
+        public string cod_tipo_doc_pac { get; set; }
+        public string nro_doc_pac { get; set; }
+        public string apepat_pac { get; set; }
+        public string apemat_pac { get; set; }
+        public string nombres_pac { get; set; }
+        public string sexo_pac { get; set; }
+        public string cod_nacionalidad_pac { get; set; }
+        public string cod_etnia_pac { get; set; }
+        public string cod_etniaproc_pac { get; set; }
+        public string otroetniaproc_pac { get; set; }
+        public string hist_clinica_pac { get; set; }
+        public string fecha_hos_pac { get; set; }
+        public string tipo_edad_pac { get; set; }
+        public string edad_pac { get; set; }
+        public string cod_pais_dir_pac { get; set; }
+        public string ubigeo_dir_pac { get; set; }
+        public string cod_procede_pac { get; set; }
+        public string tipo_via_pac { get; set; }
+        public string num_puerta_pac { get; set; }
+        public string agrup_rural_pac { get; set; }
+        public string nombre_agrup_pac { get; set; }
+        public string num_manzana_pac { get; set; }
+        public string num_block_pac { get; set; }
+        public string num_interior_pac { get; set; }
+        public string num_kilometro_pac { get; set; }
+        public string num_lote_pac { get; set; }
+        public string referencia_pac { get; set; }
+        public string cod_ubigeo_pac { get; set; }
+        public string cod_local_pac { get; set; }
+        public string cod_diag { get; set; }
+        public string cod_tipo_diag { get; set; }
+        public string protegido_diag { get; set; }
+        public string tipo_muestra_diag { get; set; }
+        public string gestante_diag { get; set; }
+        public DateTime fecha_ini_sint { get; set; }
+        public string fecha_ini_def { get; set; }
+        public string cod_dengue_def { get; set; }
+        public DateTime fecha_not { get; set; }
         public string codigo_cdc { get; set; }
-        public string codigo_INS { get; set; }
-        public string CodigoLoinc { get; set; }
-        public string Examen { get; set; }
-        public string FechaResultado { get; set; }
-        public string TipoMuestra { get; set; }
-        public List<datoResultadoDengue> ListaResultado { get; set; }
-        public DatoNotiwebNetlab()
-        {
-            ListaResultado = new List<datoResultadoDengue>();
-        }
+        public string codigo_Extrerno { get; set; }
+        public string codigoOrden { get; set; }
     }
 
     [Serializable]
@@ -422,9 +453,9 @@ namespace Model
         public string codigo { get; set; }
         public string valor { get; set; }
     }
-    
+
     [Serializable]
-    public class EnvioDataDengueCDC
+    public class DatoResultadoNotiwebNetlab
     {
         public string codigo_cdc { get; set; }
         public string codigo_INS { get; set; }
@@ -432,7 +463,13 @@ namespace Model
         public string Examen { get; set; }
         public string FechaResultado { get; set; }
         public string TipoMuestra { get; set; }
-        public string ListaResultado { get; set; }
+        public List<datoResultadoDengue> ListaResultado { get; set; }
+    }
+    [Serializable]
+    public class EnvioDataDengueCDC
+    {
+        public DatoNotiwebNetlab datoNotiwebNetlab { get; set; }
+        public DatoResultadoNotiwebNetlab datoResultadoNotiwebNetlab { get; set; }
     }
     [Serializable]
     public class ApiResponseTokenCDC
@@ -466,6 +503,22 @@ namespace Model
 
         //[JsonPropertyName("roles")]
         public List<string> roles { get; set; }
+    }
+
+    [Serializable]
+    public class LogAcceso
+    {
+        public int IdLogAcceso { get; set; }
+        public int IdUsuario { get; set; }
+        public string Ruta { get; set; }
+        public string Metodo { get; set; }
+        public DateTime Fecha { get; set; }
+        public string IpCliente { get; set; }
+        public bool EsExitoso { get; set; }
+        public string Mensaje { get; set; }
+        public string Request { get; set; }
+        public string StackTrace { get; set; }
+        public int StatusCode { get; set; }
     }
 }
 
