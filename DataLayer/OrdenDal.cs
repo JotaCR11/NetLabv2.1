@@ -4049,5 +4049,149 @@ namespace DataLayer
             }
             return listaConsultaDatoCitologia;
         }
+
+        public List<Enfermedad> ListaEnfermedadOci()
+        {
+            var listaenfermedad = new List<Enfermedad>();
+            var cnn = ConfigurationManager.AppSettings["cnn"];
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("ListaEnfermedadOci", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Enfermedad();
+                                obj.idEnfermedad = (int)reader["idEnfermedad"];
+                                obj.nombre = reader["Enfermedad"].ToString();
+                                listaenfermedad.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaenfermedad;
+        }
+
+        public List<Examen> ListaExamenOci(int idEnfermedad)
+        {
+            var listaexamen = new List<Examen>();
+            var cnn = ConfigurationManager.AppSettings["cnn"];
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("ListaExamenOci", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    comando.Parameters.Add(new SqlParameter("@idEnfermedad", System.Data.SqlDbType.Int)).Value = idEnfermedad;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new Examen();
+                                obj.idExamen = (Guid)reader["idExamen"];
+                                obj.nombre = reader["Examen"].ToString();
+                                listaexamen.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaexamen;
+        }
+
+        public List<ConsultaDatosOCI_VIH> ObtenerDatosNominalesOCI(int esFechaRegistro, int idUsuario, string fechaDesde, string fechaHasta, int idEnfermedad, string idExamen)
+        {
+            var listaOrdenes = new List<ConsultaDatosOCI_VIH>();
+            var cnn = ConfigurationManager.AppSettings["cnn"];
+            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            {
+                using (SqlCommand comando = new SqlCommand("pNLS_DescargaDatosNominalesOci", conexion))
+                {
+                    conexion.Open();
+                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    //comando.BeginExecuteNonQuery();
+                    comando.Parameters.Add(new SqlParameter("@fechaInicio", System.Data.SqlDbType.VarChar)).Value = fechaDesde;
+                    comando.Parameters.Add(new SqlParameter("@fechafin", System.Data.SqlDbType.VarChar)).Value = fechaHasta;
+                    comando.Parameters.Add(new SqlParameter("@IdUsuario", System.Data.SqlDbType.Int)).Value = idUsuario;
+                    comando.Parameters.Add(new SqlParameter("@idEnfermedad", System.Data.SqlDbType.Int)).Value = idEnfermedad;
+                    comando.Parameters.Add(new SqlParameter("@idExamen", System.Data.SqlDbType.VarChar)).Value = idExamen;
+                    comando.Parameters.Add(new SqlParameter("@esFechaRegistro", System.Data.SqlDbType.Int)).Value = esFechaRegistro;
+                    comando.CommandTimeout = 0;
+                    try
+                    {
+                        var reader = comando.ExecuteReader();
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                var obj = new ConsultaDatosOCI_VIH();
+
+                                obj.fechaColeccion = reader["FechaHoraColeccion"] == DBNull.Value ? "" : Convert.ToDateTime(reader["FechaHoraColeccion"]).ToShortDateString();
+                                obj.fechaSolicitud = reader["fechaSolicitud"] == DBNull.Value ? "" : Convert.ToDateTime(reader["fechaSolicitud"]).ToShortDateString();
+                                obj.EstablecimientoOrigen = reader["EstablecimientoOrigen"] == DBNull.Value ? "" : reader["EstablecimientoOrigen"].ToString();
+                                obj.EstablecimientoDestino = reader["EstablecimientoDestino"] == DBNull.Value ? "" : reader["EstablecimientoDestino"].ToString();
+                                obj.TipoMuestra = reader["tipoMuestra"] == DBNull.Value ? "" : reader["tipoMuestra"].ToString();
+                                obj.Enfermedad = reader["Enfermedad"] == DBNull.Value ? "" : reader["Enfermedad"].ToString();
+                                obj.nombreExamen = reader["nombreExamen"] == DBNull.Value ? "" : reader["nombreExamen"].ToString();
+                                obj.FechaRecepcionROM = reader["FechaRecepcionROM"] == DBNull.Value || reader["FechaRecepcionROM"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaRecepcionROM"]).ToShortDateString();
+                                obj.codigoMuestra = reader["codificacion"] == DBNull.Value ? "" : reader["codificacion"].ToString();
+                                obj.FechaRecepcionLAB = reader["FechaHoraRecepcionLAB"] == DBNull.Value || reader["FechaHoraRecepcionLAB"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaHoraRecepcionLAB"]).ToShortDateString();
+                                obj.fechaVerificacion = reader["FechaHoraValidado"] == DBNull.Value || reader["FechaHoraValidado"].ToString() == "1900-01-01" ? "" : Convert.ToDateTime(reader["FechaHoraValidado"]).ToShortDateString();
+                                obj.Resultado = reader["convResultado"] == DBNull.Value ? "" : reader["convResultado"].ToString();
+                                obj.Edad = reader["Edad"] == DBNull.Value ? "" : reader["Edad"].ToString();
+                                listaOrdenes.Add(obj);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        conexion.Close();
+                        conexion.Dispose();
+                    }
+                }
+            }
+            return listaOrdenes;
+        }
+
     }
 }

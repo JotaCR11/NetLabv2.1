@@ -42,7 +42,8 @@
       <HintPath>..\packages\foolproof.0.9.4517\lib\MVC Foolproof Validation.dll</HintPath>
     </Reference>
     <Reference Include="NPoco, Version=4.0.3.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\NPoco.4.0.3\lib\net45\NPoco.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\NetLab\Bin\NPoco.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />

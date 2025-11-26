@@ -2101,5 +2101,68 @@ namespace NetLab.Controllers
             ViewBag.tipoFecha = Convert.ToInt32(tipoFecha);
             return View(listaConsultaDatoCitologia);
         }
+
+        public ActionResult DatosNominalesOci()
+        {
+            ViewBag.esFechaRegistro = "1";
+            var consultaResultadoBl = new ConsultaResultadosBl();
+            var listaEnfermedad = consultaResultadoBl.ListaEnfermedadOci();
+            ViewBag.listaEnfermedad = listaEnfermedad;
+            ViewBag.listaExamen = "";
+            return View();
+        }
+
+        [HttpGet]
+        public JsonResult GetExamenesOci(int idEnfermedad)
+        {
+            var respuesta = new JsonResult();
+            var examenList = new ConsultaResultadosBl().ListaExamenOci(idEnfermedad);
+            if (examenList.Any())
+            {
+                respuesta = Json(examenList, JsonRequestBehavior.AllowGet);
+            }
+            return respuesta;
+        }
+
+        public ActionResult ObtenerDatosNominalesOCI(int esFechaRegistro, string fechaDesde, string fechaHasta, int idEnfermedadVIH, string idExamenVih)
+        {
+            try
+            {
+                ViewBag.IsSearch = true;
+
+                DateTime fechaDesdeA = DateTime.Parse("2020-01-01 00:00:00");
+                DateTime fechaHastaA = DateTime.Now;
+
+                var fechaDesdeCriteria = fechaDesde ?? string.Empty;
+                var fechaHastaCriteria = fechaHasta ?? string.Empty;
+                if (!fechaDesdeCriteria.Equals(""))
+                    fechaDesdeA = DateTime.ParseExact(fechaDesdeCriteria, "dd/MM/yyyy", CultureInfo.InvariantCulture);
+                if (!fechaHastaCriteria.Equals(""))
+                    fechaHastaA = DateTime.ParseExact(fechaHastaCriteria + " 23:59:59", "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
+
+                ConsultaResultadosBl ordenBl = new ConsultaResultadosBl();
+
+                List<ConsultaDatosOCI_VIH> ordenes = new List<ConsultaDatosOCI_VIH>();
+
+                ordenes = ordenBl.ObtenerDatosNominalesOCI(esFechaRegistro, Logueado.idUsuario, fechaDesde, fechaHasta, idEnfermedadVIH, idExamenVih);
+                ViewBag.OrdenesList = ordenes;
+                var examenList = new ConsultaResultadosBl().ListaExamenOci(idEnfermedadVIH);
+                ViewBag.listaExamen = examenList;
+                ViewBag.idexamenVih = idExamenVih;
+                var listaEnfermedad = new ConsultaResultadosBl().ListaEnfermedadOci();
+                ViewBag.listaEnfermedad = listaEnfermedad;
+                ViewBag.idEnfermedad = idEnfermedadVIH;
+                ViewBag.esFechaRegistro = esFechaRegistro.ToString();
+                Session["ExportExcelNominalesOCI_VIH"] = ordenes;
+
+                return View("DatosNominalesOCI", ordenes);
+            }
+            catch (Exception ex)
+            {
+                string datos = string.Format("Logueado.idUsuario:{0}, fechaDesde:{1}, fechaHasta:{2}.", Logueado.idUsuario, fechaDesde, fechaHasta);
+                new bsPage().LogError(ex, "LogNetLab", datos, " ConsultaResultadosController - ObtenerDatosNominalesCovid ");
+                throw ex;
+            }
+        }
     }
 }
