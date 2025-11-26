@@ -623,7 +623,7 @@ namespace DataLayer
                     cd8_cd3 = Converter.GetString(row, "cd8_cd3"),
                     copias_arn = Converter.GetString(row, "copias_arn"),
                     loga = Converter.GetString(row, "loga"),
-                    UnidadesInternacionales = Converter.GetString(row, "UnidadesInternacionales"),
+                    UnidadesInternacionales = Converter.GetString(row, "Unidades Internacionales ARN (UI/mL)"),
                     Resultado = Converter.GetString(row, "Resultado"),
                     codificacion = Converter.GetString(row, "codificacion")
                 };
