@@ -382,7 +382,7 @@ namespace NetLab.Extensions.Request
                 using (var client = new HttpClient())
                 {
                     System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
-                    string uribase = "https://dservicios.minsa.gob.pe";
+                    string uribase = "https://servicios.minsa.gob.pe";
                     string requesturi = "/mcs-servicios-vih-netlab/servicio/v1.0.0/registroTrama";
                     client.BaseAddress = new Uri(uribase);
                     client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("*/*"));
