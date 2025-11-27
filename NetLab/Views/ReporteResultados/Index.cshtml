@@ -18,7 +18,8 @@
     string ObsNroMx = "";
     string LugarTomaMuestra = "";
     string examenCitologia = "";
-
+    string cabeceraINS = "ORGANISMO PÚBLICO EJECUTOR DEL SECTOR SALUD";
+    string cabeceraINS2 = "ORGANISMO TÉCNICO ESPECIALIZADO DEL SECTOR SALUD";
 
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
     {
@@ -86,10 +87,10 @@
         examenCitologia = "s";
     }
 
-    //if (Model.Examenes.FirstOrDefault().FechaEmision > new DateTime(2023, 08, 07))
-    //{
-    //    cabeceraINS = "ORGANISMO PÚBLICO TÉCNICO ESPECIALIZADO";
-    //}
+    if (Model.Examenes.FirstOrDefault().FechaEmision > new DateTime(2025, 04, 28))
+    {
+        cabeceraINS = "ORGANISMO PÚBLICO TÉCNICO ESPECIALIZADO DEL SECTOR SALUD";
+    }
 }
 <!DOCTYPE html>
 <html>

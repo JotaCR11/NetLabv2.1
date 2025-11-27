@@ -252,11 +252,11 @@ namespace NetLab.Controllers
                 {
                     var datos = resultadoBl.GetDatosCorreo(idOrdenExamen.ToString());
                     corte = "despues de GetDatosCorreo";
-                    if (datos.CorreoSolicitante != "")
-                    {
-                        EnviarCorreo(datos);
-                        corte = "despues de enviarCorreo()";
-                    }
+                    //if (datos.CorreoSolicitante != "")
+                    //{
+                    //    EnviarCorreo(datos);
+                    //    corte = "despues de enviarCorreo()";
+                    //}
 
                     //if (datos.Envio == 1 && datos.CelularPaciente != "")
                     //{

@@ -66,7 +66,6 @@ namespace NetLab.Controllers
         /// <param name="idLaboratorio"></param>
         /// <param name="idexamen"></param>
         /// <returns></returns>
-
         private string GenerarCodigoValidacionQR(string idexamen, OrdenResultado ordenResultado, MuestraResultado muestra, List<ExamenResultadoDetalle> examenlist)
         {
             //agregar en web.config
