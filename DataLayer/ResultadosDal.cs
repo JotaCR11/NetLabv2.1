@@ -699,12 +699,13 @@ namespace DataLayer
                     CodigoLoinc = Converter.GetString(row, "CodigoLoinc"),
                     Examen = Converter.GetString(row, "Examen"),
                     FechaResultado = Converter.GetString(row, "FechaResultado"),
-                    TipoMuestra = Converter.GetString(row, "TipoMuestra"),
-                    ListaResultado = new List<datoResultadoDengue>()
+                    TipoMuestra = Converter.GetString(row, "TipoMuestra")
+                    //ListaResultado = new List<datoResultadoDengue>()
                 };
             }
+            datoResultadoNotiwebNetlab.ListaResultado = new List<datoResultadoDengue>();
             foreach (DataRow row in LisResultado.Rows)
-            {
+            { 
                 datoResultadoNotiwebNetlab.ListaResultado.Add(new datoResultadoDengue
                 {
                     codigo = Converter.GetString(row, "codigo"),
@@ -712,11 +713,6 @@ namespace DataLayer
                 });
             }
 
-            //EnvioDataDengueCDC envioDataDengueCDC = new EnvioDataDengueCDC()
-            //{
-            //    datoNotiwebNetlab = datoNotiwebNetlab,
-            //    datoResultadoNotiwebNetlab = datoResultadoNotiwebNetlab
-            //};
             return new EnvioDataDengueCDC
             {
                 datoNotiwebNetlab = datoNotiwebNetlab,

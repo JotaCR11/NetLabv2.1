@@ -1104,23 +1104,23 @@ namespace NetLab.Controllers
                 var data = resultadoBl.ResultadoDatoNotiwebNetlab(idOrdenExamen);
                 string respuesta = "";
 
-                if (data != null)
+                if (data.datoNotiwebNetlab != null)
                 {
                     //Envio datos ficha Netlab a Notiweb
                     if (string.IsNullOrEmpty(data.datoNotiwebNetlab.codigo_cdc))
                     {
                         //Envio data a API URLRegistraFicha (fichaIndividual)
-                        data.datoNotiwebNetlab.codigo_cdc = new SendRquest().EnviarDatosFichaCDCDengue(data.datoNotiwebNetlab);
+                        data.datoNotiwebNetlab.codigo_cdc = new SendRquest().EnviarDatosFichaCDCDengue(data.datoNotiwebNetlab, Logueado.idUsuario);
                         if (!string.IsNullOrEmpty(data.datoNotiwebNetlab.codigo_cdc))
                         {
                             data.datoResultadoNotiwebNetlab.codigo_cdc = data.datoNotiwebNetlab.codigo_cdc;
                             resultadoBl.UpdateCodigoCDCInteriperabilidad(data.datoNotiwebNetlab.codigo_cdc, data.datoNotiwebNetlab.codigo_Extrerno);
-                            respuesta = new SendRquest().EnviarResultadosCDCDengue(data.datoResultadoNotiwebNetlab);
+                            respuesta = new SendRquest().EnviarResultadosCDCDengue(data.datoResultadoNotiwebNetlab, Logueado.idUsuario);
                         }
                     }
                     else
                     {
-                        respuesta = new SendRquest().EnviarResultadosCDCDengue(data.datoResultadoNotiwebNetlab);
+                        respuesta = new SendRquest().EnviarResultadosCDCDengue(data.datoResultadoNotiwebNetlab, Logueado.idUsuario);
                     }
 
                     if (respuesta == "OK")
