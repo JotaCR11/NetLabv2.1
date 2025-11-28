@@ -644,79 +644,76 @@ namespace DataLayer
             DataTable dataTable = dataSet.Tables[0];
             DataTable LisResultado = dataSet.Tables[1];
 
-            foreach (DataRow row in dataTable.Rows)
+            if (dataTable.Rows.Count > 0)
             {
-                datoNotiwebNetlab = new DatoNotiwebNetlab
+                foreach (DataRow row in dataTable.Rows)
                 {
-                    cod_estab_salud_est = Converter.GetString(row, "cod_estab_salud_est"),
-                    cod_tipo_doc_pac = Converter.GetString(row, "cod_tipo_doc_pac"),
-                    nro_doc_pac = Converter.GetString(row, "nro_doc_pac"),
-                    apepat_pac = Converter.GetString(row, "apepat_pac"),
-                    apemat_pac = Converter.GetString(row, "apemat_pac"),
-                    nombres_pac = Converter.GetString(row, "nombres_pac"),
-                    sexo_pac = Converter.GetString(row, "sexo_pac"),
-                    cod_nacionalidad_pac = Converter.GetString(row, "cod_nacionalidad_pac"),
-                    cod_etnia_pac = Converter.GetString(row, "cod_etnia_pac"),
-                    cod_etniaproc_pac = Converter.GetString(row, "cod_etniaproc_pac"),
-                    otroetniaproc_pac = Converter.GetString(row, "otroetniaproc_pac"),
-                    hist_clinica_pac = Converter.GetString(row, "hist_clinica_pac"),
-                    fecha_hos_pac = Converter.GetString(row, "fecha_hos_pac"),
-                    tipo_edad_pac = Converter.GetString(row, "tipo_edad_pac"),
-                    edad_pac = Converter.GetString(row, "edad_pac"),
-                    cod_pais_dir_pac = Converter.GetString(row, "cod_pais_dir_pac"),
-                    ubigeo_dir_pac = Converter.GetString(row, "ubigeo_dir_pac"),
-                    cod_procede_pac = Converter.GetString(row, "cod_procede_pac"),
-                    tipo_via_pac = Converter.GetString(row, "tipo_via_pac"),
-                    num_puerta_pac = Converter.GetString(row, "num_puerta_pac"),
-                    agrup_rural_pac = Converter.GetString(row, "agrup_rural_pac"),
-                    nombre_agrup_pac = Converter.GetString(row, "nombre_agrup_pac"),
-                    num_manzana_pac = Converter.GetString(row, "num_manzana_pac"),
-                    num_block_pac = Converter.GetString(row, "num_block_pac"),
-                    num_interior_pac = Converter.GetString(row, "num_interior_pac"),
-                    num_kilometro_pac = Converter.GetString(row, "num_kilometro_pac"),
-                    num_lote_pac = Converter.GetString(row, "num_lote_pac"),
-                    referencia_pac = Converter.GetString(row, "referencia_pac"),
-                    cod_ubigeo_pac = Converter.GetString(row, "cod_ubigeo_pac"),
-                    cod_local_pac = Converter.GetString(row, "cod_local_pac"),
-                    cod_diag = Converter.GetString(row, "cod_diag"),
-                    cod_tipo_diag = Converter.GetString(row, "cod_tipo_diag"),
-                    protegido_diag = Converter.GetString(row, "protegido_diag"),
-                    tipo_muestra_diag = Converter.GetString(row, "tipo_muestra_diag"),
-                    gestante_diag = Converter.GetString(row, "gestante_diag"),
-                    fecha_ini_sint = Converter.GetDateTime(row, "fecha_ini_sint"),
-                    fecha_ini_def = Converter.GetString(row, "fecha_ini_def"),
-                    cod_dengue_def = Converter.GetString(row, "cod_dengue_def"),
-                    fecha_not = Converter.GetDateTime(row, "fecha_not"),
-                    codigo_cdc = Converter.GetString(row, "codigo_cdc"),
-                    codigo_Extrerno = Converter.GetString(row, "codigo_INS"),
-                    codigoOrden = Converter.GetString(row, "codigoOrden")
-                };
+                    datoNotiwebNetlab = new DatoNotiwebNetlab
+                    {
+                        cod_estab_salud_est = Converter.GetString(row, "cod_estab_salud_est"),
+                        cod_tipo_doc_pac = Converter.GetString(row, "cod_tipo_doc_pac"),
+                        nro_doc_pac = Converter.GetString(row, "nro_doc_pac"),
+                        apepat_pac = Converter.GetString(row, "apepat_pac"),
+                        apemat_pac = Converter.GetString(row, "apemat_pac"),
+                        nombres_pac = Converter.GetString(row, "nombres_pac"),
+                        sexo_pac = Converter.GetString(row, "sexo_pac"),
+                        cod_nacionalidad_pac = Converter.GetString(row, "cod_nacionalidad_pac"),
+                        cod_etnia_pac = Converter.GetString(row, "cod_etnia_pac"),
+                        cod_etniaproc_pac = Converter.GetString(row, "cod_etniaproc_pac"),
+                        otroetniaproc_pac = Converter.GetString(row, "otroetniaproc_pac"),
+                        hist_clinica_pac = Converter.GetString(row, "hist_clinica_pac"),
+                        fecha_hos_pac = Converter.GetString(row, "fecha_hos_pac"),
+                        tipo_edad_pac = Converter.GetString(row, "tipo_edad_pac"),
+                        edad_pac = Converter.GetString(row, "edad_pac"),
+                        cod_pais_dir_pac = Converter.GetString(row, "cod_pais_dir_pac"),
+                        ubigeo_dir_pac = Converter.GetString(row, "ubigeo_dir_pac"),
+                        cod_procede_pac = Converter.GetString(row, "cod_procede_pac"),
+                        tipo_via_pac = Converter.GetString(row, "tipo_via_pac"),
+                        num_puerta_pac = Converter.GetString(row, "num_puerta_pac"),
+                        agrup_rural_pac = Converter.GetString(row, "agrup_rural_pac"),
+                        nombre_agrup_pac = Converter.GetString(row, "nombre_agrup_pac"),
+                        num_manzana_pac = Converter.GetString(row, "num_manzana_pac"),
+                        num_block_pac = Converter.GetString(row, "num_block_pac"),
+                        num_interior_pac = Converter.GetString(row, "num_interior_pac"),
+                        num_kilometro_pac = Converter.GetString(row, "num_kilometro_pac"),
+                        num_lote_pac = Converter.GetString(row, "num_lote_pac"),
+                        referencia_pac = Converter.GetString(row, "referencia_pac"),
+                        cod_ubigeo_pac = Converter.GetString(row, "cod_ubigeo_pac"),
+                        cod_local_pac = Converter.GetString(row, "cod_local_pac"),
+                        cod_diag = Converter.GetString(row, "cod_diag"),
+                        cod_tipo_diag = Converter.GetString(row, "cod_tipo_diag"),
+                        protegido_diag = Converter.GetString(row, "protegido_diag"),
+                        tipo_muestra_diag = Converter.GetString(row, "tipo_muestra_diag"),
+                        gestante_diag = Converter.GetString(row, "gestante_diag"),
+                        fecha_ini_sint = Converter.GetDateTime(row, "fecha_ini_sint"),
+                        fecha_ini_def = Converter.GetString(row, "fecha_ini_def"),
+                        cod_dengue_def = Converter.GetString(row, "cod_dengue_def"),
+                        fecha_not = Converter.GetDateTime(row, "fecha_not"),
+                        codigo_cdc = Converter.GetString(row, "codigo_cdc"),
+                        codigo_Extrerno = Converter.GetString(row, "codigo_INS"),
+                        codigoOrden = Converter.GetString(row, "codigoOrden")
+                    };
 
-                datoResultadoNotiwebNetlab = new DatoResultadoNotiwebNetlab
+                    datoResultadoNotiwebNetlab = new DatoResultadoNotiwebNetlab
+                    {
+                        codigo_cdc = Converter.GetString(row, "codigo_cdc"),
+                        codigo_INS = Converter.GetString(row, "codigo_INS"),
+                        CodigoLoinc = Converter.GetString(row, "CodigoLoinc"),
+                        Examen = Converter.GetString(row, "Examen"),
+                        FechaResultado = Converter.GetString(row, "FechaResultado"),
+                        TipoMuestra = Converter.GetString(row, "TipoMuestra"),
+                        ListaResultado = new List<datoResultadoDengue>()
+                    };
+                }
+                foreach (DataRow row in LisResultado.Rows)
                 {
-                    codigo_cdc = Converter.GetString(row, "codigo_cdc"),
-                    codigo_INS = Converter.GetString(row, "codigo_INS"),
-                    CodigoLoinc = Converter.GetString(row, "CodigoLoinc"),
-                    Examen = Converter.GetString(row, "Examen"),
-                    FechaResultado = Converter.GetString(row, "FechaResultado"),
-                    TipoMuestra = Converter.GetString(row, "TipoMuestra"),
-                    ListaResultado = new List<datoResultadoDengue>()
-                };
+                    datoResultadoNotiwebNetlab.ListaResultado.Add(new datoResultadoDengue
+                    {
+                        codigo = Converter.GetString(row, "codigo"),
+                        valor = Converter.GetString(row, "valor")
+                    });
+                }
             }
-            foreach (DataRow row in LisResultado.Rows)
-            {
-                datoResultadoNotiwebNetlab.ListaResultado.Add(new datoResultadoDengue
-                {
-                    codigo = Converter.GetString(row, "codigo"),
-                    valor = Converter.GetString(row, "valor")
-                });
-            }
-
-            //EnvioDataDengueCDC envioDataDengueCDC = new EnvioDataDengueCDC()
-            //{
-            //    datoNotiwebNetlab = datoNotiwebNetlab,
-            //    datoResultadoNotiwebNetlab = datoResultadoNotiwebNetlab
-            //};
             return new EnvioDataDengueCDC
             {
                 datoNotiwebNetlab = datoNotiwebNetlab,

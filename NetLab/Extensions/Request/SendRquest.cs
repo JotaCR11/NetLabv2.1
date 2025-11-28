@@ -1,6 +1,7 @@
 ﻿using BusinessLayer;
 using BusinessLayer.Interfaces;
 using Core.Modelo;
+using DataLayer;
 using DocumentFormat.OpenXml.Drawing.Charts;
 using Model;
 using Model.Entidades;
@@ -408,13 +409,59 @@ namespace NetLab.Extensions.Request
         }
         #endregion
         #region EnvioDengueCDC
-        public string EnviarResultadosCDCDengue(DatoResultadoNotiwebNetlab data)
+        public string EnviarResultadosCDCDengue(DatoResultadoNotiwebNetlab data, int IdUsuario)
         {
+            var resultadosBl = new ResultadosBl();
             string respuesta = string.Empty;
             string token = TokenCDC();
             if (!string.IsNullOrEmpty(token))
             {
                 respuesta = MainAsyncDengueCDC(data, token);
+                if (!string.IsNullOrEmpty(respuesta))
+                {
+                    resultadosBl.RegistrarLogInteriperabilidad(new LogAcceso
+                    {
+                        IdUsuario = IdUsuario,
+                        Ruta = ConfigurationManager.AppSettings["URLRegistraResultado"].ToString(),
+                        Metodo = "POST",
+                        IpCliente = "::1",
+                        EsExitoso = true,
+                        Mensaje = "Request procesado correctamente",
+                        Request = JsonConvert.SerializeObject(data),
+                        StackTrace = "",
+                        StatusCode = 200
+                    });
+                }
+                else
+                {
+                    resultadosBl.RegistrarLogInteriperabilidad(new LogAcceso
+                    {
+                        IdUsuario = IdUsuario,
+                        Ruta = ConfigurationManager.AppSettings["URLRegistraResultado"].ToString(),
+                        Metodo = "POST",
+                        IpCliente = "::1",
+                        EsExitoso = false,
+                        Mensaje = "Error al registrar resultado",
+                        Request = JsonConvert.SerializeObject(data),
+                        StackTrace = "Error no controlado",
+                        StatusCode = 500
+                    });
+                }
+            }
+            else
+            {
+                resultadosBl.RegistrarLogInteriperabilidad(new LogAcceso
+                {
+                    IdUsuario = IdUsuario,
+                    Ruta = ConfigurationManager.AppSettings["URLGeneraTokenCDC"].ToString(),
+                    Metodo = "POST",
+                    IpCliente = "::1",
+                    EsExitoso = false,
+                    Mensaje = "Error al generar el Token",
+                    Request = "",
+                    StackTrace = "Error no controlado",
+                    StatusCode = 500
+                });
             }
             return respuesta;
         }
@@ -465,13 +512,59 @@ namespace NetLab.Extensions.Request
             }
         }
 
-        public string EnviarDatosFichaCDCDengue(DatoNotiwebNetlab data)
+        public string EnviarDatosFichaCDCDengue(DatoNotiwebNetlab data, int IdUsuario)
         {
+            var resultadosBl = new ResultadosBl();
             string respuesta = string.Empty;
             string token = TokenCDC();
             if (!string.IsNullOrEmpty(token))
             {
                 respuesta = FichaIndividualDengueNetlabNotiweb(data, token);
+                if (!string.IsNullOrEmpty(respuesta))
+                {
+                    resultadosBl.RegistrarLogInteriperabilidad(new LogAcceso
+                    {
+                        IdUsuario = IdUsuario,
+                        Ruta = ConfigurationManager.AppSettings["URLRegistraFicha"].ToString(),
+                        Metodo = "POST",
+                        IpCliente = "::1",
+                        EsExitoso = true,
+                        Mensaje = "Request procesado correctamente",
+                        Request = JsonConvert.SerializeObject(data),
+                        StackTrace = "",
+                        StatusCode = 200
+                    });
+                }
+                else
+                {
+                    resultadosBl.RegistrarLogInteriperabilidad(new LogAcceso
+                    {
+                        IdUsuario = IdUsuario,
+                        Ruta = ConfigurationManager.AppSettings["URLRegistraFicha"].ToString(),
+                        Metodo = "POST",
+                        IpCliente = "::1",
+                        EsExitoso = false,
+                        Mensaje = "Error al registrar ficha",
+                        Request = JsonConvert.SerializeObject(data),
+                        StackTrace = "Error no controlado",
+                        StatusCode = 500
+                    });
+                }
+            }
+            else
+            {
+                resultadosBl.RegistrarLogInteriperabilidad(new LogAcceso
+                {
+                    IdUsuario = IdUsuario,
+                    Ruta = ConfigurationManager.AppSettings["URLGeneraTokenCDC"].ToString(),
+                    Metodo = "POST",
+                    IpCliente = "::1",
+                    EsExitoso = false,
+                    Mensaje = "Error al generar el Token",
+                    Request = "",
+                    StackTrace = "Error no controlado",
+                    StatusCode = 500
+                });
             }
             return respuesta;
         }
@@ -497,7 +590,7 @@ namespace NetLab.Extensions.Request
 
                     dynamic result = JsonConvert.DeserializeObject(jsonResponse);
                     string codigoCdc = result?.data?.codigo_cdc;
-                    return codigoCdc ?? "No se encontró codigo_cdc";
+                    return codigoCdc;
                 }
             }
             catch (Exception ex)
