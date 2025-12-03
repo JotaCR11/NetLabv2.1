@@ -8,6 +8,7 @@ using Model.Entidades;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
@@ -413,55 +414,57 @@ namespace NetLab.Extensions.Request
         public string EnviarResultadosCDCDengue(DatoResultadoNotiwebNetlab data, int IdUsuario)
         {
             var resultadosBl = new ResultadosBl();
+            var response = new HttpResponseMessage();
+            int idTrama = resultadosBl.RegistrarTramaAuditoria(new TramaLog
+            {
+                IdEnfermedadTrama = 1005683,//Arbovirosis
+                IdEstadoTrama = 0,//Primer Registro - Registro Temporal
+                IdOrigenTrama = 3,//Interoperabilidad Dengue
+                CodigoOrden = "0",
+                Num_solicitud = data.codigo_INS,
+                Trama = JsonConvert.SerializeObject(data)
+            });
             string respuesta = string.Empty;
             string token = TokenCDC();
             if (!string.IsNullOrEmpty(token))
             {
-                respuesta = MainAsyncDengueCDC(data, token);
-                if (!string.IsNullOrEmpty(respuesta))
+                //respuesta = MainAsyncDengueCDC(data, token);
+                response = MainAsyncDengueCDC(data,token);
+                string jsonResponse = response.Content.ReadAsStringAsync().Result;
+                var result = JsonConvert.DeserializeObject<ResponseDatoNotiwebNetlab>(jsonResponse);
+                
+                if (result.statusCode == 200)
                 {
-                    resultadosBl.RegistrarLogInteriperabilidad(new LogAcceso
+                    resultadosBl.ActualizarTramaAuditoria(new TramaLog
                     {
-                        IdUsuario = IdUsuario,
-                        Ruta = ConfigurationManager.AppSettings["URLRegistraResultado"].ToString(),
-                        Metodo = "POST",
-                        IpCliente = "::1",
-                        EsExitoso = true,
-                        Mensaje = "Request procesado correctamente",
-                        Request = JsonConvert.SerializeObject(data),
-                        StackTrace = "",
-                        StatusCode = 200
+                        IdEstadoTrama = 1,//Data Enviada
+                        Num_solicitud = data.codigo_INS,
+                        IdTrama = idTrama,
+                        CodigoOrden = "0"
                     });
+                    respuesta = response.StatusCode.ToString();
                 }
                 else
                 {
-                    resultadosBl.RegistrarLogInteriperabilidad(new LogAcceso
+                    resultadosBl.RegistrarTramaError(new TramaErrorExecption
                     {
-                        IdUsuario = IdUsuario,
-                        Ruta = ConfigurationManager.AppSettings["URLRegistraResultado"].ToString(),
-                        Metodo = "POST",
-                        IpCliente = "::1",
-                        EsExitoso = false,
-                        Mensaje = "Error al registrar resultado",
-                        Request = JsonConvert.SerializeObject(data),
-                        StackTrace = "Error no controlado",
-                        StatusCode = 500
+                        IdError = (int)response.StatusCode,
+                        IdTrama = idTrama,
+                        MensajeExcepcion = "Error:" + result.errors + " Codigo_INS: " + data.codigo_INS,
+                        StackTrace = jsonResponse,
+                        TipoExecption = "Error Resultado INSCDC"
                     });
                 }
             }
             else
             {
-                resultadosBl.RegistrarLogInteriperabilidad(new LogAcceso
+                resultadosBl.RegistrarTramaError(new TramaErrorExecption
                 {
-                    IdUsuario = IdUsuario,
-                    Ruta = ConfigurationManager.AppSettings["URLGeneraTokenCDC"].ToString(),
-                    Metodo = "POST",
-                    IpCliente = "::1",
-                    EsExitoso = false,
-                    Mensaje = "Error al generar el Token",
-                    Request = "",
+                    IdError = 500,
+                    IdTrama = idTrama,
+                    MensajeExcepcion = "Error al generar token. IdUsuario: " + IdUsuario,
                     StackTrace = "Error no controlado",
-                    StatusCode = 500
+                    TipoExecption = "Error Token"
                 });
             }
             return respuesta;
@@ -488,7 +491,7 @@ namespace NetLab.Extensions.Request
             }
             return token;
         }
-        static string MainAsyncDengueCDC(DatoResultadoNotiwebNetlab data, string token)
+        static HttpResponseMessage MainAsyncDengueCDC(DatoResultadoNotiwebNetlab data, string token)
         {
             try
             {
@@ -503,8 +506,8 @@ namespace NetLab.Extensions.Request
                     var _data = JsonConvert.SerializeObject(data);
                     var content = new StringContent(_data, Encoding.UTF8, "application/json");
                     var response = cliente.PostAsync(URLRegistraResultado, content).Result;
-
-                    return response.StatusCode.ToString();
+                    return response;
+                    //return response.StatusCode.ToString();
                 }
             }
             catch (Exception ex)
@@ -516,61 +519,63 @@ namespace NetLab.Extensions.Request
         public string EnviarDatosFichaCDCDengue(DatoNotiwebNetlab data, int IdUsuario)
         {
             var resultadosBl = new ResultadosBl();
+            var response = new HttpResponseMessage();
+            int idTrama = resultadosBl.RegistrarTramaAuditoria(new TramaLog
+            {
+                IdEnfermedadTrama = 1005683,//Arbovirosis
+                IdEstadoTrama = 0,//Primer Registro - Registro Temporal
+                IdOrigenTrama = 3,//Interoperabilidad Dengue
+                CodigoOrden = data.codigoOrden,
+                Num_solicitud = data.codigo_Extrerno,
+                Trama = JsonConvert.SerializeObject(data)
+            });
             string respuesta = string.Empty;
             string token = TokenCDC();
             if (!string.IsNullOrEmpty(token))
             {
-                respuesta = FichaIndividualDengueNetlabNotiweb(data, token);
-                if (!string.IsNullOrEmpty(respuesta))
+                //respuesta = FichaIndividualDengueNetlabNotiweb(data, token);
+                response = FichaIndividualDengueNetlabNotiweb(data, token);
+                string jsonResponse = response.Content.ReadAsStringAsync().Result;               
+                var result = JsonConvert.DeserializeObject<ResponseDatoNotiwebNetlab>(jsonResponse);
+
+                if (result.statusCode == 200)
                 {
-                    resultadosBl.RegistrarLogInteriperabilidad(new LogAcceso
+                    resultadosBl.ActualizarTramaAuditoria(new TramaLog
                     {
-                        IdUsuario = IdUsuario,
-                        Ruta = ConfigurationManager.AppSettings["URLRegistraFicha"].ToString(),
-                        Metodo = "POST",
-                        IpCliente = "::1",
-                        EsExitoso = true,
-                        Mensaje = "Request procesado correctamente",
-                        Request = JsonConvert.SerializeObject(data),
-                        StackTrace = "",
-                        StatusCode = 200
+                        IdEstadoTrama = 1,//Data Enviada
+                        Num_solicitud = data.codigo_Extrerno,
+                        IdTrama = idTrama,
+                        CodigoOrden = data.codigoOrden
                     });
+                    respuesta = result.data.codigo_cdc;
                 }
                 else
                 {
-                    resultadosBl.RegistrarLogInteriperabilidad(new LogAcceso
+                    resultadosBl.RegistrarTramaError(new TramaErrorExecption
                     {
-                        IdUsuario = IdUsuario,
-                        Ruta = ConfigurationManager.AppSettings["URLRegistraFicha"].ToString(),
-                        Metodo = "POST",
-                        IpCliente = "::1",
-                        EsExitoso = false,
-                        Mensaje = "Error al registrar ficha",
-                        Request = JsonConvert.SerializeObject(data),
-                        StackTrace = "Error no controlado",
-                        StatusCode = 500
+                        IdError = (int)response.StatusCode,
+                        IdTrama = idTrama,
+                        MensajeExcepcion = "Error:" + result.errors + " Codigo_INS: " + data.codigo_Extrerno,
+                        StackTrace = jsonResponse,
+                        TipoExecption = "Error Ficha INSCDC"
                     });
                 }
             }
             else
             {
-                resultadosBl.RegistrarLogInteriperabilidad(new LogAcceso
+                resultadosBl.RegistrarTramaError(new TramaErrorExecption
                 {
-                    IdUsuario = IdUsuario,
-                    Ruta = ConfigurationManager.AppSettings["URLGeneraTokenCDC"].ToString(),
-                    Metodo = "POST",
-                    IpCliente = "::1",
-                    EsExitoso = false,
-                    Mensaje = "Error al generar el Token",
-                    Request = "",
+                    IdError = 500,
+                    IdTrama = idTrama,
+                    MensajeExcepcion = "Error al generar token. IdUsuario: " + IdUsuario,
                     StackTrace = "Error no controlado",
-                    StatusCode = 500
+                    TipoExecption = "Error Token"
                 });
             }
             return respuesta;
         }
 
-        static string FichaIndividualDengueNetlabNotiweb(DatoNotiwebNetlab data, string token)
+        static HttpResponseMessage FichaIndividualDengueNetlabNotiweb(DatoNotiwebNetlab data, string token)
         {
             try
             {
@@ -585,18 +590,19 @@ namespace NetLab.Extensions.Request
                     var _data = JsonConvert.SerializeObject(data);
                     var content = new StringContent(_data, Encoding.UTF8, "application/json");
                     var response = cliente.PostAsync(URLRegistraFicha, content).Result;
-                    var jsonResponse = response.Content.ReadAsStringAsync().Result;
-                    if (!response.IsSuccessStatusCode)
-                        throw new Exception($"Error HTTP: {response.StatusCode} - {jsonResponse}");
+                    //var jsonResponse = response.Content.ReadAsStringAsync().Result;
+                    //if (!response.IsSuccessStatusCode)
+                    //    throw new Exception($"Error HTTP: {response.StatusCode} - {jsonResponse}");
 
-                    dynamic result = JsonConvert.DeserializeObject(jsonResponse);
-                    string codigoCdc = result?.data?.codigo_cdc;
-                    return codigoCdc;
+                    //dynamic result = JsonConvert.DeserializeObject(jsonResponse);
+                    //string codigoCdc = result?.data?.codigo_cdc;
+                    //return codigoCdc;
+                    return response;
                 }
             }
             catch (Exception ex)
             {
-                throw new Exception($"Error al registrar ficha: {ex.Message}");
+                throw ex;
             }
         }
         #endregion

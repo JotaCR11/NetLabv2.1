@@ -479,13 +479,5 @@ namespace BusinessLayer
                 dal.UpdateCodigoCDCInteriperabilidad(codigo_cdc, codigo_INS);
             }
         }
-
-        public void RegistrarLogInteriperabilidad(LogAcceso log)
-        {
-            using (var dal = new ResultadosDal())
-            {
-                dal.RegistrarLogInteriperabilidad(log);
-            }
-        }
     }
 }
