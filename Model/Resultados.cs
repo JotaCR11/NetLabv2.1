@@ -396,6 +396,7 @@ namespace Model
         public string Num_solicitud { get; set; }
         public Guid IdPaciente { get; set; }
         public string num_doc_solicitante { get; set; }
+        public float Time { get; set; }
 
     }
     [Serializable]

@@ -11,6 +11,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Diagnostics;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -427,8 +428,12 @@ namespace NetLab.Extensions.Request
             string token = TokenCDC();
             if (!string.IsNullOrEmpty(token))
             {
+                var stopwatch = Stopwatch.StartNew();
                 //respuesta = MainAsyncDengueCDC(data, token);
                 response = MainAsyncDengueCDC(data,token);
+                stopwatch.Stop();
+                var time = stopwatch.ElapsedMilliseconds;
+
                 string jsonResponse = response.Content.ReadAsStringAsync().Result;
                 var result = JsonConvert.DeserializeObject<ResponseDatoNotiwebNetlab>(jsonResponse);
                 
@@ -439,7 +444,8 @@ namespace NetLab.Extensions.Request
                         IdEstadoTrama = 1,//Data Enviada
                         Num_solicitud = data.codigo_INS,
                         IdTrama = idTrama,
-                        CodigoOrden = "0"
+                        CodigoOrden = "0",
+                        Time = time
                     });
                     respuesta = response.StatusCode.ToString();
                 }
@@ -532,8 +538,12 @@ namespace NetLab.Extensions.Request
             string token = TokenCDC();
             if (!string.IsNullOrEmpty(token))
             {
+                var stopwatch = Stopwatch.StartNew();
                 //respuesta = FichaIndividualDengueNetlabNotiweb(data, token);
                 response = FichaIndividualDengueNetlabNotiweb(data, token);
+                stopwatch.Stop();
+                var time = stopwatch.ElapsedMilliseconds;
+
                 string jsonResponse = response.Content.ReadAsStringAsync().Result;               
                 var result = JsonConvert.DeserializeObject<ResponseDatoNotiwebNetlab>(jsonResponse);
 
@@ -544,7 +554,8 @@ namespace NetLab.Extensions.Request
                         IdEstadoTrama = 1,//Data Enviada
                         Num_solicitud = data.codigo_Extrerno,
                         IdTrama = idTrama,
-                        CodigoOrden = data.codigoOrden
+                        CodigoOrden = data.codigoOrden,
+                        Time = time
                     });
                     respuesta = result.data.codigo_cdc;
                 }

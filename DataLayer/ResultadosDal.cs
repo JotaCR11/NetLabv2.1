@@ -532,6 +532,7 @@ namespace DataLayer
                 InputParameterAdd.Varchar(objCommand, "NroDocSolicitante", oTramaLog.num_doc_solicitante);
                 InputParameterAdd.Guid(objCommand, "IdPaciente", oTramaLog.IdPaciente);
                 InputParameterAdd.Varchar(objCommand, "CodigoOrden", oTramaLog.CodigoOrden == null ? "0" : oTramaLog.CodigoOrden);
+                InputParameterAdd.BigInt(objCommand, "Time", Convert.ToInt64(oTramaLog.Time));
                 ExecuteNonQuery(objCommand);
             }
             catch (Exception ex)
