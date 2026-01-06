@@ -612,6 +612,7 @@ namespace DataLayer
                     codigoOrden = Converter.GetString(row, "codigoOrden"),
                     uuid = Converter.GetString(row, "uuid"),
                     etnia = Converter.GetString(row, "etnia"),
+                    codificacion = Converter.GetString(row, "codificacion"),
                     idExamen = Converter.GetString(row, "idExamen"),
                     nombreExamen = Converter.GetString(row, "nombreExamen"),
                     EESSOrigen = Converter.GetString(row, "EESSOrigen"),
