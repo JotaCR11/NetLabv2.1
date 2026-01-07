@@ -11,6 +11,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Diagnostics;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -320,12 +321,11 @@ namespace NetLab.Extensions.Request
         }
 
         #region Envio DPVIH
-        public void EnviarResultadosDPVIH(ResultadoPacienteVIH dato)
+        public void EnviarResultadosDPVIH(ResultadoGeneralDPVIH dato)
         {
             var resultadoBl = new ResultadosBl();
-
-            //var datoEnvio = 
-
+            string codigoOrden = dato.pacienteResultados.First().resultadoExamen.First().codigOrden;
+            string codigoMuestra = dato.pacienteResultados.First().resultadoExamen.First().codigoMuestra;
 
             //Inicio Registro LOG
             int idTrama = resultadoBl.RegistrarTramaAuditoria(new TramaLog
@@ -333,13 +333,13 @@ namespace NetLab.Extensions.Request
                 IdEnfermedadTrama = 1005633,//VIH
                 IdEstadoTrama = 0,//Primer Registro - Registro Temporal
                 IdOrigenTrama = 2,//INS - NETLABv2
-                CodigoOrden = dato.resultadoExamen.First().codigoOrden,
-                Num_solicitud = dato.resultadoExamen.First().codigoMuestra,
+                CodigoOrden = codigoOrden,
+                Num_solicitud = codigoMuestra,
                 Trama = JsonConvert.SerializeObject(dato)
             });
             //FIN
             //Envio  
-            var response =MainAsyncDPVIH(dato);
+            var response = MainAsyncDPVIH(dato);
             if (response.IsSuccessStatusCode)
             {
                 string resultContent = response.Content.ReadAsStringAsync().Result;
@@ -349,9 +349,9 @@ namespace NetLab.Extensions.Request
                     resultadoBl.ActualizarTramaAuditoria(new TramaLog
                     {
                         IdEstadoTrama = 1,//Data Enviada
-                        Num_solicitud = dato.resultadoExamen.First().codigoMuestra,
+                        Num_solicitud = codigoMuestra,
                         IdTrama = idTrama,
-                        CodigoOrden = dato.resultadoExamen.First().codigoOrden
+                        CodigoOrden = codigoOrden
                     });
                 }
                 else
@@ -378,26 +378,26 @@ namespace NetLab.Extensions.Request
                 });
             }
         }
-        static HttpResponseMessage MainAsyncDPVIH(ResultadoPacienteVIH data)
+        static HttpResponseMessage MainAsyncDPVIH(ResultadoGeneralDPVIH data)
         {
             try
             {
                 using (var client = new HttpClient())
                 {
                     System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
-                    string uribase = ConfigurationManager.AppSettings["RegistrarPruebaUriBaseSIGTB"].ToString();
-                    string requesturi = ConfigurationManager.AppSettings["RegistrarPruebaRequestUriSIGTB"].ToString();
+                    string uribase = "https://servicios.minsa.gob.pe";
+                    string requesturi = "/mcs-servicios-vih-netlab/servicio/v1.0.0/registroTrama";
                     client.BaseAddress = new Uri(uribase);
                     client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("*/*"));
                                         
                     client.DefaultRequestHeaders.Connection.Add("keep-live");
                     //Falta comprobar el IP, generar reunion con OGTI 
-                    client.DefaultRequestHeaders.Add("ipclient", "110.110.12.1783");
+                    client.DefaultRequestHeaders.Add("ipclient", "168.121.222.39");
                     client.DefaultRequestHeaders.Add("username", "usr_ins_sigtb");
 
 
-                    var payload = JsonConvert.SerializeObject(data);
-                    StringContent c = new StringContent(payload, Encoding.UTF8, "application/json");
+                    var load = JsonConvert.SerializeObject(data);
+                    StringContent c = new StringContent(load, Encoding.UTF8, "application/json");
                     var result = client.PostAsync(requesturi, c);
                     var resultContent = result.Result;
 
@@ -428,8 +428,12 @@ namespace NetLab.Extensions.Request
             string token = TokenCDC();
             if (!string.IsNullOrEmpty(token))
             {
+                var stopwatch = Stopwatch.StartNew();
                 //respuesta = MainAsyncDengueCDC(data, token);
                 response = MainAsyncDengueCDC(data,token);
+                stopwatch.Stop();
+                var time = stopwatch.ElapsedMilliseconds;
+
                 string jsonResponse = response.Content.ReadAsStringAsync().Result;
                 var result = JsonConvert.DeserializeObject<ResponseDatoNotiwebNetlab>(jsonResponse);
                 
@@ -440,7 +444,8 @@ namespace NetLab.Extensions.Request
                         IdEstadoTrama = 1,//Data Enviada
                         Num_solicitud = data.codigo_INS,
                         IdTrama = idTrama,
-                        CodigoOrden = "0"
+                        CodigoOrden = "0",
+                        Time = time
                     });
                     respuesta = response.StatusCode.ToString();
                 }
@@ -533,8 +538,12 @@ namespace NetLab.Extensions.Request
             string token = TokenCDC();
             if (!string.IsNullOrEmpty(token))
             {
+                var stopwatch = Stopwatch.StartNew();
                 //respuesta = FichaIndividualDengueNetlabNotiweb(data, token);
                 response = FichaIndividualDengueNetlabNotiweb(data, token);
+                stopwatch.Stop();
+                var time = stopwatch.ElapsedMilliseconds;
+
                 string jsonResponse = response.Content.ReadAsStringAsync().Result;               
                 var result = JsonConvert.DeserializeObject<ResponseDatoNotiwebNetlab>(jsonResponse);
 
@@ -545,7 +554,8 @@ namespace NetLab.Extensions.Request
                         IdEstadoTrama = 1,//Data Enviada
                         Num_solicitud = data.codigo_Extrerno,
                         IdTrama = idTrama,
-                        CodigoOrden = data.codigoOrden
+                        CodigoOrden = data.codigoOrden,
+                        Time = time
                     });
                     respuesta = result.data.codigo_cdc;
                 }

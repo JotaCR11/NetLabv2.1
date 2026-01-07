@@ -34,6 +34,9 @@ namespace NetLab.Controllers
                 case 13:
                     ViewBag.Examen = "CUANTIFICACIÓN DE CARGA VIRAL VIH-1 MEDIANTE PCR EN TIEMPO REAL - PLATAFORMA DE COBAS 6800";
                     break;
+                case 130:
+                    ViewBag.Examen = "CUANTIFICACIÓN DE CARGA VIRAL VIH-1 MEDIANTE PCR EN TIEMPO REAL - PLATAFORMA DE COBAS 5800";
+                    break;
                 case 14:
                     ViewBag.Examen = "RECUENTO DE LINFOCITOS T CD4,CD8,CD3";
                     break;
@@ -98,6 +101,9 @@ namespace NetLab.Controllers
                 case 13:
                     ViewBag.Examen = "CUANTIFICACIÓN DE CARGA VIRAL VIH-1 MEDIANTE PCR EN TIEMPO REAL - PLATAFORMA DE COBAS 6800";
                     break;
+                case 130:
+                    ViewBag.Examen = "CUANTIFICACIÓN DE CARGA VIRAL VIH-1 MEDIANTE PCR EN TIEMPO REAL - PLATAFORMA DE COBAS 5800";
+                    break;
                 case 14:
                     ViewBag.Examen = "RECUENTO DE LINFOCITOS T CD4,CD8,CD3";
                     break;
@@ -129,6 +135,9 @@ namespace NetLab.Controllers
                     break;
                 case 13:
                     ViewBag.Examen = "CUANTIFICACIÓN DE CARGA VIRAL VIH-1 MEDIANTE PCR EN TIEMPO REAL - PLATAFORMA DE COBAS 6800";
+                    break;
+                case 130:
+                    ViewBag.Examen = "CUANTIFICACIÓN DE CARGA VIRAL VIH-1 MEDIANTE PCR EN TIEMPO REAL - PLATAFORMA DE COBAS 5800";
                     break;
                 case 14:
                     ViewBag.Examen = "RECUENTO DE LINFOCITOS T CD4,CD8,CD3";

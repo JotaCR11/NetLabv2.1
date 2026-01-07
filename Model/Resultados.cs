@@ -285,7 +285,7 @@ namespace Model
     public class PacienteMuestraVIH
     {
         public string codigoMuestra { get; set; }
-        public string codigoOrden { get; set; }
+        public string codigOrden { get; set; }
         public string fechaObtencion { get; set; }
         public string idExamen { get; set; }
         public string descripcionExamen { get; set; }
@@ -298,18 +298,26 @@ namespace Model
             resultado = new List<datoResultadoVIH>();
         }
     }
-
+    [Serializable]
+    public class ResultadoGeneralDPVIH
+    {
+        public List<ResultadoPacienteVIH> pacienteResultados { get; set; }
+        public Error validacion { get; set; }
+        public ResultadoGeneralDPVIH()
+        {
+            pacienteResultados = new List<ResultadoPacienteVIH>();
+            validacion = new Error();
+        }
+    }
     [Serializable]
     public class ResultadoPacienteVIH
     {
         public PacienteResultado paciente { get; set; }
         public List<PacienteMuestraVIH> resultadoExamen { get; set; }
-        public Error validacion { get; set; }
         public ResultadoPacienteVIH()
         {
             paciente = new PacienteResultado();
             resultadoExamen = new List<PacienteMuestraVIH>();
-            validacion = new Error();
         }
     }
     [Serializable]
@@ -388,6 +396,7 @@ namespace Model
         public string Num_solicitud { get; set; }
         public Guid IdPaciente { get; set; }
         public string num_doc_solicitante { get; set; }
+        public float Time { get; set; }
 
     }
     [Serializable]

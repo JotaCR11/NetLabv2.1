@@ -66,7 +66,6 @@ namespace NetLab.Controllers
         /// <param name="idLaboratorio"></param>
         /// <param name="idexamen"></param>
         /// <returns></returns>
-
         private string GenerarCodigoValidacionQR(string idexamen, OrdenResultado ordenResultado, MuestraResultado muestra, List<ExamenResultadoDetalle> examenlist)
         {
             //agregar en web.config
@@ -286,20 +285,6 @@ namespace NetLab.Controllers
                 //    var muestra = muestras.First();
                 //    qrbase64 = GenerarCodigoValidacionQR(idOrdenExamen, ordenResultado, muestra, examenes);
                 //}
-
-                string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
-                lineacorte = string.Format(" - footer: {0} - ", footer);
-                string customSwitches = string.Format("--print-media-type " +
-                                                      "--header-spacing \"0\" " +
-                                                      "--footer-html \"{0}\" " +
-                                                      "--footer-spacing \"10\" " +
-                                                      "--footer-line  " +
-                                                      "--footer-font-size \"10\" ", footer);
-
-                var control = examenes.Where(x => x.idExamen.ToString().ToUpper() == idhla || x.idExamen.ToString().ToUpper() == idGenoIntegresa ||
-                                             x.idExamen.ToString().ToUpper() == idexamengeno || x.idExamen.ToString().ToUpper() == idTropismo).ToList();
-                ordenResultado.control = (control.Count > 0) ? 1 : 0;
-
                 var model = new ReporteResultadoViewModels
                 {
                     Orden = ordenResultado,
@@ -309,7 +294,129 @@ namespace NetLab.Controllers
                     CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento,
                     QRValidacion = qrbase64
                 };
+                // 1. Ruta del archivo plantilla
+                string templatePath = Server.MapPath("~/Views/ReporteResultados/PrintHeader.html");
 
+                // 2. Leer el contenido HTML del archivo
+                string htmlHeader = System.IO.File.ReadAllText(templatePath);
+
+                // 3. Reemplazar el placeholder por el dato real
+                #region ValidacionPlaceholder
+
+
+                if (model.Orden.Inacal == 1 && model.Examenes[0].Inacal == 1)
+                {
+
+                    string imagePath = HostingEnvironment.MapPath("~/img/LogoInacal.jpg");
+                    byte[] imageBytes = System.IO.File.ReadAllBytes(imagePath);
+                    string base64Image = Convert.ToBase64String(imageBytes);
+                    htmlHeader = htmlHeader.Replace("{{#inacal}}", "").Replace("{{/inacal}}", "");
+                    htmlHeader = htmlHeader.Replace("{{logoInacal}}", $"data:image/jpeg;base64,{base64Image}");
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#inacal}}.*?{{/inacal}}", "", RegexOptions.Singleline);
+                }
+
+                // Logo Regional
+                if (model.Laboratorio.LogoRegional != null)
+                    htmlHeader = htmlHeader.Replace("{{#logoRegional}}", "").Replace("{{/logoRegional}}", "")
+                                           .Replace("{{logoRegional}}", string.Format("data:image/png;base64,{0}", Convert.ToBase64String(laboratorioUsuario.LogoRegional)));
+                else
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#logoRegional}}.*?{{/logoRegional}}", "", RegexOptions.Singleline);
+
+                // Logo Institucional
+                if (model.Laboratorio.Logo != null)
+                    htmlHeader = htmlHeader.Replace("{{#logoInstitucional}}", "").Replace("{{/logoInstitucional}}", "")
+                                           .Replace("{{logoInstitucional}}", string.Format("data:image/png;base64,{0}", Convert.ToBase64String(laboratorioUsuario.Logo)));
+                else
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#logoInstitucional}}.*?{{/logoInstitucional}}", "", RegexOptions.Singleline);
+
+                // Gobierno Regional
+                if (model.Laboratorio.CodigoInstitucion == 12 && model.Laboratorio.UbigeoLaboratorio != null)
+                {
+                    htmlHeader = htmlHeader.Replace("{{#gobiernoRegional}}", "").Replace("{{/gobiernoRegional}}", "")
+                                           .Replace("{{departamento}}", model.Laboratorio.UbigeoLaboratorio.Departamento.ToUpper());
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#gobiernoRegional}}.*?{{/gobiernoRegional}}", "", RegexOptions.Singleline);
+                }
+
+                // Institución INS
+                if (model.Laboratorio.CodigoInstitucion == 20)
+                {
+                    htmlHeader = htmlHeader.Replace("{{#institucionINS}}", "").Replace("{{/institucionINS}}", "")
+                                           .Replace("{{nombreInstitucion}}", model.Laboratorio.nombreInstitucion);
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#institucionINS}}.*?{{/institucionINS}}", "", RegexOptions.Singleline);
+                }
+
+                // DISA (no INS)
+                if (model.Laboratorio.CodigoInstitucion != 20)
+                {
+                    htmlHeader = htmlHeader.Replace("{{#noINS}}", "").Replace("{{/noINS}}", "")
+                                           .Replace("{{nombreDisa}}", model.Laboratorio.nombreDisa);
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#noINS}}.*?{{/noINS}}", "", RegexOptions.Singleline);
+                }
+
+                // Centro Nacional
+                if (model.Laboratorio.CodigoInstitucion == 20)
+                    htmlHeader = htmlHeader.Replace("{{#centroNacional}}", "").Replace("{{/centroNacional}}", "");
+                else
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#centroNacional}}.*?{{/centroNacional}}", "", RegexOptions.Singleline);
+
+                // Red de Salud
+                if (!string.IsNullOrEmpty(model.Laboratorio.nombreRed) && model.Laboratorio.IdRed != "0 ")
+                {
+                    htmlHeader = htmlHeader.Replace("{{#nombreRed}}", "").Replace("{{/nombreRed}}", "")
+                                           .Replace("{{nombreRed}}", model.Laboratorio.nombreRed);
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#espacioVacioRed}}.*?{{/espacioVacioRed}}", "", RegexOptions.Singleline);
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#nombreRed}}.*?{{/nombreRed}}", "", RegexOptions.Singleline);
+                    htmlHeader = htmlHeader.Replace("{{#espacioVacioRed}}", "").Replace("{{/espacioVacioRed}}", "");
+                }
+
+                // Nombre del laboratorio
+                htmlHeader = htmlHeader.Replace("{{nombreLaboratorio}}", model.Laboratorio.Nombre);
+
+                // UNILABS
+                if (model.Laboratorio.CodigoUnico == "00018522" && model.Laboratorio.Estado == 0)
+                    htmlHeader = htmlHeader.Replace("{{#unilabs}}", "").Replace("{{/unilabs}}", "");
+                else
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#unilabs}}.*?{{/unilabs}}", "", RegexOptions.Singleline);
+
+                // Número de informe
+                htmlHeader = htmlHeader.Replace("{{numeroInforme}}", Convert.ToString(model.Orden.NumeroInforme));
+                #endregion
+
+                // 4. Guardar el nuevo HTML en una ruta temporal
+                string tempHeaderPath = Server.MapPath("~/Temp/TempHeader.html"); // Asegúrate que esta carpeta exista y tenga permisos
+                System.IO.File.WriteAllText(tempHeaderPath, htmlHeader);
+
+                // 5. Ruta del footer 
+                string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");//Path of PrintFooter.html File"/ReporteResultados/PrintHeader.html?" + PrintCabeceraEESS + PrintCabeceraPaciente
+
+                // 6. Crear las opciones personalizadas para Rotativa
+                string customSwitches = string.Format(
+                                      "--header-html \"{0}\" " +
+                                      "--header-spacing \"5\" " +
+                                      "--footer-html \"{1}\" " +
+                                      "--footer-spacing \"10\" " +
+                                      "--footer-line " +
+                                      "--footer-font-size \"10\" ",
+                                      tempHeaderPath, footer);
+
+                var control = examenes.Where(x => x.idExamen.ToString().ToUpper() == idhla || x.idExamen.ToString().ToUpper() == idGenoIntegresa ||
+                                             x.idExamen.ToString().ToUpper() == idexamengeno || x.idExamen.ToString().ToUpper() == idTropismo).ToList();
+                ordenResultado.control = (control.Count > 0) ? 1 : 0;
 
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
 
@@ -327,12 +434,15 @@ namespace NetLab.Controllers
                 ViewBag.idhla = idhla;
                 ViewBag.Secuenciacion = examenes.Where(x => x.idExamen.ToString().ToUpper() == idSecuenciacionGenomica).Count();
 
+                var marginTopHeader = (model.Orden.Inacal == 1 && model.Examenes[0].Inacal == 1) ? 75 : 45;
+
+                // 7. Ejecutar Rotativa
                 return new ViewAsPdf(vista, model)
                 {
                     FileName = "Reporte-" + model.Orden.codigoOrden + ".pdf",
                     PageSize = Size.A4,
                     PageOrientation = Orientation.Portrait,
-                    PageMargins = new Margins(10, 10, 30, 10),
+                    PageMargins = new Margins(marginTopHeader, 10, 30, 10), // 1er valor es el alto de la cabeceera y debe ser variable segun si hay valor en inacal
                     CustomSwitches = customSwitches
                 };
 

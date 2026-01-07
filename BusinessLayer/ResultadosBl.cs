@@ -384,15 +384,15 @@ namespace BusinessLayer
             }
         }
 
-        public ResultadoPacienteVIH ResultadoPacienteDPVIH(Guid idOrdenExamen)
+        public ResultadoGeneralDPVIH ResultadoPacienteDPVIH(Guid idOrdenExamen)
         {
-            var resultado = new ResultadoPacienteVIH();
+            var resultado = new ResultadoGeneralDPVIH();
+                    var xmuestraPaciente = new ResultadoPacienteVIH();
             try
             {
                 using (var dal = new ResultadosDal())
                 {
                     var ListaTotal = dal.ResultadoPacienteDPVIH(idOrdenExamen);
-                    var xmuestraPaciente = new ResultadoPacienteVIH();
                     if (ListaTotal.Count() > 0)
                     {
                         ListaTotal.ForEach(x =>
@@ -406,23 +406,33 @@ namespace BusinessLayer
                                 fechaDefuncion = "",
                                 etnia = x.etnia
                             };
-                            ls.Add(new datoResultadoVIH() { codigo = "resultado_general", valor = x.Resultado });
-                            ls.Add(new datoResultadoVIH() { codigo = "cd3", valor = x.cd3 });
-                            ls.Add(new datoResultadoVIH() { codigo = "cd4", valor = x.cd4 });
-                            ls.Add(new datoResultadoVIH() { codigo = "cd8", valor = x.cd8 });
-                            ls.Add(new datoResultadoVIH() { codigo = "log", valor = x.loga });
-                            ls.Add(new datoResultadoVIH() { codigo = "carga_arn", valor = x.copias_arn });
-                            ls.Add(new datoResultadoVIH() { codigo = "cd4_cd3", valor = x.cd4_cd3 });
-                            ls.Add(new datoResultadoVIH() { codigo = "cd4_cd8", valor = x.cd4_cd8 });
-                            ls.Add(new datoResultadoVIH() { codigo = "cd8_cd3", valor = x.cd8_cd3 });
-                            ls.Add(new datoResultadoVIH() { codigo = "unidades internacionales", valor = x.UnidadesInternacionales });
+                            if (!string.IsNullOrWhiteSpace(x.Resultado))                            
+                                ls.Add(new datoResultadoVIH() { codigo = "resultado_general", valor = x.Resultado });
+                            if (!string.IsNullOrWhiteSpace(x.cd3))
+                                ls.Add(new datoResultadoVIH() { codigo = "cd3", valor = x.cd3 });
+                            if (!string.IsNullOrWhiteSpace(x.cd4))
+                                ls.Add(new datoResultadoVIH() { codigo = "cd4", valor = x.cd4 });
+                            if (!string.IsNullOrWhiteSpace(x.cd8))
+                                ls.Add(new datoResultadoVIH() { codigo = "cd8", valor = x.cd8 });
+                            if (!string.IsNullOrWhiteSpace(x.loga))
+                                ls.Add(new datoResultadoVIH() { codigo = "log", valor = x.loga });
+                            if (!string.IsNullOrWhiteSpace(x.copias_arn))
+                                ls.Add(new datoResultadoVIH() { codigo = "carga_arn", valor = x.copias_arn });
+                            if (!string.IsNullOrWhiteSpace(x.cd4_cd3))
+                                ls.Add(new datoResultadoVIH() { codigo = "cd4_cd3", valor = x.cd4_cd3 });
+                            if (!string.IsNullOrWhiteSpace(x.cd4_cd8))
+                                ls.Add(new datoResultadoVIH() { codigo = "cd4_cd8", valor = x.cd4_cd8 });
+                            if (!string.IsNullOrWhiteSpace(x.cd8_cd3))
+                                ls.Add(new datoResultadoVIH() { codigo = "cd8_cd3", valor = x.cd8_cd3 });
+                            if (!string.IsNullOrWhiteSpace(x.UnidadesInternacionales))
+                                ls.Add(new datoResultadoVIH() { codigo = "unidades internacionales", valor = x.UnidadesInternacionales });
 
                             xmuestraPaciente.paciente = paciente;
 
                             xmuestraPaciente.resultadoExamen.Add(new PacienteMuestraVIH
                             {
                                 codigoMuestra = x.codificacion,
-                                codigoOrden = x.codigoOrden,
+                                codigOrden = x.codigoOrden,
                                 fechaObtencion = x.fechaObtencion,
                                 idExamen = x.idExamen,
                                 descripcionExamen = x.nombreExamen,
@@ -432,7 +442,9 @@ namespace BusinessLayer
                                 resultado = ls
                             });
                         });
-                        return xmuestraPaciente;
+                        resultado.pacienteResultados.Add(xmuestraPaciente);
+
+                        return resultado;
                     }
                     else
                     {

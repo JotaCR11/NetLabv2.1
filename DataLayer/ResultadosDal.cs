@@ -532,6 +532,7 @@ namespace DataLayer
                 InputParameterAdd.Varchar(objCommand, "NroDocSolicitante", oTramaLog.num_doc_solicitante);
                 InputParameterAdd.Guid(objCommand, "IdPaciente", oTramaLog.IdPaciente);
                 InputParameterAdd.Varchar(objCommand, "CodigoOrden", oTramaLog.CodigoOrden == null ? "0" : oTramaLog.CodigoOrden);
+                InputParameterAdd.BigInt(objCommand, "Time", Convert.ToInt64(oTramaLog.Time));
                 ExecuteNonQuery(objCommand);
             }
             catch (Exception ex)
@@ -611,6 +612,7 @@ namespace DataLayer
                     codigoOrden = Converter.GetString(row, "codigoOrden"),
                     uuid = Converter.GetString(row, "uuid"),
                     etnia = Converter.GetString(row, "etnia"),
+                    codificacion = Converter.GetString(row, "codificacion"),
                     idExamen = Converter.GetString(row, "idExamen"),
                     nombreExamen = Converter.GetString(row, "nombreExamen"),
                     EESSOrigen = Converter.GetString(row, "EESSOrigen"),
@@ -625,7 +627,7 @@ namespace DataLayer
                     cd8_cd3 = Converter.GetString(row, "cd8_cd3"),
                     copias_arn = Converter.GetString(row, "copias_arn"),
                     loga = Converter.GetString(row, "loga"),
-                    UnidadesInternacionales = Converter.GetString(row, "UnidadesInternacionales"),
+                    UnidadesInternacionales = Converter.GetString(row, "UnidadesInternacionales ARN (UI/mL)"),
                     Resultado = Converter.GetString(row, "Resultado"),
                 };
 

@@ -207,34 +207,34 @@
 
         $(document).ready(function () {
             debugger;
-            //var myDate = new Date();
-            //var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
-            //var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
-            //var anio = myDate.getFullYear();
+            var myDate = new Date();
+            var dia = (myDate.getDate() >= 10) ? myDate.getDate() : "0" + myDate.getDate();
+            var mes = ((myDate.getMonth() + 1) >= 10) ? (myDate.getMonth() + 1) : "0" + (myDate.getMonth() + 1);
+            var anio = myDate.getFullYear();
 
-            //if ($("#datepickerDesde2").val() == "") {
-            //    var modDateYesterday = new Date(myDate - 86400000);
-            //    var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
-            //    var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
-            //    var anioY = modDateYesterday.getFullYear();
-            //    $("#datepickerDesde2").val(diaY + "/" + mesY + "/" + anioY);
-            //    $("#datepickerHasta2").val(dia + "/" + mes + "/" + anio);
-            //}
             if ($("#datepickerDesde2").val() == "") {
-                $("#datepickerDesde2").val("30/12/2024");
-                $("#datepickerHasta2").val("31/12/2024");
+                var modDateYesterday = new Date(myDate - 86400000);
+                var diaY = (modDateYesterday.getDate() >= 10) ? modDateYesterday.getDate() : "0" + modDateYesterday.getDate();
+                var mesY = ((modDateYesterday.getMonth() + 1) >= 10) ? (modDateYesterday.getMonth() + 1) : "0" + (modDateYesterday.getMonth() + 1);
+                var anioY = modDateYesterday.getFullYear();
+                $("#datepickerDesde2").val(diaY + "/" + mesY + "/" + anioY);
+                $("#datepickerHasta2").val(dia + "/" + mes + "/" + anio);
             }
+            //if ($("#datepickerDesde2").val() == "") {
+            //    $("#datepickerDesde2").val("30/12/2024");
+            //    $("#datepickerHasta2").val("31/12/2024");
+            //}
 
             $("#datepickerDesde2").kendoDatePicker({
                 culture: "es-PE",
                 min: "01/01/2022",
-                max: "12/31/2024"
+                max: mes + "/" + dia + "/" + anio
 
             });
             $("#datepickerHasta2").kendoDatePicker({
                 culture: "es-PE",
                 min: "01/01/2022",
-                max: "12/31/2024"
+                max: mes + "/" + dia + "/" + anio
             });
 
             $("#datepickerDesde2").attr("readonly", true);

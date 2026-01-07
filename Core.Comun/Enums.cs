@@ -37,7 +37,18 @@ namespace Core.Comun
             W,
             X,
             Y,
-            Z
+            Z,
+            AA,
+            AB,
+            AC,
+            AD,
+            AE,
+            AF,
+            AG,
+            AH,
+            AI,
+            AJ,
+            AK
         }
 
         public enum EstadoEvaluacion
