@@ -14,9 +14,9 @@ namespace NetLab.Helpers
 {
     public class FileServer
     {
-        private static string userName = ConfigurationManager.AppSettings["usuario"];
-        private static string password = ConfigurationManager.AppSettings["password"];
-        private static string dominio = ConfigurationManager.AppSettings["dominio"];
+        private static string userName = "jmuga";
+        private static string password = "$Ñ@cc3S02026.";
+        private static string dominio = "INSTITUTO";
         public string rutaPEED = @"\\192.168.128.181\reposit\Reposit\PEED MALARIA CERTIFICADOS\Resultados Anteriores PEEC MALARIA\";
 
 
