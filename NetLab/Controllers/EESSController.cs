@@ -32,9 +32,9 @@ namespace NetLab.Controllers
         private readonly IExamenBl _examenBl;
         private readonly ILaboratorioExamenBl _laboratorioExamenBl;
         private readonly ILaboratorioConverter _laboratorioConverter;
-        string userName = ConfigurationManager.AppSettings["usuario"];
-        string password = ConfigurationManager.AppSettings["password"];
-        string dominio = ConfigurationManager.AppSettings["dominio"];
+        string userName = new Helpers.FileServer().ObtenerUsuario().userName;
+        string password = new Helpers.FileServer().ObtenerUsuario().password;
+        string dominio = new Helpers.FileServer().ObtenerUsuario().dominio;
 
         public EESSController(ILaboratorioBl laboratorioBl, ILaboratorioExamenBl laboratorioExamenBl, ILaboratorioConverter laboratorioConverter, IExamenBl examenBl)
         {

@@ -23,9 +23,9 @@ namespace NetLab.Controllers
     public class GestionPersonalController : ParentController
     {
         private readonly GestionPersonalBl _GestionPersonalBl;
-        string userName = ConfigurationManager.AppSettings["usuario"];
-        string password = ConfigurationManager.AppSettings["password"];
-        string dominio = ConfigurationManager.AppSettings["dominio"];
+        string userName = new Helpers.FileServer().ObtenerUsuario().userName;
+        string password = new Helpers.FileServer().ObtenerUsuario().password;
+        string dominio = new Helpers.FileServer().ObtenerUsuario().dominio;
         public GestionPersonalController(GestionPersonalBl gestionPersonalBl)
         {
             _GestionPersonalBl = gestionPersonalBl;

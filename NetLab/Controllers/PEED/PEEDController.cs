@@ -33,9 +33,10 @@ namespace NetLab.Controllers
     public class PEEDController : ParentController
     {
         private IRepositorioPEED _repoPEED;
-        string userName = ConfigurationManager.AppSettings["usuario"];
-        string password = ConfigurationManager.AppSettings["password"];
-        string dominio = ConfigurationManager.AppSettings["dominio"];
+        Helpers.FileServer fileServer = new Helpers.FileServer();
+        string userName = new Helpers.FileServer().ObtenerUsuario().userName;
+        string password = new Helpers.FileServer().ObtenerUsuario().password;
+        string dominio = new Helpers.FileServer().ObtenerUsuario().dominio;
         //    static string[] colores = new string[] {
         //    "FF0000", "00FF00", "0000FF", "FFFF00", "FF00FF", "00FFFF", "000000",
         //    "800000", "008000", "000080", "808000", "800080", "008080", "808080",
