@@ -14,11 +14,27 @@ namespace NetLab.Helpers
 {
     public class FileServer
     {
-        private static string userName = "jmuga";
-        private static string password = "$Ñ@cc3S02026.";
-        private static string dominio = "INSTITUTO";
+        private string userName = "jmuga";
+        private string password = "$Ñ@cc3S02026.";
+        private string dominio = "INSTITUTO";
         public string rutaPEED = @"\\192.168.128.181\reposit\Reposit\PEED MALARIA CERTIFICADOS\Resultados Anteriores PEEC MALARIA\";
 
+        public class UserFile
+        {
+            public string userName { get; set; }
+            public string password { get; set; }
+            public string dominio { get; set; }
+        }
+
+        public UserFile ObtenerUsuario()
+        {
+            return new UserFile()
+            {
+                userName = "jmuga",
+                password = "$Ñ@cc3S02026.",
+                dominio = "INSTITUTO"
+            };
+        }
 
         public bool ExisteFicha(string ficha)
         {
