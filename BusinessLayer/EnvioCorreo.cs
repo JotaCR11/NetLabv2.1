@@ -21,9 +21,11 @@ namespace BusinessLayer
                 MailMessage msg = new MailMessage();
                 List<MailAddress> bcc = new List<MailAddress>();
                 string correo, contraseña, server;
-                correo = ConfigurationManager.AppSettings["Correo"];//"soportenetlabv2@gmail.com";//"netlab@ins.gob.pe";//WebConfigurationManager.AppSettings["Correo"];
-                contraseña = ConfigurationManager.AppSettings["Cclave"];//"s0p0rt3NetL@v2";// WebConfigurationManager.AppSettings["Cclave"];
-                server = ConfigurationManager.AppSettings["ServidorCorreo"];//"smtp.gmail.com";// WebConfigurationManager.AppSettings["ServidorCorreo"];
+                correo = "avisosinformaticos@ins.gob.pe";
+                //ConfigurationManager.AppSettings["Correo"];
+                contraseña = "N3tL@v#S3gUR1d@d";
+                server = "mailserver.ins.gob.pe";
+
                 msg.From = new System.Net.Mail.MailAddress(correo);
                 //if (Destinatario == "")
                 //{
@@ -70,9 +72,10 @@ namespace BusinessLayer
             {
                 var message = new MailMessage();
                 string correo, contraseña, server;
-                correo = ConfigurationManager.AppSettings["Correo"];
-                contraseña = ConfigurationManager.AppSettings["Cclave"];
-                server = ConfigurationManager.AppSettings["ServidorCorreo"];
+                correo = "avisosinformaticos@ins.gob.pe";
+                    //ConfigurationManager.AppSettings["Correo"];
+                contraseña = "N3tL@v#S3gUR1d@d";
+                server = "mailserver.ins.gob.pe";
                 message.From = new System.Net.Mail.MailAddress(correo);
                 message.To.Add(toEmailAddress);
                 message.CC.Add(CC);
