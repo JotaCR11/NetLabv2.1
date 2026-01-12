@@ -23,7 +23,7 @@ namespace BusinessLayer
                 string correo, contraseña, server;
                 correo = "avisosinformaticos@ins.gob.pe";
                 //ConfigurationManager.AppSettings["Correo"];
-                contraseña = "N3tL@b#S3gUR1d@d!2026*Xq9$FvR&KpZ^mA";
+                contraseña = "N3tL@v#S3gUR1d@d";
                 server = "mailserver.ins.gob.pe";
 
                 msg.From = new System.Net.Mail.MailAddress(correo);
