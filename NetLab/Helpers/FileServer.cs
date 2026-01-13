@@ -15,7 +15,7 @@ namespace NetLab.Helpers
     public class FileServer
     {
         private string userName = "jmuga";
-        private string password = "$Ñ@cc3S02026.";
+        private string password = "@cc3s02026.";
         private string dominio = "INSTITUTO";
         public string rutaPEED = @"\\192.168.128.181\reposit\Reposit\PEED MALARIA CERTIFICADOS\Resultados Anteriores PEEC MALARIA\";
 
