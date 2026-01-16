@@ -47,7 +47,9 @@ namespace DataLayer
                 IdAnalitoOpcionParent = Converter.GetString(row, "idOpcionParent"),
                 Orden = Converter.GetInt(row, "ordenOpcR"),
                 Tipo = Converter.GetInt(row, "tipo"),
-                Estado = Converter.GetInt(row, "estado")
+                Estado = Converter.GetInt(row, "estado"),
+                visible = Converter.GetBool(row, "visible"),
+                obligatorio = Converter.GetInt(row, "obligatorio")
             };
         }
         /// <summary>
@@ -77,7 +79,9 @@ namespace DataLayer
                     Estado = Converter.GetInt(row, "estado"),
                     IdAnalitoOpcionParent = Converter.GetString(row, "idOpcionParent"),
                     Tipo = Converter.GetInt(row,"tipo"),
-                    Plataforma = Converter.GetString(row, "Platafroma")
+                    Plataforma = Converter.GetString(row, "Platafroma"),
+                    visible = Converter.GetBool(row, "visible"),
+                    obligatorio = Converter.GetInt(row, "obligatorio")
                 };
                 analito.TipoRespuesta = new ListaDetalle();
                 analito.TipoRespuesta.IdDetalleLista = analito.Tipo;
@@ -106,6 +110,8 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idTipo", opcion.Tipo);
             InputParameterAdd.Int(objCommand, "idUsuarioRegistro", opcion.IdUsuarioRegistro);
             InputParameterAdd.Varchar(objCommand, "plataforma", opcion.Plataforma);
+            InputParameterAdd.Bit(objCommand, "visible", opcion.visible);
+            InputParameterAdd.Int(objCommand, "obligatorio", opcion.obligatorio);
 
             ExecuteNonQuery(objCommand);
         }
@@ -131,6 +137,8 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "idopcionParent", opcion.IdAnalitoOpcionParent);
             InputParameterAdd.Int(objCommand, "idTipo", opcion.Tipo);
             InputParameterAdd.Varchar(objCommand, "plataforma", opcion.Plataforma);
+            InputParameterAdd.Bit(objCommand, "visible", opcion.visible);
+            InputParameterAdd.Int(objCommand, "obligatorio", opcion.obligatorio);
             ExecuteNonQuery(objCommand);
         }
 

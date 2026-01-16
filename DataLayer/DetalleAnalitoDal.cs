@@ -138,7 +138,8 @@ namespace DataLayer
                         IdOrdenResultadoAnalito = _IdOrdenResultadoAnalito,
                         IdOrdenExamen = idOrdenExamen,
                         visible = Converter.GetBool(row, "visible"),
-                        estadoOpcionResultado = Converter.GetInt(row, "estado")
+                        estadoOpcionResultado = Converter.GetInt(row, "estado"),
+                        obligatorio = Converter.GetInt(row, "obligatorio")
                     }).ToList();
         }
         /// <summary>
@@ -169,7 +170,8 @@ namespace DataLayer
                         Tipo = Converter.GetInt(dr, "tipo"),
                         idAnalitoCabeceraVariable = Converter.GetInt(dr, "idAnalitoCabeceraVariable"),
                         visible = Converter.GetBool(dr, "visible"),
-                        Unidad = Converter.GetString(dr,"Unidad")
+                        Unidad = Converter.GetString(dr,"Unidad"),
+                        obligatorio = Converter.GetInt(dr, "obligatorio")
                     }).ToList();
                 }
 

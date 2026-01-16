@@ -632,7 +632,9 @@ namespace NetLab.Controllers
                     IdUsuarioRegistro = Logueado.idUsuario,
                     IdAnalitoOpcionParent = IdOpcionParent,
                     Tipo = model.Opcion.Tipo,
-                    Plataforma = (model.Opcion.idPlataforma == null)? "0": string.Join(",", model.Opcion.idPlataforma)
+                    Plataforma = (model.Opcion.idPlataforma == null)? "0": string.Join(",", model.Opcion.idPlataforma),
+                    visible = model.Opcion.visible,
+                    obligatorio = model.Opcion.obligatorio
                 };
 
                 _analitoBl.RegistrarOpcion(Opcion);
