@@ -242,7 +242,8 @@ function crearVista(rpta) {
         contenido += "</table>";
         contenido += "</br>";
     }
-
+    console.log(contenido);
+    debugger;
     document.getElementById("divDetalle").innerHTML = contenido;
 
     if (camposHijos.length > 0) {

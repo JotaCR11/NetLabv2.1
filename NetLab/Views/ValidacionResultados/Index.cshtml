@@ -260,11 +260,12 @@
                                         {
                                             <button type="button" class="btn btn-danger"
                                                     onclick="RechazaResultadoInvalido('@item.idOrdenExamen')">
-                                                Rechazar el resultado</button>
+                                                Rechazar el resultado
+                                            </button>
                                             <div>&emsp;</div>
                                             <div class="IconQuestion">
                                                 <a href="~/Documentos/INSTRUCTIVO GENEXPERT.pdf" target="_blank"><img src="~/img/001_76.png" title="Clic aquí para decargar instructivo" /></a>
-                                            </div>  
+                                            </div>
 
 
                                         }
@@ -360,54 +361,37 @@
                                     </button>
                                 </td>
                                 <td>
-                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 0 && item.ModificaResultado == 0 && !Model.Any(x => x.idOrden == item.idOrden && x.ModificaEESSOrigen > 0))
+                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 0 && !Model.Any(x => x.idOrden == item.idOrden && x.TipoSolicitudEdicion == 1))
                                     {
-                                        @*@Html.ActionLink("Solicita Cambio de Resultado", "SolicitaAUVerificador", new { id = item.idOrdenExamen, estatusSol = 1 }, new { @class = "btn btn-warning confirmDialog", id = item.idOrden })*@
                                         <button type="button" class="btn btn-warning" onclick="SolicitarLiberacionResultado('@item.idOrdenExamen')">
                                             Solicitud de Cambio
                                         </button>
                                     }
 
-                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 1)
+                                    @if (item.EXISTE_VALIDADO == 1 && Model.Any(x => x.idOrden == item.idOrden && x.TipoSolicitudEdicion == 1 && x.SOLICITA_INGRESO == 1))
                                     {
-
                                         <a href="#" class="btn btn-danger" onclick="SolicitudPendiente();">Autorizacion Pendiente</a>
                                     }
 
-                                    @if (item.EXISTE_VALIDADO == 1 && item.ModificaResultado == 2)
+                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 2)
                                     {
-                                        @Html.ActionLink("Editar Resultado", "SeleccionarAPVerificador", new { id = item.idOrdenExamen }, new { @class = "btn btn-success btn-block ingresarResultados", id = "lnkIR_" + item.idOrden, item.idOrden })
-                                    }
-                                    @if (item.ModificaEESSOrigen == 1)
-                                    {
-                                        @Html.ActionLink("Editar EESS Origen", "EditarEESSOrigen", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen }, new { @class = "btn btn-info btn-block btneditareessorigen" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
-                                    }
-
-                                    @if (item.ModificaPaciente == 3)
-                                    {
-                                        @Html.ActionLink("Editar Paciente", "EditarPaciente", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 3, idOrdenResultadoAnalito = item.idOrdenResultadoAnalito }, new { @class = "btn btn-info btn-block btneditarPaciente" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
-                                    }
-                                    @if (item.ModificaFechaNacimiento == 4)
-                                    {
-                                        @Html.ActionLink("Editar Fecha Nacimiento", "EditarFechaNacimiento", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 4 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
-                                    }
-                                    @if (item.ModificaTipoMuestra == 5)
-                                    {
-                                        @Html.ActionLink("Editar Tipo Muestra", "EditarTipoMuestra", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 5 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
-                                    }
-                                    @if (item.ModificaFechaMuestra == 6)
-                                    {
-                                        @Html.ActionLink("Editar Fecha de Muestra", "EditarFechaMuestra", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 6 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
-                                    }
-                                    @if (item.ModificaFechaRecepcionRom == 7)
-                                    {
-                                        @Html.ActionLink("Editar Fecha Recepción Rom", "EditarFechaRecepcionRom", new { idOrden = item.idOrden, idOrdenExamen = item.idOrdenExamen, tipo = 7 }, new { @class = "btn btn-info btn-block btneditarPaciente" })
-                                        @*<button type="button" id="btneditareessorigen" class="btn btn-info btn-block btneditareessorigen" data-idorden="@item.idOrden">Editar EESS Origen</button>*@
+                                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#miModalAcordeon" 
+                                                onclick="EditarOrdenLiberado
+    (
+                                                            '@item.idOrden',
+                                                            '@item.idOrdenExamen',
+                                                            '@item.ModificaEESSOrigen',
+                                                            '@item.ModificaResultado',
+                                                            '@item.ModificaPaciente',
+                                                            '@item.ModificaTipoMuestra',
+                                                            '@item.ModificaExamen',
+                                                            '@item.ModificaFechaMuestra',
+                                                            '@item.ModificaFechaRecepcionRom',
+                                                            '@item.ModificaMotivo',
+                                                            '@item.ModificaSolicitante'
+                                                        )" >
+                                            Editar Orden
+                                        </button>
                                     }
                                 </td>
                                 <td>
@@ -505,6 +489,27 @@ else
         </div>
     </div>
 </div>
+
+
+<div class="modal Fullerscreen-modal fade" id="miModalAcordeon" tabindex="-1" role="dialog" aria-labelledby="miModalAcordeonLabel" aria-hidden="true">
+    <div class="modal-dialog" style="width:100%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="miModalAcordeonLabel">Edición de Orden</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="contenidoModal">
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <div id="dialog-edit" style="display: none;">
 
@@ -654,6 +659,77 @@ else
                 }
             });
         }
+
+        function EditarOrdenLiberado(idOrden, idOrdenExamen, ModificaEESSOrigen, ModificaResultado, ModificaPaciente, ModificaTipoMuestra,
+            ModificaExamen, ModificaFechaMuestra, ModificaFechaRecepcionRom, ModificaMotivo, ModificaSolicitante) {
+            //var tipoEdicion = [
+            //    { Motivo: 'ModificaEESSOrigen', valor: ModificaEESSOrigen },
+            //    { Motivo: 'ModificaResultado', valor: ModificaResultado },
+            //    { Motivo: 'ModificaPaciente', valor: ModificaPaciente },
+            //    { Motivo: 'ModificaTipoMuestra', valor: ModificaTipoMuestra },
+            //    { Motivo: 'ModificaExamen', valor: ModificaExamen },
+            //    { Motivo: 'ModificaFechaMuestra', valor: ModificaFechaMuestra },
+            //    { Motivo: 'ModificaFechaRecepcionRom', valor: ModificaFechaRecepcionRom },
+            //    { Motivo: 'ModificaMotivo', valor: ModificaMotivo },
+            //    { Motivo: 'ModificaSolicitante', valor: ModificaSolicitante }
+            //]
+            var tipoEdicion = [ModificaEESSOrigen, ModificaResultado, ModificaPaciente, ModificaTipoMuestra,
+                ModificaExamen, ModificaFechaMuestra, ModificaFechaRecepcionRom, ModificaMotivo, ModificaSolicitante]
+
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: URL_BASE + "ValidacionResultados/Editar",
+                data: {
+                    idOrden: idOrden,
+                    idOrdenExamen: idOrdenExamen,
+                    tipoEdicion: tipoEdicion
+                    //ModificaEESSOrigen: ModificaEESSOrigen,
+                    //ModificaResultado: ModificaResultado,
+                    //ModificaPaciente: ModificaPaciente,
+                    //ModificaTipoMuestra: ModificaTipoMuestra,
+                    //ModificaExamen: ModificaExamen,
+                    //ModificaFechaMuestra: ModificaFechaMuestra,
+                    //ModificaFechaRecepcionRom: ModificaFechaRecepcionRom,
+                    //ModificaMotivo: ModificaMotivo,
+                    //ModificaSolicitante: ModificaSolicitante
+                },
+                success: function (result) {
+                    //if (ModificaEESSOrigen > 0) {
+                    //    $('#dvEditEstOrigen').html(result);
+                    //}
+                    //if (ModificaResultado > 0) {
+                    //    $('#dvEditResultado').html(result);
+                    //}
+                    //if (ModificaPaciente > 0) {
+                    //    $('#dvEditPaciente').html(result);
+                    //}
+                    //if (ModificaTipoMuestra > 0) {
+                    //    $('#dvEditTipoMuestra').html(result);
+                    //}
+                    //if (ModificaExamen > 0) {
+                    //    $('#dvEditExamen').html(result);
+                    //}
+                    //if (ModificaFechaMuestra > 0) {
+                    //    $('#dvEditFechaMuestra').html(result);
+                    //}
+                    //if (ModificaFechaRecepcionRom > 0) {
+                    //    $('#dvEditFechaRecepcion').html(result);
+                    //}
+                    //if (ModificaMotivo > 0) {
+                    //    $('#dvEditMotivoMuestra').html(result);
+                    //}
+                    //if (ModificaSolicitante > 0) {
+                    //    $('#dvEditSolicitante').html(result);
+                    //}
+                    $('#contenidoModal').html(result);
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        }
+
     </script>
 }
 
@@ -731,10 +807,27 @@ else
     }
 
     .IconQuestion {
-        display:flex; 
-        justify-content:center; 
-        align-items:center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
+
+    .btnAcordeon {
+        background-color: #eee;
+        color: #444;
+        cursor: pointer;
+        padding: 18px;
+        width: 100%;
+        text-align: left;
+        border: none;
+        outline: none;
+        transition: 0.4s;
+    }
+
+        /* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
+        .active, .btnAcordeon:hover {
+            background-color: #ccc;
+        }
 </style>
 
 @*Alexander Buchelli - fin*@

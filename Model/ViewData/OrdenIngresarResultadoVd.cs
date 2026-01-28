@@ -350,4 +350,11 @@ namespace Model.ViewData
         public string Observacion { get; set; }
 
     }
+
+    [Serializable]
+    public class EditaOrdenLiberado
+    {
+        public OrdenIngresarResultadoVd origen { get; set; }
+        public List<OrdenExamenResultadosVd> resultado { get; set; }
+    }
 }

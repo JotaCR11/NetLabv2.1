@@ -91,16 +91,19 @@ namespace DataLayer
                     ModificaEESSOrigen = int.Parse(row["ModificaEESSOrigen"].ToString()),
                     ModificaResultado = int.Parse(row["ModificaResultado"].ToString()),
                     ModificaPaciente = int.Parse(row["ModificaPaciente"].ToString()),
-                    ModificaFechaNacimiento = int.Parse(row["ModificaFechaNacimiento"].ToString()),
                     ModificaTipoMuestra = int.Parse(row["ModificaTipoMuestra"].ToString()),
+                    ModificaExamen = int.Parse(row["ModificaExamen"].ToString()),
                     ModificaFechaMuestra = int.Parse(row["ModificaFechaMuestra"].ToString()),
                     ModificaFechaRecepcionRom = int.Parse(row["ModificaFechaRecepcion"].ToString()),
+                    ModificaMotivo = int.Parse(row["ModificaMotivo"].ToString()),
+                    ModificaSolicitante = int.Parse(row["ModificaSolicitante"].ToString()),
                     idOrdenResultadoAnalito = row["idOrdenResultadoAnalito"].ToString(),
                     observacionAnalista = row["observacionAnalista"].ToString(),
                     //newResultado = new DetalleAnalitoDal().GetAnalitoByOrdenExamen(row["idordenExamen"].ToString()),
                     catalogo = int.Parse(row["catalogo"].ToString()),
                     diastranscurridos = row["DiasTranscurridos"].ToString(),
-                    PermiteVerificacion = int.Parse(row["PermiteVerificacion"].ToString())
+                    PermiteVerificacion = int.Parse(row["PermiteVerificacion"].ToString()),
+                    TipoSolicitudEdicion = int.Parse(row["TipoSolicitudEdicion"].ToString())
                 };
 
                 listaValidaciones.Add(vr);

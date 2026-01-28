@@ -1,29 +1,31 @@
 ﻿using BusinessLayer;
-using System;
-using System.Globalization;
-using System.Linq;
-using System.Web.Mvc;
-using NetLab.Helpers;
+using BusinessLayer.Interfaces;
+using ClosedXML.Excel;
+using DataLayer;
+using Model;
+using Model.Entidades;
+using Model.Entomologia;
+using Model.Enums;
 ///Agregado Sotero Bustamante 21/10/2017
 ///Nuevas Funciones para Ingreso de Nuevo Resultado
 using Model.ViewData;
-using Newtonsoft.Json;
-using NetLab.Models;
-using Model;
-using System.Collections.Generic;
-using NetLab.Extensions.Request;
-using DataLayer;
-using System.ComponentModel;
-using System.Data;
-using ClosedXML.Excel;
 using NetLab.Extensions.ActionResults;
-using System.Net.Http;
-using Utilitario;
-using System.Diagnostics;
+using NetLab.Extensions.Request;
+using NetLab.Helpers;
+using NetLab.Models;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.Configuration;
-using Model.Enums;
+using System.Data;
+using System.Diagnostics;
+using System.Globalization;
+using System.Linq;
+using System.Net.Http;
+using System.Web.Mvc;
+using Utilitario;
 using static Model.ResultadoWebService;
-using BusinessLayer.Interfaces;
 //using Model.Entidades;
 //using Model.Entidades;
 
@@ -1111,6 +1113,25 @@ namespace NetLab.Controllers
                 new bsPage().LogInfoValidacionResultados("ValidacionResultados.EnvioDatosNotiwebDengue", "1005", ex.Message);
             }
             
+        }
+
+        public ActionResult Editar(Guid idOrden, Guid idOrdenExamen, List<string> tipoEdicion)
+            //int ModificaEESSOrigen, int ModificaResultado, int ModificaPaciente, int ModificaTipoMuestra,
+            //                int ModificaExamen, int ModificaFechaMuestra, int ModificaFechaRecepcionRom, int ModificaMotivo, int ModificaSolicitante)
+        {
+            ViewBag.tipoEdicion = tipoEdicion;
+            var ordenBl = new IngresoResultadosBl();
+            var areaProcesamiento = ordenBl.GetAreaProcesamientoOrdenUsuario(idOrdenExamen, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
+            int IdAreaProcesamiento = Convert.ToInt32(areaProcesamiento.areas.FirstOrDefault().IdAreaProcesamiento);
+            EditaOrdenLiberado orden = new EditaOrdenLiberado()
+            {
+                origen = ordenBl.DatosOrden(idOrden),
+                resultado = ordenBl.ExamenesResultadosAnalito(idOrden, idOrdenExamen, IdAreaProcesamiento, Logueado.idUsuario, 0, 0, EstablecimientoSeleccionado.IdEstablecimiento)
+            };
+            ViewBag.examenes = orden.resultado;
+            Session["idGenero"] = orden.origen.Genero.ToString();
+
+            return PartialView("_EditarOrdenLiberada", orden);
         }
     }
 }
