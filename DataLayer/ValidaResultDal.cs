@@ -103,7 +103,8 @@ namespace DataLayer
                     catalogo = int.Parse(row["catalogo"].ToString()),
                     diastranscurridos = row["DiasTranscurridos"].ToString(),
                     PermiteVerificacion = int.Parse(row["PermiteVerificacion"].ToString()),
-                    TipoSolicitudEdicion = int.Parse(row["TipoSolicitudEdicion"].ToString())
+                    TipoSolicitudEdicion = int.Parse(row["TipoSolicitudEdicion"].ToString()),
+                    idPaciente = Converter.GetGuid(row, "idPaciente")
                 };
 
                 listaValidaciones.Add(vr);

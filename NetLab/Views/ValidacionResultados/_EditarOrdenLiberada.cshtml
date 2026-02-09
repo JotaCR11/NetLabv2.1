@@ -17,7 +17,7 @@
             </div>
             <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
                 <div id="dvEditEstOrigen" class="card-body" style="align-content:center">
-                    @Html.Partial("_EditarEESSOrigen", Model.origen)
+                    @Html.Partial("_EditarEESSOrigen", Model.orden)
                 </div>
             </div>
         </div>
@@ -35,7 +35,7 @@
             </div>
             <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
                 <div id="dvEditResultado" class="card-body">
-                    @Html.Partial("IngresarResultadosVerificador", Model.origen)
+                    @Html.Partial("IngresarResultadosVerificador", Model.orden)
                 </div>
             </div>
         </div>
@@ -53,6 +53,7 @@
             </div>
             <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordion">
                 <div id="dvEditPaciente" class="card-body">
+                    @Html.Partial("_EditarPaciente", Model)
                 </div>
             </div>
         </div>
@@ -159,11 +160,6 @@
             </div>
         </div>
     }
-</div>
-<div id="dialog-edit" style="display: none;">
-
-</div>
-<div id="divDetalle">
 </div>
 
 <script type="text/javascript">

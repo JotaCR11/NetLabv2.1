@@ -1800,3 +1800,66 @@ function ValidarResultadoGenexpert(jsonValues) {
     }
     return valida;
 }
+
+
+$("#contenidoModal").on("change", ".classSelect", function (test) {
+    var IdOrdenExamen = $(this).closest('.rowResultados').data("idordenexamen");
+    //var x = $(this).find("option[value=" + $(this).val() + "]").attr('selected', true);
+
+    //if ($(this).val() == "") {
+    var childelements = [];
+    if ($(this).data("padre") && $(this).data("padre") == "1") {//padre
+        childelements = $("[id*=" + IdOrdenExamen + "hijosde" + "]");
+    }
+    else {
+        childelements = $(this).closest("#" + IdOrdenExamen + "hijosde" + $(this).attr("id")).find("[id*=" + IdOrdenExamen + "hijosde" + "]");
+    }
+
+    $.each(childelements, function (i, item) {
+        item.innerHTML = "";
+    });
+    //}
+    //else {
+    $(this).find("option[value!=" + $(this).val() + "]").removeAttr('selected');
+    $(this).find("option[value=" + $(this).val() + "]").attr('selected', true);
+    var idOrdenResultadoAnalito = $(this).data("idordenresultadoanalito");
+    var campoSeleccionado = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == $(this).val().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
+    //console.log(campoSeleccionado);
+    //debugger;
+    //var campoSeleccionado = campos.filter(v=> v.IdAnalitoOpcionResultado.toString().trim() == $(this).val().trim() && v. == $(this).data("idordenexamen"))[0];
+    var campoPadre = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == campoSeleccionado.IdAnalitoOpcionResultado.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
+
+    var todosloshijos = campos.filter(v => v.IdAnalitoOpcionParent.toString().trim() == campoPadre.IdAnalitoOpcionParent.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
+
+    $.each(todosloshijos, function (i, item) {
+        if (item.IdAnalitoOpcionResultado.toString().trim() != campoSeleccionado.IdAnalitoOpcionResultado.toString().trim()) {
+            var divId = "hijosde" + item.IdAnalitoOpcionResultado.toString().trim();
+            divId = divId.trim();
+            if (document.getElementById(divId)) {
+                document.getElementById(divId).innerHTML = "";
+            }
+        }
+    });
+
+    CargarHijos(IdOrdenExamen, campoSeleccionado.IdAnalitoOpcionParent.trim(), campoSeleccionado.IdAnalitoOpcionResultado.toString().trim(),
+        campoSeleccionado.Tipo, campoPadre.Glosa, campoPadre.Tipo,
+        idOrdenResultadoAnalito);
+    //}
+});
+
+$("#contenidoModal").on("click", ".classCheckbox", function () {
+    var IdOrdenExamen = $(this).closest('.rowResultados').data("idordenexamen");
+    var idOrdenResultadoAnalito = $(this).data("idordenresultadoanalito");
+    var campoSeleccionado = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == $(this).data('optid') && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
+    var campoPadre = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == campoSeleccionado.IdAnalitoOpcionResultado.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
+
+    if ($(this).is(':checked')) {
+        $(this).attr("checked", "checked");
+
+        CargarHijos(IdOrdenExamen, campoSeleccionado.IdAnalitoOpcionParent.trim(), campoSeleccionado.IdAnalitoOpcionResultado.toString().trim(), campoSeleccionado.Tipo, campoPadre.Glosa, campoPadre.Tipo, idOrdenResultadoAnalito);
+    } else {
+        var divid = IdOrdenExamen + "hijosde" + campoSeleccionado.IdAnalitoOpcionResultado.toString().trim();
+        divid = divid.trim();
+        document.getElementById(divid).innerHTML = "";
+    }
+});

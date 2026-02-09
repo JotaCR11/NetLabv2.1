@@ -84,6 +84,7 @@ namespace Model
         public string diastranscurridos { get; set; }
         public int PermiteVerificacion { get; set; }
         public int TipoSolicitudEdicion { get; set; }
+        public Guid idPaciente { get; set; }
     }
     [Serializable]
     public class ValidaResultadoMasivo

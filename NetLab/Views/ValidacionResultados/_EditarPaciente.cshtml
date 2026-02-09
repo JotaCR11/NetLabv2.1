@@ -1,156 +1,142 @@
 ﻿@using System.Globalization
-@model Model.ViewData.OrdenIngresarResultadoVd
-{
-string 
+@model Model.ViewData.EditaOrdenLiberado
+
+@Html.HiddenFor(x => x.orden.idOrden)
+
+@{ 
+    List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
+    tipoDocumentoList = ViewBag.tipoDocumentoList;
 }
-@Html.HiddenFor(x => x.idOrden)
-@Html.HiddenFor(x => x.idOrdenResultadoAnalito)
-<h4 class="center">Orden de Análisis N° @Model.codigoOrden</h4>
-<div class="cont-line">
-    <div style="text-align: center;">
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>Proyecto</label><br />
-                <span>@Model.nombreProyecto</span>
-            </div>
-        </div>
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>EESS/LAB de Origen</label><br />
-                <span>@Model.nombreEstablecimiento</span>
-            </div>
-        </div>
-        <!--Establecimiento-->
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>Fecha de Solicitud</label><br />
-                <span>@Model.fechaRegistro.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</span>
-            </div>
-        </div>
-    </div>
-</div>
+
+<h4 class="center">Orden de Análisis N° @Model.orden.codigoOrden</h4>
+
 <div class="cont-line">
     <div style="text-align: center;">
         <div class="block-line headerRegRes">
             <div class="form-group">
                 <label>Tipo - Nro. Documento</label><br />
-                <span>@Model.tipoDocumento @Model.nroDocumento</span>
+                <span>@Model.orden.tipoDocumento @Model.orden.nroDocumento</span>
             </div>
         </div>
         <div class="block-line headerRegRes">
             <div class="form-group">
                 <label>Nombres y Apellidos Paciente</label><br />
-                <span>@Model.nombrePaciente</span>
+                <span>@Model.orden.nombrePaciente</span>
             </div>
         </div>
         <div class="block-line headerRegRes">
             <div class="form-group">
                 <label>Edad</label><br />
-                <span>@Model.edadPaciente</span>
+                <span>@Model.orden.edadPaciente</span>
             </div>
         </div>
     </div>
 </div>
-<div class="cont-line">
-    <div style="text-align: left;">
-        <div class="col-xs-12 col-md-12 headerRegRes">
-            <div class="form-horizontal">
-                <h4>Paciente</h4>
-                <hr />
+<br />
+<div class="cont-line text-center">
+    <button class="btn btn-info" onclick="EditarPaciente('@Model.orden.idOrden','@Model.paciente.IdPaciente');">
+        <span class="glyphicon glyphicon-floppy-disk"></span> Grabar 
+    </button>
+</div>
 
-                <div class="form-group">
-                    @Html.Label("Apellido Paterno", htmlAttributes: new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBox("ApellidoPaterno", "", new { @class = "form-control" })
+<ul class="nav nav-tabs navbar-btn btn-info nav-justified">
+    <li class="active"><a data-toggle="tab" href="#Datos">Modifica algun Dato de Paciente</a></li>
+    <li><a data-toggle="tab" href="#cambio">Cambio de paciente a la orden</a></li>
+</ul>
+<div class="tab-content">
+    <div id="Datos" class="tab-pane fade in active">
+        <div class="contenido">
+            @if (Model.paciente.estatus == 1)
+            {
+                <h6>Datos personales</h6>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(
+                            m => m.paciente.TipoDocumento,
+                            tipoDocumentoList,
+                            new { id = "idTipoDocumento", @class = "form-control" }
+                        )
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control" id="nroDocumento" value="@Model.paciente.NroDocumento" placeholder="Documento de Identidad">
                     </div>
                 </div>
-
-                <div class="form-group">
-                    @Html.Label("Apellido Materno", htmlAttributes: new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBox("ApellidoMaterno", "", new { @class = "form-control" })
+                <div class="row">
+                    <div class="col-md-3">
+                        <input class="form-control" id="ApellidoPaterno" value="@Model.paciente.ApellidoPaterno" placeholder="Apellido Paterno">
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control" id="ApellidoMaterno" value="@Model.paciente.ApellidoMaterno" placeholder="Apellido Materno">
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <input class="form-control" id="nombre" value="@Model.paciente.Nombres" placeholder="Nombre">
+                    </div>
 
-                <div class="form-group">
-                    @Html.Label("Nombres", htmlAttributes: new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBox("Nombre", "", new { @class = "form-control" })
+                    <div class="col-md-3">
+                        <input class="form-control"
+                               id="fechaNacimiento"
+                               type="date"
+                               value="@(Model.paciente.FechaNacimiento.HasValue
+                                        ? Model.paciente.FechaNacimiento.Value.ToString("yyyy-MM-dd")
+                                        : "")">
                     </div>
                 </div>
+            }
+        </div>
+    </div>
+    <div id="cambio" class="tab-pane fade">
+        <div class="contenido">
+            <h6>Cambio de Paciente</h6>
 
-                @*
-                <div class="form-group">
-                    @Html.Label("Fecha de Nacimiento", htmlAttributes: new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        <input type="date" name="fechaNacimiento" id="fechaNacimiento" />
-                    </div>
+            <div class="row">
+                <div class="col-md-3">
+                    @Html.DropDownListFor(
+                        m => m.paciente.TipoDocumento,
+                        tipoDocumentoList,
+                        new { id = "idTipoDocumento", @class = "form-control" }
+                    )
                 </div>
-               <div class="form-group">
-            @Html.LabelFor(model => model.TipoDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.TipoDocumento, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.TipoDocumento, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.tipoDocumen, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.tipoDocumen, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.tipoDocumen, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.NroDocumento, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.NroDocumento, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.NroDocumento, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.DireccionActual, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.DireccionActual, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.DireccionActual, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.TelefonoFijo, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.TelefonoFijo, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.TelefonoFijo, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.Celular1, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.Celular1, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.Celular1, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.Celular2, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.Celular2, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.Celular2, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-                *@
-                <div class="form-group">
-                    <div class="linksForm" style="clear:both; text-align:center">
-                        <button class="btn btn-info" id="btnGuardarPaciente" onclick="GuardarEditPaciente('@Model.idOrden','@Model.idOrdenExamen','@Model.idOrdenResultadoAnalito');"><span class="glyphicon glyphicon-floppy-disk"></span> Grabar </button>
-                        <button class="btn btn-default" id="btnCerrarEditPaciente"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
-                    </div>
+                <div class="col-md-3">
+                    <input class="form-control" id="nroDocumento" placeholder="Documento de Identidad">
                 </div>
             </div>
-            <br /><br />
         </div>
     </div>
 </div>
+
+<style>
+    .contenido {
+        padding: 16px;
+        min-height: 160px;
+    }
+
+    .tab-content {
+        position: relative;
+    }
+</style>
+
+<script type="text/javascript">
+    function EditarPaciente(IdOrden, IdPaciente) {
+        debugger;
+        var IdDivNav = document.querySelector('.tab-pane.active')?.id;
+
+        $.ajax({
+            url: "/ValidacionResultados/EditarPaciente",
+            type: "POST",
+            cache: false,
+            data: {
+                DivNav: IdDivNav,
+                IdOrden: IdOrden,
+                IdPaciente: IdPaciente
+            },
+            success: function (response) {
+                jAlert("Se editó el paciente satisfactoriamente", "¡Alerta!", function () {
+                    location.reload(true);
+                });
+            }
+        });
+    }
+</script>

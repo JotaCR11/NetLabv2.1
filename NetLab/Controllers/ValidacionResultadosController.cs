@@ -1,4 +1,5 @@
 ﻿using BusinessLayer;
+using BusinessLayer.Compartido;
 using BusinessLayer.Interfaces;
 using ClosedXML.Excel;
 using DataLayer;
@@ -974,14 +975,9 @@ namespace NetLab.Controllers
             bl.UpdateEESSorigenOrden(idOrden, idOrdenExamen, idEstablecimiento, Logueado.idUsuario);
             return new EmptyResult();
         }
-        public ActionResult EditarPaciente(Guid idOrden, Guid idOrdenExamen, int tipo, string idOrdenResultadoAnalito)
+        public ActionResult EditarPaciente(string DivNav, Guid IdOrden, Guid IdPaciente)
         {
-            var orden = new IngresoResultadosBl().DatosOrden(idOrden);
-            orden.idOrdenExamen = idOrdenExamen;
-            orden.idOrdenResultadoAnalito = idOrdenResultadoAnalito;
-            ViewBag.tipo = (int)tipo;
-            ViewBag.idOrdenResultadoAnalito = idOrdenResultadoAnalito;
-            return PartialView("_EditarPaciente", orden);
+            return new EmptyResult();
         }
         public ActionResult EditarFechaNacimiento(Guid idOrden, Guid idOrdenExamen, int tipo)
         {
@@ -1115,23 +1111,30 @@ namespace NetLab.Controllers
             
         }
 
-        public ActionResult Editar(Guid idOrden, Guid idOrdenExamen, List<string> tipoEdicion)
-            //int ModificaEESSOrigen, int ModificaResultado, int ModificaPaciente, int ModificaTipoMuestra,
-            //                int ModificaExamen, int ModificaFechaMuestra, int ModificaFechaRecepcionRom, int ModificaMotivo, int ModificaSolicitante)
+        public ActionResult Editar(Guid idOrden, Guid idOrdenExamen, Guid idPaciente, List<string> tipoEdicion)
         {
             ViewBag.tipoEdicion = tipoEdicion;
             var ordenBl = new IngresoResultadosBl();
+            PacienteBl pacienteBl = new PacienteBl();
             var areaProcesamiento = ordenBl.GetAreaProcesamientoOrdenUsuario(idOrdenExamen, Logueado.idUsuario, EstablecimientoSeleccionado.IdEstablecimiento);
             int IdAreaProcesamiento = Convert.ToInt32(areaProcesamiento.areas.FirstOrDefault().IdAreaProcesamiento);
-            EditaOrdenLiberado orden = new EditaOrdenLiberado()
-            {
-                origen = ordenBl.DatosOrden(idOrden),
-                resultado = ordenBl.ExamenesResultadosAnalito(idOrden, idOrdenExamen, IdAreaProcesamiento, Logueado.idUsuario, 0, 0, EstablecimientoSeleccionado.IdEstablecimiento)
-            };
-            ViewBag.examenes = orden.resultado;
-            Session["idGenero"] = orden.origen.Genero.ToString();
 
-            return PartialView("_EditarOrdenLiberada", orden);
+            EditaOrdenLiberado _orden = new EditaOrdenLiberado()
+            {
+                orden = ordenBl.DatosOrden(idOrden),
+                resultado = ordenBl.ExamenesResultadosAnalito(idOrden, idOrdenExamen, IdAreaProcesamiento, Logueado.idUsuario, 0, 0, EstablecimientoSeleccionado.IdEstablecimiento),
+                paciente = pacienteBl.getPacienteById(idPaciente)
+            };
+            ViewBag.examenes = _orden.resultado;
+            Session["idGenero"] = _orden.orden.Genero.ToString();
+
+            ListaBl listaBl = new ListaBl();
+            List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle)
+                tipoDocumentoList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.tipoDocumentoList = tipoDocumentoList.Where(x => x.Value != "0").ToList();
+
+            return PartialView("_EditarOrdenLiberada", _orden);
         }
     }
 }

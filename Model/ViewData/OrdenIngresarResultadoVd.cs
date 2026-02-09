@@ -354,7 +354,8 @@ namespace Model.ViewData
     [Serializable]
     public class EditaOrdenLiberado
     {
-        public OrdenIngresarResultadoVd origen { get; set; }
+        public OrdenIngresarResultadoVd orden { get; set; }
         public List<OrdenExamenResultadosVd> resultado { get; set; }
+        public Paciente paciente { get; set; }
     }
 }

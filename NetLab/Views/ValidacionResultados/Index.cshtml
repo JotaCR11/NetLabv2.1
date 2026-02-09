@@ -124,7 +124,7 @@
                     </div>
                     @Html.Label("Código Orden/Código Muestra:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
                     <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
-                        @Html.TextBox("codigoOrden", (string)ViewBag.codigoOrden, new { @class = "form-control cmbxBusqueda ValidateLength" })
+                        @Html.TextBox("codigoOrden", "CX460AAA001", new { @class = "form-control cmbxBusqueda ValidateLength" })
                     </div>
                 </div>
             </div>
@@ -380,6 +380,7 @@
     (
                                                             '@item.idOrden',
                                                             '@item.idOrdenExamen',
+                                                            '@item.idPaciente',
                                                             '@item.ModificaEESSOrigen',
                                                             '@item.ModificaResultado',
                                                             '@item.ModificaPaciente',
@@ -492,7 +493,7 @@ else
 
 
 <div class="modal Fullerscreen-modal fade" id="miModalAcordeon" tabindex="-1" role="dialog" aria-labelledby="miModalAcordeonLabel" aria-hidden="true">
-    <div class="modal-dialog" style="width:100%;">
+    <div class="modal-dialog" style="width:55%;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="miModalAcordeonLabel">Edición de Orden</h5>
@@ -660,7 +661,7 @@ else
             });
         }
 
-        function EditarOrdenLiberado(idOrden, idOrdenExamen, ModificaEESSOrigen, ModificaResultado, ModificaPaciente, ModificaTipoMuestra,
+        function EditarOrdenLiberado(idOrden, idOrdenExamen, idPaciente, ModificaEESSOrigen, ModificaResultado, ModificaPaciente, ModificaTipoMuestra,
             ModificaExamen, ModificaFechaMuestra, ModificaFechaRecepcionRom, ModificaMotivo, ModificaSolicitante) {
             //var tipoEdicion = [
             //    { Motivo: 'ModificaEESSOrigen', valor: ModificaEESSOrigen },
@@ -683,6 +684,7 @@ else
                 data: {
                     idOrden: idOrden,
                     idOrdenExamen: idOrdenExamen,
+                    idPaciente: idPaciente,
                     tipoEdicion: tipoEdicion
                     //ModificaEESSOrigen: ModificaEESSOrigen,
                     //ModificaResultado: ModificaResultado,
