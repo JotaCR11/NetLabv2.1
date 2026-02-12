@@ -1,9 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
+﻿using DataLayer;
 using Model;
-using DataLayer;
 using Reniec.Entities;
+using System;
+using System.Collections.Generic;
+using System.Net;
+using System.Net.Sockets;
+using System.Threading.Tasks;
 
 namespace BusinessLayer
 {
@@ -362,6 +364,7 @@ namespace BusinessLayer
                 paciente.FechaNacimiento = persona.FechaNacimiento;
                 paciente.NombrePais = persona.Pais;
                 paciente.fechaEmision = persona.FechaEmision;
+                AuditoriaReniec(persona.CodigoRespuesta, paciente.IdUsuarioRegistro, paciente.NroDocumento);
                 return paciente;
             }
 
@@ -784,6 +787,39 @@ namespace BusinessLayer
             {
                 return pacienteDal.GetDatosPacienteByidOrdenTuberculosis(idOrden, idUsuario);
             }
+        }
+
+        public void AuditoriaReniec(string codigo, int idUsuario, string NroDocumento)
+        {
+            var auditoria = new AuditoriaReniec()
+            {
+                Periodo = DateTime.Now.Year,
+                Mes = DateTime.Now.Month,
+                idUsuario = idUsuario,
+                sIp = ObtenerIpLocal(),
+                nroDocumento = NroDocumento,
+                FechaConsulta = DateTime.Now,
+                Estado = (codigo == "0000") ? true : false,
+                CodigoRespuesta = codigo
+            };
+            var pacienteDal = new PacienteDal();
+            pacienteDal.AuditoriaReniec(auditoria);
+        }
+
+        public static string ObtenerIpLocal()
+        {
+            string ipLocal = string.Empty;
+            var host = Dns.GetHostEntry(Dns.GetHostName());
+
+            foreach (var ip in host.AddressList)
+            {
+                if (ip.AddressFamily == AddressFamily.InterNetwork)
+                {
+                    ipLocal = ip.ToString();
+                    break;
+                }
+            }
+            return ipLocal;
         }
     }
 }

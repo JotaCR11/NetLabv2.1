@@ -93,7 +93,8 @@ namespace Reniec
                 Genero = GetGenero(personaArray[19]),
                 FechaNacimiento = GetFechaNacimientoNew(personaArray[20]),
                 FechaEmision = GetFechaEmision(personaArray[21]),
-                Pais = personaArray[13]
+                Pais = personaArray[13],
+                CodigoRespuesta = personaArray[0]
             };
         }
 
