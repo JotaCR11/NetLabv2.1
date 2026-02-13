@@ -38,7 +38,7 @@ namespace NetLab.Controllers
                     ViewBag.Examen = "CUANTIFICACIÓN DE CARGA VIRAL VIH-1 MEDIANTE PCR EN TIEMPO REAL - PLATAFORMA DE COBAS 5800";
                     break;
                 case 14:
-                    ViewBag.Examen = "RECUENTO DE LINFOCITOS T CD4,CD8,CD3";
+                    ViewBag.Examen = "RECUENTO DE LINFOCITOS T CD4,CD8,CD3 - Citometro BD FACSCanto II";
                     break;
                 case 17:
                     ViewBag.Examen = "RT-PCR";
@@ -77,6 +77,9 @@ namespace NetLab.Controllers
                     break;
                 case 30:
                     ViewBag.Examen = "RT-PCR en tiempo real Influenza A, B, SARS-CoV-2, VSR (PANEL)";
+                    break;
+                case 131:
+                    ViewBag.Examen = "RECUENTO DE LINFOCITOS T CD4,CD8,CD3";
                     break;
                 default:
                     break;
