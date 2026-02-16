@@ -342,7 +342,7 @@ namespace BusinessLayer
         /// </summary>
         /// <param name="paciente"></param>
         /// <returns></returns>
-        public Paciente getReniec(Paciente paciente)
+        public Paciente getReniec(Paciente paciente, bool RegistroReniec = true)
         {
             IReniecConsumer reniecConsumer = new ReniecConsumer();
             Persona persona = reniecConsumer.getReniec(paciente.NroDocumento);
@@ -364,7 +364,10 @@ namespace BusinessLayer
                 paciente.FechaNacimiento = persona.FechaNacimiento;
                 paciente.NombrePais = persona.Pais;
                 paciente.fechaEmision = persona.FechaEmision;
-                AuditoriaReniec(persona.CodigoRespuesta, paciente.IdUsuarioRegistro, paciente.NroDocumento);
+                if (RegistroReniec)
+                {
+                    AuditoriaReniec(persona.CodigoRespuesta, paciente.IdUsuarioRegistro, paciente.NroDocumento);
+                }
                 return paciente;
             }
 
