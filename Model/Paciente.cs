@@ -221,4 +221,18 @@ namespace Model
         public string NombrePais { get; set; }
         public int cola { get; set; }
     }
+
+    [Serializable]
+    public class AuditoriaReniec
+    {
+        public int idAuditoriaReniec { get; set; }
+        public int Periodo { get; set; }
+        public int Mes { get; set; }
+        public int idUsuario { get; set; }
+        public string sIp { get; set; }
+        public string nroDocumento { get; set; }
+        public DateTime FechaConsulta { get; set; }
+        public bool Estado { get; set; }
+        public string CodigoRespuesta { get; set; }
+    }
 }

@@ -166,6 +166,7 @@ namespace BusinessLayer
                     usuario.apellidoMaterno = persona.ApellidoMaterno;
                     usuario.nombres = persona.Nombres;
                     usuario.estatus = 1;
+                    new PacienteBl().AuditoriaReniec(persona.CodigoRespuesta, usuario.IdUsuarioRegistro, dni);
                 }
 
                 if (string.IsNullOrEmpty(ErrorMessage) && persona == null)

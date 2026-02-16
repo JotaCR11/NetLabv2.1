@@ -4212,6 +4212,7 @@ namespace NetLab.Controllers
             //Session["ejecutor"] = null;
             Usuario usuario = new Usuario();
             UsuarioBl usuarioBl = new UsuarioBl();
+            usuario.IdUsuarioRegistro = Logueado.idUsuario;
             usuario = usuarioBl.ValidarDatosUsuario(usuario, nroDocumento);
             string ejecutor = usuario.nombres + " " + usuario.apellidoPaterno + " " + usuario.apellidoMaterno;
             ViewBag.MensajeServicio = usuarioBl.ErrorMessage;

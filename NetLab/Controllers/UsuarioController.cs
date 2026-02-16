@@ -616,6 +616,7 @@ namespace NetLab.Controllers
         {
             Usuario usuario = new Usuario();
             UsuarioBl usuarioBl = new UsuarioBl();
+            usuario.IdUsuarioRegistro = Logueado.idUsuario;
             usuario = usuarioBl.ValidarDatosUsuario(usuario, nroDocumento);
 
             ViewBag.MensajeServicio = usuarioBl.ErrorMessage;

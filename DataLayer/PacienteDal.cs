@@ -2139,6 +2139,20 @@ namespace DataLayer
 
             return pacienteList;
         }
+
+        public void AuditoriaReniec(AuditoriaReniec auditoria)
+        {
+            var objCommand = GetSqlCommand("pNLI_AuditoriaReniec");
+            InputParameterAdd.Int(objCommand, "Periodo", auditoria.Periodo);
+            InputParameterAdd.Int(objCommand, "Mes", auditoria.Mes);
+            InputParameterAdd.Int(objCommand, "idUsuario", auditoria.idUsuario);
+            InputParameterAdd.Varchar(objCommand, "sIp", auditoria.sIp);
+            InputParameterAdd.Varchar(objCommand, "NroDocumento", auditoria.nroDocumento);
+            InputParameterAdd.DateTime(objCommand, "FechaConsulta", auditoria.FechaConsulta);
+            InputParameterAdd.Bit(objCommand, "Estado", auditoria.Estado);
+            InputParameterAdd.Varchar(objCommand, "Codigo", auditoria.CodigoRespuesta);
+            ExecuteNonQuery(objCommand);
+        }
     }
     
 }
