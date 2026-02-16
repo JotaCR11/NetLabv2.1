@@ -520,7 +520,7 @@ namespace NetLab.Controllers
 
             if (paciente.TipoDocumento == 1 && paciente.EstadoReniec)
             {
-                paciente = pacienteBl.getReniec(paciente);
+                paciente = pacienteBl.getReniec(paciente, false);
                 paciente.idPais = 89;
             }
             ViewBag.MostrarNuevaOrdenTB = EstablecimientoSeleccionado.IdEstablecimiento == 991;
