@@ -302,6 +302,7 @@
     <Compile Include="Helpers\Extensions.cs" />
     <Compile Include="Helpers\FileHelpers.cs" />
     <Compile Include="Helpers\FileServer.cs" />
+    <Compile Include="Helpers\IpHelper.cs" />
     <Compile Include="Helpers\Validaciones.cs" />
     <Compile Include="Models\AccountViewModels.cs" />
     <Compile Include="Models\AnalitoValorViewModels.cs" />

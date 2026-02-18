@@ -111,6 +111,7 @@ namespace Model
         public int CategoriasUsuario { get; set; }
         public int UsuarioCategoriaSeleccionado { get; set; }
         public DateTime FechaRenovacion { get; set; }
+        public string IpReniec {  get; set; }
     }
 
     [Serializable]

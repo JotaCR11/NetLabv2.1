@@ -186,6 +186,8 @@ namespace Model
         public int idExamenAgrupado { get; set; }
         public string EstadoDescargaFicha { get; set; }
         public DateTime? fechaEmision { get; set; }
+        public string IpReniec {  get; set; }
+        public bool Auditoria {  get; set; } = true;
     }
 
     [Serializable]

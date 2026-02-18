@@ -12,6 +12,7 @@ using BusinessLayer.Compartido.Enums;
 using Ubigeo = Model.Ubigeo;
 using DataLayer;
 using System.Configuration;
+using Core.Comun;
 
 namespace NetLab.Controllers
 {
@@ -236,6 +237,7 @@ namespace NetLab.Controllers
                     {
                         paciente.NroDocumento = nroDocumentoCriteria;
                         paciente.IdUsuarioRegistro = Logueado.idUsuario;
+                        paciente.IpReniec = Helpers.IpHelper.ObtenerIpCliente(this.Request);
                         paciente = pacienteBl.getReniec(paciente);
 
                         if (paciente != null)
@@ -520,7 +522,8 @@ namespace NetLab.Controllers
 
             if (paciente.TipoDocumento == 1 && paciente.EstadoReniec)
             {
-                paciente = pacienteBl.getReniec(paciente, false);
+                paciente.Auditoria = false;
+                paciente = pacienteBl.getReniec(paciente);
                 paciente.idPais = 89;
             }
             ViewBag.MostrarNuevaOrdenTB = EstablecimientoSeleccionado.IdEstablecimiento == 991;

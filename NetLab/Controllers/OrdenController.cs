@@ -4213,6 +4213,7 @@ namespace NetLab.Controllers
             Usuario usuario = new Usuario();
             UsuarioBl usuarioBl = new UsuarioBl();
             usuario.IdUsuarioRegistro = Logueado.idUsuario;
+            usuario.IpReniec = Helpers.IpHelper.ObtenerIpCliente(this.Request);
             usuario = usuarioBl.ValidarDatosUsuario(usuario, nroDocumento);
             string ejecutor = usuario.nombres + " " + usuario.apellidoPaterno + " " + usuario.apellidoMaterno;
             ViewBag.MensajeServicio = usuarioBl.ErrorMessage;

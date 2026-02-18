@@ -342,7 +342,7 @@ namespace BusinessLayer
         /// </summary>
         /// <param name="paciente"></param>
         /// <returns></returns>
-        public Paciente getReniec(Paciente paciente, bool RegistroReniec = true)
+        public Paciente getReniec(Paciente paciente)
         {
             IReniecConsumer reniecConsumer = new ReniecConsumer();
             Persona persona = reniecConsumer.getReniec(paciente.NroDocumento);
@@ -364,9 +364,9 @@ namespace BusinessLayer
                 paciente.FechaNacimiento = persona.FechaNacimiento;
                 paciente.NombrePais = persona.Pais;
                 paciente.fechaEmision = persona.FechaEmision;
-                if (RegistroReniec)
+                if (paciente.Auditoria)
                 {
-                    AuditoriaReniec(persona.CodigoRespuesta, paciente.IdUsuarioRegistro, paciente.NroDocumento);
+                    AuditoriaReniec(persona.CodigoRespuesta, paciente.IdUsuarioRegistro, paciente.NroDocumento, paciente.IpReniec);
                 }
                 return paciente;
             }
@@ -792,14 +792,14 @@ namespace BusinessLayer
             }
         }
 
-        public void AuditoriaReniec(string codigo, int idUsuario, string NroDocumento)
+        public void AuditoriaReniec(string codigo, int idUsuario, string NroDocumento, string Ip)
         {
             var auditoria = new AuditoriaReniec()
             {
                 Periodo = DateTime.Now.Year,
                 Mes = DateTime.Now.Month,
                 idUsuario = idUsuario,
-                sIp = ObtenerIpLocal(),
+                //sIp = helper
                 nroDocumento = NroDocumento,
                 FechaConsulta = DateTime.Now,
                 Estado = (codigo == "0000") ? true : false,
@@ -809,20 +809,20 @@ namespace BusinessLayer
             pacienteDal.AuditoriaReniec(auditoria);
         }
 
-        public static string ObtenerIpLocal()
-        {
-            string ipLocal = string.Empty;
-            var host = Dns.GetHostEntry(Dns.GetHostName());
+        //public static string ObtenerIpLocal()
+        //{
+        //    string ipLocal = string.Empty;
+        //    var host = Dns.GetHostEntry(Dns.GetHostName());
 
-            foreach (var ip in host.AddressList)
-            {
-                if (ip.AddressFamily == AddressFamily.InterNetwork)
-                {
-                    ipLocal = ip.ToString();
-                    break;
-                }
-            }
-            return ipLocal;
-        }
+        //    foreach (var ip in host.AddressList)
+        //    {
+        //        if (ip.AddressFamily == AddressFamily.InterNetwork)
+        //        {
+        //            ipLocal = ip.ToString();
+        //            break;
+        //        }
+        //    }
+        //    return ipLocal;
+        //}
     }
 }
