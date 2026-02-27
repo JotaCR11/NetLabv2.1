@@ -975,65 +975,67 @@ namespace NetLab.Controllers
             bl.UpdateEESSorigenOrden(idOrden, idOrdenExamen, idEstablecimiento, Logueado.idUsuario);
             return new EmptyResult();
         }
-        public ActionResult EditarPaciente(string DivNav, Guid IdOrden, Guid IdPaciente)
-        {
-            return new EmptyResult();
-        }
-        public ActionResult EditarFechaNacimiento(Guid idOrden, Guid idOrdenExamen, int tipo)
-        {
-            var orden = new IngresoResultadosBl().DatosOrden(idOrden);
-            orden.idOrdenExamen = idOrdenExamen;
-            ViewBag.tipo = (int)tipo;
-            return PartialView("_EditarDatosPaciente", orden);
-        }
-        public ActionResult EditarFechaMuestra(Guid idOrden, Guid idOrdenExamen, int tipo)
-        {
-            var orden = new IngresoResultadosBl().DatosOrden(idOrden);
-            orden.idOrdenExamen = idOrdenExamen;
-            var ordenMuestra = new IngresoResultadosBl().GetFechaHoraMuestra(idOrdenExamen);
-            orden.fechaColeccion = ordenMuestra.fechaColeccion;
-            orden.horaColeccion = ordenMuestra.horaColeccion;
-            ViewBag.tipo = (int)tipo;
-            return PartialView("_EditarFechaMuestra", orden);
-        }
-        public ActionResult GuardarNuevoFechaMuestra(Guid idOrdenExamen, string FechaMuestra, string HoraMuestra)
+        public ActionResult EditarPaciente(Model.Paciente paciente)
         {
             var bl = new OrdenBl();
-            var _FechaMuestra = DateTime.Parse(FechaMuestra);
-            //var _HoraMuestra = DateTime.Parse(HoraMuestra);
-            bl.UpdateFechaHoraMuestra(idOrdenExamen, _FechaMuestra, HoraMuestra, Logueado.idUsuario);
+            bl.UpdatePaciente(paciente);
             return new EmptyResult();
         }
+        //public ActionResult EditarFechaNacimiento(Guid idOrden, Guid idOrdenExamen, int tipo)
+        //{
+        //    var orden = new IngresoResultadosBl().DatosOrden(idOrden);
+        //    orden.idOrdenExamen = idOrdenExamen;
+        //    ViewBag.tipo = (int)tipo;
+        //    return PartialView("_EditarDatosPaciente", orden);
+        //}
+        //public ActionResult EditarFechaMuestra(Guid idOrden, Guid idOrdenExamen, int tipo)
+        //{
+        //    var orden = new IngresoResultadosBl().DatosOrden(idOrden);
+        //    orden.idOrdenExamen = idOrdenExamen;
+        //    var ordenMuestra = new IngresoResultadosBl().GetFechaHoraMuestra(idOrdenExamen);
+        //    orden.fechaColeccion = ordenMuestra.fechaColeccion;
+        //    orden.horaColeccion = ordenMuestra.horaColeccion;
+        //    ViewBag.tipo = (int)tipo;
+        //    return PartialView("_EditarFechaMuestra", orden);
+        //}
+        //public ActionResult GuardarNuevoFechaMuestra(Guid idOrdenExamen, string FechaMuestra, string HoraMuestra)
+        //{
+        //    var bl = new OrdenBl();
+        //    var _FechaMuestra = DateTime.Parse(FechaMuestra);
+        //    //var _HoraMuestra = DateTime.Parse(HoraMuestra);
+        //    bl.UpdateFechaHoraMuestra(idOrdenExamen, _FechaMuestra, HoraMuestra, Logueado.idUsuario);
+        //    return new EmptyResult();
+        //}
 
-        public ActionResult EditarTipoMuestra(Guid idOrden, Guid idOrdenExamen, int tipo)
-        {
-            var orden = new IngresoResultadosBl().DatosOrden(idOrden);
-            orden.idOrdenExamen = idOrdenExamen;
-            ViewBag.tipo = (int)tipo;
-            return PartialView("_EditarDatosPaciente", orden);
-        }
-        [HttpPost]
-        public ActionResult GuardarNuevoPaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, Guid idOrdenResultado)
-        {
-            new OrdenBl().UpdatePaciente(idOrden, idOrdenExamen, ApellidoPaterno, ApellidoMaterno, Nombre, Logueado.idUsuario, idOrdenResultado);
-            return new EmptyResult();
-        }
-        public ActionResult EditarFechaRecepcionRom(Guid idOrden, Guid idOrdenExamen, int tipo)
-        {
-            var orden = new IngresoResultadosBl().DatosOrden(idOrden);
-            orden.idOrdenExamen = idOrdenExamen;
-            var ordenMuestraRecepcion = new IngresoResultadosBl().GetFechaHoraRecepcionMuestra(idOrdenExamen);
-            orden.fechaRecepcion = ordenMuestraRecepcion.FechaRegistro; 
-            orden.ConHoraRecepcionROM = ordenMuestraRecepcion.horaRecepcionStr;
-            ViewBag.tipo = (int)tipo;
-            return PartialView("_EditarFechaRecepcionMuestra", orden);
-        }
-        public ActionResult GuardarNuevoFechaRecepcionMuestra(Guid idOrdenExamen, string FechaRecepcionMuestra, string HoraRecepcionMuestra)
-        {
-            var _FechaRecepcionMuestra = DateTime.Parse(FechaRecepcionMuestra);
-            new OrdenBl().UpdateFechaHoraRecepcionMuestra(idOrdenExamen, _FechaRecepcionMuestra, HoraRecepcionMuestra, Logueado.idUsuario);
-            return new EmptyResult();
-        }
+        //public ActionResult EditarTipoMuestra(Guid idOrden, Guid idOrdenExamen, int tipo)
+        //{
+        //    var orden = new IngresoResultadosBl().DatosOrden(idOrden);
+        //    orden.idOrdenExamen = idOrdenExamen;
+        //    ViewBag.tipo = (int)tipo;
+        //    return PartialView("_EditarDatosPaciente", orden);
+        //}
+        //[HttpPost]
+        //public ActionResult GuardarNuevoPaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, Guid idOrdenResultado)
+        //{
+        //    new OrdenBl().UpdatePaciente(idOrden, idOrdenExamen, ApellidoPaterno, ApellidoMaterno, Nombre, Logueado.idUsuario, idOrdenResultado);
+        //    return new EmptyResult();
+        //}
+        //public ActionResult EditarFechaRecepcionRom(Guid idOrden, Guid idOrdenExamen, int tipo)
+        //{
+        //    var orden = new IngresoResultadosBl().DatosOrden(idOrden);
+        //    orden.idOrdenExamen = idOrdenExamen;
+        //    var ordenMuestraRecepcion = new IngresoResultadosBl().GetFechaHoraRecepcionMuestra(idOrdenExamen);
+        //    orden.fechaRecepcion = ordenMuestraRecepcion.FechaRegistro; 
+        //    orden.ConHoraRecepcionROM = ordenMuestraRecepcion.horaRecepcionStr;
+        //    ViewBag.tipo = (int)tipo;
+        //    return PartialView("_EditarFechaRecepcionMuestra", orden);
+        //}
+        //public ActionResult GuardarNuevoFechaRecepcionMuestra(Guid idOrdenExamen, string FechaRecepcionMuestra, string HoraRecepcionMuestra)
+        //{
+        //    var _FechaRecepcionMuestra = DateTime.Parse(FechaRecepcionMuestra);
+        //    new OrdenBl().UpdateFechaHoraRecepcionMuestra(idOrdenExamen, _FechaRecepcionMuestra, HoraRecepcionMuestra, Logueado.idUsuario);
+        //    return new EmptyResult();
+        //}
         public void EnvioDatosSIGTB(Guid idOrdenExamen)
         {
             try
@@ -1133,6 +1135,11 @@ namespace NetLab.Controllers
             foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle)
                 tipoDocumentoList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
             ViewBag.tipoDocumentoList = tipoDocumentoList.Where(x => x.Value != "0").ToList();
+
+            List<SelectListItem> generoList = new List<SelectListItem>();
+            foreach (ListaDetalle itemDetalle in listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.GeneroPersona).ListaDetalle)
+                generoList.Add(new SelectListItem { Text = itemDetalle.Glosa, Value = Convert.ToString(itemDetalle.IdDetalleLista) });
+            ViewBag.generoList = generoList;
 
             return PartialView("_EditarOrdenLiberada", _orden);
         }

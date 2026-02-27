@@ -3827,16 +3827,20 @@ namespace DataLayer
             ExecuteNonQuery(objCommand);
         }
 
-        public void UpdatePaciente(Guid idOrden, Guid idOrdenExamen, string ApellidoPaterno, string ApellidoMaterno, string Nombre, int idUsuario, Guid idOrdenResultado)
+        public void UpdatePaciente(Paciente paciente)
         {
-            var objCommand = GetSqlCommand("pNLI_UpdateOrdenPaciente");
-            InputParameterAdd.Guid(objCommand, "idOrden", idOrden);
-            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
-            InputParameterAdd.Guid(objCommand, "idOrdenResultado", idOrdenResultado);
-            InputParameterAdd.Varchar(objCommand, "ApellidoPaterno", ApellidoPaterno);
-            InputParameterAdd.Varchar(objCommand, "ApellidoMaterno", ApellidoMaterno);
-            InputParameterAdd.Varchar(objCommand, "Nombre", Nombre);
-            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            var objCommand = GetSqlCommand("pNLU_EditarPacienteOrdenLiberado");
+            InputParameterAdd.Varchar(objCommand, "DivNav", paciente.comentario);
+            InputParameterAdd.Guid(objCommand, "IdOrden", paciente.idOrden);
+            InputParameterAdd.Guid(objCommand, "IdPaciente", paciente.IdPaciente);
+            InputParameterAdd.Int(objCommand, "idTipoDocumento", paciente.TipoDocumento);
+            InputParameterAdd.Varchar(objCommand, "nroDocumento", paciente.NroDocumento);
+            InputParameterAdd.Varchar(objCommand, "ApellidoPaterno", paciente.ApellidoPaterno);
+            InputParameterAdd.Varchar(objCommand, "ApellidoMaterno", paciente.ApellidoMaterno);
+            InputParameterAdd.Varchar(objCommand, "nombre", paciente.Nombres);
+            InputParameterAdd.DateTime(objCommand, "fechaNacimiento", paciente.FechaNacimiento);
+            InputParameterAdd.Int(objCommand, "genero", paciente.Genero);
+            InputParameterAdd.Int(objCommand, "idUsuario", paciente.IdUsuarioRegistro);
             ExecuteNonQuery(objCommand);
         }
 

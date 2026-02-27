@@ -3,9 +3,12 @@
 
 @Html.HiddenFor(x => x.orden.idOrden)
 
-@{ 
+@{
     List<SelectListItem> tipoDocumentoList = new List<SelectListItem>();
+    List<SelectListItem> generoList = new List<SelectListItem>();
+
     tipoDocumentoList = ViewBag.tipoDocumentoList;
+    generoList = ViewBag.generoList;
 }
 
 <h4 class="center">Orden de Análisis N° @Model.orden.codigoOrden</h4>
@@ -35,7 +38,7 @@
 <br />
 <div class="cont-line text-center">
     <button class="btn btn-info" onclick="EditarPaciente('@Model.orden.idOrden','@Model.paciente.IdPaciente');">
-        <span class="glyphicon glyphicon-floppy-disk"></span> Grabar 
+        <span class="glyphicon glyphicon-floppy-disk"></span> Grabar
     </button>
 </div>
 
@@ -46,7 +49,7 @@
 <div class="tab-content">
     <div id="Datos" class="tab-pane fade in active">
         <div class="contenido">
-            @if (Model.paciente.estatus == 1)
+            @if (Model.paciente.estatus == 0)
             {
                 <h6>Datos personales</h6>
 
@@ -84,23 +87,36 @@
                                         : "")">
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(
+                            m => m.paciente.Genero,
+                            generoList,
+                            new { id = "genero", @class = "form-control" }
+                        )
+                    </div>
+                </div>
+            }
+            else
+            {
+                <span class="label danger">No se pueden editar los datos del paciente registrados con Reniec.</span>
             }
         </div>
     </div>
     <div id="cambio" class="tab-pane fade">
         <div class="contenido">
-            <h6>Cambio de Paciente</h6>
+            <h6>El documento del paciente debe estar registrado en el sistema.</h6>
 
             <div class="row">
                 <div class="col-md-3">
                     @Html.DropDownListFor(
                         m => m.paciente.TipoDocumento,
                         tipoDocumentoList,
-                        new { id = "idTipoDocumento", @class = "form-control" }
+                        new { id = "idTipoDocumentoC", @class = "form-control" }
                     )
                 </div>
                 <div class="col-md-3">
-                    <input class="form-control" id="nroDocumento" placeholder="Documento de Identidad">
+                    <input class="form-control" id="nroDocumentoC" placeholder="Documento de Identidad">
                 </div>
             </div>
         </div>
@@ -122,21 +138,44 @@
     function EditarPaciente(IdOrden, IdPaciente) {
         debugger;
         var IdDivNav = document.querySelector('.tab-pane.active')?.id;
+        var nroDocumento = '';
+        var TipoDocumento = 0;
+        TipoDocumento = (IdDivNav == 'Datos') ? $("#idTipoDocumento").val() : $("#idTipoDocumentoC").val();
+        nroDocumento = (IdDivNav == 'Datos') ? $("#nroDocumento").val() : $("#nroDocumentoC").val();
 
-        $.ajax({
-            url: "/ValidacionResultados/EditarPaciente",
-            type: "POST",
-            cache: false,
-            data: {
-                DivNav: IdDivNav,
-                IdOrden: IdOrden,
-                IdPaciente: IdPaciente
-            },
-            success: function (response) {
-                jAlert("Se editó el paciente satisfactoriamente", "¡Alerta!", function () {
-                    location.reload(true);
-                });
-            }
-        });
+        if (nroDocumento != '') {
+            var paciente = {
+                IdPaciente: IdPaciente,
+                ApellidoPaterno: $("#ApellidoPaterno").val(),
+                ApellidoMaterno: $("#ApellidoMaterno").val(),
+                Nombres: $("#nombre").val(),
+                TipoDocumento: TipoDocumento,
+                NroDocumento: nroDocumento,
+                FechaNacimiento: $("#fechaNacimiento").val(),
+                Genero: $("#genero").val(),
+                idOrden: IdOrden,
+                comentario: IdDivNav
+            };
+
+            $.ajax({
+                url: "/ValidacionResultados/EditarPaciente",
+                type: "POST",
+                cache: false,
+                data: JSON.stringify(paciente),
+                contentType: "application/json; charset=utf-8",
+                success: function (response) {
+                    jAlert("Se editó el paciente satisfactoriamente", "¡Alerta!", function () {
+                        location.reload(true);
+                    });
+                }
+            });
+        }
+        else {
+            jAlert('Debe realizar la edición de datos del paciente', '¡Alerta!');
+        }
+        
     }
 </script>
+
+
+

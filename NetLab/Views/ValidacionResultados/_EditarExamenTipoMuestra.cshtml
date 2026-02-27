@@ -1,0 +1,27 @@
+﻿@model Model.ViewData.OrdenIngresarResultadoVd
+
+@Html.HiddenFor(x => x.idOrden)
+<h4 class="center">Orden de Análisis N° @Model.codigoOrden</h4>
+<div class="cont-line">
+    <div style="text-align: center;">
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Proyecto</label><br />
+                <span>@Model.nombreProyecto</span>
+            </div>
+        </div>
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>EESS/LAB de Origen</label><br />
+                <span>@Model.nombreEstablecimiento</span>
+            </div>
+        </div>
+        <!--Establecimiento-->
+        <div class="block-line headerRegRes">
+            <div class="form-group">
+                <label>Fecha de Solicitud</label><br />
+                <span>@Model.fechaRegistro.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</span>
+            </div>
+        </div>
+    </div>
+</div>
