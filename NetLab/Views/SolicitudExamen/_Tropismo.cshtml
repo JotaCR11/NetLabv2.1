@@ -7,7 +7,7 @@
 }
 @using (Html.BeginForm("RegistroSolicitudTropismo", "SolicitudExamen", FormMethod.Get))
 {
-    <input type="hidden" id="tipoSolicitud" value="@tipo">
+    <input type="hidden" id="tipoSolicitud" name ="tipoSolicitud" value="@tipo">
     <fieldset class="form">
         <legend class="form">Datos Clínicos</legend>
 

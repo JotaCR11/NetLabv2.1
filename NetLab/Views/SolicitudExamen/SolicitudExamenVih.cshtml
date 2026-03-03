@@ -7,17 +7,17 @@
     if (TipoSolicitud == 1)
     {
         ViewBag.Title = "Solicitud de Examen de Genotipificación";
-        examen = "GENOTIFICACIÓN";
+        examen = "SOLICITUD DE LA PRUEBA DE RESISTENCIA A DROGAS ARV DEL VIH POR GENOTIPIFICACION";
     }
     else if (TipoSolicitud == 2)
     {
         ViewBag.Title = "Solicitud de Examen de Tropismo";
-        examen = "TROPISMO";
+        examen = "SOLICITUD DE LA PRUEBA GENOTÍPICA DE TROPISMO VIH";
     }
     else
     {
         ViewBag.Title = "Solicitud de Examen de HLA";
-        examen = "HLA";
+        examen = "SOLICITUD DE LA PRUEBA DE HIPERSENSIBILIDAD AL ABACAVIR: DETECCIÓN DE HLA B:5701";
     }
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="~/Content/sumoselect.css">
 
 <div id="divformSol" class="divformSol">
-    <h3 style="text-align:center" class="text-primary">SOLICITUD DE LA PRUEBA DE RESISTENCIA A DROGAS ARV DEL VIH POR @examen</h3>
+    <h3 style="text-align:center" class="text-primary">@examen</h3>
     <fieldset class="default">
         <legend class="default">I. Datos del Paciente</legend>
         <div class="div-row">
