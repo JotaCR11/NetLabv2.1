@@ -127,5 +127,42 @@ namespace DataLayer.DalConverter
                 ExamenAgrupado = GetString(row, "Examen")
             };
         }
+
+        public static List<ExamenTipoMuestraDTO> ExamenTipoMuestra(DataTable dataTable)
+        {
+            return dataTable.AsEnumerable()
+                .GroupBy(row => new
+                {
+                    IdExamen = GetGuid(row, "idExamen"),
+                    NombreExamen = GetString(row, "descripcion")
+                })
+                .Select(g => new ExamenTipoMuestraDTO
+                {
+                    IdExamen = g.Key.IdExamen,
+                    NombreExamen = g.Key.NombreExamen,
+                    listTipoMuestra = g.Select(row => new TipoMuestraDTO
+                    {
+                        IdTipoMuestra = GetInt(row, "idTipoMuestra"),
+                        TipoMuestra = GetString(row, "TipoMuestra")
+                    }).ToList()
+                })
+                .ToList();
+        }
+        //private static ExamenTipoMuestraDTO GetExamenTipoMuestra(DataRow row)
+        //{
+        //    return new ExamenTipoMuestraDTO
+        //    {
+        //        IdExamen = GetGuid(row, "idExamen"),
+        //        NombreExamen = GetString(row, "descripcion"),
+        //        listTipoMuestra = new List<TipoMuestraDTO>
+        //        {
+        //            new TipoMuestraDTO
+        //            {
+        //                IdTipoMuestra = GetInt(row, "idTipoMuestra"),
+        //                TipoMuestra = GetString(row, "TipoMuestra")
+        //            }
+        //        }
+        //    };
+        //}
     }
 }

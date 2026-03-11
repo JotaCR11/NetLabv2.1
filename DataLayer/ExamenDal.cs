@@ -322,5 +322,12 @@ namespace DataLayer
             var objCommand = GetSqlCommand("pNLS_ListaEnfermedadExamenAgrupado");
             return ExamenConvertTo.EnfermedadExamenAgrupado(Execute(objCommand));
         }
+
+        public List<ExamenTipoMuestraDTO> GetExamenTipoMuestra(Guid IdOrdenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLS_ListaExamenEdicionOrden");
+            InputParameterAdd.Guid(objCommand, "IdOrdenExamen", IdOrdenExamen);
+            return ExamenConvertTo.ExamenTipoMuestra(Execute(objCommand));
+        }
     }
 }

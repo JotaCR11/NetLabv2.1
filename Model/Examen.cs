@@ -76,4 +76,19 @@ namespace Model
         public int idExamenAgrupado { get; set; }
         public string ExamenAgrupado { get; set; }
     }
+
+    [Serializable]
+    public class TipoMuestraDTO
+    {
+        public int IdTipoMuestra { get; set; }
+        public string TipoMuestra { get; set; }
+    }
+
+    [Serializable]
+    public class ExamenTipoMuestraDTO
+    {
+        public Guid IdExamen { get; set; }
+        public string NombreExamen { get; set; }
+        public List<TipoMuestraDTO> listTipoMuestra { get; set; }
+    }
 }

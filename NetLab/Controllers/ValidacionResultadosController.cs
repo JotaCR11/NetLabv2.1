@@ -1125,7 +1125,8 @@ namespace NetLab.Controllers
             {
                 orden = ordenBl.DatosOrden(idOrden),
                 resultado = ordenBl.ExamenesResultadosAnalito(idOrden, idOrdenExamen, IdAreaProcesamiento, Logueado.idUsuario, 0, 0, EstablecimientoSeleccionado.IdEstablecimiento),
-                paciente = pacienteBl.getPacienteById(idPaciente)
+                paciente = pacienteBl.getPacienteById(idPaciente),
+                ListExamenTipoMuestra = ordenBl.GetExamenTipoMuestra(idOrdenExamen)
             };
             ViewBag.examenes = _orden.resultado;
             Session["idGenero"] = _orden.orden.Genero.ToString();

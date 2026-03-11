@@ -387,5 +387,14 @@ namespace BusinessLayer
                 return ordenMuestraDal.GetFechaHoraRecepcionMuestra(idOrdenExamen);
             }
         }
+
+        public List<ExamenTipoMuestraDTO> GetExamenTipoMuestra(Guid idOrdenExamen)
+        {
+            using (var examenDal = new ExamenDal())
+            {
+                return examenDal.GetExamenTipoMuestra(idOrdenExamen);
+            }
+        }
+
     }
 }

@@ -1,27 +1,119 @@
-﻿@model Model.ViewData.OrdenIngresarResultadoVd
+﻿@model Model.ViewData.EditaOrdenLiberado
 
-@Html.HiddenFor(x => x.idOrden)
-<h4 class="center">Orden de Análisis N° @Model.codigoOrden</h4>
+@Html.HiddenFor(x => x.orden.idOrden)
+
+<h4 class="center">Orden de Análisis N° @Model.orden.codigoOrden</h4>
 <div class="cont-line">
     <div style="text-align: center;">
         <div class="block-line headerRegRes">
             <div class="form-group">
-                <label>Proyecto</label><br />
-                <span>@Model.nombreProyecto</span>
+                <label>Enfermedad</label><br />
+                <span>@Model.resultado.FirstOrDefault().NombreEnfermedad</span>
             </div>
         </div>
         <div class="block-line headerRegRes">
             <div class="form-group">
-                <label>EESS/LAB de Origen</label><br />
-                <span>@Model.nombreEstablecimiento</span>
+                <label>Examen</label><br />
+                <span>@Model.resultado.FirstOrDefault().Item.descripcion</span>
             </div>
         </div>
-        <!--Establecimiento-->
         <div class="block-line headerRegRes">
             <div class="form-group">
-                <label>Fecha de Solicitud</label><br />
-                <span>@Model.fechaRegistro.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</span>
+                <label>Tipo de Muestra</label><br />
+                <span>@Model.resultado.FirstOrDefault().Muestra.tipoMuestra</span>
             </div>
         </div>
     </div>
 </div>
+<br />
+<div class="cont-line text-center">
+    <button class="btn btn-info" onclick="EditarExamenTipoMuestra('@Model.orden.idOrden','@Model.orden.idOrdenExamen');">
+        <span class="glyphicon glyphicon-floppy-disk"></span> Grabar
+    </button>
+</div>
+<br />
+<div class="cont-line">
+    <div style="text-align: center;">
+        <div class="col-xs-12 col-md-6 headerRegRes">
+            <div class="form-group">
+                <label>Examen</label>
+                <select id="ddlExamen" class="form-control editexam">
+                    <option value="">-- Seleccione Examen --</option>
+                    @foreach (var examen in Model.ListExamenTipoMuestra)
+                    {
+                        <option value="@examen.IdExamen">@examen.NombreExamen</option>
+                    }
+                </select>  
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-6 headerRegRes">
+            <div class="form-group">               
+                <label>Tipo de Muestra</label>
+                <select id="ddlMuestra" class="form-control editexam">
+                </select>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script type="text/javascript">
+    var examenes = @Html.Raw(
+        Json.Encode(Model.ListExamenTipoMuestra)
+    );
+
+    document.getElementById("ddlExamen").addEventListener("change", function () {
+        var examenId = this.value;
+        var ddlMuestra = document.getElementById("ddlMuestra");
+        ddlMuestra.innerHTML = '<option value="0">-- Seleccione Muestra --</option>';
+        if (!examenId) return;
+        var examen = examenes.find(e => e.IdExamen === examenId);
+        if (examen && examen.listTipoMuestra) {
+            examen.listTipoMuestra.forEach(m => {
+                var option = document.createElement("option");
+                option.value = m.IdTipoMuestra;
+                option.text = m.TipoMuestra;
+                ddlMuestra.appendChild(option);
+            });
+        }
+    });
+
+    function EditarExamenTipoMuestra(IdOrden, IdOrdenExamen) {
+
+    }
+
+
+</script>
+
+<style type="text/css" media="all">
+
+    /*.editexam {
+        -moz-appearance: none;
+        -webkit-appearance: none;
+        appearance: none;
+        min-width: min(100%,240px);
+        padding: 12px 24px 12px 12px;
+        line-height: 24px;
+        border: solid 1px #999;
+        border-radius: 6px;
+        background-size: 18px;
+        background-repeat: no-repeat;
+        background-position: calc(100% - 12px) center;
+        cursor: pointer;
+        font-family: sans-serif;
+        font-size: 16px;
+        font-weight: normal;
+        color: slategray;
+        outline: none;
+    }*/
+        /* For IE10 */
+        /*select::-ms-expand {
+            display: none;
+        }
+
+    option {
+        color: slategray;
+        background-color: #fff;
+        text-indent: 0;
+    }*/
+</style>
