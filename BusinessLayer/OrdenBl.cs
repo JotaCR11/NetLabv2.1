@@ -320,6 +320,7 @@ namespace BusinessLayer
                     foreach (var ordenmuestra in orden.ordenMuestraList)
                     {
                         ordenmuestra.IdUsuarioEdicion = orden.IdUsuarioEdicion;
+                        ordenmuestra.idProyecto = orden.idProyecto;
                         ordenDal.UpdateOrdenMuestra(ordenmuestra);
                     }
                 }

@@ -65,7 +65,6 @@ namespace NetLab.Controllers
                 case 27:
                     ViewBag.Examen = "AMPLIFICACIÓN AUTOMATIZADA DEL ÁCIDO NUCLEICO EN TIEMPO REAL PARA LA DETECCIÓN DE LA RESISTENCIA A DROGAS ANTI-TUBERCULOSIS DE PRIMERA Y SEGUNDA LÍNEA (GENEXPERT MTB/XDR)";
                     break;
-
                 case 23:
                     ViewBag.Examen = "Monkey Pox";
                     break;
@@ -76,10 +75,19 @@ namespace NetLab.Controllers
                     ViewBag.Examen = "RT-PCR en tiempo real para Enterovirus";
                     break;
                 case 30:
-                    ViewBag.Examen = "RT-PCR en tiempo real Influenza A, B, SARS-CoV-2, VSR (PANEL)";
+                    ViewBag.Examen = "RPCR Multiplex para detección de los cuatro serotipos del virus Dengue";
                     break;
                 case 131:
                     ViewBag.Examen = "RECUENTO DE LINFOCITOS T CD4,CD8,CD3";
+                    break;
+                case 31:
+                    ViewBag.Examen = "PCR ADN Proviral para del Diagnóstico de VIH-1";
+                    break;
+                case 15:
+                    ViewBag.Examen = "Genotipificación de Virus de Inmunodeficiencia Huamana (VIH)(SUCEPTIBILIDAD)";
+                    break;
+                case 200:
+                    ViewBag.Examen = "PCR Multiplex en tiempo real para la detección del virus SARS-CoV-2";
                     break;
                 default:
                     break;

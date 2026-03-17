@@ -175,8 +175,8 @@
             <legend class="default">EESS/LAB</legend>
 
             <div class="div-row2">
-                @Html.LabelFor(model => model.idProyecto, new { @class = "-label- col-xs-3 col-sm-3 col-md-1 col-lg-1" })
-                @if (true)
+                @Html.LabelFor(model => model.idProyecto, new { @class = "-label- col-xs-3 col-sm-3 col-md-1 col-lg-3" })
+                @if (Model.ordenExamenList.Where(x => x.estatusE == 11).ToList().Count() > 0)
                 {
                     <div class="col-xs-12 col-sm-9 col-md-2 col-lg-2">
                         <span>@Html.Raw((String)Model.Proyecto.Nombre)</span>
@@ -184,7 +184,7 @@
                 }
                 else
                 {
-                    <div class="col-xs-12 col-sm-9 col-md-2 col-lg-2">
+                    <div class="col-xs-12 col-sm-9 col-md-2 col-lg-8">
                         @Html.DropDownListFor(model => model.Proyecto.IdProyecto, new SelectList(ViewBag.proyectoList, "idProyecto", "nombre"), new { @id = "Proyectoval", @class = "form-control input-sm" })
                     </div>
                 }

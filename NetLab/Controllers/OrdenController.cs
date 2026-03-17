@@ -3884,6 +3884,7 @@ namespace NetLab.Controllers
             ViewBag.SolicitanteId = orden.solicitante;
             solicitanteListItem.Add(new SelectListItem { Value = orden.solicitante, Text = ViewBag.SolicitanteNombre });
             ViewBag.Solicitantes = solicitanteListItem;
+            CargarProyectos();
             return PartialView("_ShowOrden", orden);
 
         }
@@ -3987,7 +3988,7 @@ namespace NetLab.Controllers
                 ordenSession.ordenMuestraList = null;
                 ordenSession.ordenMaterialList = null;
             }
-
+            ordenSession.idProyecto = orden.Proyecto.IdProyecto;
 
             //Edicion Orden Datos Clinicos, Observaciones
             this.Session["ordenDatoClinicoListAgregados"] = ordenSession.ordenDatoClinicoList;

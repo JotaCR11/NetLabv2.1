@@ -483,8 +483,8 @@ namespace NetLab.Extensions.Request
             cliente.BaseAddress = new Uri(uribase);
             var credenciales = new Dictionary<string, string>();
             credenciales.Add("grant_type", "client_credentials");
-            credenciales.Add("client_id", "883EF71108CBB087A1714EB79EF2B25C");
-            credenciales.Add("client_secret", "A46D81647E8D34E832790EE40C13048C");
+            credenciales.Add("client_id", "84406654242040B9C395679F2BBC935B");
+            credenciales.Add("client_secret", "C1B49432A0C269AA92FCEDE8D937$.072E6716D4CBB5F0009EC27DF7BF46E7D68D");
             string token = string.Empty;
             var content = new StringContent(JsonConvert.SerializeObject(credenciales), Encoding.UTF8, "application/json");
             HttpResponseMessage response = cliente.PostAsync(URLGeneraTokenCDC, content).Result;

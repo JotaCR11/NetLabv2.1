@@ -154,6 +154,7 @@ namespace DataLayer
             InputParameterAdd.DateTime(objCommand, "fechaSolicitud", orden.fechaSolicitud);
             InputParameterAdd.Int(objCommand, "idEstablecimiento", orden.idEstablecimiento);
             InputParameterAdd.Varchar(objCommand, "codigoOrden", orden.codigoOrden);
+            InputParameterAdd.Int(objCommand, "IdProyecto", orden.idProyecto);
             ExecuteNonQuery(objCommand);
         }
         /// <summary>
@@ -169,6 +170,7 @@ namespace DataLayer
             InputParameterAdd.Guid(objCommand, "idOrdenMuestra", ordenMuestra.idOrdenMuestra);
             InputParameterAdd.Varchar(objCommand, "fechaColeccion", ordenMuestra.fechaColeccionToString);
             InputParameterAdd.Varchar(objCommand, "horaColeccion", ordenMuestra.horaColeccionToString);
+            InputParameterAdd.Int(objCommand, "IdProyecto", ordenMuestra.idProyecto);
             ExecuteNonQuery(objCommand);
         }
         /// <summary>
