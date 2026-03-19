@@ -297,6 +297,10 @@ namespace NetLab.Controllers
                 // 1. Ruta del archivo plantilla
                 string templatePath = Server.MapPath("~/Views/ReporteResultados/PrintHeader.html");
 
+                if (System.IO.File.Exists(Server.MapPath("~/Temp/TempHeader.html")))
+                {
+                    System.IO.File.Delete(Server.MapPath("~/Temp/TempHeader.html"));
+                }
                 // 2. Leer el contenido HTML del archivo
                 string htmlHeader = System.IO.File.ReadAllText(templatePath);
 
@@ -396,9 +400,10 @@ namespace NetLab.Controllers
                 // Número de informe
                 htmlHeader = htmlHeader.Replace("{{numeroInforme}}", Convert.ToString(model.Orden.NumeroInforme));
                 #endregion
-
+                
                 // 4. Guardar el nuevo HTML en una ruta temporal
                 string tempHeaderPath = Server.MapPath("~/Temp/TempHeader.html"); // Asegúrate que esta carpeta exista y tenga permisos
+
                 System.IO.File.WriteAllText(tempHeaderPath, htmlHeader);
 
                 // 5. Ruta del footer 
@@ -618,7 +623,10 @@ namespace NetLab.Controllers
 
                 // 1. Ruta del archivo plantilla
                 string templatePath = Server.MapPath("~/Views/ReporteResultados/PrintHeader.html");
-
+                if (System.IO.File.Exists(Server.MapPath("~/Temp/TempHeader.html")))
+                {
+                    System.IO.File.Delete(Server.MapPath("~/Temp/TempHeader.html"));
+                }
                 // 2. Leer el contenido HTML del archivo
                 string htmlHeader = System.IO.File.ReadAllText(templatePath);
 
@@ -957,11 +965,129 @@ namespace NetLab.Controllers
                     Examenes = examenes,
                     CargoUsuarioEstablecimiento = cargoUsuarioEstablecimiento
                 };
-                string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");
-                string customSwitches = string.Format("--footer-html \"{0}\" " +
-                                                       "--footer-spacing \"10\" " +
-                                                       "--footer-line  " +
-                                                       "--footer-font-size \"10\" ", footer);
+
+                // 1. Ruta del archivo plantilla
+                string templatePath = Server.MapPath("~/Views/ReporteResultados/PrintHeader.html");
+                if (System.IO.File.Exists(Server.MapPath("~/Temp/TempHeader.html")))
+                {
+                    System.IO.File.Delete(Server.MapPath("~/Temp/TempHeader.html"));
+                }
+                // 2. Leer el contenido HTML del archivo
+                string htmlHeader = System.IO.File.ReadAllText(templatePath);
+
+                // 3. Reemplazar el placeholder por el dato real
+                #region ValidacionPlaceholder
+
+
+                if (model.Orden.Inacal == 1 && model.Examenes[0].Inacal == 1)
+                {
+
+                    string imagePath = HostingEnvironment.MapPath("~/img/LogoInacal.jpg");
+                    byte[] imageBytes = System.IO.File.ReadAllBytes(imagePath);
+                    string base64Image = Convert.ToBase64String(imageBytes);
+                    htmlHeader = htmlHeader.Replace("{{#inacal}}", "").Replace("{{/inacal}}", "");
+                    htmlHeader = htmlHeader.Replace("{{logoInacal}}", $"data:image/jpeg;base64,{base64Image}");
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#inacal}}.*?{{/inacal}}", "", RegexOptions.Singleline);
+                }
+
+                // Logo Regional
+                if (model.Laboratorio.LogoRegional != null)
+                    htmlHeader = htmlHeader.Replace("{{#logoRegional}}", "").Replace("{{/logoRegional}}", "")
+                                           .Replace("{{logoRegional}}", string.Format("data:image/png;base64,{0}", Convert.ToBase64String(laboratorioUsuario.LogoRegional)));
+                else
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#logoRegional}}.*?{{/logoRegional}}", "", RegexOptions.Singleline);
+
+                // Logo Institucional
+                if (model.Laboratorio.Logo != null)
+                    htmlHeader = htmlHeader.Replace("{{#logoInstitucional}}", "").Replace("{{/logoInstitucional}}", "")
+                                           .Replace("{{logoInstitucional}}", string.Format("data:image/png;base64,{0}", Convert.ToBase64String(laboratorioUsuario.Logo)));
+                else
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#logoInstitucional}}.*?{{/logoInstitucional}}", "", RegexOptions.Singleline);
+
+                // Gobierno Regional
+                if (model.Laboratorio.CodigoInstitucion == 12 && model.Laboratorio.UbigeoLaboratorio != null)
+                {
+                    htmlHeader = htmlHeader.Replace("{{#gobiernoRegional}}", "").Replace("{{/gobiernoRegional}}", "")
+                                           .Replace("{{departamento}}", model.Laboratorio.UbigeoLaboratorio.Departamento.ToUpper());
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#gobiernoRegional}}.*?{{/gobiernoRegional}}", "", RegexOptions.Singleline);
+                }
+
+                // Institución INS
+                if (model.Laboratorio.CodigoInstitucion == 20)
+                {
+                    htmlHeader = htmlHeader.Replace("{{#institucionINS}}", "").Replace("{{/institucionINS}}", "")
+                                           .Replace("{{nombreInstitucion}}", model.Laboratorio.nombreInstitucion);
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#institucionINS}}.*?{{/institucionINS}}", "", RegexOptions.Singleline);
+                }
+
+                // DISA (no INS)
+                if (model.Laboratorio.CodigoInstitucion != 20)
+                {
+                    htmlHeader = htmlHeader.Replace("{{#noINS}}", "").Replace("{{/noINS}}", "")
+                                           .Replace("{{nombreDisa}}", model.Laboratorio.nombreDisa);
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#noINS}}.*?{{/noINS}}", "", RegexOptions.Singleline);
+                }
+
+                // Centro Nacional
+                if (model.Laboratorio.CodigoInstitucion == 20)
+                    htmlHeader = htmlHeader.Replace("{{#centroNacional}}", "").Replace("{{/centroNacional}}", "");
+                else
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#centroNacional}}.*?{{/centroNacional}}", "", RegexOptions.Singleline);
+
+                // Red de Salud
+                if (!string.IsNullOrEmpty(model.Laboratorio.nombreRed) && model.Laboratorio.IdRed != "0 ")
+                {
+                    htmlHeader = htmlHeader.Replace("{{#nombreRed}}", "").Replace("{{/nombreRed}}", "")
+                                           .Replace("{{nombreRed}}", model.Laboratorio.nombreRed);
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#espacioVacioRed}}.*?{{/espacioVacioRed}}", "", RegexOptions.Singleline);
+                }
+                else
+                {
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#nombreRed}}.*?{{/nombreRed}}", "", RegexOptions.Singleline);
+                    htmlHeader = htmlHeader.Replace("{{#espacioVacioRed}}", "").Replace("{{/espacioVacioRed}}", "");
+                }
+
+                // Nombre del laboratorio
+                htmlHeader = htmlHeader.Replace("{{nombreLaboratorio}}", model.Laboratorio.Nombre);
+
+                // UNILABS
+                if (model.Laboratorio.CodigoUnico == "00018522" && model.Laboratorio.Estado == 0)
+                    htmlHeader = htmlHeader.Replace("{{#unilabs}}", "").Replace("{{/unilabs}}", "");
+                else
+                    htmlHeader = Regex.Replace(htmlHeader, "{{#unilabs}}.*?{{/unilabs}}", "", RegexOptions.Singleline);
+
+                // Número de informe
+                htmlHeader = htmlHeader.Replace("{{numeroInforme}}", Convert.ToString(model.Orden.NumeroInforme));
+                #endregion
+
+                // 4. Guardar el nuevo HTML en una ruta temporal
+                string tempHeaderPath = Server.MapPath("~/Temp/TempHeader.html"); // Asegúrate que esta carpeta exista y tenga permisos
+                System.IO.File.WriteAllText(tempHeaderPath, htmlHeader);
+
+                // 5. Ruta del footer 
+                string footer = Server.MapPath("~/Views/ReporteResultados/PrintFooter.html");//Path of PrintFooter.html File"/ReporteResultados/PrintHeader.html?" + PrintCabeceraEESS + PrintCabeceraPaciente
+
+                // 6. Crear las opciones personalizadas para Rotativa
+                string customSwitches = string.Format(
+                                      "--header-html \"{0}\" " +
+                                      "--header-spacing \"5\" " +
+                                      "--footer-html \"{1}\" " +
+                                      "--footer-spacing \"10\" " +
+                                      "--footer-line " +
+                                      "--footer-font-size \"10\" ",
+                                      tempHeaderPath, footer);
 
                 //ViewBag.MensajeObservacion = ConfigurationManager.AppSettings["MensajeObservacionReporteKobos"];
                 string vista = "Index";
