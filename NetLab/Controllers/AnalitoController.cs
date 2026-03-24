@@ -590,11 +590,15 @@ namespace NetLab.Controllers
                     ListexP.Add(new SelectListItem() { Text = campo[1].ToString(), Value =campo[0].ToString() });
                 }
             }
+            var ListaSiNo = new List<SelectListItem>{
+                new SelectListItem{ Text="SI", Value = "1" },
+                new SelectListItem{ Text="NO", Value = "0" } };
             var @default = new AnalitoOpcionResultado
             {
                 IdAnalito = idAnalito,
                 IdAnalitoOpcionParent = IdOpcionParent,
-                listPlataformas = ListexP
+                listPlataformas = ListexP,
+                ListaSiNo = ListaSiNo
             };
             var tipos = listaBL.GetListaByOpcion(OpcionLista.OpcionesDeRespuesta);
             var model = new AnalitoOpcionViewModels
@@ -632,12 +636,15 @@ namespace NetLab.Controllers
                     IdUsuarioRegistro = Logueado.idUsuario,
                     IdAnalitoOpcionParent = IdOpcionParent,
                     Tipo = model.Opcion.Tipo,
-                    Plataforma = (model.Opcion.idPlataforma == null)? "0": string.Join(",", model.Opcion.idPlataforma)
+                    Plataforma = (model.Opcion.idPlataforma == null)? "0": string.Join(",", model.Opcion.idPlataforma),
+                    visible = model.Opcion.visible,
+                    obligatorio = model.Opcion.obligatorio
                 };
 
                 _analitoBl.RegistrarOpcion(Opcion);
 
                 Guid id = idAnalito;
+              
                 return RedirectToAction("AnalitoOpcion", new { id });
             }
             catch (Exception ex)
@@ -673,9 +680,13 @@ namespace NetLab.Controllers
                     ListexP.Add(new SelectListItem() { Text = campo[1].ToString(), Value = campo[0].ToString() });
                 }
             }
+            var ListaSiNo = new List<SelectListItem>{
+                new SelectListItem{ Text="SI", Value = "1" },
+                new SelectListItem{ Text="NO", Value = "0" } };
 
             var Opcion = _analitoBl.GetOpcionById(idAnalito, idAnalitoOpcion);
             Opcion.listPlataformas = ListexP;
+            Opcion.ListaSiNo = ListaSiNo;
 
             var tipos = listaBL.GetListaByOpcion(OpcionLista.OpcionesDeRespuesta);
             var model = new AnalitoOpcionViewModels
@@ -720,7 +731,9 @@ namespace NetLab.Controllers
                     IdUsuarioEdicion = Logueado.idUsuario,
                     IdAnalitoOpcionParent = IdOpcionParent,
                     Tipo = model.Opcion.Tipo,
-                    Plataforma = (model.Opcion.idPlataforma == null) ? "0" : string.Join(",", model.Opcion.idPlataforma)
+                    Plataforma = (model.Opcion.idPlataforma == null) ? "0" : string.Join(",", model.Opcion.idPlataforma),
+                    visible = model.Opcion.visible,
+                    obligatorio = model.Opcion.obligatorio
                 };
 
                 _analitoBl.ActualizarOpcion(Opcion);

@@ -27,8 +27,12 @@ namespace Model
         public List<SelectListItem> listPlataformas { get; set; }
         public string Plataforma { get; set; }
         public string[] idPlataforma { get; set; }
-        public bool visible { get; set; }
+        public string visible { get; set; }
         public int estadoOpcionResultado { get; set; }
         public string Unidad { get; set; }
+        public string obligatorio { get; set; }
+
+
+        public List<SelectListItem> ListaSiNo { get; set; }
     }
 }

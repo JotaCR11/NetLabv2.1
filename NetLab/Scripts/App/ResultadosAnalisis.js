@@ -394,6 +394,11 @@ $(document).ready(function () {
             return false;
         }
 
+        if (!validarCampos()) {
+            alert("Por favor complete todos los campos obligatorios");
+            return false;
+        }
+
         $.each(document.getElementsByClassName("classSelect"), function (i, item) {
             if (!item.value) {
                 jAlert("Por favor, llene todos los resultados.", "Alerta!");
@@ -535,6 +540,12 @@ $(document).ready(function () {
         var observaciones = [];
         var ValoresReferencia = [];
         var metodos = [];
+
+        if (!validarCampos()) {
+            alert("Por favor complete todos los campos obligatorios");
+            return;
+        }
+
         $.each(document.getElementsByClassName("classSelect"), function (i, item) {
             if (!item.value) {
                 jAlert("Por favor, llene todos los resultados.", "Alerta!");
@@ -1161,6 +1172,7 @@ function verDetalleOpcion(x) {
 //Fecha Creacion: 21/08/2018
 //Descripcion: Carga y muestra la vista para la visualizacion del ingreso de resultados
 function crearVista(rpta) {
+    debugger;
     enableButtons = $("#EnabledButton").val();
     lista = JSON.parse(rpta);
 
@@ -1218,10 +1230,13 @@ function crearVista(rpta) {
 
             contenido += "<td>";
             var tipo = lista[i]["tipo"];
+            var obligatorio = lista[i]["obligatorio"];
+
+            console.log(obligatorio);
             if (tipo == 1 || tipo == 4) {
                 var inputType = tipo == 1 ? "text" : "number";
                 var valueInput = todosResultados.filter(v => v.Id == lista[i]["IdOrdenResultadoAnalito"]);
-                contenido += "<input type='" + inputType + "'  class='form-control resultadoAnalito classInput" + inputType + "' data-idordenexamen='";
+                contenido += "<input type='" + inputType + "' data-obligatorio='1' class='form-control resultadoAnalito classInput" + inputType + "' data-idordenexamen='";
                 contenido += lista[i]["IdOrdenExamen"] + "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + "' data-optid='";
                 contenido += lista[i]["IdOrdenResultadoAnalito"];
                 console.log(lista[i]["IdOrdenResultadoAnalito"]);
@@ -1240,7 +1255,7 @@ function crearVista(rpta) {
             if (tipo == 2) {
                 triggerDatepicker = true;
                 var dateValueInput = todosResultados.filter(v => v.Id == lista[i]["IdOrdenResultadoAnalito"]);
-                contenido += "<input type='text' class='form-control resultadoAnalito classInputdate' data-idordenexamen='";
+                contenido += "<input type='text' data-obligatorio='1' class='form-control resultadoAnalito classInputdate' data-idordenexamen='";
                 contenido += lista[i]["IdOrdenExamen"] + "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + "' data-optid='";
                 contenido += lista[i]["IdOrdenResultadoAnalito"];
                 contenido += "' data-analitoid='";
@@ -1267,7 +1282,7 @@ function crearVista(rpta) {
                         triggerObjs.push({ "objId": objId, "objValue": objValue, "idordenresultadoanalito": lista[i]["IdOrdenResultadoAnalito"] });
                     }
 
-                    contenido += "<input type='checkbox' name='chkbx" + item.IdAnalitoOpcionResultado + "' style='padding-left:5px;' class='form-control classCheckbox " + lista[i]["IdOrdenResultadoAnalito"] + "' data-optid='";
+                    contenido += "<input type='checkbox' data-obligatorio='1' name='chkbx" + item.IdAnalitoOpcionResultado + "' style='padding-left:5px;' class='form-control classCheckbox " + lista[i]["IdOrdenResultadoAnalito"] + "' data-optid='";
                     contenido += item.IdAnalitoOpcionResultado;
                     contenido += "' data-analitoid='";
                     contenido += item.IdAnalito;
@@ -1280,7 +1295,7 @@ function crearVista(rpta) {
             }
             if (tipo == 5) {
                 var valueInput = todosResultados.filter(v => v.Id == lista[i]["IdOrdenResultadoAnalito"]);
-                contenido += "<textarea cols='10' rows='5' class='form-control resultadoAnalito classTextarea' data-idordenexamen='";
+                contenido += "<textarea cols='10' rows='5' data-obligatorio='1' class='form-control resultadoAnalito classTextarea' data-idordenexamen='";
                 contenido += lista[i]["IdOrdenExamen"] + "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"] + "' data-optid='";
                 contenido += lista[i]["IdOrdenResultadoAnalito"];
                 if (valueInput && valueInput.length > 0) {
@@ -1292,6 +1307,7 @@ function crearVista(rpta) {
             if (tipo == 6) {
                 contenido += "<select class='divPadre form-control resultadoAnalito classSelect " + lista[i]["IdOrdenResultadoAnalito"] + "' data-padre='1' id='";
                 contenido += lista[i]["IdAnalito"].trim().toUpperCase();
+                contenido += "' data-obligatorio='1' ";
                 contenido += "' data-analitoid='";
                 var comboidanalito = '';
                 var camposPorExamen = campos.filter(v => v.IdOrdenExamen == lista[i]["IdOrdenExamen"]);
@@ -1306,6 +1322,7 @@ function crearVista(rpta) {
                 contenido += "' data-idordenexamen='";
                 contenido += lista[i]["IdOrdenExamen"] + "' data-idordenresultadoanalito='" + lista[i]["IdOrdenResultadoAnalito"];
                 contenido += "'>";
+
                 contenido += "<option value=''>Seleccione</option>";
                 if (camposPorExamen.filter(x => x.IdAnalitoOpcionParent.trim().toUpperCase() == lista[i]["IdAnalito"].trim().toUpperCase()).length > 0) {
                     var firstelement = camposPorExamen.filter(x => x.IdAnalitoOpcionParent.trim().toUpperCase() == lista[i]["IdAnalito"].trim().toUpperCase());
@@ -1918,9 +1935,13 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
                 contenidoHtml += item.IdAnalito;
                 contenidoHtml += "' data-idordenexamen='";
                 contenidoHtml += IdOrdenExamen + "' data-idordenresultadoanalito='" + idOrdenResultadoAnalito;
+
                 if (filteredItem && filteredItem.length > 0) {
                     contenidoHtml += "' value='";
                     contenidoHtml += filteredItem[0].Value;
+                }
+                if (item.obligatorio == "1") {
+                    contenidoHtml += "' data-obligatorio='1";
                 }
                 contenidoHtml += "' /><br/>";
                 contenidoHtml += "<div id='" + IdOrdenExamen + "hijosde" + item.IdAnalitoOpcionResultado + "'></div>";
@@ -1944,6 +1965,9 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
                     contenidoHtml += "' value='";
                     contenidoHtml += filteredItem[0].Value;
                 }
+                if (item.obligatorio == "1") {
+                    contenidoHtml += "' data-obligatorio='1";
+                }
                 contenidoHtml += "' /><br/>";
                 contenidoHtml += "<div id='" + IdOrdenExamen + "hijosde" + item.IdAnalitoOpcionResultado + "'></div>";
             });
@@ -1951,20 +1975,35 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
         else if (tipo == 3) {
 
             fireChangeEvent = true;
+            let i = 0;
             seleccionadoHijos.forEach(function (item) {
                 //var x = item.IdAnalitoOpcionResultado;
-                if (dato.filter(v => v.Id == item.IdAnalitoOpcionResultado && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito) && dato.filter(v => v.Id == item.IdAnalitoOpcionResultado && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito).length > 0) {
+                let obligatorio = item.obligatorio == "1" ? "data-obligatorio='1'" : "";
+
+                if (dato.filter(v =>
+                    v.Id == item.IdAnalitoOpcionResultado &&
+                    v.IdOrdenExamen == IdOrdenExamen &&
+                    v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)
+                    && dato.filter(v => v.Id == item.IdAnalitoOpcionResultado &&
+                        v.IdOrdenExamen == IdOrdenExamen &&
+                        v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito).length > 0) {
                     fireChangeEvent = true;
                     selectedValues.push(item.IdAnalitoOpcionResultado);
                     //selectedValues.push({ "objId": id, "objValue": item.IdAnalitoOpcionResultado, "idordenresultadoanalito": idOrdenResultadoAnalito });
                 }
+                /*
+                contenidoHtml += "<input type='checkbox' name='chkbx"
+                    + item.IdAnalitoOpcionResultado + "' style='padding-left:5px;' class='classCheckbox "
+                    + idOrdenResultadoAnalito + "' data-optid='";
 
-                contenidoHtml += "<input type='checkbox' name='chkbx" + item.IdAnalitoOpcionResultado + "' style='padding-left:5px;' class='classCheckbox " + idOrdenResultadoAnalito + "' data-optid='";
                 contenidoHtml += item.IdAnalitoOpcionResultado;
                 contenidoHtml += "' data-analitoid='";
                 contenidoHtml += item.IdAnalito;
                 contenidoHtml += "' data-idordenexamen='";
                 contenidoHtml += IdOrdenExamen + "' data-idordenresultadoanalito='" + idOrdenResultadoAnalito;
+                if (item.obligatorio == "1") {
+                    contenidoHtml += "' data-obligatorio='1";
+                }
                 contenidoHtml += "'  />";
                 if (item.Glosa.trim().length > 0) {
                     contenidoHtml += "<label>" + item.Glosa + "</label><br/>";
@@ -1972,6 +2011,25 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
 
                 //agregar el div de los hijos debajo por cada padre y no todos a la vez al final
                 contenidoHtml += "<div id='" + IdOrdenExamen + "hijosde" + item.IdAnalitoOpcionResultado + "'></div>";
+                */
+                let nombreGrupo = `grupo_${IdOrdenExamen}_${idOrdenResultadoAnalito}_${i}`;
+                contenidoHtml = contenidoHtml += `<div class="form-check grupoCheck">
+                                                        <input 
+                                                            type="checkbox" 
+                                                            class="form-check-input classCheckbox ${idOrdenResultadoAnalito}" 
+                                                            name="${nombreGrupo}"
+                                                            data-optid="${item.IdAnalitoOpcionResultado}"
+                                                            data-analitoid="${item.IdAnalito}"
+                                                            data-idordenexamen="${IdOrdenExamen}"
+                                                            data-idordenresultadoanalito="${idOrdenResultadoAnalito}"
+                                                            ${obligatorio}
+                                                        />
+                                                        <label class="form-check-label">
+                                                            ${item.Glosa || ""}
+                                                        </label>
+                                                    </div>
+                                                    <div id="${IdOrdenExamen}hijosde${item.IdAnalitoOpcionResultado}"></div>`;
+                i++;
             });
 
             //seleccionadoHijos.forEach(function (item) {
@@ -1996,13 +2054,16 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
                     contenidoHtml += "' value='";
                     contenidoHtml += filteredItem[0].Value;
                 }
+                if (item.obligatorio == "1") {
+                    contenidoHtml += "' data-obligatorio='1";
+                }
                 contenidoHtml += "' ></textarea><br/>";
                 contenidoHtml += "<div id='" + IdOrdenExamen + "hijosde" + item.IdAnalitoOpcionResultado + "'></div>";
             });
 
         }
         else if (tipo == 6) {
-            contenidoHtml += "<select name='resultado' class='form-control resultadoAnalito classSelect " + idOrdenResultadoAnalito + "' id='";
+            contenidoHtml += "<select name='resultado' data-obligatorio='1' class='form-control resultadoAnalito classSelect " + idOrdenResultadoAnalito + "' id='";
             contenidoHtml += id;
             contenidoHtml += "' data-analitoid='";
             var comboidanalito = '';
@@ -2012,7 +2073,10 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
             contenidoHtml += comboidanalito;
             contenidoHtml += "' data-idordenexamen='";
             contenidoHtml += IdOrdenExamen + "' data-idordenresultadoanalito='" + idOrdenResultadoAnalito;
-            contenidoHtml += "'>";
+            //if (item.obligatorio == "1") {
+            //    contenidoHtml += "' data-obligatorio='1";
+            //}
+            contenidoHtml += "' >";
             contenidoHtml += "<option value=''>Seleccione</option>";
             if (seleccionadoHijos.length > 0) {
                 fireChangeEvent = true;
@@ -2115,7 +2179,58 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
         }
     }
 }
+function validarCampos() {
+    debugger;
+    let valido = true;
 
+    $("[data-obligatorio='1']").not(":checkbox").each(function () {
+        let valor = $(this).val();
+
+        if (!valor || !valor.trim()) {
+            $(this).addClass("is-invalid");
+            valido = false;
+        } else {
+            $(this).removeClass("is-invalid");
+        }
+    });
+
+
+
+
+    let procesados = {};
+
+    $("[data-obligatorio='1']:checkbox").each(function () {
+
+        let name = $(this).attr("name");
+
+        // evitar validar el mismo grupo varias veces
+        if (procesados[name]) return;
+
+        let grupo = $("input[name='" + name + "'][data-obligatorio='1']");
+        let contenedores = grupo.closest(".form-check");
+
+        if (grupo.length > 1) {
+            // VALIDACIÓN POR GRUPO
+            if (!grupo.is(":checked")) {
+                contenedores.addClass("is-invalid");
+                valido = false;
+            } else {
+                contenedores.removeClass("is-invalid");
+            }
+        } else {
+            // VALIDACIÓN INDIVIDUAL
+            if (!grupo.is(":checked")) {
+                contenedores.addClass("is-invalid");
+                valido = false;
+            } else {
+                contenedores.removeClass("is-invalid");
+            }
+        }
+
+        procesados[name] = true;
+    });
+    return valido;
+}
 function ProcesoMasivoLabCodigoMuestra(TipoProcesoMasivo) {
     if ($("#CodigoMuestra").val().length > 0 || $("#NroSolicitud").val().length > 0) {
         $.ajax({
@@ -2334,7 +2449,7 @@ function RegistrarExamen(idOrden, idOrdenExamen) {
                     });
                 }
             });
-            
+
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.log(XMLHttpRequest);

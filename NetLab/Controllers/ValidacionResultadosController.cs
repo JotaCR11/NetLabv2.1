@@ -540,6 +540,9 @@ namespace NetLab.Controllers
                 }
 
                 ordenBl.RegistoResultadoAnalitoDetalle(detalle);
+
+                EnvioDatosDPVIH(ordenExamen[i]);
+                EnvioDatosSIGTB(ordenExamen[i]);
             }
 
             try
@@ -552,7 +555,7 @@ namespace NetLab.Controllers
                 string contenido = "Estimado(a) Solicitante: " + ordenSolicitante.solicitante + "\n" + "Se realizó la edición del resultado correspondiente al codigo de Orden N° " + ordenSolicitante.codigoOrden +
                     ", para mayor detalle realizar la descarga del nuevo resultado en Netlabv2";
 
-                correo.EnviarCorreo(destinatario, asunto, contenido, "soportenetlabv2@ins.gob.pe");
+                correo.EnviarCorreo(destinatario, asunto, contenido);
             }
             catch (Exception)
             {
