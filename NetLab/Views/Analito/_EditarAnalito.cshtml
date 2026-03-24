@@ -51,30 +51,14 @@
         <input type="hidden" id="someDataFromPartialSomehow" value="@Model.Analito.Nombre" />
         <div class="form-group">
             <div class="col-md-offset-3 col-md-5">
-                @*<input type="submit" value="Guardar" id="btnGuardar" class="btn btn-primary" />*@
-                @*<input type="button" value="Regresar" id="btnCerrar" class="btn-link hidden" />*@
-
-
                 <button type="submit" value="Guardar" id="btnGuardar" class="btn btn-primary"><span class="fa fa-floppy-o"></span> Guardar</button>
                 <button type="button" value="Regresar" id="btnCerrar" class="btn btn-default hidden"><span class="fa fa-angle-double-left"></span> Regresar</button>
-
-
-
-
-
-
-
-
-
 
             </div>
         </div>
     </div>
 }
 <div id="examenDialog">
-</div>
-<div>
-    @*@Html.ActionLink("Volver a la lista", "Index", new { ViewBag.page, ViewBag.search })*@
 </div>
 <script type="text/javascript">
     $.validator.unobtrusive.parse("#frmEditarAnalito");

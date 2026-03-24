@@ -1165,14 +1165,14 @@ namespace NetLab.Controllers
                         {
                             foreach (var ValOpcion2 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion.IdAnalitoOpcionResultado.ToString()).ToList())
                             {
-                                if (ValOpcion2.visible)
+                                if (bool.Parse(ValOpcion2.visible))
                                 {
                                     resultado.AppendFormat("{0}: ", ValOpcion2.Glosa);
                                 }
 
                                 foreach (var ValOpcion3 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
                                 {
-                                    if (ValOpcion3.visible)
+                                    if (bool.Parse(ValOpcion3.visible))
                                     {
                                         if (!String.IsNullOrEmpty(ValOpcion3.Glosa))
                                         {
@@ -1182,7 +1182,7 @@ namespace NetLab.Controllers
 
                                     foreach (var ValOpcion4 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
                                     {
-                                        if (!String.IsNullOrEmpty(ValOpcion4.Glosa) && ValOpcion4.visible)
+                                        if (!String.IsNullOrEmpty(ValOpcion4.Glosa) && bool.Parse(ValOpcion4.visible))
                                         {
                                             resultado.AppendFormat("-{0}{1}", ValOpcion4.Glosa, Environment.NewLine);
                                         }
@@ -1223,14 +1223,14 @@ namespace NetLab.Controllers
 
                                 if (ValOpcion2.GlosaParent == opcion.GlosaParent)
                                 {
-                                    if (ValOpcion2.visible)
+                                    if (bool.Parse(ValOpcion2.visible))
                                     {
                                         resultado.Append(ValOpcion2.Glosa);
                                     }
                                 }
                                 else
                                 {
-                                    if (ValOpcion2.visible)
+                                    if (bool.Parse(ValOpcion2.visible))
                                     {
                                         resultado.AppendFormat(" {0}: {1}", ValOpcion2.GlosaParent, ValOpcion2.Glosa);
                                     }
@@ -1238,7 +1238,7 @@ namespace NetLab.Controllers
 
                                 foreach (var ValOpcion3 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
                                 {
-                                    if (!String.IsNullOrEmpty(ValOpcion3.Glosa) && ValOpcion3.visible)
+                                    if (!String.IsNullOrEmpty(ValOpcion3.Glosa) && bool.Parse(ValOpcion3.visible))
                                     {
                                         resultado.AppendFormat(" : {0}", ValOpcion3.Glosa);
                                     }
@@ -1251,14 +1251,14 @@ namespace NetLab.Controllers
 
                                     foreach (var ValOpcion4 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
                                     {
-                                        if (!String.IsNullOrEmpty(ValOpcion4.Glosa) && ValOpcion4.visible)
+                                        if (!String.IsNullOrEmpty(ValOpcion4.Glosa) && bool.Parse(ValOpcion4.visible))
                                         {
                                             resultado.AppendFormat(" - {0}", ValOpcion4.Glosa);
                                         }
 
                                         foreach (var ValOpcion5 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion4.IdAnalitoOpcionResultado.ToString()).ToList())
                                         {
-                                            if (!String.IsNullOrEmpty(ValOpcion5.Glosa) && ValOpcion5.visible)
+                                            if (!String.IsNullOrEmpty(ValOpcion5.Glosa) && bool.Parse(ValOpcion5.visible))
                                             {
                                                 resultado.AppendFormat(" - {0}", ValOpcion5.Glosa);
                                             }

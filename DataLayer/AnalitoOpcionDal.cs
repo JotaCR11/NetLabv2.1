@@ -48,8 +48,8 @@ namespace DataLayer
                 Orden = Converter.GetInt(row, "ordenOpcR"),
                 Tipo = Converter.GetInt(row, "tipo"),
                 Estado = Converter.GetInt(row, "estado"),
-                visible = Converter.GetBool(row, "visible"),
-                obligatorio = Converter.GetInt(row, "obligatorio")
+                visible = Converter.GetBool(row, "visible") ? "1" : "0",
+                obligatorio = Converter.GetInt(row, "obligatorio").ToString()
             };
         }
         /// <summary>
@@ -78,10 +78,10 @@ namespace DataLayer
                     Orden = Converter.GetInt(row, "ordenOpcR"),
                     Estado = Converter.GetInt(row, "estado"),
                     IdAnalitoOpcionParent = Converter.GetString(row, "idOpcionParent"),
-                    Tipo = Converter.GetInt(row,"tipo"),
+                    Tipo = Converter.GetInt(row, "tipo"),
                     Plataforma = Converter.GetString(row, "Platafroma"),
-                    visible = Converter.GetBool(row, "visible"),
-                    obligatorio = Converter.GetInt(row, "obligatorio")
+                    visible = Converter.GetBool(row, "visible")? "1":"0",
+                    obligatorio = Converter.GetInt(row, "obligatorio").ToString()
                 };
                 analito.TipoRespuesta = new ListaDetalle();
                 analito.TipoRespuesta.IdDetalleLista = analito.Tipo;
@@ -110,8 +110,8 @@ namespace DataLayer
             InputParameterAdd.Int(objCommand, "idTipo", opcion.Tipo);
             InputParameterAdd.Int(objCommand, "idUsuarioRegistro", opcion.IdUsuarioRegistro);
             InputParameterAdd.Varchar(objCommand, "plataforma", opcion.Plataforma);
-            InputParameterAdd.Bit(objCommand, "visible", opcion.visible);
-            InputParameterAdd.Int(objCommand, "obligatorio", opcion.obligatorio);
+            InputParameterAdd.Bit(objCommand, "visible", opcion.visible == "1" ? true : false);
+            InputParameterAdd.Int(objCommand, "obligatorio", int.Parse(opcion.obligatorio));
 
             ExecuteNonQuery(objCommand);
         }
@@ -137,8 +137,8 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "idopcionParent", opcion.IdAnalitoOpcionParent);
             InputParameterAdd.Int(objCommand, "idTipo", opcion.Tipo);
             InputParameterAdd.Varchar(objCommand, "plataforma", opcion.Plataforma);
-            InputParameterAdd.Bit(objCommand, "visible", opcion.visible);
-            InputParameterAdd.Int(objCommand, "obligatorio", opcion.obligatorio);
+            InputParameterAdd.Bit(objCommand, "visible", opcion.visible == "1" ? true : false);
+            InputParameterAdd.Int(objCommand, "obligatorio", int.Parse(opcion.obligatorio));
             ExecuteNonQuery(objCommand);
         }
 

@@ -801,11 +801,6 @@
     @Scripts.Render("~/Scripts/App/Paciente.js?updated=1")
     @Scripts.Render("~/Scripts/App/NetLab.js")
     @Scripts.Render("~/Scripts/printThis.js")
-    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/Orden/AdministrarOM-agregarexamen.js?updated={0}", new Random().Next(0, 999))))*@
-    @*@Scripts.Render(Url.Content(string.Format("~/Scripts/App/OrdenMuestra.js?updated={0}", new Random().Next(0, 999))))*@
-    @*<link rel='stylesheet' href='~/Content/dpLoading-2.x-min.css' />
-        <link rel='stylesheet' href='~/Content/dpLoading-2.x-skin-grey-min.css' />
-        <script src='~/Scripts/dpLoading-2.x-min.js'></script>*@
 
     <script type="text/javascript">
         $(document).ready(function () {
@@ -994,5 +989,13 @@
             max-width: 80% !important;
             display: inline-block !important;
         }
+    .is-invalid {
+        border: 2px solid red;
+    }
+    .form-check.is-invalid {
+        border: 1px solid red;
+        padding: 6px;
+        border-radius: 5px;
+    }
 </style>
 @*Alexander Buchelli - fin*@
