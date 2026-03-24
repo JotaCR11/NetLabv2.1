@@ -108,6 +108,8 @@
     <div id="reporte" style="text-align: center">
         <div class="block">
 
+            @Html.Partial("_CabeceraReporte", Model)
+
 
             <div class="block" style="border: 1px solid #000000; border-radius: 10px; margin-bottom: 20px; overflow: hidden;">
                 <div style="display: flex; justify-content: space-between">
@@ -181,7 +183,7 @@
                         </div>
                     </div>
 
-       
+
                     <!-- Código QR a la derecha -->
                     @if (!string.IsNullOrWhiteSpace(Model.QRValidacion))
                     {
@@ -196,7 +198,7 @@
 
 
 
-    
+
 
 
 

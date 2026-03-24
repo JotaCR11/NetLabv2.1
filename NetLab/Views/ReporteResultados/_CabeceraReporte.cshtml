@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+
+    <!-- Cabecera INACAL -->
+    <div id="header" class="block">
+        <div style="border: 1px solid #000; border-radius: 10px; margin-bottom: 20px; width: 100%; display: table;">
+            <div style="display: table-cell; font-size: 19px; width: 70%; text-align: center; vertical-align: middle; line-height: 0.5;">
+                <h5><b>LABORATORIO ACREDITADO POR EL ORGANISMO DE ACREDITACIÓN</b></h5>
+                <h5><b>INACAL - DA CON REGISTRO N° LClin - 003</b></h5>
+            </div>
+            <div style="display: table-cell; width: 30%; text-align: center; vertical-align: middle; padding-top: 10px; padding-bottom: 8px; ">
+                <img src="~/img/LogoInacal.jpg" style="max-height: 90px;" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabecera Principal -->
+    <div id="header" class="block">
+        <div style="border: 1px solid #000; border-radius: 10px; margin-bottom: 20px; width: 100%; display: table;">
+            <!-- Columna Izquierda - Logo Regional -->
+            <div style="display: table-cell; width: 30%; text-align: center; vertical-align: middle; ">
+                {{#logoRegional}}<img src="{{logoRegional}}" style="max-height: 80px;" />{{/logoRegional}}
+            </div>
+            <!-- Columna Central - Datos Generales -->
+            <div style="display: table-cell; width: 40%; text-align: center; vertical-align: middle; line-height: 1; padding-top: 8px; padding-bottom:8px;">
+                {{#gobiernoRegional}}
+                <span style="font-size: medium; text-transform: uppercase;">GOBIERNO REGIONAL DE {{departamento}}</span><br />
+                {{/gobiernoRegional}}
+
+                {{#institucionINS}}
+                <span style="font-size: medium; text-transform: uppercase;">{{nombreInstitucion}}</span><br />
+                <span style="font-size: small; text-transform: uppercase;">ORGANISMO PÚBLICO EJECUTOR DEL SECTOR SALUD</span><br />
+                <span style="font-size: small; font-style: italic;">"Investigar para proteger la salud"</span><br />
+                {{/institucionINS}}
+
+                {{#noINS}}<span style="font-size: medium; text-transform: uppercase;">{{nombreDisa}}</span><br />{{/noINS}}
+
+                {{#centroNacional}}<span style="font-size: small;">CENTRO NACIONAL DE SALUD PUBLICA</span><br />{{/centroNacional}}
+                {{#nombreRed}}<span style="font-size: medium;">{{nombreRed}}</span><br />{{/nombreRed}}
+                <span style="font-size: small;">{{nombreLaboratorio}}</span><br />
+
+                {{#unilabs}}
+                <span style="font-size: small;">RAZÓN SOCIAL: UNILABS PATHOLOGY DIAGNOSTICS SERVICES S.A.C.</span>
+                {{/unilabs}}
+            </div>
+            <!-- Columna Derecha - Logo Institucional -->
+            <div style="display: table-cell; width: 30%; text-align: center; vertical-align: middle;">
+                {{#logoInstitucional}}<img src="{{logoInstitucional}}" style="max-height: 88px; margin-top: 7px" />{{/logoInstitucional}}
+            </div>
+        </div>
+
+        <div style="text-align: center">
+            <span style="font-size: small">INFORME DE RESULTADO N° {{numeroInforme}}</span>
+        </div>
+    </div>
+
+
+
+</body>
+</html>
+
+

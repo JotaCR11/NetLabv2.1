@@ -80,7 +80,7 @@
                     <td>
                         @if (item.EstatusE == 11 && !String.IsNullOrEmpty(item.Resultado))
                         {
-                            <a href="@(Url.Action( "ImprimirResultadosBusqueda", "ReporteResultados", new { idOrden = item.idOrden, idLaboratorio = item.idEstablecimiento,idExamen=item.idExamen }))" target="_blank" class="lnkForm">
+                            <a href="@(Url.Action( "ImprimirPruebaCabecera", "ReporteResultados", new { idOrden = item.idOrden, idLaboratorio = item.idEstablecimiento,idExamen=item.idExamen }))" target="_blank" class="lnkForm">
                                 <img src="~/img/imgPdf.gif" />
                             </a>
                         }
