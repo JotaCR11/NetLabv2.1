@@ -16,5 +16,6 @@ namespace Reniec.Entities
         public string Pais { get; set; }
         public DateTime? FechaEmision { get; set; }
         public string CodigoRespuesta { get; set; }
+        public string mensajeRespuesta { get; set; }
     }
 }

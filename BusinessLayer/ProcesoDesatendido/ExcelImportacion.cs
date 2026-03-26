@@ -1063,7 +1063,7 @@ namespace BusinessLayer.ProcesoDesatendido
                     {
                         if (paciente.TipoDocumento == 1)
                         {
-                            var reniecPaciente = pacienteBl.getReniec(paciente);
+                            var reniecPaciente = pacienteBl.getReniec(paciente, "ExcelImportacion/RegistrarPacientesExcel");
                             if (reniecPaciente != null)//si existe en reniec
                             {
                                 reniecPaciente.IdUsuarioRegistro = idUsuarioRegistro;

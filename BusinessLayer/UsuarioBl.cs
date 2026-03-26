@@ -153,20 +153,29 @@ namespace BusinessLayer
         {
             var pacienteDal = new PacienteDal();
             Boolean reniec = pacienteDal.EstadoReniec();
+
             if (reniec)
             {
                 IReniecConsumer reniecConsumer = new ReniecConsumer();
                 var persona = reniecConsumer.getReniec(dni);
                 this.ErrorMessage = reniecConsumer.ErrorMessage;
-
+                new PacienteBl().AuditoriaReniec(persona.CodigoRespuesta, usuario.IdUsuarioRegistro, dni, "UsuarioBL/ValidarDatosUsuarios", persona.mensajeRespuesta);
                 /*Si Persona es distina de Null quiere decir que se encontro el Paciente*/
                 if (persona != null)
                 {
-                    usuario.apellidoPaterno = persona.ApellidoPaterno;
-                    usuario.apellidoMaterno = persona.ApellidoMaterno;
-                    usuario.nombres = persona.Nombres;
-                    usuario.estatus = 1;
-                    new PacienteBl().AuditoriaReniec(persona.CodigoRespuesta, usuario.IdUsuarioRegistro, dni);
+                    if (int.Parse(persona.CodigoRespuesta.ToString()) == 0)
+                    {
+                        usuario.apellidoPaterno = persona.ApellidoPaterno;
+                        usuario.apellidoMaterno = persona.ApellidoMaterno;
+                        usuario.nombres = persona.Nombres;
+                        usuario.estatus = 1;
+                    }
+
+                    if (int.Parse(persona.CodigoRespuesta.ToString()) == 993)
+                    {
+                        //Activar registro manual                        
+                        new CoreBl().DesactivarReniec();
+                    }
                 }
 
                 if (string.IsNullOrEmpty(ErrorMessage) && persona == null)
@@ -378,7 +387,7 @@ namespace BusinessLayer
         public int DevuelveCorrelativo(string NombreTabla)
         {
             int codigo = 0;
-            using(var dal = new UsuarioDal())
+            using (var dal = new UsuarioDal())
             {
                 codigo = dal.DevuelveCorrelativo(NombreTabla);
             }
@@ -402,7 +411,7 @@ namespace BusinessLayer
                     dal.Rollback();
                     ValidateOrderStateOnException(ex);
                 }
-                
+
             }
         }
 
@@ -550,7 +559,7 @@ namespace BusinessLayer
 
             //llenar listageneral - ordenado por fecharegistro descendente
             listageneral = listageneral.OrderByDescending(x => x.FechaCambio).ToList();
-            foreach (var grupo in listageneral.GroupBy(x=> new { x.FechaCambio.Date, x.NombreUsuario }))
+            foreach (var grupo in listageneral.GroupBy(x => new { x.FechaCambio.Date, x.NombreUsuario }))
             {
                 var item = new HistUsuarioRolAgrupado
                 {
@@ -712,7 +721,7 @@ namespace BusinessLayer
 
         public void ActualizaCodigoSeguridadContrasena(UsuarioCodigoSeguridad codigo)
         {
-            using(var dal = new UsuarioDal())
+            using (var dal = new UsuarioDal())
             {
                 dal.ActualizaCodigoSeguridadContrasena(codigo);
             }
@@ -722,7 +731,7 @@ namespace BusinessLayer
         {
             using (var dal = new UsuarioDal())
             {
-                dal.ChangePassword(idUsuario,"", clave);
+                dal.ChangePassword(idUsuario, "", clave);
             }
         }
     }

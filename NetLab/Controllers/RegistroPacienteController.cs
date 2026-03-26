@@ -51,7 +51,7 @@ namespace NetLab.Controllers
             {
                 //registrar paciente
                 paciente.NroDocumento = nrodocumento;
-                var reniecPaciente = new PacienteBl().getReniec(paciente);
+                var reniecPaciente = new PacienteBl().getReniec(paciente, "RegistroPacienteController/RegistrarConDNI");
                 if (reniecPaciente != null)//si existe en reniec
                 {
                     reniecPaciente.IdUsuarioRegistro = Logueado.idUsuario;

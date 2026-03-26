@@ -342,33 +342,58 @@ namespace BusinessLayer
         /// </summary>
         /// <param name="paciente"></param>
         /// <returns></returns>
-        public Paciente getReniec(Paciente paciente, bool RegistroReniec = true)
+        public Paciente getReniec(Paciente paciente, string Menu, bool RegistroReniec = true)
         {
+            //var ExistePaciente = new List<Paciente>();
+            //if (Menu != "PacienteController/Busqueda")
+            //{
+            //    ExistePaciente = getPacientes(1, 1, 1, paciente.NroDocumento, paciente.ApellidoPaterno, paciente.ApellidoMaterno, paciente.IdUsuarioRegistro);
+                
+            //}
             IReniecConsumer reniecConsumer = new ReniecConsumer();
             Persona persona = reniecConsumer.getReniec(paciente.NroDocumento);
+
+            AuditoriaReniec(persona.CodigoRespuesta, paciente.IdUsuarioRegistro, paciente.NroDocumento, Menu, paciente.comentario);
 
             /*Si Persona es distina de Null quiere decir que se encontro el Paciente*/
             if (persona != null)
             {
-                paciente.ApellidoPaterno = persona.ApellidoPaterno;
-                paciente.ApellidoMaterno = persona.ApellidoMaterno;
-                paciente.Nombres = persona.Nombres;
-                paciente.DireccionReniec = persona.Direccion.DireccionReniec;
-                paciente.UbigeoReniec = new Ubigeo();
-                //paciente.UbigeoReniec.Id = persona.Direccion.CodigoUbigeo;
-
-                UbigeoPacienteBl ubigeoBl = new UbigeoPacienteBl();
-                paciente.UbigeoReniec = ubigeoBl.GetUbigeoById(persona.Direccion.CodigoUbigeo, persona.Direccion.NombreDistrito, paciente.IdUsuarioRegistro);
-
-                paciente.Genero = persona.Genero == Model.Enums.Genero.Masculino ? 1 : 2;
-                paciente.FechaNacimiento = persona.FechaNacimiento;
-                paciente.NombrePais = persona.Pais;
-                paciente.fechaEmision = persona.FechaEmision;
-                if (RegistroReniec)
+                if (int.Parse(persona.CodigoRespuesta.ToString()) == 0)
                 {
-                    AuditoriaReniec(persona.CodigoRespuesta, paciente.IdUsuarioRegistro, paciente.NroDocumento);
+                    paciente.ApellidoPaterno = persona.ApellidoPaterno;
+                    paciente.ApellidoMaterno = persona.ApellidoMaterno;
+                    paciente.Nombres = persona.Nombres;
+                    paciente.DireccionReniec = persona.Direccion.DireccionReniec;
+                    paciente.UbigeoReniec = new Ubigeo();
+                    //paciente.UbigeoReniec.Id = persona.Direccion.CodigoUbigeo;
+
+                    UbigeoPacienteBl ubigeoBl = new UbigeoPacienteBl();
+                    paciente.UbigeoReniec = ubigeoBl.GetUbigeoById(persona.Direccion.CodigoUbigeo, persona.Direccion.NombreDistrito, paciente.IdUsuarioRegistro);
+
+                    paciente.Genero = persona.Genero == Model.Enums.Genero.Masculino ? 1 : 2;
+                    paciente.FechaNacimiento = persona.FechaNacimiento;
+                    paciente.NombrePais = persona.Pais;
+                    paciente.fechaEmision = persona.FechaEmision;
+                    paciente.reniec = true;
+
+                    //Registrar Paciente
+                    paciente.tipoSeguroSalud = 0;
+                    paciente.estatus = 1;
+                    paciente.UbigeoActual = ubigeoBl.GetUbigeoById(persona.Direccion.CodigoUbigeo, persona.Direccion.NombreDistrito, paciente.IdUsuarioRegistro);
+                    paciente.IdPaciente = InsertPaciente(paciente);
+
+                    return paciente;
                 }
-                return paciente;
+                else
+                {
+                    if (int.Parse(persona.CodigoRespuesta.ToString()) == 993)
+                    {
+                        //Activar registro manual                        
+                        new CoreBl().DesactivarReniec();
+                        paciente.reniec = false;
+                    }
+                    paciente.comentario = persona.mensajeRespuesta;
+                }
             }
 
             return null;
@@ -606,7 +631,7 @@ namespace BusinessLayer
         {
             using (var pacienteDal = new PacienteDal())
             {
-                return pacienteDal.GetDatosPacienteByNroDocumentoCoronavirus(nroDocumento, nombres,apePat,apeMat, idusuario.ToString());
+                return pacienteDal.GetDatosPacienteByNroDocumentoCoronavirus(nroDocumento, nombres, apePat, apeMat, idusuario.ToString());
             }
         }
 
@@ -691,7 +716,7 @@ namespace BusinessLayer
         {
             using (var pacienteDal = new PacienteDal())
             {
-                return pacienteDal.GetResultadosSeroPrevalencia(tipo,fechaDesde,fechaHasta);
+                return pacienteDal.GetResultadosSeroPrevalencia(tipo, fechaDesde, fechaHasta);
             }
         }
 
@@ -699,7 +724,7 @@ namespace BusinessLayer
         {
             using (var pacienteDal = new PacienteDal())
             {
-                return pacienteDal.HistorialPacienteCoronavirus(idPaciente,idUsuario);
+                return pacienteDal.HistorialPacienteCoronavirus(idPaciente, idUsuario);
             }
         }
 
@@ -792,7 +817,7 @@ namespace BusinessLayer
             }
         }
 
-        public void AuditoriaReniec(string codigo, int idUsuario, string NroDocumento)
+        public void AuditoriaReniec(string codigo, int idUsuario, string NroDocumento, string menu, string mensaje)
         {
             var auditoria = new AuditoriaReniec()
             {
@@ -803,7 +828,9 @@ namespace BusinessLayer
                 nroDocumento = NroDocumento,
                 FechaConsulta = DateTime.Now,
                 Estado = (codigo == "0000") ? true : false,
-                CodigoRespuesta = codigo
+                CodigoRespuesta = codigo,
+                mensaje = mensaje,
+                menu = menu
             };
             var pacienteDal = new PacienteDal();
             pacienteDal.AuditoriaReniec(auditoria);

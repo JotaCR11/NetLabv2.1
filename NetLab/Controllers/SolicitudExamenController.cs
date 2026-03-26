@@ -66,7 +66,7 @@ namespace NetLab.Controllers
                         if (reniec)
                         {
                             //buscar paciente por reniec
-                            var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = nroDocumento });
+                            var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = nroDocumento }, "SolicitudExamenController/Index");
                             if (reneicpaciente != null)
                             {
                                 //registrar paciente

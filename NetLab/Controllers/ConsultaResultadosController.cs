@@ -1726,7 +1726,7 @@ namespace NetLab.Controllers
                     if (reniec)
                     {
                         //buscar paciente por reniec
-                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento });
+                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento }, "ConsultaResultadosController/ListPacienteCoronavirus");
                         if (reneicpaciente != null)
                         {
                             //registrar paciente
@@ -1801,7 +1801,7 @@ namespace NetLab.Controllers
                     if (reniec)
                     {
                         //buscar paciente por reniec
-                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento });
+                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento }, "ConsultaResultadosController/ConsultaExternaResultadoMinsaCentral");
                         if (reneicpaciente != null)
                         {
                             //registrar paciente
@@ -1858,7 +1858,7 @@ namespace NetLab.Controllers
                     if (reniec)
                     {
                         //buscar paciente por reniec
-                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento });
+                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento }, "ConsultaResultadosController/ConsultaExternaResultadoPlanillaINS");
                         if (reneicpaciente != null)
                         {
                             //registrar paciente
@@ -1914,7 +1914,7 @@ namespace NetLab.Controllers
                     if (reniec)
                     {
                         //buscar paciente por reniec
-                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento });
+                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento }, "ConsultaResultadosController/ConsultaExternaResultadoPlanillaMTC");
                         if (reneicpaciente != null)
                         {
                             //registrar paciente

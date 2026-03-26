@@ -186,6 +186,7 @@ namespace Model
         public int idExamenAgrupado { get; set; }
         public string EstadoDescargaFicha { get; set; }
         public DateTime? fechaEmision { get; set; }
+        public bool reniec { get; set; }
     }
 
     [Serializable]
@@ -234,5 +235,7 @@ namespace Model
         public DateTime FechaConsulta { get; set; }
         public bool Estado { get; set; }
         public string CodigoRespuesta { get; set; }
+        public string mensaje { get; set; }
+        public string menu { get; set; }
     }
 }
