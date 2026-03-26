@@ -75,7 +75,7 @@ namespace NetLab.Controllers
                     ViewBag.Examen = "RT-PCR en tiempo real para Enterovirus";
                     break;
                 case 30:
-                    ViewBag.Examen = "RPCR Multiplex para detección de los cuatro serotipos del virus Dengue";
+                    ViewBag.Examen = "PCR Multiplex para detección de los cuatro serotipos del virus Dengue";
                     break;
                 case 131:
                     ViewBag.Examen = "RECUENTO DE LINFOCITOS T CD4,CD8,CD3";
@@ -88,6 +88,27 @@ namespace NetLab.Controllers
                     break;
                 case 200:
                     ViewBag.Examen = "PCR Multiplex en tiempo real para la detección del virus SARS-CoV-2";
+                    break;
+                case 33:
+                    ViewBag.Examen = "PCR en tiempo real para la detección del virus Rubéola";
+                    break;
+                case 34:
+                    ViewBag.Examen = "Elisa IgM para la detección del virus Rubéola";
+                    break;
+                case 35:
+                    ViewBag.Examen = "Elisa IgG para la detección del virus Rubéola";
+                    break;
+                case 36:
+                    ViewBag.Examen = "PCR en tiempo real para la detección del virus Sarampión";
+                    break;
+                case 37:
+                    ViewBag.Examen = "Elisa IgM para la detección del virus Sarampión";
+                    break;
+                case 38:
+                    ViewBag.Examen = "Elisa IgG para la detección del virus Sarampión";
+                    break;
+                case 39:
+                    ViewBag.Examen = "PCR en tiempo real para el diagnóstico de Leptospirosis";
                     break;
                 default:
                     break;
@@ -123,6 +144,42 @@ namespace NetLab.Controllers
                     break;
                 case 19:
                     ViewBag.Examen = "SARS COV19";
+                    break;
+                case 23:
+                    ViewBag.Examen = "Monkey Pox";
+                    break;
+                case 30:
+                    ViewBag.Examen = "PCR Multiplex para detección de los cuatro serotipos del virus Dengue";
+                    break;
+                case 31:
+                    ViewBag.Examen = "PCR ADN Proviral para del Diagnóstico de VIH-1";
+                    break;
+                case 15:
+                    ViewBag.Examen = "Genotipificación de Virus de Inmunodeficiencia Huamana (VIH)(SUCEPTIBILIDAD)";
+                    break;
+                case 200:
+                    ViewBag.Examen = "PCR Multiplex en tiempo real para la detección del virus SARS-CoV-2";
+                    break;
+                case 33:
+                    ViewBag.Examen = "PCR en tiempo real para la detección del virus Rubéola";
+                    break;
+                case 34:
+                    ViewBag.Examen = "Elisa IgM para la detección del virus Rubéola";
+                    break;
+                case 35:
+                    ViewBag.Examen = "Elisa IgG para la detección del virus Rubéola";
+                    break;
+                case 36:
+                    ViewBag.Examen = "PCR en tiempo real para la detección del virus Sarampión";
+                    break;
+                case 37:
+                    ViewBag.Examen = "Elisa IgM para la detección del virus Sarampión";
+                    break;
+                case 38:
+                    ViewBag.Examen = "Elisa IgG para la detección del virus Sarampión";
+                    break;
+                case 39:
+                    ViewBag.Examen = "PCR en tiempo real para el diagnóstico de Leptospirosis";
                     break;
                 default:
                     break;
@@ -162,6 +219,42 @@ namespace NetLab.Controllers
                 case 11:
                     ViewBag.Examen = "PANEL DE SENSIBILIDAD A DROGAS ANTITUBERCULOSIS EN MEDIO DE CULTIVO LÍQUIDO CON INDICADOR DE CRECIMIENTO PARA MICOBACTERIAS";
                     break;
+                case 23:
+                    ViewBag.Examen = "Monkey Pox";
+                    break;
+                case 30:
+                    ViewBag.Examen = "PCR Multiplex para detección de los cuatro serotipos del virus Dengue";
+                    break;
+                case 31:
+                    ViewBag.Examen = "PCR ADN Proviral para del Diagnóstico de VIH-1";
+                    break;
+                case 15:
+                    ViewBag.Examen = "Genotipificación de Virus de Inmunodeficiencia Huamana (VIH)(SUCEPTIBILIDAD)";
+                    break;
+                case 200:
+                    ViewBag.Examen = "PCR Multiplex en tiempo real para la detección del virus SARS-CoV-2";
+                    break;
+                case 33:
+                    ViewBag.Examen = "PCR en tiempo real para la detección del virus Rubéola";
+                    break;
+                case 34:
+                    ViewBag.Examen = "Elisa IgM para la detección del virus Rubéola";
+                    break;
+                case 35:
+                    ViewBag.Examen = "Elisa IgG para la detección del virus Rubéola";
+                    break;
+                case 36:
+                    ViewBag.Examen = "PCR en tiempo real para la detección del virus Sarampión";
+                    break;
+                case 37:
+                    ViewBag.Examen = "Elisa IgM para la detección del virus Sarampión";
+                    break;
+                case 38:
+                    ViewBag.Examen = "Elisa IgG para la detección del virus Sarampión";
+                    break;
+                case 39:
+                    ViewBag.Examen = "PCR en tiempo real para el diagnóstico de Leptospirosis";
+                    break;
                 default:
                     break;
             }
@@ -193,6 +286,42 @@ namespace NetLab.Controllers
                     break;
                 case 19:
                     ViewBag.Examen = "SARS COV19";
+                    break;
+                case 23:
+                    ViewBag.Examen = "Monkey Pox";
+                    break;
+                case 30:
+                    ViewBag.Examen = "PCR Multiplex para detección de los cuatro serotipos del virus Dengue";
+                    break;
+                case 31:
+                    ViewBag.Examen = "PCR ADN Proviral para del Diagnóstico de VIH-1";
+                    break;
+                case 15:
+                    ViewBag.Examen = "Genotipificación de Virus de Inmunodeficiencia Huamana (VIH)(SUCEPTIBILIDAD)";
+                    break;
+                case 200:
+                    ViewBag.Examen = "PCR Multiplex en tiempo real para la detección del virus SARS-CoV-2";
+                    break;
+                case 33:
+                    ViewBag.Examen = "PCR en tiempo real para la detección del virus Rubéola";
+                    break;
+                case 34:
+                    ViewBag.Examen = "Elisa IgM para la detección del virus Rubéola";
+                    break;
+                case 35:
+                    ViewBag.Examen = "Elisa IgG para la detección del virus Rubéola";
+                    break;
+                case 36:
+                    ViewBag.Examen = "PCR en tiempo real para la detección del virus Sarampión";
+                    break;
+                case 37:
+                    ViewBag.Examen = "Elisa IgM para la detección del virus Sarampión";
+                    break;
+                case 38:
+                    ViewBag.Examen = "Elisa IgG para la detección del virus Sarampión";
+                    break;
+                case 39:
+                    ViewBag.Examen = "PCR en tiempo real para el diagnóstico de Leptospirosis";
                     break;
                 default:
                     break;
@@ -229,6 +358,39 @@ namespace NetLab.Controllers
                     break;
                 case 23:
                     ViewBag.Examen = "Monkey Pox";
+                    break;
+                case 30:
+                    ViewBag.Examen = "PCR Multiplex para detección de los cuatro serotipos del virus Dengue";
+                    break;
+                case 31:
+                    ViewBag.Examen = "PCR ADN Proviral para del Diagnóstico de VIH-1";
+                    break;
+                case 15:
+                    ViewBag.Examen = "Genotipificación de Virus de Inmunodeficiencia Huamana (VIH)(SUCEPTIBILIDAD)";
+                    break;
+                case 200:
+                    ViewBag.Examen = "PCR Multiplex en tiempo real para la detección del virus SARS-CoV-2";
+                    break;
+                case 33:
+                    ViewBag.Examen = "PCR en tiempo real para la detección del virus Rubéola";
+                    break;
+                case 34:
+                    ViewBag.Examen = "Elisa IgM para la detección del virus Rubéola";
+                    break;
+                case 35:
+                    ViewBag.Examen = "Elisa IgG para la detección del virus Rubéola";
+                    break;
+                case 36:
+                    ViewBag.Examen = "PCR en tiempo real para la detección del virus Sarampión";
+                    break;
+                case 37:
+                    ViewBag.Examen = "Elisa IgM para la detección del virus Sarampión";
+                    break;
+                case 38:
+                    ViewBag.Examen = "Elisa IgG para la detección del virus Sarampión";
+                    break;
+                case 39:
+                    ViewBag.Examen = "PCR en tiempo real para el diagnóstico de Leptospirosis";
                     break;
                 default:
                     break;
