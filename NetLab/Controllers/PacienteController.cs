@@ -237,13 +237,14 @@ namespace NetLab.Controllers
                         paciente.NroDocumento = nroDocumentoCriteria;
                         paciente.IdUsuarioRegistro = Logueado.idUsuario;
                         paciente = pacienteBl.getReniec(paciente, "PacienteController/Busqueda");
-
                         if (paciente != null)
-                        {
-                            if (string.IsNullOrWhiteSpace(paciente.comentario.ToString()))
+                        {                            
+                            if (string.IsNullOrWhiteSpace(paciente.comentario))
                             {
+                                //paciente.IdPaciente = Guid.Parse("d6e2684a-e6f4-49cf-ba2d-6a3c1993690e");
                                 //Si paciente es distinto de null entonces se encontro en RENIEC
                                 //Si se encontro en RENIEC le ponemos estatus 1 y no se pueden editar los datos de RENIEC
+                                paciente = pacienteBl.getPacienteById(paciente.IdPaciente);
                                 ViewBag.TipoDocumento = listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle.Where(x => x.IdDetalleLista == tipoDocumentoCriteria).First().Glosa;
                                 ViewBag.Genero = listaBl.GetListaByOpcion(OpcionLista.GeneroPersona).ListaDetalle.Where(x => x.IdDetalleLista == paciente.Genero).First().Glosa;
 
@@ -251,12 +252,14 @@ namespace NetLab.Controllers
                                 paciente.estatus = 1;
                                 paciente.TipoDocumento = Convert.ToInt32(tipoDocumentoCriteria);
                                 paciente.Estado = 0;
-                                bReniec = paciente.reniec;
-                                return View("New", paciente);
-                            }
-                            else
-                            {
 
+                                bReniec = paciente.reniec;
+
+                                return RedirectToAction("Edit", new
+                                {
+                                    idPaciente = paciente.IdPaciente.ToString(),
+                                    RegistroOrdenRecepcion = EstablecimientoSeleccionado.IdEstablecimiento == 991 ? 1 : 0
+                                });
                             }
                         }
                     }

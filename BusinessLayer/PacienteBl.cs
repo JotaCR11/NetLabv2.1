@@ -377,6 +377,7 @@ namespace BusinessLayer
                     paciente.reniec = true;
 
                     //Registrar Paciente
+                    paciente.TipoDocumento = 1;
                     paciente.tipoSeguroSalud = 0;
                     paciente.estatus = 1;
                     paciente.UbigeoActual = ubigeoBl.GetUbigeoById(persona.Direccion.CodigoUbigeo, persona.Direccion.NombreDistrito, paciente.IdUsuarioRegistro);
