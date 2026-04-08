@@ -89,7 +89,7 @@ namespace NetLab.Controllers
 
                 if (paciente.TipoDocumento == 1 && reniec == 1)
                 {
-                    var reniecPaciente = pacienteBl.getReniec(paciente);
+                    var reniecPaciente = pacienteBl.getReniec(paciente, "PreRecepcionController/ValidarPersona");
                     if (reniecPaciente != null)//si existe en reniec
                     {
                         reniecPaciente.IdUsuarioRegistro = Logueado.idUsuario;

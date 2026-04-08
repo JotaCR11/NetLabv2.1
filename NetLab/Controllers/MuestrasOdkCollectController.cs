@@ -54,7 +54,7 @@ namespace NetLab.Controllers
                                 paciente.NroDocumento = item.nro_documento;
                                 paciente.IdUsuarioRegistro = 72;
                                 paciente.ocupacion = item.ocupacion;
-                                paciente = pacienteBl.getReniec(paciente);
+                                paciente = pacienteBl.getReniec(paciente, "MuestrasOdkController/ProcesarDatosODK");
                                 if (paciente != null)
                                 {
                                     paciente.UbigeoActual = new Ubigeo { Id = item.direccion_pac };

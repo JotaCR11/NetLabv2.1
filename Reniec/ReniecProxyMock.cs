@@ -15,6 +15,7 @@ namespace Reniec
                 case "12123123":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "CÉSAR HUMBERTO",
                         ApellidoPaterno = "CORNEJO",
                         ApellidoMaterno = "LLANOS",
@@ -30,6 +31,7 @@ namespace Reniec
                 case "44445555":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "YOHANA",
                         ApellidoPaterno = "ESPINOZA",
                         ApellidoMaterno = "LLANOS",
@@ -45,6 +47,7 @@ namespace Reniec
                 case "18190001":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "FERNANDO",
                         ApellidoPaterno = "ESPINOZA",
                         ApellidoMaterno = "SOLOZARNO",
@@ -60,6 +63,7 @@ namespace Reniec
                 case "12121201":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "CARLOS",
                         ApellidoPaterno = "ESPINOZA",
                         ApellidoMaterno = "SOLOZARNO",
@@ -75,6 +79,7 @@ namespace Reniec
                 case "12121202":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "CARLOS",
                         ApellidoPaterno = "ESPINOZA",
                         ApellidoMaterno = "SOLOZARNO",
@@ -90,6 +95,7 @@ namespace Reniec
                 case "12121203":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "CARLOS",
                         ApellidoPaterno = "ESPINOZA",
                         ApellidoMaterno = "SOLOZARNO",
@@ -105,6 +111,7 @@ namespace Reniec
                 case "12121204":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "CARLOS",
                         ApellidoPaterno = "ESPINOZA",
                         ApellidoMaterno = "SOLOZARNO",
@@ -120,6 +127,7 @@ namespace Reniec
                 case "12121205":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "CARLOS",
                         ApellidoPaterno = "ESPINOZA",
                         ApellidoMaterno = "SOLOZARNO",
@@ -135,6 +143,7 @@ namespace Reniec
                 case "12121206":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "CARLOS",
                         ApellidoPaterno = "ESPINOZA",
                         ApellidoMaterno = "SOLOZARNO",
@@ -150,6 +159,7 @@ namespace Reniec
                 case "12121207":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "CARLOS",
                         ApellidoPaterno = "ESPINOZA",
                         ApellidoMaterno = "SOLOZARNO",
@@ -165,6 +175,7 @@ namespace Reniec
                 case "12121208":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "CARLOS",
                         ApellidoPaterno = "ESPINOZA",
                         ApellidoMaterno = "SOLOZARNO",
@@ -180,6 +191,7 @@ namespace Reniec
                 case "12121209":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "CARLOS",
                         ApellidoPaterno = "ESPINOZA",
                         ApellidoMaterno = "SOLOZARNO",
@@ -195,6 +207,7 @@ namespace Reniec
                 case "12121210":
                     return new Persona
                     {
+                        CodigoRespuesta = "0000",
                         Nombres = "CARLOS",
                         ApellidoPaterno = "ESPINOZA",
                         ApellidoMaterno = "SOLOZARNO",

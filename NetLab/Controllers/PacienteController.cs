@@ -38,7 +38,7 @@ namespace NetLab.Controllers
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
             }
 
-            if (!((List<Menu>)Session["menuData"]).SelectMany(s=> s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
+            if (!((List<Menu>)Session["menuData"]).SelectMany(s => s.hijos).Any(x => x.URL.ToLower() == Request.Url.AbsolutePath.ToLower()))
             {
                 usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Paciente-1-SearchRecepcion-SessionPermisos");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
@@ -50,7 +50,7 @@ namespace NetLab.Controllers
             {
                 Session["orden2"] = null;
             }
-            
+
             ViewBag.RegistroOrdenRecepcion = 1;
             var actionResult = Busqueda(page, tipoDocumento, nroDocumento, apellidoPaterno, apellidoMaterno);
 
@@ -69,7 +69,7 @@ namespace NetLab.Controllers
             List<int> crearNuevaOrden = ids.Split(',').Select(Int32.Parse).ToList();
             ViewBag.CrearNuevaOrden = permitirTodos || (!permitirTodos && crearNuevaOrden.Any(x => x == Logueado.idUsuario));
             ViewBag.MostrarPlantillas = true;
-            ViewBag.ficha = (ficha)?"1":"0";
+            ViewBag.ficha = (ficha) ? "1" : "0";
             ViewBag.MostrarNuevaOrdenTB = EstablecimientoSeleccionado.IdEstablecimiento == 991;
             return actionResult;
         }
@@ -97,7 +97,7 @@ namespace NetLab.Controllers
             }
 
             var permisos = (List<Menu>)Session["menuData"];
-            if (!permisos.SelectMany(s => s.hijos).Any(x=> x.URL.ToLower().Contains("paciente/index")) && !permisos.SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("paciente/searchrecepcion")))
+            if (!permisos.SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("paciente/index")) && !permisos.SelectMany(s => s.hijos).Any(x => x.URL.ToLower().Contains("paciente/searchrecepcion")))
             {
                 usuarioBl.RegistrarIntentoAccesoLog(Logueado.idUsuario, "Paciente-1-Index-SessionPermisos");
                 return View("~/Views/Shared/AccesoNoAutorizado.cshtml");
@@ -153,7 +153,7 @@ namespace NetLab.Controllers
         {
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
-            pacienteList = pacienteBL.GetDatosPacienteByNroDocumento(NroDocumento,Logueado.idUsuario);
+            pacienteList = pacienteBL.GetDatosPacienteByNroDocumento(NroDocumento, Logueado.idUsuario);
             var pageNumber = page ?? 1;
             var tipoPage = (tipo != 1) ? 0 : tipo;
             const int numRegPorPagima = 1000;
@@ -236,32 +236,36 @@ namespace NetLab.Controllers
                     {
                         paciente.NroDocumento = nroDocumentoCriteria;
                         paciente.IdUsuarioRegistro = Logueado.idUsuario;
-                        paciente = pacienteBl.getReniec(paciente);
-
+                        paciente = pacienteBl.getReniec(paciente, "PacienteController/Busqueda");
                         if (paciente != null)
-                        {
-                            //Si paciente es distinto de null entonces se encontro en RENIEC
-                            //Si se encontro en RENIEC le ponemos estatus 1 y no se pueden editar los datos de RENIEC
-                            ViewBag.TipoDocumento = listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle.Where(x => x.IdDetalleLista == tipoDocumentoCriteria).First().Glosa;
-                            ViewBag.Genero = listaBl.GetListaByOpcion(OpcionLista.GeneroPersona).ListaDetalle.Where(x => x.IdDetalleLista == paciente.Genero).First().Glosa;
+                        {                            
+                            if (string.IsNullOrWhiteSpace(paciente.comentario))
+                            {
+                                //paciente.IdPaciente = Guid.Parse("d6e2684a-e6f4-49cf-ba2d-6a3c1993690e");
+                                //Si paciente es distinto de null entonces se encontro en RENIEC
+                                //Si se encontro en RENIEC le ponemos estatus 1 y no se pueden editar los datos de RENIEC
+                                paciente = pacienteBl.getPacienteById(paciente.IdPaciente);
+                                ViewBag.TipoDocumento = listaBl.GetListaByOpcion(OpcionLista.TipoDocumento).ListaDetalle.Where(x => x.IdDetalleLista == tipoDocumentoCriteria).First().Glosa;
+                                ViewBag.Genero = listaBl.GetListaByOpcion(OpcionLista.GeneroPersona).ListaDetalle.Where(x => x.IdDetalleLista == paciente.Genero).First().Glosa;
 
-                            paciente.UbigeoActual = new Ubigeo { Id = "      " };
-                            paciente.estatus = 1;
-                            paciente.TipoDocumento = Convert.ToInt32(tipoDocumentoCriteria);
-                            paciente.Estado = 0;
-                            bReniec = true;
-                            return View("New", paciente);
+                                paciente.UbigeoActual = new Ubigeo { Id = "      " };
+                                paciente.estatus = 1;
+                                paciente.TipoDocumento = Convert.ToInt32(tipoDocumentoCriteria);
+                                paciente.Estado = 0;
+
+                                bReniec = paciente.reniec;
+
+                                return RedirectToAction("Edit", new
+                                {
+                                    idPaciente = paciente.IdPaciente.ToString(),
+                                    RegistroOrdenRecepcion = EstablecimientoSeleccionado.IdEstablecimiento == 991 ? 1 : 0
+                                });
+                            }
                         }
                     }
-                }   
+                }
             }
 
-            //Verifica si no es validado con reniec                
-            if (!bReniec)
-            {
-                //paciente.estatus = 0;
-                //paciente.Estado = 1;
-            }
             pacienteList.ToPagedList(pageNumber, numRegPorPagima);
             ViewBag.tipoDocumento = tipoDocumento;
             ViewBag.nroDocumento = nroDocumento;
@@ -270,13 +274,14 @@ namespace NetLab.Controllers
             //if (pacienteList.Count != 0 || nroDocumentoCriteria.IsEmpty()) return View("Index", pageOfPacientes);
             if (pacienteList.Count != 0) return View("Index", pageOfPacientes);
 
-            ViewBag.notFound = "No se encontraron resultados";
+            ViewBag.notFound = paciente.comentario;
 
             if (tipoDocumento == 1)
-                ViewBag.notFound =
-                    "No se encontraron resultados y el servicio de RENIEC no responde en estos momentos, por favor revise el número de documento, si es válido puede crear un nuevo Paciente haciendo clic en el botón Nuevo.";
+                //ViewBag.notFound =
+                //    "No se encontraron resultados y el servicio de RENIEC no responde en estos momentos, por favor revise el número de documento, si es válido puede crear un nuevo Paciente haciendo clic en el botón Nuevo.";
+                ViewBag.notFound = paciente.comentario;
 
-            ViewBag.reniec = reniec;
+            ViewBag.reniec = paciente.reniec;
             return View("Index", pageOfPacientes);
         }
 
@@ -364,7 +369,7 @@ namespace NetLab.Controllers
         /// <param name="RegistroOrdenRecepcion"></param>
         /// <returns></returns>
         [HttpGet]
-        public ActionResult New(int RegistroOrdenRecepcion,Boolean reniec)
+        public ActionResult New(int RegistroOrdenRecepcion, Boolean reniec)
         {
             ListaBl listaBl = new ListaBl();
             //Obtiene lista de documentos
@@ -435,8 +440,8 @@ namespace NetLab.Controllers
             //estatus 0 SIN VALIDAR RENIEC, 1 VALIDADO CON RENIEC
             //if (paciente.estatus != 0)
             //{
-                ViewBag.TipoDocumento = listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle.Where(x => x.IdDetalleLista == paciente.TipoDocumento).First().Glosa;
-                ViewBag.Genero = listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.GeneroPersona).ListaDetalle.Where(x => x.IdDetalleLista == paciente.Genero).First().Glosa;
+            ViewBag.TipoDocumento = listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.TipoDocumento).ListaDetalle.Where(x => x.IdDetalleLista == paciente.TipoDocumento).First().Glosa;
+            ViewBag.Genero = listaBl.GetListaByOpcion(BusinessLayer.Compartido.Enums.OpcionLista.GeneroPersona).ListaDetalle.Where(x => x.IdDetalleLista == paciente.Genero).First().Glosa;
             //}
 
             ViewBag.SourceIsListaValidar = SourceIsListaValidar;
@@ -518,12 +523,17 @@ namespace NetLab.Controllers
             paciente.UbigeoActual = ubigeoActual;
             paciente.IdUsuarioRegistro = Logueado.idUsuario;
 
-            if (paciente.TipoDocumento == 1 && paciente.EstadoReniec)
+            if (paciente.TipoDocumento == 1 && paciente.reniec)
             {
-                paciente = pacienteBl.getReniec(paciente, false);
+                paciente = pacienteBl.getReniec(paciente, "PacienteController/New", false);
                 paciente.idPais = 89;
             }
             ViewBag.MostrarNuevaOrdenTB = EstablecimientoSeleccionado.IdEstablecimiento == 991;
+
+            paciente.IdUsuarioEdicion = ((Usuario)Session["UsuarioLogin"]).idUsuario;
+
+            pacienteBl.ActualizarPaciente(paciente);
+
 
             paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
 
@@ -549,7 +559,7 @@ namespace NetLab.Controllers
         /// <param name="sourceIsListaValidar"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult Edit(Paciente paciente, string ActualDepartamento, string ActualProvincia, 
+        public ActionResult Edit(Paciente paciente, string ActualDepartamento, string ActualProvincia,
             string ActualDistrito, int RegistroOrdenRecepcion, int sourceIsListaValidar = 0)
         {
             ViewBag.RegistroOrdenRecepcion = RegistroOrdenRecepcion;
@@ -794,7 +804,7 @@ namespace NetLab.Controllers
                     if (!string.IsNullOrWhiteSpace(nroDocumento) && nroDocumento.Length == 8)
                     {
                         //buscar paciente por reniec
-                        var reneicpaciente = paciente.getReniec(new Paciente { NroDocumento = nroDocumento});
+                        var reneicpaciente = paciente.getReniec(new Paciente { NroDocumento = nroDocumento }, "PacienteController/ConsultaHistPaciente");
                         if (reneicpaciente != null)
                         {
                             //registrar paciente
@@ -862,7 +872,7 @@ namespace NetLab.Controllers
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
             NroDocumento = NroDocumento.Trim();
-            pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento,NroDocumento, apellidoPaterno, apellidoMaterno, nombre,Logueado.idUsuario);
+            pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
             if (!pacienteList.Any() && tipoDocumento == 1 && NroDocumento.Length == 8)
             {
                 //Buscar si existe en tabla kobos
@@ -873,7 +883,7 @@ namespace NetLab.Controllers
                     if (reniec)
                     {
                         //buscar paciente por reniec
-                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento });
+                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento }, "PacienteController/PacienteCoronavirus");
                         if (reneicpaciente != null)
                         {
                             //registrar paciente
@@ -906,7 +916,7 @@ namespace NetLab.Controllers
         {
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
-            pacienteList = pacienteBL.HistorialPacienteCoronavirus(idPaciente,Logueado.idUsuario);
+            pacienteList = pacienteBL.HistorialPacienteCoronavirus(idPaciente, Logueado.idUsuario);
             var pageNumber = page ?? 1;
             var tipoPage = (tipo != 1) ? 0 : tipo;
             const int numRegPorPagima = 1000;
@@ -1009,12 +1019,12 @@ namespace NetLab.Controllers
             var res = "";
             paciente.TipoDocumento = int.Parse(TipoDocumento);
             paciente.NroDocumento = nroDocumento;
-            List<Paciente> pacienteList = pacienteBl.getPacientes2(1,10,paciente.TipoDocumento.Value, paciente.NroDocumento);
+            List<Paciente> pacienteList = pacienteBl.getPacientes2(1, 10, paciente.TipoDocumento.Value, paciente.NroDocumento);
             if (!pacienteList.Any())
             {
                 if (paciente.TipoDocumento == 1)
                 {
-                    var reniecPaciente = pacienteBl.getReniec(paciente);
+                    var reniecPaciente = pacienteBl.getReniec(paciente, "PacienteController/BusquedaPacienteCovid");
                     if (reniecPaciente != null)//si existe en reniec
                     {
                         reniecPaciente.IdUsuarioRegistro = Logueado.idUsuario;
@@ -1051,13 +1061,13 @@ namespace NetLab.Controllers
                 PacienteDal pac = new PacienteDal();
                 foreach (var item in listaPaciente)
                 {
-                    var x = p.getReniec(item);
+                    var x = p.getReniec(item, "PacienteController/UpdateReniec");
                     if (x != null)
                     {
                         x.IdPaciente = item.IdPaciente;
                         pac.UpdateReniec(x);
                     }
-                    
+
                 }
             }
             catch (Exception ex)
@@ -1085,7 +1095,7 @@ namespace NetLab.Controllers
         {
             PacienteDal dal = new PacienteDal();
             string resultado = "";
-            resultado = dal.ConsultaExternaPaciente(idPaciente,EstablecimientoSeleccionado.IdEstablecimiento, Logueado.idUsuario);
+            resultado = dal.ConsultaExternaPaciente(idPaciente, EstablecimientoSeleccionado.IdEstablecimiento, Logueado.idUsuario);
             return resultado;
         }
 
@@ -1113,7 +1123,7 @@ namespace NetLab.Controllers
             ViewBag.apellidoMaterno = apellidoMaterno;
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
-            
+
             pacienteList = pacienteBL.GetDatosPacienteByNroDocumentoCoronavirusExterno(NroDocumento, nombre, apellidoPaterno, apellidoMaterno, Logueado.idUsuario.ToString());
             var pageNumber = page ?? 1;
             var tipoPage = 1;
@@ -1164,7 +1174,7 @@ namespace NetLab.Controllers
                     if (reniec)
                     {
                         //buscar paciente por reniec
-                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento });
+                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento }, "PacienteController/ConsultaExternaResultadoPaciente");
                         if (reneicpaciente != null)
                         {
                             //registrar paciente
@@ -1280,7 +1290,7 @@ namespace NetLab.Controllers
         public ActionResult ResultadosSeroPrevalencia(string esFechaRegistro, string fechaDesde, string fechaHasta)
         {
             //return View("~/Views/Shared/Redireccionar.cshtml");//ocultar menu consultas
-            ViewBag.esFechaRegistro = (string.IsNullOrEmpty(esFechaRegistro)) ? "1":esFechaRegistro;
+            ViewBag.esFechaRegistro = (string.IsNullOrEmpty(esFechaRegistro)) ? "1" : esFechaRegistro;
             List<Paciente> listPaciente = null;
             if (!string.IsNullOrEmpty(fechaDesde))
             {
@@ -1322,7 +1332,7 @@ namespace NetLab.Controllers
                     if (reniec)
                     {
                         //buscar paciente por reniec
-                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento });
+                        var reneicpaciente = pacienteBL.getReniec(new Paciente { NroDocumento = NroDocumento }, "PacienteController/ConsultaExternaResultadoPacienteEsSalud");
                         if (reneicpaciente != null)
                         {
                             //registrar paciente
@@ -1348,7 +1358,7 @@ namespace NetLab.Controllers
             ViewBag.notFound = "No se encontraron resultados";
             //ViewBag.NroDocumento = NroDocumento;
             ViewBag.tipo = tipoPage;
-            return View("ConsultaResultadosEssalud",pageOfPacientes);
+            return View("ConsultaResultadosEssalud", pageOfPacientes);
         }
 
         public ActionResult ResultadosConsultaExternaPacienteEsSalud(int? page, Guid idPaciente, int? tipo)
@@ -1409,7 +1419,7 @@ namespace NetLab.Controllers
             List<Paciente> pacienteList = new List<Paciente>();
             NroDocumento = NroDocumento.Trim();
             pacienteList = pacienteBL.ObtenerHistorialPacientePorUsuario(tipoDocumento, NroDocumento, apellidoPaterno, apellidoMaterno, nombre, Logueado.idUsuario);
-            
+
             var pageNumber = page ?? 1;
             var tipoPage = 1;
             const int numRegPorPagima = 1000;

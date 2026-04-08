@@ -7,8 +7,8 @@
             <tr>
                 <th>Código de panel</th>
                 <th>Mycobacterium Tuberculosis</th>
-                <th>Nivel Detectado</th>
-                <th>Resistencia</th>
+                <th>RESISTENCIA A LA RIFAMPICINA</th>
+                <th>CONCENTRACIÓN DE MTB DETECTADA</th>
                 @if (!ViewBag.Finalizado)
                 {
                     <th>Acciones</th>
@@ -28,10 +28,10 @@
                             <span class="text-primary"><text style="font-style:italic;">@item.MycobacteriumTuberculosis</text></span><br />
                         </td>
                         <td>
-                            <span class="text-primary"><text style="font-style:italic;">@item.NivelDetectado</text></span><br />
+                            <span class="text-primary"><text style="font-style:italic;">@item.Resistencia</text></span><br />
                         </td>
                         <td>
-                            <span class="text-primary"><text style="font-style:italic;">@item.Resistencia</text></span><br />
+                            <span class="text-primary"><text style="font-style:italic;">@item.NivelDetectado</text></span><br />
                         </td>
                         @if (!ViewBag.Finalizado)
                         {

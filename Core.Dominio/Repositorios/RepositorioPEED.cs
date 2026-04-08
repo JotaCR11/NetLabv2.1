@@ -5891,6 +5891,7 @@ namespace Core.Dominio.Repositorios
             return rrcabecera;
         }
         #endregion
+        
         public bool RetornaIdEstablecimientoAgrupado(int IdLaboratorioEvaluado)
         {
             var ListEstablecimientoAgrupado = new List<EstablecimientoAgrupado>();

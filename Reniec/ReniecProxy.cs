@@ -31,6 +31,7 @@ namespace Reniec
 
         public Persona getReniec(string dni)
         {
+            var persona = new Persona();
             Credencialmq cm = new Credencialmq
             {
                 app = "INS",
@@ -43,9 +44,14 @@ namespace Reniec
 
             if (personaArray == null || personaArray.Length == 2)
             {
-                return getReniecAnt(dni);
+                //return getReniecAnt(dni);
+                persona.CodigoRespuesta = personaArray[0].ToString();
+                persona.mensajeRespuesta = string.IsNullOrWhiteSpace(personaArray[1].ToString())? "Revisar el numero de documento del paciente": personaArray[1].ToString();
             }
-            var persona = _reniecConverter.ConvertNew(personaArray);
+            else
+            {
+                persona = _reniecConverter.ConvertNew(personaArray);
+            }
 
             return persona;
         }

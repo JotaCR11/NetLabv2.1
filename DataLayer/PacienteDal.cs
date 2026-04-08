@@ -2151,6 +2151,8 @@ namespace DataLayer
             InputParameterAdd.DateTime(objCommand, "FechaConsulta", auditoria.FechaConsulta);
             InputParameterAdd.Bit(objCommand, "Estado", auditoria.Estado);
             InputParameterAdd.Varchar(objCommand, "Codigo", auditoria.CodigoRespuesta);
+            InputParameterAdd.Varchar(objCommand, "menu", auditoria.menu);
+            InputParameterAdd.Varchar(objCommand, "mensaje", auditoria.mensaje);
             ExecuteNonQuery(objCommand);
         }
     }
