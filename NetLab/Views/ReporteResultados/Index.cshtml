@@ -18,7 +18,7 @@
     string ObsNroMx = "";
     string LugarTomaMuestra = "";
     string examenCitologia = "";
-    string cabeceraINS = "ORGANISMO PÚBLICO EJECUTOR DEL SECTOR SALUD";
+    string cabeceraINS = "ORGANISMO PÚBLICO EJECUTOR";
     string cabeceraINS2 = "ORGANISMO TÉCNICO ESPECIALIZADO DEL SECTOR SALUD";
 
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
@@ -89,7 +89,7 @@
 
     if (Model.Examenes.FirstOrDefault().FechaEmision > new DateTime(2025, 04, 28))
     {
-        cabeceraINS = "ORGANISMO PÚBLICO TÉCNICO ESPECIALIZADO DEL SECTOR SALUD";
+        cabeceraINS = "ORGANISMO PÚBLICO EJECUTOR";
     }
 }
 <!DOCTYPE html>
@@ -721,7 +721,7 @@
                                                                                     {
                                                                                         var str = ValOpcion5.visible.ToString();
 
-                                                                                        valor4 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
+                                                                                        valor5 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
                                                                                     }
                                                                                     if (!String.IsNullOrEmpty(ValOpcion5.Glosa) && valor5)
                                                                                     {
