@@ -981,6 +981,13 @@ namespace NetLab.Controllers
             bl.UpdatePaciente(paciente);
             return new EmptyResult();
         }
+
+        public ActionResult EditarExamenTipoMuestra(Guid idOrden, Guid idOrdenExamen, Guid IdExamen, int IdTipoMuestra)
+        {
+            var bl = new OrdenBl();
+            bl.UpdateExamenMuestraOrdenLiberada(idOrden, idOrdenExamen, IdExamen, IdTipoMuestra, Logueado.idUsuario);
+            return new EmptyResult();
+        }
         //public ActionResult EditarFechaNacimiento(Guid idOrden, Guid idOrdenExamen, int tipo)
         //{
         //    var orden = new IngresoResultadosBl().DatosOrden(idOrden);

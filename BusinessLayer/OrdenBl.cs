@@ -1259,6 +1259,14 @@ namespace BusinessLayer
             }
         }
 
+        public void UpdateExamenMuestraOrdenLiberada(Guid idOrden, Guid idOrdenExamen, Guid IdExamen, int IdTipoMuestra, int IdUsuarioEdicion)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                ordenDal.UpdateExamenMuestraOrdenLiberada(idOrden, idOrdenExamen, IdExamen, IdTipoMuestra, IdUsuarioEdicion);
+            }
+        }
+
         public string GetCodigoMuestraLineal(string codigos)
         {
             using (var ordenDal = new OrdenDal())

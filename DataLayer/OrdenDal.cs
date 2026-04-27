@@ -3661,6 +3661,17 @@ namespace DataLayer
             ExecuteNonQuery(objCommand);
         }
 
+        public void UpdateExamenMuestraOrdenLiberada(Guid idOrden, Guid idOrdenExamen, Guid IdExamen, int IdTipoMuestra, int IdUsuarioEdicion)
+        {
+            var objCommand = GetSqlCommand("pNLU_EditarExamenMuestraOrdenLiberado");
+            InputParameterAdd.Guid(objCommand, "IdOrden", idOrden);
+            InputParameterAdd.Guid(objCommand, "IdOrdenExamen", idOrdenExamen);
+            InputParameterAdd.Guid(objCommand, "IdExamenNew", IdExamen);
+            InputParameterAdd.Int(objCommand, "IdTipoMuestraNew", IdTipoMuestra);
+            InputParameterAdd.Int(objCommand, "IdUsuarioEdicion", IdUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+        }
+
         #region DatoClinicoBL
         public List<CategoriaDato> GetCategoriaByEnfermedad(int idEnfermedad, int idProyecto, string idExamen)
         {
