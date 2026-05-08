@@ -3672,6 +3672,49 @@ namespace DataLayer
             ExecuteNonQuery(objCommand);
         }
 
+        public void UpdateFechaHoraColeccionOrdenLiberada(Guid idOrden, Guid idOrdenExamen, Guid IdOrdenMaterial, DateTime FechaColeccion, DateTime HoraColeccion, int IdUsuarioEdicion)
+        {
+            var objCommand = GetSqlCommand("pNLU_EditarFechaColeccionOrdenLiberado");
+            InputParameterAdd.Guid(objCommand, "IdOrden", idOrden);
+            InputParameterAdd.Guid(objCommand, "IdOrdenMaterial", IdOrdenMaterial);
+            InputParameterAdd.Guid(objCommand, "IdOrdenExamen", idOrdenExamen);
+            InputParameterAdd.DateTime(objCommand, "fechaColeccion", FechaColeccion);
+            InputParameterAdd.DateTime(objCommand, "HoraColeccion", HoraColeccion);
+            InputParameterAdd.Int(objCommand, "IdUsuarioEdicion", IdUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+        }
+
+        public void UpdateFechaHoraRecepcionOrdenLiberada(Guid idOrden, Guid idOrdenExamen, Guid IdOrdenMaterial, DateTime FechaRecepcion, DateTime HoraRecepcion, int IdUsuarioEdicion)
+        {
+            var objCommand = GetSqlCommand("pNLU_EditarFechaRecepcionOrdenLiberado");
+            InputParameterAdd.Guid(objCommand, "IdOrden", idOrden);
+            InputParameterAdd.Guid(objCommand, "IdOrdenMaterial", IdOrdenMaterial);
+            InputParameterAdd.Guid(objCommand, "IdOrdenExamen", idOrdenExamen);
+            InputParameterAdd.DateTime(objCommand, "fechaRecepcion", FechaRecepcion);
+            InputParameterAdd.DateTime(objCommand, "HoraRecepcion", HoraRecepcion);
+            InputParameterAdd.Int(objCommand, "IdUsuarioEdicion", IdUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+        }
+
+        public void UpdateMotivoMuestraOrdenLiberada(Guid idOrden, int IdProyecto ,int IdUsuarioEdicion)
+        {
+            var objCommand = GetSqlCommand("pNLU_EditarMotivoMuestraOrdenLiberado");
+            InputParameterAdd.Guid(objCommand, "IdOrden", idOrden);
+            InputParameterAdd.Int(objCommand, "IdProyecto", IdProyecto);
+            InputParameterAdd.Int(objCommand, "IdUsuarioEdicion", IdUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+        }
+
+        public void UpdateSolicitanteOrdenLiberada(Guid idOrden, Guid idOrdenExamen, int IdSolicitante, int IdUsuarioEdicion)
+        {
+            var objCommand = GetSqlCommand("pNLU_EditarSolicitanteOrdenLiberado");
+            InputParameterAdd.Guid(objCommand, "IdOrden", idOrden);
+            InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            InputParameterAdd.Int(objCommand, "IdSolicitante", IdSolicitante);
+            InputParameterAdd.Int(objCommand, "IdUsuarioEdicion", IdUsuarioEdicion);
+            ExecuteNonQuery(objCommand);
+        }
+
         #region DatoClinicoBL
         public List<CategoriaDato> GetCategoriaByEnfermedad(int idEnfermedad, int idProyecto, string idExamen)
         {

@@ -1267,6 +1267,38 @@ namespace BusinessLayer
             }
         }
 
+        public void UpdateFechaHoraColeccionOrdenLiberada(Guid idOrden, Guid idOrdenExamen, Guid IdOrdenMaterial, DateTime FechaColeccion, DateTime HoraColeccion, int IdUsuarioEdicion)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                ordenDal.UpdateFechaHoraColeccionOrdenLiberada(idOrden, idOrdenExamen, IdOrdenMaterial, FechaColeccion, HoraColeccion, IdUsuarioEdicion);
+            }
+        }
+
+        public void UpdateFechaHoraRecepcionOrdenLiberada(Guid idOrden, Guid idOrdenExamen, Guid IdOrdenMaterial, DateTime FechaRecepcion, DateTime HoraRecepcion, int IdUsuarioEdicion)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                ordenDal.UpdateFechaHoraRecepcionOrdenLiberada(idOrden, idOrdenExamen, IdOrdenMaterial, FechaRecepcion, HoraRecepcion, IdUsuarioEdicion);
+            }
+        }
+
+        public void UpdateMotivoMuestraOrdenLiberada(Guid idOrden, int IdProyecto, int IdUsuarioEdicion)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                ordenDal.UpdateMotivoMuestraOrdenLiberada(idOrden, IdProyecto, IdUsuarioEdicion);
+            }
+        }
+
+        public void UpdateSolicitanteOrdenLiberada(Guid idOrden, Guid idOrdenExamen, int IdSolicitante, int IdUsuarioEdicion)
+        {
+            using (var ordenDal = new OrdenDal())
+            {
+                ordenDal.UpdateSolicitanteOrdenLiberada(idOrden, idOrdenExamen, IdSolicitante, IdUsuarioEdicion);
+            }
+        }
+
         public string GetCodigoMuestraLineal(string codigos)
         {
             using (var ordenDal = new OrdenDal())

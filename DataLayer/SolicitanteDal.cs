@@ -201,5 +201,28 @@ namespace DataLayer
             valor = (int)objCommand.Parameters["@valor"].Value;
             return valor;
         }
+
+        public OrdenSolicitante SolicitantePorOrden(Guid IdOrden)
+        {
+            var objCommand = GetSqlCommand("pNLS_GetSolicitantePorIdOrden");
+            InputParameterAdd.Guid(objCommand, "IdOrden", IdOrden);
+            DataTable dataTable = Execute(objCommand);
+            if (dataTable.Rows.Count == 0)
+                return null;
+
+            var row = dataTable.Rows[0];
+
+            return new OrdenSolicitante
+            {
+                idSolicitante = Converter.GetInt(row, "IdSolicitnte"),
+                CodigoUnico = Converter.GetString(row, "CodigoColegio"),
+                Nombres = Converter.GetString(row, "Nombres"),
+                apellidoPaterno = Converter.GetString(row, "ApePat"),
+                apellidoMaterno = Converter.GetString(row, "ApeMat"),
+                Establecimiento = Converter.GetString(row, "Establecimiento"),
+                profesion = Converter.GetString(row, "Profesion"),
+                idEstablecimiento = Converter.GetInt(row, "idEstablecimiento")
+            };
+        }
     }
 }

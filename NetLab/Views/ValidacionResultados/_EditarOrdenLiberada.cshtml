@@ -17,7 +17,7 @@
             </div>
             <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
                 <div id="dvEditEstOrigen" class="card-body" style="align-content:center">
-                    @Html.Partial("_EditarEESSOrigen", Model.orden)
+                    @Html.Partial("_EditarEESSOrigen", Model)
                 </div>
             </div>
         </div>
@@ -77,23 +77,6 @@
         </div>
     }
 
-    @if (tipoEdicion[4] != "0")
-    {
-        <div class="card">
-            <div class="card-header" id="headingFive">
-                <h5 class="mb-0">
-                    <button class="btnAcordeon collapsed" data-toggle="collapse" data-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
-                        EXAMEN y/o TIPO DE MUESTRA
-                    </button>
-                </h5>
-            </div>
-            <div id="collapseFive" class="collapse" aria-labelledby="headingFive" data-parent="#accordion">
-                <div id="dvEditExamen" class="card-body">
-                </div>
-            </div>
-        </div>
-    }
-
     @if (tipoEdicion[5] != "0")
     {
         <div class="card">
@@ -106,6 +89,7 @@
             </div>
             <div id="collapseSix" class="collapse" aria-labelledby="headingSix" data-parent="#accordion">
                 <div id="dvEditFechaMuestra" class="card-body">
+                    @Html.Partial("_EditarFechaMuestra", Model)
                 </div>
             </div>
         </div>
@@ -123,6 +107,7 @@
             </div>
             <div id="collapseSeven" class="collapse" aria-labelledby="headingSeven" data-parent="#accordion">
                 <div id="dvEditFechaRecepcion" class="card-body">
+                    @Html.Partial("_EditarFechaRecepcionMuestra", Model)
                 </div>
             </div>
         </div>
@@ -140,6 +125,7 @@
             </div>
             <div id="collapseEight" class="collapse" aria-labelledby="headingEight" data-parent="#accordion">
                 <div id="dvEditMotivoMuestra" class="card-body">
+                    @Html.Partial("_EditarMotivoMuestra", Model)
                 </div>
             </div>
         </div>
@@ -157,12 +143,15 @@
             </div>
             <div id="collapseNine" class="collapse" aria-labelledby="headingNine" data-parent="#accordion">
                 <div id="dvEditSolicitante" class="card-body">
+                    @Html.Partial("_EditarSolicitanteMuestra", Model)
                 </div>
             </div>
         </div>
     }
 </div>
+<div id="dialog-edit" style="display: none;">
 
+</div>
 <script type="text/javascript">
     $("#CodigoUnicoEdit").autocomplete({
         source: function (request, response) {

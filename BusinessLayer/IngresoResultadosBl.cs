@@ -396,5 +396,13 @@ namespace BusinessLayer
             }
         }
 
+        public OrdenSolicitante SolicitantePorOrden(Guid IdOrden)
+        {
+            using (var solicitante = new SolicitanteDal())
+            {
+                return solicitante.SolicitantePorOrden(IdOrden);
+            }
+        }
+
     }
 }

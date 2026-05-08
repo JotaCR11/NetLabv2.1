@@ -1,74 +1,52 @@
-﻿@using System.Globalization
-@model Model.ViewData.OrdenIngresarResultadoVd
+﻿@model Model.ViewData.EditaOrdenLiberado
 
-@Html.HiddenFor(x => x.idOrden)
-<h4 class="center">Orden de Análisis N° @Model.codigoOrden</h4>
+@Html.HiddenFor(x => x.orden.idOrden)
+
+@{ 
+    var fechaRecepcion = Model.resultado.FirstOrDefault().Muestra.fechaRecepcion;
+
+}
+
+<h4 class="center">Orden de Análisis N° @Model.orden.codigoOrden</h4>
 <div class="cont-line">
     <div style="text-align: center;">
         <div class="block-line headerRegRes">
             <div class="form-group">
-                <label>Proyecto</label><br />
-                <span>@Model.nombreProyecto</span>
+                <label>Enfermedad</label><br />
+                <span>@Model.resultado.FirstOrDefault().NombreEnfermedad</span>
             </div>
         </div>
         <div class="block-line headerRegRes">
             <div class="form-group">
-                <label>EESS/LAB de Origen</label><br />
-                <span>@Model.nombreEstablecimiento</span>
+                <label>Examen</label><br />
+                <span>@Model.resultado.FirstOrDefault().Item.descripcion</span>
             </div>
         </div>
-        <!--Establecimiento-->
         <div class="block-line headerRegRes">
             <div class="form-group">
-                <label>Fecha de Solicitud</label><br />
-                <span>@Model.fechaRegistro.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</span>
+                <label>Tipo de Muestra</label><br />
+                <span>@Model.resultado.FirstOrDefault().Muestra.tipoMuestra</span>
             </div>
         </div>
     </div>
 </div>
-<div class="cont-line">
-    <div style="text-align: center;">
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>Tipo - Nro. Documento</label><br />
-                <span>@Model.tipoDocumento @Model.nroDocumento</span>
-            </div>
-        </div>
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>Nombres y Apellidos Paciente</label><br />
-                <span>@Model.nombrePaciente</span>
-            </div>
-        </div>
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <label>Edad</label><br />
-                <span>@Model.edadPaciente</span>
-            </div>
-        </div>
-    </div>
+<br />
+<div class="cont-line text-center">
+    <button class="btn btn-info" onclick="EditarFechaRecepcionMuestra('@Model.orden.idOrden',
+                                                                      '@Model.resultado.FirstOrDefault().IdOrdenExamen',
+                                                                      '@Model.resultado.FirstOrDefault().Muestra.idOrdenMaterial');">
+        <span class="glyphicon glyphicon-floppy-disk"></span> Grabar
+    </button>
 </div>
-
+<br />
 <div class="cont-line">
     <div style="text-align: center;">
         <div class="block-line headerRegRes" style="width: 50% !important;">
             <div class="form-group">
                 <div style="padding-left: 168px !important;">
-                    <label style="clear:both !important;">Fecha/Hora Recepción:</label><br />
-                    <span>@Html.TextBoxFor(model => model.fechaRecepcion, "{0:dd/MM/yyyy}", new { @id = "FechaRecepcionMuestra", @class = "form-control  input-sm datepickerMaxValue dateOnly", Style = "width: 105px;", autocomplete = "off", placeholder = "dd/mm/yyyy" })</span>
-                    <span>@Html.TextBoxFor(model => model.ConHoraRecepcionROM, "{0:HH:MM}", new { @id = "HoraRecepcionMuestra", @class = "form-control horaingresoins", Style = "width: 55px; display: inline !important;", autocomplete = "off", placeholder = "HH:mm" })</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="cont-line">
-    <div style="text-align: center;">
-        <div class="block-line headerRegRes">
-            <div class="form-group">
-                <div class="linksForm" style="clear:both; text-align:center">
-                    <button class="btn btn-info" id="btnGuardarEditFechaRecepcionMuestra" onclick="GuardarEditFechaRecepcionMuestra('@Model.idOrdenExamen');"><span class="glyphicon glyphicon-floppy-disk"></span> Grabar </button>
-                    <button class="btn btn-default" id="btnCerrarEditFechaRecepcionMuestra"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
+                    <label style="clear:both !important;">Fecha/Hora de Recepción:</label><br />
+                    <span>@Html.TextBoxFor(model => fechaRecepcion, "{0:dd/MM/yyyy}", new { @id = "FechaRecepcionMuestra", @class = "form-control  input-sm datepickerMaxValue dateOnly", autocomplete = "off", placeholder = "dd/mm/yyyy" })</span>
+                    <span>@Html.TextBoxFor(model => fechaRecepcion, "{0:HH:MM}", new { @id = "HoraRecepcionMuestra", @class = "form-control horaingresoins", Style = "width: 55px; display: inline !important;", autocomplete = "off", placeholder = "HH:mm" })</span>
                 </div>
             </div>
         </div>
@@ -78,6 +56,56 @@
 <script type="text/javascript">
     $(".datepickerMaxValue").setDatePickerWithMaxValue();
     $(".horaingresoins").timeEntry({ show24Hours: true });
+
+    function EditarFechaColeccionMuestra(IdOrden, IdOrdenExamen, IdOrdenMaterial) {
+        debugger;
+        var FechaRecepcionMuestra = $('#FechaRecepcionMuestra').val();
+        var HoraRecepcionMuestra = $('#HoraRecepcionMuestra').val();
+
+        if (!validarFechaHoraNoFutura(FechaRecepcionMuestra, HoraRecepcionMuestra)) {
+            alert("No debe seleccionar una hora futura", "Alerta");
+            return false;
+        }
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: URL_BASE + "ValidacionResultados/EditarFechaHoraRecepcionMuestra",
+            data: {
+                IdOrden: IdOrden,
+                IdOrdenExamen: IdOrdenExamen,
+                IdOrdenMaterial: IdOrdenMaterial,
+                FechaRecepcion: FechaMuestra,
+                HoraRecepcion: HoraMuestra
+            },
+            success: function (resul) {
+                if (resul == '') {
+                    alert('Se modificó la fecha de recepción de la muestra satisfactoriamente', 'Alerta');
+                    location.reload();
+                }
+            }
+        });
+    }
+
+    function validarFechaHoraNoFutura(fechaStr, horaStr) {
+        if (!fechaStr || !horaStr) return false;
+
+        // Separar fecha
+        const [dia, mes, anio] = fechaStr.split('/').map(Number);
+
+        // Separar hora
+        const [hora, minutos] = horaStr.split(':').map(Number);
+
+        // Crear objeto Date (mes en JS empieza en 0)
+        const fechaIngresada = new Date(anio, mes - 1, dia, hora, minutos);
+
+        // Fecha actual
+        const ahora = new Date();
+
+        // Validar si la fecha ingresada es menor o igual a la actual
+        return fechaIngresada <= ahora;
+    }
+
 </script>
 
 <style type="text/css" media="all">
@@ -85,4 +113,3 @@
         width: 100px !important;
     }
 </style>
-

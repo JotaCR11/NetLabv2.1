@@ -104,8 +104,10 @@
                 IdTipoMuestra: IdTipoMuestraNew
             },
             success: function (resul) {
-                debugger;
-                var x = resul;
+                if (resul == '') {
+                    alert('Se modificó el examen y tipo de muestra satisfactoriamente', 'Alerta');
+                    location.reload();
+                }
             }
         });
     }

@@ -358,5 +358,6 @@ namespace Model.ViewData
         public List<OrdenExamenResultadosVd> resultado { get; set; }
         public Paciente paciente { get; set; }
         public List<ExamenTipoMuestraDTO> ListExamenTipoMuestra { get; set; }
+        public OrdenSolicitante Solicitante { get; set; }
     }
 }

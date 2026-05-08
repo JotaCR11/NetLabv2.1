@@ -6564,6 +6564,8 @@
     <Content Include="Views\ConsultaResultados\DatosNominalesOci.cshtml" />
     <Content Include="Views\ValidacionResultados\_EditarOrdenLiberada.cshtml" />
     <Content Include="Views\ValidacionResultados\_EditarExamenTipoMuestra.cshtml" />
+    <Content Include="Views\ValidacionResultados\_EditarMotivoMuestra.cshtml" />
+    <Content Include="Views\ValidacionResultados\_EditarSolicitanteMuestra.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

@@ -1,27 +1,27 @@
 ﻿@using System.Globalization
-@model Model.ViewData.OrdenIngresarResultadoVd
+@model Model.ViewData.EditaOrdenLiberado
 
-@Html.HiddenFor(x => x.idOrden)
-<h4 class="center">Orden de Análisis N° @Model.codigoOrden</h4>
+@Html.HiddenFor(x => x.orden.idOrden)
+<h4 class="center">Orden de Análisis N° @Model.orden.codigoOrden</h4>
 <div class="cont-line">
     <div style="text-align: center;">
         <div class="block-line headerRegRes">
             <div class="form-group">
                 <label>Proyecto</label><br />
-                <span>@Model.nombreProyecto</span>
+                <span>@Model.orden.nombreProyecto</span>
             </div>
         </div>
         <div class="block-line headerRegRes">
             <div class="form-group">
                 <label>EESS/LAB de Origen</label><br />
-                <span>@Model.nombreEstablecimiento</span>
+                <span>@Model.orden.nombreEstablecimiento</span>
             </div>
         </div>
         <!--Establecimiento-->
         <div class="block-line headerRegRes">
             <div class="form-group">
                 <label>Fecha de Solicitud</label><br />
-                <span>@Model.fechaRegistro.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</span>
+                <span>@Model.orden.fechaRegistro.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</span>
             </div>
         </div>
     </div>
@@ -31,19 +31,19 @@
         <div class="block-line headerRegRes">
             <div class="form-group">
                 <label>Tipo - Nro. Documento</label><br />
-                <span>@Model.tipoDocumento @Model.nroDocumento</span>
+                <span>@Model.orden.tipoDocumento @Model.orden.nroDocumento</span>
             </div>
         </div>
         <div class="block-line headerRegRes">
             <div class="form-group">
                 <label>Nombres y Apellidos Paciente</label><br />
-                <span>@Model.nombrePaciente</span>
+                <span>@Model.orden.nombrePaciente</span>
             </div>
         </div>
         <div class="block-line headerRegRes">
             <div class="form-group">
                 <label>Edad</label><br />
-                <span>@Model.edadPaciente</span>
+                <span>@Model.orden.edadPaciente</span>
             </div>
         </div>
     </div>
@@ -56,7 +56,7 @@
                 <div class="ui-autocomplete1 col-md-10">
                     @Html.TextBox("CodigoUnicoEdit", "", new { @class = "form-control" })
                     @Html.Hidden("nuevoEESSOrigenId")
-                    @Html.HiddenFor(x => x.idEstablecimiento)
+                    @Html.HiddenFor(x => x.orden.idEstablecimiento)
                 </div>
             </div><br /><br />
         </div>
@@ -64,7 +64,7 @@
 </div>
 
 <div class="linksForm" style="clear:both; text-align:center">
-    <button class="btn btn-info" id="btnGuardarEditEESSOrigen" onclick="GuardarEditEESSOrigen('@Model.idOrden','@Model.idOrdenExamen');"><span class="glyphicon glyphicon-floppy-disk"></span> Grabar </button>
+    <button class="btn btn-info" id="btnGuardarEditEESSOrigen" onclick="GuardarEditEESSOrigen('@Model.orden.idOrden','@Model.resultado.FirstOrDefault().IdOrdenExamen');"><span class="glyphicon glyphicon-floppy-disk"></span> Grabar </button>
     <button class="btn btn-default" id="btnCerrarEditEESSOrigen"><span class="glyphicon glyphicon-remove"></span> Cerrar</button>
 </div>
 
