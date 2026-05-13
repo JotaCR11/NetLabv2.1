@@ -428,7 +428,7 @@ namespace NetLab.Controllers
                 EnvioCorreo ec = new EnvioCorreo();
                 ec.EnviarCorreo(usuario.correo, asunto, contenido);
             }
-            return RedirectToAction("Index", new { page, search = "" });
+            return RedirectToAction("Index", new { page, usuario.login, usuario.nombres, usuario.apellidoMaterno, usuario.apellidoPaterno, usuario.documentoIdentidad });
         }
 
 

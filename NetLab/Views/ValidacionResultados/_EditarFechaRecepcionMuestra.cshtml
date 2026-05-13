@@ -43,10 +43,12 @@
     <div style="text-align: center;">
         <div class="block-line headerRegRes" style="width: 50% !important;">
             <div class="form-group">
-                <div style="padding-left: 168px !important;">
+                <div style="padding-left: 130px !important;">
                     <label style="clear:both !important;">Fecha/Hora de Recepción:</label><br />
-                    <span>@Html.TextBoxFor(model => fechaRecepcion, "{0:dd/MM/yyyy}", new { @id = "FechaRecepcionMuestra", @class = "form-control  input-sm datepickerMaxValue dateOnly", autocomplete = "off", placeholder = "dd/mm/yyyy" })</span>
-                    <span>@Html.TextBoxFor(model => fechaRecepcion, "{0:HH:MM}", new { @id = "HoraRecepcionMuestra", @class = "form-control horaingresoins", Style = "width: 55px; display: inline !important;", autocomplete = "off", placeholder = "HH:mm" })</span>
+                    @*<span>@Html.TextBoxFor(model => fechaRecepcion, "{0:dd/MM/yyyy}", new { @id = "FechaRecepcionMuestra", @class = "form-control  input-sm datepickerMaxValue dateOnly", autocomplete = "off", placeholder = "dd/mm/yyyy" })</span>
+                    <span>@Html.TextBoxFor(model => fechaRecepcion, "{0:HH:MM}", new { @id = "HoraRecepcionMuestra", @class = "form-control horaingresoins", Style = "width: 55px; display: inline !important;", autocomplete = "off", placeholder = "HH:mm" })</span>*@
+                    <span><input type="date" id="FechaRecepcionMuestra" max="" value="@fechaRecepcion.ToString("yyyy-MM-dd")"></span>
+                    <span><input type="time" id="HoraRecepcionMuestra" name="hora" value="@fechaRecepcion.ToString("HH:mm")"></span>
                 </div>
             </div>
         </div>
@@ -54,8 +56,10 @@
 </div>
 
 <script type="text/javascript">
-    $(".datepickerMaxValue").setDatePickerWithMaxValue();
-    $(".horaingresoins").timeEntry({ show24Hours: true });
+    //$(".datepickerMaxValue").setDatePickerWithMaxValue();
+    //$(".horaingresoins").timeEntry({ show24Hours: true });
+    const hoy = new Date().toISOString().split("T")[0];
+    document.getElementById("FechaRecepcionMuestra").setAttribute("max", hoy);
 
     function EditarFechaColeccionMuestra(IdOrden, IdOrdenExamen, IdOrdenMaterial) {
         debugger;
@@ -109,7 +113,35 @@
 </script>
 
 <style type="text/css" media="all">
-    .datepickerMaxValue {
-        width: 100px !important;
+    input[type="date"] {
+        padding: 2px 12px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        width: 150px;
+        transition: all 0.3s ease;
+    }
+
+        input[type="date"]:focus,
+        input[type="time"]:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.5);
+            outline: none;
+        }
+
+        /* Icono del calendario */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: invert(0.5);
+        }
+
+    input[type="time"] {
+        padding: 2px 12px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        width: 100px;
+        transition: all 0.3s ease;
     }
 </style>

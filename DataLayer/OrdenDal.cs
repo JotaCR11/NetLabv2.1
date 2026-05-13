@@ -3894,7 +3894,7 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "nombre", paciente.Nombres);
             InputParameterAdd.DateTime(objCommand, "fechaNacimiento", paciente.FechaNacimiento);
             InputParameterAdd.Int(objCommand, "genero", paciente.Genero);
-            InputParameterAdd.Int(objCommand, "idUsuario", paciente.IdUsuarioRegistro);
+            InputParameterAdd.Int(objCommand, "idUsuario", paciente.IdUsuarioEdicion);
             ExecuteNonQuery(objCommand);
         }
 

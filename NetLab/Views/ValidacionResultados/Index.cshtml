@@ -124,7 +124,7 @@
                     </div>
                     @Html.Label("Código Orden/Código Muestra:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
                     <div class="col-xs-12 col-sm-8 col-md-3 col-lg-3">
-                        @Html.TextBox("codigoOrden", "CX460AAA001", new { @class = "form-control cmbxBusqueda ValidateLength" })
+                        @Html.TextBox("codigoOrden", "CX460AAAAA", new { @class = "form-control cmbxBusqueda ValidateLength" })
                     </div>
                 </div>
             </div>
@@ -373,7 +373,7 @@
                                         <a href="#" class="btn btn-danger" onclick="SolicitudPendiente();">Autorizacion Pendiente</a>
                                     }
 
-                                    @if (item.EXISTE_VALIDADO == 1 && item.TipoSolicitudEdicion == 1)//item.SOLICITA_INGRESO == 2)
+                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 2)
                                     {
                                         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#miModalAcordeon" 
                                                 onclick="EditarOrdenLiberado
@@ -384,8 +384,7 @@
                                                             '@item.ModificaEESSOrigen',
                                                             '@item.ModificaResultado',
                                                             '@item.ModificaPaciente',
-                                                            '@item.ModificaTipoMuestra',
-                                                            '@item.ModificaExamen',
+                                                            '@item.ModificaExamenTipoMuestra',
                                                             '@item.ModificaFechaMuestra',
                                                             '@item.ModificaFechaRecepcionRom',
                                                             '@item.ModificaMotivo',
@@ -493,7 +492,7 @@ else
 
 
 <div class="modal Fullerscreen-modal fade" id="miModalAcordeon" tabindex="-1" role="dialog" aria-labelledby="miModalAcordeonLabel" aria-hidden="true">
-    <div class="modal-dialog" style="width:55%;">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" style="width:55%;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="miModalAcordeonLabel">Edición de Orden</h5>
@@ -661,8 +660,8 @@ else
             });
         }
 
-        function EditarOrdenLiberado(idOrden, idOrdenExamen, idPaciente, ModificaEESSOrigen, ModificaResultado, ModificaPaciente, ModificaTipoMuestra,
-            ModificaExamen, ModificaFechaMuestra, ModificaFechaRecepcionRom, ModificaMotivo, ModificaSolicitante) {
+        function EditarOrdenLiberado(idOrden, idOrdenExamen, idPaciente, ModificaEESSOrigen, ModificaResultado, ModificaPaciente, ModificaExamenTipoMuestra,
+            ModificaFechaMuestra, ModificaFechaRecepcionRom, ModificaMotivo, ModificaSolicitante) {
             //var tipoEdicion = [
             //    { Motivo: 'ModificaEESSOrigen', valor: ModificaEESSOrigen },
             //    { Motivo: 'ModificaResultado', valor: ModificaResultado },
@@ -674,8 +673,8 @@ else
             //    { Motivo: 'ModificaMotivo', valor: ModificaMotivo },
             //    { Motivo: 'ModificaSolicitante', valor: ModificaSolicitante }
             //]
-            var tipoEdicion = [ModificaEESSOrigen, ModificaResultado, ModificaPaciente, ModificaTipoMuestra,
-                ModificaExamen, ModificaFechaMuestra, ModificaFechaRecepcionRom, ModificaMotivo, ModificaSolicitante]
+            var tipoEdicion = [ModificaEESSOrigen, ModificaResultado, ModificaPaciente, ModificaExamenTipoMuestra,
+                ModificaFechaMuestra, ModificaFechaRecepcionRom, ModificaMotivo, ModificaSolicitante]
 
             $.ajax({
                 type: "POST",

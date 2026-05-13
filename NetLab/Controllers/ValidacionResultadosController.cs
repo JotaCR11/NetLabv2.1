@@ -978,6 +978,7 @@ namespace NetLab.Controllers
         public ActionResult EditarPaciente(Model.Paciente paciente)
         {
             var bl = new OrdenBl();
+            paciente.IdUsuarioEdicion = Logueado.idUsuario;
             bl.UpdatePaciente(paciente);
             return new EmptyResult();
         }

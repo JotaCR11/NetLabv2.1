@@ -12,17 +12,15 @@ namespace Model.Enums
         Resultado = 2,
         [Description("Paciente")]
         Paciente = 3,
-        [Description("Tipo de Muestra")]
+        [Description("Examen y Tipo de Muestra")]
         TipoMuestra = 4,
-        [Description("Examen")]
-        Examen = 5,
         [Description("Fecha de Toma de Muestra")]
-        Fecha_Muestra = 6,
+        Fecha_Muestra = 5,
         [Description("Fecha de Recpeción Muestra")]
-        Fecha_Recepcion = 7,
+        Fecha_Recepcion = 6,
         [Description("Motivo de Muestra")]
-        Motivo_Muestra = 8,
+        Motivo_Muestra = 7,
         [Description("Solicitante")]
-        Solicitante = 9
+        Solicitante = 8
     }
 }

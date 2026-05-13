@@ -544,7 +544,7 @@ $(document).ready(function () {
                       else {
                           jAlert("El usuario fue editado correctamente.", "Aviso", function () {
                               $("#dialog-edit").closest(".ui-dialog").find(".ui-dialog-titlebar-close").click();
-                              location.reload();
+                              //location.reload();
                           });
                       }
                   }

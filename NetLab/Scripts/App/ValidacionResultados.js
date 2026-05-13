@@ -1177,7 +1177,8 @@ $("#dialog-edit").on("click", "#CerrarPopUpIngresoResultados", function () {
     $(this).closest(".ui-dialog").find(".ui-dialog-titlebar-close").click();
 });
 
-$("#dialog-edit").on("click", "#lnkRegistrarResultados", function (e) {
+//$("#dialog-edit").on("click", "#lnkRegistrarResultados", function (e) {
+$(document).on("click", "#lnkRegistrarResultados", function (e) {
     e.preventDefault();
 
     var jsonvalues = [];

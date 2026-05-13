@@ -71,8 +71,7 @@ namespace Model
         public int ModificaEESSOrigen { get; set; }
         public int ModificaResultado { get; set; }
         public int ModificaPaciente { get; set; }
-        public int ModificaTipoMuestra { get; set; }
-        public int ModificaExamen { get; set; }
+        public int ModificaExamenTipoMuestra { get; set; }
         public int ModificaFechaMuestra { get; set; }
         public int ModificaFechaRecepcionRom { get; set; }
         public int ModificaMotivo { get; set; }

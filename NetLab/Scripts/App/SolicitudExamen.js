@@ -75,6 +75,7 @@
 
     $("#btnEnviarGeno").on("click", function () {
         //drag and drop
+        debugger;
         var drogasArray = [];
         $("body #tblrecibe td.classdroga").each(function (i, td) {
             var id = $(this).prop("id");

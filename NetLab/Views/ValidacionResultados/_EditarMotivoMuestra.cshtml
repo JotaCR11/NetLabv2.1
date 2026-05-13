@@ -32,20 +32,21 @@
     </button>
 </div>
 <br />
-<div class="cont-line">
-    <div style="text-align: center;">
-        <div class="col-xs-12 col-md-6 headerRegRes">
-            <div class="form-group">
-                <label>Motivo de la Muestra</label>
-                <select id="ddlProyecto" class="form-control">
-                    <option value="">-- Seleccione Proyecto --</option>
-                    @foreach (var pry in ViewBag.proyectoList)
-                    {
-                        <option value="@pry.IdProyecto">@pry.Nombre</option>
-                    }
-                </select>
-            </div>
-        </div>
+<div class="row">
+    <div class="col-xs-2">
+        <label for="ddlProyecto">
+            Motivo de la Muestra
+        </label>
+    </div>
+
+    <div class="col-xs-8">
+        <select id="ddlProyecto" class="form-control">
+            <option value="">-- Seleccione Proyecto --</option>
+            @foreach (var pry in ViewBag.proyectoList)
+            {
+                <option value="@pry.IdProyecto">@pry.Nombre</option>
+            }
+        </select>
     </div>
 </div>
 <script type="text/javascript">

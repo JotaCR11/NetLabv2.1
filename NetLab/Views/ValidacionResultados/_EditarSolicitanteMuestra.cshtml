@@ -38,21 +38,20 @@
     </button>
 </div>
 <br />
-<div class="cont-line">
-    <div style="text-align: left;">
-        <div class="col-xs-12 col-md-12 headerRegRes">
-            <div class="form-group">
-                <label>Solicitante</label><br />
-                <div class="ui-autocomplete1 col-md-10">
-                    @Html.TextBox("solicitante", "", new { @class = "form-control" })
-                    @Html.Hidden("IdSolicitante")
-                    @Html.HiddenFor(x => x.Solicitante.idSolicitante)
-                </div>
-            </div><br /><br />
+<div class="row">
+    <div class="col-xs-2">
+        <label for="ddlSolicitante">
+            Solicitante
+        </label>
+    </div>
+    <div class="col-xs-8">
+        <div class="ui-autocomplete1 col-md-10">
+            @Html.TextBox("solicitante", "", new { @class = "form-control" })
+            @Html.Hidden("IdSolicitante")
+            @Html.HiddenFor(x => x.Solicitante.idSolicitante)
         </div>
     </div>
 </div>
-
 
 
 <script type="text/javascript">
