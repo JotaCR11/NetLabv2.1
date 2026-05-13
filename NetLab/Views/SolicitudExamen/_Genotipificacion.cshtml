@@ -59,19 +59,19 @@
                     </div>
                     <br />
                     @*<div class="div-row">
-                    @Html.Label("Código Muestra última carga viral:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
-                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-1">
-                        <span>@Html.Raw(Model.CodigoCV)</span>
-                    </div>
-                </div>
-                @Html.Label("Carga Viral (copias/ml):", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
-                <div class="col-xs-12 col-sm-2 col-md-2 col-lg-2">
-                    <span>@Html.Raw(Model.pResultado)</span>
-                </div>
-                @Html.Label("Fecha:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-1" })
-                <div class="col-xs-12 col-sm-2 col-md-2 col-lg-1">
-                    <span>@Html.Raw(Model.pFechaResultado)</span>
-                </div>*@
+                            @Html.Label("Código Muestra última carga viral:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-1">
+                                <span>@Html.Raw(Model.CodigoCV)</span>
+                            </div>
+                        </div>
+                        @Html.Label("Carga Viral (copias/ml):", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
+                        <div class="col-xs-12 col-sm-2 col-md-2 col-lg-2">
+                            <span>@Html.Raw(Model.pResultado)</span>
+                        </div>
+                        @Html.Label("Fecha:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-1" })
+                        <div class="col-xs-12 col-sm-2 col-md-2 col-lg-1">
+                            <span>@Html.Raw(Model.pFechaResultado)</span>
+                        </div>*@
                     @if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).Any())
                     {
                         <span><b>Fecha inicio TAR</b></span>
@@ -100,7 +100,7 @@
                         <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().resultado" id="resultadoCV" />
                         <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().fechaResultado" id="FechaHoraEmisionCV" />
                     }
-                    
+
                 </div>
             </div>
             <div class="row">
@@ -118,19 +118,19 @@
                     </div>
                     <br />
                     @*<div class="div-row">
-                    @Html.Label("Código Muestra última carga viral:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
-                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-1">
-                        <span>@Html.Raw(Model.CodigoCV)</span>
-                    </div>
-                </div>
-                @Html.Label("Carga Viral (copias/ml):", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
-                <div class="col-xs-12 col-sm-2 col-md-2 col-lg-2">
-                    <span>@Html.Raw(Model.pResultado)</span>
-                </div>
-                @Html.Label("Fecha:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-1" })
-                <div class="col-xs-12 col-sm-2 col-md-2 col-lg-1">
-                    <span>@Html.Raw(Model.pFechaResultado)</span>
-                </div>*@
+                            @Html.Label("Código Muestra última carga viral:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-1">
+                                <span>@Html.Raw(Model.CodigoCV)</span>
+                            </div>
+                        </div>
+                        @Html.Label("Carga Viral (copias/ml):", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
+                        <div class="col-xs-12 col-sm-2 col-md-2 col-lg-2">
+                            <span>@Html.Raw(Model.pResultado)</span>
+                        </div>
+                        @Html.Label("Fecha:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-1" })
+                        <div class="col-xs-12 col-sm-2 col-md-2 col-lg-1">
+                            <span>@Html.Raw(Model.pFechaResultado)</span>
+                        </div>*@
                     @if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).Any())
                     {
                         <table class="table table-responsive table-bordered">
@@ -160,7 +160,7 @@
                         <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).LastOrDefault().resultado" id="resultadoCV2" />
                         <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).LastOrDefault().fechaResultado" id="FechaHoraEmisionCV2" />
                     }
-                    
+
                 </div>
             </div>
             <div class="row">
@@ -175,20 +175,61 @@
                     </div>
                     <br />
                     @*<div class="div-row">
-            @Html.Label("Código Muestra:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
-            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
-                <span>@Html.Raw(Model.CodigoCD4)</span>
-            </div>
-        </div>
-        @Html.Label("Valor del CD4:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
-        <div class="col-xs-12 col-sm-2 col-md-2 col-lg-3">
-            <span>@Html.Raw(Model.ResultadoCD4)</span>
-        </div>
-        @Html.Label("Fecha:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-1" })
-        <div class="col-xs-12 col-sm-2 col-md-2 col-lg-1">
-            <span>@Html.Raw(Model.FechaResultadoCD4)</span>
-        </div>*@
+                            @Html.Label("Código Muestra:", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-2" })
+                            <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                                <span>@Html.Raw(Model.CodigoCD4)</span>
+                            </div>
+                        </div>
+                        @Html.Label("Valor del CD4:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-2" })
+                        <div class="col-xs-12 col-sm-2 col-md-2 col-lg-3">
+                            <span>@Html.Raw(Model.ResultadoCD4)</span>
+                        </div>
+                        @Html.Label("Fecha:", new { @class = " -label col-xs-12 col-sm-3 col-md-2 col-lg-1" })
+                        <div class="col-xs-12 col-sm-2 col-md-2 col-lg-1">
+                            <span>@Html.Raw(Model.FechaResultadoCD4)</span>
+                        </div>*@
                     @*@if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).Any())
+                        {
+                            <table class="table table-responsive table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th colspan="3">CARGA VIRAL</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Código de Muestra</th>
+                                        <th>Resultado</th>
+                                        <th>Fecha Resulado</th>
+                                    </tr>
+                                </thead>
+                                <tr>
+                                    <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().codigoMuestra</td>
+                                    <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().resultado</td>
+                                    <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().fechaResultado</td>
+                                </tr>
+                                @if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).Any())
+                                {
+                                    <tr>
+                                        <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().codigoMuestra</td>
+                                        <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().resultado</td>
+                                        <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().fechaResultado</td>
+                                    </tr>
+                                }
+                            </table>
+                            <br /><br />
+                            <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 2).FirstOrDefault().codigoMuestra" id="CodigoCD4" />
+                            <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 2).FirstOrDefault().resultado" id="ResultadoCD4" />
+                            <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 2).FirstOrDefault().fechaResultado" id="FechaResultadoCD4" />
+
+                            if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).Any())
+                            {
+                                <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().codigoMuestra" name="CodigoOrden" />
+                                <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().resultado" id="resultadoCV" />
+                                <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().fechaResultado" id="FechaHoraEmisionCV" />
+                            }
+                        }*@
+
+
+                    @if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).Any())
                     {
                         <table class="table table-responsive table-bordered">
                             <thead>
@@ -201,85 +242,44 @@
                                     <th>Fecha Resulado</th>
                                 </tr>
                             </thead>
-                            <tr>
-                                <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().codigoMuestra</td>
-                                <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().resultado</td>
-                                <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 2).FirstOrDefault().fechaResultado</td>
-                            </tr>
-                            @if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).Any())
+                            @foreach (var item in Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1))
                             {
                                 <tr>
-                                    <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().codigoMuestra</td>
-                                    <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().resultado</td>
-                                    <td>@Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).FirstOrDefault().fechaResultado</td>
+                                    <td>@item.codigoMuestra</td>
+                                    <td>@item.resultado</td>
+                                    <td>@item.fechaResultado</td>
                                 </tr>
                             }
                         </table>
                         <br /><br />
-                        <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 2).FirstOrDefault().codigoMuestra" id="CodigoCD4" />
-                        <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 2).FirstOrDefault().resultado" id="ResultadoCD4" />
-                        <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 2).FirstOrDefault().fechaResultado" id="FechaResultadoCD4" />
-
-                        if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).Any())
-                        {
-                            <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().codigoMuestra" name="CodigoOrden" />
-                            <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().resultado" id="resultadoCV" />
-                            <input type="hidden" value="@Model.datosSolicitudExamen.Where(x=>x.tipoExamenVih == 1).FirstOrDefault().fechaResultado" id="FechaHoraEmisionCV" />
-                        }
-                    }*@
-
-
-                                @if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).Any())
-                                {
-                                    <table class="table table-responsive table-bordered">
-                                        <thead>
-                                            <tr>
-                                                <th colspan="3">CARGA VIRAL</th>
-                                            </tr>
-                                            <tr>
-                                                <th>Código de Muestra</th>
-                                                <th>Resultado</th>
-                                                <th>Fecha Resulado</th>
-                                            </tr>
-                                        </thead>
-                                        @foreach (var item in Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1))
-                                        {
-                                            <tr>
-                                                <td>@item.codigoMuestra</td>
-                                                <td>@item.resultado</td>
-                                                <td>@item.fechaResultado</td>
-                                            </tr>
-                                        }
-                                    </table>
-                                    <br /><br />
-                                }
+                    }
 
 
                 </div>
             </div>
             <div class="row">
                 @*<div class="col-sm-12 divWidth">
-                <input class="criterio" name="criterio" type="radio" value="4" />
-                <span>4. Otros</span>
-            </div>
-            <div id="otros" class="form-group" style="padding-left:60px;">
-                <br /><br />
-                <div>
-                    <input class="criterio" name="criterio" type="radio" value="5" />
-                    <span>No cuenta con resultado de carga viral.</span>
-                </div>
-                <div>
-                    <input class="criterio" name="criterio" type="radio" value="6" />
-                    <span>La carga viral es mayor a 6 seis meses, para lo cual se debe digitar el valor de carga viral y fecha.</span>
-                </div>
-                <br />
-            </div>*@
+                        <input class="criterio" name="criterio" type="radio" value="4" />
+                        <span>4. Otros</span>
+                    </div>
+                    <div id="otros" class="form-group" style="padding-left:60px;">
+                        <br /><br />
+                        <div>
+                            <input class="criterio" name="criterio" type="radio" value="5" />
+                            <span>No cuenta con resultado de carga viral.</span>
+                        </div>
+                        <div>
+                            <input class="criterio" name="criterio" type="radio" value="6" />
+                            <span>La carga viral es mayor a 6 seis meses, para lo cual se debe digitar el valor de carga viral y fecha.</span>
+                        </div>
+                        <br />
+                    </div>*@
                 <div class="col-sm-12 divWidth">
                     <input class="criterio" name="criterio" type="radio" value="6" />
                     <span>4. La carga viral es mayor a 6 seis meses.</span>
                 </div>
             </div>
-			<div class="row">
+            <div class="row">
                 <div id="divCargaViral_2" class="form-group" style="padding-left:20px;">
                     <br />
                     @if (Model.datosSolicitudExamen.Where(x => x.tipoExamenVih == 1).Any())
@@ -309,7 +309,7 @@
                     }
 
                 </div>
-            </div>  	  
+            </div>
             @if (Model.Paciente.edadAnios < 18 && Model.Paciente.SolicitudVih == 1)
             {
                 <div class="row">
@@ -403,13 +403,13 @@
             </div>
         </div>
         @*<fieldset class="form">
-            <div class="row">
-                @Html.Label("Fecha de solicitud de la prueba de genotipificación: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-4" })
-                <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
-                    @Html.TextBox("fechaGeno", DateTime.Now, new { id = "datepickerfechaGeno", @class = classDatePicker, autocomplete = "off" })
+                <div class="row">
+                    @Html.Label("Fecha de solicitud de la prueba de genotipificación: ", new { @class = "control -label col-xs-12 col-sm-8 col-md-2 col-lg-4" })
+                    <div class="col-xs-12 col-sm-8 col-md-3 col-lg-2">
+                        @Html.TextBox("fechaGeno", DateTime.Now, new { id = "datepickerfechaGeno", @class = classDatePicker, autocomplete = "off" })
+                    </div>
                 </div>
-            </div>
-        </fieldset>*@
+            </fieldset>*@
         <div style="clear:both; padding-top: 15px;">
             <div class="div-row">
                 <div class="col-sm-offset-9 col-xs-12 col-md-3">
@@ -420,65 +420,71 @@
         </div>
     </fieldset>
 }
-<script type="text/javascript">
-    $(document).ready(function () {
-        var $tabs1 = $('#t_draggable1');
-        var $tabs2 = $('#t_draggable2');
-        var $tabs3 = $('#t_draggable3');
-        var $tabsAll = $(".t_draggabletarget");
-        $("tbody.t_sortable").sortable({
-            connectWith: ".t_sortable",
-            items: "> tr:not(.disabled)",
-            appendTo: $tabsAll,
-            helper: "clone",
-            zIndex: 999990
-        }).disableSelection();
 
-        var $tab_items = $(".nav-tabs > li", $tabsAll).droppable({
-            accept: ".t_sortable tr",
-            hoverClass: "ui-state-hover",
-            drop: function (event, ui) { return false; }
-        });
+@section Scripts {
+    @Scripts.Render("~/Scripts/App/SolicitudExamen.js")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var $tabs1 = $('#t_draggable1');
+            var $tabs2 = $('#t_draggable2');
+            var $tabs3 = $('#t_draggable3');
+            var $tabsAll = $(".t_draggabletarget");
+            $("tbody.t_sortable").sortable({
+                connectWith: ".t_sortable",
+                items: "> tr:not(.disabled)",
+                appendTo: $tabsAll,
+                helper: "clone",
+                zIndex: 999990
+            }).disableSelection();
 
-        var date = document.getElementById('FechaInicioTar');
-        var myDate = new Date();
-        var anio = myDate.getFullYear();
+            var $tab_items = $(".nav-tabs > li", $tabsAll).droppable({
+                accept: ".t_sortable tr",
+                hoverClass: "ui-state-hover",
+                drop: function (event, ui) { return false; }
+            });
 
-        function checkValue(str, max) {
-            if (str.charAt(0) !== '0' || str == '00') {
-                var num = parseInt(str);
-                if (isNaN(num) || num <= 0 || num > max) num = 1;
-                str = num > parseInt(max.toString().charAt(0)) && num.toString().length == 1 ? '0' + num : num.toString();
+            var date = document.getElementById('FechaInicioTar');
+            var myDate = new Date();
+            var anio = myDate.getFullYear();
+
+            function checkValue(str, max) {
+                if (str.charAt(0) !== '0' || str == '00') {
+                    var num = parseInt(str);
+                    if (isNaN(num) || num <= 0 || num > max) num = 1;
+                    str = num > parseInt(max.toString().charAt(0)) && num.toString().length == 1 ? '0' + num : num.toString();
+                };
+                return str;
             };
-            return str;
-        };
 
-        date.addEventListener('input', function (e) {
-            this.type = 'text';
-            var input = this.value;
-            if (/\D\/$/.test(input)) input = input.substr(0, input.length - 3);
-            var values = input.split('/').map(function (v) {
-                return v.replace(/\D/g, '')
+            date.addEventListener('input', function (e) {
+                this.type = 'text';
+                var input = this.value;
+                if (/\D\/$/.test(input)) input = input.substr(0, input.length - 3);
+                var values = input.split('/').map(function (v) {
+                    return v.replace(/\D/g, '')
+                });
+                if (values[2]) values[2] = checkValue(values[2], anio);
+                if (values[1]) values[1] = checkValue(values[1], 12);
+                if (values[0]) values[0] = checkValue(values[0], 31);
+                var output = values.map(function (v, i) {
+                    return v.length == 2 && i < 2 ? v + '/' : v;
+                });
+                this.value = output.join('').substr(0, 14);
             });
-            if (values[2]) values[2] = checkValue(values[2], anio);
-            if (values[1]) values[1] = checkValue(values[1], 12);
-            if (values[0]) values[0] = checkValue(values[0], 31);
-            var output = values.map(function (v, i) {
-                return v.length == 2 && i < 2 ? v + '/' : v;
-            });
-            this.value = output.join('').substr(0, 14);
         });
-    });
-</script>
-<style type="text/css">
-    table td {
-        text-align:center;
-    }
-    .table {
-        margin: auto;
-        width: 50% !important;
-    }
-    .FechaInicioTar {
-        width: 5%;
-    }
-</style>
+    </script>
+}
+    <style type="text/css">
+        table td {
+            text-align: center;
+        }
+
+        .table {
+            margin: auto;
+            width: 50% !important;
+        }
+
+        .FechaInicioTar {
+            width: 5%;
+        }
+    </style>
