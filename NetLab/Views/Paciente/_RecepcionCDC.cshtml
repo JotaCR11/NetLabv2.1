@@ -1,0 +1,68 @@
+﻿@model Model.Paciente
+
+<h5>
+    <b>Documento: @Model.NroDocumento</b>
+    <br />
+    <b>Paciente: @Model.Nombres</b>
+</h5>
+
+<div class="form-group" style="display:flex; align-items:center; gap:10px;">
+    <label for="ddlEnfermedad" style="margin:0; min-width:100px;">
+        Enfermedad
+    </label>
+    <select id="ddlEnfermedad" class="form-control">
+        <option value="1">Dengue</option>
+        <option value="2">Sarampión</option>
+    </select>
+</div>
+
+<div class="form-group" style="display:flex; align-items:center; gap:10px;">
+    <label for="ddlExamen" style="margin:0; min-width:100px;">
+        Examen
+    </label>
+    <select id="ddlExamen" class="form-control">
+        <option value="">-- Seleccione Examen --</option>
+    </select>
+</div>
+
+<div class="form-group" style="display:flex; align-items:center; gap:10px;">
+    <label for="txtFecha" style="margin:0; min-width:100px;">
+        Fecha Notificacion
+    </label>
+    <input type="date" id="FechaNotificacion" class="form-control">
+</div>
+
+<div class="form-group" style="display:flex; align-items:center; gap:10px;">
+    <label for="txtEstablecimiento" style="margin:0; min-width:100px;">
+        Establecimiento origen
+    </label>
+    <input type="text" id="IdEstablecimiento" class="form-control">
+</div>
+
+<script>// Establecer fecha máxima = hoy
+    document.getElementById("FechaNotificacion").max = new Date().toISOString().split("T")[0];
+
+    document.getElementById("ddlEnfermedad").addEventListener("change", function () {
+        var IdEnfermedad = $('ddlEnfermedad').val();
+
+        $.ajax({
+            url: '/Orden/GetExamenes',
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            data:
+            {
+                genero: 3,
+                idenfermedad: IdEnfermedad,
+                tipo: ''
+            },
+            success: function (response) {
+                debugger;
+                var x = response;
+            },
+            error: function (xhr, status, error) {
+                console.log(error);
+            }
+        });
+
+    });
+</script>

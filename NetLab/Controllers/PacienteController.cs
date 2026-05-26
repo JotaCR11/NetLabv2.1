@@ -1441,5 +1441,10 @@ namespace NetLab.Controllers
             ViewBag.tipo = 1;
             return PartialView("_Busqueda", pageOfPacientes);
         }
+
+        public ActionResult RecepcionDatoCDC(Paciente paciente)
+        {
+            return PartialView("_RecepcionCDC", paciente);
+        }
     }
 }

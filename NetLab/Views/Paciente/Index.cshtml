@@ -130,7 +130,9 @@
                 {
                     <th>Nueva Orden TBC</th>
                 }
-
+                <th>
+                    Recepcion CDC
+                </th>
                 @if (ViewBag.MostrarPlantillas)
                 {
                     <th>Nueva Orden (PLANTILLA)</th>
@@ -181,6 +183,13 @@
                                 @Html.ActionLink(" Recepción TBC", "CrearTBC", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
                             </td>
                         }
+
+                        <td>
+                            <button type="button" class="btn btn-default btn-block fa fa-file-archive-o" data-toggle="modal" data-target="#modalcdc" onclick="RecepcionCDC('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')">
+                                CDC
+                            </button>
+                        </td>
+
                         if (ViewBag.MostrarPlantillas)
                         {
                             <td>
@@ -199,6 +208,13 @@
                                 @Html.ActionLink(" Recepción TBC", "New", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno, tipoRegistro = "1", recepcionTbc = true }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
                             </td>
                         }
+
+                        <td>
+                            <button type="button" class="btn btn-default btn-block fa fa-file-archive-o" data-toggle="modal" data-target="#modalcdc" onclick="RecepcionCDC('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')" >
+                                CDC
+                            </button>
+                        </td>
+
                         if (ViewBag.MostrarPlantillas)
                         {
                             <td>
@@ -308,6 +324,27 @@ else
 <br />
 <div id="dialog-edit" style="display: none">
 </div>
+
+<div class="modal fade" id="modalcdc" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">CDC</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="recepcioncdc">
+                   
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
     @Scripts.Render("~/Scripts/App/Paciente.js")
     @Scripts.Render("~/Scripts/App/NetLab.js")
@@ -324,6 +361,29 @@ else
 
 
         });
-    </script>
+
+        function RecepcionCDC(TipoDocumento, NroDocumento, Nombres, IdPaciente) {
+            debugger;
+            var paciente = {
+                IdPaciente: IdPaciente,
+                TipoDocumento: TipoDocumento,
+                NroDocumento: NroDocumento,
+                Nombres: Nombres
+            };
+
+            $.ajax({
+                url: '/Paciente/RecepcionDatoCDC',
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(paciente),
+                success: function (response) {
+                    $('#recepcioncdc').html(response);
+                },
+                error: function (xhr, status, error) {
+                    console.log(error);
+                }
+            });
+        }
+    </script>   
 }
 
