@@ -3881,12 +3881,13 @@ namespace DataLayer
             ExecuteNonQuery(objCommand);
         }
 
-        public void UpdatePaciente(Paciente paciente)
+        public void UpdatePaciente(Paciente paciente, Guid IdOrdenExamen)
         {
             var objCommand = GetSqlCommand("pNLU_EditarPacienteOrdenLiberado");
             InputParameterAdd.Varchar(objCommand, "DivNav", paciente.comentario);
             InputParameterAdd.Guid(objCommand, "IdOrden", paciente.idOrden);
             InputParameterAdd.Guid(objCommand, "IdPaciente", paciente.IdPaciente);
+            InputParameterAdd.Guid(objCommand, "IdOrdenExamen", IdOrdenExamen);
             InputParameterAdd.Int(objCommand, "idTipoDocumento", paciente.TipoDocumento);
             InputParameterAdd.Varchar(objCommand, "nroDocumento", paciente.NroDocumento);
             InputParameterAdd.Varchar(objCommand, "ApellidoPaterno", paciente.ApellidoPaterno);

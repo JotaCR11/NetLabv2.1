@@ -975,11 +975,11 @@ namespace NetLab.Controllers
             bl.UpdateEESSorigenOrden(idOrden, idOrdenExamen, idEstablecimiento, Logueado.idUsuario);
             return new EmptyResult();
         }
-        public ActionResult EditarPaciente(Model.Paciente paciente)
+        public ActionResult EditarPaciente(Model.Paciente paciente, Guid IdOrdenExamen)
         {
             var bl = new OrdenBl();
             paciente.IdUsuarioEdicion = Logueado.idUsuario;
-            bl.UpdatePaciente(paciente);
+            bl.UpdatePaciente(paciente, IdOrdenExamen);
             return new EmptyResult();
         }
 

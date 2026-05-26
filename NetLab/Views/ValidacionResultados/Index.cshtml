@@ -373,7 +373,7 @@
                                         <a href="#" class="btn btn-danger" onclick="SolicitudPendiente();">Autorizacion Pendiente</a>
                                     }
 
-                                    @if (item.EXISTE_VALIDADO == 1 && item.SOLICITA_INGRESO == 2)
+                                    @if (item.EXISTE_VALIDADO == 1 && item.TipoSolicitudEdicion == 1)
                                     {
                                         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#miModalAcordeon" 
                                                 onclick="EditarOrdenLiberado

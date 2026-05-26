@@ -1315,11 +1315,11 @@ namespace BusinessLayer
         //    }
         //}
 
-        public void UpdatePaciente(Paciente paciente)
+        public void UpdatePaciente(Paciente paciente, Guid IdOrdenExamen)
         {
             using (var ordenDal = new OrdenDal())
             {
-                ordenDal.UpdatePaciente(paciente);
+                ordenDal.UpdatePaciente(paciente, IdOrdenExamen);
             }
         }
 

@@ -37,7 +37,7 @@
 </div>
 <br />
 <div class="cont-line text-center">
-    <button class="btn btn-info" onclick="EditarPaciente('@Model.orden.idOrden','@Model.paciente.IdPaciente');">
+    <button class="btn btn-info" onclick="EditarPaciente('@Model.orden.idOrden','@Model.paciente.IdPaciente','@Model.resultado.FirstOrDefault().IdOrdenExamen');">
         <span class="glyphicon glyphicon-floppy-disk"></span> Grabar
     </button>
 </div>
@@ -135,7 +135,7 @@
 </style>
 
 <script type="text/javascript">
-    function EditarPaciente(IdOrden, IdPaciente) {
+    function EditarPaciente(IdOrden, IdPaciente, IdOrdenExamen) {
         debugger;
         var IdDivNav = document.querySelector('.tab-pane.active')?.id;
         var nroDocumento = '';
@@ -161,7 +161,10 @@
                 url: "/ValidacionResultados/EditarPaciente",
                 type: "POST",
                 cache: false,
-                data: JSON.stringify(paciente),
+                data: JSON.stringify({
+                    paciente: paciente,
+                    IdOrdenExamen: IdOrdenExamen
+                }),
                 contentType: "application/json; charset=utf-8",
                 success: function (response) {
                     jAlert("Se editó el paciente satisfactoriamente", "¡Alerta!", function () {
