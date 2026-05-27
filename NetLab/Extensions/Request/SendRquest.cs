@@ -615,6 +615,93 @@ namespace NetLab.Extensions.Request
                 throw ex;
             }
         }
+
+        static HttpResponseMessage FichaIndividualNotiweb(DatoNotiwebInput data, string token)
+        {
+            try
+            {
+                using (var client = new HttpClient())
+                {
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
+                    string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
+                    string URLRegistraFicha = ConfigurationManager.AppSettings["URLGetRegistroNotiweb"].ToString();
+                    var cliente = new HttpClient();
+                    cliente.BaseAddress = new Uri(uribase);
+                    cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    var _data = JsonConvert.SerializeObject(data);
+                    var content = new StringContent(_data, Encoding.UTF8, "application/json");
+                    var response = cliente.PostAsync(URLRegistraFicha, content).Result;
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public ResponseDatoNotiwebNetlab GetDatosFichaCDC(DatoNotiwebInput data, RecepcionCdc recepcionCdc, int IdUsuario)
+        {
+            ResponseDatoNotiwebNetlab result = null;
+            var resultadosBl = new ResultadosBl();
+            var response = new HttpResponseMessage();
+            int idTrama = resultadosBl.RegistrarTramaAuditoria(new TramaLog
+            {
+                IdEnfermedadTrama = recepcionCdc.IdEnfermedad,//Arbovirosis
+                IdEstadoTrama = 0,//Primer Registro - Registro Temporal
+                IdOrigenTrama = 3,//Interoperabilidad Dengue
+                CodigoOrden = "0",
+                Num_solicitud = "0",
+                Trama = JsonConvert.SerializeObject(data)
+            });
+            string respuesta = string.Empty;
+            string token = TokenCDC();
+            if (!string.IsNullOrEmpty(token))
+            {
+                var stopwatch = Stopwatch.StartNew();
+                //respuesta = FichaIndividualDengueNetlabNotiweb(data, token);
+                response = FichaIndividualNotiweb(data, token);
+                stopwatch.Stop();
+                var time = stopwatch.ElapsedMilliseconds;
+
+                string jsonResponse = response.Content.ReadAsStringAsync().Result;
+                result = JsonConvert.DeserializeObject<ResponseDatoNotiwebNetlab>(jsonResponse);
+
+                if (result.statusCode == 200)
+                {
+                    resultadosBl.ActualizarTramaAuditoria(new TramaLog
+                    {
+                        IdEstadoTrama = 1,//Data Enviada
+                        IdTrama = idTrama,
+                        Time = time
+                    });
+                }
+                else
+                {
+                    resultadosBl.RegistrarTramaError(new TramaErrorExecption
+                    {
+                        IdError = (int)response.StatusCode,
+                        IdTrama = idTrama,
+                        MensajeExcepcion = "Error:" + result.errors,
+                        StackTrace = jsonResponse,
+                        TipoExecption = "Error Ficha INSCDC"
+                    });
+                }
+            }
+            else
+            {
+                resultadosBl.RegistrarTramaError(new TramaErrorExecption
+                {
+                    IdError = 500,
+                    IdTrama = idTrama,
+                    MensajeExcepcion = "Error al generar token. IdUsuario: " + IdUsuario,
+                    StackTrace = "Error no controlado",
+                    TipoExecption = "Error Token"
+                });
+            }
+            return result;
+        }
+
         #endregion
 
     }

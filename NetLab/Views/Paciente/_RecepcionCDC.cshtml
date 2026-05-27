@@ -5,6 +5,9 @@
     <br />
     <b>Paciente: @Model.Nombres</b>
 </h5>
+<input type="hidden" id="IdPaciente" value="@Model.IdPaciente" />
+<input type="hidden" id="cod_tipo_doc_pac" value="@Model.TipoDocumento" />
+<input type="hidden" id="nro_doc_pac" value="@Model.NroDocumento" />
 <br />
 <div class="form-group" style="display:flex; align-items:center; gap:10px;">
     <label for="ddlEnfermedad" style="margin:0; min-width:100px;">
@@ -37,7 +40,7 @@
     <label for="txtEstablecimiento" style="margin:0; min-width:100px;">
         Establecimiento origen
     </label>
-    <div class="ui-autocomplete1 col-md-12">
+    <div class="ui-autocomplete1 col-lg-12">
         @Html.TextBox("CodigoUnicoCdc", "", new { @class = "form-control" })
         @Html.Hidden("nuevoEESSOrigenIdCdc")
         @Html.HiddenFor(x => x.idEstablecimiento)
@@ -104,8 +107,9 @@
         },
         select: function (e, i) {
             e.preventDefault();
-            $("#nuevoEESSOrigenIdCdc").val(i.item.value);
-            $("#CodigoUnicoEditCdc").val(i.item.label);
+            /*$("#nuevoEESSOrigenIdCdc").val(i.item.value);*/
+            $("#nuevoEESSOrigenIdCdc").val(i.item.label.substring(0, 8));
+            $("#CodigoUnicoCdc").val(i.item.label);
         },
         minLength: 3
     });

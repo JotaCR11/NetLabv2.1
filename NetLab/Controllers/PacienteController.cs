@@ -12,6 +12,7 @@ using BusinessLayer.Compartido.Enums;
 using Ubigeo = Model.Ubigeo;
 using DataLayer;
 using System.Configuration;
+using NetLab.Extensions.Request;
 
 namespace NetLab.Controllers
 {
@@ -1445,6 +1446,58 @@ namespace NetLab.Controllers
         public ActionResult RecepcionDatoCDC(Paciente paciente)
         {
             return PartialView("_RecepcionCDC", paciente);
+        }
+
+        public ActionResult DatoNotiwebNetlab(RecepcionCdc recepcionCdc)
+        {
+            ResultadosBl resultado = new ResultadosBl();
+            var datoNotiwebNetlab = new DatoNotiwebNetlab();
+            datoNotiwebNetlab = resultado.GetDatoNotiwebNetlabs(recepcionCdc);
+            if (string.IsNullOrEmpty(datoNotiwebNetlab.cod_tipo_doc_pac))
+            {
+                //consulta api, carga tabla y registra orden
+                DatoNotiwebInput data = new DatoNotiwebInput()
+                {
+                    semana_diag = ObtenerSemanaEpidemiologica(DateTime.Parse(recepcionCdc.FechaNotificacion)).ToString(),
+                    anio_diag = recepcionCdc.FechaNotificacion.Substring(0, 4),
+                    cod_e_salud = recepcionCdc.CodigoUnico,
+                    cod_diag = "A97.0",
+                    cod_tipo_doc_pac = recepcionCdc.TipoDocumento.ToString(),
+                    nro_doc_pac = recepcionCdc.NroDocumento
+                };
+
+                ResponseDatoNotiwebNetlab result = new ResponseDatoNotiwebNetlab();
+                result = new SendRquest().GetDatosFichaCDC(data, recepcionCdc, Logueado.idUsuario);
+
+                if (result.statusCode == 200)
+                {
+                    resultado.RegistroDatoNotiwebNetlab(result.data);
+                }
+            }
+            //return RedirectToAction(
+            //    "New",      
+            //    "Orden",  
+            //    new {
+            //        idPaciente = recepcionCdc.IdPaciente,
+            //        NroDocumento = recepcionCdc.NroDocumento,
+            //        Nombre = "",
+            //        codigoOrden = ""
+            //    } 
+            //);
+            return View(recepcionCdc);
+        }
+
+        public static int ObtenerSemanaEpidemiologica(DateTime fecha)
+        {
+            CultureInfo culturaInfo = CultureInfo.CurrentCulture;
+            Calendar calendario = culturaInfo.DateTimeFormat.Calendar;
+
+            // Configuración estándar para el conteo de semanas epidemiológicas
+            return calendario.GetWeekOfYear(
+                fecha,
+                CalendarWeekRule.FirstFourDayWeek,
+                DayOfWeek.Sunday
+            );
         }
     }
 }

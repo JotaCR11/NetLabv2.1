@@ -523,5 +523,28 @@ namespace Model
         public DatoNotiwebNetlab data { get; set; }
         public object errors { get; set; }
     }
+
+    [Serializable]
+    public class DatoNotiwebInput
+    {
+        public string semana_diag { get; set; }
+        public string anio_diag { get; set; }
+        public string cod_e_salud { get; set; }
+        public string cod_diag { get; set; }
+        public string cod_tipo_doc_pac { get; set; }
+        public string nro_doc_pac { get; set; }
+    }
+
+    [Serializable]
+    public class RecepcionCdc
+    {
+        public Guid IdPaciente { get; set; }
+        public int TipoDocumento { get; set; }
+        public string NroDocumento { get; set; }
+        public int IdEnfermedad { get; set; }
+        public Guid IdExamen { get; set; }
+        public string FechaNotificacion { get; set; }
+        public string CodigoUnico { get; set; }
+    }
 }
 

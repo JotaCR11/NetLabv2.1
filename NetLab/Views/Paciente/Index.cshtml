@@ -234,6 +234,12 @@
                 @Html.ActionLink(" Nuevo", "Crear", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "-1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
             </td>
             }*@
+                    <td>
+                        <button type="button" class="btn btn-default btn-block fa fa-file-archive-o" data-toggle="modal" data-target="#modalcdc" onclick="RecepcionCDC('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')">
+                            CDC
+                        </button>
+                    </td>
+
                     if (ViewBag.MostrarPlantillas)
                     {
                         if (ViewBag.CrearNuevaOrden)
@@ -329,7 +335,7 @@ else
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLongTitle">CDC</h5>
+                <h5 class="modal-title" id="exampleModalLongTitle"><b>Recepción CDC</b></h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -339,7 +345,7 @@ else
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Save changes</button>
+                <button type="button" class="btn btn-primary" onclick="BuscarDatosCDC();">Buscar</button>
             </div>
         </div>
     </div>
@@ -384,6 +390,63 @@ else
                 }
             });
         }
+
+        function BuscarDatosCDC() {
+            var IdEnfermedad = $('#ddlEnfermedad').val();
+            var IdExamen = $('#ddlExamen').val();
+            var FechaNotificacion = $('#FechaNotificacion').val();
+            var CodigoUnico = $('#nuevoEESSOrigenIdCdc').val();
+            var TipoDocumento = $('#cod_tipo_doc_pac').val();
+            var NroDocumento = $('#nro_doc_pac').val();
+            var IdPaciente = $('#IdPaciente').val();
+
+            if (IdEnfermedad == "0" || IdEnfermedad == "") {
+                alert('Seleccione la enfermedad', 'Alerta');
+                return false;
+            }
+
+            if (IdExamen == "0" || IdExamen == "") {
+                alert('Seleccione algun exámen', 'Alerta');
+                return false;
+            }
+
+            if (FechaNotificacion == "") {
+                alert('Ingrese la fecha de notificación', 'Alerta');
+                return false;
+            }
+
+            if (CodigoUnico == "") {
+                alert('Seleccione algun establecimiento', 'Alerta');
+                return false;
+            }
+
+            var recepcionCdc = {
+                IdPaciente: IdPaciente,
+                TipoDocumento: TipoDocumento,
+                NroDocumento: NroDocumento,
+                IdEnfermedad: IdEnfermedad,
+                IdExamen: IdExamen,
+                FechaNotificacion: FechaNotificacion,
+                CodigoUnico: CodigoUnico
+            }
+
+            $.ajax({
+                url: '/Paciente/DatoNotiwebNetlab',
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(recepcionCdc),
+                success: function (response) {
+                    debugger;
+                    var x = response;
+                },
+                error: function (xhr, status, error) {
+
+                    console.log(error);
+
+                }
+            });
+        }
+
     </script>   
 }
 

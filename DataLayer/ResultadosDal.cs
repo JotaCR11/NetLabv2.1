@@ -737,6 +737,114 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "codigo_INS", codigo_INS);
             ExecuteNonQuery(objCommand);
         }
+
+        public DatoNotiwebNetlab GetDatoNotiwebNetlabs(RecepcionCdc recepcionCdc)
+        {
+            var DatoNotiwebNetlab = new DatoNotiwebNetlab();
+            var objCommand = GetSqlCommand("pNLS_ObtenerDatoNotiwebNetlab");
+            InputParameterAdd.Int(objCommand, "cod_tipo_doc_pac", recepcionCdc.TipoDocumento);
+            InputParameterAdd.Varchar(objCommand, "nro_doc_pac", recepcionCdc.NroDocumento);
+            InputParameterAdd.Varchar(objCommand, "cod_estab_salud_est", recepcionCdc.CodigoUnico);
+            InputParameterAdd.Varchar(objCommand, "fecha_not", recepcionCdc.FechaNotificacion);
+            DataTable dataTable = Execute(objCommand);
+            if (dataTable.Rows.Count > 0)
+            {
+                foreach (DataRow row in dataTable.Rows)
+                {
+                    DatoNotiwebNetlab = new DatoNotiwebNetlab
+                    {
+                        cod_estab_salud_est = Converter.GetString(row, "cod_estab_salud_est"),
+                        cod_tipo_doc_pac = Converter.GetString(row, "cod_tipo_doc_pac"),
+                        nro_doc_pac = Converter.GetString(row, "nro_doc_pac"),
+                        apepat_pac = Converter.GetString(row, "apepat_pac"),
+                        apemat_pac = Converter.GetString(row, "apemat_pac"),
+                        nombres_pac = Converter.GetString(row, "nombres_pac"),
+                        sexo_pac = Converter.GetString(row, "sexo_pac"),
+                        cod_nacionalidad_pac = Converter.GetString(row, "cod_nacionalidad_pac"),
+                        cod_etnia_pac = Converter.GetString(row, "cod_etnia_pac"),
+                        cod_etniaproc_pac = Converter.GetString(row, "cod_etniaproc_pac"),
+                        otroetniaproc_pac = Converter.GetString(row, "otroetniaproc_pac"),
+                        hist_clinica_pac = Converter.GetString(row, "hist_clinica_pac"),
+                        fecha_hos_pac = Converter.GetString(row, "fecha_hos_pac"),
+                        tipo_edad_pac = Converter.GetString(row, "tipo_edad_pac"),
+                        edad_pac = Converter.GetString(row, "edad_pac"),
+                        cod_pais_dir_pac = Converter.GetString(row, "cod_pais_dir_pac"),
+                        ubigeo_dir_pac = Converter.GetString(row, "ubigeo_dir_pac"),
+                        cod_procede_pac = Converter.GetString(row, "cod_procede_pac"),
+                        tipo_via_pac = Converter.GetString(row, "tipo_via_pac"),
+                        num_puerta_pac = Converter.GetString(row, "num_puerta_pac"),
+                        agrup_rural_pac = Converter.GetString(row, "agrup_rural_pac"),
+                        nombre_agrup_pac = Converter.GetString(row, "nombre_agrup_pac"),
+                        num_manzana_pac = Converter.GetString(row, "num_manzana_pac"),
+                        num_block_pac = Converter.GetString(row, "num_block_pac"),
+                        num_interior_pac = Converter.GetString(row, "num_interior_pac"),
+                        num_kilometro_pac = Converter.GetString(row, "num_kilometro_pac"),
+                        num_lote_pac = Converter.GetString(row, "num_lote_pac"),
+                        referencia_pac = Converter.GetString(row, "referencia_pac"),
+                        cod_ubigeo_pac = Converter.GetString(row, "cod_ubigeo_pac"),
+                        cod_local_pac = Converter.GetString(row, "cod_local_pac"),
+                        cod_diag = Converter.GetString(row, "cod_diag"),
+                        cod_tipo_diag = Converter.GetString(row, "cod_tipo_diag"),
+                        protegido_diag = Converter.GetString(row, "protegido_diag"),
+                        tipo_muestra_diag = Converter.GetString(row, "tipo_muestra_diag"),
+                        gestante_diag = Converter.GetString(row, "gestante_diag"),
+                        fecha_ini_sint = Converter.GetDateTime(row, "fecha_ini_sint"),
+                        fecha_ini_def = Converter.GetString(row, "fecha_ini_def"),
+                        cod_dengue_def = Converter.GetString(row, "cod_dengue_def"),
+                        fecha_not = Converter.GetDateTime(row, "fecha_not"),
+                        codigo_cdc = Converter.GetString(row, "codigo_cdc"),
+                        codigo_Extrerno = Converter.GetString(row, "codigo_INS")
+                    };
+                }
+            }
+            return DatoNotiwebNetlab;
+        }
+
+        public void RegistroDatoNotiwebNetlab(DatoNotiwebNetlab dato)
+        {
+            var objCommand = GetSqlCommand("pNLS_ObtenerDatoNotiwebNetlab");
+            InputParameterAdd.Varchar(objCommand, "cod_estab_salud_est", dato.cod_estab_salud_est);
+            InputParameterAdd.Varchar(objCommand, "cod_tipo_doc_pac", dato.cod_tipo_doc_pac);
+            InputParameterAdd.Varchar(objCommand, "nro_doc_pac", dato.nro_doc_pac);
+            InputParameterAdd.Varchar(objCommand, "apepat_pac", dato.apepat_pac);
+            InputParameterAdd.Varchar(objCommand, "apemat_pac", dato.apemat_pac);
+            InputParameterAdd.Varchar(objCommand, "nombres_pac", dato.nombres_pac);
+            InputParameterAdd.Varchar(objCommand, "sexo_pac", dato.sexo_pac);
+            InputParameterAdd.Varchar(objCommand, "cod_nacionalidad_pac", dato.cod_nacionalidad_pac);
+            InputParameterAdd.Varchar(objCommand, "cod_etnia_pac", dato.cod_etnia_pac);
+            InputParameterAdd.Varchar(objCommand, "cod_etniaproc_pac", dato.cod_etniaproc_pac);
+            InputParameterAdd.Varchar(objCommand, "otroetniaproc_pac", dato.otroetniaproc_pac);
+            InputParameterAdd.Varchar(objCommand, "hist_clinica_pac", dato.hist_clinica_pac);
+            InputParameterAdd.Varchar(objCommand, "fecha_hos_pac", dato.fecha_hos_pac);
+            InputParameterAdd.Varchar(objCommand, "tipo_edad_pac", dato.tipo_edad_pac);
+            InputParameterAdd.Varchar(objCommand, "edad_pac", dato.edad_pac);
+            InputParameterAdd.Varchar(objCommand, "cod_pais_dir_pac", dato.cod_pais_dir_pac);
+            InputParameterAdd.Varchar(objCommand, "ubigeo_dir_pac", dato.ubigeo_dir_pac);
+            InputParameterAdd.Varchar(objCommand, "cod_procede_pac", dato.cod_procede_pac);
+            InputParameterAdd.Varchar(objCommand, "tipo_via_pac", dato.tipo_via_pac);
+            InputParameterAdd.Varchar(objCommand, "num_puerta_pac", dato.num_puerta_pac);
+            InputParameterAdd.Varchar(objCommand, "agrup_rural_pac", dato.agrup_rural_pac);
+            InputParameterAdd.Varchar(objCommand, "nombre_agrup_pac", dato.nombre_agrup_pac);
+            InputParameterAdd.Varchar(objCommand, "num_manzana_pac", dato.num_manzana_pac);
+            InputParameterAdd.Varchar(objCommand, "num_block_pac", dato.num_block_pac);
+            InputParameterAdd.Varchar(objCommand, "num_interior_pac", dato.num_interior_pac);
+            InputParameterAdd.Varchar(objCommand, "num_kilometro_pac", dato.num_kilometro_pac);
+            InputParameterAdd.Varchar(objCommand, "num_lote_pac", dato.num_lote_pac);
+            InputParameterAdd.Varchar(objCommand, "referencia_pac", dato.referencia_pac);
+            InputParameterAdd.Varchar(objCommand, "cod_ubigeo_pac", dato.cod_ubigeo_pac);
+            InputParameterAdd.Varchar(objCommand, "cod_local_pac", dato.cod_local_pac);
+            InputParameterAdd.Varchar(objCommand, "cod_diag", dato.cod_diag);
+            InputParameterAdd.Varchar(objCommand, "cod_tipo_diag", dato.cod_tipo_diag);
+            InputParameterAdd.Varchar(objCommand, "protegido_diag", dato.protegido_diag);
+            InputParameterAdd.Varchar(objCommand, "tipo_muestra_diag", dato.tipo_muestra_diag);
+            InputParameterAdd.Varchar(objCommand, "gestante_diag", dato.gestante_diag);
+            InputParameterAdd.DateTime(objCommand, "fecha_ini_sint", dato.fecha_ini_sint);
+            InputParameterAdd.Varchar(objCommand, "fecha_ini_def", dato.fecha_ini_def);
+            InputParameterAdd.Varchar(objCommand, "cod_dengue_def", dato.cod_dengue_def);
+            InputParameterAdd.DateTime(objCommand, "fecha_not", dato.fecha_not);
+            InputParameterAdd.Varchar(objCommand, "codigo_cdc", dato.codigo_cdc);
+            ExecuteNonQuery(objCommand);
+        }
     }
 
 }
